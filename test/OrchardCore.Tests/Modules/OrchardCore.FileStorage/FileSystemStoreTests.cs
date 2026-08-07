@@ -82,7 +82,7 @@ public class FileSystemStoreTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task GetFileInfo_PathResolvingInsideRoot_PreservesEntryPath(bool trailingSeparator)
+    public async Task GetFileInfo_PathResolvingInsideRoot_ReturnsCanonicalRelativePath(bool trailingSeparator)
     {
         var store = new FileSystemStore(
             trailingSeparator ? _root + Path.DirectorySeparatorChar : _root,
@@ -92,7 +92,7 @@ public class FileSystemStoreTests : IDisposable
 
         var info = await store.GetFileInfoAsync("folder/../file.txt");
 
-        Assert.Equal("folder/../file.txt", info.Path);
+        Assert.Equal("file.txt", info.Path);
         Assert.Equal("media", await File.ReadAllTextAsync(Path.Combine(_root, "file.txt"), TestContext.Current.CancellationToken));
         Assert.False(Directory.Exists(Path.Combine(_root, "folder")));
         Assert.NotNull(await store.GetDirectoryInfoAsync(string.Empty));
