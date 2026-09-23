@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.ContentManagement;
 using OrchardCore.FileStorage;
 using OrchardCore.Media;
@@ -453,7 +454,8 @@ public class ViewMediaFolderAuthorizationHandlerTests
         var attachedMediaFieldFileService = new AttachedMediaFieldFileService(
             mockMediaFileStore.Object,
             httpContextAccessor,
-            mockUserAssetFolderNameProvider.Object);
+            mockUserAssetFolderNameProvider.Object,
+            NullLogger<AttachedMediaFieldFileService>.Instance);
 
         // Create an IAuthorizationService mock that mimics how OC is granting permissions. 
         var mockAuthorizationService = new Mock<IAuthorizationService>();
