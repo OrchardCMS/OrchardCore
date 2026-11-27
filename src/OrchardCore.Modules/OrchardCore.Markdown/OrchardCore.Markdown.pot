@@ -128,11 +128,6 @@ msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
-msgid "Pasted images"
-msgstr ""
-
-#: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
 msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
 msgstr ""
 
@@ -144,6 +139,11 @@ msgstr ""
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
 msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved. Ignored images are reported to the user."
+msgstr ""
+
+#: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
+msgid "When an image is pasted"
 msgstr ""
 
 #: Views/MarkdownBodyPartSettings.Edit.cshtml
@@ -203,11 +203,6 @@ msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
-msgid "Pasted images"
-msgstr ""
-
-#: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
 msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
 msgstr ""
 
@@ -219,6 +214,11 @@ msgstr ""
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
 msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved. Ignored images are reported to the user."
+msgstr ""
+
+#: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
+msgid "When an image is pasted"
 msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
