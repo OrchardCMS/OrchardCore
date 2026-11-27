@@ -87,6 +87,8 @@ public class PasteImageSettingsTests
     [InlineData("upload/pas?ted")]
     [InlineData("upload/<pasted>")]
     [InlineData("upload/ pasted")]
+    [InlineData("upload/pas\tted")]
+    [InlineData("upload/pas\u0001ted")]
     public void TryNormalizeFolder_InvalidFolder_ReturnsFalse(string folder)
     {
         Assert.False(PasteImageSettings.TryNormalizeFolder(folder, out var normalizedFolder));

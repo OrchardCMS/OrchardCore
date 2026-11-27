@@ -44,6 +44,7 @@ interface JQueryLike {
     val(): string;
     val(value: string): unknown;
     trigger?(eventName: string): unknown;
+    is?(selector: string): boolean;
 }
 
 /** The members of a Trumbowyg instance this plugin uses. */
@@ -111,15 +112,19 @@ const localize = (key: string, ...args: string[]): string => {
 
     const text = strings[key] || defaultStrings[key] || key;
 
-    return args.reduce((result, arg, index) => result.replace(`{${index}}`, arg), text);
+    // A replacer function, so that "$" in an argument (a path, a server message) is not read as a pattern.
+    return args.reduce((result, arg, index) => result.replace(`{${index}}`, () => arg), text);
 };
 
 const formatSize = (bytes: number): string => {
-    if (bytes >= 1024 * 1024) {
-        return `${Math.round((bytes / (1024 * 1024)) * 10) / 10} MB`;
+    let format: Intl.NumberFormat;
+    try {
+        format = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
+    } catch {
+        format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
     }
 
-    return `${Math.round((bytes / 1024) * 10) / 10} KB`;
+    return bytes >= 1024 * 1024 ? `${format.format(bytes / (1024 * 1024))} MB` : `${format.format(bytes / 1024)} KB`;
 };
 
 const newId = (): string =>
@@ -173,43 +178,53 @@ export function getPastedImageFiles(clipboardData: DataTransfer | null | undefin
 
 // ── Submit guard ─────────────────────────────────────────────────────────────
 
-const pendingUploads = new WeakMap<HTMLFormElement, number>();
-const guardedForms = new WeakMap<HTMLFormElement, (message: string) => void>();
+// The number of pending uploads of each editor of a form.
+const pendingUploads = new WeakMap<HTMLFormElement, Map<TrumbowygEditor, number>>();
 
-// While a form has pending uploads, its submit is cancelled: a submit button, Enter in a field and requestSubmit() all
-// raise the submit event. A direct form.submit() call raises no event and can't be blocked.
-const acquireForm = (form: HTMLFormElement | null, announce: (message: string) => void) => {
+// While a form has pending uploads, its submit is cancelled, and each editor still uploading says so: a submit button,
+// Enter in a field and requestSubmit() all raise the submit event. A direct form.submit() call raises no event and
+// can't be blocked.
+const acquireForm = (form: HTMLFormElement | null, editor: TrumbowygEditor) => {
     if (!form) {
         return;
     }
 
-    if (!guardedForms.has(form)) {
+    let editors = pendingUploads.get(form);
+
+    if (!editors) {
+        editors = new Map();
+        pendingUploads.set(form, editors);
+
         form.addEventListener(
             "submit",
             (event) => {
-                if ((pendingUploads.get(form) ?? 0) > 0) {
+                if (hasPendingPasteUploads(form)) {
                     event.preventDefault();
                     event.stopImmediatePropagation();
-                    guardedForms.get(form)?.(localize("PasteInProgress"));
+                    pendingUploads.get(form)?.forEach((count, pending) => {
+                        if (count > 0) {
+                            showStatus(pending, [localize("PasteInProgress")], SeverityLevel.Warn);
+                        }
+                    });
                 }
             },
             true,
         );
     }
 
-    guardedForms.set(form, announce);
-    pendingUploads.set(form, (pendingUploads.get(form) ?? 0) + 1);
+    editors.set(editor, (editors.get(editor) ?? 0) + 1);
 };
 
-const releaseForm = (form: HTMLFormElement | null) => {
-    if (form) {
-        pendingUploads.set(form, Math.max(0, (pendingUploads.get(form) ?? 0) - 1));
+const releaseForm = (form: HTMLFormElement | null, editor: TrumbowygEditor) => {
+    const editors = form ? pendingUploads.get(form) : undefined;
+    if (editors) {
+        editors.set(editor, Math.max(0, (editors.get(editor) ?? 0) - 1));
     }
 };
 
 /** Whether a form has pasted images still uploading. */
 export function hasPendingPasteUploads(form: HTMLFormElement): boolean {
-    return (pendingUploads.get(form) ?? 0) > 0;
+    return Array.from(pendingUploads.get(form)?.values() ?? []).some((count) => count > 0);
 }
 
 // ── Feedback ─────────────────────────────────────────────────────────────────
@@ -361,8 +376,21 @@ const createContent = (editor: TrumbowygEditor, file: UploadedMediaFile, insert:
     return doc.createTextNode(` [image]${file.filePath}[/image]`);
 };
 
+// Whether the editor shows its HTML code, which the user may be editing in the textarea.
+const isCodeView = (editor: TrumbowygEditor) =>
+    editor.$box?.[0]?.classList.contains("trumbowyg-editor-hidden") ?? false;
+
 const triggerChange = (editor: TrumbowygEditor) => {
-    editor.syncCode();
+    // syncCode() reloads an editor that isn't visible (a collapsed widget, another tab) from its textarea, which would
+    // drop the inserted images: the editor is written to the textarea instead. In code view the textarea is left as the
+    // user edits it.
+    if (!isCodeView(editor)) {
+        if (editor.$ed.is?.(":visible")) {
+            editor.syncCode();
+        } else {
+            editor.syncTextarea();
+        }
+    }
 
     if (editor.$c?.trigger) {
         editor.$c.trigger("tbwchange");
@@ -422,7 +450,7 @@ const uploadPastedImages = async (
     const errors: string[] = [];
     let uploaded = 0;
 
-    acquireForm(form, (message) => status([message], SeverityLevel.Warn));
+    acquireForm(form, editor);
     status([localize("PasteUploading")], SeverityLevel.Info);
 
     try {
@@ -442,11 +470,13 @@ const uploadPastedImages = async (
                 const result = await uploader.upload(file, config.folder);
                 const marker = findMarker(editable, image.markerId);
 
-                if (marker) {
+                if (marker && !isCodeView(editor)) {
                     marker.replaceWith(createContent(editor, result, config.insert));
                     uploaded++;
                 } else {
-                    // The marker was removed while uploading (undo, deleted, editor destroyed): the file is kept.
+                    // The marker was removed while uploading (undo, deleted, editor destroyed), or the editor shows
+                    // its code, which the user may be editing: the file is kept.
+                    marker?.remove();
                     errors.push(localize("PasteNotInserted", result.filePath));
                 }
             } catch (error) {
@@ -456,7 +486,7 @@ const uploadPastedImages = async (
         }
     } finally {
         images.forEach((image) => findMarker(editable, image.markerId)?.remove());
-        releaseForm(form);
+        releaseForm(form, editor);
         triggerChange(editor);
     }
 

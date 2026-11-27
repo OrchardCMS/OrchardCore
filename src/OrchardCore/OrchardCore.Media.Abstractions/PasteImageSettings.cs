@@ -70,7 +70,7 @@ public class PasteImageSettings
     /// <param name="folder">The folder to normalize.</param>
     /// <param name="normalizedFolder">The normalized folder, or <see langword="null"/> when it isn't valid.</param>
     /// <returns><see langword="true"/> when the folder isn't empty, has no <c>.</c> or <c>..</c> segment, isn't rooted
-    /// and has no invalid character; otherwise, <see langword="false"/>.</returns>
+    /// and has no invalid or control character; otherwise, <see langword="false"/>.</returns>
     public static bool TryNormalizeFolder(string folder, out string normalizedFolder)
     {
         normalizedFolder = null;
@@ -104,6 +104,7 @@ public class PasteImageSettings
                 segment == ".." ||
                 segment.Trim() != segment ||
                 segment.IndexOfAny(invalidCharacters) >= 0 ||
+                segment.Any(char.IsControl) ||
                 segment.IndexOfAny(['*', '?', '"', '<', '>', '|']) >= 0)
             {
                 return false;

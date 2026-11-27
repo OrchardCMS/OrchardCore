@@ -601,3 +601,79 @@ describe("pasting HTML with images", () => {
         expect(editable.querySelectorAll("[data-oc-paste]")).toHaveLength(0);
     });
 });
+
+describe("review fixes", () => {
+    it("writes an editor that isn't visible to its textarea instead of reloading it", async () => {
+        const { uploader, upload, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea } = createEditor($, mediaAttributes());
+
+        paste(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+
+        // The widget of the editor is collapsed while the image uploads.
+        $.expr.pseudos.visible = () => false;
+        const file = upload.mock.calls[0][0];
+        pending[0].resolve({ filePath: `upload/pasted/${file.name}`, url: "/media/x" });
+        await flush();
+
+        expect(editable.innerHTML).toContain(`[image]upload/pasted/${file.name}[/image]`);
+        expect(textarea.value).toContain(`[image]upload/pasted/${file.name}[/image]`);
+    });
+
+    it("reports an image uploaded while the editor shows its code, and leaves the code", async () => {
+        const { uploader, upload, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, editor, host } = createEditor($, mediaAttributes());
+
+        paste(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+
+        editor.$box[0].classList.replace("trumbowyg-editor-visible", "trumbowyg-editor-hidden");
+        textarea.value = "<p>Edited in the code view</p>";
+        const file = upload.mock.calls[0][0];
+        pending[0].resolve({ filePath: `upload/pasted/${file.name}`, url: "/media/x" });
+        await flush();
+
+        expect(textarea.value).toBe("<p>Edited in the code view</p>");
+        expect(editable.querySelectorAll("[data-oc-paste]")).toHaveLength(0);
+        expect(statusText(host)).toBe(`The pasted image was uploaded to upload/pasted/${file.name} but could not be inserted.`);
+    });
+
+    it("keeps the $ of the arguments of the messages", async () => {
+        const { uploader, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, host } = createEditor($, mediaAttributes());
+
+        paste(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+        editable.querySelector("[data-oc-paste]")!.remove();
+        pending[0].resolve({ filePath: "upload/a$&b$1/x.png", url: "/media/x" });
+        await flush();
+
+        expect(statusText(host)).toBe("The pasted image was uploaded to upload/a$&b$1/x.png but could not be inserted.");
+    });
+
+    it("says under each editor still uploading that the form can't be saved yet", async () => {
+        const { uploader } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const form = document.createElement("form");
+        document.body.appendChild(form);
+        const first = createEditor($, mediaAttributes());
+        const second = createEditor($, mediaAttributes());
+        form.appendChild(first.host);
+        form.appendChild(second.host);
+        const idle = createEditor($, mediaAttributes());
+        form.appendChild(idle.host);
+
+        paste(first.editable, createClipboard({ files: [imageFile()] }));
+        paste(second.editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+
+        form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+
+        expect(statusText(first.host)).toBe("Wait for the pasted images to be uploaded before saving.");
+        expect(statusText(second.host)).toBe("Wait for the pasted images to be uploaded before saving.");
+        expect(statusText(idle.host)).toBe("");
+    });
+});
