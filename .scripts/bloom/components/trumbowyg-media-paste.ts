@@ -98,8 +98,8 @@ const defaultStrings: Record<string, string> = {
 
 const getPickerConfigElement = () => document.querySelector<HTMLElement>("[data-media-picker-config]");
 
-// The strings come with the "media-gallery" localizations rendered on the picker config element.
-const localize = (key: string, ...args: string[]): string => {
+/** Localizes a message, with the "media-gallery" localizations rendered on the picker config element. */
+export const localize = (key: string, ...args: string[]): string => {
     let strings: Record<string, string> = {};
 
     try {
@@ -128,7 +128,12 @@ const newId = (): string =>
 
 /** Reads the paste configuration of an editor from the nearest [data-paste-image-mode] ancestor of its textarea. */
 export function getPasteImageConfig(editor: Pick<TrumbowygEditor, "$ta">): PasteImageConfig {
-    const host = editor.$ta?.[0]?.closest<HTMLElement>("[data-paste-image-mode]");
+    return getPasteImageConfigOf(editor.$ta?.[0]);
+}
+
+/** Reads the paste configuration of an editor from the nearest [data-paste-image-mode] ancestor of an element. */
+export function getPasteImageConfigOf(element: Element | null | undefined): PasteImageConfig {
+    const host = element?.closest<HTMLElement>("[data-paste-image-mode]");
     const mode = host?.dataset.pasteImageMode?.toLowerCase();
 
     return {
@@ -177,7 +182,8 @@ const guardedForms = new WeakMap<HTMLFormElement, (message: string) => void>();
 
 // While a form has pending uploads, its submit is cancelled: a submit button, Enter in a field and requestSubmit() all
 // raise the submit event. A direct form.submit() call raises no event and can't be blocked.
-const acquireForm = (form: HTMLFormElement | null, announce: (message: string) => void) => {
+/** Blocks the submit of a form until {@link releaseForm} is called, announcing why on every attempt. */
+export const acquireForm = (form: HTMLFormElement | null, announce: (message: string) => void) => {
     if (!form) {
         return;
     }
@@ -200,7 +206,8 @@ const acquireForm = (form: HTMLFormElement | null, announce: (message: string) =
     pendingUploads.set(form, (pendingUploads.get(form) ?? 0) + 1);
 };
 
-const releaseForm = (form: HTMLFormElement | null) => {
+/** Releases a form blocked by {@link acquireForm}. */
+export const releaseForm = (form: HTMLFormElement | null) => {
     if (form) {
         pendingUploads.set(form, Math.max(0, (pendingUploads.get(form) ?? 0) - 1));
     }
@@ -215,33 +222,32 @@ export function hasPendingPasteUploads(form: HTMLFormElement): boolean {
 
 // Edit pages have no notification toast, so each editor gets a live status region under it. The notifier of bloom isn't
 // used: it would add its dependencies to the bundles of the editors, for no visible message.
-const getStatusElement = (editor: TrumbowygEditor): HTMLElement | null => {
-    const box = editor.$box?.[0] ?? editor.$ed?.[0];
+/** Shows messages in a live status region, with the given class, inserted after an element (the editor). */
+export const showStatusAfter = (
+    box: Element | null | undefined,
+    className: string,
+    messages: string[],
+    severity: SeverityLevel,
+) => {
     if (!box?.parentElement) {
-        return null;
+        return;
     }
 
-    const next = box.nextElementSibling;
-    if (next instanceof HTMLElement && next.classList.contains("trumbowyg-paste-status")) {
-        return next;
+    let status = box.nextElementSibling;
+    if (!status?.classList.contains(className)) {
+        status = document.createElement("div");
+        status.className = `${className} hint`;
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        box.insertAdjacentElement("afterend", status);
     }
 
-    const status = document.createElement("div");
-    status.className = "trumbowyg-paste-status hint";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-    box.insertAdjacentElement("afterend", status);
-
-    return status;
+    status.textContent = messages.join(" ");
+    status.classList.toggle("text-danger", severity === SeverityLevel.Error || severity === SeverityLevel.Warn);
 };
 
-const showStatus = (editor: TrumbowygEditor, messages: string[], severity: SeverityLevel) => {
-    const status = getStatusElement(editor);
-    if (status) {
-        status.textContent = messages.join(" ");
-        status.classList.toggle("text-danger", severity === SeverityLevel.Error || severity === SeverityLevel.Warn);
-    }
-};
+const showStatus = (editor: TrumbowygEditor, messages: string[], severity: SeverityLevel) =>
+    showStatusAfter(editor.$box?.[0] ?? editor.$ed?.[0], "trumbowyg-paste-status", messages, severity);
 
 // ── Insertion ────────────────────────────────────────────────────────────────
 
@@ -325,7 +331,8 @@ const stripMarkersOnSync = (editor: TrumbowygEditor) => {
     };
 };
 
-const validateFile = (file: File): string | null => {
+/** Returns why a pasted image can't be uploaded (its type or size), or null. */
+export const validateFile = (file: File): string | null => {
     if (!extensionsByType[file.type]) {
         return localize("PasteUnsupportedType", file.type || "?");
     }
@@ -337,6 +344,10 @@ const validateFile = (file: File): string | null => {
 
     return null;
 };
+
+/** Gives a pasted image a unique name, as the images of the clipboard are usually all named "image.png". */
+export const renamePastedFile = (file: File): File =>
+    new File([file], `pasted-${newId()}.${extensionsByType[file.type]}`, { type: file.type });
 
 const uploadPastedImages = async (
     editor: TrumbowygEditor,
@@ -372,8 +383,7 @@ const uploadPastedImages = async (
                 continue;
             }
 
-            const extension = extensionsByType[files[i].type];
-            const file = new File([files[i]], `pasted-${newId()}.${extension}`, { type: files[i].type });
+            const file = renamePastedFile(files[i]);
 
             try {
                 const result = await uploader.upload(file, config.folder);

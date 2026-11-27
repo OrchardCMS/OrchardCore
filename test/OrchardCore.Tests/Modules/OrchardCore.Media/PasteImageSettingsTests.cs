@@ -4,6 +4,9 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.Html.Models;
 using OrchardCore.Html.Settings;
+using OrchardCore.Markdown.Fields;
+using OrchardCore.Markdown.Models;
+using OrchardCore.Markdown.Settings;
 using OrchardCore.Media;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
@@ -55,6 +58,57 @@ public class PasteImageSettingsTests
             .Single();
 
         Assert.False(typePart.GetSettings<HtmlBodyPartSettings>().SanitizeHtml);
+        Assert.Equal(PasteImageMode.Media, typePart.GetSettings<PasteImageSettings>().Mode);
+        Assert.Equal("images/pasted", typePart.GetSettings<PasteImageSettings>().Folder);
+    }
+
+    [Fact]
+    public void GetSettings_MissingPasteImageSettingsOnMarkdownPart_ReturnsDefault()
+    {
+        var typePart = new ContentTypeDefinitionBuilder()
+            .WithName("Article")
+            .WithPart(nameof(MarkdownBodyPart), part => part.WithEditor("Wysiwyg"))
+            .Build()
+            .Parts
+            .Single();
+
+        var settings = typePart.GetSettings<PasteImageSettings>();
+
+        Assert.Equal(PasteImageMode.Default, settings.Mode);
+        Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
+    }
+
+    [Fact]
+    public void GetSettings_MissingPasteImageSettingsOnMarkdownField_ReturnsDefault()
+    {
+        var partField = new ContentPartDefinitionBuilder()
+            .Named("Article")
+            .WithField<MarkdownField>("Body", field => field.WithEditor("Wysiwyg"))
+            .Build()
+            .Fields
+            .Single();
+
+        var settings = partField.GetSettings<PasteImageSettings>();
+
+        Assert.Equal(PasteImageMode.Default, settings.Mode);
+        Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
+    }
+
+    [Fact]
+    public void WithSettings_PasteImageSettings_LeavesMarkdownSettingsUntouched()
+    {
+        var typePart = new ContentTypeDefinitionBuilder()
+            .WithName("Article")
+            .WithPart(nameof(MarkdownBodyPart), part => part
+                .WithSettings(new MarkdownBodyPartSettings { SanitizeHtml = false })
+                .WithSettings(new MarkdownBodyPartWysiwygEditorSettings { Options = "{ spellChecker: false }" })
+                .WithSettings(new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "images/pasted" }))
+            .Build()
+            .Parts
+            .Single();
+
+        Assert.False(typePart.GetSettings<MarkdownBodyPartSettings>().SanitizeHtml);
+        Assert.Equal("{ spellChecker: false }", typePart.GetSettings<MarkdownBodyPartWysiwygEditorSettings>().Options);
         Assert.Equal(PasteImageMode.Media, typePart.GetSettings<PasteImageSettings>().Mode);
         Assert.Equal("images/pasted", typePart.GetSettings<PasteImageSettings>().Folder);
     }

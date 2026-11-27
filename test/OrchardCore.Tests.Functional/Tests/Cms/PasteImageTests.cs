@@ -6,7 +6,8 @@ namespace OrchardCore.Tests.Functional.Tests.Cms;
 
 // The images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField. In Media mode they are uploaded to
 // the folder of the editor and inserted as a shortcode, or as an img with their URL when the editor inserts media with
-// URLs. In Default mode Trumbowyg's pasteImage plugin still inserts them as Base64 data.
+// URLs. In Default mode Trumbowyg's pasteImage plugin still inserts them as Base64 data. The same applies to the
+// Wysiwyg (EasyMDE) editors of the MarkdownBodyPart and the MarkdownField, which insert nothing in Default mode.
 //
 // The pastes are synthetic ClipboardEvents holding a PNG drawn on a canvas: Playwright can't fill the clipboard of the
 // operating system with an image in headless Chromium. Real clipboards are checked manually.
@@ -127,6 +128,70 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await Assertions.Expect(img).ToHaveCountAsync(1);
         await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex("^data:image/png;base64,"));
         await Assertions.Expect(page.Locator(".trumbowyg-paste-status")).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+
+    // Pastes a PNG at the end of the EasyMDE editor of a textarea and returns once the paste was handled.
+    private static Task<bool> PasteImageInMarkdownAsync(IPage page, string textareaName)
+        => page.EvaluateAsync<bool>(
+            """
+            async (name) => {
+                const textarea = document.querySelector(`textarea[name="${name}"]`);
+                const cm = textarea.parentElement.querySelector(".CodeMirror").CodeMirror;
+                cm.focus();
+                cm.setCursor(cm.lineCount(), 0);
+
+                const canvas = document.createElement("canvas");
+                canvas.width = 8;
+                canvas.height = 8;
+                canvas.getContext("2d").fillRect(0, 0, 8, 8);
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+
+                const data = new DataTransfer();
+                data.items.add(new File([blob], "image.png", { type: "image/png" }));
+                const event = new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true });
+                cm.getInputField().dispatchEvent(event);
+
+                return event.defaultPrevented;
+            }
+            """,
+            textareaName);
+
+    [Fact]
+    public async Task Paste_MarkdownEditors_UploadsImageInMediaModeOnly()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteMarkdownPage/Create");
+        await page.Locator("#TitlePart_Title").FillAsync("Pasted markdown");
+
+        // The MarkdownBodyPart is in Media mode: the image is uploaded and inserted as a shortcode.
+        Assert.True(await PasteImageInMarkdownAsync(page, "MarkdownBodyPart.Markdown"));
+
+        var textarea = page.Locator("textarea[name='MarkdownBodyPart.Markdown']");
+        await Assertions.Expect(textarea).ToHaveValueAsync(new Regex(@"^ \[image\]upload/pasted-markdown/pasted-[0-9a-f-]+\.png\[/image\]$"));
+        await Assertions.Expect(page.Locator(".easymde-paste-status")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
+
+        var filePath = Regex.Match(await textarea.InputValueAsync(), @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
+        var media = await page.APIRequest.GetAsync($"/media/{filePath}");
+        Assert.Equal(200, media.Status);
+
+        // The MarkdownField is in Default mode: the editor isn't wrapped with paste settings, and is left as is.
+        await Assertions.Expect(page.Locator("[data-paste-image-mode] textarea[name='PasteMarkdownPage.Notes.Markdown']")).ToHaveCountAsync(0);
+        Assert.False(await PasteImageInMarkdownAsync(page, "PasteMarkdownPage.Notes.Markdown"));
+        await Assertions.Expect(page.Locator("textarea[name='PasteMarkdownPage.Notes.Markdown']")).ToHaveValueAsync(string.Empty);
+
+        // The shortcode is saved and rendered as the uploaded image.
+        await page.ClickPublishContinueAsync();
+        await Assertions.Expect(page.Locator(".message-success")).ToBeVisibleAsync();
+
+        var contentItemId = Regex.Match(page.Url, @"/ContentItems/(?<id>[^/]+)/Edit").Groups["id"].Value;
+        Assert.NotEmpty(contentItemId);
+
+        await page.GotoAndAssertOkAsync($"/Contents/ContentItems/{contentItemId}");
+        await Assertions.Expect(page.Locator($"img[src^='/media/{filePath}']")).ToHaveCountAsync(1);
 
         await page.CloseAsync();
     }

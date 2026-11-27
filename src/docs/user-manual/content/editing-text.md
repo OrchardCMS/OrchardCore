@@ -75,12 +75,13 @@ In the other editors, type the shortcode yourself, or insert it with the shortco
 
 ## Paste an image
 
-In the **Wysiwyg editor** and the **Trumbowyg editor**, what happens to an image you paste depends on the **Pasted images** option the site builder chose for the box (see [Choose the editor of a content type](#choose-the-editor-of-a-content-type-site-builders)):
+In the rich text editors (**Wysiwyg editor** and **Trumbowyg editor**) and the Markdown **Wysiwyg editor**, what happens to an image you paste depends on the **Pasted images** option the site builder chose for the box (see [Choose the editor of a content type](#choose-the-editor-of-a-content-type-site-builders)):
 
 | Option | What happens when you paste an image |
 | --- | --- |
-| **Insert inline (default)** | The image is put in the text itself. The site removes such images when the page is shown, so visitors don't see them: use **Insert Media** instead. |
-| **Upload to the Media library** | The image is uploaded to the media library and inserted like an image picked with **Insert Media**. |
+| **Insert inline (default)** | In the rich text editors, the image is put in the text itself. The site removes such images when the page is shown, so visitors don't see them: use **Insert Media** instead. |
+| **Not inserted (default)** | In the Markdown editor, nothing is inserted: use **Insert Image** instead. |
+| **Upload to the Media library** | The image is uploaded to the media library and inserted like an image picked with **Insert Media** or **Insert Image**. |
 | **Ignore** | The image isn't inserted, and a message under the editor says so. |
 
 To paste an image that is uploaded to the media library:
@@ -143,8 +144,8 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | **Sanitize Html** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **Html** and **Markdown** fields | A help text shown under the box. |
 | **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
-| **Pasted images** | **Wysiwyg editor**, **Trumbowyg editor**, when the **Media** feature is on | What the editor does with pasted images: **Insert inline (default)**, **Upload to the Media library** or **Ignore**, see [Paste an image](#paste-an-image). |
-| **Media folder** | **Wysiwyg editor**, **Trumbowyg editor**, when the **Media** feature is on | The folder of the media library the pasted images are uploaded to, `upload/pasted` by default. Required when the images are uploaded. The people writing in the editor need the permission to upload files to this folder. |
+| **Pasted images** | **Wysiwyg editor**, **Trumbowyg editor**, Markdown **Wysiwyg editor**, when the **Media** feature is on | What the editor does with pasted images: **Insert inline (default)** (**Not inserted (default)** in the Markdown editor), **Upload to the Media library** or **Ignore**, see [Paste an image](#paste-an-image). |
+| **Media folder** | **Wysiwyg editor**, **Trumbowyg editor**, Markdown **Wysiwyg editor**, when the **Media** feature is on | The folder of the media library the pasted images are uploaded to, `upload/pasted` by default. Required when the images are uploaded. The people writing in the editor need the permission to upload files to this folder. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **Wysiwyg editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |
 

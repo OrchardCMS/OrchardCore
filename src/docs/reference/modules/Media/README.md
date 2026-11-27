@@ -519,11 +519,12 @@ services.Configure<StaticFileOptions>(o => ...);
 
 For documentation on the Media Gallery admin UI, including authentication (cookie or bearer/PKCE), file operations, upload behavior, TUS resumable uploads, SignalR real-time updates, multi-instance deployment, and media field editor types, see the [Media Gallery documentation](MediaGallery.md).
 
-## Images pasted in the HTML editors
+## Images pasted in the text editors
 
-The `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the `HtmlField` can upload the images pasted from the
-clipboard to a folder of the Media library, as configured for each editor, see
-[Pasted images](../Html/README.md#pasted-images). The uploads use the `api/media/Upload` endpoint, like the uploads of
+The `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the `HtmlField`, and the `Wysiwyg` editor of the
+`MarkdownBodyPart` and the `MarkdownField`, can upload the images pasted from the clipboard to a folder of the Media
+library, as configured for each editor, see [Pasted images](../Html/README.md#pasted-images) and
+[Markdown](../Markdown/README.md#pasted-images). The uploads use the `api/media/Upload` endpoint, like the uploads of
 the media picker:
 
 - They require the permissions of any upload to the folder (see [Manage Media Permissions](#manage-media-permissions)),

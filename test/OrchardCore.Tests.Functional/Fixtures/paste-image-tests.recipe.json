@@ -1,7 +1,7 @@
 {
   "name": "PasteImageTests",
   "displayName": "PasteImageTests",
-  "description": "Testing the images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField: uploaded to the Media library in Media mode, inserted as Base64 by Trumbowyg in Default mode.",
+  "description": "Testing the images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField, and in the Wysiwyg editors of the MarkdownBodyPart and the MarkdownField: uploaded to the Media library in Media mode, left to the editors in Default mode.",
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",
@@ -26,6 +26,7 @@
         "OrchardCore.Contents",
         "OrchardCore.ContentTypes",
         "OrchardCore.Html",
+        "OrchardCore.Markdown",
         "OrchardCore.Media",
         "OrchardCore.Shortcodes",
         "OrchardCore.Title",
@@ -103,6 +104,41 @@
               }
             }
           ]
+        },
+        {
+          "Name": "PasteMarkdownPage",
+          "DisplayName": "Paste Markdown Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Wysiwyg" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted-markdown" }
+              }
+            },
+            {
+              "PartName": "PasteMarkdownPage",
+              "Name": "PasteMarkdownPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "2" }
+              }
+            }
+          ]
         }
       ],
       "ContentParts": [
@@ -121,6 +157,23 @@
                 },
                 "HtmlFieldTrumbowygEditorSettings": { "InsertMediaWithUrl": true },
                 "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted-summaries" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteMarkdownPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "MarkdownField",
+              "Name": "Notes",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Notes",
+                  "Editor": "Wysiwyg",
+                  "Position": "0"
+                }
               }
             }
           ]
