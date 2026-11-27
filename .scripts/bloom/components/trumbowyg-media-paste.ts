@@ -6,8 +6,9 @@
 // plugin inserts the images as Base64 data. Trumbowyg's plugins are registered globally, so the decision is taken for
 // each editor in the shouldInit hooks of the plugins.
 //
-// In "Media" and "Disabled" modes, only a paste holding image files and no text is handled. A paste that also holds
-// text (e.g. a selection copied from Word) is left to the editor, without the Base64 images of pasteImage.
+// In "Media" and "Disabled" modes, a paste holding image files and no text is handled here. A paste that also holds
+// text (e.g. a selection copied from Word) is left to the editor, without the Base64 images of pasteImage; the images
+// its HTML carries as data: URLs are then uploaded (Media) or removed (Disabled) once the editor has inserted them.
 
 import { SeverityLevel } from "../services/notifications/interfaces";
 
@@ -245,9 +246,25 @@ const showStatus = (editor: TrumbowygEditor, messages: string[], severity: Sever
 
 // ── Insertion ────────────────────────────────────────────────────────────────
 
-// Each image gets a marker at the caret, replaced when its upload completes, so that several pastes don't share
-// Trumbowyg's saved range and the images keep their order.
-const insertMarkers = (editor: TrumbowygEditor, count: number): HTMLElement[] => {
+// Each image gets a marker, replaced when its upload completes, so that several pastes don't share Trumbowyg's saved
+// range and the images keep their order. A marker is found again by its id: some paste plugins rewrite the HTML of the
+// editor, which replaces its elements by copies.
+const createMarker = (doc: Document): HTMLElement => {
+    const marker = doc.createElement("span");
+    marker.setAttribute(MarkerAttribute, newId());
+    marker.setAttribute("contenteditable", "false");
+    marker.className = "trumbowyg-paste-pending";
+    marker.title = localize("PasteUploading");
+    marker.textContent = "…";
+
+    return marker;
+};
+
+const findMarker = (editable: HTMLElement, id: string) =>
+    editable.querySelector<HTMLElement>(`[${MarkerAttribute}="${id}"]`);
+
+// Inserts the markers of the pasted image files at the caret, and returns their ids.
+const insertMarkers = (editor: TrumbowygEditor, count: number): string[] => {
     const editable = editor.$ed[0] as HTMLElement;
     const doc = editor.doc ?? document;
     const selection = doc.getSelection();
@@ -262,26 +279,73 @@ const insertMarkers = (editor: TrumbowygEditor, count: number): HTMLElement[] =>
         range.collapse(false);
     }
 
-    const markers: HTMLElement[] = [];
+    const ids: string[] = [];
 
     for (let i = 0; i < count; i++) {
-        const marker = doc.createElement("span");
-        marker.setAttribute(MarkerAttribute, newId());
-        marker.setAttribute("contenteditable", "false");
-        marker.className = "trumbowyg-paste-pending";
-        marker.title = localize("PasteUploading");
-        marker.textContent = "…";
+        const marker = createMarker(doc);
         range.insertNode(marker);
         range.setStartAfter(marker);
         range.collapse(true);
-        markers.push(marker);
+        ids.push(marker.getAttribute(MarkerAttribute) as string);
     }
 
     selection?.removeAllRanges();
     selection?.addRange(range);
 
-    return markers;
+    return ids;
 };
+
+// ── Images carried by pasted HTML ───────────────────────────────────────────
+
+const DataImageSelector = 'img[src^="data:image/" i]';
+
+// Counts the data: images of the editor by source, to tell the ones a paste adds from the existing ones.
+const countDataImages = (editable: HTMLElement): Map<string, number> => {
+    const counts = new Map<string, number>();
+    editable.querySelectorAll(DataImageSelector).forEach((img) => {
+        const src = img.getAttribute("src") as string;
+        counts.set(src, (counts.get(src) ?? 0) + 1);
+    });
+
+    return counts;
+};
+
+const takeNewDataImages = (editable: HTMLElement, before: Map<string, number>): HTMLImageElement[] => {
+    const remaining = new Map(before);
+    const added: HTMLImageElement[] = [];
+
+    editable.querySelectorAll<HTMLImageElement>(DataImageSelector).forEach((img) => {
+        const src = img.getAttribute("src") as string;
+        const count = remaining.get(src) ?? 0;
+        if (count > 0) {
+            remaining.set(src, count - 1);
+        } else {
+            added.push(img);
+        }
+    });
+
+    return added;
+};
+
+/** Returns the image file of a data: URL, or null when it isn't a Base64 image. */
+export function dataUrlToFile(src: string): File | null {
+    const match = /^data:(image\/[a-z0-9.+-]+);base64,([\s\S]*)$/i.exec(src.trim());
+    if (!match) {
+        return null;
+    }
+
+    try {
+        const binary = atob(match[2].replace(/\s+/g, ""));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+        }
+
+        return new File([bytes], "image", { type: match[1].toLowerCase() });
+    } catch {
+        return null;
+    }
+}
 
 const createContent = (editor: TrumbowygEditor, file: UploadedMediaFile, insert: PasteImageInsert): Node => {
     const doc = editor.doc ?? document;
@@ -338,22 +402,23 @@ const validateFile = (file: File): string | null => {
     return null;
 };
 
+interface PastedImage {
+    /** The image, or null when it couldn't be read. */
+    file: File | null;
+    /** The id of the marker the image replaces. */
+    markerId: string;
+}
+
+// Uploads the images one at a time, in order, and replaces their markers.
 const uploadPastedImages = async (
     editor: TrumbowygEditor,
     config: PasteImageConfig,
-    files: File[],
+    images: PastedImage[],
     uploader: MediaPasteUploader,
 ) => {
     const status = (messages: string[], severity: SeverityLevel) => showStatus(editor, messages, severity);
-
-    if (!uploader.isAvailable()) {
-        status([localize("PasteUnavailable")], SeverityLevel.Error);
-        return;
-    }
-
     const editable = editor.$ed[0] as HTMLElement;
     const form = editor.$ta[0]?.closest("form") ?? null;
-    const markers = insertMarkers(editor, files.length);
     const errors: string[] = [];
     let uploaded = 0;
 
@@ -361,24 +426,23 @@ const uploadPastedImages = async (
     status([localize("PasteUploading")], SeverityLevel.Info);
 
     try {
-        // One upload at a time, in the order of the images.
-        for (let i = 0; i < files.length; i++) {
-            const marker = markers[i];
-            const invalid = validateFile(files[i]);
+        for (const image of images) {
+            const invalid = image.file ? validateFile(image.file) : localize("PasteUnsupportedType", "?");
 
-            if (invalid) {
-                marker.remove();
-                errors.push(invalid);
+            if (invalid || !image.file) {
+                findMarker(editable, image.markerId)?.remove();
+                errors.push(invalid as string);
                 continue;
             }
 
-            const extension = extensionsByType[files[i].type];
-            const file = new File([files[i]], `pasted-${newId()}.${extension}`, { type: files[i].type });
+            const extension = extensionsByType[image.file.type];
+            const file = new File([image.file], `pasted-${newId()}.${extension}`, { type: image.file.type });
 
             try {
                 const result = await uploader.upload(file, config.folder);
+                const marker = findMarker(editable, image.markerId);
 
-                if (marker.isConnected && editable.contains(marker)) {
+                if (marker) {
                     marker.replaceWith(createContent(editor, result, config.insert));
                     uploaded++;
                 } else {
@@ -386,12 +450,12 @@ const uploadPastedImages = async (
                     errors.push(localize("PasteNotInserted", result.filePath));
                 }
             } catch (error) {
-                marker.remove();
+                findMarker(editable, image.markerId)?.remove();
                 errors.push(localize("PasteUploadFailed", error instanceof Error ? error.message : String(error)));
             }
         }
     } finally {
-        markers.forEach((marker) => marker.remove());
+        images.forEach((image) => findMarker(editable, image.markerId)?.remove());
         releaseForm(form);
         triggerChange(editor);
     }
@@ -401,6 +465,44 @@ const uploadPastedImages = async (
     } else if (uploaded > 0) {
         status([localize("PasteUploaded")], SeverityLevel.Success);
     }
+};
+
+// A paste holding text is inserted by the editor and its paste plugins, in timeouts queued during the paste event.
+// The data: images it added are looked for once they all ran, then uploaded in place, or removed.
+const handlePastedDataImages = (
+    editor: TrumbowygEditor,
+    config: PasteImageConfig,
+    before: Map<string, number>,
+    uploader: MediaPasteUploader,
+) => {
+    const editable = editor.$ed[0] as HTMLElement;
+    const added = takeNewDataImages(editable, before);
+
+    if (added.length === 0) {
+        return;
+    }
+
+    if (config.mode === "Disabled" || !uploader.isAvailable()) {
+        added.forEach((img) => img.remove());
+        triggerChange(editor);
+        showStatus(
+            editor,
+            [localize(config.mode === "Disabled" ? "PasteIgnored" : "PasteUnavailable")],
+            config.mode === "Disabled" ? SeverityLevel.Warn : SeverityLevel.Error,
+        );
+        return;
+    }
+
+    const doc = editor.doc ?? document;
+    const images = added.map((img): PastedImage => {
+        const file = dataUrlToFile(img.getAttribute("src") as string);
+        const marker = createMarker(doc);
+        img.replaceWith(marker);
+
+        return { file, markerId: marker.getAttribute(MarkerAttribute) as string };
+    });
+
+    void uploadPastedImages(editor, config, images, uploader);
 };
 
 const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, event: Event | { originalEvent?: Event }) => {
@@ -413,6 +515,9 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
     const files = getPastedImageFiles(pasteEvent.clipboardData);
 
     if (!files) {
+        // Trumbowyg queues its own timeout after the paste handlers, so the scan waits for a second one.
+        const before = countDataImages(editor.$ed[0] as HTMLElement);
+        setTimeout(() => setTimeout(() => handlePastedDataImages(editor, config, before, uploader), 0), 0);
         return;
     }
 
@@ -423,7 +528,14 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
         return;
     }
 
-    void uploadPastedImages(editor, config, files, uploader);
+    if (!uploader.isAvailable()) {
+        showStatus(editor, [localize("PasteUnavailable")], SeverityLevel.Error);
+        return;
+    }
+
+    const images = insertMarkers(editor, files.length).map((markerId, i): PastedImage => ({ file: files[i], markerId }));
+
+    void uploadPastedImages(editor, config, images, uploader);
 };
 
 /**

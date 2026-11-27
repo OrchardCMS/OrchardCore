@@ -91,7 +91,7 @@ To paste an image that is uploaded to the media library:
 
 While the image uploads, a small placeholder shows where it will go, and the page can't be saved. If the upload fails, the message under the editor says why, for example when you aren't allowed to upload files to the media library. Each pasted image is uploaded as a new file, with a generated name, and stays in the media library even when you don't save the content item.
 
-When what you copied also holds text, for example a selection in Word or on a web page, only the text is pasted.
+When what you copied also holds text, for example a selection in Word or on a web page, the editor pastes it as usual. The pictures Word puts in the copy itself are then uploaded to the media library like a pasted image, or removed when the option is **Ignore**. The pictures of a web page keep showing from that web site: to keep a copy, save the picture and upload it with **Insert Media**.
 
 ## Insert a shortcode
 

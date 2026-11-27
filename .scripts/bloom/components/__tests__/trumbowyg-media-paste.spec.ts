@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import registerTrumbowygMediaPaste, {
+    dataUrlToFile,
     getPastedImageFiles,
     hasPendingPasteUploads,
     type MediaPasteUploader,
@@ -456,5 +457,147 @@ describe("pasting images", () => {
         expect(upload.mock.calls[0][1]).toBe("images");
         expect(second.editable.querySelector("img")).not.toBeNull();
         expect(first.editable.innerHTML).toBe("<p>Hello</p>");
+    });
+});
+
+// A 1x1 PNG.
+const PngDataUrl =
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
+// The browser inserts the HTML of a paste holding text itself, after the paste handlers ran.
+const pasteHtml = (editable: HTMLElement, text: string, html: string) => {
+    const event = paste(editable, createClipboard({ text }));
+    editable.insertAdjacentHTML("beforeend", html);
+    return event;
+};
+
+const waitForTimeouts = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+describe("dataUrlToFile", () => {
+    it("reads the image of a Base64 data: URL", async () => {
+        const file = dataUrlToFile(PngDataUrl);
+
+        expect(file?.type).toBe("image/png");
+        expect(new Uint8Array(await file!.arrayBuffer()).slice(1, 4)).toEqual(new Uint8Array([0x50, 0x4e, 0x47]));
+    });
+
+    it("ignores the whitespace of the Base64 data", () => {
+        expect(dataUrlToFile(PngDataUrl.replace("base64,", "base64,\n  "))?.size).toBe(dataUrlToFile(PngDataUrl)?.size);
+    });
+
+    it.each([
+        "data:text/plain;base64,SGVsbG8=",
+        "data:image/svg+xml,<svg/>",
+        "https://example.com/image.png",
+        "data:image/png;base64,***",
+    ])("returns null for %s", (src) => {
+        expect(dataUrlToFile(src)).toBeNull();
+    });
+});
+
+describe("pasting HTML with images", () => {
+    it("uploads the data: images of a paste holding text and keeps the text", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, host } = createEditor($, mediaAttributes());
+
+        pasteHtml(editable, "Word text", `<p>Word text<img width="10" src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).toHaveBeenCalledTimes(1);
+        const [file, folder] = upload.mock.calls[0];
+        expect(folder).toBe("upload/pasted");
+        expect(file.type).toBe("image/png");
+        expect(file.name).toMatch(/^pasted-[0-9a-f-]+\.png$/);
+        expect(editable.innerHTML).toContain("Word text");
+        expect(editable.innerHTML).toContain(`[image]upload/pasted/${file.name}[/image]`);
+        expect(editable.querySelector("img")).toBeNull();
+        expect(textarea.value).not.toContain("data:image");
+        expect(statusText(host)).toBe("The pasted image was uploaded to the Media library.");
+    });
+
+    it("leaves the data: images that were in the editor before the paste", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes(), `<p>Old<img src="${PngDataUrl}"></p>`);
+
+        pasteHtml(editable, "New", `<p>New<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).toHaveBeenCalledTimes(1);
+        expect(editable.querySelectorAll("img")).toHaveLength(1);
+        expect(editable.innerHTML).toContain("[image]");
+    });
+
+    it("removes the data: images of a paste holding text in Disabled mode", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
+
+        pasteHtml(editable, "Word text", `<p>Word text<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+
+        expect(upload).not.toHaveBeenCalled();
+        expect(editable.querySelector("img")).toBeNull();
+        expect(editable.innerHTML).toContain("Word text");
+        expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
+    });
+
+    it("removes the data: images and reports an unavailable Media library", async () => {
+        const { uploader, upload } = createUploader({ available: false });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, host } = createEditor($, mediaAttributes());
+
+        pasteHtml(editable, "Word text", `<p>Word text<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+
+        expect(upload).not.toHaveBeenCalled();
+        expect(editable.querySelector("img")).toBeNull();
+        expect(statusText(host)).toBe("The Media library is not available, so the pasted image can't be uploaded.");
+    });
+
+    it("leaves a paste holding text and linked images to the editor", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes());
+
+        pasteHtml(editable, "Article", `<p>Article<img src="https://example.com/photo.jpg"></p>`);
+        await waitForTimeouts();
+
+        expect(upload).not.toHaveBeenCalled();
+        expect(editable.querySelector("img")?.getAttribute("src")).toBe("https://example.com/photo.jpg");
+    });
+
+    it("leaves the pastes of the editors in Default mode to Trumbowyg", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($);
+
+        pasteHtml(editable, "Word text", `<p>Word text<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+
+        expect(upload).not.toHaveBeenCalled();
+        expect(editable.querySelector("img")?.getAttribute("src")).toBe(PngDataUrl);
+    });
+
+    it("inserts an image whose marker was copied by a rewrite of the editor HTML", async () => {
+        const { uploader, upload, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes());
+
+        paste(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+
+        // As the allowTagsFromPaste plugin does after a paste.
+        editable.innerHTML = editable.innerHTML;
+
+        const file = upload.mock.calls[0][0];
+        pending[0].resolve({ filePath: `upload/pasted/${file.name}`, url: "/media/x" });
+        await flush();
+
+        expect(editable.innerHTML).toContain(`[image]upload/pasted/${file.name}[/image]`);
+        expect(editable.querySelectorAll("[data-oc-paste]")).toHaveLength(0);
     });
 });
