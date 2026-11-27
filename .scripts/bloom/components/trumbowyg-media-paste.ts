@@ -9,8 +9,7 @@
 // In "Media" and "Disabled" modes, only a paste holding image files and no text is handled. A paste that also holds
 // text (e.g. a selection copied from Word) is left to the editor, without the Base64 images of pasteImage.
 
-import { notify } from "@bloom/services/notifications/notifier";
-import { SeverityLevel } from "@bloom/services/notifications/interfaces";
+import { SeverityLevel } from "../services/notifications/interfaces";
 
 /** How an editor handles the images pasted from the clipboard, as PasteImageMode on the server. */
 export type PasteImageMode = "Default" | "Media" | "Disabled";
@@ -214,7 +213,8 @@ export function hasPendingPasteUploads(form: HTMLFormElement): boolean {
 
 // ── Feedback ─────────────────────────────────────────────────────────────────
 
-// Edit pages have no notification toast, so each editor gets a live status region under it.
+// Edit pages have no notification toast, so each editor gets a live status region under it. The notifier of bloom isn't
+// used: it would add its dependencies to the bundles of the editors, for no visible message.
 const getStatusElement = (editor: TrumbowygEditor): HTMLElement | null => {
     const box = editor.$box?.[0] ?? editor.$ed?.[0];
     if (!box?.parentElement) {
@@ -241,9 +241,6 @@ const showStatus = (editor: TrumbowygEditor, messages: string[], severity: Sever
         status.textContent = messages.join(" ");
         status.classList.toggle("text-danger", severity === SeverityLevel.Error || severity === SeverityLevel.Warn);
     }
-
-    // A no-op on the pages without a notification bus.
-    notify({ summary: messages.join(" "), severity }, severity);
 };
 
 // ── Insertion ────────────────────────────────────────────────────────────────
