@@ -278,16 +278,18 @@ const createMarker = (doc: Document): HTMLElement => {
 const findMarker = (editable: HTMLElement, id: string) =>
     editable.querySelector<HTMLElement>(`[${MarkerAttribute}="${id}"]`);
 
-// Inserts the markers of the pasted image files at the caret, and returns their ids.
-const insertMarkers = (editor: TrumbowygEditor, count: number): string[] => {
+// Inserts the markers of the pasted image files at the caret, in place of the selection as a paste does. Returns their
+// ids, and the content they replace, put back when the images can't be inserted.
+const insertMarkers = (editor: TrumbowygEditor, count: number): { ids: string[]; replaced: DocumentFragment | null } => {
     const editable = editor.$ed[0] as HTMLElement;
     const doc = editor.doc ?? document;
     const selection = doc.getSelection();
 
     let range: Range;
+    let replaced: DocumentFragment | null = null;
     if (selection && selection.rangeCount > 0 && editable.contains(selection.getRangeAt(0).commonAncestorContainer)) {
         range = selection.getRangeAt(0);
-        range.deleteContents();
+        replaced = range.collapsed ? null : range.extractContents();
     } else {
         range = doc.createRange();
         range.selectNodeContents(editable);
@@ -307,7 +309,7 @@ const insertMarkers = (editor: TrumbowygEditor, count: number): string[] => {
     selection?.removeAllRanges();
     selection?.addRange(range);
 
-    return ids;
+    return { ids, replaced };
 };
 
 // ── Images carried by pasted HTML ───────────────────────────────────────────
@@ -437,18 +439,30 @@ interface PastedImage {
     markerId: string;
 }
 
-// Uploads the images one at a time, in order, and replaces their markers.
+// Uploads the images one at a time, in order, and replaces their markers. The content the paste replaced, if any, is put
+// back in place of the first image that can't be inserted, so that a failed paste doesn't lose the selected content.
 const uploadPastedImages = async (
     editor: TrumbowygEditor,
     config: PasteImageConfig,
     images: PastedImage[],
     uploader: MediaPasteUploader,
+    replaced: DocumentFragment | null = null,
 ) => {
     const status = (messages: string[], severity: SeverityLevel) => showStatus(editor, messages, severity);
     const editable = editor.$ed[0] as HTMLElement;
     const form = editor.$ta[0]?.closest("form") ?? null;
     const errors: string[] = [];
     let uploaded = 0;
+
+    const dropMarker = (markerId: string) => {
+        const marker = findMarker(editable, markerId);
+        if (marker && replaced) {
+            marker.replaceWith(replaced);
+            replaced = null;
+        } else {
+            marker?.remove();
+        }
+    };
 
     acquireForm(form, editor);
     status([localize("PasteUploading")], SeverityLevel.Info);
@@ -458,7 +472,7 @@ const uploadPastedImages = async (
             const invalid = image.file ? validateFile(image.file) : localize("PasteUnsupportedType", "?");
 
             if (invalid || !image.file) {
-                findMarker(editable, image.markerId)?.remove();
+                dropMarker(image.markerId);
                 errors.push(invalid as string);
                 continue;
             }
@@ -480,7 +494,7 @@ const uploadPastedImages = async (
                     errors.push(localize("PasteNotInserted", result.filePath));
                 }
             } catch (error) {
-                findMarker(editable, image.markerId)?.remove();
+                dropMarker(image.markerId);
                 errors.push(localize("PasteUploadFailed", error instanceof Error ? error.message : String(error)));
             }
         }
@@ -563,9 +577,10 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
         return;
     }
 
-    const images = insertMarkers(editor, files.length).map((markerId, i): PastedImage => ({ file: files[i], markerId }));
+    const { ids, replaced } = insertMarkers(editor, files.length);
+    const images = ids.map((markerId, i): PastedImage => ({ file: files[i], markerId }));
 
-    void uploadPastedImages(editor, config, images, uploader);
+    void uploadPastedImages(editor, config, images, uploader, replaced);
 };
 
 /**
