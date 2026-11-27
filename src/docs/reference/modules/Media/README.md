@@ -519,6 +519,23 @@ services.Configure<StaticFileOptions>(o => ...);
 
 For documentation on the Media Gallery admin UI, including authentication (cookie or bearer/PKCE), file operations, upload behavior, TUS resumable uploads, SignalR real-time updates, multi-instance deployment, and media field editor types, see the [Media Gallery documentation](MediaGallery.md).
 
+## Images pasted in the HTML editors
+
+The `Wysiwyg` and `Trumbowyg` editors of the `HtmlBodyPart` and the `HtmlField` can upload the images pasted from the
+clipboard to a folder of the Media library, as configured for each editor, see
+[Pasted images](../Html/README.md#pasted-images). The uploads use the `api/media/Upload` endpoint, like the uploads of
+the media picker:
+
+- They require the permissions of any upload to the folder (see [Manage Media Permissions](#manage-media-permissions)),
+  and the antiforgery token of the page in cookie mode, or the access token of the Media API in bearer mode.
+- The extension and the size of each image are checked against the Media options, and the error of the server is shown
+  under the editor.
+- The folder is created by the first upload. Azure Blob Storage and Amazon S3 have no folders: the path of the file holds
+  the folder.
+- The files are named `pasted-{guid}.{extension}`, and stay in the Media library when the content item isn't saved.
+
+The media picker configuration of these editors is rendered by the `MediaPickerConfig` shape of this module.
+
 ## Media Profiles
 
 Media profiles allow you to define preset image resizing and formatting commands.

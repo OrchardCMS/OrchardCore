@@ -758,6 +758,11 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Pasted images are ignored in this editor."
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Pause upload"
 msgstr ""
 
@@ -858,7 +863,38 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "The Media library is not available, so the pasted image can't be uploaded."
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "The file is already in this folder"
+msgstr ""
+
+#. Format arguments: {0}
+#: Services/MediaJSLocalizer.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "The pasted image could not be uploaded: {0}"
+msgstr ""
+
+#. Format arguments: {0}
+#: Services/MediaJSLocalizer.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "The pasted image exceeds the maximum upload size of {0}."
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "The pasted image was uploaded to the Media library."
+msgstr ""
+
+#. Format arguments: {0}
+#: Services/MediaJSLocalizer.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "The pasted image was uploaded to {0} but could not be inserted."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -878,6 +914,13 @@ msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "This folder is empty"
 msgstr ""
 
+#. Format arguments: {0}
+#: Services/MediaJSLocalizer.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "This type of image can't be pasted: {0}"
+msgstr ""
+
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Unauthorized"
@@ -886,6 +929,11 @@ msgstr ""
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Upload files"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Uploading the pasted image..."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -901,6 +949,11 @@ msgstr ""
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "View"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Wait for the pasted images to be uploaded before saving."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs

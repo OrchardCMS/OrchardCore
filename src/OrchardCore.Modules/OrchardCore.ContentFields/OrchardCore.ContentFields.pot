@@ -416,6 +416,16 @@ msgctxt "OrchardCore.ContentFields.Handlers.YoutubeFieldHandler"
 msgid "The format of the url is invalid"
 msgstr ""
 
+#: Media/HtmlFieldPasteImageSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Media.HtmlFieldPasteImageSettingsDriver"
+msgid "Pasted images"
+msgstr ""
+
+#: Media/HtmlFieldPasteImageSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Media.HtmlFieldPasteImageSettingsDriver"
+msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
+msgstr ""
+
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
 msgid "(Optional) The default to assign to the text field."
@@ -959,6 +969,41 @@ msgstr ""
 #: Views/HtmlFieldMonacoEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldMonacoEditorSettings.Edit"
 msgid "Enter the editor options, language is always set to `html` when saved."
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "Ignore"
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "Insert inline (default)"
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "Media folder"
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "Pasted images"
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "Upload to the Media library"
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "What the Wysiwyg and Trumbowyg editors do with the images pasted from the clipboard. Inline images are saved as Base64 data, which the HTML sanitizer removes when the content is displayed. Uploaded images are kept in the Media library, even when the content isn't saved."
 msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml
