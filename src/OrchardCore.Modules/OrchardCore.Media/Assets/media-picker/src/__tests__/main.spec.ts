@@ -480,4 +480,189 @@ describe("main.ts", () => {
       expect(config.__openMediaPicker).toBe(main.openMediaPicker);
     });
   });
+
+  // ── uploadMediaFile ─────────────────────────────────────────────────────
+
+  describe("uploadMediaFile", () => {
+    type UploadConfigElement = HTMLElement & {
+      __uploadMediaFile?: (file: File, folder: string) => Promise<unknown>;
+    };
+
+    function jsonResponse(body: unknown, status = 200) {
+      return {
+        ok: status >= 200 && status < 300,
+        status,
+        json: async () => body,
+      } as Response;
+    }
+
+    function createConfigEl(attrs: Record<string, string> = {}): UploadConfigElement {
+      const el = document.createElement("div") as UploadConfigElement;
+      el.dataset.mediaPickerConfig = "";
+      el.dataset.uploadFilesUrl = "/tenant/api/media/Upload";
+      Object.entries(attrs).forEach(([k, v]) => {
+        el.dataset[k] = v;
+      });
+      document.body.appendChild(el);
+      return el;
+    }
+
+    function addAntiForgeryToken(value = "token-123") {
+      const input = document.createElement("input");
+      input.name = "__RequestVerificationToken";
+      input.value = value;
+      document.body.appendChild(input);
+    }
+
+    // Imports a fresh main.ts with a mocked authentication module.
+    async function importWithAuth(auth: { configured: boolean; token: string | null }) {
+      const configureMediaAuth = vi.fn();
+      vi.doMock("@media-gallery-auth", () => ({
+        configureMediaAuth,
+        isAuthConfigured: () => auth.configured,
+        getAccessToken: async () => auth.token,
+      }));
+      vi.resetModules();
+      resetObserveAndInit();
+      const fresh = await import("../main");
+      return { fresh, configureMediaAuth };
+    }
+
+    const pngFile = () => new File(["png"], "pasted-1.png", { type: "image/png" });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      vi.doUnmock("@media-gallery-auth");
+    });
+
+    it("registers an upload function bound to the upload URL of its config element", async () => {
+      addAntiForgeryToken();
+      const config = createConfigEl();
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({
+        files: [{ name: "pasted-1.png", filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png?v=1" }],
+      }));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await flushMutations();
+      const result = await config.__uploadMediaFile!(pngFile(), "upload/pasted");
+
+      expect(result).toEqual({
+        filePath: "upload/pasted/pasted-1.png",
+        url: "/media/upload/pasted/pasted-1.png?v=1",
+        name: "pasted-1.png",
+      });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe("/tenant/api/media/Upload?path=upload%2Fpasted");
+      expect(init.method).toBe("POST");
+      expect(init.headers).toEqual({});
+      const body = init.body as FormData;
+      expect((body.get("files") as File).name).toBe("pasted-1.png");
+      expect(body.get("__RequestVerificationToken")).toBe("token-123");
+    });
+
+    it("maps a mediaPath to the file path", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({
+        files: [{ mediaPath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }],
+      })));
+
+      const result = await main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
+
+      expect(result.filePath).toBe("upload/pasted/pasted-1.png");
+      expect(result.name).toBe("pasted-1.png");
+    });
+
+    it("rejects with the error the server reports for the file", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({
+        files: [{ name: "pasted-1.png", filePath: null, error: "A file with this name already exists in the current folder." }],
+      })));
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
+        .rejects.toThrow("A file with this name already exists in the current folder.");
+    });
+
+    it("rejects with the detail of a problem response", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
+        jsonResponse({ title: "Bad Request", detail: "The antiforgery token is invalid." }, 400)));
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
+        .rejects.toThrow("The antiforgery token is invalid.");
+    });
+
+    it("rejects with the status of a response without details", async () => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+        ok: false,
+        status: 403,
+        json: async () => {
+          throw new Error("no json");
+        },
+      }));
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
+        .rejects.toThrow("Upload failed: 403");
+    });
+
+    it.each([
+      [{ files: [] }, "No files in response"],
+      [{}, "No files in response"],
+      [{ files: [{ name: "pasted-1.png" }] }, "Invalid response"],
+    ])("rejects the incomplete response %j", async (body, message) => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(body)));
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload")).rejects.toThrow(message);
+    });
+
+    it("rejects without an upload URL and sends no request", async () => {
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "")).rejects.toThrow("The upload URL is missing.");
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("sends the bearer token in bearer mode", async () => {
+      const { fresh } = await importWithAuth({ configured: true, token: "access-token" });
+      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({
+        files: [{ filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }],
+      }));
+      vi.stubGlobal("fetch", fetchMock);
+
+      await fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
+
+      expect(fetchMock.mock.calls[0][1].headers).toEqual({ Authorization: "Bearer access-token" });
+    });
+
+    it("rejects in bearer mode when no token can be acquired, and sends no request", async () => {
+      const { fresh } = await importWithAuth({ configured: true, token: null });
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
+        .rejects.toThrow("The access token to the Media API could not be acquired.");
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("configures the bearer authentication from a config element in bearer mode", async () => {
+      document.body.innerHTML = "";
+      createConfigEl({ apiAuthScheme: "Bearer", basePath: "/tenant/" });
+
+      const { configureMediaAuth } = await importWithAuth({ configured: false, token: null });
+
+      expect(configureMediaAuth).toHaveBeenCalledWith({ basePath: "/tenant/" });
+    });
+
+    it("lets a media field decide the mode when a config element doesn't render it", async () => {
+      document.body.innerHTML = "";
+      createConfigEl();
+
+      const { configureMediaAuth } = await importWithAuth({ configured: false, token: null });
+
+      expect(configureMediaAuth).not.toHaveBeenCalled();
+
+      createMountEl("basic", { apiAuthScheme: "Bearer", basePath: "/" });
+      await flushMutations();
+
+      expect(configureMediaAuth).toHaveBeenCalledWith({ basePath: "/" });
+    });
+  });
 });

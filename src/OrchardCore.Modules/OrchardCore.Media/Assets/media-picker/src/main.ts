@@ -21,7 +21,7 @@ import type { IMediaFieldConfig, IMediaFieldPath } from "./interfaces/MediaField
 import type { IAttachedFieldConfig } from "./components/MediaFieldAttached.vue";
 import type { IMediaFieldItem } from "./interfaces/MediaFieldTypes";
 import { sanitizeFieldPaths } from "./services/MediaPath";
-import { configureMediaAuth } from "@media-gallery-auth";
+import { configureMediaAuth, getAccessToken, isAuthConfigured } from "@media-gallery-auth";
 
 import "vue-final-modal/style.css";
 import "./assets/css/field.css";
@@ -245,6 +245,101 @@ export function openMediaPicker(
   });
 }
 
+/** A file uploaded by {@link uploadMediaFile}. */
+export interface IUploadedMediaFile {
+  /** The path of the file in the Media library, e.g. "upload/pasted/image.png". */
+  filePath: string;
+  /** The public URL of the file. */
+  url: string;
+  /** The name of the file. */
+  name: string;
+}
+
+function getAntiForgeryToken(): string {
+  return document.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]')?.value || "";
+}
+
+async function readUploadError(response: Response): Promise<string> {
+  try {
+    const problem = (await response.json()) as { detail?: string; title?: string };
+    if (problem?.detail || problem?.title) {
+      return (problem.detail || problem.title) as string;
+    }
+  } catch {
+    // Not a problem details response.
+  }
+
+  return `Upload failed: ${response.status}`;
+}
+
+/**
+ * Uploads one file to a folder of the Media library, with the plain upload endpoint, and resolves with the
+ * uploaded file. Used by the editors that upload the images pasted from the clipboard.
+ *
+ * Rejects when the request fails, when the server reports an error for the file (e.g. a duplicate name or an
+ * extension that isn't allowed), or when the Media API is in bearer mode and no token can be acquired.
+ */
+export async function uploadMediaFile(
+  file: File,
+  folder: string,
+  uploadFilesUrl = document.querySelector<HTMLElement>("[data-media-picker-config]")?.dataset.uploadFilesUrl || "",
+): Promise<IUploadedMediaFile> {
+  if (!uploadFilesUrl) {
+    throw new Error("The upload URL is missing.");
+  }
+
+  const formData = new FormData();
+  formData.append("files", file, file.name);
+  formData.append("__RequestVerificationToken", getAntiForgeryToken());
+
+  const headers: Record<string, string> = {};
+
+  if (isAuthConfigured()) {
+    const token = await getAccessToken();
+    if (!token) {
+      throw new Error("The access token to the Media API could not be acquired.");
+    }
+
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const separator = uploadFilesUrl.includes("?") ? "&" : "?";
+  const response = await fetch(`${uploadFilesUrl}${separator}path=${encodeURIComponent(folder)}`, {
+    method: "POST",
+    body: formData,
+    headers,
+  });
+
+  if (!response.ok) {
+    throw new Error(await readUploadError(response));
+  }
+
+  const result = (await response.json()) as {
+    files?: { name?: string; filePath?: string; mediaPath?: string; url?: string; error?: string }[];
+  };
+  const uploaded = result?.files?.[0];
+
+  if (!uploaded) {
+    throw new Error("No files in response");
+  }
+
+  if (uploaded.error) {
+    throw new Error(uploaded.error);
+  }
+
+  const filePath = uploaded.filePath || uploaded.mediaPath;
+
+  if (!filePath || !uploaded.url) {
+    throw new Error("Invalid response");
+  }
+
+  return {
+    filePath,
+    url: uploaded.url,
+    name: uploaded.name || file.name,
+  };
+}
+
 /**
  * Auto-discover and mount all media field elements on the page.
  * Uses data-media-field-type attribute: "basic", "attached", or "gallery".
@@ -262,7 +357,8 @@ const mountFns: Record<string, (el: HTMLElement) => void> = {
 let fieldAuthConfigured = false;
 
 function configureFieldAuth(el: HTMLElement) {
-  if (fieldAuthConfigured) return;
+  // An element that doesn't render the mode, e.g. a picker config element of an older view, doesn't decide it.
+  if (fieldAuthConfigured || !el.dataset.apiAuthScheme) return;
   fieldAuthConfigured = true;
   if (el.dataset.apiAuthScheme === "Bearer") {
     configureMediaAuth({ basePath: el.dataset.basePath || "/" });
@@ -289,8 +385,18 @@ observeAndInit("[data-media-field-type]", autoMountField);
 // into Parcel/Webpack builds for trumbowyg/MDE) can call it directly without
 // needing to dynamically import this module by URL. Config elements can also be
 // added later along with the editors fetched by the Flow and Bag part editors.
-observeAndInit("[data-media-picker-config]", (configEl) => {
-  (configEl as { __openMediaPicker?: typeof openMediaPicker }).__openMediaPicker = openMediaPicker;
+// uploadMediaFile is registered the same way, bound to the upload URL of its config element, and the config
+// element configures the bearer authentication of the Media API like the media fields do.
+type MediaPickerConfigElement = HTMLElement & {
+  __openMediaPicker?: typeof openMediaPicker;
+  __uploadMediaFile?: (file: File, folder: string) => Promise<IUploadedMediaFile>;
+};
+
+observeAndInit("[data-media-picker-config]", (el) => {
+  const configEl = el as MediaPickerConfigElement;
+  configureFieldAuth(configEl);
+  configEl.__openMediaPicker = openMediaPicker;
+  configEl.__uploadMediaFile = (file, folder) => uploadMediaFile(file, folder, configEl.dataset.uploadFilesUrl || "");
 });
 
 // Also export for manual mounting and dev mode
