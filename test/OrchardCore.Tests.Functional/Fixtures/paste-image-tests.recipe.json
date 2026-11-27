@@ -1,0 +1,131 @@
+{
+  "name": "PasteImageTests",
+  "displayName": "PasteImageTests",
+  "description": "Testing the images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField: uploaded to the Media library in Media mode, inserted as Base64 by Trumbowyg in Default mode.",
+  "author": "The Orchard Core Team",
+  "website": "https://orchardcore.net",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [ "tests" ],
+  "tags": [ "tests" ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.HomeRoute",
+        "OrchardCore.Admin",
+        "OrchardCore.Navigation",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Themes",
+        "OrchardCore.Users",
+        "OrchardCore.ContentFields",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Html",
+        "OrchardCore.Media",
+        "OrchardCore.Shortcodes",
+        "OrchardCore.Title",
+        "TheAdmin",
+        "SafeMode"
+      ]
+    },
+    {
+      "name": "themes",
+      "admin": "TheAdmin",
+      "site": "SafeMode"
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "PasteMediaPage",
+          "DisplayName": "Paste Media Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Trumbowyg" },
+                "HtmlBodyPartTrumbowygEditorSettings": { "InsertMediaWithUrl": false },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
+              }
+            },
+            {
+              "PartName": "PasteMediaPage",
+              "Name": "PasteMediaPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "2" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteDefaultPage",
+          "DisplayName": "Paste Default Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Trumbowyg" }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "PasteMediaPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Summary",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Summary",
+                  "Editor": "Trumbowyg",
+                  "Position": "0"
+                },
+                "HtmlFieldTrumbowygEditorSettings": { "InsertMediaWithUrl": true },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted-summaries" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

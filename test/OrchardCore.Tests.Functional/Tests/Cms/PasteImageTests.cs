@@ -1,0 +1,133 @@
+using System.Text.RegularExpressions;
+using Microsoft.Playwright;
+using OrchardCore.Tests.Functional.Helpers;
+
+namespace OrchardCore.Tests.Functional.Tests.Cms;
+
+// The images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField. In Media mode they are uploaded to
+// the folder of the editor and inserted as a shortcode, or as an img with their URL when the editor inserts media with
+// URLs. In Default mode Trumbowyg's pasteImage plugin still inserts them as Base64 data.
+//
+// The pastes are synthetic ClipboardEvents holding a PNG drawn on a canvas: Playwright can't fill the clipboard of the
+// operating system with an image in headless Chromium. Real clipboards are checked manually.
+public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClassFixture<PasteImageTestsFixture>
+{
+    public PasteImageTests(PasteImageTestsFixture fixture) : base(fixture) { }
+
+    // Pastes a PNG in the editor of a textarea and returns once the paste was handled.
+    private static Task<bool> PasteImageAsync(IPage page, string textareaName)
+        => page.EvaluateAsync<bool>(
+            """
+            async (name) => {
+                const textarea = document.querySelector(`textarea[name="${name}"]`);
+                const editor = window.jQuery(textarea).data("trumbowyg");
+                const editable = editor.$ed[0];
+                editable.focus();
+
+                const range = document.createRange();
+                range.selectNodeContents(editable);
+                range.collapse(false);
+                getSelection().removeAllRanges();
+                getSelection().addRange(range);
+
+                const canvas = document.createElement("canvas");
+                canvas.width = 8;
+                canvas.height = 8;
+                canvas.getContext("2d").fillRect(0, 0, 8, 8);
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+
+                const data = new DataTransfer();
+                data.items.add(new File([blob], "image.png", { type: "image/png" }));
+                const event = new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true });
+                editable.dispatchEvent(event);
+
+                return event.defaultPrevented;
+            }
+            """,
+            textareaName);
+
+    private static ILocator EditorOf(IPage page, string textareaName)
+        => page.Locator($"textarea[name='{textareaName}']").Locator("xpath=..").Locator(".trumbowyg-editor");
+
+    private static ILocator StatusOf(IPage page, string textareaName)
+        => page.Locator($"textarea[name='{textareaName}']").Locator("xpath=../following-sibling::*[contains(@class, 'trumbowyg-paste-status')]");
+
+    [Fact]
+    public async Task Paste_HtmlBodyPartInMediaMode_UploadsImageAndInsertsShortcode()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteMediaPage/Create");
+        await page.Locator("#TitlePart_Title").FillAsync("Pasted shortcode");
+
+        Assert.True(await PasteImageAsync(page, "HtmlBodyPart.Html"));
+
+        var editor = EditorOf(page, "HtmlBodyPart.Html");
+        await Assertions.Expect(editor).ToContainTextAsync(new Regex(@"\[image\]upload/pasted/pasted-[0-9a-f-]+\.png\[/image\]"));
+        await Assertions.Expect(StatusOf(page, "HtmlBodyPart.Html")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
+        await Assertions.Expect(editor.Locator("img")).ToHaveCountAsync(0);
+
+        var value = await page.Locator("textarea[name='HtmlBodyPart.Html']").InputValueAsync();
+        var filePath = Regex.Match(value, @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
+        Assert.DoesNotContain("data-oc-paste", value);
+
+        // The image is in the Media library.
+        var media = await page.APIRequest.GetAsync($"/media/{filePath}");
+        Assert.Equal(200, media.Status);
+
+        // The shortcode is saved and rendered as the uploaded image.
+        await page.ClickPublishContinueAsync();
+        await Assertions.Expect(page.Locator(".message-success")).ToBeVisibleAsync();
+        await Assertions.Expect(page.Locator("textarea[name='HtmlBodyPart.Html']")).ToHaveValueAsync(new Regex(Regex.Escape($"[image]{filePath}[/image]")));
+
+        var contentItemId = Regex.Match(page.Url, @"/ContentItems/(?<id>[^/]+)/Edit").Groups["id"].Value;
+        Assert.NotEmpty(contentItemId);
+
+        await page.GotoAndAssertOkAsync($"/Contents/ContentItems/{contentItemId}");
+        await Assertions.Expect(page.Locator($"img[src^='/media/{filePath}']")).ToHaveCountAsync(1);
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task Paste_HtmlFieldInMediaModeWithUrls_UploadsImageAndInsertsImg()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteMediaPage/Create");
+
+        Assert.True(await PasteImageAsync(page, "PasteMediaPage.Summary.Html"));
+
+        var img = EditorOf(page, "PasteMediaPage.Summary.Html").Locator("img");
+        await Assertions.Expect(img).ToHaveCountAsync(1);
+        await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex(@"^/media/upload/pasted-summaries/pasted-[0-9a-f-]+\.png\?v="));
+
+        // The other editor of the page, in Media mode too, isn't affected.
+        await Assertions.Expect(EditorOf(page, "HtmlBodyPart.Html")).Not.ToContainTextAsync("[image]");
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task Paste_HtmlBodyPartInDefaultMode_KeepsBase64Image()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/PasteDefaultPage/Create");
+
+        // The editor isn't wrapped with paste settings, and runs Trumbowyg's own pasteImage plugin.
+        await Assertions.Expect(page.Locator("[data-paste-image-mode]")).ToHaveCountAsync(0);
+
+        Assert.True(await PasteImageAsync(page, "HtmlBodyPart.Html"));
+
+        var img = EditorOf(page, "HtmlBodyPart.Html").Locator("img");
+        await Assertions.Expect(img).ToHaveCountAsync(1);
+        await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex("^data:image/png;base64,"));
+        await Assertions.Expect(page.Locator(".trumbowyg-paste-status")).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+}
