@@ -98,7 +98,7 @@ The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most
 | **Enable Admin Menu filter** | Shows a filter box above the admin menu, to find a menu item by typing. |
 | **Enable quick navigation** | On by default. Shows the quick navigation palette, opened with Ctrl+K (Cmd+K on a Mac), to jump to a screen or an item by typing. |
 | **Display New menu** | Shows a **New** menu in the admin menu to create content items. |
-| **Display titles in top bar** | Shows the title of the current screen in the top bar. |
+| **Display titles in top bar** | Shows the title of the current screen in the top bar. On by default. |
 | **Show breadcrumb** | On by default. Shows the breadcrumb trail (the path to the current screen) on admin screens. |
 | **Navigation menu behavior** | **Focused** (default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. The section that holds the current page is always open. |
 | **List layout** | How admin lists, such as the content items list, are shown: **List** or **Grid**. **Use configuration default** keeps the layout your IT team chose. See [Finding your way](../getting-started/finding-your-way.md). |

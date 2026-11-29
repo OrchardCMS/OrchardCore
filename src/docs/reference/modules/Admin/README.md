@@ -826,7 +826,7 @@ The admin settings can be configured using the `Settings` recipe step:
 | `DisplayMenuFilter`     | Boolean | Whether to display the menu filter input in the admin navigation. |
 | `DisplayQuickNavigation` | Boolean | Whether to display the quick navigation palette (Ctrl+K / Cmd+K) in the admin navbar. Defaults to `true`. |
 | `DisplayNewMenu`        | Boolean | Whether to display the 'New' menu in the admin navigation.        |
-| `DisplayTitlesInTopbar` | Boolean | Whether to display page titles in the top bar.                    |
+| `DisplayTitlesInTopbar` | Boolean | Whether to display page titles in the top bar. Defaults to `true`. |
 | `MenuBehavior`          | String  | How the sections of the admin menu open and close: `Focused` (default) or `Persistent`. See [Navigation menu behavior](#navigation-menu-behavior). |
 
 ## Videos
