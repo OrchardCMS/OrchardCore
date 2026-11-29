@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using OrchardCore.Themes.TheAdmin.Models;
@@ -68,6 +69,25 @@ public static class AdminSchemeStylesheet
         {
             AppendHorizontalFormLayout(css, GetSelector(scheme.Id));
         }
+
+        if (AdminSchemeLayout.IsValidContentWidth(scheme.ContentWidth) && scheme.ContentWidth is { } contentWidth)
+        {
+            AppendContentWidth(css, GetSelector(scheme.Id), contentWidth);
+        }
+    }
+
+    /// <summary>
+    /// Appends the rules of a content width under the selector of a scheme: the width of the content column (the
+    /// theme's stylesheet centers the column and ends the bottom action bar's buttons where it ends), and the top bar's
+    /// full width toggle, which is hidden while the content takes the whole width anyway.
+    /// </summary>
+    public static void AppendContentWidth(StringBuilder css, string selector, int contentWidth)
+    {
+        ArgumentNullException.ThrowIfNull(css);
+        ArgumentException.ThrowIfNullOrEmpty(selector);
+
+        css.Append(selector).Append("{--ta-content-max-width:").Append(contentWidth.ToString(CultureInfo.InvariantCulture)).Append("px}\n")
+            .Append(selector).Append(" .").Append(AdminSchemeLayout.ContentWidthToggleClass).Append("{display:list-item}\n");
     }
 
     /// <summary>
