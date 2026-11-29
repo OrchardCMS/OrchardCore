@@ -49,6 +49,21 @@ Orchard Core is built to be extended, and the Audit Trail module is no different
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/t28rnjYtlJc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
+This video shows who changed what and when with the audit trail.
+
+<!-- video:audit-trail-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oQmcZt6AfPo" title="Audit Trail: See Who Changed What and When" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses the events, the retention and the user events of the audit trail.
+
+<!-- video:audit-trail-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/USRg14mPtHI" title="Audit Trail Settings: Events, Retention and User Events" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video compares and restores versions of a content item from the audit trail.
+
+<!-- video:audit-trail-restore-content -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/KI6OK55KCH8" title="Audit Trail: Compare and Restore Content Versions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 ## Recipe Configuration
 
 Audit trail settings can be configured using the `Settings` recipe step:
