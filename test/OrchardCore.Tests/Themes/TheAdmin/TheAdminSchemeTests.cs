@@ -464,6 +464,27 @@ public sealed class TheAdminSchemeTests
         return new AdminColor(channels[0], channels[1], channels[2]);
     }
 
+    [Fact]
+    public void CompiledStylesheets_CenterTheColumnAtTheContentWidth_AndTheBottomBarFollowsIt()
+    {
+        var css = Path.Combine(FindRepositoryRoot(), "src", "OrchardCore.Themes", "TheAdmin", "wwwroot", "css");
+        var layout = File.ReadAllText(Path.Combine(css, "admin-layout.css")).Replace("\r\n", "\n", StringComparison.Ordinal);
+        var theme = File.ReadAllText(Path.Combine(css, "TheAdmin.css")).Replace("\r\n", "\n", StringComparison.Ordinal);
+
+        // The column takes the scheme's content width, centered; the whole width without one.
+        Assert.Contains(".ta-content-column {\n  max-width: var(--ta-content-max-width, none);\n  margin-inline: auto;\n}", layout, StringComparison.Ordinal);
+
+        // The whole width on demand: the top bar's toggle, a page's own class, the media library.
+        Assert.Contains("body.ta-content-fluid,\nbody:has(.ta-content .ta-content-fluid),\nbody:has(.ta-content-column > #media-gallery) {\n  --ta-content-max-width: 100%;\n}", layout, StringComparison.Ordinal);
+
+        // The toggle is hidden unless a scheme's rules show it.
+        Assert.Contains(".ta-content-width-toggle {\n  display: none;\n}", layout, StringComparison.Ordinal);
+
+        // The bottom bar's buttons end where the column ends: the content's padding, or half of what the window leaves
+        // beside the column, whichever is larger.
+        Assert.Contains("padding-inline: max(var(--ta-content-padding-x), (100% - var(--ta-bar-start) - var(--ta-content-max-width, 100%)) / 2);", theme, StringComparison.Ordinal);
+    }
+
     private static string CompiledStylesheetPath
         => Path.Combine(FindRepositoryRoot(), "src", "OrchardCore.Themes", "TheAdmin", "wwwroot", "css", "TheAdmin.css");
 

@@ -1458,6 +1458,18 @@ For production environments, consider Azure Key Vault for:
 5. **Principle of least privilege**: Grant only necessary permissions to users and services
 6. **Configure Data Protection**: Always configure key persistence for production deployments
 
+## Videos
+
+This video stores passwords and API keys safely as secrets.
+
+<!-- video:secrets-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6e4X3KDbogs" title="Secrets: Store Passwords and API Keys Safely" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video offers secret inputs in the settings of your own module.
+
+<!-- video:secrets-in-your-module -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0xHGH85UjSE" title="Secrets in Your Module: Offer Secret Inputs in Your Settings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 ## Related Issues
 
 This module addresses several long-standing issues in Orchard Core:

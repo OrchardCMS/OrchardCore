@@ -816,6 +816,7 @@ html:has(body.ta-admin) {
 }
 
 .action-bar-bottom {
+  --ta-bar-start: var(--oc-start-navigation-width);
   position: fixed !important;
   bottom: 0;
   z-index: var(--oc-action-bar-bottom-zindex);
@@ -826,6 +827,7 @@ html:has(body.ta-admin) {
   gap: 0.25rem;
   margin: 0 !important;
   padding: 0.75rem var(--ta-content-padding-x) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--ta-content-padding-x), (100% - var(--ta-bar-start) - var(--ta-content-max-width, 100%)) / 2);
   color: var(--bs-body-color);
   background-color: var(--ta-topbar-bg);
   border-top: var(--bs-border-width) solid var(--ta-border);
@@ -833,13 +835,13 @@ html:has(body.ta-admin) {
 }
 
 [dir="ltr"] .action-bar-bottom {
-  left: var(--oc-start-navigation-width);
+  left: var(--ta-bar-start);
   right: 0;
   transition: left 0.2s ease-in-out, right 0.2s ease-in-out;
 }
 
 [dir="rtl"] .action-bar-bottom {
-  right: var(--oc-start-navigation-width);
+  right: var(--ta-bar-start);
   left: 0;
   transition: right 0.2s ease-in-out, left 0.2s ease-in-out;
 }
@@ -856,26 +858,15 @@ html:has(body.ta-admin) {
 }
 
 @media (min-width: 768px) {
-  [dir="ltr"] .left-sidebar-compact .action-bar-bottom {
-    left: var(--oc-start-navigation-width-when-compact);
-  }
-
-  [dir="rtl"] .left-sidebar-compact .action-bar-bottom {
-    right: var(--oc-start-navigation-width-when-compact);
+  .left-sidebar-compact .action-bar-bottom {
+    --ta-bar-start: var(--oc-start-navigation-width-when-compact);
   }
 }
 
 @media (max-width: 767.98px) {
   .action-bar-bottom {
+    --ta-bar-start: 0px;
     padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  [dir="ltr"] .action-bar-bottom {
-    left: 0;
-  }
-
-  [dir="rtl"] .action-bar-bottom {
-    right: 0;
   }
 
   .action-bar-bottom .btn, .action-bar-bottom .button,
@@ -11062,7 +11053,7 @@ html .oc-media-empty-state {
   border-color: var(--ta-control-border);
 }
 
-.ta-content > #media-gallery > .fileApp {
+.ta-content-column > #media-gallery > .fileApp {
   overflow: hidden;
   border: var(--bs-border-width) solid var(--ta-border);
   border-radius: var(--ta-radius);
@@ -11070,7 +11061,7 @@ html .oc-media-empty-state {
   box-shadow: var(--ta-shadow);
 }
 
-.ta-content > #media-gallery > .fileApp #fileContainer {
+.ta-content-column > #media-gallery > .fileApp #fileContainer {
   border: 0;
 }
 

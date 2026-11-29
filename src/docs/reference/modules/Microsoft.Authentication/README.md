@@ -180,3 +180,15 @@ The following configuration values can be customized:
 ```
 
 For more information please refer to [Configuration](../../modules/Configuration/README.md).
+
+## Videos
+
+This video lets people sign in with their Microsoft Entra ID work accounts.
+
+<!-- video:microsoft-entra-id-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OXEUydnCudc" title="Microsoft Entra ID: Sign In With Work Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets people sign in with their personal Microsoft accounts.
+
+<!-- video:microsoft-account-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0BsXC43cXJ0" title="Microsoft Account: Sign In With Personal Microsoft Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

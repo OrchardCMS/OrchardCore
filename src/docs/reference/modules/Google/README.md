@@ -159,3 +159,8 @@ This video lets visitors create their own accounts.
 
 <!-- video:users-registration -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bEGdevqvzPk" title="User Registration: Let Visitors Create Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets users sign in with Google.
+
+<!-- video:google-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lWP48Su6cP4" title="Google Sign-In: Let Users Sign In With Google" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
