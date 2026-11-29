@@ -135,6 +135,12 @@ Bootstrap tooltips for elements with the `data-bs-toggle="tooltip"` attribute.
 
 **TheAdmin** has this layout built in, and it is off by default: the forms are stacked. It is an option of a [scheme](#admin-schemes), so it follows the scheme of the site, or the one a user picks. Check **Horizontal form layout** when you edit a scheme, or set `HorizontalFormLayout` to `true` on the scheme in the `AdminSchemes` recipe step. Its rules are written in `~/TheAdmin/schemes.css`, under the selector of the scheme, from screens as wide as a tablet (768 pixels) up; no other stylesheet is added to the pages. It is also the way to check that a new view builds its forms from the `ocat-*` classes: a view that doesn't keeps its stacked layout when the option is on.
 
+### Content Width
+
+On a wide screen the admin's content takes the whole width by default. A [scheme](#admin-schemes) can set a **Content width** instead (1140, 1320 or 1600 pixels in the editor, 960 to 2560 with `ContentWidth` in the `AdminSchemes` recipe step): on a wider screen the page's column (its breadcrumbs, title, messages and content) is centered at that width, and the buttons of the bottom action bar end where the column ends, with the menu expanded or collapsed. Below that width nothing changes.
+
+The rules are TheAdmin's own: the layout wraps the page in `<div class="ta-content-column">`, whose maximum width is `--ta-content-max-width`, a variable the scheme's rules in `~/TheAdmin/schemes.css` set. A page that needs the whole width, such as a designer, a board or a calendar, carries the `ta-content-fluid` class on any element of its content; the media library takes the whole width. While the scheme in use sets a content width, a button in the top bar switches the content to the whole width and back; the choice is kept in the browser, with the menu's state.
+
 A custom admin theme that doesn't build on **TheAdmin** can override the `ocat-*` classes in your custom admin theme CSS or SCSS. Here's a pure CSS example:
 
 ```css
@@ -280,6 +286,7 @@ Schemes are exported with the **Admin schemes** deployment step and imported wit
 | `Position` | Optional. The place of the scheme in the pickers; after the others when empty. |
 | `LightMenu` | Optional. `true` for a light gray menu with dark text. |
 | `HorizontalFormLayout` | Optional. `true` to lay out the admin forms horizontally, with the label of a field beside its editor, from the width of a tablet. `false` (stacked forms) when empty. |
+| `ContentWidth` | Optional. The maximum width of the admin's content in pixels, 960 to 2560, centered on wider screens (see [Content Width](#content-width)). The whole width when empty. |
 | `Hue`, `Saturation` | Optional. The hue (0 to 360) and saturation (0 to 1) of the page, borders and dark mode surfaces. |
 | `OnPrimary`, `Page`, `Toolbar`, `Tint`, `TintDark` | Optional. `#rrggbb` colors of the text on the primary, the page, the toolbar of lists and the page gradient in light and dark mode. |
 | `FontFamily`, `HeadingFontFamily` | Optional. `lato`, `system`, or any font families separated by commas (e.g. `Georgia, serif`). An empty `HeadingFontFamily` uses the body font. |
