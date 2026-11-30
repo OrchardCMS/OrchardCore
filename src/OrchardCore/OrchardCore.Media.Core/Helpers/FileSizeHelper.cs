@@ -18,11 +18,11 @@ public sealed class FileSizeHelper
     /// Formats the given file size in bytes into a human-readable string with appropriate units.
     /// </summary>
     /// <param name="bytes">The file size in bytes.</param>
-    /// <param name="digits">The number of fractional digits in the size value..</param>
+    /// <param name="digits">The number of fractional digits in the size value.</param>
     /// <returns>A human-readable string representing the file size.</returns>
     public string FormatSize(long bytes, int digits = 2)
     {
-        if (bytes < 0)
+        if (bytes < 0 && bytes > long.MinValue)
         {
             return "-" + FormatSize(-bytes, digits);
         }

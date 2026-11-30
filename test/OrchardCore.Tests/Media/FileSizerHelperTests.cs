@@ -43,12 +43,20 @@ public class FileSizeHelperTests
     }
 
     [Theory]
+    [InlineData(-1023.4, "-1023 B")]
+    [InlineData(-1000, "-1000 B")]
+    [InlineData(-500, "-500 B")]
+    [InlineData(-1.5, "-2 B")]
+    [InlineData(-1.4, "-1 B")]
+    [InlineData(-1, "-1 B")]
+    [InlineData(long.MinValue, "-9.223372036854776E+18 B")]
     [InlineData(1, "1 B")]
-    [InlineData(500, "500 B")]
-    [InlineData(1000, "1000 B")]
     [InlineData(1.4, "1 B")]
     [InlineData(1.5, "2 B")]
+    [InlineData(500, "500 B")]
+    [InlineData(1000, "1000 B")]
     [InlineData(1023.4, "1023 B")]
+    [InlineData(long.MaxValue, "8 EB")]
     public void BytesLessThan1KB_Uses_B_Unit(long bytes, string expected)
     {
         // Arrange
