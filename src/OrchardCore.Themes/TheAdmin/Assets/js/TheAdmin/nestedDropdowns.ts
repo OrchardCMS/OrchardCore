@@ -55,4 +55,35 @@ for (const eventName of ['shown.bs.dropdown', 'hidden.bs.dropdown']) {
     });
 }
 
+// The top bar is fixed, so a menu that flips above its toggle and does not fit would end up under the top bar,
+// where nothing in it can be clicked and the page cannot be scrolled to reveal it. Keep the top bar out of the
+// area Popper considers free: when a menu fits neither above nor below, it stays below and the page scrolls.
+type PopperModifier = { name: string; options?: Record<string, unknown> };
+type PopperConfig = { modifiers?: PopperModifier[] };
+
+function getFixedTopBarHeight(): number {
+    const topBar = document.querySelector<HTMLElement>('.ta-navbar-top');
+
+    return topBar && getComputedStyle(topBar).position === 'fixed' ? topBar.getBoundingClientRect().bottom : 0;
+}
+
+const dropdownDefaults = bootstrap.Dropdown.Default as { popperConfig: ((defaults: PopperConfig) => PopperConfig) | null };
+
+if (dropdownDefaults.popperConfig == null) {
+    dropdownDefaults.popperConfig = (defaults: PopperConfig) => {
+        const top = getFixedTopBarHeight();
+        const modifiers = (defaults.modifiers ?? []).filter(modifier => modifier.name !== 'flip' && modifier.name !== 'preventOverflow');
+        const find = (name: string) => defaults.modifiers?.find(modifier => modifier.name === name);
+
+        return {
+            ...defaults,
+            modifiers: [
+                ...modifiers,
+                { ...find('flip'), name: 'flip', options: { ...find('flip')?.options, padding: { top } } },
+                { ...find('preventOverflow'), name: 'preventOverflow', options: { ...find('preventOverflow')?.options, padding: { top } } },
+            ],
+        };
+    };
+}
+
 export {};
