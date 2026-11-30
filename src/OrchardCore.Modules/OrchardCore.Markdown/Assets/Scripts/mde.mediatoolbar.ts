@@ -61,7 +61,8 @@ interface MediaPickerWindow extends Window {
     shortcodesApp?: ShortcodesApp;
     EasyMDE?: EasyMDEStatic;
     mdeToolbar?: (EasyMDEToolbarButton | '|')[];
-    initializeMdeShortcodeWrapper?: (mde: EasyMDEInstance) => void;
+    // As declared in the ambient declarations of bloom, which the editors call.
+    initializeMdeShortcodeWrapper?: (mde: EasyMdeInstance) => void;
 }
 
 const w = window as MediaPickerWindow;
@@ -231,7 +232,7 @@ w.mdeToolbar = [
 ];
 
 // Called by the editors once created.
-w.initializeMdeShortcodeWrapper = function (mde: EasyMDEInstance): void {
+w.initializeMdeShortcodeWrapper = function (mde: EasyMdeInstance): void {
     // Uploads the images pasted in the editors whose paste mode is Media, see the paste settings of the editors.
     initEasyMdeMediaPaste(mde as unknown as EasyMdeEditor, { isAvailable: isMediaUploadAvailable, upload: uploadMediaFile });
 
