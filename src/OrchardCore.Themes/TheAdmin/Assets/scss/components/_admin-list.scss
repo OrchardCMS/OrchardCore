@@ -103,18 +103,45 @@ $oc-admin-list-stack-width: 48rem;
 @media (max-width: 767.98px) {
     .btn-group.filter {
         flex-wrap: wrap;
+        width: 100%;
         max-width: 100%;
         row-gap: 0.5rem;
+
+        // Each filter takes a line of its own, all with the same width: the margin the views give a selector
+        // to space it from the next one (me-2) would make the last one wider than the others.
+        > * {
+            flex: 1 1 100%;
+            width: 100% !important;
+            margin-inline: 0 !important;
+        }
     }
 
-    .admin-list-toolbar-content > .row {
-        flex-wrap: wrap;
-        row-gap: 0.5rem;
+    // The strip of the toolbar holds the count and the filters (the content, a row of two columns), then the layout
+    // selector. The wrappers disappear so all of them are items of the strip, and the order puts the filters first,
+    // the layout selector next, and the count last: it reads as the summary of the list at the bottom of the toolbar.
+    .admin-list-toolbar-strip,
+    .admin-list-toolbar-strip > .admin-list-toolbar-content,
+    .admin-list-toolbar-strip > .admin-list-toolbar-content > .row {
+        display: contents;
+    }
 
-        > .col {
-            flex: 1 1 auto;
-            width: auto;
+    .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > * {
+        flex: 1 1 100%;
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        order: 1;
+        text-align: start;
+
+        // The first column holds the count, whatever the toolbar.
+        &:first-child {
+            order: 3;
         }
+    }
+
+    .admin-list-toolbar-strip > .admin-list-layout-selector {
+        order: 2;
     }
 }
 

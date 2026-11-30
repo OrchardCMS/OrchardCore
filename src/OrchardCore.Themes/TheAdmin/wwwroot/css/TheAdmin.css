@@ -1136,18 +1136,39 @@ html:has(.action-bar-bottom) {
 @media (max-width: 767.98px) {
   .btn-group.filter {
     flex-wrap: wrap;
+    width: 100%;
     max-width: 100%;
     row-gap: 0.5rem;
   }
 
-  .admin-list-toolbar-content > .row {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
+  .btn-group.filter > * {
+    flex: 1 1 100%;
+    width: 100% !important;
+    margin-inline: 0 !important;
   }
 
-  .admin-list-toolbar-content > .row > .col {
-    flex: 1 1 auto;
+  .admin-list-toolbar-strip,
+  .admin-list-toolbar-strip > .admin-list-toolbar-content,
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row {
+    display: contents;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > * {
+    flex: 1 1 100%;
     width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    order: 1;
+    text-align: start;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > *:first-child {
+    order: 3;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-layout-selector {
+    order: 2;
   }
 }
 /*
