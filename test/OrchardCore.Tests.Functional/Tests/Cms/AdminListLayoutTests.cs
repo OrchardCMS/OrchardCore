@@ -163,12 +163,19 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         var topBarBox = await page.Locator(".ta-navbar-top").BoundingBoxAsync();
         var toggleBox = await toggle.BoundingBoxAsync();
 
-        // Push the toggle down until the expanded menu fits above it with only half the top bar to spare,
-        // then size the viewport so the menu does not fit below it.
-        var shift = Math.Max(0, menuBox.Height + (topBarBox.Height / 2) - toggleBox.Y);
-        await page.AddStyleTagAsync(new() { Content = $".admin-list {{ margin-top: {shift}px }}" });
-        var toggleBottom = toggleBox.Y + shift + toggleBox.Height;
-        await page.SetViewportSizeAsync(originalViewport.Width, (int)(toggleBottom + (menuBox.Height / 2)));
+        // Make the expanded menu fit above the toggle with only half of the top bar to spare: push the toggle down
+        // when the menu is too tall for the room above it, and stretch the menu when there is more room than it needs.
+        // Then size the viewport so the menu does not fit below the toggle.
+        const int popperOffset = 2;
+        var spare = topBarBox.Height / 2;
+        var shift = Math.Max(0, menuBox.Height + spare + popperOffset - toggleBox.Y);
+        var toggleTop = toggleBox.Y + shift;
+        var menuHeight = toggleTop - popperOffset - spare;
+        await page.AddStyleTagAsync(new()
+        {
+            Content = FormattableString.Invariant($".admin-list {{ margin-top: {shift}px }} .admin-list-actions-menu > .dropdown-menu {{ min-height: {menuHeight}px }}"),
+        });
+        await page.SetViewportSizeAsync(originalViewport.Width, (int)(toggleTop + toggleBox.Height + (menuHeight / 2)));
 
         await toggle.ClickAsync();
         await localizations.ClickAsync();
