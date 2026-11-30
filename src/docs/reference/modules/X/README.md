@@ -87,3 +87,10 @@ The following configuration values can be customized:
 ```
 
 For more information please refer to [Configuration](../Configuration/README.md).
+
+## Video
+
+This video signs in with X and posts to X from workflows.
+
+<!-- video:x-twitter-integration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qKNr76AGAiM" title="X (Twitter): Sign In With X and Post From Workflows" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

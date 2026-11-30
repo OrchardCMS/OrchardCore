@@ -75,6 +75,26 @@ public sealed class AdminSchemeTests
         }));
 
     [Theory]
+    [InlineData(null, true)]
+    [InlineData(960, true)]
+    [InlineData(1320, true)]
+    [InlineData(2560, true)]
+    [InlineData(959, false)]
+    [InlineData(2561, false)]
+    [InlineData(0, false)]
+    public void HasValidLayout_ContentWidth_AcceptsNoneOrAWidthInTheRange(int? contentWidth, bool valid)
+    {
+        Assert.Equal(valid, AdminSchemeStore.HasValidLayout(new AdminScheme { ContentWidth = contentWidth }));
+
+        var model = new AdminSchemeViewModel { Name = "A", ContentWidth = contentWidth };
+        Assert.Equal(valid, Validator.TryValidateObject(model, new ValidationContext(model), [], validateAllProperties: true));
+    }
+
+    [Fact]
+    public void ContentWidths_OfferedByTheEditor_AreAllValid()
+        => Assert.All(AdminSchemeLayout.ContentWidths, width => Assert.True(AdminSchemeLayout.IsValidContentWidth(width)));
+
+    [Theory]
     [InlineData("#2a81bb", null, true)]
     [InlineData("#fff", "#123456", true)]
     [InlineData("blue", null, false)]
@@ -202,6 +222,21 @@ public sealed class AdminSchemeTests
         Assert.Contains("[data-ta-scheme=\"custom-ok\"]", css, StringComparison.Ordinal);
         Assert.DoesNotContain("Bad Id", css, StringComparison.Ordinal);
         Assert.DoesNotContain("custom-bad-color", css, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Build_ContentWidth_WritesTheColumnsWidthAndShowsTheToggle_OnlyWhenSet()
+    {
+        var centered = Scheme("custom-centered", "Centered");
+        centered.ContentWidth = 1320;
+
+        var css = AdminSchemeStylesheet.Build([centered, Scheme("custom-full", "Full")]);
+
+        Assert.Contains("[data-ta-scheme=\"custom-centered\"]{--ta-content-max-width:1320px}", css, StringComparison.Ordinal);
+        Assert.Contains("[data-ta-scheme=\"custom-centered\"] .ta-content-width-toggle{display:list-item}", css, StringComparison.Ordinal);
+        Assert.DoesNotContain("[data-ta-scheme=\"custom-full\"]{--ta-content-max-width", css, StringComparison.Ordinal);
+        Assert.DoesNotContain("[data-ta-scheme=\"custom-full\"] .ta-content-width-toggle", css, StringComparison.Ordinal);
+        Assert.Equal(1, css.Split("--ta-content-max-width").Length - 1);
     }
 
     [Fact]
@@ -374,7 +409,7 @@ public sealed class AdminSchemeTests
         {
             Name = " Harbor ", Primary = "#1F6F8B", Deep = "#123c4c", Ink = "#081a21", Accent = "#5bc0de", LightMenu = true,
             Toolbar = " ", FontFamily = "lato", HeadingFontFamily = "Georgia, serif", FontScale = 1.0625, RadiusScale = 0.5, Density = 0.75,
-            Position = 8,
+            ContentWidth = 1600, Position = 8,
         }));
 
         var saved = Assert.Single(await store.ListAsync(), scheme => scheme.Name == "Harbor");
@@ -389,10 +424,12 @@ public sealed class AdminSchemeTests
         Assert.Equal(1.0625, saved.FontScale);
         Assert.Equal(0.5, saved.RadiusScale);
         Assert.Equal(0.75, saved.Density);
+        Assert.Equal(1600, saved.ContentWidth);
 
         var edit = Assert.IsType<ViewResult>(await controller.Edit(saved.Id));
 
         Assert.Null(Assert.IsType<AdminSchemeViewModel>(edit.Model).FontFamily);
+        Assert.Equal(1600, Assert.IsType<AdminSchemeViewModel>(edit.Model).ContentWidth);
 
         // Another font is kept.
         Assert.IsType<RedirectToActionResult>(await controller.EditPost(saved.Id, new AdminSchemeViewModel
@@ -431,7 +468,7 @@ public sealed class AdminSchemeTests
             Primary = "#2a81bb", Deep = "#144c71", Ink = "#081b26", Accent = "#5aa4ef", LightMenu = true,
             Hue = 200, Saturation = 0.5, OnPrimary = "#ffffff", Page = "#fafafa", Toolbar = "#123456", Tint = "#abcdef", TintDark = "#fedcba",
             FontFamily = "Lato", HeadingFontFamily = "Georgia, serif",
-            FontScale = 1.0625, RadiusScale = 0.5, Density = 0.75,
+            FontScale = 1.0625, RadiusScale = 0.5, Density = 0.75, ContentWidth = 1320,
         };
         await sourceStore.SaveAsync(scheme);
         await sourceStore.SetDefaultAsync(scheme.Id);
@@ -499,6 +536,8 @@ public sealed class AdminSchemeTests
     [InlineData("\"LightMenu\": \"true\"", "LightMenu")]
     [InlineData("\"OnPrimary\": 42", "OnPrimary")]
     [InlineData("\"FontFamily\": [\"Georgia\"]", "FontFamily")]
+    [InlineData("\"ContentWidth\": 1320.5", "ContentWidth")]
+    [InlineData("\"ContentWidth\": \"1320\"", "ContentWidth")]
     public async Task Recipe_ValueOfTheWrongType_ReportsTheSchemeAndImportsTheOthers(string property, string name)
     {
         var (store, _) = CreateStore();
@@ -524,6 +563,30 @@ public sealed class AdminSchemeTests
         Assert.Equal(20, ok.Position);
         Assert.Equal(210.5, ok.Hue);
         Assert.True(ok.LightMenu);
+    }
+
+    [Fact]
+    public async Task Recipe_ContentWidthOutOfRange_ReportsTheSchemeAndImportsTheOthers()
+    {
+        var (store, _) = CreateStore();
+        var step = JsonNode.Parse("""
+            {
+              "name": "AdminSchemes",
+              "Schemes": [
+                { "ItemId": "custom-narrow", "Name": "Narrow", "Primary": "#2a81bb", "Deep": "#144c71", "Ink": "#081b26", "Accent": "#5aa4ef", "ContentWidth": 500 },
+                { "ItemId": "custom-centered", "Name": "Centered", "Primary": "#2a81bb", "Deep": "#144c71", "Ink": "#081b26", "Accent": "#5aa4ef", "ContentWidth": 1440 }
+              ]
+            }
+            """).AsObject();
+        var context = new RecipeExecutionContext { Name = "AdminSchemes", Step = step };
+
+        await new AdminSchemesStep(store, CreateLocalizer()).ExecuteAsync(context);
+
+        var error = Assert.Single(context.Errors);
+        Assert.Contains("custom-narrow", error, StringComparison.Ordinal);
+        Assert.Contains("ContentWidth", error, StringComparison.Ordinal);
+        Assert.Null(await store.FindAsync("custom-narrow"));
+        Assert.Equal(1440, (await store.FindAsync("custom-centered")).ContentWidth);
     }
 
     [Theory]
