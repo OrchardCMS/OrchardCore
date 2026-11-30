@@ -115,14 +115,18 @@ the `HtmlField` settings (see [Content Fields](../ContentFields/README.md#htmlfi
 
 `Folder` is a folder of the Media library, relative to its root, `upload/pasted` by default. It is required in `Media`
 mode, and can't contain `.` or `..` segments, a drive or invalid characters. Its slashes are normalized when it is
-saved, and it is kept when the mode is changed.
+saved, and it is kept when the mode is changed. Saving the settings of an editor that has none and is left in
+`Default` mode doesn't add `PasteImageSettings` to the definition.
 
 In `Media` and `Disabled` modes:
 
 - A paste holding image files and no text, such as a screenshot, is handled instead of the editor.
 - A paste that also holds text, such as a selection copied from Word or a web page, is pasted by the editor as usual,
-  without the Base64 images of `pasteImage`. The images its HTML carries as `data:` URLs, as Word does, are then
-  uploaded in `Media` mode and removed in `Disabled` mode. The images it links to other sites are left as they are.
+  without the Base64 images of `pasteImage`. The images it added are then handled: in `Disabled` mode they are all
+  removed, whatever their source. In `Media` mode the images carried as `data:` URLs, as Word does, are uploaded, the
+  images with a web address (`http:`, `https:` or a relative URL) are left as they are, and the others, such as
+  `file:` or `blob:` images, which the site can't show, are removed with a notice. The images that were in the editor
+  before the paste are never changed.
 - The PNG, JPEG, GIF, WebP and BMP images are accepted. The other types, and the images larger than the
   `MaxFileSize` of the [Media options](../Media/README.md#configuration), are reported and not uploaded.
 
@@ -131,8 +135,9 @@ In `Media` mode:
 - Each image is uploaded to `api/media/Upload?path={Folder}` with the name `pasted-{guid}.{extension}`, one at a time,
   in the order of the paste. The upload requires the permissions of any upload to that folder, and the extension must
   be allowed by the Media options. The error of the server is shown under the editor.
-- A placeholder holds the place of each image while it uploads, and is never saved. The form can't be submitted while
-  an upload is running; a script calling `form.submit()` directly isn't blocked.
+- A placeholder holds the place of each image while it uploads, and is never saved: the textarea of the editor, which
+  the code view shows and the form posts, has the content the paste replaced in its place, if any. The form can't be
+  submitted while an upload is running; a script calling `form.submit()` directly isn't blocked.
 - The image is inserted as an `[image]` shortcode with its path, or as an `img` element with its URL when
   **Insert Media with url** (`InsertMediaWithUrl`) is checked for the `Trumbowyg` editor. The `Wysiwyg` editor always
   inserts shortcodes, like its **Insert Media** button.

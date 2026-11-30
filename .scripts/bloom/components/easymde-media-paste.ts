@@ -36,10 +36,14 @@ export interface EasyMdeCodeMirror {
     on(event: "paste", handler: (cm: EasyMdeCodeMirror, event: ClipboardEvent) => void): void;
     getCursor(start?: "from" | "to" | "head" | "anchor"): Position;
     getSelection(): string;
+    getValue(): string;
+    indexFromPos(position: Position): number;
     replaceSelection(text: string): void;
     replaceRange(text: string, from: Position, to?: Position): void;
     markText(from: Position, to: Position, options?: { atomic?: boolean; className?: string }): TextMarker;
     getWrapperElement(): HTMLElement;
+    /** Writes the text of the editor to its textarea. */
+    save(): void;
 }
 
 /** The members of an EasyMDE instance this module uses. */
@@ -51,29 +55,83 @@ export interface EasyMdeEditor {
 // Shown in place of each image while it uploads.
 const Placeholder = "…";
 
+/** An image uploading, and the text its paste replaced, written to the textarea in place of its placeholder. */
+interface PendingImage {
+    marker: TextMarker;
+    replaced: string;
+}
+
 const showStatus = (cm: EasyMdeCodeMirror, messages: string[], severity: SeverityLevel) => {
     const wrapper = cm.getWrapperElement();
 
     showStatusAfter(wrapper.closest(".EasyMDEContainer") ?? wrapper, "easymde-paste-status", messages, severity);
 };
 
+// The placeholders are never saved, nor sent to the content preview: the textarea, which EasyMDE writes on every change
+// and on submit, gets the text of the editor with the text each paste replaced in place of its placeholders.
+const keepPlaceholdersOutOfTextarea = (editor: EasyMdeEditor, pending: Set<PendingImage>) => {
+    const cm = editor.codemirror;
+    const save = cm.save;
+
+    cm.save = function () {
+        save.call(cm);
+
+        if (pending.size === 0) {
+            return;
+        }
+
+        let value = cm.getValue();
+        const ranges = Array.from(pending)
+            .map((image) => ({ range: image.marker.find(), replaced: image.replaced }))
+            .filter((item): item is { range: { from: Position; to: Position }; replaced: string } => !!item.range)
+            .map((item) => ({
+                from: cm.indexFromPos(item.range.from),
+                to: cm.indexFromPos(item.range.to),
+                replaced: item.replaced,
+            }))
+            .sort((a, b) => b.from - a.from);
+
+        for (const range of ranges) {
+            value = value.slice(0, range.from) + range.replaced + value.slice(range.to);
+        }
+
+        editor.element.value = value;
+    };
+};
+
 // Each image gets a placeholder at the caret, replacing the selection as a paste does, so that the images keep their
-// order and the text typed while they upload stays after them.
-const insertPlaceholders = (cm: EasyMdeCodeMirror, count: number): TextMarker[] => {
-    const markers: TextMarker[] = [];
+// order and the text typed while they upload stays after them. The selection is kept with the first image.
+const insertPlaceholders = (cm: EasyMdeCodeMirror, count: number, pending: Set<PendingImage>): PendingImage[] => {
+    const images: PendingImage[] = [];
+    const selection = cm.getSelection();
 
     for (let i = 0; i < count; i++) {
         const from = cm.getCursor("from");
         cm.replaceSelection(Placeholder);
-        markers.push(cm.markText(from, cm.getCursor(), { atomic: true, className: "easymde-paste-pending" }));
+        const image = {
+            marker: cm.markText(from, cm.getCursor(), { atomic: true, className: "easymde-paste-pending" }),
+            replaced: i === 0 ? selection : "",
+        };
+        images.push(image);
+        pending.add(image);
     }
 
-    return markers;
+    // Written again, now that the placeholders are known.
+    cm.save();
+
+    return images;
 };
 
-const replaceMarker = (cm: EasyMdeCodeMirror, marker: TextMarker, text: string): boolean => {
-    const range = marker.find();
-    marker.clear();
+// Replaces the placeholder of an image, once it no longer is pending, so that the textarea gets the new text.
+const replacePlaceholder = (
+    cm: EasyMdeCodeMirror,
+    pending: Set<PendingImage>,
+    image: PendingImage,
+    text: string,
+): boolean => {
+    const range = image.marker.find();
+    image.marker.clear();
+    pending.delete(image);
 
     if (!range) {
         return false;
@@ -89,6 +147,7 @@ const uploadPastedImages = async (
     config: PasteImageConfig,
     files: File[],
     uploader: MediaPasteUploader,
+    pending: Set<PendingImage>,
 ) => {
     const cm = editor.codemirror;
     const status = (messages: string[], severity: SeverityLevel) => showStatus(cm, messages, severity);
@@ -99,18 +158,12 @@ const uploadPastedImages = async (
     }
 
     const form = editor.element.closest("form");
-    // The text the paste replaces is put back in place of the first image that can't be inserted, so that a failed
-    // paste doesn't lose it.
-    let replaced = cm.getSelection();
-    const markers = insertPlaceholders(cm, files.length);
+    const images = insertPlaceholders(cm, files.length, pending);
     const errors: string[] = [];
     let uploaded = 0;
 
-    const dropMarker = (marker: TextMarker) => {
-        if (replaceMarker(cm, marker, replaced)) {
-            replaced = "";
-        }
-    };
+    // The text the paste replaced is put back when its image can't be inserted, so that a failed paste doesn't lose it.
+    const dropPlaceholder = (image: PendingImage) => replacePlaceholder(cm, pending, image, image.replaced);
 
     acquireForm(form, editor, (message) => status([message], SeverityLevel.Warn));
     status([localize("PasteUploading")], SeverityLevel.Info);
@@ -121,7 +174,7 @@ const uploadPastedImages = async (
             const invalid = validateFile(files[i]);
 
             if (invalid) {
-                dropMarker(markers[i]);
+                dropPlaceholder(images[i]);
                 errors.push(invalid);
                 continue;
             }
@@ -130,19 +183,19 @@ const uploadPastedImages = async (
                 const result = await uploader.upload(renamePastedFile(files[i]), config.folder);
 
                 // As the Insert Image button of the editors.
-                if (replaceMarker(cm, markers[i], ` [image]${result.filePath}[/image]`)) {
+                if (replacePlaceholder(cm, pending, images[i], ` [image]${result.filePath}[/image]`)) {
                     uploaded++;
                 } else {
                     // The placeholder was removed while uploading (undo, deleted): the file is kept.
                     errors.push(localize("PasteNotInserted", result.filePath));
                 }
             } catch (error) {
-                dropMarker(markers[i]);
+                dropPlaceholder(images[i]);
                 errors.push(localize("PasteUploadFailed", error instanceof Error ? error.message : String(error)));
             }
         }
     } finally {
-        markers.forEach((marker) => replaceMarker(cm, marker, ""));
+        images.filter((image) => pending.has(image)).forEach((image) => replacePlaceholder(cm, pending, image, ""));
         releaseForm(form, editor);
     }
 
@@ -165,6 +218,9 @@ export default function initEasyMdeMediaPaste(editor: EasyMdeEditor, uploader: M
         return false;
     }
 
+    const pending = new Set<PendingImage>();
+    keepPlaceholdersOutOfTextarea(editor, pending);
+
     // CodeMirror skips its own paste when a handler prevents it.
     editor.codemirror.on("paste", (cm, event) => {
         const files = getPastedImageFiles(event.clipboardData);
@@ -180,7 +236,7 @@ export default function initEasyMdeMediaPaste(editor: EasyMdeEditor, uploader: M
             return;
         }
 
-        void uploadPastedImages(editor, config, files, uploader);
+        void uploadPastedImages(editor, config, files, uploader, pending);
     });
 
     return true;

@@ -39,9 +39,17 @@ internal sealed class MarkdownBodyPartPasteImageSettingsDriver : ContentTypePart
 
         if (context.Updater.ModelState.ContainsKey($"{Prefix}.{nameof(model.Mode)}"))
         {
-            if (PasteImageSettings.TryUpdate(model, contentTypePartDefinition.GetSettings<PasteImageSettings>(), out var settings))
+            var saved = contentTypePartDefinition.Settings.ContainsKey(nameof(PasteImageSettings))
+                ? contentTypePartDefinition.GetSettings<PasteImageSettings>()
+                : null;
+
+            if (PasteImageSettings.TryUpdate(model, saved, out var settings))
             {
-                context.Builder.WithSettings(settings);
+                // Nothing is saved for an editor left in the Default mode.
+                if (settings is not null)
+                {
+                    context.Builder.WithSettings(settings);
+                }
             }
             else
             {

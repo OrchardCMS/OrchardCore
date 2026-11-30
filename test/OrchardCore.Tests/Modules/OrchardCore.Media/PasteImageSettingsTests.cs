@@ -182,12 +182,34 @@ public class PasteImageSettingsTests
     }
 
     [Fact]
-    public void TryUpdate_UndefinedMode_SavesDefault()
+    public void TryUpdate_UndefinedModeOverSavedSettings_SavesDefault()
     {
         var posted = new PasteImageSettings { Mode = (PasteImageMode)42 };
 
-        Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
+        Assert.True(PasteImageSettings.TryUpdate(posted, new PasteImageSettings(), out var settings));
         Assert.Equal(PasteImageMode.Default, settings.Mode);
         Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
+    }
+
+    [Theory]
+    [InlineData(PasteImageMode.Default)]
+    [InlineData((PasteImageMode)42)]
+    public void TryUpdate_DefaultModeWithoutSavedSettings_SavesNothing(PasteImageMode mode)
+    {
+        var posted = new PasteImageSettings { Mode = mode };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
+        Assert.Null(settings);
+    }
+
+    [Theory]
+    [InlineData(PasteImageMode.Disabled)]
+    [InlineData(PasteImageMode.Media)]
+    public void TryUpdate_OtherModeWithoutSavedSettings_SavesIt(PasteImageMode mode)
+    {
+        var posted = new PasteImageSettings { Mode = mode, Folder = "images/pasted" };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
+        Assert.Equal(mode, settings.Mode);
     }
 }

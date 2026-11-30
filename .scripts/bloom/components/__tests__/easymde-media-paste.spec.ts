@@ -256,3 +256,38 @@ describe("initEasyMdeMediaPaste", () => {
         expect(statusText(host)).toBe("The Media library is not available, so the pasted image can't be uploaded.");
     });
 });
+
+describe("placeholders of the images uploading", () => {
+    it("are never written to the textarea", async () => {
+        const { uploader, pending } = createUploader({ manual: true });
+        const { cm, textarea } = createEditor(mediaAttributes, uploader, "Hello World");
+
+        cm.setSelection(cm.posFromIndex(6), cm.posFromIndex(11));
+        paste(cm, createClipboard({ files: [imageFile(), imageFile()] }));
+        cm.replaceSelection("!");
+
+        expect(cm.getValue()).toBe("Hello ……!");
+        expect(textarea.value).toBe("Hello World!");
+
+        pending[0].resolve({ filePath: "a.png", url: "/media/a.png", name: "a.png" });
+        await flush();
+
+        expect(textarea.value).toBe("Hello  [image]a.png[/image]!");
+
+        pending[1].resolve({ filePath: "b.png", url: "/media/b.png", name: "b.png" });
+        await flush();
+
+        expect(textarea.value).toBe(cm.getValue());
+        expect(textarea.value).toBe("Hello  [image]a.png[/image] [image]b.png[/image]!");
+    });
+
+    it("are left out of the textarea when the form is saved by code", async () => {
+        const { uploader } = createUploader({ manual: true });
+        const { cm, textarea } = createEditor(mediaAttributes, uploader);
+
+        paste(cm, createClipboard({ files: [imageFile()] }));
+        cm.save();
+
+        expect(textarea.value).toBe("Hello");
+    });
+});

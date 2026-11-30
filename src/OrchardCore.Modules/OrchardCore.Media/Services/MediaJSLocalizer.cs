@@ -118,6 +118,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
                 { "PasteTooLarge", S["The pasted image exceeds the maximum upload size of {0}."].Value },
                 { "PasteUnavailable", S["The Media library is not available, so the pasted image can't be uploaded."].Value },
                 { "PasteInProgress", S["Wait for the pasted images to be uploaded before saving."].Value },
+                { "PasteLocalRemoved", S["The pasted images linking to files of this device were removed, as the site can't show them."].Value },
             };
         }
 

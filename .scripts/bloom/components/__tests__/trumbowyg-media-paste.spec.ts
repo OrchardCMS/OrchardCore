@@ -471,7 +471,12 @@ const pasteHtml = (editable: HTMLElement, text: string, html: string) => {
     return event;
 };
 
-const waitForTimeouts = () => new Promise((resolve) => setTimeout(resolve, 20));
+// Waits for the timeouts queued by the paste and by the handlers of these timeouts, each one queued after them.
+const waitForTimeouts = async () => {
+    for (let i = 0; i < 5; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+};
 
 describe("dataUrlToFile", () => {
     it("reads the image of a Base64 data: URL", async () => {
@@ -591,7 +596,8 @@ describe("pasting HTML with images", () => {
         await flush();
 
         // As the allowTagsFromPaste plugin does after a paste.
-        editable.innerHTML = editable.innerHTML;
+        const html = editable.innerHTML;
+        editable.innerHTML = html;
 
         const file = upload.mock.calls[0][0];
         pending[0].resolve({ filePath: `upload/pasted/${file.name}`, url: "/media/x" });
@@ -751,5 +757,177 @@ describe("selection and clipboard variants", () => {
         expect(event.defaultPrevented).toBe(true);
         expect(upload).toHaveBeenCalledTimes(1);
         expect(editable.innerHTML).not.toContain("example.com");
+    });
+});
+
+describe("images added by a paste holding text", () => {
+    // The browser inserts the HTML of the paste at the start of the editor.
+    const pasteHtmlFirst = (editable: HTMLElement, text: string, html: string) => {
+        paste(editable, createClipboard({ text }));
+        editable.insertAdjacentHTML("afterbegin", html);
+    };
+
+    it.each([
+        ["before", pasteHtmlFirst],
+        ["after", pasteHtml],
+    ])("tells a copy of an existing image pasted %s it from the original", async (_, pasteWith) => {
+        const { uploader } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor(
+            $,
+            { "data-paste-image-mode": "Disabled" },
+            `<p id="old">Old<img src="${PngDataUrl}"></p>`,
+        );
+
+        pasteWith(editable, "New", `<p id="new">New<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+
+        expect(editable.querySelector("#old img")).not.toBeNull();
+        expect(editable.querySelector("#new img")).toBeNull();
+        expect(editable.querySelectorAll("[data-oc-paste-existing]")).toHaveLength(0);
+    });
+
+    it("keeps the existing images when the editor HTML is rewritten during the paste", async () => {
+        const { uploader } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, editor } = createEditor(
+            $,
+            { "data-paste-image-mode": "Disabled" },
+            `<p id="old">Old<img src="${PngDataUrl}"></p>`,
+        );
+
+        paste(editable, createClipboard({ text: "New" }));
+        editable.insertAdjacentHTML("beforeend", `<p id="new">New<img src="https://example.com/a.png"></p>`);
+        // As the allowTagsFromPaste plugin does after a paste.
+        const html = editable.innerHTML;
+        editable.innerHTML = html;
+        editor.syncTextarea();
+        expect(textarea.value).not.toContain("data-oc-paste-existing");
+        await waitForTimeouts();
+
+        expect(editable.querySelector("#old img")).not.toBeNull();
+        expect(editable.querySelector("#new img")).toBeNull();
+    });
+
+    it.each(["https://example.com/a.png", "/media/a.png", "file:///C:/Temp/image001.png", "blob:https://example.com/1"])(
+        "removes a pasted image from %s in Disabled mode",
+        async (src) => {
+            const { uploader } = createUploader();
+            const $ = loadTrumbowyg({ uploader });
+            const { editable, host } = createEditor($, { "data-paste-image-mode": "Disabled" });
+
+            pasteHtml(editable, "Text", `<p>Text<img src="${src}"></p>`);
+            await waitForTimeouts();
+
+            expect(editable.querySelector("img")).toBeNull();
+            expect(editable.textContent).toContain("Text");
+            expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
+        },
+    );
+
+    it("keeps the pasted images with a web address in Media mode, and removes the local ones", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, host } = createEditor($, mediaAttributes());
+
+        pasteHtml(
+            editable,
+            "Text",
+            `<p>Text<img id="web" src="https://example.com/a.png"><img id="relative" src="/media/a.png">` +
+                `<img id="file" src="file:///C:/Temp/image001.png"><img id="blob" src="blob:https://example.com/1"></p>`,
+        );
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).not.toHaveBeenCalled();
+        expect(Array.from(editable.querySelectorAll("img")).map((img) => img.id)).toEqual(["web", "relative"]);
+        expect(statusText(host)).toBe(
+            "The pasted images linking to files of this device were removed, as the site can't show them.",
+        );
+    });
+
+    it("uploads the data: images and reports the local ones it removed", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, host } = createEditor($, mediaAttributes());
+
+        pasteHtml(editable, "Text", `<p>Text<img src="${PngDataUrl}"><img src="file:///C:/Temp/image001.png"></p>`);
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).toHaveBeenCalledTimes(1);
+        expect(editable.querySelector("img")).toBeNull();
+        expect(editable.innerHTML).toContain("[image]");
+        expect(statusText(host)).toBe(
+            "The pasted images linking to files of this device were removed, as the site can't show them.",
+        );
+    });
+});
+
+describe("selection replaced by a paste, in the code view", () => {
+    const pasteOverSelection = (editable: HTMLElement, clipboard: DataTransfer) => {
+        const range = document.createRange();
+        range.selectNodeContents(editable.querySelector("p")!);
+        const selection = document.getSelection()!;
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const event = new Event("paste", { bubbles: true, cancelable: true });
+        Object.defineProperty(event, "clipboardData", { value: clipboard });
+        editable.dispatchEvent(event);
+    };
+
+    // As the code view button: the editor is written to the textarea, which is shown in its place.
+    const showCode = (editor: Any) => {
+        editor.syncTextarea();
+        editor.$box[0].classList.replace("trumbowyg-editor-visible", "trumbowyg-editor-hidden");
+    };
+
+    it("writes the selected content to the textarea while the image uploads", async () => {
+        const { uploader } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, editor } = createEditor($, mediaAttributes(), "<p>Selected text</p>");
+
+        pasteOverSelection(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+        editor.syncTextarea();
+
+        expect(editable.textContent).not.toContain("Selected text");
+        expect(textarea.value).toContain("Selected text");
+        expect(textarea.value).not.toContain("data-oc-paste");
+    });
+
+    it.each([
+        ["fails", (pending: Deferred) => pending.reject(new Error("Forbidden"))],
+        ["succeeds", (pending: Deferred) => pending.resolve({ filePath: "upload/pasted/a.png", url: "/media/a.png" })],
+    ])("keeps the selected content when the upload %s in the code view", async (_, complete) => {
+        const { uploader, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, editor } = createEditor($, mediaAttributes(), "<p>Selected text</p>");
+
+        pasteOverSelection(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+        showCode(editor);
+        complete(pending[0]);
+        await flush();
+
+        expect(textarea.value).toContain("Selected text");
+        expect(textarea.value).not.toContain("[image]");
+        expect(editable.textContent).toContain("Selected text");
+        expect(editable.querySelectorAll("[data-oc-paste]")).toHaveLength(0);
+    });
+
+    it("keeps the edits of the code view when the upload fails", async () => {
+        const { uploader, pending } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea, editor } = createEditor($, mediaAttributes(), "<p>Selected text</p>");
+
+        pasteOverSelection(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+        showCode(editor);
+        textarea.value = "<p>Selected text, edited</p>";
+        pending[0].reject(new Error("Forbidden"));
+        await flush();
+
+        expect(textarea.value).toBe("<p>Selected text, edited</p>");
     });
 });

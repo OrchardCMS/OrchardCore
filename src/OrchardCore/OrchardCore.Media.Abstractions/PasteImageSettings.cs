@@ -26,8 +26,10 @@ public class PasteImageSettings
     /// </summary>
     /// <param name="posted">The values posted by the settings editor.</param>
     /// <param name="saved">The settings saved before, whose folder is kept when the mode isn't
-    /// <see cref="PasteImageMode.Media"/>.</param>
-    /// <param name="settings">The settings to save, or <see langword="null"/> when the folder isn't valid.</param>
+    /// <see cref="PasteImageMode.Media"/>, or <see langword="null"/> when no settings were saved.</param>
+    /// <param name="settings">The settings to save, or <see langword="null"/> when the folder isn't valid, or when there
+    /// is nothing to save: the mode is <see cref="PasteImageMode.Default"/> and no settings were saved, so that saving a
+    /// definition doesn't add the default settings to it.</param>
     /// <returns><see langword="false"/> when the mode is <see cref="PasteImageMode.Media"/> and the folder isn't valid;
     /// otherwise, <see langword="true"/>.</returns>
     public static bool TryUpdate(PasteImageSettings posted, PasteImageSettings saved, out PasteImageSettings settings)
@@ -38,7 +40,7 @@ public class PasteImageSettings
 
         if (mode != PasteImageMode.Media)
         {
-            settings = new PasteImageSettings
+            settings = mode == PasteImageMode.Default && saved is null ? null : new PasteImageSettings
             {
                 Mode = mode,
                 Folder = saved?.Folder ?? DefaultFolder,
