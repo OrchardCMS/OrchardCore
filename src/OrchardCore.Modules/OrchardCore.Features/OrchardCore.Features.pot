@@ -116,7 +116,7 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Discard changes"
+msgid "Discard Changes"
 msgstr ""
 
 #. Format arguments: {0}: group.Category
@@ -199,7 +199,7 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Save and restart"
+msgid "Save and Restart"
 msgstr ""
 
 #: Views/Admin/Features.cshtml

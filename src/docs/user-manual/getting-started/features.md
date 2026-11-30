@@ -58,9 +58,9 @@ Click a feature named in the card to see its details instead. Close the card wit
 1. Open **Tools → Features** and find each feature to change.
 2. Turn its switch on or off. You can change as many features as you need before saving. The switch in the header of a category turns all the features of that category on or off at once.
 3. Click **Save**. A dialog lists the features that will be enabled and disabled.
-4. Click **Save and restart**.
+4. Click **Save and Restart**.
 
-The site restarts to apply the changes, which takes a few seconds, and a message at the top of the page confirms which features were enabled and disabled. Click **Discard changes** instead of **Save** to put every switch back as it was.
+The site restarts to apply the changes, which takes a few seconds, and a message at the top of the page confirms which features were enabled and disabled. Click **Discard Changes** instead of **Save** to put every switch back as it was.
 
 Until you save, the switches show the result of your changes:
 
