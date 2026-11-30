@@ -673,7 +673,7 @@ See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for g
 
 For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -686,6 +686,31 @@ This video creates an admin theme to restyle the admin.
 
 <!-- video:admin-theme-create -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ht6M2TWKLaU" title="Create an Admin Theme: Restyle the Admin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video localizes a module: its strings, plurals and their extraction.
+
+<!-- video:localization-in-modules -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Vm9EqEN3KBI" title="Localize a Module: Strings, Plurals and Extraction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates the strings of your scripts.
+
+<!-- video:localization-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 
