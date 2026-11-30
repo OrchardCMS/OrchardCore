@@ -21,11 +21,26 @@ A recipe is a file that changes a site in one go: it can turn on features, add c
 
 ## Find a recipe
 
-Open **Tools → Recipes**. The recipes are grouped under the name of the feature or theme that ships them, and each one shows its name, its tags and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
+Open **Tools → Recipes**. The recipes are grouped under a header with the name of the feature or theme that ships them, and each one shows its name, its tags and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
 
 ![The Recipes list](images/recipes.webp)
 
 The page lists the recipes of every module and theme of your installation, even when the feature or theme isn't turned on. It doesn't list setup recipes, nor recipes marked as hidden.
+
+## See the details of a recipe
+
+1. Open **Tools → Recipes** and find the recipe.
+2. Click its name, or anywhere on its row but its **Run** button.
+
+A card opens beside the list, or over it on a small screen, with:
+
+- its tags and description,
+- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, its **File**, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**,
+- under **Instructions**, what to do before or after running it, when its authors provide them: for example the recipes to run first, or the addresses to replace in it.
+
+![The details of the Media API — Standalone external app recipe beside the recipes list, with its instructions](images/recipe-details.webp)
+
+Read the instructions before you run a recipe. Close the card with its close button, or with the Esc key.
 
 ## Run a recipe
 

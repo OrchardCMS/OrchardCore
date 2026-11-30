@@ -11,8 +11,9 @@
                     @await DisplayAsync(Model.Checkbox)
                 </div>
             }
-            <div class="summary d-flex flex-column flex-md-row list-item-search-text">
-                <div class="me-2">
+            @* The name and the tags share a line, the tags wrapping after the name rather than squeezing it. *@
+            <div class="summary d-flex flex-wrap align-items-center column-gap-2 row-gap-1 list-item-search-text">
+                <div>
                     @if (Model.Content != null)
                     {
                         @await DisplayAsync(Model.Content)
@@ -21,13 +22,13 @@
 
                 @if (Model.Tags != null)
                 {
-                    <div class="tags me-1">
+                    <div class="tags">
                         @await DisplayAsync(Model.Tags)
                     </div>
                 }
                 @if (Model.Meta != null)
                 {
-                    <div class="metadata me-1">
+                    <div class="metadata">
                         @await DisplayAsync(Model.Meta)
                     </div>
                 }

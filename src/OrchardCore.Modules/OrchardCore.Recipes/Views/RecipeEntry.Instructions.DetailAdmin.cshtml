@@ -1,0 +1,25 @@
+@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.Recipes.Models
+
+@model ShapeViewModel<RecipeEntry>
+
+@{
+    var instructions = Model.Value.Instructions;
+}
+
+<section class="recipe-details-section">
+    <h3 class="recipe-details-heading">@T["Instructions"]</h3>
+    @if (instructions.Length == 1)
+    {
+        <p class="mb-0 text-break">@instructions[0]</p>
+    }
+    else
+    {
+        <ol class="recipe-instructions mb-0">
+            @foreach (var instruction in instructions)
+            {
+                <li class="text-break">@instruction</li>
+            }
+        </ol>
+    }
+</section>

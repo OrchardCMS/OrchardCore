@@ -50,4 +50,31 @@ public sealed class RecipesIndexTests : CmsTestBase<RecipesIndexTestsFixture>, I
         Assert.Empty(consoleErrors);
         await page.CloseAsync();
     }
+
+    [Fact]
+    public async Task RecipeName_Click_ShowsDetailsWithNameAndInstructions()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.GotoAndAssertOkAsync("/Admin/Recipes");
+
+        await page.Locator(".recipe-details-button[data-recipe-key$='media-api-standalone.recipe.json']").ClickAsync();
+
+        var details = page.Locator("#recipe-details");
+        await Assertions.Expect(details).ToBeVisibleAsync();
+        await Assertions.Expect(page.Locator("#recipe-details-title")).ToHaveTextAsync("Media API — Standalone external app");
+        await Assertions.Expect(details.Locator(".recipe-details-info code").First).ToHaveTextAsync("MediaApiStandalone");
+
+        // The instructions of the recipe are listed at the bottom of its details.
+        var instructions = details.Locator(".recipe-instructions li");
+        await Assertions.Expect(instructions.First).ToContainTextAsync("Media API — Bearer/PKCE");
+
+        await details.Locator(".recipe-details-close").ClickAsync();
+        await Assertions.Expect(details).Not.ToBeVisibleAsync();
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
 }

@@ -6,49 +6,73 @@
     <breadcrumb name="Recipes" title="@T["Recipes"]" />
 </zone>
 
-<div>
-    <div class="card text-bg-theme mb-3 position-sticky action-bar">
-        <div class="card-body">
-            <div class="row gx-2">
-                <div class="col">
-                    <div class="input-group">
-                        <input id="search-box" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-                    </div>
+<style asp-src="~/OrchardCore.Recipes/Styles/recipes-index.min.css" debug-src="~/OrchardCore.Recipes/Styles/recipes-index.css" at="Head"></style>
+
+<div id="recipes-filter" class="card text-bg-theme mb-3 position-sticky action-bar">
+    <div class="card-body">
+        <div class="row gx-2">
+            <div class="col">
+                <div class="input-group">
+                    <input id="search-box" class="form-control" placeholder="@T["Search"]" aria-label="@T["Search"]" type="search" autofocus autocomplete="off" />
+                    <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                 </div>
-                @if (Model.LayoutSelector != null)
-                {
-                    <div class="col-auto d-flex align-items-center">
-                        @await DisplayAsync(Model.LayoutSelector)
-                    </div>
-                }
             </div>
+            @if (Model.LayoutSelector != null)
+            {
+                <div class="col-auto d-flex align-items-center">
+                    @await DisplayAsync(Model.LayoutSelector)
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 recipes-layout"
+     data-loading="@T["Loading…"]"
+     data-load-error="@T["The details of this recipe could not be loaded."]">
+    <div class="col-12 col-lg recipes-list-column">
+        @* the form is necessary to generate an antiforgery token for the execute action *@
+        <form asp-action="Recipes">
+            @for (var i = 0; i < Model.Groups.Count; i++)
+            {
+                var group = Model.Groups[i];
+
+                <section class="recipe-group mb-3" data-filter-value="@group.FilterValue" aria-labelledby="recipe-group-title-@i">
+                    @* The header of the group, in both layouts: the name of the feature or theme shipping its recipes. *@
+                    <div class="recipe-group-header">
+                        <h3 id="recipe-group-title-@i" class="recipe-group-title">@group.Feature</h3>
+                    </div>
+
+                    @* The recipes of this feature are rendered by the AdminList shape using the configured layout. *@
+                    <admin-list name="@OrchardCore.Recipes.RecipesAdminList.Name" context="group.List"
+                                show-toolbar="false">
+                        <admin-list-list item-css-class="list-group-item" />
+                        <admin-list-grid>
+                            <admin-list-column name="Name" position="10" title="@T["Name"]" />
+                            <admin-list-column name="Tags" position="20" title="@T["Tags"]" width="auto" />
+                            <admin-list-column type="Actions" title="@T["Actions"]" />
+                        </admin-list-grid>
+                    </admin-list>
+                </section>
+            }
+        </form>
+
+        <div id="list-alert" class="alert alert-info my-3 d-none text-center" role="alert">
+            @T["Your search returned no results."]
         </div>
     </div>
 
-    @* the form is necessary to generate an antiforgery token for the execute action *@
-    <form asp-action="Recipes">
-        @foreach (var group in Model.Groups)
-        {
-            <div class="recipe-group list-management-group mb-3" data-filter-value="@group.FilterValue">
-                <h4 class="mb-2" data-filter-value="@group.FilterValue">@group.Feature</h4>
-
-                @* The recipes of this feature are rendered by the AdminList shape using the configured layout. *@
-                <admin-list name="@OrchardCore.Recipes.RecipesAdminList.Name" context="group.List"
-                            show-toolbar="false">
-                    <admin-list-list item-css-class="list-group-item" />
-                    <admin-list-grid>
-                        <admin-list-column name="Name" position="10" title="@T["Name"]" />
-                        <admin-list-column name="Tags" position="20" title="@T["Tags"]" width="auto" />
-                        <admin-list-column type="Actions" title="@T["Actions"]" />
-                    </admin-list-grid>
-                </admin-list>
+    @* The details of the selected recipe: a card beside the list on large screens, a panel over it on small ones. *@
+    <div class="col-12 col-lg-5 col-xl-4 recipes-details-column d-lg-none">
+        <div id="recipe-details" class="offcanvas-lg offcanvas-end recipes-details" tabindex="-1" aria-labelledby="recipe-details-title">
+            <div class="card recipes-details-card">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <h2 id="recipe-details-title" class="h5 mb-0 flex-grow-1 text-truncate"></h2>
+                    <button type="button" class="btn-close recipe-details-close" aria-label="@T["Close the details"]"></button>
+                </div>
+                <div id="recipe-details-body" class="card-body" aria-live="polite"></div>
             </div>
-        }
-    </form>
-
-    <div id="list-alert" class="alert alert-info my-3 d-none text-center" role="alert">
-        @T["Your search returned no results."]
+        </div>
     </div>
 </div>
 

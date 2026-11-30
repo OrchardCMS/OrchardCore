@@ -108,6 +108,16 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
+msgid "Close the details"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.Index"
+msgid "Loading…"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.Index"
 msgid "Name"
 msgstr ""
 
@@ -124,6 +134,11 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
 msgid "Tags"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.Index"
+msgid "The details of this recipe could not be loaded."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -169,4 +184,69 @@ msgstr ""
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
 msgid "Tag"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Author"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Categories"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Copied"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Copy the recipe name"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "File"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Name"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Shipped by"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Technical details"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Version"
+msgstr ""
+
+#: Views/RecipeEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
+msgid "Website"
+msgstr ""
+
+#: Views/RecipeEntry.Instructions.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Instructions.DetailAdmin"
+msgid "Instructions"
+msgstr ""
+
+#: Views/RecipeEntry.Overview.DetailAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Overview.DetailAdmin"
+msgid "This recipe has no description."
 msgstr ""

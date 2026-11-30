@@ -1,0 +1,146 @@
+// The recipes page: the recipes grouped by the feature shipping them, and the details of the selected recipe beside
+// them. Colors use the admin theme and Bootstrap color-mode variables so light and dark themes are both covered.
+
+// A group is a card whose first row is its header, the name of the feature shipping its recipes, styled like the
+// column headers of the admin lists and tables. In the Grid layout, it replaces the column headers.
+.recipe-group {
+    border-radius: var(--ta-radius);
+    box-shadow: var(--ta-shadow);
+
+    > form > .admin-list-list,
+    > .admin-list-list,
+    > .admin-list-grid {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+        box-shadow: none;
+    }
+
+    .admin-list-grid-header {
+        display: none !important;
+    }
+}
+
+.recipe-group-header {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--ta-row-padding-y, 0.5rem) var(--ta-surface-padding-x, 1rem);
+    background-color: var(--ta-list-header-bg);
+    border: var(--bs-border-width) solid var(--ta-border);
+    border-bottom: 0;
+    border-start-start-radius: var(--ta-radius);
+    border-start-end-radius: var(--ta-radius);
+
+    .recipe-group-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: var(--ta-font-weight-strong);
+        color: var(--bs-emphasis-color);
+    }
+}
+
+// The rows open the details of their recipe.
+.recipe-group [data-recipe-key] {
+    cursor: pointer;
+
+    &.recipe-row-selected {
+        background-color: var(--bs-primary-bg-subtle);
+    }
+}
+
+// The name of a recipe, a button opening its details that reads as the title of the row. Above the specificity of
+// .btn-link, which can load after this stylesheet.
+.btn.recipe-details-button {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    --bs-btn-border-width: 0;
+    --bs-btn-color: var(--bs-emphasis-color);
+    --bs-btn-hover-color: var(--bs-link-hover-color);
+    --bs-btn-active-color: var(--bs-link-hover-color);
+    font-weight: 600;
+    text-align: start;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+
+// The description takes its own line under the name and the tags, a little apart from them.
+.recipe-description {
+    margin-top: 0.25rem;
+    line-height: 1.45;
+}
+
+// The details of the selected recipe.
+.recipes-details-card .card-header {
+    background-color: transparent;
+}
+
+.recipe-details-section + .recipe-details-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+
+// Above the admin theme's own size for the headings of the content.
+.recipes-details .recipe-details-heading {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+.recipe-details-info {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.375rem 1rem;
+
+    dt {
+        font-weight: 500;
+        color: var(--bs-secondary-color);
+    }
+
+    dd {
+        margin: 0;
+        min-width: 0;
+    }
+}
+
+.recipe-instructions {
+    padding-inline-start: 1.25rem;
+
+    > li + li {
+        margin-top: 0.5rem;
+    }
+}
+
+// On large screens the details are a card beside the list, kept in view under the search bar while the list scrolls.
+@media (min-width: 992px) {
+    .recipes-details {
+        position: sticky;
+        top: calc(var(--oc-top-nav-height, 0px) + var(--recipes-sticky-offset, 0px) + 1rem);
+    }
+
+    .recipes-details-card {
+        max-height: calc(100vh - var(--oc-top-nav-height, 0px) - var(--recipes-sticky-offset, 0px) - 2rem);
+
+        .card-body {
+            overflow-y: auto;
+        }
+    }
+}
+
+// On small screens they are a panel over the list.
+@media (max-width: 991.98px) {
+    .recipes-details-card {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+
+        .card-body {
+            overflow-y: auto;
+        }
+    }
+}
