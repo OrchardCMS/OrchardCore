@@ -94,6 +94,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             await Assertions.Expect(toggle).ToHaveAttributeAsync("aria-expanded", "true");
             await Assertions.Expect(actions.Locator("a[title='Create German (Germany)']")).ToBeVisibleAsync();
 
+            await localizations.EvaluateAsync("element => element.scrollIntoView({ block: 'center' })");
             await localizations.ClickAsync();
             await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
             await Assertions.Expect(toggle).ToHaveAttributeAsync("aria-expanded", "true");
