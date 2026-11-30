@@ -213,7 +213,7 @@ Administrators decide which of these tools everyone sees.
 | **Enable Admin Menu filter** | Shows the **Filter** box above the admin menu. Off by default. |
 | **Enable quick navigation** | Shows the quick navigation button and turns on **Ctrl+K**. On by default. |
 | **Display New menu** | Adds a **New** section to the admin menu, with one link per content type you can create, so you can start a content item from anywhere. Off by default. |
-| **Display titles in top bar** | Shows each page's title in the top bar instead of above the content. Off by default. |
+| **Display titles in top bar** | Shows each page's title in the top bar instead of above the content. On by default. |
 | **Show breadcrumb** | Shows the breadcrumb on admin pages. On by default. |
 | **Navigation menu behavior** | **Focused** (the default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. |
 | **List layout** | The layout every list starts with: **List** or **Grid**. **Use configuration default** keeps the layout your IT team set up, which is **List** unless they changed it. |
