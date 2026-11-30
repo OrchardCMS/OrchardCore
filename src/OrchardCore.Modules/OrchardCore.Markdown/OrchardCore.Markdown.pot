@@ -138,7 +138,7 @@ msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
-msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved. Ignored images are reported to the user."
+msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved."
 msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
@@ -213,7 +213,7 @@ msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
-msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved. Ignored images are reported to the user."
+msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved."
 msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml

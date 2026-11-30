@@ -137,7 +137,7 @@ part or the field.
 |---|---|---|
 | `0` (`Default`) | **Not inserted (default)** | The editor keeps EasyMDE's own behavior, which doesn't insert the pasted images. |
 | `1` (`Media`) | **Upload to the Media library** | The images are uploaded to `Folder` and inserted as `[image]` shortcodes, like the **Insert Image** button does. |
-| `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. |
+| `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. The settings only offer this mode to an editor already in it, e.g. set by a recipe, since the editor doesn't insert pasted images in `Default` mode either. |
 
 Only a paste holding image files and no text is handled; a paste that also holds text is pasted as text. Dropped files
 are left to the editor.
