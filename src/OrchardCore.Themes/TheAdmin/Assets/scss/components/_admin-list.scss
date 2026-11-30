@@ -96,22 +96,25 @@ $oc-admin-list-stack-width: 48rem;
 
 /*
  The filters of a list (selectors of content type, status, sort, ...). A button group doesn't wrap by default, so on a
- narrow screen the last filters ran off the screen: they now flow onto a new line instead. In the toolbar, the count
- and the filters share a row that wraps, so the filters drop under the count when they don't fit beside it.
+ narrow screen the last filters ran off the screen: they flow onto a new line instead. In the toolbar, the count and
+ the filters share a row that wraps, so the filters drop under the count when they don't fit beside it. A wider screen
+ keeps them on one line, where the selectors shrink to the space they have.
 */
-.btn-group.filter {
-    flex-wrap: wrap;
-    max-width: 100%;
-    row-gap: 0.5rem;
-}
+@media (max-width: 767.98px) {
+    .btn-group.filter {
+        flex-wrap: wrap;
+        max-width: 100%;
+        row-gap: 0.5rem;
+    }
 
-.admin-list-toolbar-content > .row {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
+    .admin-list-toolbar-content > .row {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
 
-    > .col {
-        flex: 1 1 auto;
-        width: auto;
+        > .col {
+            flex: 1 1 auto;
+            width: auto;
+        }
     }
 }
 
@@ -121,7 +124,7 @@ $oc-admin-list-stack-width: 48rem;
  columns can shrink, and the text and badges of its summary wrap inside them.
 */
 .admin-list-list > .list-group-item {
-    .row > .col,
+    .row > [class*="col"],
     .title,
     .summary {
         min-width: 0;
