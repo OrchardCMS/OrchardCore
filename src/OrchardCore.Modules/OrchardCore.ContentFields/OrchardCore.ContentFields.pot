@@ -988,11 +988,6 @@ msgstr ""
 
 #: Views/HtmlFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
-msgid "Pasted images"
-msgstr ""
-
-#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
-msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
 msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
 msgstr ""
 
@@ -1004,6 +999,11 @@ msgstr ""
 #: Views/HtmlFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
 msgid "What the Wysiwyg and Trumbowyg editors do with the images pasted from the clipboard. Inline images are saved as Base64 data, which the HTML sanitizer removes when the content is displayed. Uploaded images are kept in the Media library, even when the content isn't saved."
+msgstr ""
+
+#: Views/HtmlFieldPasteImageSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.HtmlFieldPasteImageSettings.Edit"
+msgid "When an image is pasted"
 msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml

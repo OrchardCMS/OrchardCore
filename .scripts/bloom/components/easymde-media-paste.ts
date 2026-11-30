@@ -35,6 +35,7 @@ interface TextMarker {
 export interface EasyMdeCodeMirror {
     on(event: "paste", handler: (cm: EasyMdeCodeMirror, event: ClipboardEvent) => void): void;
     getCursor(start?: "from" | "to" | "head" | "anchor"): Position;
+    getSelection(): string;
     replaceSelection(text: string): void;
     replaceRange(text: string, from: Position, to?: Position): void;
     markText(from: Position, to: Position, options?: { atomic?: boolean; className?: string }): TextMarker;
@@ -98,11 +99,20 @@ const uploadPastedImages = async (
     }
 
     const form = editor.element.closest("form");
+    // The text the paste replaces is put back in place of the first image that can't be inserted, so that a failed
+    // paste doesn't lose it.
+    let replaced = cm.getSelection();
     const markers = insertPlaceholders(cm, files.length);
     const errors: string[] = [];
     let uploaded = 0;
 
-    acquireForm(form, (message) => status([message], SeverityLevel.Warn));
+    const dropMarker = (marker: TextMarker) => {
+        if (replaceMarker(cm, marker, replaced)) {
+            replaced = "";
+        }
+    };
+
+    acquireForm(form, editor, (message) => status([message], SeverityLevel.Warn));
     status([localize("PasteUploading")], SeverityLevel.Info);
 
     try {
@@ -111,7 +121,7 @@ const uploadPastedImages = async (
             const invalid = validateFile(files[i]);
 
             if (invalid) {
-                replaceMarker(cm, markers[i], "");
+                dropMarker(markers[i]);
                 errors.push(invalid);
                 continue;
             }
@@ -127,13 +137,13 @@ const uploadPastedImages = async (
                     errors.push(localize("PasteNotInserted", result.filePath));
                 }
             } catch (error) {
-                replaceMarker(cm, markers[i], "");
+                dropMarker(markers[i]);
                 errors.push(localize("PasteUploadFailed", error instanceof Error ? error.message : String(error)));
             }
         }
     } finally {
         markers.forEach((marker) => replaceMarker(cm, marker, ""));
-        releaseForm(form);
+        releaseForm(form, editor);
     }
 
     if (errors.length > 0) {

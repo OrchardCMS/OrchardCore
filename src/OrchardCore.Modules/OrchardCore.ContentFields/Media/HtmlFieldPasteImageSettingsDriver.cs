@@ -31,14 +31,14 @@ internal sealed class HtmlFieldPasteImageSettingsDriver : ContentPartFieldDefini
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)
     {
-        var editor = partFieldDefinition.Editor();
+        // The card is posted for every editor, hidden for the ones without the setting, and the definition passed here
+        // still has the editor saved before this post: the settings are saved whatever the editor, when they are posted.
+        var model = new PasteImageSettings();
 
-        if (editor is "Wysiwyg" or "Trumbowyg")
+        await context.Updater.TryUpdateModelAsync(model, Prefix);
+
+        if (context.Updater.ModelState.ContainsKey($"{Prefix}.{nameof(model.Mode)}"))
         {
-            var model = new PasteImageSettings();
-
-            await context.Updater.TryUpdateModelAsync(model, Prefix);
-
             if (PasteImageSettings.TryUpdate(model, partFieldDefinition.GetSettings<PasteImageSettings>(), out var settings))
             {
                 context.Builder.WithSettings(settings);

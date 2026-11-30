@@ -5,7 +5,7 @@
 
     // The Wysiwyg editor always inserts the shortcodes of the media, the Trumbowyg editor as configured.
     var insertWithUrl = Model.Metadata.Type == "HtmlBodyPart_Edit__Trumbowyg" &&
-        typePartDefinition.GetSettings<HtmlBodyPartTrumbowygEditorSettings>().InsertMediaWithUrl;
+        typePartDefinition?.GetSettings<HtmlBodyPartTrumbowygEditorSettings>().InsertMediaWithUrl == true;
 }
 
 @if (pasteImageSettings.Mode == PasteImageMode.Default)

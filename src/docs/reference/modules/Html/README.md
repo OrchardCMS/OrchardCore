@@ -119,8 +119,10 @@ saved, and it is kept when the mode is changed.
 
 In `Media` and `Disabled` modes:
 
-- Only a paste holding image files and no text is handled. A paste that also holds text, such as a selection copied
-  from Word or a web page, is pasted by the editor as usual, without the Base64 images of `pasteImage`.
+- A paste holding image files and no text, such as a screenshot, is handled instead of the editor.
+- A paste that also holds text, such as a selection copied from Word or a web page, is pasted by the editor as usual,
+  without the Base64 images of `pasteImage`. The images its HTML carries as `data:` URLs, as Word does, are then
+  uploaded in `Media` mode and removed in `Disabled` mode. The images it links to other sites are left as they are.
 - The PNG, JPEG, GIF, WebP and BMP images are accepted. The other types, and the images larger than the
   `MaxFileSize` of the [Media options](../Media/README.md#configuration), are reported and not uploaded.
 

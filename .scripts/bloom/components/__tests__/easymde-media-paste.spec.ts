@@ -195,6 +195,23 @@ describe("initEasyMdeMediaPaste", () => {
         expect(statusText(host)).toBe("The pasted image could not be uploaded: Forbidden");
     });
 
+    it("puts back the text a failed paste replaced", async () => {
+        const { uploader, pending } = createUploader({ manual: true });
+        const { cm, host } = createEditor(mediaAttributes, uploader, "Hello World");
+
+        cm.setSelection(cm.posFromIndex(6), cm.posFromIndex(11));
+        paste(cm, createClipboard({ files: [imageFile(), imageFile()] }));
+        expect(cm.getValue()).toBe("Hello ……");
+
+        pending[0].reject(new Error("Forbidden"));
+        await flush();
+        pending[1].reject(new Error("Forbidden"));
+        await flush();
+
+        expect(cm.getValue()).toBe("Hello World");
+        expect(statusText(host)).toBe("The pasted image could not be uploaded: Forbidden The pasted image could not be uploaded: Forbidden");
+    });
+
     it("keeps the uploaded file when its placeholder was deleted while uploading", async () => {
         const { uploader, pending } = createUploader({ manual: true });
         const { cm, host } = createEditor(mediaAttributes, uploader);
