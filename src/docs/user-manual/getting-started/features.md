@@ -241,7 +241,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | --- | --- | --- |
 | **Admin** (`OrchardCore.Admin`) | Provides the admin: the dashboard, the admin menu and the screens where you manage the site. | [Find your way around](finding-your-way.md), [General settings](../settings/general.md) |
 | **Auto Setup** (`OrchardCore.AutoSetup`) | Sets up a new site or tenant automatically from configuration, without anyone filling in the setup screen. Your IT team sets it up. | [Set up a site](setting-up-a-site.md) |
-| **Features** (`OrchardCore.Features`) | Always on. Lets administrators turn features on and off in **Tools → Features**. | [This page](#turn-a-feature-on) |
+| **Features** (`OrchardCore.Features`) | Always on. Lets administrators turn features on and off in **Tools → Features**. | [This page](#turn-features-on-or-off) |
 | **Health Checks** (`OrchardCore.HealthChecks`) | Gives the site an address that monitoring tools call to check it is up. No screen of its own; your IT team sets it up. | [Developer tools](../settings/developer-tools.md) |
 | **Home Route** (`OrchardCore.HomeRoute`) | Remembers which content item is the home page, chosen with Set as homepage in the item's editor. No screen of its own. | [Titles, URLs and the home page](../content/urls-and-homepage.md) |
 | **Orchard Diagnostics** (`OrchardCore.Diagnostics`) | Shows visitors a friendly error page in the site's theme, such as Not Found, instead of a technical error. No settings. | [General settings](../settings/general.md) |
