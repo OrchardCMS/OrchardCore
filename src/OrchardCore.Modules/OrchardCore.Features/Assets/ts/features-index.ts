@@ -1,5 +1,13 @@
+// confirmDialog is a global defined by TheAdmin's own script, loaded on every admin page.
+declare const confirmDialog: (options: Record<string, unknown> & { callback: (response: boolean) => void }) => void;
+
 const EscapeKey = "Escape";
+const LargeScreenQuery = window.matchMedia("(min-width: 992px)");
+
 const searchBox = document.getElementById("search-box") as HTMLInputElement | null;
+const filterForm = document.getElementById("features-filter");
+const form = document.getElementById("features-form") as HTMLFormElement | null;
+const layout = document.querySelector<HTMLElement>(".features-layout");
 const featureGroups = Array.from(document.querySelectorAll<HTMLElement>(".feature-group"));
 const featureItems = featureGroups.flatMap((featureGroup) =>
     Array.from(featureGroup.querySelectorAll<HTMLElement>("[data-filter-value]")),
@@ -8,67 +16,25 @@ const visibilityFilter = document.getElementById("visibility-filter") as HTMLSel
 const statusFilter = document.getElementById("status-filter") as HTMLSelectElement | null;
 const listAlert = document.getElementById("list-alert");
 const featuresSummary = document.getElementById("list-summary");
-const bulkActionInput = document.querySelector<HTMLInputElement>("input[name='BulkAction']");
-const bulkActionSubmit = document.querySelector<HTMLInputElement>("input[name='submit.BulkAction']");
-const bulkActionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-action]"));
-const badgeShowMoreButtons = Array.from(document.querySelectorAll<HTMLElement>(".badge-show-more"));
-const featureGroupSelectAllCheckboxes = Array.from(
-    document.querySelectorAll<HTMLInputElement>(".list-group-select-all"),
-);
+
+const changesContainer = document.getElementById("features-changes");
+const pendingSummary = document.getElementById("features-pending-summary");
+const saveButton = document.getElementById("features-save") as HTMLButtonElement | null;
+const discardButton = document.getElementById("features-discard") as HTMLButtonElement | null;
+
+const detailsColumn = document.querySelector<HTMLElement>(".features-details-column");
+const detailsPanel = document.getElementById("feature-details");
+const detailsTitle = document.getElementById("feature-details-title");
+const detailsBody = document.getElementById("feature-details-body");
+
+const text = form?.dataset ?? {};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Filters
+// ---------------------------------------------------------------------------------------------------------------
 
 function isVisible(element: Element) {
     return !element.classList.contains("d-none");
-}
-
-function getVisibleFeatureItemCheckboxes(featureGroup: HTMLElement) {
-    return Array.from(featureGroup.querySelectorAll<HTMLInputElement>("input[name='featureIds']")).filter(
-        (checkbox) => {
-            const featureItem = checkbox.closest("[data-filter-value]");
-
-            return featureItem !== null && isVisible(featureItem);
-        },
-    );
-}
-
-function updateFeatureGroupSelectAllState(featureGroup: HTMLElement) {
-    const featureGroupSelectAllCheckbox = featureGroup.querySelector<HTMLInputElement>(".list-group-select-all");
-    const featureGroupToggleContainer = featureGroup.querySelector<HTMLElement>(".list-group-select-all-container");
-
-    if (!featureGroupSelectAllCheckbox || !featureGroupToggleContainer) {
-        return;
-    }
-
-    const visibleFeatureCheckboxes = getVisibleFeatureItemCheckboxes(featureGroup);
-    const hasVisibleFeatureCheckboxes = visibleFeatureCheckboxes.length > 0;
-    const allVisibleFeatureCheckboxesChecked =
-        hasVisibleFeatureCheckboxes && visibleFeatureCheckboxes.every((checkbox) => checkbox.checked);
-    const hasAnyVisibleFeatureCheckboxChecked = visibleFeatureCheckboxes.some((checkbox) => checkbox.checked);
-    const featureGroupSelectAllLabel = featureGroup.querySelector<HTMLElement>(".list-group-select-all-label");
-    const featureGroupSelectAllText = featureGroup.querySelector<HTMLElement>(".list-group-select-all-text");
-
-    const isHidden = !hasVisibleFeatureCheckboxes;
-    featureGroupToggleContainer.classList.toggle("d-none", isHidden);
-
-    let nextListItem = featureGroupToggleContainer.closest("li")?.nextElementSibling;
-    while (nextListItem && nextListItem.tagName !== "LI") {
-        nextListItem = nextListItem.nextElementSibling;
-    }
-
-    if (nextListItem) {
-        nextListItem.classList.toggle("first-child-visible", isHidden);
-    }
-
-    featureGroupSelectAllCheckbox.disabled = isHidden;
-    featureGroupSelectAllCheckbox.checked = allVisibleFeatureCheckboxesChecked;
-    featureGroupSelectAllCheckbox.indeterminate = hasAnyVisibleFeatureCheckboxChecked && !allVisibleFeatureCheckboxesChecked;
-
-    if (featureGroupSelectAllLabel && featureGroupSelectAllText) {
-        const selectAllText = featureGroupSelectAllLabel.dataset.selectAllText ?? "";
-        featureGroupSelectAllText.textContent = selectAllText.replace(
-            "__COUNT__",
-            visibleFeatureCheckboxes.length.toString(),
-        );
-    }
 }
 
 function refreshVisibleItemClasses() {
@@ -116,7 +82,6 @@ function applyFilters() {
         const hasVisibleFeatures = featureGroup.querySelector("[data-filter-value]:not(.d-none)") !== null;
 
         featureGroup.classList.toggle("d-none", !hasVisibleFeatures);
-        updateFeatureGroupSelectAllState(featureGroup);
     });
 
     refreshVisibleItemClasses();
@@ -149,70 +114,542 @@ searchBox?.addEventListener("keydown", (e) => {
 searchBox?.addEventListener("input", applyFilters);
 searchBox?.addEventListener("search", applyFilters);
 
+filterForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    applyFilters();
+});
+
 document.querySelectorAll<HTMLElement>(".selectpicker.nosubmit").forEach((element) => {
     element.addEventListener("changed.bs.select", applyFilters);
 });
 
-bulkActionLinks.forEach((link) =>
-    link.addEventListener("click", (e) => {
+// ---------------------------------------------------------------------------------------------------------------
+// Switches
+//
+// The switches show the state of every feature once the changes are saved. A change is only kept for the switches
+// the user turned (the explicit changes); the features they turn on or off with them, their dependencies when one
+// is enabled and the features depending on it when one is disabled, follow, as the server applies them the same way.
+// ---------------------------------------------------------------------------------------------------------------
+
+interface Feature {
+    id: string;
+    name: string;
+    row: HTMLElement;
+    toggle: HTMLInputElement;
+    badge: HTMLElement | null;
+    dependencies: string[];
+    dependents: string[];
+    wasEnabled: boolean;
+    isLocked: boolean;
+}
+
+interface Change {
+    enabled: boolean;
+    // The feature whose switch was turned, the feature itself when it was turned.
+    cause: string;
+}
+
+const features = new Map<string, Feature>();
+
+// The row of the list holding an element: the rows are the elements the search filters.
+function rowOf(element: Element | null | undefined) {
+    return element?.closest<HTMLElement>("[data-filter-value]") ?? null;
+}
+
+document.querySelectorAll<HTMLInputElement>(".feature-switch").forEach((toggle) => {
+    const id = toggle.dataset.featureId ?? "";
+    const row = rowOf(toggle);
+
+    if (!id || !row) {
+        return;
+    }
+
+    features.set(id, {
+        id,
+        name: toggle.dataset.featureName ?? id,
+        row,
+        toggle,
+        badge: row.querySelector<HTMLElement>(".feature-pending"),
+        dependencies: (row.dataset.dependencies ?? "").split(" ").filter((dependency) => dependency !== ""),
+        dependents: [],
+        wasEnabled: toggle.defaultChecked,
+        // A switch that can't be turned and stays on, unless the feature follows the features depending on it.
+        isLocked: toggle.disabled && toggle.defaultChecked && row.dataset.isOnDemand !== "true",
+    });
+});
+
+features.forEach((feature) => {
+    feature.dependencies.forEach((dependency) => features.get(dependency)?.dependents.push(feature.id));
+});
+
+// The switches the user turned, by feature id.
+const explicitChanges = new Map<string, boolean>();
+
+function computeChanges() {
+    const states = new Map<string, boolean>();
+    const causes = new Map<string, string>();
+
+    features.forEach((feature) => states.set(feature.id, feature.wasEnabled));
+
+    // Disabled first, then enabled, as the server does.
+    explicitChanges.forEach((enabled, id) => {
+        if (enabled) {
+            return;
+        }
+
+        states.set(id, false);
+        causes.set(id, id);
+
+        features.get(id)?.dependents.forEach((dependent) => {
+            if (states.get(dependent)) {
+                states.set(dependent, false);
+
+                if (!causes.has(dependent)) {
+                    causes.set(dependent, id);
+                }
+            }
+        });
+    });
+
+    explicitChanges.forEach((enabled, id) => {
+        if (!enabled) {
+            return;
+        }
+
+        states.set(id, true);
+        causes.set(id, id);
+
+        features.get(id)?.dependencies.forEach((dependency) => {
+            if (!states.get(dependency)) {
+                states.set(dependency, true);
+                causes.set(dependency, id);
+            }
+        });
+    });
+
+    const changes = new Map<string, Change>();
+
+    states.forEach((enabled, id) => {
+        if (enabled !== features.get(id)?.wasEnabled) {
+            changes.set(id, { enabled, cause: causes.get(id) ?? id });
+        }
+    });
+
+    return changes;
+}
+
+let currentChanges = new Map<string, Change>();
+
+function format(template: string | undefined, values: Record<string, string>) {
+    let result = template ?? "";
+
+    Object.entries(values).forEach(([key, value]) => {
+        result = result.replace(key, value);
+    });
+
+    return result;
+}
+
+function nameOf(id: string) {
+    return features.get(id)?.name ?? id;
+}
+
+function pendingBadgeText(id: string, change: Change) {
+    if (change.cause === id) {
+        return change.enabled ? text.willEnable : text.willDisable;
+    }
+
+    return format(change.enabled ? text.enabledWith : text.disabledWith, { __NAME__: nameOf(change.cause) });
+}
+
+function pendingDetailsText(id: string, change: Change) {
+    if (change.cause === id) {
+        return change.enabled ? text.pendingEnable : text.pendingDisable;
+    }
+
+    return format(change.enabled ? text.pendingEnabledWith : text.pendingDisabledWith, { __NAME__: nameOf(change.cause) });
+}
+
+function render() {
+    currentChanges = computeChanges();
+
+    features.forEach((feature) => {
+        const change = currentChanges.get(feature.id);
+        feature.toggle.checked = change ? change.enabled : feature.wasEnabled;
+        feature.row.classList.toggle("feature-row-pending", change !== undefined);
+
+        if (feature.badge && !feature.badge.classList.contains("feature-pending-locked")) {
+            feature.badge.textContent = change ? (pendingBadgeText(feature.id, change) ?? "") : "";
+            feature.badge.classList.toggle("d-none", change === undefined);
+        }
+    });
+
+    // The features the server is asked to change, their dependencies and dependents follow.
+    if (changesContainer) {
+        changesContainer.replaceChildren();
+
+        explicitChanges.forEach((enabled, id) => {
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = enabled ? "EnableIds" : "DisableIds";
+            input.value = id;
+            changesContainer.appendChild(input);
+        });
+    }
+
+    const count = currentChanges.size;
+
+    if (pendingSummary) {
+        pendingSummary.textContent =
+            count === 0 ? "" : count === 1 ? (text.oneChange ?? "") : format(text.manyChanges, { __COUNT__: count.toString() });
+    }
+
+    if (saveButton) {
+        saveButton.disabled = count === 0;
+    }
+
+    if (discardButton) {
+        discardButton.disabled = count === 0;
+    }
+
+    renderDetailsPending();
+}
+
+function showLockedMessage(feature: Feature, lockedBy: Feature) {
+    const badge = feature.badge;
+
+    if (!badge) {
+        return;
+    }
+
+    badge.textContent = format(text.locked, { __NAME__: lockedBy.name });
+    badge.classList.remove("d-none", "text-bg-warning");
+    badge.classList.add("text-bg-danger", "feature-pending-locked");
+
+    window.setTimeout(() => {
+        badge.classList.remove("text-bg-danger", "feature-pending-locked");
+        badge.classList.add("text-bg-warning");
+        render();
+    }, 4000);
+}
+
+function setFeatureState(feature: Feature, enabled: boolean) {
+    if (!enabled) {
+        // A feature can't be disabled while a feature that can't be disabled depends on it.
+        const lockedBy = feature.dependents
+            .map((dependent) => features.get(dependent))
+            .find((dependent) => dependent?.isLocked);
+
+        if (lockedBy) {
+            showLockedMessage(feature, lockedBy);
+            render();
+
+            return;
+        }
+    }
+
+    if (enabled === feature.wasEnabled) {
+        explicitChanges.delete(feature.id);
+    } else {
+        explicitChanges.set(feature.id, enabled);
+    }
+
+    // A change undoes the changes it contradicts: disabling a feature undoes enabling the features depending on it,
+    // and enabling a feature undoes disabling the features it depends on.
+    explicitChanges.forEach((otherEnabled, otherId) => {
+        if (otherId === feature.id || otherEnabled === enabled) {
+            return;
+        }
+
+        const other = features.get(otherId);
+
+        if (!enabled && other?.dependencies.includes(feature.id)) {
+            explicitChanges.delete(otherId);
+        }
+
+        if (enabled && feature.dependencies.includes(otherId)) {
+            explicitChanges.delete(otherId);
+        }
+    });
+
+    render();
+}
+
+features.forEach((feature) => {
+    feature.toggle.addEventListener("change", () => setFeatureState(feature, feature.toggle.checked));
+});
+
+discardButton?.addEventListener("click", () => {
+    explicitChanges.clear();
+    render();
+});
+
+function escapeHtml(value: string) {
+    const element = document.createElement("span");
+    element.textContent = value;
+
+    return element.innerHTML;
+}
+
+function listHtml(title: string | undefined, ids: string[]) {
+    if (ids.length === 0) {
+        return "";
+    }
+
+    const items = ids
+        .map((id) => nameOf(id))
+        .sort((a, b) => a.localeCompare(b))
+        .map((name) => `<li>${escapeHtml(name)}</li>`)
+        .join("");
+
+    return `<span class="d-block fw-semibold">${escapeHtml(title ?? "")}</span><ul class="mb-3">${items}</ul>`;
+}
+
+let confirmed = false;
+
+form?.addEventListener("submit", (e) => {
+    if (confirmed) {
+        return;
+    }
+
+    e.preventDefault();
+
+    if (currentChanges.size === 0) {
+        return;
+    }
+
+    const enabledIds = Array.from(currentChanges).filter(([, change]) => change.enabled).map(([id]) => id);
+    const disabledIds = Array.from(currentChanges).filter(([, change]) => !change.enabled).map(([id]) => id);
+
+    confirmDialog({
+        title: escapeHtml(text.confirmTitle ?? ""),
+        message:
+            listHtml(text.confirmEnable, enabledIds) +
+            listHtml(text.confirmDisable, disabledIds) +
+            `<span class="d-block text-body-secondary">${escapeHtml(text.confirmRestart ?? "")}</span>`,
+        okText: escapeHtml(text.confirmOk ?? ""),
+        cancelText: escapeHtml(text.confirmCancel ?? ""),
+        okClass: "btn-primary",
+        cancelClass: "btn-secondary",
+        callback: (response: boolean) => {
+            if (!response) {
+                return;
+            }
+
+            confirmed = true;
+
+            // The name of the submit button selects the action on the server.
+            const input = document.createElement("input");
+            input.type = "hidden";
+            input.name = saveButton?.name ?? "submit.Save";
+            input.value = saveButton?.value ?? "submit.Save";
+            form.appendChild(input);
+            form.submit();
+        },
+    });
+});
+
+// Leaving the page would lose the changes that are not saved.
+window.addEventListener("beforeunload", (e) => {
+    if (!confirmed && currentChanges.size > 0) {
         e.preventDefault();
+    }
+});
 
-        if (!bulkActionInput || !bulkActionSubmit) {
+// ---------------------------------------------------------------------------------------------------------------
+// Details
+// ---------------------------------------------------------------------------------------------------------------
+
+const detailsCache = new Map<string, string>();
+let selectedFeatureId: string | null = null;
+let detailsRequest = 0;
+
+function detailsButtonOf(id: string) {
+    return document.querySelector<HTMLButtonElement>(`.feature-details-button[data-feature-id="${CSS.escape(id)}"]`);
+}
+
+function renderDetailsPending() {
+    const pending = detailsBody?.querySelector<HTMLElement>(".feature-details-pending");
+
+    if (!pending || !selectedFeatureId) {
+        return;
+    }
+
+    const change = currentChanges.get(selectedFeatureId);
+    pending.textContent = change ? (pendingDetailsText(selectedFeatureId, change) ?? "") : "";
+    pending.classList.toggle("d-none", change === undefined);
+}
+
+function updateStickyOffset() {
+    // The card stays under the filter bar, which sticks under the top bar.
+    layout?.style.setProperty("--features-sticky-offset", `${filterForm?.offsetHeight ?? 0}px`);
+}
+
+function offcanvas() {
+    return detailsPanel ? bootstrap.Offcanvas.getOrCreateInstance(detailsPanel) : null;
+}
+
+async function openDetails(id: string) {
+    const button = detailsButtonOf(id);
+
+    if (!button || !detailsBody || !detailsTitle) {
+        return;
+    }
+
+    if (selectedFeatureId) {
+        const previous = detailsButtonOf(selectedFeatureId);
+        previous?.setAttribute("aria-expanded", "false");
+        rowOf(previous)?.classList.remove("feature-row-selected");
+    }
+
+    selectedFeatureId = id;
+    button.setAttribute("aria-expanded", "true");
+    rowOf(button)?.classList.add("feature-row-selected");
+
+    detailsTitle.textContent = nameOf(id) || (button.textContent ?? "");
+    detailsColumn?.classList.remove("d-lg-none");
+
+    if (!LargeScreenQuery.matches) {
+        offcanvas()?.show();
+    }
+
+    const request = ++detailsRequest;
+    let html = detailsCache.get(id);
+
+    if (html === undefined) {
+        detailsBody.innerHTML = `<div class="d-flex align-items-center gap-2 text-body-secondary"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>${escapeHtml(text.loading ?? "")}</div>`;
+
+        try {
+            const response = await fetch(button.dataset.detailsUrl ?? "", {
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                credentials: "same-origin",
+            });
+
+            if (!response.ok) {
+                throw new Error(response.statusText);
+            }
+
+            html = await response.text();
+            detailsCache.set(id, html);
+        } catch {
+            if (request === detailsRequest) {
+                detailsBody.innerHTML = `<div class="alert alert-danger mb-0" role="alert">${escapeHtml(text.loadError ?? "")}</div>`;
+            }
+
             return;
         }
+    }
 
-        bulkActionInput.value = link.dataset.action ?? "";
-        bulkActionSubmit.click();
-    }),
-);
+    // A slower answer for a feature that is no longer selected is ignored.
+    if (request !== detailsRequest) {
+        return;
+    }
 
-badgeShowMoreButtons.forEach((button) =>
-    button.addEventListener("click", (e) => {
-        e.preventDefault();
+    detailsBody.innerHTML = html;
+    detailsBody.scrollTop = 0;
+    renderDetailsPending();
+}
 
-        const transitiveDependencies = button.previousElementSibling;
+function closeDetails() {
+    if (!selectedFeatureId) {
+        return;
+    }
 
-        if (!transitiveDependencies?.classList.contains("transitive-dependencies")) {
-            return;
+    const button = detailsButtonOf(selectedFeatureId);
+    button?.setAttribute("aria-expanded", "false");
+    rowOf(button)?.classList.remove("feature-row-selected");
+
+    selectedFeatureId = null;
+    detailsRequest++;
+    detailsColumn?.classList.add("d-lg-none");
+    offcanvas()?.hide();
+    button?.focus();
+}
+
+document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement | null;
+
+    if (!target) {
+        return;
+    }
+
+    const detailsButton = target.closest<HTMLElement>(".feature-details-button");
+
+    if (detailsButton) {
+        const id = detailsButton.dataset.featureId ?? "";
+
+        if (id === selectedFeatureId && LargeScreenQuery.matches) {
+            closeDetails();
+        } else {
+            openDetails(id);
         }
 
-        transitiveDependencies.classList.toggle("d-none");
-        button.classList.toggle("d-none");
+        return;
+    }
 
-        const tooltip = bootstrap.Tooltip.getInstance(button);
+    // A feature named in the details opens in their place.
+    const detailsLink = target.closest<HTMLElement>(".feature-details-link");
 
-        if (tooltip) {
-            tooltip.dispose();
-        }
-    }),
-);
+    if (detailsLink) {
+        const id = detailsLink.dataset.featureId ?? "";
+        openDetails(id);
 
-featureGroupSelectAllCheckboxes.forEach((checkbox) =>
-    checkbox.addEventListener("change", () => {
-        const featureGroup = checkbox.closest<HTMLElement>(".feature-group");
+        const row = features.get(id)?.row ?? rowOf(detailsButtonOf(id));
 
-        if (!featureGroup) {
-            return;
+        if (row && isVisible(row)) {
+            row.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }
 
-        getVisibleFeatureItemCheckboxes(featureGroup).forEach((featureCheckbox) => {
-            featureCheckbox.checked = checkbox.checked;
+        return;
+    }
+
+    if (target.closest(".feature-details-close")) {
+        closeDetails();
+
+        return;
+    }
+
+    const copyButton = target.closest<HTMLButtonElement>(".feature-details-copy");
+
+    if (copyButton) {
+        navigator.clipboard?.writeText(copyButton.dataset.copyText ?? "").then(() => {
+            const icon = copyButton.querySelector("i");
+            icon?.classList.replace("fa-copy", "fa-check");
+            copyButton.title = copyButton.dataset.copiedText ?? "";
+
+            window.setTimeout(() => icon?.classList.replace("fa-check", "fa-copy"), 1500);
         });
 
-        updateFeatureGroupSelectAllState(featureGroup);
-    }),
-);
+        return;
+    }
 
-featureGroups.forEach((featureGroup) =>
-    featureGroup.addEventListener("change", (e) => {
-        const target = e.target;
+    // A click anywhere else on a row, but on its switch, its links or its buttons, opens its details too.
+    const row = target.closest<HTMLElement>(".feature-group [data-filter-value]");
 
-        if (!(target instanceof HTMLInputElement) || target.name !== "featureIds") {
-            return;
+    if (row && !target.closest("a, button, input, label, .form-check, .dropdown-menu")) {
+        const id = row.dataset.featureId ?? "";
+
+        if (id !== selectedFeatureId) {
+            openDetails(id);
         }
+    }
+});
 
-        updateFeatureGroupSelectAllState(featureGroup);
-    }),
-);
+detailsPanel?.addEventListener("keydown", (e) => {
+    if (e.key === EscapeKey) {
+        closeDetails();
+    }
+});
 
+// The panel over the list on small screens can also be closed by its backdrop.
+detailsPanel?.addEventListener("hidden.bs.offcanvas", () => {
+    if (!LargeScreenQuery.matches && selectedFeatureId) {
+        closeDetails();
+    }
+});
+
+window.addEventListener("resize", updateStickyOffset);
+
+updateStickyOffset();
 applyFilters();
+render();

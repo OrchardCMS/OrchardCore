@@ -73,6 +73,8 @@ SHOTS = [
     {"file": "getting-started/images/dashboard.webp", "path": "/Admin"},
     {"file": "getting-started/images/content-list.webp", "path": "/Admin/Contents/ContentItems"},
     {"file": "getting-started/images/features.webp", "path": "/Admin/Features"},
+    {"file": "getting-started/images/feature-details.webp", "path": "/Admin/Features",
+     "steps": [("click", ".feature-details-button[data-feature-id='OrchardCore.Forms']"), ("wait", 800)]},
     {"file": "getting-started/images/role-editor.webp", "path": "/Admin/Roles/Edit/Editor"},
     {"file": "getting-started/images/login.webp", "path": "/Login", "anonymous": True},
     {"file": "getting-started/images/edit-profile.webp", "path": "/Admin/Users/Edit"},

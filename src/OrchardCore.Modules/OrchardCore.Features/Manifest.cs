@@ -14,5 +14,7 @@ using OrchardCore.Modules.Manifest;
     Description = "The Features module enables the administrator of the site to manage the installed modules as well as activate and de-activate features.",
     Dependencies = ["OrchardCore.Resources"],
     Category = "Infrastructure",
+    DocumentationUrl = "https://docs.orchardcore.net/en/latest/user-manual/getting-started/features/",
+    VideoUrl = "https://www.youtube.com/watch?v=BmreMHrfixM",
     IsAlwaysEnabled = true
 )]

@@ -5,5 +5,11 @@
     "source": "Assets/ts/features-index.ts",
     "dest": "wwwroot/Scripts/features-index/",
     "tags": ["admin", "dashboard", "js"]
+  },
+  {
+    "action": "sass",
+    "name": "features-index",
+    "source": "Assets/scss/features-index.scss",
+    "tags": ["admin", "dashboard", "css"]
   }
 ]

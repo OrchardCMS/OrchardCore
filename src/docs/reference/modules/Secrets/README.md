@@ -156,7 +156,8 @@ Register the named client in the host as shown in [Azure Key Vault Store](#azure
 
 1. Navigate to **Admin → Tools → Features**
 2. Search for "Secrets"
-3. Click **Enable** on the "Secrets" feature
+3. Turn on the switch of the "Secrets" feature
+4. Click **Save**, then **Save and restart**
 
 ![Enabling the Secrets feature](images/features-secrets.webp)
 

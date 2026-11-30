@@ -1,0 +1,28 @@
+@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.Features.Models
+
+@model ShapeViewModel<FeatureEntry>
+
+@{
+    var entry = Model.Value;
+}
+
+<section class="feature-details-section">
+    <h3 class="feature-details-heading">@T["Learn more"]</h3>
+    <div class="d-flex flex-wrap gap-2">
+        @if (entry.DocumentationUrl != null)
+        {
+            <a class="btn btn-sm btn-outline-secondary" href="@entry.DocumentationUrl" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-book" aria-hidden="true"></i> @T["Documentation"]
+                <span class="visually-hidden">@T["(opens in a new tab)"]</span>
+            </a>
+        }
+        @if (entry.VideoUrl != null)
+        {
+            <a class="btn btn-sm btn-outline-secondary" href="@entry.VideoUrl" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-circle-play" aria-hidden="true"></i> @T["Watch the video"]
+                <span class="visually-hidden">@T["(opens in a new tab)"]</span>
+            </a>
+        }
+    </div>
+</section>

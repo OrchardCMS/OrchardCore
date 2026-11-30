@@ -1,0 +1,8 @@
+@* The details of a feature, shown beside the features list. Its sections are the shapes placed in the Content zone
+   by the display drivers of FeatureEntry for the DetailAdmin display type. *@
+<div class="feature-details-content">
+    @if (Model.Content != null)
+    {
+        @await DisplayAsync(Model.Content)
+    }
+</div>

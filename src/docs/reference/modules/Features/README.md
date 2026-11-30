@@ -4,13 +4,48 @@ The `OrchardCore.Features` module lets the administrator of a site manage the in
 
 ## Managing features
 
-Go to **Tools → Features** in the admin (requires the `Manage features` permission). From there you can:
+Go to **Tools → Features** in the admin (requires the `Manage features` permission). Each feature has a switch, and **Save** applies every change at once, in a single update of the tenant's shell descriptor, which reloads the tenant:
 
-- Enable a feature, which also enables any feature it depends on.
-- Disable a feature, which also disables features that depend on it.
-- See each feature's category, description and dependencies.
+- Enabling a feature also enables any feature it depends on.
+- Disabling a feature also disables the enabled features that depend on it.
 
-Some features are marked as *always enabled* by their module and cannot be turned off.
+Clicking a feature shows its details beside the list: its status, its id, its module, the features it depends on and the enabled features that depend on it, and the documentation and video links its manifest declares.
+
+Some features are marked as *always enabled* by their module and cannot be turned off. The [User Manual](../../../user-manual/getting-started/features.md) describes the screen.
+
+## Documentation and video links
+
+A feature links to a page documenting it and to a video presenting it with the `DocumentationUrl` and `VideoUrl` properties of its `Feature` attribute. The details of the feature in **Tools → Features** show them as **Documentation** and **Watch the video**. Set them on the `Module` attribute to link all the features of a module that don't declare their own:
+
+```csharp
+[assembly: Feature(
+    Id = "MyCompany.Reviews",
+    Name = "Reviews",
+    Description = "Lets visitors review the products.",
+    Category = "Commerce",
+    DocumentationUrl = "https://example.com/docs/reviews",
+    VideoUrl = "https://www.youtube.com/watch?v=..."
+)]
+```
+
+Only absolute `http` and `https` URLs are rendered.
+
+## Adding to the details of a feature
+
+The rows of the list and the details of a feature are built by display drivers of `FeatureEntry`, the `SummaryAdmin` display type for a row and the `DetailAdmin` display type for the details. A module adds a section to the details with a display driver placing its shape in the `Content` zone:
+
+```csharp
+public sealed class FeatureUsageDisplayDriver : DisplayDriver<FeatureEntry>
+{
+    public override IDisplayResult Display(FeatureEntry entry, BuildDisplayContext context)
+    {
+        return View("FeatureEntry_Usage_DetailAdmin", entry)
+            .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:20");
+    }
+}
+```
+
+The built-in sections are at positions 1 (status and description), 5 (links), 10 (dependencies) and 15 (technical details).
 
 ## Permissions
 

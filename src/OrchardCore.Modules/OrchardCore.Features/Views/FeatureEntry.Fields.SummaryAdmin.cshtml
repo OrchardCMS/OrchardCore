@@ -4,8 +4,14 @@
 @model ShapeViewModel<FeatureEntry>
 
 @{
-    var descriptor = Model.Value.Feature.Descriptor;
+    var entry = Model.Value;
+    var descriptor = entry.Feature.Descriptor;
 }
 
-@* A feature has no page of its own, so the name is plain text followed by the id used in recipes. *@
-<span class="fw-semibold">@descriptor.Name</span> <code>@descriptor.Id</code>
+@* The name opens the details of the feature beside the list: its id, dependencies, links and status. *@
+<button type="button"
+        class="btn btn-link feature-details-button"
+        aria-controls="feature-details"
+        aria-expanded="false"
+        data-feature-id="@descriptor.Id"
+        data-details-url="@Url.RouteUrl("FeaturesDetails", new { area = "OrchardCore.Features", id = descriptor.Id, tenant = entry.Tenant })">@descriptor.Name</button>

@@ -16,7 +16,7 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 | **Permission** | *Manage Features* |
 | **Feature** | **Features** (`OrchardCore.Features`), always on |
 
-![The Features screen, listing the features grouped by category, with an Enable or Disable button on each](images/features.webp)
+![The Features screen, listing the features grouped by category, with a switch on each](images/features.webp)
 
 !!! tip "Don't see this menu?"
     Only people whose role has the *Manage Features* permission see **Tools → Features**. Usually that's the **Administrator** role. See [Roles and permissions](roles-and-permissions.md).
@@ -27,7 +27,7 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 2. Type part of the feature's name, its technical name or a word of its description in the **Search** box. The list narrows as you type, and **Showing ... of ... features** tells you how many match.
 3. Use the **Status** menu to show **Any status**, **Enabled only** or **Disabled only**.
 
-Features are grouped by category, such as **Content Management**, **Security** or **Search**. Each row shows the feature's name, its technical name (for example `OrchardCore.Forms`), a badge saying whether it is **Enabled** or **Disabled**, and a short description.
+Features are grouped by category, such as **Content Management**, **Security** or **Search**. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
 
 The **Visibility** menu hides two kinds of features by default:
 
@@ -36,35 +36,43 @@ The **Visibility** menu hides two kinds of features by default:
 
 Clear these options to see every feature.
 
-Tick **Show indirect dependencies** to see, under each feature, not only the features it needs directly but also the ones those need in turn.
-
-## Turn a feature on
+## See the details of a feature
 
 1. Open **Tools → Features** and find the feature.
-2. Click **Enable** on its row.
+2. Click its name, or anywhere on its row but its switch.
 
-The features it depends on are turned on with it. A message at the top of the page confirms which features were enabled. The feature's menus and screens appear right away; reload the page if the menu doesn't show them yet.
+A card opens beside the list, or over it on a small screen, with:
 
-After you turn a feature on, give the right roles its permissions in **Access Control → Roles**. See [Roles](../users/roles.md).
+- whether the feature is **Enabled** or **Disabled**, and whether it is **Always enabled**, **Enabled on demand** or **Default tenant only**,
+- its description, and under **Learn more** the **Documentation** and **Watch the video** links its developers provide,
+- under **Depends on**, the features it needs, directly or through its dependencies, and under **Required by**, the enabled features that need it,
+- under **Technical details**, its **Feature ID**, which you can copy, its **Category**, and its **Module** with its **Version**, **Author** and **Website**.
 
-## Turn a feature off
+![The details of the Forms feature beside the features list, with its status, dependencies and technical details](images/feature-details.webp)
 
-1. Open **Tools → Features** and find the feature.
-2. Click **Disable** on its row.
-3. Confirm. If other enabled features depend on it, the message lists them: they are turned off too.
+Click a feature named in the card to see its details instead. Close the card with its close button, or with the Esc key.
 
-Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back.
+## Turn features on or off
+
+1. Open **Tools → Features** and find each feature to change.
+2. Turn its switch on or off. You can change as many features as you need before saving.
+3. Click **Save**. A dialog lists the features that will be enabled and disabled.
+4. Click **Save and restart**.
+
+The site restarts to apply the changes, which takes a few seconds, and a message at the top of the page confirms which features were enabled and disabled. Click **Discard changes** instead of **Save** to put every switch back as it was.
+
+Until you save, the switches show the result of your changes:
+
+- Turning a feature on turns on the features it depends on. Their rows say **Enabled with** the feature you turned on.
+- Turning a feature off turns off the enabled features that depend on it. Their rows say **Disabled with** the feature you turned off.
+- The rows you changed yourself say **Will be enabled** or **Will be disabled**, and the bar at the bottom of the page counts the changes to save.
+
+Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access Control → Roles**. See [Roles](../users/roles.md).
 
 !!! warning
     Some features change how the whole site works, such as **HTTPS** (which sends visitors to the secure address of the site) or the sign-in features. Turn them on or off only when you know what they do, and preferably on a test site first.
 
-Some features show a disabled **Enable** or **Disable** button: they are always on, or they are turned on and off automatically with the features that need them.
-
-## Turn several features on or off at once
-
-1. Open **Tools → Features**.
-2. Tick the box in front of each feature, or use **Select all ... features grouped under ... category** at the top of a category.
-3. Open **Bulk Actions** and choose **Enable** or **Disable**.
+Some switches can't be turned: the feature is always on, it is turned on and off automatically with the features that need it, or some of the features it depends on are not available. Point at the switch to see why.
 
 ## Manage the features of another site
 

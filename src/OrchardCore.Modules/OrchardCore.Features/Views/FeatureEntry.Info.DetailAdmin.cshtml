@@ -1,0 +1,62 @@
+@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.Features.Models
+
+@model ShapeViewModel<FeatureEntry>
+
+@{
+    var entry = Model.Value;
+    var descriptor = entry.Feature.Descriptor;
+    var manifest = descriptor.Extension?.Manifest;
+    var website = Uri.TryCreate(manifest?.Website, UriKind.Absolute, out var websiteUri) && (websiteUri.Scheme == Uri.UriSchemeHttps || websiteUri.Scheme == Uri.UriSchemeHttp)
+        ? websiteUri.AbsoluteUri
+        : null;
+    var moduleName = string.IsNullOrEmpty(manifest?.Name) ? descriptor.Extension?.Id : manifest.Name;
+}
+
+<section class="feature-details-section">
+    <h3 class="feature-details-heading">@T["Technical details"]</h3>
+    <dl class="feature-details-info mb-0">
+        <dt>@T["Feature ID"]</dt>
+        <dd class="d-flex align-items-center gap-1">
+            @* The id breaks after its dots, rather than anywhere, when it is longer than the card is wide. *@
+            <code>@Html.Raw(string.Join(".<wbr>", descriptor.Id.Split('.').Select(part => Html.Encode(part))))</code>
+            <button type="button" class="btn btn-sm btn-link p-0 feature-details-copy" data-copy-text="@descriptor.Id" data-copied-text="@T["Copied"]" title="@T["Copy the feature ID"]">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="visually-hidden">@T["Copy the feature ID"]</span>
+            </button>
+        </dd>
+
+        <dt>@T["Category"]</dt>
+        <dd>@(string.IsNullOrEmpty(descriptor.Category) ? T["Uncategorized"] : descriptor.Category)</dd>
+
+        @if (!string.IsNullOrEmpty(moduleName))
+        {
+            <dt>@T["Module"]</dt>
+            <dd>
+                @moduleName
+                @if (moduleName != descriptor.Extension.Id)
+                {
+                    <code class="d-block">@Html.Raw(string.Join(".<wbr>", descriptor.Extension.Id.Split('.').Select(part => Html.Encode(part))))</code>
+                }
+            </dd>
+        }
+
+        @if (!string.IsNullOrEmpty(manifest?.Version))
+        {
+            <dt>@T["Version"]</dt>
+            <dd>@manifest.Version</dd>
+        }
+
+        @if (!string.IsNullOrEmpty(manifest?.Author))
+        {
+            <dt>@T["Author"]</dt>
+            <dd>@manifest.Author</dd>
+        }
+
+        @if (website != null)
+        {
+            <dt>@T["Website"]</dt>
+            <dd><a href="@website" target="_blank" rel="noopener noreferrer" class="text-break">@website<span class="visually-hidden"> @T["(opens in a new tab)"]</span></a></dd>
+        }
+    </dl>
+</section>

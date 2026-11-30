@@ -1,0 +1,138 @@
+// The features page: a list of switches, and the details of the selected feature beside it.
+// Colors use Bootstrap color-mode variables so light and dark themes are both covered.
+
+// The rows open the details of their feature.
+.feature-group [data-filter-value] {
+    cursor: pointer;
+
+    &.feature-row-selected {
+        background-color: var(--bs-primary-bg-subtle);
+    }
+}
+
+// The name of a feature, a button opening its details that reads as the title of the row.
+.feature-details-button {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+    --bs-btn-border-width: 0;
+    --bs-btn-color: var(--bs-emphasis-color);
+    --bs-btn-hover-color: var(--bs-link-hover-color);
+    --bs-btn-active-color: var(--bs-link-hover-color);
+    font-weight: 600;
+    text-align: start;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+
+.feature-toggle {
+    min-height: 1.5rem;
+
+    .form-switch .form-check-input {
+        width: 2.5em;
+        height: 1.25em;
+        margin-top: 0;
+        cursor: pointer;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+}
+
+.feature-pending {
+    white-space: nowrap;
+}
+
+// On a phone the badge of a change goes under the switch, so it doesn't squeeze the description.
+@media (max-width: 575.98px) {
+    .feature-toggle {
+        flex-direction: column-reverse;
+        align-items: flex-end !important;
+        gap: 0.25rem !important;
+    }
+}
+
+// The details of the selected feature.
+.features-details-card {
+    .card-header {
+        background-color: transparent;
+    }
+}
+
+.feature-details-section + .feature-details-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+
+// Above the admin theme's own size for the headings of the content.
+.features-details .feature-details-heading {
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+}
+
+// A feature named in the details, which opens in their place.
+.feature-details-link {
+    --bs-btn-padding-x: 0.5rem;
+    --bs-btn-padding-y: 0.125rem;
+    --bs-btn-font-size: 0.8125rem;
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-bg: var(--bs-tertiary-bg);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-secondary-bg);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+    --bs-btn-active-bg: var(--bs-secondary-bg);
+    --bs-btn-active-border-color: var(--bs-border-color);
+}
+
+.feature-details-info {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.375rem 1rem;
+
+    dt {
+        font-weight: 500;
+        color: var(--bs-secondary-color);
+    }
+
+    dd {
+        margin: 0;
+        min-width: 0;
+    }
+}
+
+// On large screens the details are a card beside the list, kept in view under the filter bar while the list scrolls.
+@media (min-width: 992px) {
+    .features-details {
+        position: sticky;
+        top: calc(var(--oc-top-nav-height, 0px) + var(--features-sticky-offset, 0px) + 1rem);
+    }
+
+    .features-details-card {
+        max-height: calc(100vh - var(--oc-top-nav-height, 0px) - var(--features-sticky-offset, 0px) - var(--oc-action-bar-bottom-height, 4rem) - 2rem);
+
+        .card-body {
+            overflow-y: auto;
+        }
+    }
+}
+
+// On small screens they are a panel over the list.
+@media (max-width: 991.98px) {
+    .features-details-card {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+
+        .card-body {
+            overflow-y: auto;
+        }
+    }
+}

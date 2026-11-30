@@ -22,7 +22,7 @@ public sealed class AssistedTemplatesWithoutContentsTests : CmsTestBase, IClassF
         await FeatureHelper.EnableFeatureAsync(page, prefix, "OrchardCore.Templates.Assisted");
 
         await page.GotoAndAssertOkAsync($"{prefix}/Admin/Features");
-        await Assertions.Expect(page.Locator("#btn-enable-OrchardCore_Contents")).ToHaveCountAsync(1);
+        await Assertions.Expect(page.FeatureToggle("OrchardCore.Contents")).Not.ToBeCheckedAsync();
 
         // The template sources don't need the content services, which only the Shape Tracing feature uses.
         await page.GotoAndAssertOkAsync($"{prefix}/Admin/Templates");
