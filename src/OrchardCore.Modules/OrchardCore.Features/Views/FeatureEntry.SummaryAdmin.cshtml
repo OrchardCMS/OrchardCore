@@ -3,7 +3,7 @@
 @* The actions sit beside the whole row, centred on it, and everything else is stacked in the column
    left of them, so the description stops where the actions begin instead of running under them. *@
 <div class="row g-0 align-items-center">
-    <div class="col">
+    <div class="col-12 col-md">
         <div class="title d-flex align-items-center">
             @if (Model.Checkbox != null)
             {
@@ -40,8 +40,9 @@
             @await DisplayAsync(Model.Description)
         }
     </div>
-    <div class="col-auto d-flex justify-content-end ps-2">
-        @* The Actions and ActionsMenu zones are rendered in the layout configured in the admin settings (Buttons, Menu, ...). *@
+    <div class="col-12 col-md-auto d-flex justify-content-start justify-content-md-end ps-md-2 mt-2 mt-md-0">
+        @* On a small screen the actions take a line of their own under the description, which leaves the whole width to the text.
+           The Actions and ActionsMenu zones are rendered in the layout configured in the admin settings (Buttons, Menu, ...). *@
         @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
     </div>
 </div>
