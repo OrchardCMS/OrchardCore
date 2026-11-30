@@ -4,6 +4,7 @@ import "./actionBar";
 import "./actionGroup";
 import "./stickyActionBar";
 import "./nestedDropdowns";
+import "./contentWidth";
 
 // Bootstrap is loaded as a shared global script resource (see ResourceManagementOptionsConfiguration.cs),
 // not bundled here — this brings in its types only, with no runtime import/bundling.

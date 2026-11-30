@@ -151,3 +151,20 @@ The **Token Validation** feature lets your site accept tokens, so that an applic
 | **Disable token type validation** | Accepts JWT tokens from servers that don't send the `at+jwt` type. Only with **Authority**. |
 
 If a combination isn't allowed, the page says why when you save, for example *Either a tenant or an authority must be registered.*
+
+## Videos
+
+This video makes Orchard Core an OpenID Connect identity provider.
+
+<!-- video:openid-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2LfHIp_oek4" title="OpenID Connect: Orchard Core as an Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets the flows, the endpoints and the keys of the OpenID Connect server.
+
+<!-- video:openid-server-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j2K9WDfZBNs" title="OpenID Connect Server: Flows, Endpoints and Keys" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds OpenID Connect applications and scopes.
+
+<!-- video:openid-applications-scopes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pk4EjS09Atg" title="OpenID Connect Applications and Scopes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

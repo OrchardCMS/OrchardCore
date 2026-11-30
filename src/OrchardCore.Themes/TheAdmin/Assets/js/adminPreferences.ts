@@ -6,6 +6,8 @@ export interface AdminPreferences {
     leftSidebarCompact: boolean;
     isCompactExplicit: boolean;
     actionGroups?: Record<string, string>;
+    // Whether the content takes the whole width, whatever the scheme's content width (the top bar's toggle).
+    contentFluid?: boolean;
     [key: string]: unknown;
 }
 
