@@ -43,6 +43,8 @@ Features can be enabled or disabled from a recipe using the `Feature` step. List
 
 This is the recommended way to compose a site's enabled feature set as part of a setup or deployment recipe.
 
+A feature id that is not installed is skipped, in `enable` and in `disable`. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. A recipe can list a feature that only some applications include. The name in the warning is the recipe's name, or the recipe file name when the recipe has none.
+
 ## Videos
 
 This video shows how to enable and disable features.
