@@ -127,6 +127,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             }
         }
 
+        await AssertMenuStaysBelowTheTopBarAsync(page);
         await page.SetAdminListSettingsAsync("List", allowUserSelection: false, actionsLayout: "Buttons");
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
         await page.Locator(".localizations").First.ClickAsync();
@@ -135,6 +136,48 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
 
         Assert.Empty(consoleErrors);
         await page.CloseAsync();
+    }
+
+    // Expanding the Localizations submenu makes its menu taller. When the taller menu no longer fits below its toggle
+    // but still fits above it, as long as it may slide under the fixed top bar, it must stay below: nothing under the
+    // top bar can be clicked, and the page cannot scroll to reveal it. The squeeze is measured, not hard coded, so it
+    // does not depend on the fonts or the height of the runner.
+    private static async Task AssertMenuStaysBelowTheTopBarAsync(IPage page)
+    {
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item")
+            .Filter(new() { HasText = "Menu localization article" });
+        var actions = row.Locator(".admin-list-actions-menu");
+        var toggle = actions.Locator(":scope > button");
+        var menu = actions.Locator(":scope > .dropdown-menu");
+        var localizations = actions.Locator("button.localizations");
+        var originalViewport = page.ViewportSize;
+
+        await toggle.ClickAsync();
+        await localizations.ClickAsync();
+        var menuBox = await menu.BoundingBoxAsync();
+        await toggle.ClickAsync();
+        await Assertions.Expect(menu).Not.ToBeVisibleAsync();
+        await page.EvaluateAsync("() => window.scrollTo(0, 0)");
+
+        var topBarBox = await page.Locator(".ta-navbar-top").BoundingBoxAsync();
+        var toggleBox = await toggle.BoundingBoxAsync();
+
+        // Push the toggle down until the expanded menu fits above it with only half the top bar to spare,
+        // then size the viewport so the menu does not fit below it.
+        var shift = Math.Max(0, menuBox.Height + (topBarBox.Height / 2) - toggleBox.Y);
+        await page.AddStyleTagAsync(new() { Content = $".admin-list {{ margin-top: {shift}px }}" });
+        var toggleBottom = toggleBox.Y + shift + toggleBox.Height;
+        await page.SetViewportSizeAsync(originalViewport.Width, (int)(toggleBottom + (menuBox.Height / 2)));
+
+        await toggle.ClickAsync();
+        await localizations.ClickAsync();
+        await Assertions.Expect(menu).ToHaveAttributeAsync("data-popper-placement", new Regex("^bottom"));
+
+        await localizations.ClickAsync();
+        await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
+
+        await page.SetViewportSizeAsync(originalViewport.Width, originalViewport.Height);
     }
 
     [Fact]
