@@ -15,7 +15,14 @@ Some features are marked as *always enabled* by their module and cannot be turne
 
 ## Documentation and video links
 
-A feature links to a page documenting it and to a video presenting it with the `DocumentationUrl` and `VideoUrl` properties of its `Feature` attribute. The details of the feature in **Tools → Features** show them as **Documentation** and **Watch the video**. Set them on the `Module` attribute to link all the features of a module that don't declare their own:
+A feature links to a page documenting it with the `DocumentationUrl` property of its `Feature` attribute, shown as **Documentation** in the details of the feature in **Tools → Features**. Set it on the `Module` attribute to link all the features of a module that don't declare their own.
+
+The videos presenting a feature are declared with `FeatureVideo` attributes, one per video, with the id of the feature, the title of the video and its address. The details of the feature list them under **Videos**, in the order they are declared, and play a video in the admin when it is clicked, nothing being loaded from its service until then:
+
+- A YouTube video is played by the YouTube player in privacy-enhanced mode (`youtube-nocookie.com`).
+- A Vimeo video is played by the Vimeo player, which doesn't track the viewer (`dnt=1`).
+- A video file (`.mp4`, `.webm`, `.ogg` or `.ogv`) is played by the video player of the browser.
+- Any other address opens in a new tab.
 
 ```csharp
 [assembly: Feature(
@@ -23,12 +30,28 @@ A feature links to a page documenting it and to a video presenting it with the `
     Name = "Reviews",
     Description = "Lets visitors review the products.",
     Category = "Commerce",
-    DocumentationUrl = "https://example.com/docs/reviews",
-    VideoUrl = "https://www.youtube.com/watch?v=..."
+    DocumentationUrl = "https://example.com/docs/reviews"
 )]
+
+[assembly: FeatureVideo("MyCompany.Reviews", "Reviews: Collect and Moderate Reviews", "https://www.youtube.com/watch?v=...")]
+[assembly: FeatureVideo("MyCompany.Reviews", "Reviews: Show Ratings on Product Pages", "https://www.youtube.com/watch?v=...")]
 ```
 
-Only absolute `http` and `https` URLs are rendered.
+Only absolute `http` and `https` addresses are rendered. The modules of Orchard Core declare the videos of the documentation that present their features.
+
+## Configuration
+
+The videos are shown by default. To hide them, for example on a site that must not contact video services, set `ShowVideos` to `false` in the `OrchardCore:Features` section, or in `OrchardCore:{TenantName}:Features` for one tenant:
+
+```json
+{
+  "OrchardCore": {
+    "Features": {
+      "ShowVideos": false
+    }
+  }
+}
+```
 
 ## Adding to the details of a feature
 
@@ -45,7 +68,7 @@ public sealed class FeatureUsageDisplayDriver : DisplayDriver<FeatureEntry>
 }
 ```
 
-The built-in sections are at positions 1 (status and description), 5 (links), 10 (dependencies) and 15 (technical details).
+The built-in sections are at positions 1 (status and description), 5 (documentation link), 10 (dependencies), 15 (technical details) and 20 (videos).
 
 ## Permissions
 

@@ -85,6 +85,10 @@ function applyFilters() {
     });
 
     refreshVisibleItemClasses();
+
+    // The switch of a category only acts on its visible rows.
+    renderGroupSwitches();
+
     const visibleFeatureCount = featureItems.filter((featureItem) => isVisible(featureItem)).length;
 
     listAlert?.classList.toggle("d-none", visibleFeatureCount > 0);
@@ -181,6 +185,8 @@ document.querySelectorAll<HTMLInputElement>(".feature-switch").forEach((toggle) 
 features.forEach((feature) => {
     feature.dependencies.forEach((dependency) => features.get(dependency)?.dependents.push(feature.id));
 });
+
+const groupSwitches = Array.from(document.querySelectorAll<HTMLInputElement>(".feature-group-switch"));
 
 // The switches the user turned, by feature id.
 const explicitChanges = new Map<string, boolean>();
@@ -315,6 +321,23 @@ function render() {
     renderDetailsPending();
 }
 
+// The switches of a category that the switch of its header turns: the ones that can be turned, in the visible rows.
+function groupFeatures(groupSwitch: HTMLInputElement) {
+    const group = groupSwitch.closest(".feature-group");
+
+    return Array.from(features.values()).filter(
+        (feature) => !feature.toggle.disabled && isVisible(feature.row) && group?.contains(feature.row),
+    );
+}
+
+// The switch of a category is an action: it only changes when it's turned, not with the switches of its features. It
+// can't be turned while none of its features can be.
+function renderGroupSwitches() {
+    groupSwitches.forEach((groupSwitch) => {
+        groupSwitch.disabled = groupFeatures(groupSwitch).length === 0;
+    });
+}
+
 function showLockedMessage(feature: Feature, lockedBy: Feature) {
     const badge = feature.badge;
 
@@ -379,8 +402,32 @@ features.forEach((feature) => {
     feature.toggle.addEventListener("change", () => setFeatureState(feature, feature.toggle.checked));
 });
 
+// Turning on the switch of a category turns on all its switches, turning it off turns them all off. It starts on when
+// all the features of the category that can be turned are enabled.
+groupSwitches.forEach((groupSwitch) => {
+    const group = groupSwitch.closest(".feature-group");
+    const groupItems = Array.from(features.values()).filter((feature) => !feature.toggle.disabled && group?.contains(feature.row));
+
+    groupSwitch.checked = groupSwitch.defaultChecked = groupItems.length > 0 && groupItems.every((feature) => feature.wasEnabled);
+
+    groupSwitch.addEventListener("change", () => {
+        const enabled = groupSwitch.checked;
+
+        groupFeatures(groupSwitch).forEach((feature) => {
+            if (feature.toggle.checked !== enabled) {
+                setFeatureState(feature, enabled);
+            }
+        });
+
+        render();
+    });
+});
+
 discardButton?.addEventListener("click", () => {
     explicitChanges.clear();
+    groupSwitches.forEach((groupSwitch) => {
+        groupSwitch.checked = groupSwitch.defaultChecked;
+    });
     render();
 });
 
@@ -587,6 +634,14 @@ document.addEventListener("click", (e) => {
         return;
     }
 
+    const videoButton = target.closest<HTMLElement>(".feature-video-play");
+
+    if (videoButton) {
+        playVideo(videoButton.dataset.player ?? "", videoButton.dataset.playerUrl ?? "", videoButton.dataset.videoTitle ?? "");
+
+        return;
+    }
+
     // A feature named in the details opens in their place.
     const detailsLink = target.closest<HTMLElement>(".feature-details-link");
 
@@ -647,6 +702,57 @@ detailsPanel?.addEventListener("hidden.bs.offcanvas", () => {
         closeDetails();
     }
 });
+
+// ---------------------------------------------------------------------------------------------------------------
+// Videos
+// ---------------------------------------------------------------------------------------------------------------
+
+const videoModal = document.getElementById("feature-video-modal");
+const videoPlayer = document.getElementById("feature-video-player");
+const videoTitle = document.getElementById("feature-video-title");
+
+// The players the admin embeds: the ones the server picks for a video, never another address.
+const embeddedPlayers = ["https://www.youtube-nocookie.com/embed/", "https://player.vimeo.com/video/"];
+
+function playVideo(player: string, url: string, title: string) {
+    if (!videoModal || !videoPlayer) {
+        return;
+    }
+
+    let element: HTMLElement;
+
+    if (player === "embed" && embeddedPlayers.some((prefix) => url.startsWith(prefix))) {
+        // The player is only added now, so the video's service isn't contacted before a video is played.
+        const iframe = document.createElement("iframe");
+        iframe.src = `${url}${url.includes("?") ? "&" : "?"}autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        element = iframe;
+    } else if (player === "file" && /^https?:\/\//i.test(url)) {
+        const video = document.createElement("video");
+        video.src = url;
+        video.title = title;
+        video.controls = true;
+        video.autoplay = true;
+        video.preload = "metadata";
+        element = video;
+    } else {
+        return;
+    }
+
+    videoPlayer.replaceChildren(element);
+
+    if (videoTitle) {
+        videoTitle.textContent = title;
+    }
+
+    bootstrap.Modal.getOrCreateInstance(videoModal).show();
+}
+
+// Closing the dialog removes the player, which stops the video.
+videoModal?.addEventListener("hidden.bs.modal", () => videoPlayer?.replaceChildren());
 
 window.addEventListener("resize", updateStickyOffset);
 

@@ -1,6 +1,55 @@
 // The features page: a list of switches, and the details of the selected feature beside it.
 // Colors use Bootstrap color-mode variables so light and dark themes are both covered.
 
+// A category is a card whose first row is its header: its name, and the switch turning all its features on or off,
+// styled like the column headers of the admin lists and tables. In the Grid layout, it replaces the column headers.
+.feature-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--ta-row-padding-y, 0.5rem) var(--ta-surface-padding-x, 1rem);
+    background-color: var(--ta-list-header-bg);
+    border: var(--bs-border-width) solid var(--ta-border);
+    border-bottom: 0;
+    border-start-start-radius: var(--ta-radius);
+    border-start-end-radius: var(--ta-radius);
+
+    .feature-group-title {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: var(--ta-font-weight-strong);
+        color: var(--bs-emphasis-color);
+    }
+
+    .form-switch .form-check-input {
+        width: 2.5em;
+        height: 1.25em;
+        margin-top: 0;
+        cursor: pointer;
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+}
+
+.feature-group {
+    border-radius: var(--ta-radius);
+    box-shadow: var(--ta-shadow);
+
+    > .admin-list-list,
+    > .admin-list-grid {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+        box-shadow: none;
+    }
+
+    .admin-list-grid-header {
+        display: none !important;
+    }
+}
+
 // The rows open the details of their feature.
 .feature-group [data-filter-value] {
     cursor: pointer;
@@ -134,5 +183,18 @@
         .card-body {
             overflow-y: auto;
         }
+    }
+}
+
+// The videos of a feature, played in a dialog of the page.
+.feature-videos .list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    text-align: start;
+
+    > i {
+        color: var(--ta-primary, var(--bs-primary));
     }
 }

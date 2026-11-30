@@ -8,3 +8,5 @@ using OrchardCore.Modules.Manifest;
     Description = "This module will ensure HTTPS is used when accessing the website.",
     Category = "Security"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Https", "HTTPS: Require Secure Connections", "https://www.youtube.com/watch?v=GuGGh5yTkD4")]

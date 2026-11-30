@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Setup"],
     Category = "Infrastructure"
 )]
+
+[assembly: FeatureVideo("OrchardCore.AutoSetup", "Auto Setup: Install Sites Without the Setup Screen", "https://www.youtube.com/watch?v=kewT2I9Nwdk")]

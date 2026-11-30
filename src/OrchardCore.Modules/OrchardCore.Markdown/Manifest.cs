@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentTypes", "OrchardCore.Shortcodes"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Markdown", "Html and Markdown: Write the Body of Your Content", "https://www.youtube.com/watch?v=3clJc4yscS0")]

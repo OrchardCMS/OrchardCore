@@ -24,3 +24,7 @@ using OrchardCore.Modules.Manifest;
     IsAlwaysEnabled = true,
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Liquid", "Liquid: Objects, Filters and Tags in Orchard Core", "https://www.youtube.com/watch?v=CnTlbB-g9EE")]
+[assembly: FeatureVideo("OrchardCore.Liquid", "Liquid: Display Content Items, Shapes and Zones", "https://www.youtube.com/watch?v=LqerV-y6Rpc")]
+[assembly: FeatureVideo("OrchardCore.Liquid", "Liquid Part and Liquid Field: Content That Runs Templates", "https://www.youtube.com/watch?v=VEhtOhVEmu8")]

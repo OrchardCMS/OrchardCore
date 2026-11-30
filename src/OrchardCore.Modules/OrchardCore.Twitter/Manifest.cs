@@ -27,3 +27,6 @@ using OrchardCore.Twitter;
         "OrchardCore.Users.ExternalAuthentication",
     ]
 )]
+
+[assembly: FeatureVideo("OrchardCore.Twitter", "X (Twitter): Sign In With X and Post From Workflows", "https://www.youtube.com/watch?v=qKNr76AGAiM")]
+[assembly: FeatureVideo("OrchardCore.Twitter.Signin", "X (Twitter): Sign In With X and Post From Workflows", "https://www.youtube.com/watch?v=qKNr76AGAiM")]

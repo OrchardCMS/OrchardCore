@@ -21,3 +21,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Placements"],
     Category = "Development"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Placements", "Placements Module: Edit Placement From the Admin", "https://www.youtube.com/watch?v=G1T_-wch6gE")]

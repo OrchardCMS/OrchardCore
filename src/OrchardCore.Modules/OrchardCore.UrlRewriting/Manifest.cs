@@ -8,3 +8,5 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables URL rewriting for incoming requests.",
     Category = "Infrastructure"
 )]
+
+[assembly: FeatureVideo("OrchardCore.UrlRewriting", "URL Rewriting: Redirect and Rewrite Requests", "https://www.youtube.com/watch?v=qS6sm_CT4i0")]

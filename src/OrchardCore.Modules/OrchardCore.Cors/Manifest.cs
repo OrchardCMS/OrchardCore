@@ -7,3 +7,5 @@ using OrchardCore.Modules.Manifest;
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Enables configuration of CORS settings.",
     Category = "Security")]
+
+[assembly: FeatureVideo("OrchardCore.Cors", "CORS: Allow Other Sites to Call Your APIs", "https://www.youtube.com/watch?v=jkep9BfFLXM")]

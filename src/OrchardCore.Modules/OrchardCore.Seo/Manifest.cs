@@ -15,3 +15,6 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Shortcodes",
     ]
 )]
+
+[assembly: FeatureVideo("OrchardCore.Seo", "SEO Meta: Titles, Descriptions and Social Sharing Cards", "https://www.youtube.com/watch?v=n0WUFjJtl0w")]
+[assembly: FeatureVideo("OrchardCore.Seo", "Robots: Tell Search Engines What to Crawl", "https://www.youtube.com/watch?v=BDJ5ziPIOL8")]

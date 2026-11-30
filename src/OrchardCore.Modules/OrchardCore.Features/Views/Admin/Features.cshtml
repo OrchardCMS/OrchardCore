@@ -1,4 +1,6 @@
+@using Microsoft.Extensions.Options
 @using OrchardCore.Features
+@inject IOptions<FeaturesOptions> FeaturesOptions
 
 @model FeaturesViewModel
 @{
@@ -54,8 +56,9 @@
 
     <div class="row g-3 features-layout">
         <div class="col-12 col-lg features-list-column">
-            <div class="card text-bg-theme mb-3">
-                <div class="card-body">
+            @* The bar above the lists has the markup of the toolbar of an admin list, so it takes the same colors. *@
+            <div class="list-group admin-list admin-list-list mb-3">
+                <div class="list-group-item text-bg-theme">
                     <div class="row gx-2 align-items-center">
                         <div class="col">
                             <span id="list-summary"
@@ -85,22 +88,32 @@
                 </div>
             </div>
 
-            @foreach (var group in Model.Groups)
+            @for (var i = 0; i < Model.Groups.Count; i++)
             {
+                var group = Model.Groups[i];
+                var groupSwitchId = $"feature-group-switch-{i}";
+
                 @* No data-filter-value on the group itself: only the rows are counted by the search, and a category
                    whose rows are all filtered out is hidden with them. *@
-                <div class="feature-group mb-3">
-                    <h3 class="mb-2">@group.Category</h3>
+                <section class="feature-group mb-3" aria-labelledby="feature-group-title-@i">
+                    @* The header of the category, in both layouts: its name, and a switch turning all its features on or off. *@
+                    <div class="feature-group-header">
+                        <h3 id="feature-group-title-@i" class="feature-group-title">@group.Category</h3>
+                        <span class="form-check form-switch m-0">
+                            <input type="checkbox" class="form-check-input feature-group-switch" role="switch" id="@groupSwitchId" />
+                            <label class="form-check-label visually-hidden" for="@groupSwitchId">@T["Enable all the features of {0}", group.Category]</label>
+                        </span>
+                    </div>
 
                     @* The features of this category are rendered by the AdminList shape using the configured layout. *@
                     <admin-list name="@FeaturesAdminList.Name" context="group.List" show-toolbar="false">
                         <admin-list-list item-css-class="list-group-item" />
                         <admin-list-grid>
-                            <admin-list-column name="Name" title="@T["Name"]" position="20" />
+                            <admin-list-column name="Name" title="@T["Feature"]" position="20" />
                             <admin-list-column name="Enabled" title="@T["Enabled"]" position="40" width="auto" alignment="End" no-wrap="true" />
                         </admin-list-grid>
                     </admin-list>
-                </div>
+                </section>
             }
 
             <div id="list-alert" class="alert alert-info d-none" role="alert">
@@ -130,5 +143,24 @@
         <button type="submit" id="features-save" name="submit.Save" value="submit.Save" class="btn btn-primary save" disabled>@T["Save"]</button>
     </div>
 </form>
+
+@if (FeaturesOptions.Value.ShowVideos)
+{
+@* Plays a video of the selected feature. The player is added when a video is played, and removed when the dialog
+   closes, so nothing is loaded from the video's service until then. *@
+<div id="feature-video-modal" class="modal fade" tabindex="-1" aria-labelledby="feature-video-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="feature-video-title" class="modal-title h5"></h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div id="feature-video-player" class="ratio ratio-16x9"></div>
+            </div>
+        </div>
+    </div>
+</div>
+}
 
 <script asp-src="~/OrchardCore.Features/Scripts/features-index/features-index.min.js" debug-src="~/OrchardCore.Features/Scripts/features-index/features-index.js" at="Foot" type="module"></script>

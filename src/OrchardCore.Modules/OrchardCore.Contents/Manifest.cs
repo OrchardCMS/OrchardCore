@@ -71,3 +71,9 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Contents", "OrchardCore.Deployment"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Contents", "Content Items: Create, Edit and Publish", "https://www.youtube.com/watch?v=gQgMKIZpCNY")]
+[assembly: FeatureVideo("OrchardCore.Contents", "Content Items List: Search, Filter and Act on Many Items", "https://www.youtube.com/watch?v=c6qgnS49bKQ")]
+[assembly: FeatureVideo("OrchardCore.Contents", "Drafts and Versions: Change Content Without Losing the Live Page", "https://www.youtube.com/watch?v=wy2nPHfp2qE")]
+[assembly: FeatureVideo("OrchardCore.Contents.VersionPruning", "Content Version Pruning: Remove Old Versions Automatically", "https://www.youtube.com/watch?v=0c7PkSaO4Q4")]
+[assembly: FeatureVideo("OrchardCore.Contents.FileContentDefinition", "Content Definition Stores: Keep Types in the Database or a File", "https://www.youtube.com/watch?v=ybiJ2vcaFKc")]

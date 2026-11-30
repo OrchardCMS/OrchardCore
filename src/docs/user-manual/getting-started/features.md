@@ -27,7 +27,7 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 2. Type part of the feature's name, its technical name or a word of its description in the **Search** box. The list narrows as you type, and **Showing ... of ... features** tells you how many match.
 3. Use the **Status** menu to show **Any status**, **Enabled only** or **Disabled only**.
 
-Features are grouped by category, such as **Content Management**, **Security** or **Search**. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
+Features are grouped by category, such as **Content Management**, **Security** or **Search**, each under a header with the category's name. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
 
 The **Visibility** menu hides two kinds of features by default:
 
@@ -44,9 +44,10 @@ Clear these options to see every feature.
 A card opens beside the list, or over it on a small screen, with:
 
 - whether the feature is **Enabled** or **Disabled**, and whether it is **Always enabled**, **Enabled on demand** or **Default tenant only**,
-- its description, and under **Learn more** the **Documentation** and **Watch the video** links its developers provide,
+- its description, and under **Learn more** a link to its **Documentation**, when its developers provide one,
 - under **Depends on**, the features it needs, directly or through its dependencies, and under **Required by**, the enabled features that need it,
-- under **Technical details**, its **Feature ID**, which you can copy, its **Category**, and its **Module** with its **Version**, **Author** and **Website**.
+- under **Technical details**, its **Feature ID**, which you can copy, its **Category**, and its **Module** with its **Version**, **Author** and **Website**,
+- under **Videos**, the videos that present the feature. Click one to play it on the page. Your developer or IT team can hide the videos.
 
 ![The details of the Forms feature beside the features list, with its status, dependencies and technical details](images/feature-details.webp)
 
@@ -55,7 +56,7 @@ Click a feature named in the card to see its details instead. Close the card wit
 ## Turn features on or off
 
 1. Open **Tools → Features** and find each feature to change.
-2. Turn its switch on or off. You can change as many features as you need before saving.
+2. Turn its switch on or off. You can change as many features as you need before saving. The switch in the header of a category turns all the features of that category on or off at once.
 3. Click **Save**. A dialog lists the features that will be enabled and disabled.
 4. Click **Save and restart**.
 

@@ -17,3 +17,5 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Infrastructure"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Rules", "Rules: Conditions That Decide When a Layer Shows", "https://www.youtube.com/watch?v=hBkhnyMqNW8")]

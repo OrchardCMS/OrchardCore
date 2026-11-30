@@ -175,21 +175,12 @@ public class FeatureAttribute : Attribute
 
     /// <summary>
     /// Gets or sets the absolute URL of a page documenting the feature, linked from the details of the feature in
-    /// the admin.
+    /// the admin. The videos of a feature are declared with <see cref="FeatureVideoAttribute"/>.
     /// </summary>
     /// <remarks>
     /// When a feature has none, the URL of its module is used.
     /// </remarks>
     public virtual string DocumentationUrl { get; set; } = "";
-
-    /// <summary>
-    /// Gets or sets the absolute URL of a video presenting the feature, linked from the details of the feature in
-    /// the admin.
-    /// </summary>
-    /// <remarks>
-    /// When a feature has none, the URL of its module is used.
-    /// </remarks>
-    public virtual string VideoUrl { get; set; } = "";
 
     /// <summary>
     /// Gets or sets the category used for grouping features in the UI.

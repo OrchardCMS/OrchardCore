@@ -33,3 +33,7 @@ using OrchardCore.Modules.Manifest;
     Category = "Google",
     Description = "Integrate Google Tag Manager"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Google.GoogleAuthentication", "Google Sign-In: Let Users Sign In With Google", "https://www.youtube.com/watch?v=lWP48Su6cP4")]
+[assembly: FeatureVideo("OrchardCore.Google.Analytics", "Google Analytics and Tag Manager: Measure Your Visitors", "https://www.youtube.com/watch?v=Vk-BUPp_Guo")]
+[assembly: FeatureVideo("OrchardCore.Google.TagManager", "Google Analytics and Tag Manager: Measure Your Visitors", "https://www.youtube.com/watch?v=Vk-BUPp_Guo")]

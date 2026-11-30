@@ -39,3 +39,7 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Sitemaps", "Sitemaps: Help Search Engines Find Your Pages", "https://www.youtube.com/watch?v=qysbJTqgEzY")]
+[assembly: FeatureVideo("OrchardCore.Sitemaps", "Sitemap Indexes and the Sitemaps Cache", "https://www.youtube.com/watch?v=-UlSXMG0xPs")]
+[assembly: FeatureVideo("OrchardCore.Sitemaps.RazorPages", "Sitemaps for Localized Content and Razor Pages", "https://www.youtube.com/watch?v=1nxII1bpURA")]

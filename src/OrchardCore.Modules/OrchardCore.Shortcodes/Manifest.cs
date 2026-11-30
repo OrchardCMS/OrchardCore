@@ -21,3 +21,6 @@ using OrchardCore.Modules.Manifest;
     Category = "Content",
     Dependencies = ["OrchardCore.Liquid", "OrchardCore.Shortcodes"]
 )]
+
+[assembly: FeatureVideo("OrchardCore.Shortcodes", "Shortcodes: Embed Images and Links in Your Text", "https://www.youtube.com/watch?v=fCV1jBAnXmE")]
+[assembly: FeatureVideo("OrchardCore.Shortcodes.Templates", "Shortcode Templates: Write Your Own Shortcodes With Liquid", "https://www.youtube.com/watch?v=eTiX2f5VdqI")]

@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentTypes"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Alias", "Alias Part: Give Content Items a Stable Name", "https://www.youtube.com/watch?v=JrAnXKPkCxg")]

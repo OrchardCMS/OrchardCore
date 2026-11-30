@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.ContentPreview", "Content Preview: See Your Changes Before You Publish", "https://www.youtube.com/watch?v=4pEEdtzAkXs")]

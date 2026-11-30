@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Category = "Theming",
     IsAlwaysEnabled = true
 )]
+
+[assembly: FeatureVideo("OrchardCore.Resources", "Resources: Declare and Include Scripts and Stylesheets", "https://www.youtube.com/watch?v=Iy_tJVNDFRs")]

@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Title", "Title Part: Titles, Generated Titles and Display Text", "https://www.youtube.com/watch?v=Ah_1UmINVcU")]

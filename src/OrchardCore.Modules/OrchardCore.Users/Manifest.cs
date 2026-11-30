@@ -192,3 +192,16 @@ using OrchardCore.Users;
     ],
     Category = "Security"
 )]
+
+[assembly: FeatureVideo(UserConstants.Features.Users, "Users: Create, Edit, Disable and Delete Accounts", "https://www.youtube.com/watch?v=zuhO5OFcxmA")]
+[assembly: FeatureVideo(UserConstants.Features.Users, "User Login Settings: Sign-In Options and Lockout", "https://www.youtube.com/watch?v=e5b3QRTfdO0")]
+[assembly: FeatureVideo(UserConstants.Features.Users, "Password and Lockout Options: Configure ASP.NET Core Identity", "https://www.youtube.com/watch?v=nrdNWZz-wds")]
+[assembly: FeatureVideo(UserConstants.Features.ExternalAuthentication, "External Login: Let Users Sign In With Other Accounts", "https://www.youtube.com/watch?v=rdvzMqmB2g8")]
+[assembly: FeatureVideo("OrchardCore.Users.ChangeEmail", "Change Email: Let Users Update Their Email Address", "https://www.youtube.com/watch?v=v6h8bw8iS6w")]
+[assembly: FeatureVideo(UserConstants.Features.UserRegistration, "User Registration: Let Visitors Create Accounts", "https://www.youtube.com/watch?v=bEGdevqvzPk")]
+[assembly: FeatureVideo(UserConstants.Features.ResetPassword, "Reset Password: Let Users Recover Their Accounts", "https://www.youtube.com/watch?v=IN4Y8boTxd8")]
+[assembly: FeatureVideo("OrchardCore.Users.TimeZone", "User Time Zone and Culture: Personal Preferences for Each User", "https://www.youtube.com/watch?v=nvVDJxqcTw4")]
+[assembly: FeatureVideo("OrchardCore.Users.Localization", "User Time Zone and Culture: Personal Preferences for Each User", "https://www.youtube.com/watch?v=nvVDJxqcTw4")]
+[assembly: FeatureVideo("OrchardCore.Users.CustomUserSettings", "Custom User Settings: Add Your Own Fields to User Profiles", "https://www.youtube.com/watch?v=kBhPHCNqQYY")]
+[assembly: FeatureVideo("OrchardCore.Users.AuditTrail", "Audit Trail Settings: Events, Retention and User Events", "https://www.youtube.com/watch?v=USRg14mPtHI")]
+[assembly: FeatureVideo("OrchardCore.Users.Authentication.CacheTicketStore", "Authentication Ticket Store: Keep Sign-In Tickets on the Server", "https://www.youtube.com/watch?v=X1TKmwKmo3g")]

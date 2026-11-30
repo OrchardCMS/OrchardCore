@@ -48,3 +48,6 @@ using OrchardCore.Modules.Manifest;
     Category = "Meta",
     Description = "Provides a way to enable Meta Pixel tracking for your site."
 )]
+
+[assembly: FeatureVideo("OrchardCore.Facebook.Login", "Meta Login: Let Users Sign In With Facebook", "https://www.youtube.com/watch?v=BDSxWTUElDI")]
+[assembly: FeatureVideo("OrchardCore.Facebook.Pixel", "Meta Pixel: Track Conversions From Meta Ads", "https://www.youtube.com/watch?v=EWn1usAXo-U")]

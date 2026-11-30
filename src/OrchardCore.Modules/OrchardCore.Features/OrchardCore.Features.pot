@@ -94,6 +94,11 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Close"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Close the details"
 msgstr ""
 
@@ -114,6 +119,13 @@ msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Discard changes"
 msgstr ""
 
+#. Format arguments: {0}: group.Category
+#: Views/Admin/Features.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Enable all the features of {0}"
+msgstr ""
+
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Enabled"
@@ -129,6 +141,11 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Enabled with {0}"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Feature"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -166,11 +183,6 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Loading…"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Name"
 msgstr ""
 
 #. Format arguments: {0}: "__NAME__"
@@ -393,11 +405,6 @@ msgctxt "OrchardCore.Features.Views.FeatureEntry.Links.DetailAdmin"
 msgid "Learn more"
 msgstr ""
 
-#: Views/FeatureEntry.Links.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Links.DetailAdmin"
-msgid "Watch the video"
-msgstr ""
-
 #: Views/FeatureEntry.Status.DetailAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
 msgid "Always enabled"
@@ -468,6 +475,16 @@ msgstr ""
 #: Views/FeatureEntry.Toggle.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Toggle.SummaryAdmin"
 msgid "This feature is enabled when a feature depending on it is enabled."
+msgstr ""
+
+#: Views/FeatureEntry.Videos.DetailAdmin.cshtml
+msgctxt "OrchardCore.Features.Views.FeatureEntry.Videos.DetailAdmin"
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: Views/FeatureEntry.Videos.DetailAdmin.cshtml
+msgctxt "OrchardCore.Features.Views.FeatureEntry.Videos.DetailAdmin"
+msgid "Videos"
 msgstr ""
 
 #: Views/Items/AllFeaturesDeploymentStep.Fields.Edit.cshtml

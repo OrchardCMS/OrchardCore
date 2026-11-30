@@ -104,3 +104,16 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Media", "Media: Manage the Files of Your Site", "https://www.youtube.com/watch?v=rZ8-gT1Rcxg")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media Library: Upload, Organize and Reuse Files", "https://www.youtube.com/watch?v=96HKBh1upho")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media Field: Attach Images and Files to Content", "https://www.youtube.com/watch?v=5wbolSzAOpg")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media Profiles: Resize and Crop Images Consistently", "https://www.youtube.com/watch?v=kobmZSw_z_w")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media Settings: Options, Allowed Files and the Media API", "https://www.youtube.com/watch?v=8UT6FKmFhSo")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media Uploads: Slugified Names, Resumable Uploads and Live Updates", "https://www.youtube.com/watch?v=GPew_nIP47o")]
+[assembly: FeatureVideo("OrchardCore.Media", "Media in Templates: Image Resizing, Asset URLs and Tag Helpers", "https://www.youtube.com/watch?v=aGWXBEQEa-0")]
+[assembly: FeatureVideo("OrchardCore.Media.Indexing", "Search Media Files: Index PDF, Office and Text Documents", "https://www.youtube.com/watch?v=3XJtNZbw-xw")]
+[assembly: FeatureVideo("OrchardCore.Media.Cache", "Media Cache: Purge the Local Copy of Remote Media", "https://www.youtube.com/watch?v=MTkbtx3ykaE")]
+[assembly: FeatureVideo("OrchardCore.Media.Slugify", "Media Uploads: Slugified Names, Resumable Uploads and Live Updates", "https://www.youtube.com/watch?v=GPew_nIP47o")]
+[assembly: FeatureVideo("OrchardCore.Media.Security", "Secure Media: Control Who Sees Each Media Folder", "https://www.youtube.com/watch?v=MD0S2Pc9Oo0")]
+[assembly: FeatureVideo("OrchardCore.Media.Tus", "Media Uploads: Slugified Names, Resumable Uploads and Live Updates", "https://www.youtube.com/watch?v=GPew_nIP47o")]

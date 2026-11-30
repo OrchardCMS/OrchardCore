@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Category = "Configuration",
     IsAlwaysEnabled = true
 )]
+
+[assembly: FeatureVideo("OrchardCore.Settings", "Site Settings: Name, Time Zone, Page Size and More", "https://www.youtube.com/watch?v=6jg2SpIKvVY")]

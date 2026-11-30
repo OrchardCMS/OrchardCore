@@ -30,3 +30,6 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Users.ExternalAuthentication",
     ]
 )]
+
+[assembly: FeatureVideo("OrchardCore.Microsoft.Authentication.MicrosoftAccount", "Microsoft Account: Sign In With Personal Microsoft Accounts", "https://www.youtube.com/watch?v=0BsXC43cXJ0")]
+[assembly: FeatureVideo("OrchardCore.Microsoft.Authentication.AzureAD", "Microsoft Entra ID: Sign In With Work Accounts", "https://www.youtube.com/watch?v=OXEUydnCudc")]

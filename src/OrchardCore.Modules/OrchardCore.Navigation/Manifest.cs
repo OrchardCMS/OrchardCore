@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Category = "Navigation",
     IsAlwaysEnabled = true
 )]
+
+[assembly: FeatureVideo("OrchardCore.Navigation", "Navigation in Themes: Render Menus, Breadcrumbs and Pagers", "https://www.youtube.com/watch?v=AVmhUepSEgQ")]

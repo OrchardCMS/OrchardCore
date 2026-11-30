@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
@@ -14,6 +15,7 @@ using OrchardCore.Features.Models;
 using OrchardCore.Features.Services;
 using OrchardCore.Features.ViewModels;
 using OrchardCore.Modules;
+using OrchardCore.Modules.Manifest;
 using OrchardCore.Routing;
 
 namespace OrchardCore.Features.Controllers;
@@ -187,7 +189,7 @@ public sealed class AdminController : Controller
             MissingDependencies = missingDependencies.ToList(),
             EnabledDependents = (feature.EnabledDependentFeatures ?? []).OrderBy(f => f.Name).ToList(),
             DocumentationUrl = GetLink(featureInfo?.DocumentationUrl, moduleInfo?.DocumentationUrl),
-            VideoUrl = GetLink(featureInfo?.VideoUrl, moduleInfo?.VideoUrl),
+            Videos = GetVideos(moduleInfo, descriptor.Id),
         };
     }
 
@@ -254,6 +256,96 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(Features), new { tenant = (string)null });
+    }
+
+    private static List<FeatureVideo> GetVideos(ModuleAttribute moduleInfo, string featureId)
+    {
+        if (moduleInfo == null)
+        {
+            return [];
+        }
+
+        var videos = new List<FeatureVideo>();
+
+        foreach (var video in moduleInfo.Videos)
+        {
+            if (video.FeatureId != featureId || string.IsNullOrWhiteSpace(video.Title) || GetLink(video.Url) is not { } url)
+            {
+                continue;
+            }
+
+            var (player, playerUrl) = GetPlayer(new Uri(url));
+
+            videos.Add(new FeatureVideo
+            {
+                Title = video.Title,
+                Url = url,
+                Player = player,
+                PlayerUrl = playerUrl,
+            });
+        }
+
+        return videos;
+    }
+
+    private static readonly string[] _videoFileExtensions = [".mp4", ".webm", ".ogg", ".ogv"];
+
+    // How the admin plays a video, and from where: the player of YouTube in privacy-enhanced mode, which sets no cookie
+    // until the video is played, the player of Vimeo, which doesn't track the viewer, or the file itself.
+    internal static (FeatureVideoPlayer Player, string Url) GetPlayer(Uri uri)
+    {
+        var host = uri.Host.StartsWith("www.", StringComparison.OrdinalIgnoreCase) ? uri.Host[4..] : uri.Host;
+        var path = uri.AbsolutePath;
+
+        if (host.Equals("youtu.be", StringComparison.OrdinalIgnoreCase))
+        {
+            return Embed("https://www.youtube-nocookie.com/embed/", path.Trim('/'));
+        }
+
+        if (host.Equals("youtube.com", StringComparison.OrdinalIgnoreCase) ||
+            host.Equals("m.youtube.com", StringComparison.OrdinalIgnoreCase) ||
+            host.Equals("youtube-nocookie.com", StringComparison.OrdinalIgnoreCase))
+        {
+            if (path.Equals("/watch", StringComparison.OrdinalIgnoreCase))
+            {
+                return Embed("https://www.youtube-nocookie.com/embed/", QueryHelpers.ParseQuery(uri.Query).TryGetValue("v", out var id) ? id.ToString() : null);
+            }
+
+            if (path.StartsWith("/embed/", StringComparison.OrdinalIgnoreCase))
+            {
+                return Embed("https://www.youtube-nocookie.com/embed/", path["/embed/".Length..].Trim('/'));
+            }
+
+            return (FeatureVideoPlayer.None, null);
+        }
+
+        if (host.Equals("vimeo.com", StringComparison.OrdinalIgnoreCase))
+        {
+            return Embed("https://player.vimeo.com/video/", path.Trim('/'), "?dnt=1", digitsOnly: true);
+        }
+
+        if (host.Equals("player.vimeo.com", StringComparison.OrdinalIgnoreCase) && path.StartsWith("/video/", StringComparison.OrdinalIgnoreCase))
+        {
+            return Embed("https://player.vimeo.com/video/", path["/video/".Length..].Trim('/'), "?dnt=1", digitsOnly: true);
+        }
+
+        if (_videoFileExtensions.Any(extension => path.EndsWith(extension, StringComparison.OrdinalIgnoreCase)))
+        {
+            return (FeatureVideoPlayer.File, uri.AbsoluteUri);
+        }
+
+        return (FeatureVideoPlayer.None, null);
+
+        static (FeatureVideoPlayer, string) Embed(string player, string id, string query = "", bool digitsOnly = false)
+        {
+            // A video id is made of letters, digits, dashes and underscores, only of digits for Vimeo.
+            if (string.IsNullOrEmpty(id) || !id.All(c => digitsOnly ? char.IsAsciiDigit(c) : char.IsAsciiLetterOrDigit(c) || c is '-' or '_'))
+            {
+                return (FeatureVideoPlayer.None, null);
+            }
+
+            return (FeatureVideoPlayer.Embed, player + id + query);
+        }
     }
 
     private static string GetLink(params string[] urls)

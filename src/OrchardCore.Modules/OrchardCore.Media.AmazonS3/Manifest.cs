@@ -40,3 +40,5 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Hosting"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Media.AmazonS3", "Amazon S3 Media Storage: Keep Media in an S3 Bucket", "https://www.youtube.com/watch?v=Y-kcW6Njz18")]

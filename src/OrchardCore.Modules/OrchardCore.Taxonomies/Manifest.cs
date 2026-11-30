@@ -22,3 +22,10 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Taxonomies"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Taxonomies", "Taxonomies: Categorize Your Content", "https://www.youtube.com/watch?v=ZamtKKu53Lo")]
+[assembly: FeatureVideo("OrchardCore.Taxonomies", "Taxonomies: Create a Taxonomy and Organize Its Terms", "https://www.youtube.com/watch?v=3VE0pO491kw")]
+[assembly: FeatureVideo("OrchardCore.Taxonomies", "Taxonomy Field: Categories and Tags on Your Content", "https://www.youtube.com/watch?v=Ev9Ie1MVrhM")]
+[assembly: FeatureVideo("OrchardCore.Taxonomies", "Taxonomies: Term Pages That List Their Content", "https://www.youtube.com/watch?v=NmtoLt7F65o")]
+[assembly: FeatureVideo("OrchardCore.Taxonomies", "Taxonomies in Code: Query Content Items by Term", "https://www.youtube.com/watch?v=hwRD0KJ3e4o")]
+[assembly: FeatureVideo("OrchardCore.Taxonomies.ContentsAdminList", "Taxonomies: Filter the Content Items List by Term", "https://www.youtube.com/watch?v=YthQGl_C0B0")]

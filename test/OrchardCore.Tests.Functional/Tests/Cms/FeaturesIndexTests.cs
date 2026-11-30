@@ -124,6 +124,49 @@ public sealed class FeaturesIndexTests : CmsTestBase<BlogFixture>, IClassFixture
     }
 
     [Fact]
+    public async Task CategorySwitch_TurnedOn_TurnsOnItsFeaturesAndIgnoresLaterChanges()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        var group = page.Locator(".feature-group").Filter(new LocatorFilterOptions { Has = page.Locator(".feature-group-title", new() { HasTextRegex = new System.Text.RegularExpressions.Regex("^Api$") }) });
+        var groupSwitch = group.Locator(".feature-group-switch");
+        var featureSwitches = group.Locator(".feature-switch:not([disabled])");
+
+        await Assertions.Expect(groupSwitch).Not.ToBeCheckedAsync();
+
+        // The switch of the category turns on every feature of the category that can be turned.
+        await groupSwitch.CheckAsync();
+
+        var count = await featureSwitches.CountAsync();
+        Assert.True(count > 1);
+
+        for (var i = 0; i < count; i++)
+        {
+            await Assertions.Expect(featureSwitches.Nth(i)).ToBeCheckedAsync();
+        }
+
+        // Turning one feature off doesn't change the switch of the category.
+        await page.FeatureToggle("OrchardCore.Apis.GraphQL").UncheckAsync();
+        await Assertions.Expect(groupSwitch).ToBeCheckedAsync();
+
+        await groupSwitch.UncheckAsync();
+
+        for (var i = 0; i < count; i++)
+        {
+            await Assertions.Expect(featureSwitches.Nth(i)).Not.ToBeCheckedAsync();
+        }
+
+        await Assertions.Expect(page.Locator("#features-save")).ToBeDisabledAsync();
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
+    [Fact]
     public async Task FeatureName_Click_ShowsDetailsWithIdAndDependencies()
     {
         var page = await Fixture.CreatePageAsync();

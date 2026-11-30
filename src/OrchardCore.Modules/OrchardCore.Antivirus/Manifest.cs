@@ -13,3 +13,5 @@ using OrchardCore.Modules.Manifest;
     Description = "Scans files with ClamAV before Orchard Core stores them.",
     Category = "Security"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Antivirus.ClamAV", "File Upload Security: Antivirus Scanning and Temporary Files", "https://www.youtube.com/watch?v=o8fWqsPk0Ds")]

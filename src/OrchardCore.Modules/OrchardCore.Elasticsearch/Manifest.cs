@@ -43,3 +43,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Search.Elasticsearch", "OrchardCore.ContentFields"],
     Category = "Search"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Elasticsearch", "Elasticsearch: Search Indexes on an Elasticsearch Server", "https://www.youtube.com/watch?v=Nmv3RxGGVgk")]

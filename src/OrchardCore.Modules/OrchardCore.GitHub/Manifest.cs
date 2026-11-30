@@ -19,3 +19,5 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Users.ExternalAuthentication",
     ]
 )]
+
+[assembly: FeatureVideo("OrchardCore.GitHub.Authentication", "GitHub Sign-In: Let Developers Sign In With GitHub", "https://www.youtube.com/watch?v=1NYmVLhTuQA")]

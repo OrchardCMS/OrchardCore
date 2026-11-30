@@ -14,3 +14,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentTypes"],
     Category = "Content"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Widgets", "Widgets: Add Content Blocks to Your Pages", "https://www.youtube.com/watch?v=rJ0HfwwpFCg")]

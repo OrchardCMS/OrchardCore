@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Recipes"],
     Category = "Infrastructure"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Setup", "Setup: Install Your First Orchard Core Site", "https://www.youtube.com/watch?v=0SlLT1du0A0")]

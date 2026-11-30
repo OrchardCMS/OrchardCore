@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentTypes", "OrchardCore.Lucene"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Spatial", "Geo Point Field: Add Locations to Content Items", "https://www.youtube.com/watch?v=NyJDG0sIVs8")]

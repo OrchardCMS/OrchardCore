@@ -38,3 +38,6 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Templates.Assisted", "OrchardCore.Contents", "OrchardCore.ContentFields"],
     Category = "Development"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Templates", "Templates: Override Shapes From the Admin With Liquid", "https://www.youtube.com/watch?v=uowzQ9XOtwA")]
+[assembly: FeatureVideo("OrchardCore.AdminTemplates", "Admin Templates: Customize Admin Screens With Liquid", "https://www.youtube.com/watch?v=_HoBVym4lBo")]

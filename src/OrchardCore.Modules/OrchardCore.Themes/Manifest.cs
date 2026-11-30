@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Admin"],
     Category = "Theming"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Themes", "Themes: Change the Look of Your Site", "https://www.youtube.com/watch?v=gi1KWyaQ7mI")]

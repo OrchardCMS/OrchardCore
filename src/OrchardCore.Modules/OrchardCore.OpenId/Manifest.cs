@@ -73,3 +73,8 @@ using OrchardCore.OpenId;
         OpenIdConstants.Features.Core,
     ]
 )]
+
+[assembly: FeatureVideo(OpenIdConstants.Features.Server, "OpenID Connect: Orchard Core as an Identity Provider", "https://www.youtube.com/watch?v=2LfHIp_oek4")]
+[assembly: FeatureVideo(OpenIdConstants.Features.Server, "OpenID Connect Server: Flows, Endpoints and Keys", "https://www.youtube.com/watch?v=j2K9WDfZBNs")]
+[assembly: FeatureVideo(OpenIdConstants.Features.Management, "OpenID Connect Applications and Scopes", "https://www.youtube.com/watch?v=Pk4EjS09Atg")]
+[assembly: FeatureVideo(OpenIdConstants.Features.Client, "OpenID Connect Client: Sign In With Another Identity Provider", "https://www.youtube.com/watch?v=K1jIAxzrB3U")]

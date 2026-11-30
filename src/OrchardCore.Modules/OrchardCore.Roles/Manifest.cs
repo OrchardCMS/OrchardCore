@@ -23,3 +23,6 @@ using OrchardCore.Modules.Manifest;
     EnabledByDependencyOnly = true,
     Category = "Security"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Roles", "Roles and Permissions: Control Who Can Do What", "https://www.youtube.com/watch?v=Jz57DRQlIts")]
+[assembly: FeatureVideo("OrchardCore.Roles", "Content Permissions: By Content Type and by Owner", "https://www.youtube.com/watch?v=dm2dLVWDg08")]

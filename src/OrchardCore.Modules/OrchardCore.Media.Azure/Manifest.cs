@@ -39,3 +39,5 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Hosting"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Media.Azure.Storage", "Azure Media Storage: Keep Media in Azure Blob Storage", "https://www.youtube.com/watch?v=SqUaSbUri9g")]

@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]
+
+[assembly: FeatureVideo("OrchardCore.ArchiveLater", "Publish Later and Archive Later: Schedule Your Content", "https://www.youtube.com/watch?v=_s-RUUfGr_o")]

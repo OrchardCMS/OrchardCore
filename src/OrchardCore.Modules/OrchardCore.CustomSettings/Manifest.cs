@@ -9,3 +9,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Contents"],
     Category = "Settings"
 )]
+
+[assembly: FeatureVideo("OrchardCore.CustomSettings", "Custom Settings: Turn a Content Type Into Site Settings", "https://www.youtube.com/watch?v=f0x_gSmC4JA")]

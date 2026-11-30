@@ -32,3 +32,5 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentLocalization", "OrchardCore.Sitemaps"],
     Category = "Internationalization"
 )]
+
+[assembly: FeatureVideo("OrchardCore.ContentLocalization.Sitemaps", "Sitemaps for Localized Content and Razor Pages", "https://www.youtube.com/watch?v=1nxII1bpURA")]

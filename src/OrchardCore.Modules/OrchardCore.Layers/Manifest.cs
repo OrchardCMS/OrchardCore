@@ -19,3 +19,5 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Content"
 )]
+
+[assembly: FeatureVideo("OrchardCore.Layers", "Layers: Show Widgets on the Right Pages", "https://www.youtube.com/watch?v=pTtKqJHzB8E")]
