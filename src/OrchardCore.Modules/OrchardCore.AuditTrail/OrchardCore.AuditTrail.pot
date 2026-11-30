@@ -28,7 +28,7 @@ msgstr ""
 
 #: Drivers/AuditTrailEventDisplayDriver.cs
 msgctxt "OrchardCore.AuditTrail.Drivers.AuditTrailEventDisplayDriver"
-msgid "Event Info"
+msgid "Event info"
 msgstr ""
 
 #: Drivers/AuditTrailSettingsDisplayDriver.cs
@@ -240,12 +240,12 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Current filter"
+msgid "Current Filter"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Date range syntax"
+msgid "Date Range Syntax"
 msgstr ""
 
 #. Format arguments: {0}: "@now"
@@ -280,6 +280,11 @@ msgstr ""
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
 msgid "Filter"
+msgstr ""
+
+#: Views/AuditTrailAdminListSearch.cshtml
+msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
+msgid "Filter Syntax"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -453,17 +458,17 @@ msgstr ""
 
 #: Views/AuditTrailEventMeta.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventMeta.SummaryAdmin"
-msgid "Client IP Address"
+msgid "Client IP address"
 msgstr ""
 
 #: Views/AuditTrailEventMeta.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventMeta.SummaryAdmin"
-msgid "User Name"
+msgid "User name"
 msgstr ""
 
 #: Views/AuditTrailEventName.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventName.SummaryAdmin"
-msgid "Event Name"
+msgid "Event name"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml

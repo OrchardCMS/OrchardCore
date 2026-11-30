@@ -45,7 +45,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Cors.Permissions"
-msgid "Managing Cors Settings"
+msgid "Managing CORS settings"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -150,7 +150,7 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Default Policy"
+msgid "Default policy"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs

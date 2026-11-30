@@ -775,7 +775,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Add Pipeline"
+msgid "Add pipeline"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

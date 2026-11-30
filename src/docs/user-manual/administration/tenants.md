@@ -19,10 +19,10 @@ A tenant is a separate site that runs inside the same Orchard Core installation.
 
 ## How visitors reach a tenant
 
-Each tenant answers on its own address, set by a **Hostname**, a **Url Prefix**, or both:
+Each tenant answers on its own address, set by a **Hostname**, a **Url prefix**, or both:
 
 - **Hostname** only: the tenant is a whole domain, such as `https://brand.example.com/`. Your IT team points the domain name to the server.
-- **Url Prefix** only: the tenant lives under the main site's address, such as `https://www.example.com/brand`.
+- **Url prefix** only: the tenant lives under the main site's address, such as `https://www.example.com/brand`.
 - Both: the tenant answers on that domain and prefix only.
 
 No two tenants can have the same hostname and prefix.
@@ -31,11 +31,11 @@ No two tenants can have the same hostname and prefix.
 
 ![The screen to add a tenant](images/create-tenant.webp)
 
-1. Open **Multi-Tenancy → Tenants** and click **Add Tenant**.
+1. Open **Multi-Tenancy → Tenants** and click **Add tenant**.
 2. Type the **Name**.
-3. Fill in the **Url Prefix**, the **Hostname**, or both.
+3. Fill in the **Url prefix**, the **Hostname**, or both.
 4. Optionally choose the **Recipe** and the database under **Database Presets**, so whoever sets up the tenant doesn't have to.
-5. Click **Create** to set the tenant up later, or **Create &amp; Setup** to open its setup screen right away.
+5. Click **Create** to set the tenant up later, or **Create &amp; setup** to open its setup screen right away.
 
 The tenant appears in the list as **Uninitialized** until someone completes its setup, see [Set up a tenant](#set-up-a-tenant).
 
@@ -43,14 +43,14 @@ The tenant appears in the list as **Uninitialized** until someone completes its 
 | --- | --- |
 | **Name** | Required. The tenant's unique technical name. Use letters, digits and underscores, with no spaces. It can't be changed later, and it can't be `Default`. |
 | **Category** | Optional. A label, such as a customer or region, used to filter the tenant list. |
-| **Url Prefix** | Optional. The first part of the path, such as `site1` for `https://www.example.com/site1`. One word only: it can't contain `/`. |
+| **Url prefix** | Optional. The first part of the path, such as `site1` for `https://www.example.com/site1`. One word only: it can't contain `/`. |
 | **Description** | Optional. A note about the tenant, for administrators. |
 | **Hostname** | Optional. The domain name of the tenant, such as `site1.example.com`. Separate several domains with commas, and start with `*.` to include every subdomain, such as `*.example.com`. |
 | **Recipe** | Optional. The setup recipe to use. When chosen, the tenant's setup screen doesn't ask for it. See [Choose a recipe](../getting-started/setting-up-a-site.md#choose-a-recipe). |
 | **What type of database to use?** | Optional. **None** lets the setup screen ask. Otherwise choose **Sql Server**, **Sqlite**, **MySql** or **Postgres** and the setup screen won't ask. |
-| **Table Prefix** | For Sql Server, MySql and Postgres. A word put in front of the tenant's table names, so tenants can share one database. Letters, digits and underscores, starting with a letter or underscore. Your IT team can make it required, or have it generated for you; the hint under the box says so. |
+| **Table prefix** | For Sql Server, MySql and Postgres. A word put in front of the tenant's table names, so tenants can share one database. Letters, digits and underscores, starting with a letter or underscore. Your IT team can make it required, or have it generated for you; the hint under the box says so. |
 | **Connection string** | For Sql Server, MySql and Postgres. The address and credentials of the database, given by your IT team. It is checked when you save. |
-| **Table Schema** | For Sql Server, MySql and Postgres. Optional. Leave it blank to use the server's default, for example `dbo` for SQL Server. |
+| **Table schema** | For Sql Server, MySql and Postgres. Optional. Leave it blank to use the server's default, for example `dbo` for SQL Server. |
 | **Feature profile** | Shown only when at least one feature profile exists. Limits the features the tenant can turn on, see [Limit the features of a tenant](#limit-the-features-of-a-tenant). |
 
 When your IT team has fixed the database for all tenants in the configuration, the database fields show their values read-only, with the password hidden.
@@ -63,7 +63,7 @@ A new tenant must be set up before it works: someone fills in its setup screen a
 
 1. In **Multi-Tenancy → Tenants**, find the tenant with the **Uninitialized** badge.
 2. Click **Setup** in its row. The tenant's setup screen opens.
-3. Fill it in and click **Finish Setup**. See [Setting up a site](../getting-started/setting-up-a-site.md).
+3. Fill it in and click **Finish setup**. See [Setting up a site](../getting-started/setting-up-a-site.md).
 
 You can also send the setup link to the person who will run the tenant: right-click **Setup** and copy the link. It works for 24 hours.
 
@@ -106,7 +106,7 @@ To disable or enable several tenants, tick them and choose **Disable** or **Enab
 ## Edit a tenant
 
 1. Click **Edit** in the tenant's row.
-2. Change the **Category**, **Url Prefix**, **Description**, **Hostname** or **Feature profile**.
+2. Change the **Category**, **Url prefix**, **Description**, **Hostname** or **Feature profile**.
 3. Click **Save**.
 
 The **Name** can't be changed. The **Recipe** and database presets can be changed only while the tenant is **Uninitialized**.
@@ -129,7 +129,7 @@ A feature profile is a list of rules that hides features from the tenants that u
 
 ![The Feature Profiles list](images/feature-profiles.webp)
 
-1. Open **Multi-Tenancy → Feature Profiles** and click **Add Feature Profile**.
+1. Open **Multi-Tenancy → Feature Profiles** and click **Add feature profile**.
 2. Type a **Name**.
 3. Write the **Rules** (see below).
 4. Click **Save**, or **Save and continue** in the menu next to it to stay on the page.

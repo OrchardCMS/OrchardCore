@@ -360,7 +360,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.SetAdminListSettingsAsync("Grid", allowUserSelection: true);
 
         await page.GotoAndAssertOkAsync("/Admin/ContentTypes/Blog/ContentParts/ListPart/Edit");
-        await page.GetByLabel("Enable Ordering", new() { Exact = true }).CheckAsync();
+        await page.GetByLabel("Enable ordering", new() { Exact = true }).CheckAsync();
         await page.ClickSaveAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 

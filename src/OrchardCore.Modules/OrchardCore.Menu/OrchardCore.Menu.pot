@@ -191,7 +191,7 @@ msgstr ""
 
 #: Views/HtmlMenuItemPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPartSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/HtmlMenuItemPartSettings.Edit.cshtml
@@ -281,7 +281,7 @@ msgstr ""
 
 #: Views/MenuItemEditorActions.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuItemEditorActions"
-msgid "Save Menu Item"
+msgid "Save menu item"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -318,7 +318,7 @@ msgstr ""
 
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
-msgid "Add Menu Item"
+msgid "Add menu item"
 msgstr ""
 
 #: Views/MenuPart.Edit.cshtml

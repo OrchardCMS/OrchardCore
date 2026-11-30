@@ -6,7 +6,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="IndexAll" class="form-check-input content-types-sitemap-index-all" />
-            <label asp-for="IndexAll" class="form-check-label">@T["Index All Content Types"]</label>
+            <label asp-for="IndexAll" class="form-check-label">@T["Index all content types"]</label>
         </div>
     </div>
 </div>
@@ -15,7 +15,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="LimitItems" class="form-check-input content-types-sitemap-limit-items" />
-            <label asp-for="LimitItems" class="form-check-label">@T["Limit Items"]</label>
+            <label asp-for="LimitItems" class="form-check-label">@T["Limit items"]</label>
             <span class="hint">@T["Limit the amount of content items to provide from this source. Note: Only one content type is selectable when this option is selected."]</span>
         </div>
     </div>
@@ -24,7 +24,7 @@
 @*Index All Panel*@
 <div id="index-all-row" class="@(Model.IndexAll ? "" : "collapse")">
     <div class="ocat-wrapper" asp-validation-class-for="ChangeFrequency">
-        <label asp-for="ChangeFrequency" class="ocat-label">@T["Change Frequency"] </label>
+        <label asp-for="ChangeFrequency" class="ocat-label">@T["Change frequency"] </label>
         <div class="ocat-end">
             <select asp-for="ChangeFrequency" class="form-select w-25" asp-items="Html.GetEnumSelectList<ChangeFrequency>()"></select>
             <span class="hint">@T["The default frequency with which these content types are likely to change."]</span>
@@ -74,7 +74,7 @@
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="ocat-wrapper" asp-validation-class-for="ContentTypes[i].ChangeFrequency">
-                        <label asp-for="ContentTypes[i].ChangeFrequency" class="ocat-label">@T["Change Frequency"] </label>
+                        <label asp-for="ContentTypes[i].ChangeFrequency" class="ocat-label">@T["Change frequency"] </label>
                         <div class="ocat-end">
                             <select asp-for="ContentTypes[i].ChangeFrequency" class="form-select" asp-items="Html.GetEnumSelectList<ChangeFrequency>()" disabled="@notChecked"></select>
                             <span class="hint">@T["The default frequency these content types are likely to change."]</span>
@@ -131,7 +131,7 @@
                 </div>
                 <div class="col-12 col-md-3 ">
                     <div class="ocat-wrapper" asp-validation-class-for="LimitedContentTypes[i].ChangeFrequency">
-                        <label asp-for="LimitedContentTypes[i].ChangeFrequency" class="ocat-label">@T["Change Frequency"] </label>
+                        <label asp-for="LimitedContentTypes[i].ChangeFrequency" class="ocat-label">@T["Change frequency"] </label>
                         <div class="ocat-end">
                             <select asp-for="LimitedContentTypes[i].ChangeFrequency" class="form-select" asp-items="Html.GetEnumSelectList<ChangeFrequency>()" disabled="@notChecked"></select>
                             <span class="hint">@T["The default frequency these content types are likely to change."]</span>

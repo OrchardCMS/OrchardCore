@@ -39,15 +39,15 @@ public sealed class UrlRedirectRuleDisplayDriver : DisplayDriver<RewriteRule>
 
             model.QueryStringPolicies =
             [
-                new(S["Append Query String from Original Request"], nameof(QueryStringPolicy.Append)),
-                new(S["Exclude Query String from Original Request"], nameof(QueryStringPolicy.Drop)),
+                new(S["Append query string from original request"], nameof(QueryStringPolicy.Append)),
+                new(S["Exclude query string from original request"], nameof(QueryStringPolicy.Drop)),
             ];
             model.RedirectTypes =
             [
                 new(S["Found (302)"], nameof(RedirectType.Found)),
-                new(S["Moved Permanently (301)"], nameof(RedirectType.MovedPermanently)),
-                new(S["Temporary Redirect (307)"], nameof(RedirectType.TemporaryRedirect)),
-                new(S["Permanent Redirect (308)"], nameof(RedirectType.PermanentRedirect)),
+                new(S["Moved permanently (301)"], nameof(RedirectType.MovedPermanently)),
+                new(S["Temporary redirect (307)"], nameof(RedirectType.TemporaryRedirect)),
+                new(S["Permanent redirect (308)"], nameof(RedirectType.PermanentRedirect)),
             ];
         }).Location(l => l.Zone("Content", "5").Card(S["Redirect"], "20"));
     }

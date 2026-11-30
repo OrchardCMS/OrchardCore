@@ -4,7 +4,7 @@
 @model SecuritySettingsViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="ReferrerPolicy">
-    <label asp-for="ReferrerPolicy" class="ocat-label">@T["Referrer Policy"]</label>
+    <label asp-for="ReferrerPolicy" class="ocat-label">@T["Referrer policy"]</label>
     <div class="ocat-end">
         <select asp-for="ReferrerPolicy" class="form-select">
             <option value="@ReferrerPolicyValue.NoReferrer" selected="@(Model.ReferrerPolicy == ReferrerPolicyValue.NoReferrer)">

@@ -369,11 +369,11 @@ public sealed class MediaProfilesController : Controller
         model.AvailableHeights.AddRange(_mediaOptions.SupportedSizes.Select(x => new SelectListItem() { Text = x.ToString(), Value = x.ToString() }));
         if (_mediaOptions.UseTokenizedQueryString)
         {
-            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
-            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
+            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
+            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
         }
 
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (Max)"], Value = ((int)ResizeMode.Undefined).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (max)"], Value = ((int)ResizeMode.Undefined).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, keeping its aspect ratio.")["Max"], Value = ((int)ResizeMode.Max).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Crop"], Value = ((int)ResizeMode.Crop).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, padding the remaining area.")["Pad"], Value = ((int)ResizeMode.Pad).ToString() });

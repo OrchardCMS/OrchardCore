@@ -163,7 +163,7 @@ msgstr ""
 
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
-msgid "Setup Recipe"
+msgid "Setup recipe"
 msgstr ""
 
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml

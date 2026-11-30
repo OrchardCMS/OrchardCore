@@ -73,20 +73,20 @@ The layer is created without rules. **A layer without rules never shows its widg
 4. Fill in the rule's fields (see below) and click **Create**.
 5. Back on the layer, click **Save** if you changed the description.
 
-Every rule at the top level must be true for the layer to show. To say "this **or** that", add an **Any condition** group and put the rules inside it with the group's own **Add** button. Each rule has **Edit** and **Delete** buttons, and you can drag rules to change their order.
+Every rule at the top level must be true for the layer to show. To say "this **or** that", add an **Any Condition** group and put the rules inside it with the group's own **Add** button. Each rule has **Edit** and **Delete** buttons, and you can drag rules to change their order.
 
 ### Rule types
 
 | Rule | Fields | True when |
 | --- | --- | --- |
-| **All condition group** | **Name** (optional label) | Every rule inside it is true. An empty group is never true. |
-| **Any condition** | **Name** (optional label) | At least one rule inside it is true. |
+| **All Condition Group** | **Name** (optional label) | Every rule inside it is true. An empty group is never true. |
+| **Any Condition** | **Name** (optional label) | At least one rule inside it is true. |
 | **Boolean condition** | **True** or **False** | Always true, or always false. Use **True** for "every page", **False** to hide a layer for a while. |
-| **Homepage condition** | **Is homepage** or **Is not homepage** | The visitor is, or isn't, on the home page. |
-| **Url condition** | **Operation**, **Value** | The address of the page matches the value, such as `/blog` with **Starts with**. Start the value with `/` (or `~/`). |
-| **Culture condition** | **Operation**, **Value** | The language of the page matches, such as `fr` or `fr-CA`. A value of `fr` also matches `fr-CA`. |
-| **Role condition** | **Operation**, **Value** | The visitor has a role matching the value, such as `Editor`. |
-| **Content type condition** | **Operation**, **Value** | A content item of a matching type is shown on the page, such as `BlogPost`. |
+| **Homepage Condition** | **Is homepage** or **Is not homepage** | The visitor is, or isn't, on the home page. |
+| **URL Condition** | **Operation**, **Value** | The address of the page matches the value, such as `/blog` with **Starts with**. Start the value with `/` (or `~/`). |
+| **Culture Condition** | **Operation**, **Value** | The language of the page matches, such as `fr` or `fr-CA`. A value of `fr` also matches `fr-CA`. |
+| **Role Condition** | **Operation**, **Value** | The visitor has a role matching the value, such as `Editor`. |
+| **Content Type Condition** | **Operation**, **Value** | A content item of a matching type is shown on the page, such as `BlogPost`. |
 | **Is authenticated condition** | none | The visitor is signed in. |
 | **Is anonymous condition** | none | The visitor isn't signed in. |
 | **Javascript condition** | **Script** (required) | A short script returns true. For people comfortable with code. |
@@ -102,7 +102,7 @@ url('/blog*') && isAnonymous()
 ## Add a widget to a zone
 
 1. On **Design → Widgets**, find the zone.
-2. Click **Add Widget** in that zone and choose a widget type.
+2. Click **Add widget** in that zone and choose a widget type.
 3. Fill in the widget editor:
 
     | Field | What it does |
@@ -112,7 +112,7 @@ url('/blog*') && isAnonymous()
     | **The layer** | Required. The layer that controls when the widget is shown. |
     | Other fields | Depend on the widget type, such as the text of a **Paragraph** or the image of an **Image** widget. |
 
-4. Click **Publish** to show it on the site, or **Save Draft** to keep working on it.
+4. Click **Publish** to show it on the site, or **Save draft** to keep working on it.
 
 The widget is added at the end of the zone. You need the content permissions for that widget type, such as creating and publishing it, as for any content item.
 

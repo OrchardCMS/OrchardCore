@@ -163,12 +163,12 @@ msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "Access Token"
+msgid "Access token"
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "Access Token Secret"
+msgid "Access token secret"
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml

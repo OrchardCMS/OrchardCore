@@ -125,9 +125,9 @@ public sealed class AdminController : Controller
 
         options.UserFilters =
         [
-            new SelectListItem() { Text = S["All Users"], Value = nameof(UsersFilter.All), Selected = options.Filter == UsersFilter.All },
-            new SelectListItem() { Text = S["Enabled Users"], Value = nameof(UsersFilter.Enabled), Selected = options.Filter == UsersFilter.Enabled },
-            new SelectListItem() { Text = S["Disabled Users"], Value = nameof(UsersFilter.Disabled), Selected = options.Filter == UsersFilter.Disabled },
+            new SelectListItem() { Text = S["All users"], Value = nameof(UsersFilter.All), Selected = options.Filter == UsersFilter.All },
+            new SelectListItem() { Text = S["Enabled users"], Value = nameof(UsersFilter.Enabled), Selected = options.Filter == UsersFilter.Enabled },
+            new SelectListItem() { Text = S["Disabled users"], Value = nameof(UsersFilter.Disabled), Selected = options.Filter == UsersFilter.Disabled },
         ];
 
         options.UserSorts =

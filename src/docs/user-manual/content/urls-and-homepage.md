@@ -117,7 +117,7 @@ Open the content type, click **Edit** next to the **Title**, **Autoroute** or **
 | **Behavior option** | **Title is editable**, **Title is editable and required**, **Title is generated and input is disabled**, or **Title is generated and input is hidden**. |
 | **Pattern** | Required for the generated options. A Liquid template that builds the title, for example from fields of the item. Ask a developer for help with Liquid. |
 | **Placeholder** | Grey example text in the empty **Title** box. |
-| **Render Title** | Shows the title on the page on the site. |
+| **Render title** | Shows the title on the page on the site. |
 
 ### Autoroute settings
 

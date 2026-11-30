@@ -73,12 +73,12 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Append Query String from Original Request"
+msgid "Append query string from original request"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Exclude Query String from Original Request"
+msgid "Exclude query string from original request"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -88,12 +88,12 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Moved Permanently (301)"
+msgid "Moved permanently (301)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Permanent Redirect (308)"
+msgid "Permanent redirect (308)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -103,7 +103,7 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Temporary Redirect (307)"
+msgid "Temporary redirect (307)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -128,12 +128,12 @@ msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Append Query String from Original Request"
+msgid "Append query string from original request"
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Exclude Query String from Original Request"
+msgid "Exclude query string from original request"
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
@@ -165,7 +165,7 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "New '{0}' rule"
+msgid "New '{0}' Rule"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -187,7 +187,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "Edit '{0}' rule"
+msgid "Edit '{0}' Rule"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -212,7 +212,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Add Rule"
+msgid "Add rule"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -309,7 +309,7 @@ msgstr ""
 
 #: Views/RewriteRule.Fields.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Fields.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/RewriteRule.Handle.SummaryAdmin.cshtml
@@ -324,7 +324,7 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Case Insensitive"
+msgid "Case insensitive"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
@@ -334,17 +334,17 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Match URL Pattern"
+msgid "Match URL pattern"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Query String Policy"
+msgid "Query string policy"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Redirect Type"
+msgid "Redirect type"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
@@ -354,7 +354,7 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "The Substitution URL Pattern"
+msgid "The substitution URL pattern"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
@@ -364,7 +364,7 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Case Insensitive"
+msgid "Case insensitive"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
@@ -374,12 +374,12 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Match URL Pattern"
+msgid "Match URL pattern"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Query String Policy"
+msgid "Query string policy"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
@@ -389,12 +389,12 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Stop Evaluation of Subsequent Rules"
+msgid "Stop evaluation of subsequent rules"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "The Substitution URL Pattern"
+msgid "The substitution URL pattern"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml

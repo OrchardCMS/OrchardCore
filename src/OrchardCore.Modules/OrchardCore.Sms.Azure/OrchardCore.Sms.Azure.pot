@@ -95,7 +95,7 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
@@ -110,7 +110,7 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml

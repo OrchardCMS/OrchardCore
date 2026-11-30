@@ -65,8 +65,8 @@ public sealed class AzureAISearchDefaultSettingsDisplayDriver : SiteDisplayDrive
             model.AuthenticationTypes =
             [
                 new SelectListItem(S["Default"], nameof(AzureAIAuthenticationType.Default)),
-                new SelectListItem(S["Managed Identity"], nameof(AzureAIAuthenticationType.ManagedIdentity)),
-                new SelectListItem(S["API Key"], nameof(AzureAIAuthenticationType.ApiKey)),
+                new SelectListItem(S["Managed identity"], nameof(AzureAIAuthenticationType.ManagedIdentity)),
+                new SelectListItem(S["API key"], nameof(AzureAIAuthenticationType.ApiKey)),
             ];
 
             model.ConfigurationsAreOptional = searchOptions.FileConfigurationExists();

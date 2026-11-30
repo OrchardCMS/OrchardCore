@@ -213,7 +213,7 @@ msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookPixelSettings-ConversionsApi.Edit"
-msgid "Conversions API Access Token"
+msgid "Conversions API access token"
 msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
@@ -228,7 +228,7 @@ msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookPixelSettings-ConversionsApi.Edit"
-msgid "Test Event Code"
+msgid "Test event code"
 msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
@@ -243,7 +243,7 @@ msgstr ""
 
 #: Views/FacebookPixelSettings.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookPixelSettings.Edit"
-msgid "Pixel Identifier"
+msgid "Pixel identifier"
 msgstr ""
 
 #: Views/FacebookPixelSettings.Edit.cshtml
@@ -293,12 +293,12 @@ msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings-Sdk.Edit"
-msgid "Javascript SDK Version"
+msgid "JavaScript SDK js"
 msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings-Sdk.Edit"
-msgid "Javascript Sdk js"
+msgid "JavaScript SDK version"
 msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
@@ -308,12 +308,12 @@ msgstr ""
 
 #: Views/FacebookSettings.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings.Edit"
-msgid "Application Identifier"
+msgid "Application identifier"
 msgstr ""
 
 #: Views/FacebookSettings.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings.Edit"
-msgid "Secret Key"
+msgid "Secret key"
 msgstr ""
 
 #: Views/FacebookSettings.Edit.cshtml
@@ -373,7 +373,7 @@ msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.MetaConversionsApiEventTask.Fields.Edit"
-msgid "Action Source"
+msgid "Action source"
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
@@ -383,12 +383,12 @@ msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.MetaConversionsApiEventTask.Fields.Edit"
-msgid "Event Name"
+msgid "Event name"
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.MetaConversionsApiEventTask.Fields.Edit"
-msgid "Event Source URL"
+msgid "Event source URL"
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml

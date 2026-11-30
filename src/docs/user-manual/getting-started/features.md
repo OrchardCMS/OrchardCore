@@ -64,7 +64,7 @@ Some features show a disabled **Enable** or **Disable** button: they are always 
 
 1. Open **Tools → Features**.
 2. Tick the box in front of each feature, or use **Select all ... features grouped under ... category** at the top of a category.
-3. Open **Bulk Actions** and choose **Enable** or **Disable**.
+3. Open **Bulk actions** and choose **Enable** or **Disable**.
 
 ## Manage the features of another site
 

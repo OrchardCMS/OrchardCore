@@ -37,11 +37,11 @@ When it's done:
 ## Create the deployment plan
 
 1. On the **source** site, open **Tools → Deployments → Plans**.
-2. Click **Add Deployment Plan**.
+2. Click **Add deployment plan**.
 3. Type a **Name**, such as *Pages to live*.
 4. Click **Create**.
-5. On the plans list, click **Manage Steps** on your plan.
-6. Click **Add Step**.
+5. On the plans list, click **Manage steps** on your plan.
+6. Click **Add step**.
 7. Click **Add** next to the step you want.
 8. Fill in the step's settings.
 9. Click **Create**.
@@ -58,7 +58,7 @@ To find a step, use the categories or the search box. The steps you'll use most 
 | **Update Content Definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
 | **All Layers**, **Site Settings**, **All Templates**, **All Workflows**, **All Roles**, ... | Other parts of the site setup. |
 
-Leave **Export As Setup recipe** cleared on the content steps; it's for developers who build a recipe that sets up new sites.
+Leave **Export as setup recipe** cleared on the content steps; it's for developers who build a recipe that sets up new sites.
 
 To add single items without editing the plan, use the content items list: in an item's **Actions** menu, or after ticking several items, choose **Add to deployment plan**, then choose the plan. See [Import and export](../administration/import-and-export.md).
 
@@ -66,7 +66,7 @@ To add single items without editing the plan, use the content items list: in an 
 
 ### Export
 
-1. On the plan's **Manage Steps** page, click **Execute**.
+1. On the plan's **Manage steps** page, click **Execute**.
 2. In **Available Targets**, click **Select** next to **File Download**.
 
 Your browser downloads a `.zip` file with what the steps export, including the media files if the plan has a **Media** step.
@@ -88,9 +88,9 @@ Set up the link once; then each run sends the content in one click. The destinat
 ### On the destination site: allow a client
 
 1. Open **Tools → Deployments → Remote Clients**.
-2. Click **Add Remote Client**.
-3. Type a **Client Name**, such as *staging*.
-4. Type an **Api Key**: a long, random password.
+2. Click **Add remote client**.
+3. Type a **Client name**, such as *staging*.
+4. Type an **Api key**: a long, random password.
 5. Click **Create**.
 
 Both fields are required. Keep the name and key for the next step, and share them safely.
@@ -98,21 +98,21 @@ Both fields are required. Keep the name and key for the next step, and share the
 ### On the source site: add the destination
 
 1. Open **Tools → Deployments → Remote Instances**.
-2. Click **Add Remote Instance**.
+2. Click **Add remote instance**.
 3. Fill in:
 
     | Field | What to enter |
     | --- | --- |
     | **Name** | Required. A name for the destination, such as *Live site*. It shows as a target when you run a plan. |
     | **Url** | Required. The destination's address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, such as `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix before it. |
-    | **Client Name** | Required. The client name you created on the destination. |
-    | **Api Key** | Required. The same key. |
+    | **Client name** | Required. The client name you created on the destination. |
+    | **Api key** | Required. The same key. |
 
 4. Click **Create**.
 
 ### Send the content
 
-1. On the plan's **Manage Steps** page, click **Execute**.
+1. On the plan's **Manage steps** page, click **Execute**.
 2. In **Available Targets**, click **Select** next to your remote instance (*Sends the deployment plan to a remote instance.*).
 
 *Deployment executed successfully.* means the destination imported it. Otherwise, the message shows the error the destination returned.

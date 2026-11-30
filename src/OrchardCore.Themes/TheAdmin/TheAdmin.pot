@@ -95,7 +95,7 @@ msgstr ""
 
 #: TheAdminLocalizationSources.cs
 msgctxt "OrchardCore.Themes.TheAdmin.TheAdminLocalizationSources"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: TheAdminLocalizationSources.cs
@@ -219,7 +219,7 @@ msgstr ""
 
 #: Views/Items/AdminSchemesDeploymentStep.Fields.Edit.cshtml
 msgctxt "TheAdmin.Views.Items.AdminSchemesDeploymentStep.Fields.Edit"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: Views/Items/AdminSchemesDeploymentStep.Fields.Summary.cshtml
@@ -229,12 +229,12 @@ msgstr ""
 
 #: Views/Items/AdminSchemesDeploymentStep.Fields.Summary.cshtml
 msgctxt "TheAdmin.Views.Items.AdminSchemesDeploymentStep.Fields.Summary"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: Views/Items/AdminSchemesDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "TheAdmin.Views.Items.AdminSchemesDeploymentStep.Fields.Thumbnail"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: Views/Items/AdminSchemesDeploymentStep.Fields.Thumbnail.cshtml
@@ -344,7 +344,7 @@ msgstr ""
 
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
@@ -715,7 +715,7 @@ msgstr ""
 
 #: Views/Schemes/Index.cshtml
 msgctxt "TheAdmin.Views.Schemes.Index"
-msgid "Admin schemes"
+msgid "Admin Schemes"
 msgstr ""
 
 #: Views/Schemes/Index.cshtml

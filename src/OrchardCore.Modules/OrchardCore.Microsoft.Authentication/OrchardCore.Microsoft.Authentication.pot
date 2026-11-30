@@ -95,7 +95,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Permissions"
-msgid "Manage Microsoft Authentication settings"
+msgid "Manage Microsoft authentication settings"
 msgstr ""
 
 #: Services/AzureADService.cs
@@ -185,7 +185,7 @@ msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftAccountSettings.Edit"
-msgid "Secret Key"
+msgid "Secret key"
 msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
@@ -235,7 +235,7 @@ msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftEntraIDSettings.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml

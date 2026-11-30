@@ -43,7 +43,7 @@ Each category is displayed as an accordion section showing:
 
 The statistics dashboard shows translation completion progress:
 
-- **Overall Progress**: Total translation progress across all cultures
+- **Overall progress**: Total translation progress across all cultures
 - **By Culture**: Progress bar and completion count for each supported culture
 - **By Category**: Detailed breakdown per category for a selected culture
 

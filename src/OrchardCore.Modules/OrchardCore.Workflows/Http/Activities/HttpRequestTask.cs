@@ -165,7 +165,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
                 return new Outcome(status.ToString(), new LocalizedString(description, description));
             }).ToList()
             : [];
-        outcomes.Add(new Outcome("UnhandledHttpStatus", S["Unhandled Http Status"]));
+        outcomes.Add(new Outcome("UnhandledHttpStatus", S["Unhandled HTTP status"]));
 
         return outcomes;
     }

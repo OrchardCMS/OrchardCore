@@ -28,9 +28,9 @@ Get the connection details from whoever runs your email service:
 ## Set up an SMTP provider
 
 1. Open **Settings → Communication → Email** and click the **SMTP** tab.
-2. Check **Enable SMTP Provider**. The rest of the form appears.
+2. Check **Enable SMTP provider**. The rest of the form appears.
 3. Type the **Sender email address**.
-4. Leave **Delivery method** on **Network**, then fill in the **Network delivery options** (see the table below).
+4. Leave **Delivery method** on **Network**, then fill in the **Network Delivery Options** (see the table below).
 5. If the server needs a sign-in, check **Require credentials**, then type the **User name** and **Password**.
 6. Click **Save**.
 
@@ -38,41 +38,41 @@ If no default provider was chosen yet, SMTP becomes the default provider. Send a
 
 | Field | What it does |
 | --- | --- |
-| **Enable SMTP Provider** | Turns this provider on. Clear it and click **Save** to stop using SMTP. If SMTP was the default provider, no default is left. |
+| **Enable SMTP provider** | Turns this provider on. Clear it and click **Save** to stop using SMTP. If SMTP was the default provider, no default is left. |
 | **Sender email address** | Required. The address emails come from, unless the email itself names another sender. It must be a valid email address. |
 | **Delivery method** | **Network** sends the mail to a mail server; use it for a real site. **Specified pickup directory** writes each email as a file in a folder on the server instead of sending it, which helps when testing. |
 | **Host name** | Required for **Network**. The mail server's name, for example `smtp.mailprovider.com`. |
 | **Port number** | The mail server's port. The default is 25. Your provider tells you which port to use (often 587 or 465). |
 | **Proxy host name** | Optional. A proxy server to connect through. |
 | **Proxy port number** | Optional. The port of that proxy server. |
-| **Auto Select Encryption method** | Lets the site pick the encryption from the port number. While it is checked, **Encryption method to use** can't be changed. |
+| **Auto select encryption method** | Lets the site pick the encryption from the port number. While it is checked, **Encryption method to use** can't be changed. |
 | **Encryption method to use** | **None** (an insecure connection), **SSL/TLS** (a secure connection from the start), or **STARTTLS** (an insecure connection that is then upgraded to a secure one). |
 | **Require credentials** | Check it when the mail server needs a sign-in. |
 | **Use Windows authentication** | Shown under **Require credentials**. Signs in to the mail server with the identity the site runs under, instead of a user name and password. Your IT team tells you when to use it. |
 | **User name** | The user name for the mail server. |
 | **Password** | The password for the mail server. It is stored encrypted, and it is never shown again: leave it blank to keep the current one. You can also keep it in a [secret](secrets.md) (see below). |
 | **Pickup directory location** | For **Specified pickup directory** only. The folder for the email files: `/` for the site's default folder, or a subfolder such as `/Outbound`. Your IT team sets the base folder; emails always stay inside it. |
-| **Ignore Invalid SSL Certificate** | Sends email even when the mail server's security certificate isn't valid. Use it only for testing, never on a live site. |
+| **Ignore invalid SSL certificate** | Sends email even when the mail server's security certificate isn't valid. Use it only for testing, never on a live site. |
 
 ## Set up Azure Communication Services
 
 1. Open **Settings → Communication → Email** and click the **Azure Communication Services** tab.
-2. Check **Enable Azure Provider**.
+2. Check **Enable Azure provider**.
 3. Type the **Sender email address**.
-4. Paste the **Connection String** of your Azure resource, or pick a [secret](secrets.md) that holds it.
+4. Paste the **Connection string** of your Azure resource, or pick a [secret](secrets.md) that holds it.
 5. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
-| **Enable Azure Provider** | Turns this provider on. Clear it and click **Save** to stop using it. |
+| **Enable Azure provider** | Turns this provider on. Clear it and click **Save** to stop using it. |
 | **Sender email address** | Required. The address emails come from. It must be a valid email address that your Azure resource is allowed to send from. |
-| **Connection String** | Required the first time. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
+| **Connection string** | Required the first time. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
 
 If no default provider was chosen yet, Azure Communication Services becomes the default provider.
 
 ## Keep a password or connection string in a secret
 
-When the **Secrets** feature is on, the **Password** of SMTP and the **Connection String** of Azure have a list above the box that says where the value is kept:
+When the **Secrets** feature is on, the **Password** of SMTP and the **Connection string** of Azure have a list above the box that says where the value is kept:
 
 - **User-specified value**: you type the value, and it is stored, encrypted, with these settings.
 - **Use a secret**: you pick a secret from the list. Click the reload button next to the list after you create one, or click **New secret** to create it in a new browser tab. The value stored with the settings is removed once you save with a secret selected.
@@ -114,7 +114,7 @@ If no provider is on, the tab says *No email providers are currently enabled.*
 | **To** | Required. The address that receives the test. |
 | **Sender** | Optional. Useful when the author of the email is different from the address that sends it. |
 | **Cc**, **Bcc** | Optional. Copy and blind copy addresses. |
-| **Reply To** | Optional. The address replies go to. |
+| **Reply to** | Optional. The address replies go to. |
 | **Subject** | Required. The subject line. |
 | **Body** | Required. The text of the email, sent as plain text. |
 

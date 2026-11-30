@@ -120,7 +120,7 @@ msgstr ""
 #: Permissions.cs
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Permissions"
-msgid "View Admin Menu - {0}"
+msgid "View admin menu - {0}"
 msgstr ""
 
 #: Views/AdminMenuCreateGeneral.Edit.cshtml
@@ -155,7 +155,7 @@ msgstr ""
 
 #: Views/AdminMenuEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Buttons.SummaryAdmin"
-msgid "Edit Nodes"
+msgid "Edit nodes"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.AdminMenu.Name
@@ -182,12 +182,12 @@ msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
-msgid "Position Order"
+msgid "Position order"
 msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
-msgid "Selection Priority"
+msgid "Selection priority"
 msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
@@ -232,12 +232,12 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "Link Text"
+msgid "Link URL"
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "Link Url"
+msgid "Link text"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -279,7 +279,7 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "Pick an icon"
+msgid "Pick an Icon"
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
@@ -349,7 +349,7 @@ msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
-msgid "Link Text"
+msgid "Link text"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -371,7 +371,7 @@ msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
-msgid "Pick an icon"
+msgid "Pick an Icon"
 msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
@@ -458,7 +458,7 @@ msgstr ""
 
 #: Views/Menu/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
-msgid "Edit Admin Nodes"
+msgid "Edit admin nodes"
 msgstr ""
 
 #: Views/Menu/Edit.cshtml
@@ -478,7 +478,7 @@ msgstr ""
 
 #: Views/Menu/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
-msgid "Add Admin Menu"
+msgid "Add admin menu"
 msgstr ""
 
 #: Views/Menu/List.cshtml
@@ -624,7 +624,7 @@ msgstr ""
 
 #: Views/Node/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/Node/Edit.cshtml
@@ -639,7 +639,7 @@ msgstr ""
 
 #: Views/Node/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Add Node"
+msgid "Add node"
 msgstr ""
 
 #: Views/Node/List.cshtml

@@ -62,13 +62,13 @@ The search box understands terms such as `username:alice`, `category:Content`, `
 ## See the history of one content item
 
 1. Open **Content → Content Items**.
-2. On the item's row, open **Actions** and click **Audit Trail**.
+2. On the item's row, open **Actions** and click **Audit trail**.
 
 The audit trail opens with only that item's events, and an extra drop-down to filter by event (for example only **Published**). The **Audit Trail** action is shown only to people with *View audit trail*.
 
 ## View an event
 
-Click **Details** on the event's row. The page shows the **Event Info** (category, event name, the user name and user id of who triggered it, the time, and the client IP address), and for a content event, the **Content Item Info** (its id, type, display text, version, and the **Comment** typed by the editor, if any).
+Click **Details** on the event's row. The page shows the **Event info** (category, event name, the user name and user id of who triggered it, the time, and the client IP address), and for a content event, the **Content item info** (its id, type, display text, version, and the **Comment** typed by the editor, if any).
 
 ### View a past version
 

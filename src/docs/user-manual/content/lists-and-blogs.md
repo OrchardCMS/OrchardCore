@@ -30,7 +30,7 @@ A site set up with the **Blog** recipe has a ready-made list:
 ![The items of the blog, with the Create Blog Post button](images/blog-items.webp)
 
 1. Open **Content → Content Items**.
-2. On the row of the list (for example your blog), click **List ... Items** (for example **List BlogPost Items**), or **List Items** when the list holds several types.
+2. On the row of the list (for example your blog), click **List ... Items** (for example **List BlogPost Items**), or **List items** when the list holds several types.
 
 On a Blog site, click **Blog** at the top of the admin menu instead.
 
@@ -45,7 +45,7 @@ The screen shows a bar with **Edit ...** (edit the list item itself) and the but
 
 1. Open the items of the list.
 2. Click **Create ...** (for example **Create Blog Post**). When the list holds several content types, click **New** and pick the type.
-3. Fill in the editor and click **Publish** or **Save Draft**.
+3. Fill in the editor and click **Publish** or **Save draft**.
 
 The item is saved inside the list. You only see the types your role is allowed to edit.
 
@@ -54,7 +54,7 @@ The item is saved inside the list. You only see the types your role is allowed t
 
 ## Reorder the items of a list
 
-When the list's **Enable Ordering** setting is on, you choose the order of the items yourself.
+When the list's **Enable ordering** setting is on, you choose the order of the items yourself.
 
 1. Open the items of the list.
 2. Drag an item by the handle at the start of its row to its new place.
@@ -65,19 +65,19 @@ When ordering is off, the newest items come first.
 
 ## Edit or delete items
 
-Use the buttons of each row, exactly as in the content items list: **Edit**, **View**, and in **Actions**: **Publish Draft** or **Unpublish**, **Clone**, **Delete** and the other actions your site offers. See [Content items](content-items.md).
+Use the buttons of each row, exactly as in the content items list: **Edit**, **View**, and in **Actions**: **Publish draft** or **Unpublish**, **Clone**, **Delete** and the other actions your site offers. See [Content items](content-items.md).
 
 ## Make a content type a list
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type that should hold items (create a type for the items first if needed).
-2. Click **Add Parts**, click **Add & Configure** on the **List** row.
+2. Click **Add parts**, click **Add & Configure** on the **List** row.
 3. Fill in the settings below and click **Save**.
 
 | Setting | What it does |
 | --- | --- |
-| **Page Size** | The number of items shown per page, on the site and in the admin screen of the list. 10 by default. |
-| **Enable Ordering** | Lets editors drag items into the order they want. When you turn it on, the existing items get a starting order. |
-| **Contained Content Types** | Required. The types this list can hold, for example **Blog Post** for a blog. Tick at least one. |
+| **Page size** | The number of items shown per page, on the site and in the admin screen of the list. 10 by default. |
+| **Enable ordering** | Lets editors drag items into the order they want. When you turn it on, the existing items get a starting order. |
+| **Contained content types** | Required. The types this list can hold, for example **Blog Post** for a blog. Tick at least one. |
 | **Show container's header** | Shows the list item itself at the top of the list screen in the admin. |
 | **Show full pager** | Uses a pager with numbered pages instead of only previous and next buttons. It costs the site one more database query per page. |
 

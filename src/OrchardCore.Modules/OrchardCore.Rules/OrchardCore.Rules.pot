@@ -179,7 +179,7 @@ msgstr ""
 
 #: Views/Items/AllCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.AllCondition.Fields.Thumbnail"
-msgid "All condition group"
+msgid "All Condition Group"
 msgstr ""
 
 #: Views/Items/AllCondition.Fields.Thumbnail.cshtml
@@ -204,7 +204,7 @@ msgstr ""
 
 #: Views/Items/AnyCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.AnyCondition.Fields.Thumbnail"
-msgid "Any condition"
+msgid "Any Condition"
 msgstr ""
 
 #: Views/Items/BooleanCondition.Fields.Edit.cshtml
@@ -229,7 +229,7 @@ msgstr ""
 
 #: Views/Items/BooleanCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.BooleanCondition.Fields.Thumbnail"
-msgid "Boolean condition"
+msgid "Boolean Condition"
 msgstr ""
 
 #: Views/Items/ConditionGroup.Fields.Summary.cshtml
@@ -269,7 +269,7 @@ msgstr ""
 
 #: Views/Items/ContentTypeCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.ContentTypeCondition.Fields.Thumbnail"
-msgid "Content type condition"
+msgid "Content Type Condition"
 msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Edit.cshtml
@@ -304,7 +304,7 @@ msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.CultureCondition.Fields.Thumbnail"
-msgid "Culture condition"
+msgid "Culture Condition"
 msgstr ""
 
 #: Views/Items/HomepageCondition.Fields.Edit.cshtml
@@ -329,7 +329,7 @@ msgstr ""
 
 #: Views/Items/HomepageCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.HomepageCondition.Fields.Thumbnail"
-msgid "Homepage condition"
+msgid "Homepage Condition"
 msgstr ""
 
 #: Views/Items/HomepageCondition.Fields.Thumbnail.cshtml
@@ -349,7 +349,7 @@ msgstr ""
 
 #: Views/Items/IsAnonymousCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.IsAnonymousCondition.Fields.Thumbnail"
-msgid "Is anonymous condition"
+msgid "Is Anonymous Condition"
 msgstr ""
 
 #: Views/Items/IsAnonymousCondition.Fields.Thumbnail.cshtml
@@ -369,7 +369,7 @@ msgstr ""
 
 #: Views/Items/IsAuthenticatedCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.IsAuthenticatedCondition.Fields.Thumbnail"
-msgid "Is authenticated condition"
+msgid "Is Authenticated Condition"
 msgstr ""
 
 #: Views/Items/IsAuthenticatedCondition.Fields.Thumbnail.cshtml
@@ -399,7 +399,7 @@ msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "Javascript condition"
+msgid "JavaScript Condition"
 msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Edit.cshtml
@@ -434,7 +434,7 @@ msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.RoleCondition.Fields.Thumbnail"
-msgid "Role condition"
+msgid "Role Condition"
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Edit.cshtml
@@ -469,7 +469,7 @@ msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "Url condition"
+msgid "URL Condition"
 msgstr ""
 
 #: Views/Rule.Summary.cshtml

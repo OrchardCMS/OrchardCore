@@ -59,7 +59,7 @@ Click the gear icon to change:
 
 ### Select files
 
-- In the list view, tick the box at the start of a row. The box in the heading row selects or clears every file on the page (**Select All** / **Select None**).
+- In the list view, tick the box at the start of a row. The box in the heading row selects or clears every file on the page (**Select all** / **Select none**).
 - In the grid view, click a thumbnail. Click it again to clear it. Selected thumbnails are highlighted.
 
 The **Delete** and **Download** buttons work on the selection.
@@ -93,7 +93,7 @@ You can't delete the root folder, the `_Users` folder that holds personal folder
 2. Click **Upload files** and pick one or more files, or drag files from your computer anywhere onto the library. While you drag, the library shows *Drop your file here*.
 3. Watch the **Uploads** box in the corner. It lists each file with its progress.
 
-The files appear in the open folder as soon as each upload finishes. The library uploads up to five files at a time and queues the rest. When some files fail, the **Uploads** box shows **Errors** with a count; point at a file to read why, and click **Clear Errors** to empty the list.
+The files appear in the open folder as soon as each upload finishes. The library uploads up to five files at a time and queues the rest. When some files fail, the **Uploads** box shows **Errors** with a count; point at a file to read why, and click **Clear errors** to empty the list.
 
 Uploads are checked against these rules:
 
@@ -171,8 +171,8 @@ The files appear as thumbnails in the field. Click a thumbnail to select it, the
 | --- | --- |
 | **Remove** | Takes the file out of the field. The file stays in the media library. |
 | **Media text** | Opens **Enter media text**, a short text kept with this file in this field. Themes usually use it as the image's alternative text for screen readers. Shown when the field allows media text. |
-| **Anchor** | Opens **Select an anchor** for an image. Click the part of the image that must stay visible when the site crops or pads it, then click **OK**. **Reset Anchor** puts the point back in the center. Shown when the field allows anchors. |
-| Resize icon (**Small Thumbs** / **Large Thumbs**) | Changes the size of the thumbnails in the field. |
+| **Anchor** | Opens **Select an anchor** for an image. Click the part of the image that must stay visible when the site crops or pads it, then click **OK**. **Reset anchor** puts the point back in the center. Shown when the field allows anchors. |
+| Resize icon (**Small thumbs** / **Large thumbs**) | Changes the size of the thumbnails in the field. |
 
 When the field allows several files, drag the thumbnails to change their order. When it allows only one, **Add media** is unavailable until you remove the current file. Save or publish the content item to keep your changes.
 

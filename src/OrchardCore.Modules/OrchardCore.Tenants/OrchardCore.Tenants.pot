@@ -392,7 +392,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create &amp; Setup"
+msgid "Create &amp; setup"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -437,7 +437,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Index"
-msgid "Add Tenant"
+msgid "Add tenant"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -556,7 +556,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Create"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
@@ -596,7 +596,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Edit"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
@@ -616,7 +616,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Index"
-msgid "Add Feature Profile"
+msgid "Add feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
@@ -701,7 +701,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskFeatures.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskFeatures.Fields.Edit"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -728,7 +728,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskSetup.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -758,7 +758,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskUrl.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskUrl.Fields.Edit"
-msgid "Url Prefix"
+msgid "Url prefix"
 msgstr ""
 
 #: Views/Items/DisableTenantTask.Fields.Design.cshtml
@@ -880,7 +880,7 @@ msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTaskDatabase.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
@@ -955,7 +955,7 @@ msgstr ""
 
 #: Views/ProfileFeatureTags.cshtml
 msgctxt "OrchardCore.Tenants.Views.ProfileFeatureTags"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/ShellSettingsEntry.Category.SummaryAdmin.cshtml
@@ -1109,12 +1109,12 @@ msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Schema"
+msgid "Table schema"
 msgstr ""
 
 #. Format arguments: {0}: provider.SampleConnectionString, selectedProvider?.SampleConnectionString
@@ -1161,7 +1161,7 @@ msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantUrl.Edit"
-msgid "Url Prefix"
+msgid "Url prefix"
 msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml

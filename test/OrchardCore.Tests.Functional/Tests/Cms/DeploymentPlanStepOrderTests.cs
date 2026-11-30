@@ -26,7 +26,7 @@ public sealed class DeploymentPlanStepOrderTests : CmsTestBase<DeploymentPlanSte
         // types (AllContent from Contents, AllRoles from Roles) via the "Add Step" modal.
         async Task AddStepAsync(string type)
         {
-            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add Step" }).ClickAsync();
+            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add step" }).ClickAsync();
             await page.Locator($"a[href*='Step/Create'][href*='type={type}']").ClickAsync();
             await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
             await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Create" }).ClickAsync();
@@ -85,7 +85,7 @@ public sealed class DeploymentPlanStepOrderTests : CmsTestBase<DeploymentPlanSte
         await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Create" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add Step" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add step" }).ClickAsync();
         var modal = page.Locator("#modalSteps");
         await Assertions.Expect(modal).ToBeVisibleAsync();
 

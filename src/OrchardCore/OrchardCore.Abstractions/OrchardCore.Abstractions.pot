@@ -23,7 +23,7 @@ msgstr ""
 
 #: ProblemDetailsApiControllerExtensions.cs
 msgctxt "Microsoft.AspNetCore.Mvc.ProblemDetailsApiLocalization"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: ProblemDetailsApiControllerExtensions.cs

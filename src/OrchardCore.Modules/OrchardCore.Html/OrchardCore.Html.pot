@@ -98,7 +98,7 @@ msgstr ""
 
 #: Views/HtmlBodyPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Html.Views.HtmlBodyPartSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/HtmlBodyPartSettings.Edit.cshtml
@@ -123,7 +123,7 @@ msgstr ""
 
 #: Views/HtmlBodyPartTrumbowygSettings.Edit.cshtml
 msgctxt "OrchardCore.Html.Views.HtmlBodyPartTrumbowygSettings.Edit"
-msgid "Insert Media with url"
+msgid "Insert media with URL"
 msgstr ""
 
 #: Views/HtmlBodyPartTrumbowygSettings.Edit.cshtml

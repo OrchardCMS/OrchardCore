@@ -33,12 +33,12 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "API Key"
+msgid "API Key is required when using API Key authentication type."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "API Key is required when using API Key authentication type."
+msgid "API key"
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
@@ -63,7 +63,7 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Managed Identity"
+msgid "Managed identity"
 msgstr ""
 
 #: Drivers/AzureAISearchIndexDeploymentStepDriver.cs
@@ -133,12 +133,12 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Api Key"
+msgid "Api key"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Authentication Type"
+msgid "Authentication type"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -158,7 +158,7 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Identity Client Id"
+msgid "Identity client ID"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml

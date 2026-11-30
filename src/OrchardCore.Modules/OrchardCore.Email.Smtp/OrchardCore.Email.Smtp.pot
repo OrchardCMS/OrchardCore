@@ -84,7 +84,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Auto Select Encryption method"
+msgid "Auto select encryption method"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -114,7 +114,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Enable SMTP Provider"
+msgid "Enable SMTP provider"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -129,7 +129,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Ignore Invalid SSL Certificate"
+msgid "Ignore invalid SSL certificate"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -144,7 +144,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Network delivery options"
+msgid "Network Delivery Options"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -199,12 +199,12 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Specified pickup directory"
+msgid "Specified Pickup Directory Delivery Options"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Specified pickup directory delivery options"
+msgid "Specified pickup directory"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml

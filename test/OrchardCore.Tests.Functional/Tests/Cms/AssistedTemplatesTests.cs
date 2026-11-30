@@ -82,7 +82,7 @@ public sealed class AssistedTemplatesTests : CmsTestBase, IClassFixture<CmsSetup
     }
 
     private static ILocator InspectContentLink(IPage page)
-        => page.GetByRole(AriaRole.Button, new() { Name = "Inspect Content", Exact = true });
+        => page.GetByRole(AriaRole.Button, new() { Name = "Inspect content", Exact = true });
 
     private static ILocator ThemeTemplatesLink(IPage page)
         => page.GetByRole(AriaRole.Button, new() { Name = "Theme Templates", Exact = true });

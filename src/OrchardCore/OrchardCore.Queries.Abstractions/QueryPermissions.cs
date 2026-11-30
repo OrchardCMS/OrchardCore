@@ -16,7 +16,7 @@ public static class QueryPermissions
     /// <summary>
     /// Allows executing all named queries through an API.
     /// </summary>
-    public static readonly Permission ExecuteApiAll = new("ExecuteApiAll", LocalizationSource.Create("Execute Api - All queries", typeof(QueryPermissions)), [ManageQueries]);
+    public static readonly Permission ExecuteApiAll = new("ExecuteApiAll", LocalizationSource.Create("Execute API - all queries", typeof(QueryPermissions)), [ManageQueries]);
 
     private static readonly PermissionTemplate s_executeApi = new(
         "ExecuteApi_{0}",

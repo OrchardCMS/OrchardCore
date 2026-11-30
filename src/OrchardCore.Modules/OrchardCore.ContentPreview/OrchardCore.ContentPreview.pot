@@ -25,12 +25,12 @@ msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.Preview.Index"
-msgid "Preview Disconnected"
+msgid "Preview disconnected"
 msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.Preview.Index"
-msgid "Preview Error"
+msgid "Preview error"
 msgstr ""
 
 #: Views/PreviewPartSettings.Edit.cshtml

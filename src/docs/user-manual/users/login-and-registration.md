@@ -39,7 +39,7 @@ The page has more tabs when features add them: **Two-Factor Authentication** (se
 | **Use persistent authentication cookies by default** | When **Remember me** is shown, this is whether the box starts ticked. When **Remember me** is hidden, this decides for everyone whether they stay signed in after closing the browser. |
 | **Allow user to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
 | **Allow user to change their email address** | The same for **Email**. |
-| **Allow user to change their phone number** | The same for **Phone Number**. It also lets people change the number they use for SMS two-factor codes. |
+| **Allow user to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. |
 | **Use site theme for login page** | Shows the login page in the site's theme instead of the admin theme. Requires an active site theme. |
 | **Disable local password login.** | Hides the user name and password form: people can only sign in with an external service. **Change password** disappears from the user menu. Before you tick it, make sure at least one administrator has linked an external account, or nobody can get into the admin. |
 
@@ -123,9 +123,9 @@ When the matching method is on, the tab also has:
 
 | Section | Option | What it does |
 | --- | --- | --- |
-| **Email Authenticator Settings** | **Email Subject**, **Email Body** | The email that carries the code. Liquid is supported; `{{ Code }}` is replaced by the code. The default subject is *Your verification code*. |
+| **Email Authenticator Settings** | **Email subject**, **Email body** | The email that carries the code. Liquid is supported; `{{ Code }}` is replaced by the code. The default subject is *Your verification code*. |
 | **Authenticator App Settings** | **Show email address in the app** | The entry in the person's app shows their email address instead of their user name. |
-| **SMS Authenticator Settings** | **Message Body** | The text message that carries the code. Liquid is supported; include `{{ Code }}`. |
+| **SMS Authenticator Settings** | **Message body** | The text message that carries the code. Liquid is supported; include `{{ Code }}`. |
 
 !!! tip
     Ask everyone to keep their recovery codes. If someone loses their phone and their codes, an administrator can use **Disable two-factor authentication** in the person's **Actions** menu in [Users](users.md), so they can sign in with their password and set it up again.
@@ -138,7 +138,7 @@ When the **Rate Limits** feature is on, the login, registration, password and tw
 
 ## Protect the forms with reCAPTCHA
 
-The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a new account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
+The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a New Account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
 
 The check appears only after the site key and secret key are filled in on **Settings > Security > reCaptcha**, see [Security](../settings/security.md). People who sign in with an external service aren't asked to solve it.
 

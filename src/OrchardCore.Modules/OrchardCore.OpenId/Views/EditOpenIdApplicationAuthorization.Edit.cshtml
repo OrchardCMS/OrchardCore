@@ -4,7 +4,7 @@
 
 <div id="RedirectSection" class="collapse">
     <div class="ocat-wrapper" asp-validation-class-for="RedirectUris">
-        <label asp-for="RedirectUris" class="ocat-label">@T["Redirect Uris"]</label>
+        <label asp-for="RedirectUris" class="ocat-label">@T["Redirect URIs"]</label>
         <div class="ocat-end">
             <input asp-for="RedirectUris" class="form-control" autofocus />
             <span asp-validation-for="RedirectUris" class="text-danger"></span>
@@ -18,14 +18,14 @@
         <div class="ocat-end-offset">
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" asp-for="AllowLogoutEndpoint" data-bs-toggle="collapse" data-bs-target="#postLogoutRedirectUris" checked="@Model.AllowLogoutEndpoint">
-                <label class="form-check-label" asp-for="AllowLogoutEndpoint">@T["Allow End Session Endpoint"]</label>
+                <label class="form-check-label" asp-for="AllowLogoutEndpoint">@T["Allow end session endpoint"]</label>
             </div>
         </div>
     </div>
 
     <div class="collapse" id="postLogoutRedirectUris" name="postLogoutRedirectUris">
         <div class="ocat-wrapper" asp-validation-class-for="PostLogoutRedirectUris">
-            <label asp-for="PostLogoutRedirectUris" class="ocat-label">@T["Post-Logout Redirect Uris"]</label>
+            <label asp-for="PostLogoutRedirectUris" class="ocat-label">@T["Post-logout redirect URIs"]</label>
             <div class="ocat-end">
                 <input asp-for="PostLogoutRedirectUris" class="form-control" autofocus />
                 <span asp-validation-for="PostLogoutRedirectUris" class="text-danger"></span>
@@ -40,7 +40,7 @@
         <div class="ocat-end-offset">
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" asp-for="RequireProofKeyForCodeExchange" checked="@Model.RequireProofKeyForCodeExchange">
-                <label class="form-check-label" asp-for="RequireProofKeyForCodeExchange">@T["Require Proof Key for Code Exchange"]</label>
+                <label class="form-check-label" asp-for="RequireProofKeyForCodeExchange">@T["Require proof key for code exchange"]</label>
             </div>
             <div class="hint">
                 @T["Ensure that the client/client library supports PKCE before enabling this option."]
@@ -52,7 +52,7 @@
         <div class="ocat-end-offset">
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" asp-for="RequirePushedAuthorizationRequests" checked="@Model.RequirePushedAuthorizationRequests">
-                <label class="form-check-label" asp-for="RequirePushedAuthorizationRequests">@T["Require Pushed Authorization Requests"]</label>
+                <label class="form-check-label" asp-for="RequirePushedAuthorizationRequests">@T["Require pushed authorization requests"]</label>
             </div>
             <div class="hint">
                 @T["Ensure that the client/client library supports PAR before enabling this option."]

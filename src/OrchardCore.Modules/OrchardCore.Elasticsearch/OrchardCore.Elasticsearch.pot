@@ -70,7 +70,7 @@ msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Custom Query"
+msgid "Custom query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
@@ -85,12 +85,12 @@ msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Multi-Match Query (Default)"
+msgid "Multi-match query (default)"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Query String Query"
+msgid "Query string query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
@@ -132,7 +132,7 @@ msgstr ""
 
 #: Views/Admin/IndexInfo.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.IndexInfo"
-msgid "Elasticsearch index information"
+msgid "Elasticsearch Index Information"
 msgstr ""
 
 #. Format arguments: {0}: Model.IndexDisplayText
@@ -178,12 +178,12 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Run Query"
+msgid "Run query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Save Query"
+msgid "Save query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -243,7 +243,7 @@ msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticQuery.Edit"
-msgid "Return Content Items"
+msgid "Return content items"
 msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
@@ -273,12 +273,12 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Index Info"
+msgid "Index info"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Query Index"
+msgid "Query index"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
@@ -293,7 +293,7 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.Edit"
-msgid "Store Source Data"
+msgid "Store source data"
 msgstr ""
 
 #: Views/ElasticsearchQueryRunner.Edit.cshtml

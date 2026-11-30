@@ -12,7 +12,7 @@ Notifications are messages the site sends to people who have an account, such as
 
 | | |
 | --- | --- |
-| **Menu** | The bell in the top bar, then **Notification Center** |
+| **Menu** | The bell in the top bar, then **Notification center** |
 | **Permission** | *Manage notifications*: given by default to every signed-in user (Administrator, Editor, Moderator, Author, Contributor and Authenticated roles) |
 | **Feature** | **Notifications** (`OrchardCore.Notifications`), **Email Notifications** (`OrchardCore.Notifications.Email`), **SMS Notifications** (`OrchardCore.Notifications.Sms`) |
 
@@ -30,7 +30,7 @@ The bell in the top bar is solid with a red badge counting your unread notificat
 2. The list shows your latest unread notifications (up to 10), each with its subject, summary and how long ago it arrived. With none, it says *You have no unread notifications.*
 3. Click a notification's subject to open the page it points to, if it has one.
 
-A notification is marked as read as soon as you point at it or click it in the list, and the badge goes down. To see all your notifications, read and unread, click **Notification Center** at the bottom of the list.
+A notification is marked as read as soon as you point at it or click it in the list, and the badge goes down. To see all your notifications, read and unread, click **Notification center** at the bottom of the list.
 
 ## Use the notification center
 
@@ -44,8 +44,8 @@ The notification center lists only your own notifications: nobody else, not even
 | **Show** filter | **All**, **Read** or **Unread**. |
 | **Sort** | **Recently created** or **Previously created**. |
 | **Type** filter | Shown only when the site has notification types. Lists one kind of notification, such as approvals. |
-| **Mark All as Read** | Marks every notification as read, after you confirm with **Ok**. |
-| **Select All** and the checkboxes | Select notifications for the **Actions** menu: **Mark as read**, **Mark as unread** or **Remove**. |
+| **Mark all as read** | Marks every notification as read, after you confirm with **Ok**. |
+| **Select all** and the checkboxes | Select notifications for the **Actions** menu: **Mark as read**, **Mark as unread** or **Remove**. |
 
 Unread notifications show in bold, with a **Mark as read** button. Each row's **Actions** menu has:
 
@@ -60,20 +60,20 @@ If a notification is about something you can no longer open (your role changed, 
 Every notification goes to your notification center. With **Email Notifications** or **SMS Notifications** on, it can also be sent to you by email or by text message.
 
 1. Open your profile from the user menu at the top right (or, as an administrator, edit the user in **Access Control → Users**).
-2. Find **Notification Methods**. It lists the methods the site offers: **Email Notifications** and **SMS Notifications**.
+2. Find **Notification methods**. It lists the methods the site offers: **Email Notifications** and **SMS Notifications**.
 3. Check the methods you want, and uncheck the ones you don't.
 4. When there are several, drag them to put the most important one on top.
 5. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
-| **Notification Methods** | Each checked method sends you a copy of every notification. All methods are checked until you uncheck one. Email uses the email address of your account, SMS its **Phone Number** (with the country code); if it's empty, nothing is sent that way. |
-| **Notification Types** | Shown only when the site has notification types (added by other modules). A table with one row per type and one column per method: uncheck a box to stop receiving that type that way. A method unchecked above stays off for every type. |
+| **Notification methods** | Each checked method sends you a copy of every notification. All methods are checked until you uncheck one. Email uses the email address of your account, SMS its **Phone number** (with the country code); if it's empty, nothing is sent that way. |
+| **Notification types** | Shown only when the site has notification types (added by other modules). A table with one row per type and one column per method: uncheck a box to stop receiving that type that way. A method unchecked above stays off for every type. |
 
 The notification center itself can't be turned off.
 
 !!! note
-    **Notification Methods** doesn't appear when neither **Email Notifications** nor **SMS Notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
+    **Notification methods** doesn't appear when neither **Email Notifications** nor **SMS Notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
 
 ## Turn on email and SMS notifications
 
@@ -99,8 +99,8 @@ Both have the same message fields:
 | **Summary** | A short text under the subject. Liquid and HTML are allowed. |
 | **URL** | Optional. The page the notification opens, such as `~/blog` for a page of this site (start with `~/`) or a full web address. |
 | **Type** | Optional. The kind of notification, used by the **Type** filter of the notification center and by people's preferences, such as `Approval`. 64 characters at most. |
-| **Text Body** | The plain-text message, used for SMS and for email without HTML. Liquid is allowed. |
-| **HTML Body** | The formatted message for email. Liquid is allowed. |
+| **Text body** | The plain-text message, used for SMS and for email without HTML. Liquid is allowed. |
+| **HTML body** | The formatted message for email. Liquid is allowed. |
 | **Use HTML Body when possible** | Sends the HTML body by email when there is one. |
 
 The task follows **Done** when it sent the notifications, **Failed** when it couldn't, and **Failed: no user found** when nobody matched (an unknown user name, or a content item without an enabled owner).

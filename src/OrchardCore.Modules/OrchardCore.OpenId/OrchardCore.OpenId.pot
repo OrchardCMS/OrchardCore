@@ -334,7 +334,7 @@ msgstr ""
 
 #: Services/OpenIdJSLocalizer.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Edit Data"
+msgid "Edit data"
 msgstr ""
 
 #: Services/OpenIdJSLocalizer.cs
@@ -354,7 +354,7 @@ msgstr ""
 
 #: Services/OpenIdJSLocalizer.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdJSLocalizer"
-msgid "Parameter Name"
+msgid "Parameter name"
 msgstr ""
 
 #: Services/OpenIdJSLocalizer.cs
@@ -567,7 +567,7 @@ msgstr ""
 
 #: Views/Access/Logout.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Logout"
-msgid "Log out"
+msgid "Log Out"
 msgstr ""
 
 #: Views/Application/Create.cshtml
@@ -582,7 +582,7 @@ msgstr ""
 
 #: Views/Application/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.Application.Create"
-msgid "Create a new application"
+msgid "Create a New Application"
 msgstr ""
 
 #: Views/Application/Create.cshtml
@@ -602,7 +602,7 @@ msgstr ""
 
 #: Views/Application/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Application.Edit"
-msgid "Edit an application"
+msgid "Edit an Application"
 msgstr ""
 
 #: Views/Application/Edit.cshtml
@@ -647,7 +647,7 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Allow End Session Endpoint"
+msgid "Allow end session endpoint"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
@@ -682,22 +682,22 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Post-Logout Redirect Uris"
+msgid "Post-logout redirect URIs"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Redirect Uris"
+msgid "Redirect URIs"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Require Proof Key for Code Exchange"
+msgid "Require proof key for code exchange"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Require Pushed Authorization Requests"
+msgid "Require pushed authorization requests"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
@@ -732,32 +732,32 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Authorization Code Flow"
+msgid "Allow authorization code flow"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Client Credentials Flow"
+msgid "Allow client credentials flow"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Hybrid Flow"
+msgid "Allow hybrid flow"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Implicit Flow"
+msgid "Allow implicit flow"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Password Flow"
+msgid "Allow password flow"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Allow Refresh Token Flow"
+msgid "Allow refresh token flow"
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth"
@@ -804,7 +804,7 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
-msgid "Recommended Parameters:"
+msgid "Recommended parameters:"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
@@ -824,12 +824,12 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Client Id"
+msgid "Client ID"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Client Secret"
+msgid "Client secret"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
@@ -844,7 +844,7 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
@@ -876,7 +876,7 @@ msgstr ""
 
 #: Views/CreateOpenIdScopeGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdScopeGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/CreateOpenIdScopeGeneral.Edit.cshtml
@@ -886,7 +886,7 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Allow End Session Endpoint"
+msgid "Allow end session endpoint"
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
@@ -921,22 +921,22 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Post-Logout Redirect Uris"
+msgid "Post-logout redirect URIs"
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Redirect Uris"
+msgid "Redirect URIs"
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Require Proof Key for Code Exchange"
+msgid "Require proof key for code exchange"
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Require Pushed Authorization Requests"
+msgid "Require pushed authorization requests"
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
@@ -971,32 +971,32 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Authorization Code Flow"
+msgid "Allow authorization code flow"
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Client Credentials Flow"
+msgid "Allow client credentials flow"
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Hybrid Flow"
+msgid "Allow hybrid flow"
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Implicit Flow"
+msgid "Allow implicit flow"
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Password Flow"
+msgid "Allow password flow"
 msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Allow Refresh Token Flow"
+msgid "Allow refresh token flow"
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth"
@@ -1043,17 +1043,17 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
-msgid "Recommended Parameters:"
+msgid "Recommended parameters:"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Allow Introspection Endpoint"
+msgid "Allow introspection endpoint"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Allow Revocation Endpoint"
+msgid "Allow revocation endpoint"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -1073,12 +1073,12 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Client Id"
+msgid "Client ID"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Client Secret"
+msgid "Client secret"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -1093,7 +1093,7 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -1130,7 +1130,7 @@ msgstr ""
 
 #: Views/EditOpenIdScopeGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdScopeGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/EditOpenIdScopeGeneral.Edit.cshtml
@@ -1212,7 +1212,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Advanced Parameters"
+msgid "Advanced parameters"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1244,7 +1244,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Parameter Name"
+msgid "Parameter name"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1259,7 +1259,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Response Mode"
+msgid "Response mode"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1312,7 +1312,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-HybridFlow.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-HybridFlow.Edit"
-msgid "Client Secret"
+msgid "Client secret"
 msgstr ""
 
 #. Format arguments: {0}: "client_secret"
@@ -1372,7 +1372,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #. Format arguments: {0}: "https://openid.net/specs/openid-connect-rpinitiated-1_0.html#RedirectionAfterLogout"
@@ -1401,7 +1401,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings.Edit"
-msgid "SignedOut Redirect Uri"
+msgid "SignedOut redirect URI"
 msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
@@ -1458,7 +1458,7 @@ msgstr ""
 
 #: Views/OpenIdSecretSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdSecretSettings.Edit"
-msgid "Encryption Key Secret"
+msgid "Encryption key secret"
 msgstr ""
 
 #: Views/OpenIdSecretSettings.Edit.cshtml
@@ -1473,7 +1473,7 @@ msgstr ""
 
 #: Views/OpenIdSecretSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdSecretSettings.Edit"
-msgid "Signing Key Secret"
+msgid "Signing key secret"
 msgstr ""
 
 #: Views/OpenIdSecretSettings.Edit.cshtml
@@ -1483,7 +1483,7 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "ASP.NET Core Data Protection"
+msgid "ASP.NET Core data protection"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
@@ -1493,12 +1493,12 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "Disable Access Token Encryption (only for JWT tokens)"
+msgid "Disable access token encryption (only for JWT tokens)"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "Disable Rolling Refresh Tokens"
+msgid "Disable rolling refresh tokens"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
@@ -1518,12 +1518,12 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "Token Format"
+msgid "Token format"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "Use Reference Access Tokens"
+msgid "Use reference access tokens"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
@@ -1548,22 +1548,22 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Encryption Certificate"
+msgid "Encryption certificate"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Encryption Certificate Store Location"
+msgid "Encryption certificate store location"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Encryption Certificate Store Name"
+msgid "Encryption certificate store name"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "No Friendly Name"
+msgid "No friendly name"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
@@ -1603,17 +1603,17 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Signing Certificate"
+msgid "Signing certificate"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Signing Certificate Store Location"
+msgid "Signing certificate store location"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "Signing Certificate Store Name"
+msgid "Signing certificate store name"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
@@ -1623,32 +1623,32 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Authorization Code Flow"
+msgid "Allow authorization code flow"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Client Credentials Flow"
+msgid "Allow client credentials flow"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Hybrid Flow"
+msgid "Allow hybrid flow"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Implicit Flow"
+msgid "Allow implicit flow"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Password Flow"
+msgid "Allow password flow"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
-msgid "Allow Refresh Token Flow"
+msgid "Allow refresh token flow"
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth"
@@ -1705,47 +1705,47 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Requirements.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Requirements.Edit"
-msgid "Require Proof Key for Code Exchange"
+msgid "Require proof key for code exchange"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Requirements.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Requirements.Edit"
-msgid "Require Pushed Authorization Requests"
+msgid "Require pushed authorization requests"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable Authorization Endpoint"
+msgid "Enable authorization endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable End Session Endpoint"
+msgid "Enable end session endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable Introspection Endpoint"
+msgid "Enable introspection endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable Pushed Authorization Endpoint"
+msgid "Enable pushed authorization endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable Revocation Endpoint"
+msgid "Enable revocation endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable Token Endpoint"
+msgid "Enable token endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
-msgid "Enable User Info Endpoint"
+msgid "Enable user info endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
@@ -1785,7 +1785,7 @@ msgstr ""
 
 #: Views/OpenIdValidationSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdValidationSettings.Edit"
-msgid "OpenID Connect Metadata Address"
+msgid "OpenID Connect metadata address"
 msgstr ""
 
 #: Views/OpenIdValidationSettings.Edit.cshtml
@@ -1822,7 +1822,7 @@ msgstr ""
 
 #: Views/Scope/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.Scope.Create"
-msgid "Create a new scope"
+msgid "Create a New Scope"
 msgstr ""
 
 #: Views/Scope/Create.cshtml
@@ -1842,7 +1842,7 @@ msgstr ""
 
 #: Views/Scope/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Scope.Edit"
-msgid "Edit a scope"
+msgid "Edit a Scope"
 msgstr ""
 
 #: Views/Scope/Edit.cshtml
@@ -1897,7 +1897,7 @@ msgstr ""
 
 #: Views/ServerConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ServerConfiguration.Index"
-msgid "Configure OpenID Connect server settings"
+msgid "Configure OpenID Connect Server Settings"
 msgstr ""
 
 #: Views/ServerConfiguration/Index.cshtml
@@ -1912,7 +1912,7 @@ msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ValidationConfiguration.Index"
-msgid "Configure OpenID Connect validation settings"
+msgid "Configure OpenID Connect Validation Settings"
 msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml

@@ -212,7 +212,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -232,7 +232,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Add Placement"
+msgid "Add placement"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

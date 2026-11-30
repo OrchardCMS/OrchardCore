@@ -611,7 +611,7 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Reset Schedule"
+msgid "Reset schedule"
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
@@ -631,7 +631,7 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Use Tenant Pipeline"
+msgid "Use tenant pipeline"
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml

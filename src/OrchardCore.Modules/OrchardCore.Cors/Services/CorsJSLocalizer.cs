@@ -15,7 +15,7 @@ public sealed class CorsJSLocalizer(IStringLocalizer<CorsJSLocalizer> S) : IJSLo
             {
                 { "Search", S["Search"].Value },
                 { "AddPolicy", S["Add a policy"].Value },
-                { "DefaultPolicy", S["Default Policy"].Value },
+                { "DefaultPolicy", S["Default policy"].Value },
                 { "Edit", S["Edit"].Value },
                 { "Delete", S["Delete"].Value },
                 { "Add", S["Add"].Value },

@@ -9,7 +9,7 @@
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="ResponseMode">
-    <label asp-for="ResponseMode" class="ocat-label">@T["Response Mode"]</label>
+    <label asp-for="ResponseMode" class="ocat-label">@T["Response mode"]</label>
     <div class="ocat-end">
         <select asp-for="ResponseMode" class="form-select openid-response-mode" data-form-post-value="@OpenIdConnectResponseMode.FormPost">
             <option id="@OpenIdConnectResponseMode.FormPost" value="@OpenIdConnectResponseMode.FormPost">@T[OpenIdConnectResponseMode.FormPost]</option>
@@ -24,7 +24,7 @@
     <table class="table table-bordered table-sm options-table">
         <thead class="thead-light">
             <tr>
-                <th scope="col">@T["Parameter Name"]</th>
+                <th scope="col">@T["Parameter name"]</th>
                 <th scope="col" colspan="3">@T["Value"]</th>
             </tr>
         </thead>
@@ -83,7 +83,7 @@
 
 <div class="field-editor field-editor-parameters openid-parameters-editor" data-parameters="@Model.Parameters" data-parameters-input-id="@Html.IdFor(m => m.Parameters)" data-parameters-input-name="@Html.NameFor(m => m.Parameters)" data-translations="@parametersTranslationsJson">
     <div class="ocat-wrapper">
-        <span id="@Html.IdFor(m => m.Parameters)_Label" class="ocat-label">@T["Advanced Parameters"]</span>
+        <span id="@Html.IdFor(m => m.Parameters)_Label" class="ocat-label">@T["Advanced parameters"]</span>
         <div class="ocat-end" role="group" aria-labelledby="@Html.IdFor(m => m.Parameters)_Label">
             <div class="options-table-editor-mount"></div>
             <div class="hint">@T["Advanced parameters that can be sent with the authorization request."]</div>

@@ -30,7 +30,7 @@ To enable it from a recipe:
 In the admin:
 
 1. Go to **Content → Content Definition → Content Types**.
-2. Edit a content type and select **Add Parts**.
+2. Edit a content type and select **Add parts**.
 3. Add **AliasPart**.
 4. Edit the part settings to configure its **Options** and **Pattern**.
 

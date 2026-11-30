@@ -10,7 +10,7 @@
 <zone Name="Title">
     @if (isSingleSecret)
     {
-        <breadcrumb name="SecretsMove" title="@T["Move '{0}' secret", Model.Name]">
+        <breadcrumb name="SecretsMove" title="@T["Move '{0}' Secret", Model.Name]">
             <breadcrumb-item id="Secrets" action="Index" controller="Admin" area="OrchardCore.Secrets" permission="@SecretsPermissions.ViewSecrets.Name">@T["Secrets"]</breadcrumb-item>
         </breadcrumb>
     }

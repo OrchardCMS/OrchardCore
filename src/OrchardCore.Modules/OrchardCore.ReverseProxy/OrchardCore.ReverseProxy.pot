@@ -38,7 +38,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.ReverseProxy.Permissions"
-msgid "Manage Reverse Proxy Settings"
+msgid "Manage reverse proxy settings"
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml

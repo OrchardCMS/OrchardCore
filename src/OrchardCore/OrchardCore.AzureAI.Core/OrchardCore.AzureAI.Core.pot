@@ -23,7 +23,7 @@ msgstr ""
 
 #: AzureAISearchPermissions.cs
 msgctxt "OrchardCore.AzureAI.AzureAISearchPermissions"
-msgid "Manage Azure AI Search Settings"
+msgid "Manage Azure AI Search settings"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs

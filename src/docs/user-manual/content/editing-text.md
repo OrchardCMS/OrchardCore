@@ -98,12 +98,12 @@ To protect visitors, the site cleans the HTML of bodies and fields before it sho
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| **Sanitize Html** | The settings of the **HtmlBody** or **MarkdownBody** part, or of an **Html** or **Markdown** field, in the content type | On by default. Turn it off only for content you fully trust, such as a page where a site builder adds an embed code. |
+| **Sanitize HTML** | The settings of the **HtmlBody** or **MarkdownBody** part, or of an **Html** or **Markdown** field, in the content type | On by default. Turn it off only for content you fully trust, such as a page where a site builder adds an embed code. |
 
 Which tags and attributes are allowed is set by your IT team, see the Technical Manual.
 
 !!! warning "The Trumbowyg editor cleans HTML when it opens"
-    The **Trumbowyg editor** cleans the HTML as it loads it into the editor, even when **Sanitize Html** is off. If the body holds code such as a `<script>` tag, saving from this editor removes it. Use the **Standard** or **Monaco** editor for such content.
+    The **Trumbowyg editor** cleans the HTML as it loads it into the editor, even when **Sanitize HTML** is off. If the body holds code such as a `<script>` tag, saving from this editor removes it. Use the **Standard** or **Monaco** editor for such content.
 
 ## Choose the editor of a content type (site builders)
 
@@ -120,7 +120,7 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 
 | Option | Shown for | What it does |
 | --- | --- | --- |
-| **Sanitize Html** | Every editor | Cleans the HTML before it is shown, see above. |
+| **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **Html** and **Markdown** fields | A help text shown under the box. |
 | **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **Wysiwyg editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |

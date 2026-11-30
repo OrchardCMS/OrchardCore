@@ -17,7 +17,7 @@ The admin menu on the left of every admin page is built by the features you turn
 
 ## See the admin menus
 
-Open **Tools → Admin Menus**. Each row shows the admin menu's name and a status badge, **Enabled** or **Disabled**, with the buttons **Edit Nodes**, **Edit** and **Delete**, and an **Actions** menu with **Disable** or **Enable**. Type in **Search** and press Enter to filter by name. To delete several admin menus, tick them and choose **Delete** from the **Actions** menu at the top.
+Open **Tools → Admin Menus**. Each row shows the admin menu's name and a status badge, **Enabled** or **Disabled**, with the buttons **Edit nodes**, **Edit** and **Delete**, and an **Actions** menu with **Disable** or **Enable**. Type in **Search** and press Enter to filter by name. To delete several admin menus, tick them and choose **Delete** from the **Actions** menu at the top.
 
 ![The Admin Menus list](images/admin-menus.webp)
 
@@ -25,16 +25,16 @@ The **Blog** recipe creates an admin menu that adds shortcuts such as **Blog** a
 
 ## Create an admin menu
 
-1. Open **Tools → Admin Menus** and click **Add Admin Menu**.
+1. Open **Tools → Admin Menus** and click **Add admin menu**.
 2. Type a **Name**. It is required. The name also names the permission that lets people see this admin menu.
 3. Click **Create**.
 
-The new admin menu is empty. Click **Edit Nodes** to add entries. To rename it later, click **Edit**, change the **Name** and click **Save**.
+The new admin menu is empty. Click **Edit nodes** to add entries. To rename it later, click **Edit**, change the **Name** and click **Save**.
 
 ## Add a node
 
-1. On the admin menu's row, click **Edit Nodes**. The page is titled **Edit Nodes for '*name*'**.
-2. Click **Add Node**. The **Available Admin Nodes** window lists the node types.
+1. On the admin menu's row, click **Edit nodes**. The page is titled **Edit Nodes for '*name*'**.
+2. Click **Add node**. The **Available Admin Nodes** window lists the node types.
 3. Click **Add** on the type you want.
 4. Fill in the node's fields (see below) and click **Create**.
 
@@ -53,18 +53,18 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 
 | Field | What it does |
 | --- | --- |
-| **Link Text** | Required. The text shown in the admin menu. |
-| **Link Url** | Required. The address. An address such as `Contents/ContentItems/Article` is taken from the start of the admin, so it opens `/Admin/Contents/ContentItems/Article`. Addresses that start with `/` or `https://` are used as they are. |
+| **Link text** | Required. The text shown in the admin menu. |
+| **Link URL** | Required. The address. An address such as `Contents/ContentItems/Article` is taken from the start of the admin, so it opens `/Admin/Contents/ContentItems/Article`. Addresses that start with `/` or `https://` are used as they are. |
 | **Target** | Where the link opens: the same window (the default) or a new tab, for example. |
-| **Icon** | Click **Pick** to choose an icon in **Pick an icon**. It is shown when the link is at the first level of the menu. |
+| **Icon** | Click **Pick** to choose an icon in **Pick an Icon**. It is shown when the link is at the first level of the menu. |
 | **Permissions** | Optional. The link shows only to people who have **all** the permissions you pick. |
 
 !!! tip
-    The easiest way to get a link address: open the admin page you want, copy the part of the address after `/Admin/`, and paste it in **Link Url**.
+    The easiest way to get a link address: open the admin page you want, copy the part of the address after `/Admin/`, and paste it in **Link URL**.
 
 #### Placeholder Admin Node
 
-It has a **Link Text** (required), an **Icon** and **Permissions**, but no address. Add other nodes and drag them inside it.
+It has a **Link text** (required), an **Icon** and **Permissions**, but no address. Add other nodes and drag them inside it.
 
 If a placeholder or link has the same text as an existing section of the admin menu, such as **Content**, its nodes are added to that section instead of creating a second one.
 
@@ -72,8 +72,8 @@ If a placeholder or link has the same text as an existing section of the admin m
 
 | Field | What it does |
 | --- | --- |
-| **Show All Content Types** | Adds a link for every content type you can list. |
-| **Default Icon** | The icon shared by all the links. |
+| **Show all content types** | Adds a link for every content type you can list. |
+| **Default icon** | The icon shared by all the links. |
 | **Select Content Types** | Otherwise, tick the content types to add, and pick an **Icon** for each. |
 
 #### Lists
@@ -91,7 +91,7 @@ On **Edit Nodes for '*name*'**, each node has:
 
 | Button | What it does |
 | --- | --- |
-| **Edit** | Opens the node's fields, plus **Selection Priority** and **Position Order**. Click **Save**. |
+| **Edit** | Opens the node's fields, plus **Selection priority** and **Position order**. Click **Save**. |
 | **Delete** | Removes the node and the nodes inside it, after you confirm. |
 | Arrow next to **Delete**, then **Disable** / **Enable** | Hides or shows the node without deleting it. Disabled nodes are greyed out. |
 
@@ -99,8 +99,8 @@ Drag a node up or down to change its order, or into another node to put it insid
 
 | Field on **Edit** | What it does |
 | --- | --- |
-| **Position Order** | *The position order of this link in the admin menu.* Use it to place the entry among the built-in ones. |
-| **Selection Priority** | When two links point to the same page, the one with the higher value is highlighted as the current page. |
+| **Position order** | *The position order of this link in the admin menu.* Use it to place the entry among the built-in ones. |
+| **Selection priority** | When two links point to the same page, the one with the higher value is highlighted as the current page. |
 
 A node whose type comes from a feature that has been turned off shows *Can't show the item of type: ... Maybe a required module has been disabled?* with only a **Delete** button.
 

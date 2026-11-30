@@ -450,7 +450,7 @@ msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Edit Data"
+msgid "Edit data"
 msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
@@ -470,7 +470,7 @@ msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Option Label"
+msgid "Option label"
 msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
@@ -624,12 +624,12 @@ msgstr ""
 
 #: Settings/TextFieldSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.TextFieldSettingsDriver"
-msgid "Generated Disabled"
+msgid "Generated disabled"
 msgstr ""
 
 #: Settings/TextFieldSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.TextFieldSettingsDriver"
-msgid "Generated Hidden"
+msgid "Generated hidden"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(' ', errors)
@@ -778,7 +778,7 @@ msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
-msgid "Contained Content Types"
+msgid "Contained content types"
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -788,7 +788,12 @@ msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
-msgid "Display All Content Types"
+msgid "Content types"
+msgstr ""
+
+#: Views/ContentPickerFieldSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
+msgid "Display all content types"
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -843,7 +848,7 @@ msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
-msgid "Title Pattern"
+msgid "Title pattern"
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -968,7 +973,7 @@ msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml
@@ -998,7 +1003,7 @@ msgstr ""
 
 #: Views/HtmlFieldTrumbowygEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldTrumbowygEditorSettings.Edit"
-msgid "Insert Media with url"
+msgid "Insert media with URL"
 msgstr ""
 
 #: Views/HtmlFieldTrumbowygEditorSettings.Edit.cshtml
@@ -1068,7 +1073,7 @@ msgstr ""
 
 #: Views/LinkFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.LinkFieldSettings.Edit"
-msgid "Default value of the Target"
+msgid "Default value of the target"
 msgstr ""
 
 #: Views/LinkFieldSettings.Edit.cshtml
@@ -1270,7 +1275,7 @@ msgstr ""
 
 #: Views/MultiTextField-CheckboxList.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.MultiTextField-CheckboxList.Option"
-msgid "Checkbox List"
+msgid "Checkbox list"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -1447,7 +1452,7 @@ msgstr ""
 
 #: Views/TextField-CodeMirror.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-CodeMirror.Option"
-msgid "Code Mirror"
+msgid "Code mirror"
 msgstr ""
 
 #: Views/TextField-Color.Edit.cshtml
@@ -1482,7 +1487,7 @@ msgstr ""
 
 #: Views/TextField-PredefinedList.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-PredefinedList.Option"
-msgid "Predefined List"
+msgid "Predefined list"
 msgstr ""
 
 #: Views/TextField-Tel.Option.cshtml
@@ -1712,7 +1717,7 @@ msgstr ""
 
 #: Views/UserPickerField-UserNames.DisplayOption.cshtml
 msgctxt "OrchardCore.ContentFields.Views.UserPickerField-UserNames.DisplayOption"
-msgid "User Names"
+msgid "User names"
 msgstr ""
 
 #: Views/UserPickerField.DetailAdmin.cshtml
@@ -1764,7 +1769,7 @@ msgstr ""
 
 #: Views/UserPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.UserPickerFieldSettings.Edit"
-msgid "Display All Users"
+msgid "Display all users"
 msgstr ""
 
 #: Views/UserPickerFieldSettings.Edit.cshtml

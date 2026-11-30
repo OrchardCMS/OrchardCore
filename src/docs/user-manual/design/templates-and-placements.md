@@ -45,7 +45,7 @@ The easiest way to get the right name: open **Design → Content Definition → 
 
 ![The Create Template screen](images/create-template.webp)
 
-1. Open **Design → Templates** and click **Add Template**.
+1. Open **Design → Templates** and click **Add template**.
 2. Type the shape **Name**, such as `Content__Article`. It is required and must be unique.
 3. Optionally type a **Description** to remind you what the template is for.
 4. Write the template in **Content**, the Liquid editor. It is required.
@@ -76,7 +76,7 @@ Deleting a template puts back the theme's own design for that shape.
 
 ## Change the admin with admin templates
 
-**Design → Admin Templates** works the same way, but its templates replace shapes in the admin instead of the public site, for example to change how a content type looks in the admin list. Click **Add Template**, type the **Name** and **Content**, and save. There is no preview for admin templates.
+**Design → Admin Templates** works the same way, but its templates replace shapes in the admin instead of the public site, for example to change how a content type looks in the admin list. Click **Add template**, type the **Name** and **Content**, and save. There is no preview for admin templates.
 
 !!! warning
     A broken admin template can make parts of the admin hard to use. Keep the original text so you can put it back, and delete the admin template to return to normal.
@@ -89,7 +89,7 @@ A content item is made of parts and fields, and each one is drawn as a shape pla
 
 ### Create a placement
 
-1. Open **Design → Placements** and click **Add Placement**.
+1. Open **Design → Placements** and click **Add placement**.
 2. Type the **Shape type**, such as `TextField` or `TitlePart`. It is required.
 3. Write the **Placement rules**: a list of rules in JSON format. Each rule says which shapes it applies to and where they go.
 4. Click **Save**.

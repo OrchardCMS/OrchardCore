@@ -10,7 +10,7 @@ technical_manual:
 
 # Set up a site
 
-A new Orchard Core site, or a new tenant, starts with a **Setup** screen. You answer a few questions once: the name of the site, the starter recipe, the time zone, the database, and the first user account. When you click **Finish Setup**, Orchard Core creates the database tables, runs the recipe and opens the new site.
+A new Orchard Core site, or a new tenant, starts with a **Setup** screen. You answer a few questions once: the name of the site, the starter recipe, the time zone, the database, and the first user account. When you click **Finish setup**, Orchard Core creates the database tables, runs the recipe and opens the new site.
 
 | | |
 | --- | --- |
@@ -27,7 +27,7 @@ A tenant's setup page is protected by a secret link, so strangers can't set it u
 
 1. On the main site, open **Multi-Tenancy → Tenants**.
 2. Find the tenant. Its row shows **Uninitialized**.
-3. Click **Setup** in its row. You can also click **Create &amp; Setup** when you add the tenant.
+3. Click **Setup** in its row. You can also click **Create &amp; setup** when you add the tenant.
 
 The link works for 24 hours. When it expires, open the tenant list again to get a fresh link. Opening the tenant's address without the link shows a "not found" page.
 
@@ -37,10 +37,10 @@ The link works for 24 hours. When it expires, open the tenant list again to get 
 
 1. Type the name of your site in **What is the name of your site?**.
 2. Pick a **Recipe**. Each recipe shows a short description in the list. See [Choose a recipe](#choose-a-recipe).
-3. Check the **Default Time Zone**.
+3. Check the **Default time zone**.
 4. Choose the database in **What type of database to use?** and fill in the database fields that appear.
-5. Fill in the **Super User** account: **User Name**, **Email**, **Password** and **Password Confirmation**.
-6. Click **Finish Setup**.
+5. Fill in the **Super user** account: **User Name**, **Email**, **Password** and **Password confirmation**.
+6. Click **Finish setup**.
 
 Setup takes a few seconds to a minute, depending on the recipe. When it is done, the browser opens the home page of the new site. Sign in with the super user name and password, see [Signing in](signing-in.md).
 
@@ -49,15 +49,15 @@ Setup takes a few seconds to a minute, depending on the recipe. When it is done,
 | **Change language** | Shown at the top right when the site supports more than one language. Changes the language of the setup screen. |
 | **What is the name of your site?** | Required. Used as the default title of your pages. You can change it later in **Settings → General**. |
 | **Recipe** | The starter recipe to run, see the next section. The recipe tagged as the default is selected first; on a standard installation that is **Software as a Service**. Hidden when the tenant was created with a recipe already chosen. |
-| **Default Time Zone** | The time zone used to show and edit dates and times. It starts with the time zone of the server. You can change it later in **Settings → General**. |
+| **Default time zone** | The time zone used to show and edit dates and times. It starts with the time zone of the server. You can change it later in **Settings → General**. |
 | **What type of database to use?** | Where the site stores its settings and content: **Sql Server**, **Sqlite**, **MySql** or **Postgres**. **Sqlite** is selected by default and needs nothing else: it keeps the data in a file on the server. The other databases need a database server that your IT team provides. |
-| **Table Prefix** | Optional, shown for Sql Server, MySql and Postgres. A short word put in front of every table name, so several sites can share one database. |
-| **Connection String** | Required for Sql Server, MySql and Postgres. The address and credentials of the database, given by your IT team. The hint under the box shows an example. Click the eye button to show or hide what you typed. |
-| **Table Schema** | Optional, shown for Sql Server, MySql and Postgres. The database schema for the tables. Leave it blank to use the server's default, for example `dbo` for SQL Server. |
+| **Table prefix** | Optional, shown for Sql Server, MySql and Postgres. A short word put in front of every table name, so several sites can share one database. |
+| **Connection string** | Required for Sql Server, MySql and Postgres. The address and credentials of the database, given by your IT team. The hint under the box shows an example. Click the eye button to show or hide what you typed. |
+| **Table schema** | Optional, shown for Sql Server, MySql and Postgres. The database schema for the tables. Leave it blank to use the server's default, for example `dbo` for SQL Server. |
 | **User Name** | Required. The sign-in name of the super user. Use letters, digits and the characters `-` `.` `_` `+`; the screen rejects other characters with an error. |
 | **Email** | Required. A valid email address for the super user. |
 | **Password** | Required. Click in the box to see the rules. By default it needs at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol. A bar under the box shows how strong it is, and the eye button shows what you typed. Your IT team can change the rules. |
-| **Password Confirmation** | Required. Type the password again. It must match. |
+| **Password confirmation** | Required. Type the password again. It must match. |
 
 !!! warning "The super user"
     The super user has all the rights. Use it to finish setting up the site and in an emergency, and create a separate account with the right role for everyday work, see [Users](../users/users.md).

@@ -77,12 +77,12 @@ msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Secret Key"
+msgid "Secret key"
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Site Key"
+msgid "Site key"
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml

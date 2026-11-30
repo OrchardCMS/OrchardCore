@@ -37,8 +37,8 @@ Type in **Search** to filter the list by name. To delete several queries, tick t
 
 ## Add a query
 
-1. Open **Search → Queries → All Queries** and click **Add Query**.
-2. In **Available Query Types**, click **Add** under **SQL**, **Lucene** or **Elasticsearch**. If the box says *You need to enable a feature which provides a query source.*, click **Go to Features** and turn on **SQL Queries**, **Lucene** or **Elasticsearch**.
+1. Open **Search → Queries → All Queries** and click **Add query**.
+2. In **Available Query Types**, click **Add** under **SQL**, **Lucene** or **Elasticsearch**. If the box says *You need to enable a feature which provides a query source.*, click **Go to features** and turn on **SQL Queries**, **Lucene** or **Elasticsearch**.
 3. Type the **Name**.
 4. Fill in the fields of the query type, described below.
 5. Click **Save**.
@@ -56,10 +56,10 @@ Every query has these fields:
 
 | Field | What it does |
 | --- | --- |
-| **Return Documents** | When ticked, the query returns the matching content items (or other documents) instead of raw rows. The query must then return a list of document ids. |
+| **Return documents** | When ticked, the query returns the matching content items (or other documents) instead of raw rows. The query must then return a list of document ids. |
 | **Query** | Required. The SQL query, written in standard SQL and converted for the site's database. Table names get the site's table prefix automatically. The query is checked when you save, and mistakes are shown under the box. |
 
-For example, the **Blog** recipe adds a **RecentBlogPosts** query with **Return Documents** ticked:
+For example, the **Blog** recipe adds a **RecentBlogPosts** query with **Return documents** ticked:
 
 ```sql
 SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY CreatedUtc DESC LIMIT @limit:3
@@ -75,7 +75,7 @@ SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY Cr
 | Field | What it does |
 | --- | --- |
 | **Index** | Required. The Lucene or Elasticsearch index to search, see [Site search](site-search.md). |
-| **Return Content Items** | When ticked, the query returns the matching content items. Otherwise it returns the values stored in the index. |
+| **Return content items** | When ticked, the query returns the matching content items. Otherwise it returns the values stored in the index. |
 | **Query** | Required. The search, written as a JSON query in the Elasticsearch query format, for both Lucene and Elasticsearch. The hint links to the Elasticsearch documentation. |
 
 ## Edit or delete a query
@@ -94,19 +94,19 @@ SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY Cr
 3. If the query has parameters, type their values in **Parameters** as JSON, for example `{"limit": 5}`.
 4. Click **Query**.
 
-The screen shows the **Final SQL Query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
+The screen shows the **Final SQL query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
 
 ## Try a Lucene or Elasticsearch query
 
 ![The Run Lucene Query screen](images/run-lucene-query.webp)
 
-1. Open **Search → Queries → Run Lucene Query** or **Run Elasticsearch Query**. You can also choose **Query Index** in an index's **Actions** menu in **Search → Indexes**.
+1. Open **Search → Queries → Run Lucene Query** or **Run Elasticsearch Query**. You can also choose **Query index** in an index's **Actions** menu in **Search → Indexes**.
 2. Pick the **Index**.
 3. Type the **Query**. The **Match All query** link in the hint fills in a query that returns every document of the index.
 4. Type values for any parameters in **Parameters**, as JSON.
-5. Click **Run Query**.
+5. Click **Run query**.
 
-The screen shows *Found ... result(s) in ... ms* and a table of the results. For Lucene, the table shows the values stored in the index; for Elasticsearch, the stored source data or field values. Click **Save Query** to save it as a new query.
+The screen shows *Found ... result(s) in ... ms* and a table of the results. For Lucene, the table shows the values stored in the index; for Elasticsearch, the stored source data or field values. Click **Save query** to save it as a new query.
 
 ## Use a query
 

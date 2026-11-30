@@ -28,7 +28,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Media.Azure.Permissions"
-msgid "View Azure Media Options"
+msgid "View Azure media options"
 msgstr ""
 
 #: Services/MediaBlobContainerTenantEvents.cs
@@ -71,17 +71,17 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
+msgid "Azure Blob Storage Options"
+msgstr ""
+
+#: Views/Admin/Options.cshtml
+msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
 msgid "Azure Blob storage is configured with appsettings.json."
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Azure Blob storage options"
-msgstr ""
-
-#: Views/Admin/Options.cshtml
-msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Base Path"
+msgid "Base path"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
@@ -91,32 +91,32 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Container Name"
+msgid "Container name"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Create Container"
+msgid "Create container"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Not Configured"
+msgid "Not configured"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Remove Container"
+msgid "Remove container"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Remove Files From Base Path"
+msgid "Remove files from base path"
 msgstr ""
 
 #: Views/Admin/Options.cshtml

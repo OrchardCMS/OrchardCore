@@ -37,8 +37,8 @@ public sealed class UrlRewriteRuleDisplayDriver : DisplayDriver<RewriteRule>
 
             model.QueryStringPolicies =
             [
-                new(S["Append Query String from Original Request"], nameof(QueryStringPolicy.Append)),
-                new(S["Exclude Query String from Original Request"], nameof(QueryStringPolicy.Drop)),
+                new(S["Append query string from original request"], nameof(QueryStringPolicy.Append)),
+                new(S["Exclude query string from original request"], nameof(QueryStringPolicy.Drop)),
             ];
         }).Location(l => l.Zone("Content", "5").Card(S["Rewrite"], "20"));
     }

@@ -5,7 +5,7 @@
 <style asp-src="~/OrchardCore.OpenId/Styles/parametersEditor.min.css" debug-src="~/OrchardCore.OpenId/Styles/parametersEditor.css"></style>
 
 <div class="ocat-wrapper" asp-validation-class-for="DisplayName">
-    <label asp-for="DisplayName" class="ocat-label ocat-label-required">@T["Display Name"]</label>
+    <label asp-for="DisplayName" class="ocat-label ocat-label-required">@T["Display name"]</label>
     <div class="ocat-end">
         <input asp-for="DisplayName" class="form-control" />
         <span asp-validation-for="DisplayName"></span>
@@ -53,7 +53,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="SignedOutRedirectUri">
-    <label asp-for="SignedOutRedirectUri" class="ocat-label">@T["SignedOut Redirect Uri"]</label>
+    <label asp-for="SignedOutRedirectUri" class="ocat-label">@T["SignedOut redirect URI"]</label>
     <div class="ocat-end">
         <input asp-for="SignedOutRedirectUri" placeholder="/" class="form-control" />
         <span asp-validation-for="SignedOutRedirectUri"></span>

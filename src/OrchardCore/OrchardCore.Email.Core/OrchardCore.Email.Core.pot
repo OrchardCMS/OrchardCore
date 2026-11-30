@@ -8,7 +8,7 @@ msgstr ""
 
 #: EmailPermissions.cs
 msgctxt "OrchardCore.Email.EmailPermissions"
-msgid "Manage Email Settings"
+msgid "Manage email settings"
 msgstr ""
 
 #: Services/DefaultEmailService.cs

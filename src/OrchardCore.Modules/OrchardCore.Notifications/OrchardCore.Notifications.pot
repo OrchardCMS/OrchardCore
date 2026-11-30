@@ -198,7 +198,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -223,7 +223,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -233,7 +233,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "Use HTML Body when possible"
+msgid "Use HTML body when possible"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -323,7 +323,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -333,7 +333,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -343,7 +343,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "Use HTML Body when possible"
+msgid "Use HTML body when possible"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -438,7 +438,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Mark All as Read"
+msgid "Mark all as read"
 msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
@@ -455,7 +455,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListBulkActions.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListBulkActions"
-msgid "Bulk Action"
+msgid "Bulk action"
 msgstr ""
 
 #: Views/NotificationsAdminListFilters.cshtml
@@ -521,7 +521,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListSummary.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListSummary"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count
@@ -592,7 +592,7 @@ msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationNavbar"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml
@@ -638,12 +638,12 @@ msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "Notification Methods"
+msgid "Notification methods"
 msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "Notification Types"
+msgid "Notification types"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName; {1}: method.Text

@@ -38,7 +38,7 @@ The site can't send anything until an email provider is set up.
 
 1. Open **Settings → Communication → Email**.
 2. Open the tab of your provider: **SMTP** or **Azure Communication Services**.
-3. Tick **Enable SMTP Provider** (or **Enable Azure Provider**).
+3. Tick **Enable SMTP provider** (or **Enable Azure provider**).
 4. Type the **Sender email address** and the connection details your IT team gave you.
 5. Click **Save**.
 
@@ -71,34 +71,34 @@ The **Providers** tab lists a provider only once it's enabled and saved. Then se
     - **Title**: type *Contact us*.
     - **Method**: leave **POST**.
     - **Action**: leave it empty.
-    - **Anti Forgery Token** and **Save Form Location**: keep them ticked.
+    - **Anti forgery token** and **Save form location**: keep them ticked.
 9. Inside the form widget, click the **+** (**Add Widget**) button below its fields, and add these widgets, in this order:
 
     | Widget | Fill in |
     | --- | --- |
     | **Validation Summary** | Nothing. It lists the errors when a check fails. |
-    | **Input** | **HTML Name**: `Name`. **Type**: **Text**. **Label option**: **Standard**, **Label Text**: *Your name*. **Validation option**: **Standard**. |
-    | **Input** | **HTML Name**: `Email`. **Type**: **Email**. **Label option**: **Standard**, **Label Text**: *Your email*. **Validation option**: **Standard**. |
-    | **Text Area** | **HTML Name**: `Message`. **Rows**: 6. **Label option**: **Standard**, **Label Text**: *Your message*. **Validation option**: **Standard**. |
-    | **Button** | **HTML Name**: `submit`. **Text**: *Send*. **Type**: **Submit**. |
+    | **Input** | **HTML name**: `Name`. **Type**: **Text**. **Label option**: **Standard**, **Label text**: *Your name*. **Validation option**: **Standard**. |
+    | **Input** | **HTML name**: `Email`. **Type**: **Email**. **Label option**: **Standard**, **Label text**: *Your email*. **Validation option**: **Standard**. |
+    | **Text Area** | **HTML name**: `Message`. **Rows**: 6. **Label option**: **Standard**, **Label text**: *Your message*. **Validation option**: **Standard**. |
+    | **Button** | **HTML name**: `submit`. **Text**: *Send*. **Type**: **Submit**. |
 
-10. Click **Save Draft**.
+10. Click **Save draft**.
 
 With **Permalink** empty, the address becomes `/contact`. The form's **Title** names the form in the admin; the site doesn't show it. You paste the workflow's address into **Action** later, and you publish the page once the workflow is ready.
 
-**HTML Name** is required on every input and button, and may contain only letters, digits, `-`, `_`, `.`, `[` and `]`. The workflow reads the visitor's answers by these names. See [Forms](../forms-and-automation/forms.md) for every form widget and option, such as **Select** lists, placeholders and conditional visibility.
+**HTML name** is required on every input and button, and may contain only letters, digits, `-`, `_`, `.`, `[` and `]`. The workflow reads the visitor's answers by these names. See [Forms](../forms-and-automation/forms.md) for every form widget and option, such as **Select** lists, placeholders and conditional visibility.
 
 ## Create the workflow
 
 ### Start the workflow when the form is sent
 
 1. Open **Design → Workflows**.
-2. Click **Create Workflow**.
+2. Click **Create workflow**.
 3. Type a **Name**, such as *Contact form*.
 4. Click **Create and open the designer**.
 5. In the activities list on the left, search for **Http Request Event**.
 6. Click **Http Request Event** (or drag it to the canvas).
-7. In the activity's settings, choose **POST** in **HTTP Method**.
+7. In the activity's settings, choose **POST** in **HTTP method**.
 8. Keep **Validate Antiforgery Token** ticked.
 9. Click **Copy** next to the **URL** box, and keep the address.
 
@@ -112,15 +112,15 @@ As the first event, **Http Request Event** becomes the **Start** activity. The f
     - **Recipients**: type your address, such as `contact@example.com`;
     - **Subject**: type `Contact form: {{ Request.Form.Name }}`;
     - **Format**: choose **Html**;
-    - **HTML Body**: type `<p>From: {{ Request.Form.Name }} ({{ Request.Form.Email }})</p><p>{{ Request.Form.Message }}</p>`
+    - **HTML body**: type `<p>From: {{ Request.Form.Name }} ({{ Request.Form.Email }})</p><p>{{ Request.Form.Message }}</p>`
     - **ReplyTo**: type `{{ Request.Form.Email }}`.
 
-Instead of steps 1 and 2, you can click the **Done** outcome first and choose **Email Task**: that adds the activity and connects it in one go. `{{ Request.Form.Name }}` is replaced with what the visitor typed in the box whose **HTML Name** is `Name`. **ReplyTo** lets you reply straight to the visitor. Leave **From** empty to use the provider's sender address.
+Instead of steps 1 and 2, you can click the **Done** outcome first and choose **Email Task**: that adds the activity and connects it in one go. `{{ Request.Form.Name }}` is replaced with what the visitor typed in the box whose **HTML name** is `Name`. **ReplyTo** lets you reply straight to the visitor. Leave **From** empty to use the provider's sender address.
 
 ### Thank the visitor
 
 1. Add a **Notify Task**.
-2. Choose **Success** in **Notification Type**.
+2. Choose **Success** in **Notification type**.
 3. Type *Thank you, we'll get back to you soon.* in **Message**.
 4. Connect both the **Done** and the **Failed** outcomes of **Email Task** to **Notify Task**.
 5. Add an **Http Redirect Task**.
@@ -149,8 +149,8 @@ The workflow URL starts with `/workflows/` and ends with a long token.
 Without checks, an empty form still sends you an email. To reject it and show errors instead:
 
 1. In the designer, add three **Validate Form Field Task** activities, one per box.
-2. In each, type the **Field Name**: `Name`, `Email` or `Message`.
-3. In each, type an **Error Message**, such as *Please enter your name.*
+2. In each, type the **Field name**: `Name`, `Email` or `Message`.
+3. In each, type an **Error message**, such as *Please enter your name.*
 4. Remove the connection from **Http Request Event** to **Email Task**.
 5. Connect the **Done** outcome of **Http Request Event** to the first check.
 6. Connect the **Done** outcome of each check to the next one.
@@ -161,7 +161,7 @@ Without checks, an empty form still sends you an email. To reject it and show er
 11. Connect the **Invalid** outcome of **Validate Form Task** to **Http Redirect To Form Location Task**.
 12. Click **Publish**.
 
-The checks now run one after the other before the email is sent. **Http Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save Form Location** is for), where the **Validation Summary** widget lists the errors.
+The checks now run one after the other before the email is sent. **Http Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save form location** is for), where the **Validation Summary** widget lists the errors.
 
 To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in **Settings > Security > reCaptcha**. See [Security](../settings/security.md).
 
@@ -180,6 +180,6 @@ The instances list shows each run of the workflow, and where a failed one stoppe
 ## Tips
 
 - **No email?** First send a test from **Tools → Testing → Email Test**. If that works, open the workflow's instances to see whether **Email Task** took the **Failed** outcome. See [Troubleshooting](../troubleshooting.md).
-- **The form does nothing, or shows an error page?** Check that the form's **Action** is the workflow's current URL (it changes if someone clicks **Regenerate**), that **HTTP Method** is **POST**, and that the workflow is published and enabled.
-- Keep the **HTML Name** of each box and the `Request.Form...` names in the workflow identical, including case.
+- **The form does nothing, or shows an error page?** Check that the form's **Action** is the workflow's current URL (it changes if someone clicks **Regenerate**), that **HTTP method** is **POST**, and that the workflow is published and enabled.
+- Keep the **HTML name** of each box and the `Request.Form...` names in the workflow identical, including case.
 - To keep submissions, not only email them, a workflow can also create a content item with **Create Content Task**.

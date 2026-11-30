@@ -13,6 +13,6 @@ internal static class TheAdminLocalizationSources
     /// <summary>Gets the "Theming" text.</summary>
     public static readonly LocalizationSource Theming = LocalizationSource.Create("Theming", typeof(TheAdminLocalizationSources));
 
-    /// <summary>Gets the "Admin schemes" text.</summary>
-    public static readonly LocalizationSource AdminSchemes = LocalizationSource.Create("Admin schemes", typeof(TheAdminLocalizationSources));
+    /// <summary>Gets the "Admin Schemes" text.</summary>
+    public static readonly LocalizationSource AdminSchemes = LocalizationSource.Create("Admin Schemes", typeof(TheAdminLocalizationSources));
 }

@@ -24,16 +24,16 @@ Search engine optimization (SEO) is about helping search engines and social netw
 ## Add SEO options to a content type
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
-2. Click **Add Parts**, then **Add & Configure** on the **SeoMeta** row.
+2. Click **Add parts**, then **Add & Configure** on the **SeoMeta** row.
 3. Tick the panels editors should see, then click **Save**.
 
 | Setting | What it does |
 | --- | --- |
-| **Display Keywords** | Shows the **Meta Keywords** box. |
-| **Display Custom Meta Tags** | Shows the **Custom Meta Tags** table. |
+| **Display keywords** | Shows the **Meta keywords** box. |
+| **Display custom meta tags** | Shows the **Custom meta tags** table. |
 | **Display Open Graph** | Shows the **Open Graph** panel (sharing on Facebook, LinkedIn and others). |
 | **Display Twitter** | Shows the **Twitter** panel (sharing on X). |
-| **Display Google Schema** | Shows the **Google Schema** panel. |
+| **Display Google schema** | Shows the **Google schema** panel. |
 
 All five are unticked when you add the part, so editors see only the basic boxes until you tick them.
 
@@ -41,17 +41,17 @@ All five are unticked when you add the part, so editors see only the basic boxes
 
 1. Open the content item's editor and click the **SEO** tab.
 2. Fill in the boxes you need. Leave a box empty to use the default.
-3. Click **Publish** (or **Save Draft**).
+3. Click **Publish** (or **Save draft**).
 
 | Field | What it does |
 | --- | --- |
 | **Render** | Ticked by default. Untick it to render no SEO tags at all for this page. |
-| **Page Title** | Replaces the title shown in the browser tab and in search results. Keep it under 70 characters. When empty, the site's usual title is used. |
-| **Meta Description** | The short text search engines may show under the title. When empty, the **Default Meta Description** of the Social Meta Settings is used. |
-| **Meta Keywords** | Keywords for the page, separated by commas. Shown only when **Display Keywords** is ticked. |
+| **Page title** | Replaces the title shown in the browser tab and in search results. Keep it under 70 characters. When empty, the site's usual title is used. |
+| **Meta description** | The short text search engines may show under the title. When empty, the **Default Meta Description** of the Social Meta Settings is used. |
+| **Meta keywords** | Keywords for the page, separated by commas. Shown only when **Display keywords** is ticked. |
 | **Canonical** | Replaces the page's canonical address (the main address when the same content is reachable at several). When empty, the page's own address is used. It must not contain spaces or characters such as `?`, `#`, `&`, `%` or `=`, otherwise saving fails with *The canonical entry contains invalid characters.* |
-| **Meta Robots** | Instructions for search engine robots for this page, for example `noindex, nofollow` to keep it out of search results. |
-| **Custom Meta Tags** | Extra meta tags. Click **Add a custom meta tag** and fill in **Name**, **Property**, **Content**, **Http Equiv** or **Charset** as needed. |
+| **Meta robots** | Instructions for search engine robots for this page, for example `noindex, nofollow` to keep it out of search results. |
+| **Custom meta tags** | Extra meta tags. Click **Add a custom meta tag** and fill in **Name**, **Property**, **Content**, **HTTP equiv** or **Charset** as needed. |
 | **Default social image**, **Open graph image**, **Twitter image** | Pictures from the media library used when the page is shared. The default social image is used when the network's own image is empty. |
 
 ### Open Graph, Twitter and Google Schema panels
@@ -60,13 +60,13 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 
 | Field | When empty, uses |
 | --- | --- |
-| **Open Graph Type** | The **Open Graph Type** of the Social Meta Settings. |
-| **Open Graph Title** | The **Page Title**, then the content item's title. |
-| **Open Graph Description** | The **Meta Description**. |
-| **Twitter Title** | The **Page Title**, then the content item's title. |
-| **Twitter Description** | The **Meta Description**. |
-| **Twitter Card**, **Twitter Creator**, **Twitter Site** | The matching values of the Social Meta Settings. |
-| **Google Schema** | The **Google Schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The google schema is written in an incorrect format.* |
+| **Open Graph type** | The **Open Graph type** of the Social Meta Settings. |
+| **Open Graph title** | The **Page title**, then the content item's title. |
+| **Open Graph description** | The **Meta description**. |
+| **Twitter title** | The **Page title**, then the content item's title. |
+| **Twitter description** | The **Meta description**. |
+| **Twitter Card**, **Twitter creator**, **Twitter site** | The matching values of the Social Meta Settings. |
+| **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The google schema is written in an incorrect format.* |
 
 ## Set site-wide sharing defaults
 
@@ -82,14 +82,14 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 | Field | What it does |
 | --- | --- |
 | **Default Meta Description** | Used by pages with no meta description. |
-| **Open Graph Type** | For example `website` or `article`. |
+| **Open Graph type** | For example `website` or `article`. |
 | **Default Open Graph Description** | Used when a page has no Open Graph description and no meta description. |
 | **Open Graph Site Name** | The site name shown on shared links. When empty, the site name from **Settings → General** is used. |
 | **Open Graph App Id** | The Meta (Facebook) app id, if you have one. |
 | **Twitter Card** | The card style on X, for example `summary` or `summary_large_image`. |
 | **Default Twitter Description** | Used when a page has no Twitter description and no meta description. |
-| **Twitter Creator**, **Twitter Site** | The X handles of the author and of the site, for example `@yourcompany`. |
-| **Google Schema** | Default structured data for search engines. |
+| **Twitter creator**, **Twitter site** | The X handles of the author and of the site, for example `@yourcompany`. |
+| **Google schema** | Default structured data for search engines. |
 | **Default social image**, **Open graph image**, **Twitter Image** | Default pictures for shared links. |
 
 Permission: *Manage Custom Settings - Social Meta Settings*. See [Custom settings](../settings/custom-settings.md).

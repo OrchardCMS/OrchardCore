@@ -78,17 +78,17 @@ msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "Require HTTPS Permanent"
-msgstr ""
-
-#: Views/HttpsSettings.Edit.cshtml
-msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
 msgid "Require HTTPS for all requests"
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "SSL Port"
+msgid "Require HTTPS permanent"
+msgstr ""
+
+#: Views/HttpsSettings.Edit.cshtml
+msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
+msgid "SSL port"
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml

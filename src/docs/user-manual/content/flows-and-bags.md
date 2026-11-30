@@ -30,7 +30,7 @@ The widgets and items live inside the content item: they have no page of their o
 2. In the **Flow** box, click the **+** button (**Add Widget**) under the widgets.
 3. Pick the widget type in the list, for example **Paragraph**.
 4. Fill in the widget's editor, which opens in place.
-5. Add more widgets the same way, then click **Publish** or **Save Draft** for the whole content item.
+5. Add more widgets the same way, then click **Publish** or **Save draft** for the whole content item.
 
 To add a widget between two others, click the **+** button (**Insert Widget**) in the header of a widget: the new widget is inserted just before it.
 
@@ -58,11 +58,11 @@ A widget starts at **100%** width with the default alignment set in the part set
 ## Add items to a bag
 
 1. Open the content item's editor.
-2. In the bag's box, click **Add ...** (for example **Add Slide**) when the bag holds one type, or **Add Item** and pick the type when it holds several.
+2. In the bag's box, click **Add ...** (for example **Add Slide**) when the bag holds one type, or **Add item** and pick the type when it holds several.
 3. Fill in the new item's editor, which opens in place.
-4. Click **Publish** or **Save Draft** for the whole content item.
+4. Click **Publish** or **Save draft** for the whole content item.
 
-With the **Blocks** editor, the button reads **Add Block** (or the text set in the settings) and opens a **Select Block** window where you pick the type.
+With the **Blocks** editor, the button reads **Add block** (or the text set in the settings) and opens a **Select Block** window where you pick the type.
 
 Drag an item by its handle to reorder the bag, use the arrow buttons to collapse or expand it, and click the trash button to remove it after you confirm.
 
@@ -74,8 +74,8 @@ Drag an item by its handle to reorder the bag, use the arrow buttons to collapse
 
 | Setting | What it does |
 | --- | --- |
-| **Restrict Content Types** | The widget types editors can add. Leave everything unticked to allow every widget type. |
-| **Collapse Contained Items** | Widgets open collapsed when the editor loads, which keeps long pages tidy. |
+| **Restrict content types** | The widget types editors can add. Leave everything unticked to allow every widget type. |
+| **Collapse contained items** | Widgets open collapsed when the editor loads, which keeps long pages tidy. |
 | **What default alignment should be used?** | The alignment of new widgets: **Left**, **Right**, **Center**, **Justify** or **Inherit**. |
 | **What type of editor should be used?** | **Standard** (a drop-down list of widgets) or **Blocks** (a picker window with search, categories and pictures). |
 
@@ -90,11 +90,11 @@ The **Bag** part is reusable: a type can have several bags, each with its own na
 
 | Setting | What it does |
 | --- | --- |
-| **Contained Content Types** | Required. Choose **Content Types** to tick the types the bag can hold (at least one), or **Stereotype** to allow all content types of one or more stereotypes. |
+| **Contained content types** | Required. Choose **Content types** to tick the types the bag can hold (at least one), or **Stereotype** to allow all content types of one or more stereotypes. |
 | **Stereotypes** | Required when you chose **Stereotype**. One or more stereotypes, separated by commas, for example `Widget`. |
-| **Display Type** | How each item is rendered on the site. **Summary** when empty. Change it only if your theme expects another display type. |
-| **Collapse Contained Items** | Items open collapsed when the editor loads. |
-| **What type of editor should be used?** | **Standard** or **Blocks**. With **Blocks**, you can also set the **Add Button Text** and **Modal Title Text** (the title of the picker window). |
+| **Display type** | How each item is rendered on the site. **Summary** when empty. Change it only if your theme expects another display type. |
+| **Collapse contained items** | Items open collapsed when the editor loads. |
+| **What type of editor should be used?** | **Standard** or **Blocks**. With **Blocks**, you can also set the **Add button text** and **Modal title text** (the title of the picker window). |
 
 Unlike a flow, a bag can hold any content type, not only widgets. A good habit is to create a dedicated type for the items (for example *Slide*, not **Creatable** or **Listable**) so they don't show elsewhere in the admin.
 

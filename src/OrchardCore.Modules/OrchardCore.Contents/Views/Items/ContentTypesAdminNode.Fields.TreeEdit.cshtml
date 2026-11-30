@@ -13,7 +13,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="ShowAll" class="form-check-input" data-show-all-toggle />
-            <label asp-for="ShowAll" class="form-check-label">@T["Show All Content Types"]</label>
+            <label asp-for="ShowAll" class="form-check-label">@T["Show all content types"]</label>
         </div>
     </div>
 </div>
@@ -21,7 +21,7 @@
 @*Show All Panel*@
 <div id="show-all-card" class="@(Model.ShowAll ? "" : "collapse")">
     <div class="ocat-wrapper">
-        <span id="@Html.IdFor(m => m.IconClass)_Label" class="ocat-label">@T["Default Icon"]</span>
+        <span id="@Html.IdFor(m => m.IconClass)_Label" class="ocat-label">@T["Default icon"]</span>
         <div class="ocat-end" role="group" aria-labelledby="@Html.IdFor(m => m.IconClass)_Label">
             <div class="btn-toolbar" role="toolbar" aria-label="Icon Selector Toolbar">
                 <div class="btn-group input-group me-2" role="group" aria-label="Icon Selector">
@@ -107,7 +107,7 @@
         <div class="modal-dialog" role="dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">@T["Pick an icon"]</h5>
+                    <h5 class="modal-title">@T["Pick an Icon"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-0">

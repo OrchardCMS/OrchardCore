@@ -19,7 +19,7 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <button type="submit" class="btn btn-primary">@T["Run Query"]</button>
+        <button type="submit" class="btn btn-primary">@T["Run query"]</button>
     </div>
 </form>
 
@@ -36,7 +36,7 @@
     {
         <div class="ocat-wrapper">
             <div class="ocat-end-offset">
-                <a href="@Url.Action("Create", "Admin", new { area = "OrchardCore.Queries", id = "Lucene", query = Model.DecodedQuery })" class="btn btn-secondary">@T["Save Query"]</a>
+                <a href="@Url.Action("Create", "Admin", new { area = "OrchardCore.Queries", id = "Lucene", query = Model.DecodedQuery })" class="btn btn-secondary">@T["Save query"]</a>
             </div>
         </div>
     }

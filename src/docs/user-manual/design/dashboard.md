@@ -27,9 +27,9 @@ Without the **Admin Dashboard** feature, the dashboard shows *Welcome to Orchard
 
 | Card | Link | Opens |
 | --- | --- | --- |
-| **Create content** | **Go to content** | The content items list. See [Content items](../content/content-items.md). |
-| **Customize theme** | **Manage themes** | **Design → Themes**. See [Themes](themes.md). |
-| **Manage users** | **Go to users** | The users list. See [Users](../users/users.md). |
+| **Create Content** | **Go to content** | The content items list. See [Content items](../content/content-items.md). |
+| **Customize Theme** | **Manage themes** | **Design → Themes**. See [Themes](themes.md). |
+| **Manage Users** | **Go to users** | The users list. See [Users](../users/users.md). |
 | **Learn more** | **Documentation** | The Orchard Core documentation. |
 
 With the **Admin Dashboard** feature on, people who can't manage the dashboard and have no widget to see get this same welcome page.
@@ -40,11 +40,11 @@ With **Admin Dashboard** on, the dashboard shows the published dashboard widgets
 
 ### Add a widget
 
-1. Open the dashboard and click **Manage Dashboard** (top right).
-2. Click **Add Widget** and choose a widget type, such as **Html Dashboard Widget**.
+1. Open the dashboard and click **Manage dashboard** (top right).
+2. Click **Add widget** and choose a widget type, such as **Html Dashboard Widget**.
 3. Fill in the widget's fields. For the Html Dashboard Widget: a **Title** and the HTML body, plus the dashboard fields below.
 4. Click **Publish**. You return to the dashboard editor.
-5. Click **Close Editor** to see the dashboard as everyone else does.
+5. Click **Close editor** to see the dashboard as everyone else does.
 
 | Field | What it does |
 | --- | --- |
@@ -56,7 +56,7 @@ The grid has six columns on a large screen, three on a tablet and one on a phone
 
 ### Arrange and resize widgets
 
-In **Manage Dashboard**:
+In **Manage dashboard**:
 
 - Drag a widget by its handle to move it to another place.
 - Drag the corner of a widget to make it wider or taller; it snaps to whole grid cells.
@@ -65,17 +65,17 @@ Each change is saved at once and the page shows *Dashboard successfully updated.
 
 ### Edit, unpublish or remove a widget
 
-In **Manage Dashboard**, each widget has an **Actions** menu (the three dots at the top right of the widget) with these entries, depending on your permissions for that widget type:
+In **Manage dashboard**, each widget has an **Actions** menu (the three dots at the top right of the widget) with these entries, depending on your permissions for that widget type:
 
 | Entry | What it does |
 | --- | --- |
 | **Edit** | Opens the widget's editor. |
 | **Delete** | Deletes the widget, after you confirm. |
 | **Unpublish** | Hides a published widget from the dashboard without deleting it. |
-| **Publish Draft** | Publishes the changes saved as a draft. |
-| **Discard Draft** | Throws away the draft and keeps the published version. |
+| **Publish draft** | Publishes the changes saved as a draft. |
+| **Discard draft** | Throws away the draft and keeps the published version. |
 
-Only published widgets appear on the dashboard. **Manage Dashboard** shows the latest version of each widget, including drafts.
+Only published widgets appear on the dashboard. **Manage dashboard** shows the latest version of each widget, including drafts.
 
 ## Who sees which widget
 

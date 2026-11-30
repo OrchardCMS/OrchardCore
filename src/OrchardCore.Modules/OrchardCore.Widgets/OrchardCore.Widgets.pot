@@ -28,7 +28,7 @@ msgstr ""
 
 #: Views/ContentCard-WidgetsListPart.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.ContentCard-WidgetsListPart.Edit"
-msgid "Insert Widget"
+msgid "Insert widget"
 msgstr ""
 
 #. Format arguments: {0}: contentItemDisplayText; {1}: contentTypeDisplayText
@@ -45,7 +45,7 @@ msgstr ""
 
 #: Views/WidgetsListPart.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsListPart.Edit"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/WidgetsListPart.Option.cshtml

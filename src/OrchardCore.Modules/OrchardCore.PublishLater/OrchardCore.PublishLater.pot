@@ -8,12 +8,12 @@ msgstr ""
 
 #: Views/PublishLaterPart.Edit.cshtml
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
-msgid "Cancel Publish Later"
+msgid "Cancel publish later"
 msgstr ""
 
 #: Views/PublishLaterPart.Edit.cshtml
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
-msgid "Publish Later"
+msgid "Publish later"
 msgstr ""
 
 #: Views/PublishLaterPart.Option.cshtml

@@ -36,5 +36,5 @@ public sealed class AuditTrailUserEventDisplayDriver : AuditTrailEventSectionDis
             .RenderWhen(async () =>
                 _httpContextAccessor.HttpContext?.User is { Identity.IsAuthenticated: true } claimsPrincipal &&
                 await _authorizationService.AuthorizeAsync(claimsPrincipal, Permissions.ViewUserAuditTrailEvents, userEvent))
-            .Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "10").Card(S["User Info"], "10"));
+            .Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "10").Card(S["User info"], "10"));
 }

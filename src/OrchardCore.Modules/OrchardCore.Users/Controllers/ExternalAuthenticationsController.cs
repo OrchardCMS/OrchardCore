@@ -588,7 +588,7 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         }
         else if (!_emailAddressValidator.Validate(model.Email))
         {
-            ModelState.AddModelError(nameof(model.Email), S["Invalid Email."]);
+            ModelState.AddModelError(nameof(model.Email), S["Invalid email."]);
         }
     }
 

@@ -7,7 +7,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input type="checkbox" class="form-check-input" asp-for="IsEnabled" checked="@Model.IsEnabled" role="button" data-bs-toggle="collapse" data-bs-target="#Azure_Provider_Settings" aria-expanded="@Model.IsEnabled.ToString().ToLowerInvariant()" aria-controls="Azure_Provider_Settings" />
-            <label class="form-check-label" asp-for="IsEnabled">@T["Enable Azure Provider"]</label>
+            <label class="form-check-label" asp-for="IsEnabled">@T["Enable Azure provider"]</label>
         </div>
     </div>
 </div>
@@ -23,7 +23,7 @@
     </div>
 
     <div class="ocat-wrapper" asp-validation-class-for="ConnectionString">
-        <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection String"]</label>
+        <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection string"]</label>
         <div class="ocat-end">
             <secret-input asp-for="ConnectionString" secret-name="@AzureEmailConstants.SecretNames.ConnectionString" placeholder="@T["Azure connection string"].Value" />
             <span asp-validation-for="ConnectionString"></span>

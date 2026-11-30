@@ -115,12 +115,12 @@ msgstr ""
 
 #: Views/AzureEmailSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Azure.Views.AzureEmailSettings.Edit"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/AzureEmailSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Azure.Views.AzureEmailSettings.Edit"
-msgid "Enable Azure Provider"
+msgid "Enable Azure provider"
 msgstr ""
 
 #: Views/AzureEmailSettings.Edit.cshtml

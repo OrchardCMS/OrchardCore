@@ -325,12 +325,12 @@ msgstr ""
 
 #: Views/AddFieldGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/AddFieldGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
-msgid "Field Type"
+msgid "Field type"
 msgstr ""
 
 #: Views/AddFieldGeneral.Edit.cshtml
@@ -340,7 +340,7 @@ msgstr ""
 
 #: Views/AddFieldGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddFieldGeneral.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/AddFieldGeneral.Edit.cshtml
@@ -350,7 +350,7 @@ msgstr ""
 
 #: Views/AddPartsSelection.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddPartsSelection.Edit"
-msgid "Add &amp; Configure"
+msgid "Add &amp; configure"
 msgstr ""
 
 #: Views/AddPartsSelection.Edit.cshtml
@@ -370,7 +370,7 @@ msgstr ""
 
 #: Views/AddReusablePartGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/AddReusablePartGeneral.Edit.cshtml
@@ -380,7 +380,7 @@ msgstr ""
 
 #: Views/AddReusablePartGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddReusablePartGeneral.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/AddReusablePartGeneral.Edit.cshtml
@@ -431,7 +431,7 @@ msgstr ""
 
 #: Views/Admin/AddFieldTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Save &amp; Configure"
+msgid "Save &amp; configure"
 msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
@@ -441,7 +441,7 @@ msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
-msgid "Add Selected Parts"
+msgid "Add selected parts"
 msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
@@ -490,7 +490,7 @@ msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
-msgid "Save &amp; Configure"
+msgid "Save &amp; configure"
 msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml
@@ -592,7 +592,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -816,7 +816,7 @@ msgstr ""
 
 #: Views/ContentPartFieldGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/ContentPartFieldGeneral.Edit.cshtml
@@ -826,7 +826,7 @@ msgstr ""
 
 #: Views/ContentPartFieldGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentPartFieldGeneral.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/ContentPartFieldGeneral.Edit.cshtml
@@ -846,7 +846,7 @@ msgstr ""
 
 #: Views/ContentPartFields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentPartFields.Edit"
-msgid "Add Field"
+msgid "Add field"
 msgstr ""
 
 #: Views/ContentPartFields.Edit.cshtml
@@ -886,7 +886,7 @@ msgstr ""
 
 #: Views/ContentPartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/ContentPartSettings.Edit.cshtml
@@ -906,7 +906,7 @@ msgstr ""
 
 #: Views/ContentPartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentPartSettings.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/ContentPartSettings.Edit.cshtml
@@ -916,7 +916,7 @@ msgstr ""
 
 #: Views/ContentType.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/ContentType.Edit.cshtml
@@ -926,7 +926,7 @@ msgstr ""
 
 #: Views/ContentType.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentType.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/ContentType.Edit.cshtml
@@ -948,7 +948,7 @@ msgstr ""
 #: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
-msgid "Create New {0}"
+msgid "Create new {0}"
 msgstr ""
 
 #: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
@@ -963,7 +963,7 @@ msgstr ""
 
 #: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.Buttons.SummaryAdmin"
-msgid "List Items"
+msgid "List items"
 msgstr ""
 
 #: Views/ContentTypeEntry.Buttons.SummaryAdmin.cshtml
@@ -983,12 +983,12 @@ msgstr ""
 
 #: Views/ContentTypeEntry.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeEntry.DefaultTags.SummaryAdmin"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/ContentTypeFields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeFields.Edit"
-msgid "Add Field"
+msgid "Add field"
 msgstr ""
 
 #: Views/ContentTypeFields.Edit.cshtml
@@ -1023,7 +1023,7 @@ msgstr ""
 
 #: Views/ContentTypePartGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypePartGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/ContentTypePartGeneral.Edit.cshtml
@@ -1048,12 +1048,12 @@ msgstr ""
 
 #: Views/ContentTypeParts.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
-msgid "Add Named Part"
+msgid "Add named part"
 msgstr ""
 
 #: Views/ContentTypeParts.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
-msgid "Add Parts"
+msgid "Add parts"
 msgstr ""
 
 #: Views/ContentTypeParts.Edit.cshtml
@@ -1188,7 +1188,7 @@ msgstr ""
 
 #: Views/CreateTypeGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/CreateTypeGeneral.Edit.cshtml
@@ -1198,7 +1198,7 @@ msgstr ""
 
 #: Views/CreateTypeGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.CreateTypeGeneral.Edit"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""
 
 #: Views/CreateTypeGeneral.Edit.cshtml
@@ -1238,7 +1238,7 @@ msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
-msgid "Prevent Field Name Collision"
+msgid "Prevent field name collision"
 msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
@@ -1318,12 +1318,12 @@ msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
-msgid "Content Part Definitions"
+msgid "Content part definitions"
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
-msgid "Content Type Definitions"
+msgid "Content type definitions"
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Summary.cshtml
@@ -1425,7 +1425,7 @@ msgstr ""
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
-msgid "Create New {0}"
+msgid "Create new {0}"
 msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
@@ -1440,7 +1440,7 @@ msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
-msgid "List Items"
+msgid "List items"
 msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
@@ -1455,5 +1455,5 @@ msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
-msgid "Technical Name"
+msgid "Technical name"
 msgstr ""

@@ -67,7 +67,7 @@ Click **Edit** (or **View**, if you can't manage pipelines) to open the designer
 
 ## Add a pipeline
 
-1. Open **Tools → Data Pipelines → Pipelines** and click **Add Pipeline**.
+1. Open **Tools → Data Pipelines → Pipelines** and click **Add pipeline**.
 2. Type a **Name**. It is required.
 3. Click **Create**.
 
@@ -177,7 +177,7 @@ A few things to know about runs:
 Pipelines have no schedule setting of their own. To run one on a schedule, use a workflow (see [Workflows](workflows.md)):
 
 1. Make sure **Timer Workflows Activities** (`OrchardCore.Workflows.Timers`) is on.
-2. Create a workflow that starts with a **Timer Event** and set its **CRON Expression**, for example every night.
+2. Create a workflow that starts with a **Timer Event** and set its **CRON expression**, for example every night.
 3. Add a **Run Data Pipeline Task** and choose the pipeline.
 4. If the timer may fire while a run is still going, check **Skip when a run is already queued or running** on the task.
 

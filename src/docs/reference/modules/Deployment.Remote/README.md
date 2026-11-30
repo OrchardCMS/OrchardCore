@@ -17,9 +17,9 @@ The Remote Deployment module adds remote Orchard Core sites as execution targets
 The destination site authorizes incoming packages through a remote client:
 
 1. In the destination site's admin, go to **Tools → Deployments → Remote Clients**.
-2. Select **Add Remote Client**.
+2. Select **Add remote client**.
 3. Enter a unique client name.
-4. Generate a strong API key, store a copy securely, and enter it in the **API Key** field.
+4. Generate a strong API key, store a copy securely, and enter it in the **API key** field.
 5. Save the client.
 
 The destination protects the remote client's API key using ASP.NET Core Data Protection. If Data Protection keys are lost or changed, update the client with a new API key and update the matching remote instance on the source site.
@@ -29,7 +29,7 @@ The destination protects the remote client's API key using ASP.NET Core Data Pro
 Add the destination as a remote instance:
 
 1. In the source site's admin, go to **Tools → Deployments → Remote Instances**.
-2. Select **Add Remote Instance**.
+2. Select **Add remote instance**.
 3. Enter a descriptive name.
 4. Set **URL** to the destination tenant's remote import endpoint:
 
@@ -64,7 +64,7 @@ If the deployment fails, verify:
 
 ## Permissions
 
-The module defines permissions for managing remote instances, managing remote clients, and exporting to remote instances. Executing a deployment plan also requires the Deployment module's **Export Data** permission. Administrators receive these permissions by default.
+The module defines permissions for managing remote instances, managing remote clients, and exporting to remote instances. Executing a deployment plan also requires the Deployment module's **Export data** permission. Administrators receive these permissions by default.
 
 Use separate role assignments when operators should be allowed to deploy but should not be allowed to create or reveal remote credentials.
 

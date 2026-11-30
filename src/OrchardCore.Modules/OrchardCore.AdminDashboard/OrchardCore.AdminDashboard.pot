@@ -8,12 +8,12 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.AdminDashboard.Permissions"
-msgid "Access the Admin Dashboard"
+msgid "Access the admin dashboard"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.AdminDashboard.Permissions"
-msgid "Manage the Admin Dashboard"
+msgid "Manage the admin dashboard"
 msgstr ""
 
 #: Services/DashboardBreadcrumbProvider.cs
@@ -48,7 +48,7 @@ msgstr ""
 
 #: Views/Dashboard.DiscardDraftButton.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.DiscardDraftButton"
-msgid "Discard Draft"
+msgid "Discard draft"
 msgstr ""
 
 #: Views/Dashboard.DiscardDraftButton.cshtml
@@ -78,17 +78,17 @@ msgstr ""
 
 #: Views/Dashboard/Index.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.Index"
-msgid "Manage Dashboard"
+msgid "Manage dashboard"
 msgstr ""
 
 #: Views/Dashboard/Manage.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.Manage"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/Dashboard/Manage.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.Manage"
-msgid "Close Editor"
+msgid "Close editor"
 msgstr ""
 
 #: Views/Dashboard/Manage.cshtml
@@ -108,7 +108,7 @@ msgstr ""
 
 #: Views/Dashboard.PublishButton.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.PublishButton"
-msgid "Publish Draft"
+msgid "Publish draft"
 msgstr ""
 
 #: Views/Dashboard.UnpublishButton.cshtml

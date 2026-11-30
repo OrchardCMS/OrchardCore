@@ -197,17 +197,17 @@ msgstr ""
 
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
-msgid "Custom Meta Tags"
+msgid "Custom meta tags"
 msgstr ""
 
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
-msgid "Edit Data"
+msgid "Edit data"
 msgstr ""
 
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
-msgid "Http Equiv"
+msgid "HTTP equiv"
 msgstr ""
 
 #: Services/SeoJSLocalizer.cs
@@ -264,22 +264,22 @@ msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Custom Meta Tags"
+msgid "Custom meta tags"
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Meta Description"
+msgid "Meta description"
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Meta Keywords"
+msgid "Meta keywords"
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Meta Robots"
+msgid "Meta robots"
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
@@ -294,7 +294,7 @@ msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Page Title"
+msgid "Page title"
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
@@ -324,7 +324,7 @@ msgstr ""
 
 #: Views/SeoMetaPartGoogleSchema.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartGoogleSchema.Edit"
-msgid "Google Schema"
+msgid "Google schema"
 msgstr ""
 
 #: Views/SeoMetaPartGoogleSchema.Edit.cshtml
@@ -334,17 +334,17 @@ msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
-msgid "Open Graph Description"
+msgid "Open Graph description"
 msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
-msgid "Open Graph Title"
+msgid "Open Graph title"
 msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
-msgid "Open Graph Type"
+msgid "Open Graph type"
 msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
@@ -389,17 +389,7 @@ msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Display Custom Meta Tags"
-msgstr ""
-
-#: Views/SeoMetaPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Display Google Schema"
-msgstr ""
-
-#: Views/SeoMetaPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Display Keywords"
+msgid "Display Google schema"
 msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
@@ -410,6 +400,16 @@ msgstr ""
 #: Views/SeoMetaPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
 msgid "Display Twitter"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display custom meta tags"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display keywords"
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
@@ -444,22 +444,22 @@ msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "Twitter Creator"
+msgid "Twitter creator"
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "Twitter Description"
+msgid "Twitter description"
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "Twitter Site"
+msgid "Twitter site"
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "Twitter Title"
+msgid "Twitter title"
 msgstr ""
 
 #: Settings/SeoMetaPartSettingsDisplayDriver.cs

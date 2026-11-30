@@ -16,7 +16,7 @@
     </div>
 </div>
 <div class="ocat-wrapper">
-    <label asp-for="ChangeFrequency" class="ocat-label">@T["Change Frequency"]</label>
+    <label asp-for="ChangeFrequency" class="ocat-label">@T["Change frequency"]</label>
     <div class="ocat-end sitemap-form-g" data-sitemap-override-for="@Html.IdFor(m => m.OverrideSitemapConfig)" asp-validation-class-for="ChangeFrequency" style="@(Model.OverrideSitemapConfig ? string.Empty : "display: none")">
         <select asp-for="ChangeFrequency" class="form-select" asp-items="Html.GetEnumSelectList<ChangeFrequency>()"></select>
         <span class="hint">@T["The frequency this content item is likely to change."]</span>

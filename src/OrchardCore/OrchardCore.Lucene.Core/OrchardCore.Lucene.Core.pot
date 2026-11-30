@@ -8,12 +8,12 @@ msgstr ""
 
 #: LuceneSearchPermissions.cs
 msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
-msgid "Manage Lucene Indexes"
+msgid "Manage Lucene indexes"
 msgstr ""
 
 #: LuceneSearchPermissions.cs
 msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
-msgid "Query Lucene Api"
+msgid "Query Lucene API"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs

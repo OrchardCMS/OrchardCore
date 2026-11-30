@@ -35,11 +35,11 @@ Rules match addresses with **regular expressions**, a small pattern language. Th
 | `^/blog/(.*)$` | Every address that starts with `/blog/`. The part in brackets is captured. |
 | `$1`, `$2` | Used in the **Substitution URL Pattern**: the text captured by the first, second, ... pair of brackets. |
 
-For example, a rule with the **Match URL Pattern** `^/img/(.*)$` and the **Substitution URL Pattern** `/media/$1` sends `/img/logo.png` to `/media/logo.png`.
+For example, a rule with the **Match URL pattern** `^/img/(.*)$` and the **Substitution URL Pattern** `/media/$1` sends `/img/logo.png` to `/media/logo.png`.
 
 ## Add a redirect rule
 
-1. Open **Tools → URL Rewriting** and click **Add Rule**.
+1. Open **Tools → URL Rewriting** and click **Add rule**.
 2. In **Available Rule Types**, click **Add** next to **Redirect**.
 3. Fill in the form (see the table below).
 4. Click **Save**.
@@ -48,28 +48,28 @@ You see *Rule created successfully.* and the site reloads so the rule applies.
 
 | Field | What it does |
 | --- | --- |
-| **Display Name** | Required. A name that helps you find the rule in the list. |
-| **Match URL Pattern** | Required. The regular expression an address must match, for example `^/old-page$`. It must be a valid pattern. |
-| **Case Insensitive** | Matches the pattern whatever the case of the letters, so `/Old-Page` matches too. |
-| **Query String Policy** | **Append Query String from Original Request** keeps the part of the address after `?`, for example `?page=2`. **Exclude Query String from Original Request** drops it. |
-| **Redirect Type** | **Found (302)** and **Temporary Redirect (307)** for a temporary move. **Moved Permanently (301)** and **Permanent Redirect (308)** for a permanent move: browsers and search engines remember it. |
-| **The Substitution URL Pattern** | Required. The address to send visitors to, such as `/new-page` or a full address on another site, with `$1`, `$2` for the captured parts. |
+| **Display name** | Required. A name that helps you find the rule in the list. |
+| **Match URL pattern** | Required. The regular expression an address must match, for example `^/old-page$`. It must be a valid pattern. |
+| **Case insensitive** | Matches the pattern whatever the case of the letters, so `/Old-Page` matches too. |
+| **Query string policy** | **Append query string from original request** keeps the part of the address after `?`, for example `?page=2`. **Exclude query string from original request** drops it. |
+| **Redirect type** | **Found (302)** and **Temporary redirect (307)** for a temporary move. **Moved permanently (301)** and **Permanent redirect (308)** for a permanent move: browsers and search engines remember it. |
+| **The substitution URL pattern** | Required. The address to send visitors to, such as `/new-page` or a full address on another site, with `$1`, `$2` for the captured parts. |
 
 !!! warning "Permanent redirects stick"
     Browsers remember a permanent redirect (301 or 308) and may keep following it even after you delete the rule. Use **Found (302)** while you try a rule, and switch to a permanent type once it is right.
 
 ## Add a rewrite rule
 
-1. Open **Tools → URL Rewriting** and click **Add Rule**.
+1. Open **Tools → URL Rewriting** and click **Add rule**.
 2. In **Available Rule Types**, click **Add** next to **Rewrite**.
 3. Fill in the form.
 4. Click **Save**.
 
-The fields are the same as for a redirect rule, without **Redirect Type**, and with one more:
+The fields are the same as for a redirect rule, without **Redirect type**, and with one more:
 
 | Field | What it does |
 | --- | --- |
-| **Stop Evaluation of Subsequent Rules** | When this rule matches, the rules below it in the list are ignored. |
+| **Stop evaluation of subsequent rules** | When this rule matches, the rules below it in the list are ignored. |
 
 ## Set the order of the rules
 

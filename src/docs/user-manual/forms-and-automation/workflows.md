@@ -42,7 +42,7 @@ Open **Design → Workflows**. Each row shows the workflow's name and badges: **
 
 ## Create a workflow
 
-1. Open **Design → Workflows** and click **Create Workflow**.
+1. Open **Design → Workflows** and click **Create workflow**.
 2. Type a **Name** that says what it does, such as *Email the office when the contact form is sent*.
 3. Optionally open **More settings** (the defaults suit most workflows, and you can change them later on the designer's **Workflow** tab).
 4. Click **Create and open the designer**.
@@ -117,23 +117,23 @@ Click **Publish**. If the workflow has warnings, the designer lists them and ask
 
 This workflow receives a contact form (see [Forms](forms.md#build-a-contact-form)), emails what the visitor typed, and shows a thank-you page. Email sending must be set up first; see [Email](../settings/email.md).
 
-1. Open **Design → Workflows**, click **Create Workflow**, name it *Contact form*, and click **Create and open the designer**.
+1. Open **Design → Workflows**, click **Create workflow**, name it *Contact form*, and click **Create and open the designer**.
 2. Under **Start with an event**, click **Http Request Event**.
-3. In its settings, set **HTTP Method** to **POST**. Keep **Validate Antiforgery Token** checked.
+3. In its settings, set **HTTP method** to **POST**. Keep **Validate Antiforgery Token** checked.
 4. Click **Regenerate** next to **URL**, then **Copy**. Keep the URL (the part that starts with `/workflows/Invoke?token=`).
 5. Click **Apply**.
 6. Click the circle next to **Done** on the event, and choose **Email Task** in the list.
 7. In its settings, fill in:
     - **Recipients**: your address, such as `office@example.com`.
     - **Subject**: `Contact form: {{ Request.Form.Name }}`
-    - **Text Body**: the values you want, such as `{{ Request.Form.Name }} ({{ Request.Form.Email }}) wrote: {{ Request.Form.Message }}`
+    - **Text body**: the values you want, such as `{{ Request.Form.Name }} ({{ Request.Form.Email }}) wrote: {{ Request.Form.Message }}`
 8. Click **Apply**.
 9. Click the circle next to **Done** on the **Send Email** activity, and choose **Http Redirect Task**.
 10. Set **Location** to the address of your thank-you page, such as `/thank-you`, and click **Apply**.
 11. Click **Publish**.
 12. Edit the page that holds the form, paste the URL from step 4 in the Form widget's **Action**, and publish the page.
 
-When a visitor sends the form, you get the email and they see the thank-you page. `{{ Request.Form.Name }}` is the value of the field whose **HTML Name** is `Name`. To make fields required and show errors, add the validation tasks described in [Forms](forms.md#handle-what-visitors-send) between the event and the email.
+When a visitor sends the form, you get the email and they see the thank-you page. `{{ Request.Form.Name }}` is the value of the field whose **HTML name** is `Name`. To make fields required and show errors, add the validation tasks described in [Forms](forms.md#handle-what-visitors-send) between the event and the email.
 
 !!! note
     The **Email Task** also has a **Failed** outcome, followed when the email can't be sent (for example when no email provider is set up). Connect it to a redirect too, or the visitor gets an empty page when sending fails.
@@ -161,7 +161,7 @@ Open **Instances** from the designer's toolbar or the workflow's row, or the **I
 - Each row shows the instance's id, its status, the version it runs on, and when it was created. **Restart** runs it again from its start with the same input; **Delete** deletes it.
 - Tick rows and use **Actions**: **Retry** runs faulted instances again from the activity that faulted, **Cancel** aborts instances that haven't finished, **Delete** deletes them.
 
-Click an instance to open its page. The **Workflow** tab shows the **Workflow ID**, **Created** date, **Status**, **Correlation ID** (the content item or user it's about, if any) and, for a faulted one, the **Fault Message**. Below, the designer shows the workflow read-only: the activities and connections the instance ran are highlighted, and the activities it waits on are marked **Blocking**. Its **Journal** tab lists the activities it ran, in order, with their status (**Completed**, **Waiting**, **Faulted**, **Failed**, **Retrying**); select an activity to see, on its **Runs** tab, what it evaluated and changed (when **Record activity data** is on). A faulted activity offers **Retry from here**. The **State** tab shows the raw data of the instance.
+Click an instance to open its page. The **Workflow** tab shows the **Workflow ID**, **Created** date, **Status**, **Correlation ID** (the content item or user it's about, if any) and, for a faulted one, the **Fault message**. Below, the designer shows the workflow read-only: the activities and connections the instance ran are highlighted, and the activities it waits on are marked **Blocking**. Its **Journal** tab lists the activities it ran, in order, with their status (**Completed**, **Waiting**, **Faulted**, **Failed**, **Retrying**); select an activity to see, on its **Runs** tab, what it evaluated and changed (when **Record activity data** is on). A faulted activity offers **Retry from here**. The **State** tab shows the raw data of the instance.
 
 ## Choose an activity
 

@@ -12,7 +12,7 @@
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="EncryptionCertificateStoreLocation">
-    <label asp-for="EncryptionCertificateStoreLocation" class="ocat-label">@T["Encryption Certificate Store Location"]</label>
+    <label asp-for="EncryptionCertificateStoreLocation" class="ocat-label">@T["Encryption certificate store location"]</label>
     <div class="ocat-end">
         <select asp-for="EncryptionCertificateStoreLocation" class="form-select" data-openid-field="EncryptionCertificateStoreLocation">
             <option value="">@T["None"]</option>
@@ -28,7 +28,7 @@
 </div>
 
 <div id="EncryptionCertificateStoreNameField" class="ocat-wrapper" asp-validation-class-for="EncryptionCertificateStoreName">
-    <label asp-for="EncryptionCertificateStoreName" class="ocat-label">@T["Encryption Certificate Store Name"]</label>
+    <label asp-for="EncryptionCertificateStoreName" class="ocat-label">@T["Encryption certificate store name"]</label>
     <div class="ocat-end">
         <select asp-for="EncryptionCertificateStoreName" class="form-select" data-openid-field="EncryptionCertificateStoreName">
             <option value="">@T["None"]</option>
@@ -46,7 +46,7 @@
 <div id="EncryptionCertificateThumbprintField" class="ocat-wrapper" asp-validation-class-for="EncryptionCertificateThumbprint">
     @if (Model.AvailableCertificates.Count != 0)
     {
-        <label asp-for="EncryptionCertificateThumbprint" class="ocat-label">@T["Encryption Certificate"]</label>
+        <label asp-for="EncryptionCertificateThumbprint" class="ocat-label">@T["Encryption certificate"]</label>
         <div class="ocat-end">
             <select asp-for="EncryptionCertificateThumbprint" class="form-select" data-openid-field="EncryptionCertificateThumbprint">
                 <option value="">@T["None"]</option>
@@ -64,7 +64,7 @@
                     var friendlyName = certificate.FriendlyName;
                     if (string.IsNullOrWhiteSpace(friendlyName) && !string.IsNullOrWhiteSpace(certificate.ThumbPrint))
                     {
-                        friendlyName = T.GetString("No Friendly Name");
+                        friendlyName = T.GetString("No friendly name");
                     }
                     <option value="@certificate.ThumbPrint" data-StoreLocation="@certificate.StoreLocation" data-StoreName="@certificate.StoreName" selected="@(selectedCertificate)">
                         @friendlyName [<datetime utc="certificate.NotBefore" format="@localizedDateFormat" /> - <datetime utc="certificate.NotAfter" format="@localizedDateFormat" />] @certificate.Subject
@@ -84,7 +84,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="SigningCertificateStoreLocation">
-    <label asp-for="SigningCertificateStoreLocation" class="ocat-label">@T["Signing Certificate Store Location"]</label>
+    <label asp-for="SigningCertificateStoreLocation" class="ocat-label">@T["Signing certificate store location"]</label>
     <div class="ocat-end">
         <select asp-for="SigningCertificateStoreLocation" class="form-select" data-openid-field="SigningCertificateStoreLocation">
             <option value="">@T["None"]</option>
@@ -100,7 +100,7 @@
 </div>
 
 <div id="SigningCertificateStoreNameField" class="ocat-wrapper" asp-validation-class-for="SigningCertificateStoreName">
-    <label asp-for="SigningCertificateStoreName" class="ocat-label">@T["Signing Certificate Store Name"]</label>
+    <label asp-for="SigningCertificateStoreName" class="ocat-label">@T["Signing certificate store name"]</label>
     <div class="ocat-end">
         <select asp-for="SigningCertificateStoreName" class="form-select" data-openid-field="SigningCertificateStoreName">
             <option value="">@T["None"]</option>
@@ -118,7 +118,7 @@
 <div id="SigningCertificateThumbprintField" class="ocat-wrapper" asp-validation-class-for="SigningCertificateThumbprint">
     @if (Model.AvailableCertificates.Count != 0)
     {
-        <label asp-for="SigningCertificateThumbprint" class="ocat-label">@T["Signing Certificate"]</label>
+        <label asp-for="SigningCertificateThumbprint" class="ocat-label">@T["Signing certificate"]</label>
         <div class="ocat-end">
             <select asp-for="SigningCertificateThumbprint" class="form-select" data-openid-field="SigningCertificateThumbprint">
                 <option value="">@T["None"]</option>
@@ -136,7 +136,7 @@
                     var friendlyName = certificate.FriendlyName;
                     if (string.IsNullOrWhiteSpace(friendlyName) && !string.IsNullOrWhiteSpace(certificate.ThumbPrint))
                     {
-                        friendlyName = T.GetString("No Friendly Name");
+                        friendlyName = T.GetString("No friendly name");
                     }
                     <option value="@certificate.ThumbPrint" data-StoreLocation="@certificate.StoreLocation" data-StoreName="@certificate.StoreName" selected="@(selectedCertificate)">
                         @friendlyName [<datetime utc="certificate.NotBefore" format="@localizedDateFormat" /> - <datetime utc="certificate.NotAfter" format="@localizedDateFormat" />] @certificate.Subject

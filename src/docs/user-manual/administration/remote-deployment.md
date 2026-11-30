@@ -28,15 +28,15 @@ Remote deployment sends a deployment plan from one site straight to another, wit
 
 On the receiving site:
 
-1. Open **Tools → Deployments → Remote Clients** and click **Add Remote Client**.
-2. Type a **Client Name**, for example `staging`.
-3. Type an **Api Key**: a long, random secret. Keep a copy; you need it on the sending site.
+1. Open **Tools → Deployments → Remote Clients** and click **Add remote client**.
+2. Type a **Client name**, for example `staging`.
+3. Type an **Api key**: a long, random secret. Keep a copy; you need it on the sending site.
 4. Click **Create**.
 
 | Field | What it does |
 | --- | --- |
-| **Client Name** | Required. The name the sending site gives when it sends a package. |
-| **Api Key** | Required. The secret the sending site must give with the name. It is stored encrypted. |
+| **Client name** | Required. The name the sending site gives when it sends a package. |
+| **Api key** | Required. The secret the sending site must give with the name. It is stored encrypted. |
 
 The receiving address of this site is its address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, for example `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix after the domain, such as `https://www.example.com/brand/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`.
 
@@ -48,23 +48,23 @@ Also turn on, in the receiving site, every feature the packages need, see [Featu
 
 On the sending site:
 
-1. Open **Tools → Deployments → Remote Instances** and click **Add Remote Instance**.
+1. Open **Tools → Deployments → Remote Instances** and click **Add remote instance**.
 2. Type a **Name**, for example `Live site`.
 3. Type the receiving address in **Url** (see above).
-4. Type the **Client Name** and **Api Key** of the remote client you created on the receiving site.
+4. Type the **Client name** and **Api key** of the remote client you created on the receiving site.
 5. Click **Create**.
 
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name shown in the list of targets when you run a plan. |
 | **Url** | Required. The full receiving address of the other site, starting with `https://` or `http://`. |
-| **Client Name** | Required. Exactly the client name on the receiving site. |
-| **Api Key** | Required. Exactly the key on the receiving site. |
+| **Client name** | Required. Exactly the client name on the receiving site. |
+| **Api key** | Required. Exactly the key on the receiving site. |
 
 ## Send a plan to another site
 
 1. On the sending site, open **Tools → Deployments → Plans**.
-2. Click **Manage Steps** in the plan's row.
+2. Click **Manage steps** in the plan's row.
 3. Click **Execute**.
 4. In **Available Targets**, click **Select** under the remote instance's name.
 
@@ -75,11 +75,11 @@ You see *Deployment executed successfully.* when the receiving site accepted the
 
 The receiving site shows import errors in its logs; ask your IT team to look.
 
-You can also send single content items from the content list with **Export to Deployment Target**, see [Export content items from the content list](import-and-export.md#export-content-items-from-the-content-list).
+You can also send single content items from the content list with **Export to deployment target**, see [Export content items from the content list](import-and-export.md#export-content-items-from-the-content-list).
 
 ## Manage remote clients and instances
 
-- In **Remote Clients** and **Remote Instances**, click a name or **Edit** to change it, then click **Save**. The **Api Key** box keeps the stored key, hidden as dots; type over it to change it.
+- In **Remote Clients** and **Remote Instances**, click a name or **Edit** to change it, then click **Save**. The **Api key** box keeps the stored key, hidden as dots; type over it to change it.
 - Click **Delete** in a row to remove it. A deleted client can no longer send packages; a deleted instance disappears from the targets.
 - Type in **Search** to filter the list. To delete several, tick them and choose **Delete** in the **Actions** menu above the list.
 

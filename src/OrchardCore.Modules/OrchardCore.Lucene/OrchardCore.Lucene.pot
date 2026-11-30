@@ -154,12 +154,12 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Run Query"
+msgid "Run query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Save Query"
+msgid "Save query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -319,7 +319,7 @@ msgstr ""
 
 #: Views/LuceneIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Query Index"
+msgid "Query index"
 msgstr ""
 
 #: Views/LuceneIndexProfile.Edit.cshtml
@@ -334,7 +334,7 @@ msgstr ""
 
 #: Views/LuceneIndexProfile.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneIndexProfile.Edit"
-msgid "Store Source Data"
+msgid "Store source data"
 msgstr ""
 
 #: Views/LuceneQuery.Buttons.SummaryAdmin.cshtml
@@ -359,7 +359,7 @@ msgstr ""
 
 #: Views/LuceneQuery.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneQuery.Edit"
-msgid "Return Content Items"
+msgid "Return content items"
 msgstr ""
 
 #: Views/LuceneQuery.Edit.cshtml

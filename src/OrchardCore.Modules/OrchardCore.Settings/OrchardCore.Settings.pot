@@ -177,7 +177,7 @@ msgstr ""
 
 #: Views/Settings-Cache.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Cache.Edit"
-msgid "Cache Mode"
+msgid "Cache mode"
 msgstr ""
 
 #: Views/Settings-Cache.Edit.cshtml
@@ -279,17 +279,17 @@ msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Resource Debug Mode"
+msgid "Resource debug mode"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Site CDN (Content Delivery Network) base url"
+msgid "Site CDN (content delivery network) base URL"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Use framework CDN (Content Delivery Network)"
+msgid "Use framework CDN (content delivery network)"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
@@ -339,7 +339,7 @@ msgstr ""
 
 #: Views/Settings-TimeZone.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-TimeZone.Edit"
-msgid "Default Time Zone"
+msgid "Default time zone"
 msgstr ""
 
 #: Views/Settings-TimeZone.Edit.cshtml

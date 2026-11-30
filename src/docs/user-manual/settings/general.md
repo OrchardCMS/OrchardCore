@@ -41,7 +41,7 @@ Some screens show a yellow warning at the top: *The website might be restarted u
 | **Site name** | The name of your site. Themes often show it in the header and in the browser tab. |
 | **Page title format** | Optional. A Liquid template that builds the title shown in the browser tab for every page. Leave it empty to use the page's own title as it is. Ask your designer before changing it. |
 | **Base url** | Optional. The full address of the site, such as `https://www.example.com`. It must start with `http://` or `https://` and can't contain a `?` query or a `#` part, otherwise you see *The Base url must be a fully qualified URL.* Features that build links outside a web request, such as emails, use it. |
-| **Default Time Zone** | The time zone used to show and edit dates and times in the admin and on the site. **Local to server** uses the time zone of the computer that runs the site. Daylight saving time is applied automatically. [Background tasks](background-tasks.md) also follow this time zone. |
+| **Default time zone** | The time zone used to show and edit dates and times in the admin and on the site. **Local to server** uses the time zone of the computer that runs the site. Daylight saving time is applied automatically. [Background tasks](background-tasks.md) also follow this time zone. |
 | **Page size** | Required. How many items a list shows per page, for example the content items list. It must be greater than zero, and can't be larger than the maximum page size your IT team set (the hint under **Page size options** shows it, for example *Values cannot exceed the maximum page size of 100.*). |
 | **Page size selection** | Check **Allow users to change the page size on listing pages** to show a selector on lists so each person can pick how many items they see. |
 | **Page size options** | Shown when page size selection is allowed, and then required. The choices of the selector, separated by commas, for example `10, 25, 50, 100`. Each value must be a positive number no larger than the maximum page size. |
@@ -61,15 +61,15 @@ The **Resources** tab controls how the site loads its scripts and stylesheets (t
 | --- | --- |
 | **Use resources cache busting** | On by default. Adds a version to the address of each script and stylesheet, so browsers download a fresh copy when the file changes instead of using an old saved copy. |
 | **Use framework CDN (Content Delivery Network)** | Loads common libraries, such as jQuery, from a public CDN instead of from your own site. |
-| **Site CDN (Content Delivery Network) base url** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource Debug Mode** is on. |
-| **Resource Debug Mode** | **From environment — disabled in Production, enabled otherwise** (default), **Enabled — use debuggable version of resources**, or **Disabled — use minified version of resources**. The debuggable files are larger but easier for a developer to read; the minified files are smaller and load faster. |
+| **Site CDN (Content Delivery Network) base url** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource debug mode** is on. |
+| **Resource debug mode** | **From environment — disabled in Production, enabled otherwise** (default), **Enabled — use debuggable version of resources**, or **Disabled — use minified version of resources**. The debuggable files are larger but easier for a developer to read; the minified files are smaller and load faster. |
 
 ## Turn the dynamic cache on or off
 
 The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most sites) keeps a ready-made copy of parts of your pages, such as menus and widgets, so the site doesn't rebuild them on every visit. It has no screen of its own: you control it from the **Cache** tab.
 
 1. Open **Settings → General** and click the **Cache** tab.
-2. Pick a **Cache Mode**.
+2. Pick a **Cache mode**.
 3. Click **Save**.
 
 | Option | What it does |
@@ -95,9 +95,9 @@ The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most
 | Field | What it does |
 | --- | --- |
 | **Enable theme toggler** | On by default. Shows a button in the top bar to switch the admin between light and dark. |
-| **Enable Admin Menu filter** | Shows a filter box above the admin menu, to find a menu item by typing. |
+| **Enable admin menu filter** | Shows a filter box above the admin menu, to find a menu item by typing. |
 | **Enable quick navigation** | On by default. Shows the quick navigation palette, opened with Ctrl+K (Cmd+K on a Mac), to jump to a screen or an item by typing. |
-| **Display New menu** | Shows a **New** menu in the admin menu to create content items. |
+| **Display new menu** | Shows a **New** menu in the admin menu to create content items. |
 | **Display titles in top bar** | Shows the title of the current screen in the top bar. On by default. |
 | **Show breadcrumb** | On by default. Shows the breadcrumb trail (the path to the current screen) on admin screens. |
 | **Navigation menu behavior** | **Focused** (default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. The section that holds the current page is always open. |

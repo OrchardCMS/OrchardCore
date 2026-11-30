@@ -164,7 +164,7 @@ msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.Lists.Views.Items.ListsAdminNode.Fields.TreeEdit"
-msgid "Pick an icon"
+msgid "Pick an Icon"
 msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
@@ -274,7 +274,7 @@ msgstr ""
 
 #: Views/ListPartFeed.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartFeed.Edit"
-msgid "Feed proxy Url"
+msgid "Feed proxy URL"
 msgstr ""
 
 #: Views/ListPartFeed.Edit.cshtml
@@ -310,14 +310,14 @@ msgstr ""
 
 #: Views/ListPartNavigationAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartNavigationAdmin"
-msgid "List Items"
+msgid "List items"
 msgstr ""
 
 #. Format arguments: {0}: D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]
 #: Views/ListPartNavigationAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Lists.Views.ListPartNavigationAdmin"
-msgid "List {0} Items"
+msgid "List {0} items"
 msgstr ""
 
 #: Views/ListPartNavigationAdmin.cshtml
@@ -337,17 +337,17 @@ msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartSettings.Edit"
-msgid "Contained Content Types"
+msgid "Contained content types"
 msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartSettings.Edit"
-msgid "Enable Ordering"
+msgid "Enable ordering"
 msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartSettings.Edit"
-msgid "Page Size"
+msgid "Page size"
 msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml
@@ -377,12 +377,12 @@ msgstr ""
 
 #: Views/ListPartSummaryAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartSummaryAdmin"
-msgid "List Items"
+msgid "List items"
 msgstr ""
 
 #. Format arguments: {0}: D[Model.ContainedContentTypes[0], DataLocalizationContext.ContentType]
 #: Views/ListPartSummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Lists.Views.ListPartSummaryAdmin"
-msgid "List {0} Items"
+msgid "List {0} items"
 msgstr ""

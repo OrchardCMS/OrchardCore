@@ -9,7 +9,7 @@ public sealed class CustomUserSettingsPermissions : IPermissionProvider
 {
     private static readonly PermissionTemplate s_manageOwnCustomUserSettings = new(
         "ManageOwnCustomUserSettings_{0}",
-        LocalizationSource.Create<CustomUserSettingsPermissions>("Manage Own Custom User Settings - {0}"),
+        LocalizationSource.Create<CustomUserSettingsPermissions>("Manage own custom user settings - {0}"),
         Permissions.ManageUsers);
 
     private readonly IContentDefinitionManager _contentDefinitionManager;

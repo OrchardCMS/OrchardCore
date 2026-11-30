@@ -82,7 +82,7 @@ msgstr ""
 
 #: IndexingPermissions.cs
 msgctxt "OrchardCore.Indexing.Core.IndexingPermissions"
-msgid "Manage Indexes"
+msgid "Manage indexes"
 msgstr ""
 
 #. Format arguments: {0}

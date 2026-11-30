@@ -53,7 +53,7 @@ A group for the type appears in the role editor. See [Content types](../content/
 ## Create the role
 
 1. Open **Access Control → Roles**.
-2. Click **Add Role**.
+2. Click **Add role**.
 3. Type **Page Editor** in **Name**.
 4. Type a **Description**, such as *Edits and publishes pages only*.
 5. Click **Save & Configure** to open the role's permission editor.
@@ -79,9 +79,9 @@ The **Effective** column shows what the role really gets, including permissions 
 ## Create the user
 
 1. Open **Access Control → Users**.
-2. Click **Add User**.
+2. Click **Add user**.
 3. Type the **User name** and **Email**.
-4. Type the **Password** and **Password Confirmation**.
+4. Type the **Password** and **Password confirmation**.
 5. Under **Roles**, tick **Page Editor** only.
 6. Click **Save**.
 

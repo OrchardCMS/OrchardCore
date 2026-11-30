@@ -29,7 +29,7 @@ public sealed class AdminMenuTreeTests : CmsTestBase<BlogFixture>, IClassFixture
     {
         await page.GotoAndAssertOkAsync("/Admin/AdminMenu/List");
         await page.Locator("li.list-group-item").Filter(new LocatorFilterOptions { HasText = "Admin menus" })
-            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit Nodes" }).ClickAsync();
+            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit nodes" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await page.Locator("#menu").WaitForAsync();
     }

@@ -140,7 +140,7 @@ msgstr ""
 
 #: Services/FormsJSLocalizer.cs
 msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
-msgid "Edit Data"
+msgid "Edit data"
 msgstr ""
 
 #: Services/FormsJSLocalizer.cs
@@ -160,7 +160,7 @@ msgstr ""
 
 #: Services/FormsJSLocalizer.cs
 msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
-msgid "Option Text"
+msgid "Option text"
 msgstr ""
 
 #: Services/FormsJSLocalizer.cs
@@ -207,7 +207,7 @@ msgstr ""
 
 #: Views/Items/AddModelValidationErrorTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.AddModelValidationErrorTask.Fields.Edit"
-msgid "Error Message"
+msgid "Error message"
 msgstr ""
 
 #: Views/Items/AddModelValidationErrorTask.Fields.Edit.cshtml
@@ -287,12 +287,12 @@ msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
-msgid "Label Text"
+msgid "Label option"
 msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
-msgid "Label option"
+msgid "Label text"
 msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
@@ -302,7 +302,7 @@ msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
-msgid "Screen Readers"
+msgid "Screen readers"
 msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
@@ -352,7 +352,7 @@ msgstr ""
 
 #: Views/Items/FormInputElementPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormInputElementPart.Fields.Edit"
-msgid "HTML Name"
+msgid "HTML name"
 msgstr ""
 
 #: Views/Items/FormInputElementPart.Fields.Edit.cshtml
@@ -367,7 +367,7 @@ msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormPart.Fields.Edit"
-msgid "Anti Forgery Token"
+msgid "Anti forgery token"
 msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
@@ -392,7 +392,7 @@ msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormPart.Fields.Edit"
-msgid "Save Form Location"
+msgid "Save form location"
 msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
@@ -417,7 +417,7 @@ msgstr ""
 
 #: Views/Items/HttpRedirectToFormLocationTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.HttpRedirectToFormLocationTask.Fields.Edit"
-msgid "Form Location Key"
+msgid "Form location key"
 msgstr ""
 
 #: Views/Items/HttpRedirectToFormLocationTask.Fields.Edit.cshtml
@@ -457,7 +457,7 @@ msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.InputPart.Fields.Edit"
-msgid "Default Value"
+msgid "Default value"
 msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
@@ -507,7 +507,7 @@ msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.InputPart.Fields.Edit"
-msgid "Placeholder Text"
+msgid "Placeholder text"
 msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
@@ -613,12 +613,12 @@ msgstr ""
 
 #: Views/Items/TextAreaPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.TextAreaPart.Fields.Edit"
-msgid "Default Value"
+msgid "Default value"
 msgstr ""
 
 #: Views/Items/TextAreaPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.TextAreaPart.Fields.Edit"
-msgid "Placeholder Text"
+msgid "Placeholder text"
 msgstr ""
 
 #: Views/Items/TextAreaPart.Fields.Edit.cshtml
@@ -670,12 +670,12 @@ msgstr ""
 
 #: Views/Items/ValidateFormFieldTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.ValidateFormFieldTask.Fields.Edit"
-msgid "Error Message"
+msgid "Error message"
 msgstr ""
 
 #: Views/Items/ValidateFormFieldTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.ValidateFormFieldTask.Fields.Edit"
-msgid "Field Name"
+msgid "Field name"
 msgstr ""
 
 #: Views/Items/ValidateFormFieldTask.Fields.Edit.cshtml
@@ -725,7 +725,7 @@ msgstr ""
 
 #: Views/Items/ValidationSummaryPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.ValidationSummaryPart.Fields.Edit"
-msgid "Show Model Only Error"
+msgid "Show model only error"
 msgstr ""
 
 #: Views/Items/ValidationSummaryPart.Fields.Edit.cshtml

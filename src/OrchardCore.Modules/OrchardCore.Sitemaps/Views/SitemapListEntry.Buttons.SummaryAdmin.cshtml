@@ -3,7 +3,7 @@
 
 @model ShapeViewModel<SitemapListEntry>
 
-<a class="btn btn-info btn-sm" asp-action="Display" asp-controller="Admin" asp-route-sitemapId="@Model.Value.SitemapId">@T["Manage Sources"]</a>
+<a class="btn btn-info btn-sm" asp-action="Display" asp-controller="Admin" asp-route-sitemapId="@Model.Value.SitemapId">@T["Manage sources"]</a>
 
 @if (Model.Value.Enabled)
 {

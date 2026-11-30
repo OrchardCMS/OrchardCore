@@ -48,7 +48,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Deployment plan**: a saved list of things to export from a site (content, media, settings), which you run to get a file or to send them to another site. See [Import and export](administration/import-and-export.md).
 - **Display text**: the name the admin shows for a content item, usually its title.
 - **Draft**: a saved version of a content item that visitors don't see yet. A published item can have a draft with changes waiting to be published. See [Content items](content/content-items.md).
-- **Draftable**: a content type setting. Only draftable types have a **Save Draft** button. See [Content types](content/content-types.md).
+- **Draftable**: a content type setting. Only draftable types have a **Save draft** button. See [Content types](content/content-types.md).
 - **Dynamic translations**: translations of texts typed in the admin, such as content type names, made in **Settings → Localization → Dynamic Translations**. See [Localization](content/localization.md).
 
 ## E

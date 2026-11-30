@@ -1,7 +1,7 @@
 @model SiteSettingsViewModel
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="CacheMode">
-    <label asp-for="CacheMode" class="ocat-label">@T["Cache Mode"]</label>
+    <label asp-for="CacheMode" class="ocat-label">@T["Cache mode"]</label>
     <div class="ocat-limited">
         <select asp-for="CacheMode" class="form-select">
             <option value="@CacheMode.FromConfiguration.ToString()">@T["From environment — enabled in Production, disabled otherwise"]</option>

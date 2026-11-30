@@ -1,5 +1,5 @@
 @model OrchardCore.Media.AmazonS3.ViewModels.OptionsViewModel
-<h1>@RenderTitleSegments(T["Amazon S3 storage options"])</h1>
+<h1>@RenderTitleSegments(T["Amazon S3 Storage Options"])</h1>
 
 <p class="alert alert-secondary">
     @T["Amazon S3 storage is configured with appsettings.json."]
@@ -7,14 +7,14 @@
 </p>
 
 <div class="ocat-wrapper">
-    <label asp-for="BucketName" class="ocat-label">@T["Bucket Name"]</label>
+    <label asp-for="BucketName" class="ocat-label">@T["Bucket name"]</label>
     <div class="ocat-end">
         <code><input id="@Html.IdFor(m => m.BucketName)" type="text" class="form-control-plaintext" value="@Model.BucketName" readonly /></code>
     </div>
 </div>
 
 <div class="ocat-wrapper">
-    <label asp-for="BasePath" class="ocat-label">@T["Base Path"]</label>
+    <label asp-for="BasePath" class="ocat-label">@T["Base path"]</label>
     <div class="ocat-end">
         <code><input id="@Html.IdFor(m => m.BasePath)" type="text" class="form-control-plaintext" value="@Model.BasePath" readonly /></code>
     </div>
@@ -24,7 +24,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input type="checkbox" class="form-check-input" asp-for="CreateBucket" checked="@Model.CreateBucket" disabled />
-            <label class="form-check-label" asp-for="CreateBucket">@T["Create Bucket"]</label>
+            <label class="form-check-label" asp-for="CreateBucket">@T["Create bucket"]</label>
             <span class="hint">@T["Whether a bucket is created on startup if it does not exist."]</span>
         </div>
     </div>

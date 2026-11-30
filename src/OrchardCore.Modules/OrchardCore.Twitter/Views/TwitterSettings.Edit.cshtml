@@ -28,7 +28,7 @@
 </div>
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="AccessToken">
-    <label asp-for="AccessToken" class="ocat-label ocat-label-required">@T["Access Token"]</label>
+    <label asp-for="AccessToken" class="ocat-label ocat-label-required">@T["Access token"]</label>
     <div class="ocat-limited">
         <input asp-for="AccessToken" class="form-control" autocomplete="off" />
         <span asp-validation-for="AccessToken"></span>
@@ -37,7 +37,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AccessTokenSecret">
-    <label asp-for="AccessTokenSecret" class="ocat-label">@T["Access Token Secret"]</label>
+    <label asp-for="AccessTokenSecret" class="ocat-label">@T["Access token secret"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AccessTokenSecret" secret-name="@TwitterConstants.SecretNames.AccessTokenSecret" />
         <span class="hint">@T["The Access Token Secret in the Keys and tokens tab of X (Twitter) app dashboard."]</span>

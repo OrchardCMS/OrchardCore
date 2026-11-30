@@ -27,14 +27,14 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 1. Open **Content → Menus** and click **New Menu**.
 2. Type a **Title**, such as *Footer Menu*.
 3. Leave **Alias** empty to have it made from the title (for example `footer-menu`), or type your own. The theme finds a menu by its alias.
-4. Click **Publish** (or **Save Draft**).
+4. Click **Publish** (or **Save draft**).
 
-**Add Menu Item** is unavailable until the menu has been saved once.
+**Add menu item** is unavailable until the menu has been saved once.
 
 ## Add a menu item
 
-1. Open the menu. Its editor shows **Title**, **Alias**, an **Add Menu Item** button and the current items.
-2. Click **Add Menu Item**. The **Available Menu Items** window lists the item types.
+1. Open the menu. Its editor shows **Title**, **Alias**, an **Add menu item** button and the current items.
+2. Click **Add menu item**. The **Available Menu Items** window lists the item types.
 3. Click **Add** on the type you want (see below).
 4. Fill in the fields and click **Publish** at the bottom of the item's form. You return to the menu.
 5. On the menu, click **Publish** to show the change on the site.
@@ -69,7 +69,7 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 
 #### Html Menu Item
 
-It has the same **Name**, **Url**, **Target** and **Permissions** fields as a link, plus **Html**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize Html** setting of the **Html Menu Item** part in the content type editor controls this.
+It has the same **Name**, **Url**, **Target** and **Permissions** fields as a link, plus **Html**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **Html Menu Item** part in the content type editor controls this.
 
 ## Nest, reorder and change items
 
@@ -81,7 +81,7 @@ The menu editor shows the items as a list, with sub-items indented under their p
 | **Add** | Adds a sub-item under this item, which themes show as a drop-down. Pick the type in **Available Menu Items**. |
 | **Delete** | Removes the item and its sub-items, after you confirm. |
 
-Drag an item up or down to reorder it. While dragging, move it to the right to nest it under the item above, or to the left to take it out of its parent. Its sub-items move with it. When you leave the page after dragging, the browser warns *You have reordered the navigation.* Click **Publish** (or **Save Draft**) to keep the new order.
+Drag an item up or down to reorder it. While dragging, move it to the right to nest it under the item above, or to the left to take it out of its parent. Its sub-items move with it. When you leave the page after dragging, the browser warns *You have reordered the navigation.* Click **Publish** (or **Save draft**) to keep the new order.
 
 ## Show a menu item only to some people
 

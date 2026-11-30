@@ -209,7 +209,7 @@ msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Add Remote Client"
+msgid "Add remote client"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -234,12 +234,12 @@ msgstr ""
 
 #: Views/RemoteClientCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
-msgid "Api Key"
+msgid "Api key"
 msgstr ""
 
 #: Views/RemoteClientCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
-msgid "Client Name"
+msgid "Client name"
 msgstr ""
 
 #: Views/RemoteInstance.Buttons.SummaryAdmin.cshtml
@@ -311,7 +311,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Add Remote Instance"
+msgid "Add remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -336,12 +336,12 @@ msgstr ""
 
 #: Views/RemoteInstanceCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
-msgid "Api Key"
+msgid "Api key"
 msgstr ""
 
 #: Views/RemoteInstanceCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
-msgid "Client Name"
+msgid "Client name"
 msgstr ""
 
 #: Views/RemoteInstanceGeneral.Edit.cshtml

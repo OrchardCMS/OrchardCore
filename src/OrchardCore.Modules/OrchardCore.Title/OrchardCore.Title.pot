@@ -75,7 +75,7 @@ msgstr ""
 
 #: Views/TitlePartSettings.Edit.cshtml
 msgctxt "OrchardCore.Title.Views.TitlePartSettings.Edit"
-msgid "Render Title"
+msgid "Render title"
 msgstr ""
 
 #: Views/TitlePartSettings.Edit.cshtml

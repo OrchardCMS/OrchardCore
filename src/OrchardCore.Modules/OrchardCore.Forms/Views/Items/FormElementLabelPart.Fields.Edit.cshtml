@@ -12,14 +12,14 @@
             <select asp-for="LabelOption" class="form-select content-preview-select field-label-option-select-menu">
                 <option value="@nameof(LabelOptions.None)">@T["None"]</option>
                 <option value="@nameof(LabelOptions.Standard)">@T["Standard"]</option>
-                <option value="@nameof(LabelOptions.ScreenReaders)">@T["Screen Readers"]</option>
+                <option value="@nameof(LabelOptions.ScreenReaders)">@T["Screen readers"]</option>
             </select>
             <span class="hint">@T["The type of label to create for this field."]</span>
         </div>
     </div>
 
     <div class="ocat-wrapper d-none label-text-container">
-        <label asp-for="Label" class="ocat-label">@T["Label Text"]</label>
+        <label asp-for="Label" class="ocat-label">@T["Label text"]</label>
         <div class="ocat-end">
             <input asp-for="Label" type="text" class="form-control content-preview-text" />
             <span class="hint">@T["The text to display in the label."]</span>

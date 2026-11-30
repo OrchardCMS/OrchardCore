@@ -11,8 +11,8 @@ A deployment plan is an ordered list of deployment steps. Each step contributes 
 To create and execute a plan:
 
 1. In the admin, go to **Tools → Deployments → Plans**.
-2. Select **Add Deployment Plan**, enter a name, and save the plan.
-3. Open the plan and select **Add Step**.
+2. Select **Add deployment plan**, enter a name, and save the plan.
+3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
 5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
 
@@ -38,7 +38,7 @@ In the admin, go to **Tools → Deployments** and use one of these options:
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
 !!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import Data** permission is security-critical and should be granted only to trusted roles.
+    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
 
 ## Create deployment plans from a recipe
 

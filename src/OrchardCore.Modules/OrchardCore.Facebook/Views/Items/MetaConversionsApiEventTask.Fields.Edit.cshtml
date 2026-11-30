@@ -4,7 +4,7 @@
 @model MetaConversionsApiEventTaskViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="EventName">
-    <label asp-for="EventName" class="ocat-label ocat-label-required">@T["Event Name"]</label>
+    <label asp-for="EventName" class="ocat-label ocat-label-required">@T["Event name"]</label>
     <div class="ocat-end">
         <input type="text" asp-for="EventName" class="form-control" list="metaStandardEventNames" />
         <datalist id="metaStandardEventNames">
@@ -24,7 +24,7 @@
 </div>
 
 <div class="ocat-wrapper">
-    <label asp-for="ActionSource" class="ocat-label">@T["Action Source"]</label>
+    <label asp-for="ActionSource" class="ocat-label">@T["Action source"]</label>
     <div class="ocat-end">
         <select asp-for="ActionSource" class="form-select" asp-items="Html.GetEnumSelectList<MetaActionSource>()"></select>
         <span class="hint">@T["Where the conversion took place. Most server-side events triggered from a website workflow should use Website."]</span>
@@ -32,7 +32,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="EventSourceUrl">
-    <label asp-for="EventSourceUrl" class="ocat-label">@T["Event Source URL"]</label>
+    <label asp-for="EventSourceUrl" class="ocat-label">@T["Event source URL"]</label>
     <div class="ocat-end">
         <input type="text" asp-for="EventSourceUrl" class="form-control" />
         <span asp-validation-for="EventSourceUrl"></span>

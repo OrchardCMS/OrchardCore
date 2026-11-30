@@ -173,7 +173,7 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Queries.Views.Admin.Create"
-msgid "New {0} query"
+msgid "New {0} Query"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -185,7 +185,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Queries.Views.Admin.Edit"
-msgid "Edit '{0}' query"
+msgid "Edit '{0}' Query"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -205,7 +205,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Add Query"
+msgid "Add query"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -220,7 +220,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Go to Features"
+msgid "Go to features"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -260,7 +260,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "Final SQL Query"
+msgid "Final SQL query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -327,7 +327,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Export As Setup recipe"
+msgid "Export as setup recipe"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -357,7 +357,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Summary"
-msgid "Content Items fetched by a Query"
+msgid "Content Items Fetched by a Query"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
@@ -459,7 +459,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "Return Documents"
+msgid "Return documents"
 msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml

@@ -238,7 +238,7 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Display"
-msgid "Add Source"
+msgid "Add source"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -313,7 +313,7 @@ msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Add Sitemap"
+msgid "Add sitemap"
 msgstr ""
 
 #: Views/Admin/List.cshtml
@@ -403,7 +403,7 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
-msgid "Change Frequency"
+msgid "Change frequency"
 msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
@@ -433,7 +433,7 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.SummaryAdmin"
-msgid "Sitemap Custom Path"
+msgid "Sitemap custom path"
 msgstr ""
 
 #: Views/CustomPathSitemapSource.Thumbnail.cshtml
@@ -493,7 +493,7 @@ msgstr ""
 
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Purge All"
+msgid "Purge all"
 msgstr ""
 
 #: Views/SitemapCache/List.cshtml
@@ -633,7 +633,7 @@ msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Add Sitemap Index"
+msgid "Add sitemap index"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
@@ -740,7 +740,7 @@ msgstr ""
 
 #: Views/SitemapIndexSitemaps.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexSitemaps.Edit"
-msgid "Contained Sitemaps"
+msgid "Contained sitemaps"
 msgstr ""
 
 #: Views/SitemapIndexSitemaps.Edit.cshtml
@@ -770,7 +770,7 @@ msgstr ""
 
 #: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
-msgid "Manage Sources"
+msgid "Manage sources"
 msgstr ""
 
 #: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
@@ -857,7 +857,7 @@ msgstr ""
 
 #: Views/SitemapPart.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapPart.Edit"
-msgid "Change Frequency"
+msgid "Change frequency"
 msgstr ""
 
 #: Views/SitemapPart.Edit.cshtml

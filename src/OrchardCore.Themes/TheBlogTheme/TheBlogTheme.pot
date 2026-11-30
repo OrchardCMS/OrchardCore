@@ -8,7 +8,7 @@ msgstr ""
 
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
 #. CSS class of the pager link to the older posts, not displayed.
@@ -25,12 +25,12 @@ msgstr ""
 
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""
 
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
 #. CSS class of the pager link to the older posts, not displayed.
@@ -47,7 +47,7 @@ msgstr ""
 
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""
 
 #: Views/Content-BlogPost.liquid
@@ -121,7 +121,7 @@ msgstr ""
 
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
 #. CSS class of the pager link to the older posts, not displayed.
@@ -138,5 +138,5 @@ msgstr ""
 
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""

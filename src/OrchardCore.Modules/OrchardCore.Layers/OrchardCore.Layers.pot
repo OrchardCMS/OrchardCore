@@ -231,7 +231,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -443,5 +443,5 @@ msgstr ""
 
 #: Views/LayersCreateButton.cshtml
 msgctxt "OrchardCore.Layers.Views.LayersCreateButton"
-msgid "Add Layer"
+msgid "Add layer"
 msgstr ""

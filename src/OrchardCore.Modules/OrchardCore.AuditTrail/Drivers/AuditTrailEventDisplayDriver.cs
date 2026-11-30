@@ -40,7 +40,7 @@ public sealed class AuditTrailEventDisplayDriver : DisplayDriver<AuditTrailEvent
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:10"),
             Initialize<AuditTrailEventViewModel>("AuditTrailEventDetail_DetailAdmin", model => BuildViewModel(auditTrailEvent, model, descriptor))
-                .Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "before").Card(S["Event Info"], "1"))
+                .Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "before").Card(S["Event info"], "1"))
         );
     }
 

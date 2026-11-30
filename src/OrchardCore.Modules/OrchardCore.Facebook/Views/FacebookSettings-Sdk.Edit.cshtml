@@ -2,7 +2,7 @@
 @model FacebookSettingsViewModel
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="Version">
-    <label asp-for="Version" class="ocat-label">@T["Javascript SDK Version"]</label>
+    <label asp-for="Version" class="ocat-label">@T["JavaScript SDK version"]</label>
     <div class="ocat-limited">
         <input asp-for="Version" class="form-control" value="@Model.Version" />
         <span asp-validation-for="Version"></span>
@@ -11,7 +11,7 @@
 </div>
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="SdkJs">
-    <label asp-for="SdkJs" class="ocat-label ocat-label-required">@T["Javascript Sdk js"]</label>
+    <label asp-for="SdkJs" class="ocat-label ocat-label-required">@T["JavaScript SDK js"]</label>
     <div class="ocat-limited">
         <input asp-for="SdkJs" class="form-control" value="@Model.SdkJs" />
         <span asp-validation-for="SdkJs"></span>

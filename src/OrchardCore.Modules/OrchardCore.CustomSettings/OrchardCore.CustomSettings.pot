@@ -25,7 +25,7 @@ msgstr ""
 #: Permissions.cs
 #, csharp-format
 msgctxt "OrchardCore.CustomSettings.Permissions"
-msgid "Manage Custom Settings - {0}"
+msgid "Manage custom settings - {0}"
 msgstr ""
 
 #: Services/CustomSettingsStereotypesProvider.cs

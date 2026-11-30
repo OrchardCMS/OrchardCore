@@ -8,12 +8,12 @@ msgstr ""
 
 #: Views/ArchiveLaterPart.Edit.cshtml
 msgctxt "OrchardCore.ArchiveLater.Views.ArchiveLaterPart.Edit"
-msgid "Archive Later"
+msgid "Archive later"
 msgstr ""
 
 #: Views/ArchiveLaterPart.Edit.cshtml
 msgctxt "OrchardCore.ArchiveLater.Views.ArchiveLaterPart.Edit"
-msgid "Cancel Archive Later"
+msgid "Cancel archive later"
 msgstr ""
 
 #: Views/ArchiveLaterPart.Option.cshtml

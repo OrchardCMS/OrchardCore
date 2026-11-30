@@ -158,7 +158,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Create"
-msgid "Save &amp; Configure"
+msgid "Save &amp; configure"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -205,7 +205,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Edit"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -225,7 +225,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Index"
-msgid "Add Role"
+msgid "Add role"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -255,7 +255,7 @@ msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._DuplicatedPermissions"
-msgid "Duplicate Permissions Detected"
+msgid "Duplicate permissions detected"
 msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
@@ -319,7 +319,7 @@ msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._RolePermissions"
-msgid "Security Critical"
+msgid "Security critical"
 msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
@@ -435,7 +435,7 @@ msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.GetUsersByRoleTask.Fields.Edit"
-msgid "Output Key Name"
+msgid "Output key name"
 msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml

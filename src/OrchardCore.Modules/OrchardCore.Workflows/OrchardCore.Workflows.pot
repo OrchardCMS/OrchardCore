@@ -771,7 +771,7 @@ msgstr ""
 
 #: Http/Activities/HttpRequestTask.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRequestTask"
-msgid "Unhandled Http Status"
+msgid "Unhandled HTTP status"
 msgstr ""
 
 #: Http/Activities/HttpResponseTask.cs
@@ -3104,12 +3104,12 @@ msgstr ""
 
 #: Views/Content.UserTaskButton.cshtml
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #: Views/Content.UserTaskButton.cshtml
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "User Actions"
+msgid "User actions"
 msgstr ""
 
 #: Views/Content.UserTaskButton.cshtml
@@ -3270,7 +3270,7 @@ msgstr ""
 
 #: Views/Items/ForEachTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForEachTask.Fields.Edit"
-msgid "Looping Variable"
+msgid "Looping variable"
 msgstr ""
 
 #: Views/Items/ForEachTask.Fields.Edit.cshtml
@@ -3312,7 +3312,7 @@ msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
-msgid "Looping Variable"
+msgid "Looping variable"
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
@@ -3444,7 +3444,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Form Location Key"
+msgid "Form location key"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3454,7 +3454,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3484,7 +3484,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Token Life Span"
+msgid "Token life span"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3499,7 +3499,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Validate Antiforgery Token"
+msgid "Validate antiforgery token"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Thumbnail.cshtml
@@ -3534,7 +3534,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestFilterEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestFilterEvent.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestFilterEvent.Fields.Edit.cshtml
@@ -3591,17 +3591,17 @@ msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "Content Type"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "HTTP Response Codes"
+msgid "HTTP response codes"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
@@ -3661,12 +3661,12 @@ msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Edit"
-msgid "Content Type"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Edit"
-msgid "HTTP Status Code"
+msgid "HTTP status code"
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
@@ -3805,7 +3805,7 @@ msgstr ""
 
 #: Views/Items/LogTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.LogTask.Fields.Edit"
-msgid "Log Level"
+msgid "Log level"
 msgstr ""
 
 #: Views/Items/LogTask.Fields.Edit.cshtml
@@ -3859,7 +3859,7 @@ msgstr ""
 
 #: Views/Items/NotifyTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.NotifyTask.Fields.Edit"
-msgid "Notification Type"
+msgid "Notification type"
 msgstr ""
 
 #: Views/Items/NotifyTask.Fields.Edit.cshtml
@@ -3894,7 +3894,7 @@ msgstr ""
 
 #: Views/Items/ScriptTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ScriptTask.Fields.Edit"
-msgid "Available Outcomes"
+msgid "Available outcomes"
 msgstr ""
 
 #: Views/Items/ScriptTask.Fields.Edit.cshtml
@@ -4089,7 +4089,7 @@ msgstr ""
 
 #: Views/Items/TimerEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.TimerEvent.Fields.Edit"
-msgid "CRON Expression"
+msgid "CRON expression"
 msgstr ""
 
 #: Views/Items/TimerEvent.Fields.Edit.cshtml
@@ -4220,7 +4220,7 @@ msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "Trigger Condition"
+msgid "Trigger condition"
 msgstr ""
 
 #. Format arguments: {0}: WorkflowFaultModel.WorkflowFaultInputKey
@@ -4340,7 +4340,7 @@ msgstr ""
 
 #: Views/Workflow/Details.cshtml
 msgctxt "OrchardCore.Workflows.Views.Workflow.Details"
-msgid "Fault Message"
+msgid "Fault message"
 msgstr ""
 
 #: Views/Workflow/Details.cshtml
@@ -4690,7 +4690,7 @@ msgstr ""
 
 #: Views/WorkflowType/CompareVersions.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.CompareVersions"
-msgid "Compare versions"
+msgid "Compare Versions"
 msgstr ""
 
 #: Views/WorkflowType/CompareVersions.cshtml
@@ -4730,7 +4730,7 @@ msgstr ""
 
 #: Views/WorkflowType/Index.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Index"
-msgid "Create Workflow"
+msgid "Create workflow"
 msgstr ""
 
 #: Views/WorkflowType/Index.cshtml
