@@ -73,15 +73,17 @@ Environment variables are only available through `configuration` when they are p
 
 ---
 
+## Unknown steps
+
+Each step is offered to every recipe step handler. A handler processes the steps it targets and ignores the others. When no handler processes a step, the step is skipped and the recipe continues. The recipe still succeeds, and a warning is written to the log naming the step and the recipe. This reports a step name with a typo, and a step whose feature is not enabled.
+
+The recipe name in the warning is the name of the recipe descriptor. A deployment import builds that descriptor without a name, so the warning uses the `name` property of the recipe file, or the file name when the recipe has none.
+
 ## Custom Recipes
 
-To create a new recipe step, implement the `IRecipeStepHandler` interface and its `ExecuteAsync` method:
+Extend `NamedRecipeStepHandler` and implement `HandleAsync` to create a recipe step. The base class runs the step when its name matches, ignoring case, and marks the step handled.
 
-```csharp
-public async Task ExecuteAsync(RecipeExecutionContext context)
-```
-
-Alternatively, you can extend `NamedRecipeStepHandler` and implement the required abstract method, providing additional functionality for named steps.
+A step can also be created by implementing `IRecipeStepHandler` and `ExecuteAsync` directly. Set `RecipeExecutionContext.IsHandled` to `true` when the step name is one this handler processes, so a step it does not target can be reported as skipped.
 
 ## Built-in Recipe Steps
 

@@ -33,7 +33,7 @@ The page lists the recipes of every module and theme of your installation, even 
 2. Find the recipe and click **Run**.
 3. Click **Yes** when asked *Are you sure you want to run the recipe?*.
 
-When it finishes, you see *The recipe '...' has been run successfully.* and the site reloads its configuration, so the next page can take a moment longer. If a step fails, you see *The recipe '...' failed to run due to the following errors: ...* followed by the errors; steps that ran before the error are not undone.
+When it finishes, you see *The recipe '...' has been run successfully.* and the site reloads its configuration, so the next page can take a moment longer. If a step fails, you see *The recipe '...' failed to run due to the following errors: ...* followed by the errors; steps that ran before the error are not undone. A step whose name the site does not recognize is skipped. The recipe still reports success, and the site log records a warning naming the step and the recipe.
 
 ## Recipes that ship with Orchard Core
 
