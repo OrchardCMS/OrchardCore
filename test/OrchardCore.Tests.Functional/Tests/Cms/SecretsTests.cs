@@ -261,6 +261,9 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
     public async Task SecretInput_ReloadsSecretsCreatedInAnotherTab()
     {
         var page = await CreateAdminPageAsync();
+
+        // The Email feature exposes the Email integrations, and enables the Integrations feature it depends on.
+        await page.EnableFeatureAsync(Tenant.Prefix, "OrchardCore.Email");
         await page.AddIntegrationAsync(Tenant.Prefix, "OrchardCore.Email.Smtp");
 
         // The credentials are only shown once SMTP requires credentials.
