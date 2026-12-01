@@ -102,14 +102,18 @@ public sealed class FeaturesIndexTests : CmsTestBase<BlogFixture>, IClassFixture
 
         await Assertions.Expect(openApiToggle).ToBeCheckedAsync();
         await Assertions.Expect(openApiRow.Locator(".feature-pending")).ToHaveTextAsync("Enabled with OpenApi Swagger UI");
-        await Assertions.Expect(page.Locator("#features-pending-summary")).ToHaveTextAsync("2 changes to save");
+        await Assertions.Expect(page.Locator("#features-pending-summary")).ToHaveTextAsync("2 changes to apply");
+        await Assertions.Expect(save).ToHaveTextAsync("Apply");
         await Assertions.Expect(save).ToBeEnabledAsync();
         await Assertions.Expect(page.Locator("#features-changes input[name='EnableIds']")).ToHaveCountAsync(1);
 
-        // Turning off the dependency undoes the change depending on it.
-        await openApiToggle.UncheckAsync();
+        // The dependency follows the feature depending on it: its switch is locked until that change is undone.
+        await Assertions.Expect(openApiToggle).ToBeDisabledAsync();
 
-        await Assertions.Expect(swaggerToggle).Not.ToBeCheckedAsync();
+        await swaggerToggle.UncheckAsync();
+
+        await Assertions.Expect(openApiToggle).Not.ToBeCheckedAsync();
+        await Assertions.Expect(openApiToggle).ToBeEnabledAsync();
         await Assertions.Expect(save).ToBeDisabledAsync();
 
         await swaggerToggle.CheckAsync();

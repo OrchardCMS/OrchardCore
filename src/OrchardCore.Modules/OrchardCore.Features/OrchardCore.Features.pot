@@ -36,7 +36,7 @@ msgstr[1] ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Features.Controllers.AdminController"
-msgid "There were no changes to save."
+msgid "There were no changes to apply."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -74,7 +74,7 @@ msgstr[1] ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "1 change to save"
+msgid "1 change to apply"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -85,6 +85,21 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Any status"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Apply"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Apply and Restart"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Apply changes"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -194,21 +209,6 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Save and Restart"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Save features"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Saving applies the changes and restarts the site, which takes a few seconds."
 msgstr ""
 
@@ -244,28 +244,28 @@ msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "These features will be enabled:"
 msgstr ""
 
-#. Format arguments: {0}: "__NAME__"
-#: Views/Admin/Features.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "This feature will be disabled when you save, as it depends on {0}."
-msgstr ""
-
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "This feature will be disabled when you save."
+msgid "This feature will be disabled when you apply the changes."
 msgstr ""
 
 #. Format arguments: {0}: "__NAME__"
 #: Views/Admin/Features.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "This feature will be enabled when you save, as {0} depends on it."
+msgid "This feature will be disabled with {0}, which it depends on. Turn {0} on to change it."
 msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "This feature will be enabled when you save."
+msgid "This feature will be enabled when you apply the changes."
+msgstr ""
+
+#. Format arguments: {0}: "__NAME__"
+#: Views/Admin/Features.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "This feature will be enabled with {0}, which depends on it. Turn {0} off to change it."
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -287,7 +287,7 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "{0} changes to save"
+msgid "{0} changes to apply"
 msgstr ""
 
 #: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml

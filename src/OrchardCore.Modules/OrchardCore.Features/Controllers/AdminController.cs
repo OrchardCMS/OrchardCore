@@ -230,7 +230,7 @@ public sealed class AdminController : Controller
 
             if (featuresToDisable.Length == 0 && featuresToEnable.Length == 0)
             {
-                await _notifier.InformationAsync(H["There were no changes to save."]);
+                await _notifier.InformationAsync(H["There were no changes to apply."]);
 
                 return;
             }

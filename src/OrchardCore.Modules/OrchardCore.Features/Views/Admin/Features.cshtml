@@ -30,24 +30,24 @@
     </div>
 </form>
 
-@* The switches post nothing themselves: the script adds the features whose switch was turned when the form is saved. *@
+@* The switches post nothing themselves: the script adds the features whose switch was turned when the changes are applied. *@
 <form id="features-form" asp-action="Features" asp-route-tenant="@Model.Tenant" method="post" class="no-multisubmit"
-      data-one-change="@T["1 change to save"]"
-      data-many-changes="@T["{0} changes to save", "__COUNT__"]"
+      data-one-change="@T["1 change to apply"]"
+      data-many-changes="@T["{0} changes to apply", "__COUNT__"]"
       data-will-enable="@T["Will be enabled"]"
       data-will-disable="@T["Will be disabled"]"
       data-enabled-with="@T["Enabled with {0}", "__NAME__"]"
       data-disabled-with="@T["Disabled with {0}", "__NAME__"]"
       data-locked="@T["Required by {0}", "__NAME__"]"
-      data-pending-enable="@T["This feature will be enabled when you save."]"
-      data-pending-disable="@T["This feature will be disabled when you save."]"
-      data-pending-enabled-with="@T["This feature will be enabled when you save, as {0} depends on it.", "__NAME__"]"
-      data-pending-disabled-with="@T["This feature will be disabled when you save, as it depends on {0}.", "__NAME__"]"
-      data-confirm-title="@T["Save features"]"
+      data-pending-enable="@T["This feature will be enabled when you apply the changes."]"
+      data-pending-disable="@T["This feature will be disabled when you apply the changes."]"
+      data-pending-enabled-with="@T["This feature will be enabled with {0}, which depends on it. Turn {0} off to change it.", "__NAME__"]"
+      data-pending-disabled-with="@T["This feature will be disabled with {0}, which it depends on. Turn {0} on to change it.", "__NAME__"]"
+      data-confirm-title="@T["Apply changes"]"
       data-confirm-enable="@T["These features will be enabled:"]"
       data-confirm-disable="@T["These features will be disabled:"]"
       data-confirm-restart="@T["Saving applies the changes and restarts the site, which takes a few seconds."]"
-      data-confirm-ok="@T["Save and Restart"]"
+      data-confirm-ok="@T["Apply and Restart"]"
       data-confirm-cancel="@T["Cancel"]"
       data-loading="@T["Loading…"]"
       data-load-error="@T["The details of this feature could not be loaded."]">
@@ -142,7 +142,7 @@
     <div class="action-bar-bottom">
         <span id="features-pending-summary" class="flex-grow-1 text-body-secondary" role="status"></span>
         <button type="button" id="features-discard" class="btn btn-secondary cancel" disabled>@T["Discard Changes"]</button>
-        <button type="submit" id="features-save" name="submit.Save" value="submit.Save" class="btn btn-primary save" disabled>@T["Save"]</button>
+        <button type="submit" id="features-save" name="submit.Save" value="submit.Save" class="btn btn-primary save" disabled>@T["Apply"]</button>
     </div>
 </form>
 

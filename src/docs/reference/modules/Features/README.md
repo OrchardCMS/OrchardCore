@@ -4,7 +4,7 @@ The `OrchardCore.Features` module lets the administrator of a site manage the in
 
 ## Managing features
 
-Go to **Tools → Features** in the admin (requires the `Manage features` permission). Each feature has a switch, and **Save** applies every change at once, in a single update of the tenant's shell descriptor, which reloads the tenant:
+Go to **Tools → Features** in the admin (requires the `Manage features` permission). Each feature has a switch, and **Apply** applies every change at once, in a single update of the tenant's shell descriptor, which reloads the tenant:
 
 - Enabling a feature also enables any feature it depends on.
 - Disabling a feature also disables the enabled features that depend on it.

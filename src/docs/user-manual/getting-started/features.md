@@ -55,17 +55,19 @@ Click a feature named in the card to see its details instead. Hide the card with
 ## Turn features on or off
 
 1. Open **Tools → Features** and find each feature to change.
-2. Turn its switch on or off. You can change as many features as you need before saving. The switch in the header of a category turns all the features of that category on or off at once.
-3. Click **Save**. A dialog lists the features that will be enabled and disabled.
-4. Click **Save and Restart**.
+2. Turn its switch on or off. You can change as many features as you need before applying the changes. The switch in the header of a category turns all the features of that category on or off at once.
+3. Click **Apply**. A dialog lists the features that will be enabled and disabled.
+4. Click **Apply and Restart**.
 
-The site restarts to apply the changes, which takes a few seconds, and a message at the top of the page confirms which features were enabled and disabled. Click **Discard Changes** instead of **Save** to put every switch back as it was.
+The site restarts to apply the changes, which takes a few seconds, and a message at the top of the page confirms which features were enabled and disabled. Click **Discard Changes** instead of **Apply** to put every switch back as it was.
 
-Until you save, the switches show the result of your changes:
+Until you apply them, the switches show the result of your changes:
 
 - Turning a feature on turns on the features it depends on. Their rows say **Enabled with** the feature you turned on.
 - Turning a feature off turns off the enabled features that depend on it. Their rows say **Disabled with** the feature you turned off.
-- The rows you changed yourself say **Will be enabled** or **Will be disabled**, and the bar at the bottom of the page counts the changes to save.
+- The rows you changed yourself say **Will be enabled** or **Will be disabled**, and the bar at the bottom of the page counts the changes to apply.
+
+The switch of a feature turned on or off with another one is locked: turn the switch of that other feature back to change it.
 
 Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access Control → Roles**. See [Roles](../users/roles.md).
 

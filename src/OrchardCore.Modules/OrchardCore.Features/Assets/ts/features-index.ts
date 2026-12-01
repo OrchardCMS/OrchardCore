@@ -145,6 +145,10 @@ interface Feature {
     dependents: string[];
     wasEnabled: boolean;
     isLocked: boolean;
+    // Whether the switch can be turned, before any change.
+    canToggle: boolean;
+    // The element showing the tooltip of the switch.
+    tooltipTarget: HTMLElement | null;
 }
 
 interface Change {
@@ -179,6 +183,8 @@ document.querySelectorAll<HTMLInputElement>(".feature-switch").forEach((toggle) 
         wasEnabled: toggle.defaultChecked,
         // A switch that can't be turned and stays on, unless the feature follows the features depending on it.
         isLocked: toggle.disabled && toggle.defaultChecked && row.dataset.isOnDemand !== "true",
+        canToggle: !toggle.disabled,
+        tooltipTarget: toggle.closest<HTMLElement>(".form-switch")?.parentElement ?? null,
     });
 });
 
@@ -250,7 +256,7 @@ function format(template: string | undefined, values: Record<string, string>) {
     let result = template ?? "";
 
     Object.entries(values).forEach(([key, value]) => {
-        result = result.replace(key, value);
+        result = result.split(key).join(value);
     });
 
     return result;
@@ -283,6 +289,23 @@ function render() {
         const change = currentChanges.get(feature.id);
         feature.toggle.checked = change ? change.enabled : feature.wasEnabled;
         feature.row.classList.toggle("feature-row-pending", change !== undefined);
+
+        // A feature turned on or off with another one follows it: its switch is locked until that change is undone, so
+        // it can't contradict it.
+        const followed = change !== undefined && change.cause !== feature.id;
+        const lockedText = followed ? pendingDetailsText(feature.id, change) : null;
+
+        if (feature.canToggle) {
+            feature.toggle.disabled = followed;
+        }
+
+        if (lockedText) {
+            feature.toggle.setAttribute("aria-description", lockedText);
+            feature.tooltipTarget?.setAttribute("title", lockedText);
+        } else if (feature.canToggle) {
+            feature.toggle.removeAttribute("aria-description");
+            feature.tooltipTarget?.removeAttribute("title");
+        }
 
         if (feature.badge && !feature.badge.classList.contains("feature-pending-locked")) {
             feature.badge.textContent = change ? (pendingBadgeText(feature.id, change) ?? "") : "";
@@ -406,7 +429,7 @@ features.forEach((feature) => {
 // all the features of the category that can be turned are enabled.
 groupSwitches.forEach((groupSwitch) => {
     const group = groupSwitch.closest(".feature-group");
-    const groupItems = Array.from(features.values()).filter((feature) => !feature.toggle.disabled && group?.contains(feature.row));
+    const groupItems = Array.from(features.values()).filter((feature) => feature.canToggle && group?.contains(feature.row));
 
     groupSwitch.checked = groupSwitch.defaultChecked = groupItems.length > 0 && groupItems.every((feature) => feature.wasEnabled);
 
