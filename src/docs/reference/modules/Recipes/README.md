@@ -601,3 +601,13 @@ Second migration adds another image:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/A13Li0CblK8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up and updates sites from a recipe file.
+
+<!-- video:recipes-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nBSha86Fk8c" title="Recipes: Set Up and Update Sites From a File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe with its steps, variables and content.
+
+<!-- video:recipes-write -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hVMj_NCehak" title="Write a Recipe: Steps, Variables and Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

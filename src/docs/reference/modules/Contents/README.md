@@ -765,3 +765,18 @@ This video sets content permissions by content type and by owner.
 
 <!-- video:roles-content-permissions -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/dm2dLVWDg08" title="Content Permissions: By Content Type and by Owner" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video calls the Orchard Core API with the client credentials flow.
+
+<!-- video:openid-client-credentials-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zNSX-FCHeh4" title="Call the Orchard Core API With Client Credentials" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content from the content list: download it, add it to a plan or send it.
+
+<!-- video:deployment-content-actions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WifB7PNJ8v4" title="Export Content From the List: Download, Add to Plan, Send" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video reads and writes content items over HTTP with the content API.
+
+<!-- video:content-rest-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/N9im9vzBmE8" title="Content API: Read and Write Content Items Over HTTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
