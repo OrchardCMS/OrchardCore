@@ -101,9 +101,6 @@ public class IntegrationSecretMigrationTests
                 DisplayName = new LocalizedString("Password", "Password"),
             });
 
-            var localizer = new Mock<IStringLocalizer<IntegrationSecretMigrationDisplayDriver>>();
-            localizer.Setup(s => s[It.IsAny<string>(), It.IsAny<object[]>()]).Returns((string key, object[] _) => new LocalizedString(key, key));
-
             _manager = new DefaultIntegrationManager(Store, [], NullLogger<DefaultIntegrationManager>.Instance);
 
             _driver = new IntegrationSecretMigrationDisplayDriver(
@@ -113,7 +110,7 @@ public class IntegrationSecretMigrationTests
                 authorization.Object,
                 new HttpContextAccessor { HttpContext = new DefaultHttpContext() },
                 Options.Create(options),
-                localizer.Object);
+                new PassThroughStringLocalizer<IntegrationSecretMigrationDisplayDriver>());
         }
 
         public IntegrationManagerTests.InMemoryIntegrationStore Store { get; } = new();

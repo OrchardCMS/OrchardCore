@@ -1,6 +1,5 @@
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.Entities;
 using OrchardCore.Integrations;
@@ -100,14 +99,11 @@ public class IntegrationManagerTests
     {
         var store = new InMemoryIntegrationStore();
 
-        var localizer = new Mock<IStringLocalizer<DefaultIntegrationHandler>>();
-        localizer.Setup(s => s[It.IsAny<string>()]).Returns((string key) => new LocalizedString(key, key));
-        localizer.Setup(s => s[It.IsAny<string>(), It.IsAny<object[]>()]).Returns((string key, object[] _) => new LocalizedString(key, key));
 
         var clock = new Mock<IClock>();
         clock.SetupGet(c => c.UtcNow).Returns(new DateTime(2026, 11, 30, 0, 0, 0, DateTimeKind.Utc));
 
-        var defaultHandler = new DefaultIntegrationHandler(store, new HttpContextAccessor(), clock.Object, localizer.Object);
+        var defaultHandler = new DefaultIntegrationHandler(store, new HttpContextAccessor(), clock.Object, new PassThroughStringLocalizer<DefaultIntegrationHandler>());
 
         var manager = new DefaultIntegrationManager(store, [defaultHandler, .. handlers], NullLogger<DefaultIntegrationManager>.Instance);
 
