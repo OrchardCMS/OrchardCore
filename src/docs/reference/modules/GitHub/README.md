@@ -73,3 +73,15 @@ The following configuration values can be customized:
 ```
 
 For more information please refer to [Configuration](../../modules/Configuration/README.md).
+
+## Videos
+
+This video lets visitors create their own accounts.
+
+<!-- video:users-registration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bEGdevqvzPk" title="User Registration: Let Visitors Create Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets developers sign in with GitHub.
+
+<!-- video:github-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1NYmVLhTuQA" title="GitHub Sign-In: Let Developers Sign In With GitHub" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

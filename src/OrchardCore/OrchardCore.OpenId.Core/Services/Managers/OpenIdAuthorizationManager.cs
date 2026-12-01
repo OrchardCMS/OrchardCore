@@ -35,7 +35,7 @@ public class OpenIdAuthorizationManager<TAuthorization> : OpenIddictAuthorizatio
             throw new ArgumentException("The identifier cannot be null or empty.", nameof(identifier));
         }
 
-        return Store is IOpenIdApplicationStore<TAuthorization> store ?
+        return Store is IOpenIdAuthorizationStore<TAuthorization> store ?
             store.FindByPhysicalIdAsync(identifier, cancellationToken) :
             Store.FindByIdAsync(identifier, cancellationToken);
     }

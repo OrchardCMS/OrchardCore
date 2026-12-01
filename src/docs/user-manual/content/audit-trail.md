@@ -100,3 +100,20 @@ Restoring needs the permission to publish the item: *Publish or unpublish conten
 ## Ask editors for a comment
 
 Add the **AuditTrail** part to a content type (**Design → Content Definition → Content Types**, **Edit**, **Add Parts**) to give its editor a **Comment** box. What the editor types there is saved with the event and shown in its details. The part's setting **Show comment** (ticked by default) shows or hides the box.
+
+## Videos
+
+This video shows who changed what and when with the audit trail.
+
+<!-- video:audit-trail-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oQmcZt6AfPo" title="Audit Trail: See Who Changed What and When" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses the events, the retention and the user events of the audit trail.
+
+<!-- video:audit-trail-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/USRg14mPtHI" title="Audit Trail Settings: Events, Retention and User Events" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video compares and restores versions of a content item from the audit trail.
+
+<!-- video:audit-trail-restore-content -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/KI6OK55KCH8" title="Audit Trail: Compare and Restore Content Versions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

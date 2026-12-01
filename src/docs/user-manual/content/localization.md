@@ -148,3 +148,30 @@ Click **Statistics** at the bottom of **Dynamic Translations**. The page shows t
 
 !!! example "See it in practice"
     [Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+
+## Videos
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates your content items.
+
+<!-- video:content-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PwSZisXmZ18" title="Content Localization: Translate Your Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets visitors switch languages with the content culture picker.
+
+<!-- video:content-culture-picker -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYACOGIK6Dc" title="Content Culture Picker: Let Visitors Switch Languages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates content type names and other site data.
+
+<!-- video:data-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3XMB-lN80Q" title="Dynamic Translations: Translate Type Names and Other Site Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
