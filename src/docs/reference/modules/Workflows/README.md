@@ -1249,3 +1249,8 @@ This video commits, forks and joins the database session in a workflow.
 
 <!-- video:workflows-session-activities -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qGmjXRYENVI" title="Workflows and the Database Session: Commit, Fork and Join" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates and sets up tenants automatically with workflows.
+
+<!-- video:tenants-workflow-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/TkNsVJq5Hh8" title="Workflows for Tenants: Create and Set Up Tenants Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
