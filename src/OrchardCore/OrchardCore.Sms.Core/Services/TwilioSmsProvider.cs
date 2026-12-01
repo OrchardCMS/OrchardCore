@@ -3,16 +3,27 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 using OrchardCore.Infrastructure;
+using OrchardCore.Integrations;
+using OrchardCore.Integrations.Models;
 using OrchardCore.Sms.Models;
 
 namespace OrchardCore.Sms.Services;
 
+/// <summary>
+/// Sends SMS messages with the settings of a Twilio integration.
+/// </summary>
 public class TwilioSmsProvider : ISmsProvider
 {
+    /// <summary>
+    /// The technical name of the Twilio provider configured in the site settings, before Twilio accounts were
+    /// configured as integrations, and the name of the HTTP client sending the requests to Twilio.
+    /// </summary>
     public const string TechnicalName = "Twilio";
 
+    /// <summary>
+    /// The purpose of the Data Protection protector of the auth token kept in the settings of Twilio integrations.
+    /// </summary>
     public const string ProtectorName = "Twilio";
 
     private static readonly JsonSerializerOptions s_jsonSerializerOptions = new()
@@ -20,32 +31,37 @@ public class TwilioSmsProvider : ISmsProvider
         PropertyNamingPolicy = SnakeCaseNamingPolicy.Instance,
     };
 
-    public LocalizedString Name => S["Twilio"];
-
-    private readonly IOptionsMonitor<TwilioOptions> _options;
+    private readonly string _integrationId;
+    private readonly string _integrationName;
+    private readonly IIntegrationStore _integrationStore;
+    private readonly TwilioOptionsFactory _optionsFactory;
     private readonly ILogger<TwilioSmsProvider> _logger;
     private readonly IHttpClientFactory _httpClientFactory;
 
     protected readonly IStringLocalizer S;
 
     public TwilioSmsProvider(
-        IOptionsMonitor<TwilioOptions> options,
+        Integration integration,
+        IIntegrationStore integrationStore,
+        TwilioOptionsFactory optionsFactory,
         ILogger<TwilioSmsProvider> logger,
         IHttpClientFactory httpClientFactory,
         IStringLocalizer<TwilioSmsProvider> stringLocalizer)
     {
-        _options = options;
+        ArgumentNullException.ThrowIfNull(integration);
+
+        _integrationId = integration.Id;
+        _integrationName = integration.Name;
+        _integrationStore = integrationStore;
+        _optionsFactory = optionsFactory;
         _logger = logger;
         _httpClientFactory = httpClientFactory;
         S = stringLocalizer;
     }
 
-    /// <summary>
-    /// Sends the specified SMS message by using the configured Twilio account.
-    /// </summary>
-    /// <param name="message">The SMS message to send.</param>
-    /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>A <see cref="Result"/> describing whether Twilio accepted the SMS message.</returns>
+    public LocalizedString Name
+        => new(_integrationName, _integrationName);
+
     public async Task<Result> SendAsync(SmsMessage message, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(message);
@@ -62,7 +78,17 @@ public class TwilioSmsProvider : ISmsProvider
 
         try
         {
-            var settings = _options.CurrentValue;
+            // The integration is read again, so that the latest settings are used.
+            var integration = await _integrationStore.FindByIdAsync(_integrationId);
+
+            var settings = integration is null
+                ? null
+                : await _optionsFactory.CreateAsync(integration);
+
+            if (settings is null || !settings.IsEnabled)
+            {
+                return Result.Failed(S["The Twilio SMS provider is disabled."]);
+            }
 
             var senderNumber = settings.PhoneNumber;
 

@@ -1,0 +1,32 @@
+@model IntegrationEditViewModel
+
+<zone Name="Title">
+    <breadcrumb name="IntegrationsEdit" title="@T["Edit '{0}' integration", Model.DisplayName]">
+        <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+@if (Model.IsReadOnly)
+{
+    <div class="alert alert-info" role="alert">
+        @T["This integration is defined in the configuration of the tenant, in the <code>OrchardCore:Integrations</code> section. Change it there."]
+    </div>
+}
+
+<form method="post" asp-route-id="@Model.Id" class="no-multisubmit">
+    @Html.ValidationSummary()
+
+    @* The integrations of the configuration are shown, but their editors can't be submitted. *@
+    <fieldset disabled="@Model.IsReadOnly">
+        @await DisplayAsync(Model.Editor)
+    </fieldset>
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        @if (!Model.IsReadOnly)
+        {
+            <a class="btn btn-danger action-bar-secondary" asp-action="Delete" asp-route-id="@Model.Id" data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
+            <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+        }
+    </div>
+</form>

@@ -33,6 +33,28 @@ public class FeatureAttributeTargetAnalyzerTests
     }
 
     [Fact]
+    public async Task DoesNotReportDiagnostic_WhenTargetingLocalIntegrationProvider()
+    {
+        const string source = """
+            using ModuleFeature = OrchardCore.Modules.FeatureAttribute;
+            using OrchardCore.Modules.Manifest;
+
+            [assembly: Module(Name = "Test Module")]
+            [assembly: OrchardCore.Modules.Manifest.Feature(Id = "TestModule", Name = "Test Module")]
+            [assembly: IntegrationProvider(Id = "TestModule.Provider", Name = "Provider", IntegrationType = "Email")]
+
+            [ModuleFeature("TestModule.Provider")]
+            public class SampleType
+            {
+            }
+            """;
+
+        var diagnostics = await GetDiagnosticsAsync(source, assemblyName: "TestModule");
+
+        Assert.Empty(diagnostics);
+    }
+
+    [Fact]
     public async Task ReportsDiagnostic_WhenTargetingFeatureFromDifferentModule()
     {
         const string source = """

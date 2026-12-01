@@ -1,0 +1,19 @@
+@{
+    var provider = (IntegrationProvider)Model.Provider;
+}
+
+<div class="card h-100">
+    <div class="card-body d-flex align-items-start">
+        <i class="@(string.IsNullOrEmpty(provider.Icon) ? "fa-solid fa-plug" : provider.Icon) fa-2x text-secondary me-3" aria-hidden="true"></i>
+        <div class="flex-grow-1">
+            <h6 class="card-title mb-1">@provider.DisplayName</h6>
+            @if (!string.IsNullOrEmpty(provider.Description))
+            {
+                <p class="card-text small text-body-secondary mb-2">@provider.Description</p>
+            }
+            <form asp-action="Add" asp-controller="Admin" asp-area="OrchardCore.Integrations" asp-route-providerName="@provider.Name" method="post" class="no-multisubmit">
+                <button type="submit" class="btn btn-primary btn-sm">@T["Add"]</button>
+            </form>
+        </div>
+    </div>
+</div>

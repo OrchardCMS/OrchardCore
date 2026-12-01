@@ -1,0 +1,36 @@
+@model IntegrationFieldsViewModel
+
+@if (Model.Provider is not null)
+{
+    <div class="ocat-wrapper">
+        <span class="ocat-label">@T["Provider"]</span>
+        <div class="ocat-end">
+            <span class="form-control-plaintext">
+                <i class="@(string.IsNullOrEmpty(Model.Provider.Icon) ? "fa-solid fa-plug" : Model.Provider.Icon) me-1" aria-hidden="true"></i>@Model.Provider.DisplayName
+            </span>
+            @if (!string.IsNullOrEmpty(Model.Provider.Description))
+            {
+                <span class="hint">@Model.Provider.Description</span>
+            }
+        </div>
+    </div>
+}
+
+<div class="ocat-wrapper" asp-validation-class-for="Name">
+    <label asp-for="Name" class="ocat-label ocat-label-required">@T["Name"]</label>
+    <div class="ocat-end">
+        <input asp-for="Name" class="form-control" autofocus />
+        <span asp-validation-for="Name"></span>
+        <span class="hint">@T["The name of the integration, shown wherever the integration can be selected, e.g. as the default email provider."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="IsEnabled">
+    <div class="ocat-end-offset">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" asp-for="IsEnabled" />
+            <label class="form-check-label" asp-for="IsEnabled">@T["Enabled"]</label>
+            <span class="hint dashed">@T["A disabled integration keeps its settings but isn't used."]</span>
+        </div>
+    </div>
+</div>

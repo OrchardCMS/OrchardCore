@@ -27,26 +27,25 @@ When it's done:
 | You need | Where or who |
 | --- | --- |
 | The features **Forms** (`OrchardCore.Forms`), **Flows** (`OrchardCore.Flows`), **Workflows** (`OrchardCore.Workflows`) and **HTTP Workflows Activities** (`OrchardCore.Workflows.Http`) | An administrator, in **Tools → Features** |
-| The feature **Email** (`OrchardCore.Email`) and an email provider feature: **SMTP Email Provider** (`OrchardCore.Email.Smtp`) or **Azure Communication Services Email** (`OrchardCore.Email.Azure`) | An administrator, in **Tools → Features** |
+| The feature **Email** (`OrchardCore.Email`) | An administrator, in **Tools → Features** |
 | The details of your mail server (host, port, user name, password) or Azure Communication Services account | Your IT team or email provider |
 | A content type with a **Flow** part, such as **Page** in the Blog recipe | Already there with the Blog recipe; otherwise see [Content types](../content/content-types.md) |
-| The permissions *Manage Email Settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
+| The permissions *Manage integrations*, *Manage Email Settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
 ## Set up email
 
-The site can't send anything until an email provider is set up.
+The site can't send anything until an email integration is set up.
+
+1. Open **Tools → Integrations** and click **Add integration**.
+2. Under **Email**, click **Add** under your service: **SMTP** or **Azure Communication Services Email**.
+3. Type a **Name**, the **Sender email address** and the connection details your IT team gave you.
+4. Click **Save**.
+
+The first email integration becomes the site's default provider. If you added more than one, choose the one the site uses:
 
 1. Open **Settings → Communication → Email**.
-2. Open the tab of your provider: **SMTP** or **Azure Communication Services**.
-3. Tick **Enable SMTP Provider** (or **Enable Azure Provider**).
-4. Type the **Sender email address** and the connection details your IT team gave you.
-5. Click **Save**.
-
-If you enabled more than one provider, choose the one the site uses:
-
-1. Open the **Providers** tab.
-2. Choose the provider in **Default provider**.
-3. Click **Save** again.
+2. Choose the integration in **Default provider**.
+3. Click **Save**.
 
 The **Providers** tab lists a provider only once it's enabled and saved. Then send a test email:
 

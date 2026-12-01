@@ -1,0 +1,4 @@
+@model IntegrationSummaryViewModel
+
+@* Plain link, like the title of a content item in the Manage Content list. *@
+<a asp-action="Edit" asp-controller="Admin" asp-area="OrchardCore.Integrations" asp-route-id="@Model.Integration.Id">@Model.Integration.Name</a>

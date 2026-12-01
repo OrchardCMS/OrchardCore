@@ -1,36 +1,39 @@
-# Email (`OrchardCore.Email.Smtp`)
+# SMTP (`OrchardCore.Email.Smtp`)
 
-This module provides an Email provider for sending emails through the Simple Mail Transfer Protocol (SMTP).
+This module provides email providers sending emails through the Simple Mail Transfer Protocol (SMTP).
 
-## Simple Mail Transfer Protocol (SMTP) Settings
+## SMTP integrations
 
-To enable the `SMTP` provider, navigate to **Settings → Communication → Email**. Click on the `SMTP` tab, click the Enable checkbox, and provide your SMTP configuration. Then in the `Providers` tab, select SMTP as your default provider.
+The module is the **SMTP** integration provider (`OrchardCore.Email.Smtp`), of the `Email` type. Add an SMTP server from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). A site can have several SMTP integrations; each one registers an email provider, keyed by its identifier and named after it, that the default email provider or an email can select.
 
-Here are the available SMTP settings
+The settings of an integration are stored as `SmtpSettings`:
 
 | Setting                   | Description                                                                                                                         |
 |---------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `DefaultSender`           | The email of the sender.                                                                                                            |
-| `DeliveryMethod`          | The method for sending the email, `SmtpDeliveryMethod.Network` (online) or `SmtpDeliveryMethod.SpecifiedPickupDirectory` (offline). |
-| `PickupDirectoryLocation` | The tenant-relative directory location for the mailbox (`SmtpDeliveryMethod.SpecifiedPickupDirectory`). Use `/` for the base folder itself or `/Subfolder` for folders beneath it. |
-| `PickupDirectoryLocationBase` | The base directory used to sandbox `PickupDirectoryLocation`. This setting is configuration-only, supports Fluid templates, and defaults to `{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails`. |
-| `Host`                    | The SMTP server.                                                                                                                    |
+| `DefaultSender`           | The email of the sender. **Required.**                                                                                              |
+| `DeliveryMethod`          | The method for sending the email, `Network` (online) or `SpecifiedPickupDirectory` (offline). |
+| `PickupDirectoryLocation` | The tenant-relative directory location for the mailbox (`SpecifiedPickupDirectory`). Use `/` for the base folder itself or `/Subfolder` for folders beneath it. |
+| `Host`                    | The SMTP server. **Required** for `Network`.                                                                                         |
 | `Port`                    | The SMTP port number.                                                                                                               |
 | `AutoSelectEncryption`    | Whether the SMTP select the encryption automatically.                                                                               |
 | `RequireCredentials`      | Whether the SMTP requires the user credentials.                                                                                     |
 | `UseDefaultCredentials`   | Whether the SMTP will use the default credentials.                                                                                  |
-| `EncryptionMethod`        | The SMTP encryption method `SmtpEncryptionMethod.None`, `SmtpEncryptionMethod.SSLTLS` or `SmtpEncryptionMethodSTARTTLS`.            |
+| `EncryptionMethod`        | The SMTP encryption method `None`, `SslTls` or `StartTls`.            |
 | `UserName`                | The username for the sender.                                                                                                        |
-| `Password`                | The password for the sender.                                                                                                        |
+| `Password`                | The password for the sender, protected with Data Protection (written in clear text in the configuration).                           |
+| `PasswordSecretName`      | The name of a secret holding the password, used instead of `Password`.                                                              |
 | `ProxyHost`               | The proxy server.                                                                                                                   |
 | `ProxyPort`               | The proxy port number.                                                                                                              |
+| `IgnoreInvalidSslCertificate` | Whether to ignore invalid SSL certificates.                                                                                     |
+
+The `PickupDirectoryLocationBase` sandboxing `PickupDirectoryLocation` is configuration-only, see below, and applies to every SMTP integration of the tenant.
 
 !!! note
     You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a proxy server.
 
 ## Default Simple Mail Transfer Protocol (SMTP) Configuration
 
-You may configure the Default SMTP provider by the configuration provider using the following settings:
+Besides the SMTP integrations, you may configure the Default SMTP provider by the configuration provider using the following settings. It is registered as the `DefaultSMTP` email provider once the SMTP provider is enabled, for instance by adding an SMTP integration or with the `Feature` recipe step. To define several SMTP servers in the configuration, define SMTP integrations instead, see [Integrations](../Integrations/README.md#configuration).
 
 ```json
 {
@@ -104,48 +107,40 @@ For more information about configurations, please refer to [Configuration](../..
 
 ## Recipe Configuration
 
-SMTP email settings can be configured using the `Settings` recipe step:
+SMTP integrations are created with the `Integrations` recipe step, see [Integrations](../Integrations/README.md#recipes). The `Properties` hold the `SmtpSettings` described above:
 
 ```json
 {
   "steps": [
     {
-      "name": "settings",
-      "SmtpSettings": {
-        "IsEnabled": true,
-        "DefaultSender": "noreply@example.com",
-        "Host": "smtp.example.com",
-        "Port": 587,
-        "AutoSelectEncryption": true,
-        "RequireCredentials": true,
-        "UseDefaultCredentials": false,
-        "EncryptionMethod": "StartTls",
-        "UserName": "smtp-user",
-        "Password": "smtp-password",
-        "DeliveryMethod": "Network"
-      }
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Id": "company-smtp",
+          "Name": "Company SMTP",
+          "ProviderName": "OrchardCore.Email.Smtp",
+          "IsEnabled": true,
+          "Properties": {
+            "SmtpSettings": {
+              "DefaultSender": "noreply@example.com",
+              "Host": "smtp.example.com",
+              "Port": 587,
+              "AutoSelectEncryption": true,
+              "RequireCredentials": true,
+              "UserName": "smtp-user",
+              "PasswordSecretName": "Smtp.Company-SMTP.Password",
+              "DeliveryMethod": "Network"
+            }
+          }
+        }
+      ]
     }
   ]
 }
 ```
 
-| Property                      | Type    | Description                                                                                     |
-|-------------------------------|---------|-------------------------------------------------------------------------------------------------|
-| `IsEnabled`                   | Boolean | Whether the SMTP email provider is enabled.                                                     |
-| `DefaultSender`               | String  | The default sender email address.                                                               |
-| `Host`                        | String  | The SMTP server hostname. **Required.**                                                         |
-| `Port`                        | Integer | The SMTP server port. Default: `25`.                                                            |
-| `AutoSelectEncryption`        | Boolean | Whether to automatically select the encryption method.                                          |
-| `RequireCredentials`          | Boolean | Whether the SMTP server requires authentication.                                                |
-| `UseDefaultCredentials`       | Boolean | Whether to use the default system credentials.                                                  |
-| `EncryptionMethod`            | String  | The encryption method. Values: `None`, `SslTls`, `StartTls`.                                    |
-| `UserName`                    | String  | The username for SMTP authentication.                                                           |
-| `Password`                    | String  | The password for SMTP authentication.                                                           |
-| `ProxyHost`                   | String  | The proxy server hostname.                                                                      |
-| `ProxyPort`                   | Integer | The proxy server port.                                                                          |
-| `IgnoreInvalidSslCertificate` | Boolean | Whether to ignore invalid SSL certificates.                                                     |
-| `DeliveryMethod`              | String  | The delivery method. Values: `Network`, `SpecifiedPickupDirectory`.                             |
-| `PickupDirectoryLocation`     | String  | The relative directory path for storing emails when using the pickup directory delivery method. |
+!!! note
+    The SMTP settings used to be kept in the site settings, as `SmtpSettings` set by the `Settings` recipe step. When a site is upgraded, they are moved to an SMTP integration named **SMTP**, which replaces the `SMTP` default provider, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
 
 ## Credits
 

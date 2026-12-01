@@ -21,6 +21,9 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 !!! tip "Don't see this menu?"
     Only people whose role has the *Manage Features* permission see **Tools → Features**. Usually that's the **Administrator** role. See [Roles and permissions](roles-and-permissions.md).
 
+!!! note "Services are integrations"
+    The features that connect the site to an external service, such as an SMTP mail server or a Twilio account, aren't listed on this screen. You add and configure them in **Tools → Integrations**, which turns them on for you. See [Integrations](../administration/integrations.md).
+
 ## Find a feature
 
 1. Open **Tools → Features**.
@@ -92,11 +95,12 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 
 | Feature | What it does | User Manual page |
 | --- | --- | --- |
-| **Azure Communication Services Email** (`OrchardCore.Email.Azure`) | Sends the site's emails through Azure Communication Services, Microsoft's email service, instead of an SMTP mail server. | [Email](../settings/email.md) |
-| **Azure Communication Services SMS** (`OrchardCore.Sms.Azure`) | Sends the site's text messages through Azure Communication Services, Microsoft's SMS service. | [SMS](../settings/sms.md) |
-| **Email** (`OrchardCore.Email`) | Lets the site send email, with the provider settings in **Settings → Communication → Email** and a test page under **Tools → Testing**. | [Email](../settings/email.md) |
-| **SMS** (`OrchardCore.Sms`) | Lets the site send text messages, with the provider settings in **Settings → Communication → SMS** and a test page under **Tools → Testing**. | [SMS](../settings/sms.md) |
-| **SMTP Email Provider** (`OrchardCore.Email.Smtp`) | Sends the site's emails through an SMTP mail server, such as your organization's or your email provider's. | [Email](../settings/email.md) |
+| **Azure Communication Services Email** (`OrchardCore.Email.Azure`) | An integration provider, not listed on the Features screen: turned on when you add its first integration in **Tools → Integrations**. Sends the site's emails through Azure Communication Services, Microsoft's email service. | [Email](../settings/email.md) |
+| **Azure Communication Services SMS** (`OrchardCore.Sms.Azure`) | An integration provider, not listed on the Features screen: turned on when you add its first integration in **Tools → Integrations**. Sends the site's text messages through Azure Communication Services, Microsoft's SMS service. | [SMS](../settings/sms.md) |
+| **Email** (`OrchardCore.Email`) | Lets the site send email through the email integrations of **Tools → Integrations**, with the default provider in **Settings → Communication → Email** and a test page under **Tools → Testing**. | [Email](../settings/email.md) |
+| **SMS** (`OrchardCore.Sms`) | Lets the site send text messages through the SMS integrations of **Tools → Integrations**, with the default provider in **Settings → Communication → SMS** and a test page under **Tools → Testing**. | [SMS](../settings/sms.md) |
+| **SMTP** (`OrchardCore.Email.Smtp`) | An integration provider, not listed on the Features screen: turned on when you add its first integration in **Tools → Integrations**. Sends the site's emails through an SMTP mail server, such as your organization's or your email provider's. | [Email](../settings/email.md) |
+| **Twilio** (`OrchardCore.Sms.Twilio`) | An integration provider, not listed on the Features screen: turned on when you add its first integration in **Tools → Integrations**. Sends the site's text messages through a Twilio account. | [SMS](../settings/sms.md) |
 
 ### Configuration
 
@@ -235,6 +239,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Features** (`OrchardCore.Features`) | Always on. Lets administrators turn features on and off in **Tools → Features**. | [This page](#turn-a-feature-on) |
 | **Health Checks** (`OrchardCore.HealthChecks`) | Gives the site an address that monitoring tools call to check it is up. No screen of its own; your IT team sets it up. | [Developer tools](../settings/developer-tools.md) |
 | **Home Route** (`OrchardCore.HomeRoute`) | Remembers which content item is the home page, chosen with Set as homepage in the item's editor. No screen of its own. | [Titles, URLs and the home page](../content/urls-and-homepage.md) |
+| **Integrations** (`OrchardCore.Integrations`) | Lets you connect the site to external services, such as email and SMS services, in **Tools → Integrations**. Turned on with the features that use integrations. | [Integrations](../administration/integrations.md) |
 | **Orchard Diagnostics** (`OrchardCore.Diagnostics`) | Shows visitors a friendly error page in the site's theme, such as Not Found, instead of a technical error. No settings. | [General settings](../settings/general.md) |
 | **Recipes** (`OrchardCore.Recipes`) | Always on. Lets administrators run recipes, ready-made sets of content and settings, in **Tools → Recipes**. | [Recipes](../administration/recipes.md) |
 | **Recipes Core Services** (`OrchardCore.Recipes.Core`) | Turned on automatically when another feature needs it. Runs recipes during setup, import and deployment; no screen of its own. | [Recipes](../administration/recipes.md) |

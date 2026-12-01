@@ -1,0 +1,21 @@
+@model IntegrationSummaryViewModel
+
+@if (Model.Integration.IsEnabled)
+{
+    <span class="badge ta-badge bg-success-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+        <i class="fa-solid fa-circle-check text-secondary me-1" aria-hidden="true"></i>@T["Enabled"]
+    </span>
+}
+else
+{
+    <span class="badge ta-badge bg-secondary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+        <i class="fa-solid fa-circle-pause text-secondary me-1" aria-hidden="true"></i>@T["Disabled"]
+    </span>
+}
+
+@if (Model.Integration.IsReadOnly)
+{
+    <span class="badge ta-badge bg-info-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Defined in the configuration of the tenant, and can't be changed from the admin."]">
+        <i class="fa-solid fa-file-code text-secondary me-1" aria-hidden="true"></i>@T["Configuration"]
+    </span>
+}

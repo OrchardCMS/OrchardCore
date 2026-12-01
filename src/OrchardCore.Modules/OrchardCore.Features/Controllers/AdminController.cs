@@ -87,8 +87,13 @@ public sealed class AdminController : Controller
             ListName = FeaturesAdminList.Name,
         }));
 
-        // The page keeps one list per category, and every list follows the configured layout.
-        foreach (var group in viewModel.Features.GroupBy(feature => feature.Descriptor.Category).OrderBy(group => group.Key))
+        // The page keeps one list per category, and every list follows the configured layout. Integration providers
+        // are managed from the Integrations page, so they are not listed, but they are kept in the features of the
+        // model to resolve the dependencies of the listed features.
+        foreach (var group in viewModel.Features
+            .Where(feature => !feature.Descriptor.IsIntegrationProvider())
+            .GroupBy(feature => feature.Descriptor.Category)
+            .OrderBy(group => group.Key))
         {
             var category = group.Key ?? S["Uncategorized"].Value;
             var entries = group.OrderBy(feature => feature.Descriptor.Name)

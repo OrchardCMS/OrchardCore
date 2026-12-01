@@ -1,22 +1,32 @@
 # SMS (`OrchardCore.Sms`)
 
-This module provides SMS settings configuration.
+This module sends SMS messages through the SMS integrations of the site, and provides the **Twilio** integration provider.
 
 ## SMS Settings
 
-Enabling the `SMS` feature will add a new settings page under **Settings → Communication → SMS**. You can utilize these settings to set up the default SMS provider configuration. The following are the providers that are readily accessible.
+Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Sms` integration type, so that SMS services are added from **Tools → Integrations**. The settings page under **Settings → Communication → SMS** selects the default SMS provider among the following ones:
 
-| Provider | Description                                                                                                                                                                  |
-|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Log`    | This particular provider is exclusively meant for debugging purposes and should never be used in a production environment. It permits the message to be written to the logs. |
-| `Twilio` | Opting for this provider enables the utilization of Twilio service for sending SMS messages. Edit the SMS settings to enable this provider.                                  |
+| Provider | Description |
+|----------|-------------|
+| An SMS integration | Each enabled SMS integration, such as a Twilio account, is a provider keyed by the identifier of the integration and named after it. |
+| `Log`    | This particular provider is exclusively meant for debugging purposes and should never be used in a production environment. It permits the message to be written to the logs. It is only available in the `Development` environment. |
 
 !!! note
-    After enabling the SMS feature, you must configure the default provider in order to send SMS messages.
+    The first SMS integration that is enabled becomes the default provider. Choose another one in the SMS settings.
 
-## Configuring the Twilio Providers
+## Twilio integrations (`OrchardCore.Sms.Twilio`)
 
-To enable the [Twilio](https://www.twilio.com) provider, navigate to **Settings → Communication → SMS**. Click on the `Twilio` tab, click the Enable checkbox and provider your Twilio account info. Then in the `Providers` tab, select Twilio as your default provider.
+The **Twilio** integration provider sends SMS messages through a [Twilio](https://www.twilio.com) account. Add an account from **Tools → Integrations**, see [SMS](../../../user-manual/settings/sms.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). The settings of an integration are stored as `TwilioSettings`:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `PhoneNumber` | String | The Twilio phone number to send SMS messages from. **Required.** |
+| `AccountSID` | String | The Twilio Account SID. **Required.** |
+| `AuthToken` | String | The Twilio Auth Token, protected with Data Protection (written in clear text in the configuration). |
+| `AuthTokenSecretName` | String | The name of a secret holding the auth token, used instead of `AuthToken`. |
+
+!!! note
+    Twilio used to be part of the `SMS` feature, configured in the site settings. When a site is upgraded, the SMS feature enables the Twilio provider when Twilio settings exist, and the settings are moved to a Twilio integration named **Twilio**, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
 
 ## Additional Available Providers
 
@@ -38,49 +48,68 @@ However, if you have a complex provider like the Twilio provider, you may implem
 services.AddSmsProviderOptionsConfiguration<YourCustomImplementation>()
 ```
 
-Here is and example of how we register Twilio complex provider:
+A provider that connects to an external service is best offered as an [integration provider](../Integrations/README.md#declaring-a-provider) of the `Sms` type. It then registers one SMS provider per integration, keyed by the identifier of the integration, with its name as `DisplayName` and a `Factory` creating the provider for that integration. Here is how the Twilio provider registers its integrations:
 
 ```csharp
-public class TwilioProviderOptionsConfigurations : IConfigureOptions<SmsProviderOptions>
+public sealed class TwilioProviderOptionsConfigurations : IConfigureOptions<SmsProviderOptions>
 {
-    private readonly ISiteService _siteService;
+    private readonly IIntegrationStore _integrationStore;
 
-    public TwilioProviderOptionsConfigurations(ISiteService siteService)
+    public TwilioProviderOptionsConfigurations(IIntegrationStore integrationStore)
     {
-        _siteService = siteService;
+        _integrationStore = integrationStore;
     }
 
     public void Configure(SmsProviderOptions options)
     {
-        var typeOptions = new SmsProviderTypeOptions(typeof(TwilioSmsProvider));
+        foreach (var integration in _integrationStore.GetAllAsync().GetAwaiter().GetResult())
+        {
+            if (integration.ProviderName != TwilioConstants.ProviderName)
+            {
+                continue;
+            }
 
-        var site = _siteService.GetSiteSettingsAsync().GetAwaiter().GetResult();
-        var settings = site.GetOrCreate<TwilioSettings>();
-
-        typeOptions.IsEnabled = settings.IsEnabled;
-
-        options.TryAddProvider(TwilioSmsProvider.TechnicalName, typeOptions);
+            options.TryAddProvider(integration.Id, new SmsProviderTypeOptions(typeof(TwilioSmsProvider))
+            {
+                IsEnabled = integration.IsEnabled,
+                DisplayName = integration.Name,
+                Factory = serviceProvider => ActivatorUtilities.CreateInstance<TwilioSmsProvider>(serviceProvider, integration),
+            });
+        }
     }
 }
 ```
 
+The SMS feature refreshes `SmsProviderOptions` when an SMS integration is created, updated or deleted, without reloading the tenant.
+
 ## Recipe Configuration
 
-SMS settings can be configured using the `Settings` recipe step:
+Twilio integrations are created with the `Integrations` recipe step, and the default provider is set with the `Settings` recipe step:
 
 ```json
 {
   "steps": [
     {
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Id": "support-line",
+          "Name": "Support line",
+          "ProviderName": "OrchardCore.Sms.Twilio",
+          "Properties": {
+            "TwilioSettings": {
+              "PhoneNumber": "+1234567890",
+              "AccountSID": "your-account-sid",
+              "AuthTokenSecretName": "Twilio.Support-line.AuthToken"
+            }
+          }
+        }
+      ]
+    },
+    {
       "name": "settings",
       "SmsSettings": {
-        "DefaultProviderName": "Twilio"
-      },
-      "TwilioSettings": {
-        "IsEnabled": true,
-        "PhoneNumber": "+1234567890",
-        "AccountSID": "your-account-sid",
-        "AuthToken": "your-auth-token"
+        "DefaultProviderName": "support-line"
       }
     }
   ]
@@ -91,16 +120,7 @@ SMS settings can be configured using the `Settings` recipe step:
 
 | Property              | Type   | Description                           |
 |-----------------------|--------|---------------------------------------|
-| `DefaultProviderName` | String | The name of the default SMS provider. |
-
-### TwilioSettings
-
-| Property      | Type    | Description                                                      |
-|---------------|---------|------------------------------------------------------------------|
-| `IsEnabled`   | Boolean | Whether the Twilio SMS provider is enabled.                      |
-| `PhoneNumber` | String  | The Twilio phone number to send SMS messages from. **Required.** |
-| `AccountSID`  | String  | The Twilio Account SID. **Required.**                            |
-| `AuthToken`   | String  | The Twilio Auth Token. **Required.**                             |
+| `DefaultProviderName` | String | The name of the default SMS provider: the identifier of an SMS integration, or the name of a provider set in the configuration. |
 
 ## Sending SMS Message
 
@@ -148,7 +168,7 @@ This feature provides you a way to send user notifications using SMS based on us
 
 ## Health Checks
 
-This module provides a health check to report the status for the Twilio SMS service. Refer also to the [Health Checks Section](../HealthChecks/README.md).
+The **Twilio** provider adds a health check reporting whether the enabled Twilio integrations can connect to the Twilio service. Refer also to the [Health Checks Section](../HealthChecks/README.md).
 
 ## Credits
 

@@ -37,12 +37,12 @@ public class DefaultSmsProviderResolver : ISmsProviderResolver
 
         if (name != null && smsProviderOptions.Providers.TryGetValue(name, out var providerType))
         {
-            return _serviceProvider.CreateInstance<ISmsProvider>(providerType.Type);
+            return Create(providerType);
         }
 
         if (string.IsNullOrEmpty(name) && smsProviderOptions.Providers.Count > 0)
         {
-            return _serviceProvider.CreateInstance<ISmsProvider>(smsProviderOptions.Providers.Values.Last().Type);
+            return Create(smsProviderOptions.Providers.Values.Last());
         }
 
         if (_logger.IsEnabled(LogLevel.Error))
@@ -52,4 +52,9 @@ public class DefaultSmsProviderResolver : ISmsProviderResolver
 
         return null;
     }
+
+    private ISmsProvider Create(SmsProviderTypeOptions providerType)
+        => providerType.Factory is not null
+            ? providerType.Factory(_serviceProvider)
+            : _serviceProvider.CreateInstance<ISmsProvider>(providerType.Type);
 }

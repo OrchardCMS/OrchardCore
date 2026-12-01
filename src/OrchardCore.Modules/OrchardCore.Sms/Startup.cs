@@ -4,7 +4,11 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Notifications;
-using OrchardCore.Secrets;
+using OrchardCore.Data.Migration;
+using OrchardCore.Integrations.Models;
+using OrchardCore.Sms.Handlers;
+using OrchardCore.Sms.Migrations;
+using OrchardCore.Sms.Models;
 using OrchardCore.Security.Permissions;
 using OrchardCore.Sms.Activities;
 using OrchardCore.Sms.Drivers;
@@ -34,8 +38,17 @@ public sealed class Startup : StartupBase
             services.AddLogSmsProvider();
         }
 
-        services.AddTwilioSmsProvider()
-            .AddSiteDisplayDriver<TwilioSettingsDisplayDriver>();
+        // The SMS providers are offered as integrations of the 'Sms' type.
+        services
+            .AddIntegrationType<SmsIntegrationHandler>(SmsConstants.IntegrationType, (type, S) =>
+            {
+                type.DisplayName = S["SMS"];
+                type.Description = S["Services that send the SMS messages of the site, such as notifications and two-factor authentication codes."];
+                type.Icon = "fa-solid fa-comment-sms";
+                type.Position = 20;
+            })
+            .AddIntegrationHandler<SmsIntegrationHandler>()
+            .AddDataMigration<SmsMigrations>();
 
         services.AddPermissionProvider<SmsPermissionProvider>();
         services.AddSiteDisplayDriver<SmsSettingsDisplayDriver>();
@@ -46,12 +59,25 @@ public sealed class Startup : StartupBase
     }
 }
 
-[RequireFeatures("OrchardCore.Secrets")]
-public sealed class SecretsStartup : StartupBase
+[Feature(TwilioConstants.ProviderName)]
+public sealed class TwilioStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddDisplayDriver<SecretMigration, TwilioSecretMigrationDisplayDriver>();
+        services.AddTwilioSmsProvider()
+            .AddDisplayDriver<Integration, TwilioIntegrationDisplayDriver>()
+            .AddDataMigration<TwilioIntegrationMigrations>();
+
+        services.AddIntegrationCredential<TwilioIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = TwilioConstants.ProviderName;
+            credential.SettingsName = nameof(TwilioSettings);
+            credential.ValueProperty = nameof(TwilioSettings.AuthToken);
+            credential.SecretNameProperty = nameof(TwilioSettings.AuthTokenSecretName);
+            credential.ProtectorName = TwilioSmsProvider.ProtectorName;
+            credential.SecretNamePrefix = TwilioConstants.SecretNamePrefix;
+            credential.DisplayName = S["Auth token"];
+        });
     }
 }
 

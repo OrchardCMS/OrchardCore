@@ -1,0 +1,99 @@
+@model IntegrationsIndexViewModel
+
+<zone Name="Title">
+    <breadcrumb name="Integrations" title="@T["Integrations"]" />
+</zone>
+
+@* The form is necessary to generate an antiforgery token for the delete and toggle actions. *@
+<form asp-action="Index" method="post" class="no-multisubmit bulk-select-list" data-checkbox-name="itemIds" data-bulk-action-name="Options.BulkAction" data-selected-text="@T["selected"]">
+    <input type="submit" name="submit.Filter" id="submitFilter" class="visually-hidden" />
+    <input asp-for="Options.BulkAction" type="hidden" />
+    <input type="submit" name="submit.BulkAction" class="visually-hidden" />
+
+    <div class="card text-bg-theme mb-3 position-sticky action-bar">
+        <div class="card-body">
+            <div class="row gx-2">
+                <div class="col">
+                    <div class="input-group">
+                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalAddIntegration">@T["Add integration"]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* The integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
+    <admin-list name="Integrations" context="Model.List"
+                bulk-actions="Model.Options.BulkActions"
+                empty-message="@T["<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Add integration</strong> to connect an external service."]">
+        <admin-list-list item-css-class="list-group-item" />
+        <admin-list-grid>
+            <admin-list-column type="Select" />
+            <admin-list-column name="Name" position="20" title="@T["Name"]" />
+            <admin-list-column name="Provider" position="30" title="@T["Provider"]" width="auto" />
+            <admin-list-column name="Status" position="40" title="@T["Status"]" width="auto" />
+            <admin-list-column type="Actions" title="@T["Actions"]" />
+        </admin-list-grid>
+    </admin-list>
+
+    <div id="list-alert" class="alert alert-info my-3 d-none text-center" role="alert">
+        @T["Your search returned no results."]
+    </div>
+</form>
+
+<div class="modal fade" id="modalAddIntegration" tabindex="-1" role="dialog" aria-labelledby="add-integration-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="add-integration-title">@T["Add integration"]</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
+            </div>
+            <div class="modal-body">
+                @if (Model.ProviderGroups.Count == 0)
+                {
+                    <div class="alert alert-warning mb-0" role="alert">@T["No integration provider is available. Enable a feature that uses integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."]</div>
+                }
+                else
+                {
+                    <div class="mb-3">
+                        <label for="integration-provider-search" class="visually-hidden">@T["Search providers"]</label>
+                        <input id="integration-provider-search" name="integration-provider-search" class="form-control" type="search" placeholder="@T["Search providers"]" autocomplete="off" />
+                    </div>
+
+                    @foreach (var group in Model.ProviderGroups)
+                    {
+                        <section class="mb-3" data-integration-type="@group.Type.Name">
+                            <h5 class="mb-1">
+                                <i class="@(string.IsNullOrEmpty(group.Type.Icon) ? "fa-solid fa-plug" : group.Type.Icon) text-secondary me-1" aria-hidden="true"></i>@(group.Type.DisplayName?.Value ?? group.Type.Name)
+                            </h5>
+                            @if (group.Type.Description is not null)
+                            {
+                                <p class="hint mb-2">@group.Type.Description</p>
+                            }
+                            <div class="row row-cols-1 row-cols-md-2 g-2 pb-3 border-bottom">
+                                @foreach (var provider in group.Providers)
+                                {
+                                    IShape shape = await New.IntegrationProvider_Link(Provider: provider);
+                                    shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{provider.Type.Name}");
+
+                                    <div class="col" data-integration-provider="@($"{provider.DisplayName} {provider.Description}".ToLowerInvariant())">
+                                        @await DisplayAsync(shape)
+                                    </div>
+                                }
+                            </div>
+                        </section>
+                    }
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script asp-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.min.js" debug-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.js" at="Foot" type="module"></script>

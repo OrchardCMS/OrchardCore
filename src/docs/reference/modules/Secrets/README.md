@@ -1505,7 +1505,7 @@ If you're currently storing passwords in configuration:
 **After:**
 
 1. Enable the Secrets module
-2. In the SMTP settings, select **Use a secret**, click **New secret** to create the `Smtp.Password` secret in a new tab, reload the secrets, and save.
+2. In the SMTP integration, select **Use a secret**, click **New secret** to create the suggested secret in a new tab, reload the secrets, and save.
 3. Remove the password from configuration files
 
 ### From Environment Variables
@@ -1526,10 +1526,10 @@ The following settings render their credential with the [secret input](#adding-s
 
 | Feature | Credential | Suggested secret name |
 |---------|------------|-----------------------|
-| SMTP email | Password | `Smtp.Password` |
-| Azure email | Connection string | `AzureEmail.ConnectionString` |
-| Twilio SMS | Auth token | `Twilio.AuthToken` |
-| Azure SMS | Connection string | `AzureSms.ConnectionString` |
+| SMTP email integrations | Password | `Smtp.{Integration}.Password` |
+| Azure email integrations | Connection string | `AzureEmail.{Integration}.ConnectionString` |
+| Twilio SMS integrations | Auth token | `Twilio.{Integration}.AuthToken` |
+| Azure SMS integrations | Connection string | `AzureSms.{Integration}.ConnectionString` |
 | Meta (Facebook) | App secret | `Facebook.AppSecret` |
 | GitHub authentication | Client secret | `GitHub.ClientSecret` |
 | Google authentication | Client secret | `Google.ClientSecret` |

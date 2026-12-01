@@ -5,16 +5,15 @@ This module provides the infrastructure necessary to send emails using multiple 
 
 ## Settings
 
-Enabling the `Email` feature will add a new settings page under **Settings → Communication → Email**. You can utilize these settings to set up the default Email provider. The following are the providers that are readily accessible in OrchardCore:
+Enabling the `Email` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Email` integration type, so that email services are added from **Tools → Integrations**. The settings page under **Settings → Communication → Email** selects the default email provider among the following ones:
 
+| Provider | Description |
+|----------|-------------|
+| An email integration | Each enabled email integration, such as an SMTP server or an Azure Communication Services resource, is a provider keyed by the identifier of the integration and named after it. See the [SMTP provider](../Email.Smtp/README.md) and the [Azure provider](../Email.Azure/README.md). |
+| **Simple Mail Transfer Protocol (Default SMTP)** | The `DefaultSMTP` provider, set in the configuration, such as the `appsettings.json` file or environment variables, once the SMTP provider is enabled. See the [SMTP provider documentation](../Email.Smtp/README.md). |
+| **Default Azure Communication Service** | The `DefaultAzure` provider, set in the configuration once the Azure provider is enabled. See the [Azure provider documentation](../Email.Azure/README.md). |
 
-| Provider                                         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Simple Mail Transfer Protocol (SMTP)**         | The SMTP provider utilizes the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, edit the `SMTP` tab in the email settings. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                                                                                        |
-| **Simple Mail Transfer Protocol (Default SMTP)** | The Default SMTP provider utilization of the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                   |
-| **Azure Communication Service**                  | The Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, edit the `Azure` tab in the email settings. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md).                                                               |
-| **Default Azure Communication Service**          | The Default Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md). |
-
+The first email integration that is enabled becomes the default provider.
 
 ## Adding Custom Providers
 
@@ -32,33 +31,40 @@ However, if you have a complex provider like the included SMTP one, you may impl
 services.AddEmailProviderOptionsConfiguration<YourCustomImplementation>()
 ```
 
-Here is and example of how we register the SMTP complex provider:
+A provider that connects to an external service is best offered as an [integration provider](../Integrations/README.md#declaring-a-provider) of the `Email` type, so that administrators add its configurations from **Tools → Integrations**. It then registers one email provider per integration, keyed by the identifier of the integration, with a `Factory` creating the provider for that integration. Here is how the SMTP provider registers its integrations:
 
 ```csharp
-public class SmtpProviderOptionsConfigurations : IConfigureOptions<EmailProviderOptions>
+public sealed class SmtpProviderOptionsConfigurations : IConfigureOptions<EmailProviderOptions>
 {
-    private readonly SmtpOptions _smtpOptions;
+    private readonly IIntegrationStore _integrationStore;
 
-    public SmtpProviderOptionsConfigurations(IOptions<SmtpOptions> smtpOptions)
+    public SmtpProviderOptionsConfigurations(IIntegrationStore integrationStore)
     {
-        _smtpOptions = smtpOptions.Value;
+        _integrationStore = integrationStore;
     }
 
     public void Configure(EmailProviderOptions options)
     {
-        var typeOptions = new EmailProviderTypeOptions(typeof(SmtpEmailProvider))
+        foreach (var integration in _integrationStore.GetAllAsync().GetAwaiter().GetResult())
         {
-            IsEnabled = _smtpOptions.IsEnabled
-        };
+            if (integration.ProviderName != SmtpIntegrationConstants.ProviderName)
+            {
+                continue;
+            }
 
-        options.TryAddProvider(SmtpEmailProvider.TechnicalName, typeOptions);
+            options.TryAddProvider(integration.Id, new EmailProviderTypeOptions(typeof(SmtpEmailProvider))
+            {
+                IsEnabled = integration.IsEnabled,
+                Factory = serviceProvider => ActivatorUtilities.CreateInstance<SmtpEmailProvider>(serviceProvider, integration),
+            });
+        }
     }
 }
 ```
 
-If your provider options are built from site settings or other tenant data that can change at runtime, consume them through `IOptionsMonitor<TOptions>` in the provider and any `IConfigureOptions<EmailProviderOptions>` implementation that depends on them. Register `AddSignalOptionsChangeTokenSource<TOptions>()` for any options type that should participate in post-commit refresh, then request invalidation for the affected options types with `IOptionsUpdateNotifier` when the settings editor saves changes.
+The Email feature refreshes `EmailProviderOptions` and `EmailOptions` when an email integration is created, updated or deleted, without reloading the tenant.
 
-For example, Orchard Core now refreshes the Azure email provider in-place by invalidating `AzureEmailOptions`, `EmailProviderOptions`, and `EmailOptions`, and the built-in email modules register signal-backed change token sources for those options types so the standard `IOptionsMonitor<TOptions>` can rebuild them from committed tenant state.
+If your provider options are built from site settings or other tenant data that can change at runtime, consume them through `IOptionsMonitor<TOptions>` in the provider and any `IConfigureOptions<EmailProviderOptions>` implementation that depends on them. Register `AddSignalOptionsChangeTokenSource<TOptions>()` for any options type that should participate in post-commit refresh, then request invalidation for the affected options types with `IOptionsUpdateNotifier` when the settings editor saves changes.
 
 ## Sending Email Messages
 
@@ -124,7 +130,7 @@ Email settings can be configured using the `Settings` recipe step:
     {
       "name": "settings",
       "EmailSettings": {
-        "DefaultProviderName": "SMTP"
+        "DefaultProviderName": "company-smtp"
       }
     }
   ]
@@ -133,4 +139,4 @@ Email settings can be configured using the `Settings` recipe step:
 
 | Property              | Type   | Description                             |
 |-----------------------|--------|-----------------------------------------|
-| `DefaultProviderName` | String | The name of the default email provider. |
+| `DefaultProviderName` | String | The name of the default email provider: the identifier of an email integration, or the name of a provider set in the configuration, such as `DefaultSMTP`. |

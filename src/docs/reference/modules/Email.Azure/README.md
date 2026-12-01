@@ -2,14 +2,17 @@
 
 This module adds Email providers for sending emails through [Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/email-overview).
 
-## **Azure Communication Services** Provider Configuration
+## Azure Communication Services integrations
 
-Enabling this module will introduce a new tab labeled **Azure Communication Services** within the email settings, allowing you to configure the service. To access these settings, navigate to **Settings → Communication → Email** and click on the **Azure Communication Services** tab. The following are the available settings
+The module is the **Azure Communication Services Email** integration provider (`OrchardCore.Email.Azure`), of the `Email` type. Add an integration from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). Each integration registers an email provider, keyed by its identifier and named after it.
 
-| Setting            | Description                                                                                                           |
-|--------------------|-----------------------------------------------------------------------------------------------------------------------|
-| `DefaultSender`    | The email of the sender. This will override the `DefaultSender` setting in [`OrchardCore.Email`](../Email/README.md). |
-| `ConnectionString` | The ACS connection string that will be used to deliver the email.                                                     |
+The settings of an integration are stored as `AzureEmailSettings`:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `DefaultSender` | String | The email of the sender. **Required.** |
+| `ConnectionString` | String | The ACS connection string, protected with Data Protection (written in clear text in the configuration). |
+| `ConnectionStringSecretName` | String | The name of a secret holding the connection string, used instead of `ConnectionString`. |
 
 ## **Default Azure Communication Services** Provider Configuration
 
@@ -35,29 +38,33 @@ For more information about configurations, please refer to [Configuration](../Co
 
 ## Runtime updates
 
-`AzureEmailOptions` is populated from tenant site settings, so custom services that need to observe admin changes without reloading the tenant should inject `IOptionsMonitor<AzureEmailOptions>` instead of `IOptions<AzureEmailOptions>`. The module registers a signal-backed `IOptionsChangeTokenSource<AzureEmailOptions>`, and when the Azure email settings are updated Orchard Core invalidates the relevant option monitors after the YesSql session commits successfully, allowing running nodes to rebuild the provider options from the committed settings.
+An email provider is registered for each integration, and the providers are refreshed when an integration is created, updated or deleted, without reloading the tenant. The provider reads the settings of its integration each time it sends an email.
 
 ## Recipe Configuration
 
-Azure email settings can be configured using the `Settings` recipe step:
+Azure Communication Services integrations are created with the `Integrations` recipe step, see [Integrations](../Integrations/README.md#recipes):
 
 ```json
 {
   "steps": [
     {
-      "name": "settings",
-      "AzureEmailSettings": {
-        "IsEnabled": true,
-        "DefaultSender": "noreply@example.com",
-        "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=..."
-      }
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Name": "Azure email",
+          "ProviderName": "OrchardCore.Email.Azure",
+          "Properties": {
+            "AzureEmailSettings": {
+              "DefaultSender": "noreply@example.com",
+              "ConnectionStringSecretName": "AzureEmail.ConnectionString"
+            }
+          }
+        }
+      ]
     }
   ]
 }
 ```
 
-| Property           | Type    | Description                                                       |
-|--------------------|---------|-------------------------------------------------------------------|
-| `IsEnabled`        | Boolean | Whether the Azure email provider is enabled.                      |
-| `DefaultSender`    | String  | The default sender email address.                                 |
-| `ConnectionString` | String  | The Azure Communication Services connection string. **Required.** |
+!!! note
+    The Azure settings used to be kept in the site settings, as `AzureEmailSettings` set by the `Settings` recipe step. When a site is upgraded, they are moved to an integration named **Azure Communication Services**, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).

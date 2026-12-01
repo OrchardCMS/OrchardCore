@@ -15,8 +15,8 @@ Most of these screens are under **Settings** in the admin menu, for example **Se
 | --- | --- |
 | Change the site name, time zone or number of items per page | [General settings](general.md#change-the-site-name-time-zone-and-page-size) |
 | Change how the admin looks and behaves | [General settings](general.md#change-how-the-admin-looks-and-behaves) |
-| Connect the site to our mail server and send a test email | [Email](email.md#set-up-an-smtp-provider) |
-| Send text messages through Twilio | [SMS](sms.md#set-up-twilio) |
+| Connect the site to our mail server and send a test email | [Email](email.md#add-an-smtp-integration) |
+| Send text messages through Twilio | [SMS](sms.md#add-a-twilio-integration) |
 | Add an image size, such as a banner, for the theme to use | [Media settings](../media/media-settings.md#add-a-media-profile) |
 | Add a settings screen of our own, such as a footer text | [Custom settings](custom-settings.md#create-a-custom-settings-screen) |
 | Protect the login and registration forms with reCAPTCHA | [Security](security.md#protect-sign-in-and-forms-with-recaptcha) |

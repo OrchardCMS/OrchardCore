@@ -1,14 +1,24 @@
+using OrchardCore.Email;
+using OrchardCore.Email.Azure;
+using OrchardCore.Integrations;
 using OrchardCore.Modules.Manifest;
 
 [assembly: Module(
-    Name = "Azure Communication Services Email",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
-    Version = ManifestConstants.OrchardCoreVersion,
-    Description = "Provides email service providers leveraging Azure Communication Services (ACS).",
+    Version = ManifestConstants.OrchardCoreVersion
+)]
+
+[assembly: IntegrationProvider(
+    Id = AzureEmailConstants.ProviderName,
+    Name = "Azure Communication Services Email",
+    Description = "Sends email through Azure Communication Services (ACS).",
+    IntegrationType = EmailConstants.IntegrationType,
+    Icon = "fa-brands fa-microsoft",
+    Category = "Communication",
     Dependencies =
     [
-        "OrchardCore.Email",
-    ],
-    Category = "Communication"
+        EmailConstants.FeatureId,
+        IntegrationConstants.FeatureId,
+    ]
 )]

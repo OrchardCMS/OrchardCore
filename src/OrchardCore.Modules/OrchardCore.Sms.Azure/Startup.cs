@@ -1,12 +1,15 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
+using OrchardCore.Integrations.Models;
 using OrchardCore.Modules;
 using OrchardCore.Secrets;
 using OrchardCore.Sms.Azure.Drivers;
+using OrchardCore.Sms.Azure.Migrations;
 using OrchardCore.Sms.Azure.Models;
 
 namespace OrchardCore.Sms.Azure;
@@ -23,7 +26,19 @@ public sealed class Startup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddAzureSmsProvider()
-            .AddSiteDisplayDriver<AzureSettingsDisplayDriver>();
+            .AddDisplayDriver<Integration, AzureSmsIntegrationDisplayDriver>()
+            .AddDataMigration<AzureSmsIntegrationMigrations>();
+
+        services.AddIntegrationCredential<AzureSmsIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = AzureSmsConstants.ProviderName;
+            credential.SettingsName = nameof(AzureSmsSettings);
+            credential.ValueProperty = nameof(AzureSmsSettings.ConnectionString);
+            credential.SecretNameProperty = nameof(AzureSmsSettings.ConnectionStringSecretName);
+            credential.ProtectorName = AzureSmsConstants.ProtectorName;
+            credential.SecretNamePrefix = AzureSmsConstants.SecretNamePrefix;
+            credential.DisplayName = S["Connection string"];
+        });
 
         services.AddOptions<DefaultAzureSmsOptions>().Configure<ShellSettings, ILoggerFactory>((options, shellSettings, loggerFactory) =>
         {
@@ -36,14 +51,5 @@ public sealed class Startup : StartupBase
 
             options.IsEnabled = options.ConfigurationExists();
         });
-    }
-}
-
-[RequireFeatures("OrchardCore.Secrets")]
-public sealed class SecretsStartup : StartupBase
-{
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        services.AddDisplayDriver<SecretMigration, AzureSmsSecretMigrationDisplayDriver>();
     }
 }

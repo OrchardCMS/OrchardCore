@@ -261,35 +261,32 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
     public async Task SecretInput_ReloadsSecretsCreatedInAnotherTab()
     {
         var page = await CreateAdminPageAsync();
-        await page.EnableFeatureAsync(Tenant.Prefix, "OrchardCore.Email.Smtp");
-        await page.GotoAndAssertOkAsync($"{Tenant.Prefix}/Admin/Settings/email");
-        await page.Locator(".nav-tabs a.nav-link", new PageLocatorOptions { HasText = "SMTP" }).ClickAsync();
+        await page.AddIntegrationAsync(Tenant.Prefix, "OrchardCore.Email.Smtp");
 
-        // The credentials are only shown once SMTP is enabled and requires credentials.
-        await page.Locator("#ISite_SmtpSettings_IsEnabled").CheckAsync();
-        await page.Locator("#ISite_SmtpSettings_RequireCredentials").CheckAsync();
+        // The credentials are only shown once SMTP requires credentials.
+        await page.Locator("#Integration_SmtpSettings_RequireCredentials").CheckAsync();
 
-        var source = page.Locator("#ISite_SmtpSettings_Password");
+        var source = page.Locator("#Integration_SmtpSettings_Password");
         await Assertions.Expect(source).ToHaveValueAsync("Value");
         await source.SelectOptionAsync("Secret");
 
         var newSecret = page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "New secret" });
         await Assertions.Expect(newSecret).ToHaveAttributeAsync("target", "_blank");
-        await Assertions.Expect(newSecret).ToHaveAttributeAsync("href", new Regex(@"/Admin/Secrets/Create/Smtp\.Password\?type=TextSecret$"));
+        await Assertions.Expect(newSecret).ToHaveAttributeAsync("href", new Regex(@"/Admin/Secrets/Create/Smtp\.SMTP\.Password\?type=TextSecret$"));
 
         // Create the suggested secret as if it was in the new tab.
         var tab = await page.Context.NewPageAsync();
         await tab.GotoAndAssertOkAsync(await newSecret.GetAttributeAsync("href"));
-        await Assertions.Expect(tab.Locator("#Name")).ToHaveValueAsync("Smtp.Password");
+        await Assertions.Expect(tab.Locator("#Name")).ToHaveValueAsync("Smtp.SMTP.Password");
         await tab.Locator("#TextValue").FillAsync("smtp-password");
         await SaveAsync(tab, "created");
         await tab.CloseAsync();
 
-        var secrets = page.Locator("#ISite_SmtpSettings_Password_SecretName");
-        await Assertions.Expect(secrets.Locator("option[value='Smtp.Password']")).ToHaveCountAsync(0);
+        var secrets = page.Locator("#Integration_SmtpSettings_Password_SecretName");
+        await Assertions.Expect(secrets.Locator("option[value='Smtp.SMTP.Password']")).ToHaveCountAsync(0);
         await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Reload the secrets" }).ClickAsync();
 
-        await Assertions.Expect(secrets).ToHaveValueAsync("Smtp.Password");
+        await Assertions.Expect(secrets).ToHaveValueAsync("Smtp.SMTP.Password");
     }
 
     [Fact]

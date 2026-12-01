@@ -1,0 +1,78 @@
+---
+title: Integrations
+description: Connect the site to external services, such as an email or text message service, add several connections to the same service, and turn them on and off.
+technical_manual:
+  - reference/modules/Integrations/README.md
+---
+
+# Integrations
+
+An **integration** connects the site to an external service, for example an SMTP mail server that sends the site's email, or a Twilio account that sends its text messages. All of them are in one place, the **Integrations** page, grouped by kind: **Email**, **SMS**, and the kinds other features add.
+
+You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings.
+
+| | |
+| --- | --- |
+| **Menu** | **Tools → Integrations** |
+| **Permission** | *Manage integrations* (the Administrator role has it by default) |
+| **Feature** | **Integrations** (`OrchardCore.Integrations`). It is turned on with the features that use integrations, such as **Email** and **SMS**. |
+
+## Before you start
+
+The **Add integration** list only shows the services of the features that are turned on: turn on **Email** to connect an email service, and **SMS** to connect a text message service (see [Features](../getting-started/features.md#turn-a-feature-on)). You don't need to turn on a feature for each service: the site does it when you add the first integration of a service.
+
+Get the connection details, such as server names, accounts and passwords, from whoever runs the service.
+
+## Add an integration
+
+1. Open **Tools → Integrations** and click **Add integration**.
+2. Find the service in the list. Type in **Search providers** to filter it.
+3. Click **Add** under the service.
+4. Type a **Name** for the integration. It is how you find it later, for example when you choose the default email provider.
+5. Fill in the settings of the service. Each service has its own, described on its page: [Email](../settings/email.md) and [SMS](../settings/sms.md).
+6. Click **Save**.
+
+The first email integration you turn on becomes the site's default email provider, and the first SMS integration its default SMS provider.
+
+| Field | What it does |
+| --- | --- |
+| **Provider** | The service the integration connects to. It can't be changed. |
+| **Name** | Required. A name that no other integration of the site has. |
+| **Enabled** | Clear it to stop using the integration while keeping its settings. |
+
+## Change an integration
+
+1. Open **Tools → Integrations**.
+2. Click the name of the integration, or **Edit**.
+3. Change the settings.
+4. Click **Save**.
+
+Changes apply right away, without restarting the site.
+
+## Turn an integration on or off
+
+1. Open **Tools → Integrations**.
+2. Open the actions of the integration and click **Disable** (or **Enable**).
+
+To turn several on or off at once, tick them, then choose **Enable** or **Disable** in the bulk actions list. A turned-off integration isn't used to send anything. If it was the default email or SMS provider, choose another one.
+
+## Delete an integration
+
+1. Open **Tools → Integrations**.
+2. Click **Delete** on the integration, and confirm.
+
+The settings of the integration are deleted with it. If it was the default email or SMS provider, the site has no default provider of that kind until you choose one.
+
+## Integrations set up by your IT team
+
+Your IT team can set up integrations in the site's configuration. They are listed with a **Configuration** badge, and you can open them with **View**, but you can't change, turn off or delete them here: ask your IT team.
+
+## Keep passwords in secrets
+
+When the **Secrets** feature is on, passwords, tokens and connection strings of integrations can be kept in [secrets](../settings/secrets.md) instead of with the integration. **Tools → Security → Migrate Secrets** lists the ones that aren't yet, with the name of their integration, so you can move them in one go.
+
+## Where else integrations appear
+
+- [Email](../settings/email.md): set up an email integration, choose the default email provider, and send a test email.
+- [SMS](../settings/sms.md): set up an SMS integration, choose the default SMS provider, and send a test SMS.
+- [Import and export](import-and-export.md): the **All Integrations** step copies the integrations, with their settings, to another site.

@@ -1,15 +1,15 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using OrchardCore.Azure.Email.Drivers;
+using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.Email.Azure.Drivers;
+using OrchardCore.Email.Azure.Migrations;
 using OrchardCore.Email.Azure.Models;
 using OrchardCore.Email.Azure.Services;
-using OrchardCore.Email.Services;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
-using OrchardCore.Modules;
+using OrchardCore.Integrations.Models;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.Email.Azure;
@@ -25,12 +25,20 @@ public sealed class Startup
 
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddSignalOptionsChangeTokenSource<AzureEmailOptions>();
-
-        services.AddTransient<IConfigureOptions<AzureEmailOptions>, AzureEmailOptionsConfiguration>();
-
         services.AddEmailProviderOptionsConfiguration<AzureEmailProviderOptionsConfigurations>()
-            .AddSiteDisplayDriver<AzureEmailSettingsDisplayDriver>();
+            .AddDisplayDriver<Integration, AzureEmailIntegrationDisplayDriver>()
+            .AddDataMigration<AzureEmailIntegrationMigrations>();
+
+        services.AddIntegrationCredential<AzureEmailIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = AzureEmailConstants.ProviderName;
+            credential.SettingsName = nameof(AzureEmailSettings);
+            credential.ValueProperty = nameof(AzureEmailSettings.ConnectionString);
+            credential.SecretNameProperty = nameof(AzureEmailSettings.ConnectionStringSecretName);
+            credential.ProtectorName = AzureEmailConstants.ProtectorName;
+            credential.SecretNamePrefix = AzureEmailConstants.SecretNamePrefix;
+            credential.DisplayName = S["Connection string"];
+        });
 
         services.AddOptions<DefaultAzureEmailOptions>().Configure<ShellSettings, ILoggerFactory>((options, shellSettings, loggerFactory) =>
         {
@@ -45,14 +53,5 @@ public sealed class Startup
 
             options.IsEnabled = options.ConfigurationExists();
         });
-    }
-}
-
-[RequireFeatures("OrchardCore.Secrets")]
-public sealed class SecretsStartup : StartupBase
-{
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        services.AddDisplayDriver<SecretMigration, AzureEmailSecretMigrationDisplayDriver>();
     }
 }

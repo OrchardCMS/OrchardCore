@@ -82,7 +82,7 @@ Administrators can see the limits in **Settings → Media → Options**: **Allow
 
 ## Emails aren't sent
 
-1. **Is a provider set up?** Open **Settings → Communication → Email**. A provider must be enabled on its tab and picked in **Default provider**. *No email providers are currently enabled.* means an administrator must first turn on a provider feature, such as **SMTP Email Provider**.
+1. **Is a provider set up?** Open **Tools → Integrations**: an email integration, such as an SMTP server, must be there and enabled. Then open **Settings → Communication → Email** and check it is picked in **Default provider**. *No email providers are currently enabled.* means no email integration is enabled yet: see [Integrations](administration/integrations.md#add-an-integration).
 2. **Send a test.** In **Tools → Testing → Email Test**, send an email to yourself. *Unable to send the message using the selected provider.* means the provider's details are wrong or its server refused; check them with IT.
 3. **Check the spam folder** of the recipient.
 4. **From a workflow?** Open **Design → Workflows**, click **Instances**, and open the run: if **Send Email** took its **Failed** outcome, the problem is the provider; if the workflow never ran, check it's published and enabled.

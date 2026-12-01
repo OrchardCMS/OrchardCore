@@ -1,0 +1,29 @@
+@model IntegrationSummaryViewModel
+
+@* The integrations defined in the configuration of the tenant can't be enabled or disabled from the admin. *@
+@if (Model.Integration.IsReadOnly)
+{
+}
+else if (Model.Integration.IsEnabled)
+{
+    <a asp-action="Disable"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-id="@Model.Integration.Id"
+       class="dropdown-item btn-sm"
+       data-title="@T["Disable Integration"]"
+       data-message="@T["The integration will no longer be used until it's enabled again. Continue?"]"
+       data-ok-text="@T["Yes"]"
+       data-cancel-text="@T["No"]"
+       data-ok-class="btn-primary"
+       data-url-af="UnsafeUrl">@T["Disable"]</a>
+}
+else
+{
+    <a asp-action="Enable"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-id="@Model.Integration.Id"
+       class="dropdown-item btn-sm"
+       data-url-af="UnsafeUrl">@T["Enable"]</a>
+}

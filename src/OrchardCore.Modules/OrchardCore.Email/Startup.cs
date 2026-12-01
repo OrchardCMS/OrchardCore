@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Email.Drivers;
+using OrchardCore.Email.Handlers;
 using OrchardCore.Email.Migrations;
 using OrchardCore.Email.Services;
 using OrchardCore.Email.ViewModels;
@@ -24,6 +25,17 @@ public sealed class Startup : StartupBase
             .AddNavigationProvider<AdminMenu>();
 
         services.AddDataMigration<EmailMigrations>();
+
+        // The email providers are offered as integrations of the 'Email' type.
+        services
+            .AddIntegrationType<EmailIntegrationHandler>(EmailConstants.IntegrationType, (type, S) =>
+            {
+                type.DisplayName = S["Email"];
+                type.Description = S["Services that send the email of the site, such as notifications and password resets."];
+                type.Icon = "fa-solid fa-envelope";
+                type.Position = 10;
+            })
+            .AddIntegrationHandler<EmailIntegrationHandler>();
 
         // Builds the editor of the test email page.
         services.AddDisplayDriver<EmailTestViewModel, EmailTestDisplayDriver>();

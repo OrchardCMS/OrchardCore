@@ -2,40 +2,46 @@
 
 This feature provides SMS providers for sending SMS through [Azure Communication Services SMS](https://learn.microsoft.com/en-us/azure/communication-services/concepts/sms/concepts).
 
-## **Azure Communication Services** Provider Configuration
+## Azure Communication Services integrations
 
-Enabling this feature will introduce a new tab labeled **Azure Communication Services** within the SMS settings, allowing you to configure the service. To access these settings from the admin dashboard, navigate to **Settings → Communication → SMS** and click on the **Azure Communication Services** tab. The following are the available settings.
+The feature is the **Azure Communication Services SMS** integration provider (`OrchardCore.Sms.Azure`), of the `Sms` type. Add an integration from **Tools → Integrations**, see [SMS](../../../user-manual/settings/sms.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). Each integration registers an SMS provider, keyed by its identifier and named after it. The `DefaultAzure` provider is set in the configuration, see below.
 
-| Provider       | Description                                                                                                                               |
-|----------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| `Azure`        | This provider enables tenant-specific Azure Communication Services for sending SMS. Configure the SMS settings to activate this provider. |
-| `DefaultAzure` | This provider sets default Azure Communication Service configurations for all tenants.                                                    |
+The settings of an integration are stored as `AzureSmsSettings`:
 
+| Property | Type | Description |
+| --- | --- | --- |
+| `PhoneNumber` | String | The phone number to send SMS messages from. **Required.** |
+| `ConnectionString` | String | The Azure Communication Services connection string, protected with Data Protection (written in clear text in the configuration). |
+| `ConnectionStringSecretName` | String | The name of a secret holding the connection string, used instead of `ConnectionString`. |
 
 ## Recipe Configuration
 
-Azure SMS settings can be configured using the `Settings` recipe step:
+Azure Communication Services integrations are created with the `Integrations` recipe step, see [Integrations](../Integrations/README.md#recipes):
 
 ```json
 {
   "steps": [
     {
-      "name": "settings",
-      "AzureSmsSettings": {
-        "IsEnabled": true,
-        "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=...",
-        "PhoneNumber": "+1234567890"
-      }
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Name": "Azure SMS",
+          "ProviderName": "OrchardCore.Sms.Azure",
+          "Properties": {
+            "AzureSmsSettings": {
+              "PhoneNumber": "+1234567890",
+              "ConnectionStringSecretName": "AzureSms.ConnectionString"
+            }
+          }
+        }
+      ]
     }
   ]
 }
 ```
 
-| Property           | Type    | Description                                                       |
-|--------------------|---------|-------------------------------------------------------------------|
-| `IsEnabled`        | Boolean | Whether the Azure SMS provider is enabled.                        |
-| `ConnectionString` | String  | The Azure Communication Services connection string. **Required.** |
-| `PhoneNumber`      | String  | The phone number to send SMS messages from. **Required.**         |
+!!! note
+    The Azure settings used to be kept in the site settings, as `AzureSmsSettings` set by the `Settings` recipe step. When a site is upgraded, they are moved to an integration named **Azure Communication Services SMS**, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
 
 ## **Default Azure Communication Services** Provider Configuration
 

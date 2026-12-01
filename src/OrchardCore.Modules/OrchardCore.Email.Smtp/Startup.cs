@@ -2,14 +2,15 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Email.Smtp.Drivers;
 using OrchardCore.Email.Smtp.Extensions;
+using OrchardCore.Email.Smtp.Migrations;
 using OrchardCore.Email.Smtp.Services;
-using OrchardCore.Environment.Options;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
-using OrchardCore.Modules;
+using OrchardCore.Integrations.Models;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.Email.Smtp;
@@ -26,10 +27,21 @@ public sealed class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddSmtpEmailProvider()
-            .AddSiteDisplayDriver<SmtpSettingsDisplayDriver>()
-            .AddSignalOptionsChangeTokenSource<SmtpOptions>()
-            .AddTransient<IConfigureOptions<SmtpOptions>, SmtpOptionsConfiguration>()
+            .AddScoped<SmtpIntegrationOptionsFactory>()
+            .AddDisplayDriver<Integration, SmtpIntegrationDisplayDriver>()
+            .AddDataMigration<SmtpIntegrationMigrations>()
             .AddTransient<IPostConfigureOptions<DefaultSmtpOptions>, DefaultSmtpOptionsConfiguration>();
+
+        services.AddIntegrationCredential<SmtpIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = SmtpIntegrationConstants.ProviderName;
+            credential.SettingsName = nameof(SmtpSettings);
+            credential.ValueProperty = nameof(SmtpSettings.Password);
+            credential.SecretNameProperty = nameof(SmtpSettings.PasswordSecretName);
+            credential.ProtectorName = SmtpIntegrationConstants.ProtectorName;
+            credential.SecretNamePrefix = SmtpIntegrationConstants.SecretNamePrefix;
+            credential.DisplayName = S["Password"];
+        });
 
         services.AddOptions<DefaultSmtpOptions>().Configure<ShellSettings, ILoggerFactory>((options, shellSettings, loggerFactory) =>
         {
@@ -43,14 +55,5 @@ public sealed class Startup
 
             options.IsEnabled = options.ConfigurationExists();
         });
-    }
-}
-
-[RequireFeatures("OrchardCore.Secrets")]
-public sealed class SecretsStartup : StartupBase
-{
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        services.AddDisplayDriver<SecretMigration, SmtpSecretMigrationDisplayDriver>();
     }
 }

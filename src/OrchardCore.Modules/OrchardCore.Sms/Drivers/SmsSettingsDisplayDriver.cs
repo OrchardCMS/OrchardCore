@@ -41,7 +41,7 @@ public sealed class SmsSettingsDisplayDriver : SiteDisplayDriver<SmsSettings>
             model.DefaultProvider = settings.DefaultProviderName;
             model.Providers = _smsProviderOptions.CurrentValue.Providers
             .Where(entry => entry.Value.IsEnabled)
-            .Select(entry => new SelectListItem(entry.Key, entry.Key))
+            .Select(entry => new SelectListItem(entry.Value.DisplayName ?? entry.Key, entry.Key))
             .OrderBy(item => item.Text)
             .ToArray();
 

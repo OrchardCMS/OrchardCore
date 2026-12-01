@@ -7,7 +7,7 @@ description: Run the site behind the scenes - turn features on, set up sites and
 
 This section is for the people who run the site behind the scenes: they decide which features are on, set up new sites, copy content and settings from one site to another, and keep an eye on what happens. It is mostly for **administrators**. Some pages, such as developer tools and secrets, are best handled together with your developer or IT team.
 
-Most of these screens are under **Tools** in the admin menu: **Tools → Features**, **Tools → Recipes**, **Tools → Deployments**, **Tools → Audit Trail**, **Tools → Background Tasks**, **Tools → URL Rewriting**, **Tools → Admin Menus** and **Tools → Security** (secrets). The dashboard is the first page of the admin. Tenants are under **Multi-Tenancy**. A new site or tenant shows its own setup screen.
+Most of these screens are under **Tools** in the admin menu: **Tools → Features**, **Tools → Integrations**, **Tools → Recipes**, **Tools → Deployments**, **Tools → Audit Trail**, **Tools → Background Tasks**, **Tools → URL Rewriting**, **Tools → Admin Menus** and **Tools → Security** (secrets). The dashboard is the first page of the admin. Tenants are under **Multi-Tenancy**. A new site or tenant shows its own setup screen.
 
 ## I want to…
 
@@ -15,6 +15,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 | --- | --- |
 | Turn a feature on or off | [Features](../getting-started/features.md#turn-a-feature-on) |
 | Find which page of this manual covers a feature | [Features](../getting-started/features.md#which-page-covers-each-feature) |
+| Connect the site to an email or text message service, or add a second one | [Integrations](integrations.md#add-an-integration) |
 | Set up a new site and choose a starter recipe | [Set up a site](../getting-started/setting-up-a-site.md#choose-a-recipe) |
 | Run a second, separate site from the same installation | [Tenants](tenants.md#add-a-tenant) |
 | Limit the features a tenant may turn on | [Tenants](tenants.md#limit-the-features-of-a-tenant) |
@@ -32,6 +33,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 ## Pages in this section
 
 - [Features](../getting-started/features.md): turn features on and off, dependencies, and the page for every feature.
+- [Integrations](integrations.md): connect the site to external services, such as email and text message services.
 - [Set up a site](../getting-started/setting-up-a-site.md): the setup screen, the starter recipes and the super user.
 - [Tenants](tenants.md): several separate sites from one installation, and feature profiles.
 - [Recipes](recipes.md): the recipes your site offers, and running one.

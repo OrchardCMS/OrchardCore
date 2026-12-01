@@ -1,0 +1,18 @@
+@model IntegrationSummaryViewModel
+
+@if (Model.Provider is not null)
+{
+    <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Type"]">
+        <i class="@(string.IsNullOrEmpty(Model.Provider.Type.Icon) ? "fa-solid fa-plug" : Model.Provider.Type.Icon) text-secondary me-1" aria-hidden="true"></i>@(Model.Provider.Type.DisplayName?.Value ?? Model.Provider.Type.Name)
+    </span>
+
+    <span class="badge ta-badge bg-warning-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Provider"]">
+        <i class="@(string.IsNullOrEmpty(Model.Provider.Icon) ? "fa-solid fa-plug" : Model.Provider.Icon) text-secondary me-1" aria-hidden="true"></i>@Model.Provider.DisplayName
+    </span>
+}
+else
+{
+    <span class="badge ta-badge bg-danger-subtle fw-normal" data-bs-toggle="tooltip" title="@T["The provider of this integration isn't available. Enable the feature exposing its type of integrations."]">
+        <i class="fa-solid fa-triangle-exclamation text-secondary me-1" aria-hidden="true"></i>@Model.Integration.ProviderName
+    </span>
+}

@@ -1,0 +1,296 @@
+# Integrations (`OrchardCore.Integrations`)
+
+The Integrations module connects a site to external services, such as an SMTP server sending its email or a Twilio account sending its text messages. Each connection is an **integration**: a named and configured instance of an **integration provider**. Administrators add and configure integrations under **Tools → Integrations**, see [Integrations](../../../user-manual/administration/integrations.md) in the User Manual.
+
+## Concepts
+
+| Concept | What it is | Where it comes from |
+| --- | --- | --- |
+| Integration type | A kind of service a feature consumes, such as `Email` or `Sms`, with a display name, a description and an icon. | Registered by the feature that consumes the integrations, e.g. the **Email** feature exposes the `Email` type. |
+| Integration provider | The code that talks to one service, such as SMTP, Twilio or Azure Communication Services. | A feature declared with the `IntegrationProvider` manifest attribute. |
+| Integration | A named instance of a provider, with its own settings and its own enabled state. A provider can have any number of integrations, e.g. one SMTP server for transactional email and another one for newsletters. | Created from the admin, by the `Integrations` recipe step, or defined in the `OrchardCore:Integrations` configuration section. |
+
+Integrations are data, kept apart from the features:
+
+- A provider is a feature only because its code is in a module that has to be loaded. Provider features aren't listed on the **Tools → Features** page. They are enabled automatically, with the features they depend on, when an integration of the provider is added from the admin, imported by a recipe, or defined in the configuration.
+- The settings of an integration are stored in the integration, not in the site settings, and an integration is enabled or disabled on its own, without enabling or disabling any feature and without reloading the tenant.
+- The Integrations page lists the providers whose type is exposed by an enabled feature: enabling the **Email** feature makes the email providers available.
+
+## Integration types
+
+A feature consuming integrations exposes their type with `AddIntegrationType<TLocalizer>()`. The localizer of `TLocalizer` translates the display name and the description:
+
+```csharp
+services.AddIntegrationType<EmailIntegrationHandler>(EmailConstants.IntegrationType, (type, S) =>
+{
+    type.DisplayName = S["Email"];
+    type.Description = S["Services that send the email of the site, such as notifications and password resets."];
+    type.Icon = "fa-solid fa-envelope";
+    type.Position = 10;
+});
+```
+
+The types are kept in `IntegrationOptions.Types`. The types shipped with Orchard Core are:
+
+| Type | Exposed by | Providers |
+| --- | --- | --- |
+| `Email` | **Email** (`OrchardCore.Email`) | **SMTP** (`OrchardCore.Email.Smtp`), **Azure Communication Services Email** (`OrchardCore.Email.Azure`) |
+| `Sms` | **SMS** (`OrchardCore.Sms`) | **Twilio** (`OrchardCore.Sms.Twilio`), **Azure Communication Services SMS** (`OrchardCore.Sms.Azure`) |
+
+## Declaring a provider
+
+A provider is declared in the manifest of its module with the `IntegrationProvider` attribute, which derives from the `Feature` attribute and takes the same properties, plus the type of its integrations and an icon:
+
+```csharp
+[assembly: IntegrationProvider(
+    Id = "MyCompany.Email.SendGrid",
+    Name = "SendGrid",
+    Description = "Sends email through a SendGrid account.",
+    IntegrationType = EmailConstants.IntegrationType,
+    Icon = "fa-solid fa-paper-plane",
+    Category = "Communication",
+    Dependencies =
+    [
+        EmailConstants.FeatureId,
+        IntegrationConstants.FeatureId,
+    ]
+)]
+```
+
+- The identifier of the feature is the technical name of the provider, stored in `Integration.ProviderName`.
+- `feature.IsIntegrationProvider()` and `feature.GetIntegrationProvider()` tell whether an `IFeatureInfo` is a provider.
+- A provider can live in the same module as other features: Twilio is the `OrchardCore.Sms.Twilio` feature of the SMS module, registered by a startup class with `[Feature(TwilioConstants.ProviderName)]`.
+
+## The configuration screen
+
+An integration is configured with one editor, built by the display drivers of `Integration`. The Integrations module renders the name and the enabled state of every integration, and each provider renders its own settings with a `DisplayDriver<Integration>` that only handles its integrations:
+
+```csharp
+internal sealed class SendGridIntegrationDisplayDriver : DisplayDriver<Integration>
+{
+    // Every driver of the integration editor shares its prefix, so the settings are bound under their own name.
+    protected override void BuildPrefix(Integration model, string htmlFieldPrefix)
+    {
+        base.BuildPrefix(model, htmlFieldPrefix);
+        Prefix += "." + nameof(SendGridSettings);
+    }
+
+    public override IDisplayResult Edit(Integration integration, BuildEditorContext context)
+    {
+        if (integration.ProviderName != "MyCompany.Email.SendGrid")
+        {
+            return null;
+        }
+
+        var settings = integration.As<SendGridSettings>();
+
+        return Initialize<SendGridSettingsViewModel>("SendGridSettings_Edit", model => model.ApiKey = ...)
+            .Location(l => l.Zone("Content", "5").Card(S["SendGrid account"], "10"));
+    }
+
+    public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)
+    {
+        // Bind and validate the view model, then store the settings in the integration.
+        integration.Put(settings);
+
+        return Edit(integration, context);
+    }
+}
+```
+
+Register it in the startup of the provider feature: `services.AddDisplayDriver<Integration, SendGridIntegrationDisplayDriver>()`.
+
+## Using integrations at runtime
+
+| Service | Lifetime | Use it to |
+| --- | --- | --- |
+| `IIntegrationStore` | Singleton | Read the integrations from the cache, e.g. from an options configuration. The returned instances are shared and must not be changed. |
+| `IIntegrationManager` | Scoped | Create, validate, update and delete integrations, invoking the handlers. `FindByIdAsync()` returns a copy that can be changed. |
+| `IIntegrationProviderManager` | Scoped | List the available providers, and enable the feature of a provider. |
+| `IIntegrationHandler` | Scoped | React to the life cycle of integrations, registered with `AddIntegrationHandler<THandler>()`. Derive from `IntegrationHandlerBase`. |
+
+A consuming feature usually turns each integration of its type into a service of its own. The email providers, for instance, register one email provider per integration, keyed by the identifier of the integration, which the **Default provider** of the email settings references:
+
+```csharp
+public void Configure(EmailProviderOptions options)
+{
+    foreach (var integration in _integrationStore.GetAllAsync().GetAwaiter().GetResult())
+    {
+        if (integration.ProviderName != SmtpIntegrationConstants.ProviderName)
+        {
+            continue;
+        }
+
+        options.TryAddProvider(integration.Id, new EmailProviderTypeOptions(typeof(SmtpEmailProvider))
+        {
+            IsEnabled = integration.IsEnabled,
+            Factory = serviceProvider => ActivatorUtilities.CreateInstance<SmtpEmailProvider>(serviceProvider, integration),
+        });
+    }
+}
+```
+
+The Email and SMS features refresh their provider options with an `IIntegrationHandler` when one of their integrations is created, updated or deleted, so a change applies without reloading the tenant. The first enabled integration of a type also becomes its default provider.
+
+## Credentials and secrets
+
+A provider keeps its credentials protected with Data Protection in the settings of its integrations, or references a secret of the [Secrets](../Secrets/README.md) module. Describing a credential with `AddIntegrationCredential<TLocalizer>()` lets the **Tools → Security → Migrate Secrets** page move it to a secret, and lets a credential be written in clear text in the configuration:
+
+```csharp
+services.AddIntegrationCredential<SmtpIntegrationDisplayDriver>((credential, S) =>
+{
+    credential.ProviderName = SmtpIntegrationConstants.ProviderName;
+    credential.SettingsName = nameof(SmtpSettings);
+    credential.ValueProperty = nameof(SmtpSettings.Password);
+    credential.SecretNameProperty = nameof(SmtpSettings.PasswordSecretName);
+    credential.ProtectorName = SmtpIntegrationConstants.ProtectorName;
+    credential.SecretNamePrefix = SmtpIntegrationConstants.SecretNamePrefix;
+    credential.DisplayName = S["Password"];
+});
+```
+
+The secret suggested for a credential is named after the provider, the integration and the credential, e.g. `Smtp.Company-SMTP.Password`.
+
+| Provider | Settings | Credential | Secret reference |
+| --- | --- | --- | --- |
+| `OrchardCore.Email.Smtp` | `SmtpSettings` | `Password` | `PasswordSecretName` |
+| `OrchardCore.Email.Azure` | `AzureEmailSettings` | `ConnectionString` | `ConnectionStringSecretName` |
+| `OrchardCore.Sms.Twilio` | `TwilioSettings` | `AuthToken` | `AuthTokenSecretName` |
+| `OrchardCore.Sms.Azure` | `AzureSmsSettings` | `ConnectionString` | `ConnectionStringSecretName` |
+
+## Configuration
+
+Integrations can be defined in the configuration of a tenant, in the `OrchardCore:Integrations` section, one entry per integration keyed by its identifier. They are listed on the Integrations page, can't be changed or deleted from the admin, and their providers are enabled when the tenant starts:
+
+```json
+{
+  "OrchardCore": {
+    "Integrations": {
+      "transactional-smtp": {
+        "Name": "Transactional email",
+        "ProviderName": "OrchardCore.Email.Smtp",
+        "IsEnabled": true,
+        "Properties": {
+          "SmtpSettings": {
+            "DefaultSender": "noreply@example.com",
+            "Host": "smtp.example.com",
+            "Port": 587,
+            "RequireCredentials": true,
+            "UserName": "smtp-user",
+            "Password": "smtp-password"
+          }
+        }
+      },
+      "support-sms": {
+        "Name": "Support line",
+        "ProviderName": "OrchardCore.Sms.Twilio",
+        "Properties": {
+          "TwilioSettings": {
+            "PhoneNumber": "+15555550100",
+            "AccountSID": "AC00000000000000000000000000000000",
+            "AuthTokenSecretName": "Twilio.SupportLine.AuthToken"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+| Property | Description |
+| --- | --- |
+| `Name` | The name of the integration, unique within the tenant. Defaults to its identifier. |
+| `ProviderName` | Required. The technical name of the provider. |
+| `IsEnabled` | Whether the integration is enabled. Defaults to `true`. |
+| `Properties` | The settings of the integration, one object per settings type of the provider, with the properties documented by the provider. |
+
+A credential described with `AddIntegrationCredential()` is written in clear text, and protected when it's read, or referenced with the name of a secret. Credentials are sensitive values: provide them through user secrets, environment variables or a key vault rather than `appsettings.json`, e.g. `OrchardCore__Integrations__transactional-smtp__Properties__SmtpSettings__Password`.
+
+The Email and SMS providers also keep their configuration-only default providers, such as the `OrchardCore:Email:Smtp` section, which register a provider named `DefaultSMTP` once the SMTP provider is enabled.
+
+## Recipes
+
+The `Integrations` recipe step creates or updates integrations, and enables the features of their providers. An integration is matched by its `Id` when one is given, then by its `Name`:
+
+```json
+{
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [ "OrchardCore.Email" ]
+    },
+    {
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Id": "transactional-smtp",
+          "Name": "Transactional email",
+          "ProviderName": "OrchardCore.Email.Smtp",
+          "IsEnabled": true,
+          "Properties": {
+            "SmtpSettings": {
+              "DefaultSender": "noreply@example.com",
+              "Host": "smtp.example.com",
+              "Port": 587,
+              "RequireCredentials": true,
+              "UserName": "smtp-user",
+              "PasswordSecretName": "Smtp.Transactional.Password"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+The step stores the settings as they are written. Credentials are expected protected with the Data Protection keys of the tenant, as a deployment plan exports them, so a recipe written by hand references them with secrets, as the `PasswordSecretName` above.
+
+The step needs the **Integrations** feature: enable a feature consuming integrations, such as **Email**, in an earlier step.
+
+## Deployment
+
+The **All Integrations** deployment step exports the integrations created from the admin and by recipes, with their settings, as an `Integrations` recipe step. The integrations of the configuration aren't exported. Credentials are exported as they are stored: protected with the keys of the source tenant, or as references to secrets, so that integrations moved to another environment are best configured with secrets.
+
+## Permissions
+
+| Permission | Description |
+| --- | --- |
+| `ManageIntegrations` | *Manage integrations*: add, configure, enable, disable and delete integrations. Granted to the Administrator role. |
+
+## Migrating from settings to integrations
+
+The SMTP, Azure Communication Services Email, Twilio and Azure Communication Services SMS providers used to be configured in the site settings, under **Settings → Communication → Email** and **Settings → Communication → SMS**. When a site is upgraded:
+
+1. The **Email** and **SMS** features enable the **Integrations** feature, which they depend on.
+2. The SMS feature enables the **Twilio** provider (`OrchardCore.Sms.Twilio`), which used to be part of it, when Twilio settings exist.
+3. Each provider creates an integration from its settings when they hold a configuration, named after the provider (**SMTP**, **Azure Communication Services**, **Twilio** or **Azure Communication Services SMS**), enabled when the provider was enabled. Credentials keep their protected values and their secret references.
+4. When the default email or SMS provider was the migrated provider (`SMTP`, `Azure` or `Twilio`), the new integration becomes the default provider.
+
+The site settings are left in place, so nothing is lost, but they are no longer read. Each migration runs once per tenant, and does nothing when the provider already has integrations. A provider whose settings were never configured gets no integration.
+
+Data migrations of other providers can do the same with `CreateIntegrationFromSiteSettingsAsync<TSettings>()` and `EnsureIntegrationsFeatureEnabledAsync()`, see `SmtpIntegrationMigrations`.
+
+## Which features are integrations
+
+A feature is an integration provider when it connects the site to one external service among others of the same kind, through settings an administrator enters, and when several configurations of it can make sense. The features of Orchard Core were reviewed with these rules:
+
+| Feature | Decision | Reason |
+| --- | --- | --- |
+| SMTP (`OrchardCore.Email.Smtp`) | Integration | An email service configured by administrators; several servers can be used. |
+| Azure Communication Services Email (`OrchardCore.Email.Azure`) | Integration | Same as SMTP. |
+| Twilio (`OrchardCore.Sms.Twilio`) | Integration | An SMS service; it was part of the SMS feature and became a provider of its own. |
+| Azure Communication Services SMS (`OrchardCore.Sms.Azure`) | Integration | Same as Twilio. |
+| Google, Microsoft Account, Microsoft Entra ID, Meta Login, GitHub and X sign-in, OpenID Connect Client | Candidates for an `Authentication` type | External identity providers configured by administrators. Each integration would be an authentication scheme, so they need the authentication options to be rebuilt when an integration changes; this is planned as a follow-up. |
+| Google Analytics, Google Tag Manager, Meta Pixel | Candidates for an `Analytics` type | Tracking scripts configured by administrators. |
+| ReCaptcha (`OrchardCore.ReCaptcha`) | Candidate for a `Captcha` type | A bot protection service, with other services (hCaptcha, Turnstile) to come. |
+| X (Twitter) Integration (`OrchardCore.Twitter`) | Candidate | An API client used by workflow activities. |
+| Elasticsearch, Azure AI Search | Candidates for a `Search` type | External search services, configured in the configuration today. Index profiles would reference an integration, which is a larger change. |
+| Lucene, Indexing, Search | Feature | Local functionality, without an external service. |
+| Azure Media Storage, Amazon Media Storage, their image caches | Feature | Hosting choices made by the host, read when the tenant starts. |
+| Redis, SignalR backplanes, Azure Blob data protection, Azure shells configuration | Feature | Infrastructure of the host. |
+| Secrets - Azure Key Vault | Feature | Already a secret store of the Secrets module, which has its own stores. |
+| ClamAV Antivirus Scanner | Feature | Infrastructure of the host. |
+| Data Pipelines - FTP and SFTP | Feature, for now | The connection is part of each pipeline step; they could use a `File transfer` type later. |
+| OpenID Connect Server, Management and Token Validation | Feature | The site acts as the service. |
+| Meta Social Plugins Widgets | Feature | Content widgets, without settings to connect to a service. |

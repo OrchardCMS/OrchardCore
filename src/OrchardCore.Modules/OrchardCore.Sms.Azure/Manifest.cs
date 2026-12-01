@@ -1,4 +1,7 @@
+using OrchardCore.Integrations;
 using OrchardCore.Modules.Manifest;
+using OrchardCore.Sms;
+using OrchardCore.Sms.Azure;
 
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
@@ -6,13 +9,16 @@ using OrchardCore.Modules.Manifest;
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
-[assembly: Feature(
+[assembly: IntegrationProvider(
+    Id = AzureSmsConstants.ProviderName,
     Name = "Azure Communication Services SMS",
-    Id = "OrchardCore.Sms.Azure",
-    Description = "Enables the ability to send SMS messages through Azure Communication Services (ACS).",
+    Description = "Sends SMS messages through Azure Communication Services (ACS).",
+    IntegrationType = SmsConstants.IntegrationType,
+    Icon = "fa-brands fa-microsoft",
+    Category = "Communication",
     Dependencies =
     [
-        "OrchardCore.Sms",
-    ],
-    Category = "Communication"
+        SmsConstants.FeatureId,
+        IntegrationConstants.FeatureId,
+    ]
 )]

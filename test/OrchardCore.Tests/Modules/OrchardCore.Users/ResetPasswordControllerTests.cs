@@ -3,6 +3,8 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Identity;
 using OrchardCore.Email;
 using OrchardCore.Email.Smtp.Services;
+using OrchardCore.Entities;
+using OrchardCore.Integrations;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.OrchardCore.Users;
 using OrchardCore.Users;
@@ -56,7 +58,11 @@ public class ResetPasswordControllerTests
 
             Assert.True(result.Succeeded);
 
-            pickupDirectory = scope.ServiceProvider.GetRequiredService<IOptions<SmtpOptions>>().Value.PickupDirectoryLocation;
+            var integration = await scope.ServiceProvider.GetRequiredService<IIntegrationStore>().FindByIdAsync(SmtpIntegrationId);
+            var smtpOptions = await scope.ServiceProvider.GetRequiredService<SmtpIntegrationOptionsFactory>()
+                .CreateAsync(integration.As<SmtpSettings>(), integration.IsEnabled);
+
+            pickupDirectory = smtpOptions.PickupDirectoryLocation;
         });
 
         var forgotPasswordGet = await context.Client.GetAsync("ForgotPassword", TestContext.Current.CancellationToken);
@@ -86,6 +92,8 @@ public class ResetPasswordControllerTests
 
         return HttpRequestHelper.CreatePostMessageWithCookies("ForgotPassword", data, response);
     }
+
+    private const string SmtpIntegrationId = "smtp";
 
     private static async Task<SiteContext> GetSiteContextAsync(bool enableSmtp = false)
     {
@@ -125,17 +133,31 @@ public class ResetPasswordControllerTests
 
             steps.Add(new JsonObject
             {
-                { "name", "settings" },
-                { nameof(SmtpSettings), JsonSerializer.SerializeToNode(new SmtpSettings
+                { "name", "Integrations" },
+                { "Integrations", new JsonArray(new JsonObject
                 {
-                    IsEnabled = true,
-                    DefaultSender = "noreply@orchardcore.com",
-                    DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory,
-                    PickupDirectoryLocation = "/",
+                    ["Id"] = SmtpIntegrationId,
+                    ["Name"] = "SMTP",
+                    ["ProviderName"] = "OrchardCore.Email.Smtp",
+                    ["IsEnabled"] = true,
+                    ["Properties"] = new JsonObject
+                    {
+                        [nameof(SmtpSettings)] = JsonSerializer.SerializeToNode(new SmtpSettings
+                        {
+                            DefaultSender = "noreply@orchardcore.com",
+                            DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory,
+                            PickupDirectoryLocation = "/",
+                        }),
+                    },
                 }) },
+            });
+
+            steps.Add(new JsonObject
+            {
+                { "name", "settings" },
                 { nameof(EmailSettings), JsonSerializer.SerializeToNode(new EmailSettings
                 {
-                    DefaultProviderName = SmtpEmailProvider.TechnicalName,
+                    DefaultProviderName = SmtpIntegrationId,
                 }) },
             });
         }
