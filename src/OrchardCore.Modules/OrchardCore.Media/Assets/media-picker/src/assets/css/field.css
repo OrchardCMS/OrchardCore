@@ -189,6 +189,8 @@
   border: 1px solid var(--oc-media-border-color);
   border-radius: var(--oc-media-border-radius);
   box-shadow: var(--oc-media-box-shadow-sm);
+  /* Above the fixed action bar of the admin, whose height TheAdmin publishes while the bar is fixed at the bottom. */
+  bottom: calc(var(--oc-action-bar-bottom-height, 0px) + 1rem);
 }
 
 .mf-upload-toast-header {
