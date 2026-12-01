@@ -364,22 +364,27 @@ const tagExistingImages = (editable: HTMLElement): number => {
     return paste;
 };
 
-// Returns the images a paste added: the images without a tag, or tagged by a later paste, which were added before it.
-// The tags of the paste and of the earlier ones are removed.
-const takeAddedImages = (editable: HTMLElement, paste: number): HTMLImageElement[] => {
-    const added: HTMLImageElement[] = [];
+// The number of pastes of each editor whose images are still to be looked for. The tags are kept until all of them
+// ran: a later paste only tags the images that aren't tagged yet, so removing the tags of an earlier paste first would
+// make the existing images look added to the later one.
+const pendingScans = new WeakMap<HTMLElement, number>();
 
-    editable.querySelectorAll<HTMLImageElement>("img").forEach((img) => {
-        const tag = Number(img.getAttribute(ExistingAttribute) ?? Number.POSITIVE_INFINITY);
-        if (tag > paste) {
-            added.push(img);
-        } else {
-            img.removeAttribute(ExistingAttribute);
-        }
-    });
+const startScan = (editable: HTMLElement) => pendingScans.set(editable, (pendingScans.get(editable) ?? 0) + 1);
 
-    return added;
+const endScan = (editable: HTMLElement) => {
+    const pending = Math.max(0, (pendingScans.get(editable) ?? 0) - 1);
+    pendingScans.set(editable, pending);
+
+    if (pending === 0) {
+        editable.querySelectorAll(`[${ExistingAttribute}]`).forEach((img) => img.removeAttribute(ExistingAttribute));
+    }
 };
+
+// Returns the images a paste added: the images without a tag, or tagged by a later paste, which were added before it.
+const takeAddedImages = (editable: HTMLElement, paste: number): HTMLImageElement[] =>
+    Array.from(editable.querySelectorAll<HTMLImageElement>("img")).filter(
+        (img) => Number(img.getAttribute(ExistingAttribute) ?? Number.POSITIVE_INFINITY) > paste,
+    );
 
 // The images a site can show have a web address: an http: or https: URL, or a URL without a scheme.
 const hasWebAddress = (img: HTMLImageElement) => {
@@ -589,6 +594,7 @@ const handlePastedHtmlImages = (
 ) => {
     const editable = editor.$ed[0] as HTMLElement;
     const added = takeAddedImages(editable, paste).filter((img) => config.mode === "Disabled" || !hasWebAddress(img));
+    endScan(editable);
 
     if (added.length === 0) {
         return;
@@ -643,7 +649,9 @@ const handlePaste = (editor: TrumbowygEditor, uploader: MediaPasteUploader, even
 
     if (!files) {
         // Trumbowyg queues its own timeout after the paste handlers, so the scan waits for a second one.
-        const paste = tagExistingImages(editor.$ed[0] as HTMLElement);
+        const editable = editor.$ed[0] as HTMLElement;
+        const paste = tagExistingImages(editable);
+        startScan(editable);
         setTimeout(() => setTimeout(() => handlePastedHtmlImages(editor, config, paste, uploader), 0), 0);
         return;
     }

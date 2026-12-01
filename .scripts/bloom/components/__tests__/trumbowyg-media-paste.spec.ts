@@ -931,3 +931,58 @@ describe("selection replaced by a paste, in the code view", () => {
         expect(textarea.value).toBe("<p>Selected text, edited</p>");
     });
 });
+
+describe("overlapping pastes", () => {
+    // A second paste holding text, before the images of the first one were looked for.
+    const pasteTwiceBeforeScans = (editable: HTMLElement) => {
+        pasteHtml(editable, "First", `<p>First<img src="${PngDataUrl}"></p>`);
+        pasteHtml(editable, "Second", `<p>Second<img src="${PngDataUrl}"></p>`);
+    };
+
+    it("leaves an existing image in Ignore mode", async () => {
+        const { uploader } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable, textarea } = createEditor(
+            $,
+            { "data-paste-image-mode": "Disabled" },
+            `<p>Existing<img id="existing" src="${PngDataUrl}"></p>`,
+        );
+
+        pasteTwiceBeforeScans(editable);
+        await waitForTimeouts();
+        await flush();
+
+        expect(editable.querySelector("#existing")).not.toBeNull();
+        expect(editable.querySelectorAll("img")).toHaveLength(1);
+        expect(editable.querySelectorAll("[data-oc-paste-existing]")).toHaveLength(0);
+        expect(textarea.value).not.toContain("data-oc-paste-existing");
+    });
+
+    it("uploads only the pasted images in Media mode", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes(), `<p>Existing<img id="existing" src="${PngDataUrl}"></p>`);
+
+        pasteTwiceBeforeScans(editable);
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).toHaveBeenCalledTimes(2);
+        expect(editable.querySelector("#existing")?.getAttribute("src")).toBe(PngDataUrl);
+        expect(editable.querySelectorAll("[data-oc-paste-existing]")).toHaveLength(0);
+    });
+
+    it("keeps the images a first paste linked to another site when a second paste follows", async () => {
+        const { uploader, upload } = createUploader();
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes());
+
+        pasteHtml(editable, "First", `<p>First<img id="linked" src="https://example.com/a.png"></p>`);
+        pasteHtml(editable, "Second", `<p>Second<img src="${PngDataUrl}"></p>`);
+        await waitForTimeouts();
+        await flush();
+
+        expect(upload).toHaveBeenCalledTimes(1);
+        expect(editable.querySelector("#linked")?.getAttribute("src")).toBe("https://example.com/a.png");
+    });
+});

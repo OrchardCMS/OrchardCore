@@ -123,6 +123,64 @@
                 "ContentTypePartSettings": { "Position": "0", "Editor": "" },
                 "PasteImageSettings": { "Mode": 1, "Folder": "../outside" }
               }
+            },
+            {
+              "PartName": "PasteHiddenPage",
+              "Name": "PasteHiddenPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteHiddenMarkdownPage",
+          "DisplayName": "Paste Hidden Markdown Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "C:/temp" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteSwitchPage",
+          "DisplayName": "Paste Switch Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "Trumbowyg" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteSwitchBackPage",
+          "DisplayName": "Paste Switch Back Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "../outside" }
+              }
             }
           ]
         },
@@ -163,6 +221,28 @@
         }
       ],
       "ContentParts": [
+        {
+          "Name": "PasteHiddenPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Summary",
+              "Settings": {
+                "ContentPartFieldSettings": { "DisplayName": "Summary", "Editor": "Monaco", "Position": "0" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "" }
+              }
+            },
+            {
+              "FieldName": "MarkdownField",
+              "Name": "Notes",
+              "Settings": {
+                "ContentPartFieldSettings": { "DisplayName": "Notes", "Editor": "", "Position": "1" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "C:/temp" }
+              }
+            }
+          ]
+        },
         {
           "Name": "PasteMediaPage",
           "Settings": {},

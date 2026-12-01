@@ -196,21 +196,89 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await page.CloseAsync();
     }
 
+    private static ILocator PasteMode(IPage page) => page.Locator("[id$='PasteImageSettingsDriver_Mode']");
+
+    private static ILocator PasteFolder(IPage page) => page.Locator("[id$='PasteImageSettingsDriver_Folder']");
+
+    private static ILocator TypePartEditor(IPage page) => page.Locator("[data-type-part-editor-select]");
+
     // The folder of an editor without the setting is hidden: an invalid one, e.g. saved by a recipe, must not block the
-    // save of the part settings with an error about a field that can't be seen.
-    [Fact]
-    public async Task SaveSettings_HiddenInvalidFolder_Succeeds()
+    // save of the settings with an error about a field that can't be seen. Each settings driver is covered.
+    [Theory]
+    [InlineData("/Admin/ContentTypes/PasteHiddenPage/ContentParts/HtmlBodyPart/Edit", "PasteHiddenPage")]
+    [InlineData("/Admin/ContentParts/PasteHiddenPage/Fields/Summary/Edit", "PasteHiddenPage")]
+    [InlineData("/Admin/ContentParts/PasteHiddenPage/Fields/Notes/Edit", "PasteHiddenPage")]
+    [InlineData("/Admin/ContentTypes/PasteHiddenMarkdownPage/ContentParts/MarkdownBodyPart/Edit", "PasteHiddenMarkdownPage")]
+    public async Task SaveSettings_HiddenInvalidFolder_Succeeds(string settingsUrl, string contentType)
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
 
-        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/PasteHiddenPage/ContentParts/HtmlBodyPart/Edit");
-        await Assertions.Expect(page.Locator("[id$='HtmlBodyPartPasteImageSettingsDriver_Mode']")).ToBeHiddenAsync();
+        await page.GotoAndAssertOkAsync(settingsUrl);
+        await Assertions.Expect(PasteMode(page)).ToBeHiddenAsync();
 
         await page.ClickSaveAsync();
 
-        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteHiddenPage$"));
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex($"/Admin/ContentTypes/Edit/{contentType}$"));
         await Assertions.Expect(page.Locator(".validation-summary-errors")).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+
+    // Switching to an editor without the setting hides an invalid folder typed before: the save succeeds, with the mode
+    // posted and the folder saved before.
+    [Fact]
+    public async Task SaveSettings_SwitchToHiddenEditorWithInvalidFolder_KeepsSavedFolder()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        const string SettingsUrl = "/Admin/ContentTypes/PasteSwitchPage/ContentParts/HtmlBodyPart/Edit";
+        await page.GotoAndAssertOkAsync(SettingsUrl);
+        await PasteMode(page).SelectOptionAsync("Media");
+        await PasteFolder(page).FillAsync("../outside");
+        await TypePartEditor(page).SelectOptionAsync(new SelectOptionValue { Value = string.Empty });
+        await Assertions.Expect(PasteMode(page)).ToBeHiddenAsync();
+
+        await page.ClickSaveAsync();
+
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteSwitchPage$"));
+
+        await page.GotoAndAssertOkAsync(SettingsUrl);
+        await Assertions.Expect(TypePartEditor(page)).ToHaveValueAsync(string.Empty);
+        await Assertions.Expect(PasteMode(page)).ToHaveValueAsync("Media");
+        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("upload/pasted");
+
+        await page.CloseAsync();
+    }
+
+    // Switching back to an editor with the setting shows the invalid folder again, which is then validated next to it.
+    [Fact]
+    public async Task SaveSettings_SwitchToVisibleEditorWithInvalidFolder_ShowsError()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        const string SettingsUrl = "/Admin/ContentTypes/PasteSwitchBackPage/ContentParts/HtmlBodyPart/Edit";
+        await page.GotoAndAssertOkAsync(SettingsUrl);
+        await TypePartEditor(page).SelectOptionAsync("Trumbowyg");
+        await Assertions.Expect(PasteFolder(page)).ToBeVisibleAsync();
+        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("../outside");
+
+        await page.ClickSaveAsync();
+
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex(Regex.Escape(SettingsUrl) + "$"));
+        await Assertions.Expect(PasteFolder(page)).ToBeVisibleAsync();
+        await Assertions.Expect(page.Locator(".field-validation-error")).ToContainTextAsync("The folder is required");
+
+        await PasteFolder(page).FillAsync("upload/fixed");
+        await page.ClickSaveAsync();
+
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteSwitchBackPage$"));
+
+        await page.GotoAndAssertOkAsync(SettingsUrl);
+        await Assertions.Expect(TypePartEditor(page)).ToHaveValueAsync("Trumbowyg");
+        await Assertions.Expect(PasteFolder(page)).ToHaveValueAsync("upload/fixed");
 
         await page.CloseAsync();
     }

@@ -44,7 +44,7 @@ internal sealed class HtmlFieldPasteImageSettingsDriver : ContentPartFieldDefini
                 : null;
 
             // The folder of an editor without the setting is hidden: it is validated only for the editors showing it.
-            var editor = await GetPostedEditorAsync(partFieldDefinition, context);
+            var editor = await context.GetPostedEditorAsync(partFieldDefinition);
             var validateFolder = editor is "Wysiwyg" or "Trumbowyg";
 
             if (PasteImageSettings.TryUpdate(model, saved, validateFolder, out var settings))
@@ -62,23 +62,5 @@ internal sealed class HtmlFieldPasteImageSettingsDriver : ContentPartFieldDefini
         }
 
         return Edit(partFieldDefinition, context);
-    }
-
-    // The editor selected on the page, posted next to the settings, or the saved one when it isn't posted.
-    private static async Task<string> GetPostedEditorAsync(ContentPartFieldDefinition definition, UpdatePartFieldEditorContext context)
-    {
-        var prefix = context.HtmlFieldPrefix ?? string.Empty;
-        var posted = new PostedEditor();
-
-        await context.Updater.TryUpdateModelAsync(posted, prefix, m => m.Editor);
-
-        var key = string.IsNullOrEmpty(prefix) ? nameof(PostedEditor.Editor) : $"{prefix}.{nameof(PostedEditor.Editor)}";
-
-        return context.Updater.ModelState.ContainsKey(key) ? posted.Editor ?? string.Empty : definition.Editor();
-    }
-
-    private sealed class PostedEditor
-    {
-        public string Editor { get; set; }
     }
 }
