@@ -52,6 +52,6 @@ public class SmtpEmailProvider : SmtpEmailProviderBase<SmtpOptions>
             return null;
         }
 
-        return await _optionsFactory.CreateAsync(integration.As<SmtpSettings>(), integration.IsEnabled);
+        return await _optionsFactory.CreateAsync(integration.GetOrCreate<SmtpSettings>(), integration.IsEnabled);
     }
 }

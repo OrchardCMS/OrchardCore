@@ -153,7 +153,7 @@ public class SmtpIntegrationTests
             Assert.Equal("SMTP", integration.Name);
             Assert.True(integration.IsEnabled);
 
-            var settings = integration.As<SmtpSettings>();
+            var settings = integration.GetOrCreate<SmtpSettings>();
             Assert.Equal("legacy@example.com", settings.DefaultSender);
             Assert.Equal("smtp.example.com", settings.Host);
             Assert.Equal(587, settings.Port);

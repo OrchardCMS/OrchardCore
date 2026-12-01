@@ -60,7 +60,7 @@ public class AzureEmailProvider : AzureEmailProviderBase<AzureEmailOptions>
             return null;
         }
 
-        var settings = integration.As<AzureEmailSettings>();
+        var settings = integration.GetOrCreate<AzureEmailSettings>();
 
         var options = new AzureEmailOptions
         {

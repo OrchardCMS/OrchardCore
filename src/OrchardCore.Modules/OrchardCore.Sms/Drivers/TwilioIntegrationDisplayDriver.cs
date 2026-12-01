@@ -52,7 +52,7 @@ internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration
             return null;
         }
 
-        var settings = integration.As<TwilioSettings>();
+        var settings = integration.GetOrCreate<TwilioSettings>();
 
         return Initialize<TwilioSettingsViewModel>("TwilioSettings_Edit", model =>
         {
@@ -70,7 +70,7 @@ internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration
             return null;
         }
 
-        var settings = integration.As<TwilioSettings>();
+        var settings = integration.GetOrCreate<TwilioSettings>();
         var model = new TwilioSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);

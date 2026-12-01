@@ -48,7 +48,7 @@ internal sealed class AzureEmailIntegrationDisplayDriver : DisplayDriver<Integra
             return null;
         }
 
-        var settings = integration.As<AzureEmailSettings>();
+        var settings = integration.GetOrCreate<AzureEmailSettings>();
 
         return Initialize<AzureEmailSettingsViewModel>("AzureEmailSettings_Edit", model =>
         {
@@ -65,7 +65,7 @@ internal sealed class AzureEmailIntegrationDisplayDriver : DisplayDriver<Integra
             return null;
         }
 
-        var settings = integration.As<AzureEmailSettings>();
+        var settings = integration.GetOrCreate<AzureEmailSettings>();
         var model = new AzureEmailSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);

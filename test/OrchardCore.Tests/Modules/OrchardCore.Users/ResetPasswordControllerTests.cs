@@ -60,7 +60,7 @@ public class ResetPasswordControllerTests
 
             var integration = await scope.ServiceProvider.GetRequiredService<IIntegrationStore>().FindByIdAsync(SmtpIntegrationId);
             var smtpOptions = await scope.ServiceProvider.GetRequiredService<SmtpIntegrationOptionsFactory>()
-                .CreateAsync(integration.As<SmtpSettings>(), integration.IsEnabled);
+                .CreateAsync(integration.GetOrCreate<SmtpSettings>(), integration.IsEnabled);
 
             pickupDirectory = smtpOptions.PickupDirectoryLocation;
         });

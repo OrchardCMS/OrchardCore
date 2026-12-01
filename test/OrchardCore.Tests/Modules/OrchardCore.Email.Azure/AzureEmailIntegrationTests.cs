@@ -57,7 +57,7 @@ public class AzureEmailIntegrationTests
 
             Assert.True(integration.IsEnabled);
 
-            var settings = integration.As<AzureEmailSettings>();
+            var settings = integration.GetOrCreate<AzureEmailSettings>();
             Assert.Equal("legacy@example.com", settings.DefaultSender);
             Assert.Equal(protectedConnectionString, settings.ConnectionString);
 

@@ -30,7 +30,7 @@ namespace OrchardCore.Integrations.Recipes;
 /// </remarks>
 public sealed class IntegrationsStep : NamedRecipeStepHandler
 {
-    public const string StepName = "Integrations";
+    public const string RecipeStepName = "Integrations";
 
     private readonly IIntegrationManager _integrationManager;
     private readonly IExtensionManager _extensionManager;
@@ -43,7 +43,7 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
         IExtensionManager extensionManager,
         IShellFeaturesManager shellFeaturesManager,
         IStringLocalizer<IntegrationsStep> stringLocalizer)
-        : base(StepName)
+        : base(RecipeStepName)
     {
         _integrationManager = integrationManager;
         _extensionManager = extensionManager;

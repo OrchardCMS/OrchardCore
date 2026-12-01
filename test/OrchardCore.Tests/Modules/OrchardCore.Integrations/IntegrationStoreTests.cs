@@ -93,7 +93,7 @@ public class IntegrationStoreTests
         Assert.Equal("marketing", integration.Name);
         Assert.False(integration.IsEnabled);
 
-        var settings = integration.As<TestSettings>();
+        var settings = integration.GetOrCreate<TestSettings>();
         Assert.Equal("smtp.example.com", settings.Host);
         Assert.Equal(587, settings.Port);
         Assert.True(settings.RequireCredentials);

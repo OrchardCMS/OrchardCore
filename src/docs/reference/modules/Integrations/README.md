@@ -82,7 +82,7 @@ internal sealed class SendGridIntegrationDisplayDriver : DisplayDriver<Integrati
             return null;
         }
 
-        var settings = integration.As<SendGridSettings>();
+        var settings = integration.GetOrCreate<SendGridSettings>();
 
         return Initialize<SendGridSettingsViewModel>("SendGridSettings_Edit", model => model.ApiKey = ...)
             .Location(l => l.Zone("Content", "5").Card(S["SendGrid account"], "10"));

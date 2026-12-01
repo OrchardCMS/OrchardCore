@@ -35,7 +35,7 @@ public sealed class TwilioOptionsFactory
     {
         ArgumentNullException.ThrowIfNull(integration);
 
-        var settings = integration.As<TwilioSettings>();
+        var settings = integration.GetOrCreate<TwilioSettings>();
 
         var options = new TwilioOptions
         {

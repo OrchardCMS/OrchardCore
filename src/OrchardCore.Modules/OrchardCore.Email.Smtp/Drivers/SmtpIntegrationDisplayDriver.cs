@@ -49,7 +49,7 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
             return null;
         }
 
-        var settings = integration.As<SmtpSettings>();
+        var settings = integration.GetOrCreate<SmtpSettings>();
 
         return Initialize<SmtpSettingsViewModel>("SmtpSettings_Edit", model =>
         {
@@ -80,7 +80,7 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
             return null;
         }
 
-        var settings = integration.As<SmtpSettings>();
+        var settings = integration.GetOrCreate<SmtpSettings>();
         var model = new SmtpSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);

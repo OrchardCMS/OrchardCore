@@ -49,7 +49,7 @@ internal sealed class AzureSmsIntegrationDisplayDriver : DisplayDriver<Integrati
             return null;
         }
 
-        var settings = integration.As<AzureSmsSettings>();
+        var settings = integration.GetOrCreate<AzureSmsSettings>();
 
         return Initialize<AzureSettingsViewModel>("AzureSmsSettings_Edit", model =>
         {
@@ -66,7 +66,7 @@ internal sealed class AzureSmsIntegrationDisplayDriver : DisplayDriver<Integrati
             return null;
         }
 
-        var settings = integration.As<AzureSmsSettings>();
+        var settings = integration.GetOrCreate<AzureSmsSettings>();
         var model = new AzureSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);

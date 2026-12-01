@@ -123,7 +123,7 @@ public class TwilioIntegrationTests
             Assert.Equal("Twilio", integration.Name);
             Assert.True(integration.IsEnabled);
 
-            var settings = integration.As<TwilioSettings>();
+            var settings = integration.GetOrCreate<TwilioSettings>();
             Assert.Equal("+15555555555", settings.PhoneNumber);
             Assert.Equal("account-sid", settings.AccountSID);
             Assert.Equal(protectedToken, settings.AuthToken);

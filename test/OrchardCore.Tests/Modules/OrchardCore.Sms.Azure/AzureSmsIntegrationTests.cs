@@ -56,7 +56,7 @@ public class AzureSmsIntegrationTests
             var integration = Assert.Single(await manager.GetByProviderAsync(AzureSmsConstants.ProviderName));
 
             Assert.True(integration.IsEnabled);
-            Assert.Equal(protectedConnectionString, integration.As<AzureSmsSettings>().ConnectionString);
+            Assert.Equal(protectedConnectionString, integration.GetOrCreate<AzureSmsSettings>().ConnectionString);
 
             var smsSettings = await scope.ServiceProvider.GetRequiredService<ISiteService>().GetSettingsAsync<SmsSettings>();
             Assert.Equal(integration.Id, smsSettings.DefaultProviderName);

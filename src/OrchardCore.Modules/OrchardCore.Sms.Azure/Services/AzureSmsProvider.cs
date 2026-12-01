@@ -61,7 +61,7 @@ public sealed class AzureSmsProvider : AzureSmsProviderBase<AzureSmsOptions>
             return null;
         }
 
-        var settings = integration.As<AzureSmsSettings>();
+        var settings = integration.GetOrCreate<AzureSmsSettings>();
 
         var options = new AzureSmsOptions
         {

@@ -43,8 +43,8 @@ public sealed class AllIntegrationsDeploymentSource : DeploymentSourceBase<AllIn
 
         result.Steps.Add(new JsonObject
         {
-            ["name"] = IntegrationsStep.StepName,
-            [IntegrationsStep.StepName] = items,
+            ["name"] = IntegrationsStep.RecipeStepName,
+            [IntegrationsStep.RecipeStepName] = items,
         });
     }
 }

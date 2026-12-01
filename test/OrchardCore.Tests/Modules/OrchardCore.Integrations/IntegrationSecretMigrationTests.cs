@@ -51,11 +51,11 @@ public class IntegrationSecretMigrationTests
             It.IsAny<SecretSaveOptions>()), Times.Once);
 
         // The integration references the secret only once every selected credential is saved.
-        Assert.NotNull((await test.Store.FindByIdAsync("kept")).As<TestSettings>().Password);
+        Assert.NotNull((await test.Store.FindByIdAsync("kept")).GetOrCreate<TestSettings>().Password);
 
         await migration.UpdateSettingsAsync();
 
-        var settings = (await test.Store.FindByIdAsync("kept")).As<TestSettings>();
+        var settings = (await test.Store.FindByIdAsync("kept")).GetOrCreate<TestSettings>();
         Assert.Equal("Moved", settings.PasswordSecretName);
         Assert.Null(settings.Password);
     }

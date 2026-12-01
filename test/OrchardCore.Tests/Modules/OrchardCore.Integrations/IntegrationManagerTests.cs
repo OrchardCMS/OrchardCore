@@ -34,7 +34,7 @@ public class IntegrationManagerTests
         Assert.Equal(ProviderName, integration.ProviderName);
         Assert.Equal("Marketing", integration.Name);
         Assert.False(integration.IsEnabled);
-        Assert.Equal("smtp.example.com", integration.As<TestSettings>().Host);
+        Assert.Equal("smtp.example.com", integration.GetOrCreate<TestSettings>().Host);
     }
 
     [Fact]
