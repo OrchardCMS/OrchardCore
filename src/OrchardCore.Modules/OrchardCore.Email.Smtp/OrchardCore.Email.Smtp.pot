@@ -6,61 +6,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Drivers/SmtpSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver"
-msgid "Password"
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
+msgid "SMTP server"
 msgstr ""
 
-#: Drivers/SmtpSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver"
-msgid "SMTP"
-msgstr ""
-
-#: Drivers/SmtpSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver"
-msgid "SMTP: Password"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP provider"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The Default Sender is a required field."
 msgstr ""
 
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The Default Sender is invalid."
 msgstr ""
 
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The pickup directory location is invalid."
 msgstr ""
 
 #. Format arguments: {0}: "Host name"
-#: Drivers/SmtpSettingsDisplayDriver.cs
+#: Drivers/SmtpIntegrationDisplayDriver.cs
 #, csharp-format
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The {0} field is required."
 msgstr ""
 
 #: Services/DefaultSmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.DefaultSmtpEmailProvider"
 msgid "Simple Mail Transfer Protocol (Default SMTP)"
-msgstr ""
-
-#: Services/SmtpEmailProvider.cs
-msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (SMTP)"
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -80,6 +55,11 @@ msgstr ""
 #: Services/SmtpEmailProviderBase.cs
 msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProviderBase"
 msgid "The SMTP Email Provider is disabled."
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.Email.Smtp.Startup"
+msgid "Password"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -110,11 +90,6 @@ msgstr ""
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
 msgid "Delivery method"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Enable SMTP Provider"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml

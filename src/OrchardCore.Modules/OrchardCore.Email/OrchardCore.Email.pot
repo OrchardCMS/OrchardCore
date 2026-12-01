@@ -76,6 +76,16 @@ msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
 msgid "Provider"
 msgstr ""
 
+#: Startup.cs
+msgctxt "OrchardCore.Email.Startup"
+msgid "Email"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.Email.Startup"
+msgid "Services that send the email of the site, such as notifications and password resets."
+msgstr ""
+
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
 msgid "Email"

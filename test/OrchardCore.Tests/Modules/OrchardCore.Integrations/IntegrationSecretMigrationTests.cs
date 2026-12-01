@@ -46,7 +46,7 @@ public class IntegrationSecretMigrationTests
 
         test.SecretManager.Verify(m => m.SaveSecretAsync(
             "Moved",
-            It.Is<global::OrchardCore.Secrets.Secret>(secret => secret is TextSecret && ((TextSecret)secret).Text == "credential"),
+            It.Is<global::OrchardCore.Secrets.Secret>(secret => secret.Value is TextSecret && ((TextSecret)secret.Value).Text == "credential"),
             "Vault",
             It.IsAny<SecretSaveOptions>()), Times.Once);
 

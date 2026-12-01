@@ -40,7 +40,7 @@ msgstr ""
 
 #: Services/TwilioSmsProvider.cs
 msgctxt "OrchardCore.Sms.Services.TwilioSmsProvider"
-msgid "Twilio"
+msgid "The Twilio SMS provider is disabled."
 msgstr ""
 
 #: SmsPermissions.cs

@@ -6,49 +6,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Drivers/AzureEmailSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver"
-msgid "Azure Communication Services Email"
-msgstr ""
-
-#: Drivers/AzureEmailSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver"
-msgid "Azure Communication Services Email: Connection string"
-msgstr ""
-
-#: Drivers/AzureEmailSecretMigrationDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver"
-msgid "Connection string"
-msgstr ""
-
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
+#: Drivers/AzureEmailIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Azure.Drivers.AzureEmailIntegrationDisplayDriver"
 msgid "Azure Communication Services"
 msgstr ""
 
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
-msgid "Azure provider"
-msgstr ""
-
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
+#: Drivers/AzureEmailIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Azure.Drivers.AzureEmailIntegrationDisplayDriver"
 msgid "Connection string is required."
 msgstr ""
 
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
+#: Drivers/AzureEmailIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Azure.Drivers.AzureEmailIntegrationDisplayDriver"
 msgid "The Default Sender is a required field."
 msgstr ""
 
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
+#: Drivers/AzureEmailIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Azure.Drivers.AzureEmailIntegrationDisplayDriver"
 msgid "The Default Sender is invalid."
-msgstr ""
-
-#: Services/AzureEmailProvider.cs
-msgctxt "OrchardCore.Email.Azure.Services.AzureEmailProvider"
-msgid "Azure Communication Services"
 msgstr ""
 
 #: Services/AzureEmailProviderBase.cs
@@ -108,6 +83,11 @@ msgctxt "OrchardCore.Email.Azure.Services.DefaultAzureEmailProvider"
 msgid "Default Azure Communication Services"
 msgstr ""
 
+#: Startup.cs
+msgctxt "OrchardCore.Email.Azure.Startup"
+msgid "Connection string"
+msgstr ""
+
 #: Views/AzureEmailSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Azure.Views.AzureEmailSettings.Edit"
 msgid "Azure connection string"
@@ -116,11 +96,6 @@ msgstr ""
 #: Views/AzureEmailSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Azure.Views.AzureEmailSettings.Edit"
 msgid "Connection String"
-msgstr ""
-
-#: Views/AzureEmailSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Azure.Views.AzureEmailSettings.Edit"
-msgid "Enable Azure Provider"
 msgstr ""
 
 #: Views/AzureEmailSettings.Edit.cshtml
