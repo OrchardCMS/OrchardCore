@@ -31,7 +31,13 @@ export type UploadedMediaFile = {
     name: string;
 };
 
-type UploadMediaFileFn = (file: File, folder: string) => Promise<UploadedMediaFile>;
+/** The options of {@link uploadMediaFile}. */
+export type UploadMediaFileOptions = {
+    /** Called as the file is sent, with the bytes sent and the bytes to send. */
+    onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
+};
+
+type UploadMediaFileFn = (file: File, folder: string, options?: UploadMediaFileOptions) => Promise<UploadedMediaFile>;
 
 type MediaPickerConfigElement = HTMLElement & {
     __openMediaPicker?: OpenMediaPickerFn;
@@ -52,17 +58,21 @@ export function isMediaUploadAvailable(): boolean {
 }
 
 /**
- * Uploads one file to a folder of the Media library through the media-picker module.
- * Rejects when the module isn't loaded, or when the upload fails.
+ * Uploads one file to a folder of the Media library through the media-picker module, which shows its progress in the
+ * upload toast of the page. Rejects when the module isn't loaded, or when the upload fails.
  */
-export async function uploadMediaFile(file: File, folder: string): Promise<UploadedMediaFile> {
+export async function uploadMediaFile(
+    file: File,
+    folder: string,
+    options?: UploadMediaFileOptions,
+): Promise<UploadedMediaFile> {
     const el = findUploadConfigElement();
 
     if (!el?.__uploadMediaFile) {
         throw new Error('The Media library is not available.');
     }
 
-    return el.__uploadMediaFile(file, folder);
+    return el.__uploadMediaFile(file, folder, options);
 }
 
 export async function openMediaPicker(config: MediaPickerConfig): Promise<MediaPickerFile[]> {

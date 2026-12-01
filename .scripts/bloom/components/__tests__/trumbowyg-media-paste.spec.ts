@@ -53,7 +53,7 @@ type Deferred = { resolve: (file: UploadedMediaFile) => void; reject: (error: Er
 
 const createUploader = (options: { available?: boolean; manual?: boolean } = {}) => {
     const pending: Deferred[] = [];
-    const upload = vi.fn((file: File, folder: string): Promise<UploadedMediaFile> => {
+    const upload = vi.fn<MediaPasteUploader["upload"]>((file, folder) => {
         if (options.manual) {
             return new Promise((resolve, reject) => pending.push({ resolve, reject }));
         }
@@ -325,6 +325,18 @@ describe("pasting images", () => {
         expect(statusText(host)).toBe(
             "The pasted image could not be uploaded: A file with this name already exists in the current folder.",
         );
+    });
+
+    it("shows the progress of an upload in the title of its marker", async () => {
+        const { uploader, upload } = createUploader({ manual: true });
+        const $ = loadTrumbowyg({ uploader });
+        const { editable } = createEditor($, mediaAttributes());
+
+        paste(editable, createClipboard({ files: [imageFile()] }));
+        await flush();
+        upload.mock.calls[0][2]!.onProgress!(50, 200);
+
+        expect(editable.querySelector<HTMLElement>("[data-oc-paste]")!.title).toBe("Uploading the pasted image... 25%");
     });
 
     it("rejects the image types that can't be uploaded", async () => {

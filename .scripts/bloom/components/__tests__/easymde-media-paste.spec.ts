@@ -23,7 +23,7 @@ type Deferred = { resolve: (file: UploadedMediaFile) => void; reject: (error: Er
 
 const createUploader = (options: { available?: boolean; manual?: boolean } = {}) => {
     const pending: Deferred[] = [];
-    const upload = vi.fn((file: File, folder: string): Promise<UploadedMediaFile> => {
+    const upload = vi.fn<MediaPasteUploader["upload"]>((file, folder) => {
         if (options.manual) {
             return new Promise((resolve, reject) => pending.push({ resolve, reject }));
         }
@@ -136,6 +136,23 @@ describe("initEasyMdeMediaPaste", () => {
         expect(upload).toHaveBeenCalledTimes(2);
         expect(cm.getValue()).toBe("Hello [image]a.png[/image] [image]b.jpg[/image]!");
         expect(hasPendingPasteUploads(form)).toBe(false);
+    });
+
+    it("shows the progress of an upload in the title of its placeholder", async () => {
+        const { upload, uploader, pending } = createUploader({ manual: true });
+        const { cm } = createEditor(mediaAttributes, uploader);
+
+        paste(cm, createClipboard({ files: [imageFile()] }));
+        upload.mock.calls[0][2]!.onProgress!(50, 200);
+        upload.mock.calls[0][2]!.onProgress!(100, 200);
+
+        expect(cm.getAllMarks().map((mark: Any) => mark.title)).toEqual(["Uploading the pasted image... 50%"]);
+        expect(cm.getValue()).toBe("Hello…");
+
+        pending[0].resolve({ filePath: "a.png", url: "/media/a.png", name: "a.png" });
+        await flush();
+
+        expect(cm.getValue()).toBe("Hello [image]a.png[/image]");
     });
 
     it("blocks the submit of the form while an image uploads", async () => {

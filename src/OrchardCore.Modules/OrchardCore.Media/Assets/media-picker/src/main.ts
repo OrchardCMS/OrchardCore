@@ -21,6 +21,7 @@ import type { IMediaFieldConfig, IMediaFieldPath } from "./interfaces/MediaField
 import type { IAttachedFieldConfig } from "./components/MediaFieldAttached.vue";
 import type { IMediaFieldItem } from "./interfaces/MediaFieldTypes";
 import { sanitizeFieldPaths } from "./services/MediaPath";
+import { trackUpload } from "./services/PasteUploadToast";
 import { configureMediaAuth, getAccessToken, isAuthConfigured } from "@media-gallery-auth";
 
 import "vue-final-modal/style.css";
@@ -255,13 +256,19 @@ export interface IUploadedMediaFile {
   name: string;
 }
 
+/** The options of {@link uploadMediaFile}. */
+export interface IUploadMediaFileOptions {
+  /** Called as the file is sent, with the bytes sent and the bytes to send. */
+  onProgress?: (bytesUploaded: number, bytesTotal: number) => void;
+}
+
 function getAntiForgeryToken(): string {
   return document.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]')?.value || "";
 }
 
-async function readUploadError(response: Response): Promise<string> {
+function readUploadError(status: number, responseText: string): string {
   try {
-    const problem = (await response.json()) as { detail?: string; title?: string };
+    const problem = JSON.parse(responseText) as { detail?: string; title?: string };
     if (problem?.detail || problem?.title) {
       return (problem.detail || problem.title) as string;
     }
@@ -269,7 +276,35 @@ async function readUploadError(response: Response): Promise<string> {
     // Not a problem details response.
   }
 
-  return `Upload failed: ${response.status}`;
+  return `Upload failed: ${status}`;
+}
+
+// Sends the form with XMLHttpRequest, which reports the progress of the upload, unlike fetch.
+function postForm(
+  url: string,
+  formData: FormData,
+  headers: Record<string, string>,
+  onProgress?: IUploadMediaFileOptions["onProgress"],
+): Promise<{ status: number; responseText: string }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+
+    if (onProgress) {
+      xhr.upload.addEventListener("progress", (e) => {
+        if (e.lengthComputable) {
+          onProgress(e.loaded, e.total);
+        }
+      });
+    }
+
+    xhr.addEventListener("load", () => resolve({ status: xhr.status, responseText: xhr.responseText }));
+    xhr.addEventListener("error", () => reject(new Error("Network error")));
+    xhr.addEventListener("abort", () => reject(new Error("Upload aborted")));
+
+    xhr.open("POST", url);
+    Object.entries(headers).forEach(([name, value]) => xhr.setRequestHeader(name, value));
+    xhr.send(formData);
+  });
 }
 
 /**
@@ -283,6 +318,7 @@ export async function uploadMediaFile(
   file: File,
   folder: string,
   uploadFilesUrl = document.querySelector<HTMLElement>("[data-media-picker-config]")?.dataset.uploadFilesUrl || "",
+  options: IUploadMediaFileOptions = {},
 ): Promise<IUploadedMediaFile> {
   if (!uploadFilesUrl) {
     throw new Error("The upload URL is missing.");
@@ -304,19 +340,24 @@ export async function uploadMediaFile(
   }
 
   const separator = uploadFilesUrl.includes("?") ? "&" : "?";
-  const response = await fetch(`${uploadFilesUrl}${separator}path=${encodeURIComponent(folder)}`, {
-    method: "POST",
-    body: formData,
+  const response = await postForm(
+    `${uploadFilesUrl}${separator}path=${encodeURIComponent(folder)}`,
+    formData,
     headers,
-  });
+    options.onProgress,
+  );
 
-  if (!response.ok) {
-    throw new Error(await readUploadError(response));
+  if (response.status < 200 || response.status >= 300) {
+    throw new Error(readUploadError(response.status, response.responseText));
   }
 
-  const result = (await response.json()) as {
-    files?: { name?: string; filePath?: string; mediaPath?: string; url?: string; error?: string }[];
-  };
+  let result: { files?: { name?: string; filePath?: string; mediaPath?: string; url?: string; error?: string }[] };
+  try {
+    result = JSON.parse(response.responseText);
+  } catch {
+    throw new Error("Invalid response");
+  }
+
   const uploaded = result?.files?.[0];
 
   if (!uploaded) {
@@ -385,18 +426,30 @@ observeAndInit("[data-media-field-type]", autoMountField);
 // into Parcel/Webpack builds for trumbowyg/MDE) can call it directly without
 // needing to dynamically import this module by URL. Config elements can also be
 // added later along with the editors fetched by the Flow and Bag part editors.
-// uploadMediaFile is registered the same way, bound to the upload URL of its config element, and the config
-// element configures the bearer authentication of the Media API like the media fields do.
+// uploadMediaFile is registered the same way, bound to the upload URL of its config element, and shows the progress
+// of the uploads in the upload toast. The config element configures the bearer authentication of the Media API like
+// the media fields do.
 type MediaPickerConfigElement = HTMLElement & {
   __openMediaPicker?: typeof openMediaPicker;
-  __uploadMediaFile?: (file: File, folder: string) => Promise<IUploadedMediaFile>;
+  __uploadMediaFile?: (file: File, folder: string, options?: IUploadMediaFileOptions) => Promise<IUploadedMediaFile>;
 };
 
 observeAndInit("[data-media-picker-config]", (el) => {
   const configEl = el as MediaPickerConfigElement;
   configureFieldAuth(configEl);
   configEl.__openMediaPicker = openMediaPicker;
-  configEl.__uploadMediaFile = (file, folder) => uploadMediaFile(file, folder, configEl.dataset.uploadFilesUrl || "");
+  configEl.__uploadMediaFile = (file, folder, options) =>
+    trackUpload(
+      file,
+      (onProgress) =>
+        uploadMediaFile(file, folder, configEl.dataset.uploadFilesUrl || "", {
+          onProgress: (bytesUploaded, bytesTotal) => {
+            onProgress(bytesUploaded, bytesTotal);
+            options?.onProgress?.(bytesUploaded, bytesTotal);
+          },
+        }),
+      configEl.dataset.translations,
+    );
 });
 
 // Also export for manual mounting and dev mode

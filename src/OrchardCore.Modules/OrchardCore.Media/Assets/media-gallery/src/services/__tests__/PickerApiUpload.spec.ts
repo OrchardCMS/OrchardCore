@@ -2,7 +2,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { isMediaUploadAvailable, uploadMediaFile } from "../../picker-api";
 
 type UploadConfigElement = HTMLElement & {
-  __uploadMediaFile?: (file: File, folder: string) => Promise<unknown>;
+  __uploadMediaFile?: (
+    file: File,
+    folder: string,
+    options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+  ) => Promise<unknown>;
 };
 
 function createConfigEl(upload?: UploadConfigElement["__uploadMediaFile"]): UploadConfigElement {
@@ -43,7 +47,20 @@ describe("picker-api uploadMediaFile", () => {
 
     expect(isMediaUploadAvailable()).toBe(true);
     await expect(uploadMediaFile(file, "upload/pasted")).resolves.toEqual(uploaded);
-    expect(upload).toHaveBeenCalledWith(file, "upload/pasted");
+    expect(upload).toHaveBeenCalledWith(file, "upload/pasted", undefined);
+  });
+
+  it("passes the progress callback through", async () => {
+    const onProgress = vi.fn();
+    const upload = vi.fn(async (_file: File, _folder: string, options?: { onProgress?: typeof onProgress }) => {
+      options?.onProgress?.(50, 200);
+      return { filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png", name: "pasted-1.png" };
+    });
+    createConfigEl(upload);
+
+    await uploadMediaFile(pngFile(), "upload/pasted", { onProgress });
+
+    expect(onProgress).toHaveBeenCalledWith(50, 200);
   });
 
   it("passes the upload errors through", async () => {

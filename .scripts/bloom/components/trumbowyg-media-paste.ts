@@ -37,8 +37,12 @@ export interface UploadedMediaFile {
 export interface MediaPasteUploader {
     /** Whether the Media library can upload files, checked on every paste. */
     isAvailable(): boolean;
-    /** Uploads one file to a folder of the Media library. */
-    upload(file: File, folder: string): Promise<UploadedMediaFile>;
+    /** Uploads one file to a folder of the Media library, reporting its progress to the onProgress option. */
+    upload(
+        file: File,
+        folder: string,
+        options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+    ): Promise<UploadedMediaFile>;
 }
 
 interface JQueryLike {
@@ -122,15 +126,26 @@ export const localize = (key: string, ...args: string[]): string => {
     return args.reduce((result, arg, index) => result.replace(`{${index}}`, () => arg), text);
 };
 
-const formatSize = (bytes: number): string => {
-    let format: Intl.NumberFormat;
+// Formats numbers in the language of the page, or in the language of the browser when the page's isn't valid.
+const numberFormat = (options: Intl.NumberFormatOptions): Intl.NumberFormat => {
     try {
-        format = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
+        return new Intl.NumberFormat(document.documentElement.lang || undefined, options);
     } catch {
-        format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+        return new Intl.NumberFormat(undefined, options);
     }
+};
+
+const formatSize = (bytes: number): string => {
+    const format = numberFormat({ maximumFractionDigits: 1 });
 
     return bytes >= 1024 * 1024 ? `${format.format(bytes / (1024 * 1024))} MB` : `${format.format(bytes / 1024)} KB`;
+};
+
+/** The title of the placeholder of an image uploading, with the part of the image sent, e.g. "Uploading... 45%". */
+export const formatUploadProgress = (bytesUploaded: number, bytesTotal: number): string => {
+    const sent = bytesTotal > 0 ? Math.min(bytesUploaded / bytesTotal, 1) : 0;
+
+    return `${localize("PasteUploading")} ${numberFormat({ style: "percent" }).format(sent)}`;
 };
 
 const newId = (): string =>
@@ -548,7 +563,14 @@ const uploadPastedImages = async (
             const file = renamePastedFile(image.file);
 
             try {
-                const result = await uploader.upload(file, config.folder);
+                const result = await uploader.upload(file, config.folder, {
+                    onProgress: (bytesUploaded, bytesTotal) => {
+                        const marker = findMarker(editable, image.markerId);
+                        if (marker) {
+                            marker.title = formatUploadProgress(bytesUploaded, bytesTotal);
+                        }
+                    },
+                });
                 const marker = findMarker(editable, image.markerId);
 
                 if (marker && !isCodeView(editor)) {

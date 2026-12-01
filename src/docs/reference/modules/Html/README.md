@@ -135,6 +135,8 @@ In `Media` mode:
 - Each image is uploaded to `api/media/Upload?path={Folder}` with the name `pasted-{guid}.{extension}`, one at a time,
   in the order of the paste. The upload requires the permissions of any upload to that folder, and the extension must
   be allowed by the Media options. The error of the server is shown under the editor.
+- The uploads are listed in the upload toast of the media fields, at the bottom of the page, with their progress and
+  their errors. The title of the placeholder of each image shows its progress too.
 - A placeholder holds the place of each image while it uploads, and is never saved: the textarea of the editor, which
   the code view shows and the form posts, has the content the paste replaced in its place, if any. The form can't be
   submitted while an upload is running; a script calling `form.submit()` directly isn't blocked.

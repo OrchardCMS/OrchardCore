@@ -531,6 +531,8 @@ the media picker:
   and the antiforgery token of the page in cookie mode, or the access token of the Media API in bearer mode.
 - The extension and the size of each image are checked against the Media options, and the error of the server is shown
   under the editor.
+- The progress and the errors of the uploads are shown in the upload toast of the media fields, mounted by the
+  `media-picker` script the first time an image is uploaded.
 - The folder is created by the first upload. Azure Blob Storage and Amazon S3 have no folders: the path of the file holds
   the folder.
 - The files are named `pasted-{guid}.{extension}`, and stay in the Media library when the content item isn't saved.

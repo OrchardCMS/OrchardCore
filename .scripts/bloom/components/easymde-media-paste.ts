@@ -11,6 +11,7 @@
 import { SeverityLevel } from "../services/notifications/interfaces";
 import {
     acquireForm,
+    formatUploadProgress,
     getPastedImageFiles,
     getPasteImageConfigOf,
     localize,
@@ -40,7 +41,7 @@ export interface EasyMdeCodeMirror {
     indexFromPos(position: Position): number;
     replaceSelection(text: string): void;
     replaceRange(text: string, from: Position, to?: Position): void;
-    markText(from: Position, to: Position, options?: { atomic?: boolean; className?: string }): TextMarker;
+    markText(from: Position, to: Position, options?: { atomic?: boolean; className?: string; title?: string }): TextMarker;
     getWrapperElement(): HTMLElement;
     /** Writes the text of the editor to its textarea. */
     save(): void;
@@ -59,6 +60,8 @@ const Placeholder = "…";
 interface PendingImage {
     marker: TextMarker;
     replaced: string;
+    /** The title of the placeholder, with the progress of the upload. */
+    title?: string;
 }
 
 const showStatus = (cm: EasyMdeCodeMirror, messages: string[], severity: SeverityLevel) => {
@@ -122,6 +125,19 @@ const insertPlaceholders = (cm: EasyMdeCodeMirror, count: number, pending: Set<P
     return images;
 };
 
+// Shows the progress of an upload in the title of its placeholder, which is marked again since a marker keeps its title.
+const setPlaceholderTitle = (cm: EasyMdeCodeMirror, image: PendingImage, title: string) => {
+    const range = image.marker.find();
+
+    if (!range || image.title === title) {
+        return;
+    }
+
+    image.marker.clear();
+    image.marker = cm.markText(range.from, range.to, { atomic: true, className: "easymde-paste-pending", title });
+    image.title = title;
+};
+
 // Replaces the placeholder of an image, once it no longer is pending, so that the textarea gets the new text.
 const replacePlaceholder = (
     cm: EasyMdeCodeMirror,
@@ -180,7 +196,10 @@ const uploadPastedImages = async (
             }
 
             try {
-                const result = await uploader.upload(renamePastedFile(files[i]), config.folder);
+                const result = await uploader.upload(renamePastedFile(files[i]), config.folder, {
+                    onProgress: (bytesUploaded, bytesTotal) =>
+                        setPlaceholderTitle(cm, images[i], formatUploadProgress(bytesUploaded, bytesTotal)),
+                });
 
                 // As the Insert Image button of the editors.
                 if (replacePlaceholder(cm, pending, images[i], ` [image]${result.filePath}[/image]`)) {

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { nextTick } from "vue";
 
 // ── Mocks (must be declared before any import that triggers main.ts) ────────
 
@@ -485,16 +486,76 @@ describe("main.ts", () => {
 
   describe("uploadMediaFile", () => {
     type UploadConfigElement = HTMLElement & {
-      __uploadMediaFile?: (file: File, folder: string) => Promise<unknown>;
+      __uploadMediaFile?: (
+        file: File,
+        folder: string,
+        options?: { onProgress?: (bytesUploaded: number, bytesTotal: number) => void },
+      ) => Promise<unknown>;
     };
 
-    function jsonResponse(body: unknown, status = 200) {
-      return {
-        ok: status >= 200 && status < 300,
-        status,
-        json: async () => body,
-      } as Response;
+    type Listener = (event: { lengthComputable?: boolean; loaded?: number; total?: number }) => void;
+
+    // An XMLHttpRequest sending nothing, answered by the respond function of the test once sent.
+    class FakeXhr {
+      static instances: FakeXhr[] = [];
+      static respond: (xhr: FakeXhr) => void = () => {};
+
+      method = "";
+      url = "";
+      headers: Record<string, string> = {};
+      body: FormData | null = null;
+      status = 0;
+      responseText = "";
+      private listeners: Record<string, Listener[]> = {};
+      private uploadListeners: Record<string, Listener[]> = {};
+
+      upload = {
+        addEventListener: (type: string, listener: Listener) => {
+          (this.uploadListeners[type] ??= []).push(listener);
+        },
+      };
+
+      addEventListener(type: string, listener: Listener) {
+        (this.listeners[type] ??= []).push(listener);
+      }
+
+      open(method: string, url: string) {
+        this.method = method;
+        this.url = url;
+      }
+
+      setRequestHeader(name: string, value: string) {
+        this.headers[name] = value;
+      }
+
+      send(body: FormData) {
+        this.body = body;
+        FakeXhr.instances.push(this);
+        queueMicrotask(() => FakeXhr.respond(this));
+      }
+
+      progress(loaded: number, total: number, lengthComputable = true) {
+        this.uploadListeners.progress?.forEach((l) => l({ lengthComputable, loaded, total }));
+      }
+
+      reply(status: number, body: unknown) {
+        this.status = status;
+        this.responseText = typeof body === "string" ? body : JSON.stringify(body);
+        this.listeners.load?.forEach((l) => l({}));
+      }
+
+      fail() {
+        this.listeners.error?.forEach((l) => l({}));
+      }
     }
+
+    function replyWith(status: number, body: unknown) {
+      FakeXhr.respond = (xhr) => xhr.reply(status, body);
+    }
+
+    const uploadedBody = {
+      files: [{ name: "pasted-1.png", filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png?v=1" }],
+    };
 
     function createConfigEl(attrs: Record<string, string> = {}): UploadConfigElement {
       const el = document.createElement("div") as UploadConfigElement;
@@ -530,6 +591,12 @@ describe("main.ts", () => {
 
     const pngFile = () => new File(["png"], "pasted-1.png", { type: "image/png" });
 
+    beforeEach(() => {
+      FakeXhr.instances = [];
+      replyWith(200, uploadedBody);
+      vi.stubGlobal("XMLHttpRequest", FakeXhr);
+    });
+
     afterEach(() => {
       vi.unstubAllGlobals();
       vi.doUnmock("@media-gallery-auth");
@@ -538,10 +605,6 @@ describe("main.ts", () => {
     it("registers an upload function bound to the upload URL of its config element", async () => {
       addAntiForgeryToken();
       const config = createConfigEl();
-      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({
-        files: [{ name: "pasted-1.png", filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png?v=1" }],
-      }));
-      vi.stubGlobal("fetch", fetchMock);
 
       await flushMutations();
       const result = await config.__uploadMediaFile!(pngFile(), "upload/pasted");
@@ -551,20 +614,70 @@ describe("main.ts", () => {
         url: "/media/upload/pasted/pasted-1.png?v=1",
         name: "pasted-1.png",
       });
-      expect(fetchMock).toHaveBeenCalledTimes(1);
-      const [url, init] = fetchMock.mock.calls[0];
-      expect(url).toBe("/tenant/api/media/Upload?path=upload%2Fpasted");
-      expect(init.method).toBe("POST");
-      expect(init.headers).toEqual({});
-      const body = init.body as FormData;
-      expect((body.get("files") as File).name).toBe("pasted-1.png");
-      expect(body.get("__RequestVerificationToken")).toBe("token-123");
+      expect(FakeXhr.instances).toHaveLength(1);
+      const xhr = FakeXhr.instances[0];
+      expect(xhr.url).toBe("/tenant/api/media/Upload?path=upload%2Fpasted");
+      expect(xhr.method).toBe("POST");
+      expect(xhr.headers).toEqual({});
+      expect((xhr.body!.get("files") as File).name).toBe("pasted-1.png");
+      expect(xhr.body!.get("__RequestVerificationToken")).toBe("token-123");
+    });
+
+    it("reports the progress of the upload", async () => {
+      const onProgress = vi.fn();
+      FakeXhr.respond = (xhr) => {
+        xhr.progress(50, 200);
+        xhr.progress(0, 0, false);
+        xhr.progress(200, 200);
+        xhr.reply(200, uploadedBody);
+      };
+
+      await main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload", { onProgress });
+
+      expect(onProgress.mock.calls).toEqual([[50, 200], [200, 200]]);
+    });
+
+    it("shows the uploads of the registered function in the upload toast, with their progress", async () => {
+      const config = createConfigEl({
+        translations: JSON.stringify({ Uploads: "Envois", Errors: "Erreurs", ClearErrors: "Effacer" }),
+      });
+      const onProgress = vi.fn();
+      let release: () => void = () => {};
+      FakeXhr.respond = (xhr) => {
+        xhr.progress(50, 200);
+        release = () => xhr.reply(200, uploadedBody);
+      };
+
+      await flushMutations();
+      const upload = config.__uploadMediaFile!(pngFile(), "upload/pasted", { onProgress });
+      await flushMutations();
+      const toast = document.querySelector<HTMLElement>(".mf-upload-toast")!;
+
+      expect(onProgress).toHaveBeenCalledWith(50, 200);
+      expect(toast.querySelector<HTMLElement>(".mf-upload-toast-progress-bar")!.style.width).toBe("25%");
+      expect(toast.textContent).toContain("Envois");
+      expect(toast.textContent).toContain("pasted-1.png");
+
+      release();
+      await upload;
+      await nextTick();
+
+      expect(toast.querySelector(".fa-check")).not.toBeNull();
+    });
+
+    it("shows the errors of the registered function in the upload toast", async () => {
+      const config = createConfigEl();
+      replyWith(200, { files: [{ name: "pasted-1.png", error: "A file with this name already exists." }] });
+
+      await flushMutations();
+      await expect(config.__uploadMediaFile!(pngFile(), "upload/pasted")).rejects.toThrow("A file with this name already exists.");
+      await nextTick();
+
+      expect(document.querySelector(".mf-upload-toast-error")?.textContent).toContain("A file with this name already exists.");
     });
 
     it("maps a mediaPath to the file path", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({
-        files: [{ mediaPath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }],
-      })));
+      replyWith(200, { files: [{ mediaPath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }] });
 
       const result = await main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
 
@@ -573,73 +686,62 @@ describe("main.ts", () => {
     });
 
     it("rejects with the error the server reports for the file", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse({
-        files: [{ name: "pasted-1.png", filePath: null, error: "A file with this name already exists in the current folder." }],
-      })));
+      replyWith(200, { files: [{ name: "pasted-1.png", filePath: null, error: "A file with this name already exists in the current folder." }] });
 
       await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
         .rejects.toThrow("A file with this name already exists in the current folder.");
     });
 
     it("rejects with the detail of a problem response", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(
-        jsonResponse({ title: "Bad Request", detail: "The antiforgery token is invalid." }, 400)));
+      replyWith(400, { title: "Bad Request", detail: "The antiforgery token is invalid." });
 
       await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
         .rejects.toThrow("The antiforgery token is invalid.");
     });
 
     it("rejects with the status of a response without details", async () => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
-        ok: false,
-        status: 403,
-        json: async () => {
-          throw new Error("no json");
-        },
-      }));
+      replyWith(403, "<html>Forbidden</html>");
 
       await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
         .rejects.toThrow("Upload failed: 403");
+    });
+
+    it("rejects when the request fails", async () => {
+      FakeXhr.respond = (xhr) => xhr.fail();
+
+      await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload")).rejects.toThrow("Network error");
     });
 
     it.each([
       [{ files: [] }, "No files in response"],
       [{}, "No files in response"],
       [{ files: [{ name: "pasted-1.png" }] }, "Invalid response"],
+      ["<html></html>", "Invalid response"],
     ])("rejects the incomplete response %j", async (body, message) => {
-      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(jsonResponse(body)));
+      replyWith(200, body);
 
       await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload")).rejects.toThrow(message);
     });
 
     it("rejects without an upload URL and sends no request", async () => {
-      const fetchMock = vi.fn();
-      vi.stubGlobal("fetch", fetchMock);
-
       await expect(main.uploadMediaFile(pngFile(), "upload/pasted", "")).rejects.toThrow("The upload URL is missing.");
-      expect(fetchMock).not.toHaveBeenCalled();
+      expect(FakeXhr.instances).toHaveLength(0);
     });
 
     it("sends the bearer token in bearer mode", async () => {
       const { fresh } = await importWithAuth({ configured: true, token: "access-token" });
-      const fetchMock = vi.fn().mockResolvedValue(jsonResponse({
-        files: [{ filePath: "upload/pasted/pasted-1.png", url: "/media/upload/pasted/pasted-1.png" }],
-      }));
-      vi.stubGlobal("fetch", fetchMock);
 
       await fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload");
 
-      expect(fetchMock.mock.calls[0][1].headers).toEqual({ Authorization: "Bearer access-token" });
+      expect(FakeXhr.instances[0].headers).toEqual({ Authorization: "Bearer access-token" });
     });
 
     it("rejects in bearer mode when no token can be acquired, and sends no request", async () => {
       const { fresh } = await importWithAuth({ configured: true, token: null });
-      const fetchMock = vi.fn();
-      vi.stubGlobal("fetch", fetchMock);
 
       await expect(fresh.uploadMediaFile(pngFile(), "upload/pasted", "/api/media/Upload"))
         .rejects.toThrow("The access token to the Media API could not be acquired.");
-      expect(fetchMock).not.toHaveBeenCalled();
+      expect(FakeXhr.instances).toHaveLength(0);
     });
 
     it("configures the bearer authentication from a config element in bearer mode", async () => {

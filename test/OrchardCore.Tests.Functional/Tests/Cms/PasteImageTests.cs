@@ -69,6 +69,12 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await Assertions.Expect(StatusOf(page, "HtmlBodyPart.Html")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
         await Assertions.Expect(editor.Locator("img")).ToHaveCountAsync(0);
 
+        // The upload is listed in the upload toast, as completed.
+        var toast = page.Locator(".media-paste-upload-toast .mf-upload-toast");
+        await Assertions.Expect(toast).ToContainTextAsync("Uploads");
+        await Assertions.Expect(toast).ToContainTextAsync(new Regex(@"pasted-[0-9a-f-]+\.png"));
+        await Assertions.Expect(toast.Locator(".fa-check")).ToHaveCountAsync(1);
+
         var value = await page.Locator("textarea[name='HtmlBodyPart.Html']").InputValueAsync();
         var filePath = Regex.Match(value, @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
         Assert.DoesNotContain("data-oc-paste", value);
@@ -128,6 +134,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await Assertions.Expect(img).ToHaveCountAsync(1);
         await Assertions.Expect(img).ToHaveAttributeAsync("src", new Regex("^data:image/png;base64,"));
         await Assertions.Expect(page.Locator(".trumbowyg-paste-status")).ToHaveCountAsync(0);
+        await Assertions.Expect(page.Locator(".media-paste-upload-toast")).ToHaveCountAsync(0);
 
         await page.CloseAsync();
     }
