@@ -68,7 +68,7 @@ When the **Secrets** feature is on, **Auth Token** and **Connection String** hav
 
 ![The SMS settings](images/sms.webp)
 
-1. Open **Settings → Communication → SMS**. The **Providers** tab opens first.
+1. Open **Settings → Communication → SMS**.
 2. Pick the **Default SMS provider**.
 3. Click **Save**.
 

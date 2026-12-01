@@ -47,7 +47,7 @@ The first email integration becomes the site's default provider. If you added mo
 2. Choose the integration in **Default provider**.
 3. Click **Save**.
 
-The **Providers** tab lists a provider only once it's enabled and saved. Then send a test email:
+The list shows an integration only once it's enabled and saved. Then send a test email:
 
 1. Open **Tools → Testing → Email Test**.
 2. Choose the **Provider**.

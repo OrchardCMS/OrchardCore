@@ -90,7 +90,7 @@ When more than one email integration is on, the site sends with the default one.
 
 ![The Email settings](images/email.webp)
 
-1. Open **Settings → Communication → Email**. The **Providers** tab opens first.
+1. Open **Settings → Communication → Email**.
 2. Pick the **Default provider**.
 3. Click **Save**.
 

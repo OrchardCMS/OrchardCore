@@ -11,6 +11,8 @@ An **integration** connects the site to an external service, for example an SMTP
 
 You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings.
 
+![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state](images/integrations.webp)
+
 | | |
 | --- | --- |
 | **Menu** | **Tools → Integrations** |
@@ -32,6 +34,8 @@ Get the connection details, such as server names, accounts and passwords, from w
 5. Fill in the settings of the service. Each service has its own, described on its page: [Email](../settings/email.md) and [SMS](../settings/sms.md).
 6. Click **Save**.
 
+![The Add integration dialog, listing the email and SMS services grouped by kind](images/add-integration.webp)
+
 The first email integration you turn on becomes the site's default email provider, and the first SMS integration its default SMS provider.
 
 | Field | What it does |
@@ -47,12 +51,15 @@ The first email integration you turn on becomes the site's default email provide
 3. Change the settings.
 4. Click **Save**.
 
+![The editor of an SMTP integration, with its name and enabled state in the General card and the server settings in the SMTP server card](images/smtp-integration.webp)
+
 Changes apply right away, without restarting the site.
 
 ## Turn an integration on or off
 
 1. Open **Tools → Integrations**.
 2. Open the actions of the integration and click **Disable** (or **Enable**).
+3. When you disable it, click **Yes** to confirm.
 
 To turn several on or off at once, tick them, then choose **Enable** or **Disable** in the bulk actions list. A turned-off integration isn't used to send anything. If it was the default email or SMS provider, choose another one.
 

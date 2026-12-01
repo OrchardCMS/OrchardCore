@@ -178,6 +178,13 @@ SHOTS = [
     {"file": "administration/images/remote-clients.webp", "path": "/Admin/Deployment/RemoteClient/Index"},
     {"file": "administration/images/remote-instances.webp", "path": "/Admin/Deployment/RemoteInstance/Index"},
     {"file": "administration/images/tenants.webp", "path": "/Admin/Tenants"},
+    # Integrations, with the Email and SMS features on and three integrations: 'Primary SMTP' (an SMTP server with
+    # credentials), 'Newsletter SMTP' (disabled) and 'Support SMS' (a Twilio account).
+    {"file": "administration/images/integrations.webp", "path": "/Admin/integrations"},
+    {"file": "administration/images/add-integration.webp", "path": "/Admin/integrations",
+     "steps": [("click", "button[data-bs-target='#modalAddIntegration']"), ("wait", 500)]},
+    {"file": "administration/images/smtp-integration.webp", "path": "/Admin/integrations",
+     "steps": [("follow", "a:has-text('Primary SMTP')")], "full_page": True},
     {"file": "administration/images/create-tenant.webp", "path": "/Admin/Tenants/Create"},
     {"file": "administration/images/feature-profiles.webp", "path": "/Admin/TenantFeatureProfiles"},
     # Technical Manual: Secrets. Needs a secret to list and edit.
