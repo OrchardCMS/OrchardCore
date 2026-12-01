@@ -22,17 +22,13 @@ public sealed class FileSizeHelper
     /// <returns>A human-readable string representing the file size.</returns>
     public string FormatSize(long bytes, int digits = 2)
     {
-        if (bytes < 0 && bytes > long.MinValue)
-        {
-            return "-" + FormatSize(-bytes, digits);
-        }
-
         if (bytes == 0)
         {
             return S["{0} KB", 0];
         }
 
-        var magnitude = (int)Math.Log(bytes, 1024);
+        var absoluteBytes = Math.Abs((double)bytes);
+        var magnitude = (int)Math.Log(absoluteBytes, 1024);
         var adjustedSize = Math.Round(bytes / Math.Pow(1024, magnitude), digits);
 
         return magnitude switch
