@@ -634,14 +634,6 @@ document.addEventListener("click", (e) => {
         return;
     }
 
-    const videoButton = target.closest<HTMLElement>(".feature-video-play");
-
-    if (videoButton) {
-        playVideo(videoButton.dataset.player ?? "", videoButton.dataset.playerUrl ?? "", videoButton.dataset.videoTitle ?? "");
-
-        return;
-    }
-
     // A feature named in the details opens in their place.
     const detailsLink = target.closest<HTMLElement>(".feature-details-link");
 
@@ -702,57 +694,6 @@ detailsPanel?.addEventListener("hidden.bs.offcanvas", () => {
         closeDetails();
     }
 });
-
-// ---------------------------------------------------------------------------------------------------------------
-// Videos
-// ---------------------------------------------------------------------------------------------------------------
-
-const videoModal = document.getElementById("feature-video-modal");
-const videoPlayer = document.getElementById("feature-video-player");
-const videoTitle = document.getElementById("feature-video-title");
-
-// The players the admin embeds: the ones the server picks for a video, never another address.
-const embeddedPlayers = ["https://www.youtube-nocookie.com/embed/", "https://player.vimeo.com/video/"];
-
-function playVideo(player: string, url: string, title: string) {
-    if (!videoModal || !videoPlayer) {
-        return;
-    }
-
-    let element: HTMLElement;
-
-    if (player === "embed" && embeddedPlayers.some((prefix) => url.startsWith(prefix))) {
-        // The player is only added now, so the video's service isn't contacted before a video is played.
-        const iframe = document.createElement("iframe");
-        iframe.src = `${url}${url.includes("?") ? "&" : "?"}autoplay=1&rel=0`;
-        iframe.title = title;
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        element = iframe;
-    } else if (player === "file" && /^https?:\/\//i.test(url)) {
-        const video = document.createElement("video");
-        video.src = url;
-        video.title = title;
-        video.controls = true;
-        video.autoplay = true;
-        video.preload = "metadata";
-        element = video;
-    } else {
-        return;
-    }
-
-    videoPlayer.replaceChildren(element);
-
-    if (videoTitle) {
-        videoTitle.textContent = title;
-    }
-
-    bootstrap.Modal.getOrCreateInstance(videoModal).show();
-}
-
-// Closing the dialog removes the player, which stops the video.
-videoModal?.addEventListener("hidden.bs.modal", () => videoPlayer?.replaceChildren());
 
 window.addEventListener("resize", updateStickyOffset);
 

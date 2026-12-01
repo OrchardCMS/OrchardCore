@@ -37,102 +37,55 @@ public class FeatureEntryTests
     [InlineData("")]
     public void CreateEntry_LinkIsNotAnAbsoluteWebUrl_IsIgnored(string url)
     {
-        var module = new ModuleAttribute { Id = "Test" };
-        module.Videos.Add(new FeatureVideoAttribute("Test.Feature", "A video", url));
-
-        var entry = CreateEntry(new FeatureAttribute { Id = "Test.Feature", DocumentationUrl = url }, module);
+        var entry = CreateEntry(new FeatureAttribute { Id = "Test.Feature", DocumentationUrl = url }, new ModuleAttribute { Id = "Test" });
 
         Assert.Null(entry.DocumentationUrl);
-        Assert.Empty(entry.Videos);
     }
 
     [Fact]
-    public void CreateEntry_ModuleDeclaresVideos_ListsTheVideosOfTheFeatureInOrder()
+    public void Modules_Features_LinkToAPageOfTheDocumentation()
     {
-        var module = new ModuleAttribute { Id = "Test" };
-        module.Videos.Add(new FeatureVideoAttribute("Test.Feature", "First", "https://www.youtube.com/watch?v=abc_DEF-123"));
-        module.Videos.Add(new FeatureVideoAttribute("Test.Other", "Other feature", "https://www.youtube.com/watch?v=other"));
-        module.Videos.Add(new FeatureVideoAttribute("Test.Feature", "Second", "https://example.com/watch/123"));
+        var docs = FindDocumentationFolder();
 
-        var entry = CreateEntry(new FeatureAttribute { Id = "Test.Feature" }, module);
+        // The samples are not part of the CMS.
+        string[] samples = ["OrchardCore.Demo", "OrchardCore.Mvc.HelloWorld"];
 
-        Assert.Collection(
-            entry.Videos,
-            video =>
-            {
-                Assert.Equal("First", video.Title);
-                Assert.Equal("https://www.youtube.com/watch?v=abc_DEF-123", video.Url);
-                Assert.Equal(FeatureVideoPlayer.Embed, video.Player);
-                Assert.Equal("https://www.youtube-nocookie.com/embed/abc_DEF-123", video.PlayerUrl);
-            },
-            video =>
-            {
-                Assert.Equal("Second", video.Title);
-                Assert.Equal(FeatureVideoPlayer.None, video.Player);
-                Assert.Null(video.PlayerUrl);
-            });
-    }
+        var checkedFeatures = 0;
 
-    [Theory]
-    [InlineData("https://www.youtube.com/watch?v=BmreMHrfixM", FeatureVideoPlayer.Embed, "https://www.youtube-nocookie.com/embed/BmreMHrfixM")]
-    [InlineData("https://youtube.com/watch?v=BmreMHrfixM&t=30s", FeatureVideoPlayer.Embed, "https://www.youtube-nocookie.com/embed/BmreMHrfixM")]
-    [InlineData("https://youtu.be/BmreMHrfixM", FeatureVideoPlayer.Embed, "https://www.youtube-nocookie.com/embed/BmreMHrfixM")]
-    [InlineData("https://www.youtube-nocookie.com/embed/BmreMHrfixM", FeatureVideoPlayer.Embed, "https://www.youtube-nocookie.com/embed/BmreMHrfixM")]
-    [InlineData("https://vimeo.com/76979871", FeatureVideoPlayer.Embed, "https://player.vimeo.com/video/76979871?dnt=1")]
-    [InlineData("https://player.vimeo.com/video/76979871", FeatureVideoPlayer.Embed, "https://player.vimeo.com/video/76979871?dnt=1")]
-    [InlineData("https://cdn.example.com/videos/intro.mp4", FeatureVideoPlayer.File, "https://cdn.example.com/videos/intro.mp4")]
-    [InlineData("https://cdn.example.com/videos/intro.WEBM", FeatureVideoPlayer.File, "https://cdn.example.com/videos/intro.WEBM")]
-    [InlineData("https://www.youtube.com/watch?v=bad%22id", FeatureVideoPlayer.None, null)]
-    [InlineData("https://www.youtube.com/channel/abc", FeatureVideoPlayer.None, null)]
-    [InlineData("https://vimeo.com/channels/staffpicks", FeatureVideoPlayer.None, null)]
-    [InlineData("https://example.com/watch/123", FeatureVideoPlayer.None, null)]
-    public void GetPlayer_Url_ReturnsHowTheVideoIsPlayed(string url, FeatureVideoPlayer expectedPlayer, string expectedUrl)
-    {
-        var (player, playerUrl) = FeaturesAdminController.GetPlayer(new Uri(url));
-
-        Assert.Equal(expectedPlayer, player);
-        Assert.Equal(expectedUrl, playerUrl);
-    }
-
-    [Fact]
-    public void Module_FeatureVideoAttributes_AreReadFromTheAssembly()
-    {
-        var module = new global::OrchardCore.Modules.Module("OrchardCore.Features");
-
-        Assert.Contains(module.ModuleInfo.Videos, video => video.FeatureId == "OrchardCore.Features");
-    }
-
-    [Fact]
-    public void Modules_FeatureVideos_PresentAFeatureOfTheirModule()
-    {
-        var assemblies = Directory.GetFiles(AppContext.BaseDirectory, "OrchardCore.*.dll")
-            .Select(Path.GetFileNameWithoutExtension)
-            .ToArray();
-
-        var checkedVideos = 0;
-
-        foreach (var name in assemblies)
+        foreach (var name in Directory.GetFiles(AppContext.BaseDirectory, "OrchardCore.*.dll").Select(Path.GetFileNameWithoutExtension))
         {
             var assembly = System.Reflection.Assembly.Load(name);
 
-            if (assembly.GetCustomAttributes(typeof(FeatureVideoAttribute), false).Length == 0)
+            if (samples.Contains(name) || assembly.GetCustomAttributes(typeof(ModuleAttribute), false).Length == 0)
             {
                 continue;
             }
 
-            var module = new global::OrchardCore.Modules.Module(name);
-            var featureIds = module.ModuleInfo.Features.Select(feature => feature.Id).Append(module.ModuleInfo.Id).ToHashSet();
+            var moduleInfo = new global::OrchardCore.Modules.Module(name).ModuleInfo;
 
-            foreach (var video in module.ModuleInfo.Videos)
+            // A module declaring no feature is a feature itself.
+            var features = moduleInfo.Features.Count > 0 ? moduleInfo.Features : [moduleInfo];
+
+            foreach (var feature in features)
             {
-                Assert.True(featureIds.Contains(video.FeatureId), $"The video '{video.Title}' of {name} presents '{video.FeatureId}', which is not a feature of the module.");
-                Assert.False(string.IsNullOrWhiteSpace(video.Title), $"A video of {name} has no title.");
-                Assert.Equal(FeatureVideoPlayer.Embed, FeaturesAdminController.GetPlayer(new Uri(video.Url)).Player);
-                checkedVideos++;
+                var url = string.IsNullOrEmpty(feature.DocumentationUrl) ? moduleInfo.DocumentationUrl : feature.DocumentationUrl;
+
+                Assert.False(string.IsNullOrEmpty(url), $"The feature '{feature.Id}' of {name} has no documentation link.");
+                Assert.StartsWith(ManifestConstants.OrchardCoreDocumentation, url);
+
+                // A page of the documentation is a Markdown file, or the README.md or index.md file of a folder.
+                var page = url[ManifestConstants.OrchardCoreDocumentation.Length..].Split('#')[0].TrimEnd('/');
+                var path = Path.Combine(docs, page.Replace('/', Path.DirectorySeparatorChar));
+
+                Assert.True(
+                    File.Exists(path + ".md") || File.Exists(Path.Combine(path, "README.md")) || File.Exists(Path.Combine(path, "index.md")),
+                    $"The feature '{feature.Id}' of {name} links to '{url}', which is not a page of the documentation.");
+
+                checkedFeatures++;
             }
         }
 
-        Assert.True(checkedVideos > 100, $"Only {checkedVideos} videos were found in {assemblies.Length} assemblies.");
+        Assert.True(checkedFeatures > 150, $"Only {checkedFeatures} features were found.");
     }
 
     [Fact]
@@ -144,6 +97,21 @@ public class FeatureEntryTests
         var entry = CreateEntry(new FeatureAttribute { Id = "Test.Feature" }, new ModuleAttribute { Id = "Test" }, [dependentB, dependentA]);
 
         Assert.Equal(["Test.A", "Test.B"], entry.EnabledDependents.Select(feature => feature.Id));
+    }
+
+    private static string FindDocumentationFolder()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory != null; directory = directory.Parent)
+        {
+            var docs = Path.Combine(directory.FullName, "src", "docs");
+
+            if (Directory.Exists(docs))
+            {
+                return docs;
+            }
+        }
+
+        throw new DirectoryNotFoundException("The src/docs folder of the repository was not found.");
     }
 
     private static FeatureEntry CreateEntry(FeatureAttribute feature, ModuleAttribute module, IFeatureInfo[] enabledDependents = null)

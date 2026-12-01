@@ -175,7 +175,7 @@ public class FeatureAttribute : Attribute
 
     /// <summary>
     /// Gets or sets the absolute URL of a page documenting the feature, linked from the details of the feature in
-    /// the admin. The videos of a feature are declared with <see cref="FeatureVideoAttribute"/>.
+    /// the admin.
     /// </summary>
     /// <remarks>
     /// When a feature has none, the URL of its module is used.

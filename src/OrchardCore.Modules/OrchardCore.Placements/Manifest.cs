@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Placements",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/templates-and-placements/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -21,5 +22,3 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Placements"],
     Category = "Development"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Placements", "Placements Module: Edit Placement From the Admin", "https://www.youtube.com/watch?v=G1T_-wch6gE")]

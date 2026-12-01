@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The Navigation module allows you to define menus and display them.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/menus/",
     Category = "Navigation",
     IsAlwaysEnabled = true
 )]
-
-[assembly: FeatureVideo("OrchardCore.Navigation", "Navigation in Themes: Render Menus, Breadcrumbs and Pagers", "https://www.youtube.com/watch?v=AVmhUepSEgQ")]

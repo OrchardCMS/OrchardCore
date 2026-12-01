@@ -58,5 +58,11 @@
             <dt>@T["Website"]</dt>
             <dd><a href="@website" target="_blank" rel="noopener noreferrer" class="text-break">@website<span class="visually-hidden"> @T["(opens in a new tab)"]</span></a></dd>
         }
+
+        @if (entry.DocumentationUrl != null)
+        {
+            <dt>@T["Documentation"]</dt>
+            <dd><a href="@entry.DocumentationUrl" target="_blank" rel="noopener noreferrer" class="text-break feature-details-documentation">@entry.DocumentationUrl<span class="visually-hidden"> @T["(opens in a new tab)"]</span></a></dd>
+        }
     </dl>
 </section>

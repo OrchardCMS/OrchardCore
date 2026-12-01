@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Rules",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/widgets-and-layers/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -17,5 +18,3 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Rules", "Rules: Conditions That Decide When a Layer Shows", "https://www.youtube.com/watch?v=hBkhnyMqNW8")]

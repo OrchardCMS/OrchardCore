@@ -6,7 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The admin menu module enables user custom admin menus.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/admin-menu/",
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.AdminMenu", "Admin Menus: Add Your Own Links to the Admin Navigation", "https://www.youtube.com/watch?v=YEWzj98xntI")]

@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Meta",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/analytics-and-social/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Meta"
 )]
@@ -22,6 +23,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Meta Login",
     Category = "Meta",
     Description = "Authenticates users from Meta.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Dependencies =
     [
         FacebookConstants.Features.Core,
@@ -48,6 +50,3 @@ using OrchardCore.Modules.Manifest;
     Category = "Meta",
     Description = "Provides a way to enable Meta Pixel tracking for your site."
 )]
-
-[assembly: FeatureVideo("OrchardCore.Facebook.Login", "Meta Login: Let Users Sign In With Facebook", "https://www.youtube.com/watch?v=BDSxWTUElDI")]
-[assembly: FeatureVideo("OrchardCore.Facebook.Pixel", "Meta Pixel: Track Conversions From Meta Ads", "https://www.youtube.com/watch?v=EWn1usAXo-U")]

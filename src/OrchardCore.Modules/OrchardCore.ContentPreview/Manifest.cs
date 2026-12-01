@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The content Preview module enables live content edition and content preview.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/preview/",
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.ContentPreview", "Content Preview: See Your Changes Before You Publish", "https://www.youtube.com/watch?v=4pEEdtzAkXs")]

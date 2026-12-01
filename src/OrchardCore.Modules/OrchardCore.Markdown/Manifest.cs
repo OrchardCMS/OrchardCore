@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The markdown module enables content items to have markdown editors.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/editing-text/",
     Dependencies = ["OrchardCore.ContentTypes", "OrchardCore.Shortcodes"],
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Markdown", "Html and Markdown: Write the Body of Your Content", "https://www.youtube.com/watch?v=3clJc4yscS0")]

@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Creates an admin section for the site.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/getting-started/finding-your-way/",
     Category = "Infrastructure",
     Dependencies =
     [
@@ -13,6 +14,3 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Settings"
     ]
 )]
-
-[assembly: FeatureVideo("OrchardCore.Admin", "The Admin: Find Your Way Around Orchard Core", "https://www.youtube.com/watch?v=hQPLynQAPeY")]
-[assembly: FeatureVideo("OrchardCore.Admin", "Admin Settings: Tailor the Admin for Your Editors", "https://www.youtube.com/watch?v=_87tZ98HO58")]

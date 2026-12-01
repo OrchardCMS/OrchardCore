@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Elasticsearch",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -43,5 +44,3 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Search.Elasticsearch", "OrchardCore.ContentFields"],
     Category = "Search"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Elasticsearch", "Elasticsearch: Search Indexes on an Elasticsearch Server", "https://www.youtube.com/watch?v=Nmv3RxGGVgk")]

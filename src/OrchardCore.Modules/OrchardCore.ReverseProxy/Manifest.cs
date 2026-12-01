@@ -6,7 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Enables configuration of hosting scenarios with a reverse proxy",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.ReverseProxy", "Reverse Proxy Settings: Run Behind a Load Balancer", "https://www.youtube.com/watch?v=VvFU3NBn-9M")]

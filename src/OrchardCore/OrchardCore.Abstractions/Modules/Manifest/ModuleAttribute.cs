@@ -309,12 +309,6 @@ public class ModuleAttribute : FeatureAttribute
     public virtual List<FeatureAttribute> Features { get; } = [];
 
     /// <summary>
-    /// Gets the videos presenting the features of this module, declared with <see cref="FeatureVideoAttribute"/>.
-    /// </summary>
-    /// <value>A list of <see cref="FeatureVideoAttribute"/> instances, in the order they are declared.</value>
-    public virtual List<FeatureVideoAttribute> Videos { get; } = [];
-
-    /// <summary>
     /// Parses a delimited string of tags into an array of trimmed tag strings.
     /// </summary>
     /// <param name="tags">A string containing delimited tags.</param>

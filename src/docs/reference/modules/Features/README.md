@@ -9,51 +9,32 @@ Go to **Tools → Features** in the admin (requires the `Manage features` permis
 - Enabling a feature also enables any feature it depends on.
 - Disabling a feature also disables the enabled features that depend on it.
 
-Clicking a feature shows its details beside the list: its status, its id, its module, the features it depends on and the enabled features that depend on it, and the documentation and video links its manifest declares.
+Clicking a feature shows its details beside the list: its status, its id, its module, the features it depends on and the enabled features that depend on it, and links to its documentation and to the website of its author.
 
 Some features are marked as *always enabled* by their module and cannot be turned off. The [User Manual](../../../user-manual/getting-started/features.md) describes the screen.
 
-## Documentation and video links
+## Documentation link
 
-A feature links to a page documenting it with the `DocumentationUrl` property of its `Feature` attribute, shown as **Documentation** in the details of the feature in **Tools → Features**. Set it on the `Module` attribute to link all the features of a module that don't declare their own.
-
-The videos presenting a feature are declared with `FeatureVideo` attributes, one per video, with the id of the feature, the title of the video and its address. The details of the feature list them under **Videos**, in the order they are declared, and play a video in the admin when it is clicked, nothing being loaded from its service until then:
-
-- A YouTube video is played by the YouTube player in privacy-enhanced mode (`youtube-nocookie.com`).
-- A Vimeo video is played by the Vimeo player, which doesn't track the viewer (`dnt=1`).
-- A video file (`.mp4`, `.webm`, `.ogg` or `.ogv`) is played by the video player of the browser.
-- Any other address opens in a new tab.
+A feature links to a page documenting it with the `DocumentationUrl` property of its `Feature` attribute, shown as **Documentation** in the details of the feature in **Tools → Features**, next to the **Website** of its module. Both open in a new tab. Set it on the `Module` attribute to link all the features of a module that don't declare their own:
 
 ```csharp
-[assembly: Feature(
-    Id = "MyCompany.Reviews",
+[assembly: Module(
     Name = "Reviews",
-    Description = "Lets visitors review the products.",
-    Category = "Commerce",
+    Author = "My Company",
+    Website = "https://example.com",
     DocumentationUrl = "https://example.com/docs/reviews"
 )]
 
-[assembly: FeatureVideo("MyCompany.Reviews", "Reviews: Collect and Moderate Reviews", "https://www.youtube.com/watch?v=...")]
-[assembly: FeatureVideo("MyCompany.Reviews", "Reviews: Show Ratings on Product Pages", "https://www.youtube.com/watch?v=...")]
+[assembly: Feature(
+    Id = "MyCompany.Reviews.Moderation",
+    Name = "Reviews Moderation",
+    Description = "Lets editors approve the reviews before they are shown.",
+    Category = "Commerce",
+    DocumentationUrl = "https://example.com/docs/reviews/moderation"
+)]
 ```
 
-Only absolute `http` and `https` addresses are rendered. The modules of Orchard Core declare the videos of the documentation that present their features.
-
-## Configuration
-
-The videos are shown by default. To hide them, for example on a site that must not contact video services, set `ShowVideos` to `false` in the `OrchardCore:Admin:Features` section, or in `OrchardCore:{TenantName}:Admin:Features` for one tenant:
-
-```json
-{
-  "OrchardCore": {
-    "Admin": {
-      "Features": {
-        "ShowVideos": false
-      }
-    }
-  }
-}
-```
+Only absolute `http` and `https` addresses are rendered. Every feature of Orchard Core links to the page of the documentation describing it, built from `ManifestConstants.OrchardCoreDocumentation`.
 
 ## Adding to the details of a feature
 
@@ -70,7 +51,7 @@ public sealed class FeatureUsageDisplayDriver : DisplayDriver<FeatureEntry>
 }
 ```
 
-The built-in sections are at positions 1 (status and description), 5 (documentation link), 10 (dependencies), 15 (technical details) and 20 (videos).
+The built-in sections are at positions 1 (status and description), 10 (dependencies) and 15 (technical details, with the documentation link).
 
 ## Permissions
 

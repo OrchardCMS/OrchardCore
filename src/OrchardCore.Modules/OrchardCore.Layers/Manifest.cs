@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Layers",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/widgets-and-layers/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -19,5 +20,3 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Content"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Layers", "Layers: Show Widgets on the Right Pages", "https://www.youtube.com/watch?v=pTtKqJHzB8E")]

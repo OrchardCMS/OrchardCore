@@ -44,14 +44,13 @@ Clear these options to see every feature.
 A card opens beside the list, or over it on a small screen, with:
 
 - whether the feature is **Enabled** or **Disabled**, and whether it is **Always enabled**, **Enabled on demand** or **Default tenant only**,
-- its description, and under **Learn more** a link to its **Documentation**, when its developers provide one,
+- its description,
 - under **Depends on**, the features it needs, directly or through its dependencies, and under **Required by**, the enabled features that need it,
-- under **Technical details**, its **Feature ID**, which you can copy, its **Category**, and its **Module** with its **Version**, **Author** and **Website**,
-- under **Videos**, the videos that present the feature. Click one to play it on the page. Your developer or IT team can hide the videos.
+- under **Technical details**, its **Feature ID**, which you can copy, its **Category**, and its **Module** with its **Version**, **Author** and **Website**, and its **Documentation**, the page of the documentation describing it. Both links open in a new tab.
 
 ![The details of the Forms feature beside the features list, with its status, dependencies and technical details](images/feature-details.webp)
 
-Click a feature named in the card to see its details instead. Close the card with its close button, or with the Esc key.
+Click a feature named in the card to see its details instead. Hide the card with its **Hide** button, or with the Esc key.
 
 ## Turn features on or off
 

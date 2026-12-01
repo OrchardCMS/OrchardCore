@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The auto setup module allows to automatically install the application / tenants",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/getting-started/setting-up-a-site/",
     Dependencies = ["OrchardCore.Setup"],
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.AutoSetup", "Auto Setup: Install Sites Without the Setup Screen", "https://www.youtube.com/watch?v=kewT2I9Nwdk")]

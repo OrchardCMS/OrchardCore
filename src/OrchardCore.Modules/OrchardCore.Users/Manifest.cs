@@ -5,6 +5,7 @@ using OrchardCore.Users;
     Name = "Users",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/users/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -23,6 +24,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.ExternalAuthentication,
     Name = "External Authentication",
     Description = "Provides a way to allow authentication using an external identity provider.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     EnabledByDependencyOnly = true,
     Dependencies =
     [
@@ -35,6 +37,7 @@ using OrchardCore.Users;
     Id = "OrchardCore.Users.ChangeEmail",
     Name = "Users Change Email",
     Description = "The Change email feature allows users to change their email address.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -46,6 +49,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.UserRegistration,
     Name = "Users Registration",
     Description = "The registration feature allows external users to sign up to the site and ask to confirm their email.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -58,6 +62,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.ResetPassword,
     Name = "Users Reset Password",
     Description = "The reset password feature allows users to reset their password.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -91,6 +96,7 @@ using OrchardCore.Users;
     Id = "OrchardCore.Users.CustomUserSettings",
     Name = "Custom User Settings",
     Description = "The custom user settings feature allows content types to become custom user settings.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/custom-user-settings/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -123,6 +129,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.UserSecurity,
     Name = "User Security",
     Description = "Provides the page where users manage their two-factor authentication and their passkeys.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "reference/modules/Users/#security-page",
     Dependencies = [UserConstants.Features.Users],
     EnabledByDependencyOnly = true,
     Category = "Security"
@@ -132,6 +139,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.TwoFactorAuthentication,
     Name = "Two-Factor Authentication Services",
     Description = "Provides Two-factor core services.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -145,6 +153,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.AuthenticatorApp,
     Name = "Two-Factor Authenticator App Method",
     Description = "Provides users a two-factor authentication method through any Authentication App.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -157,6 +166,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.EmailAuthenticator,
     Name = "Two-Factor Email Method",
     Description = "Provides users a two-factor authentication method through an Email service.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -171,6 +181,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.SmsAuthenticator,
     Name = "Two-Factor SMS Method",
     Description = "Provides users a two-factor authentication method through an SMS service.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -185,6 +196,7 @@ using OrchardCore.Users;
     Id = UserConstants.Features.Passkeys,
     Name = "Passkeys",
     Description = "Lets users sign in with a passkey, and use it as a two-factor authentication method.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "reference/modules/Users/#passkeys",
     Dependencies =
     [
         UserConstants.Features.Users,
@@ -192,16 +204,3 @@ using OrchardCore.Users;
     ],
     Category = "Security"
 )]
-
-[assembly: FeatureVideo(UserConstants.Features.Users, "Users: Create, Edit, Disable and Delete Accounts", "https://www.youtube.com/watch?v=zuhO5OFcxmA")]
-[assembly: FeatureVideo(UserConstants.Features.Users, "User Login Settings: Sign-In Options and Lockout", "https://www.youtube.com/watch?v=e5b3QRTfdO0")]
-[assembly: FeatureVideo(UserConstants.Features.Users, "Password and Lockout Options: Configure ASP.NET Core Identity", "https://www.youtube.com/watch?v=nrdNWZz-wds")]
-[assembly: FeatureVideo(UserConstants.Features.ExternalAuthentication, "External Login: Let Users Sign In With Other Accounts", "https://www.youtube.com/watch?v=rdvzMqmB2g8")]
-[assembly: FeatureVideo("OrchardCore.Users.ChangeEmail", "Change Email: Let Users Update Their Email Address", "https://www.youtube.com/watch?v=v6h8bw8iS6w")]
-[assembly: FeatureVideo(UserConstants.Features.UserRegistration, "User Registration: Let Visitors Create Accounts", "https://www.youtube.com/watch?v=bEGdevqvzPk")]
-[assembly: FeatureVideo(UserConstants.Features.ResetPassword, "Reset Password: Let Users Recover Their Accounts", "https://www.youtube.com/watch?v=IN4Y8boTxd8")]
-[assembly: FeatureVideo("OrchardCore.Users.TimeZone", "User Time Zone and Culture: Personal Preferences for Each User", "https://www.youtube.com/watch?v=nvVDJxqcTw4")]
-[assembly: FeatureVideo("OrchardCore.Users.Localization", "User Time Zone and Culture: Personal Preferences for Each User", "https://www.youtube.com/watch?v=nvVDJxqcTw4")]
-[assembly: FeatureVideo("OrchardCore.Users.CustomUserSettings", "Custom User Settings: Add Your Own Fields to User Profiles", "https://www.youtube.com/watch?v=kBhPHCNqQYY")]
-[assembly: FeatureVideo("OrchardCore.Users.AuditTrail", "Audit Trail Settings: Events, Retention and User Events", "https://www.youtube.com/watch?v=USRg14mPtHI")]
-[assembly: FeatureVideo("OrchardCore.Users.Authentication.CacheTicketStore", "Authentication Ticket Store: Keep Sign-In Tickets on the Server", "https://www.youtube.com/watch?v=X1TKmwKmo3g")]

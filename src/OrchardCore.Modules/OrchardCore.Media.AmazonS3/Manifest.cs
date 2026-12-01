@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Amazon S3 Media",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -40,5 +41,3 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Hosting"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Media.AmazonS3", "Amazon S3 Media Storage: Keep Media in an S3 Bucket", "https://www.youtube.com/watch?v=Y-kcW6Njz18")]

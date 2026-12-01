@@ -81,7 +81,6 @@ public class Module
             }
 
             ModuleInfo.Features.AddRange(features);
-            ModuleInfo.Videos.AddRange(Assembly.GetCustomAttributes<FeatureVideoAttribute>());
 
             // The 'ModuleInfo.Id' allows a module project to change its 'AssemblyName'
             // without to update the code. If not provided, the assembly name is used.

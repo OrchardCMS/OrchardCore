@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
@@ -13,13 +12,6 @@ namespace OrchardCore.Features.Drivers;
 /// </summary>
 public sealed class FeatureEntryDisplayDriver : DisplayDriver<FeatureEntry>
 {
-    private readonly FeaturesOptions _options;
-
-    public FeatureEntryDisplayDriver(IOptions<FeaturesOptions> options)
-    {
-        _options = options.Value;
-    }
-
     public override IDisplayResult Display(FeatureEntry entry, BuildDisplayContext context)
     {
         if (context.DisplayType == OrchardCoreConstants.DisplayType.DetailAdmin)
@@ -27,16 +19,10 @@ public sealed class FeatureEntryDisplayDriver : DisplayDriver<FeatureEntry>
             return Combine(
                 View("FeatureEntry_Status_DetailAdmin", entry)
                     .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:1"),
-                View("FeatureEntry_Links_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:5")
-                    .RenderWhen(() => Task.FromResult(entry.DocumentationUrl != null)),
                 View("FeatureEntry_Dependencies_DetailAdmin", entry)
                     .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10"),
                 View("FeatureEntry_Info_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:15"),
-                View("FeatureEntry_Videos_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:20")
-                    .RenderWhen(() => Task.FromResult(_options.ShowVideos && entry.Videos.Count > 0))
+                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:15")
             );
         }
 

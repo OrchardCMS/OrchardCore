@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Google",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/analytics-and-social/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Google"
 )]
@@ -14,6 +15,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Google Authentication",
     Category = "Google",
     Description = "Authenticates users with their Google Account.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Dependencies =
     [
         "OrchardCore.Users.ExternalAuthentication",
@@ -33,7 +35,3 @@ using OrchardCore.Modules.Manifest;
     Category = "Google",
     Description = "Integrate Google Tag Manager"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Google.GoogleAuthentication", "Google Sign-In: Let Users Sign In With Google", "https://www.youtube.com/watch?v=lWP48Su6cP4")]
-[assembly: FeatureVideo("OrchardCore.Google.Analytics", "Google Analytics and Tag Manager: Measure Your Visitors", "https://www.youtube.com/watch?v=Vk-BUPp_Guo")]
-[assembly: FeatureVideo("OrchardCore.Google.TagManager", "Google Analytics and Tag Manager: Measure Your Visitors", "https://www.youtube.com/watch?v=Vk-BUPp_Guo")]

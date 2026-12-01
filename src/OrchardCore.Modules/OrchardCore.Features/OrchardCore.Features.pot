@@ -94,16 +94,6 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Close"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Close the details"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Disabled only"
 msgstr ""
 
@@ -172,12 +162,22 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Hide"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Hide always enabled"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Hide on demand"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Hide the details"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -362,6 +362,11 @@ msgstr ""
 
 #: Views/FeatureEntry.Info.DetailAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
+msgid "Documentation"
+msgstr ""
+
+#: Views/FeatureEntry.Info.DetailAdmin.cshtml
+msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
 msgid "Feature ID"
 msgstr ""
 
@@ -388,21 +393,6 @@ msgstr ""
 #: Views/FeatureEntry.Info.DetailAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
 msgid "Website"
-msgstr ""
-
-#: Views/FeatureEntry.Links.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Links.DetailAdmin"
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: Views/FeatureEntry.Links.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Links.DetailAdmin"
-msgid "Documentation"
-msgstr ""
-
-#: Views/FeatureEntry.Links.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Links.DetailAdmin"
-msgid "Learn more"
 msgstr ""
 
 #: Views/FeatureEntry.Status.DetailAdmin.cshtml
@@ -475,16 +465,6 @@ msgstr ""
 #: Views/FeatureEntry.Toggle.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Toggle.SummaryAdmin"
 msgid "This feature is enabled when a feature depending on it is enabled."
-msgstr ""
-
-#: Views/FeatureEntry.Videos.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Videos.DetailAdmin"
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: Views/FeatureEntry.Videos.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Videos.DetailAdmin"
-msgid "Videos"
 msgstr ""
 
 #: Views/Items/AllFeaturesDeploymentStep.Fields.Edit.cshtml

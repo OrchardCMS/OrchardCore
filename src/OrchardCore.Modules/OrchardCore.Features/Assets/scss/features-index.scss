@@ -105,10 +105,37 @@
     }
 }
 
-// The details of the selected feature.
+// The details of the selected feature: a panel of the page, framed like the categories of the list, with the name of
+// the feature and the button hiding the panel above its content.
 .features-details-card {
-    .card-header {
-        background-color: transparent;
+    border-color: var(--ta-border, var(--bs-border-color));
+    border-radius: var(--ta-radius, var(--bs-border-radius));
+    box-shadow: var(--ta-shadow);
+
+    > .card-body {
+        padding-top: 0.75rem;
+    }
+}
+
+.features-details-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: var(--ta-surface-padding-x, 1rem) var(--ta-surface-padding-x, 1rem) 0;
+
+    .features-details-title {
+        flex-grow: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: var(--ta-font-weight-strong, 600);
+        color: var(--bs-emphasis-color);
+        overflow-wrap: anywhere;
+    }
+
+    .feature-details-close {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
 }
 
@@ -183,18 +210,5 @@
         .card-body {
             overflow-y: auto;
         }
-    }
-}
-
-// The videos of a feature, played in a dialog of the page.
-.feature-videos .list-group-item {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    text-align: start;
-
-    > i {
-        color: var(--ta-primary, var(--bs-primary));
     }
 }

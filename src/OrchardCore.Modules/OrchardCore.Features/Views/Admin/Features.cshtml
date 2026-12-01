@@ -1,6 +1,4 @@
-@using Microsoft.Extensions.Options
 @using OrchardCore.Features
-@inject IOptions<FeaturesOptions> FeaturesOptions
 
 @model FeaturesViewModel
 @{
@@ -125,10 +123,13 @@
         @* The details of the selected feature: a card beside the list on large screens, a panel over it on small ones. *@
         <div class="col-12 col-lg-5 col-xl-4 features-details-column d-lg-none">
             <div id="feature-details" class="offcanvas-lg offcanvas-end features-details" tabindex="-1" aria-labelledby="feature-details-title">
+                @* A panel of the page rather than a dialog: its button hides it, and the selected row stays highlighted. *@
                 <div class="card features-details-card">
-                    <div class="card-header d-flex align-items-center gap-2">
-                        <h2 id="feature-details-title" class="h5 mb-0 flex-grow-1 text-truncate"></h2>
-                        <button type="button" class="btn-close feature-details-close" aria-label="@T["Close the details"]"></button>
+                    <div class="features-details-top">
+                        <h2 id="feature-details-title" class="features-details-title"></h2>
+                        <button type="button" class="btn btn-sm btn-outline-secondary feature-details-close" aria-label="@T["Hide the details"]">
+                            <i class="fa-solid fa-angles-right" aria-hidden="true"></i> @T["Hide"]
+                        </button>
                     </div>
                     <div id="feature-details-body" class="card-body" aria-live="polite"></div>
                 </div>
@@ -144,24 +145,5 @@
         <button type="submit" id="features-save" name="submit.Save" value="submit.Save" class="btn btn-primary save" disabled>@T["Save"]</button>
     </div>
 </form>
-
-@if (FeaturesOptions.Value.ShowVideos)
-{
-@* Plays a video of the selected feature. The player is added when a video is played, and removed when the dialog
-   closes, so nothing is loaded from the video's service until then. *@
-<div id="feature-video-modal" class="modal fade" tabindex="-1" aria-labelledby="feature-video-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="feature-video-title" class="modal-title h5"></h2>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
-            </div>
-            <div class="modal-body p-0">
-                <div id="feature-video-player" class="ratio ratio-16x9"></div>
-            </div>
-        </div>
-    </div>
-</div>
-}
 
 <script asp-src="~/OrchardCore.Features/Scripts/features-index/features-index.min.js" debug-src="~/OrchardCore.Features/Scripts/features-index/features-index.js" at="Foot" type="module"></script>

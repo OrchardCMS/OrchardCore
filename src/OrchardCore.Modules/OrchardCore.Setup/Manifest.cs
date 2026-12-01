@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The setup module is creating the application's setup experience.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/getting-started/setting-up-a-site/",
     Dependencies = ["OrchardCore.Recipes"],
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Setup", "Setup: Install Your First Orchard Core Site", "https://www.youtube.com/watch?v=0SlLT1du0A0")]

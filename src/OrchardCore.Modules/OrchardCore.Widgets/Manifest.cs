@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Widgets",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/widgets-and-layers/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -14,5 +15,3 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.ContentTypes"],
     Category = "Content"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Widgets", "Widgets: Add Content Blocks to Your Pages", "https://www.youtube.com/watch?v=rJ0HfwwpFCg")]

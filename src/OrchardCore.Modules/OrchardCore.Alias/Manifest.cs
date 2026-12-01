@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The alias module enables content items to have custom logical identifier.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/urls-and-homepage/",
     Dependencies = ["OrchardCore.ContentTypes"],
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Alias", "Alias Part: Give Content Items a Stable Name", "https://www.youtube.com/watch?v=JrAnXKPkCxg")]

@@ -64,9 +64,4 @@ public class FeatureEntry
     /// The URL of a page documenting the feature, or <see langword="null"/> when its manifest declares none.
     /// </summary>
     public string DocumentationUrl { get; set; }
-
-    /// <summary>
-    /// The videos presenting the feature, declared by its module with <c>FeatureVideo</c> attributes.
-    /// </summary>
-    public IList<FeatureVideo> Videos { get; set; } = [];
 }

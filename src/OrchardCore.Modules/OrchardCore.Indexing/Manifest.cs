@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Indexing",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -22,6 +23,3 @@ using OrchardCore.Modules.Manifest;
     Category = "Indexing",
     Dependencies = [IndexingConstants.Feature.Area, "OrchardCore.Contents"]
 )]
-
-[assembly: FeatureVideo(IndexingConstants.Feature.Area, "Indexes: Create, Rebuild and Reset Search Indexes", "https://www.youtube.com/watch?v=GAAOSocJXcE")]
-[assembly: FeatureVideo(IndexingConstants.Feature.Area, "Indexing in Code: Index Your Own Data and Fields", "https://www.youtube.com/watch?v=48Q3ElxZqAA")]

@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Queries",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/queries/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -40,7 +41,3 @@ using OrchardCore.Modules.Manifest;
     ],
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Queries", "Queries: Save and Reuse Search and Database Queries", "https://www.youtube.com/watch?v=wmHNPx2ksnM")]
-[assembly: FeatureVideo("OrchardCore.Queries", "Queries in Liquid, Razor and the API", "https://www.youtube.com/watch?v=yVYgTTSOdbA")]
-[assembly: FeatureVideo("OrchardCore.Queries", "Lucene and Elasticsearch Queries: Search From a Saved Query", "https://www.youtube.com/watch?v=oXM2A97Hvio")]

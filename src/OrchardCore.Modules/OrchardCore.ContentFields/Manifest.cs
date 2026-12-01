@@ -5,6 +5,7 @@ using OrchardCore.Users;
     Name = "Content Fields",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/fields/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Content Management"
 )]
@@ -36,8 +37,3 @@ using OrchardCore.Users;
         UserConstants.Features.Users,
     ]
 )]
-
-[assembly: FeatureVideo("OrchardCore.ContentFields", "Content Fields: Text, Numbers, Dates and Yes or No", "https://www.youtube.com/watch?v=mC1uIlK9bQs")]
-[assembly: FeatureVideo("OrchardCore.ContentFields", "Content Fields: Links, Rich Text, Markdown and YouTube Videos", "https://www.youtube.com/watch?v=t495H9BAZVA")]
-[assembly: FeatureVideo("OrchardCore.ContentFields", "Field Editors and Display Modes: One Field, Many Faces", "https://www.youtube.com/watch?v=zujP0UIdETM")]
-[assembly: FeatureVideo("OrchardCore.ContentFields", "Content Picker and User Picker Fields: Relate Content Items", "https://www.youtube.com/watch?v=6a2SSz2Ky60")]

@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "GitHub",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "GitHub"
 )]
@@ -19,5 +20,3 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Users.ExternalAuthentication",
     ]
 )]
-
-[assembly: FeatureVideo("OrchardCore.GitHub.Authentication", "GitHub Sign-In: Let Developers Sign In With GitHub", "https://www.youtube.com/watch?v=1NYmVLhTuQA")]

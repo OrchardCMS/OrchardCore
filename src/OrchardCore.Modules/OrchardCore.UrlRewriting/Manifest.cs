@@ -6,7 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Enables URL rewriting for incoming requests.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/url-rewriting/",
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.UrlRewriting", "URL Rewriting: Redirect and Rewrite Requests", "https://www.youtube.com/watch?v=qS6sm_CT4i0")]

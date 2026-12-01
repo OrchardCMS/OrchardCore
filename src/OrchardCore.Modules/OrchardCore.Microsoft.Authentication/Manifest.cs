@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Microsoft Authentication",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Microsoft Authentication"
 )]
@@ -30,6 +31,3 @@ using OrchardCore.Modules.Manifest;
         "OrchardCore.Users.ExternalAuthentication",
     ]
 )]
-
-[assembly: FeatureVideo("OrchardCore.Microsoft.Authentication.MicrosoftAccount", "Microsoft Account: Sign In With Personal Microsoft Accounts", "https://www.youtube.com/watch?v=0BsXC43cXJ0")]
-[assembly: FeatureVideo("OrchardCore.Microsoft.Authentication.AzureAD", "Microsoft Entra ID: Sign In With Work Accounts", "https://www.youtube.com/watch?v=OXEUydnCudc")]

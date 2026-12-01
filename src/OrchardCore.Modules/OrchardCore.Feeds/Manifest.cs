@@ -6,7 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Adds feeds capabilities.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/feeds/",
     Category = "Content"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Feeds", "Feeds: Publish an RSS Feed of Your Content", "https://www.youtube.com/watch?v=CbMGEGMzUcE")]

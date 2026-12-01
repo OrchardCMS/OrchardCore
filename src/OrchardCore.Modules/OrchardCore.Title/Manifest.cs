@@ -6,8 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The title module enables content items to have titles.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/urls-and-homepage/",
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Title", "Title Part: Titles, Generated Titles and Display Text", "https://www.youtube.com/watch?v=Ah_1UmINVcU")]

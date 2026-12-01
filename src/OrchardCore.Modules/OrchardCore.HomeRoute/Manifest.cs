@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Home Route",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/urls-and-homepage/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -13,5 +14,3 @@ using OrchardCore.Modules.Manifest;
     Description = "Provides a way to set the route corresponding to the homepage of the site",
     Category = "Infrastructure"
 )]
-
-[assembly: FeatureVideo("OrchardCore.HomeRoute", "Home Page: Choose What Your Site Shows First", "https://www.youtube.com/watch?v=8Qm1voUuZW8")]

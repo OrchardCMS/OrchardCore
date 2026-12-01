@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Lucene",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -43,6 +44,3 @@ using OrchardCore.Modules.Manifest;
     Dependencies = ["OrchardCore.Search.Lucene", "OrchardCore.ContentFields"],
     Category = "Search"
 )]
-
-[assembly: FeatureVideo("OrchardCore.Lucene", "Lucene: Full-Text Search With No External Service", "https://www.youtube.com/watch?v=RLkyujWEYRY")]
-[assembly: FeatureVideo("OrchardCore.Lucene", "Lucene Query Syntax: Write Precise Search Queries", "https://www.youtube.com/watch?v=Q7wsGKFBbMw")]

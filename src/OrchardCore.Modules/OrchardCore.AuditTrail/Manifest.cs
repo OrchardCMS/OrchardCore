@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Audit Trail",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/audit-trail/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Security"
 )]
@@ -14,7 +15,3 @@ using OrchardCore.Modules.Manifest;
     Description = "Provides a log for recording and viewing back-end changes.",
     Category = "Security"
 )]
-
-[assembly: FeatureVideo("OrchardCore.AuditTrail", "Audit Trail: See Who Changed What and When", "https://www.youtube.com/watch?v=oQmcZt6AfPo")]
-[assembly: FeatureVideo("OrchardCore.AuditTrail", "Audit Trail: Compare and Restore Content Versions", "https://www.youtube.com/watch?v=KI6OK55KCH8")]
-[assembly: FeatureVideo("OrchardCore.AuditTrail", "Audit Trail Settings: Events, Retention and User Events", "https://www.youtube.com/watch?v=USRg14mPtHI")]
