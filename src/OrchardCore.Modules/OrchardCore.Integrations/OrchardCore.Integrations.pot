@@ -45,6 +45,11 @@ msgstr[1] ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Integrations.Controllers.AdminController"
+msgid "All types"
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Integrations.Controllers.AdminController"
 msgid "Delete"
 msgstr ""
 
@@ -237,12 +242,22 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
+msgid "All"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "Cancel"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "Close"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Index"
+msgid "Integration types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -258,6 +273,11 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "No integration provider is available. Enable a feature that uses integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Index"
+msgid "No provider matches your search."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -410,6 +430,16 @@ msgstr ""
 #: Views/IntegrationProvider.Link.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationProvider.Link"
 msgid "Add"
+msgstr ""
+
+#: Views/IntegrationsFilters.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationsFilters"
+msgid "Filter by type"
+msgstr ""
+
+#: Views/IntegrationsFilters.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationsFilters"
+msgid "Type"
 msgstr ""
 
 #: Views/Items/AllIntegrationsDeploymentStep.Edit.cshtml

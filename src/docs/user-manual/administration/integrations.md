@@ -11,7 +11,7 @@ An **integration** connects the site to an external service, for example an SMTP
 
 You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings.
 
-![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state](images/integrations.webp)
+![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state, and the Type filter in the toolbar](images/integrations.webp)
 
 | | |
 | --- | --- |
@@ -28,13 +28,13 @@ Get the connection details, such as server names, accounts and passwords, from w
 ## Add an integration
 
 1. Open **Tools → Integrations** and click **Add integration**.
-2. Find the service in the list. Type in **Search providers** to filter it.
+2. Find the service in the list. Click a kind of service on the left, such as **Email** or **SMS**, to show only its services, or type in **Search providers** to filter them. **All** shows the services of every kind again.
 3. Click **Add** under the service.
 4. Type a **Name** for the integration. It is how you find it later, for example when you choose the default email provider.
 5. Fill in the settings of the service. Each service has its own, described on its page: [Email](../settings/email.md) and [SMS](../settings/sms.md).
 6. Click **Save**.
 
-![The Add integration dialog, listing the email and SMS services grouped by kind](images/add-integration.webp)
+![The Add integration dialog, with the kinds of services on the left and the email and SMS services grouped by kind](images/add-integration.webp)
 
 The first email integration you turn on becomes the site's default email provider, and the first SMS integration its default SMS provider.
 
@@ -43,6 +43,13 @@ The first email integration you turn on becomes the site's default email provide
 | **Provider** | The service the integration connects to. It can't be changed. |
 | **Name** | Required. A name that no other integration of the site has. |
 | **Enabled** | Clear it to stop using the integration while keeping its settings. |
+
+## Find an integration
+
+1. Open **Tools → Integrations**.
+2. Type part of its name or of its service in **Search**, or choose a kind of service, such as **Email** or **SMS**, in the **Type** list of the toolbar. **All types** lists every integration again.
+
+The **Type** list also filters the integrations set up by your IT team.
 
 ## Change an integration
 

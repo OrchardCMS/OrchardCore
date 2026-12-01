@@ -20,6 +20,7 @@ namespace OrchardCore.Integrations.Controllers;
 public sealed class AdminController : Controller
 {
     private const string OptionsSearch = "Options.Search";
+    private const string OptionsType = "Options.Type";
 
     private readonly IAuthorizationService _authorizationService;
     private readonly IIntegrationManager _integrationManager;
@@ -77,31 +78,47 @@ public sealed class AdminController : Controller
                 || (providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.DisplayName.Contains(options.Search, StringComparison.OrdinalIgnoreCase) ?? false));
         }
 
+        if (!string.IsNullOrEmpty(options.Type))
+        {
+            // An integration is of the type of its provider, the integrations of the configuration included.
+            integrations = integrations.Where(integration =>
+                string.Equals(
+                    providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.Type.Name,
+                    options.Type,
+                    StringComparison.OrdinalIgnoreCase));
+        }
+
         var matches = integrations
             .OrderBy(integration => integration.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         // Maintain previous route data when generating page links.
-        var routeData = new RouteData();
+        var routeData = new RouteData(GetFilterRouteValues(options));
 
-        if (!string.IsNullOrEmpty(options.Search))
-        {
-            routeData.Values.TryAdd(OptionsSearch, options.Search);
-        }
+        var providerGroups = providers
+            .GroupBy(provider => provider.Type.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(group => new IntegrationProviderGroupViewModel
+            {
+                Type = group.First().Type,
+                Providers = group.ToArray(),
+            })
+            .ToArray();
+
+        options.Types =
+        [
+            new SelectListItem(S["All types"], string.Empty),
+            .. providerGroups.Select(group => new SelectListItem(
+                group.Type.DisplayName?.Value ?? group.Type.Name,
+                group.Type.Name,
+                string.Equals(group.Type.Name, options.Type, StringComparison.OrdinalIgnoreCase))),
+        ];
 
         var model = new IntegrationsIndexViewModel
         {
             Models = matches.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
             Options = options,
             Pager = await shapeFactory.PagerAsync(pager, matches.Count, routeData),
-            ProviderGroups = providers
-                .GroupBy(provider => provider.Type.Name, StringComparer.OrdinalIgnoreCase)
-                .Select(group => new IntegrationProviderGroupViewModel
-                {
-                    Type = group.First().Type,
-                    Providers = group.ToArray(),
-                })
-                .ToArray(),
+            ProviderGroups = providerGroups,
         };
 
         model.Options.BulkActions =
@@ -112,10 +129,15 @@ public sealed class AdminController : Controller
         ];
 
         // The AdminList shape renders the integrations with the configured layout (List, Grid, ...).
+        // The type filter renders at the end of the toolbar, next to the bulk actions.
         model.List = new AdminListContext<Integration>
         {
             Source = model.Models,
             Pager = model.Pager,
+            ToolbarActions = await shapeFactory.CreateAsync("IntegrationsFilters", Arguments.From(new
+            {
+                Options = options,
+            })),
         };
 
         return View(model);
@@ -126,10 +148,7 @@ public sealed class AdminController : Controller
     [FormValueRequired("submit.Filter")]
     [Admin("integrations", "IntegrationsIndex")]
     public ActionResult IndexFilterPost(IntegrationsIndexViewModel model)
-        => RedirectToAction(nameof(Index), new RouteValueDictionary
-        {
-            { OptionsSearch, model.Options?.Search },
-        });
+        => RedirectToAction(nameof(Index), GetFilterRouteValues(model.Options ?? new IntegrationListOptions()));
 
     [HttpPost]
     [ActionName(nameof(Index))]
@@ -523,5 +542,22 @@ public sealed class AdminController : Controller
                 return candidate;
             }
         }
+    }
+
+    private static RouteValueDictionary GetFilterRouteValues(IntegrationListOptions options)
+    {
+        var values = new RouteValueDictionary();
+
+        if (!string.IsNullOrEmpty(options.Search))
+        {
+            values[OptionsSearch] = options.Search;
+        }
+
+        if (!string.IsNullOrEmpty(options.Type))
+        {
+            values[OptionsType] = options.Type;
+        }
+
+        return values;
     }
 }

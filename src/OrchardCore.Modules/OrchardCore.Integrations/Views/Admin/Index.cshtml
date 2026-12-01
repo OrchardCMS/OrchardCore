@@ -64,29 +64,48 @@
                         <input id="integration-provider-search" name="integration-provider-search" class="form-control" type="search" placeholder="@T["Search providers"]" autocomplete="off" />
                     </div>
 
-                    @foreach (var group in Model.ProviderGroups)
-                    {
-                        <section class="mb-3" data-integration-type="@group.Type.Name">
-                            <h5 class="mb-1">
-                                <i class="@(string.IsNullOrEmpty(group.Type.Icon) ? "fa-solid fa-plug" : group.Type.Icon) text-secondary me-1" aria-hidden="true"></i>@(group.Type.DisplayName?.Value ?? group.Type.Name)
-                            </h5>
-                            @if (group.Type.Description is not null)
-                            {
-                                <p class="hint mb-2">@group.Type.Description</p>
-                            }
-                            <div class="row row-cols-1 row-cols-md-2 g-2 pb-3 border-bottom">
-                                @foreach (var provider in group.Providers)
+                    <div class="row">
+                        <div class="col-md-3">
+                            @* The types filter the providers together with the search box. *@
+                            <ul class="nav nav-pills flex-column mb-3" id="integration-type-filters" aria-label="@T["Integration types"]">
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link active w-100 text-start" data-integration-type-filter="all" aria-pressed="true">@T["All"]</button>
+                                </li>
+                                @foreach (var group in Model.ProviderGroups)
                                 {
-                                    IShape shape = await New.IntegrationProvider_Link(Provider: provider);
-                                    shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{provider.Type.Name}");
-
-                                    <div class="col" data-integration-provider="@($"{provider.DisplayName} {provider.Description}".ToLowerInvariant())">
-                                        @await DisplayAsync(shape)
-                                    </div>
+                                    <li class="nav-item">
+                                        <button type="button" class="nav-link w-100 text-start" data-integration-type-filter="@group.Type.Name" aria-pressed="false">@(group.Type.DisplayName?.Value ?? group.Type.Name)</button>
+                                    </li>
                                 }
-                            </div>
-                        </section>
-                    }
+                            </ul>
+                        </div>
+                        <div class="col-md-9">
+                            @foreach (var group in Model.ProviderGroups)
+                            {
+                                <section class="mb-3" data-integration-type="@group.Type.Name">
+                                    <h5 class="mb-1">
+                                        <i class="@(string.IsNullOrEmpty(group.Type.Icon) ? "fa-solid fa-plug" : group.Type.Icon) text-secondary me-1" aria-hidden="true"></i>@(group.Type.DisplayName?.Value ?? group.Type.Name)
+                                    </h5>
+                                    @if (group.Type.Description is not null)
+                                    {
+                                        <p class="hint mb-2">@group.Type.Description</p>
+                                    }
+                                    <div class="row row-cols-1 row-cols-md-2 g-2 pb-3 border-bottom">
+                                        @foreach (var provider in group.Providers)
+                                        {
+                                            IShape shape = await New.IntegrationProvider_Link(Provider: provider);
+                                            shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{provider.Type.Name}");
+        
+                                            <div class="col" data-integration-provider="@($"{provider.DisplayName} {provider.Description}".ToLowerInvariant())">
+                                                @await DisplayAsync(shape)
+                                            </div>
+                                        }
+                                    </div>
+                                </section>
+                            }
+                            <div id="integration-provider-empty" class="alert alert-info d-none" role="status">@T["No provider matches your search."]</div>
+                        </div>
+                    </div>
                 }
             </div>
             <div class="modal-footer">
@@ -96,4 +115,6 @@
     </div>
 </div>
 
+<style asp-name="bootstrap-select" at="Head"></style>
+<script asp-name="bootstrap-select" at="Foot"></script>
 <script asp-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.min.js" debug-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.js" at="Foot" type="module"></script>
