@@ -80,7 +80,7 @@ Only published widgets appear on the dashboard. **Manage dashboard** shows the l
 ## Who sees which widget
 
 - People with *Access the Admin Dashboard* see the published widgets that their roles are allowed to view. Use the view permissions of each widget type in [Roles](../users/roles.md) to show a widget to some roles only.
-- People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add Widget**.
+- People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add widget**.
 
 ## Create your own widget types
 

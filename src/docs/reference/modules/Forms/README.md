@@ -89,7 +89,7 @@ When you have a fresh new installation, the first thing we need to do is enable 
 * HTTP Workflow Activities
 * Email
 
-Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add Widget** button to add the **Form** widget.  
+Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add widget** button to add the **Form** widget.  
 Give the Form a title of *Contact* and leave the Action field empty for now.
 
 Add the following widgets to the Form widget:

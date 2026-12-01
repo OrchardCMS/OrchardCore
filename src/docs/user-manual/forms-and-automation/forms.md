@@ -20,7 +20,7 @@ This page is the full reference for forms. For a step-by-step walkthrough, see [
 | **Feature** | **Forms** (`OrchardCore.Forms`), which also turns on **Widgets** and **Flows** |
 
 !!! tip "Don't see the form widgets?"
-    They appear in the **Add Widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
+    They appear in the **Add widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
 
 ## How a form works
 
@@ -34,7 +34,7 @@ Each field has an **HTML name**. It's the name the workflow uses to read what th
 
 ## The form widgets
 
-These are all the widgets the Forms feature adds. Each one is a widget, so you add it with **Add Widget** inside the Form widget.
+These are all the widgets the Forms feature adds. Each one is a widget, so you add it with **Add widget** inside the Form widget.
 
 | Widget | What it is |
 | --- | --- |
@@ -106,7 +106,7 @@ The **Select** widget adds:
 This example puts a contact form with a name, an email address and a message on a page. To receive the answers, you also need the workflow described in [Handle what visitors send](#handle-what-visitors-send).
 
 1. Open **Content → Content Items**, and create or edit a **Page**.
-2. In its **Flow**, click the **+** button (**Add Widget**) and choose **Form**.
+2. In its **Flow**, click the **+** button (**Add widget**) and choose **Form**.
 3. In the Form widget, give it a **Title** such as *Contact form*. Leave **Method** on **POST** and **Anti forgery token** checked. Leave **Action** empty for now.
 4. Inside the Form widget's own Flow, click **Add widget** and choose **Validation Summary**, so visitors see what's wrong if they forget a field.
 5. Add an **Input** widget. Set **HTML name** to `Name`, **Label option** to **Standard**, **Label text** to *Your name*, **Type** to **Text** and **Validation option** to **Standard**.

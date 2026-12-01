@@ -10,7 +10,7 @@ _The Layer needs to be saved first to reveal the Rule option._
 
 When you add a widget into a zone, you must also select a Layer to associate the widget with. The widget is displayed if the Layer's corresponding display rule evaluates to true.
 
-![The Widgets and Layers page, with the Add Widget menu of the Content zone open.](images/add-widget.webp)
+![The Widgets and Layers page, with the Add widget menu of the Content zone open.](images/add-widget.webp)
 
 You can select the checkbox next to each Layer in order to highlight the associated Widgets on the left.
 

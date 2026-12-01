@@ -38,7 +38,7 @@ When it's done:
 3. Choose **Page**.
 4. Type **Welcome** in **Title**.
 5. Leave **Permalink** empty.
-6. In **Flow**, click the **+** (**Add Widget**) button below the flow.
+6. In **Flow**, click the **+** (**Add widget**) button below the flow.
 7. Choose **Paragraph**.
 8. Type your headline and an opening sentence in the paragraph's **Content** editor.
 9. Click **+** again.
@@ -91,7 +91,7 @@ A widget placed through **Design → Widgets** isn't part of one page: it appear
 
 1. Open **Design → Widgets**.
 2. Under **Zones**, find the zone where the banner should go, such as **Content**.
-3. Click the zone's **Add Widget** button.
+3. Click the zone's **Add widget** button.
 4. Choose **Paragraph**.
 5. Type a **Title** (required), for example *Shipping banner*.
 6. Leave **Render title** cleared, unless the title should show above the widget.

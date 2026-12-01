@@ -50,7 +50,7 @@ The Coming Soon theme shows all of them except `Messages`, and the Safe Mode the
 
 Open **Design → Widgets**. The page is titled **Widgets and Layers** and has two columns:
 
-- **Zones**, on the left: one box per zone, listing its widgets in order. Each widget shows its title and type, a badge with its layer, its status (such as **Published**) and its actions. Under the widgets, **Add Widget** lists the widget types you can add.
+- **Zones**, on the left: one box per zone, listing its widgets in order. Each widget shows its title and type, a badge with its layer, its status (such as **Published**) and its actions. Under the widgets, **Add widget** lists the widget types you can add.
 - **Layers**, on the right: each layer with its description and **Edit** and **Delete** buttons, and an **Add** button below. Tick a layer's box to highlight its widgets in green in the zones.
 
 ## Add a layer
@@ -143,7 +143,7 @@ To create your own widget type, create a content type and set its stereotype to 
 
 The **WidgetsList** part lets a single content item, such as a landing page, carry its own widgets in its own zones, without layers. Add the part to a content type (see [Content types](../content/content-types.md)) and set **Available widgets zones** in the part's settings, a comma-separated list such as `Header, Footer`.
 
-On the content item's editor, each zone is a box with a **+** button (**Add Widget**) that lists the widget types. Each added widget is a card you can expand or collapse, drag by its handle to reorder, insert another widget next to (**Insert Widget**), or remove with the trash button (*Are you sure you want to remove this item?*). The widgets are saved with the content item.
+On the content item's editor, each zone is a box with a **+** button (**Add widget**) that lists the widget types. Each added widget is a card you can expand or collapse, drag by its handle to reorder, insert another widget next to (**Insert Widget**), or remove with the trash button (*Are you sure you want to remove this item?*). The widgets are saved with the content item.
 
 These widgets show only on that content item's page, and only if the theme shows those zones.
 

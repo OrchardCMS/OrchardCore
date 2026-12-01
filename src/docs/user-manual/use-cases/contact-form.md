@@ -65,14 +65,14 @@ The **Providers** tab lists a provider only once it's enabled and saved. Then se
 3. Choose **Page**.
 4. Type **Contact** in **Title**.
 5. Leave **Permalink** empty.
-6. In **Flow**, click the **+** (**Add Widget**) button.
+6. In **Flow**, click the **+** (**Add widget**) button.
 7. Choose **Form**.
 8. In the form widget, set these fields:
     - **Title**: type *Contact us*.
     - **Method**: leave **POST**.
     - **Action**: leave it empty.
     - **Anti forgery token** and **Save form location**: keep them ticked.
-9. Inside the form widget, click the **+** (**Add Widget**) button below its fields, and add these widgets, in this order:
+9. Inside the form widget, click the **+** (**Add widget**) button below its fields, and add these widgets, in this order:
 
     | Widget | Fill in |
     | --- | --- |

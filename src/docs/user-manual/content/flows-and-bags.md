@@ -27,7 +27,7 @@ The widgets and items live inside the content item: they have no page of their o
 ## Add a widget to a flow
 
 1. Open the content item's editor, for example a **Page**.
-2. In the **Flow** box, click the **+** button (**Add Widget**) under the widgets.
+2. In the **Flow** box, click the **+** button (**Add widget**) under the widgets.
 3. Pick the widget type in the list, for example **Paragraph**.
 4. Fill in the widget's editor, which opens in place.
 5. Add more widgets the same way, then click **Publish** or **Save draft** for the whole content item.

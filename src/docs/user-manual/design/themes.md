@@ -92,7 +92,7 @@ The **Schemes** button is on the card of The Admin Theme in **Design → Themes*
 ### Add or edit a scheme
 
 1. Open **Design → Themes**.
-2. On the card of The Admin Theme, click **Schemes**. The **Admin schemes** list opens.
+2. On the card of The Admin Theme, click **Schemes**. The **Admin Schemes** list opens.
 3. Click **Add scheme**, or **Edit** on the row of a scheme.
 4. Type the **Name** users see in the scheme picker.
 5. Pick the **Primary**, **Deep**, **Ink** and **Accent** colors, with the color picker or as a six-digit hex code, such as #2a81bb.
@@ -108,19 +108,19 @@ The site confirms *The scheme ... was added* or *The scheme ... was saved*. Wher
 
 ### Set the default scheme
 
-1. Open the **Admin schemes** list.
+1. Open the **Admin Schemes** list.
 2. Open the actions of the scheme's row and click **Set as default**.
 
 The site confirms *The scheme ... is now the default scheme*, and the list marks it **Default**. Users who haven't picked a scheme see it from their next page.
 
 ### Delete a scheme
 
-1. Open the **Admin schemes** list.
+1. Open the **Admin Schemes** list.
 2. Open the actions of the scheme's row and click **Delete**, then confirm.
 
 Users who picked it go back to the site's default scheme. The default scheme can't be deleted, and its row has no actions menu: make another scheme the default first. A deleted scheme of the theme doesn't come back.
 
-To copy the schemes to another site, add the **Admin schemes** step to a deployment plan. See [Import and export](../administration/import-and-export.md).
+To copy the schemes to another site, add the **Admin Schemes** step to a deployment plan. See [Import and export](../administration/import-and-export.md).
 
 ## Customize a theme's look
 
