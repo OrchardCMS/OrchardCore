@@ -169,3 +169,20 @@ If the page says *No export content to deployment target plans found. Create a d
 
 !!! example "See it in practice"
     [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+
+## Videos
+
+This video moves configuration and content between sites with deployment.
+
+<!-- video:deployment-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FdvZOOeoi9A" title="Deployment: Move Configuration and Content Between Sites" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what to export with a deployment plan.
+
+<!-- video:deployment-plans -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IdScRa614tg" title="Deployment Plans: Choose What to Export" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video imports a package or JSON into a site.
+
+<!-- video:deployment-import -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
