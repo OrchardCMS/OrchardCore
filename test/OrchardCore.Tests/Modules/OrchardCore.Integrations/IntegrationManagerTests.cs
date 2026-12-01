@@ -95,7 +95,7 @@ public class IntegrationManagerTests
         Assert.Empty(await store.GetAllAsync());
     }
 
-    private static (IIntegrationManager Manager, IIntegrationStore Store) CreateManager(params IIntegrationHandler[] handlers)
+    internal static (IIntegrationManager Manager, IIntegrationStore Store) CreateManager(params IIntegrationHandler[] handlers)
     {
         var store = new InMemoryIntegrationStore();
 

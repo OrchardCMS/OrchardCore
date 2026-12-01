@@ -1,29 +1,47 @@
 @model IntegrationSummaryViewModel
 
-@* The integrations defined in the configuration of the tenant can't be enabled or disabled from the admin. *@
-@if (Model.Integration.IsReadOnly)
+@if (Model.CanBeDefault)
 {
-}
-else if (Model.Integration.IsEnabled)
-{
-    <a asp-action="Disable"
+    <a asp-action="SetDefault"
        asp-controller="Admin"
        asp-area="OrchardCore.Integrations"
        asp-route-id="@Model.Integration.Id"
        class="dropdown-item btn-sm"
-       data-title="@T["Disable Integration"]"
-       data-message="@T["The integration will no longer be used until it's enabled again. Continue?"]"
-       data-ok-text="@T["Yes"]"
-       data-cancel-text="@T["No"]"
-       data-ok-class="btn-primary"
-       data-url-af="RemoveUrl UnsafeUrl">@T["Disable"]</a>
+       data-url-af="UnsafeUrl">@T["Set as default"]</a>
 }
-else
+
+@* The integrations defined in the configuration of the tenant can't be changed from the admin. *@
+@if (!Model.Integration.IsReadOnly)
 {
-    <a asp-action="Enable"
+    @if (Model.Integration.IsEnabled)
+    {
+        <a asp-action="Disable"
+           asp-controller="Admin"
+           asp-area="OrchardCore.Integrations"
+           asp-route-id="@Model.Integration.Id"
+           class="dropdown-item btn-sm"
+           data-title="@T["Disable Integration"]"
+           data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead until it's enabled again. Continue?"] : T["The integration will no longer be used until it's enabled again. Continue?"])"
+           data-ok-text="@T["Yes"]"
+           data-cancel-text="@T["No"]"
+           data-ok-class="btn-primary"
+           data-url-af="RemoveUrl UnsafeUrl">@T["Disable"]</a>
+    }
+    else
+    {
+        <a asp-action="Enable"
+           asp-controller="Admin"
+           asp-area="OrchardCore.Integrations"
+           asp-route-id="@Model.Integration.Id"
+           class="dropdown-item btn-sm"
+           data-url-af="UnsafeUrl">@T["Enable"]</a>
+    }
+
+    <a asp-action="Delete"
        asp-controller="Admin"
        asp-area="OrchardCore.Integrations"
        asp-route-id="@Model.Integration.Id"
        class="dropdown-item btn-sm"
-       data-url-af="UnsafeUrl">@T["Enable"]</a>
+       data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead. Are you sure you want to delete it?"] : T["Are you sure you want to delete this integration?"])"
+       data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
 }

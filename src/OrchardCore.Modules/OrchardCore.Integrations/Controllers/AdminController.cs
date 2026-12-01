@@ -1,4 +1,7 @@
+using System.Security.Cryptography;
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -21,6 +24,7 @@ public sealed class AdminController : Controller
 {
     private const string OptionsSearch = "Options.Search";
     private const string OptionsType = "Options.Type";
+    private const string PendingCredentialsPurpose = "OrchardCore.Integrations.PendingCredentials";
 
     private readonly IAuthorizationService _authorizationService;
     private readonly IIntegrationManager _integrationManager;
@@ -278,7 +282,11 @@ public sealed class AdminController : Controller
     [HttpPost]
     [ActionName(nameof(Create))]
     [Admin("integrations/create/{providerName}", "IntegrationsCreate")]
-    public async Task<IActionResult> CreatePost(string providerName)
+    public async Task<IActionResult> CreatePost(
+        string providerName,
+        string pendingCredentials,
+        [FromServices] IDataProtectionProvider dataProtectionProvider,
+        [FromServices] IOptions<IntegrationCredentialOptions> credentialOptions)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -294,6 +302,15 @@ public sealed class AdminController : Controller
 
         var integration = await _integrationManager.NewAsync(provider.Name);
 
+        // The credentials entered before a validation error are kept, as their editors say they are stored.
+        var credentials = credentialOptions.Value.Credentials
+            .Where(credential => string.Equals(credential.ProviderName, provider.Name, StringComparison.Ordinal))
+            .ToArray();
+
+        var pendingProtector = dataProtectionProvider.CreateProtector(PendingCredentialsPurpose).ToTimeLimitedDataProtector();
+
+        RestorePendingCredentials(integration, credentials, pendingProtector, pendingCredentials);
+
         var model = new IntegrationEditViewModel
         {
             DisplayName = provider.DisplayName,
@@ -301,13 +318,12 @@ public sealed class AdminController : Controller
             Editor = await _displayManager.UpdateEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
-        if (ModelState.IsValid)
-        {
-            await ValidateAsync(integration);
-        }
+        await ValidateAsync(integration);
 
         if (!ModelState.IsValid)
         {
+            model.PendingCredentials = ProtectPendingCredentials(integration, credentials, pendingProtector);
+
             return View(model);
         }
 
@@ -319,7 +335,7 @@ public sealed class AdminController : Controller
     }
 
     [Admin("integrations/edit/{id}", "IntegrationsEdit")]
-    public async Task<IActionResult> Edit(string id)
+    public async Task<IActionResult> Edit(string id, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -333,12 +349,16 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
+        var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
+        var defaultStore = GetDefaultStore(provider, defaultStores);
+
         var model = new IntegrationEditViewModel
         {
             Id = integration.Id,
             DisplayName = integration.Name,
             IsReadOnly = integration.IsReadOnly,
-            Provider = await _providerManager.FindByNameAsync(integration.ProviderName),
+            IsDefault = defaultStore is not null && string.Equals(await defaultStore.GetDefaultIdAsync(), integration.Id, StringComparison.Ordinal),
+            Provider = provider,
             Editor = await _displayManager.BuildEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: false),
         };
 
@@ -379,10 +399,7 @@ public sealed class AdminController : Controller
             Editor = await _displayManager.UpdateEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: false),
         };
 
-        if (ModelState.IsValid)
-        {
-            await ValidateAsync(integration);
-        }
+        await ValidateAsync(integration);
 
         if (!ModelState.IsValid)
         {
@@ -423,6 +440,39 @@ public sealed class AdminController : Controller
         {
             await _notifier.SuccessAsync(H["The '{0}' integration has been deleted.", integration.Name]);
         }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [Admin("integrations/default/{id}", "IntegrationsSetDefault")]
+    public async Task<IActionResult> SetDefault(string id, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
+    {
+        if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
+        {
+            return Forbid();
+        }
+
+        var integration = await _integrationManager.FindByIdAsync(id);
+
+        if (integration is null)
+        {
+            return NotFound();
+        }
+
+        var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
+        var defaultStore = GetDefaultStore(provider, defaultStores);
+
+        if (defaultStore is null || !provider.IsEnabled || !integration.IsEnabled)
+        {
+            await _notifier.ErrorAsync(H["The '{0}' integration can't be the default one: only an enabled integration whose provider is on can.", integration.Name]);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        await defaultStore.SetDefaultIdAsync(integration.Id);
+
+        await _notifier.SuccessAsync(H["The '{0}' integration is the default one of the '{1}' type.", integration.Name, provider.Type.DisplayName?.Value ?? provider.Type.Name]);
 
         return RedirectToAction(nameof(Index));
     }
@@ -511,9 +561,18 @@ public sealed class AdminController : Controller
         {
             if (error.MemberNames.Any())
             {
+                // The properties every integration has are edited under the prefix of the integration editor.
                 foreach (var memberName in error.MemberNames)
                 {
-                    ModelState.TryAddModelError(memberName, error.ErrorMessage);
+                    var key = $"{nameof(Integration)}.{memberName}";
+
+                    // An editor may already have rejected the value, e.g. an empty name.
+                    if (ModelState.TryGetValue(key, out var entry) && entry.Errors.Count > 0)
+                    {
+                        continue;
+                    }
+
+                    ModelState.TryAddModelError(key, error.ErrorMessage);
                 }
             }
             else
@@ -543,6 +602,83 @@ public sealed class AdminController : Controller
             }
         }
     }
+
+    private static IDefaultIntegrationStore GetDefaultStore(IntegrationProvider provider, IEnumerable<IDefaultIntegrationStore> defaultStores)
+        => provider is null
+            ? null
+            : defaultStores.FirstOrDefault(store => string.Equals(store.IntegrationType, provider.Type.Name, StringComparison.OrdinalIgnoreCase));
+
+    private static void RestorePendingCredentials(
+        Integration integration,
+        IntegrationCredential[] credentials,
+        ITimeLimitedDataProtector protector,
+        string pendingCredentials)
+    {
+        if (string.IsNullOrEmpty(pendingCredentials) || credentials.Length == 0)
+        {
+            return;
+        }
+
+        JsonObject values;
+
+        try
+        {
+            values = JsonNode.Parse(protector.Unprotect(pendingCredentials)) as JsonObject;
+        }
+        catch (CryptographicException)
+        {
+            return;
+        }
+
+        if (values is null)
+        {
+            return;
+        }
+
+        integration.Properties ??= [];
+
+        foreach (var credential in credentials)
+        {
+            if (values[GetPendingCredentialKey(credential)] is not JsonValue value
+                || !value.TryGetValue<string>(out var protectedValue)
+                || string.IsNullOrEmpty(protectedValue))
+            {
+                continue;
+            }
+
+            if (integration.Properties[credential.SettingsName] is not JsonObject settings)
+            {
+                integration.Properties[credential.SettingsName] = settings = [];
+            }
+
+            settings[credential.ValueProperty] = protectedValue;
+        }
+    }
+
+    private static string ProtectPendingCredentials(
+        Integration integration,
+        IntegrationCredential[] credentials,
+        ITimeLimitedDataProtector protector)
+    {
+        var values = new JsonObject();
+
+        foreach (var credential in credentials)
+        {
+            if (integration.Properties?[credential.SettingsName] is JsonObject settings
+                && settings[credential.ValueProperty] is JsonValue value
+                && value.TryGetValue<string>(out var protectedValue)
+                && !string.IsNullOrEmpty(protectedValue))
+            {
+                values[GetPendingCredentialKey(credential)] = protectedValue;
+            }
+        }
+
+        // The values are already protected by their providers, and are only kept for the time it takes to fix the form.
+        return values.Count == 0 ? null : protector.Protect(values.ToJsonString(), TimeSpan.FromHours(1));
+    }
+
+    private static string GetPendingCredentialKey(IntegrationCredential credential)
+        => $"{credential.SettingsName}.{credential.ValueProperty}";
 
     private static RouteValueDictionary GetFilterRouteValues(IntegrationListOptions options)
     {

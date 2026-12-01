@@ -118,7 +118,7 @@ msgstr ""
 
 #: Drivers/TwilioIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioIntegrationDisplayDriver"
-msgid "Auth Token required a value."
+msgid "Auth token requires a value."
 msgstr ""
 
 #: Drivers/TwilioIntegrationDisplayDriver.cs
@@ -211,9 +211,18 @@ msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
 msgid "Default SMS provider"
 msgstr ""
 
+#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
 #: Views/SmsSettings.Edit.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
-msgid "Select a provider"
+msgid "No SMS providers are currently enabled. Add an SMS integration in <a href=\"{0}\">Tools > Integrations</a>."
+msgstr ""
+
+#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
+#: Views/SmsSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
+msgid "The providers are the enabled SMS integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>."
 msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
@@ -243,12 +252,12 @@ msgstr ""
 
 #: Views/TwilioSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.TwilioSettings.Edit"
-msgid "Auth Token"
+msgid "Auth token"
 msgstr ""
 
 #: Views/TwilioSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.TwilioSettings.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/TwilioSettings.Edit.cshtml

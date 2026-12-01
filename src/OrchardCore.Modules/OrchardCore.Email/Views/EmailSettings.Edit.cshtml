@@ -8,7 +8,7 @@
     <div class="ocat-wrapper">
         <div class="ocat-end-offset">
             <div class="alert alert-warning" role="alert">
-                @T["No email providers are currently enabled."]
+                @T["No email providers are currently enabled. Add an email integration in <a href=\"{0}\">Tools > Integrations</a>.", Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })]
             </div>
         </div>
     </div>
@@ -21,5 +21,6 @@
     <div class="ocat-end">
         <select asp-for="DefaultProvider" class="form-select" asp-items="Model.Providers"></select>
         <span asp-validation-for="DefaultProvider"></span>
+        <span class="hint">@T["The providers are the enabled email integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>.", Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })]</span>
     </div>
 </div>

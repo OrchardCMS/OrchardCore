@@ -5,6 +5,7 @@ using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Notifications;
 using OrchardCore.Data.Migration;
+using OrchardCore.Integrations;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Sms.Handlers;
 using OrchardCore.Sms.Migrations;
@@ -48,6 +49,7 @@ public sealed class Startup : StartupBase
                 type.Position = 20;
             })
             .AddIntegrationHandler<SmsIntegrationHandler>()
+            .AddScoped<IDefaultIntegrationStore, SmsDefaultIntegrationStore>()
             .AddDataMigration<SmsMigrations>();
 
         services.AddPermissionProvider<SmsPermissionProvider>();

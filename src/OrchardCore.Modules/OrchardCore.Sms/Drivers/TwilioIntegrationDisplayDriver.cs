@@ -103,7 +103,7 @@ internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration
         {
             if (string.IsNullOrEmpty(authToken.ProtectedValue) && string.IsNullOrEmpty(authToken.SecretName))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["Auth Token required a value."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["Auth token requires a value."]);
             }
             else
             {

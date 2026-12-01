@@ -106,9 +106,18 @@ msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
 msgid "Default provider"
 msgstr ""
 
+#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
 #: Views/EmailSettings.Edit.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "No email providers are currently enabled."
+msgid "No email providers are currently enabled. Add an email integration in <a href=\"{0}\">Tools > Integrations</a>."
+msgstr ""
+
+#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
+#: Views/EmailSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
+msgid "The providers are the enabled email integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>."
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml

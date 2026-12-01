@@ -11,7 +11,7 @@ An **integration** connects the site to an external service, for example an SMTP
 
 You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings.
 
-![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state, and the Type filter in the toolbar](images/integrations.webp)
+![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state, the Default badges of the default email and SMS integrations, and the Type filter in the toolbar](images/integrations.webp)
 
 | | |
 | --- | --- |
@@ -36,7 +36,7 @@ Get the connection details, such as server names, accounts and passwords, from w
 
 ![The Add integration dialog, with the kinds of services on the left and the email and SMS services grouped by kind](images/add-integration.webp)
 
-The first email integration you turn on becomes the site's default email provider, and the first SMS integration its default SMS provider.
+The first email integration you turn on becomes the site's default email provider, and the first SMS integration its default SMS provider. If you save with a mistake, such as a phone number that isn't valid, fix it and save again: the passwords and tokens you typed are kept.
 
 | Field | What it does |
 | --- | --- |
@@ -58,7 +58,7 @@ The **Type** list also filters the integrations set up by your IT team.
 3. Change the settings.
 4. Click **Save**.
 
-![The editor of an SMTP integration, with its name and enabled state in the General card and the server settings in the SMTP server card](images/smtp-integration.webp)
+![The editor of an SMTP integration, with its name and enabled state in the General card, the sender in the Sender card and the server settings in the Network delivery card](images/smtp-integration.webp)
 
 Changes apply right away, without restarting the site.
 
@@ -66,20 +66,33 @@ Changes apply right away, without restarting the site.
 
 1. Open **Tools → Integrations**.
 2. Open the actions of the integration and click **Disable** (or **Enable**).
-3. When you disable it, click **Yes** to confirm.
+3. When you disable it, click **Yes** to confirm. When it is the default integration of its kind, the message says so.
 
-To turn several on or off at once, tick them, then choose **Enable** or **Disable** in the bulk actions list. A turned-off integration isn't used to send anything. If it was the default email or SMS provider, choose another one.
+To turn several on or off at once, tick them, then choose **Enable** or **Disable** in the bulk actions list. A turned-off integration isn't used to send anything. If it was the default email or SMS provider, another integration of its kind is used until you choose one.
+
+## Choose the default integration
+
+Each kind of service has a default integration, used when nothing else selects one: the default email provider and the default SMS provider. The **Integrations** page shows it with a **Default** badge.
+
+1. Open **Tools → Integrations**.
+2. Open the actions of the integration and click **Set as default**.
+
+Only an enabled integration can be the default. You can also choose it in [Email](../settings/email.md#choose-the-default-provider) and [SMS](../settings/sms.md#choose-the-default-provider) settings.
+
+## When an integration says Provider off
+
+An integration with a **Provider off** badge isn't used, whatever its state: the feature of its kind of service, such as **Email** or **SMS**, is turned off. Its editor says so and only shows its name. Turn the feature on again in **Tools → Features**: the services of its enabled integrations are turned back on with it.
 
 ## Delete an integration
 
 1. Open **Tools → Integrations**.
-2. Click **Delete** on the integration, and confirm.
+2. Open the actions of the integration and click **Delete**, then confirm. When it is the default integration of its kind, the message says so.
 
-The settings of the integration are deleted with it. If it was the default email or SMS provider, the site has no default provider of that kind until you choose one.
+The settings of the integration are deleted with it. If it was the default email or SMS provider, another integration of its kind is used until you choose one.
 
 ## Integrations set up by your IT team
 
-Your IT team can set up integrations in the site's configuration. They are listed with a **Configuration** badge, and you can open them with **View**, but you can't change, turn off or delete them here: ask your IT team.
+Your IT team can set up integrations in the site's configuration. They are listed with a **Configuration** badge, and you can open them with **View**, but you can't change, turn off or delete them here: ask your IT team. You can still make one the default integration of its kind with **Set as default**.
 
 ## Keep passwords in secrets
 

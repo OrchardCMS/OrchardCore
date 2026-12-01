@@ -132,6 +132,20 @@ public void Configure(EmailProviderOptions options)
 
 The Email and SMS features refresh their provider options with an `IIntegrationHandler` when one of their integrations is created, updated or deleted, so a change applies without reloading the tenant. The first enabled integration of a type also becomes its default provider.
 
+### The default integration of a type
+
+A type whose integrations have a default one, used when nothing selects an integration, registers an `IDefaultIntegrationStore`. The **Integrations** page then shows a **Default** badge on that integration and a **Set as default** action on the other enabled ones. The Email and SMS features keep it in the default provider of their site settings:
+
+```csharp
+services.AddScoped<IDefaultIntegrationStore, EmailDefaultIntegrationStore>();
+```
+
+`GetDefaultIdAsync()` returns the integration actually used, including a fallback when the site settings select none, and `SetDefaultIdAsync()` changes it. When the default email or SMS integration is disabled or deleted, the last enabled provider of the type is used.
+
+### Provider features
+
+A provider is a feature of its own, depending on the feature exposing its type. Disabling that feature, such as **SMS**, also disables its providers, and their integrations show a **Provider off** state. When the tenant is activated, the providers of the enabled integrations whose type is exposed are enabled again, like the providers of the integrations of the configuration.
+
 ## Credentials and secrets
 
 A provider keeps its credentials protected with Data Protection in the settings of its integrations, or references a secret of the [Secrets](../Secrets/README.md) module. Describing a credential with `AddIntegrationCredential<TLocalizer>()` lets the **Tools → Security → Migrate Secrets** page move it to a secret, and lets a credential be written in clear text in the configuration:
@@ -204,13 +218,13 @@ Integrations can be defined in the configuration of a tenant, in the `OrchardCor
 | `IsEnabled` | Whether the integration is enabled. Defaults to `true`. |
 | `Properties` | The settings of the integration, one object per settings type of the provider, with the properties documented by the provider. |
 
-A credential described with `AddIntegrationCredential()` is written in clear text, and protected when it's read, or referenced with the name of a secret. Credentials are sensitive values: provide them through user secrets, environment variables or a key vault rather than `appsettings.json`, e.g. `OrchardCore__Integrations__transactional-smtp__Properties__SmtpSettings__Password`.
+A credential described with `AddIntegrationCredential()` is written in clear text, and protected when it's read, or referenced with the name of a secret. The values `true` and `false` are read as booleans, except for credentials, and the children of a section whose keys are indexes (`0`, `1`, ...) as an array. Credentials are sensitive values: provide them through user secrets, environment variables or a key vault rather than `appsettings.json`, e.g. `OrchardCore__Integrations__transactional-smtp__Properties__SmtpSettings__Password`.
 
 The Email and SMS providers also keep their configuration-only default providers, such as the `OrchardCore:Email:Smtp` section, which register a provider named `DefaultSMTP` once the SMTP provider is enabled.
 
 ## Recipes
 
-The `Integrations` recipe step creates or updates integrations, and enables the features of their providers. An integration is matched by its `Id` when one is given, then by its `Name`:
+The `Integrations` recipe step creates or updates integrations, and enables the features of their providers. An integration is matched by its `Id` when one is given, then by its `Name`. An existing integration is only updated when the `ProviderName` of the item, if any, is its provider, and when the result is valid, e.g. its name isn't the name of another integration; otherwise the step reports an error:
 
 ```json
 {
@@ -244,7 +258,7 @@ The `Integrations` recipe step creates or updates integrations, and enables the 
 }
 ```
 
-The step stores the settings as they are written. Credentials are expected protected with the Data Protection keys of the tenant, as a deployment plan exports them, so a recipe written by hand references them with secrets, as the `PasswordSecretName` above.
+A credential described with `AddIntegrationCredential()` is written in clear text, and protected by the step, protected with the Data Protection keys of the tenant, as a deployment plan exports it, or referenced with the name of a secret, as the `PasswordSecretName` above. Prefer secrets: a recipe holding a password in clear text exposes it to whoever reads the recipe.
 
 The step needs the **Integrations** feature: enable a feature consuming integrations, such as **Email**, in an earlier step.
 

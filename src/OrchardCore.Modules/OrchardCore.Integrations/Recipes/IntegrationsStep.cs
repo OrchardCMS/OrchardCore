@@ -1,5 +1,7 @@
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
@@ -26,7 +28,9 @@ namespace OrchardCore.Integrations.Recipes;
 ///   ]
 /// }
 /// </code>
-/// An integration is matched by its <c>Id</c> when one is given, then by its <c>Name</c>.
+/// An integration is matched by its <c>Id</c> when one is given, then by its <c>Name</c>, and must have the same
+/// provider. A credential described with <c>services.AddIntegrationCredential()</c> is written in clear text, protected
+/// as exported by a deployment plan, or referenced with the name of a secret.
 /// </remarks>
 public sealed class IntegrationsStep : NamedRecipeStepHandler
 {
@@ -35,6 +39,8 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
     private readonly IIntegrationManager _integrationManager;
     private readonly IExtensionManager _extensionManager;
     private readonly IShellFeaturesManager _shellFeaturesManager;
+    private readonly IDataProtectionProvider _dataProtectionProvider;
+    private readonly IntegrationCredentialOptions _credentialOptions;
 
     internal readonly IStringLocalizer S;
 
@@ -42,12 +48,16 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
         IIntegrationManager integrationManager,
         IExtensionManager extensionManager,
         IShellFeaturesManager shellFeaturesManager,
+        IDataProtectionProvider dataProtectionProvider,
+        IOptions<IntegrationCredentialOptions> credentialOptions,
         IStringLocalizer<IntegrationsStep> stringLocalizer)
         : base(RecipeStepName)
     {
         _integrationManager = integrationManager;
         _extensionManager = extensionManager;
         _shellFeaturesManager = shellFeaturesManager;
+        _dataProtectionProvider = dataProtectionProvider;
+        _credentialOptions = credentialOptions.Value;
         S = stringLocalizer;
     }
 
@@ -66,6 +76,7 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
 
             var id = item[nameof(Integration.Id)]?.GetValue<string>();
             var name = item[nameof(Integration.Name)]?.GetValue<string>();
+            var providerName = item[nameof(Integration.ProviderName)]?.GetValue<string>();
 
             if (!string.IsNullOrEmpty(id))
             {
@@ -86,14 +97,30 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
                     continue;
                 }
 
+                if (!string.IsNullOrEmpty(providerName) && !string.Equals(providerName, integration.ProviderName, StringComparison.Ordinal))
+                {
+                    context.Errors.Add(S["The integration '{0}' uses the provider '{1}', not '{2}'. The integration will not be updated.", integration.Name, integration.ProviderName, providerName]);
+
+                    continue;
+                }
+
+                ProtectCredentials(item, integration.ProviderName);
+
+                // The integration is validated with the values of the recipe before it's updated.
+                var candidate = integration.Clone();
+                ApplyName(candidate, item);
+
+                if (!await ValidateAsync(candidate, context))
+                {
+                    continue;
+                }
+
                 await _integrationManager.UpdateAsync(integration, item);
 
                 providersToEnable.Add(integration.ProviderName);
 
                 continue;
             }
-
-            var providerName = item[nameof(Integration.ProviderName)]?.GetValue<string>();
 
             if (string.IsNullOrEmpty(providerName))
             {
@@ -109,6 +136,8 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
                 continue;
             }
 
+            ProtectCredentials(item, providerName);
+
             integration = await _integrationManager.NewAsync(providerName, item);
 
             if (!string.IsNullOrEmpty(id))
@@ -116,15 +145,8 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
                 integration.Id = id;
             }
 
-            var result = await _integrationManager.ValidateAsync(integration);
-
-            if (!result.Succeeded)
+            if (!await ValidateAsync(integration, context))
             {
-                foreach (var error in result.Errors)
-                {
-                    context.Errors.Add(error.ErrorMessage);
-                }
-
                 continue;
             }
 
@@ -140,6 +162,36 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
 
             // The features the providers depend on are enabled with them.
             await _shellFeaturesManager.EnableFeaturesAsync(features, force: true);
+        }
+    }
+
+    private async Task<bool> ValidateAsync(Integration integration, RecipeExecutionContext context)
+    {
+        var result = await _integrationManager.ValidateAsync(integration);
+
+        foreach (var error in result.Errors)
+        {
+            context.Errors.Add(error.ErrorMessage);
+        }
+
+        return result.Succeeded;
+    }
+
+    private void ProtectCredentials(JsonObject item, string providerName)
+        => IntegrationCredentialProtection.ProtectClearTextCredentials(
+            item[nameof(Integration.Properties)] as JsonObject,
+            providerName,
+            _credentialOptions.Credentials,
+            _dataProtectionProvider,
+            skipProtectedValues: true);
+
+    private static void ApplyName(Integration integration, JsonObject item)
+    {
+        var name = item[nameof(Integration.Name)]?.GetValue<string>()?.Trim();
+
+        if (!string.IsNullOrEmpty(name))
+        {
+            integration.Name = name;
         }
     }
 }

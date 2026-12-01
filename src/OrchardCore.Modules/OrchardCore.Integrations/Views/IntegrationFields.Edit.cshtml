@@ -1,6 +1,16 @@
 @model IntegrationFieldsViewModel
 
-@if (Model.Provider is not null)
+@if (Model.Provider is null || !Model.Provider.IsEnabled)
+{
+    <div class="ocat-wrapper">
+        <div class="ocat-end-offset">
+            <div class="alert alert-warning" role="alert">
+                @T["The provider of this integration is off, so the integration isn't used and its settings can't be edited. Enable the feature exposing its type of integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."]
+            </div>
+        </div>
+    </div>
+}
+else
 {
     <div class="ocat-wrapper">
         <span class="ocat-label">@T["Provider"]</span>
@@ -21,7 +31,7 @@
     <div class="ocat-end">
         <input asp-for="Name" class="form-control" autofocus />
         <span asp-validation-for="Name"></span>
-        <span class="hint">@T["The name of the integration, shown wherever the integration can be selected, e.g. as the default email provider."]</span>
+        <span class="hint">@T["The name of the integration, shown wherever the integration can be selected."]</span>
     </div>
 </div>
 

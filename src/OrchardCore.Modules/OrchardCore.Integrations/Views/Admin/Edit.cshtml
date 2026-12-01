@@ -1,7 +1,7 @@
 @model IntegrationEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="IntegrationsEdit" title="@T["Edit '{0}' integration", Model.DisplayName]">
+    <breadcrumb name="IntegrationsEdit" title="@(Model.IsReadOnly ? T["View '{0}' integration", Model.DisplayName] : T["Edit '{0}' integration", Model.DisplayName])">
         <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -17,7 +17,7 @@
     @Html.ValidationSummary()
 
     @* The integrations of the configuration are shown, but their editors can't be submitted. *@
-    <fieldset disabled="@Model.IsReadOnly">
+    <fieldset disabled="@Model.IsReadOnly" class="@(Model.IsReadOnly ? "integration-read-only" : null)">
         @await DisplayAsync(Model.Editor)
     </fieldset>
 
@@ -25,8 +25,18 @@
         <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
         @if (!Model.IsReadOnly)
         {
-            <a class="btn btn-danger action-bar-secondary" asp-action="Delete" asp-route-id="@Model.Id" data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
+            <a class="btn btn-danger action-bar-secondary" asp-action="Delete" asp-route-id="@Model.Id" data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead. Are you sure you want to delete it?"] : T["Are you sure you want to delete this integration?"])" data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
             <button class="btn btn-primary save" type="submit">@T["Save"]</button>
         }
     </div>
 </form>
+
+@if (Model.IsReadOnly)
+{
+    @* The fields of a read-only integration can't be changed, so none of them is marked as required. *@
+    <style>
+        .integration-read-only .ocat-label-required::after {
+            content: none;
+        }
+    </style>
+}

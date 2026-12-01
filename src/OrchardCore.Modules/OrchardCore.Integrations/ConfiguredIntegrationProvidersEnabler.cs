@@ -9,9 +9,13 @@ using OrchardCore.Modules;
 namespace OrchardCore.Integrations;
 
 /// <summary>
-/// Enables the providers of the integrations defined in the configuration of the tenant, so that these integrations
-/// work without enabling any feature by hand.
+/// Keeps the providers of the integrations enabled, so that the integrations work without enabling any feature by hand.
 /// </summary>
+/// <remarks>
+/// The providers of the integrations defined in the configuration of the tenant are enabled with the features they
+/// depend on. The providers of the enabled integrations stored in the tenant are enabled again when their type of
+/// integrations is available, as disabling the feature exposing a type, such as SMS, also disables its providers.
+/// </remarks>
 internal sealed class ConfiguredIntegrationProvidersEnabler : ModularTenantEvents
 {
     private readonly IntegrationConfigurationReader _configurationReader;
@@ -27,19 +31,16 @@ internal sealed class ConfiguredIntegrationProvidersEnabler : ModularTenantEvent
 
     public override Task ActivatedAsync()
     {
-        var providerNames = _configurationReader.GetIntegrations().Values
+        var configuredProviderNames = _configurationReader.GetIntegrations().Values
             .Select(integration => integration.ProviderName)
             .ToHashSet(StringComparer.Ordinal);
-
-        if (providerNames.Count == 0)
-        {
-            return Task.CompletedTask;
-        }
 
         // The features are enabled once the tenant is activated, which reloads it.
         ShellScope.AddDeferredTask(async scope =>
         {
             var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+            var integrationStore = scope.ServiceProvider.GetRequiredService<IIntegrationStore>();
+            var providerManager = scope.ServiceProvider.GetRequiredService<IIntegrationProviderManager>();
 
             var enabledFeatures = (await featuresManager.GetEnabledFeaturesAsync())
                 .Select(feature => feature.Id)
@@ -49,7 +50,7 @@ internal sealed class ConfiguredIntegrationProvidersEnabler : ModularTenantEvent
 
             var featuresToEnable = new List<IFeatureInfo>();
 
-            foreach (var providerName in providerNames)
+            foreach (var providerName in configuredProviderNames)
             {
                 if (enabledFeatures.Contains(providerName))
                 {
@@ -66,6 +67,22 @@ internal sealed class ConfiguredIntegrationProvidersEnabler : ModularTenantEvent
                 }
 
                 featuresToEnable.Add(feature);
+            }
+
+            // A provider is listed while the feature exposing its type of integrations is enabled.
+            var storedProviderNames = (await integrationStore.GetAllAsync())
+                .Where(integration => !integration.IsReadOnly && integration.IsEnabled)
+                .Select(integration => integration.ProviderName)
+                .ToHashSet(StringComparer.Ordinal);
+
+            foreach (var provider in await providerManager.GetProvidersAsync())
+            {
+                if (!provider.IsEnabled
+                    && storedProviderNames.Contains(provider.Name)
+                    && !featuresToEnable.Any(feature => feature.Id == provider.Name))
+                {
+                    featuresToEnable.Add(provider.Feature);
+                }
             }
 
             if (featuresToEnable.Count > 0)

@@ -38,12 +38,19 @@ public sealed class SmsSettingsDisplayDriver : SiteDisplayDriver<SmsSettings>
     public override IDisplayResult Edit(ISite site, SmsSettings settings, BuildEditorContext context)
         => Initialize<SmsSettingsViewModel>("SmsSettings_Edit", model =>
         {
-            model.DefaultProvider = settings.DefaultProviderName;
-            model.Providers = _smsProviderOptions.CurrentValue.Providers
-            .Where(entry => entry.Value.IsEnabled)
-            .Select(entry => new SelectListItem(entry.Value.DisplayName ?? entry.Key, entry.Key))
-            .OrderBy(item => item.Text)
-            .ToArray();
+            var providers = _smsProviderOptions.CurrentValue.Providers
+                .Where(entry => entry.Value.IsEnabled)
+                .ToArray();
+
+            // Like the SMS provider resolver, the last enabled provider is used when the site settings don't select one.
+            model.DefaultProvider = providers.Any(entry => entry.Key == settings.DefaultProviderName)
+                ? settings.DefaultProviderName
+                : providers.LastOrDefault().Key;
+
+            model.Providers = providers
+                .Select(entry => new SelectListItem(entry.Value.DisplayName ?? entry.Key, entry.Key))
+                .OrderBy(item => item.Text)
+                .ToArray();
 
         }).Location(l => l.Zone("Content", "1").Tab(S["Providers"]).Card(S["Default provider"], "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, SmsPermissions.ManageSmsSettings), this)

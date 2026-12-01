@@ -3,7 +3,7 @@
 @model TwilioSettingsViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="PhoneNumber">
-    <label asp-for="PhoneNumber" class="ocat-label ocat-label-required">@T["Phone Number"]</label>
+    <label asp-for="PhoneNumber" class="ocat-label ocat-label-required">@T["Phone number"]</label>
     <div class="ocat-end">
         <input asp-for="PhoneNumber" class="form-control" />
         <span asp-validation-for="PhoneNumber"></span>
@@ -20,7 +20,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AuthToken">
-    <label asp-for="AuthToken" class="ocat-label ocat-label-required">@T["Auth Token"]</label>
+    <label asp-for="AuthToken" class="ocat-label ocat-label-required">@T["Auth token"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AuthToken" secret-name="@Model.AuthTokenSecretName" />
         <span asp-validation-for="AuthToken"></span>

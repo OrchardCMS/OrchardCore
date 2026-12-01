@@ -2,12 +2,24 @@
 
 @model SmsSettingsViewModel
 
+@if (Model.Providers.Length == 0)
+{
+    <div class="ocat-wrapper">
+        <div class="ocat-end-offset">
+            <div class="alert alert-warning" role="alert">
+                @T["No SMS providers are currently enabled. Add an SMS integration in <a href=\"{0}\">Tools > Integrations</a>.", Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })]
+            </div>
+        </div>
+    </div>
+
+    return;
+}
+
 <div class="ocat-wrapper" asp-validation-class-for="DefaultProvider">
     <label asp-for="DefaultProvider" class="ocat-label">@T["Default SMS provider"]</label>
     <div class="ocat-end">
-        <select asp-for="DefaultProvider" class="form-select" asp-items="Model.Providers">
-            <option value="">@T["Select a provider"]</option>
-        </select>
+        <select asp-for="DefaultProvider" class="form-select" asp-items="Model.Providers"></select>
         <span asp-validation-for="DefaultProvider"></span>
+        <span class="hint">@T["The providers are the enabled SMS integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>.", Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })]</span>
     </div>
 </div>

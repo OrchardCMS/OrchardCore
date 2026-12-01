@@ -128,6 +128,65 @@ public sealed class IntegrationsTests : CmsTestBase, IClassFixture<CmsSetupFixtu
         await Assertions.Expect(twilioLink).ToHaveCountAsync(0);
     }
 
+    [Fact]
+    public async Task CreatingTwilioIntegration_AfterAValidationError_KeepsTheAuthToken()
+    {
+        _page = await Fixture.CreatePageAsync();
+        await _page.LoginAsync(Tenant.Prefix);
+        _consoleErrors = _page.CollectConsoleErrors();
+
+        await _page.EnableFeatureAsync(Tenant.Prefix, "OrchardCore.Sms");
+        await _page.AddIntegrationAsync(Tenant.Prefix, "OrchardCore.Sms.Twilio");
+
+        await _page.Locator("#Integration_Name").FillAsync("Kept token");
+        await _page.Locator("#Integration_TwilioSettings_PhoneNumber").FillAsync("not a phone number");
+        await _page.Locator("#Integration_TwilioSettings_AccountSID").FillAsync("AC00000000000000000000000000000000");
+        await _page.Locator("#Integration_TwilioSettings_AuthToken").FillAsync("test-token");
+        await _page.ClickSaveAsync();
+
+        await Assertions.Expect(_page.Locator(".validation-summary-errors")).ToContainTextAsync("valid phone number");
+
+        // The token entered before the error is kept, so it doesn't have to be typed again.
+        await _page.Locator("#Integration_TwilioSettings_PhoneNumber").FillAsync("+12025550143");
+        await _page.ClickSaveAsync();
+
+        await Assertions.Expect(_page.Locator(".message-success")).ToContainTextAsync("Kept token");
+    }
+
+    [Fact]
+    public async Task IntegrationsList_SetAsDefault_MovesTheDefaultBadge()
+    {
+        _page = await Fixture.CreatePageAsync();
+        await _page.LoginAsync(Tenant.Prefix);
+        _consoleErrors = _page.CollectConsoleErrors();
+
+        await _page.EnableFeatureAsync(Tenant.Prefix, "OrchardCore.Email");
+
+        foreach (var name in new[] { "First SMTP", "Second SMTP" })
+        {
+            await _page.AddIntegrationAsync(Tenant.Prefix, "OrchardCore.Email.Smtp");
+            await _page.Locator("#Integration_Name").FillAsync(name);
+            await _page.Locator("#Integration_SmtpSettings_DefaultSender").FillAsync("sender@example.com");
+            await _page.Locator("#Integration_SmtpSettings_Host").FillAsync("smtp.example.com");
+            await _page.ClickSaveAsync();
+            await Assertions.Expect(_page.Locator(".message-success")).ToContainTextAsync(name);
+        }
+
+        var first = _page.Locator(".item").Filter(new LocatorFilterOptions { HasText = "First SMTP" });
+        var second = _page.Locator(".item").Filter(new LocatorFilterOptions { HasText = "Second SMTP" });
+
+        // The first email integration becomes the default one.
+        await Assertions.Expect(first.GetByText("Default", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Assertions.Expect(second.GetByText("Default", new LocatorGetByTextOptions { Exact = true })).ToHaveCountAsync(0);
+
+        // The action is in the dropdown of the row, whose items the admin script posts when they are clicked.
+        await second.Locator("a[href*='/integrations/default/']").DispatchEventAsync("click");
+
+        await Assertions.Expect(_page.Locator(".message-success")).ToContainTextAsync("Second SMTP");
+        await Assertions.Expect(second.GetByText("Default", new LocatorGetByTextOptions { Exact = true })).ToBeVisibleAsync();
+        await Assertions.Expect(first.GetByText("Default", new LocatorGetByTextOptions { Exact = true })).ToHaveCountAsync(0);
+    }
+
     private static ILocator ProviderCard(ILocator dialog, string providerName)
         => dialog.Locator("[data-integration-provider]").Filter(new LocatorFilterOptions
         {

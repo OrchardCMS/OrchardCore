@@ -101,7 +101,25 @@ public class IntegrationStoreTests
         Assert.Equal("clear-text", dataProtectionProvider.CreateProtector(ProtectorName).Unprotect(settings.Password));
     }
 
-    private static DefaultIntegrationStore CreateStore(IDictionary<string, string> configuration = null)
+    [Fact]
+    public void GetIntegrations_IndexedValuesAndBooleanCredential_AreReadAsArraysAndStrings()
+    {
+        var dataProtectionProvider = new EphemeralDataProtectionProvider();
+        var reader = CreateReader(new Dictionary<string, string>
+        {
+            ["Integrations:marketing:ProviderName"] = ProviderName,
+            ["Integrations:marketing:Properties:TestSettings:Hosts:0"] = "smtp1.example.com",
+            ["Integrations:marketing:Properties:TestSettings:Hosts:1"] = "smtp2.example.com",
+            ["Integrations:marketing:Properties:TestSettings:Password"] = "true",
+        }, dataProtectionProvider);
+
+        var settings = Assert.Single(reader.GetIntegrations().Values).GetOrCreate<TestSettings>();
+
+        Assert.Equal(["smtp1.example.com", "smtp2.example.com"], settings.Hosts);
+        Assert.Equal("true", dataProtectionProvider.CreateProtector(ProtectorName).Unprotect(settings.Password));
+    }
+
+    internal static DefaultIntegrationStore CreateStore(IDictionary<string, string> configuration = null)
         => new(new FakeDocumentManager(), CreateReader(configuration ?? new Dictionary<string, string>(), new EphemeralDataProtectionProvider()));
 
     private static IntegrationConfigurationReader CreateReader(IDictionary<string, string> values, IDataProtectionProvider dataProtectionProvider)
@@ -138,6 +156,8 @@ public class IntegrationStoreTests
         public string Password { get; set; }
 
         public string PasswordSecretName { get; set; }
+
+        public string[] Hosts { get; set; }
     }
 
     private sealed class FakeDocumentManager : IDocumentManager<IntegrationsDocument>

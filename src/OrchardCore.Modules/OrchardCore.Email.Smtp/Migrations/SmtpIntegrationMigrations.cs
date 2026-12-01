@@ -39,8 +39,8 @@ public sealed class SmtpIntegrationMigrations : DataMigration
             var site = await siteService.LoadSiteSettingsAsync();
             var emailSettings = site.GetOrCreate<EmailSettings>();
 
-            if (string.IsNullOrEmpty(emailSettings.DefaultProviderName)
-                || string.Equals(emailSettings.DefaultProviderName, SmtpEmailProvider.TechnicalName, StringComparison.Ordinal))
+            if (string.Equals(emailSettings.DefaultProviderName, SmtpEmailProvider.TechnicalName, StringComparison.Ordinal)
+                || (string.IsNullOrEmpty(emailSettings.DefaultProviderName) && integration.IsEnabled))
             {
                 emailSettings.DefaultProviderName = integration.Id;
                 site.Put(emailSettings);

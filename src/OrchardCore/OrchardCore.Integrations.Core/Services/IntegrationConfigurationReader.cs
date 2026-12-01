@@ -96,47 +96,65 @@ public sealed class IntegrationConfigurationReader
         return integrations;
     }
 
+    // The values of the configuration are written in clear text.
     private void ProtectCredentials(Integration integration)
     {
         foreach (var credential in _credentialOptions.Value.Credentials)
         {
-            if (!string.Equals(credential.ProviderName, integration.ProviderName, StringComparison.Ordinal)
-                || integration.Properties[credential.SettingsName] is not JsonObject settings
-                || settings[credential.ValueProperty] is not JsonValue value
-                || !value.TryGetValue<string>(out var clearText)
-                || string.IsNullOrEmpty(clearText))
+            // A credential is a string, even when it reads like a boolean.
+            if (string.Equals(credential.ProviderName, integration.ProviderName, StringComparison.Ordinal)
+                && integration.Properties[credential.SettingsName] is JsonObject settings
+                && settings[credential.ValueProperty] is JsonValue value
+                && value.TryGetValue<bool>(out var boolean))
             {
-                continue;
+                settings[credential.ValueProperty] = boolean ? "true" : "false";
             }
-
-            settings[credential.ValueProperty] = _dataProtectionProvider
-                .CreateProtector(credential.ProtectorName)
-                .Protect(clearText);
         }
+
+        IntegrationCredentialProtection.ProtectClearTextCredentials(
+            integration.Properties,
+            integration.ProviderName,
+            _credentialOptions.Value.Credentials,
+            _dataProtectionProvider,
+            skipProtectedValues: false);
     }
 
     // The values of the configuration are strings: the booleans are converted, so that the settings can be read from
-    // them, while numbers and enumerations are read from strings by the serializer.
+    // them, while numbers and enumerations are read from strings by the serializer. Sections whose keys are indexes
+    // are arrays.
     private static JsonObject ToJsonObject(IConfigurationSection section)
     {
         var result = new JsonObject();
 
         foreach (var child in section.GetChildren())
         {
-            if (child.GetChildren().Any())
-            {
-                result[child.Key] = ToJsonObject(child);
-            }
-            else if (bool.TryParse(child.Value, out var boolean))
-            {
-                result[child.Key] = boolean;
-            }
-            else
-            {
-                result[child.Key] = child.Value;
-            }
+            result[child.Key] = ToJsonNode(child);
         }
 
         return result;
+    }
+
+    private static JsonNode ToJsonNode(IConfigurationSection section)
+    {
+        var children = section.GetChildren().ToArray();
+
+        if (children.Length == 0)
+        {
+            return bool.TryParse(section.Value, out var boolean) ? JsonValue.Create(boolean) : JsonValue.Create(section.Value);
+        }
+
+        if (children.All(child => int.TryParse(child.Key, out _)))
+        {
+            var array = new JsonArray();
+
+            foreach (var child in children.OrderBy(child => int.Parse(child.Key, System.Globalization.CultureInfo.InvariantCulture)))
+            {
+                array.Add(ToJsonNode(child));
+            }
+
+            return array;
+        }
+
+        return ToJsonObject(section);
     }
 }

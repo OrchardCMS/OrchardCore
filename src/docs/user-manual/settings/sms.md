@@ -22,7 +22,7 @@ The site can send text messages (SMS), for example two-factor sign-in codes, not
 Get from your text message service:
 
 - The phone number the site sends from. Phone numbers always include the country code, for example `+1` for the United States.
-- For Twilio: the **Account SID** and the **Auth Token** of your Twilio account.
+- For Twilio: the **Account SID** and the **Auth token** of your Twilio account.
 - For Azure Communication Services: the connection string of the Azure resource.
 
 ## Add a Twilio integration
@@ -30,16 +30,16 @@ Get from your text message service:
 1. Open **Tools → Integrations** and click **Add integration**.
 2. Under **SMS**, click **Add** under **Twilio**.
 3. Type a **Name**, such as *Support line*.
-4. Fill in the **Phone Number**, the **Account SID** and the **Auth Token**.
+4. Fill in the **Phone number**, the **Account SID** and the **Auth token**.
 5. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name of the integration, shown in the list of providers. |
 | **Enabled** | Clear it to stop using this account while keeping its settings. If it was the default provider, choose another one. |
-| **Phone Number** | Required. The Twilio number messages come from, with the country code, for example `+15555550100`. The site checks that it is a valid phone number. |
+| **Phone number** | Required. The Twilio number messages come from, with the country code, for example `+15555550100`. The site checks that it is a valid phone number. |
 | **Account SID** | Required. The account identifier shown in your Twilio console. |
-| **Auth Token** | Required. The secret token shown in your Twilio console. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
+| **Auth token** | Required. The secret token shown in your Twilio console. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
 
 If no default provider was chosen yet, the integration becomes the default provider.
 
@@ -62,7 +62,7 @@ If no default provider was chosen yet, the integration becomes the default provi
 
 ## Keep a token or connection string in a secret
 
-When the **Secrets** feature is on, **Auth Token** and **Connection String** have a list that says where the value is kept: **User-specified value** (you type it and it is stored, encrypted, with the settings) or **Use a secret** (you pick a secret from the list; use the reload button or **New secret** to add one). See [Secrets](secrets.md).
+When the **Secrets** feature is on, **Auth token** and **Connection String** have a list that says where the value is kept: **User-specified value** (you type it and it is stored, encrypted, with the settings) or **Use a secret** (you pick a secret from the list; use the reload button or **New secret** to add one). See [Secrets](secrets.md).
 
 ## Choose the default provider
 
@@ -79,6 +79,8 @@ The list shows the providers that are turned on:
 | The name of each SMS integration, such as **Twilio** or **Support line** | **Tools → Integrations**. |
 | **DefaultAzure** | An Azure Communication Services account set up by your IT team in the site configuration, if they did so. |
 | **Log** | Appears only on a developer's computer. It doesn't send anything: it writes the messages to the site's log, for testing. |
+
+Until you pick one, the last provider in the list is used. The **Default SMS provider** is also shown with a **Default** badge on the **Integrations** page, where **Set as default** in the actions of another SMS integration changes it. If no provider is on, the tab says *No SMS providers are currently enabled.*, with a link to **Tools → Integrations**.
 
 ## Send a test SMS
 

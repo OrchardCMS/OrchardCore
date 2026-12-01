@@ -32,7 +32,7 @@ Get the connection details from whoever runs your email service:
 2. Under **Email**, click **Add** under **SMTP**.
 3. Type a **Name**, such as *Company mail server*.
 4. Type the **Sender email address**.
-5. Leave **Delivery method** on **Network**, then fill in the **Network delivery options** (see the table below).
+5. Leave **Delivery method** on **Network**, then fill in the **Network delivery** card (see the table below).
 6. If the server needs a sign-in, check **Require credentials**, then type the **User name** and **Password**.
 7. Click **Save**.
 
@@ -101,7 +101,9 @@ The list shows only the providers that are turned on:
 | The name of each email integration, such as **SMTP** or **Company mail server** | **Tools → Integrations**. |
 | **Simple Mail Transfer Protocol (Default SMTP)**, **Default Azure Communication Services** | Set up by your IT team in the site configuration, if they did so. You can't edit them here. |
 
-If no provider is on, the tab says *No email providers are currently enabled.*
+The **Default provider** is also shown with a **Default** badge on the **Integrations** page, where **Set as default** in the actions of another email integration changes it.
+
+If no provider is on, the tab says *No email providers are currently enabled.*, with a link to **Tools → Integrations**.
 
 ## Send a test email
 

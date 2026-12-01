@@ -51,7 +51,7 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
 
         var settings = integration.GetOrCreate<SmtpSettings>();
 
-        return Initialize<SmtpSettingsViewModel>("SmtpSettings_Edit", model =>
+        void Populate(SmtpSettingsViewModel model)
         {
             model.DefaultSender = settings.DefaultSender;
             model.DeliveryMethod = settings.DeliveryMethod;
@@ -70,7 +70,16 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
             model.Password = SecretInputViewModel.Create(settings.Password, settings.PasswordSecretName);
             model.PasswordSecretName = IntegrationSecretNames.Suggest(SmtpIntegrationConstants.SecretNamePrefix, integration.Name, nameof(SmtpSettings.Password));
             model.IgnoreInvalidSslCertificate = settings.IgnoreInvalidSslCertificate;
-        }).Location(l => l.Zone("Content", "5").Card(S["SMTP server"], "10"));
+        }
+
+        // The cards of the delivery methods that aren't selected are hidden by the 'smtp-settings' script.
+        return Combine(
+            Initialize<SmtpSettingsViewModel>("SmtpSettings_Edit", Populate)
+                .Location(l => l.Zone("Content", "5").Card(S["Sender"], "10")),
+            Initialize<SmtpSettingsViewModel>("SmtpSettingsNetwork_Edit", Populate)
+                .Location(l => l.Zone("Content", "5").Card(S["Network delivery"], "20")),
+            Initialize<SmtpSettingsViewModel>("SmtpSettingsPickupDirectory_Edit", Populate)
+                .Location(l => l.Zone("Content", "5").Card(S["Pickup directory"], "30")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)

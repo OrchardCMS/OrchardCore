@@ -8,7 +8,17 @@ msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "SMTP server"
+msgid "Network delivery"
+msgstr ""
+
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
+msgid "Pickup directory"
+msgstr ""
+
+#: Drivers/SmtpIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
+msgid "Sender"
 msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
@@ -64,107 +74,12 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Auto Select Encryption method"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Check to let the system select the encryption method based on port."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Connect to server using SSL/TSL secure connection"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Connect to server using insecure connection and upgrade to secure using SSL/TLS"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Connect to server using insecure connection."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
 msgid "Delivery method"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Encryption method to use"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Host name"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Ignore Invalid SSL Certificate"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Ignores SSL certificate check if it's invalid."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
 msgid "Network"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Network delivery options"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "None"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Password"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Pickup directory location"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Port number"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Proxy host name"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Proxy port number"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Require credentials"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "SSL/TLS"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "STARTTLS"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -179,21 +94,6 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Specified pickup directory delivery options"
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The SMTP server domain, e.g. <i>smtp.mailprovider.com</i>."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The SMTP server port, usually 25."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
 msgid "The default email address to use as a sender, unless the email sender is set."
 msgstr ""
 
@@ -202,47 +102,147 @@ msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
 msgid "The delivery method used when sending email. Use Network in production. The other options can be useful when developing and testing."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Auto Select Encryption method"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Check to let the system select the encryption method based on port."
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Connect to server using SSL/TSL secure connection"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Connect to server using insecure connection and upgrade to secure using SSL/TLS"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Connect to server using insecure connection."
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Encryption method to use"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Host name"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Ignore Invalid SSL Certificate"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Ignores SSL certificate check if it's invalid."
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "None"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Password"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Port number"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Proxy host name"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Proxy port number"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "Require credentials"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "SSL/TLS"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "STARTTLS"
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "The SMTP server domain, e.g. <i>smtp.mailprovider.com</i>."
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
+msgid "The SMTP server port, usually 25."
+msgstr ""
+
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "The encryption method used when connecting to mail server."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "The password for authentication."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "The proxy port is optional."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "The proxy server is optional."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "The username for authentication."
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Use <code>/</code> for the tenant's default pickup folder or a subfolder such as <code>/Outbound</code>. The configured base path defaults to <code>{{ AppData }}\\Sites\\{{ ShellSettings.Name }}\\Emails</code>, is expanded from configuration only, and mail stays sandboxed under that folder."
-msgstr ""
-
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "Use Windows authentication"
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "User name"
 msgstr ""
 
-#: Views/SmtpSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
+#: Views/SmtpSettingsNetwork.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
 msgid "When this option is selected, the application pool or host-process identity is used to authenticate with the mail server."
+msgstr ""
+
+#: Views/SmtpSettingsPickupDirectory.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsPickupDirectory.Edit"
+msgid "Pickup directory location"
+msgstr ""
+
+#: Views/SmtpSettingsPickupDirectory.Edit.cshtml
+msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsPickupDirectory.Edit"
+msgid "Use <code>/</code> for the tenant's default pickup folder or a subfolder such as <code>/Outbound</code>. The configured base path defaults to <code>{{ AppData }}\\Sites\\{{ ShellSettings.Name }}\\Emails</code>, is expanded from configuration only, and mail stays sandboxed under that folder."
 msgstr ""

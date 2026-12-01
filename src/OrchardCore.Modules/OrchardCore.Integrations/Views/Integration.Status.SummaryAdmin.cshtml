@@ -1,6 +1,13 @@
 @model IntegrationSummaryViewModel
 
-@if (Model.Integration.IsEnabled)
+@* An integration whose provider is off isn't used, whatever its status. *@
+@if (Model.Provider is null || !Model.Provider.IsEnabled)
+{
+    <span class="badge ta-badge bg-danger-subtle fw-normal" data-bs-toggle="tooltip" title="@T["The provider of this integration is off, so the integration isn't used."]">
+        <i class="fa-solid fa-plug-circle-xmark text-secondary me-1" aria-hidden="true"></i>@T["Provider off"]
+    </span>
+}
+else if (Model.Integration.IsEnabled)
 {
     <span class="badge ta-badge bg-success-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
         <i class="fa-solid fa-circle-check text-secondary me-1" aria-hidden="true"></i>@T["Enabled"]
@@ -10,6 +17,13 @@ else
 {
     <span class="badge ta-badge bg-secondary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
         <i class="fa-solid fa-circle-pause text-secondary me-1" aria-hidden="true"></i>@T["Disabled"]
+    </span>
+}
+
+@if (Model.IsDefault)
+{
+    <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Used when no integration of this type is selected."]">
+        <i class="fa-solid fa-star text-secondary me-1" aria-hidden="true"></i>@T["Default"]
     </span>
 }
 

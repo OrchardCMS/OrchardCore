@@ -27,22 +27,27 @@ public class DefaultSmsProviderResolver : ISmsProviderResolver
     public async Task<ISmsProvider> GetAsync(string name = null)
     {
         var smsProviderOptions = _smsProviderOptions.CurrentValue;
+        var useDefault = string.IsNullOrEmpty(name);
 
-        if (string.IsNullOrEmpty(name))
+        if (useDefault)
         {
             var settings = await _siteService.GetSettingsAsync<SmsSettings>();
 
             name = settings.DefaultProviderName;
         }
 
-        if (name != null && smsProviderOptions.Providers.TryGetValue(name, out var providerType))
+        // The default provider is skipped when it's disabled, like a disabled integration.
+        if (name != null
+            && smsProviderOptions.Providers.TryGetValue(name, out var providerType)
+            && (!useDefault || providerType.IsEnabled))
         {
             return Create(providerType);
         }
 
-        if (string.IsNullOrEmpty(name) && smsProviderOptions.Providers.Count > 0)
+        if (useDefault && smsProviderOptions.Providers.Count > 0)
         {
-            return Create(smsProviderOptions.Providers.Values.Last());
+            return Create(smsProviderOptions.Providers.Values.LastOrDefault(provider => provider.IsEnabled)
+                ?? smsProviderOptions.Providers.Values.Last());
         }
 
         if (_logger.IsEnabled(LogLevel.Error))

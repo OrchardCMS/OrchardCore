@@ -8,6 +8,10 @@
 
 <form method="post" class="no-multisubmit">
     @Html.ValidationSummary()
+    @if (Model.PendingCredentials is not null)
+    {
+        <input type="hidden" name="pendingCredentials" value="@Model.PendingCredentials" />
+    }
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">

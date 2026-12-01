@@ -14,4 +14,15 @@ public class IntegrationSummaryViewModel
     /// type of integrations is no longer exposed.
     /// </summary>
     public IntegrationProvider Provider { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the integration is the default one of its type.
+    /// </summary>
+    public bool IsDefault { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the integration can be made the default one of its type: it's enabled, its provider is on,
+    /// and its type has a default integration.
+    /// </summary>
+    public bool CanBeDefault { get; set; }
 }

@@ -55,7 +55,7 @@ public class IntegrationProviderManagerTests
         return (provider, feature);
     }
 
-    private static FeatureInfo CreateFeature(string id, FeatureAttribute declaration)
+    internal static FeatureInfo CreateFeature(string id, FeatureAttribute declaration)
     {
         var module = new ModuleAttribute();
         module.Features.Add(declaration);

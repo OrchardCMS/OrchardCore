@@ -26,4 +26,24 @@ internal static class IntegrationTestHelper
             await context.WaitForDeferredTasksAsync(CancellationToken.None);
         }
     }
+
+    /// <summary>
+    /// Disables features with the features depending on them, then waits for the tenant to be reloaded.
+    /// </summary>
+    public static async Task DisableFeatureAsync(SiteContext context, params string[] featureIds)
+    {
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var shellFeaturesManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+            var enabledFeatures = await shellFeaturesManager.GetEnabledFeaturesAsync();
+            var featuresToDisable = enabledFeatures.Where(feature => featureIds.Contains(feature.Id));
+
+            await shellFeaturesManager.DisableFeaturesAsync(featuresToDisable, force: true);
+        });
+
+        for (var i = 0; i < 3; i++)
+        {
+            await context.WaitForDeferredTasksAsync(CancellationToken.None);
+        }
+    }
 }

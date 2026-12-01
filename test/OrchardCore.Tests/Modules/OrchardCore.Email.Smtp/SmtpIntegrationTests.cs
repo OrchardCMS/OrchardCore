@@ -16,6 +16,31 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Email.Smtp;
 public class SmtpIntegrationTests
 {
     [Fact]
+    public void ConfiguredIntegration_WithoutDefaultProvider_IsTheDefaultEmailProvider()
+    {
+        // A tenant whose only SMTP server is in its configuration, and whose site settings have no default provider.
+        var store = IntegrationStoreTests.CreateStore(new Dictionary<string, string>
+        {
+            ["Integrations:marketing:Name"] = "Marketing",
+            ["Integrations:marketing:ProviderName"] = SmtpIntegrationConstants.ProviderName,
+        });
+
+        var providerOptions = new EmailProviderOptions();
+        new SmtpProviderOptionsConfigurations(store, Options.Create(new DefaultSmtpOptions())).Configure(providerOptions);
+
+        var providerOptionsMonitor = new Mock<IOptionsMonitor<EmailProviderOptions>>();
+        providerOptionsMonitor.SetupGet(monitor => monitor.CurrentValue).Returns(providerOptions);
+
+        var siteService = new Mock<ISiteService>();
+        siteService.Setup(service => service.GetSiteSettingsAsync()).ReturnsAsync(new SiteSettings());
+
+        var emailOptions = new EmailOptions();
+        new EmailOptionsConfiguration(siteService.Object, providerOptionsMonitor.Object).Configure(emailOptions);
+
+        Assert.Equal("marketing", emailOptions.DefaultProviderName);
+    }
+
+    [Fact]
     public async Task CreateIntegration_RegistersEmailProviderWithoutReleasingTenant()
     {
         using var context = new SiteContext()

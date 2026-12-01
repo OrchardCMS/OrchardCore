@@ -7,5 +7,5 @@
 }
 
 <div class="btn-group filter">
-    <select asp-for="@options.Type" name="Options.Type" id="integration-type-filter" asp-items="@options.Types" class="selectpicker show-tick" data-header="@T["Filter by type"]" data-width="fit" data-selected-text-format="static" data-dropdown-align-right="true" title="@T["Type"]" data-style="btn-sm"></select>
+    <select asp-for="@options.Type" name="Options.Type" id="integration-type-filter" asp-items="@options.Types" class="selectpicker show-tick" data-header="@T["Filter by type"]" data-width="fit" data-dropdown-align-right="true" aria-label="@T["Type"]" data-style="btn-sm"></select>
 </div>

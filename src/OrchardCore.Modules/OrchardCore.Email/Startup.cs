@@ -6,6 +6,7 @@ using OrchardCore.Email.Handlers;
 using OrchardCore.Email.Migrations;
 using OrchardCore.Email.Services;
 using OrchardCore.Email.ViewModels;
+using OrchardCore.Integrations;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Security.Permissions;
@@ -35,7 +36,8 @@ public sealed class Startup : StartupBase
                 type.Icon = "fa-solid fa-envelope";
                 type.Position = 10;
             })
-            .AddIntegrationHandler<EmailIntegrationHandler>();
+            .AddIntegrationHandler<EmailIntegrationHandler>()
+            .AddScoped<IDefaultIntegrationStore, EmailDefaultIntegrationStore>();
 
         // Builds the editor of the test email page.
         services.AddDisplayDriver<EmailTestViewModel, EmailTestDisplayDriver>();

@@ -16,6 +16,49 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Sms;
 public class TwilioIntegrationTests
 {
     [Fact]
+    public async Task EnableSmsFeature_AfterDisablingIt_EnablesTheProviderOfItsIntegrationsAgain()
+    {
+        using var context = new SiteContext()
+            .WithRecipe("SaaS");
+
+        await context.InitializeAsync();
+        await IntegrationTestHelper.EnableFeatureAsync(context, TwilioConstants.ProviderName);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<IIntegrationManager>();
+            var integration = await manager.NewAsync(TwilioConstants.ProviderName);
+
+            integration.Name = "Support line";
+            integration.Put(new TwilioSettings { PhoneNumber = "+15555555555", AccountSID = "account-sid" });
+
+            await manager.CreateAsync(integration);
+        });
+
+        // Disabling the SMS feature also disables the Twilio feature depending on it.
+        await IntegrationTestHelper.DisableFeatureAsync(context, "OrchardCore.Sms");
+        Assert.False(await IsFeatureEnabledAsync(context, TwilioConstants.ProviderName));
+
+        await IntegrationTestHelper.EnableFeatureAsync(context, "OrchardCore.Sms");
+
+        Assert.True(await IsFeatureEnabledAsync(context, TwilioConstants.ProviderName));
+    }
+
+    private static async Task<bool> IsFeatureEnabledAsync(SiteContext context, string featureId)
+    {
+        var enabled = false;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var features = await scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>().GetEnabledFeaturesAsync();
+
+            enabled = features.Any(feature => feature.Id == featureId);
+        });
+
+        return enabled;
+    }
+
+    [Fact]
     public async Task CreateIntegration_RegistersSmsProviderWithoutReleasingTenant()
     {
         using var context = new SiteContext()

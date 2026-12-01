@@ -16,7 +16,18 @@ public sealed class IntegrationEditViewModel
     /// </summary>
     public bool IsReadOnly { get; set; }
 
+    /// <summary>
+    /// Gets or sets whether the integration is the default one of its type.
+    /// </summary>
+    public bool IsDefault { get; set; }
+
     public IntegrationProvider Provider { get; set; }
+
+    /// <summary>
+    /// Gets or sets the credentials entered on the create page before a validation error, protected, so that they are
+    /// kept when the form is submitted again.
+    /// </summary>
+    public string PendingCredentials { get; set; }
 
     public dynamic Editor { get; set; }
 }
