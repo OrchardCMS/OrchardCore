@@ -46,7 +46,7 @@ public class IntegrationSecretMigrationTests
 
         test.SecretManager.Verify(m => m.SaveSecretAsync(
             "Moved",
-            It.Is<Secret>(secret => secret is TextSecret && ((TextSecret)secret).Text == "credential"),
+            It.Is<global::OrchardCore.Secrets.Secret>(secret => secret is TextSecret && ((TextSecret)secret).Text == "credential"),
             "Vault",
             It.IsAny<SecretSaveOptions>()), Times.Once);
 
@@ -76,7 +76,7 @@ public class IntegrationSecretMigrationTests
 
     private sealed class DriverTest
     {
-        private readonly IDataProtectionProvider _dataProtectionProvider = new EphemeralDataProtectionProvider();
+        private readonly EphemeralDataProtectionProvider _dataProtectionProvider = new();
         private readonly IDisplayDriver<SecretMigration> _driver;
         private readonly IIntegrationManager _manager;
 
