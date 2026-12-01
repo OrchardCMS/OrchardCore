@@ -46,18 +46,9 @@ The scoped provider exposes a unique `Name`, a localized `DisplayName`, and `Gro
 
 A list with registered providers displays **Group by**, including **None**. The `groupBy` query parameter overrides its saved browser preference, for example `?groupBy=Category`; `?groupBy=None` explicitly disables grouping. Unknown choices fall back to **None**. Choices are remembered independently for each list in a tenant-path-scoped cookie, not in the user's account. Provider identifiers and list names used in preferences contain at most 64 ASCII letters, digits, dots, underscores or hyphens; `None` is reserved.
 
-For an in-memory list, the builder calls the selected provider on `AdminListContext.Source`. A database-backed, paginated list must group the entire filtered, ordered result **before** selecting a page:
+For an in-memory list, the builder calls the selected provider on `AdminListContext.Source`. `AdminListGrouping.Page` can select an absolute row page from those already-loaded groups.
 
-```csharp
-var selection = groupingService.GetSelection("Products");
-var groups = await selection.Provider.GroupAsync(filteredRecords, cancellationToken);
-var pageGroups = AdminListGrouping.Page(groups, skip, pageSize);
-model.List = new AdminListContext<Product>
-{
-    Source = pageGroups.SelectMany(group => group.Source.Cast<Product>()).ToArray(),
-    Groups = pageGroups,
-};
-```
+A database-backed, paginated list must perform filtering, group ordering, group counts and row pagination **in the database**, returning only the requested page. Do not materialize the complete matching result, even as index metadata, to call `GroupAsync` or `AdminListGrouping.Page`. Supply page-only raw models in `AdminListContext.Source` and page-only groups in `AdminListContext.Groups`, retaining each group's full filtered `TotalCount`. The [content items list](../Contents/README.md#admin-list-grouping) implements this with `IContentsAdminListGroupingProvider` and `QueryGroupedAsync`.
 
 Use the ordinary ungrouped path when `selection.Provider` is null. A non-null `Groups` collection tells the builder that the page has already been grouped. Keep the normalized `selection.Name` in pager and filter route values.
 

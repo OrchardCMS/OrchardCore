@@ -5,7 +5,7 @@ namespace OrchardCore.Admin;
 
 /// <summary>
 /// Supplies one grouping option for a named admin list. Register it with AddAdminListGroupingProvider.
-/// Query-backed pages invoke the provider on filtered metadata before selecting their page.
+/// In-memory pages invoke GroupAsync; query-backed pages supply database-paged groups instead.
 /// </summary>
 public interface IAdminListGroupingProvider
 {
@@ -22,7 +22,7 @@ public interface IAdminListGroupingProvider
     /// <summary>
     /// Groups the source without filtering out any items. Groups and their items are in display order.
     /// </summary>
-    /// <param name="source">The list's source, or its query-backed metadata.</param>
+    /// <param name="source">The list's already-loaded, in-memory source.</param>
     /// <param name="cancellationToken">The request cancellation token.</param>
     Task<IReadOnlyList<AdminListGroup>> GroupAsync(IEnumerable source, CancellationToken cancellationToken = default);
 }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Moq;
 using OrchardCore.ContentManagement;
@@ -253,9 +254,12 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
     [Theory]
     [InlineData("")]
     [InlineData("sort:Title")]
+    [InlineData("sort:Published")]
     [InlineData("status:Published")]
     [InlineData("type:Article C")]
-    public async Task QueryIndexAsync_FilteredSource_MatchesDocumentsWithoutLoadingThem(string filter)
+    [InlineData("A OR C")]
+    [InlineData("A AND C")]
+    public async Task QueryGroupedAsync_FilteredSource_MatchesDocumentsWithoutLoadingThem(string filter)
     {
         using var services = CreateServices();
         await using var session = _store.CreateSession();
@@ -267,19 +271,54 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
             Options.Create(new ContentsAdminListFilterOptions()),
             NullLogger<DefaultContentsAdminListQueryService>.Instance);
         var updater = Mock.Of<IUpdateModel>();
-        var indexes = await service.QueryIndexAsync(
-            new ContentOptionsViewModel { FilterResult = parser.Parse(filter) }, updater, TestContext.Current.CancellationToken);
+        var result = await service.QueryGroupedAsync(
+            new ContentOptionsViewModel { FilterResult = parser.Parse(filter) }, updater, new TestGroupingProvider(), 0, 10,
+            cancellationToken: TestContext.Current.CancellationToken);
+        var indexes = result.Groups.SelectMany(group => group.Source.Cast<ContentItemIndex>()).ToArray();
         var projectionSql = _logger.Query;
         var documents = await (await service.QueryAsync(
             new ContentOptionsViewModel { FilterResult = parser.Parse(filter) }, updater)).ListAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(documents.Select(item => item.ContentItemVersionId), indexes.Select(index => index.ContentItemVersionId));
-        Assert.Equal(indexes.Count, indexes.Select(index => index.DocumentId).Distinct().Count());
-        Assert.DoesNotContain("[Content]", projectionSql, StringComparison.Ordinal);
+        Assert.Equal(indexes.Length, indexes.Select(index => index.DocumentId).Distinct().Count());
+        Assert.Equal(documents.Count, result.TotalCount);
+        if (indexes.Length > 0)
+        {
+            Assert.DoesNotContain("[Content]", projectionSql, StringComparison.Ordinal);
+            Assert.Contains("WHERE p.oc_row > @oc_skip AND p.oc_row <= @oc_end", projectionSql, StringComparison.Ordinal);
+        }
     }
 
     [Fact]
-    public async Task QueryIndexAsync_FilterReplacingQuery_RejectsUnsupportedProjection()
+    public async Task QueryGroupedAsync_DuplicateJoins_PagesDistinctRowsInTheDatabase()
+    {
+        using var services = CreateServices();
+        await using var session = _store.CreateSession();
+        var builder = new QueryEngineBuilder<ContentItem>();
+        new DefaultContentsAdminListFilterProvider().Build(builder);
+        var service = new DefaultContentsAdminListQueryService(
+            session, services, [new TaxonomyFilter()],
+            Options.Create(new ContentsAdminListFilterOptions()),
+            NullLogger<DefaultContentsAdminListQueryService>.Instance);
+        var seen = new List<string>();
+        foreach (var skip in new[] { 0, 2, 4 })
+        {
+            var result = await service.QueryGroupedAsync(
+                new ContentOptionsViewModel { FilterResult = builder.Build().Parse("sort:Title") },
+                Mock.Of<IUpdateModel>(), new TestGroupingProvider(), skip, 2,
+                cancellationToken: TestContext.Current.CancellationToken);
+            Assert.Equal(4, result.TotalCount);
+            var rows = result.Groups.SelectMany(group => group.Source.Cast<ContentItemIndex>()).ToArray();
+            Assert.Equal(skip < 4 ? 2 : 0, rows.Length);
+            Assert.All(result.Groups, group => Assert.Equal(4, group.TotalCount));
+            seen.AddRange(rows.Select(row => row.DisplayText));
+        }
+
+        Assert.Equal(["A", "B", "C", "D"], seen);
+    }
+
+    [Fact]
+    public async Task QueryGroupedAsync_FilterReplacingQuery_RejectsUnsupportedProjection()
     {
         using var services = CreateServices();
         await using var session = _store.CreateSession();
@@ -292,9 +331,18 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
             Options.Create(new ContentsAdminListFilterOptions()),
             NullLogger<DefaultContentsAdminListQueryService>.Instance);
 
-        await Assert.ThrowsAsync<NotSupportedException>(() => service.QueryIndexAsync(
+        await Assert.ThrowsAsync<NotSupportedException>(() => service.QueryGroupedAsync(
             new ContentOptionsViewModel { FilterResult = builder.Build().Parse("replacement:A") },
-            Mock.Of<IUpdateModel>(), TestContext.Current.CancellationToken));
+            Mock.Of<IUpdateModel>(), new TestGroupingProvider(), 0, 10, cancellationToken: TestContext.Current.CancellationToken));
+    }
+
+    private sealed class TestGroupingProvider : IContentsAdminListGroupingProvider
+    {
+        public string Name => "ContentType";
+        public LocalizedString DisplayName => new("Content type", "Content type");
+        public string GetKeySql(ContentsAdminListGroupingContext context) => context.ContentColumn(nameof(ContentItemIndex.ContentType));
+        public ValueTask<string> GetTitleAsync(string key, string firstDisplayText, CancellationToken cancellationToken = default)
+            => ValueTask.FromResult(key);
     }
 
     [Fact]

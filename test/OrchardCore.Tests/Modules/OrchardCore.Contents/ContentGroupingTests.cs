@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Moq;
 using OrchardCore.Admin;
@@ -49,7 +50,7 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task GroupAsync_LocalizedVersionsAndPlainItems_PreservesAllRowsAndPageHeaders()
+    public async Task QueryGroupedAsync_LocalizedVersionsAndPlainItems_PreservesAllRowsAndPageHeaders()
     {
         await using (var session = _store.CreateSession())
         {
@@ -76,20 +77,32 @@ public sealed class ContentGroupingTests : IAsyncLifetime
 
         await using var reader = _store.CreateSession();
         using var services = CreateServices(reader);
-        var provider = Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents")));
-        var metadata = await reader.QueryIndex<ContentItemIndex>().OrderBy(index => index.Id).ListAsync(TestContext.Current.CancellationToken);
-        var groups = await provider.GroupAsync(metadata, TestContext.Current.CancellationToken);
+        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
+            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
+        var builder = new QueryEngineBuilder<ContentItem>();
+        builder.WithNamedTerm("all", term => term
+            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.Id)).AlwaysRun());
+        var queryService = new DefaultContentsAdminListQueryService(reader, services, [],
+            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
+        Task<ContentsAdminListPage> PageAsync(int skip, int take) => queryService.QueryGroupedAsync(
+            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(string.Empty) },
+            Mock.Of<IUpdateModel>(), provider, skip, take, cancellationToken: TestContext.Current.CancellationToken);
+        var groups = (await PageAsync(0, 10)).Groups;
 
         Assert.Equal([3, 1, 1], groups.Select(group => group.TotalCount));
         Assert.Equal(["english", "french", "old-english", "plain", "other-plain"],
             groups.SelectMany(group => group.Source.Cast<ContentItemIndex>()).Select(index => index.DisplayText));
-        var firstPage = AdminListGrouping.Page(groups, 0, 2);
-        var secondPage = AdminListGrouping.Page(groups, 2, 2);
+        var firstPage = (await PageAsync(0, 2)).Groups;
+        var secondPage = (await PageAsync(2, 2)).Groups;
         Assert.Equal(firstPage[0].Title, secondPage[0].Title);
         Assert.Equal(3, secondPage[0].TotalCount);
         Assert.Equal(2, secondPage.Sum(group => group.Source.Cast<ContentItemIndex>().Count()));
 
-        var filtered = await provider.GroupAsync(metadata.Where(index => index.Latest && index.DisplayText != "french").ToArray(), TestContext.Current.CancellationToken);
+        builder.WithNamedTerm("filtered", term => term
+            .OneCondition((value, query) => query.With<ContentItemIndex>(index => index.Latest && index.DisplayText != "french")));
+        var filtered = (await queryService.QueryGroupedAsync(
+            new ContentOptionsViewModel { FilterResult = builder.Build().Parse("filtered:true") },
+            Mock.Of<IUpdateModel>(), provider, 0, 10, cancellationToken: TestContext.Current.CancellationToken)).Groups;
         Assert.Equal(3, filtered.Sum(group => group.TotalCount));
         Assert.Single(filtered[0].Source.Cast<ContentItemIndex>());
     }
@@ -137,7 +150,7 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     [Theory]
     [InlineData("culture:FR", "french")]
     [InlineData("culture:en", "english")]
-    public async Task QueryIndexAsync_CultureFilter_DoesNotPullExcludedTranslationsIntoGroups(string filter, string expected)
+    public async Task QueryGroupedAsync_CultureFilter_DoesNotPullExcludedTranslationsIntoGroups(string filter, string expected)
     {
         await using (var session = _store.CreateSession())
         {
@@ -157,14 +170,115 @@ public sealed class ContentGroupingTests : IAsyncLifetime
         new LocalizationPartContentsAdminListFilterProvider().Build(builder);
         var queryService = new DefaultContentsAdminListQueryService(reader, services, [],
             Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
-        var indexes = await queryService.QueryIndexAsync(
+        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
+            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
+        var result = await queryService.QueryGroupedAsync(
             new ContentOptionsViewModel { FilterResult = builder.Build().Parse(filter) },
-            Mock.Of<IUpdateModel>(), TestContext.Current.CancellationToken);
-        var provider = Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents")));
-        var group = Assert.Single(await provider.GroupAsync(indexes, TestContext.Current.CancellationToken));
+            Mock.Of<IUpdateModel>(), provider, 0, 10, cancellationToken: TestContext.Current.CancellationToken);
+        var group = Assert.Single(result.Groups);
 
         Assert.Equal(expected, Assert.Single(group.Source.Cast<ContentItemIndex>()).DisplayText);
         Assert.Equal(1, group.TotalCount);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task QueryGroupedAsync_LargeResult_ReturnsOnlyThePageAndFullGroupMetadata(bool manyGroups)
+    {
+        const int count = 10_000;
+        for (var start = 0; start < count; start += 200)
+        {
+            await using var writer = _store.CreateSession();
+            for (var i = start; i < start + 200; i++)
+            {
+                var name = $"item-{i:D5}";
+                var item = new ContentItem
+                {
+                    ContentItemId = name,
+                    ContentItemVersionId = name,
+                    ContentType = "Article",
+                    DisplayText = name,
+                    Latest = true,
+                };
+                item.Weld(new LocalizationPart { LocalizationSet = manyGroups ? $"set-{i / 3}" : "shared", Culture = "en" });
+                await writer.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
+            }
+
+            await writer.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await using var reader = _store.CreateSession();
+        using var services = CreateServices(reader);
+        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
+            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
+        var builder = new QueryEngineBuilder<ContentItem>();
+        builder.WithNamedTerm("sort", term => term
+            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.DisplayText)));
+        var service = new DefaultContentsAdminListQueryService(reader, services, [],
+            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
+        Task<ContentsAdminListPage> PageAsync(int skip, int take, int cap = 0) => service.QueryGroupedAsync(
+            new ContentOptionsViewModel { FilterResult = builder.Build().Parse("sort:Title") },
+            Mock.Of<IUpdateModel>(), provider, skip, take, cap, TestContext.Current.CancellationToken);
+
+        var page = await PageAsync(9_997, 2);
+        Assert.Equal(count, page.TotalCount);
+        var group = Assert.Single(page.Groups);
+        Assert.Equal(manyGroups ? 3 : count, group.TotalCount);
+        Assert.Equal(manyGroups ? "item-09996" : "item-00000", group.Title);
+        Assert.Equal(["item-09997", "item-09998"], group.Source.Cast<ContentItemIndex>().Select(item => item.DisplayText));
+
+        var capped = await PageAsync(9_998, 20, 9_999);
+        Assert.Equal(9_999, capped.TotalCount);
+        Assert.Equal("item-09998", Assert.Single(Assert.Single(capped.Groups).Source.Cast<ContentItemIndex>()).DisplayText);
+        var beyond = await PageAsync(count, 20);
+        Assert.Equal(count, beyond.TotalCount);
+        Assert.Empty(beyond.Groups);
+    }
+
+    [Fact]
+    public async Task QueryGroupedAsync_CaseInsensitiveKeys_PreservesTheFirstKeyOnContinuationPages()
+    {
+        await using (var writer = _store.CreateSession())
+        {
+            foreach (var type in new[] { "Article", "article", "ARTICLE" })
+            {
+                await writer.SaveAsync(new ContentItem { ContentType = type, DisplayText = type },
+                    cancellationToken: TestContext.Current.CancellationToken);
+            }
+
+            await writer.SaveChangesAsync(TestContext.Current.CancellationToken);
+        }
+
+        await using var reader = _store.CreateSession();
+        using var services = CreateServices(reader);
+        var builder = new QueryEngineBuilder<ContentItem>();
+        builder.WithNamedTerm("all", term => term
+            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.Id)).AlwaysRun());
+        var service = new DefaultContentsAdminListQueryService(reader, services, [],
+            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
+        Task<ContentsAdminListPage> PageAsync(int skip) => service.QueryGroupedAsync(
+            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(string.Empty) },
+            Mock.Of<IUpdateModel>(), new CaseInsensitiveGroupingProvider(), skip, 2,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        var first = Assert.Single((await PageAsync(0)).Groups);
+        var continued = Assert.Single((await PageAsync(2)).Groups);
+        Assert.Equal("Article", first.Key);
+        Assert.Equal(first.Key, continued.Key);
+        Assert.Equal(3, continued.TotalCount);
+        Assert.Equal(2, first.Source.Cast<ContentItemIndex>().Count());
+        Assert.Single(continued.Source.Cast<ContentItemIndex>());
+    }
+
+    private sealed class CaseInsensitiveGroupingProvider : IContentsAdminListGroupingProvider
+    {
+        public string Name => "CaseInsensitive";
+        public LocalizedString DisplayName => new("Case insensitive", "Case insensitive");
+        public string GetKeySql(ContentsAdminListGroupingContext context)
+            => context.ContentColumn(nameof(ContentItemIndex.ContentType)) + " COLLATE NOCASE";
+        public ValueTask<string> GetTitleAsync(string key, string firstDisplayText, CancellationToken cancellationToken = default)
+            => ValueTask.FromResult(key);
     }
 
     private static ServiceProvider CreateServices(YesSql.ISession session)

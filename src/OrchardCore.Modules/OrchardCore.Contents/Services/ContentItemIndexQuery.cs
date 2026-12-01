@@ -10,17 +10,19 @@ namespace OrchardCore.Contents.Services;
 internal sealed class ContentItemIndexQuery : IQuery<ContentItem>
 {
     private readonly IQueryIndex<ContentItemIndex> _query;
+    private readonly ContentItemIndexQuery _root;
 
-    public ContentItemIndexQuery(IQueryIndex<ContentItemIndex> query)
+    public ContentItemIndexQuery(IQueryIndex<ContentItemIndex> query, ContentItemIndexQuery root = null)
     {
         _query = query;
+        _root = root ?? this;
     }
 
     public IQuery<ContentItem> Any(params Func<IQuery<ContentItem>, IQuery<ContentItem>>[] predicates)
     {
         _query.Any(predicates.Select(predicate => (Action<IQueryIndex<ContentItemIndex>>)(query =>
         {
-            var projection = new ContentItemIndexQuery(query);
+            var projection = new ContentItemIndexQuery(query, _root);
             projection.EnsureOwnership(predicate(projection));
         })).ToArray());
         return this;
@@ -30,7 +32,7 @@ internal sealed class ContentItemIndexQuery : IQuery<ContentItem>
     {
         _query.All(predicates.Select(predicate => (Action<IQueryIndex<ContentItemIndex>>)(query =>
         {
-            var projection = new ContentItemIndexQuery(query);
+            var projection = new ContentItemIndexQuery(query, _root);
             projection.EnsureOwnership(predicate(projection));
         })).ToArray());
         return this;
@@ -40,7 +42,7 @@ internal sealed class ContentItemIndexQuery : IQuery<ContentItem>
     {
         await _query.AnyAsync(predicates.Select(predicate => (Func<IQueryIndex<ContentItemIndex>, ValueTask>)(async query =>
         {
-            var projection = new ContentItemIndexQuery(query);
+            var projection = new ContentItemIndexQuery(query, _root);
             projection.EnsureOwnership(await predicate(projection));
         })).ToArray());
         return this;
@@ -50,7 +52,7 @@ internal sealed class ContentItemIndexQuery : IQuery<ContentItem>
     {
         await _query.AllAsync(predicates.Select(predicate => (Func<IQueryIndex<ContentItemIndex>, ValueTask>)(async query =>
         {
-            var projection = new ContentItemIndexQuery(query);
+            var projection = new ContentItemIndexQuery(query, _root);
             projection.EnsureOwnership(await predicate(projection));
         })).ToArray());
         return this;
@@ -58,7 +60,8 @@ internal sealed class ContentItemIndexQuery : IQuery<ContentItem>
 
     public void EnsureOwnership(IQuery<ContentItem> query)
     {
-        if (!ReferenceEquals(this, query) && !(query is IIndexQuery indexQuery && ReferenceEquals(this, indexQuery.Owner)))
+        var owner = query is IIndexQuery indexQuery ? indexQuery.Owner : query as ContentItemIndexQuery;
+        if (owner is null || !ReferenceEquals(_root, owner._root))
         {
             throw new NotSupportedException("Content list filters must compose the supplied query to support grouping.");
         }

@@ -223,11 +223,19 @@ public sealed class AdminController : Controller, IUpdateModel
 
         // With the populated options, filter the query allowing the filters to alter the options.
         var grouping = groupingService.GetSelection(ContentsAdminList.Name);
+        var pager = new Pager(pagerParameters, pagerOptions.Value);
+        var maxPagedCount = pagerOptions.Value.MaxPagedCount;
         IQuery<ContentItem> query = null;
-        IReadOnlyList<ContentItemIndex> indexes = null;
+        ContentsAdminListPage groupedPage = null;
         if (grouping.Provider != null)
         {
-            indexes = await contentsAdminListQueryService.QueryIndexAsync(options, this, HttpContext.RequestAborted);
+            if (grouping.Provider is not IContentsAdminListGroupingProvider provider)
+            {
+                throw new NotSupportedException("Content list grouping providers must support database-side pagination.");
+            }
+
+            groupedPage = await contentsAdminListQueryService.QueryGroupedAsync(options, this, provider,
+                pager.GetStartIndex(), pager.PageSize, maxPagedCount, HttpContext.RequestAborted);
         }
         else
         {
@@ -241,18 +249,14 @@ public sealed class AdminController : Controller, IUpdateModel
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
 
-        var pager = new Pager(pagerParameters, pagerOptions.Value);
-
-        var maxPagedCount = pagerOptions.Value.MaxPagedCount;
         options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
         int totalItemCount;
         IEnumerable<ContentItem> pageOfContentItems;
         IReadOnlyList<AdminListGroup> pageGroups = null;
         if (grouping.Provider != null)
         {
-            totalItemCount = maxPagedCount > 0 ? Math.Min(indexes.Count, maxPagedCount) : indexes.Count;
-            var groups = await grouping.Provider.GroupAsync(indexes, HttpContext.RequestAborted);
-            var page = AdminListGrouping.Page(groups, pager.GetStartIndex(), Math.Min(pager.PageSize, Math.Max(0, totalItemCount - pager.GetStartIndex())));
+            totalItemCount = groupedPage.TotalCount;
+            var page = groupedPage.Groups;
             var ids = page.SelectMany(group => group.Source.Cast<ContentItemIndex>()).Select(index => index.DocumentId).ToArray();
             var items = ids.Length == 0
                 ? []

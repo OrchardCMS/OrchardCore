@@ -12,6 +12,8 @@ This feature registers **Localization set** (`groupBy=LocalizationSet`) for the 
 
 Groups follow the first matching item's selected sort order, with that item's display text as the heading and **Untitled** as the fallback. `LocalizationSetIndex` records membership for each document version, including historical versions, independently of the active-version `LocalizedContentItemIndex`. The migration creates this index and backfills existing localized documents.
 
+The grouping provider left joins this membership index to the filtered content query. Grouping, counts, headings and pagination run in the database; only the requested page is loaded, including when a localization set spans multiple pages.
+
 ## ContentCulturePicker (`OrchardCore.ContentLocalization.ContentCulturePicker`)
 
 ## ContentCulturePicker Feature
