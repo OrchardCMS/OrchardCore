@@ -33,6 +33,22 @@ public class PasteImageSettings
     /// <returns><see langword="false"/> when the mode is <see cref="PasteImageMode.Media"/> and the folder isn't valid;
     /// otherwise, <see langword="true"/>.</returns>
     public static bool TryUpdate(PasteImageSettings posted, PasteImageSettings saved, out PasteImageSettings settings)
+        => TryUpdate(posted, saved, validateFolder: true, out settings);
+
+    /// <summary>
+    /// Builds the settings to save from the values posted by the settings editor.
+    /// </summary>
+    /// <param name="posted">The values posted by the settings editor.</param>
+    /// <param name="saved">The settings saved before, whose folder is kept when the mode isn't
+    /// <see cref="PasteImageMode.Media"/>, or <see langword="null"/> when no settings were saved.</param>
+    /// <param name="validateFolder">Whether the folder is validated: <see langword="false"/> when the selected editor
+    /// doesn't show the setting, so that a folder the user can't see never blocks the save. An invalid folder is then
+    /// replaced by the saved one.</param>
+    /// <param name="settings">The settings to save, or <see langword="null"/> when the folder isn't valid, or when there
+    /// is nothing to save: the mode is <see cref="PasteImageMode.Default"/> and no settings were saved.</param>
+    /// <returns><see langword="false"/> when the folder is validated, the mode is <see cref="PasteImageMode.Media"/> and
+    /// the folder isn't valid; otherwise, <see langword="true"/>.</returns>
+    public static bool TryUpdate(PasteImageSettings posted, PasteImageSettings saved, bool validateFolder, out PasteImageSettings settings)
     {
         ArgumentNullException.ThrowIfNull(posted);
 
@@ -51,6 +67,17 @@ public class PasteImageSettings
 
         if (!TryNormalizeFolder(posted.Folder, out var folder))
         {
+            if (!validateFolder)
+            {
+                settings = new PasteImageSettings
+                {
+                    Mode = mode,
+                    Folder = saved?.Folder ?? DefaultFolder,
+                };
+
+                return true;
+            }
+
             settings = null;
 
             return false;

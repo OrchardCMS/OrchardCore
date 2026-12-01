@@ -43,7 +43,11 @@ internal sealed class MarkdownBodyPartPasteImageSettingsDriver : ContentTypePart
                 ? contentTypePartDefinition.GetSettings<PasteImageSettings>()
                 : null;
 
-            if (PasteImageSettings.TryUpdate(model, saved, out var settings))
+            // The folder of an editor without the setting is hidden: it is validated only for the editors showing it.
+            var editor = await GetPostedEditorAsync(contentTypePartDefinition, context);
+            var validateFolder = editor is "Wysiwyg";
+
+            if (PasteImageSettings.TryUpdate(model, saved, validateFolder, out var settings))
             {
                 // Nothing is saved for an editor left in the Default mode.
                 if (settings is not null)
@@ -58,5 +62,23 @@ internal sealed class MarkdownBodyPartPasteImageSettingsDriver : ContentTypePart
         }
 
         return Edit(contentTypePartDefinition, context);
+    }
+
+    // The editor selected on the page, posted next to the settings, or the saved one when it isn't posted.
+    private static async Task<string> GetPostedEditorAsync(ContentTypePartDefinition definition, UpdateTypePartEditorContext context)
+    {
+        var prefix = context.HtmlFieldPrefix ?? string.Empty;
+        var posted = new PostedEditor();
+
+        await context.Updater.TryUpdateModelAsync(posted, prefix, m => m.Editor);
+
+        var key = string.IsNullOrEmpty(prefix) ? nameof(PostedEditor.Editor) : $"{prefix}.{nameof(PostedEditor.Editor)}";
+
+        return context.Updater.ModelState.ContainsKey(key) ? posted.Editor ?? string.Empty : definition.Editor();
+    }
+
+    private sealed class PostedEditor
+    {
+        public string Editor { get; set; }
     }
 }

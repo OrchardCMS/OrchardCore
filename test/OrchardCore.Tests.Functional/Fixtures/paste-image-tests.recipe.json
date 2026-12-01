@@ -106,6 +106,27 @@
           ]
         },
         {
+          "Name": "PasteHiddenPage",
+          "DisplayName": "Paste Hidden Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "../outside" }
+              }
+            }
+          ]
+        },
+        {
           "Name": "PasteMarkdownPage",
           "DisplayName": "Paste Markdown Page",
           "Settings": {

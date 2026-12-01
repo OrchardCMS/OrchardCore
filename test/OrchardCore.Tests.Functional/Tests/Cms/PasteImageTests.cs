@@ -195,4 +195,23 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
 
         await page.CloseAsync();
     }
+
+    // The folder of an editor without the setting is hidden: an invalid one, e.g. saved by a recipe, must not block the
+    // save of the part settings with an error about a field that can't be seen.
+    [Fact]
+    public async Task SaveSettings_HiddenInvalidFolder_Succeeds()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/PasteHiddenPage/ContentParts/HtmlBodyPart/Edit");
+        await Assertions.Expect(page.Locator("[id$='HtmlBodyPartPasteImageSettingsDriver_Mode']")).ToBeHiddenAsync();
+
+        await page.ClickSaveAsync();
+
+        await Assertions.Expect(page).ToHaveURLAsync(new Regex("/Admin/ContentTypes/Edit/PasteHiddenPage$"));
+        await Assertions.Expect(page.Locator(".validation-summary-errors")).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
 }

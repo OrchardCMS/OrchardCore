@@ -212,4 +212,47 @@ public class PasteImageSettingsTests
         Assert.True(PasteImageSettings.TryUpdate(posted, null, out var settings));
         Assert.Equal(mode, settings.Mode);
     }
+
+    [Theory]
+    [InlineData("../outside")]
+    [InlineData("")]
+    [InlineData("C:/temp")]
+    public void TryUpdate_HiddenSettingWithInvalidFolder_KeepsSavedFolder(string folder)
+    {
+        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = folder };
+        var saved = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "images/pasted" };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, saved, validateFolder: false, out var settings));
+        Assert.Equal(PasteImageMode.Media, settings.Mode);
+        Assert.Equal("images/pasted", settings.Folder);
+    }
+
+    [Fact]
+    public void TryUpdate_HiddenSettingWithInvalidSavedFolder_KeepsItWithoutError()
+    {
+        // As a recipe can save it, while the selected editor doesn't show the setting.
+        var saved = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
+        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, saved, validateFolder: false, out var settings));
+        Assert.Equal("../outside", settings.Folder);
+    }
+
+    [Fact]
+    public void TryUpdate_HiddenSettingWithValidFolder_SavesNormalizedFolder()
+    {
+        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = @"\images\other\" };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, null, validateFolder: false, out var settings));
+        Assert.Equal("images/other", settings.Folder);
+    }
+
+    [Fact]
+    public void TryUpdate_HiddenSettingWithoutSavedSettings_UsesDefaultFolder()
+    {
+        var posted = new PasteImageSettings { Mode = PasteImageMode.Media, Folder = "../outside" };
+
+        Assert.True(PasteImageSettings.TryUpdate(posted, null, validateFolder: false, out var settings));
+        Assert.Equal(PasteImageSettings.DefaultFolder, settings.Folder);
+    }
 }
