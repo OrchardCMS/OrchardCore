@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Features.Recipes.Executors;
@@ -9,6 +10,7 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Features;
 public class FeatureStepTests
 {
     private readonly Mock<IShellFeaturesManager> _shellFeaturesManager = new();
+    private readonly Mock<IExtensionManager> _extensionManager = new();
     private readonly Mock<ILogger<FeatureStep>> _logger = new();
 
     public FeatureStepTests()
@@ -17,6 +19,9 @@ public class FeatureStepTests
         _shellFeaturesManager
             .Setup(manager => manager.GetAvailableFeaturesAsync())
             .ReturnsAsync([Feature("OrchardCore.Contents")]);
+        _extensionManager
+            .Setup(manager => manager.GetFeatures())
+            .Returns([Feature("OrchardCore.Contents")]);
     }
 
     [Fact]
@@ -131,6 +136,38 @@ public class FeatureStepTests
     }
 
     [Fact]
+    public async Task ExecuteAsync_InstalledFeatureUnavailableOnTenant_SkipsWithoutWarning()
+    {
+        _extensionManager
+            .Setup(manager => manager.GetFeatures())
+            .Returns([Feature("OrchardCore.Tenants")]);
+        _shellFeaturesManager
+            .Setup(manager => manager.GetAvailableFeaturesAsync())
+            .ReturnsAsync(Array.Empty<IFeatureInfo>());
+
+        var step = CreateStep();
+        var context = CreateContext(
+            """
+            {
+              "name": "Feature",
+              "enable": [ "OrchardCore.Tenants" ]
+            }
+            """,
+            "SaaS");
+
+        await step.ExecuteAsync(context);
+
+        Assert.Empty(context.Errors);
+        Assert.Empty(Warnings());
+        _shellFeaturesManager.Verify(
+            manager => manager.UpdateFeaturesAsync(
+                It.IsAny<IEnumerable<IFeatureInfo>>(),
+                It.IsAny<IEnumerable<IFeatureInfo>>(),
+                It.IsAny<bool>()),
+            Times.Never);
+    }
+
+    [Fact]
     public async Task ExecuteAsync_DescriptorNameMissing_LogsFileName()
     {
         var file = new Mock<IFileInfo>();
@@ -155,7 +192,7 @@ public class FeatureStepTests
     }
 
     private FeatureStep CreateStep()
-        => new(_shellFeaturesManager.Object, _logger.Object);
+        => new(_shellFeaturesManager.Object, _extensionManager.Object, _logger.Object);
 
     private static RecipeExecutionContext CreateContext(string step, string recipeName)
     {

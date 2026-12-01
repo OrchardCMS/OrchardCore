@@ -1,5 +1,6 @@
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Logging;
+using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
@@ -11,18 +12,22 @@ namespace OrchardCore.Features.Recipes.Executors;
 /// </summary>
 /// <remarks>
 /// A feature id that is not installed is skipped. The recipe still succeeds, and a warning that names the feature and the recipe is logged.
+/// A feature that is installed but not available on the tenant, for example one limited to the default tenant, is skipped without a warning.
 /// </remarks>
 public sealed class FeatureStep : NamedRecipeStepHandler
 {
     private readonly IShellFeaturesManager _shellFeaturesManager;
+    private readonly IExtensionManager _extensionManager;
     private readonly ILogger _logger;
 
     public FeatureStep(
         IShellFeaturesManager shellFeaturesManager,
+        IExtensionManager extensionManager,
         ILogger<FeatureStep> logger)
         : base("Feature")
     {
         _shellFeaturesManager = shellFeaturesManager;
+        _extensionManager = extensionManager;
         _logger = logger;
     }
 
@@ -31,12 +36,13 @@ public sealed class FeatureStep : NamedRecipeStepHandler
         var step = context.Step.ToObject<FeatureStepModel>();
 
         var features = (await _shellFeaturesManager.GetAvailableFeaturesAsync()).ToArray();
-        var availableIds = new HashSet<string>(features.Select(feature => feature.Id), StringComparer.Ordinal);
+        var installedIds = new HashSet<string>(_extensionManager.GetFeatures().Select(feature => feature.Id), StringComparer.Ordinal);
         var recipeName = ResolveRecipeName(context);
 
-        // An unknown id is skipped so a recipe shared by applications that do not all include the same modules still succeeds.
-        WarnForUnknownFeatures(step.Enable, availableIds, recipeName, enabling: true);
-        WarnForUnknownFeatures(step.Disable, availableIds, recipeName, enabling: false);
+        // An id that is not installed is skipped so a recipe shared by applications that do not all include the same modules still succeeds.
+        // Availability is a separate filter: a feature limited to the default tenant is installed, and is skipped on other tenants without a warning.
+        WarnForUnknownFeatures(step.Enable, installedIds, recipeName, enabling: true);
+        WarnForUnknownFeatures(step.Disable, installedIds, recipeName, enabling: false);
 
         var featuresToDisable = features.Where(x => step.Disable?.Contains(x.Id) == true).ToArray();
         var featuresToEnable = features.Where(x => step.Enable?.Contains(x.Id) == true).ToArray();
@@ -47,7 +53,7 @@ public sealed class FeatureStep : NamedRecipeStepHandler
         }
     }
 
-    private void WarnForUnknownFeatures(string[] featureIds, HashSet<string> availableIds, string recipeName, bool enabling)
+    private void WarnForUnknownFeatures(string[] featureIds, HashSet<string> installedIds, string recipeName, bool enabling)
     {
         if (featureIds == null || featureIds.Length == 0 || !_logger.IsEnabled(LogLevel.Warning))
         {
@@ -56,7 +62,7 @@ public sealed class FeatureStep : NamedRecipeStepHandler
 
         foreach (var featureId in featureIds.Distinct(StringComparer.Ordinal))
         {
-            if (string.IsNullOrEmpty(featureId) || availableIds.Contains(featureId))
+            if (string.IsNullOrEmpty(featureId) || installedIds.Contains(featureId))
             {
                 continue;
             }

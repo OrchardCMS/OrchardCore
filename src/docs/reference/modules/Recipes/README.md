@@ -102,7 +102,7 @@ Enables or disables features (modules/themes).
 !!! warning
     If you want to use your own theme (e.g., `YourTheme`), make sure to enable its feature; otherwise, the theme layout will not work after the recipe is executed.
 
-An id that is not an installed feature is skipped. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. The name in the warning is the recipe's name, or the recipe file name when the recipe has none.
+An id that is not an installed feature is skipped. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. The name in the warning is the recipe's name, or the recipe file name when the recipe has none. A feature that is installed but not available on the tenant, such as a feature limited to the default tenant, is skipped without a warning.
 
 ---
 
