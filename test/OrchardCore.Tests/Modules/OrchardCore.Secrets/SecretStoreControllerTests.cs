@@ -4,10 +4,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Secrets;
 using OrchardCore.Secrets.Controllers;
 using OrchardCore.Secrets.ViewModels;
-using ISecret = OrchardCore.Secrets.ISecret;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Secrets;
 
@@ -31,7 +32,8 @@ public class SecretStoreControllerTests
         var localizer = new Mock<IStringLocalizer<StoreController>>();
         localizer.Setup(s => s[It.IsAny<string>()]).Returns((string key) => new LocalizedString(key, key));
         _controller = new StoreController(_manager.Object, _operations.Object, _authorization.Object,
-            NullLogger<StoreController>.Instance, localizer.Object)
+            NullLogger<StoreController>.Instance, localizer.Object,
+            Mock.Of<IDisplayManager<SecretStoreViewModel>>(), Mock.Of<IUpdateModelAccessor>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };
@@ -94,7 +96,7 @@ public class SecretStoreControllerTests
         Assert.False(Assert.IsType<SecretStoreViewModel>(result.Model).Confirm);
         _operations.Verify(o => o.MoveSecretAsync("secret", "Database", "AzureKeyVault"), name == null ? Times.Never : Times.Once);
         _operations.Verify(o => o.MoveAllSecretsAsync("Database", "AzureKeyVault"), name == null ? Times.Once : Times.Never);
-        _manager.Verify(m => m.GetSecretAsync<ISecret>(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+        _manager.Verify(m => m.GetSecretAsync(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
     }
 
     [Fact]

@@ -21,7 +21,7 @@
                 <div class="col">
                     <div class="input-group">
                         <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                     </div>
                 </div>
                 <div class="col-auto">
@@ -67,7 +67,7 @@
                 <div class="modal-body">
                     @if (!Model.SourceNames.Any())
                     {
-                        <p class="p-3 mb-2 bg-warning text-white">@T["You need to enable a feature which provides a rewrite rule source."]</p>
+                        <div class="alert alert-warning mb-0" role="alert">@T["You need to enable a feature which provides a rewrite rule source."]</div>
                     }
                     else
                     {

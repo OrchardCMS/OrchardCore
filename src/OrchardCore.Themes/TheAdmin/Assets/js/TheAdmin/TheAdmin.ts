@@ -2,6 +2,9 @@ import { initializeMenu } from "./sidebar";
 import "./sidebarBreakpointDetector";
 import "./actionBar";
 import "./actionGroup";
+import "./stickyActionBar";
+import "./nestedDropdowns";
+import "./contentWidth";
 
 // Bootstrap is loaded as a shared global script resource (see ResourceManagementOptionsConfiguration.cs),
 // not bundled here — this brings in its types only, with no runtime import/bundling.
@@ -27,8 +30,8 @@ function confirmDialog({ callback, ...options }: { callback: ConfirmDialogCallba
                     <p>${message}</p>
                 </div>
                 <div class="modal-footer">
-                    <button id="modalOkButton" type="button" class="btn ${okClass}">${okText}</button>
                     <button id="modalCancelButton" type="button" class="btn ${cancelClass}" data-bs-dismiss="modal">${cancelText}</button>
+                    <button id="modalOkButton" type="button" class="btn ${okClass}">${okText}</button>
                 </div>
             </div>
         </div>

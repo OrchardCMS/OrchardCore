@@ -486,6 +486,10 @@ services.PostConfigure<MediaOptions>(o => ...);
 
 On-demand image resizing is performed by a built-in middleware backed by an `IImageProcessingEngine` service. Resized images are produced by that engine and stored through an `IResizedImageCache` implementation, so no additional middleware configuration is required.
 
+The default filesystem resized image cache stores files under `<web root>/<tenant name>/media-cache`. If the host has no web root, it uses `wwwroot` under the content root instead. Cache directories are created when an image is cached, so an empty `wwwroot` directory does not need to be included in the published application for this cache.
+
+The same fallback applies to the other per-tenant folders under the web root: the remote media cache of the Azure Blob and Amazon S3 media stores and its cleanup task, the sitemap cache, and the tenant folder deleted when a tenant is removed.
+
 ### Image processing engines
 
 The image processing engine is a pluggable service contract (`IImageProcessingEngine`, defined in `OrchardCore.Media.Abstractions`). The middleware parses the validated request into an engine-agnostic `ImageProcessingCommands` instance and hands it to the registered engine, so engines never deal with query strings, tokens or cache keys.
@@ -519,7 +523,7 @@ For documentation on the Media Gallery admin UI, including authentication (cooki
 
 Media profiles allow you to define preset image resizing and formatting commands.
 
-You can create a media profile from the _Media -> Profiles_ menu.
+You can create a media profile from the **Media → Profiles** menu.
 
 When specifying a media profile with either the Liquid, Razor helper, or tag helper, you provide the profile name and any additional commands which you want to apply to the media item.
 
@@ -815,6 +819,41 @@ To increase the limit, you can use one of the following approaches:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/monQap7FuiU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LVsdTvurGEY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video gives an overview of how Orchard Core manages the files of your site.
+
+<!-- video:media-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rZ8-gT1Rcxg" title="Media: Manage the Files of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uploads, organizes and reuses files in the media library.
+
+<!-- video:media-library-basics -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/96HKBh1upho" title="Media Library: Upload, Organize and Reuse Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video attaches images and files to content items with the Media field.
+
+<!-- video:media-field -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5wbolSzAOpg" title="Media Field: Attach Images and Files to Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes and crops images the same way everywhere with media profiles.
+
+<!-- video:media-profiles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kobmZSw_z_w" title="Media Profiles: Resize and Crop Images Consistently" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the media options, the allowed file types and the media API.
+
+<!-- video:media-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8UT6FKmFhSo" title="Media Settings: Options, Allowed Files and the Media API" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes images, builds asset URLs and uses the media tag helpers in templates.
+
+<!-- video:media-in-templates -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aGWXBEQEa-0" title="Media in Templates: Image Resizing, Asset URLs and Tag Helpers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes PDF, Office and text documents of the media library searchable.
+
+<!-- video:media-indexing -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3XJtNZbw-xw" title="Search Media Files: Index PDF, Office and Text Documents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Media Indexing
 

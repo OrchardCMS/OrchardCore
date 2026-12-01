@@ -6,9 +6,9 @@ CORS is enforced by browsers. It is not an authentication mechanism, an authoriz
 
 ## Enable the module
 
-Enable the **CORS Configuration** feature (`OrchardCore.Cors`) for each tenant that needs CORS. In the admin, go to **Tools** > **Features**.
+Enable the **CORS Configuration** feature (`OrchardCore.Cors`) for each tenant that needs CORS. In the admin, go to **Tools → Features**.
 
-After enabling the feature, go to **Settings** > **Security** > **Cross-Origin Resource Sharing**. Access to this page requires the security-critical **Managing CORS Settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
+After enabling the feature, go to **Settings → Security → Cross-Origin Resource Sharing**. Access to this page requires the security-critical **Managing CORS Settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
 
 CORS settings are stored in the current tenant's site settings. Policies are isolated between tenants, and the module does not define an `appsettings.json` configuration section.
 
@@ -141,3 +141,8 @@ For protocol details, see [Cross-Origin Resource Sharing (CORS) on MDN](https://
 ## Video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets other sites call your APIs with CORS policies.
+
+<!-- video:security-cors -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jkep9BfFLXM" title="CORS: Allow Other Sites to Call Your APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

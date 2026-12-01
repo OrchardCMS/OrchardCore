@@ -1,4 +1,3 @@
-using System.Net.NetworkInformation;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata;
@@ -37,7 +36,7 @@ public sealed class ListsAdminNodeDriver : DisplayDriver<MenuItem, ListsAdminNod
         );
     }
 
-    public async override Task<IDisplayResult> EditAsync(ListsAdminNode treeNode, BuildEditorContext context)
+    public override async Task<IDisplayResult> EditAsync(ListsAdminNode treeNode, BuildEditorContext context)
     {
         var contentTypes = await GetContentTypesSelectListAsync();
 
@@ -48,7 +47,7 @@ public sealed class ListsAdminNodeDriver : DisplayDriver<MenuItem, ListsAdminNod
             model.IconForContentItems = treeNode.IconForContentItems;
             model.AddContentTypeAsParent = treeNode.AddContentTypeAsParent;
             model.IconForParentLink = treeNode.IconForParentLink;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(S["Lists"], "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ListsAdminNode treeNode, UpdateEditorContext context)

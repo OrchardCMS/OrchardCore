@@ -1,10 +1,13 @@
 import { getTenantName } from '@orchardcore/bloom/helpers/globals';
+// js-cookie is bundled into the theme's scripts: THIRD-PARTY-NOTICES.txt carries its MIT notice.
 import Cookies from 'js-cookie';
 
 export interface AdminPreferences {
     leftSidebarCompact: boolean;
     isCompactExplicit: boolean;
     actionGroups?: Record<string, string>;
+    // Whether the content takes the whole width, whatever the scheme's content width (the top bar's toggle).
+    contentFluid?: boolean;
     [key: string]: unknown;
 }
 

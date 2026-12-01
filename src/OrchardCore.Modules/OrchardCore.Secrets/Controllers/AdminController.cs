@@ -9,6 +9,7 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
@@ -29,6 +30,8 @@ public sealed class AdminController : Controller
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
+    private readonly IDisplayManager<SecretEditViewModel> _secretDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -41,7 +44,9 @@ public sealed class AdminController : Controller
         IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<AdminController> stringLocalizer,
-        IHtmlLocalizer<AdminController> htmlLocalizer)
+        IHtmlLocalizer<AdminController> htmlLocalizer,
+        IDisplayManager<SecretEditViewModel> secretDisplayManager,
+        IUpdateModelAccessor updateModelAccessor)
     {
         _secretManager = secretManager;
         _secretTypeProviders = secretTypeProviders;
@@ -51,6 +56,8 @@ public sealed class AdminController : Controller
         _pagerOptions = pagerOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
+        _secretDisplayManager = secretDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
     }
 
     public async Task<IActionResult> Index(SecretIndexOptions options, PagerParameters pagerParameters)
@@ -62,6 +69,7 @@ public sealed class AdminController : Controller
 
         options ??= new SecretIndexOptions();
 
+        var canManage = await _authorizationService.AuthorizeAsync(User, SecretsPermissions.ManageSecrets);
         var providers = _secretTypeProviders.ToList();
 
         var allSecrets = (await _secretManager.GetSecretInfosAsync())
@@ -69,7 +77,7 @@ public sealed class AdminController : Controller
             {
                 var type = GetSimpleTypeName(info.Type);
 
-                return new SecretEntryViewModel
+                return new SecretListEntry
                 {
                     Name = info.Name,
                     Store = info.Store,
@@ -79,11 +87,12 @@ public sealed class AdminController : Controller
                     CreatedUtc = info.CreatedUtc,
                     UpdatedUtc = info.UpdatedUtc,
                     ExpiresUtc = info.ExpiresUtc,
+                    CanManage = canManage,
                 };
             })
             .ToList();
 
-        IEnumerable<SecretEntryViewModel> secrets = allSecrets;
+        IEnumerable<SecretListEntry> secrets = allSecrets;
 
         if (!string.IsNullOrWhiteSpace(options.Search))
         {
@@ -142,9 +151,21 @@ public sealed class AdminController : Controller
 
         var model = new SecretIndexViewModel
         {
-            Secrets = filtered.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
             Options = options,
-            Pager = await _shapeFactory.PagerAsync(pager, filtered.Count, routeData),
+
+            // The AdminList shape renders the secrets with the configured layout (List, Grid) and actions layout
+            // (Buttons, Menu); the expiration and type filters sit at the end of its toolbar.
+            List = new AdminListContext<SecretListEntry>
+            {
+                Source = filtered.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
+                Pager = await _shapeFactory.PagerAsync(pager, filtered.Count, routeData),
+                BulkActions = canManage ? options.BulkActions : [],
+                ShowSelectAll = canManage,
+                ToolbarActions = await _shapeFactory.CreateAsync("SecretsFilters", Arguments.From(new
+                {
+                    Options = options,
+                })),
+            },
             ExpiredCount = allSecrets.Count(secret => secret.IsExpired),
             ExpiringCount = allSecrets.Count(secret => secret.IsExpiringSoon),
             AvailableTypes = providers.Select(p => new SecretTypeViewModel
@@ -252,6 +273,8 @@ public sealed class AdminController : Controller
         };
         model.Store = model.AvailableStores.FirstOrDefault();
 
+        model.Editor = await _secretDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(nameof(Edit), model);
     }
 
@@ -291,6 +314,15 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
+        model.IsNew = true;
+        model.SecretTypeDisplayName = provider.DisplayName;
+        model.AvailableStores = _secretManager.GetStores()
+            .Where(s => !s.IsReadOnly)
+            .Select(s => s.Name)
+            .ToList();
+
+        model.Editor = await _secretDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         // Check if secret already exists
         var infos = await _secretManager.GetSecretInfosAsync();
         if (infos.Any(info => info.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase)))
@@ -299,11 +331,11 @@ public sealed class AdminController : Controller
         }
 
         // Validate type-specific requirements
-        ValidateSecretModel(model, null);
+        ValidateSecretModel(model, default);
 
         if (ModelState.IsValid)
         {
-            var secret = CreateSecretFromModel(model, null);
+            var secret = CreateSecretFromModel(model, default);
             var options = new SecretSaveOptions
             {
                 Description = model.Description,
@@ -313,13 +345,6 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["Secret created successfully."]);
             return RedirectToAction(nameof(Index));
         }
-
-        model.IsNew = true;
-        model.SecretTypeDisplayName = provider.DisplayName;
-        model.AvailableStores = _secretManager.GetStores()
-            .Where(s => !s.IsReadOnly)
-            .Select(s => s.Name)
-            .ToList();
 
         return View(nameof(Edit), model);
     }
@@ -351,8 +376,8 @@ public sealed class AdminController : Controller
         }
 
         // Get the actual secret to populate form values
-        var secret = await _secretManager.GetSecretAsync<ISecret>(secretInfo.Name, secretInfo.Store);
-        if (secret == null)
+        var secret = await _secretManager.GetSecretAsync(secretInfo.Name, secretInfo.Store);
+        if (secret is null)
         {
             return NotFound();
         }
@@ -374,6 +399,8 @@ public sealed class AdminController : Controller
 
         // Populate type-specific fields from secret
         PopulateModelFromSecret(model, secret);
+
+        model.Editor = await _secretDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         return View(model);
     }
@@ -402,11 +429,20 @@ public sealed class AdminController : Controller
         }
 
         // Get existing secret
-        var existingSecret = await _secretManager.GetSecretAsync<ISecret>(info.Name, info.Store);
-        if (existingSecret == null)
+        var existingSecret = await _secretManager.GetSecretAsync(info.Name, info.Store);
+        if (existingSecret is null)
         {
             return NotFound();
         }
+
+        model.SecretTypeDisplayName = provider.DisplayName;
+        model.IsNew = false;
+        model.AvailableStores = _secretManager.GetStores()
+            .Where(s => !s.IsReadOnly)
+            .Select(s => s.Name)
+            .ToList();
+
+        model.Editor = await _secretDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         // Validate type-specific requirements
         ValidateSecretModel(model, existingSecret);
@@ -423,13 +459,6 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["Secret updated successfully."]);
             return RedirectToAction(nameof(Index));
         }
-
-        model.SecretTypeDisplayName = provider.DisplayName;
-        model.IsNew = false;
-        model.AvailableStores = _secretManager.GetStores()
-            .Where(s => !s.IsReadOnly)
-            .Select(s => s.Name)
-            .ToList();
 
         return View(model);
     }
@@ -459,7 +488,7 @@ public sealed class AdminController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private void ValidateSecretModel(SecretEditViewModel model, ISecret existingSecret)
+    private void ValidateSecretModel(SecretEditViewModel model, Secret existingSecret)
     {
         var isNew = existingSecret is null;
 
@@ -485,7 +514,7 @@ public sealed class AdminController : Controller
                     break;
                 }
 
-                var secret = CreateX509Secret(model, existingSecret as X509Secret);
+                var secret = CreateX509Secret(model, existingSecret.Value as X509Secret);
                 using (var certificate = secret.GetCertificate())
                 {
                     if (certificate is null)
@@ -515,7 +544,7 @@ public sealed class AdminController : Controller
         return matches.Count == 1 ? matches[0] : null;
     }
 
-    private static void PopulateModelFromSecret(SecretEditViewModel model, ISecret secret)
+    private static void PopulateModelFromSecret(SecretEditViewModel model, Secret secret)
     {
         if (secret is X509Secret x509Secret)
         {
@@ -532,13 +561,13 @@ public sealed class AdminController : Controller
         // RsaKeySecret: don't expose the private key
     }
 
-    private ISecret CreateSecretFromModel(SecretEditViewModel model, ISecret existingSecret)
+    private static Secret CreateSecretFromModel(SecretEditViewModel model, Secret existingSecret)
     {
         return model.SecretType switch
         {
-            nameof(TextSecret) => CreateTextSecret(model, existingSecret as TextSecret),
-            nameof(RsaKeySecret) => CreateRsaKeySecret(model, existingSecret as RsaKeySecret),
-            nameof(X509Secret) => CreateX509Secret(model, existingSecret as X509Secret),
+            nameof(TextSecret) => CreateTextSecret(model, existingSecret.Value as TextSecret),
+            nameof(RsaKeySecret) => CreateRsaKeySecret(model, existingSecret.Value as RsaKeySecret),
+            nameof(X509Secret) => CreateX509Secret(model, existingSecret.Value as X509Secret),
             _ => throw new InvalidOperationException($"Unknown secret type: {model.SecretType}"),
         };
     }
@@ -596,7 +625,7 @@ public sealed class AdminController : Controller
         };
     }
 
-    private async Task SaveSecretAsync(string name, ISecret secret, string store, SecretSaveOptions options)
+    private async Task SaveSecretAsync(string name, Secret secret, string store, SecretSaveOptions options)
     {
         if (!string.IsNullOrEmpty(store))
         {

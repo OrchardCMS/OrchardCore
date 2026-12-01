@@ -28,7 +28,7 @@ Workflow definitions are edited in the workflow designer: open **Workflows** in 
 
 In the list of workflows, **Edit** opens the designer, and each workflow's **Actions** menu can **Clone** it (with a new name and its own settings), **Export** it as a recipe, or **Delete** it. The settings of a workflow, such as its name or whether it is enabled, are edited on the designer's **Workflow** tab.
 
-![The workflow designer](docs/workflow-designer.png)
+![The workflow designer, showing the Article approval workflow with the activities filtered on notify.](images/workflow-designer.webp)
 
 The designer has four areas. What concerns the whole workflow is on the right, and what concerns the selected activity is below the canvas:
 
@@ -107,7 +107,7 @@ In right-to-left languages, the activities pane and the workflow panel swap side
 
 The page of a workflow instance shows the version of its workflow that the instance runs on, in a read-only designer, with the activities the instance waits on (its **blocking** activities) highlighted. Select an activity to see its details and outputs in the activity panel. The **Variables** tab of the workflow panel shows the values of the instance's variables, and the activities and connections the instance ran are highlighted (see [Execution Journal](#execution-journal)). Right-click an activity to collapse the activities after it; the blocking activities are never hidden. The **State** tab shows the instance's state as JSON.
 
-![A workflow instance waiting on a signal](docs/workflow-instance-viewer.png)
+![A workflow instance of Article approval, waiting on the Wait for approval signal.](images/workflow-instance.webp)
 
 ### Listing and Operating Instances
 
@@ -388,7 +388,7 @@ The **Issues** tab warns about a Set Variable activity or an output that names a
 
 ### Samples
 
-The **Workflow Variables Samples** recipe adds three sample workflows. Run it from **Configuration** → **Recipes**; it also enables the **Workflows** and **HTTP Workflows Activities** features. Each sample starts with an HTTP request: open that activity's editor to generate its URL, then open the URL in a browser.
+The **Workflow Variables Samples** recipe adds three sample workflows. Run it from **Tools → Recipes**; it also enables the **Workflows** and **HTTP Workflows Activities** features. Each sample starts with an HTTP request: open that activity's editor to generate its URL, then open the URL in a browser.
 
 - **Sample: order total.** Its variables have defaults, and its activities set them one after the other:
     1. **Read the query string** (Script) sets `customer` and `quantity` with `setVariable()`. The text `3` becomes the number `3`, since `quantity` is a number.
@@ -1199,3 +1199,53 @@ See [Configuration](../Configuration/README.md) for more information on such con
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video automates tasks with workflows, without writing code.
+
+<!-- video:workflows-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_nlyO00Cusc" title="Workflows: Automate Tasks Without Writing Code" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video explains the events, tasks and outcomes of a workflow.
+
+<!-- video:workflows-events-tasks-outcomes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0Nu728nj938" title="Workflows: Events, Tasks and Outcomes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends an email when content is published.
+
+<!-- video:workflows-send-email-on-publish -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1VGSI2vwPqg" title="Workflows: Send an Email When Content Is Published" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates, updates and publishes content automatically with a workflow.
+
+<!-- video:workflows-content-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/d8eJUVHGMHI" title="Workflows: Create, Update and Publish Content Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video follows and troubleshoots each run of a workflow.
+
+<!-- video:workflows-instances -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SoduJoUp6Rs" title="Workflow Instances: Follow and Troubleshoot Each Run" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video runs tasks on a schedule with timer workflows.
+
+<!-- video:workflows-timers -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/afsRRLc6MW0" title="Timer Workflows: Run Tasks on a Schedule" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video handles HTTP requests and calls web APIs from a workflow.
+
+<!-- video:workflows-http -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iJ1bmOI-bvg" title="HTTP Workflows: Handle Requests and Call Web APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video reacts to registrations, sign-ins and role changes with a workflow.
+
+<!-- video:workflows-user-events -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5OSh78XTbI4" title="Workflows: React to Registrations, Sign-Ins and Role Changes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses expressions, variables, branches and loops in a workflow.
+
+<!-- video:workflows-expressions-and-loops -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jcUHIQeiUR0" title="Workflows in Depth: Expressions, Variables, Branches and Loops" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video commits, forks and joins the database session in a workflow.
+
+<!-- video:workflows-session-activities -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qGmjXRYENVI" title="Workflows and the Database Session: Commit, Fork and Join" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

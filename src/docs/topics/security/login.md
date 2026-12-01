@@ -1,6 +1,6 @@
 # Login
 
-The login screen is available at `/Login` by default (the path is [configurable](../../reference/modules/Users/README.md#custom-paths)). Its behavior is configured under `Security → Settings → User Login`:
+The login screen is available at `/Login` by default (the path is [configurable](../../reference/modules/Users/README.md#custom-paths)). Its behavior is configured under **Settings → Security → User Login**:
 
 - Render the login page with the site theme instead of the admin theme.
 - Disable local (username/password) login entirely to force authentication through an external provider.
@@ -14,3 +14,10 @@ Related options live in their own places:
 - **Account lockout after failed attempts**: see [Change lockout configuration](../../guides/lockout-configuration/README.md).
 
 To let visitors create their own account, see [Registration](registration.md).
+
+## Video
+
+This video sets the sign-in options and the lockout of user accounts.
+
+<!-- video:users-login-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/e5b3QRTfdO0" title="User Login Settings: Sign-In Options and Lockout" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
