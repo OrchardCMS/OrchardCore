@@ -101,6 +101,24 @@ msgctxt "OrchardCore.Forms.Drivers.TextAreaPartDisplayDriver"
 msgid "The Rows field should be greater than or equal 1."
 msgstr ""
 
+#. Name of the HTML search input type in a form element type selector; not a command or search category.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources"
+msgid "Search"
+msgstr ""
+
+#. Option to show a regular visible form label; not a validation or content editor mode.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources.LabelRendering"
+msgid "Standard"
+msgstr ""
+
+#. Option to show validation messages for a form element; not a label or content editor mode.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources.ValidationRendering"
+msgid "Standard"
+msgstr ""
+
 #: Services/FormsJSLocalizer.cs
 msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
 msgid "(Optional) The value to assign to the select field."

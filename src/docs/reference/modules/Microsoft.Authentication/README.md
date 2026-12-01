@@ -54,7 +54,7 @@ You are now ready to configure Microsoft Entra ID login in Orchard too. After en
 
 Now, the login screen will display a button for Microsoft Entra ID login:
 
-![Microsoft Entra ID login button on the Orchard Core login screen](images/azure-ad-login-button.png)
+![The login page, with the My Company Microsoft account button to log in with Microsoft Entra ID.](images/entra-id-login-button.webp)
 
 Existing users who have the same e-mail address in Orchard and in Microsoft Entra ID will be able to log in and attach their two accounts. New users will be able to register if registration is otherwise enabled and set up, see below.
 
@@ -180,3 +180,15 @@ The following configuration values can be customized:
 ```
 
 For more information please refer to [Configuration](../../modules/Configuration/README.md).
+
+## Videos
+
+This video lets people sign in with their Microsoft Entra ID work accounts.
+
+<!-- video:microsoft-entra-id-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OXEUydnCudc" title="Microsoft Entra ID: Sign In With Work Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets people sign in with their personal Microsoft accounts.
+
+<!-- video:microsoft-account-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0BsXC43cXJ0" title="Microsoft Account: Sign In With Personal Microsoft Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

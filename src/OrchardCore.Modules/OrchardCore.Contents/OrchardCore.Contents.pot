@@ -141,6 +141,12 @@ msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "All Content"
 msgstr ""
 
+#. Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Content Item"
+msgstr ""
+
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "Export Content To Deployment Target"

@@ -137,7 +137,7 @@ public sealed class AdminController : Controller
 
         options.UserSorts =
         [
-            new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.UserNames.Name), Value = nameof(UsersOrder.Name), Selected = options.Order == UsersOrder.Name },
+            new SelectListItem() { Text = _localizerFactory.Localize(UsersLocalizationSources.UserNameSort), Value = nameof(UsersOrder.Name), Selected = options.Order == UsersOrder.Name },
             new SelectListItem() { Text = S["Email"], Value = nameof(UsersOrder.Email), Selected = options.Order == UsersOrder.Email },
         ];
 

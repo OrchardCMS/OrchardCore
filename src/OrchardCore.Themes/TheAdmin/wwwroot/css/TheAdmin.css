@@ -123,6 +123,7 @@ html {
   font-size: calc(var(--ta-font-scale) * 100%);
 }
 
+:root [data-bs-theme=light]:not([data-ta-scheme]),
 :root {
   --ta-primary: rgb(13.4, 108.54, 248.76);
   --ta-primary-rgb: 13, 109, 249;
@@ -146,6 +147,7 @@ html {
   --ta-surface: #ffffff;
   --ta-surface-rgb: 255, 255, 255;
   --ta-surface-muted: rgb(250.07952, 250.41, 250.74048);
+  --ta-surface-muted-rgb: 250, 250, 251;
   --ta-toolbar-bg: #495057;
   --ta-toolbar-fg: #fff;
   --ta-toolbar-fg-rgb: 255, 255, 255;
@@ -179,6 +181,7 @@ html {
   --ta-menu-gradient: linear-gradient(180deg, #f1f3f5 0%, #f1f3f5 100%);
 }
 
+:root [data-bs-theme=dark]:not([data-ta-scheme]),
 :root[data-bs-theme=dark] {
   --ta-primary-hover: rgb(16.144, 98.5244, 219.6736);
   --ta-primary-active: rgb(18.104, 91.3704, 198.8976);
@@ -195,9 +198,11 @@ html {
   --ta-surface: rgb(43.94823, 47.175, 50.40177);
   --ta-surface-rgb: 44, 47, 50;
   --ta-surface-muted: rgb(51.378624, 55.08, 58.781376);
+  --ta-surface-muted-rgb: 51, 55, 59;
   --ta-list-header-bg: rgb(50.337, 53.55, 56.763);
   --ta-row-hover-bg: rgb(39.0605132, 56.9934, 82.1390868);
   --ta-secondary-bg: rgb(55.49361, 59.415, 63.33639);
+  --ta-secondary-bg-rgb: 55, 59, 63;
   --ta-border: rgb(67.20168, 71.4, 75.59832);
   --ta-control-border: rgb(131.0531088, 133.824, 136.5948912);
   --ta-control-checked-border: #6ea8fe;
@@ -294,6 +299,7 @@ html {
   --bs-border-color: var(--ta-border);
   --bs-secondary-color: var(--ta-muted);
   --bs-tertiary-bg: var(--ta-surface-muted);
+  --bs-tertiary-bg-rgb: var(--ta-surface-muted-rgb);
 }
 
 :root[data-bs-theme=dark],
@@ -302,6 +308,7 @@ html {
   --bs-body-bg: var(--ta-surface);
   --bs-body-bg-rgb: var(--ta-surface-rgb);
   --bs-secondary-bg: var(--ta-secondary-bg);
+  --bs-secondary-bg-rgb: var(--ta-secondary-bg-rgb);
   --bs-body-color: var(--ta-body-color);
   --bs-body-color-rgb: var(--ta-body-color-rgb);
 }
@@ -373,6 +380,46 @@ b {
 [data-bs-theme=dark] .btn-outline-primary {
   --bs-btn-color: var(--ta-sky);
   --bs-btn-border-color: var(--ta-sky);
+}
+
+[data-bs-theme=dark] .text-primary {
+  --bs-primary-rgb: var(--ta-link-rgb);
+}
+
+[data-bs-theme=dark] .text-secondary {
+  color: var(--bs-secondary-color) !important;
+}
+
+[data-bs-theme=dark] .text-success {
+  color: var(--bs-success-text-emphasis) !important;
+}
+
+[data-bs-theme=dark] .text-danger {
+  color: var(--bs-danger-text-emphasis) !important;
+}
+
+[data-bs-theme=dark] .text-warning {
+  color: var(--bs-warning-text-emphasis) !important;
+}
+
+[data-bs-theme=dark] .text-info {
+  color: var(--bs-info-text-emphasis) !important;
+}
+
+[data-bs-theme=dark] .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--ta-control-border);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--ta-row-hover-bg);
+  --bs-btn-hover-border-color: var(--bs-secondary-color);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--ta-row-hover-bg);
+  --bs-btn-active-border-color: var(--bs-secondary-color);
+}
+
+[data-bs-theme=dark] .btn-outline-danger {
+  --bs-btn-color: var(--bs-danger-text-emphasis);
+  --bs-btn-border-color: var(--bs-danger-text-emphasis);
 }
 
 .form-control,
@@ -715,6 +762,7 @@ html:has(body.ta-admin) {
 .ocat-limited {
   width: 100%;
   max-width: 100%;
+  min-width: min(100%, 12rem);
 }
 
 @media (min-width: 768px) {
@@ -768,6 +816,7 @@ html:has(body.ta-admin) {
 }
 
 .action-bar-bottom {
+  --ta-bar-start: var(--oc-start-navigation-width);
   position: fixed !important;
   bottom: 0;
   z-index: var(--oc-action-bar-bottom-zindex);
@@ -778,6 +827,7 @@ html:has(body.ta-admin) {
   gap: 0.25rem;
   margin: 0 !important;
   padding: 0.75rem var(--ta-content-padding-x) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--ta-content-padding-x), (100% - var(--ta-bar-start) - var(--ta-content-max-width, 100%)) / 2);
   color: var(--bs-body-color);
   background-color: var(--ta-topbar-bg);
   border-top: var(--bs-border-width) solid var(--ta-border);
@@ -785,13 +835,13 @@ html:has(body.ta-admin) {
 }
 
 [dir="ltr"] .action-bar-bottom {
-  left: var(--oc-start-navigation-width);
+  left: var(--ta-bar-start);
   right: 0;
   transition: left 0.2s ease-in-out, right 0.2s ease-in-out;
 }
 
 [dir="rtl"] .action-bar-bottom {
-  right: var(--oc-start-navigation-width);
+  right: var(--ta-bar-start);
   left: 0;
   transition: right 0.2s ease-in-out, left 0.2s ease-in-out;
 }
@@ -808,26 +858,15 @@ html:has(body.ta-admin) {
 }
 
 @media (min-width: 768px) {
-  [dir="ltr"] .left-sidebar-compact .action-bar-bottom {
-    left: var(--oc-start-navigation-width-when-compact);
-  }
-
-  [dir="rtl"] .left-sidebar-compact .action-bar-bottom {
-    right: var(--oc-start-navigation-width-when-compact);
+  .left-sidebar-compact .action-bar-bottom {
+    --ta-bar-start: var(--oc-start-navigation-width-when-compact);
   }
 }
 
 @media (max-width: 767.98px) {
   .action-bar-bottom {
+    --ta-bar-start: 0px;
     padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  [dir="ltr"] .action-bar-bottom {
-    left: 0;
-  }
-
-  [dir="rtl"] .action-bar-bottom {
-    right: 0;
   }
 
   .action-bar-bottom .btn, .action-bar-bottom .button,
@@ -1086,6 +1125,80 @@ html:has(.action-bar-bottom) {
 .admin-list .admin-list-toolbar-content {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/*
+ The spacing between the filters of a list is set here, once, for every list: a gap of 0.5rem, the one of the toolbar
+ that holds the filters and the other actions. The views don't space their selectors with a margin of their own (me-2),
+ which left a filter touching its neighbor whenever one was forgotten. The selectors are the wrappers the select picker
+ puts around each select, a button group would otherwise pull them over each other's border.
+*/
+.btn-group.filter {
+  gap: 0.5rem;
+}
+
+.btn-group.filter > .bootstrap-select,
+.btn-group.filter > .bootstrap-select:not(:first-child) {
+  margin-inline-start: 0;
+}
+
+/*
+ The filters of a list (selectors of content type, status, sort, ...). A button group doesn't wrap by default, so on a
+ narrow screen the last filters ran off the screen: they flow onto a new line instead. In the toolbar, the count and
+ the filters share a row that wraps, so the filters drop under the count when they don't fit beside it. A wider screen
+ keeps them on one line, where the selectors shrink to the space they have.
+*/
+@media (max-width: 767.98px) {
+  .btn-group.filter {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    row-gap: 0.5rem;
+  }
+
+  .btn-group.filter > * {
+    flex: 1 1 100%;
+    width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .admin-list-toolbar-strip,
+  .admin-list-toolbar-strip > .admin-list-toolbar-content,
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row {
+    display: contents;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > * {
+    flex: 1 1 100%;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    order: 1;
+    text-align: start;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > *:first-child {
+    order: 3;
+  }
+
+  .admin-list-toolbar-strip > .admin-list-layout-selector {
+    order: 2;
+  }
+}
+/*
+ A row of the 'List' layout can hold an unbreakable token, e.g. the id of a feature. A flex item doesn't shrink below its
+ content, so such a row used to push the whole page wider than the screen, with its badges off to the right. The row's
+ columns can shrink, and the text and badges of its summary wrap inside them.
+*/
+.admin-list-list > .list-group-item .row > [class*=col],
+.admin-list-list > .list-group-item .title,
+.admin-list-list > .list-group-item .summary {
+  min-width: 0;
+}
+
+.admin-list-list > .list-group-item .summary {
+  overflow-wrap: anywhere;
 }
 
 /* The layouts a user can switch a list to. It ends the toolbar strip, on its own line when the strip wraps. */
@@ -1781,6 +1894,26 @@ html[dir="rtl"] .CodeMirror-cursor {
 
 .dropdown-item:hover, .dropdown-item:focus {
   text-decoration: none;
+}
+
+.admin-list-actions-menu .dropdown-menu .dropdown-menu,
+.action-bar-menu .dropdown-menu .dropdown-menu {
+  position: static !important;
+  transform: none !important;
+  margin: 0;
+  padding-inline-start: 1rem;
+  border: 0;
+  box-shadow: none;
+}
+
+.admin-list-actions-menu .dropdown-menu .btn-group:has(> .dropdown-menu),
+.action-bar-menu .dropdown-menu .btn-group:has(> .dropdown-menu) {
+  flex-wrap: wrap;
+}
+
+.admin-list-actions-menu .dropdown-menu .btn-group:has(> .dropdown-menu) > .dropdown-menu,
+.action-bar-menu .dropdown-menu .btn-group:has(> .dropdown-menu) > .dropdown-menu {
+  width: 100%;
 }
 
 .hint,
@@ -11014,7 +11147,7 @@ html .oc-media-empty-state {
   border-color: var(--ta-control-border);
 }
 
-.ta-content > #media-gallery > .fileApp {
+.ta-content-column > #media-gallery > .fileApp {
   overflow: hidden;
   border: var(--bs-border-width) solid var(--ta-border);
   border-radius: var(--ta-radius);
@@ -11022,7 +11155,7 @@ html .oc-media-empty-state {
   box-shadow: var(--ta-shadow);
 }
 
-.ta-content > #media-gallery > .fileApp #fileContainer {
+.ta-content-column > #media-gallery > .fileApp #fileContainer {
   border: 0;
 }
 

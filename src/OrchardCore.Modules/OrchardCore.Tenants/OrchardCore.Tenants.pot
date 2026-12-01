@@ -350,6 +350,18 @@ msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The url prefix can not contain more than one segment."
 msgstr ""
 
+#. Workflow outcome indicating that the activity disabled a tenant; not a current-state badge.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Disabled"
+msgstr ""
+
+#. Workflow outcome indicating that the activity enabled a tenant; not a current-state badge.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Enabled"
+msgstr ""
+
 #: TenantsLocalizationSources.cs
 msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
 msgid "Tenant"

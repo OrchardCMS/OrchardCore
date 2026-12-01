@@ -4672,6 +4672,12 @@ msgctxt "OrchardCore.Workflows.Views.WorkflowTypeLocking.Edit"
 msgid "The timeout in milliseconds to acquire a lock before resuming a given workflow instance of this type atomically. Leave it to zero to not use any locking."
 msgstr ""
 
+#. Plural noun for the action names defined by a workflow user task, which determine its possible outcomes.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Actions"
+msgstr ""
+
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
 msgid "All Workflow Types"

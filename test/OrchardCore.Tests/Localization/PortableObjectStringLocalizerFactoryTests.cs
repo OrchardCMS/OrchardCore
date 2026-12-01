@@ -1,5 +1,7 @@
 using OrchardCore.Localization;
 using OrchardCore.Localization.PortableObject;
+using OrchardCore.Workflows.Abstractions.Models;
+using OrchardCore.Workflows.Activities;
 
 namespace OrchardCore.Tests.Localization;
 
@@ -16,7 +18,6 @@ public class PortableObjectStringLocalizerFactoryTests
             [
                 new CultureDictionaryRecord("Search", "OrchardCore.Localization.CommonLocalizationSources", ["category-" + culture]),
                 new CultureDictionaryRecord("Search", "OrchardCore.Localization.CommonLocalizationSources.Commands", ["command-" + culture]),
-                new CultureDictionaryRecord("Search", "OrchardCore.Localization.CommonLocalizationSources.InputTypes", ["input-type-" + culture]),
             ]);
             manager.Setup(m => m.GetDictionary(It.Is<CultureInfo>(c => c.Name == culture))).Returns(dictionary);
         }
@@ -31,9 +32,29 @@ public class PortableObjectStringLocalizerFactoryTests
 
             Assert.Equal("category-" + culture, factory.Localize(CommonLocalizationSources.Search).Value);
             Assert.Equal("command-" + culture, factory.Localize(CommonLocalizationSources.Commands.Search).Value);
-            Assert.Equal("input-type-" + culture, factory.Localize(CommonLocalizationSources.InputTypes.Search).Value);
             Assert.Equal("Search", factory.Localize(CommonLocalizationSources.Commands.Search).Name);
         }
+    }
+
+    [Fact]
+    public void Localize_WorkflowCompletionOutcome_PreservesNameAndTranslatesDisplayName()
+    {
+        var dictionary = new CultureDictionary("fr", PluralizationRule.Czech);
+        dictionary.MergeTranslations(
+        [
+            new CultureDictionaryRecord("Done", "OrchardCore.Workflows.Activities.ActivityOutcomeLocalizationSources", ["Terminé"]),
+        ]);
+        var manager = new Mock<ILocalizationManager>();
+        manager.Setup(m => m.GetDictionary(It.Is<CultureInfo>(c => c.Name == "fr"))).Returns(dictionary);
+        var factory = new PortableObjectStringLocalizerFactory(manager.Object,
+            Options.Create(new RequestLocalizationOptions { FallBackToParentUICultures = false }),
+            Mock.Of<ILogger<PortableObjectStringLocalizerFactory>>());
+        using var scope = CultureScope.Create("fr");
+
+        var outcome = new Outcome(factory.Localize(ActivityOutcomeLocalizationSources.Done));
+
+        Assert.Equal("Done", outcome.Name);
+        Assert.Equal("Terminé", outcome.DisplayName.Value);
     }
 
     [Fact]

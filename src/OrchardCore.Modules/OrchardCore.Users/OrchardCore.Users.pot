@@ -246,6 +246,18 @@ msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
 msgid "Deleted"
 msgstr ""
 
+#. Past audit event indicating that a user was disabled; not a current-state badge.
+#: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
+msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
+msgid "Disabled"
+msgstr ""
+
+#. Past audit event indicating that a user was enabled; not a current-state badge.
+#: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
+msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
+msgid "Enabled"
+msgstr ""
+
 #: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
 msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
 msgid "Logged in"
@@ -1034,6 +1046,12 @@ msgstr ""
 #: UsersLocalizationSources.cs
 msgctxt "OrchardCore.Users.UsersLocalizationSources"
 msgid "Custom User Settings"
+msgstr ""
+
+#. Sort option for the user's account username, not a personal name or a technical field identifier.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Name"
 msgstr ""
 
 #: Views/Account/ChangePassword.cshtml

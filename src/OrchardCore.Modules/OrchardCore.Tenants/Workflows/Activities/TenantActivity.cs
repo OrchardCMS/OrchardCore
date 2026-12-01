@@ -44,7 +44,7 @@ public abstract class TenantActivity : Activity
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Outcome(LocalizerFactory.Localize(CommonLocalizationSources.Workflow.Done));
+        return Outcome(LocalizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
     }
 
     public override ActivityExecutionResult Execute(WorkflowExecutionContext workflowContext, ActivityContext activityContext)

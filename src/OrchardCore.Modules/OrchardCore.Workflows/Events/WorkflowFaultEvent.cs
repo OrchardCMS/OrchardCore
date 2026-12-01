@@ -39,7 +39,7 @@ public class WorkflowFaultEvent : EventActivity, IActivityProvidedValues, IActiv
     }
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(_localizerFactory.Localize(CommonLocalizationSources.Workflow.Done));
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override ActivityExecutionResult Resume(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
         => Outcome("Done");

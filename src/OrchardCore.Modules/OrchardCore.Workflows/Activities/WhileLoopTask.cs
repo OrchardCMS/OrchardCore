@@ -60,7 +60,7 @@ public class WhileLoopTask : TaskActivity<WhileLoopTask>, IActivityDescription
     }
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Iterate"], _localizerFactory.Localize(CommonLocalizationSources.Workflow.Done));
+        => Outcome(S["Iterate"], _localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override async Task<ActivityExecutionResult> ExecuteAsync(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {

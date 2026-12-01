@@ -290,8 +290,9 @@ A `LocalizationSource` is a static declaration owned by code, not data, so it is
 
 Because a source is immutable and doesn't depend on a tenant or a culture, it can be declared once and reused wherever the same text has the same meaning. A shared source is translated once, with a single PO entry, and an existing source can be found before a new one is created.
 
-- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares shared categories, editor headings, commands and labels. Its root sources use the PO context `OrchardCore.Localization.CommonLocalizationSources`. Nested classes provide separate contexts for meanings that have the same English text. A source used by a single project, unless it is general to every module, belongs in that project.
+- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares general-purpose categories, editor headings, commands and labels. Its root sources use the PO context `OrchardCore.Localization.CommonLocalizationSources`. Nested classes provide separate contexts for meanings that have the same English text.
 - A module declares its other sources in an internal static class at its root, named after the module, for example `LuceneLocalizationSources` in `OrchardCore.Lucene`. Its PO context is the full name of that class.
+- Vocabulary tied to a feature stays with that feature, even when multiple modules extend it. For example, activity authors in Contents, Email and Forms share `ActivityOutcomeLocalizationSources.Done` from `OrchardCore.Workflows.Abstractions`. Use it for activity completion, not to signal that validation succeeded.
 
 ```csharp
 using OrchardCore.Localization;
@@ -318,27 +319,25 @@ Permission descriptions stay in the `*Permissions` class that declares the permi
 
 Choose a shared source by its meaning, not just its English spelling. The XML documentation describes when to use each member, and its `LocalizationSource.Create(..., note: "...")` declaration supplies the same guidance to translators as a `#.` comment in the POT file.
 
-| Meaning | Source |
-| --- | --- |
-| Dismiss an editor or dialog | `CommonLocalizationSources.Cancel` |
-| Stop a running workflow or pipeline | `CommonLocalizationSources.RunningOperations.Cancel` |
-| Search category | `CommonLocalizationSources.Search` |
-| Search command or search-box prompt | `CommonLocalizationSources.Commands.Search` |
-| HTML search input type | `CommonLocalizationSources.InputTypes.Search` |
-| Item-action menu or column | `CommonLocalizationSources.Actions` |
-| Action names defined by a workflow user task | `CommonLocalizationSources.Workflow.Actions` |
-| Enabled state | `CommonLocalizationSources.EnabledState` |
-| Caption of an enabling boolean field | `CommonLocalizationSources.BooleanFields.Enabled` |
-| Past enabling audit event | `CommonLocalizationSources.AuditEvents.Enabled` |
-| Enabling workflow outcome | `CommonLocalizationSources.Workflow.Enabled` |
-| Default editor | `CommonLocalizationSources.StandardEditor` |
-| Default content display mode | `CommonLocalizationSources.DisplayModes.Standard` |
-| Standard form-label or validation rendering | `CommonLocalizationSources.FormLabels.Standard` or `CommonLocalizationSources.FormValidation.Standard` |
-| Name of an entity, technical identifier or user | `CommonLocalizationSources.Name`, `CommonLocalizationSources.TechnicalNames.Name` or `CommonLocalizationSources.UserNames.Name` |
-| Remove a selection or relationship without deleting the entity | `CommonLocalizationSources.Remove` |
-| Delete a record or credential, using the label "Remove" | `CommonLocalizationSources.Commands.Remove` |
-| Answer a confirmation question | `CommonLocalizationSources.Yes` or `CommonLocalizationSources.No` |
-| Display a boolean value | `CommonLocalizationSources.BooleanValues.Yes` or `CommonLocalizationSources.BooleanValues.No` |
+| Meaning | Shared source | Examples |
+| --- | --- | --- |
+| Dismiss an editor or dialog | `CommonLocalizationSources.Cancel` | Close the admin menu editor or dismiss a dashboard delete confirmation. |
+| Stop execution | `CommonLocalizationSources.RunningOperations.Cancel` | Cancel a running workflow or data pipeline. |
+| Search category | `CommonLocalizationSources.Search` | Group Lucene and Elasticsearch indexes under Search in navigation. |
+| Search command or search-box prompt | `CommonLocalizationSources.Commands.Search` | Search the audit trail or the background task list. |
+| Item-action menu or column | `CommonLocalizationSources.Actions` | List actions for admin menus or background tasks. |
+| Enabled state | `CommonLocalizationSources.EnabledState` | Show the status of an admin menu or a background task. |
+| Caption of an enabling boolean field | `CommonLocalizationSources.BooleanFields.Enabled` | Label an enabled checkbox in the sitemap or workflow editor. |
+| Default editor | `CommonLocalizationSources.StandardEditor` | Select the default editor for an Alias part or Boolean field. |
+| Default content display mode | `CommonLocalizationSources.DisplayModes.Standard` | Select the default display mode for an HTML Body part or Media field. |
+| Name of an entity | `CommonLocalizationSources.Name` | Name a template, role or admin menu. |
+| Name of a technical identifier | `CommonLocalizationSources.TechnicalNames.Name` | Name a workflow variable, a data pipeline HTTP header or an OpenID scope. |
+| Remove a selection or relationship without deleting the entity | `CommonLocalizationSources.Remove` | Remove a selection from a content picker or a link from an admin menu. |
+| Delete a record or credential, using the label "Remove" | `CommonLocalizationSources.Commands.Remove` | Remove a notification or passkey. |
+| Answer a confirmation question | `CommonLocalizationSources.Yes` or `CommonLocalizationSources.No` | Confirm or decline discarding a content draft or cancelling a data pipeline run. |
+| Display a boolean value | `CommonLocalizationSources.BooleanValues.Yes` or `CommonLocalizationSources.BooleanValues.No` | Display a flag in background task details or select a value in a data pipeline filter. |
+
+Use the feature's own source for similar wording with a feature-specific meaning. For example, Forms declares its HTML input type named "Search" separately from both shared search labels, and its two "Standard" options (label rendering and validation rendering) use distinct Forms contexts.
 
 For example, the search command uses a different PO entry from the search category:
 
@@ -348,7 +347,7 @@ msgid "Search"
 msgstr ""
 ```
 
-Property names and translator notes do not participate in the translation identity: two sources with the same type and value use the same PO entry. Use distinct declaring types, such as the nested classes above, when the meanings must be translated independently. Capitalization variants such as `ContentItem` ("Content item") and `ContentItemTitle` ("Content Item") preserve their respective English labels.
+Member names and translator notes do not participate in the translation identity: two sources with the same type and value use the same PO entry. Use distinct declaring types, such as the nested classes above, when the meanings must be translated independently. Capitalization variants use distinct values and retain their original labels, such as "Content item" in shared headings and "Content Item" in the Contents deployment summary.
 
 Resolve sources at display time with the current tenant's `IStringLocalizerFactory` or `IHtmlLocalizerFactory`. Orchard Razor pages expose `Localize(source, arguments)` as an HTML-localization helper, with the same trusted-markup behavior as `T`:
 
@@ -718,7 +717,7 @@ See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for g
 
 For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -731,6 +730,31 @@ This video creates an admin theme to restyle the admin.
 
 <!-- video:admin-theme-create -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ht6M2TWKLaU" title="Create an Admin Theme: Restyle the Admin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video localizes a module: its strings, plurals and their extraction.
+
+<!-- video:localization-in-modules -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Vm9EqEN3KBI" title="Localize a Module: Strings, Plurals and Extraction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates the strings of your scripts.
+
+<!-- video:localization-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 

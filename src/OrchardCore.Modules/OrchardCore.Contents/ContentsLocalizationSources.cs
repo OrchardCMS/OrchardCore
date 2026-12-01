@@ -13,6 +13,10 @@ internal static class ContentsLocalizationSources
     /// <summary>Gets the "All Content" text.</summary>
     public static readonly LocalizationSource AllContent = LocalizationSource.Create("All Content", typeof(ContentsLocalizationSources));
 
+    /// <summary>The title-case "Content Item" heading for a deployment step's summary or thumbnail.</summary>
+    public static readonly LocalizationSource ContentItemTitle = LocalizationSource.Create("Content Item", typeof(ContentsLocalizationSources),
+        note: "Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.");
+
     /// <summary>Gets the "Content Types" text.</summary>
     public static readonly LocalizationSource ContentTypes = CommonLocalizationSources.ContentTypesTitle;
 

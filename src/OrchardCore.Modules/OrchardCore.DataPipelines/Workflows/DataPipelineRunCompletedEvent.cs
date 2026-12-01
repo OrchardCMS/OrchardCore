@@ -66,7 +66,7 @@ public sealed class DataPipelineRunCompletedEvent : EventActivity, IActivityDesc
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Outcome(_localizerFactory.Localize(CommonLocalizationSources.Workflow.Done));
+        return Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
     }
 
     public override ActivityExecutionResult Resume(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
