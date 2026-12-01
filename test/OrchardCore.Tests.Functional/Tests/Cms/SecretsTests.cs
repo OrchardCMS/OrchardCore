@@ -130,7 +130,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await entry.GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "TestApiKey", Exact = true }).ClickAsync();
 
         await Assertions.Expect(page).ToHaveURLAsync(new Regex(@"/Admin/Secrets/Edit/TestApiKey\?store=Database$"));
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Edit 'TestApiKey' secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Edit 'TestApiKey' Secret");
         await Assertions.Expect(page.Locator("#Name")).ToHaveValueAsync("TestApiKey");
         await Assertions.Expect(page.Locator("#Name")).ToHaveAttributeAsync("type", "hidden");
         await Assertions.Expect(page.Locator("#Store")).ToHaveValueAsync("Database");
@@ -200,7 +200,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await CreateTextSecretAsync(page, "MoveKey", "move-private-value");
         await SecretEntry(page, "MoveKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Move", Exact = true }).ClickAsync();
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Move 'MoveKey' secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Move 'MoveKey' Secret");
         await Assertions.Expect(page.Locator("body")).Not.ToContainTextAsync("move-private-value");
         await Assertions.Expect(page.Locator("body")).ToContainTextAsync("There is no other writable store");
     }

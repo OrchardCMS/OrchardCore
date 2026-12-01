@@ -12,7 +12,7 @@ Some content belongs inside other content: blog posts inside a blog, episodes in
 
 | | |
 | --- | --- |
-| **Menu** | The list's content item: **Content → Content Items**, then **List ... Items** on its row. Settings: **Design → Content Definition → Content Types** |
+| **Menu** | The list's content item: **Content → Content Items**, then **List ... items** on its row. Settings: **Design → Content Definition → Content Types** |
 | **Permission** | The content permissions of the list and of its contained types (for example *Edit content for others*, *Publish or unpublish content for others*); *Edit content types* to change the list settings |
 | **Feature** | **Lists** (`OrchardCore.Lists`) |
 
@@ -30,7 +30,7 @@ A site set up with the **Blog** recipe has a ready-made list:
 ![The items of the blog, with the Create Blog Post button](images/blog-items.webp)
 
 1. Open **Content → Content Items**.
-2. On the row of the list (for example your blog), click **List ... Items** (for example **List BlogPost Items**), or **List items** when the list holds several types.
+2. On the row of the list (for example your blog), click **List ... items** (for example **List BlogPost items**), or **List items** when the list holds several types.
 
 On a Blog site, click **Blog** at the top of the admin menu instead.
 
