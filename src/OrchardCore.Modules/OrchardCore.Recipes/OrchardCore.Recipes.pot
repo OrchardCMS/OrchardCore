@@ -213,11 +213,6 @@ msgstr ""
 
 #: Views/RecipeEntry.Info.DetailAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
-msgid "File"
-msgstr ""
-
-#: Views/RecipeEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Info.DetailAdmin"
 msgid "Name"
 msgstr ""
 

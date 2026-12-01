@@ -35,7 +35,7 @@ The page lists the recipes of every module and theme of your installation, even 
 A card opens beside the list, or over it on a small screen, with:
 
 - its tags and description,
-- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, its **File**, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**,
+- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**,
 - under **Instructions**, what to do before or after running it, when its authors provide them: for example the recipes to run first, or the addresses to replace in it.
 
 ![The details of the Media API — Standalone external app recipe beside the recipes list, with its instructions](images/recipe-details.webp)
