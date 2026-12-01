@@ -1,8 +1,8 @@
 namespace OrchardCore.Features;
 
 /// <summary>
-/// The options of the features page, bound to the <c>OrchardCore:Features</c> configuration section, or to
-/// <c>OrchardCore:{TenantName}:Features</c> for a tenant.
+/// The options of the features page, bound to the <c>OrchardCore:Admin:Features</c> configuration section, or to
+/// <c>OrchardCore:{TenantName}:Admin:Features</c> for a tenant.
 /// </summary>
 public sealed class FeaturesOptions
 {

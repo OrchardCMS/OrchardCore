@@ -41,13 +41,15 @@ Only absolute `http` and `https` addresses are rendered. The modules of Orchard 
 
 ## Configuration
 
-The videos are shown by default. To hide them, for example on a site that must not contact video services, set `ShowVideos` to `false` in the `OrchardCore:Features` section, or in `OrchardCore:{TenantName}:Features` for one tenant:
+The videos are shown by default. To hide them, for example on a site that must not contact video services, set `ShowVideos` to `false` in the `OrchardCore:Admin:Features` section, or in `OrchardCore:{TenantName}:Admin:Features` for one tenant:
 
 ```json
 {
   "OrchardCore": {
-    "Features": {
-      "ShowVideos": false
+    "Admin": {
+      "Features": {
+        "ShowVideos": false
+      }
     }
   }
 }

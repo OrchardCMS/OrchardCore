@@ -29,7 +29,8 @@ public sealed class Startup : StartupBase
 
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.Configure<FeaturesOptions>(_shellConfiguration.GetSection("Features"));
+        // The "Features" section holds the features a tenant always enables, so the options of the page are under the admin.
+        services.Configure<FeaturesOptions>(_shellConfiguration.GetSection("Admin:Features"));
 
         services.AddRecipeExecutionStep<FeatureStep>();
         services.AddPermissionProvider<Permissions>();

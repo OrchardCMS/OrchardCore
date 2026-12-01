@@ -4,14 +4,20 @@
     "OrchardCore": {
       "type": "object",
       "properties": {
-        "Features": {
+        "Admin": {
           "type": "object",
-          "description": "Configures the features page, Tools > Features. The values can also be defined per tenant under 'OrchardCore:{TenantName}:Features'. See https://docs.orchardcore.net/en/latest/reference/modules/Features/.",
+          "description": "Configures the admin area of Orchard Core. The values can also be defined per tenant under 'OrchardCore:{TenantName}:Admin'. See https://docs.orchardcore.net/en/latest/reference/modules/Admin/.",
           "properties": {
-            "ShowVideos": {
-              "type": "boolean",
-              "description": "Whether the details of a feature list the videos presenting it, and play them in the admin from YouTube in privacy-enhanced mode.",
-              "default": true
+            "Features": {
+              "type": "object",
+              "description": "Configures the features page, Tools > Features. The values can also be defined per tenant under 'OrchardCore:{TenantName}:Admin:Features'. See https://docs.orchardcore.net/en/latest/reference/modules/Features/.",
+              "properties": {
+                "ShowVideos": {
+                  "type": "boolean",
+                  "description": "Whether the details of a feature list the videos presenting it, and play them in the admin.",
+                  "default": true
+                }
+              }
             }
           }
         }
