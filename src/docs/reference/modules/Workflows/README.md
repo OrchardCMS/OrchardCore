@@ -811,7 +811,7 @@ The following activities are available with any default Orchard installation:
 | Correlate                     | Task  | Correlate the current workflow instance with a value.                               |
 | For Each                      | Task  | Iterate over a JavaScript list or a Liquid-rendered JSON or comma-separated list.  |
 | Fork                          | Task  | Fork workflow execution into separate paths of execution.                           |
-| For Loop                      | Task  | Iterate between JavaScript or Liquid numeric start and end values.                  |
+| For Loop                      | Task  | Iterate between numeric start and end values (exclusive by default, or inclusive when **Include end value** is checked) with a positive or negative step. |
 | If / Else                     | Task  | Evaluate a JavaScript or Liquid boolean condition and continue execution based on the outcome. |
 | Join                          | Task  | Join a forked workflow execution back into a single path of execution.              |
 | Liquid                        | Task  | Evaluate a Liquid expression and store the result as the workflow's last result.    |

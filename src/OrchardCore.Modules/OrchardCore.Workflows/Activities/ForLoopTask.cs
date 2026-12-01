@@ -69,7 +69,7 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
     }
 
     /// <summary>
-    /// An expression evaluating to the end value.
+    /// An expression evaluating to the step value added on each iteration.
     /// </summary>
     public WorkflowExpression<double> Step
     {
@@ -107,11 +107,29 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
     }
 
     /// <summary>
+    /// Whether the <see cref="To"/> value is included as the bound of the loop.
+    /// </summary>
+    public bool UpperBoundInclusive
+    {
+        get => GetProperty(() => false);
+        set => SetProperty(value);
+    }
+
+    /// <summary>
     /// The current index of the iteration.
     /// </summary>
     public double Index
     {
         get => GetProperty(() => 0);
+        set => SetProperty(value);
+    }
+
+    /// <summary>
+    /// Whether the loop is currently iterating.
+    /// </summary>
+    public bool IsLooping
+    {
+        get => GetProperty(() => false);
         set => SetProperty(value);
     }
 
@@ -124,25 +142,39 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
         var to = await EvaluateToAsync(workflowContext);
         var step = await EvaluateStepAsync(workflowContext);
 
-        if (Index < from)
+        if (step == 0)
+        {
+            throw new InvalidOperationException("The step value of a For Loop task cannot be zero.");
+        }
+
+        if (!IsLooping)
         {
             Index = from;
         }
 
-        if (Index < to)
+        var shouldContinue = step > 0
+            ? (UpperBoundInclusive ? Index <= to : Index < to)
+            : (UpperBoundInclusive ? Index >= to : Index > to);
+
+        if (shouldContinue)
         {
+            IsLooping = true;
             workflowContext.LastResult = Index;
-            workflowContext.Properties[LoopVariableName] = Index;
+
+            if (!string.IsNullOrEmpty(LoopVariableName))
+            {
+                workflowContext.Properties[LoopVariableName] = Index;
+            }
+
             Index += step;
 
             return Outcome("Iterate");
         }
-        else
-        {
-            Index = from;
 
-            return Outcome("Done");
-        }
+        Index = from;
+        IsLooping = false;
+
+        return Outcome("Done");
     }
 
     private Task<double> EvaluateFromAsync(WorkflowExecutionContext workflowContext)

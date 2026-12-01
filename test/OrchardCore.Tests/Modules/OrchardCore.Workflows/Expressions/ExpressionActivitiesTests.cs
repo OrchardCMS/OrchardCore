@@ -1,3 +1,4 @@
+using System.Globalization;
 using OrchardCore.Localization;
 using OrchardCore.Scripting;
 using OrchardCore.Tests.Modules.OrchardCore.Workflows.Variables;
@@ -112,6 +113,97 @@ public sealed class ExpressionActivitiesTests
 
         Assert.Equal(["Done"], result.Outcomes);
         _scriptEvaluator.VerifyNoOtherCalls();
+    }
+
+    [Theory]
+    [InlineData("0", "3", "1", false, new double[] { 0, 1, 2 })]
+    [InlineData("0", "3", "1", true, new double[] { 0, 1, 2, 3 })]
+    [InlineData("-2", "1", "1", false, new double[] { -2, -1, 0 })]
+    [InlineData("-2", "1", "1", true, new double[] { -2, -1, 0, 1 })]
+    [InlineData("3", "0", "-1", false, new double[] { 3, 2, 1 })]
+    [InlineData("3", "0", "-1", true, new double[] { 3, 2, 1, 0 })]
+    [InlineData("0", "5", "-1", false, new double[] { })]
+    [InlineData("0", "5", "-1", true, new double[] { })]
+    [InlineData("5", "0", "1", false, new double[] { })]
+    [InlineData("5", "0", "1", true, new double[] { })]
+    public async Task ForLoop_BoundsAndStep_ProducesExpectedIterations(string from, string to, string step, bool upperBoundInclusive, double[] expected)
+    {
+        using var context = CreateContext();
+        var task = CreateForLoopTask(from, to, step, upperBoundInclusive);
+
+        var actual = await ExecuteForLoopAsync(task, context);
+
+        Assert.Equal(expected, actual);
+        Assert.False(task.IsLooping);
+    }
+
+    [Fact]
+    public async Task ForLoop_ZeroStep_ThrowsInvalidOperationException()
+    {
+        using var context = CreateContext();
+        var task = CreateForLoopTask("0", "5", "0", upperBoundInclusive: false);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => task.ExecuteAsync(context, new ActivityContext()));
+    }
+
+    [Fact]
+    public async Task ForLoop_ReenteredWithSmallerFrom_StartsAtNewFrom()
+    {
+        using var context = CreateContext();
+        var task = CreateForLoopTask("5", "6", "1", upperBoundInclusive: false);
+
+        var firstRun = await ExecuteForLoopAsync(task, context);
+
+        task.From = new WorkflowExpression<double>("2", WorkflowExpressionSyntaxes.Literal);
+        task.To = new WorkflowExpression<double>("4", WorkflowExpressionSyntaxes.Literal);
+
+        var secondRun = await ExecuteForLoopAsync(task, context);
+
+        Assert.Equal([5d], firstRun);
+        Assert.Equal([2d, 3d], secondRun);
+    }
+
+    [Fact]
+    public async Task ForLoop_EmptyLoopVariableName_SetsLastResultWithoutAddingProperty()
+    {
+        using var context = CreateContext();
+        var task = CreateForLoopTask("0", "2", "1", upperBoundInclusive: false);
+        task.LoopVariableName = string.Empty;
+
+        var values = await ExecuteForLoopAsync(task, context);
+
+        Assert.Equal([0d, 1d], values);
+        Assert.Empty(context.Properties);
+    }
+
+    private ForLoopTask CreateForLoopTask(string from, string to, string step, bool upperBoundInclusive)
+        => new(CreateManager(), new NullStringLocalizerFactory(), Localizer<ForLoopTask>())
+        {
+            From = new WorkflowExpression<double>(from, WorkflowExpressionSyntaxes.Literal),
+            To = new WorkflowExpression<double>(to, WorkflowExpressionSyntaxes.Literal),
+            Step = new WorkflowExpression<double>(step, WorkflowExpressionSyntaxes.Literal),
+            UpperBoundInclusive = upperBoundInclusive,
+        };
+
+    private static async Task<List<double>> ExecuteForLoopAsync(ForLoopTask task, WorkflowExecutionContext context)
+    {
+        var values = new List<double>();
+        var activityContext = new ActivityContext();
+
+        while (true)
+        {
+            var result = await task.ExecuteAsync(context, activityContext);
+
+            if (result.Outcomes.Contains("Done"))
+            {
+                break;
+            }
+
+            Assert.Equal(["Iterate"], result.Outcomes);
+            values.Add(Convert.ToDouble(context.LastResult, CultureInfo.InvariantCulture));
+        }
+
+        return values;
     }
 
     [Fact]
