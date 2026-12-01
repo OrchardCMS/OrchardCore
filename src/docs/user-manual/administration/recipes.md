@@ -40,7 +40,7 @@ A card opens beside the list, or over it on a small screen, with:
 
 ![The details of the Media API — Standalone external app recipe beside the recipes list, with its instructions](images/recipe-details.webp)
 
-Read the instructions before you run a recipe. Close the card with its close button, or with the Esc key.
+Read the instructions before you run a recipe. Hide the card with its **Hide** button, or with the Esc key.
 
 ## Run a recipe
 

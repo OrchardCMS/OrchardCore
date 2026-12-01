@@ -73,9 +73,38 @@
     line-height: 1.45;
 }
 
-// The details of the selected recipe.
-.recipes-details-card .card-header {
-    background-color: transparent;
+// The details of the selected recipe: a panel of the page, framed like the groups of the list, with the name of the
+// recipe and the button hiding the panel above its content.
+.recipes-details-card {
+    border-color: var(--ta-border, var(--bs-border-color));
+    border-radius: var(--ta-radius, var(--bs-border-radius));
+    box-shadow: var(--ta-shadow);
+
+    > .card-body {
+        padding-top: 0.75rem;
+    }
+}
+
+.recipes-details-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: var(--ta-surface-padding-x, 1rem) var(--ta-surface-padding-x, 1rem) 0;
+
+    .recipes-details-title {
+        flex-grow: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: var(--ta-font-weight-strong, 600);
+        color: var(--bs-emphasis-color);
+        overflow-wrap: anywhere;
+    }
+
+    .recipe-details-close {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
 }
 
 .recipe-details-section + .recipe-details-section {

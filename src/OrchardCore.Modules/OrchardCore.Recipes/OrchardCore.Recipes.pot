@@ -108,7 +108,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Close the details"
+msgid "Hide"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.Index"
+msgid "Hide the details"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

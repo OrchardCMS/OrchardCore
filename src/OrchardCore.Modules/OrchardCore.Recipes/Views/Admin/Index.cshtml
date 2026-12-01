@@ -65,10 +65,13 @@
     @* The details of the selected recipe: a card beside the list on large screens, a panel over it on small ones. *@
     <div class="col-12 col-lg-5 col-xl-4 recipes-details-column d-lg-none">
         <div id="recipe-details" class="offcanvas-lg offcanvas-end recipes-details" tabindex="-1" aria-labelledby="recipe-details-title">
+            @* A panel of the page rather than a dialog: its button hides it, and the selected row stays highlighted. *@
             <div class="card recipes-details-card">
-                <div class="card-header d-flex align-items-center gap-2">
-                    <h2 id="recipe-details-title" class="h5 mb-0 flex-grow-1 text-truncate"></h2>
-                    <button type="button" class="btn-close recipe-details-close" aria-label="@T["Close the details"]"></button>
+                <div class="recipes-details-top">
+                    <h2 id="recipe-details-title" class="recipes-details-title"></h2>
+                    <button type="button" class="btn btn-sm btn-outline-secondary recipe-details-close" aria-label="@T["Hide the details"]">
+                        <i class="fa-solid fa-angles-right" aria-hidden="true"></i> @T["Hide"]
+                    </button>
                 </div>
                 <div id="recipe-details-body" class="card-body" aria-live="polite"></div>
             </div>
