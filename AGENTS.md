@@ -185,8 +185,8 @@ Every video of Orchard Core (documentation, pull requests, walkthroughs) follows
 Every screenshot in the docs follows one specification, so they look the same on every page:
 
 - **Taken by the script.** Add the screen to `SHOTS` in `.scripts/docs/screenshots.py` and run it against a local site; never take or edit a screenshot by hand.
-- **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
-- **Site:** set up with the Blog recipe, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. No personal data, real credentials or secrets on screen.
+- **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode with the Gray admin scheme, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
+- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `SHOTS` describe. No personal data, real credentials or secrets on screen.
 - **State:** the admin menu as on a fresh visit (the script clears the menu the admin theme remembers), nothing focused or hovered, no open dropdown unless the page is about it.
 - **File:** WebP at quality 82, under 150 KB, named in lowercase kebab case after the screen (`create-tenant.webp`), in the `images` folder next to the page that shows it.
 - **On the page:** right after the paragraph that introduces the screen, at most one per task, with alt text that says which screen it is and what it shows. No arrows, highlights, crops or annotations.
@@ -619,6 +619,8 @@ This applies to admin-facing Razor edit views such as:
 > **Default rule:** Always use the standard `ocat-wrapper` + `ocat-label` + `ocat-end` pattern unless the input is a `type="number"` field or the user explicitly asks for limited/compact width.
 
 > **Cards:** Every admin screen with a form, except a content item editor, groups its fields in cards declared by placement, see [Cards](#cards).
+
+> **Test the horizontal layout too:** when you add or change an admin view, check it in the stacked layout and again with **Horizontal form layout** checked on the scheme of the admin (**Design → Themes → Schemes**, or `"HorizontalFormLayout": true` on the scheme in the `AdminSchemes` recipe step). TheAdmin writes its rules into `schemes.css`, overriding the `ocat-*` classes. Every label must sit beside its editor, checkboxes and alerts must line up under the editors, and nothing may overflow. A row that stays stacked, or looks broken, isn't built with the `ocat-*` classes: fix the view, never the stylesheet.
 
 ### Standard field example
 

@@ -39,23 +39,43 @@ public class FileSizeHelperTests
         var result = fileSizeHelper.FormatSize(-1024);
 
         // Assert
-        Assert.Equal("-1 B", result);
+        Assert.Equal("-1 KB", result);
     }
 
-    [Fact]
-    public void BytesLessThan1KB_Uses_B_Unit()
+    [Theory]
+    [InlineData(-1023, "-1023 B")]
+    [InlineData(-1000, "-1000 B")]
+    [InlineData(-500, "-500 B")]
+    [InlineData(-1, "-1 B")]
+    [InlineData(1, "1 B")]
+    [InlineData(500, "500 B")]
+    [InlineData(1000, "1000 B")]
+    [InlineData(1023, "1023 B")]
+    public void BytesLessThan1KB_Uses_B_Unit(long bytes, string expected)
     {
         // Arrange
         var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
 
         // Act & Assert
-        Assert.Equal("1 B", fileSizeHelper.FormatSize(1));
-        Assert.Equal($"{Math.Round(1536d / 1024, 2).ToString(CultureInfo.CurrentCulture)} B", fileSizeHelper.FormatSize(1536));
-        Assert.Equal("2 B", fileSizeHelper.FormatSize(2048));
+        Assert.Equal(expected, fileSizeHelper.FormatSize(bytes));
     }
 
-    [Fact]
-    public void ExactKB_MB_GB_TB_PB_AreFormattedWithTheirUnits()
+    [Theory]
+    [InlineData(long.MinValue, "-8 EB")]
+    [InlineData(long.MaxValue, "8 EB")]
+    public void BytesAtLongLimits_Uses_EB_Unit(long bytes, string expected)
+    {
+        // Arrange
+        var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
+
+        // Act & Assert
+        Assert.Equal(expected, fileSizeHelper.FormatSize(bytes));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(-1)]
+    public void ExactUnitSizes_AreFormattedWithTheirUnits(int sign)
     {
         // Arrange
         var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
@@ -65,40 +85,65 @@ public class FileSizeHelperTests
         const long GB = MB * KB;
         const long TB = GB * KB;
         const long PB = TB * KB;
+        const long EB = PB * KB;
 
         // Act & Assert
-        Assert.Equal("1 KB", fileSizeHelper.FormatSize(MB));
-        Assert.Equal("1 MB", fileSizeHelper.FormatSize(GB));
-        Assert.Equal("1 GB", fileSizeHelper.FormatSize(TB));
-        Assert.Equal("1 TB", fileSizeHelper.FormatSize(PB));
-        Assert.Equal("1 PB", fileSizeHelper.FormatSize(PB * KB));
+        Assert.Equal($"{sign} KB", fileSizeHelper.FormatSize(sign * KB));
+        Assert.Equal($"{sign} MB", fileSizeHelper.FormatSize(sign * MB));
+        Assert.Equal($"{sign} GB", fileSizeHelper.FormatSize(sign * GB));
+        Assert.Equal($"{sign} TB", fileSizeHelper.FormatSize(sign * TB));
+        Assert.Equal($"{sign} PB", fileSizeHelper.FormatSize(sign * PB));
+        Assert.Equal($"{sign} EB", fileSizeHelper.FormatSize(sign * EB));
     }
 
-    [Fact]
-    public void LongMaxValue_Formats_As_PB_With_AdjustedSize()
+    [Theory]
+    [InlineData(1024, "1 KB")]
+    [InlineData(1025, "1 KB")]
+    [InlineData(1048575, "1024 KB")]
+    [InlineData(1048576, "1 MB")]
+    [InlineData(1048577, "1 MB")]
+    [InlineData(-1024, "-1 KB")]
+    [InlineData(-1025, "-1 KB")]
+    [InlineData(-1048575, "-1024 KB")]
+    [InlineData(-1048576, "-1 MB")]
+    [InlineData(-1048577, "-1 MB")]
+    public void BytesAtUnitBoundaries_Uses_UnroundedSizeToSelectUnit(long bytes, string expected)
     {
         // Arrange
         var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
-        var bytes = long.MaxValue;
-        var magnitude = (int)Math.Log(bytes, 1024);
-        var adjustedSize = bytes / Math.Pow(1024, magnitude);
-        var unit = magnitude switch
-        {
-            0 or 1 => "B",
-            2 => "KB",
-            3 => "MB",
-            4 => "GB",
-            5 => "TB",
-            6 => "PB",
-            _ => "EB"
-        };
-        var expected = $"{Math.Round(adjustedSize, 2).ToString(CultureInfo.CurrentCulture)} {unit}";
 
-        // Act
-        var result = fileSizeHelper.FormatSize(bytes);
+        // Act & Assert
+        Assert.Equal(expected, fileSizeHelper.FormatSize(bytes));
+    }
 
-        // Assert
-        Assert.Equal(expected, result);
+    [Theory]
+    [InlineData(1264, 1.23)]
+    [InlineData(1270, 1.24)]
+    [InlineData(1152, 1.12)]
+    [InlineData(1408, 1.38)]
+    [InlineData(-1264, -1.23)]
+    [InlineData(-1270, -1.24)]
+    [InlineData(-1152, -1.12)]
+    [InlineData(-1408, -1.38)]
+    public void DefaultDigits_RoundsToTwoDecimalPlacesUsingMidpointToEven(long bytes, double expected)
+    {
+        // Arrange
+        var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
+
+        // Act & Assert
+        Assert.Equal($"{expected.ToString(CultureInfo.CurrentCulture)} KB", fileSizeHelper.FormatSize(bytes));
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(int.MinValue)]
+    public void NegativeDigits_ForNonZeroBytes_ThrowsArgumentOutOfRangeException(int digits)
+    {
+        // Arrange
+        var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(() => fileSizeHelper.FormatSize(1024, digits));
     }
 
     [Fact]
@@ -108,7 +153,7 @@ public class FileSizeHelperTests
         var fileSizeHelper = new FileSizeHelper(_stringLocalizerMock.Object);
 
         // Act & Assert
-        Assert.Equal("2 B", fileSizeHelper.FormatSize(1536, digits: 0));
-        Assert.Equal($"{Math.Round(1536d / 1024, 5).ToString(CultureInfo.CurrentCulture)} B", fileSizeHelper.FormatSize(1536, digits: 5));
+        Assert.Equal("2 KB", fileSizeHelper.FormatSize(1536, digits: 0));
+        Assert.Equal($"{Math.Round(1536d / 1024, 5).ToString(CultureInfo.CurrentCulture)} KB", fileSizeHelper.FormatSize(1536, digits: 5));
     }
 }

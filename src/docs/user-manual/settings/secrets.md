@@ -23,7 +23,7 @@ Secret values are encrypted, and once saved they are never shown again, not even
 Secrets live in a **store**:
 
 - **Database**: the default store, in the site's own database, encrypted.
-- **AzureKeyVault**: an Azure Key Vault, a secure vault service from Microsoft, when the **Secrets - Azure Key Vault** feature is on. Your developer or IT team connects the vault to the site in its configuration; there is no screen for that. Once connected, you can pick it as the store of a secret.
+- **AzureKeyVault**: an Azure Key Vault, a secure vault service from Microsoft, when the **Secrets - Azure Key Vault** feature is on. Your developer or IT team connects the vault to the site in its configuration; there is no screen for that. Once connected, you can pick it as the store of a secret. Until then, the **AzureKeyVault** store isn't listed and secrets are kept in the database.
 
 ## Add a secret
 
@@ -122,3 +122,10 @@ If only one store is available, the screen says *There is no other writable stor
 
 !!! note
     Moving deletes the secret from the source with that store's normal delete. Copies in database backups or in the vault's deleted-items retention are not erased. If old copies must stop working, change the credential with the service that issued it.
+
+## Video
+
+This video stores passwords and API keys safely as secrets.
+
+<!-- video:secrets-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6e4X3KDbogs" title="Secrets: Store Passwords and API Keys Safely" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

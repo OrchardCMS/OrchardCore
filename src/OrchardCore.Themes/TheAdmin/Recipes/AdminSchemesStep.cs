@@ -4,6 +4,7 @@ using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 using OrchardCore.Themes.TheAdmin.Deployment;
 using OrchardCore.Themes.TheAdmin.Models;
+using OrchardCore.Themes.TheAdmin.Schemes;
 using OrchardCore.Themes.TheAdmin.Services;
 
 namespace OrchardCore.Themes.TheAdmin.Recipes;
@@ -68,6 +69,8 @@ public sealed class AdminSchemesStep : NamedRecipeStepHandler
             Ink = ReadString(entry, nameof(AdminScheme.Ink), invalid),
             Accent = ReadString(entry, nameof(AdminScheme.Accent), invalid),
             LightMenu = Read<bool>(entry, nameof(AdminScheme.LightMenu), invalid) ?? false,
+            HorizontalFormLayout = Read<bool>(entry, nameof(AdminScheme.HorizontalFormLayout), invalid) ?? false,
+            ContentWidth = Read<int>(entry, nameof(AdminScheme.ContentWidth), invalid),
             Position = Read<int>(entry, nameof(AdminScheme.Position), invalid) ?? position++,
             Hue = Read<double>(entry, nameof(AdminScheme.Hue), invalid),
             Saturation = Read<double>(entry, nameof(AdminScheme.Saturation), invalid),
@@ -85,7 +88,7 @@ public sealed class AdminSchemesStep : NamedRecipeStepHandler
 
         if (invalid.Count > 0)
         {
-            context.Errors.Add(S["The scheme '{0}' has values of the wrong type: {1}. ItemId, Name, the colors and the fonts are strings, LightMenu is a boolean, Position is a whole number, and the other settings are numbers.", scheme.Id, string.Join(", ", invalid)]);
+            context.Errors.Add(S["The scheme '{0}' has values of the wrong type: {1}. ItemId, Name, the colors and the fonts are strings, LightMenu and HorizontalFormLayout are booleans, Position and ContentWidth are whole numbers, and the other settings are numbers.", scheme.Id, string.Join(", ", invalid)]);
 
             return position;
         }
@@ -107,6 +110,13 @@ public sealed class AdminSchemesStep : NamedRecipeStepHandler
         if (!AdminSchemeStore.HasValidTypography(scheme))
         {
             context.Errors.Add(S["The scheme '{0}' has a FontFamily or HeadingFontFamily that is not a font name or a list of them separated by commas (letters, digits, spaces, dashes, underscores and dots), or a FontScale (0.875 to 1.125), RadiusScale (0 to 1.5) or Density (0.75 to 1.25) out of range.", scheme.Id]);
+
+            return position;
+        }
+
+        if (!AdminSchemeStore.HasValidLayout(scheme))
+        {
+            context.Errors.Add(S["The scheme '{0}' has a ContentWidth out of range: {1} to {2} pixels, or none for the whole width.", scheme.Id, AdminSchemeLayout.MinContentWidth, AdminSchemeLayout.MaxContentWidth]);
 
             return position;
         }

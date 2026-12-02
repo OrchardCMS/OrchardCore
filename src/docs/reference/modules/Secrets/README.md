@@ -158,7 +158,7 @@ Register the named client in the host as shown in [Azure Key Vault Store](#azure
 2. Search for "Secrets"
 3. Click **Enable** on the "Secrets" feature
 
-![Enabling the Secrets feature](images/features-secrets.png)
+![Enabling the Secrets feature](images/features-secrets.webp)
 
 ### Accessing the Secrets Admin
 
@@ -168,7 +168,7 @@ Once enabled, the Secrets admin is available under the **Tools → Security** me
 2. Click **Security**
 3. Click **Secrets** to manage the secrets, **Secret Stores** to move secrets between stores, or **Migrate Secrets** to move the credentials kept in the settings of other features to secrets
 
-![Secrets menu location](images/admin-menu.png)
+![Secrets menu location](images/admin-menu.webp)
 
 ### Managing Secrets
 
@@ -176,7 +176,7 @@ Once enabled, the Secrets admin is available under the **Tools → Security** me
 
 The Secrets index page lists the stored secrets like the other admin lists. Each entry shows its name and description, with badges for its type, its store, its expiration, and when it was last updated. Use the search box to find secrets by name, description, type, or store, and the filters of the list header to show the secrets that have expired, expire within 30 days, or never expire, or the secrets of a type, such as **Text Secret**. Clicking the type badge of a secret also shows the secrets of that type. The list is paged, and the page size can be changed when the site settings allow it. Select several secrets to delete them at once with the **Actions** menu.
 
-![Secrets list](images/secrets-list.png)
+![Secrets list](images/secrets-list.webp)
 
 #### Creating a Secret
 
@@ -189,7 +189,7 @@ The Secrets index page lists the stored secrets like the other admin lists. Each
    - **Description**: Optional description for documentation purposes
 4. Click **Save**
 
-![Create secret form](images/secret-create.png)
+![Create secret form](images/secret-create.webp)
 
 #### Editing a Secret
 
@@ -198,7 +198,7 @@ The Secrets index page lists the stored secrets like the other admin lists. Each
    - Note: The secret value field is empty for security. Leave it empty to keep the existing value, or enter a new value to update it.
 3. Click **Save**
 
-![Edit secret form](images/secret-edit.png)
+![Edit secret form](images/secret-edit.webp)
 
 #### Deleting a Secret
 
@@ -326,7 +326,7 @@ builder.AddKeyedAzureClient<SecretClient, SecretClientSettings>(
 #pragma warning restore SCME0002
 ```
 
-Here `builder` is an `IHostApplicationBuilder`. The service key (`SecretClient`) is independent of the configuration path (`AzureClients:SecretClient`); `AzureClient` must match the service key exactly. JSON configuration alone does not register a client. The module only resolves an existing keyed registration; it does not construct clients, choose credentials, or fall back to an unkeyed client. Missing or blank names, unregistered clients, and the reserved alias key `OrchardCore.Secrets.AzureKeyVault` fail explicitly.
+Here `builder` is an `IHostApplicationBuilder`. The service key (`SecretClient`) is independent of the configuration path (`AzureClients:SecretClient`); `AzureClient` must match the service key exactly. JSON configuration alone does not register a client. The module only resolves an existing keyed registration; it does not construct clients, choose credentials, or fall back to an unkeyed client. A missing or blank name, an unregistered client, or the reserved alias key `OrchardCore.Secrets.AzureKeyVault` leaves the store inactive, see [Missing or Invalid Configuration](#missing-or-invalid-configuration).
 
 `SecretClientSettings` binds the global client configuration, including `VaultUri`, `Credential`, and `Options`. Select an appropriate token credential in the host configuration. Key Vault does not support API-key authentication.
 
@@ -370,6 +370,12 @@ These namespaces prevent accidental cross-tenant access through the store but ar
 Deletion is a normal Key Vault soft delete. It never purges secrets, so purge permission is not required and purge protection remains effective. Azure's retention rules may prevent reusing a deleted name until it is recovered or its retention period ends.
 
 The store is immutable when editing a secret in the admin UI. Edit and delete operations target the displayed store only. Clearing a description or expiration explicitly removes that metadata; programmatic saves without a `SecretSaveOptions` object preserve it.
+
+#### Missing or Invalid Configuration
+
+When `AzureClient` is missing or blank, is the reserved alias key `OrchardCore.Secrets.AzureKeyVault`, or doesn't name a `SecretClient` registered by the host, or when `NamePrefix` is blank or longer than 256 characters, an error is logged and the tenant keeps running without the Azure Key Vault store. The store isn't listed in the admin, and new secrets are saved to the database store. Fix the configuration and restart the application to activate it.
+
+The keyed alias isn't registered in that case either, so a service that can run without it should resolve it with `GetKeyedService<SecretClient>(AzureKeyVaultSecretStore.SecretClientServiceKey)` and handle `null`.
 
 #### Local development with the Azure Key Vault Emulator
 
@@ -1451,6 +1457,18 @@ For production environments, consider Azure Key Vault for:
 4. **Audit access**: Enable logging to track who accesses secrets
 5. **Principle of least privilege**: Grant only necessary permissions to users and services
 6. **Configure Data Protection**: Always configure key persistence for production deployments
+
+## Videos
+
+This video stores passwords and API keys safely as secrets.
+
+<!-- video:secrets-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6e4X3KDbogs" title="Secrets: Store Passwords and API Keys Safely" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video offers secret inputs in the settings of your own module.
+
+<!-- video:secrets-in-your-module -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0xHGH85UjSE" title="Secrets in Your Module: Offer Secret Inputs in Your Settings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Related Issues
 

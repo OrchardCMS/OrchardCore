@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using OrchardCore.Themes.TheAdmin.Models;
@@ -9,7 +10,9 @@ namespace OrchardCore.Themes.TheAdmin.Schemes;
 /// Writes the stylesheet of TheAdmin's schemes. For each scheme with a valid id and valid colors it writes the
 /// generated tokens (<see cref="WriteTokens"/>) and the layout's (<see cref="TheAdminSchemeTokens"/>) under
 /// <c>[data-ta-scheme="{id}"]</c> for the light mode and under <c>[data-bs-theme="dark"][data-ta-scheme="{id}"]</c> for
-/// the dark mode, then the rules of the scheme's swatch.
+/// the dark mode, then the rules of the scheme's swatch. Each rule also applies to an area of the page with a color mode
+/// of its own (<see cref="GetNestedAreaSelector"/>), so that a light area in the dark mode, or a dark one in the light
+/// mode, takes the tokens of its mode, as Bootstrap's own variables do.
 /// </summary>
 public static class AdminSchemeStylesheet
 {
@@ -60,9 +63,62 @@ public static class AdminSchemeStylesheet
             return;
         }
 
-        AppendRule(css, GetSelector(scheme.Id), BuildTokens(palette, AdminSchemeMode.Light));
-        AppendRule(css, TheAdminSchemes.DarkModeSelector + GetSelector(scheme.Id), BuildTokens(palette, AdminSchemeMode.Dark));
+        AppendRule(css, GetNestedAreaSelector(scheme.Id, AdminSchemeMode.Light) + "," + GetSelector(scheme.Id), BuildTokens(palette, AdminSchemeMode.Light));
+        AppendRule(css, GetNestedAreaSelector(scheme.Id, AdminSchemeMode.Dark) + "," + TheAdminSchemes.DarkModeSelector + GetSelector(scheme.Id), BuildTokens(palette, AdminSchemeMode.Dark));
         TheAdminSchemeTokens.AppendRules(css, scheme, palette);
+
+        if (scheme.HorizontalFormLayout)
+        {
+            AppendHorizontalFormLayout(css, GetSelector(scheme.Id));
+        }
+
+        if (AdminSchemeLayout.IsValidContentWidth(scheme.ContentWidth) && scheme.ContentWidth is { } contentWidth)
+        {
+            AppendContentWidth(css, GetSelector(scheme.Id), contentWidth);
+        }
+    }
+
+    /// <summary>
+    /// Appends the rules of a content width under the selector of a scheme: the width of the content column (the
+    /// theme's stylesheet centers the column and ends the bottom action bar's buttons where it ends), and the top bar's
+    /// full width toggle, which is hidden while the content takes the whole width anyway.
+    /// </summary>
+    public static void AppendContentWidth(StringBuilder css, string selector, int contentWidth)
+    {
+        ArgumentNullException.ThrowIfNull(css);
+        ArgumentException.ThrowIfNullOrEmpty(selector);
+
+        css.Append(selector).Append("{--ta-content-max-width:").Append(contentWidth.ToString(CultureInfo.InvariantCulture)).Append("px}\n")
+            .Append(selector).Append(" .").Append(AdminSchemeLayout.ContentWidthToggleClass).Append("{display:list-item}\n");
+    }
+
+    /// <summary>
+    /// Appends the rules of the horizontal form layout under the selector of a scheme: the label of a field beside its
+    /// editor, from the width of a tablet. Views build their forms from the <c>ocat-*</c> classes only, so these rules
+    /// lay out every form of the admin without touching a view.
+    /// </summary>
+    public static void AppendHorizontalFormLayout(StringBuilder css, string selector)
+    {
+        ArgumentNullException.ThrowIfNull(css);
+        ArgumentException.ThrowIfNullOrEmpty(selector);
+
+        // A grid with a gap, not negative margins and padding on the children: the wrappers of a part or a field often
+        // hold another wrapper (a content part, then its editor), and those would add up at each level. A wrapper that
+        // holds no label or column of its own only groups other wrappers, so it stays a block.
+        const string Columns = ".ocat-label,.ocat-end,.ocat-end-offset,.ocat-start";
+
+        css.Append("@media (min-width:768px){\n")
+            .Append(selector).Append(" .ocat-wrapper{display:grid;grid-template-columns:25% minmax(0,1fr);column-gap:1.5rem;margin-bottom:1rem}\n")
+            .Append(selector).Append(" .ocat-wrapper:not(:has(>:is(").Append(Columns).Append("))){display:block}\n")
+            .Append(selector).Append(" .ocat-limited-wrapper{display:grid;grid-template-columns:25% minmax(0,33.333%);column-gap:1.5rem;margin-bottom:1rem}\n")
+            .Append(selector).Append(" .ocat-limited-wrapper:not(:has(>.ocat-label)){display:block}\n")
+            .Append(selector).Append(" .ocat-label{display:block;grid-column:1;margin-bottom:0;padding-block:calc(0.375rem + var(--bs-border-width));text-align:end}\n")
+            .Append(selector).Append(" .ocat-start{grid-column:1;min-width:0}\n")
+            .Append(selector).Append(" .ocat-end,").Append(selector).Append(" .ocat-end-offset,").Append(selector).Append(" .ocat-limited-wrapper>.ocat-limited{grid-column:2;min-width:0}\n")
+            .Append(selector).Append(" .ocat-limited-wrapper:has(>.ocat-label)>.ocat-limited{width:auto;max-width:none}\n")
+            // A check box or a radio button list beside a label, on the line of the label.
+            .Append(selector).Append(" .ocat-end>.form-check:first-child,").Append(selector).Append(" .ocat-end>.term-entries-area:first-child{padding-top:calc(0.375rem + var(--bs-border-width))}\n")
+            .Append("}\n");
     }
 
     /// <summary>
@@ -115,11 +171,11 @@ public static class AdminSchemeStylesheet
             .Add("focus", colors.Focus)
             .Add("page", colors.Page)
             .AddWithRgb("surface", colors.Surface)
-            .Add("surface-muted", colors.SurfaceMuted);
+            .AddWithRgb("surface-muted", colors.SurfaceMuted);
 
         if (colors.SecondaryBackground is { } secondary)
         {
-            tokens.Add("secondary-bg", secondary);
+            tokens.AddWithRgb("secondary-bg", secondary);
         }
 
         if (colors.BodyColor is { } bodyColor)
@@ -154,6 +210,14 @@ public static class AdminSchemeStylesheet
     /// </summary>
     public static string GetSelector(string schemeId)
         => $"[{TheAdminSchemes.AttributeName}=\"{schemeId}\"]";
+
+    /// <summary>
+    /// The selector of an area of the page in a color mode of its own, under a scheme:
+    /// <c>[data-ta-scheme="{id}"] [data-bs-theme="{mode}"]:not([data-ta-scheme])</c>. An area that names a scheme of its
+    /// own (a scheme's preview) is left to that scheme's rules.
+    /// </summary>
+    public static string GetNestedAreaSelector(string schemeId, AdminSchemeMode mode)
+        => $"{GetSelector(schemeId)} [data-bs-theme=\"{(mode == AdminSchemeMode.Dark ? "dark" : "light")}\"]:not([{TheAdminSchemes.AttributeName}])";
 
     /// <summary>
     /// The version of a stylesheet: the first 16 hexadecimal characters of the SHA-256 of its text, which changes when
