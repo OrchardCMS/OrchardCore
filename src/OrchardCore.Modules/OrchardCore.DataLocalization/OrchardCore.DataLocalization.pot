@@ -16,11 +16,6 @@ msgctxt "OrchardCore.DataLocalization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.DataLocalization.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.DataLocalization.Controllers.AdminController"
 msgid "Translations saved successfully."
@@ -102,11 +97,6 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "All Categories"
 msgstr ""
 
@@ -133,11 +123,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "Available placeholders:"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -257,17 +242,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "Save (Ctrl+S)"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

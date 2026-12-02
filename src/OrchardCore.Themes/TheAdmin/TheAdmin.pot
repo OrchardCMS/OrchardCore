@@ -51,6 +51,13 @@ msgctxt "OrchardCore.Themes.TheAdmin.Controllers.SchemesController"
 msgid "The scheme <strong>{0}</strong> was saved."
 msgstr ""
 
+#. Format arguments: {0}: scheme.Id; {1}: AdminSchemeLayout.MinContentWidth; {2}: AdminSchemeLayout.MaxContentWidth
+#: Recipes/AdminSchemesStep.cs
+#, csharp-format
+msgctxt "OrchardCore.Themes.TheAdmin.Recipes.AdminSchemesStep"
+msgid "The scheme '{0}' has a ContentWidth out of range: {1} to {2} pixels, or none for the whole width."
+msgstr ""
+
 #. Format arguments: {0}: scheme.Id
 #: Recipes/AdminSchemesStep.cs
 #, csharp-format
@@ -62,7 +69,7 @@ msgstr ""
 #: Recipes/AdminSchemesStep.cs
 #, csharp-format
 msgctxt "OrchardCore.Themes.TheAdmin.Recipes.AdminSchemesStep"
-msgid "The scheme '{0}' has values of the wrong type: {1}. ItemId, Name, the colors and the fonts are strings, LightMenu and HorizontalFormLayout are booleans, Position is a whole number, and the other settings are numbers."
+msgid "The scheme '{0}' has values of the wrong type: {1}. ItemId, Name, the colors and the fonts are strings, LightMenu and HorizontalFormLayout are booleans, Position and ContentWidth are whole numbers, and the other settings are numbers."
 msgstr ""
 
 #. Format arguments: {0}: scheme.Id
@@ -153,27 +160,12 @@ msgstr ""
 
 #: Views/AdminSchemePreview.cshtml
 msgctxt "TheAdmin.Views.AdminSchemePreview"
-msgid "Save"
-msgstr ""
-
-#: Views/AdminSchemePreview.cshtml
-msgctxt "TheAdmin.Views.AdminSchemePreview"
-msgid "Settings"
-msgstr ""
-
-#: Views/AdminSchemePreview.cshtml
-msgctxt "TheAdmin.Views.AdminSchemePreview"
 msgid "Site"
 msgstr ""
 
 #: Views/Breadcrumb.cshtml
 msgctxt "TheAdmin.Views.Breadcrumb"
 msgid "Breadcrumb"
-msgstr ""
-
-#: Views/Items/AdminScheme.ActionsMenu.SummaryAdmin.cshtml
-msgctxt "TheAdmin.Views.Items.AdminScheme.ActionsMenu.SummaryAdmin"
-msgid "Delete"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Scheme.Name
@@ -186,11 +178,6 @@ msgstr ""
 #: Views/Items/AdminScheme.ActionsMenu.SummaryAdmin.cshtml
 msgctxt "TheAdmin.Views.Items.AdminScheme.ActionsMenu.SummaryAdmin"
 msgid "Set as default"
-msgstr ""
-
-#: Views/Items/AdminScheme.Buttons.SummaryAdmin.cshtml
-msgctxt "TheAdmin.Views.Items.AdminScheme.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #: Views/Items/AdminScheme.Fields.SummaryAdmin.cshtml
@@ -242,27 +229,12 @@ msgstr ""
 
 #: Views/Layout.cshtml
 msgctxt "TheAdmin.Views.Layout"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Layout.cshtml
-msgctxt "TheAdmin.Views.Layout"
 msgid "Collapse / expand menu"
 msgstr ""
 
 #: Views/Layout.cshtml
 msgctxt "TheAdmin.Views.Layout"
-msgid "Delete"
-msgstr ""
-
-#: Views/Layout.cshtml
-msgctxt "TheAdmin.Views.Layout"
 msgid "More actions"
-msgstr ""
-
-#: Views/Layout.cshtml
-msgctxt "TheAdmin.Views.Layout"
-msgid "Ok"
 msgstr ""
 
 #: Views/Layout.cshtml
@@ -357,17 +329,24 @@ msgstr ""
 
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
-msgid "Cancel"
+msgid "Comfortable"
 msgstr ""
 
+#. Format arguments: {0}: width
 #: Views/Schemes/Edit.cshtml
+#, csharp-format
 msgctxt "TheAdmin.Views.Schemes.Edit"
-msgid "Comfortable"
+msgid "Comfortable ({0}px)"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Compact"
+msgstr ""
+
+#: Views/Schemes/Edit.cshtml
+msgctxt "TheAdmin.Views.Schemes.Edit"
+msgid "Content width"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
@@ -380,6 +359,13 @@ msgstr ""
 #, csharp-format
 msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Custom ({0})"
+msgstr ""
+
+#. Format arguments: {0}: customWidth
+#: Views/Schemes/Edit.cshtml
+#, csharp-format
+msgctxt "TheAdmin.Views.Schemes.Edit"
+msgid "Custom ({0}px)"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
@@ -419,6 +405,11 @@ msgstr ""
 
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
+msgid "Full width"
+msgstr ""
+
+#: Views/Schemes/Edit.cshtml
+msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Heading font"
 msgstr ""
 
@@ -449,6 +440,11 @@ msgstr ""
 
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
+msgid "How wide the content of the admin pages can be. On a wider screen it is centered, and the buttons of the bottom action bar end where it ends. A user can still switch to the full width from the top bar."
+msgstr ""
+
+#: Views/Schemes/Edit.cshtml
+msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Ink"
 msgstr ""
 
@@ -472,9 +468,11 @@ msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "List toolbar"
 msgstr ""
 
+#. Format arguments: {0}: width
 #: Views/Schemes/Edit.cshtml
+#, csharp-format
 msgctxt "TheAdmin.Views.Schemes.Edit"
-msgid "Name"
+msgid "Narrow ({0}px)"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
@@ -517,11 +515,6 @@ msgstr ""
 #: Views/Schemes/Edit.cshtml
 msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Same as the text"
-msgstr ""
-
-#: Views/Schemes/Edit.cshtml
-msgctxt "TheAdmin.Views.Schemes.Edit"
-msgid "Save"
 msgstr ""
 
 #: Views/Schemes/Edit.cshtml
@@ -641,6 +634,13 @@ msgctxt "TheAdmin.Views.Schemes.Edit"
 msgid "Where the scheme sits in the pickers, lowest first."
 msgstr ""
 
+#. Format arguments: {0}: width
+#: Views/Schemes/Edit.cshtml
+#, csharp-format
+msgctxt "TheAdmin.Views.Schemes.Edit"
+msgid "Wide ({0}px)"
+msgstr ""
+
 #. Format arguments: {0}: (16 * scale).ToString("0.##", CultureInfo.CurrentCulture)
 #: Views/Schemes/Edit.cshtml
 #, csharp-format
@@ -651,11 +651,6 @@ msgstr ""
 #: Views/Schemes/Index.cshtml
 msgctxt "TheAdmin.Views.Schemes.Index"
 msgid "<strong>Nothing here!</strong> There are no schemes for the moment."
-msgstr ""
-
-#: Views/Schemes/Index.cshtml
-msgctxt "TheAdmin.Views.Schemes.Index"
-msgid "Actions"
 msgstr ""
 
 #: Views/Schemes/Index.cshtml
@@ -675,11 +670,6 @@ msgstr ""
 
 #: Views/Schemes/Index.cshtml
 msgctxt "TheAdmin.Views.Schemes.Index"
-msgid "Name"
-msgstr ""
-
-#: Views/Schemes/Index.cshtml
-msgctxt "TheAdmin.Views.Schemes.Index"
 msgid "The schemes users can pick for the admin. Each is made of four colors, from which the admin derives its other colors, light and dark, and of its fonts, sizes, corners and spacing. The theme adds its own schemes once; edit or delete them like any other. The default scheme is used by everyone who has not picked their own."
 msgstr ""
 
@@ -691,6 +681,11 @@ msgstr ""
 #: Views/ThemeEntrySchemesButton.cshtml
 msgctxt "TheAdmin.Views.ThemeEntrySchemesButton"
 msgid "Schemes"
+msgstr ""
+
+#: Views/ToggleContentWidth.cshtml
+msgctxt "TheAdmin.Views.ToggleContentWidth"
+msgid "Full width"
 msgstr ""
 
 #: Views/ToggleTheme.cshtml
