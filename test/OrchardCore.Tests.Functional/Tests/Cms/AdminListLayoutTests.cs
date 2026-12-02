@@ -409,6 +409,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
         var consoleErrors = page.CollectConsoleErrors();
+
+        // The features are enabled with the row actions in a dropdown, as another test of the shared site may leave them.
+        await page.SetAdminListSettingsAsync("Grid", allowUserSelection: false, actionsLayout: "Menu");
         string[] features =
         [
             "OrchardCore.BackgroundTasks",
