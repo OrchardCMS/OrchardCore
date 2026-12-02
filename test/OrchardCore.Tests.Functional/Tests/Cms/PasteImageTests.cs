@@ -69,8 +69,9 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         await Assertions.Expect(StatusOf(page, "HtmlBodyPart.Html")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
         await Assertions.Expect(editor.Locator("img")).ToHaveCountAsync(0);
 
-        // The upload is listed in the upload toast, as completed.
-        var toast = page.Locator(".media-paste-upload-toast .mf-upload-toast");
+        // The upload is listed in the upload toast, as completed. The toasts of the page are stacked in one container.
+        var toast = page.Locator(".mf-upload-toast-stack .mf-upload-toast")
+            .Filter(new LocatorFilterOptions { HasTextRegex = new Regex(@"pasted-[0-9a-f-]+\.png") });
         await Assertions.Expect(toast).ToContainTextAsync("Uploads");
         await Assertions.Expect(toast).ToContainTextAsync(new Regex(@"pasted-[0-9a-f-]+\.png"));
         await Assertions.Expect(toast.Locator(".fa-check")).ToHaveCountAsync(1);
