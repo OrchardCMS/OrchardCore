@@ -98,11 +98,6 @@ msgstr ""
 
 #: Views/DashboardPart.Edit.cshtml
 msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
-msgid "Dashboard"
-msgstr ""
-
-#: Views/DashboardPart.Edit.cshtml
-msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
 msgid "Height"
 msgstr ""
 

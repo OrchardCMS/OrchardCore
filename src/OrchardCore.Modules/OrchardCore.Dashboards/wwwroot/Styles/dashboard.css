@@ -41,9 +41,6 @@
   grid-row: span var(--dashboard-height);
   overflow-y: hidden;
 }
-.dashboard-container .dashboard-wrapper .card .card-header {
-  border-bottom: none !important;
-}
 .dashboard-container .dashboard-wrapper .card .card-footer {
   border-top: none !important;
 }

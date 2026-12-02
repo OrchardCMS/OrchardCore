@@ -5,16 +5,6 @@
     <input type="hidden" asp-for="DashboardType" />
 }
 
-@if (Model.DashboardTypeDisplayName is not null)
-{
-    <div class="ocat-wrapper">
-        <label class="ocat-label">@T["Dashboard"]</label>
-        <div class="ocat-end">
-            <input type="text" class="form-control-plaintext" value="@Model.DashboardTypeDisplayName" readonly />
-        </div>
-    </div>
-}
-
 <div class="ocat-wrapper" asp-validation-class-for="Title">
     <label asp-for="Title" class="ocat-label ocat-label-required">@T["Title"]</label>
     <div class="ocat-end">

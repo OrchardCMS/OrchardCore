@@ -15,7 +15,6 @@ internal sealed class DashboardPartDisplayDriver : ContentPartDisplayDriver<Dash
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IDashboardManager _dashboardManager;
-    private readonly IStringLocalizerFactory _stringLocalizerFactory;
     private readonly DashboardOptions _options;
 
     internal readonly IStringLocalizer S;
@@ -23,13 +22,11 @@ internal sealed class DashboardPartDisplayDriver : ContentPartDisplayDriver<Dash
     public DashboardPartDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IDashboardManager dashboardManager,
-        IStringLocalizerFactory stringLocalizerFactory,
         IOptions<DashboardOptions> options,
         IStringLocalizer<DashboardPartDisplayDriver> stringLocalizer)
     {
         _httpContextAccessor = httpContextAccessor;
         _dashboardManager = dashboardManager;
-        _stringLocalizerFactory = stringLocalizerFactory;
         _options = options.Value;
         S = stringLocalizer;
     }
@@ -79,7 +76,6 @@ internal sealed class DashboardPartDisplayDriver : ContentPartDisplayDriver<Dash
             if (type is not null)
             {
                 model.DashboardType = type.Name;
-                model.DashboardTypeDisplayName = _stringLocalizerFactory.Localize(type.DisplayName);
             }
         });
     }

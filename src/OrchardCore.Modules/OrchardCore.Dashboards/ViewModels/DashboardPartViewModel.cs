@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement;
 using OrchardCore.Dashboards.Models;
 
@@ -20,9 +19,6 @@ public class DashboardPartViewModel
     public double Height { get; set; }
 
     public string DashboardType { get; set; }
-
-    [BindNever]
-    public LocalizedString DashboardTypeDisplayName { get; set; }
 
     [BindNever]
     public bool IsNew { get; set; }
