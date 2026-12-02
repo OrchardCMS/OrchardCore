@@ -52,8 +52,7 @@ public sealed class Startup : StartupBase
 
         // Build the editors of the pages creating and editing a deployment plan, and of the import pages.
         services.AddDisplayDriver<CreateDeploymentPlanViewModel, DeploymentPlanDisplayDriver>();
-        services.AddDisplayDriver<ImportPackageViewModel, ImportPackageDisplayDriver>();
-        services.AddDisplayDriver<ImportJsonViewModel, ImportJsonDisplayDriver>();
+        services.AddDisplayDriver<ImportRecipeViewModel, ImportRecipeDisplayDriver>();
 
         services.AddRecipeExecutionStep<DeploymentPlansRecipeStep>();
 

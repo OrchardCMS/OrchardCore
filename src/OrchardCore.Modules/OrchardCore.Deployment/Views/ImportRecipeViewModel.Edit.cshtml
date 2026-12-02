@@ -1,0 +1,56 @@
+
+@model dynamic
+@using OrchardCore.Deployment.ViewModels
+
+<div class="mb-3">
+    <label class="form-label">@T["Import method"]</label>
+
+    <div>
+        <input type="radio"
+               name="SelectedMethod"
+               value="Json"
+               id="import-method-json"
+               checked="@(Model.SelectedMethod == ImportMethod.Json ? "checked" : null)" />
+        <label for="import-method-json">@T["JSON recipe"]</label>
+    </div>
+
+    <div>
+        <input type="radio"
+               name="SelectedMethod"
+               value="File"
+               id="import-method-file"
+               checked="@(Model.SelectedMethod == ImportMethod.File ? "checked" : null)" />
+        <label for="import-method-file">@T["Recipe file"]</label>
+    </div>
+</div>
+
+<div id="json-import-section">
+    <div class="ocat-wrapper">
+        <label for="Json" class="ocat-label ocat-label-required">
+            @T["JSON"]
+        </label>
+
+        <div class="ocat-end">
+            <textarea id="Json"
+                      name="Json"
+                      class="form-control"
+                      rows="20">@Model.Json</textarea>
+        </div>
+    </div>
+</div>
+
+<div id="file-import-section" hidden>
+    <div class="ocat-wrapper">
+        <label for="file" class="ocat-label ocat-label-required">
+            @T["Select a file"]
+        </label>
+
+        <div class="ocat-end">
+            <input id="file"
+                   type="file"
+                   name="importedPackage"
+                   class="form-control"
+                   accept=".zip,.json" />
+        </div>
+    </div>
+</div>
