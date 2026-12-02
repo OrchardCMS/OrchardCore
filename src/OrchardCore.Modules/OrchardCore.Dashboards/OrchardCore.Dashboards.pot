@@ -13,6 +13,11 @@ msgstr ""
 
 #: Drivers/DashboardPartDisplayDriver.cs
 msgctxt "OrchardCore.Dashboards.Drivers.DashboardPartDisplayDriver"
+msgid "The title is required."
+msgstr ""
+
+#: Drivers/DashboardPartDisplayDriver.cs
+msgctxt "OrchardCore.Dashboards.Drivers.DashboardPartDisplayDriver"
 msgid "You are not allowed to add widgets to this dashboard."
 msgstr ""
 
@@ -36,21 +41,6 @@ msgctxt "OrchardCore.Dashboards.Views.Dashboard.DeleteButton"
 msgid "Are you sure you want to delete this content item?"
 msgstr ""
 
-#: Views/Dashboard.DeleteButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.DeleteButton"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Dashboard.DeleteButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.DeleteButton"
-msgid "Delete"
-msgstr ""
-
-#: Views/Dashboard.DeleteButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.DeleteButton"
-msgid "Ok"
-msgstr ""
-
 #: Views/Dashboard.DiscardDraftButton.cshtml
 msgctxt "OrchardCore.Dashboards.Views.Dashboard.DiscardDraftButton"
 msgid "Are you sure you want to discard this draft?"
@@ -59,21 +49,6 @@ msgstr ""
 #: Views/Dashboard.DiscardDraftButton.cshtml
 msgctxt "OrchardCore.Dashboards.Views.Dashboard.DiscardDraftButton"
 msgid "Discard Draft"
-msgstr ""
-
-#: Views/Dashboard.DiscardDraftButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.DiscardDraftButton"
-msgid "No"
-msgstr ""
-
-#: Views/Dashboard.DiscardDraftButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.DiscardDraftButton"
-msgid "Yes"
-msgstr ""
-
-#: Views/Dashboard.EditButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.EditButton"
-msgid "Edit"
 msgstr ""
 
 #: Views/Dashboard/Index.cshtml
@@ -118,17 +93,7 @@ msgstr ""
 
 #: Views/Dashboard.UnpublishButton.cshtml
 msgctxt "OrchardCore.Dashboards.Views.Dashboard.UnpublishButton"
-msgid "No"
-msgstr ""
-
-#: Views/Dashboard.UnpublishButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.UnpublishButton"
 msgid "Unpublish"
-msgstr ""
-
-#: Views/Dashboard.UnpublishButton.cshtml
-msgctxt "OrchardCore.Dashboards.Views.Dashboard.UnpublishButton"
-msgid "Yes"
 msgstr ""
 
 #: Views/DashboardPart.Edit.cshtml
@@ -148,7 +113,32 @@ msgstr ""
 
 #: Views/DashboardPart.Edit.cshtml
 msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
+msgid "Show the title"
+msgstr ""
+
+#: Views/DashboardPart.Edit.cshtml
+msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
+msgid "The title of the widget, shown in the header of its card."
+msgstr ""
+
+#: Views/DashboardPart.Edit.cshtml
+msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
+msgid "Title"
+msgstr ""
+
+#: Views/DashboardPart.Edit.cshtml
+msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
+msgid "When unchecked, the widget is shown without a header on the dashboard."
+msgstr ""
+
+#: Views/DashboardPart.Edit.cshtml
+msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Edit"
 msgid "Width"
+msgstr ""
+
+#: Views/DashboardPart.Title.cshtml
+msgctxt "OrchardCore.Dashboards.Views.DashboardPart.Title"
+msgid "The title isn't shown on the dashboard."
 msgstr ""
 
 #: Views/DashboardUnavailable.cshtml
@@ -174,21 +164,6 @@ msgstr ""
 #: Views/DashboardWidget-ContentsTags.DetailAdmin.cshtml
 msgctxt "OrchardCore.Dashboards.Views.DashboardWidget-ContentsTags.DetailAdmin"
 msgid "Published"
-msgstr ""
-
-#: Views/DashboardWidget-ContentsTags.DetailAdmin.cshtml
-msgctxt "OrchardCore.Dashboards.Views.DashboardWidget-ContentsTags.DetailAdmin"
-msgid "Status"
-msgstr ""
-
-#: Views/DashboardWidget.DetailAdmin.cshtml
-msgctxt "OrchardCore.Dashboards.Views.DashboardWidget.DetailAdmin"
-msgid "Actions"
-msgstr ""
-
-#: Views/DashboardWidget.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Dashboards.Views.DashboardWidget.SummaryAdmin"
-msgid "Actions"
 msgstr ""
 
 #. Format arguments: {0}: contentItem.DisplayText

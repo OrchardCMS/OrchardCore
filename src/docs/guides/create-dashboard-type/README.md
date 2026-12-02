@@ -197,7 +197,7 @@ services.AddNavigationProvider<AdminMenu>();
 
 ## Adding a widget type
 
-Any content type whose stereotype is `DashboardWidget` can be added to the dashboards: create one from **Content Definition > Content Types**, or from a migration of your module. The `DashboardPart`, which stores the dashboard, position and size of a widget, is attached to the type automatically.
+Any content type whose stereotype is `DashboardWidget` can be added to the dashboards: create one from **Content Definition > Content Types**, or from a migration of your module. The `DashboardPart`, which stores the dashboard, title, position and size of a widget, is attached to the type automatically. Its **Title** is required, and rendered as the header of the card of the widget unless **Show the title** is unchecked, so a widget type doesn't need a `TitlePart`.
 
 ```csharp
 using OrchardCore.ContentManagement.Metadata;
@@ -223,7 +223,7 @@ public sealed class Migrations : DataMigration
             .Stereotype(DashboardConstants.WidgetStereotype)
             .Draftable()
             .Securable()
-            .WithPart("TitlePart", part => part.WithPosition("0"))
+            .WithPart("DashboardPart", part => part.WithPosition("0"))
             .WithPart("HtmlBodyPart", part => part
                 .WithPosition("1")
                 .WithEditor("Wysiwyg"))
@@ -240,7 +240,7 @@ Register the migration in the `Startup` class:
 services.AddDataMigration<Migrations>();
 ```
 
-Every widget type can be added to every dashboard type. The widget is displayed with the `DetailAdmin` display type, inside a card whose zones are `Header`, `Meta`, `Tags`, `Content` and `Footer`: write [display drivers](../../reference/modules/DisplayManagement/README.md) for the parts of your widget type, with a `DetailAdmin` location, to show your own data in it, for example the sales figures of the month.
+Every widget type can be added to every dashboard type. The widget is displayed with the `DetailAdmin` display type, inside a card whose zones are `Header`, `Meta`, `Tags`, `Content` and `Footer`. The title of the widget is placed in the `Header` zone by the `DashboardPart`, and the card has no header when the zone is empty: write [display drivers](../../reference/modules/DisplayManagement/README.md) for the parts of your widget type, with a `DetailAdmin` location, to show your own data in it, for example the sales figures of the month.
 
 ## Provisioning the default widgets
 
@@ -259,13 +259,11 @@ Widgets are content items, so a recipe of your module can create the widgets a d
           "Latest": true,
           "Published": true,
           "DashboardPart": {
+            "Title": "Targets of the quarter",
             "DashboardType": "Sales",
             "Position": 0.0,
             "Width": 2.0,
             "Height": 1.0
-          },
-          "TitlePart": {
-            "Title": "Targets of the quarter"
           },
           "HtmlBodyPart": {
             "Html": "<p>Reach 120 new customers.</p>"

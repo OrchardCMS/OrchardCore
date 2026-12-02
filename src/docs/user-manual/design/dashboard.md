@@ -42,12 +42,14 @@ With **Admin Dashboard** on, the dashboard shows the published dashboard widgets
 
 1. Open the dashboard and click **Manage Dashboard** (top right).
 2. Click **Add Widget** and choose a widget type, such as **Html Dashboard Widget**.
-3. Fill in the widget's fields. For the Html Dashboard Widget: a **Title** and the HTML body, plus the dashboard fields below.
+3. Enter the **Title** of the widget, and fill in its other fields, such as the HTML body of the Html Dashboard Widget.
 4. Click **Publish**. You return to the dashboard editor.
 5. Click **Close Editor** to see the dashboard as everyone else does.
 
 | Field | What it does |
 | --- | --- |
+| **Title** | The name of the widget, required. It's shown in the header of the widget's card. |
+| **Show the title** | Checked by default. Uncheck it to show the widget without a header on the dashboard. In **Manage Dashboard**, the title stays visible, dimmed, so you can tell the widgets apart. |
 | **Position** | The order of the widget on the dashboard. Lower numbers come first. |
 | **Width** | How many grid columns the widget spans. 1 by default. |
 | **Height** | How many grid rows the widget spans. 1 by default. |
@@ -84,6 +86,6 @@ Only published widgets appear on the dashboard. **Manage Dashboard** shows the l
 
 ## Create your own widget types
 
-Any content type with the stereotype `DashboardWidget` can be added to the dashboard. When you set that stereotype on a content type, the **Dashboard** part with **Position**, **Width** and **Height** is added to it for you. Add the parts and fields you need, such as an HTML body, a list of links, or a query result. See [Content types](../content/content-types.md).
+Any content type with the stereotype `DashboardWidget` can be added to the dashboard. When you set that stereotype on a content type, the **Dashboard** part with **Title**, **Show the title**, **Position**, **Width** and **Height** is added to it for you. Add the parts and fields you need, such as an HTML body, a list of links, or a query result. See [Content types](../content/content-types.md).
 
-The feature comes with the **Html Dashboard Widget** type: a title and an HTML body.
+The feature comes with the **Html Dashboard Widget** type: an HTML body under the title of the widget.

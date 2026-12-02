@@ -30,7 +30,7 @@
               "Name": "DashboardPart",
               "Settings": {
                 "ContentTypePartSettings": {
-                  "Position": "2"
+                  "Position": "0"
                 }
               }
             },
@@ -44,15 +44,6 @@
                 },
                 "GraphQLContentTypePartSettings": {},
                 "HtmlBodyPartSettings": {}
-              }
-            },
-            {
-              "PartName": "TitlePart",
-              "Name": "TitlePart",
-              "Settings": {
-                "ContentTypePartSettings": {
-                  "Position": "0"
-                }
               }
             }
           ]

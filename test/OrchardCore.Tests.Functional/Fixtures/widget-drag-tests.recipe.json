@@ -250,13 +250,11 @@
           "Published": true,
           "Owner": "[js: parameters('AdminUserId')]",
           "Author": "[js: parameters('AdminUsername')]",
-          "TitlePart": {
-            "Title": "Dashboard Widget One"
-          },
           "HtmlBodyPart": {
             "Html": "<p>Dashboard Widget One</p>"
           },
           "DashboardPart": {
+            "Title": "Dashboard Widget One",
             "Position": 0,
             "Width": 1,
             "Height": 1
@@ -270,13 +268,11 @@
           "Published": true,
           "Owner": "[js: parameters('AdminUserId')]",
           "Author": "[js: parameters('AdminUsername')]",
-          "TitlePart": {
-            "Title": "Dashboard Widget Two"
-          },
           "HtmlBodyPart": {
             "Html": "<p>Dashboard Widget Two</p>"
           },
           "DashboardPart": {
+            "Title": "Dashboard Widget Two",
             "Position": 1,
             "Width": 1,
             "Height": 1

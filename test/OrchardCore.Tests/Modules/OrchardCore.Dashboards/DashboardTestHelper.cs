@@ -16,6 +16,7 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Dashboards;
 internal static class DashboardTestHelper
 {
     public const string WidgetType = "HtmlDashboardWidget";
+    public const string TitledWidgetType = "TitledDashboardWidget";
     public const string SiteType = "Site";
     public const string UserType = "Mine";
 
@@ -92,10 +93,13 @@ internal static class DashboardTestHelper
 
         var widgetDefinition = new ContentTypeDefinition(WidgetType, WidgetType, [], settings);
         var articleDefinition = new ContentTypeDefinition("Article", "Article", [], []);
+        var titlePart = new ContentTypePartDefinition("TitlePart", new ContentPartDefinition("TitlePart"), []);
+        var titledWidgetDefinition = new ContentTypeDefinition(TitledWidgetType, TitledWidgetType, [titlePart], settings);
 
         var manager = new Mock<IContentDefinitionManager>();
         manager.Setup(m => m.GetTypeDefinitionAsync(WidgetType)).ReturnsAsync(widgetDefinition);
         manager.Setup(m => m.GetTypeDefinitionAsync("Article")).ReturnsAsync(articleDefinition);
+        manager.Setup(m => m.GetTypeDefinitionAsync(TitledWidgetType)).ReturnsAsync(titledWidgetDefinition);
 
         return manager.Object;
     }

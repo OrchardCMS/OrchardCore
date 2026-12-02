@@ -34,15 +34,31 @@ internal sealed class DashboardPartDisplayDriver : ContentPartDisplayDriver<Dash
         S = stringLocalizer;
     }
 
-    public override Task<IDisplayResult> DisplayAsync(DashboardPart part, BuildPartDisplayContext context)
+    public override IDisplayResult Display(DashboardPart part, BuildPartDisplayContext context)
     {
-        return Task.FromResult<IDisplayResult>(null);
+        var isManageRequest = _httpContextAccessor.HttpContext?.Features.Get<DashboardFeature>()?.IsManageRequest == true;
+
+        // The title is the header of the card of the widget. It's always shown to the people arranging the dashboard,
+        // so they can tell the widgets apart.
+        if (string.IsNullOrWhiteSpace(part.Title) || (!part.ShowTitle && !isManageRequest))
+        {
+            return null;
+        }
+
+        return Initialize<DashboardPartTitleViewModel>("DashboardPart_Title", model =>
+        {
+            model.Title = part.Title;
+            model.ShowTitle = part.ShowTitle;
+            model.DashboardPart = part;
+        }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Header:5");
     }
 
     public override IDisplayResult Edit(DashboardPart dashboardPart, BuildPartEditorContext context)
     {
         return Initialize<DashboardPartViewModel>(GetEditorShapeType(context), model =>
         {
+            model.Title = dashboardPart.Title;
+            model.ShowTitle = dashboardPart.ShowTitle;
             model.Position = dashboardPart.Position;
             model.Width = dashboardPart.Width;
             model.Height = dashboardPart.Height;
@@ -73,11 +89,20 @@ internal sealed class DashboardPartDisplayDriver : ContentPartDisplayDriver<Dash
         var model = new DashboardPartViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix,
+            m => m.Title,
+            m => m.ShowTitle,
             m => m.Position,
             m => m.Width,
             m => m.Height,
             m => m.DashboardType);
 
+        if (string.IsNullOrWhiteSpace(model.Title))
+        {
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Title), S["The title is required."]);
+        }
+
+        part.Title = model.Title?.Trim();
+        part.ShowTitle = model.ShowTitle;
         part.Position = model.Position;
         part.Width = model.Width;
         part.Height = model.Height;

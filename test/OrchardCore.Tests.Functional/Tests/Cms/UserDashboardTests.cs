@@ -24,7 +24,7 @@ public sealed class UserDashboardTests : CmsTestBase<WidgetDragTestsFixture>, IC
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         Assert.Contains("dashboardType=MyDashboard", page.Url);
 
-        await page.Locator("#TitlePart_Title").FillAsync("My Own Widget");
+        await page.Locator("#DashboardPart_Title").FillAsync("My Own Widget");
         await page.Locator(".btn.publish").ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
@@ -41,6 +41,37 @@ public sealed class UserDashboardTests : CmsTestBase<WidgetDragTestsFixture>, IC
         var adminWidgets = await page.Locator(".dashboard-wrapper").AllTextContentsAsync();
         Assert.Contains(adminWidgets, text => text.Contains("Dashboard Widget One"));
         Assert.DoesNotContain(adminWidgets, text => text.Contains("My Own Widget"));
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AddWidget_WithHiddenTitle_RendersNoCardHeader()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/HtmlDashboardWidget/Create?dashboardType=MyDashboard&returnUrl=%2FAdmin%2Fdashboards%2FMyDashboard%2Fmanage");
+
+        // The title is required.
+        await page.Locator(".btn.publish").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await page.Locator("span[data-valmsg-for='DashboardPart.Title']").Filter(new LocatorFilterOptions { HasText = "The title is required." }).WaitForAsync();
+
+        await page.Locator("#DashboardPart_Title").FillAsync("Untitled Widget");
+        await page.Locator("#DashboardPart_ShowTitle").UncheckAsync();
+        await page.Locator(".btn.publish").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        // The people arranging the dashboard still see the title, to tell the widgets apart.
+        var managedWidget = page.Locator(".dashboard-wrapper").Filter(new LocatorFilterOptions { HasText = "Untitled Widget" });
+        await managedWidget.WaitForAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/dashboards/MyDashboard");
+        var cards = page.Locator(".dashboard-wrapper .card");
+        await cards.First.WaitForAsync();
+        Assert.Equal(0, await page.Locator(".dashboard-wrapper").Filter(new LocatorFilterOptions { HasText = "Untitled Widget" }).CountAsync());
+        Assert.True(await page.Locator(".dashboard-wrapper .card:not(:has(.card-header))").CountAsync() > 0);
 
         await page.CloseAsync();
     }

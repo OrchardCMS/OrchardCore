@@ -9,6 +9,10 @@ public class DashboardPartViewModel
 {
     public string ContentItemId { get; set; }
 
+    public string Title { get; set; }
+
+    public bool ShowTitle { get; set; }
+
     public double Position { get; set; }
 
     public double Width { get; set; }

@@ -41,7 +41,7 @@ To create a new widget of the recently created content type, perform the followi
 
 ### Widget Configuration
 
-Each widget stores its dashboard, position and size on the `DashboardPart`, see [Widgets](../Dashboards/README.md#widgets). The widgets of the admin dashboard have `Admin` as their `DashboardType`.
+Each widget stores its dashboard, title, position and size on the `DashboardPart`, see [Widgets](../Dashboards/README.md#widgets). The widgets of the admin dashboard have `Admin` as their `DashboardType`.
 
 ### Arranging widgets
 
@@ -139,6 +139,7 @@ Dashboard widgets are content items, so they can be created from a recipe using 
           "Published": true,
           "HtmlDashboardWidget": {},
           "DashboardPart": {
+            "Title": "Orchard Core",
             "DashboardType": "Admin",
             "Position": 0.0,
             "Width": 1.0,
@@ -146,9 +147,6 @@ Dashboard widgets are content items, so they can be created from a recipe using 
           },
           "HtmlBodyPart": {
             "Html": "<ul class=\"list-group list-group-flush\">\n\t<li class=\"list-group-item\"><a href=\"https://orchardcore.net\" target=\"_blank\">Orchard Core site</a></li>\n\t<li class=\"list-group-item\"><a href=\"https://docs.orchardcore.net\" target=\"_blank\">Orchard Core docs</a></li>\n</ul>"
-          },
-          "TitlePart": {
-            "Title": "Orchard Core"
           }
         }
       ]

@@ -94,15 +94,19 @@ The `IDashboardManager` service, from the `OrchardCore.Dashboards` package, retu
 
 To create a content type that can be used as a widget on the dashboards, set its stereotype to `DashboardWidget`. Every widget type can be added to every dashboard type.
 
-Adding the `DashboardPart` to the type is optional: the module attaches it automatically to every type whose stereotype is `DashboardWidget`. The `DashboardPart` stores which dashboard a widget is on, and its place on it:
+Adding the `DashboardPart` to the type is optional: the module attaches it automatically to every type whose stereotype is `DashboardWidget`. The `DashboardPart` stores which dashboard a widget is on, its title, and its place on it:
 
 | Property | Description |
 |----------|-------------|
 | `DashboardType` | The name of the dashboard type of the widget, set when the widget is created and never changed afterwards. |
 | `OwnerId` | The identifier of the user the widget belongs to, on a `User` dashboard. |
+| `Title` | The title of the widget, required in its editor. A widget saved without a title, for example by a recipe, takes the display text of its content item. |
+| `ShowTitle` | Whether the title is rendered as the header of the card of the widget on the dashboard, `true` by default. When it is `false`, the card has no header, except in manage mode where the title is shown dimmed, with the drag handle and the actions of the widget. |
 | `Position` | A numeric value indicating the order of the widget on the dashboard. |
 | `Width` | The number of grid columns the widget spans, from 1 to the number of columns of the screen (6 on large screens). |
 | `Height` | The number of grid rows the widget spans. |
+
+When the widget type has no `TitlePart`, the title of the widget is also its display text, which names it in the admin, such as in the content items list.
 
 ### Adding a widget
 
@@ -116,7 +120,7 @@ In manage mode, drag a widget by its handle to change its position, and resize i
 
 | Content type | Description |
 |--------------|-------------|
-| `HtmlDashboardWidget` | A widget whose body is authored with the `HtmlBodyPart`. Useful for links, notes or any custom HTML. |
+| `HtmlDashboardWidget` | A widget whose body is authored with the `HtmlBodyPart`, under the title of its `DashboardPart`. Useful for links, notes or any custom HTML. |
 
 ### Provisioning widgets with a recipe
 
@@ -136,6 +140,7 @@ Widgets are content items, so they can be created from a recipe using the `conte
           "Published": true,
           "HtmlDashboardWidget": {},
           "DashboardPart": {
+            "Title": "Orchard Core",
             "DashboardType": "Admin",
             "Position": 0.0,
             "Width": 1.0,
@@ -143,9 +148,6 @@ Widgets are content items, so they can be created from a recipe using the `conte
           },
           "HtmlBodyPart": {
             "Html": "<p>Welcome!</p>"
-          },
-          "TitlePart": {
-            "Title": "Orchard Core"
           }
         }
       ]

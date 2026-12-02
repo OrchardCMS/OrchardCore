@@ -1,6 +1,7 @@
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Dashboards;
 using OrchardCore.Dashboards.Models;
@@ -59,6 +60,15 @@ public sealed class Migrations : DataMigration
     // This code can be removed in a later version.
     public async Task<int> UpdateFrom4Async()
     {
+        // The title of a widget is now a setting of its dashboard part, the built-in widget type doesn't need a title part anymore.
+        if (await _contentDefinitionManager.GetTypeDefinitionAsync("HtmlDashboardWidget") is not null)
+        {
+            await _contentDefinitionManager.AlterTypeDefinitionAsync("HtmlDashboardWidget", type => type
+                .RemovePart("TitlePart")
+                .WithPart("DashboardPart", part => part.WithPosition("0"))
+            );
+        }
+
         // The widgets are now on the dashboards of the Dashboards feature, they all belong to the admin dashboard.
         // Saving them adds them to the index of the dashboard widgets, that replaces the 'DashboardPartIndex'.
         var widgetTypes = (await _contentDefinitionManager.ListTypeDefinitionsAsync())
@@ -74,11 +84,20 @@ public sealed class Migrations : DataMigration
 
             foreach (var widget in widgets)
             {
-                if (widget.TryGet<DashboardPart>(out var part) && string.IsNullOrEmpty(part.DashboardType))
+                var part = widget.GetOrCreate<DashboardPart>();
+
+                if (string.IsNullOrEmpty(part.DashboardType))
                 {
                     part.DashboardType = AdminDashboardConstants.DashboardType;
-                    widget.Apply(part);
                 }
+
+                // The title of a widget was its display text, shown in the header of its card.
+                if (string.IsNullOrWhiteSpace(part.Title))
+                {
+                    part.Title = widget.DisplayText;
+                }
+
+                widget.Apply(part);
 
                 await _session.SaveAsync(widget);
             }

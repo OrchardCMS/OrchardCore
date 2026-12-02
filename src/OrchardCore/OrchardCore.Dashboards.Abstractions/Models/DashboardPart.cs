@@ -3,7 +3,7 @@ using OrchardCore.ContentManagement;
 namespace OrchardCore.Dashboards.Models;
 
 /// <summary>
-/// Stores which dashboard a widget belongs to, and its place on it.
+/// Stores which dashboard a widget belongs to, its title, and its place on it.
 /// </summary>
 public class DashboardPart : ContentPart
 {
@@ -16,6 +16,16 @@ public class DashboardPart : ContentPart
     /// Gets or sets the identifier of the user the widget belongs to, on a <see cref="DashboardScope.User"/> dashboard.
     /// </summary>
     public string OwnerId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the title of the widget.
+    /// </summary>
+    public string Title { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the title of the widget is rendered as the header of its card on the dashboard.
+    /// </summary>
+    public bool ShowTitle { get; set; } = true;
 
     /// <summary>
     /// Gets or sets the order of the widget on the dashboard.

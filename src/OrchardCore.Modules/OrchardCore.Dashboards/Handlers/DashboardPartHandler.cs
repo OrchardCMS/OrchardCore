@@ -1,39 +1,65 @@
 using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Handlers;
+using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Dashboards.Models;
 
 namespace OrchardCore.Dashboards.Handlers;
 
 /// <summary>
-/// Assigns the <see cref="DashboardOptions.DefaultType"/> to the widgets saved without a dashboard type, for example by a recipe.
+/// Assigns the <see cref="DashboardOptions.DefaultType"/> to the widgets saved without a dashboard type, for example by a recipe,
+/// and keeps the title of the widget and the display text of its content item in sync.
 /// </summary>
 internal sealed class DashboardPartHandler : ContentPartHandler<DashboardPart>
 {
+    private const string TitlePartName = "TitlePart";
+
+    private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly DashboardOptions _options;
 
-    public DashboardPartHandler(IOptions<DashboardOptions> options)
+    public DashboardPartHandler(
+        IContentDefinitionManager contentDefinitionManager,
+        IOptions<DashboardOptions> options)
     {
+        _contentDefinitionManager = contentDefinitionManager;
         _options = options.Value;
     }
 
     public override Task CreatingAsync(CreateContentContext context, DashboardPart part)
-        => AssignDefaultTypeAsync(part);
+        => ApplyDefaultsAsync(part);
 
     public override Task ImportingAsync(ImportContentContext context, DashboardPart part)
-        => AssignDefaultTypeAsync(part);
+        => ApplyDefaultsAsync(part);
 
     public override Task UpdatingAsync(UpdateContentContext context, DashboardPart part)
-        => AssignDefaultTypeAsync(part);
+        => ApplyDefaultsAsync(part);
 
-    private Task AssignDefaultTypeAsync(DashboardPart part)
+    private async Task ApplyDefaultsAsync(DashboardPart part)
     {
         if (string.IsNullOrEmpty(part.DashboardType) && !string.IsNullOrEmpty(_options.DefaultType))
         {
             part.DashboardType = _options.DefaultType;
-            part.Apply();
         }
 
-        return Task.CompletedTask;
+        // A widget saved without a title, for example by a recipe written before widgets had one, takes its display text.
+        if (string.IsNullOrWhiteSpace(part.Title) && !string.IsNullOrWhiteSpace(part.ContentItem.DisplayText))
+        {
+            part.Title = part.ContentItem.DisplayText;
+        }
+
+        part.Apply();
+
+        // The title names the widget in the admin when its type doesn't have a title part.
+        if (!string.IsNullOrWhiteSpace(part.Title) && !await HasTitlePartAsync(part.ContentItem.ContentType))
+        {
+            part.ContentItem.DisplayText = part.Title;
+        }
+    }
+
+    private async Task<bool> HasTitlePartAsync(string contentType)
+    {
+        var definition = await _contentDefinitionManager.GetTypeDefinitionAsync(contentType);
+
+        return definition?.Parts.Any(p => p.PartDefinition.Name == TitlePartName) == true;
     }
 }
