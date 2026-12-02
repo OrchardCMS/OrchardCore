@@ -10,6 +10,14 @@ namespace OrchardCore.Tenants;
 /// </remarks>
 internal static class TenantsLocalizationSources
 {
+    /// <summary>The "Disabled" outcome of an activity that disabled a tenant, not a current-state badge.</summary>
+    public static readonly LocalizationSource TenantDisabledOutcome = LocalizationSource.Create("Disabled", typeof(TenantsLocalizationSources),
+        note: "Workflow outcome indicating that the activity disabled a tenant; not a current-state badge.");
+
+    /// <summary>The "Enabled" outcome of an activity that enabled a tenant, not a current-state badge.</summary>
+    public static readonly LocalizationSource TenantEnabledOutcome = LocalizationSource.Create("Enabled", typeof(TenantsLocalizationSources),
+        note: "Workflow outcome indicating that the activity enabled a tenant; not a current-state badge.");
+
     /// <summary>Gets the "Tenant" activity category.</summary>
     public static readonly LocalizationSource Tenant = LocalizationSource.Create("Tenant", typeof(TenantsLocalizationSources));
 }

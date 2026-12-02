@@ -27,8 +27,8 @@
             <div class="row gx-2">
                 <div class="col">
                     <div class="input-group">
-                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus autocomplete="off" />
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                     </div>
                 </div>
                 @if (canManage)
@@ -53,14 +53,14 @@
             {
                 <admin-list-column type="Select" />
             }
-            <admin-list-column name="Name" position="20" title="@T["Name"]" />
+            <admin-list-column name="Name" position="20" title="@Localize(CommonLocalizationSources.Name)" />
             <admin-list-column name="Type" position="30" title="@T["Type"]" width="auto" />
             <admin-list-column name="Store" position="40" title="@T["Store"]" width="auto" />
             <admin-list-column name="Expiration" position="50" title="@T["Expiration"]" width="auto" />
             <admin-list-column name="Updated" position="60" title="@T["Updated"]" width="auto" no-wrap="true" />
             @if (canManage)
             {
-                <admin-list-column type="Actions" title="@T["Actions"]" />
+                <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
             }
         </admin-list-grid>
     </admin-list>
@@ -95,7 +95,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
                 </div>
             </div>
         </div>

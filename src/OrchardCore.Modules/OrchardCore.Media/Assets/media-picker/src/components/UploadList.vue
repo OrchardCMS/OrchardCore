@@ -1,9 +1,10 @@
 <!--
-  Upload toast for attached media field.
-  Fixed position bottom-right, shows per-file progress and errors.
+  Upload toast of an attached media field. Shows per-file progress and errors.
+  The toasts of the page are stacked in one container fixed at the bottom right, so that none hides another.
 -->
 <template>
-  <div v-show="files.length > 0" class="mf-upload-toast tw:fixed tw:bottom-4 tw:right-4 tw:w-[360px] tw:max-w-[calc(100vw-2rem)] tw:z-[1060] tw:overflow-hidden">
+  <Teleport :to="stack">
+  <div v-show="files.length > 0" class="mf-upload-toast tw:w-[360px] tw:max-w-[calc(100vw-2rem)] tw:overflow-hidden">
     <div class="mf-upload-toast-header tw:cursor-pointer tw:text-sm tw:font-medium" @click="expanded = !expanded">
       <div class="tw:flex tw:items-center">
         <span>{{ t.uploads }}</span>
@@ -71,12 +72,17 @@
       </div>
     </div>
   </div>
+  </Teleport>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import type { IUploadFileEntry } from "../services/FieldUploadService";
 import { getTranslations } from "@bloom/helpers/localizations";
+import { getUploadToastStack } from "../services/UploadToastStack";
+
+// Created before the component mounts, which teleports the toast into it.
+const stack = getUploadToastStack();
 
 const props = defineProps<{
   files: IUploadFileEntry[];
