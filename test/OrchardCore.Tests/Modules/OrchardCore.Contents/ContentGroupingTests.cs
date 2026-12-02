@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Moq;
 using OrchardCore.Admin;
@@ -50,75 +49,72 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task QueryGroupedAsync_LocalizedVersionsAndPlainItems_PreservesAllRowsAndPageHeaders()
+    public async Task OrderByGroup_LocalizationSets_KeepsGroupsContiguousAcrossPages()
     {
-        await using (var session = _store.CreateSession())
-        {
-            foreach (var (id, set, latest) in new (string, string, bool)[]
-            {
-                ("english", "shared", true),
-                ("plain", null, true),
-                ("french", "shared", true),
-                ("old-english", "shared", false),
-                ("other-plain", null, true),
-            })
-            {
-                var item = new ContentItem { ContentItemId = id, ContentItemVersionId = id, ContentType = "Article", DisplayText = id, Latest = latest };
-                if (set != null)
-                {
-                    item.Weld(new LocalizationPart { LocalizationSet = set, Culture = "en" });
-                }
-
-                await session.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
-            }
-
-            await session.SaveChangesAsync(TestContext.Current.CancellationToken);
-        }
+        await SaveAsync(("german", "b-set", "de"), ("plain", null, null), ("french", "a-set", "fr"), ("other-plain", null, null), ("english", "a-set", "en"));
 
         await using var reader = _store.CreateSession();
         using var services = CreateServices(reader);
-        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
-            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
-        var builder = new QueryEngineBuilder<ContentItem>();
-        builder.WithNamedTerm("all", term => term
-            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.Id)).AlwaysRun());
-        var queryService = new DefaultContentsAdminListQueryService(reader, services, [],
-            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
-        Task<ContentsAdminListPage> PageAsync(int skip, int take) => queryService.QueryGroupedAsync(
-            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(string.Empty) },
-            Mock.Of<IUpdateModel>(), provider, skip, take, cancellationToken: TestContext.Current.CancellationToken);
-        var groups = (await PageAsync(0, 10)).Groups;
+        var provider = GetProvider(services);
+        var rows = new List<string>();
+        for (var skip = 0; skip < 6; skip += 2)
+        {
+            var page = await provider.OrderByGroup(reader.Query<ContentItem>())
+                .ThenByContentsOrder(ContentsOrder.Title)
+                .Skip(skip)
+                .Take(2)
+                .ListAsync(TestContext.Current.CancellationToken);
+            rows.AddRange(page.Select(item => item.DisplayText));
+        }
 
-        Assert.Equal([3, 1, 1], groups.Select(group => group.TotalCount));
-        Assert.Equal(["english", "french", "old-english", "plain", "other-plain"],
-            groups.SelectMany(group => group.Source.Cast<ContentItemIndex>()).Select(index => index.DisplayText));
-        var firstPage = (await PageAsync(0, 2)).Groups;
-        var secondPage = (await PageAsync(2, 2)).Groups;
-        Assert.Equal(firstPage[0].Title, secondPage[0].Title);
-        Assert.Equal(3, secondPage[0].TotalCount);
-        Assert.Equal(2, secondPage.Sum(group => group.Source.Cast<ContentItemIndex>().Count()));
-
-        builder.WithNamedTerm("filtered", term => term
-            .OneCondition((value, query) => query.With<ContentItemIndex>(index => index.Latest && index.DisplayText != "french")));
-        var filtered = (await queryService.QueryGroupedAsync(
-            new ContentOptionsViewModel { FilterResult = builder.Build().Parse("filtered:true") },
-            Mock.Of<IUpdateModel>(), provider, 0, 10, cancellationToken: TestContext.Current.CancellationToken)).Groups;
-        Assert.Equal(3, filtered.Sum(group => group.TotalCount));
-        Assert.Single(filtered[0].Source.Cast<ContentItemIndex>());
+        // Items that aren't localized have no set, which SQLite sorts first.
+        Assert.Equal(["other-plain", "plain", "english", "french", "german"], rows);
     }
 
     [Fact]
-    public async Task SaveAsync_UnchangedHistoricalDocument_BackfillsMembership()
+    public async Task GroupAsync_LocalizationSets_GroupsTranslationsAndKeepsOtherItemsApart()
     {
-        long id;
-        await using (var session = _store.CreateSession())
-        {
-            var item = new ContentItem { ContentItemId = "historical", ContentItemVersionId = "historical", ContentType = "Article" };
-            item.Weld(new LocalizationPart { LocalizationSet = "shared", Culture = "fr" });
-            await session.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
-            await session.SaveChangesAsync(TestContext.Current.CancellationToken);
-            id = item.Id;
-        }
+        await SaveAsync(("english", "shared", "en"), ("french", "shared", "fr"), ("plain", null, null), ("other-plain", null, null));
+
+        await using var reader = _store.CreateSession();
+        using var services = CreateServices(reader);
+        var provider = GetProvider(services);
+        var items = await provider.OrderByGroup(reader.Query<ContentItem>())
+            .ThenByContentsOrder(ContentsOrder.Title)
+            .ListAsync(TestContext.Current.CancellationToken);
+        var groups = await provider.GroupAsync(items, TestContext.Current.CancellationToken);
+
+        Assert.Equal(["other-plain", "plain", "english"], groups.Select(group => group.Title));
+        Assert.Equal([1, 1, 2], groups.Select(group => group.Source.Cast<ContentItem>().Count()));
+        Assert.Equal(3, groups.Select(group => group.Key).Distinct(StringComparer.Ordinal).Count());
+    }
+
+    [Theory]
+    [InlineData("culture:FR", "french")]
+    [InlineData("culture:en", "english")]
+    public async Task OrderByGroup_CultureFilter_KeepsExcludedTranslationsOut(string filter, string expected)
+    {
+        await SaveAsync(("english", "shared", "en"), ("french", "shared", "fr"));
+
+        await using var reader = _store.CreateSession();
+        using var services = CreateServices(reader);
+        var builder = new QueryEngineBuilder<ContentItem>();
+        new LocalizationPartContentsAdminListFilterProvider().Build(builder);
+        var queryService = new DefaultContentsAdminListQueryService(reader, services, [],
+            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
+        var query = await queryService.QueryAsync(
+            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(filter) }, Mock.Of<IUpdateModel>());
+        var items = await GetProvider(services).OrderByGroup(query)
+            .ThenByContentsOrder(ContentsOrder.Title)
+            .ListAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, Assert.Single(items).DisplayText);
+    }
+
+    [Fact]
+    public async Task RunAsync_MissingRecords_IndexesEveryVersion()
+    {
+        await SaveAsync(("english", "shared", "en"), ("plain", null, null));
 
         await using (var session = _store.CreateSession())
         {
@@ -136,151 +132,48 @@ public sealed class ContentGroupingTests : IAsyncLifetime
 
         await using (var session = _store.CreateSession())
         {
-            var item = await session.GetAsync<ContentItem>(id);
-            await session.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
+            await LocalizationSetIndexBackfill.RunAsync(session);
             await session.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
         await using var reader = _store.CreateSession();
-        var membership = Assert.Single(await reader.QueryIndex<LocalizationSetIndex>().ListAsync(TestContext.Current.CancellationToken));
-        Assert.Equal(id, membership.DocumentId);
-        Assert.Equal("shared", membership.LocalizationSet);
-    }
-
-    [Theory]
-    [InlineData("culture:FR", "french")]
-    [InlineData("culture:en", "english")]
-    public async Task QueryGroupedAsync_CultureFilter_DoesNotPullExcludedTranslationsIntoGroups(string filter, string expected)
-    {
-        await using (var session = _store.CreateSession())
-        {
-            foreach (var (name, culture) in new[] { ("english", "en"), ("french", "fr") })
-            {
-                var item = new ContentItem { ContentItemId = name, ContentItemVersionId = name, ContentType = "Article", DisplayText = name, Latest = true };
-                item.Weld(new LocalizationPart { LocalizationSet = "shared", Culture = culture });
-                await session.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
-            }
-
-            await session.SaveChangesAsync(TestContext.Current.CancellationToken);
-        }
-
-        await using var reader = _store.CreateSession();
-        using var services = CreateServices(reader);
-        var builder = new QueryEngineBuilder<ContentItem>();
-        new LocalizationPartContentsAdminListFilterProvider().Build(builder);
-        var queryService = new DefaultContentsAdminListQueryService(reader, services, [],
-            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
-        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
-            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
-        var result = await queryService.QueryGroupedAsync(
-            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(filter) },
-            Mock.Of<IUpdateModel>(), provider, 0, 10, cancellationToken: TestContext.Current.CancellationToken);
-        var group = Assert.Single(result.Groups);
-
-        Assert.Equal(expected, Assert.Single(group.Source.Cast<ContentItemIndex>()).DisplayText);
-        Assert.Equal(1, group.TotalCount);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task QueryGroupedAsync_LargeResult_ReturnsOnlyThePageAndFullGroupMetadata(bool manyGroups)
-    {
-        const int count = 10_000;
-        for (var start = 0; start < count; start += 200)
-        {
-            await using var writer = _store.CreateSession();
-            for (var i = start; i < start + 200; i++)
-            {
-                var name = $"item-{i:D5}";
-                var item = new ContentItem
-                {
-                    ContentItemId = name,
-                    ContentItemVersionId = name,
-                    ContentType = "Article",
-                    DisplayText = name,
-                    Latest = true,
-                };
-                item.Weld(new LocalizationPart { LocalizationSet = manyGroups ? $"set-{i / 3}" : "shared", Culture = "en" });
-                await writer.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
-            }
-
-            await writer.SaveChangesAsync(TestContext.Current.CancellationToken);
-        }
-
-        await using var reader = _store.CreateSession();
-        using var services = CreateServices(reader);
-        var provider = Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
-            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
-        var builder = new QueryEngineBuilder<ContentItem>();
-        builder.WithNamedTerm("sort", term => term
-            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.DisplayText)));
-        var service = new DefaultContentsAdminListQueryService(reader, services, [],
-            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
-        Task<ContentsAdminListPage> PageAsync(int skip, int take, int cap = 0) => service.QueryGroupedAsync(
-            new ContentOptionsViewModel { FilterResult = builder.Build().Parse("sort:Title") },
-            Mock.Of<IUpdateModel>(), provider, skip, take, cap, TestContext.Current.CancellationToken);
-
-        var page = await PageAsync(9_997, 2);
-        Assert.Equal(count, page.TotalCount);
-        var group = Assert.Single(page.Groups);
-        Assert.Equal(manyGroups ? 3 : count, group.TotalCount);
-        Assert.Equal(manyGroups ? "item-09996" : "item-00000", group.Title);
-        Assert.Equal(["item-09997", "item-09998"], group.Source.Cast<ContentItemIndex>().Select(item => item.DisplayText));
-
-        var capped = await PageAsync(9_998, 20, 9_999);
-        Assert.Equal(9_999, capped.TotalCount);
-        Assert.Equal("item-09998", Assert.Single(Assert.Single(capped.Groups).Source.Cast<ContentItemIndex>()).DisplayText);
-        var beyond = await PageAsync(count, 20);
-        Assert.Equal(count, beyond.TotalCount);
-        Assert.Empty(beyond.Groups);
+        var records = await reader.QueryIndex<LocalizationSetIndex>().ListAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(["shared", null], records.OrderBy(record => record.DocumentId).Select(record => record.LocalizationSet));
+        Assert.Equal(2, await reader.QueryIndex<ContentItemIndex>().CountAsync(TestContext.Current.CancellationToken));
     }
 
     [Fact]
-    public async Task QueryGroupedAsync_CaseInsensitiveKeys_PreservesTheFirstKeyOnContinuationPages()
+    public async Task FeatureEventHandler_FeatureInstalled_LeavesIndexingToMigration()
     {
-        await using (var writer = _store.CreateSession())
+        var feature = Mock.Of<global::OrchardCore.Environment.Extensions.Features.IFeatureInfo>(info => info.Id == "OrchardCore.ContentLocalization");
+        var handler = new global::OrchardCore.ContentLocalization.Handlers.LocalizationSetIndexFeatureEventHandler();
+
+        await handler.InstalledAsync(feature);
+
+        // Indexing would resolve the session of the current shell scope, which doesn't exist here.
+        await handler.EnabledAsync(feature);
+    }
+
+    private async Task SaveAsync(params (string Name, string Set, string Culture)[] items)
+    {
+        await using var session = _store.CreateSession();
+        foreach (var (name, set, culture) in items)
         {
-            foreach (var type in new[] { "Article", "article", "ARTICLE" })
+            var item = new ContentItem { ContentItemId = name, ContentItemVersionId = name, ContentType = "Article", DisplayText = name, Latest = true };
+            if (set != null)
             {
-                await writer.SaveAsync(new ContentItem { ContentType = type, DisplayText = type },
-                    cancellationToken: TestContext.Current.CancellationToken);
+                item.Weld(new LocalizationPart { LocalizationSet = set, Culture = culture });
             }
 
-            await writer.SaveChangesAsync(TestContext.Current.CancellationToken);
+            await session.SaveAsync(item, cancellationToken: TestContext.Current.CancellationToken);
         }
 
-        await using var reader = _store.CreateSession();
-        using var services = CreateServices(reader);
-        var builder = new QueryEngineBuilder<ContentItem>();
-        builder.WithNamedTerm("all", term => term
-            .OneCondition((value, query) => query.With<ContentItemIndex>().OrderBy(index => index.Id)).AlwaysRun());
-        var service = new DefaultContentsAdminListQueryService(reader, services, [],
-            Options.Create(new ContentsAdminListFilterOptions()), NullLogger<DefaultContentsAdminListQueryService>.Instance);
-        Task<ContentsAdminListPage> PageAsync(int skip) => service.QueryGroupedAsync(
-            new ContentOptionsViewModel { FilterResult = builder.Build().Parse(string.Empty) },
-            Mock.Of<IUpdateModel>(), new CaseInsensitiveGroupingProvider(), skip, 2,
-            cancellationToken: TestContext.Current.CancellationToken);
-
-        var first = Assert.Single((await PageAsync(0)).Groups);
-        var continued = Assert.Single((await PageAsync(2)).Groups);
-        Assert.Equal("Article", first.Key);
-        Assert.Equal(first.Key, continued.Key);
-        Assert.Equal(3, continued.TotalCount);
-        Assert.Equal(2, first.Source.Cast<ContentItemIndex>().Count());
-        Assert.Single(continued.Source.Cast<ContentItemIndex>());
+        await session.SaveChangesAsync(TestContext.Current.CancellationToken);
     }
 
-    private sealed class CaseInsensitiveGroupingProvider : IContentsAdminListGroupingProvider
-    {
-        public string Name => "CaseInsensitive";
-        public LocalizedString DisplayName => new("Case insensitive", "Case insensitive");
-        public string GetKeySql(ContentsAdminListGroupingContext context)
-            => context.ContentColumn(nameof(ContentItemIndex.ContentType)) + " COLLATE NOCASE";
-        public ValueTask<string> GetTitleAsync(string key, string firstDisplayText, CancellationToken cancellationToken = default)
-            => ValueTask.FromResult(key);
-    }
-
+    private static IContentsAdminListGroupingProvider GetProvider(IServiceProvider services)
+        => Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
+            Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
     private static ServiceProvider CreateServices(YesSql.ISession session)
     {
         var services = new ServiceCollection().AddLogging().AddLocalization().AddSingleton(session);

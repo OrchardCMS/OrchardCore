@@ -10,40 +10,6 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Admin;
 
 public sealed class AdminListGroupingTests
 {
-    [Theory]
-    [InlineData(3, 3, 5)]
-    [InlineData(8, 3, 5)]
-    [InlineData(5, 5, 5)]
-    [InlineData(1, 1, 1)]
-    public void Page_GroupBoundaries_FillsPagesAndRepeatsHeaders(int firstSize, int secondSize, int pageSize)
-    {
-        var groups = new[]
-        {
-            new AdminListGroup { Key = "first", Title = "First", Source = Enumerable.Range(0, firstSize).ToArray(), TotalCount = firstSize },
-            new AdminListGroup { Key = "second", Title = "Second", Source = Enumerable.Range(firstSize, secondSize).ToArray(), TotalCount = secondSize },
-        };
-        var seen = new List<int>();
-        var count = firstSize + secondSize;
-        for (var skip = 0; skip < count; skip += pageSize)
-        {
-            var page = AdminListGrouping.Page(groups, skip, pageSize);
-            var rows = page.SelectMany(group => group.Source.Cast<int>()).ToArray();
-            Assert.Equal(Math.Min(pageSize, count - skip), rows.Length);
-            foreach (var group in page)
-            {
-                var original = groups.Single(value => value.Key == group.Key);
-                Assert.Equal(original.Title, group.Title);
-                Assert.Equal(original.TotalCount, group.TotalCount);
-            }
-
-            seen.AddRange(rows);
-        }
-
-        Assert.Equal(Enumerable.Range(0, count), seen);
-        Assert.Empty(AdminListGrouping.Page(groups, count, pageSize));
-        Assert.Empty(AdminListGrouping.Page(groups, 0, 0));
-    }
-
     [Fact]
     public void Selection_UrlOverridesCookie_AndNoneClearsGrouping()
     {

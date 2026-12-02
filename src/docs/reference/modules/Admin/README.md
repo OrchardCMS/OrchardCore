@@ -42,19 +42,17 @@ The shared `AdminList` supports grouping in both `List` and `Grid`. Register an 
 services.AddAdminListGroupingProvider<CategoryGroupingProvider>("Products");
 ```
 
-The scoped provider exposes a unique `Name`, a localized `DisplayName`, and `GroupAsync(IEnumerable source, CancellationToken cancellationToken)`. It returns ordered `AdminListGroup` objects with a stable `Key`, plain-text `Title`, raw model records in `Source`, and a `TotalCount`. Preserve every input row exactly once and use the model type the list expects. Providers own group ordering and ordering within each group. Group titles are HTML-encoded.
+The scoped provider exposes a unique `Name`, a localized `DisplayName`, and `GroupAsync(IEnumerable source, CancellationToken cancellationToken)`. It returns ordered `AdminListGroup` objects with a stable `Key`, plain-text `Title` and the raw model records of the group in `Source`. Preserve every input row exactly once and use the model type the list expects. Group titles are HTML-encoded.
 
 A list with registered providers displays **Group by**, including **None**. The `groupBy` query parameter overrides its saved browser preference, for example `?groupBy=Category`; `?groupBy=None` explicitly disables grouping. Unknown choices fall back to **None**. Choices are remembered independently for each list in a tenant-path-scoped cookie, not in the user's account. Provider identifiers and list names used in preferences contain at most 64 ASCII letters, digits, dots, underscores or hyphens; `None` is reserved.
 
-For an in-memory list, the builder calls the selected provider on `AdminListContext.Source`. `AdminListGrouping.Page` can select an absolute row page from those already-loaded groups.
+The builder calls the selected provider on the rows of `AdminListContext.Source`, which is the rendered page of a paginated list, so grouping never loads more records than the page. Consecutive rows with the same key belong in one group: a paginated list keeps the rows of a group together across pages by ordering its query by the group key before paginating, and appending its usual sort to order the rows within each group. The [content items list](../Contents/README.md#admin-list-grouping) does this with `IContentsAdminListGroupingProvider.OrderByGroup`. Without such an order, the provider only groups the rows of the current page.
 
-A database-backed, paginated list must perform filtering, group ordering, group counts and row pagination **in the database**, returning only the requested page. Do not materialize the complete matching result, even as index metadata, to call `GroupAsync` or `AdminListGrouping.Page`. Supply page-only raw models in `AdminListContext.Source` and page-only groups in `AdminListContext.Groups`, retaining each group's full filtered `TotalCount`. The [content items list](../Contents/README.md#admin-list-grouping) implements this with `IContentsAdminListGroupingProvider` and `QueryGroupedAsync`.
+Read the selection with `IAdminListGroupingService.GetSelection(listName)`, and use the ordinary order when `selection.Provider` is null. Keep the normalized `selection.Name` in pager and filter route values.
 
-Use the ordinary ungrouped path when `selection.Provider` is null. A non-null `Groups` collection tells the builder that the page has already been grouped. Keep the normalized `selection.Name` in pager and filter route values.
+Pagination counts rows, not headers. A group can continue onto the next page, where its header repeats. Headers carry no item counts, are not selectable and don't change bulk actions or row counts. Filtering and permissions still apply to the underlying records.
 
-Pagination counts rows, not headers. Pages fill to the row page size while matching rows remain, even when that splits a group. A continuation page repeats the group header and its full filtered `TotalCount`. Headers are not selectable and do not change bulk actions or row counts. Sorting, filtering and permissions still apply to the underlying records.
-
-The `AdminListGroupingSelector` and `AdminListGroupHeader` shapes support list-name and layout alternates, for example `AdminListGroupHeader-Products-Grid.cshtml`. A header carries `Key`, `Title` and `TotalCount`; each grouped row carries `AdminListGroupKey`, and the first visible row of each group also carries `AdminListGroupHeader`.
+The `AdminListGroupingSelector` and `AdminListGroupHeader` shapes support list-name and layout alternates, for example `AdminListGroupHeader-Products-Grid.cshtml`. A header carries `Key` and `Title`; each grouped row carries `AdminListGroupKey`, and the first row of each group on the page also carries `AdminListGroupHeader`.
 
 ## Custom Admin prefix
 

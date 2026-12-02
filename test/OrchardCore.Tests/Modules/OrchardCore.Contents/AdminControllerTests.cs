@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -141,34 +142,36 @@ public class AdminControllerTests
     }
 
     [Fact]
-    public async Task List_GroupedPageBeyondResults_KeepsExactCappedTotalAndRunsFiltersOnce()
+    public async Task List_ContentsGroupingSelected_OrdersByGroupThenPages()
     {
         var (controller, queryService) = CreateController();
         var options = new ContentOptionsViewModel();
-        var shapeFactory = new TestShapeFactory();
+        var query = new Mock<IQuery<ContentItem>>();
+        queryService.Setup(value => value.QueryAsync(options, controller)).ReturnsAsync(query.Object);
+        var ordered = new Mock<IQuery<ContentItem>>();
+        var page = CreateIndexQuery(3);
+        ordered.Setup(value => value.With<ContentItemIndex>()).Returns(page.Object);
         var provider = new Mock<IContentsAdminListGroupingProvider>();
         provider.SetupGet(value => value.Name).Returns("ContentType");
-        queryService.Setup(value => value.QueryGroupedAsync(options, controller, provider.Object, 490, 10, 1000, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new ContentsAdminListPage { TotalCount = 5 });
+        provider.Setup(value => value.OrderByGroup(query.Object)).Returns(ordered.Object);
         var selection = new AdminListGroupingSelection { Provider = provider.Object, Providers = [provider.Object] };
-        var groupingService = Mock.Of<IAdminListGroupingService>(value => value.GetSelection("Contents") == selection);
 
         await Assert.ThrowsAsync<HeaderReachedException>(() => controller.List(
             Options.Create(new PagerOptions { PageSize = 10, MaxPagedCount = 1000 }),
-            shapeFactory,
+            new TestShapeFactory(),
             queryService.Object,
-            groupingService,
+            Mock.Of<IAdminListGroupingService>(value => value.GetSelection("Contents") == selection),
             CreateFilterResult(),
             options,
-            new PagerParameters { Page = 50 }));
+            new PagerParameters { Page = 2 }));
 
-        Assert.Equal(0, options.ContentItemsCount);
-        Assert.Equal(5, options.TotalItemCount);
+        Assert.Equal(3, options.ContentItemsCount);
+        Assert.Equal(13, options.TotalItemCount);
         Assert.Equal("ContentType", options.RouteValues["groupBy"]);
-        queryService.Verify(value => value.QueryAsync(It.IsAny<ContentOptionsViewModel>(), It.IsAny<IUpdateModel>()), Times.Never());
-        queryService.Verify(value => value.QueryGroupedAsync(options, controller, provider.Object, 490, 10, 1000, It.IsAny<CancellationToken>()), Times.Once());
+        provider.Verify(value => value.OrderByGroup(query.Object), Times.Once());
+        page.Verify(value => value.Skip(10), Times.Once());
+        query.Verify(value => value.Skip(It.IsAny<int>()), Times.Never());
     }
-
     private static async Task<(ContentOptionsViewModel Options, IShape PagerShape)> ListAsync(Mock<IQuery<ContentItem>> query, PagerOptions pagerOptions, int page)
     {
         var (controller, queryService) = CreateController();
@@ -206,6 +209,24 @@ public class AdminControllerTests
         return query;
     }
 
+    private static Mock<IQuery<ContentItem, ContentItemIndex>> CreateIndexQuery(int contentItemsCount)
+    {
+        var query = new Mock<IQuery<ContentItem, ContentItemIndex>>();
+        query
+            .Setup(value => value.ThenByDescending(It.IsAny<Expression<Func<ContentItemIndex, object>>>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.Skip(It.IsAny<int>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.Take(It.IsAny<int>()))
+            .Returns(query.Object);
+        query
+            .Setup(value => value.ListAsync(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Enumerable.Range(0, contentItemsCount).Select(_ => new ContentItem()).ToList());
+
+        return query;
+    }
     private static (AdminController Controller, Mock<IContentsAdminListQueryService> QueryService) CreateController()
     {
         var definitions = new[]

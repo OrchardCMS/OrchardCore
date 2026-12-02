@@ -90,7 +90,7 @@ Use grouping to keep related content rows together under a shared heading.
 
 Choose **None** to remove grouping. The browser remembers the choice for this list; it is not an account setting shared across browsers.
 
-Grouping works in both the **List** and **Grid** layouts. Your filters still apply, so grouping translations does not reveal items excluded by the culture, status, content type or search filters. Groups follow the selected sort, and rows keep their sort within each group. A heading shows the number of matching items in the whole group.
+Grouping works in both the **List** and **Grid** layouts. Your filters still apply, so grouping translations does not reveal items excluded by the culture, status, content type or search filters. Rows keep the selected sort within each group.
 
 The page size still counts content items, not headings. A group can span pages; its heading repeats on every page containing its items. Selecting all still selects only the content rows on the current page.
 

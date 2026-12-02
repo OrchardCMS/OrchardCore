@@ -83,7 +83,6 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await Assertions.Expect(rows).ToHaveCountAsync(1);
         await Assertions.Expect(headers).ToHaveCountAsync(1);
         Assert.Equal(continuedKey, await headers.First.GetAttributeAsync("data-admin-list-group-header"));
-        await Assertions.Expect(headers.First).ToContainTextAsync("3");
 
         await page.GotoAndAssertOkAsync($"/Admin/Contents/ContentItems?q={prefix}%20sort:Title&pageSize=5&layout={layout}");
         await Assertions.Expect(rows).ToHaveCountAsync(5);

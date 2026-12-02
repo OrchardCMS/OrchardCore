@@ -1,8 +1,12 @@
+using System.Collections;
 using Microsoft.Extensions.Localization;
+using OrchardCore.Admin;
+using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.ContentTypes;
 using OrchardCore.Localization.Data;
+using YesSql;
 
 namespace OrchardCore.Contents.Services;
 
@@ -22,12 +26,23 @@ internal sealed class ContentTypeGroupingProvider : IContentsAdminListGroupingPr
     public string Name => "ContentType";
     public LocalizedString DisplayName => S["Content type"];
 
-    public string GetKeySql(ContentsAdminListGroupingContext context)
-        => context.ContentColumn(nameof(ContentItemIndex.ContentType));
+    public IQuery<ContentItem> OrderByGroup(IQuery<ContentItem> query)
+        => query.With<ContentItemIndex>().OrderBy(x => x.ContentType);
 
-    public async ValueTask<string> GetTitleAsync(string key, string firstDisplayText, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<AdminListGroup>> GroupAsync(IEnumerable source, CancellationToken cancellationToken = default)
     {
-        var definition = await _definitions.GetTypeDefinitionAsync(key);
-        return D[definition?.DisplayName ?? key, DataLocalizationContext.ContentType].Value;
+        var groups = new List<AdminListGroup>();
+        foreach (var group in source.Cast<ContentItem>().GroupBy(item => item.ContentType, StringComparer.Ordinal))
+        {
+            var definition = await _definitions.GetTypeDefinitionAsync(group.Key);
+            groups.Add(new AdminListGroup
+            {
+                Key = group.Key,
+                Title = D[definition?.DisplayName ?? group.Key, DataLocalizationContext.ContentType].Value,
+                Source = group.ToArray(),
+            });
+        }
+
+        return groups;
     }
 }

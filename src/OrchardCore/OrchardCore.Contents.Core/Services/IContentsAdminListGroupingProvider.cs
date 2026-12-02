@@ -1,35 +1,21 @@
-using System.Collections;
 using OrchardCore.Admin;
+using OrchardCore.ContentManagement;
+using YesSql;
 
 namespace OrchardCore.Contents.Services;
 
 /// <summary>
-/// Defines database-side grouping for the content items admin list.
+/// A grouping option of the content items admin list. Besides grouping the items of a page, it orders the filtered
+/// query by its group key, so that the rows of a group are contiguous across pages.
 /// </summary>
 public interface IContentsAdminListGroupingProvider : IAdminListGroupingProvider
 {
     /// <summary>
-    /// Returns a SQL expression for the group's string key, adding any required joins to the query.
-    /// A null key gives the content item version a group of its own.
+    /// Orders the filtered query by the group key, with <c>OrderBy</c> or <c>OrderByDescending</c>, which replace
+    /// any previous order. The selected sort of the list is then added after it, ordering the items of each group.
+    /// The query must keep every item, e.g. it can only join an index that has a record for every content item.
     /// </summary>
-    /// <param name="context">The filtered query's SQL context.</param>
-    string GetKeySql(ContentsAdminListGroupingContext context);
-
-    /// <summary>
-    /// Formats the stable group identifier used when rendering the page.
-    /// </summary>
-    /// <param name="key">The database group key, or null for a singleton.</param>
-    /// <param name="documentId">A document in the group.</param>
-    string GetGroupKey(string key, long documentId) => key ?? $"item:{documentId}";
-
-    /// <summary>
-    /// Gets the heading from the group's first matching item, including on continuation pages.
-    /// </summary>
-    /// <param name="key">The database group key, or null for a singleton.</param>
-    /// <param name="firstDisplayText">The first matching item's display text in the selected order.</param>
-    /// <param name="cancellationToken">The request cancellation token.</param>
-    ValueTask<string> GetTitleAsync(string key, string firstDisplayText, CancellationToken cancellationToken = default);
-
-    Task<IReadOnlyList<AdminListGroup>> IAdminListGroupingProvider.GroupAsync(IEnumerable source, CancellationToken cancellationToken)
-        => throw new NotSupportedException("Content grouping must be paged in the database with QueryGroupedAsync.");
+    /// <param name="query">The filtered query.</param>
+    /// <returns>The ordered query.</returns>
+    IQuery<ContentItem> OrderByGroup(IQuery<ContentItem> query);
 }

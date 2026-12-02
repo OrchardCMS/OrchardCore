@@ -10,6 +10,7 @@ using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.Data;
 using OrchardCore.Data.Migration;
+using OrchardCore.Environment.Shell;
 
 namespace OrchardCore.ContentLocalization;
 
@@ -27,6 +28,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IScopedIndexProvider>(sp => sp.GetRequiredService<LocalizedContentItemIndexProvider>());
         services.AddScoped<IContentHandler>(sp => sp.GetRequiredService<LocalizedContentItemIndexProvider>());
         services.AddIndexProvider<LocalizationSetIndexProvider>();
+        services.AddScoped<IFeatureEventHandler, LocalizationSetIndexFeatureEventHandler>();
 
         services.AddDataMigration<Migrations>();
         services.AddScoped<IContentLocalizationHandler, ContentLocalizationPartHandlerCoordinator>();

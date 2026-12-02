@@ -71,11 +71,6 @@ msgctxt "OrchardCore.Admin.Views.AdminList-Grid"
 msgid "No results found."
 msgstr ""
 
-#: Views/AdminListGroupHeader.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminListGroupHeader"
-msgid "Total matching rows in this group"
-msgstr ""
-
 #. Format arguments: {0}: selection.Provider?.DisplayName.Value ?? T["None"].Value
 #: Views/AdminListGroupingSelector.cshtml
 #, csharp-format

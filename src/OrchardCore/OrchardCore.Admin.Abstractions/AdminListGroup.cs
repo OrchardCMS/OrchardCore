@@ -3,7 +3,7 @@ using System.Collections;
 namespace OrchardCore.Admin;
 
 /// <summary>
-/// A contiguous group of source items. Its title and total refer to the filtered result, not just one page.
+/// A contiguous group of the items of a page.
 /// </summary>
 public class AdminListGroup
 {
@@ -18,12 +18,7 @@ public class AdminListGroup
     public string Title { get; set; }
 
     /// <summary>
-    /// The source items, in display order. A query-backed page supplies only its page's items.
+    /// The source items, in display order.
     /// </summary>
     public IEnumerable Source { get; set; }
-
-    /// <summary>
-    /// The number of matching rows in the complete group, including other pages.
-    /// </summary>
-    public int TotalCount { get; set; }
 }

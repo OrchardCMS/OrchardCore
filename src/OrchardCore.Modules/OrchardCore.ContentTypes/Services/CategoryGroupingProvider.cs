@@ -27,6 +27,5 @@ internal sealed class CategoryGroupingProvider : IAdminListGroupingProvider
                 Key = group.Key,
                 Title = string.IsNullOrWhiteSpace(group.Key) ? S["Uncategorized"].Value : group.Key,
                 Source = group.ToArray(),
-                TotalCount = group.Count(),
             }).ToArray());
 }

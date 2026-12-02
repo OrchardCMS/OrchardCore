@@ -4,7 +4,6 @@ using OrchardCore.ContentLocalization.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Settings;
-using OrchardCore.ContentManagement.Records;
 using OrchardCore.Data.Migration;
 using OrchardCore.Environment.Shell.Scope;
 using YesSql;
@@ -46,6 +45,9 @@ public sealed class Migrations : DataMigration
         );
 
         await CreateLocalizationSetIndexAsync();
+
+        // Index the content items of a site where the feature is enabled for the first time.
+        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
 
         // Shortcut other migration steps on new content definition schemas.
         return 5;
@@ -100,40 +102,17 @@ public sealed class Migrations : DataMigration
     }
 
     /// <summary>
-    /// Adds version-specific membership without changing the active-version localization index.
+    /// Records the localization set of every content item version, including the items that aren't localized.
     /// </summary>
     public async Task<int> UpdateFrom4Async()
     {
         await CreateLocalizationSetIndexAsync();
-        ShellScope.AddDeferredTask(async scope =>
-        {
-            var session = scope.ServiceProvider.GetRequiredService<ISession>();
-            var lastId = 0L;
-            while (true)
-            {
-                var items = await session.Query<ContentItem, ContentItemIndex>(index => index.DocumentId > lastId)
-                    .OrderBy(index => index.DocumentId).Take(100).ListAsync();
-                if (items.Count == 0)
-                {
-                    break;
-                }
 
-                foreach (var item in items)
-                {
-                    if (item.Has<LocalizationPart>())
-                    {
-                        await session.SaveAsync(item);
-                    }
+        // Defer this until the index provider is registered, so that saving an item adds its record.
+        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
 
-                    lastId = item.Id;
-                }
-
-                await session.FlushAsync();
-            }
-        });
         return 5;
     }
-
     private async Task CreateLocalizationSetIndexAsync()
     {
         await SchemaBuilder.CreateMapIndexTableAsync<LocalizationSetIndex>(table => table

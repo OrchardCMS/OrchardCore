@@ -111,8 +111,8 @@ internal sealed class AdminListBuilder
             : OrchardCoreConstants.DisplayType.SummaryAdminGrid;
         var source = shape.GetProperty<IEnumerable>("Source");
         var selection = _groupingService?.GetSelection(name);
-        var groups = shape.GetProperty<IReadOnlyList<AdminListGroup>>("Groups");
-        if (groups == null && selection?.Provider != null && source != null)
+        IReadOnlyList<AdminListGroup> groups = null;
+        if (selection?.Provider != null && source != null)
         {
             groups = await selection.Provider.GroupAsync(source, cancellationToken);
         }
@@ -135,7 +135,6 @@ internal sealed class AdminListBuilder
                             ListLayout = layout.ToString(),
                             group.Key,
                             group.Title,
-                            group.TotalCount,
                         }));
                     }
 
