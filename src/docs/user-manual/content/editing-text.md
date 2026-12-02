@@ -151,9 +151,14 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 
 For the parts and fields of content types in general, see [Content types](content-types.md).
 
-## Video
+## Videos
 
 This video writes the body of a content item with the Html and Markdown editors.
 
 <!-- video:html-and-markdown-editors -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3clJc4yscS0" title="Html and Markdown: Write the Body of Your Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps unsafe markup out of content with the HTML sanitizer.
+
+<!-- video:html-sanitizer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6bJC0Vtr94s" title="HTML Sanitizer: Keep Unsafe Markup Out of Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.AuditTrail.Services.Models;
 
@@ -26,8 +27,8 @@ public sealed class UserAuditTrailEventConfiguration : IConfigureOptions<AuditTr
             .WithEvent(LoggedIn, S => S["Logged in"], S => S["A user was successfully logged in."], true)
             .WithEvent(LogInFailed, S => S["Login failed"], S => S["An attempt to login failed."], false) // Intentionally not enabled by default.
             .WithEvent(LogInIsLockedOut, S => S["Login account locked"], S => S["An attempt to login failed because the user is locked out."], true)
-            .WithEvent(Enabled, S => S["Enabled"], S => S["A user was enabled."], true)
-            .WithEvent(Disabled, S => S["Disabled"], S => S["A user was disabled."], true)
+            .WithEvent(Enabled, S => S.Note("Past audit event indicating that a user was enabled; not a current-state badge.")["Enabled"], S => S["A user was enabled."], true)
+            .WithEvent(Disabled, S => S.Note("Past audit event indicating that a user was disabled; not a current-state badge.")["Disabled"], S => S["A user was disabled."], true)
             .WithEvent(Created, S => S["Created"], S => S["A user was created."], true)
             .WithEvent(Updated, S => S["Updated"], S => S["A user was updated."], true)
             .WithEvent(Deleted, S => S["Deleted"], S => S["A user was deleted."], true)

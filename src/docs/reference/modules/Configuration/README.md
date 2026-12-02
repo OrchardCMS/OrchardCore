@@ -383,3 +383,10 @@ If building with the nightly dev builds from the preview package feed, the CI/CD
 The `IShellConfiguration` values stored in the `App_Data` folder, and individual tenants `appsettings.json` files, can also be stored in alternate locations.
 
 Refer to the [Shells Section](../Shells/README.md) for more details on this.
+
+## Video
+
+This video shows how shells and configuration set up each tenant.
+
+<!-- video:shells-and-configuration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cx--9827VjM" title="Shells and Configuration: How Tenants Are Configured" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

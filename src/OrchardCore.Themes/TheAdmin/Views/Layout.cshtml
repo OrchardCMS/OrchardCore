@@ -106,20 +106,24 @@
         <div class="ta-sidebar-backdrop"></div>
 
         <main id="ta-main" class="ta-content" tabindex="-1" style="--oc-notify-offset-top: var(--oc-top-nav-height);">
-            @await RenderSectionAsync("Header", required: false)
-            @await RenderSectionAsync("Messages", required: false)
-            @await RenderSectionAsync("Breadcrumbs", required: false)
-            @if (!adminSettings.DisplayTitlesInTopbar)
-            {
-                @await RenderSectionAsync("Title", required: false)
-            }
-            @await RenderBodyAsync()
+            @* One column for the page: as wide as the scheme's content width, centered, or the whole width (see
+               _layout.scss); the bottom action bar's buttons end where it ends. *@
+            <div class="ta-content-column">
+                @await RenderSectionAsync("Header", required: false)
+                @await RenderSectionAsync("Messages", required: false)
+                @await RenderSectionAsync("Breadcrumbs", required: false)
+                @if (!adminSettings.DisplayTitlesInTopbar)
+                {
+                    @await RenderSectionAsync("Title", required: false)
+                }
+                @await RenderBodyAsync()
+            </div>
         </main>
 
         @await RenderSectionAsync("Footer", required: false)
 
     </div>
-    <div id="confirmRemoveModalMetadata" data-title="@T["Delete"]" data-message="@T["Are you sure you want to remove this element?"]" data-ok-text="@T["Ok"]" data-cancel-text="@T["Cancel"]" data-ok-class="btn-danger" data-cancel-class="btn-secondary"></div>
+    <div id="confirmRemoveModalMetadata" data-title="@Localize(CommonLocalizationSources.Delete)" data-message="@T["Are you sure you want to remove this element?"]" data-ok-text="@Localize(CommonLocalizationSources.Ok)" data-cancel-text="@Localize(CommonLocalizationSources.Cancel)" data-ok-class="btn-danger" data-cancel-class="btn-secondary"></div>
     <resources type="Footer" />
 </body>
 </html>
