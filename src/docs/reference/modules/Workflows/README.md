@@ -1009,7 +1009,7 @@ public sealed class ApproveOrderTask : TaskActivity<ApproveOrderTask>, IActivity
 
 The categories of the built-in activities that several modules share, such as `Content`, `User`, `HTTP`, `Messaging`, `Validation`, `Primitives` or `Control Flow`, are declared once in `ActivityCategoryLocalizationSources`, so an activity of another module listed in one of them returns it, for example `public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Content;`. A base class can declare `CategoryName` for the activities that derive from it, as `ContentActivity`, `UserActivity` and `TenantActivity` do: a static member of the base class implements the interface for the derived classes.
 
-The outcomes of an activity remain `LocalizedString`s, translated by `GetPossibleOutcomes()`: many of them depend on the activity's properties, such as the branches of a fork, and they are listed for the current culture each time.
+The outcomes of an activity remain `LocalizedString`s, translated by `GetPossibleOutcomes()`: many of them depend on the activity's properties, such as the branches of a fork, and they are listed for the current culture each time. Use `ActivityOutcomeLocalizationSources.Done` for a generic completion outcome. Localize it when declaring the available outcome, and return the untranslated key from execution so that existing transitions still match.
 
 The following is an example of a simple task activity implementation that displays a notification:
 
@@ -1063,7 +1063,7 @@ public class NotifyTask : TaskActivity, IActivityDescription
     // Returns the possible outcomes of this activity.
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Outcomes(S["Done"]);
+        return Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
     }
 
     // This is the heart of the activity and actually performs the work to be done.
@@ -1071,7 +1071,7 @@ public class NotifyTask : TaskActivity, IActivityDescription
     {
         var message = await workflowContext.EvaluateExpressionAsync(Message);
         _notifier.Add(NotificationType, H[message]);
-        return Outcomes("Done");
+        return Outcome(ActivityOutcomeLocalizationSources.Done.Value);
     }
 }
 ```
