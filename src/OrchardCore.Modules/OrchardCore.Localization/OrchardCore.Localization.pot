@@ -16,14 +16,14 @@ msgctxt "OrchardCore.Localization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Localization.AdminMenu"
-msgid "Settings"
+#: Drivers/LocalizationSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
+msgid "A culture is required"
 msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
-msgid "A culture is required"
+msgid "Cultures"
 msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs

@@ -52,11 +52,6 @@ msgstr ""
 
 #: Controllers/RemoteClientController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
-msgid "Delete"
-msgstr ""
-
-#: Controllers/RemoteClientController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
 msgid "Remote client created successfully."
 msgstr ""
 
@@ -83,11 +78,6 @@ msgstr ""
 #: Controllers/RemoteClientController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
 msgid "The client name is mandatory."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "Delete"
 msgstr ""
 
 #: Controllers/RemoteInstanceController.cs
@@ -135,14 +125,14 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
 msgid "The url is mandatory."
 msgstr ""
 
-#: Views/RemoteClient.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Buttons.SummaryAdmin"
-msgid "Delete"
+#: Drivers/EditRemoteClientDisplayDriver.cs
+msgctxt "OrchardCore.Deployment.Remote.Drivers.EditRemoteClientDisplayDriver"
+msgid "Credentials"
 msgstr ""
 
-#: Views/RemoteClient.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Buttons.SummaryAdmin"
-msgid "Edit"
+#: Drivers/EditRemoteInstanceDisplayDriver.cs
+msgctxt "OrchardCore.Deployment.Remote.Drivers.EditRemoteInstanceDisplayDriver"
+msgid "Credentials"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.ClientName
@@ -154,37 +144,7 @@ msgstr ""
 
 #: Views/RemoteClient/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Create"
-msgid "Api Key"
-msgstr ""
-
-#: Views/RemoteClient/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/RemoteClient/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Create"
-msgid "Client Name"
-msgstr ""
-
-#: Views/RemoteClient/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Create"
 msgid "Create"
-msgstr ""
-
-#: Views/RemoteClient/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Api Key"
-msgstr ""
-
-#: Views/RemoteClient/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/RemoteClient/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Client Name"
 msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
@@ -197,19 +157,9 @@ msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
 msgid "Remote Clients"
 msgstr ""
 
-#: Views/RemoteClient/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Save"
-msgstr ""
-
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
 msgid "<strong>Nothing here!</strong> There are no remote clients for the moment."
-msgstr ""
-
-#: Views/RemoteClient/Index.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Actions"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -229,22 +179,17 @@ msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Search"
-msgstr ""
-
-#: Views/RemoteClient/Index.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
 msgid "selected"
 msgstr ""
 
-#: Views/RemoteInstance.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Buttons.SummaryAdmin"
-msgid "Delete"
+#: Views/RemoteClientCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
+msgid "Api Key"
 msgstr ""
 
-#: Views/RemoteInstance.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Buttons.SummaryAdmin"
-msgid "Edit"
+#: Views/RemoteClientCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
+msgid "Client Name"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -252,21 +197,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Checkbox.SummaryAdmin"
 msgid "Select {0}"
-msgstr ""
-
-#: Views/RemoteInstance/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Api Key"
-msgstr ""
-
-#: Views/RemoteInstance/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/RemoteInstance/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Client Name"
 msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
@@ -281,32 +211,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Name"
-msgstr ""
-
-#: Views/RemoteInstance/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
 msgid "Remote Instances"
-msgstr ""
-
-#: Views/RemoteInstance/Create.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Url"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Api Key"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Client Name"
 msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
@@ -316,22 +221,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
 msgid "Remote Instances"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/RemoteInstance/Edit.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Url"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -341,17 +231,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/RemoteInstance/Index.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
 msgid "Add Remote Instance"
-msgstr ""
-
-#: Views/RemoteInstance/Index.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Name"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -361,12 +241,22 @@ msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Search"
+msgid "selected"
 msgstr ""
 
-#: Views/RemoteInstance/Index.cshtml
-msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "selected"
+#: Views/RemoteInstanceCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
+msgid "Api Key"
+msgstr ""
+
+#: Views/RemoteInstanceCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
+msgid "Client Name"
+msgstr ""
+
+#: Views/RemoteInstanceGeneral.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceGeneral.Edit"
+msgid "Url"
 msgstr ""
 
 #: Services/RemoteInstanceDeploymentTargetProvider.cs

@@ -12,7 +12,7 @@ namespace OrchardCore.Tests.Functional.Tests.Cms;
 // Exercises view-defined lists, provider overrides, layout preferences and persisted contained-item ordering.
 public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixture>, IClassFixture<AdminListLayoutTestsFixture>
 {
-    // The lists of the features the Blog recipe enables.
+    // The lists of the features the Blog recipe enables, and of the Assisted Templates and Shape Tracing features, enabled by the test.
     private static readonly string[] _lists =
     [
         "/Admin/Users/Index",
@@ -32,10 +32,160 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         "/Admin/Recipes",
         "/Admin/Shortcodes",
         "/Admin/Templates",
+        "/Admin/TemplateSources/Theme",
+        "/Admin/TemplateSources/Theme?Options.AdminTemplates=true",
+        "/Admin/TemplateSources/Feature",
+        "/Admin/TemplateSources/Feature?Options.AdminTemplates=true",
+        "/Admin/TemplateSources/Theme/Alternates?name=Content",
         "/Admin/Features",
+        "/Admin/TheAdmin/Schemes",
     ];
 
     public AdminListLayoutTests(AdminListLayoutTestsFixture fixture) : base(fixture) { }
+
+    [Fact]
+    public async Task ActionsLayout_Menu_LocalizationsSubmenuCreatesAndEditsTranslations()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        var consoleErrors = page.CollectConsoleErrors();
+
+        await page.EnableFeatureAsync(string.Empty, "OrchardCore.ContentLocalization");
+        await page.GotoAndAssertOkAsync("/Admin/Settings/localization");
+        await page.Locator(".localization-settings-wrapper input[name$='SupportedCultures']").WaitForAsync(new() { State = WaitForSelectorState.Attached });
+        await page.Locator(".localization-settings-wrapper").EvaluateAsync(
+            """
+            element => {
+                element.querySelector('input[name$="SupportedCultures"]').value = JSON.stringify(['en-US', 'fr-FR', 'de-DE']);
+                element.querySelector('input[name$="DefaultCulture"]').value = 'en-US';
+            }
+            """);
+        await page.ClickSaveAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        await page.GotoAndAssertOkAsync("/Admin/ContentTypes/AddPartsTo/Article");
+        var part = page.Locator("li.list-group-item").Filter(new() { Has = page.Locator("input[value='LocalizationPart']") });
+        await part.Locator("input[type='checkbox']").CheckAsync();
+        await page.ClickSaveAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/Article/Create");
+        await page.Locator("#TitlePart_Title").FillAsync("Menu localization article");
+        await page.ClickPublishAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        foreach (var layout in new[] { "List", "Grid" })
+        {
+            await page.SetAdminListSettingsAsync(layout, allowUserSelection: false, actionsLayout: "Menu");
+            var actionsSetting = page.GetByLabel("Actions layout", new() { Exact = true });
+            await Assertions.Expect(actionsSetting.Locator("xpath=ancestor::fieldset[1]/legend")).ToHaveTextAsync("Appearance");
+
+            await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+            var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item")
+                .Filter(new() { HasText = "Menu localization article" });
+            var actions = row.Locator(".admin-list-actions-menu");
+            var toggle = actions.Locator(":scope > button");
+            var localizations = actions.Locator("button.localizations");
+            var createFrench = actions.Locator("a[title='Create French (France)']");
+            var editFrench = actions.Locator("a[title='Edit French (France)']");
+
+            await toggle.ClickAsync();
+            await localizations.ClickAsync();
+            await Assertions.Expect(toggle).ToHaveAttributeAsync("aria-expanded", "true");
+            await Assertions.Expect(actions.Locator("a[title='Create German (Germany)']")).ToBeVisibleAsync();
+
+            await localizations.ClickAsync();
+            await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
+            await Assertions.Expect(toggle).ToHaveAttributeAsync("aria-expanded", "true");
+
+            await localizations.PressAsync("ArrowDown");
+            await Assertions.Expect(actions.Locator(".localizations + .dropdown-menu a").First).ToBeFocusedAsync();
+            await page.Keyboard.PressAsync("Escape");
+            await Assertions.Expect(localizations).ToBeFocusedAsync();
+            await Assertions.Expect(toggle).ToHaveAttributeAsync("aria-expanded", "true");
+
+            await localizations.ClickAsync();
+            await toggle.ClickAsync();
+            await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
+            await toggle.ClickAsync();
+            await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
+            await localizations.ClickAsync();
+
+            if (layout == "List")
+            {
+                await createFrench.ClickAsync();
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await page.Locator("#TitlePart_Title").FillAsync("French localization article");
+                await page.ClickPublishAsync();
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+            }
+            else
+            {
+                await editFrench.ClickAsync();
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await Assertions.Expect(page.Locator("#TitlePart_Title")).ToHaveValueAsync("French localization article");
+            }
+        }
+
+        await AssertMenuStaysBelowTheTopBarAsync(page);
+        await page.SetAdminListSettingsAsync("List", allowUserSelection: false, actionsLayout: "Buttons");
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        await page.Locator(".localizations").First.ClickAsync();
+        await Assertions.Expect(page.Locator(".localizations").First).ToHaveAttributeAsync("aria-expanded", "true");
+        await Assertions.Expect(page.Locator(".localizations + .dropdown-menu.show a").First).ToBeVisibleAsync();
+
+        Assert.Empty(consoleErrors);
+        await page.CloseAsync();
+    }
+
+    // Expanding the Localizations submenu makes its menu taller. When the taller menu no longer fits below its toggle
+    // but still fits above it, as long as it may slide under the fixed top bar, it must stay below: nothing under the
+    // top bar can be clicked, and the page cannot scroll to reveal it. The squeeze is measured, not hard coded, so it
+    // does not depend on the fonts or the height of the runner.
+    private static async Task AssertMenuStaysBelowTheTopBarAsync(IPage page)
+    {
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item")
+            .Filter(new() { HasText = "Menu localization article" });
+        var actions = row.Locator(".admin-list-actions-menu");
+        var toggle = actions.Locator(":scope > button");
+        var menu = actions.Locator(":scope > .dropdown-menu");
+        var localizations = actions.Locator("button.localizations");
+        var originalViewport = page.ViewportSize;
+
+        await toggle.ClickAsync();
+        await localizations.ClickAsync();
+        var menuBox = await menu.BoundingBoxAsync();
+        await toggle.ClickAsync();
+        await Assertions.Expect(menu).Not.ToBeVisibleAsync();
+        await page.EvaluateAsync("() => window.scrollTo(0, 0)");
+
+        var topBarBox = await page.Locator(".ta-navbar-top").BoundingBoxAsync();
+        var toggleBox = await toggle.BoundingBoxAsync();
+
+        // Make the expanded menu fit above the toggle with only half of the top bar to spare: push the toggle down
+        // when the menu is too tall for the room above it, and stretch the menu when there is more room than it needs.
+        // Then size the viewport so the menu does not fit below the toggle.
+        const int popperOffset = 2;
+        var spare = topBarBox.Height / 2;
+        var shift = Math.Max(0, menuBox.Height + spare + popperOffset - toggleBox.Y);
+        var toggleTop = toggleBox.Y + shift;
+        var menuHeight = toggleTop - popperOffset - spare;
+        await page.AddStyleTagAsync(new()
+        {
+            Content = FormattableString.Invariant($".admin-list {{ margin-top: {shift}px }} .admin-list-actions-menu > .dropdown-menu {{ min-height: {menuHeight}px }}"),
+        });
+        await page.SetViewportSizeAsync(originalViewport.Width, (int)(toggleTop + toggleBox.Height + (menuHeight / 2)));
+
+        await toggle.ClickAsync();
+        await localizations.ClickAsync();
+        await Assertions.Expect(menu).ToHaveAttributeAsync("data-popper-placement", new Regex("^bottom"));
+
+        await localizations.ClickAsync();
+        await Assertions.Expect(localizations).ToHaveAttributeAsync("aria-expanded", "false");
+
+        await page.SetViewportSizeAsync(originalViewport.Width, originalViewport.Height);
+    }
 
     [Fact]
     public async Task LayoutSelector_UserPicksGrid_ListRendersViewDefinedColumnsAndKeepsTheChoice()
@@ -130,6 +280,8 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.LoginAsync();
         var consoleErrors = page.CollectConsoleErrors();
 
+        await page.EnableFeatureAsync(string.Empty, "OrchardCore.Templates.Assisted");
+        await page.EnableFeatureAsync(string.Empty, "OrchardCore.Templates.ShapeTracing");
         await page.SetAdminListSettingsAsync("Grid", allowUserSelection: false);
 
         foreach (var url in _lists)
@@ -189,6 +341,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
         var consoleErrors = page.CollectConsoleErrors();
+
+        // The features are enabled with the row actions in a dropdown, as another test of the shared site may leave them.
+        await page.SetAdminListSettingsAsync("Grid", allowUserSelection: false, actionsLayout: "Menu");
         string[] features =
         [
             "OrchardCore.BackgroundTasks",
@@ -199,6 +354,8 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             "OrchardCore.Tenants",
             "OrchardCore.Sitemaps",
             "OrchardCore.Workflows",
+            "OrchardCore.DataPipelines",
+            "OrchardCore.Secrets",
         ];
         foreach (var feature in features)
         {
@@ -224,6 +381,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             "/Admin/SitemapsCache/List",
             "/Admin/Workflows/Types",
             $"/Admin/Workflows/Types/{workflowTypeId}/Instances/Index",
+            "/Admin/DataPipelines",
+            "/Admin/DataPipelines/Runs",
+            "/Admin/Secrets/Index",
         ];
         string[] layouts = ["List", "Grid"];
         foreach (var layout in layouts)
@@ -315,7 +475,8 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
                         const name = [...cell.classList].find(c => c.startsWith('admin-list-column-'));
                         const content = cell.cloneNode(true);
                         content.querySelectorAll('.admin-list-grid-label').forEach(label => label.remove());
-                        const filled = content.textContent.trim().length > 0 || content.querySelector('input, button, a, img, i, svg, select') !== null;
+                        // An element with role="img" is content too, e.g. a swatch drawn by its styles with no text.
+                        const filled = content.textContent.trim().length > 0 || content.querySelector('input, button, a, img, i, svg, select, [role="img"]') !== null;
                         columns.set(name, columns.get(name) === true || filled);
                     }
                 }

@@ -7,11 +7,14 @@ using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentTypes.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Editors;
 
 public sealed class ContentTypeSettingsDisplayDriver : ContentTypeDefinitionDisplayDriver
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private static readonly ContentTypeDefinitionDriverOptions s_defaultOptions = new();
     private readonly IStereotypeService _stereotypeService;
     private readonly IContentDefinitionManager _contentDefinitionManager;
@@ -23,30 +26,35 @@ public sealed class ContentTypeSettingsDisplayDriver : ContentTypeDefinitionDisp
         IStringLocalizer<ContentTypeSettingsDisplayDriver> stringLocalizer,
         IOptions<ContentTypeDefinitionOptions> options,
         IStereotypeService stereotypeService,
-        IContentDefinitionManager contentDefinitionManager)
+        IContentDefinitionManager contentDefinitionManager,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
         _options = options.Value;
         _stereotypeService = stereotypeService;
         _contentDefinitionManager = contentDefinitionManager;
     }
 
-    public override IDisplayResult Edit(ContentTypeDefinition contentTypeDefinition, BuildEditorContext context)
+    public override async Task<IDisplayResult> EditAsync(ContentTypeDefinition contentTypeDefinition, BuildEditorContext context)
     {
-        return Initialize<ContentTypeSettingsViewModel>("ContentTypeSettings_Edit", async model =>
+        var settings = contentTypeDefinition.GetSettings<ContentTypeSettings>();
+        var options = await GetOptionsAsync(contentTypeDefinition, settings.Stereotype);
+
+        var results = new List<IDisplayResult>
         {
-            var settings = contentTypeDefinition.GetSettings<ContentTypeSettings>();
-            model.Creatable = settings.Creatable;
-            model.Listable = settings.Listable;
-            model.Draftable = settings.Draftable;
-            model.Versionable = settings.Versionable;
-            model.Securable = settings.Securable;
-            model.Stereotype = settings.Stereotype;
-            model.Description = settings.Description;
-            model.Category = settings.Category;
-            model.ThumbnailPath = settings.ThumbnailPath;
-            model.Options = await GetOptionsAsync(contentTypeDefinition, settings.Stereotype);
-        }).Location("Content:5");
+            Initialize<ContentTypeSettingsViewModel>("ContentTypeSettings_Edit", model => PopulateViewModel(model, settings, options))
+                .Location(l => l.Zone("Content", "5").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+        };
+
+        // The behavior card is only rendered when at least one of its options can be changed.
+        if (options.ShowCreatable || options.ShowListable || options.ShowDraftable || options.ShowVersionable || options.ShowSecurable)
+        {
+            results.Add(Initialize<ContentTypeSettingsViewModel>("ContentTypeSettingsBehavior_Edit", model => PopulateViewModel(model, settings, options))
+                .Location(l => l.Zone("Content", "5").Card(S["Behavior"], "15")));
+        }
+
+        return Combine(results);
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeDefinition contentTypeDefinition, UpdateTypeEditorContext context)
@@ -66,11 +74,27 @@ public sealed class ContentTypeSettingsDisplayDriver : ContentTypeDefinitionDisp
             context.Updater.ModelState.AddModelError(nameof(ContentTypeSettingsViewModel.Stereotype), S["The stereotype should be alphanumeric."]);
         }
 
-        var options = await GetOptionsAsync(contentTypeDefinition, stereotype);
+        // Apply the settings the editor showed, which depend on the stereotype the type had when the editor was built.
+        // The options of the posted stereotype would ignore the settings cleared in the same save.
+        var options = await GetOptionsAsync(contentTypeDefinition, contentTypeDefinition.GetSettings<ContentTypeSettings>().Stereotype);
 
         Apply(context, model, options);
 
-        return Edit(contentTypeDefinition, context);
+        return await EditAsync(contentTypeDefinition, context);
+    }
+
+    private static void PopulateViewModel(ContentTypeSettingsViewModel model, ContentTypeSettings settings, ContentTypeDefinitionDriverOptions options)
+    {
+        model.Creatable = settings.Creatable;
+        model.Listable = settings.Listable;
+        model.Draftable = settings.Draftable;
+        model.Versionable = settings.Versionable;
+        model.Securable = settings.Securable;
+        model.Stereotype = settings.Stereotype;
+        model.Description = settings.Description;
+        model.Category = settings.Category;
+        model.ThumbnailPath = settings.ThumbnailPath;
+        model.Options = options;
     }
 
     private static void Apply(UpdateTypeEditorContext context, ContentTypeSettingsViewModel model, ContentTypeDefinitionDriverOptions options)

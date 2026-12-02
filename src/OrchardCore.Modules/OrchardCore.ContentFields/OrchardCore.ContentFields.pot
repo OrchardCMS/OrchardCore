@@ -435,11 +435,6 @@ msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Cancel"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
 msgid "Default value"
 msgstr ""
 
@@ -465,26 +460,6 @@ msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "No result found"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "No values found"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Not enabled"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Not published"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
 msgid "OK"
 msgstr ""
 
@@ -500,22 +475,7 @@ msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
 msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Remove"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
 msgid "Remove element from list"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Select"
-msgstr ""
-
-#: Services/ContentFieldsJSLocalizer.cs
-msgctxt "OrchardCore.ContentFields.Services.ContentFieldsJSLocalizer"
-msgid "Type to search"
 msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
@@ -542,7 +502,17 @@ msgstr ""
 
 #: Settings/HtmlFieldMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldMonacoEditorSettingsDriver"
+msgid "Editor"
+msgstr ""
+
+#: Settings/HtmlFieldMonacoEditorSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
+msgstr ""
+
+#: Settings/HtmlFieldTrumbowygEditorSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldTrumbowygEditorSettingsDriver"
+msgid "Editor"
 msgstr ""
 
 #: Settings/HtmlFieldTrumbowygEditorSettingsDriver.cs
@@ -555,9 +525,24 @@ msgctxt "OrchardCore.ContentFields.Settings.MultiTextFieldSettingsDriver"
 msgid "The options are written in an incorrect format."
 msgstr ""
 
+#: Settings/TextFieldHeaderDisplaySettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Settings.TextFieldHeaderDisplaySettingsDriver"
+msgid "Display mode"
+msgstr ""
+
+#: Settings/TextFieldMonacoEditorSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Settings.TextFieldMonacoEditorSettingsDriver"
+msgid "Editor"
+msgstr ""
+
 #: Settings/TextFieldMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.TextFieldMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
+msgstr ""
+
+#: Settings/TextFieldPredefinedListEditorSettingsDriver.cs
+msgctxt "OrchardCore.ContentFields.Settings.TextFieldPredefinedListEditorSettingsDriver"
+msgid "Editor"
 msgstr ""
 
 #: Settings/TextFieldPredefinedListEditorSettingsDriver.cs
@@ -624,16 +609,6 @@ msgctxt "OrchardCore.ContentFields.Views.BooleanField-Switch.Option"
 msgid "Switch"
 msgstr ""
 
-#: Views/BooleanField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.BooleanField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/BooleanField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.BooleanField.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/BooleanFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.BooleanFieldSettings.Edit"
 msgid "Default value is true"
@@ -669,14 +644,26 @@ msgctxt "OrchardCore.ContentFields.Views.ContentPickerField"
 msgid "No content items."
 msgstr ""
 
-#: Views/ContentPickerField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.DisplayOption"
-msgid "Standard"
+#: Views/ContentPickerField.DetailAdmin.cshtml
+msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.DetailAdmin"
+msgid "No content items."
 msgstr ""
 
-#: Views/ContentPickerField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.Option"
-msgid "Standard"
+#. Format arguments: {0}: "{0}"
+#: Views/ContentPickerField.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.Edit"
+msgid "No results match {0}"
+msgstr ""
+
+#: Views/ContentPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.Edit"
+msgid "Not published"
+msgstr ""
+
+#: Views/ContentPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.ContentPickerField.Edit"
+msgid "Type to search"
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -692,11 +679,6 @@ msgstr ""
 #: Views/ContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
 msgid "Contained Content Types"
-msgstr ""
-
-#: Views/ContentPickerFieldSettings.Edit.cshtml
-msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
-msgid "Content Types"
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -774,16 +756,6 @@ msgctxt "OrchardCore.ContentFields.Views.DateField-Localized.Option"
 msgid "Localized"
 msgstr ""
 
-#: Views/DateField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.DateField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/DateField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.DateField.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/DateFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.DateFieldSettings.Edit"
 msgid "Hint"
@@ -802,16 +774,6 @@ msgstr ""
 #: Views/DateFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.DateFieldSettings.Edit"
 msgid "Whether a value is required."
-msgstr ""
-
-#: Views/DateTimeField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.DateTimeField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/DateTimeField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.DateTimeField.Option"
-msgid "Standard"
 msgstr ""
 
 #: Views/DateTimeFieldSettings.Edit.cshtml
@@ -854,16 +816,6 @@ msgctxt "OrchardCore.ContentFields.Views.HtmlField-Wysiwyg.Option"
 msgid "Wysiwyg editor"
 msgstr ""
 
-#: Views/HtmlField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.HtmlField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/HtmlField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.HtmlField.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/HtmlFieldMonacoEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldMonacoEditorSettings.Edit"
 msgid "Documentation for options"
@@ -882,11 +834,6 @@ msgstr ""
 #: Views/HtmlFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldSettings.Edit"
 msgid "Sanitize Html"
-msgstr ""
-
-#: Views/HtmlFieldSettings.Edit.cshtml
-msgctxt "OrchardCore.ContentFields.Views.HtmlFieldSettings.Edit"
-msgid "See documentation"
 msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml
@@ -917,11 +864,6 @@ msgstr ""
 #: Views/HtmlFieldTrumbowygEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldTrumbowygEditorSettings.Edit"
 msgid "Whether the url is used when selected from Insert Media (By default, the Shortcode is inserted)."
-msgstr ""
-
-#: Views/LinkField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.LinkField.DisplayOption"
-msgid "Standard"
 msgstr ""
 
 #: Views/LinkField.Edit.cshtml
@@ -1094,24 +1036,31 @@ msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField"
 msgid "No content items."
 msgstr ""
 
-#: Views/LocalizationSetContentPickerField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.DisplayOption"
-msgid "Standard"
+#: Views/LocalizationSetContentPickerField.DetailAdmin.cshtml
+msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.DetailAdmin"
+msgid "No content items."
 msgstr ""
 
-#: Views/LocalizationSetContentPickerField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.Option"
-msgid "Standard"
+#. Format arguments: {0}: "{0}"
+#: Views/LocalizationSetContentPickerField.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.Edit"
+msgid "No results match {0}"
+msgstr ""
+
+#: Views/LocalizationSetContentPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.Edit"
+msgid "Not published"
+msgstr ""
+
+#: Views/LocalizationSetContentPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerField.Edit"
+msgid "Type to search"
 msgstr ""
 
 #: Views/LocalizationSetContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerFieldSettings.Edit"
 msgid "Allow multiple"
-msgstr ""
-
-#: Views/LocalizationSetContentPickerFieldSettings.Edit.cshtml
-msgctxt "OrchardCore.ContentFields.Views.LocalizationSetContentPickerFieldSettings.Edit"
-msgid "Content Types"
 msgstr ""
 
 #: Views/LocalizationSetContentPickerFieldSettings.Edit.cshtml
@@ -1154,19 +1103,26 @@ msgctxt "OrchardCore.ContentFields.Views.MultiTextField-CheckboxList.Option"
 msgid "Checkbox List"
 msgstr ""
 
+#. Format arguments: {0}: "{0}"
+#: Views/MultiTextField-Picker.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Views.MultiTextField-Picker.Edit"
+msgid "No values match {0}"
+msgstr ""
+
+#: Views/MultiTextField-Picker.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.MultiTextField-Picker.Edit"
+msgid "Type to search"
+msgstr ""
+
 #: Views/MultiTextField-Picker.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.MultiTextField-Picker.Option"
 msgid "Picker"
 msgstr ""
 
-#: Views/MultiTextField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.MultiTextField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/MultiTextField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.MultiTextField.Option"
-msgid "Standard"
+#: Views/MultiTextField.DetailAdmin.cshtml
+msgctxt "OrchardCore.ContentFields.Views.MultiTextField.DetailAdmin"
+msgid ", "
 msgstr ""
 
 #: Views/MultiTextFieldSettings.Edit.cshtml
@@ -1217,11 +1173,6 @@ msgstr ""
 #: Views/NumericField-Spinner.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.NumericField-Spinner.Option"
 msgid "Spinner"
-msgstr ""
-
-#: Views/NumericField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.NumericField.DisplayOption"
-msgid "Standard"
 msgstr ""
 
 #: Views/NumericField.Option.cshtml
@@ -1352,16 +1303,6 @@ msgstr ""
 #: Views/TextField-Url.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-Url.Option"
 msgid "Url"
-msgstr ""
-
-#: Views/TextField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.TextField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/TextField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.TextField.Option"
-msgid "Standard"
 msgstr ""
 
 #: Views/TextFieldHeaderDisplaySettings.Edit.cshtml
@@ -1504,16 +1445,6 @@ msgctxt "OrchardCore.ContentFields.Views.TextFieldSettings.Edit"
 msgid "Whether a value is required."
 msgstr ""
 
-#: Views/TimeField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.TimeField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/TimeField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.TimeField.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/TimeFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TimeFieldSettings.Edit"
 msgid "For seconds use a divisor of 60 e.g. '15', for ms a decimal equal to a divisor of 1000 divided by 1000 e.g. '0.250'."
@@ -1559,19 +1490,36 @@ msgctxt "OrchardCore.ContentFields.Views.UserPickerField-UserNames.Display"
 msgid "No users."
 msgstr ""
 
+#: Views/UserPickerField-UserNames.Display.DetailAdmin.cshtml
+msgctxt "OrchardCore.ContentFields.Views.UserPickerField-UserNames.Display.DetailAdmin"
+msgid "No users."
+msgstr ""
+
 #: Views/UserPickerField-UserNames.DisplayOption.cshtml
 msgctxt "OrchardCore.ContentFields.Views.UserPickerField-UserNames.DisplayOption"
 msgid "User Names"
 msgstr ""
 
-#: Views/UserPickerField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.UserPickerField.DisplayOption"
-msgid "Standard"
+#: Views/UserPickerField.DetailAdmin.cshtml
+msgctxt "OrchardCore.ContentFields.Views.UserPickerField.DetailAdmin"
+msgid "No users."
 msgstr ""
 
-#: Views/UserPickerField.Option.cshtml
-msgctxt "OrchardCore.ContentFields.Views.UserPickerField.Option"
-msgid "Standard"
+#. Format arguments: {0}: "{0}"
+#: Views/UserPickerField.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.ContentFields.Views.UserPickerField.Edit"
+msgid "No results match {0}"
+msgstr ""
+
+#: Views/UserPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.UserPickerField.Edit"
+msgid "Not enabled"
+msgstr ""
+
+#: Views/UserPickerField.Edit.cshtml
+msgctxt "OrchardCore.ContentFields.Views.UserPickerField.Edit"
+msgid "Type to search"
 msgstr ""
 
 #: Views/UserPickerFieldSettings.Edit.cshtml
@@ -1632,11 +1580,6 @@ msgstr ""
 #: Views/UserPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.UserPickerFieldSettings.Edit"
 msgid "Whether to ensure at least one element is selected."
-msgstr ""
-
-#: Views/YoutubeField.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.YoutubeField.DisplayOption"
-msgid "Standard"
 msgstr ""
 
 #: Views/YoutubeFieldSetting.Edit.cshtml

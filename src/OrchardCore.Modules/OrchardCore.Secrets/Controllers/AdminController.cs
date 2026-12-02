@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Microsoft.AspNetCore.Authorization;
@@ -9,6 +10,7 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
@@ -19,6 +21,8 @@ namespace OrchardCore.Secrets.Controllers;
 [Admin("Secrets/{action}/{name?}", "Secrets{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string OptionsSearch = "Options.Search";
     private const string OptionsStatus = "Options.Status";
     private const string OptionsType = "Options.Type";
@@ -29,6 +33,8 @@ public sealed class AdminController : Controller
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
+    private readonly IDisplayManager<SecretEditViewModel> _secretDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -41,8 +47,12 @@ public sealed class AdminController : Controller
         IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<AdminController> stringLocalizer,
-        IHtmlLocalizer<AdminController> htmlLocalizer)
+        IHtmlLocalizer<AdminController> htmlLocalizer,
+        IDisplayManager<SecretEditViewModel> secretDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _secretManager = secretManager;
         _secretTypeProviders = secretTypeProviders;
         _authorizationService = authorizationService;
@@ -51,6 +61,8 @@ public sealed class AdminController : Controller
         _pagerOptions = pagerOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
+        _secretDisplayManager = secretDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
     }
 
     public async Task<IActionResult> Index(SecretIndexOptions options, PagerParameters pagerParameters)
@@ -62,6 +74,7 @@ public sealed class AdminController : Controller
 
         options ??= new SecretIndexOptions();
 
+        var canManage = await _authorizationService.AuthorizeAsync(User, SecretsPermissions.ManageSecrets);
         var providers = _secretTypeProviders.ToList();
 
         var allSecrets = (await _secretManager.GetSecretInfosAsync())
@@ -69,7 +82,7 @@ public sealed class AdminController : Controller
             {
                 var type = GetSimpleTypeName(info.Type);
 
-                return new SecretEntryViewModel
+                return new SecretListEntry
                 {
                     Name = info.Name,
                     Store = info.Store,
@@ -79,11 +92,12 @@ public sealed class AdminController : Controller
                     CreatedUtc = info.CreatedUtc,
                     UpdatedUtc = info.UpdatedUtc,
                     ExpiresUtc = info.ExpiresUtc,
+                    CanManage = canManage,
                 };
             })
             .ToList();
 
-        IEnumerable<SecretEntryViewModel> secrets = allSecrets;
+        IEnumerable<SecretListEntry> secrets = allSecrets;
 
         if (!string.IsNullOrWhiteSpace(options.Search))
         {
@@ -137,14 +151,26 @@ public sealed class AdminController : Controller
 
         options.BulkActions =
         [
-            new SelectListItem(S["Delete"], nameof(SecretsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SecretsBulkAction.Remove)),
         ];
 
         var model = new SecretIndexViewModel
         {
-            Secrets = filtered.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
             Options = options,
-            Pager = await _shapeFactory.PagerAsync(pager, filtered.Count, routeData),
+
+            // The AdminList shape renders the secrets with the configured layout (List, Grid) and actions layout
+            // (Buttons, Menu); the expiration and type filters sit at the end of its toolbar.
+            List = new AdminListContext<SecretListEntry>
+            {
+                Source = filtered.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
+                Pager = await _shapeFactory.PagerAsync(pager, filtered.Count, routeData),
+                BulkActions = canManage ? options.BulkActions : [],
+                ShowSelectAll = canManage,
+                ToolbarActions = await _shapeFactory.CreateAsync("SecretsFilters", Arguments.From(new
+                {
+                    Options = options,
+                })),
+            },
             ExpiredCount = allSecrets.Count(secret => secret.IsExpired),
             ExpiringCount = allSecrets.Count(secret => secret.IsExpiringSoon),
             AvailableTypes = providers.Select(p => new SecretTypeViewModel
@@ -252,6 +278,8 @@ public sealed class AdminController : Controller
         };
         model.Store = model.AvailableStores.FirstOrDefault();
 
+        model.Editor = await _secretDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(nameof(Edit), model);
     }
 
@@ -291,6 +319,15 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
+        model.IsNew = true;
+        model.SecretTypeDisplayName = provider.DisplayName;
+        model.AvailableStores = _secretManager.GetStores()
+            .Where(s => !s.IsReadOnly)
+            .Select(s => s.Name)
+            .ToList();
+
+        model.Editor = await _secretDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         // Check if secret already exists
         var infos = await _secretManager.GetSecretInfosAsync();
         if (infos.Any(info => info.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase)))
@@ -313,13 +350,6 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["Secret created successfully."]);
             return RedirectToAction(nameof(Index));
         }
-
-        model.IsNew = true;
-        model.SecretTypeDisplayName = provider.DisplayName;
-        model.AvailableStores = _secretManager.GetStores()
-            .Where(s => !s.IsReadOnly)
-            .Select(s => s.Name)
-            .ToList();
 
         return View(nameof(Edit), model);
     }
@@ -375,6 +405,8 @@ public sealed class AdminController : Controller
         // Populate type-specific fields from secret
         PopulateModelFromSecret(model, secret);
 
+        model.Editor = await _secretDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -408,6 +440,15 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
+        model.SecretTypeDisplayName = provider.DisplayName;
+        model.IsNew = false;
+        model.AvailableStores = _secretManager.GetStores()
+            .Where(s => !s.IsReadOnly)
+            .Select(s => s.Name)
+            .ToList();
+
+        model.Editor = await _secretDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         // Validate type-specific requirements
         ValidateSecretModel(model, existingSecret);
 
@@ -423,13 +464,6 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["Secret updated successfully."]);
             return RedirectToAction(nameof(Index));
         }
-
-        model.SecretTypeDisplayName = provider.DisplayName;
-        model.IsNew = false;
-        model.AvailableStores = _secretManager.GetStores()
-            .Where(s => !s.IsReadOnly)
-            .Select(s => s.Name)
-            .ToList();
 
         return View(model);
     }

@@ -59,27 +59,7 @@ msgctxt "OrchardCore.Menu.Services.MenuItemStereotypesProvider"
 msgid "Menu Item"
 msgstr ""
 
-#: Services/MenuJSLocalizer.cs
-msgctxt "OrchardCore.Menu.Services.MenuJSLocalizer"
-msgid "No result found"
-msgstr ""
-
-#: Services/MenuJSLocalizer.cs
-msgctxt "OrchardCore.Menu.Services.MenuJSLocalizer"
-msgid "Remove"
-msgstr ""
-
-#: Services/MenuJSLocalizer.cs
-msgctxt "OrchardCore.Menu.Services.MenuJSLocalizer"
-msgid "Select"
-msgstr ""
-
-#: Services/MenuJSLocalizer.cs
-msgctxt "OrchardCore.Menu.Services.MenuJSLocalizer"
-msgid "Type to search"
-msgstr ""
-
-#. Format arguments: {0}: menu?.DisplayText
+#. Format arguments: {0}: menuDisplayText
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Create"
@@ -98,7 +78,14 @@ msgctxt "OrchardCore.Menu.Views.Admin.Create"
 msgid "New {0}"
 msgstr ""
 
-#. Format arguments: {0}: localizedTypeDisplayName, menu?.DisplayText
+#. Format arguments: {0}: menuDisplayText
+#: Views/Admin/Create.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Menu.Views.Admin.Create"
+msgid "You are editing a draft of the <strong>{0}</strong> menu. Visitors won't see your changes until the menu is published."
+msgstr ""
+
+#. Format arguments: {0}: localizedTypeDisplayName, menuDisplayText
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Edit"
@@ -110,14 +97,16 @@ msgctxt "OrchardCore.Menu.Views.Admin.Edit"
 msgid "Manage Content"
 msgstr ""
 
-#: Views/ContentMenuItemPart.Edit.cshtml
-msgctxt "OrchardCore.Menu.Views.ContentMenuItemPart.Edit"
-msgid "Check content permissions"
+#. Format arguments: {0}: menuDisplayText
+#: Views/Admin/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Menu.Views.Admin.Edit"
+msgid "You are editing a draft of the <strong>{0}</strong> menu. Visitors won't see your changes until the menu is published."
 msgstr ""
 
 #: Views/ContentMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.ContentMenuItemPart.Edit"
-msgid "Name"
+msgid "Check content permissions"
 msgstr ""
 
 #: Views/ContentMenuItemPart.Edit.cshtml
@@ -138,11 +127,6 @@ msgstr ""
 #: Views/HtmlMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
 msgid "Html"
-msgstr ""
-
-#: Views/HtmlMenuItemPart.Edit.cshtml
-msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Edit.cshtml
@@ -197,17 +181,7 @@ msgstr ""
 
 #: Views/HtmlMenuItemPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPartSettings.Edit"
-msgid "See documentation"
-msgstr ""
-
-#: Views/HtmlMenuItemPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPartSettings.Edit"
 msgid "Whether the Html is sanitized to prevent custom scripts."
-msgstr ""
-
-#: Views/LinkMenuItemPart.Edit.cshtml
-msgctxt "OrchardCore.Menu.Views.LinkMenuItemPart.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/LinkMenuItemPart.Edit.cshtml
@@ -260,19 +234,21 @@ msgctxt "OrchardCore.Menu.Views.MenuItem.Admin"
 msgid "Add"
 msgstr ""
 
-#: Views/MenuItem.Admin.cshtml
-msgctxt "OrchardCore.Menu.Views.MenuItem.Admin"
-msgid "Delete"
-msgstr ""
-
-#: Views/MenuItem.Admin.cshtml
-msgctxt "OrchardCore.Menu.Views.MenuItem.Admin"
-msgid "Edit"
-msgstr ""
-
 #: Views/MenuItem.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuItem.Thumbnail"
 msgid "Add"
+msgstr ""
+
+#: Views/MenuItemEditorActions.cshtml
+msgctxt "OrchardCore.Menu.Views.MenuItemEditorActions"
+msgid "Save Menu Item"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/MenuItemPermissionPart.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Menu.Views.MenuItemPermissionPart.Edit"
+msgid "No permissions match {0}"
 msgstr ""
 
 #: Views/MenuItemPermissionPart.Edit.cshtml
@@ -285,6 +261,11 @@ msgctxt "OrchardCore.Menu.Views.MenuItemPermissionPart.Edit"
 msgid "The permissions required to display this menu item (optional)."
 msgstr ""
 
+#: Views/MenuItemPermissionPart.Edit.cshtml
+msgctxt "OrchardCore.Menu.Views.MenuItemPermissionPart.Edit"
+msgid "Type to search"
+msgstr ""
+
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
 msgid "Add Menu Item"
@@ -293,11 +274,6 @@ msgstr ""
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
 msgid "Available Menu Items"
-msgstr ""
-
-#: Views/MenuPart.Edit.cshtml
-msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
-msgid "Cancel"
 msgstr ""
 
 #: Views/MenuPart.Edit.cshtml

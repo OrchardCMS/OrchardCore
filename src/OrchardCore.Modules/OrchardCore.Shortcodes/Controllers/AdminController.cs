@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -26,6 +27,8 @@ namespace OrchardCore.Shortcodes.Controllers;
 [Feature("OrchardCore.Shortcodes.Templates")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -35,6 +38,8 @@ public sealed class AdminController : Controller
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
     private readonly IHtmlSanitizerService _htmlSanitizerService;
+    private readonly IDisplayManager<ShortcodeTemplateViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -48,9 +53,13 @@ public sealed class AdminController : Controller
         IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
-        IHtmlSanitizerService htmlSanitizerService
-        )
+        IHtmlSanitizerService htmlSanitizerService,
+        IDisplayManager<ShortcodeTemplateViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _shortcodeTemplatesManager = shortcodeTemplatesManager;
         _liquidTemplateManager = liquidTemplateManager;
@@ -60,6 +69,8 @@ public sealed class AdminController : Controller
         S = stringLocalizer;
         H = htmlLocalizer;
         _htmlSanitizerService = htmlSanitizerService;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
     }
 
     [Admin("Shortcodes", "Shortcodes.Index")]
@@ -107,7 +118,7 @@ public sealed class AdminController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the templates with the configured layout (List, Grid, ...).
@@ -136,7 +147,11 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        return View(new ShortcodeTemplateViewModel());
+        var model = new ShortcodeTemplateViewModel();
+
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost, ActionName(nameof(Create))]
@@ -146,6 +161,8 @@ public sealed class AdminController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -227,6 +244,8 @@ public sealed class AdminController : Controller
             Categories = template.Categories,
         };
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -244,6 +263,8 @@ public sealed class AdminController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

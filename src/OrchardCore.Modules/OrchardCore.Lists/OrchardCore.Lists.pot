@@ -16,6 +16,11 @@ msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
 msgid "Invalid Content type provided."
 msgstr ""
 
+#: AdminNodes/ListsAdminNodeDriver.cs
+msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
+msgid "Lists"
+msgstr ""
+
 #: GraphQL/ContainedInputObjectType.cs
 msgctxt "OrchardCore.Lists.GraphQL.ContainedInputObjectType"
 msgid "the content item id of the parent list of the content item to filter"
@@ -154,11 +159,6 @@ msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.Lists.Views.Items.ListsAdminNode.Fields.TreeEdit"
-msgid "Lists"
-msgstr ""
-
-#: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
-msgctxt "OrchardCore.Lists.Views.Items.ListsAdminNode.Fields.TreeEdit"
 msgid "Pick an icon"
 msgstr ""
 
@@ -187,16 +187,6 @@ msgctxt "OrchardCore.Lists.Views.ListPart"
 msgid "The list is empty"
 msgstr ""
 
-#: Views/ListPart.DisplayOption.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPart.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/ListPartDetailAdmin.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
-msgid "Actions"
-msgstr ""
-
 #: Views/ListPartDetailAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
 msgid "Last modified"
@@ -205,11 +195,6 @@ msgstr ""
 #: Views/ListPartDetailAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
 msgid "Please specify at least one contained content type."
-msgstr ""
-
-#: Views/ListPartDetailAdmin.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
-msgid "Status"
 msgstr ""
 
 #: Views/ListPartDetailAdmin.cshtml
@@ -250,11 +235,6 @@ msgstr ""
 #: Views/ListPartDetailAdminSearchPanel.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdminSearchPanel"
 msgid "Owned by me"
-msgstr ""
-
-#: Views/ListPartDetailAdminSearchPanel.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdminSearchPanel"
-msgid "Search"
 msgstr ""
 
 #: Views/ListPartFeed.Edit.cshtml

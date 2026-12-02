@@ -465,3 +465,45 @@ All OpenID Connect settings can be configured using the generic `Settings` recip
 | `DisableTokenTypeValidation` | Boolean | Whether to disable access token type validation.                      |
 | `Tenant`                     | String  | The Orchard tenant for local server validation.                       |
 | `MetadataAddress`            | String  | Override the metadata discovery address (for non-standard providers). |
+
+## Videos
+
+This video makes Orchard Core an OpenID Connect identity provider.
+
+<!-- video:openid-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2LfHIp_oek4" title="OpenID Connect: Orchard Core as an Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets the flows, the endpoints and the keys of the OpenID Connect server.
+
+<!-- video:openid-server-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j2K9WDfZBNs" title="OpenID Connect Server: Flows, Endpoints and Keys" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds OpenID Connect applications and scopes.
+
+<!-- video:openid-applications-scopes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pk4EjS09Atg" title="OpenID Connect Applications and Scopes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video signs in with another identity provider through the OpenID Connect client.
+
+<!-- video:openid-client -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K1jIAxzrB3U" title="OpenID Connect Client: Sign In With Another Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video protects your APIs by validating OpenID Connect tokens.
+
+<!-- video:openid-token-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7FoqN91h4fE" title="OpenID Connect Token Validation: Protect Your APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps the signing and encryption keys of OpenID Connect as secrets.
+
+<!-- video:openid-secrets -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-jL4PsIxIfk" title="OpenID Connect Signing and Encryption Keys as Secrets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video calls the Orchard Core API with the client credentials flow.
+
+<!-- video:openid-client-credentials-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zNSX-FCHeh4" title="Call the Orchard Core API With Client Credentials" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video serves content to any front end with a headless site.
+
+<!-- video:headless-front-end -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Kv9_JD4QIj8" title="Headless: Serve Content to Any Front End" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -16,11 +16,6 @@ msgctxt "OrchardCore.DataLocalization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.DataLocalization.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.DataLocalization.Controllers.AdminController"
 msgid "Translations saved successfully."
@@ -29,6 +24,16 @@ msgstr ""
 #: DataLocalizationLocalizationSources.cs
 msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Internationalization"
+msgstr ""
+
+#: Deployment/AllDataTranslationsDeploymentStepDriver.cs
+msgctxt "OrchardCore.DataLocalization.Deployment.AllDataTranslationsDeploymentStepDriver"
+msgid "Dynamic data translations"
+msgstr ""
+
+#: Deployment/TranslationsDeploymentStepDriver.cs
+msgctxt "OrchardCore.DataLocalization.Deployment.TranslationsDeploymentStepDriver"
+msgid "Translations"
 msgstr ""
 
 #: Recipes/TranslationsStep.cs
@@ -94,16 +99,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "Original"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -218,7 +213,7 @@ msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.AllDataTranslationsDeploymentStep.Edit"
-msgid "Dynamic Data Translations"
+msgid "Adds all the dynamic data translations to the plan."
 msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Summary.cshtml
@@ -264,11 +259,6 @@ msgstr ""
 #: Views/Items/TranslationsDeploymentStep_Fields_Edit.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.TranslationsDeploymentStep_Fields_Edit"
 msgid "Leave empty to export all categories"
-msgstr ""
-
-#: Views/Items/TranslationsDeploymentStep_Fields_Edit.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Items.TranslationsDeploymentStep_Fields_Edit"
-msgid "Translations"
 msgstr ""
 
 #: Views/Items/TranslationsDeploymentStep_Fields_Edit.cshtml
