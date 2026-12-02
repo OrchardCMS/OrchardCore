@@ -591,7 +591,7 @@ A split button offering an alternative action, such as **Save** with **Save and 
      data-label-alt="@T["Save and continue"]">
     <button type="submit" name="submit" value="Save" class="btn btn-primary save">@T["Save"]</button>
     <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
-        <span class="visually-hidden">@T["Toggle Dropdown"]</span>
+        <span class="visually-hidden">@T["Toggle dropdown"]</span>
     </button>
     <div class="dropdown-menu">
         <button type="submit" name="submit" value="SaveAndContinue" class="dropdown-item save-continue">@T["and continue"]</button>
