@@ -172,8 +172,7 @@ SHOTS = [
     {"file": "settings/images/graphiql.webp", "path": "/Admin/GraphQL", "steps": [("wait", 2000)]},
     # Administration
     {"file": "administration/images/deployment-plans.webp", "path": "/Admin/DeploymentPlan/Index"},
-    {"file": "administration/images/package-import.webp", "path": "/Admin/DeploymentPlan/Import/Index"},
-    {"file": "administration/images/json-import.webp", "path": "/Admin/DeploymentPlan/Import/Json"},
+    {"file": "administration/images/import.webp", "path": "/Admin/DeploymentPlan/Import/Index"},
     {"file": "administration/images/recipes.webp", "path": "/Admin/Recipes"},
     {"file": "administration/images/remote-clients.webp", "path": "/Admin/Deployment/RemoteClient/Index"},
     {"file": "administration/images/remote-instances.webp", "path": "/Admin/Deployment/RemoteInstance/Index"},
@@ -365,7 +364,7 @@ SHOTS = [
     # Then with FirstTenant set up, with the base url of the guide:
     {"file": "../guides/create-blazor-cms/images/tenant-site-settings.webp", "path": "/Admin/Settings/general", "site": "blazor",
      "tenant": "FirstTenant"},
-    {"file": "../guides/create-blazor-cms/images/import-content-tenant.webp", "path": "/Admin/DeploymentPlan/Import/Json", "site": "blazor",
+    {"file": "../guides/create-blazor-cms/images/import-content-tenant.webp", "path": "/Admin/DeploymentPlan/Import/Index", "site": "blazor",
      "tenant": "FirstTenant",
      "steps": [("editor", ".CodeMirror", """{
   "steps": [

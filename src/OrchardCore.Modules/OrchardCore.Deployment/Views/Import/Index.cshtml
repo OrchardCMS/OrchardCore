@@ -1,12 +1,19 @@
-@model ImportPackageViewModel
+@model ImportViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DeploymentImport" title="@T["Import Deployment Package"]" />
+    <breadcrumb name="DeploymentImport" title="@T["Import"]" />
 </zone>
-<form asp-action="Import" enctype="multipart/form-data" class="no-multisubmit">
+
+<style asp-name="codemirror"></style>
+
+@Html.ValidationSummary()
+
+<form asp-action="Index" enctype="multipart/form-data" class="no-multisubmit">
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
         <button class="btn btn-primary import" type="submit">@T["Import"]</button>
     </div>
 </form>
+
+<script asp-name="deployment-import" at="Foot"></script>
