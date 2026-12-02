@@ -21,7 +21,7 @@ A recipe is a file that changes a site in one go: it can turn on features, add c
 
 ## Find a recipe
 
-Open **Tools → Recipes**. The recipes are grouped under a header with the name of the feature or theme that ships them, and each one shows its name, its tags and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
+Open **Tools → Recipes**. The recipes are grouped under a header with the name of the feature or theme that ships them, and each one shows its name and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
 
 ![The Recipes list](images/recipes.webp)
 

@@ -113,6 +113,13 @@
   margin: 0;
   min-width: 0;
 }
+.recipe-details-info dd > code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recipe-details-info dd > .recipe-details-copy {
+  flex-shrink: 0;
+}
 
 .recipe-instructions {
   padding-inline-start: 1.25rem;

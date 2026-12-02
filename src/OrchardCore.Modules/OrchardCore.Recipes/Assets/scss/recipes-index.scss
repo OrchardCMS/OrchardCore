@@ -67,7 +67,7 @@
     }
 }
 
-// The description takes its own line under the name and the tags, a little apart from them.
+// The description takes its own line under the name, a little apart from it.
 .recipe-description {
     margin-top: 0.25rem;
     line-height: 1.45;
@@ -134,6 +134,16 @@
     dd {
         margin: 0;
         min-width: 0;
+
+        // A name without dots wraps anywhere when it is wider than the card, rather than pushing its copy button out.
+        > code {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        > .recipe-details-copy {
+            flex-shrink: 0;
+        }
     }
 }
 

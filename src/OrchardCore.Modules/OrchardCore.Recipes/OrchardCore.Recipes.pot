@@ -123,11 +123,6 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Tags"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Recipes.Views.Admin.Index"
 msgid "The details of this recipe could not be loaded."
 msgstr ""
 
@@ -149,21 +144,6 @@ msgstr ""
 #: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
 msgid "Run"
-msgstr ""
-
-#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
-msgid "Kind"
-msgstr ""
-
-#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
-msgid "Setup Recipe"
-msgstr ""
-
-#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
-msgid "Tag"
 msgstr ""
 
 #: Views/RecipeEntry.Info.DetailAdmin.cshtml

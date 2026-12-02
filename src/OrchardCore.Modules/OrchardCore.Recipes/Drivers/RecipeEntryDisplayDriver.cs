@@ -36,6 +36,7 @@ public sealed class RecipeEntryDisplayDriver : DisplayDriver<RecipeEntry>
             rowShape.Attributes["data-recipe-key"] = entry.BasePath + "/" + entry.FileName;
         }
 
+        // The tags of a recipe are shown in its details only, so the rows keep to its name and description.
         return CombineAsync(
             View("RecipeEntry_Fields_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Content:1")
@@ -43,9 +44,6 @@ public sealed class RecipeEntryDisplayDriver : DisplayDriver<RecipeEntry>
             View("RecipeEntry_Description_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Description:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Name:5"),
-            View("RecipeEntry_DefaultTags_SummaryAdmin", entry)
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:5")
-                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Tags:5"),
             View("RecipeEntry_Buttons_SummaryAdmin", entry)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:5")
