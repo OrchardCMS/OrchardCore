@@ -10,7 +10,7 @@
 <section class="recipe-details-section">
     <h3 class="recipe-details-heading">@T["Technical details"]</h3>
     <dl class="recipe-details-info mb-0">
-        <dt>@T["Name"]</dt>
+        <dt>@Localize(CommonLocalizationSources.TechnicalNames.Name)</dt>
         <dd class="d-flex align-items-center gap-1">
             @* The name breaks after its dots, rather than anywhere, when it is longer than the card is wide. *@
             <code>@Html.Raw(string.Join(".<wbr>", (entry.Name ?? string.Empty).Split('.').Select(part => Html.Encode(part))))</code>
