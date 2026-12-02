@@ -13,11 +13,11 @@
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
         @if (feature.IsEnabled)
         {
-            <span class="badge text-bg-success fw-normal"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> @T["Enabled"]</span>
+            <span class="badge text-bg-success fw-normal"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> @Localize(CommonLocalizationSources.EnabledState)</span>
         }
         else
         {
-            <span class="badge text-bg-secondary fw-normal"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> @T["Disabled"]</span>
+            <span class="badge text-bg-secondary fw-normal"><i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> @Localize(CommonLocalizationSources.DisabledState)</span>
         }
 
         @if (entry.IsAlwaysEnabled)

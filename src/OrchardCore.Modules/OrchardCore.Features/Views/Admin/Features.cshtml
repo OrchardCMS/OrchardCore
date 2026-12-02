@@ -23,8 +23,8 @@
     <div class="card text-bg-theme mb-3">
         <div class="card-body">
             <div class="input-group">
-                <input id="search-box" class="form-control" placeholder="@T["Search"]" aria-label="@T["Search"]" type="search" autofocus autocomplete="off" />
-                <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                <input id="search-box" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus autocomplete="off" />
+                <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             </div>
         </div>
     </div>
@@ -48,7 +48,7 @@
       data-confirm-disable="@T["These features will be disabled:"]"
       data-confirm-restart="@T["Saving applies the changes and restarts the site, which takes a few seconds."]"
       data-confirm-ok="@T["Apply and Restart"]"
-      data-confirm-cancel="@T["Cancel"]"
+      data-confirm-cancel="@Localize(CommonLocalizationSources.Cancel)"
       data-loading="@T["Loading…"]"
       data-load-error="@T["The details of this feature could not be loaded."]">
 
@@ -72,7 +72,7 @@
                                     <option value="true" data-list-filter-attribute="data-is-on-demand" data-list-filter-mode="exclude" selected>@T["Hide on demand"]</option>
                                     <option value="true" data-list-filter-attribute="data-is-always-enabled" data-list-filter-mode="exclude" selected>@T["Hide always enabled"]</option>
                                 </select>
-                                <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@T["Status"]" data-style="btn-sm">
+                                <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@Localize(CommonLocalizationSources.Status)" data-style="btn-sm">
                                     <option value="" selected>@T["Any status"]</option>
                                     <option value="true">@T["Enabled only"]</option>
                                     <option value="false">@T["Disabled only"]</option>
@@ -109,7 +109,7 @@
                         <admin-list-list item-css-class="list-group-item" />
                         <admin-list-grid>
                             <admin-list-column name="Name" title="@T["Feature"]" position="20" />
-                            <admin-list-column name="Enabled" title="@T["Enabled"]" position="40" width="auto" alignment="End" no-wrap="true" />
+                            <admin-list-column name="Enabled" title="@Localize(CommonLocalizationSources.BooleanFields.Enabled)" position="40" width="auto" alignment="End" no-wrap="true" />
                         </admin-list-grid>
                     </admin-list>
                 </section>

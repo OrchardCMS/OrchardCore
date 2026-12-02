@@ -5,6 +5,45 @@ namespace OrchardCore.Localization.Extraction.Tests;
 public sealed class LocalizationSourceExtractorTests
 {
     [Theory]
+    [InlineData("Cancel", 2)]
+    [InlineData("Search", 2)]
+    [InlineData("Enabled", 2)]
+    [InlineData("Name", 2)]
+    [InlineData("Standard", 2)]
+    [InlineData("Yes", 2)]
+    [InlineData("No", 2)]
+    [InlineData("Remove", 2)]
+    public void Extract_CommonSourcesWithDifferentMeanings_PreservesContextsAndTranslatorNotes(string text, int contextCount)
+    {
+        var path = Path.Combine(TestWorkspace.RepositoryRoot, "src", "OrchardCore", "OrchardCore.Abstractions", "Localization", "CommonLocalizationSources.cs");
+        var catalog = TestWorkspace.ExtractCSharp(File.ReadAllText(path), includeSources: true);
+        var messages = catalog.Messages.Where(message => message.Text == text).ToArray();
+
+        Assert.Equal(contextCount, messages.Length);
+        Assert.Equal(contextCount, messages.Select(message => message.Context).Distinct().Count());
+        Assert.All(messages, message => Assert.NotEmpty(message.Comments));
+        Assert.Empty(catalog.Diagnostics);
+    }
+
+    [Fact]
+    public void Extract_FormsOptions_PreservesSeparateContextsAndTranslatorNotes()
+    {
+        var path = Path.Combine(TestWorkspace.RepositoryRoot, "src", "OrchardCore.Modules", "OrchardCore.Forms", "FormsLocalizationSources.cs");
+        var catalog = TestWorkspace.ExtractCSharp(File.ReadAllText(path), includeSources: true);
+        var messages = catalog.Messages.Where(message => message.Text == "Standard").ToArray();
+
+        Assert.Equal(2, messages.Length);
+        Assert.Contains(messages, message => message.Context == "OrchardCore.Forms.FormsLocalizationSources.LabelRendering"
+            && message.Comments.Any(comment => comment.Contains("visible form label", StringComparison.Ordinal)));
+        Assert.Contains(messages, message => message.Context == "OrchardCore.Forms.FormsLocalizationSources.ValidationRendering"
+            && message.Comments.Any(comment => comment.Contains("show validation messages", StringComparison.Ordinal)));
+        var search = Assert.Single(catalog.Messages, message => message.Text == "Search");
+        Assert.Equal("OrchardCore.Forms.FormsLocalizationSources", search.Context);
+        Assert.Contains(search.Comments, comment => comment.Contains("HTML search input type", StringComparison.Ordinal));
+        Assert.Empty(catalog.Diagnostics);
+    }
+
+    [Theory]
     [InlineData("LocalizationSource.Create<Resources.Nested>(\"Message \" + nameof(Resources))")]
     [InlineData("LocalizationSource.Create(type: typeof(Resources.Nested), value: \"Message \" + nameof(Resources))")]
     [InlineData("new LocalizationSource(\"Message \" + nameof(Resources), typeof(Resources.Nested))")]
