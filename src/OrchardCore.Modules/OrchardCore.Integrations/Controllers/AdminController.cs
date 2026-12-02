@@ -84,12 +84,9 @@ public sealed class AdminController : Controller
 
         if (!string.IsNullOrEmpty(options.Type))
         {
-            // An integration is of the type of its provider, the integrations of the configuration included.
+            // An integration is of the types of its provider, the integrations of the configuration included.
             integrations = integrations.Where(integration =>
-                string.Equals(
-                    providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.Type.Name,
-                    options.Type,
-                    StringComparison.OrdinalIgnoreCase));
+                providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.HasType(options.Type) == true);
         }
 
         var matches = integrations
@@ -99,13 +96,20 @@ public sealed class AdminController : Controller
         // Maintain previous route data when generating page links.
         var routeData = new RouteData(GetFilterRouteValues(options));
 
+        // A provider offering several types of integrations is listed under each of them.
         var providerGroups = providers
-            .GroupBy(provider => provider.Type.Name, StringComparer.OrdinalIgnoreCase)
+            .SelectMany(provider => provider.Types.Select(type => (Type: type, Provider: provider)))
+            .GroupBy(entry => entry.Type.Name, StringComparer.OrdinalIgnoreCase)
             .Select(group => new IntegrationProviderGroupViewModel
             {
                 Type = group.First().Type,
-                Providers = group.ToArray(),
+                Providers = group
+                    .Select(entry => entry.Provider)
+                    .OrderBy(provider => provider.DisplayName, StringComparer.OrdinalIgnoreCase)
+                    .ToArray(),
             })
+            .OrderBy(group => group.Type.Position)
+            .ThenBy(group => group.Type.DisplayName?.Value ?? group.Type.Name, StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
         options.Types =
@@ -350,14 +354,19 @@ public sealed class AdminController : Controller
         }
 
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
-        var defaultStore = GetDefaultStore(provider, defaultStores);
+        var isDefault = false;
+
+        foreach (var defaultStore in GetDefaultStores(provider, defaultStores))
+        {
+            isDefault |= string.Equals(await defaultStore.GetDefaultIdAsync(), integration.Id, StringComparison.Ordinal);
+        }
 
         var model = new IntegrationEditViewModel
         {
             Id = integration.Id,
             DisplayName = integration.Name,
             IsReadOnly = integration.IsReadOnly,
-            IsDefault = defaultStore is not null && string.Equals(await defaultStore.GetDefaultIdAsync(), integration.Id, StringComparison.Ordinal),
+            IsDefault = isDefault,
             Provider = provider,
             Editor = await _displayManager.BuildEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: false),
         };
@@ -446,7 +455,7 @@ public sealed class AdminController : Controller
 
     [HttpPost]
     [Admin("integrations/default/{id}", "IntegrationsSetDefault")]
-    public async Task<IActionResult> SetDefault(string id, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
+    public async Task<IActionResult> SetDefault(string id, string type, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -461,7 +470,12 @@ public sealed class AdminController : Controller
         }
 
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
-        var defaultStore = GetDefaultStore(provider, defaultStores);
+        var stores = GetDefaultStores(provider, defaultStores);
+
+        // The type can be omitted when the provider only has one type with a default integration.
+        var defaultStore = string.IsNullOrEmpty(type)
+            ? (stores.Length == 1 ? stores[0] : null)
+            : stores.FirstOrDefault(store => string.Equals(store.IntegrationType, type, StringComparison.OrdinalIgnoreCase));
 
         if (defaultStore is null || !provider.IsEnabled || !integration.IsEnabled)
         {
@@ -472,7 +486,9 @@ public sealed class AdminController : Controller
 
         await defaultStore.SetDefaultIdAsync(integration.Id);
 
-        await _notifier.SuccessAsync(H["The '{0}' integration is the default one of the '{1}' type.", integration.Name, provider.Type.DisplayName?.Value ?? provider.Type.Name]);
+        var integrationType = provider.Types.First(entry => string.Equals(entry.Name, defaultStore.IntegrationType, StringComparison.OrdinalIgnoreCase));
+
+        await _notifier.SuccessAsync(H["The '{0}' integration is the default one of the '{1}' type.", integration.Name, integrationType.DisplayName?.Value ?? integrationType.Name]);
 
         return RedirectToAction(nameof(Index));
     }
@@ -603,10 +619,10 @@ public sealed class AdminController : Controller
         }
     }
 
-    private static IDefaultIntegrationStore GetDefaultStore(IntegrationProvider provider, IEnumerable<IDefaultIntegrationStore> defaultStores)
+    private static IDefaultIntegrationStore[] GetDefaultStores(IntegrationProvider provider, IEnumerable<IDefaultIntegrationStore> defaultStores)
         => provider is null
-            ? null
-            : defaultStores.FirstOrDefault(store => string.Equals(store.IntegrationType, provider.Type.Name, StringComparison.OrdinalIgnoreCase));
+            ? []
+            : defaultStores.Where(store => provider.HasType(store.IntegrationType)).ToArray();
 
     private static void RestorePendingCredentials(
         Integration integration,

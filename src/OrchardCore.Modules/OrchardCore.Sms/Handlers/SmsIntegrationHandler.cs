@@ -83,6 +83,6 @@ internal sealed class SmsIntegrationHandler : IntegrationHandlerBase
     {
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
 
-        return string.Equals(provider?.Type.Name, SmsConstants.IntegrationType, StringComparison.OrdinalIgnoreCase);
+        return provider?.HasType(SmsConstants.IntegrationType) == true;
     }
 }

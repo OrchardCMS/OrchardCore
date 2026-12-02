@@ -35,7 +35,7 @@ using OrchardCore.Sms;
     Id = TwilioConstants.ProviderName,
     Name = "Twilio",
     Description = "Sends SMS messages through a Twilio account.",
-    IntegrationType = SmsConstants.IntegrationType,
+    IntegrationTypes = [SmsConstants.IntegrationType],
     Icon = "fa-solid fa-comment-sms",
     Category = "Communication",
     Dependencies =

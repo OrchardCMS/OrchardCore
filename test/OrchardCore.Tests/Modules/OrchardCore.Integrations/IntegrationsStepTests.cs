@@ -133,7 +133,7 @@ public class IntegrationsStepTests
     }
 
     private static IFeatureInfo CreateProviderFeature(string id)
-        => IntegrationProviderManagerTests.CreateFeature(id, new IntegrationProviderAttribute { Id = id, Name = id, IntegrationType = "Test" });
+        => IntegrationProviderManagerTests.CreateFeature(id, new IntegrationProviderAttribute { Id = id, Name = id, IntegrationTypes = ["Test"] });
 
     private static async Task<RecipeExecutionContext> ExecuteAsync(IntegrationsStep step, JsonObject item)
     {

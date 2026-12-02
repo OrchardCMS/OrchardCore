@@ -1,11 +1,10 @@
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Email.Smtp.Services;
 using OrchardCore.Email.Smtp.ViewModels;
-using OrchardCore.Entities;
 using OrchardCore.Integrations;
+using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Secrets;
@@ -15,41 +14,24 @@ namespace OrchardCore.Email.Smtp.Drivers;
 /// <summary>
 /// Edits the <see cref="SmtpSettings"/> of SMTP integrations.
 /// </summary>
-internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
+internal sealed class SmtpIntegrationDisplayDriver : IntegrationProviderDisplayDriver<SmtpSettings>
 {
     private readonly IEmailAddressValidator _emailValidator;
-    private readonly IDataProtectionProvider _dataProtectionProvider;
-    private readonly IServiceProvider _serviceProvider;
 
     internal readonly IStringLocalizer S;
 
     public SmtpIntegrationDisplayDriver(
         IEmailAddressValidator emailAddressValidator,
-        IDataProtectionProvider dataProtectionProvider,
         IServiceProvider serviceProvider,
         IStringLocalizer<SmtpIntegrationDisplayDriver> stringLocalizer)
+        : base(SmtpIntegrationConstants.ProviderName, serviceProvider)
     {
         _emailValidator = emailAddressValidator;
-        _dataProtectionProvider = dataProtectionProvider;
-        _serviceProvider = serviceProvider;
         S = stringLocalizer;
     }
 
-    // Every driver of the integration editor shares its prefix, so the settings are bound under their own name.
-    protected override void BuildPrefix(Integration model, string htmlFieldPrefix)
+    protected override IDisplayResult EditSettings(Integration integration, SmtpSettings settings, BuildEditorContext context)
     {
-        base.BuildPrefix(model, htmlFieldPrefix);
-        Prefix += "." + nameof(SmtpSettings);
-    }
-
-    public override IDisplayResult Edit(Integration integration, BuildEditorContext context)
-    {
-        if (!IsSmtpIntegration(integration))
-        {
-            return null;
-        }
-
-        var settings = integration.GetOrCreate<SmtpSettings>();
 
         void Populate(SmtpSettingsViewModel model)
         {
@@ -82,14 +64,8 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
                 .Location(l => l.Zone("Content", "5").Card(S["Pickup directory"], "30")));
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)
+    protected override async Task UpdateSettingsAsync(Integration integration, SmtpSettings settings, UpdateEditorContext context)
     {
-        if (!IsSmtpIntegration(integration))
-        {
-            return null;
-        }
-
-        var settings = integration.GetOrCreate<SmtpSettings>();
         var model = new SmtpSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);
@@ -114,15 +90,7 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.PickupDirectoryLocation), S["The pickup directory location is invalid."]);
         }
 
-        var password = await model.Password.UpdateAsync(new SecretInputUpdateContext(
-            _serviceProvider,
-            _dataProtectionProvider.CreateProtector(SmtpIntegrationConstants.ProtectorName),
-            context.Updater.ModelState,
-            $"{Prefix}.{nameof(model.Password)}")
-        {
-            ProtectedValue = settings.Password,
-            SecretName = settings.PasswordSecretName,
-        });
+        var password = await UpdateCredentialAsync(model.Password, context, nameof(model.Password), SmtpIntegrationConstants.ProtectorName, settings.Password, settings.PasswordSecretName);
 
         if (password.Succeeded)
         {
@@ -147,12 +115,5 @@ internal sealed class SmtpIntegrationDisplayDriver : DisplayDriver<Integration>
         settings.PickupDirectoryLocation = string.IsNullOrWhiteSpace(model.PickupDirectoryLocation)
             ? SmtpPickupDirectoryResolver.DefaultPickupDirectoryLocation
             : model.PickupDirectoryLocation;
-
-        integration.Put(settings);
-
-        return Edit(integration, context);
     }
-
-    private static bool IsSmtpIntegration(Integration integration)
-        => string.Equals(integration.ProviderName, SmtpIntegrationConstants.ProviderName, StringComparison.Ordinal);
 }

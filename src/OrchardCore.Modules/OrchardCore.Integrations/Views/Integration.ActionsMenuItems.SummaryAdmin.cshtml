@@ -1,13 +1,14 @@
 @model IntegrationSummaryViewModel
 
-@if (Model.CanBeDefault)
+@foreach (var type in Model.DefaultCandidateTypes)
 {
     <a asp-action="SetDefault"
        asp-controller="Admin"
        asp-area="OrchardCore.Integrations"
        asp-route-id="@Model.Integration.Id"
+       asp-route-type="@type.Name"
        class="dropdown-item btn-sm"
-       data-url-af="UnsafeUrl">@T["Set as default"]</a>
+       data-url-af="UnsafeUrl">@(Model.Provider.Types.Count == 1 ? T["Set as default"] : T["Set as default for {0}", type.DisplayName?.Value ?? type.Name])</a>
 }
 
 @* The integrations defined in the configuration of the tenant can't be changed from the admin. *@

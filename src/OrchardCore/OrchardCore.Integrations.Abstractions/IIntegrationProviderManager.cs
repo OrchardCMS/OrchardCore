@@ -8,7 +8,7 @@ namespace OrchardCore.Integrations;
 public interface IIntegrationProviderManager
 {
     /// <summary>
-    /// Gets the providers whose type of integrations is exposed by an enabled feature, enabled or not.
+    /// Gets the providers with a type of integrations exposed by an enabled feature, enabled or not.
     /// </summary>
     Task<IReadOnlyList<IntegrationProvider>> GetProvidersAsync();
 

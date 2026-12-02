@@ -7,7 +7,7 @@ using OrchardCore.Integrations.Models;
 namespace OrchardCore.Integrations.Services;
 
 /// <summary>
-/// Lists the integration providers declared by the features of the application, keeping those whose type of
+/// Lists the integration providers declared by the features of the application, keeping those with a type of
 /// integrations is exposed by an enabled feature.
 /// </summary>
 public sealed class DefaultIntegrationProviderManager : IIntegrationProviderManager
@@ -49,9 +49,18 @@ public sealed class DefaultIntegrationProviderManager : IIntegrationProviderMana
         {
             var declaration = feature.GetIntegrationProvider();
 
-            if (declaration is null
-                || !availableFeatures.Contains(feature.Id)
-                || !_options.Types.TryGetValue(declaration.IntegrationType, out var type))
+            if (declaration is null || !availableFeatures.Contains(feature.Id))
+            {
+                continue;
+            }
+
+            // A provider is offered while at least one of its types is exposed by an enabled feature.
+            var types = declaration.IntegrationTypes
+                .Select(name => _options.Types.TryGetValue(name, out var type) ? type : null)
+                .Where(type => type is not null)
+                .ToArray();
+
+            if (types.Length == 0)
             {
                 continue;
             }
@@ -61,16 +70,16 @@ public sealed class DefaultIntegrationProviderManager : IIntegrationProviderMana
                 Name = feature.Id,
                 DisplayName = feature.Name,
                 Description = feature.Description,
-                Icon = string.IsNullOrWhiteSpace(declaration.Icon) ? type.Icon : declaration.Icon,
-                Type = type,
+                Icon = string.IsNullOrWhiteSpace(declaration.Icon) ? types[0].Icon : declaration.Icon,
+                Types = types,
                 Feature = feature,
                 IsEnabled = enabledFeatures.Contains(feature.Id),
             });
         }
 
         return _providers = providers
-            .OrderBy(provider => provider.Type.Position)
-            .ThenBy(provider => provider.Type.DisplayName?.Value ?? provider.Type.Name, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(provider => provider.Types[0].Position)
+            .ThenBy(provider => provider.Types[0].DisplayName?.Value ?? provider.Types[0].Name, StringComparer.OrdinalIgnoreCase)
             .ThenBy(provider => provider.DisplayName, StringComparer.OrdinalIgnoreCase)
             .ToArray();
     }

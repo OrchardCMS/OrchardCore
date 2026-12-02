@@ -13,7 +13,7 @@ using OrchardCore.Modules.Manifest;
     Id = SmtpIntegrationConstants.ProviderName,
     Name = "SMTP",
     Description = "Sends email through an SMTP server, or saves it as files in a pickup directory.",
-    IntegrationType = EmailConstants.IntegrationType,
+    IntegrationTypes = [EmailConstants.IntegrationType],
     Icon = "fa-solid fa-server",
     Category = "Communication",
     Dependencies =

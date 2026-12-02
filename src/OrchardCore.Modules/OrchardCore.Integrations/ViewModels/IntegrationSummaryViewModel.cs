@@ -16,13 +16,25 @@ public class IntegrationSummaryViewModel
     public IntegrationProvider Provider { get; set; }
 
     /// <summary>
-    /// Gets or sets whether the integration is the default one of its type.
+    /// Gets or sets the types the integration is the default integration of.
     /// </summary>
-    public bool IsDefault { get; set; }
+    public IReadOnlyList<IntegrationTypeEntry> DefaultTypes { get; set; } = [];
 
     /// <summary>
-    /// Gets or sets whether the integration can be made the default one of its type: it's enabled, its provider is on,
-    /// and its type has a default integration.
+    /// Gets or sets the types the integration can be made the default integration of: it's enabled, its provider is
+    /// on, and these types have a default integration that isn't this one.
     /// </summary>
-    public bool CanBeDefault { get; set; }
+    public IReadOnlyList<IntegrationTypeEntry> DefaultCandidateTypes { get; set; } = [];
+
+    /// <summary>
+    /// Gets whether the integration is the default one of one of its types.
+    /// </summary>
+    public bool IsDefault
+        => DefaultTypes.Count > 0;
+
+    /// <summary>
+    /// Gets whether the integration can be made the default one of one of its types.
+    /// </summary>
+    public bool CanBeDefault
+        => DefaultCandidateTypes.Count > 0;
 }

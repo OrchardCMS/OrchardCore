@@ -94,7 +94,7 @@
                                         @foreach (var provider in group.Providers)
                                         {
                                             IShape shape = await New.IntegrationProvider_Link(Provider: provider);
-                                            shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{provider.Type.Name}");
+                                            shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{group.Type.Name}");
         
                                             <div class="col" data-integration-provider="@($"{provider.DisplayName} {provider.Description}".ToLowerInvariant())">
                                                 @await DisplayAsync(shape)

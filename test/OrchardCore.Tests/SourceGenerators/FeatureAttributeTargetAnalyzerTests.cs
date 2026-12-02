@@ -41,7 +41,7 @@ public class FeatureAttributeTargetAnalyzerTests
 
             [assembly: Module(Name = "Test Module")]
             [assembly: OrchardCore.Modules.Manifest.Feature(Id = "TestModule", Name = "Test Module")]
-            [assembly: IntegrationProvider(Id = "TestModule.Provider", Name = "Provider", IntegrationType = "Email")]
+            [assembly: IntegrationProvider(Id = "TestModule.Provider", Name = "Provider", IntegrationTypes = ["Email"])]
 
             [ModuleFeature("TestModule.Provider")]
             public class SampleType

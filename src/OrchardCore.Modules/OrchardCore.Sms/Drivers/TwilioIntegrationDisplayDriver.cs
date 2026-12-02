@@ -1,9 +1,8 @@
-using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.Entities;
 using OrchardCore.Integrations;
+using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.ModelBinding;
@@ -18,59 +17,33 @@ namespace OrchardCore.Sms.Drivers;
 /// Edits the <see cref="TwilioSettings"/> of Twilio integrations.
 /// </summary>
 [Feature(TwilioConstants.ProviderName)]
-internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration>
+internal sealed class TwilioIntegrationDisplayDriver : IntegrationProviderDisplayDriver<TwilioSettings>
 {
     private readonly IPhoneFormatValidator _phoneFormatValidator;
-    private readonly IDataProtectionProvider _dataProtectionProvider;
-    private readonly IServiceProvider _serviceProvider;
 
     internal readonly IStringLocalizer S;
 
     public TwilioIntegrationDisplayDriver(
         IPhoneFormatValidator phoneFormatValidator,
-        IDataProtectionProvider dataProtectionProvider,
         IServiceProvider serviceProvider,
         IStringLocalizer<TwilioIntegrationDisplayDriver> stringLocalizer)
+        : base(TwilioConstants.ProviderName, serviceProvider)
     {
         _phoneFormatValidator = phoneFormatValidator;
-        _dataProtectionProvider = dataProtectionProvider;
-        _serviceProvider = serviceProvider;
         S = stringLocalizer;
     }
 
-    // Every driver of the integration editor shares its prefix, so the settings are bound under their own name.
-    protected override void BuildPrefix(Integration model, string htmlFieldPrefix)
-    {
-        base.BuildPrefix(model, htmlFieldPrefix);
-        Prefix += "." + nameof(TwilioSettings);
-    }
-
-    public override IDisplayResult Edit(Integration integration, BuildEditorContext context)
-    {
-        if (!IsTwilioIntegration(integration))
-        {
-            return null;
-        }
-
-        var settings = integration.GetOrCreate<TwilioSettings>();
-
-        return Initialize<TwilioSettingsViewModel>("TwilioSettings_Edit", model =>
+    protected override IDisplayResult EditSettings(Integration integration, TwilioSettings settings, BuildEditorContext context)
+        => Initialize<TwilioSettingsViewModel>("TwilioSettings_Edit", model =>
         {
             model.PhoneNumber = settings.PhoneNumber;
             model.AccountSID = settings.AccountSID;
             model.AuthToken = SecretInputViewModel.Create(settings.AuthToken, settings.AuthTokenSecretName);
             model.AuthTokenSecretName = IntegrationSecretNames.Suggest(TwilioConstants.SecretNamePrefix, integration.Name, nameof(TwilioSettings.AuthToken));
         }).Location(l => l.Zone("Content", "5").Card(S["Twilio account"], "10"));
-    }
 
-    public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)
+    protected override async Task UpdateSettingsAsync(Integration integration, TwilioSettings settings, UpdateEditorContext context)
     {
-        if (!IsTwilioIntegration(integration))
-        {
-            return null;
-        }
-
-        var settings = integration.GetOrCreate<TwilioSettings>();
         var model = new TwilioSettingsViewModel();
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);
@@ -89,15 +62,7 @@ internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.AccountSID), S["Account SID requires a value."]);
         }
 
-        var authToken = await model.AuthToken.UpdateAsync(new SecretInputUpdateContext(
-            _serviceProvider,
-            _dataProtectionProvider.CreateProtector(TwilioSmsProvider.ProtectorName),
-            context.Updater.ModelState,
-            $"{Prefix}.{nameof(model.AuthToken)}")
-        {
-            ProtectedValue = settings.AuthToken,
-            SecretName = settings.AuthTokenSecretName,
-        });
+        var authToken = await UpdateCredentialAsync(model.AuthToken, context, nameof(model.AuthToken), TwilioSmsProvider.ProtectorName, settings.AuthToken, settings.AuthTokenSecretName);
 
         if (authToken.Succeeded)
         {
@@ -116,12 +81,5 @@ internal sealed class TwilioIntegrationDisplayDriver : DisplayDriver<Integration
         settings.IsEnabled = false;
         settings.PhoneNumber = model.PhoneNumber;
         settings.AccountSID = model.AccountSID;
-
-        integration.Put(settings);
-
-        return Edit(integration, context);
     }
-
-    private static bool IsTwilioIntegration(Integration integration)
-        => string.Equals(integration.ProviderName, TwilioConstants.ProviderName, StringComparison.Ordinal);
 }

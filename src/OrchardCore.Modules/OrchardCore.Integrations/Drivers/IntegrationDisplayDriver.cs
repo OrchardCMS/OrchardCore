@@ -39,17 +39,40 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
         }
 
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
-        var isAvailable = provider is not null && provider.IsEnabled;
-        var hasDefault = isAvailable && _defaultStores.Any(store => IsStoreOf(store, provider));
-        var isDefault = hasDefault && string.Equals(await GetDefaultIdAsync(provider), integration.Id, StringComparison.Ordinal);
-        var canBeDefault = hasDefault && !isDefault && integration.IsEnabled;
+        var defaultTypes = new List<IntegrationTypeEntry>();
+        var defaultCandidateTypes = new List<IntegrationTypeEntry>();
+
+        // An integration is the default one of each of its types separately.
+        if (provider is not null && provider.IsEnabled)
+        {
+            foreach (var type in provider.Types)
+            {
+                var store = _defaultStores.FirstOrDefault(store => string.Equals(store.IntegrationType, type.Name, StringComparison.OrdinalIgnoreCase));
+
+                if (store is null)
+                {
+                    continue;
+                }
+
+                if (string.Equals(await GetDefaultIdAsync(store), integration.Id, StringComparison.Ordinal))
+                {
+                    defaultTypes.Add(type);
+                }
+                else if (integration.IsEnabled)
+                {
+                    defaultCandidateTypes.Add(type);
+                }
+            }
+        }
+
+        var canBeDefault = defaultCandidateTypes.Count > 0;
 
         void Populate(IntegrationSummaryViewModel model)
         {
             model.Integration = integration;
             model.Provider = provider;
-            model.IsDefault = isDefault;
-            model.CanBeDefault = canBeDefault;
+            model.DefaultTypes = defaultTypes;
+            model.DefaultCandidateTypes = defaultCandidateTypes;
         }
 
         var results = new List<IDisplayResult>
@@ -106,18 +129,13 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
         return await EditAsync(integration, context);
     }
 
-    private async Task<string> GetDefaultIdAsync(IntegrationProvider provider)
+    private async Task<string> GetDefaultIdAsync(IDefaultIntegrationStore store)
     {
-        if (!_defaultIds.TryGetValue(provider.Type.Name, out var id))
+        if (!_defaultIds.TryGetValue(store.IntegrationType, out var id))
         {
-            var store = _defaultStores.First(store => IsStoreOf(store, provider));
-
-            _defaultIds[provider.Type.Name] = id = await store.GetDefaultIdAsync();
+            _defaultIds[store.IntegrationType] = id = await store.GetDefaultIdAsync();
         }
 
         return id;
     }
-
-    private static bool IsStoreOf(IDefaultIntegrationStore store, IntegrationProvider provider)
-        => string.Equals(store.IntegrationType, provider.Type.Name, StringComparison.OrdinalIgnoreCase);
 }

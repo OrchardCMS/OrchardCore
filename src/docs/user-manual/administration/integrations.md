@@ -9,7 +9,7 @@ technical_manual:
 
 An **integration** connects the site to an external service, for example an SMTP mail server that sends the site's email, or a Twilio account that sends its text messages. All of them are in one place, the **Integrations** page, grouped by kind: **Email**, **SMS**, and the kinds other features add.
 
-You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings.
+You can add as many integrations of a service as you need, each with its own name and settings: for example one SMTP server for password resets and another one for newsletters. Each one can be turned off on its own, without losing its settings. A service that does several things, such as sending both email and text messages, is listed under each kind, and one integration of it works for all of them.
 
 ![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state, the Default badges of the default email and SMS integrations, and the Type filter in the toolbar](images/integrations.webp)
 
@@ -77,7 +77,7 @@ Each kind of service has a default integration, used when nothing else selects o
 1. Open **Tools → Integrations**.
 2. Open the actions of the integration and click **Set as default**.
 
-Only an enabled integration can be the default. You can also choose it in [Email](../settings/email.md#choose-the-default-provider) and [SMS](../settings/sms.md#choose-the-default-provider) settings.
+An integration of a service of several kinds can be the default of each kind separately: its actions show **Set as default for Email**, **Set as default for SMS**, and its badges say which kinds it is the default of. Only an enabled integration can be the default. You can also choose it in [Email](../settings/email.md#choose-the-default-provider) and [SMS](../settings/sms.md#choose-the-default-provider) settings.
 
 ## When an integration says Provider off
 

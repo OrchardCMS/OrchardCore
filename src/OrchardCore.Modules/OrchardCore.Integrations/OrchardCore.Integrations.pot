@@ -119,7 +119,7 @@ msgctxt "OrchardCore.Integrations.Controllers.AdminController"
 msgid "The '{0}' integration is defined in the configuration of the tenant and can't be deleted here."
 msgstr ""
 
-#. Format arguments: {0}: integration.Name; {1}: provider.Type.DisplayName?.Value ?? provider.Type.Name
+#. Format arguments: {0}: integration.Name; {1}: integrationType.DisplayName?.Value ?? integrationType.Name
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Controllers.AdminController"
@@ -383,6 +383,13 @@ msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmi
 msgid "Set as default"
 msgstr ""
 
+#. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
+#: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
+msgid "Set as default for {0}"
+msgstr ""
+
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
 msgid "The integration will no longer be used until it's enabled again. Continue?"
@@ -443,6 +450,13 @@ msgstr ""
 #: Views/Integration.Status.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.Integration.Status.SummaryAdmin"
 msgid "Default"
+msgstr ""
+
+#. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
+#: Views/Integration.Status.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Integration.Status.SummaryAdmin"
+msgid "Default {0}"
 msgstr ""
 
 #: Views/Integration.Status.SummaryAdmin.cshtml

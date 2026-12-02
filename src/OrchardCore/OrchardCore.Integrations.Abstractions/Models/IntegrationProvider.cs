@@ -29,9 +29,10 @@ public sealed class IntegrationProvider
     public string Icon { get; init; }
 
     /// <summary>
-    /// Gets or sets the type of the integrations the provider offers.
+    /// Gets or sets the types of the integrations the provider offers that are exposed by an enabled feature, in the
+    /// order the provider declares them. An integration of the provider is an integration of each of them.
     /// </summary>
-    public IntegrationTypeEntry Type { get; init; }
+    public IReadOnlyList<IntegrationTypeEntry> Types { get; init; } = [];
 
     /// <summary>
     /// Gets or sets the feature declaring the provider.
@@ -42,4 +43,11 @@ public sealed class IntegrationProvider
     /// Gets or sets whether the feature declaring the provider is enabled on the current tenant.
     /// </summary>
     public bool IsEnabled { get; init; }
+
+    /// <summary>
+    /// Whether the provider offers integrations of a type exposed by an enabled feature.
+    /// </summary>
+    /// <param name="typeName">The technical name of the type, e.g. <c>Email</c>.</param>
+    public bool HasType(string typeName)
+        => Types.Any(type => string.Equals(type.Name, typeName, StringComparison.OrdinalIgnoreCase));
 }

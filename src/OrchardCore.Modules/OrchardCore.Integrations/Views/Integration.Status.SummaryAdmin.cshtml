@@ -20,10 +20,11 @@ else
     </span>
 }
 
-@if (Model.IsDefault)
+@* A provider with several types is the default integration of each type separately. *@
+@foreach (var type in Model.DefaultTypes)
 {
     <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Used when no integration of this type is selected."]">
-        <i class="fa-solid fa-star text-secondary me-1" aria-hidden="true"></i>@T["Default"]
+        <i class="fa-solid fa-star text-secondary me-1" aria-hidden="true"></i>@(Model.Provider.Types.Count == 1 ? T["Default"] : T["Default {0}", type.DisplayName?.Value ?? type.Name])
     </span>
 }
 

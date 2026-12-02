@@ -19,7 +19,7 @@ public sealed class IntegrationTypeEntry
     }
 
     /// <summary>
-    /// Gets the technical name of the type, matching <see cref="OrchardCore.Modules.Manifest.IntegrationProviderAttribute.IntegrationType"/>.
+    /// Gets the technical name of the type, matching <see cref="OrchardCore.Modules.Manifest.IntegrationProviderAttribute.IntegrationTypes"/>.
     /// </summary>
     public string Name { get; }
 

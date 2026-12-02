@@ -2,9 +2,12 @@
 
 @if (Model.Provider is not null)
 {
-    <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Type"]">
-        <i class="@(string.IsNullOrEmpty(Model.Provider.Type.Icon) ? "fa-solid fa-plug" : Model.Provider.Type.Icon) text-secondary me-1" aria-hidden="true"></i>@(Model.Provider.Type.DisplayName?.Value ?? Model.Provider.Type.Name)
-    </span>
+    @foreach (var type in Model.Provider.Types)
+    {
+        <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Type"]">
+            <i class="@(string.IsNullOrEmpty(type.Icon) ? "fa-solid fa-plug" : type.Icon) text-secondary me-1" aria-hidden="true"></i>@(type.DisplayName?.Value ?? type.Name)
+        </span>
+    }
 
     <span class="badge ta-badge bg-warning-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Provider"]">
         <i class="@(string.IsNullOrEmpty(Model.Provider.Icon) ? "fa-solid fa-plug" : Model.Provider.Icon) text-secondary me-1" aria-hidden="true"></i>@Model.Provider.DisplayName

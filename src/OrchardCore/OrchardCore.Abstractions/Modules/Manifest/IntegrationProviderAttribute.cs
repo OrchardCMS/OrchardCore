@@ -7,18 +7,18 @@ namespace OrchardCore.Modules.Manifest;
 /// <para>
 /// An integration provider is a regular feature: it has an identifier, dependencies and startup classes, and it is
 /// enabled and disabled through the features infrastructure. It differs from other features in how it is presented:
-/// it is not listed on the Features page, and it is offered on the Integrations page instead, grouped by
-/// <see cref="IntegrationType"/>, where users create and configure the integrations it provides.
+/// it is not listed on the Features page, and it is offered on the Integrations page instead, under each of its
+/// <see cref="IntegrationTypes"/>, where users create and configure the integrations it provides.
 /// </para>
 /// <para>
-/// The integrations page only lists a provider when a feature that exposes its <see cref="IntegrationType"/> is
-/// enabled. The feature is enabled automatically the first time an integration is created from it.
+/// The integrations page only lists a provider when a feature that exposes one of its <see cref="IntegrationTypes"/>
+/// is enabled. The feature is enabled automatically the first time an integration is created from it.
 /// </para>
 /// </remarks>
 [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true, Inherited = false)]
 public class IntegrationProviderAttribute : FeatureAttribute
 {
-    private string _integrationType = "";
+    private string[] _integrationTypes = [];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="IntegrationProviderAttribute"/> class.
@@ -28,15 +28,20 @@ public class IntegrationProviderAttribute : FeatureAttribute
     }
 
     /// <summary>
-    /// Gets or sets the technical name of the type of integrations this provider offers, e.g. <c>Email</c> or <c>Sms</c>.
+    /// Gets or sets the technical names of the types of integrations this provider offers, e.g. <c>Email</c> and
+    /// <c>Sms</c> for a service sending both. Each integration of the provider is an integration of every one of them.
     /// </summary>
     /// <remarks>
-    /// The type is exposed, with its display name and description, by the feature that consumes the integrations.
+    /// A type is exposed, with its display name and description, by the feature that consumes the integrations.
     /// </remarks>
-    public virtual string IntegrationType
+    public virtual string[] IntegrationTypes
     {
-        get => _integrationType;
-        set => _integrationType = value?.Trim() ?? "";
+        get => _integrationTypes;
+        set => _integrationTypes = value?
+            .Where(type => !string.IsNullOrWhiteSpace(type))
+            .Select(type => type.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToArray() ?? [];
     }
 
     /// <summary>

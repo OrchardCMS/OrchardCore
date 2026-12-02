@@ -2,19 +2,22 @@
 
 The Integrations module connects a site to external services, such as an SMTP server sending its email or a Twilio account sending its text messages. Each connection is an **integration**: a named and configured instance of an **integration provider**. Administrators add and configure integrations under **Tools → Integrations**, see [Integrations](../../../user-manual/administration/integrations.md) in the User Manual.
 
+!!! note "Scope"
+    This module models configured connections to external services: each integration is a named set of settings for a provider. It doesn't package a solution, such as a name, a logo, a recipe and one settings form that enables features, as described in [issue #20334](https://github.com/OrchardCMS/OrchardCore/issues/20334). Such packages may be added later under another name, and build on these connections.
+
 ## Concepts
 
 | Concept | What it is | Where it comes from |
 | --- | --- | --- |
 | Integration type | A kind of service a feature consumes, such as `Email` or `Sms`, with a display name, a description and an icon. | Registered by the feature that consumes the integrations, e.g. the **Email** feature exposes the `Email` type. |
-| Integration provider | The code that talks to one service, such as SMTP, Twilio or Azure Communication Services. | A feature declared with the `IntegrationProvider` manifest attribute. |
+| Integration provider | The code that talks to one service, such as SMTP, Twilio or Azure Communication Services. It offers integrations of one type or more, e.g. a service sending both email and text messages. | A feature declared with the `IntegrationProvider` manifest attribute. |
 | Integration | A named instance of a provider, with its own settings and its own enabled state. A provider can have any number of integrations, e.g. one SMTP server for transactional email and another one for newsletters. | Created from the admin, by the `Integrations` recipe step, or defined in the `OrchardCore:Integrations` configuration section. |
 
 Integrations are data, kept apart from the features:
 
 - A provider is a feature only because its code is in a module that has to be loaded. Provider features aren't listed on the **Tools → Features** page. They are enabled automatically, with the features they depend on, when an integration of the provider is added from the admin, imported by a recipe, or defined in the configuration.
 - The settings of an integration are stored in the integration, not in the site settings, and an integration is enabled or disabled on its own, without enabling or disabling any feature and without reloading the tenant.
-- The Integrations page lists the providers whose type is exposed by an enabled feature: enabling the **Email** feature makes the email providers available.
+- The Integrations page lists the providers with a type exposed by an enabled feature: enabling the **Email** feature makes the email providers available. A provider of several types is listed under each type that is exposed, and its integrations are integrations of each of these types, e.g. one account used both as an email and as an SMS provider.
 
 ## Integration types
 
@@ -39,14 +42,14 @@ The types are kept in `IntegrationOptions.Types`. The types shipped with Orchard
 
 ## Declaring a provider
 
-A provider is declared in the manifest of its module with the `IntegrationProvider` attribute, which derives from the `Feature` attribute and takes the same properties, plus the type of its integrations and an icon:
+A provider is declared in the manifest of its module with the `IntegrationProvider` attribute, which derives from the `Feature` attribute and takes the same properties, plus the types of its integrations and an icon:
 
 ```csharp
 [assembly: IntegrationProvider(
     Id = "MyCompany.Email.SendGrid",
     Name = "SendGrid",
     Description = "Sends email through a SendGrid account.",
-    IntegrationType = EmailConstants.IntegrationType,
+    IntegrationTypes = [EmailConstants.IntegrationType],
     Icon = "fa-solid fa-paper-plane",
     Category = "Communication",
     Dependencies =
@@ -58,45 +61,58 @@ A provider is declared in the manifest of its module with the `IntegrationProvid
 ```
 
 - The identifier of the feature is the technical name of the provider, stored in `Integration.ProviderName`.
+- `IntegrationTypes` lists every type the provider offers, e.g. `[EmailConstants.IntegrationType, SmsConstants.IntegrationType]` for a service sending both. The provider is offered while at least one of them is exposed, and `IntegrationProvider.Types` holds the exposed ones; `provider.HasType("Email")` tells whether it offers one. Depend on the features exposing all the types only when the provider needs them; otherwise depend on `IntegrationConstants.FeatureId` and let each consuming feature register the services it needs.
 - `feature.IsIntegrationProvider()` and `feature.GetIntegrationProvider()` tell whether an `IFeatureInfo` is a provider.
 - A provider can live in the same module as other features: Twilio is the `OrchardCore.Sms.Twilio` feature of the SMS module, registered by a startup class with `[Feature(TwilioConstants.ProviderName)]`.
 
 ## The configuration screen
 
-An integration is configured with one editor, built by the display drivers of `Integration`. The Integrations module renders the name and the enabled state of every integration, and each provider renders its own settings with a `DisplayDriver<Integration>` that only handles its integrations:
+An integration is configured with one editor, built by the display drivers of `Integration`. The Integrations module renders the name and the enabled state of every integration, and each provider renders its own settings with a driver deriving from `IntegrationProviderDisplayDriver<TSettings>` (namespace `OrchardCore.Integrations.Drivers`, package `OrchardCore.Integrations.Core`). The base class takes care of what every provider does the same way:
+
+- It only applies to the integrations of its provider, whose name it takes in its constructor.
+- It binds the fields under the name of the settings, e.g. `Integration.SendGridSettings.ApiKey`, as every driver of the editor shares the prefix of the integration.
+- It loads the settings from the properties of the integration, under the name of `TSettings`, before `EditSettings` and `UpdateSettingsAsync`, and saves them after `UpdateSettingsAsync`.
+- It never updates the settings of a read-only integration, one defined in the configuration of the tenant, whose editor is still shown.
+- `UpdateCredentialAsync()` applies a credential rendered with the `<secret-input>` tag helper: a new value is protected with the given Data Protection purpose, an empty value keeps the current one, and a secret is referenced by its name when the **Secrets** feature is on.
 
 ```csharp
-internal sealed class SendGridIntegrationDisplayDriver : DisplayDriver<Integration>
+internal sealed class SendGridIntegrationDisplayDriver : IntegrationProviderDisplayDriver<SendGridSettings>
 {
-    // Every driver of the integration editor shares its prefix, so the settings are bound under their own name.
-    protected override void BuildPrefix(Integration model, string htmlFieldPrefix)
+    internal readonly IStringLocalizer S;
+
+    public SendGridIntegrationDisplayDriver(
+        IServiceProvider serviceProvider,
+        IStringLocalizer<SendGridIntegrationDisplayDriver> stringLocalizer)
+        : base("MyCompany.Email.SendGrid", serviceProvider)
     {
-        base.BuildPrefix(model, htmlFieldPrefix);
-        Prefix += "." + nameof(SendGridSettings);
+        S = stringLocalizer;
     }
 
-    public override IDisplayResult Edit(Integration integration, BuildEditorContext context)
-    {
-        if (integration.ProviderName != "MyCompany.Email.SendGrid")
+    protected override IDisplayResult EditSettings(Integration integration, SendGridSettings settings, BuildEditorContext context)
+        => Initialize<SendGridSettingsViewModel>("SendGridSettings_Edit", model =>
         {
-            return null;
-        }
+            model.ApiKey = SecretInputViewModel.Create(settings.ApiKey, settings.ApiKeySecretName);
+            model.ApiKeySecretName = IntegrationSecretNames.Suggest("SendGrid", integration.Name, nameof(SendGridSettings.ApiKey));
+        }).Location(l => l.Zone("Content", "5").Card(S["SendGrid account"], "10"));
 
-        var settings = integration.GetOrCreate<SendGridSettings>();
-
-        return Initialize<SendGridSettingsViewModel>("SendGridSettings_Edit", model => model.ApiKey = ...)
-            .Location(l => l.Zone("Content", "5").Card(S["SendGrid account"], "10"));
-    }
-
-    public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)
+    protected override async Task UpdateSettingsAsync(Integration integration, SendGridSettings settings, UpdateEditorContext context)
     {
-        // Bind and validate the view model, then store the settings in the integration.
-        integration.Put(settings);
+        var model = new SendGridSettingsViewModel();
 
-        return Edit(integration, context);
+        await context.Updater.TryUpdateModelAsync(model, Prefix);
+
+        var apiKey = await UpdateCredentialAsync(model.ApiKey, context, nameof(model.ApiKey), "SendGrid", settings.ApiKey, settings.ApiKeySecretName);
+
+        if (apiKey.Succeeded)
+        {
+            settings.ApiKey = apiKey.ProtectedValue;
+            settings.ApiKeySecretName = apiKey.SecretName;
+        }
     }
 }
 ```
+
+Override `EditSettingsAsync` instead of `EditSettings` when the editor needs asynchronous work. Validation errors are added to `context.Updater.ModelState`, e.g. `context.Updater.ModelState.AddModelError(Prefix, nameof(model.ApiKey), S["The API key is required."])`. The SMTP, Azure Communication Services and Twilio providers are written this way.
 
 Register it in the startup of the provider feature: `services.AddDisplayDriver<Integration, SendGridIntegrationDisplayDriver>()`.
 
@@ -140,7 +156,7 @@ A type whose integrations have a default one, used when nothing selects an integ
 services.AddScoped<IDefaultIntegrationStore, EmailDefaultIntegrationStore>();
 ```
 
-`GetDefaultIdAsync()` returns the integration actually used, including a fallback when the site settings select none, and `SetDefaultIdAsync()` changes it. When the default email or SMS integration is disabled or deleted, the last enabled provider of the type is used.
+An integration of a provider of several types can be the default one of each type separately: the list shows a badge and a **Set as default for {type}** action per type. `GetDefaultIdAsync()` returns the integration actually used, including a fallback when the site settings select none, and `SetDefaultIdAsync()` changes it. When the default email or SMS integration is disabled or deleted, the last enabled provider of the type is used.
 
 ### Provider features
 

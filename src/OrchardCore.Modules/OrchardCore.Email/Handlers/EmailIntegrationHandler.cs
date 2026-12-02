@@ -89,6 +89,6 @@ internal sealed class EmailIntegrationHandler : IntegrationHandlerBase
     {
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
 
-        return string.Equals(provider?.Type.Name, EmailConstants.IntegrationType, StringComparison.OrdinalIgnoreCase);
+        return provider?.HasType(EmailConstants.IntegrationType) == true;
     }
 }

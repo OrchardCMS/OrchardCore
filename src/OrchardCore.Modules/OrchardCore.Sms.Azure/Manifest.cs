@@ -13,7 +13,7 @@ using OrchardCore.Sms.Azure;
     Id = AzureSmsConstants.ProviderName,
     Name = "Azure Communication Services SMS",
     Description = "Sends SMS messages through Azure Communication Services (ACS).",
-    IntegrationType = SmsConstants.IntegrationType,
+    IntegrationTypes = [SmsConstants.IntegrationType],
     Icon = "fa-brands fa-microsoft",
     Category = "Communication",
     Dependencies =

@@ -16,7 +16,7 @@ public class IntegrationProviderManagerTests
         var (provider, feature) = CreateFeatures();
 
         Assert.True(provider.IsIntegrationProvider());
-        Assert.Equal("Email", provider.GetIntegrationProvider().IntegrationType);
+        Assert.Equal(["Email"], provider.GetIntegrationProvider().IntegrationTypes);
         Assert.False(feature.IsIntegrationProvider());
     }
 
@@ -24,7 +24,7 @@ public class IntegrationProviderManagerTests
     public async Task GetProvidersAsync_OnlyListsProvidersOfExposedTypes()
     {
         var (smtp, regular) = CreateFeatures();
-        var sms = CreateFeature("Test.Sms", new IntegrationProviderAttribute { Id = "Test.Sms", Name = "SMS", IntegrationType = "Sms" });
+        var sms = CreateFeature("Test.Sms", new IntegrationProviderAttribute { Id = "Test.Sms", Name = "SMS", IntegrationTypes = ["Sms"] });
 
         var extensionManager = new Mock<IExtensionManager>();
         extensionManager.Setup(m => m.GetFeatures()).Returns([smtp, regular, sms]);
@@ -42,14 +42,40 @@ public class IntegrationProviderManagerTests
         var provider = Assert.Single(await manager.GetProvidersAsync());
 
         Assert.Equal("Test.Smtp", provider.Name);
-        Assert.Equal("Email", provider.Type.Name);
+        Assert.Equal("Email", Assert.Single(provider.Types).Name);
         Assert.True(provider.IsEnabled);
         Assert.Null(await manager.FindByNameAsync("Test.Sms"));
     }
 
+    [Fact]
+    public async Task GetProvidersAsync_ProviderOfSeveralTypes_IsListedWithItsExposedTypes()
+    {
+        var both = CreateFeature("Test.Both", new IntegrationProviderAttribute { Id = "Test.Both", Name = "Both", IntegrationTypes = ["Email", "Sms"] });
+
+        var extensionManager = new Mock<IExtensionManager>();
+        extensionManager.Setup(m => m.GetFeatures()).Returns([both]);
+
+        var featuresManager = new Mock<IShellFeaturesManager>();
+        featuresManager.Setup(m => m.GetAvailableFeaturesAsync()).ReturnsAsync([both]);
+        featuresManager.Setup(m => m.GetEnabledFeaturesAsync()).ReturnsAsync([]);
+
+        // Only the 'Sms' type is exposed by an enabled feature: the provider is offered for SMS only.
+        var options = new IntegrationOptions();
+        options.AddType("Sms", type => type.DisplayName = new LocalizedString("SMS", "SMS"));
+
+        var manager = new DefaultIntegrationProviderManager(extensionManager.Object, featuresManager.Object, Options.Create(options));
+
+        var provider = Assert.Single(await manager.GetProvidersAsync());
+
+        Assert.Equal("Sms", Assert.Single(provider.Types).Name);
+        Assert.True(provider.HasType("sms"));
+        Assert.False(provider.HasType("Email"));
+        Assert.False(provider.IsEnabled);
+    }
+
     private static (IFeatureInfo Provider, IFeatureInfo Feature) CreateFeatures()
     {
-        var provider = CreateFeature("Test.Smtp", new IntegrationProviderAttribute { Id = "Test.Smtp", Name = "SMTP", IntegrationType = "Email" });
+        var provider = CreateFeature("Test.Smtp", new IntegrationProviderAttribute { Id = "Test.Smtp", Name = "SMTP", IntegrationTypes = ["Email"] });
         var feature = CreateFeature("Test.Feature", new FeatureAttribute { Id = "Test.Feature", Name = "Feature" });
 
         return (provider, feature);

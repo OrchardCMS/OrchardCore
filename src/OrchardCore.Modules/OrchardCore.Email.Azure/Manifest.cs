@@ -13,7 +13,7 @@ using OrchardCore.Modules.Manifest;
     Id = AzureEmailConstants.ProviderName,
     Name = "Azure Communication Services Email",
     Description = "Sends email through Azure Communication Services (ACS).",
-    IntegrationType = EmailConstants.IntegrationType,
+    IntegrationTypes = [EmailConstants.IntegrationType],
     Icon = "fa-brands fa-microsoft",
     Category = "Communication",
     Dependencies =
