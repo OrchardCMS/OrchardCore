@@ -84,6 +84,56 @@ const applySelectedNavLink = (nav: HTMLElement, selectedLink: HTMLElement) => {
     }
 };
 
+const getPathSegments = (path: string) => path
+    .split('/')
+    .filter(segment => segment.length > 0)
+    .map(segment => segment.toLowerCase());
+
+const getLinkPathSegments = (link: HTMLElement) =>
+    getPathSegments(new URL(link.getAttribute('href') ?? '', window.location.href).pathname);
+
+const countLeadingMatchingSegments = (left: string[], right: string[]) => {
+    let count = 0;
+
+    while (count < left.length && count < right.length && left[count] === right[count]) {
+        count++;
+    }
+
+    return count;
+};
+
+// The stored item is the one the user last followed, or the one last selected. It keeps a page
+// that the menu doesn't list under the item that led to it, e.g. a content item editor under the
+// list of its content type, and it tells apart items that only differ by their query string. It
+// only overrides the item the server selected when it relates to the current page at least as
+// closely, otherwise every page would keep the first item selected in the browser session.
+const shouldKeepStoredSelection = (storedLink: HTMLElement, serverLink: HTMLElement | null) => {
+    const currentSegments = getPathSegments(window.location.pathname);
+    const adminPrefixLength = getPathSegments(getAdminPrefix()).length;
+    const storedSegments = getLinkPathSegments(storedLink);
+    const storedMatch = countLeadingMatchingSegments(currentSegments, storedSegments);
+
+    // Like the server, an item sharing no more than the admin prefix with the page is unrelated to it.
+    if (storedMatch <= adminPrefixLength) {
+        return false;
+    }
+
+    if (!serverLink) {
+        return true;
+    }
+
+    const serverSegments = getLinkPathSegments(serverLink);
+    const serverMatch = countLeadingMatchingSegments(currentSegments, serverSegments);
+    const isExactMatch = (match: number, segments: string[]) =>
+        match === segments.length && match === currentSegments.length;
+
+    if (isExactMatch(serverMatch, serverSegments) && !isExactMatch(storedMatch, storedSegments)) {
+        return false;
+    }
+
+    return storedMatch >= serverMatch;
+};
+
 const applySelectedNavFromSessionStorage = () => {
     // Don't apply stored selection if we're at the admin root path.
     // This handles both single-tenant (/admin) and multi-tenant (/tenant-prefix/admin) scenarios.
@@ -121,11 +171,12 @@ const applySelectedNavFromSessionStorage = () => {
         return document.readyState === 'complete';
     }
 
-    const hasServerSelection = nav.querySelector('li.active a[data-admin-hash]') !== null;
+    // The server marks the item of the current page as 'current'.
+    const serverLink = nav.querySelector<HTMLAnchorElement>('li.current > figure > figcaption > a[data-admin-hash]');
 
-    // Wait until the server-side active state is present (or loading has finished)
+    // Wait until the server-side selection is present (or loading has finished)
     // so we normalize once instead of repeatedly re-applying during incremental render.
-    if (!hasServerSelection && document.readyState !== 'complete') {
+    if (!serverLink && document.readyState !== 'complete') {
         return false;
     }
 
@@ -134,6 +185,16 @@ const applySelectedNavFromSessionStorage = () => {
 
     if (!selectedLink) {
         return document.readyState === 'complete';
+    }
+
+    if (selectedLink === serverLink) {
+        return true;
+    }
+
+    if (!shouldKeepStoredSelection(selectedLink, serverLink)) {
+        // The page belongs to another item: it becomes the one the next pages are compared to.
+        persistSelectedNavHash(serverLink?.dataset.adminHash ?? null);
+        return true;
     }
 
     applySelectedNavLink(nav, selectedLink);

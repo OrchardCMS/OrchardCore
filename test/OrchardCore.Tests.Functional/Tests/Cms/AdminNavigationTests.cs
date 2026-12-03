@@ -108,13 +108,44 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
         await Assertions.Expect(activeArticleItem).ToHaveCountAsync(1);
 
         // Direct navigation (bookmark, typed URL, in-page link) to a page whose URL
-        // exactly matches another menu item must be selected instead of the previously
-        // clicked menu item, if a new browser session is used.
-        await page.SessionStorage.ClearAsync();
+        // exactly matches another menu item must select that item instead of the
+        // previously clicked menu item, in the same browser session.
         await page.GotoAndAssertOkAsync("/Admin/Features");
 
         await Assertions.Expect(activeFeaturesItem).ToHaveCountAsync(1);
         await Assertions.Expect(activeArticleItem).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AdminNavigation_DirectNavigationAfterFirstPage_SelectsCurrentPageMenuItem()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        // The first admin page of the browser session is remembered, it must not stay
+        // selected on the next pages, which match menu items of their own.
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        var featuresLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Features\"]").First;
+        var recipesLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Recipes\"]").First;
+        var currentFeaturesItem = featuresLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' current ')]");
+        var activeFeaturesItem = featuresLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' active ')]");
+        var currentRecipesItem = recipesLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' current ')]");
+
+        await Assertions.Expect(currentFeaturesItem).ToHaveCountAsync(1);
+
+        await page.GotoAndAssertOkAsync("/Admin/Recipes");
+
+        await Assertions.Expect(currentRecipesItem).ToHaveCountAsync(1);
+        await Assertions.Expect(activeFeaturesItem).ToHaveCountAsync(0);
+        await Assertions.Expect(page.Locator("#adminMenu li.current")).ToHaveCountAsync(1);
+
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        await Assertions.Expect(currentFeaturesItem).ToHaveCountAsync(1);
+        await Assertions.Expect(currentRecipesItem).ToHaveCountAsync(0);
 
         await page.CloseAsync();
     }
