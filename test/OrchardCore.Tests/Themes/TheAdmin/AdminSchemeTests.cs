@@ -594,15 +594,14 @@ public sealed class AdminSchemeTests
     [InlineData("theadmin", "TheAdmin", true, true)]
     [InlineData("TheTheme", "TheAdmin", true, false)]
     [InlineData("TheAdmin", "TheAdmin", false, false)]
-    // An admin theme built on TheAdmin is in use: the schemes style it too, on its card and on the card of TheAdmin.
+    // An admin theme built on TheAdmin is in use: TheAdmin's shapes are there, and its card has the button.
     [InlineData("TheAdmin", "DerivedAdmin", true, true)]
-    [InlineData("DerivedAdmin", "DerivedAdmin", true, true)]
-    [InlineData("DerivedAdmin", "TheAdmin", true, true)]
-    [InlineData("DerivedAdmin", "DerivedAdmin", false, false)]
+    // A theme built on TheAdmin adds the button to its own card with a driver of its own.
+    [InlineData("DerivedAdmin", "DerivedAdmin", true, false)]
+    [InlineData("DerivedAdmin", "TheAdmin", true, false)]
     // Another admin theme is in use: TheAdmin's shapes, the button's included, are not there.
     [InlineData("TheAdmin", "AdminThemeSample", true, false)]
-    [InlineData("DerivedAdmin", "AdminThemeSample", true, false)]
-    public async Task SchemesButton_RendersOnTheCardsOfTheAdminAndThemesBuiltOnIt_WhileOneOfThemIsTheTheme_ForUsersWhoCanApplyThemes(string themeId, string currentThemeId, bool authorized, bool rendered)
+    public async Task SchemesButton_RendersOnlyOnTheCardOfTheAdmin_WhileItsShapesAreThere_ForUsersWhoCanApplyThemes(string themeId, string currentThemeId, bool authorized, bool rendered)
     {
         var authorizationService = new Mock<IAuthorizationService>();
         authorizationService
@@ -636,7 +635,12 @@ public sealed class AdminSchemeTests
         var row = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
         var context = new BuildDisplayContext(row, OrchardCoreConstants.DisplayType.SummaryAdmin, "", CreateShapeFactory(), null, null);
 
-        await driver.Display(new ThemeEntry(extension.Object), context).ApplyAsync(context);
+        var result = driver.Display(new ThemeEntry(extension.Object), context);
+
+        if (result is not null)
+        {
+            await result.ApplyAsync(context);
+        }
 
         Assert.Equal(rendered, row.Zones.IsNotEmpty("FooterEnd"));
     }
