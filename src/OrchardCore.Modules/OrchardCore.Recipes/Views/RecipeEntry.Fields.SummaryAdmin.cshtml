@@ -7,10 +7,9 @@
     var entry = Model.Value;
 }
 
-@* The name opens the details of the recipe beside the list: its name, author and instructions. *@
+@* The name opens the details of the recipe beside the list: its tags, description and technical details. *@
 <button type="button"
         class="btn btn-link recipe-details-button list-item-search-text"
         aria-controls="recipe-details"
         aria-expanded="false"
-        data-recipe-key="@(entry.BasePath + "/" + entry.FileName)"
-        data-details-url="@Url.Action("Details", "Admin", new { area = "OrchardCore.Recipes", basePath = entry.BasePath, fileName = entry.FileName })">@entry.DisplayName</button>
+        data-recipe-key="@(entry.BasePath + "/" + entry.FileName)">@entry.DisplayName</button>

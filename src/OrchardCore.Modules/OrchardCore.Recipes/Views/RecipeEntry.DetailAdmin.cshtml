@@ -1,8 +1,0 @@
-@* The details of a recipe, shown beside the recipes list. Its sections are the shapes placed in the Content zone
-   by the display drivers of RecipeEntry for the DetailAdmin display type. *@
-<div class="recipe-details-content">
-    @if (Model.Content != null)
-    {
-        @await DisplayAsync(Model.Content)
-    }
-</div>

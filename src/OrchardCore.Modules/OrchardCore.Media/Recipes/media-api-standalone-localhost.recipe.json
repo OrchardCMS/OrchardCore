@@ -4,10 +4,6 @@
   // Enables OrchardCore.Cors with a default policy allowing http://localhost:5173 (bearer, so AllowCredentials is false), registers
   // the app-origin callback URIs on the 'media_gallery' client, and reloads the tenant so the CORS policy applies at once.
   "description": "For development: the 'Media API — Standalone external app' configuration for a media gallery served at http://localhost:5173 (the Vite development server) and a site at https://localhost:5001.",
-  "instructions": [
-    "Run the 'Media API — Bearer/PKCE' recipe first.",
-    "Don't use this recipe in production: run 'Media API — Standalone external app' with your own origins instead."
-  ],
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",

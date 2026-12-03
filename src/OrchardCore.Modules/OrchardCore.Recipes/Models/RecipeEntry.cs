@@ -30,11 +30,6 @@ public class RecipeEntry
 
     public string Description { get; set; }
 
-    /// <summary>
-    /// The instructions to follow before or after running the recipe, one per item.
-    /// </summary>
-    public string[] Instructions { get; set; } = [];
-
     public string Author { get; set; }
 
     public string Version { get; set; }

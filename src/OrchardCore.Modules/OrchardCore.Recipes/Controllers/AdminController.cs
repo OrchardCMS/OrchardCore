@@ -11,7 +11,6 @@ using OrchardCore.Modules;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Recipes.ViewModels;
 
 namespace OrchardCore.Recipes.Controllers;
@@ -99,34 +98,6 @@ public sealed class AdminController : Controller
         return View(model);
     }
 
-    /// <summary>
-    /// Renders the details of a recipe, shown beside the list when the recipe is selected.
-    /// </summary>
-    public async Task<IActionResult> Details(
-        string basePath,
-        string fileName,
-        [FromServices] IDisplayManager<RecipeEntry> displayManager,
-        [FromServices] IUpdateModelAccessor updateModelAccessor)
-    {
-        if (!await _authorizationService.AuthorizeAsync(User, RecipePermissions.ManageRecipes))
-        {
-            return Forbid();
-        }
-
-        var features = await _shellFeaturesManager.GetAvailableFeaturesAsync();
-        var recipe = (await GetRecipesAsync(features)).FirstOrDefault(recipe => recipe.RecipeFileInfo.Name == fileName && recipe.BasePath == basePath);
-
-        if (recipe == null)
-        {
-            return NotFound();
-        }
-
-        var shape = await displayManager.BuildDisplayAsync(CreateEntry(recipe, features), updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.DetailAdmin);
-
-        // A partial view renders the details without the layout, and doesn't consume the pending notifications.
-        return PartialView("RecipeDetails", shape);
-    }
-
     internal static RecipeEntry CreateEntry(RecipeDescriptor recipe, IEnumerable<IFeatureInfo> features)
     {
         return new RecipeEntry
@@ -140,7 +111,6 @@ public sealed class AdminController : Controller
             IsSetupRecipe = recipe.IsSetupRecipe,
             Feature = features.FirstOrDefault(f => recipe.BasePath.Contains(f.Extension.SubPath))?.Name ?? "Application",
             Description = recipe.Description,
-            Instructions = recipe.Instructions?.Where(instruction => !string.IsNullOrWhiteSpace(instruction)).ToArray() ?? [],
             Author = recipe.Author,
             Version = recipe.Version,
 

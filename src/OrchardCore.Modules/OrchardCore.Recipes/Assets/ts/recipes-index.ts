@@ -52,17 +52,13 @@ const detailsColumn = document.querySelector<HTMLElement>(".recipes-details-colu
 const detailsPanel = document.getElementById("recipe-details");
 const detailsTitle = document.getElementById("recipe-details-title");
 const detailsBody = document.getElementById("recipe-details-body");
-const text = layout?.dataset ?? {};
-
-const detailsCache = new Map<string, string>();
 let selectedKey: string | null = null;
-let detailsRequest = 0;
 
-function escapeHtml(value: string) {
-    const element = document.createElement("span");
-    element.textContent = value;
-
-    return element.innerHTML;
+// The details of every recipe are rendered with the page, in a template per recipe.
+function detailsTemplateOf(key: string) {
+    return Array.from(document.querySelectorAll<HTMLTemplateElement>("template.recipe-details-template")).find(
+        (template) => template.dataset.recipeKey === key,
+    );
 }
 
 function detailsButtonOf(key: string) {
@@ -85,10 +81,11 @@ function updateStickyOffset() {
     layout?.style.setProperty("--recipes-sticky-offset", `${filterBar?.offsetHeight ?? 0}px`);
 }
 
-async function openDetails(key: string) {
+function openDetails(key: string) {
     const button = detailsButtonOf(key);
+    const template = detailsTemplateOf(key);
 
-    if (!button || !detailsBody || !detailsTitle) {
+    if (!button || !template || !detailsBody || !detailsTitle) {
         return;
     }
 
@@ -109,39 +106,7 @@ async function openDetails(key: string) {
         offcanvas()?.show();
     }
 
-    const request = ++detailsRequest;
-    let html = detailsCache.get(key);
-
-    if (html === undefined) {
-        detailsBody.innerHTML = `<div class="d-flex align-items-center gap-2 text-body-secondary"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>${escapeHtml(text.loading ?? "")}</div>`;
-
-        try {
-            const response = await fetch(button.dataset.detailsUrl ?? "", {
-                headers: { "X-Requested-With": "XMLHttpRequest" },
-                credentials: "same-origin",
-            });
-
-            if (!response.ok) {
-                throw new Error(response.statusText);
-            }
-
-            html = await response.text();
-            detailsCache.set(key, html);
-        } catch {
-            if (request === detailsRequest) {
-                detailsBody.innerHTML = `<div class="alert alert-danger mb-0" role="alert">${escapeHtml(text.loadError ?? "")}</div>`;
-            }
-
-            return;
-        }
-    }
-
-    // A slower answer for a recipe that is no longer selected is ignored.
-    if (request !== detailsRequest) {
-        return;
-    }
-
-    detailsBody.innerHTML = html;
+    detailsBody.replaceChildren(template.content.cloneNode(true));
     detailsBody.scrollTop = 0;
 }
 
@@ -155,7 +120,6 @@ function closeDetails() {
     rowOf(button)?.classList.remove("recipe-row-selected");
 
     selectedKey = null;
-    detailsRequest++;
     detailsColumn?.classList.add("d-lg-none");
     offcanvas()?.hide();
     button?.focus();

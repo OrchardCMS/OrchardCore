@@ -6,27 +6,13 @@ using OrchardCore.Recipes.Models;
 namespace OrchardCore.Recipes.Drivers;
 
 /// <summary>
-/// Builds the row of the recipes admin list, and the details of a recipe shown beside it. Each shape of a row is
-/// placed in the zone that the matching <see cref="Admin.Models.AdminListColumn"/> of <see cref="RecipesAdminList"/>
-/// renders.
+/// Builds the row of the recipes admin list. Each shape of a row is placed in the zone that the matching
+/// <see cref="Admin.Models.AdminListColumn"/> of <see cref="RecipesAdminList"/> renders.
 /// </summary>
 public sealed class RecipeEntryDisplayDriver : DisplayDriver<RecipeEntry>
 {
     public override Task<IDisplayResult> DisplayAsync(RecipeEntry entry, BuildDisplayContext context)
     {
-        if (context.DisplayType == OrchardCoreConstants.DisplayType.DetailAdmin)
-        {
-            return CombineAsync(
-                View("RecipeEntry_Overview_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:1"),
-                View("RecipeEntry_Info_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10"),
-                View("RecipeEntry_Instructions_DetailAdmin", entry)
-                    .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:20")
-                    .RenderWhen(() => Task.FromResult(entry.Instructions.Length > 0))
-            );
-        }
-
         if (context.DisplayType is OrchardCoreConstants.DisplayType.SummaryAdmin or OrchardCoreConstants.DisplayType.SummaryAdminGrid
             && context.Shape is Shape rowShape)
         {

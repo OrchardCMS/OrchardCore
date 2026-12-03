@@ -121,13 +121,6 @@
   flex-shrink: 0;
 }
 
-.recipe-instructions {
-  padding-inline-start: 1.25rem;
-}
-.recipe-instructions > li + li {
-  margin-top: 0.5rem;
-}
-
 @media (min-width: 992px) {
   .recipes-details {
     position: sticky;

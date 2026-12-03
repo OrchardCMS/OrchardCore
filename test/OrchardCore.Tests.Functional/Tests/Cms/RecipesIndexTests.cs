@@ -52,7 +52,7 @@ public sealed class RecipesIndexTests : CmsTestBase<RecipesIndexTestsFixture>, I
     }
 
     [Fact]
-    public async Task RecipeName_Click_ShowsDetailsWithNameAndInstructions()
+    public async Task RecipeName_Click_ShowsDetailsWithNameAndTags()
     {
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
@@ -67,9 +67,9 @@ public sealed class RecipesIndexTests : CmsTestBase<RecipesIndexTestsFixture>, I
         await Assertions.Expect(page.Locator("#recipe-details-title")).ToHaveTextAsync("Media API — Standalone external app");
         await Assertions.Expect(details.Locator(".recipe-details-info code").First).ToHaveTextAsync("MediaApiStandalone");
 
-        // The instructions of the recipe are listed at the bottom of its details.
-        var instructions = details.Locator(".recipe-instructions li");
-        await Assertions.Expect(instructions.First).ToContainTextAsync("Media API — Bearer/PKCE");
+        // The tags of the recipe are shown in its details, not in the list.
+        await Assertions.Expect(details.Locator(".fa-tag")).Not.ToHaveCountAsync(0);
+        await Assertions.Expect(page.Locator(".recipe-group .fa-tag")).ToHaveCountAsync(0);
 
         await details.Locator(".recipe-details-close").ClickAsync();
         await Assertions.Expect(details).Not.ToBeVisibleAsync();

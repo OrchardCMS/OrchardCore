@@ -147,14 +147,6 @@
     }
 }
 
-.recipe-instructions {
-    padding-inline-start: 1.25rem;
-
-    > li + li {
-        margin-top: 0.5rem;
-    }
-}
-
 // On large screens the details are a card beside the list, kept in view under the search bar while the list scrolls.
 @media (min-width: 992px) {
     .recipes-details {

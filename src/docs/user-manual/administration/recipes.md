@@ -4,6 +4,8 @@ description: See the recipes your site offers, know what the built-in ones do, a
 technical_manual:
   - reference/modules/Recipes/README.md
   - getting-started/starter-recipes.md
+  - reference/modules/OpenApi/README.md
+  - reference/modules/Media/MediaGallery.md
 ---
 
 # Recipes
@@ -35,12 +37,13 @@ The page lists the recipes of every module and theme of your installation, even 
 A card opens beside the list, or over it on a small screen, with:
 
 - its tags and description,
-- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**,
-- under **Instructions**, what to do before or after running it, when its authors provide them: for example the recipes to run first, or the addresses to replace in it.
+- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**.
 
-![The details of the Media API — Standalone external app recipe beside the recipes list, with its instructions](images/recipe-details.webp)
+![The details of the Media API — Standalone external app recipe beside the recipes list, with its tags and technical details](images/recipe-details.webp)
 
-Read the instructions before you run a recipe. Hide the card with its **Hide** button, or with the Esc key.
+Hide the card with its **Hide** button, or with the Esc key.
+
+Some recipes contain values that must match your site before they run, such as its address in the OpenAPI and Media API recipes. Ask your developer to adapt them first: the technical documentation of these recipes says what to change.
 
 ## Run a recipe
 

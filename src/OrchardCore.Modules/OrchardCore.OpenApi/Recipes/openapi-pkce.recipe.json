@@ -7,11 +7,6 @@
   // bearer call returns 401. The OpenIdServerSettings, OpenIdApplication and OpenIdValidationSettings steps are handled by features
   // this recipe enables, so they must stay after the feature step: a step with no registered handler is skipped.
   "description": "Sets up OpenID Connect so the Swagger and Scalar documentation pages can call the bearer-only API with the signed-in user's access token, obtained with the authorization code flow and PKCE.",
-  "instructions": [
-    "Replace https://localhost:5001 in the RedirectUris and PostLogoutRedirectUris of the 'openapi' application with the origin of your site, including its tenant prefix if any. Keep the path /OrchardCore.OpenApi/openapi-oidc-silent.html: it must match exactly.",
-    "If the recipe doesn't run on the Default tenant, replace 'Default' in the token validation settings with the name of your tenant.",
-    "Give roles to the users who call the API: the 'roles' scope carries them into the access token, and the API checks their permissions."
-  ],
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",

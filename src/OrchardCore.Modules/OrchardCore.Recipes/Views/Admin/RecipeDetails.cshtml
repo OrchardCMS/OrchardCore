@@ -1,4 +1,67 @@
-@using OrchardCore.DisplayManagement
-@model IShape
-@* The details of a recipe, loaded in the card beside the list when the recipe is selected. *@
-@await DisplayAsync(Model)
+@using OrchardCore.Recipes.Models
+@model RecipeEntry
+
+@* The details of a recipe, rendered with the page in a template that the script shows in the card beside the list
+   when the recipe is selected. *@
+<section class="recipe-details-section">
+    @if ((Model.Tags?.Length ?? 0) > 0)
+    {
+        <div class="d-flex flex-wrap gap-1 mb-2">
+            @foreach (var tag in Model.Tags)
+            {
+                <span class="badge ta-badge fw-normal"><i class="fa-solid fa-tag text-secondary" aria-hidden="true"></i> @tag</span>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="mb-0 text-break">@Model.Description</p>
+    }
+    else
+    {
+        <p class="mb-0 text-body-secondary">@T["This recipe has no description."]</p>
+    }
+</section>
+
+<section class="recipe-details-section">
+    <h3 class="recipe-details-heading">@T["Technical details"]</h3>
+    <dl class="recipe-details-info mb-0">
+        <dt>@Localize(CommonLocalizationSources.TechnicalNames.Name)</dt>
+        <dd class="d-flex align-items-center gap-1">
+            @* The name breaks after its dots, rather than anywhere, when it is longer than the card is wide. *@
+            <code>@Html.Raw(string.Join(".<wbr>", (Model.Name ?? string.Empty).Split('.').Select(part => Html.Encode(part))))</code>
+            <button type="button" class="btn btn-sm btn-link p-0 recipe-details-copy" data-copy-text="@Model.Name" data-copied-text="@T["Copied"]" title="@T["Copy the recipe name"]">
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                <span class="visually-hidden">@T["Copy the recipe name"]</span>
+            </button>
+        </dd>
+
+        <dt>@T["Shipped by"]</dt>
+        <dd>@Model.Feature</dd>
+
+        @if ((Model.Categories?.Length ?? 0) > 0)
+        {
+            <dt>@T["Categories"]</dt>
+            <dd>@string.Join(", ", Model.Categories)</dd>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Version))
+        {
+            <dt>@T["Version"]</dt>
+            <dd>@Model.Version</dd>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Author))
+        {
+            <dt>@T["Author"]</dt>
+            <dd>@Model.Author</dd>
+        }
+
+        @if (Model.WebSite != null)
+        {
+            <dt>@T["Website"]</dt>
+            <dd><a href="@Model.WebSite" target="_blank" rel="noopener noreferrer" class="text-break">@Model.WebSite<span class="visually-hidden"> @T["(opens in a new tab)"]</span></a></dd>
+        }
+    </dl>
+</section>

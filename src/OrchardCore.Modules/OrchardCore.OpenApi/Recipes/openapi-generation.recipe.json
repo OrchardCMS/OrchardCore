@@ -4,9 +4,6 @@
   // The settings step must stay after the feature step: during tenant setup the settings handler is only registered once the
   // features are enabled, and a step with no handler is skipped.
   "description": "Turns on every feature that exposes API endpoints, and lets anyone read the OpenAPI document, so tools such as NSwag can generate API clients.",
-  "instructions": [
-    "This recipe replaces the OpenApi settings of the site: anonymous visitors can read the OpenAPI document (swagger.json). Run it on development sites only."
-  ],
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",

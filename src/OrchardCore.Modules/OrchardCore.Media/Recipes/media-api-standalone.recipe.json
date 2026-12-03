@@ -5,12 +5,6 @@
   // (bearer-only, so AllowCredentials is false), and re-declares the 'media_gallery' public client with the app-origin callback
   // and silent-renew redirect URIs added.
   "description": "Lets the media gallery run as a standalone application on its own origin: allows that origin to call the Media API with CORS, and adds its callback addresses to the 'media_gallery' client.",
-  "instructions": [
-    "Run the 'Media API — Bearer/PKCE' recipe first.",
-    "Replace https://media.example.com with the origin of the standalone application (scheme, host and port), and https://localhost:5001 with the origin of your site.",
-    "CORS origins are origins only: no path and no trailing slash.",
-    "The redirect URIs must match exactly the callback.html and silent-callback.html pages the application serves."
-  ],
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",
