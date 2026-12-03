@@ -1,3 +1,4 @@
+using System.Collections;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.Options;
@@ -14,6 +15,36 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Admin;
 
 public class AdminListBuilderTests
 {
+    [Theory]
+    [InlineData(AdminListLayout.List, "SummaryAdmin")]
+    [InlineData(AdminListLayout.Grid, "SummaryAdminGrid")]
+    public async Task BuildAsync_SelectedGrouping_GroupsSourceAndAddsHeadersWithoutCountingThem(AdminListLayout layout, string displayType)
+    {
+        var display = new Mock<IAdminListItemDisplayManager<string>>();
+        display.Setup(manager => manager.BuildDisplayAsync(It.IsAny<string>(), It.IsAny<IUpdateModel>(), displayType))
+            .ReturnsAsync(() => new Shape());
+        using var services = CreateServices(display.Object);
+        var provider = new Mock<IAdminListGroupingProvider>();
+        provider.Setup(value => value.GroupAsync(It.IsAny<IEnumerable>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((IEnumerable source, CancellationToken _) => source.Cast<string>()
+                .GroupBy(item => item[0..1])
+                .Select(group => new AdminListGroup { Key = group.Key, Title = group.Key.ToUpperInvariant(), Source = group.ToArray() })
+                .ToArray());
+        var selection = new AdminListGroupingSelection { Providers = [provider.Object], Provider = provider.Object };
+        var grouping = Mock.Of<IAdminListGroupingService>(value => value.GetSelection("Contents") == selection);
+        var (builder, _, _) = CreateBuilder(services, _columns, layout, groupingService: grouping);
+        var shape = await CreateListAsync(new AdminListContext<string> { Source = ["a1", "a2", "b1"] });
+
+        await builder.BuildAsync(shape, TestContext.Current.CancellationToken);
+
+        var rows = shape.GetProperty<IEnumerable<IShape>>("Rows").ToArray();
+        Assert.Equal(["a", "a", "b"], rows.Select(row => row.Properties["AdminListGroupKey"]));
+        Assert.Equal(["A", null, "B"], rows.Select(row => row.GetProperty<IShape>("AdminListGroupHeader")?.Properties["Title"]));
+        Assert.Equal(3, shape.GetProperty<IShape>("Toolbar").Properties["ItemsCount"]);
+        Assert.NotNull(shape.GetProperty<IShape>("GroupingSelector"));
+        provider.Verify(value => value.GroupAsync(It.IsAny<IEnumerable>(), TestContext.Current.CancellationToken), Times.Once);
+    }
+
     [Theory]
     [InlineData(AdminListLayout.List, true, "SummaryAdmin")]
     [InlineData(AdminListLayout.Grid, true, "SummaryAdminGrid")]
@@ -232,7 +263,8 @@ public class AdminListBuilderTests
             .BuildServiceProvider();
 
     private static (AdminListBuilder Builder, HttpContext HttpContext, Mock<IAdminListColumnsBuilder> ColumnsBuilder) CreateBuilder(
-        IServiceProvider services, IEnumerable<AdminListColumn> columns, AdminListLayout layout, bool allowSelection = false)
+        IServiceProvider services, IEnumerable<AdminListColumn> columns, AdminListLayout layout, bool allowSelection = false,
+        IAdminListGroupingService groupingService = null)
     {
         var http = new DefaultHttpContext();
         http.Request.QueryString = QueryString.Create("layout", layout.ToString());
@@ -246,7 +278,7 @@ public class AdminListBuilderTests
             .ReturnsAsync((string name, IEnumerable<AdminListColumn> _, IReadOnlyDictionary<string, object> data, CancellationToken _) =>
                 new AdminListColumnsContext(name, columns, data));
         return (new AdminListBuilder(resolver, columnsBuilder.Object, new AdminListTestShapeFactory(), options,
-            NullLogger<AdminListBuilder>.Instance, new AdminListRowBuilder(services)), http, columnsBuilder);
+            NullLogger<AdminListBuilder>.Instance, new AdminListRowBuilder(services), groupingService), http, columnsBuilder);
     }
 
     private static async Task<IShape> CreateListAsync(AdminListContext data, string name = "Contents")

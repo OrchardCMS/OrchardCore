@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.ContentLocalization.Indexes;
 using OrchardCore.ContentLocalization.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
@@ -43,8 +44,13 @@ public sealed class Migrations : DataMigration
             "Latest")
         );
 
+        await CreateLocalizationSetIndexAsync();
+
+        // Index the content items of a site where the feature is enabled for the first time.
+        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
+
         // Shortcut other migration steps on new content definition schemas.
-        return 4;
+        return 5;
     }
 
     // This code can be removed in a later version.
@@ -93,5 +99,25 @@ public sealed class Migrations : DataMigration
         });
 
         return 4;
+    }
+
+    /// <summary>
+    /// Records the localization set of every content item version, including the items that aren't localized.
+    /// </summary>
+    public async Task<int> UpdateFrom4Async()
+    {
+        await CreateLocalizationSetIndexAsync();
+
+        // Defer this until the index provider is registered, so that saving an item adds its record.
+        ShellScope.AddDeferredTask(scope => LocalizationSetIndexBackfill.RunAsync(scope.ServiceProvider.GetRequiredService<ISession>()));
+
+        return 5;
+    }
+    private async Task CreateLocalizationSetIndexAsync()
+    {
+        await SchemaBuilder.CreateMapIndexTableAsync<LocalizationSetIndex>(table => table
+            .Column<string>(nameof(LocalizationSetIndex.LocalizationSet), column => column.WithLength(26)));
+        await SchemaBuilder.AlterIndexTableAsync<LocalizationSetIndex>(table => table
+            .CreateIndex("IDX_LocalizationSetIndex_DocumentId", "DocumentId", nameof(LocalizationSetIndex.LocalizationSet)));
     }
 }

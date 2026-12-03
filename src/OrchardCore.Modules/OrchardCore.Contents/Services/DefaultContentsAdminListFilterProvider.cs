@@ -74,29 +74,8 @@ public sealed class DefaultContentsAdminListFilterProvider : IContentsAdminListF
             .WithNamedTerm("sort", builder => builder
                 .OneCondition((val, query) =>
                 {
-                    if (Enum.TryParse<ContentsOrder>(val, true, out var contentsOrder))
-                    {
-                        switch (contentsOrder)
-                        {
-                            case ContentsOrder.Modified:
-                                OrderByModified(query);
-                                break;
-                            case ContentsOrder.Published:
-                                query.With<ContentItemIndex>().OrderByDescending(cr => cr.PublishedUtc).ThenBy(cr => cr.Id);
-                                break;
-                            case ContentsOrder.Created:
-                                query.With<ContentItemIndex>().OrderByDescending(cr => cr.CreatedUtc).ThenBy(cr => cr.Id);
-                                break;
-                            case ContentsOrder.Title:
-                                query.With<ContentItemIndex>().OrderBy(cr => cr.DisplayText).ThenBy(cr => cr.Id);
-                                break;
-                        }
-                    }
-                    else
-                    {
-                        // Modified is a default value and applied when there is no filter.
-                        OrderByModified(query);
-                    }
+                    // Modified is a default value and applied when there is no filter.
+                    query.OrderByContentsOrder(Enum.TryParse<ContentsOrder>(val, true, out var contentsOrder) ? contentsOrder : ContentsOrder.Modified);
 
                     return query;
                 })
@@ -300,11 +279,6 @@ public sealed class DefaultContentsAdminListFilterProvider : IContentsAdminListF
                 )
             );
     }
-
-    // Both columns go in the same direction, in the order of the indexes on ModifiedUtc, so that these can be read backward. MySQL and
-    // SQL Server can't read an index in two directions, they would sort every match instead.
-    private static void OrderByModified(IQuery<ContentItem> query)
-        => query.With<ContentItemIndex>().OrderByDescending(cr => cr.ModifiedUtc).ThenByDescending(cr => cr.DocumentId);
 
     // A text can't seek, and without the grouping the database could walk the index of the order looking for the few items that
     // contain it, all of it when none does. Grouped, it reads the matches of the other filters and sorts them, as before.

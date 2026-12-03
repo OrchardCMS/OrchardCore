@@ -1,5 +1,15 @@
 # Contents (`OrchardCore.Contents`)
 
+## Admin list grouping
+
+The `Contents` admin list registers **Content type** (`groupBy=ContentType`) with the shared [admin list grouping service](../Admin/README.md#grouping-admin-list-rows). The [Content Localization module](../ContentLocalization/README.md) contributes **Localization set** (`groupBy=LocalizationSet`). **None** preserves ordinary sorting.
+
+Grouping applies after the content filters. The filtered YesSql query is ordered by the group key, then by the selected sort, and paginated as usual, so only the content items of the page are loaded. The selected provider then groups the items of the page. Groups follow the order of their keys, for example content types by their technical name, and items within a group follow the selected sort. A group can continue onto another page, where its heading repeats. Page sizes and bulk selection count content rows only.
+
+Content-list grouping providers implement `IContentsAdminListGroupingProvider` and register with `AddAdminListGroupingProvider<TProvider>(ContentsAdminList.Name)`. `OrderByGroup(IQuery<ContentItem>)` orders the filtered query by the group key with `OrderBy` or `OrderByDescending`, which replace the order of the sort filter, and `GroupAsync` groups the content items of the page by the same key. Joining an index in `OrderByGroup` is an inner join, so the index must have a record for every content item, or the items without one are left out. Keys stored as null sort first or last depending on the database.
+
+A provider that only implements `IAdminListGroupingProvider` groups the items of the current page without changing their order, so its groups can be split within a page. The sort term of the list is applied before grouping, but a replaced sort term doesn't order the items within the groups.
+
 This module provides Content Management services.
 
 ## Content Quick Navigation

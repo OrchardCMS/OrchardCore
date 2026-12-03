@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
@@ -74,6 +75,7 @@ public sealed class AdminController : Controller, IUpdateModel
         [FromServices] IOptions<PagerOptions> pagerOptions,
         [FromServices] IShapeFactory shapeFactory,
         [FromServices] IContentsAdminListQueryService contentsAdminListQueryService,
+        [FromServices] IAdminListGroupingService groupingService,
         [ModelBinder(BinderType = typeof(ContentItemFilterEngineModelBinder), Name = "q")] QueryFilterResult<ContentItem> queryFilterResult,
         ContentOptionsViewModel options,
         PagerParameters pagerParameters,
@@ -227,12 +229,21 @@ public sealed class AdminController : Controller, IUpdateModel
         // With the populated options, filter the query allowing the filters to alter the options.
         var query = await contentsAdminListQueryService.QueryAsync(options, this);
 
+        // The rows of a group must be contiguous across pages, so the query is ordered by the group first.
+        var grouping = groupingService.GetSelection(ContentsAdminList.Name);
+        if (grouping.Provider is IContentsAdminListGroupingProvider groupingProvider)
+        {
+            query = groupingProvider.OrderByGroup(query).ThenByContentsOrder(options.OrderBy);
+        }
+
         // The search text is provided back to the UI.
         options.SearchText = options.FilterResult.ToString();
         options.OriginalSearchText = options.SearchText;
 
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
+
+        options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
 
         var pager = new Pager(pagerParameters, pagerOptions.Value);
 
@@ -246,7 +257,6 @@ public sealed class AdminController : Controller, IUpdateModel
         var pageOfContentItems = await query.Skip(pager.GetStartIndex())
             .Take(pager.PageSize)
             .ListAsync(_contentManager);
-
         var contentItemsCount = pageOfContentItems.Count();
 
         // The items aren't counted when a maximum is set, but no item comes after a page that isn't full,
@@ -320,12 +330,15 @@ public sealed class AdminController : Controller, IUpdateModel
     [FormValueRequired("submit.Filter")]
     public async Task<ActionResult> ListFilterPOST(ContentOptionsViewModel options)
     {
+        var grouping = HttpContext.RequestServices.GetRequiredService<IAdminListGroupingService>().GetSelection(ContentsAdminList.Name);
+        options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
         // When the user has typed something into the search input no further evaluation of the form post is required.
         if (!string.Equals(options.SearchText, options.OriginalSearchText, StringComparison.OrdinalIgnoreCase))
         {
             return RedirectToAction(nameof(List), new RouteValueDictionary
             {
                 { "q", options.SearchText },
+                { AdminListGroupingSelection.QueryKey, grouping.Name },
             });
         }
 

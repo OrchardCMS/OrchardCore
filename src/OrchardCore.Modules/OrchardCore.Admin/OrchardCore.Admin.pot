@@ -71,6 +71,18 @@ msgctxt "OrchardCore.Admin.Views.AdminList-Grid"
 msgid "No results found."
 msgstr ""
 
+#. Format arguments: {0}: selection.Provider?.DisplayName.Value ?? T["None"].Value
+#: Views/AdminListGroupingSelector.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Admin.Views.AdminListGroupingSelector"
+msgid "Group by: {0}"
+msgstr ""
+
+#: Views/AdminListGroupingSelector.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminListGroupingSelector"
+msgid "None"
+msgstr ""
+
 #: Views/AdminListLayoutSelector.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminListLayoutSelector"
 msgid "Grid"
