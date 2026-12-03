@@ -24,6 +24,7 @@ using OrchardCore.DisplayManagement.Title;
 using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
+using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Mvc.LocationExpander;
 
 namespace Microsoft.Extensions.DependencyInjection;
@@ -36,7 +37,7 @@ public static class OrchardCoreBuilderExtensions
     public static OrchardCoreBuilder AddTheming(this OrchardCoreBuilder builder)
     {
         builder.AddThemingHost()
-            .ConfigureServices(services =>
+            .ConfigureServices((services, serviceProvider) =>
             {
                 // The filter is resolved from the container instead of being activated by reflection on each request.
                 services.AddTransient<NotifyFilter>();
@@ -94,6 +95,7 @@ public static class OrchardCoreBuilderExtensions
                 services.AddScoped<IShapeHtmlRenderer, ShapeHtmlRenderer>();
 
                 services.AddScoped<INotifier, Notifier>();
+                services.Configure<NotifierOptions>(serviceProvider.GetRequiredService<IShellConfiguration>().GetSection("Notifier"));
 
                 services.AddShapeAttributes<DateTimeShapes>();
                 services.AddShapeAttributes<PageTitleShapes>();
