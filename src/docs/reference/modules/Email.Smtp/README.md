@@ -4,7 +4,9 @@ This module provides email providers sending emails through the Simple Mail Tran
 
 ## SMTP integrations
 
-The module is the **SMTP** integration provider (`OrchardCore.Email.Smtp`), of the `Email` type. Add an SMTP server from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). A site can have several SMTP integrations; each one registers an email provider, keyed by its identifier and named after it, that the default email provider or an email can select.
+The module is the **SMTP** integration provider (`OrchardCore.Email.Smtp`), of the `Email` type. Add an SMTP server from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). SMTP is the provider that can have several integrations (`AllowMultipleInstances = true`): its **Configure** button opens the **SMTP Instances** page, where **Add Instance** adds a server. Each integration registers an email provider, keyed by its identifier and named after it, that the default email provider or an email can select.
+
+The editor of the SMTP integrations is registered by the hidden `OrchardCore.Email.Smtp.UI` feature, enabled with the `Email` and `Integrations` features, while the `OrchardCore.Email.Smtp` feature, which sends the email, is enabled when the first SMTP integration is saved. See [Provider features](../Integrations/README.md#provider-features).
 
 The settings of an integration are stored as `SmtpSettings`:
 

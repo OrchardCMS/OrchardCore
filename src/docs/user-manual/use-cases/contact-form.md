@@ -36,18 +36,12 @@ When it's done:
 
 The site can't send anything until an email integration is set up.
 
-1. Open **Tools → Integrations** and click **Add integration**.
-2. Under **Email**, click **Add** under your service: **SMTP** or **Azure Communication Services Email**.
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **Email**, click **Configure** under your service: **SMTP** or **Azure Communication Services Email**. For **SMTP**, click **Add Instance** on the page that opens.
 3. Type a **Name**, the **Sender email address** and the connection details your IT team gave you.
 4. Click **Save**.
 
-The first email integration becomes the site's default provider. If you added more than one, choose the one the site uses:
-
-1. Open **Settings → Communication → Email**.
-2. Choose the integration in **Default provider**.
-3. Click **Save**.
-
-The list shows an integration only once it's enabled and saved. Then send a test email:
+The first email integration becomes the site's default one. If you added more than one, open the actions of the one the site should use in **Tools → Integrations** and click **Set as Default**; for an SMTP server, click **Manage** on the **SMTP** row first. Only an enabled integration can be the default. Then send a test email:
 
 1. Open **Tools → Testing → Email Test**.
 2. Choose the **Provider**.
@@ -162,7 +156,7 @@ Without checks, an empty form still sends you an email. To reject it and show er
 
 The checks now run one after the other before the email is sent. **Http Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save Form Location** is for), where the **Validation Summary** widget lists the errors.
 
-To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in **Settings > Security > reCaptcha**. See [Security](../settings/security.md).
+To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in the **Google reCAPTCHA** integration of **Tools → Integrations**. See [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha).
 
 ## Check that it works
 

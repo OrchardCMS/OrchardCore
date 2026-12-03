@@ -5,7 +5,7 @@ This module provides the infrastructure necessary to send emails using multiple 
 
 ## Settings
 
-Enabling the `Email` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Email` integration type, so that email services are added from **Tools → Integrations**. The settings page under **Settings → Communication → Email** selects the default email provider among the following ones:
+Enabling the `Email` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Email` integration type, so that email services are configured from **Tools → Integrations**. The email feature has no settings page: the default email provider, used when an email doesn't select one, is chosen on **Tools → Integrations** with **Set as Default**, and kept in `EmailSettings.DefaultProviderName`. The providers are:
 
 | Provider | Description |
 |----------|-------------|
@@ -13,7 +13,10 @@ Enabling the `Email` feature enables the [Integrations](../Integrations/README.m
 | **Simple Mail Transfer Protocol (Default SMTP)** | The `DefaultSMTP` provider, set in the configuration, such as the `appsettings.json` file or environment variables, once the SMTP provider is enabled. See the [SMTP provider documentation](../Email.Smtp/README.md). |
 | **Default Azure Communication Service** | The `DefaultAzure` provider, set in the configuration once the Azure provider is enabled. See the [Azure provider documentation](../Email.Azure/README.md). |
 
-The first email integration that is enabled becomes the default provider.
+The first email integration that is enabled becomes the default provider. When no default is selected, or the selected one is disabled, an enabled provider is used, such as a provider set in the configuration.
+
+!!! note
+    The **Settings → Communication → Email** page was removed in 4.0: the default email integration is chosen on **Tools → Integrations**, which uses the `IDefaultIntegrationStore` of the Email feature. The **Tools → Testing → Email Test** page is kept.
 
 ## Adding Custom Providers
 
@@ -132,7 +135,7 @@ This video sends email, SMS and notifications from your own module.
 
 ## Recipe Configuration
 
-Email settings can be configured using the `Settings` recipe step:
+The email integrations are created with the `Integrations` recipe step, see [Integrations](../Integrations/README.md#recipes). The default email provider can be set with the `Settings` recipe step:
 
 ```json
 {

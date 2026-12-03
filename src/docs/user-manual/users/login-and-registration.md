@@ -138,9 +138,9 @@ When the **Rate Limits** feature is on, the login, registration, password and tw
 
 ## Protect the forms with reCAPTCHA
 
-The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a new account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
+The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a new account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on the **Google reCAPTCHA** provider too.
 
-The check appears only after the site key and secret key are filled in on **Settings > Security > reCaptcha**, see [Security](../settings/security.md). People who sign in with an external service aren't asked to solve it.
+The check appears only after the site key and secret key are filled in the **Google reCAPTCHA** integration of **Tools → Integrations**, see [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha). People who sign in with an external service aren't asked to solve it.
 
 ## The emails people receive
 

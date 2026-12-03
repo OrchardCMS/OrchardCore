@@ -67,14 +67,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Controllers.AdminController"
-msgid "The '{0}' integration can't be the default one: only an enabled integration whose provider is on can."
-msgstr ""
-
-#. Format arguments: {0}: integration.Name
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Integrations.Controllers.AdminController"
-msgid "The '{0}' integration has been created."
+msgid "The '{0}' integration can't be the default one: only an enabled integration whose provider is available can."
 msgstr ""
 
 #. Format arguments: {0}: integration.Name
@@ -102,7 +95,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Controllers.AdminController"
-msgid "The '{0}' integration has been updated."
+msgid "The '{0}' integration has been saved."
 msgstr ""
 
 #. Format arguments: {0}: integration.Name
@@ -124,20 +117,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Controllers.AdminController"
 msgid "The '{0}' integration is the default one of the '{1}' type."
-msgstr ""
-
-#. Format arguments: {0}: provider.DisplayName
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Integrations.Controllers.AdminController"
-msgid "The '{0}' provider is now available. Configure the integration below."
-msgstr ""
-
-#. Format arguments: {0}: provider.DisplayName
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Integrations.Controllers.AdminController"
-msgid "The '{0}' provider isn't enabled. Add an integration from the list to enable it."
 msgstr ""
 
 #. Format arguments: {0}: providerName
@@ -192,9 +171,23 @@ msgctxt "OrchardCore.Integrations.Recipes.IntegrationsStep"
 msgid "The provider of the integration '{0}' is missing. The integration will not be imported."
 msgstr ""
 
+#. Format arguments: {0}: Model.DisplayName
+#: Views/Admin/Create.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Admin.Create"
+msgid "Add {0} Instance"
+msgstr ""
+
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Create"
 msgid "Cancel"
+msgstr ""
+
+#. Format arguments: {0}: Model.DisplayName
+#: Views/Admin/Create.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Admin.Create"
+msgid "Configure {0}"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -202,16 +195,16 @@ msgctxt "OrchardCore.Integrations.Views.Admin.Create"
 msgid "Integrations"
 msgstr ""
 
-#. Format arguments: {0}: Model.DisplayName
-#: Views/Admin/Create.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Integrations.Views.Admin.Create"
-msgid "New '{0}' integration"
-msgstr ""
-
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Create"
 msgid "Save"
+msgstr ""
+
+#. Format arguments: {0}: Model.Provider.DisplayName
+#: Views/Admin/Create.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Admin.Create"
+msgid "{0} Instances"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -233,7 +226,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Edit"
-msgid "Edit '{0}' integration"
+msgid "Edit {0}"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -260,22 +253,24 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Edit"
-msgid "View '{0}' integration"
+msgid "View {0}"
+msgstr ""
+
+#. Format arguments: {0}: Model.Provider.DisplayName
+#: Views/Admin/Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Admin.Edit"
+msgid "{0} Instances"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Add integration</strong> to connect an external service."
+msgid "<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure Integrations</strong> to connect an external service."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "Add integration"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -295,17 +290,17 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
+msgid "Configure Integrations"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "Integration types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
 msgid "Integrations"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "Name"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -340,12 +335,64 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "Your search returned no results."
+msgid "Type"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
+msgid "Your search returned no results."
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add Instance</strong> to configure one."
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Actions"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Add Instance"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Integrations"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Name"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Search"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Status"
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "Your search returned no results."
+msgstr ""
+
+#: Views/Admin/Instances.cshtml
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
 msgid "selected"
+msgstr ""
+
+#. Format arguments: {0}: Model.Provider.DisplayName
+#: Views/Admin/Instances.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
+msgid "{0} Instances"
 msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
@@ -380,14 +427,14 @@ msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
-msgid "Set as default"
+msgid "Set as Default"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
-msgid "Set as default for {0}"
+msgid "Set as Default for {0}"
 msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
@@ -521,12 +568,194 @@ msgstr ""
 
 #: Views/IntegrationFields.Edit.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationFields.Edit"
-msgid "The provider of this integration is off, so the integration isn't used and its settings can't be edited. Enable the feature exposing its type of integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."
+msgid "The provider of this integration isn't available, so the integration isn't used and its settings can't be edited. Enable the feature exposing its type of integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."
+msgstr ""
+
+#. Format arguments: {0}: count
+#: Views/IntegrationProvider.Link.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.IntegrationProvider.Link"
+msgid "1 instance"
+msgid_plural "{0} instances"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Views/IntegrationProvider.Link.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProvider.Link"
+msgid "Configure"
 msgstr ""
 
 #: Views/IntegrationProvider.Link.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationProvider.Link"
-msgid "Add"
+msgid "Configured"
+msgstr ""
+
+#: Views/IntegrationProvider.Link.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProvider.Link"
+msgid "The provider has integrations."
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Add Instance"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Are you sure you want to delete this integration?"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Delete"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Disable"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Disable Integration"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Enable"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "No"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Set as Default"
+msgstr ""
+
+#. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Set as Default for {0}"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "The integration will no longer be used until it's enabled again. Continue?"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "This integration is the default one of its type: another integration of the type is used instead until it's enabled again. Continue?"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "This integration is the default one of its type: another integration of the type is used instead. Are you sure you want to delete it?"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Yes"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Buttons.SummaryAdmin"
+msgid "Configure"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Buttons.SummaryAdmin"
+msgid "Manage"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Buttons.SummaryAdmin"
+msgid "View"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.DefaultTags.SummaryAdmin"
+msgid "The provider of these integrations isn't available. Enable the feature exposing its type of integrations."
+msgstr ""
+
+#: Views/IntegrationProviderEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.DefaultTags.SummaryAdmin"
+msgid "Type"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.DefaultTags.SummaryAdmin"
+msgid "Unavailable"
+msgstr ""
+
+#. Format arguments: {0}: count
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "1 instance"
+msgid_plural "{0} instances"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Configuration"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Default"
+msgstr ""
+
+#. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Default {0}"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Defined in the configuration of the tenant, and can't be changed from the admin."
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Disabled"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Enabled"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Instances"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "One of the integrations of this provider is used when no integration of this type is selected."
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Provider off"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "Status"
+msgstr ""
+
+#: Views/IntegrationProviderEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.Status.SummaryAdmin"
+msgid "The provider of this integration is off, so the integration isn't used."
 msgstr ""
 
 #: Views/IntegrationsFilters.cshtml

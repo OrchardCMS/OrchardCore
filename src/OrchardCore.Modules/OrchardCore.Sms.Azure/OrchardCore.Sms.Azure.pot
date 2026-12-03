@@ -64,7 +64,7 @@ msgid "Default Azure Communication Services"
 msgstr ""
 
 #: Startup.cs
-msgctxt "OrchardCore.Sms.Azure.Startup"
+msgctxt "OrchardCore.Sms.Azure.UIStartup"
 msgid "Connection string"
 msgstr ""
 

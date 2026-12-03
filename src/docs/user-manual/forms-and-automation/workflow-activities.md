@@ -142,4 +142,4 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 | Activity | What it does |
 | --- | --- |
 | **Validate Antiforgery Token Task**, **Bind Model State Task**, **Validate Form Field Task**, **Add Model Validation Error Task**, **Validate Form Task** | Check what a form sent and show errors on it. See [Forms](forms.md#handle-what-visitors-send). |
-| **Validate ReCaptcha Task** | Checks the captcha of a form. Needs **ReCaptcha**. |
+| **Validate ReCaptcha Task** | Checks the captcha of a form. Needs the **Google reCAPTCHA** integration. |

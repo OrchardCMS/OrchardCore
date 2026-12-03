@@ -8,16 +8,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Communication"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Email"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Email.AdminMenu"
 msgid "Email Test"
 msgstr ""
 
@@ -44,16 +34,6 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Email.Controllers.AdminController"
 msgid "Unable to send the message using the selected provider."
-msgstr ""
-
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Providers"
 msgstr ""
 
 #: Drivers/EmailTestDisplayDriver.cs
@@ -94,25 +74,6 @@ msgstr ""
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
 msgid "Send"
-msgstr ""
-
-#: Views/EmailSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "Default provider"
-msgstr ""
-
-#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
-#: Views/EmailSettings.Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "No email providers are currently enabled. Add an email integration in <a href=\"{0}\">Tools > Integrations</a>."
-msgstr ""
-
-#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
-#: Views/EmailSettings.Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "The providers are the enabled email integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>."
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml

@@ -4,7 +4,7 @@ This module sends SMS messages through the SMS integrations of the site, and pro
 
 ## SMS Settings
 
-Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Sms` integration type, so that SMS services are added from **Tools → Integrations**. The settings page under **Settings → Communication → SMS** selects the default SMS provider among the following ones:
+Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Sms` integration type, so that SMS services are configured from **Tools → Integrations**. The SMS feature has no settings page: the default SMS provider, used when a message doesn't select one, is chosen on **Tools → Integrations** with **Set as Default**, and kept in `SmsSettings.DefaultProviderName`. The providers are:
 
 | Provider | Description |
 |----------|-------------|
@@ -12,11 +12,11 @@ Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md)
 | `Log`    | This particular provider is exclusively meant for debugging purposes and should never be used in a production environment. It permits the message to be written to the logs. It is only available in the `Development` environment. |
 
 !!! note
-    The first SMS integration that is enabled becomes the default provider. Choose another one in the SMS settings.
+    The first SMS integration that is enabled becomes the default provider. Choose another one with **Set as Default** on **Tools → Integrations**. The **Settings → Communication → SMS** page was removed in 4.0; the **Tools → Testing → SMS Test** page is kept.
 
 ## Twilio integrations (`OrchardCore.Sms.Twilio`)
 
-The **Twilio** integration provider sends SMS messages through a [Twilio](https://www.twilio.com) account. Add an account from **Tools → Integrations**, see [SMS](../../../user-manual/settings/sms.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). The settings of an integration are stored as `TwilioSettings`:
+The **Twilio** integration provider sends SMS messages through a [Twilio](https://www.twilio.com) account. It has a single integration, configured from **Tools → Integrations**, see [SMS](../../../user-manual/settings/sms.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). The settings of an integration are stored as `TwilioSettings`:
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -24,6 +24,9 @@ The **Twilio** integration provider sends SMS messages through a [Twilio](https:
 | `AccountSID` | String | The Twilio Account SID. **Required.** |
 | `AuthToken` | String | The Twilio Auth Token, protected with Data Protection (written in clear text in the configuration). |
 | `AuthTokenSecretName` | String | The name of a secret holding the auth token, used instead of `AuthToken`. |
+
+!!! note
+    The editor of the Twilio integration is registered by the hidden `OrchardCore.Sms.Twilio.UI` feature, enabled with the `SMS` and `Integrations` features, while the `OrchardCore.Sms.Twilio` feature, which sends the messages, is enabled when the Twilio integration is saved. See [Provider features](../Integrations/README.md#provider-features).
 
 !!! note
     Twilio used to be part of the `SMS` feature, configured in the site settings. When a site is upgraded, the SMS feature enables the Twilio provider when Twilio settings exist, and the settings are moved to a Twilio integration named **Twilio**, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
@@ -84,7 +87,7 @@ The SMS feature refreshes `SmsProviderOptions` when an SMS integration is create
 
 ## Recipe Configuration
 
-Twilio integrations are created with the `Integrations` recipe step, and the default provider is set with the `Settings` recipe step:
+The Twilio integration is created with the `Integrations` recipe step, and the default provider can be set with the `Settings` recipe step:
 
 ```json
 {

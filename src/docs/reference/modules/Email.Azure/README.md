@@ -4,7 +4,7 @@ This module adds Email providers for sending emails through [Azure Communication
 
 ## Azure Communication Services integrations
 
-The module is the **Azure Communication Services Email** integration provider (`OrchardCore.Email.Azure`), of the `Email` type. Add an integration from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). Each integration registers an email provider, keyed by its identifier and named after it.
+The module is the **Azure Communication Services Email** integration provider (`OrchardCore.Email.Azure`), of the `Email` type. It has a single integration, configured from **Tools → Integrations**, see [Email](../../../user-manual/settings/email.md), or define it in the configuration or with a recipe, see [Integrations](../Integrations/README.md). The integration registers an email provider, keyed by its identifier and named after it. Its editor is registered by the hidden `OrchardCore.Email.Azure.UI` feature, and the provider feature is enabled when the integration is saved, see [Provider features](../Integrations/README.md#provider-features).
 
 The settings of an integration are stored as `AzureEmailSettings`:
 

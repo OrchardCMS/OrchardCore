@@ -68,7 +68,7 @@ msgid "The SMTP Email Provider is disabled."
 msgstr ""
 
 #: Startup.cs
-msgctxt "OrchardCore.Email.Smtp.Startup"
+msgctxt "OrchardCore.Email.Smtp.UIStartup"
 msgid "Password"
 msgstr ""
 

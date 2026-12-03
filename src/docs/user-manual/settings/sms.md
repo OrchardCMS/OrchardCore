@@ -9,13 +9,13 @@ technical_manual:
 
 # SMS
 
-The site can send text messages (SMS), for example two-factor sign-in codes, notifications, and the **Send SMS** task of [workflows](../forms-and-automation/workflows.md). To send them, you connect the site to a text message service, Twilio or Azure Communication Services, with an [integration](../administration/integrations.md). You can add several SMS integrations, for example two Twilio accounts, and choose the one the site uses by default.
+The site can send text messages (SMS), for example two-factor sign-in codes, notifications, and the **Send SMS** task of [workflows](../forms-and-automation/workflows.md). To send them, you connect the site to a text message service, Twilio or Azure Communication Services, with an [integration](../administration/integrations.md). Each service has one integration, and when both are set up you choose the one the site uses by default.
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Integrations** (SMS services), **Settings → Communication → SMS** (default provider), **Tools → Testing → SMS Test** |
-| **Permission** | *Manage integrations* to add SMS services, *Manage SMS Settings* to choose the default provider and send a test (the Administrator role has both by default) |
-| **Feature** | **SMS** (`OrchardCore.Sms`). The **Twilio** and **Azure Communication Services SMS** services are turned on when you add their first integration. |
+| **Menu** | **Tools → Integrations** (SMS services and the default one), **Tools → Testing → SMS Test** |
+| **Permission** | *Manage integrations* to configure SMS services and choose the default one, *Manage SMS Settings* to send a test (the Administrator role has both by default) |
+| **Feature** | **SMS** (`OrchardCore.Sms`). The **Twilio** and **Azure Communication Services SMS** services are turned on when you save their first integration. |
 
 ## Before you start
 
@@ -27,8 +27,8 @@ Get from your text message service:
 
 ## Add a Twilio integration
 
-1. Open **Tools → Integrations** and click **Add integration**.
-2. Under **SMS**, click **Add** under **Twilio**.
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **SMS**, click **Configure** under **Twilio**.
 3. Type a **Name**, such as *Support line*.
 4. Fill in the **Phone number**, the **Account SID** and the **Auth token**.
 5. Click **Save**.
@@ -36,17 +36,17 @@ Get from your text message service:
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name of the integration, shown in the list of providers. |
-| **Enabled** | Clear it to stop using this account while keeping its settings. If it was the default provider, choose another one. |
+| **Enabled** | Clear it to stop using this account while keeping its settings. If it was the default integration, choose another one. |
 | **Phone number** | Required. The Twilio number messages come from, with the country code, for example `+15555550100`. The site checks that it is a valid phone number. |
 | **Account SID** | Required. The account identifier shown in your Twilio console. |
 | **Auth token** | Required. The secret token shown in your Twilio console. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
 
-If no default provider was chosen yet, the integration becomes the default provider.
+If the site has no default SMS integration yet, this one becomes the default.
 
 ## Add an Azure Communication Services integration
 
-1. Open **Tools → Integrations** and click **Add integration**.
-2. Under **SMS**, click **Add** under **Azure Communication Services SMS**.
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **SMS**, click **Configure** under **Azure Communication Services SMS**.
 3. Type a **Name**.
 4. Type the **Phone Number** and paste the **Connection String**, or pick a [secret](secrets.md) that holds it.
 5. Click **Save**.
@@ -58,7 +58,7 @@ If no default provider was chosen yet, the integration becomes the default provi
 | **Phone Number** | Required. The default number messages come from, with the country code. It must be a valid phone number. |
 | **Connection String** | Required. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
 
-If no default provider was chosen yet, the integration becomes the default provider.
+If the site has no default SMS integration yet, this one becomes the default.
 
 ## Keep a token or connection string in a secret
 
@@ -66,21 +66,12 @@ When the **Secrets** feature is on, **Auth token** and **Connection String** hav
 
 ## Choose the default provider
 
-![The SMS settings](images/sms.webp)
+When more than one SMS integration is on, the site sends with the default one, shown with a **Default** badge on **Tools → Integrations**.
 
-1. Open **Settings → Communication → SMS**.
-2. Pick the **Default SMS provider**.
-3. Click **Save**.
+1. Open **Tools → Integrations**.
+2. Open the actions of the row of the service and click **Set as Default**.
 
-The list shows the providers that are turned on:
-
-| Provider in the list | What it is |
-| --- | --- |
-| The name of each SMS integration, such as **Twilio** or **Support line** | **Tools → Integrations**. |
-| **DefaultAzure** | An Azure Communication Services account set up by your IT team in the site configuration, if they did so. |
-| **Log** | Appears only on a developer's computer. It doesn't send anything: it writes the messages to the site's log, for testing. |
-
-Until you pick one, the last provider in the list is used. The **Default SMS provider** is also shown with a **Default** badge on the **Integrations** page, where **Set as default** in the actions of another SMS integration changes it. If no provider is on, the tab says *No SMS providers are currently enabled.*, with a link to **Tools → Integrations**.
+Only an enabled integration can be the default. Until you choose one, the first SMS integration you turned on is used. An Azure Communication Services account set up by your IT team in the site configuration (**DefaultAzure**) and, on a developer's computer, the **Log** provider, which writes the messages to the site's log instead of sending them, are used when the site has no SMS integration.
 
 ## Send a test SMS
 

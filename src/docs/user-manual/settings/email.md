@@ -10,13 +10,13 @@ technical_manual:
 
 # Email
 
-The site sends email for many tasks: password reset links, registration confirmations, two-factor codes, notifications, and the **Send Email** task of [workflows](../forms-and-automation/workflows.md). Before any of this works, you connect the site to an email service with an [integration](../administration/integrations.md). Orchard Core can send through any mail server that speaks SMTP (such as your company mail server, SendGrid, Mailgun or Microsoft 365), or through Azure Communication Services. You can add several email integrations, for example two SMTP servers, and choose the one the site uses by default.
+The site sends email for many tasks: password reset links, registration confirmations, two-factor codes, notifications, and the **Send Email** task of [workflows](../forms-and-automation/workflows.md). Before any of this works, you connect the site to an email service with an [integration](../administration/integrations.md). Orchard Core can send through any mail server that speaks SMTP (such as your company mail server, SendGrid, Mailgun or Microsoft 365), or through Azure Communication Services. You can add several SMTP servers, for example one for password resets and one for newsletters, and choose the email integration the site uses by default.
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Integrations** (email services), **Settings → Communication → Email** (default provider), **Tools → Testing → Email Test** |
-| **Permission** | *Manage integrations* to add email services, *Manage Email Settings* to choose the default provider and send a test (the Administrator role has both by default) |
-| **Feature** | **Email** (`OrchardCore.Email`). The **SMTP** and **Azure Communication Services Email** services are turned on when you add their first integration. |
+| **Menu** | **Tools → Integrations** (email services and the default one), **Tools → Testing → Email Test** |
+| **Permission** | *Manage integrations* to configure email services and choose the default one, *Manage Email Settings* to send a test (the Administrator role has both by default) |
+| **Feature** | **Email** (`OrchardCore.Email`). The **SMTP** and **Azure Communication Services Email** services are turned on when you save their first integration. |
 
 ## Before you start
 
@@ -28,15 +28,18 @@ Get the connection details from whoever runs your email service:
 
 ## Add an SMTP integration
 
-1. Open **Tools → Integrations** and click **Add integration**.
-2. Under **Email**, click **Add** under **SMTP**.
-3. Type a **Name**, such as *Company mail server*.
-4. Type the **Sender email address**.
-5. Leave **Delivery method** on **Network**, then fill in the **Network delivery** card (see the table below).
-6. If the server needs a sign-in, check **Require credentials**, then type the **User name** and **Password**.
-7. Click **Save**.
+SMTP can have several integrations, called instances: each one is a mail server.
 
-If no default provider was chosen yet, the integration becomes the default provider. Send a test email to check the settings (see [Send a test email](#send-a-test-email)). To change it later, open **Tools → Integrations** and click its name.
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **Email**, click **Configure** under **SMTP**. The **SMTP Instances** page opens.
+3. Click **Add Instance**.
+4. Type a **Name**, such as *Company mail server*.
+5. Type the **Sender email address**.
+6. Leave **Delivery method** on **Network**, then fill in the **Network delivery** card (see the table below).
+7. If the server needs a sign-in, check **Require credentials**, then type the **User name** and **Password**.
+8. Click **Save**.
+
+If the site has no default email integration yet, this one becomes the default. Send a test email to check the settings (see [Send a test email](#send-a-test-email)). To change it later, open **Tools → Integrations**, click **Manage** on the **SMTP** row, then click its name.
 
 | Field | What it does |
 | --- | --- |
@@ -59,8 +62,10 @@ If no default provider was chosen yet, the integration becomes the default provi
 
 ## Add an Azure Communication Services integration
 
-1. Open **Tools → Integrations** and click **Add integration**.
-2. Under **Email**, click **Add** under **Azure Communication Services Email**.
+Azure Communication Services Email has a single integration.
+
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **Email**, click **Configure** under **Azure Communication Services Email**.
 3. Type a **Name**.
 4. Type the **Sender email address**.
 5. Paste the **Connection String** of your Azure resource, or pick a [secret](secrets.md) that holds it.
@@ -73,7 +78,7 @@ If no default provider was chosen yet, the integration becomes the default provi
 | **Sender email address** | Required. The address emails come from. It must be a valid email address that your Azure resource is allowed to send from. |
 | **Connection String** | Required the first time. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
 
-If no default provider was chosen yet, the integration becomes the default provider.
+If the site has no default email integration yet, this one becomes the default.
 
 ## Keep a password or connection string in a secret
 
@@ -86,31 +91,19 @@ Keeping credentials in secrets lets you change a password in one place, and lets
 
 ## Choose the default provider
 
-When more than one email integration is on, the site sends with the default one.
+When more than one email integration is on, the site sends with the default one, shown with a **Default** badge on **Tools → Integrations**.
 
-![The Email settings](images/email.webp)
+1. Open **Tools → Integrations**.
+2. For **Azure Communication Services Email**, open the actions of its row and click **Set as Default**. For an SMTP server, click **Manage** on the **SMTP** row, then open the actions of the server and click **Set as Default**.
 
-1. Open **Settings → Communication → Email**.
-2. Pick the **Default provider**.
-3. Click **Save**.
-
-The list shows only the providers that are turned on:
-
-| Provider in the list | Where it comes from |
-| --- | --- |
-| The name of each email integration, such as **SMTP** or **Company mail server** | **Tools → Integrations**. |
-| **Simple Mail Transfer Protocol (Default SMTP)**, **Default Azure Communication Services** | Set up by your IT team in the site configuration, if they did so. You can't edit them here. |
-
-The **Default provider** is also shown with a **Default** badge on the **Integrations** page, where **Set as default** in the actions of another email integration changes it.
-
-If no provider is on, the tab says *No email providers are currently enabled.*, with a link to **Tools → Integrations**.
+Only an enabled integration can be the default. Until you choose one, the first email integration you turned on is used. Mail servers set up by your IT team in the site configuration, such as **Simple Mail Transfer Protocol (Default SMTP)**, are used when the site has no email integration.
 
 ## Send a test email
 
 ![The Email Test screen](images/email-test.webp)
 
 1. Open **Tools → Testing → Email Test**.
-2. Pick the **Provider** to test. The default provider is selected for you.
+2. Pick the **Provider** to test. The default email integration is selected for you.
 3. Fill in **To**, **Subject** and **Body**. The other fields are optional.
 4. Click **Send**.
 

@@ -20,7 +20,7 @@ These screens protect your site and its visitors: they tell browsers what a page
 | --- | --- | --- | --- |
 | Security headers | **Settings → Security → Security Headers** | *Manage Security Headers Settings* | **Security** (`OrchardCore.Security`) |
 | CORS | **Settings → Security → Cross-Origin Resource Sharing** | *Managing Cors Settings* | **CORS Configuration** (`OrchardCore.Cors`) |
-| reCAPTCHA | **Settings > Security > reCaptcha** | *Manage ReCaptcha Settings* | **ReCaptcha** (`OrchardCore.ReCaptcha`), **ReCaptcha Users** (`OrchardCore.ReCaptcha.Users`) |
+| reCAPTCHA | **Tools → Integrations**, **Google reCAPTCHA** | *Manage integrations* | **Integrations** (`OrchardCore.Integrations`); **Google reCAPTCHA** (`OrchardCore.ReCaptcha`) is turned on when its integration is saved; **ReCaptcha Users** (`OrchardCore.ReCaptcha.Users`) |
 | Rate limits | **Tools → Rate Limits** | *Manage Rate Limits* | **Rate Limits** (`OrchardCore.RateLimits`) |
 | Reverse proxy | **Settings → Reverse Proxy** | *Manage Reverse Proxy Settings* | **Reverse Proxy Configuration** (`OrchardCore.ReverseProxy`) |
 | HTTPS | **Settings → Security → HTTPS** | *Manage HTTPS* | **HTTPS** (`OrchardCore.Https`) |
@@ -113,24 +113,25 @@ The screen lists the policies, with a **Default Policy** badge on the default on
 
 ## Protect sign-in and forms with reCAPTCHA
 
-reCAPTCHA is a free Google service that asks visitors to prove they are not robots. It stops robots from guessing passwords, creating fake accounts and filling in your forms.
-
-![The reCaptcha settings](images/recaptcha.webp)
+reCAPTCHA is a free Google service that asks visitors to prove they are not robots. It stops robots from guessing passwords, creating fake accounts and filling in your forms. It is set up as an [integration](../administration/integrations.md) of the **Captcha** kind, and the site has a single Google reCAPTCHA integration.
 
 1. Create a reCAPTCHA site on Google's reCAPTCHA website (the link is on the screen). Google gives you a site key and a secret key.
-2. Open **Settings > Security > reCaptcha**.
-3. Type the **Site Key** and the **Secret Key**.
-4. Click **Save**.
+2. Open **Tools → Integrations** and click **Configure Integrations**.
+3. Under **Captcha**, click **Configure** under **Google reCAPTCHA**. The form of the integration opens, new or the one the site already has.
+4. Type the **Site key** and the **Secret key**.
+5. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
-| **Site Key** | The public key that shows the reCAPTCHA box on your pages. |
-| **Secret Key** | The private key the site uses to check the visitor's answer with Google. |
+| **Name** | Required. The name of the integration. |
+| **Enabled** | Clear it to stop checking visitors while keeping the keys. |
+| **Site key** | Required. The public key that shows the reCAPTCHA box on your pages. |
+| **Secret key** | Required. The private key the site uses to check the visitor's answer with Google. It is stored encrypted and never shown again: leave it blank to keep the current one. When the **Secrets** feature is on, you can keep it in a [secret](secrets.md) instead. |
 
-reCAPTCHA works only when both keys are filled in. Then:
+To change the keys later, open **Tools → Integrations** and click **Configure** on the **Google reCAPTCHA** row. reCAPTCHA works only when its integration is enabled and both keys are filled in. Then:
 
 - With the **ReCaptcha Users** feature on, the reCAPTCHA box appears on the login, registration, forgot password and reset password pages. People who sign in with an external account, such as Google or Microsoft, don't see it. See [Login and registration](../users/login-and-registration.md).
-- With the **Forms** feature on, you can add a **ReCaptcha** widget to a form. See [Forms](../forms-and-automation/forms.md). If the keys are missing, the widget shows *ReCaptcha settings are not configured.*
+- With the **Forms** feature on, you can add a **ReCaptcha** widget to a form. See [Forms](../forms-and-automation/forms.md). If the keys are missing, the widget says *The Google reCAPTCHA integration isn't configured.*
 - With **Workflows** on, the **Validate ReCaptcha** task checks the answer, with the outcomes **Done**, **Valid** and **Invalid**. See [Workflow activities](../forms-and-automation/workflow-activities.md#validation).
 
 ## Limit how many requests visitors can send

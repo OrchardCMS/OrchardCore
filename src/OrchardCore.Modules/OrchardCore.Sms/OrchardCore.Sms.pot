@@ -23,16 +23,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sms.AdminMenu"
-msgid "Communication"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Sms.AdminMenu"
-msgid "SMS"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Sms.AdminMenu"
 msgid "SMS Test"
 msgstr ""
 
@@ -69,16 +59,6 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Sms.Controllers.AdminController"
 msgid "This is a test SMS message."
-msgstr ""
-
-#: Drivers/SmsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/SmsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsSettingsDisplayDriver"
-msgid "Providers"
 msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
@@ -132,7 +112,7 @@ msgid "Services that send the SMS messages of the site, such as notifications an
 msgstr ""
 
 #: Startup.cs
-msgctxt "OrchardCore.Sms.TwilioStartup"
+msgctxt "OrchardCore.Sms.TwilioUIStartup"
 msgid "Auth token"
 msgstr ""
 
@@ -189,25 +169,6 @@ msgstr ""
 #: Views/Items/SmsTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Thumbnail"
 msgid "Send an SMS message."
-msgstr ""
-
-#: Views/SmsSettings.Edit.cshtml
-msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
-msgid "Default SMS provider"
-msgstr ""
-
-#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
-#: Views/SmsSettings.Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
-msgid "No SMS providers are currently enabled. Add an SMS integration in <a href=\"{0}\">Tools > Integrations</a>."
-msgstr ""
-
-#. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Integrations" })
-#: Views/SmsSettings.Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Sms.Views.SmsSettings.Edit"
-msgid "The providers are the enabled SMS integrations, added and configured in <a href=\"{0}\">Tools > Integrations</a>."
 msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml

@@ -28,6 +28,13 @@ msgctxt "OrchardCore.Integrations.Handlers.DefaultIntegrationHandler"
 msgid "There is already another integration with the same name."
 msgstr ""
 
+#. Format arguments: {0}: GetProviderDisplayName(integration.ProviderName)
+#: Handlers/SingleInstanceIntegrationHandler.cs
+#, csharp-format
+msgctxt "OrchardCore.Integrations.Handlers.SingleInstanceIntegrationHandler"
+msgid "The '{0}' provider can only have one integration, and it already has one."
+msgstr ""
+
 #: IntegrationPermissions.cs
 msgctxt "OrchardCore.Integrations.IntegrationPermissions"
 msgid "Manage integrations"
