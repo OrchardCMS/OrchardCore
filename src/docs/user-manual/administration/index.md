@@ -13,7 +13,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 
 | I want to… | Read |
 | --- | --- |
-| Turn a feature on or off | [Features](../getting-started/features.md#turn-a-feature-on) |
+| Turn a feature on or off | [Features](../getting-started/features.md#turn-features-on-or-off) |
 | Find which page of this manual covers a feature | [Features](../getting-started/features.md#which-page-covers-each-feature) |
 | Set up a new site and choose a starter recipe | [Set up a site](../getting-started/setting-up-a-site.md#choose-a-recipe) |
 | Run a second, separate site from the same installation | [Tenants](tenants.md#add-a-tenant) |

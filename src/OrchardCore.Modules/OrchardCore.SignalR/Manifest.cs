@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides the services required to host and consume SignalR hubs.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/developer-tools/",
     Category = "Infrastructure"
 )]
 

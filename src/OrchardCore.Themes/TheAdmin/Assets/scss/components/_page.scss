@@ -58,3 +58,23 @@
         padding-inline-end: var(--ta-surface-padding-x);
     }
 }
+
+// A table right inside a card: the cells in its corners follow the rounded corners of the card, so their backgrounds
+// (the column headers, a hovered or striped row) don't show square corners over the card's border.
+.ta-content .card > .table {
+    > :first-child > tr:first-child > :first-child {
+        border-start-start-radius: var(--bs-card-inner-border-radius);
+    }
+
+    > :first-child > tr:first-child > :last-child {
+        border-start-end-radius: var(--bs-card-inner-border-radius);
+    }
+
+    > :last-child > tr:last-child > :first-child {
+        border-end-start-radius: var(--bs-card-inner-border-radius);
+    }
+
+    > :last-child > tr:last-child > :last-child {
+        border-end-end-radius: var(--bs-card-inner-border-radius);
+    }
+}

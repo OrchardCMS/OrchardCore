@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Allows to organize widgets in an Admin Dashboard.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/dashboard/",
     Dependencies =
     [
         "OrchardCore.Admin",

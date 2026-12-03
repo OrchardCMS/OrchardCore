@@ -6,5 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides services to handle errors.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/general/",
     Category = "Infrastructure"
 )]
