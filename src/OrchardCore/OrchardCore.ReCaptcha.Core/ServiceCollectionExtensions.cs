@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
-using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Environment.Options;
 using OrchardCore.ReCaptcha.Configuration;
@@ -33,8 +32,6 @@ public static class ServiceCollectionExtensions
                     },
                 })
             );
-
-        services.AddTransient<IConfigureOptions<ReCaptchaSettings>, ReCaptchaSettingsConfiguration>();
 
         services.AddTagHelpers<ReCaptchaTagHelper>();
 
