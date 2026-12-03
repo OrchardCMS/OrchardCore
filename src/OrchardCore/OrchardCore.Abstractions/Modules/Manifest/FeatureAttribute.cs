@@ -261,6 +261,25 @@ public class FeatureAttribute : Attribute
     public virtual bool EnabledByDependencyOnly { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the feature is enabled automatically whenever all its
+    /// <see cref="Dependencies"/> are enabled, and disabled as soon as one of them is not.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Such a feature can't be enabled or disabled by hand, and it isn't listed on the Features page. Its state is
+    /// computed, in memory, each time the features of a tenant are loaded: nothing is stored for it, so it's also
+    /// enabled on the existing tenants whose features already satisfy its dependencies, the next time they start.
+    /// </para>
+    /// <para>
+    /// It's meant for the parts of a module that are only useful when other features are enabled, such as the
+    /// editor of an integration provider, which is needed as soon as the Integrations feature and the feature
+    /// consuming the integrations are enabled, before the provider itself is enabled. A feature without
+    /// dependencies is always enabled.
+    /// </para>
+    /// </remarks>
+    public virtual bool EnabledWithDependencies { get; set; }
+
+    /// <summary>
     /// Returns the first non-empty description from this instance or the provided additional features.
     /// </summary>
     /// <param name="additionalFeatures">Additional features to check for descriptions if this instance has none.</param>

@@ -50,8 +50,17 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
         var byDependencyOnlyFeaturesToDisable = enabledFeatures
             .Where(feature => feature.EnabledByDependencyOnly);
 
+        // The features enabled with their dependencies can't be disabled by hand: they are disabled with one of their
+        // dependencies, and they are never stored, as they are computed when the shell descriptor is loaded.
+        var enabledWithDependenciesIds = _extensionManager.GetFeatures()
+            .Where(feature => feature.EnabledWithDependencies)
+            .Select(feature => feature.Id)
+            .ToHashSet(StringComparer.Ordinal);
+
         var allFeaturesToDisable = featuresToDisable
-            .Where(feature => !feature.EnabledByDependencyOnly && !alwaysEnabledIds.Contains(feature.Id))
+            .Where(feature => !feature.EnabledByDependencyOnly
+                && !alwaysEnabledIds.Contains(feature.Id)
+                && !enabledWithDependenciesIds.Contains(feature.Id))
             .SelectMany(feature => GetFeaturesToDisable(feature, enabledFeatureIds, force))
             // Always attempt to disable 'EnabledByDependencyOnly' features
             // to ensure we auto disable any feature that is no longer needed.
@@ -63,13 +72,6 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
         foreach (var feature in allFeaturesToDisable)
         {
             enabledFeatureIds.Remove(feature.Id);
-
-            if (_logger.IsEnabled(LogLevel.Information))
-            {
-                _logger.LogInformation("Disabling feature '{FeatureName}'", feature.Id);
-            }
-
-            await featureEventHandlers.InvokeAsync((handler, featureInfo) => handler.DisablingAsync(featureInfo), feature, _logger);
         }
 
         var allFeaturesToEnable = featuresToEnable
@@ -77,6 +79,20 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
             .SelectMany(feature => GetFeaturesToEnable(feature, enabledFeatureIds, force))
             .Distinct()
             .ToList();
+
+        enabledFeatureIds.UnionWith(allFeaturesToEnable.Select(feature => feature.Id));
+
+        UpdateFeaturesEnabledWithDependencies(enabledFeatures, enabledFeatureIds, enabledWithDependenciesIds, allFeaturesToDisable, allFeaturesToEnable);
+
+        foreach (var feature in allFeaturesToDisable)
+        {
+            if (_logger.IsEnabled(LogLevel.Information))
+            {
+                _logger.LogInformation("Disabling feature '{FeatureName}'", feature.Id);
+            }
+
+            await featureEventHandlers.InvokeAsync((handler, featureInfo) => handler.DisablingAsync(featureInfo), feature, _logger);
+        }
 
         foreach (var feature in allFeaturesToEnable)
         {
@@ -88,8 +104,9 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
             await featureEventHandlers.InvokeAsync((handler, featureInfo) => handler.EnablingAsync(featureInfo), feature, _logger);
         }
 
+        // The features enabled with their dependencies have no stored state, so they are never installed.
         var allFeaturesToInstall = allFeaturesToEnable
-            .Where(f => !installedFeatureIds.Contains(f.Id))
+            .Where(f => !installedFeatureIds.Contains(f.Id) && !enabledWithDependenciesIds.Contains(f.Id))
             .ToList();
 
         foreach (var feature in allFeaturesToInstall)
@@ -102,16 +119,14 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
             await featureEventHandlers.InvokeAsync((handler, featureInfo) => handler.InstallingAsync(featureInfo), feature, _logger);
         }
 
-        if (allFeaturesToEnable.Count > 0)
-        {
-            enabledFeatureIds.UnionWith(allFeaturesToEnable.Select(f => f.Id));
-        }
-
         if (allFeaturesToDisable.Count > 0 || allFeaturesToEnable.Count > 0)
         {
             await _shellDescriptorManager.UpdateShellDescriptorAsync(
                 shellDescriptor.SerialNumber,
-                enabledFeatureIds.Select(id => new ShellFeature(id)).ToArray());
+                enabledFeatureIds
+                    .Where(id => !enabledWithDependenciesIds.Contains(id))
+                    .Select(id => new ShellFeature(id))
+                    .ToArray());
 
             ShellScope.AddDeferredTask(async scope =>
             {
@@ -151,6 +166,59 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
         }
 
         return (allFeaturesToDisable, allFeaturesToEnable);
+    }
+
+    /// <summary>
+    /// Updates the features enabled with their dependencies after the other features are enabled or disabled, so that
+    /// the events of the features whose state changes are raised.
+    /// </summary>
+    private void UpdateFeaturesEnabledWithDependencies(
+        IFeatureInfo[] enabledFeatures,
+        HashSet<string> enabledFeatureIds,
+        HashSet<string> enabledWithDependenciesIds,
+        List<IFeatureInfo> allFeaturesToDisable,
+        List<IFeatureInfo> allFeaturesToEnable)
+    {
+        if (enabledWithDependenciesIds.Count == 0)
+        {
+            return;
+        }
+
+        enabledFeatureIds.ExceptWith(enabledWithDependenciesIds);
+
+        var enabledWithDependencies = _extensionManager
+            .GetFeaturesEnabledWithDependencies(enabledFeatureIds)
+            .ToHashSet(StringComparer.Ordinal);
+
+        enabledFeatureIds.UnionWith(enabledWithDependencies);
+
+        // A feature whose dependencies are no longer all enabled is disabled before them.
+        var featuresToDisable = enabledFeatures
+            .Where(feature => enabledWithDependenciesIds.Contains(feature.Id)
+                && !enabledWithDependencies.Contains(feature.Id)
+                && !allFeaturesToDisable.Contains(feature))
+            .ToArray();
+
+        allFeaturesToDisable.InsertRange(0, featuresToDisable);
+
+        // A feature that was asked to be enabled is only enabled when its dependencies are.
+        allFeaturesToEnable.RemoveAll(feature => enabledWithDependenciesIds.Contains(feature.Id) && !enabledWithDependencies.Contains(feature.Id));
+
+        // A feature whose dependencies are now all enabled is enabled after them.
+        var wasEnabled = enabledFeatures.Select(feature => feature.Id).ToHashSet(StringComparer.Ordinal);
+
+        foreach (var feature in _extensionManager.GetFeatures())
+        {
+            if (enabledWithDependencies.Contains(feature.Id)
+                && !wasEnabled.Contains(feature.Id)
+                && !allFeaturesToEnable.Contains(feature))
+            {
+                allFeaturesToEnable.Add(feature);
+            }
+        }
+
+        // A feature that stays enabled isn't disabled.
+        allFeaturesToDisable.RemoveAll(feature => enabledWithDependencies.Contains(feature.Id));
     }
 
     /// <summary>
