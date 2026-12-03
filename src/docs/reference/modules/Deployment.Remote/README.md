@@ -77,6 +77,11 @@ Use separate role assignments when operators should be allowed to deploy but sho
 - Treat exported packages as sensitive because they can contain content, configuration, and files selected by the deployment plan.
 - Review the destination site's upload limits and file-validation configuration before transferring large packages.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends a deployment plan straight to another site.
+
+<!-- video:deployment-remote -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SWhrx2FB9bM" title="Remote Deployment: Send a Plan Straight to Another Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

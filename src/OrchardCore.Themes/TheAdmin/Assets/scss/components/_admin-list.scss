@@ -94,6 +94,89 @@ $oc-admin-list-stack-width: 48rem;
     min-width: 0;
 }
 
+/*
+ The spacing between the filters of a list is set here, once, for every list: a gap of 0.5rem, the one of the toolbar
+ that holds the filters and the other actions. The views don't space their selectors with a margin of their own (me-2),
+ which left a filter touching its neighbor whenever one was forgotten. The selectors are the wrappers the select picker
+ puts around each select, a button group would otherwise pull them over each other's border.
+*/
+.btn-group.filter {
+    gap: 0.5rem;
+
+    > .bootstrap-select,
+    > .bootstrap-select:not(:first-child) {
+        margin-inline-start: 0;
+    }
+}
+
+/*
+ The filters of a list (selectors of content type, status, sort, ...). A button group doesn't wrap by default, so on a
+ narrow screen the last filters ran off the screen: they flow onto a new line instead. In the toolbar, the count and
+ the filters share a row that wraps, so the filters drop under the count when they don't fit beside it. A wider screen
+ keeps them on one line, where the selectors shrink to the space they have.
+*/
+@media (max-width: 767.98px) {
+    .btn-group.filter {
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 100%;
+        row-gap: 0.5rem;
+
+        // Each filter takes a line of its own, all with the same width: the margin the views give a selector
+        // to space it from the next one (me-2) would make the last one wider than the others.
+        > * {
+            flex: 1 1 100%;
+            width: 100% !important;
+            margin-inline: 0 !important;
+        }
+    }
+
+    // The strip of the toolbar holds the count and the filters (the content, a row of two columns), then the layout
+    // selector. The wrappers disappear so all of them are items of the strip, and the order puts the filters first,
+    // the layout selector next, and the count last: it reads as the summary of the list at the bottom of the toolbar.
+    .admin-list-toolbar-strip,
+    .admin-list-toolbar-strip > .admin-list-toolbar-content,
+    .admin-list-toolbar-strip > .admin-list-toolbar-content > .row {
+        display: contents;
+    }
+
+    .admin-list-toolbar-strip > .admin-list-toolbar-content > .row > * {
+        flex: 1 1 100%;
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        order: 1;
+        text-align: start;
+
+        // The first column holds the count, whatever the toolbar.
+        &:first-child {
+            order: 3;
+        }
+    }
+
+    .admin-list-toolbar-strip > .admin-list-layout-selector {
+        order: 2;
+    }
+}
+
+/*
+ A row of the 'List' layout can hold an unbreakable token, e.g. the id of a feature. A flex item doesn't shrink below its
+ content, so such a row used to push the whole page wider than the screen, with its badges off to the right. The row's
+ columns can shrink, and the text and badges of its summary wrap inside them.
+*/
+.admin-list-list > .list-group-item {
+    .row > [class*="col"],
+    .title,
+    .summary {
+        min-width: 0;
+    }
+
+    .summary {
+        overflow-wrap: anywhere;
+    }
+}
+
 /* The layouts a user can switch a list to. It ends the toolbar strip, on its own line when the strip wraps. */
 .admin-list-layout-selector {
     flex: 0 0 auto;
