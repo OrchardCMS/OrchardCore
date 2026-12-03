@@ -155,3 +155,10 @@ SMTP email settings can be configured using the `Settings` recipe step:
 
 Copyright 2013-2019 Xamarin Inc
 Licensed under the MIT License
+
+## Video
+
+This video sets up an SMTP provider and sends a test email.
+
+<!-- video:email-smtp -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OquGRm3GiMA" title="Email: Configure SMTP and Send a Test Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
