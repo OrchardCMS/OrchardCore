@@ -8,11 +8,12 @@
         <!-- Sidebar with search and categories -->
         <div class="col-sm-3 col-md-3 col-lg-2 content-type-picker-sidebar">
             <div class="content-type-picker-search mb-3">
-                <input v-model="searchFilter"
+                <input id="contentTypePickerSearch"
+                       v-model="searchFilter"
                        type="search"
                        class="form-control"
-                       placeholder="@T["Search"]"
-                       aria-label="@T["Search"]">
+                       placeholder="@Localize(CommonLocalizationSources.Commands.Search)"
+                       aria-label="@Localize(CommonLocalizationSources.Commands.Search)">
             </div>
             <ul class="nav nav-pills flex-column content-type-picker-categories">
                 <li v-for="category in categories" :key="category" class="nav-item">

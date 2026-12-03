@@ -46,7 +46,7 @@ and call @await DisplayAsync(await New.ShortcodeModal()) from the fields view
                         <div class="row">
                             <div class="col-sm-3 col-md-3 col-lg-2">
                                 <div class="mb-3">
-                                    <input class="form-control" type="search" placeholder="@T["Filter"]" aria-label="@T["Filter"]" v-model="filter" ref="filter" />
+                                    <input id="shortcodeFilter" class="form-control" type="search" placeholder="@T["Filter"]" aria-label="@T["Filter"]" v-model="filter" ref="filter" />
                                 </div>
                                 <ul class="nav nav-pills flex-column">
                                     <li class="nav-item">
@@ -74,7 +74,7 @@ and call @await DisplayAsync(await New.ShortcodeModal()) from the fields view
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
                     </div>
                 </div>
             </div>

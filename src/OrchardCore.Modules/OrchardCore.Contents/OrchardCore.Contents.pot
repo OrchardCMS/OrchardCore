@@ -33,11 +33,6 @@ msgctxt "OrchardCore.Contents.AdminMenu"
 msgid "New"
 msgstr ""
 
-#: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetAdminMenu.cs
-msgctxt "OrchardCore.Contents.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #. Format arguments: {0}: contentItem.DisplayText
 #: AuditTrail/Controllers/AuditTrailContentController.cs
 #, csharp-format
@@ -60,6 +55,11 @@ msgid "'{1}' was not restored, the version is not valid. {2}"
 msgid_plural "'{1}' was not restored, the version is not valid. Errors: {2}"
 msgstr[0] ""
 msgstr[1] ""
+
+#: AuditTrail/Drivers/AuditTrailContentEventDisplayDriver.cs
+msgctxt "OrchardCore.Contents.AuditTrail.Drivers.AuditTrailContentEventDisplayDriver"
+msgid "Content Item Info"
+msgstr ""
 
 #: AuditTrail/Services/ContentAuditTrailEventConfiguration.cs
 msgctxt "OrchardCore.Contents.AuditTrail.Services.ContentAuditTrailEventConfiguration"
@@ -141,9 +141,10 @@ msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "All Content"
 msgstr ""
 
+#. Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Content Types"
+msgid "Content Item"
 msgstr ""
 
 #: ContentsLocalizationSources.cs
@@ -194,11 +195,6 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Contents.Controllers.AdminController"
 msgid "Couldn't unpublish selected content."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Contents.Controllers.AdminController"
-msgid "Delete"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -365,6 +361,21 @@ msgctxt "OrchardCore.Contents.Deployment.AddToDeploymentPlan.ContentItemDeployme
 msgid "Your content item does not exist."
 msgstr ""
 
+#: Deployment/AllContentDeploymentStepDriver.cs
+msgctxt "OrchardCore.Contents.Deployment.AllContentDeploymentStepDriver"
+msgid "Export"
+msgstr ""
+
+#: Deployment/ContentDeploymentStepDriver.cs
+msgctxt "OrchardCore.Contents.Deployment.ContentDeploymentStepDriver"
+msgid "Export"
+msgstr ""
+
+#: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetSettingsDisplayDriver"
+msgid "Deployment plan"
+msgstr ""
+
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
 msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetStartup"
 msgid "Export Content To Deployment Target settings"
@@ -400,6 +411,11 @@ msgctxt "OrchardCore.Contents.QuickNavigation.ContentItemNavigationSource"
 msgid "Content"
 msgstr ""
 
+#: QuickNavigation/ContentQuickNavigationSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Contents.QuickNavigation.ContentQuickNavigationSettingsDisplayDriver"
+msgid "Quick navigation"
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', errors)
 #: Settings/FullTextAspectSettingsDisplayDriver.cs
 #, csharp-format
@@ -407,19 +423,24 @@ msgctxt "OrchardCore.Contents.Settings.FullTextAspectSettingsDisplayDriver"
 msgid "Full-text doesn't contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
+#: Settings/FullTextAspectSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Contents.Settings.FullTextAspectSettingsDisplayDriver"
+msgid "Full-text search"
+msgstr ""
+
 #: VersionPruning/AdminMenu.cs
 msgctxt "OrchardCore.Contents.VersionPruning.AdminMenu"
 msgid "Content Version Pruning"
 msgstr ""
 
-#: VersionPruning/AdminMenu.cs
-msgctxt "OrchardCore.Contents.VersionPruning.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: VersionPruning/ContentVersionPruningPermissions.cs
 msgctxt "OrchardCore.Contents.VersionPruning.ContentVersionPruningPermissions"
 msgid "Manage Content Version Pruning settings"
+msgstr ""
+
+#: VersionPruning/Drivers/ContentVersionPruningSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Contents.VersionPruning.Drivers.ContentVersionPruningSettingsDisplayDriver"
+msgid "Pruning"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -488,11 +509,6 @@ msgctxt "OrchardCore.Contents.Views.AuditTrailPart.Edit"
 msgid "Optionally provide a comment about this change for the audit trail."
 msgstr ""
 
-#: Views/AuditTrailPart.Option.cshtml
-msgctxt "OrchardCore.Contents.Views.AuditTrailPart.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/AuditTrailPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.AuditTrailPartSettings.Edit"
 msgid "Show comment"
@@ -548,29 +564,9 @@ msgctxt "OrchardCore.Contents.Views.Content.DeleteButton"
 msgid "Are you sure you want to delete this content item?"
 msgstr ""
 
-#: Views/Content.DeleteButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.DeleteButton"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Content.DeleteButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.DeleteButton"
-msgid "Delete"
-msgstr ""
-
-#: Views/Content.DeleteButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.DeleteButton"
-msgid "Ok"
-msgstr ""
-
 #: Views/Content.DetailAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.DetailAdmin"
 msgid "Manage Content"
-msgstr ""
-
-#: Views/Content.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.Edit"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Content.PublishButton.cshtml
@@ -590,11 +586,6 @@ msgstr ""
 
 #: Views/Content.PublishButton.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.PublishButton"
-msgid "Toggle Dropdown"
-msgstr ""
-
-#: Views/Content.PublishButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.PublishButton"
 msgid "and continue"
 msgstr ""
 
@@ -610,22 +601,7 @@ msgstr ""
 
 #: Views/Content.SaveDraftButton.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.SaveDraftButton"
-msgid "Save actions"
-msgstr ""
-
-#: Views/Content.SaveDraftButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.SaveDraftButton"
-msgid "Toggle Dropdown"
-msgstr ""
-
-#: Views/Content.SaveDraftButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.SaveDraftButton"
 msgid "and continue"
-msgstr ""
-
-#: Views/Content.UnpublishButton.cshtml
-msgctxt "OrchardCore.Contents.Views.Content.UnpublishButton"
-msgid "Toggle Dropdown"
 msgstr ""
 
 #: Views/Content.UnpublishButton.cshtml
@@ -700,17 +676,7 @@ msgstr ""
 
 #: Views/ContentsAdminList.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminList"
-msgid "Actions"
-msgstr ""
-
-#: Views/ContentsAdminList.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsAdminList"
 msgid "Last modified"
-msgstr ""
-
-#: Views/ContentsAdminList.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsAdminList"
-msgid "Status"
 msgstr ""
 
 #: Views/ContentsAdminList.cshtml
@@ -726,11 +692,6 @@ msgstr ""
 #: Views/ContentsAdminList.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminList"
 msgid "selected"
-msgstr ""
-
-#: Views/ContentsAdminList.Fields.BulkActions.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsAdminList.Fields.BulkActions"
-msgid "Actions"
 msgstr ""
 
 #. Format arguments: {0}: @item.Text.ToLower()
@@ -874,11 +835,6 @@ msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
-msgid "Search"
-msgstr ""
-
-#: Views/ContentsAdminListSearch.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
 msgid "Single"
 msgstr ""
 
@@ -944,32 +900,12 @@ msgstr ""
 
 #: Views/ContentsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "Cancel"
-msgstr ""
-
-#: Views/ContentsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
 msgid "Clone"
 msgstr ""
 
 #: Views/ContentsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/ContentsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
 msgid "Discard Draft"
-msgstr ""
-
-#: Views/ContentsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/ContentsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "Ok"
 msgstr ""
 
 #: Views/ContentsButtonActions_SummaryAdmin.cshtml
@@ -982,16 +918,6 @@ msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
 msgid "Unpublish"
 msgstr ""
 
-#: Views/ContentsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "Yes"
-msgstr ""
-
-#: Views/ContentsButtonEdit_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsButtonEdit_SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
 #: Views/ContentsButtonEdit_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsButtonEdit_SummaryAdmin"
 msgid "Preview Draft"
@@ -1000,6 +926,13 @@ msgstr ""
 #: Views/ContentsButtonEdit_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsButtonEdit_SummaryAdmin"
 msgid "View"
+msgstr ""
+
+#. Format arguments: {0}: Model.ContentItem.DisplayText
+#: Views/ContentsCheckbox_SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Contents.Views.ContentsCheckbox_SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
 #: Views/ContentsMeta_SummaryAdmin.cshtml
@@ -1017,19 +950,9 @@ msgctxt "OrchardCore.Contents.Views.ContentsTags_SummaryAdmin"
 msgid "Published"
 msgstr ""
 
-#: Views/ContentsTags_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsTags_SummaryAdmin"
-msgid "Status"
-msgstr ""
-
 #: Views/ContentsType_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsType_SummaryAdmin"
 msgid "Content type"
-msgstr ""
-
-#: Views/Download/Display.cshtml
-msgctxt "OrchardCore.Contents.Views.Download.Display"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Download/Display.cshtml
@@ -1066,11 +989,6 @@ msgstr ""
 
 #: Views/FullTextAspectSettings.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.FullTextAspectSettings.Edit"
-msgid "Full-text"
-msgstr ""
-
-#: Views/FullTextAspectSettings.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.FullTextAspectSettings.Edit"
 msgid "Include body parts"
 msgstr ""
 
@@ -1101,11 +1019,6 @@ msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ActionDeploymentPlan.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ActionDeploymentPlan.Modal"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Items/AddToDeploymentPlan-ActionDeploymentPlan.Modal.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ActionDeploymentPlan.Modal"
 msgid "Select"
 msgstr ""
 
@@ -1132,11 +1045,6 @@ msgstr ""
 #: Views/Items/AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal"
 msgid "Available Deployment Plans"
-msgstr ""
-
-#: Views/Items/AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal.cshtml
@@ -1193,11 +1101,6 @@ msgstr ""
 
 #: Views/Items/AuditTrailContentEventActions.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventActions.SummaryAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/Items/AuditTrailContentEventActions.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventActions.SummaryAdmin"
 msgid "Restore"
 msgstr ""
 
@@ -1214,11 +1117,6 @@ msgstr ""
 #: Views/Items/AuditTrailContentEventActions.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventActions.SummaryAdmin"
 msgid "View"
-msgstr ""
-
-#: Views/Items/AuditTrailContentEventActions.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventActions.SummaryAdmin"
-msgid "Yes"
 msgstr ""
 
 #. Format arguments: {0}: contentItem.ContentType; {1}: editForLink; {2}: Html.ActionLink(versionText, "Display", "AuditTrailContent", new { area = "OrchardCore.Contents", auditTrailEventId = Model.AuditTrailEvent.EventId }, null)
@@ -1250,11 +1148,6 @@ msgstr ""
 #: Views/Items/AuditTrailContentEventDetail.DetailAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventDetail.DetailAdmin"
 msgid "Content Item Id"
-msgstr ""
-
-#: Views/Items/AuditTrailContentEventDetail.DetailAdmin.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventDetail.DetailAdmin"
-msgid "Content Item Info"
 msgstr ""
 
 #: Views/Items/AuditTrailContentEventDetail.DetailAdmin.cshtml
@@ -1321,11 +1214,6 @@ msgstr ""
 
 #: Views/Items/ContentCreatedEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentCreatedEvent.Fields.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentCreatedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentCreatedEvent.Fields.Edit"
 msgid "Select any content types to filter on."
 msgstr ""
 
@@ -1351,11 +1239,6 @@ msgstr ""
 
 #: Views/Items/ContentDeletedEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDeletedEvent.Fields.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentDeletedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentDeletedEvent.Fields.Edit"
 msgid "Select any content types to filter on."
 msgstr ""
 
@@ -1367,21 +1250,6 @@ msgstr ""
 #: Views/Items/ContentDeletedEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDeletedEvent.Fields.Thumbnail"
 msgid "Content is deleted."
-msgstr ""
-
-#: Views/Items/ContentDeploymentStep.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStep.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
-msgstr ""
-
-#: Views/Items/ContentDeploymentStep.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStep.Fields.Edit"
-msgid "Export As Setup recipe"
-msgstr ""
-
-#: Views/Items/ContentDeploymentStep.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStep.Fields.Edit"
-msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item ids and replace them where needed in the recipe. Any reference to these content items will be lost."
 msgstr ""
 
 #: Views/Items/ContentDeploymentStep.Fields.Edit.cshtml
@@ -1409,6 +1277,21 @@ msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStep.Fields.Thumbnail
 msgid "Exports all the content items for the specified content types."
 msgstr ""
 
+#: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
+msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStepExport.Fields.Edit"
+msgid "Check if the data should be exported as a Setup recipe."
+msgstr ""
+
+#: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
+msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStepExport.Fields.Edit"
+msgid "Export As Setup recipe"
+msgstr ""
+
+#: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
+msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStepExport.Fields.Edit"
+msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item ids and replace them where needed in the recipe. Any reference to these content items will be lost."
+msgstr ""
+
 #: Views/Items/ContentDraftSavedEvent.Fields.Design.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDraftSavedEvent.Fields.Design"
 msgid "Any content type"
@@ -1417,11 +1300,6 @@ msgstr ""
 #: Views/Items/ContentDraftSavedEvent.Fields.Design.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDraftSavedEvent.Fields.Design"
 msgid "Content Draft Saved"
-msgstr ""
-
-#: Views/Items/ContentDraftSavedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentDraftSavedEvent.Fields.Edit"
-msgid "Content Types"
 msgstr ""
 
 #: Views/Items/ContentDraftSavedEvent.Fields.Edit.cshtml
@@ -1451,17 +1329,7 @@ msgstr ""
 
 #: Views/Items/ContentItemDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentItemDeploymentStep.Fields.Summary"
-msgid "Content Item"
-msgstr ""
-
-#: Views/Items/ContentItemDeploymentStep.Fields.Summary.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentItemDeploymentStep.Fields.Summary"
 msgid "Nothing here!"
-msgstr ""
-
-#: Views/Items/ContentItemDeploymentStep.Fields.Thumbnail.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentItemDeploymentStep.Fields.Thumbnail"
-msgid "Content Item"
 msgstr ""
 
 #: Views/Items/ContentItemDeploymentStep.Fields.Thumbnail.cshtml
@@ -1481,11 +1349,6 @@ msgstr ""
 
 #: Views/Items/ContentPublishedEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentPublishedEvent.Fields.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentPublishedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentPublishedEvent.Fields.Edit"
 msgid "Select any content types to filter on."
 msgstr ""
 
@@ -1497,16 +1360,6 @@ msgstr ""
 #: Views/Items/ContentPublishedEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentPublishedEvent.Fields.Thumbnail"
 msgid "Content is published."
-msgstr ""
-
-#: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeEdit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeEdit"
-msgid "Content types"
 msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
@@ -1531,11 +1384,6 @@ msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeEdit"
-msgid "Select Content Types"
-msgstr ""
-
-#: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeEdit"
 msgid "Select an icon. It will be shared by all menu items."
 msgstr ""
 
@@ -1551,11 +1399,6 @@ msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeSummary.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeSummary"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentTypesAdminNode.Fields.TreeSummary.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeSummary"
 msgid "Nothing here!"
 msgstr ""
 
@@ -1567,11 +1410,6 @@ msgstr ""
 #: Views/Items/ContentTypesAdminNode.Fields.TreeThumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeThumbnail"
 msgid "Add a link for each one of the selected content types."
-msgstr ""
-
-#: Views/Items/ContentTypesAdminNode.Fields.TreeThumbnail.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeThumbnail"
-msgid "Content Types"
 msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
@@ -1641,11 +1479,6 @@ msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentTypesSitemapSource.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
 msgid "Index All Content Types"
 msgstr ""
 
@@ -1662,11 +1495,6 @@ msgstr ""
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
 msgid "Priority"
-msgstr ""
-
-#: Views/Items/ContentTypesSitemapSource.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
-msgid "Select Content Types"
 msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
@@ -1736,11 +1564,6 @@ msgstr ""
 
 #: Views/Items/ContentUnpublishedEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentUnpublishedEvent.Fields.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentUnpublishedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentUnpublishedEvent.Fields.Edit"
 msgid "Select any content types to filter on."
 msgstr ""
 
@@ -1766,11 +1589,6 @@ msgstr ""
 
 #: Views/Items/ContentUpdatedEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentUpdatedEvent.Fields.Edit"
-msgid "Content Types"
-msgstr ""
-
-#: Views/Items/ContentUpdatedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentUpdatedEvent.Fields.Edit"
 msgid "Select any content types to filter on."
 msgstr ""
 
@@ -1792,11 +1610,6 @@ msgstr ""
 #: Views/Items/ContentVersionedEvent.Fields.Design.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentVersionedEvent.Fields.Design"
 msgid "Content Versioned"
-msgstr ""
-
-#: Views/Items/ContentVersionedEvent.Fields.Edit.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentVersionedEvent.Fields.Edit"
-msgid "Content Types"
 msgstr ""
 
 #: Views/Items/ContentVersionedEvent.Fields.Edit.cshtml
@@ -1872,11 +1685,6 @@ msgstr ""
 #: Views/Items/ContentsAdminFilters-Status.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-Status.Thumbnail"
 msgid "Filters on a content item status."
-msgstr ""
-
-#: Views/Items/ContentsAdminFilters-Status.Thumbnail.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-Status.Thumbnail"
-msgid "Status"
 msgstr ""
 
 #: Views/Items/ContentsAdminFilters-Stereotype.Thumbnail.cshtml
@@ -2013,11 +1821,6 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Items/ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal"
 msgid "Select"
 msgstr ""
 
@@ -2054,11 +1857,6 @@ msgstr ""
 #: Views/Items/ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal"
 msgid "Available Targets"
-msgstr ""
-
-#: Views/Items/ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal.cshtml
-msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal.cshtml
@@ -2264,9 +2062,36 @@ msgctxt "OrchardCore.Contents.Views.Items.UpdateContentTask.Fields.Thumbnail"
 msgid "Update a content item."
 msgstr ""
 
+#: Views/Shared/Components/SelectContentTypes/Checkboxes.cshtml
+msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Checkboxes"
+msgid "Select all"
+msgstr ""
+
+#: Views/Shared/Components/SelectContentTypes/Default.cshtml
+msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Default"
+msgid "Deselect all"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/Shared/Components/SelectContentTypes/Default.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Default"
+msgid "No content type matches {0}"
+msgstr ""
+
+#: Views/Shared/Components/SelectContentTypes/Default.cshtml
+msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Default"
+msgid "Search content types"
+msgstr ""
+
 #: Views/Shared/Components/SelectContentTypes/Default.cshtml
 msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Default"
 msgid "Select all"
+msgstr ""
+
+#: Views/Shared/Components/SelectContentTypes/Default.cshtml
+msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Default"
+msgid "Select content types"
 msgstr ""
 
 #: Views/Shared/Components/SelectContentTypes/Picker.cshtml
@@ -2288,22 +2113,12 @@ msgstr ""
 
 #: Views/Shared/Components/SelectContentTypes/Picker.cshtml
 msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Picker"
-msgid "Remove"
-msgstr ""
-
-#: Views/Shared/Components/SelectContentTypes/Picker.cshtml
-msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Picker"
 msgid "Search content types"
 msgstr ""
 
 #: Views/Shared/Components/SelectContentTypes/Picker.cshtml
 msgctxt "OrchardCore.Contents.Views.Shared.Components.SelectContentTypes.Picker"
 msgid "Select all"
-msgstr ""
-
-#: Workflows/Activities/ContentActivity.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.ContentActivity"
-msgid "Done"
 msgstr ""
 
 #: Workflows/Activities/ContentCreatedEvent.cs
@@ -2353,17 +2168,7 @@ msgstr ""
 
 #: Workflows/Activities/CreateContentTask.cs
 msgctxt "OrchardCore.Contents.Workflows.Activities.CreateContentTask"
-msgid "Content item"
-msgstr ""
-
-#: Workflows/Activities/CreateContentTask.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.CreateContentTask"
 msgid "Create Content Task"
-msgstr ""
-
-#: Workflows/Activities/CreateContentTask.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.CreateContentTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/Activities/CreateContentTask.cs
@@ -2423,11 +2228,6 @@ msgstr ""
 
 #: Workflows/Activities/RetrieveContentTask.cs
 msgctxt "OrchardCore.Contents.Workflows.Activities.RetrieveContentTask"
-msgid "Content item"
-msgstr ""
-
-#: Workflows/Activities/RetrieveContentTask.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.RetrieveContentTask"
 msgid "Retrieve Content Task"
 msgstr ""
 
@@ -2459,16 +2259,6 @@ msgstr ""
 #: Workflows/Activities/UnpublishContentTask.cs
 msgctxt "OrchardCore.Contents.Workflows.Activities.UnpublishContentTask"
 msgid "Unpublished"
-msgstr ""
-
-#: Workflows/Activities/UpdateContentTask.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.UpdateContentTask"
-msgid "Content item"
-msgstr ""
-
-#: Workflows/Activities/UpdateContentTask.cs
-msgctxt "OrchardCore.Contents.Workflows.Activities.UpdateContentTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/Activities/UpdateContentTask.cs
@@ -2519,11 +2309,6 @@ msgstr ""
 #: Workflows/ContentWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Contents.Workflows.ContentWorkflowGlobalValueProvider"
 msgid "The published content items, by handle: Content[\"alias:about\"]."
-msgstr ""
-
-#: Workflows/Variables/ContentItemVariableType.cs
-msgctxt "OrchardCore.Contents.Workflows.Variables.ContentItemVariableType"
-msgid "Content item"
 msgstr ""
 
 #: QuickNavigation/ContentQuickNavigationSettings.cs

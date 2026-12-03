@@ -9,6 +9,77 @@ It also supports plural forms.
 
 The localization files for the different cultures are available on [Crowdin](https://crowdin.com/project/orchard-core).
 
+### Translation package updates
+
+`OrchardCore.Application.Cms.Targets` includes `OrchardCore.Translations.All`. Its version is managed in
+`Directory.Packages.props`. On `main`, Renovate tracks the latest `major.minor.patch-preview-<build>` package
+from Cloudsmith, independently of the normal weekly dependency schedule and 15-day update delay. Preview
+packages contain translations for OC `main`, even when their version prefix differs from OC's.
+Renovate accepts higher preview version prefixes automatically, so aligning the translation packages or
+starting a new OC major version requires no change to the translation-specific Renovate rule.
+
+The reference uses an exact NuGet version range (`[version]`), not a floating version. New previews arrive
+through a dedicated PR, which can automerge after the required checks pass. "Latest" therefore means the latest
+version detected and merged by Renovate, not a different version on every restore. Old previews can be removed
+from the feed; keep the update PRs moving rather than relying on an old development commit indefinitely.
+
+The repository's `NuGet.config` permits only `OrchardCore.Translations.*` packages from Cloudsmith. Stable
+translations can also be restored from NuGet.org; other dependencies use NuGet.org.
+
+### Selecting translations for a release
+
+Translation publication and Crowdin review remain in
+[OrchardCore.Translations](https://github.com/OrchardCMS/OrchardCore.Translations). Orchard Core does not publish
+translation packages or change that repository's versioning.
+
+Before creating an OC release tag:
+
+1. Review the translations for the release's source catalogs and publish a stable translation package in the
+   translations repository, if needed. An OC patch release may reuse a compatible existing stable package;
+   the translation version does not have to equal the OC version.
+2. Run **Prepare Release Translations** from the Actions tab. Select the intended `release/*` or
+   `release-prep/*` branch. Leave the version empty to use that branch's `VersionPrefix` from
+   `src/OrchardCore.Build/OrchardCore.Commons.props`, or enter an existing compatible stable translation
+   version, for example `3.0.0`, to override it.
+   The workflow must be present on that branch as well as the default branch.
+3. The workflow restores the meta-package and all dependencies from NuGet.org using an isolated package
+   cache. It rejects missing packages, prereleases, and mismatched culture-package versions, then opens or
+   updates a PR pinning the selected version in `Directory.Packages.props`. If the default version is not
+   published, the workflow fails; publish it first or explicitly override the version. It never silently
+   substitutes an older package.
+4. Review and merge the PR before tagging the OC release. If the branch already references the selected exact
+   version, no PR is needed.
+
+**One-time workflow setup:** add the repository Actions secret `TRANSLATIONS_PR_TOKEN`, using a fine-grained
+personal access token with **Contents: read and write** and **Pull requests: read and write** access to
+OrchardCore. Ensure the token has any required organization approval and renew it before it expires.
+A separate token is required because PRs created with `GITHUB_TOKEN` do not trigger the normal PR checks.
+Do not configure this secret with `GITHUB_TOKEN`.
+
+The release CI repeats the stable-package validation before building and disables Cloudsmith for the release
+build. It fails instead of substituting stable translations automatically. To perform the same validation
+locally, run:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1
+```
+
+To select the stable translation package matching OC's `VersionPrefix` locally:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1 -UpdateReference
+```
+
+To override that default with an already-published compatible stable version:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1 -Version 3.0.0 -UpdateReference
+```
+
+When merging a release branch back to `main`, preserve `main`'s preview translation reference rather than
+replacing it with the release's stable reference. Renovate does not downgrade a stable version to its
+prereleases. Translation previews remain disabled for release branches.
+
 ## PO files locations
 
 PO files are found at these locations:
@@ -213,12 +284,15 @@ With string localization, no formatting is applied when no arguments are supplie
 !!! warning
     Use HTML localization only for trusted translation markup. It does not encode the translation itself. For plain labels, permission descriptions, attributes, and other text, use string localization and retain the rendering layer's encoding.
 
+A `LocalizationSource` is a static declaration owned by code, not data, so it is never serialized or deserialized: its source type can't be serialized, and creating a type from a name read from a document isn't safe. The serializers of Orchard Core enforce this in the JSON contract: the documents saved by YesSql, `JOptions`, MVC and SignalR remove every property that holds a `LocalizationSource`, or an array, a collection or a dictionary of sources, with `LocalizationSourceJsonModifier` of `OrchardCore.Json.Serialization`, so it is neither written nor read, even from a document that still has the value. Add the same exclusion to your own `JsonSerializerOptions` with `options.IgnoreLocalizationSources()` from `OrchardCore.Json.Extensions`. Also mark every instance property of this type with `[JsonIgnore]`, for example on a descriptor, a deployment step or a model, so it stays out of any other serializer. `System.Text.Json` doesn't apply the attribute of a base property to an override, so repeat `[JsonIgnore]` on each override. Static properties are not serialized and don't need it. Read the source from code instead of persisting it.
+
 ### Sharing `LocalizationSource` instances
 
 Because a source is immutable and doesn't depend on a tenant or a culture, it can be declared once and reused wherever the same text has the same meaning. A shared source is translated once, with a single PO entry, and an existing source can be found before a new one is created.
 
-- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares the text that is used by several modules, such as `CommonLocalizationSources.ContentManagement`, or that is general to every module, such as `CommonLocalizationSources.Settings`. A source used by a single project, even a general word such as the name of the module, belongs in that project. Its PO context is `OrchardCore.Localization.CommonLocalizationSources`.
+- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares general-purpose categories, editor headings, commands and labels. Its root sources use the PO context `OrchardCore.Localization.CommonLocalizationSources`. Nested classes provide separate contexts for meanings that have the same English text.
 - A module declares its other sources in an internal static class at its root, named after the module, for example `LuceneLocalizationSources` in `OrchardCore.Lucene`. Its PO context is the full name of that class.
+- Vocabulary tied to a feature stays with that feature, even when multiple modules extend it. For example, activity authors in Contents, Email and Forms share `ActivityOutcomeLocalizationSources.Done` from `OrchardCore.Workflows.Abstractions`. Use it for activity completion, not to signal that validation succeeded.
 
 ```csharp
 using OrchardCore.Localization;
@@ -242,6 +316,49 @@ msgstr "Exporter mes données"
 ```
 
 Permission descriptions stay in the `*Permissions` class that declares the permissions. Text that is shown by a single view stays in the view, and is localized with `T`.
+
+Choose a shared source by its meaning, not just its English spelling. The XML documentation describes when to use each member, and its `LocalizationSource.Create(..., note: "...")` declaration supplies the same guidance to translators as a `#.` comment in the POT file.
+
+| Meaning | Shared source | Examples |
+| --- | --- | --- |
+| Dismiss an editor or dialog | `CommonLocalizationSources.Cancel` | Close the admin menu editor or dismiss a dashboard delete confirmation. |
+| Stop execution | `CommonLocalizationSources.RunningOperations.Cancel` | Cancel a running workflow or data pipeline. |
+| Search category | `CommonLocalizationSources.Search` | Group Lucene and Elasticsearch indexes under Search in navigation. |
+| Search command or search-box prompt | `CommonLocalizationSources.Commands.Search` | Search the audit trail or the background task list. |
+| Item-action menu or column | `CommonLocalizationSources.Actions` | List actions for admin menus or background tasks. |
+| Enabled state | `CommonLocalizationSources.EnabledState` | Show the status of an admin menu or a background task. |
+| Caption of an enabling boolean field | `CommonLocalizationSources.BooleanFields.Enabled` | Label an enabled checkbox in the sitemap or workflow editor. |
+| Default editor | `CommonLocalizationSources.StandardEditor` | Select the default editor for an Alias part or Boolean field. |
+| Default content display mode | `CommonLocalizationSources.DisplayModes.Standard` | Select the default display mode for an HTML Body part or Media field. |
+| Name of an entity | `CommonLocalizationSources.Name` | Name a template, role or admin menu. |
+| Name of a technical identifier | `CommonLocalizationSources.TechnicalNames.Name` | Name a workflow variable, a data pipeline HTTP header or an OpenID scope. |
+| Remove a selection or relationship without deleting the entity | `CommonLocalizationSources.Remove` | Remove a selection from a content picker or a link from an admin menu. |
+| Delete a record or credential, using the label "Remove" | `CommonLocalizationSources.Commands.Remove` | Remove a notification or passkey. |
+| Answer a confirmation question | `CommonLocalizationSources.Yes` or `CommonLocalizationSources.No` | Confirm or decline discarding a content draft or cancelling a data pipeline run. |
+| Display a boolean value | `CommonLocalizationSources.BooleanValues.Yes` or `CommonLocalizationSources.BooleanValues.No` | Display a flag in background task details or select a value in a data pipeline filter. |
+
+Use the feature's own source for similar wording with a feature-specific meaning. For example, Forms declares its HTML input type named "Search" separately from both shared search labels, and its two "Standard" options (label rendering and validation rendering) use distinct Forms contexts.
+
+For example, the search command uses a different PO entry from the search category:
+
+```po
+msgctxt "OrchardCore.Localization.CommonLocalizationSources.Commands"
+msgid "Search"
+msgstr ""
+```
+
+Member names and translator notes do not participate in the translation identity: two sources with the same type and value use the same PO entry. Use distinct declaring types, such as the nested classes above, when the meanings must be translated independently. Capitalization variants use distinct values and retain their original labels, such as "Content item" in shared headings and "Content Item" in the Contents deployment summary.
+
+Resolve sources at display time with the current tenant's `IStringLocalizerFactory` or `IHtmlLocalizerFactory`. Orchard Razor pages expose `Localize(source, arguments)` as an HTML-localization helper, with the same trusted-markup behavior as `T`:
+
+```cshtml
+@using OrchardCore.Localization
+
+<button type="submit">@Localize(CommonLocalizationSources.Save)</button>
+```
+
+!!! warning
+    Replacing a view- or class-local string with a shared source changes its PO context. Copy existing translations to the appropriate shared context and regenerate the affected POT templates. Keeping the English text unchanged does not preserve its old translation identity.
 
 ### Analyzer rules
 
@@ -508,6 +625,8 @@ Extraction covers semantic C# localizer calls, Razor views and pages, and litera
 
 DataAnnotations validation attributes (including custom attributes derived from `ValidationAttribute`) are processed by a separate semantic extractor. Explicit constant `ErrorMessage` values, such as `[Required(ErrorMessage = "Username is required.")]`, use the `OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages` context that the runtime metadata provider looks up. When the message contains the member name or an explicit `DisplayAttribute.Name`, its `{0}` replacement fallback is included too. Default framework messages continue to come from the existing default-message marker catalog. Resource-backed messages are not evaluated, and resource property names or display labels are not treated as validation message keys. Messages assigned inside custom attribute constructors cannot be inferred; specify `ErrorMessage` explicitly when they need extraction. Marked `[SkipLocalizationExtraction]` scopes are excluded.
 
+At runtime, an explicit `ErrorMessage` is translated as is, then with the member name replaced by `{0}`. A default message is translated with the member name, e.g. `"The UserName field is required."`, then as its unformatted template, e.g. `"The field {0} must be between {1} and {2}."`, then with the member name replaced by `{0}` and the other arguments left as they are. The translations of the templates keep their placeholders, which the attribute formats with its arguments, such as the range or the regular expression pattern. A message without a translation, or set with `ErrorMessageResourceName`, is left unchanged.
+
 A template only depends on the sources, so that it can be compared byte for byte: entries, references, and format flags are sorted and written without timestamps; source references name the file without its line, unless `LocalizationCatalogLineNumbers` is `true`, so that editing a file only changes the template when a message, its context, or the files declaring it change; the `DEBUG` and `TRACE` constants are not defined while extracting, so strings in code compiled only in one configuration are not extracted; and a multi-targeting project extracts its template from its first target framework. Templates use LF line endings, which the repository's `.gitattributes` preserves on every platform.
 
 | Build property | Purpose |
@@ -598,9 +717,44 @@ See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for g
 
 For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video takes a tour of the admin: its menu, its search and its main screens.
+
+<!-- video:admin-tour -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hQPLynQAPeY" title="The Admin: Find Your Way Around Orchard Core" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates an admin theme to restyle the admin.
+
+<!-- video:admin-theme-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ht6M2TWKLaU" title="Create an Admin Theme: Restyle the Admin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video localizes a module: its strings, plurals and their extraction.
+
+<!-- video:localization-in-modules -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Vm9EqEN3KBI" title="Localize a Module: Strings, Plurals and Extraction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates the strings of your scripts.
+
+<!-- video:localization-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 

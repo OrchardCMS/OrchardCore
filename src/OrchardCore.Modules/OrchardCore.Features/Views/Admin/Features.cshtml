@@ -24,8 +24,8 @@
             <div class="row gx-2">
                 <div class="col">
                     <div class="input-group">
-                        <input id="search-box" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                        <input id="search-box" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus autocomplete="off" />
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                     </div>
                 </div>
                 <div class="col-auto">
@@ -52,20 +52,21 @@
     <div class="card text-bg-theme mb-3">
         <div class="card-body">
             <div class="row gx-2 align-items-center">
-                <div class="col">
+                @* On a small screen the filters come first and the count last, like the toolbar of an admin list. *@
+                <div class="col-12 col-md order-last order-md-first">
                     <span id="list-summary"
                           data-summary-text="@T["Showing {0} of {1} features", "__VISIBLE__", "__TOTAL__"]"
                           data-total-count="@totalFeatures">
                         @T["Showing {0} of {1} features", totalFeatures, totalFeatures]
                     </span>
                 </div>
-                <div class="col col-md-auto text-end d-flex align-items-center justify-content-end gap-2">
-                    <div class="btn-group filter">
-                        <select id="visibility-filter" class="selectpicker show-tick nosubmit me-2" multiple data-list-filter data-header="@T["Filter by visibility"]" data-selected-text-format="static" data-width="fit" title="@T["Visibility"]" data-style="btn-sm">
+                <div class="col-12 col-md-auto text-end d-flex flex-wrap align-items-center justify-content-end gap-2 mb-2 mb-md-0">
+                    <div class="btn-group filter col-12 col-md-auto">
+                        <select id="visibility-filter" class="selectpicker show-tick nosubmit" multiple data-list-filter data-header="@T["Filter by visibility"]" data-selected-text-format="static" data-width="fit" title="@T["Visibility"]" data-style="btn-sm">
                             <option value="true" data-list-filter-attribute="data-is-on-demand" data-list-filter-mode="exclude" selected>@T["Hide on demand"]</option>
                             <option value="true" data-list-filter-attribute="data-is-always-enabled" data-list-filter-mode="exclude" selected>@T["Hide always enabled"]</option>
                         </select>
-                        <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@T["Status"]" data-style="btn-sm">
+                        <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@Localize(CommonLocalizationSources.Status)" data-style="btn-sm">
                             <option value="" selected>@T["Any status"]</option>
                             <option value="true">@T["Enabled only"]</option>
                             <option value="false">@T["Disabled only"]</option>
@@ -92,10 +93,10 @@
                 <admin-list-list item-css-class="list-group-item" />
                 <admin-list-grid>
                     <admin-list-column type="Select" />
-                    <admin-list-column name="Name" title="@T["Name"]" position="20" />
+                    <admin-list-column name="Name" title="@Localize(CommonLocalizationSources.Name)" position="20" />
                     <admin-list-column name="Dependencies" title="@T["Dependencies"]" position="30" />
-                    <admin-list-column name="Status" title="@T["Status"]" position="40" width="auto" no-wrap="true" />
-                    <admin-list-column type="Actions" title="@T["Actions"]" alignment="End" />
+                    <admin-list-column name="Status" title="@Localize(CommonLocalizationSources.Status)" position="40" width="auto" no-wrap="true" />
+                    <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" alignment="End" />
                 </admin-list-grid>
             </admin-list>
         </div>

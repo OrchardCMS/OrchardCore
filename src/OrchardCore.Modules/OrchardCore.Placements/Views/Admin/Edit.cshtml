@@ -19,49 +19,35 @@
     @Html.HiddenFor(m => m.Creating)
     @if (!Model.Creating)
     {
-        @Html.HiddenFor(m => m.ShapeType)
+        <input asp-for="ShapeType" type="hidden" id="@Html.IdFor(m => m.ShapeType)_Hidden" />
     }
 
-    <div class="ocat-wrapper" asp-validation-class-for="ShapeType">
-        <label asp-for="ShapeType" class="ocat-label @(Model.Creating ? "ocat-label-required" : null)">@T["Shape type"]</label>
-        <div class="ocat-end">
-        <input asp-for="ShapeType" asp-is-disabled="!Model.Creating" class="form-control" required autofocus />
-        <span asp-validation-for="ShapeType"></span>
-        <span class="hint">@T["The type of the shape."]</span>
-        </div>
-    </div>
-
-    <div class="ocat-wrapper" asp-validation-class-for="Nodes">
-        <label asp-for="Nodes" class="ocat-label">@T["Placement rules"]</label>
-        <div class="ocat-end">
-        <textarea asp-for="Nodes" rows="10" class="form-control placement-nodes-editor"></textarea>
-        </div>
-    </div>
+    @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" href="@returnUrl">@Localize(CommonLocalizationSources.Cancel)</a>
+
+        @if (!Model.Creating)
+        {
+            <a asp-route-action="Delete" asp-route-area="OrchardCore.Placements" asp-route-shapeType="@Model.ShapeType" class="btn btn-danger action-bar-secondary" role="button" data-url-af="UnsafeUrl RemoveUrl">@Localize(CommonLocalizationSources.Delete)</a>
+        }
+
         <div class="btn-group"
              role="group"
-             aria-label="@T["Save actions"]"
+             aria-label="@Localize(CommonLocalizationSources.SaveActions)"
              data-action-group="oc-placement-save-action"
              data-action-default="Save"
-             data-label-default="@T["Save"]"
+             data-label-default="@Localize(CommonLocalizationSources.Save)"
              data-action-alt="SaveAndContinue"
-             data-label-alt="@T["Save and continue"]">
-            <button type="submit" value="Save" name="submit" class="btn btn-primary">@T["Save"]</button>
+             data-label-alt="@Localize(CommonLocalizationSources.SaveAndContinue)">
+            <button type="submit" value="Save" name="submit" class="btn btn-primary">@Localize(CommonLocalizationSources.Save)</button>
             <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-reference="parent" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <span class="visually-hidden">@T["Toggle Dropdown"]</span>
+                <span class="visually-hidden">@Localize(CommonLocalizationSources.ToggleDropdown)</span>
             </button>
             <div class="dropdown-menu">
                 <button class="dropdown-item" name="submit" type="submit" value="SaveAndContinue">@T["and continue"]</button>
             </div>
         </div>
-
-        @if (!Model.Creating)
-        {
-            <a asp-route-action="Delete" asp-route-area="OrchardCore.Placements" asp-route-shapeType="@Model.ShapeType" class="btn btn-danger action-bar-secondary" role="button" data-url-af="UnsafeUrl RemoveUrl">@T["Delete"]</a>
-        }
-
-        <a class="btn btn-secondary cancel" role="button" href="@returnUrl">@T["Cancel"]</a>
     </div>
 </form>
 

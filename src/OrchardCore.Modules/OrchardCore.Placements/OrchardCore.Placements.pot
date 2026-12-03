@@ -35,11 +35,6 @@ msgctxt "OrchardCore.Placements.Controllers.AdminController"
 msgid "An error occurred while saving the placement."
 msgstr ""
 
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Delete"
-msgstr ""
-
 #. Format arguments: {0}: viewModel.ShapeType
 #: Controllers/AdminController.cs
 #, csharp-format
@@ -69,6 +64,16 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
 msgid "The Shape type can't be empty."
+msgstr ""
+
+#: Deployment/PlacementsDeploymentStepDriver.cs
+msgctxt "OrchardCore.Placements.Deployment.PlacementsDeploymentStepDriver"
+msgid "Placements"
+msgstr ""
+
+#: Drivers/EditShapePlacementDisplayDriver.cs
+msgctxt "OrchardCore.Placements.Drivers.EditShapePlacementDisplayDriver"
+msgid "Placement"
 msgstr ""
 
 #: Permissions.cs
@@ -162,17 +167,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
 msgid "Create Placement"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Delete"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -182,42 +177,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Placement rules"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
 msgid "Placements"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save actions"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save and continue"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Shape type"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "The type of the shape."
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Toggle Dropdown"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -232,22 +192,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Index"
 msgid "Add Placement"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
 msgid "Placements"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -262,7 +212,7 @@ msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Items.PlacementsDeploymentStep.Edit"
-msgid "Placements"
+msgid "Adds all the placements to the plan."
 msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Summary.cshtml
@@ -290,12 +240,24 @@ msgctxt "OrchardCore.Placements.Views.PlacementSettings"
 msgid "Edit placements"
 msgstr ""
 
-#: Views/ShapePlacement.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Placements.Views.ShapePlacement.Buttons.SummaryAdmin"
-msgid "Delete"
+#. Format arguments: {0}: Model.Value.ShapeType
+#: Views/ShapePlacement.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Placements.Views.ShapePlacement.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
-#: Views/ShapePlacement.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Placements.Views.ShapePlacement.Buttons.SummaryAdmin"
-msgid "Edit"
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "Placement rules"
+msgstr ""
+
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "Shape type"
+msgstr ""
+
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "The type of the shape."
 msgstr ""

@@ -10,6 +10,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Media.Core.Processing;
 using OrchardCore.Media.Models;
 using OrchardCore.Media.Services;
@@ -22,6 +23,8 @@ namespace OrchardCore.Media.Controllers;
 [Admin("MediaProfiles/{action}", "MediaProfiles.{action}")]
 public sealed class MediaProfilesController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -30,6 +33,8 @@ public sealed class MediaProfilesController : Controller
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<MediaProfileViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -41,16 +46,22 @@ public sealed class MediaProfilesController : Controller
         IOptions<PagerOptions> pagerOptions,
         INotifier notifier,
         IShapeFactory shapeFactory,
+        IDisplayManager<MediaProfileViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<MediaProfilesController> stringLocalizer,
         IHtmlLocalizer<MediaProfilesController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _mediaProfilesManager = mediaProfilesManager;
         _mediaOptions = mediaOptions.Value;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -101,7 +112,7 @@ public sealed class MediaProfilesController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the profiles with the configured layout (List, Grid, ...).
@@ -133,6 +144,8 @@ public sealed class MediaProfilesController : Controller
 
         BuildViewModel(model);
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -143,6 +156,10 @@ public sealed class MediaProfilesController : Controller
         {
             return Forbid();
         }
+
+        BuildViewModel(model);
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -191,8 +208,6 @@ public sealed class MediaProfilesController : Controller
         }
 
         // If we got this far, something failed, redisplay form
-        BuildViewModel(model);
-
         return View(model);
     }
 
@@ -231,6 +246,8 @@ public sealed class MediaProfilesController : Controller
 
         BuildViewModel(model);
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -248,6 +265,10 @@ public sealed class MediaProfilesController : Controller
         {
             return NotFound();
         }
+
+        BuildViewModel(model);
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {
@@ -284,9 +305,7 @@ public sealed class MediaProfilesController : Controller
             }
         }
 
-        // If we got this far, something failed, redisplay form
-        BuildViewModel(model);
-
+        // If we got this far, something failed, redisplay form.
         // If the name was changed or removed, prevent a 404 or a failure on the next post.
         model.Name = sourceName;
 

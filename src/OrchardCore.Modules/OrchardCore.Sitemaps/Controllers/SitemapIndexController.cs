@@ -9,6 +9,7 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 using OrchardCore.Sitemaps.Models;
@@ -20,12 +21,15 @@ namespace OrchardCore.Sitemaps.Controllers;
 [Admin("SitemapIndexes/{action}/{sitemapId?}", "SitemapIndexes{action}")]
 public sealed class SitemapIndexController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly ISitemapHelperService _sitemapService;
     private readonly IAuthorizationService _authorizationService;
     private readonly ISitemapIdGenerator _sitemapIdGenerator;
     private readonly ISitemapManager _sitemapManager;
+    private readonly IDisplayManager<CreateSitemapIndexViewModel> _displayManager;
     private readonly PagerOptions _pagerOptions;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
@@ -39,17 +43,21 @@ public sealed class SitemapIndexController : Controller
         IAuthorizationService authorizationService,
         ISitemapIdGenerator sitemapIdGenerator,
         ISitemapManager sitemapManager,
+        IDisplayManager<CreateSitemapIndexViewModel> displayManager,
         IOptions<PagerOptions> pagerOptions,
         IUpdateModelAccessor updateModelAccessor,
         IShapeFactory shapeFactory,
         IStringLocalizer<SitemapIndexController> stringLocalizer,
         IHtmlLocalizer<SitemapIndexController> htmlLocalizer,
-        INotifier notifier)
+        INotifier notifier,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _sitemapService = sitemapService;
         _authorizationService = authorizationService;
         _sitemapIdGenerator = sitemapIdGenerator;
         _sitemapManager = sitemapManager;
+        _displayManager = displayManager;
         _pagerOptions = pagerOptions.Value;
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
@@ -103,7 +111,7 @@ public sealed class SitemapIndexController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the rows with the configured layout (List, Grid, ...).
@@ -149,6 +157,8 @@ public sealed class SitemapIndexController : Controller
             ContainableSitemaps = containableSitemaps,
         };
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -171,6 +181,8 @@ public sealed class SitemapIndexController : Controller
         };
 
         sitemap.SitemapSources.Add(indexSource);
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -240,6 +252,8 @@ public sealed class SitemapIndexController : Controller
             ContainableSitemaps = containableSitemaps,
         };
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -261,6 +275,8 @@ public sealed class SitemapIndexController : Controller
         var indexSource = sitemap.SitemapSources.FirstOrDefault() as SitemapIndexSource;
 
         model.SitemapIndexSource = indexSource;
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

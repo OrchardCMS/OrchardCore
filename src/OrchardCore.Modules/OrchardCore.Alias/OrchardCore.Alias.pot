@@ -57,11 +57,6 @@ msgctxt "OrchardCore.Alias.Views.AliasPart.Edit"
 msgid "The alias of the content item."
 msgstr ""
 
-#: Views/AliasPart.Option.cshtml
-msgctxt "OrchardCore.Alias.Views.AliasPart.Option"
-msgid "Standard"
-msgstr ""
-
 #: Views/AliasPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Alias.Views.AliasPartSettings.Edit"
 msgid "Alias is editable"

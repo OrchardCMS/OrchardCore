@@ -21,11 +21,6 @@ msgctxt "OrchardCore.ContentLocalization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #. Format arguments: {0}: targetCulture
 #: Controllers/AdminController.cs
 #, csharp-format

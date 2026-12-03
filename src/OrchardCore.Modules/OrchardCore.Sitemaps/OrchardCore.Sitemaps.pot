@@ -33,11 +33,6 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
-msgid "Delete"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
 msgid "Sitemap deleted successfully."
 msgstr ""
 
@@ -74,11 +69,6 @@ msgstr ""
 #: Controllers/SitemapCacheController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapCacheController"
 msgid "Sitemap cache purged."
-msgstr ""
-
-#: Controllers/SitemapIndexController.cs
-msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
-msgid "Delete"
 msgstr ""
 
 #: Controllers/SitemapIndexController.cs
@@ -126,6 +116,16 @@ msgctxt "OrchardCore.Sitemaps.Controllers.SourceController"
 msgid "The sitemap source has validation errors."
 msgstr ""
 
+#: Deployment/AllSitemapsDeploymentStepDriver.cs
+msgctxt "OrchardCore.Sitemaps.Deployment.AllSitemapsDeploymentStepDriver"
+msgid "Sitemaps"
+msgstr ""
+
+#: Drivers/CustomPathSitemapSourceDriver.cs
+msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
+msgid "Custom path"
+msgstr ""
+
 #. Format arguments: {0}: invalidCharactersForMessage
 #: Drivers/CustomPathSitemapSourceDriver.cs
 #, csharp-format
@@ -138,6 +138,16 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
 msgid "Your path is too long. The path can only be up to {0} characters."
+msgstr ""
+
+#: Drivers/SitemapIndexDisplayDriver.cs
+msgctxt "OrchardCore.Sitemaps.Drivers.SitemapIndexDisplayDriver"
+msgid "Sitemaps"
+msgstr ""
+
+#: Drivers/SitemapsRobotsSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Sitemaps.Drivers.SitemapsRobotsSettingsDisplayDriver"
+msgid "Sitemaps"
 msgstr ""
 
 #. Format arguments: {0}: invalidCharactersForMessage
@@ -173,11 +183,6 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
 msgid "Create"
 msgstr ""
 
@@ -188,37 +193,12 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Enabled"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Permalink"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
 msgid "Sitemaps"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
 msgid "The site settings 'Base url' property is empty, but is required to generate sitemaps."
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Uncheck to disable routing to this sitemap."
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -243,11 +223,6 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Display"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Display.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Display"
 msgid "Sitemap"
 msgstr ""
 
@@ -268,32 +243,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
 msgid "Edit Sitemap"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Enabled"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Permalink"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Save"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -306,24 +256,9 @@ msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
 msgid "The site settings 'Base url' property is empty, but is required to generate sitemaps."
 msgstr ""
 
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Uncheck to disable routing to this sitemap."
-msgstr ""
-
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
 msgid "<strong>Nothing here!</strong> There are no sitemaps for the moment."
-msgstr ""
-
-#: Views/Admin/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Actions"
 msgstr ""
 
 #: Views/Admin/List.cshtml
@@ -333,22 +268,7 @@ msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Search"
-msgstr ""
-
-#: Views/Admin/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
 msgid "Sitemaps"
-msgstr ""
-
-#: Views/Admin/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Status"
 msgstr ""
 
 #: Views/Admin/List.cshtml
@@ -433,11 +353,6 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
-msgid "Sitemap Custom Path"
-msgstr ""
-
-#: Views/CustomPathSitemapSource.Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
 msgid "The default frequency with which this path is likely to change."
 msgstr ""
 
@@ -468,7 +383,7 @@ msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Items.AllSitemapsDeploymentStep.Edit"
-msgid "All Sitemaps"
+msgid "Adds all the sitemaps to the plan."
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Summary.cshtml
@@ -498,11 +413,6 @@ msgstr ""
 
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Actions"
-msgstr ""
-
-#: Views/SitemapCache/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
 msgid "Are you sure you want to purge the entire sitemap cache?"
 msgstr ""
 
@@ -514,11 +424,6 @@ msgstr ""
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
 msgid "Purge All"
-msgstr ""
-
-#: Views/SitemapCache/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Search"
 msgstr ""
 
 #: Views/SitemapCache/List.cshtml
@@ -541,14 +446,34 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapCacheEntry.Buttons.SummaryAdmin"
 msgid "Purge"
 msgstr ""
 
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Cancel"
+#: Views/SitemapCreateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapCreateGeneral.Edit"
+msgid "Permalink"
 msgstr ""
 
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Contained Sitemaps"
+#: Views/SitemapCreateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapCreateGeneral.Edit"
+msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgstr ""
+
+#: Views/SitemapCreateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapCreateGeneral.Edit"
+msgid "Uncheck to disable routing to this sitemap."
+msgstr ""
+
+#: Views/SitemapEditGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapEditGeneral.Edit"
+msgid "Permalink"
+msgstr ""
+
+#: Views/SitemapEditGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapEditGeneral.Edit"
+msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgstr ""
+
+#: Views/SitemapEditGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapEditGeneral.Edit"
+msgid "Uncheck to disable routing to this sitemap."
 msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
@@ -558,57 +483,12 @@ msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Enabled"
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Name"
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Permalink"
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Save"
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
 msgid "Sitemap Indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
 msgid "The site settings 'Base url' property is empty, but is required to generate sitemaps."
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "The sitemaps this index contains."
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "The url of the sitemap index."
-msgstr ""
-
-#: Views/SitemapIndex/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Uncheck to disable routing to the sitemap index."
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Contained Sitemaps"
 msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
@@ -618,47 +498,12 @@ msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Enabled"
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Permalink"
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
 msgid "Sitemap Indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
 msgid "The site settings 'Base url' property is empty, but is required to generate sitemaps."
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "The sitemaps this index contains."
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "The url of the sitemap index."
-msgstr ""
-
-#: Views/SitemapIndex/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Uncheck to disable routing to the sitemap index."
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
@@ -668,32 +513,12 @@ msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Actions"
-msgstr ""
-
-#: Views/SitemapIndex/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
 msgid "Add Sitemap Index"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Name"
-msgstr ""
-
-#: Views/SitemapIndex/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Search"
-msgstr ""
-
-#: Views/SitemapIndex/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
 msgid "Sitemap Indexes"
-msgstr ""
-
-#: Views/SitemapIndex/List.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Status"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
@@ -706,6 +531,21 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
 msgid "selected"
 msgstr ""
 
+#: Views/SitemapIndexGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexGeneral.Edit"
+msgid "Permalink"
+msgstr ""
+
+#: Views/SitemapIndexGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexGeneral.Edit"
+msgid "The url of the sitemap index."
+msgstr ""
+
+#: Views/SitemapIndexGeneral.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexGeneral.Edit"
+msgid "Uncheck to disable routing to the sitemap index."
+msgstr ""
+
 #: Views/SitemapIndexListEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Disable"
@@ -714,16 +554,6 @@ msgstr ""
 #: Views/SitemapIndexListEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Enable"
-msgstr ""
-
-#: Views/SitemapIndexListEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/SitemapIndexListEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #: Views/SitemapIndexListEntry.Buttons.SummaryAdmin.cshtml
@@ -731,19 +561,21 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Buttons.SummaryAdmin"
 msgid "View"
 msgstr ""
 
-#: Views/SitemapIndexListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.DefaultTags.SummaryAdmin"
-msgid "Disabled"
+#. Format arguments: {0}: Model.Value.Name
+#: Views/SitemapIndexListEntry.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
-#: Views/SitemapIndexListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.DefaultTags.SummaryAdmin"
-msgid "Enabled"
+#: Views/SitemapIndexSitemaps.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexSitemaps.Edit"
+msgid "Contained Sitemaps"
 msgstr ""
 
-#: Views/SitemapIndexListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.DefaultTags.SummaryAdmin"
-msgid "Status"
+#: Views/SitemapIndexSitemaps.Edit.cshtml
+msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexSitemaps.Edit"
+msgid "The sitemaps this index contains."
 msgstr ""
 
 #: Views/SitemapListEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -754,16 +586,6 @@ msgstr ""
 #: Views/SitemapListEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Enable"
-msgstr ""
-
-#: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
@@ -776,19 +598,11 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
 msgid "View"
 msgstr ""
 
-#: Views/SitemapListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.DefaultTags.SummaryAdmin"
-msgid "Disabled"
-msgstr ""
-
-#: Views/SitemapListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.DefaultTags.SummaryAdmin"
-msgid "Enabled"
-msgstr ""
-
-#: Views/SitemapListEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.DefaultTags.SummaryAdmin"
-msgid "Status"
+#. Format arguments: {0}: Model.Value.Name
+#: Views/SitemapListEntry.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
 #: Views/SitemapPart.Edit.cshtml
@@ -886,16 +700,6 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapPart.Edit"
 msgid "The frequency this content item is likely to change."
 msgstr ""
 
-#: Views/SitemapSource.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapSource.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/SitemapSource.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.SitemapSource.SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
 #: Views/SitemapSource.Thumbnail.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapSource.Thumbnail"
 msgid "Add"
@@ -909,11 +713,6 @@ msgstr ""
 #: Views/SitemapsRobotsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapsRobotsSettings.Edit"
 msgid "Include all sitemaps."
-msgstr ""
-
-#: Views/Source/Create.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Source.Create"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Source/Create.cshtml
@@ -938,22 +737,7 @@ msgstr ""
 
 #: Views/Source/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Source.Edit"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Source/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Source.Edit"
-msgid "Delete"
-msgstr ""
-
-#: Views/Source/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Source.Edit"
 msgid "Edit Sitemap Source"
-msgstr ""
-
-#: Views/Source/Edit.cshtml
-msgctxt "OrchardCore.Sitemaps.Views.Source.Edit"
-msgid "Save"
 msgstr ""
 
 #: Views/Source/Edit.cshtml

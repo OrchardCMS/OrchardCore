@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
@@ -25,6 +26,8 @@ namespace OrchardCore.Placements.Controllers;
 [Admin("Placements/{action}/{shapeType?}", "Placements.{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly ILogger _logger;
@@ -33,6 +36,8 @@ public sealed class AdminController : Controller
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
+    private readonly IDisplayManager<EditShapePlacementViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -45,14 +50,20 @@ public sealed class AdminController : Controller
         IStringLocalizer<AdminController> stringLocalizer,
         INotifier notifier,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory)
+        IShapeFactory shapeFactory,
+        IDisplayManager<EditShapePlacementViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _logger = logger;
         _authorizationService = authorizationService;
         _placementsManager = placementsManager;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
 
         H = htmlLocalizer;
         S = stringLocalizer;
@@ -107,7 +118,7 @@ public sealed class AdminController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the placements with the configured layout (List, Grid, ...).
@@ -143,6 +154,8 @@ public sealed class AdminController : Controller
             ShapeType = suggestion?.Trim(),
             Nodes = JConvert.SerializeObject(template, JOptions.Indented),
         };
+
+        viewModel.Editor = await _displayManager.BuildEditorAsync(viewModel, _updateModelAccessor.ModelUpdater, isNew: true);
 
         ViewData["ReturnUrl"] = returnUrl;
         return View(nameof(Edit), viewModel);
@@ -184,6 +197,8 @@ public sealed class AdminController : Controller
             Nodes = JConvert.SerializeObject(placementNodes, JOptions.Indented),
         };
 
+        viewModel.Editor = await _displayManager.BuildEditorAsync(viewModel, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(viewModel);
     }
@@ -197,6 +212,8 @@ public sealed class AdminController : Controller
         }
 
         ViewData["ReturnUrl"] = returnUrl;
+
+        viewModel.Editor = await _displayManager.UpdateEditorAsync(viewModel, _updateModelAccessor.ModelUpdater, isNew: viewModel.Creating);
 
         viewModel.ShapeType = viewModel.ShapeType?.Trim();
 
@@ -262,6 +279,9 @@ public sealed class AdminController : Controller
         {
             return RedirectToReturnUrlOrIndex(returnUrl);
         }
+
+        // The rules may have been created, which the editor shows.
+        viewModel.Editor = await _displayManager.BuildEditorAsync(viewModel, _updateModelAccessor.ModelUpdater, isNew: viewModel.Creating);
 
         return View(viewModel);
     }
