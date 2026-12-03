@@ -394,7 +394,7 @@ public class ContentDefinitionManager : IContentDefinitionManager
 
         return new ContentPartDefinition(
             context.Record.Name,
-            context.Record.ContentPartFieldDefinitionRecords.Select(x => Build(context.Record.Name, x)),
+            context.Record.ContentPartFieldDefinitionRecords.Select(x => Build(context.Record.Name, x)).Where(x => x is not null),
             context.Record.Settings);
     }
 

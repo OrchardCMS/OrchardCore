@@ -1,4 +1,6 @@
+using System.Buffers;
 using System.Dynamic;
+using System.Numerics;
 using System.Text.Json;
 using System.Text.Json.Dynamic;
 using System.Text.Json.Nodes;
@@ -345,6 +347,26 @@ public class JsonDynamicTests
     }
 
     [Fact]
+    public void JsonDynamicValue_NullUri_ConvertsBackToNull()
+    {
+        Assert.Null((Uri)new JsonDynamicValue(null));
+    }
+
+    [Fact]
+    public void TryGetBigInteger_MultiSegmentNumber_ReturnsBigInteger()
+    {
+        const string number = "123456789012345678901234567890";
+        var first = new BufferSegment(Encoding.UTF8.GetBytes(number[..12]));
+        var last = first.Append(Encoding.UTF8.GetBytes(number[12..]));
+        var sequence = new ReadOnlySequence<byte>(first, 0, last, last.Memory.Length);
+        var reader = new Utf8JsonReader(sequence);
+
+        Assert.True(reader.Read());
+        Assert.True(JConvert.TryGetBigInteger(ref reader, out var value));
+        Assert.Equal(BigInteger.Parse(number, CultureInfo.InvariantCulture), value);
+    }
+
+    [Fact]
     public void JsonDynamicValueCanImplicitlyConvertToBool_Default_Succeeds()
     {
         var expectedValue = true;
@@ -355,6 +377,25 @@ public class JsonDynamicTests
         Assert.Equal(expectedValue, value);
         Assert.True(expectedValue == myDynamic);
         Assert.False(expectedValue != myDynamic);
+    }
+
+    private sealed class BufferSegment : ReadOnlySequenceSegment<byte>
+    {
+        public BufferSegment(ReadOnlyMemory<byte> memory)
+        {
+            Memory = memory;
+        }
+
+        public BufferSegment Append(ReadOnlyMemory<byte> memory)
+        {
+            var segment = new BufferSegment(memory)
+            {
+                RunningIndex = RunningIndex + Memory.Length,
+            };
+            Next = segment;
+
+            return segment;
+        }
     }
 
     [Fact]
