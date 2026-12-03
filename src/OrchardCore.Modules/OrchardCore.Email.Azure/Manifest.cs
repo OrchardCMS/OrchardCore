@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides email service providers leveraging Azure Communication Services (ACS).",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/",
     Dependencies =
     [
         "OrchardCore.Email",

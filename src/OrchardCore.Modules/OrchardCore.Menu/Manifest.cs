@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The Menu module provides menu management features.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/menus/",
     Dependencies =
     [
         "OrchardCore.Contents",

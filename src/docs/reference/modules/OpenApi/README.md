@@ -45,8 +45,9 @@ Run the **OpenAPI Documentation — Bearer/PKCE** recipe (Tools → Recipes). It
 
 Before running it, adjust two things to your environment:
 
-1. Replace the `https://localhost:5001` host in `RedirectUris`/`PostLogoutRedirectUris` with your tenant's real origin. The redirect URI path must match exactly, including any tenant URL prefix.
-2. Make sure the users who will use "Try it out" have **roles granting the relevant API permissions** — the `roles` scope carries them into the access token, and the API's permission checks evaluate them.
+1. Replace the `https://localhost:5001` host in `RedirectUris`/`PostLogoutRedirectUris` of the `openapi` application with your tenant's real origin. Keep the path `/OrchardCore.OpenApi/openapi-oidc-silent.html`: the redirect URI must match exactly, including any tenant URL prefix.
+2. If the recipe doesn't run on the `Default` tenant, replace `Default` in the `OpenIdValidationSettings` step with the name of your tenant. The token validation needs exactly one of `Tenant` or `Authority`: with neither, the `"Api"` scheme isn't registered and every bearer call returns `401`.
+3. Make sure the users who will use "Try it out" have **roles granting the relevant API permissions** — the `roles` scope carries them into the access token, and the API's permission checks evaluate them.
 
 > **Note:** Client Credentials and Password grant are intentionally not supported by these JavaScript-based documentation UIs — both require a client secret to be embedded in browser-delivered code, which cannot be kept confidential. Authorization code + PKCE with a public client is the recommended flow for browser-based clients per the OAuth 2.0 Security Best Current Practice.
 
@@ -74,7 +75,7 @@ yarn build   # refreshes the bundled JS against the regenerated TypeScript clien
 
 It boots the CMS in-process on an ephemeral port, provisions the Default tenant via `OrchardCore.AutoSetup` with the `OpenApiGenerationSetup` recipe (the same feature set as the `OpenApiGeneration` recipe), captures `swagger.json`, and shells out to the NSwag CLI (the same prerequisite as the manual path below). Generation is deterministic: operations are sorted by route path + HTTP verb, so regenerating without API changes produces byte-identical clients.
 
-The manual procedure below remains useful when you want to regenerate against a real running dev server or inspect `swagger.json` interactively.
+The manual procedure below remains useful when you want to regenerate against a real running dev server or inspect `swagger.json` interactively. On a running site, the **OpenApi Generation** recipe (Tools → Recipes) turns on every feature exposing API endpoints and replaces the OpenApi settings so that anonymous visitors can read `swagger.json`, as NSwag needs. Run it on development sites only.
 
 ### Prerequisites
 

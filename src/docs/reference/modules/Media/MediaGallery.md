@@ -16,14 +16,18 @@ The API accepts only Bearer tokens via the `"Api"` scheme, and the gallery acqui
 
 If you use this mode, you **must** enable the **OpenID Token Validation** feature (`OrchardCore.OpenId.Validation`) so Orchard Core can validate the `access_token` sent by the SPA and the SignalR client.
 
-To provision this mode, run the **Media API — Bearer/PKCE** recipe (Tools → Recipes). It switches the authentication scheme to `Bearer`, enables the OpenID Server, Token Validation, and Management features, turns on the authorization-code flow with PKCE required, and registers a public (secret-less) `media_gallery` OpenID application whose redirect URI points at the gallery's silent-renew page. Adjust the recipe's `https://localhost:5001` origins to your tenant's real origin before running it, and make sure gallery users have roles granting the media permissions — the `roles` scope carries them into the token.
+To provision this mode, run the **Media API — Bearer/PKCE** recipe (Tools → Recipes). It switches the authentication scheme to `Bearer`, enables the OpenID Server, Token Validation, and Management features, turns on the authorization-code flow with PKCE required, and registers a public (secret-less) `media_gallery` OpenID application whose redirect URI points at the gallery's silent-renew page. Before running it:
+
+1. Replace `https://localhost:5001` in the `RedirectUris` and `PostLogoutRedirectUris` of the `media_gallery` application with your tenant's real origin. Keep the path `/OrchardCore.Media/media-gallery-oidc-silent.html`: the redirect URI must match exactly, including any tenant URL prefix.
+2. If the recipe doesn't run on the `Default` tenant, replace `Default` in the `OpenIdValidationSettings` step with the name of your tenant. The token validation needs exactly one of `Tenant` or `Authority`: with neither, the `"Api"` scheme isn't registered and every bearer call returns `401`.
+3. Make sure gallery users have roles granting the media permissions — the `roles` scope carries them into the token, and the Media API checks them.
 
 ### Standalone external app
 
 The gallery SPA can also run on its own origin, outside the Orchard admin. Since there is no ambient Orchard cookie on the app origin, the first token acquisition uses an interactive redirect login instead of the hidden iframe; renewal is still silent. Two additional recipes configure this:
 
-- **Media API — Standalone external app** — layers the cross-origin (CORS) configuration and the standalone redirect URIs on top of the Bearer/PKCE recipe. Apply **Media API — Bearer/PKCE** first.
-- **Media API — Standalone external app (localhost dev)** — the same configuration with localhost origins baked in (app at `http://localhost:5173`, the pinned Vite dev port, against a tenant at `https://localhost:5001`), for local development.
+- **Media API — Standalone external app** — layers the cross-origin (CORS) configuration and the standalone redirect URIs on top of the Bearer/PKCE recipe. Apply **Media API — Bearer/PKCE** first. Before running it, replace `https://media.example.com` with the origin of the standalone app (scheme, host and port) and `https://localhost:5001` with your tenant's origin. CORS origins are origins only: no path and no trailing slash. The redirect URIs must match exactly the `callback.html` and `silent-callback.html` pages the app serves.
+- **Media API — Standalone external app (localhost dev)** — the same configuration with localhost origins baked in (app at `http://localhost:5173`, the pinned Vite dev port, against a tenant at `https://localhost:5001`), for local development. Apply **Media API — Bearer/PKCE** first, and don't use it in production: run **Media API — Standalone external app** with your own origins instead.
 
 ## File Operations
 
