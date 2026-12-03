@@ -224,7 +224,7 @@ These classes enable targeted styling of specific content type editors without r
 
 ## Admin Schemes
 
-The look of **TheAdmin** comes from a scheme: its colors, typefaces, base font size, density and corners. Admins manage the schemes from the **Schemes** button of TheAdmin's card on **Design > Themes** (they need the `ApplyTheme` permission). The default scheme is set with the **Set as default** action of the list and shown with a **Default** badge; it can't be deleted. Each user can pick another scheme from the theme menu of the top bar, under the light and dark modes, where the default scheme is marked "(default)": picking it follows the site's choice again. A user's pick is kept in a `{tenant}-TheAdmin-scheme` cookie.
+The look of **TheAdmin** comes from a scheme: its colors, typefaces, base font size, density and corners. Admins manage the schemes from the **Schemes** button of TheAdmin's card on **Design > Themes** (they need the `ApplyTheme` permission). The button shows only on TheAdmin's card, while TheAdmin or a theme built on it is the admin theme: the button and the schemes screens are shapes of TheAdmin, so they don't exist with another admin theme. To add the button to the card of your own admin theme, see [The Schemes button on a theme built on TheAdmin](#the-schemes-button-on-a-theme-built-on-theadmin). The default scheme is set with the **Set as default** action of the list and shown with a **Default** badge; it can't be deleted. Each user can pick another scheme from the theme menu of the top bar, under the light and dark modes, where the default scheme is marked "(default)": picking it follows the site's choice again. A user's pick is kept in a `{tenant}-TheAdmin-scheme` cookie.
 
 A scheme is made of four colors, from which every other color of the admin is derived for the light and the dark mode, each checked against the surfaces it is drawn on so that text reaches 4.5:1 and the boundaries of controls and focus indicators 3:1 (WCAG 2.2 AA):
 
@@ -293,6 +293,45 @@ Schemes are exported with the **Admin schemes** deployment step and imported wit
 | `FontScale`, `RadiusScale`, `Density` | Optional. 0.875 to 1.125, 0 to 1.5, and 0.75 to 1.25. |
 
 The schemes are served as one stylesheet, `~/TheAdmin/schemes.css`, built once per change and versioned by a short hash of its text.
+
+### The Schemes button on a theme built on TheAdmin
+
+An admin theme built on TheAdmin (`BaseTheme = "TheAdmin"`) uses its schemes, but TheAdmin adds the **Schemes** button to its own card only. To add it to the card of your theme, register a `DisplayDriver<ThemeEntry>` in your theme that renders TheAdmin's `ThemeEntrySchemesButton` shape for your theme's id. `ThemeEntry.BaseTheme` holds the base theme of the card's theme, if any. Render the button only while the admin theme is your theme or TheAdmin, the themes that have TheAdmin's shapes:
+
+```csharp
+public sealed class MyThemeSchemesDisplayDriver : DisplayDriver<ThemeEntry>
+{
+    private const string MyThemeId = "MyAdminTheme";
+
+    private readonly IAuthorizationService _authorizationService;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IThemeManager _themeManager;
+
+    public MyThemeSchemesDisplayDriver(
+        IAuthorizationService authorizationService,
+        IHttpContextAccessor httpContextAccessor,
+        IThemeManager themeManager)
+    {
+        _authorizationService = authorizationService;
+        _httpContextAccessor = httpContextAccessor;
+        _themeManager = themeManager;
+    }
+
+    public override IDisplayResult Display(ThemeEntry model, BuildDisplayContext context)
+    {
+        if (model.Extension?.Id != MyThemeId)
+        {
+            return null;
+        }
+
+        return View("ThemeEntrySchemesButton", model)
+            .RenderWhen(async () => (await _themeManager.GetThemeAsync())?.Id is MyThemeId or "TheAdmin"
+                && _httpContextAccessor.HttpContext?.User is { } user
+                && await _authorizationService.AuthorizeAsync(user, OrchardCore.Themes.Permissions.ApplyTheme))
+            .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "FooterEnd:4");
+    }
+}
+```
 
 ### Design Tokens
 
