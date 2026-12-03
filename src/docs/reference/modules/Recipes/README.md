@@ -16,7 +16,7 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 |-----------------|---------|---------------------------------------------------------------------------------------------------------------------------------------|
 | `name`          | string  | The unique internal name of the recipe. Used for identifying the recipe in code, including when executing it from other recipes.      |
 | `displayName`   | string  | The friendly name shown in the admin UI or during setup.                                                                              |
-| `description`   | string  | A short description of what the recipe does. Displayed in the admin and setup UIs.                                                    |
+| `description`   | string  | A short description of what the recipe does, in one or two sentences. Displayed in the admin and setup UIs.                           |
 | `author`        | string  | The name of the recipe creator or organization.                                                                                       |
 | `website`       | string  | URL to the website or documentation for the recipe.                                                                                   |
 | `version`       | string  | Semantic version (e.g., `1.0.0`) representing the recipe version.                                                                     |
@@ -24,6 +24,19 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 | `tags`          | array   | Keywords for categorizing the recipe in the UI (e.g., `["blog", "theme"]`).                                                           |
 | `variables`     | object  | Key-value pairs to define reusable values throughout the recipe.                                                                      |
 | `steps`         | array   | An ordered list of step objects that define the actions the recipe will perform. Each step has a `name` and step-specific parameters. |
+
+Keep the description short, a sentence or two saying what the recipe does: the admin shows it in the list of recipes. Describe what a user must do before or after running the recipe, such as the values to replace or the recipes to run first, on the documentation page of its module. A note for the maintainers of a recipe, such as why its steps are in a given order, can be a `//` comment, which recipe files accept:
+
+```json
+{
+  "name": "MediaApiStandalone",
+  "displayName": "Media API — Standalone external app",
+  // Re-declares the 'media_gallery' client with the callback addresses of the app added.
+  "description": "Lets the media gallery run as a standalone application on its own origin.",
+  "issetuprecipe": false,
+  "steps": []
+}
+```
 
 ### Example:
 
