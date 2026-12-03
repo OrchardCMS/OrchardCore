@@ -80,3 +80,10 @@ Add a reference to `OrchardCore.Logging.Serilog`.
 <https://github.com/serilog/serilog-aspnetcore>
 
 Apache-2.0 License
+
+## Video
+
+This video configures logging with NLog and Serilog.
+
+<!-- video:logging -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kclc-oFjYQA" title="Logging: Configure NLog and Serilog" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

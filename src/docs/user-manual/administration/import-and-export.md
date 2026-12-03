@@ -186,3 +186,8 @@ This video imports a package or JSON into a site.
 
 <!-- video:deployment-import -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content from the content list: download it, add it to a plan or send it.
+
+<!-- video:deployment-content-actions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WifB7PNJ8v4" title="Export Content From the List: Download, Add to Plan, Send" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -211,11 +211,11 @@ public class ContentAnchorTag : IAnchorTag
                 return completion;
             }
         }
-        else if (!string.IsNullOrEmpty(contentItem.DisplayText))
+        else if (contentItem is not null && !string.IsNullOrEmpty(contentItem.DisplayText))
         {
             output.Write(encoder.Encode(contentItem.DisplayText));
         }
-        else
+        else if (contentItem is not null)
         {
             var contentDefinitionManager = services.GetRequiredService<IContentDefinitionManager>();
             var typeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);

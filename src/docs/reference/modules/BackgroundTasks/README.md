@@ -125,6 +125,21 @@ public sealed class MyService
 
 The name of a task is the full name of its type, as returned by the `GetTaskName()` extension method of `IBackgroundTask`.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Rx11bdawew0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows, schedules and runs background tasks.
+
+<!-- video:background-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/u5KFn7BaXKk" title="Background Tasks: See, Schedule and Run Them" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a background task, with its schedule, locks and monitoring.
+
+<!-- video:background-tasks-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Qht_XWdKHLc" title="Write a Background Task: Schedules, Locks and Monitoring" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses Redis for the distributed cache, locks, message bus and data protection.
+
+<!-- video:redis -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/sKssHcovFW8" title="Redis: Distributed Cache, Locks, Bus and Data Protection" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

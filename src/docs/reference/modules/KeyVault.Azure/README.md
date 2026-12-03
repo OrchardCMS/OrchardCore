@@ -51,3 +51,10 @@ public class Program
             .Build();
 }
 ```
+
+## Video
+
+This video keeps settings out of files with Azure Key Vault.
+
+<!-- video:azure-key-vault-configuration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2j4Zyof8c0E" title="Azure Key Vault Configuration: Keep Settings Out of Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

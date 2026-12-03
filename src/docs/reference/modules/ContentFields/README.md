@@ -432,16 +432,40 @@ For both Display Modes and Editors you can customise the Display Driver that wil
 
 This allows you to create custom display drivers that might return a different ViewModel to the standard Display Driver.
 
-Alter the registration for an existing Field Type or Driver Type in your modules `Startup.cs`
+The resolver runs every driver whose predicate matches the selected display mode; it does not select only the most
+specific match. Re-registering an existing driver with `ForDisplayMode` replaces that driver's display-mode predicate.
+
+When adding a custom display-mode driver, you must restrict the original driver to the default display mode with
+`string.IsNullOrEmpty(d)` and register each custom driver for its own named mode. Do not use an exclusion list such as
+`d => d != "MyCustomDisplayMode"` for the original driver: it would also match modes added by other modules, causing
+multiple drivers to run. Default-only registration lets independent modules add modes without knowing about each other.
+
+Alter the registration for an existing Field Type or Driver Type in your module's `Startup.cs`:
 
 ```csharp
 services.AddContentField<TextField>()
-    .ForDisplayMode<TextFieldDisplayDriver>(d => String.IsNullOrEmpty(d))
-    .ForDisplayMode<MyCustomTextFieldDisplayDriver>(d => d == "MyCustomDisplayMode");
+    .ForDisplayMode<TextFieldDisplayDriver>(d => string.IsNullOrEmpty(d))
+    .ForDisplayMode<MyCustomTextFieldDisplayDriver>(
+        d => string.Equals(d, "MyCustomDisplayMode", StringComparison.OrdinalIgnoreCase));
 ```
 
-This example will alter the registration for the `TextFieldDisplayDriver` to resolve for only the Standard (null)
+This example will alter the registration for the `TextFieldDisplayDriver` to resolve for only the Standard (null or empty)
 display mode, and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom display mode.
+
+For example, the built-in `TaxonomyFieldDisplayDriver` matches every mode except `Tags`. A module adding a `Links`
+display-mode driver must narrow that registration to the default mode:
+
+```csharp
+services.AddContentField<TaxonomyField>()
+    .ForDisplayMode<TaxonomyFieldDisplayDriver>(d => string.IsNullOrEmpty(d))
+    .ForDisplayMode<LinksTaxonomyFieldDisplayDriver>(
+        d => string.Equals(d, "Links", StringComparison.OrdinalIgnoreCase));
+```
+
+The existing `TaxonomyFieldTagsDisplayDriver` registration still handles `Tags`. Other modules can register drivers for
+their own named modes without changing this predicate or maintaining a shared exclusion list.
+
+Editor registration is separate from display-mode registration:
 
 ```csharp
 services.AddContentField<TextField>()
@@ -453,9 +477,10 @@ This example will alter the registration for the `TextFieldDisplayDriver` to res
 and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom editor.
 
 !!! note
-    When registering a custom display mode or editor driver you must alter the registrations for existing drivers.
-    You should also take a dependency in your modules `Manifest.cs` on the module that the fields reside in.
-    This will make your modules `Startup.cs` run later, and allow your registrations to override the original modules.
+    When an existing driver also matches your custom display mode or editor, you must alter its registration.
+    Your module must declare a dependency in `Manifest.cs` on the feature that provides the field
+    (`OrchardCore.Taxonomies` in the Taxonomy example). This makes your module's `Startup.cs` run after the provider's
+    startup and allows your registration to override the original predicate.
 
 ## Recipes
 

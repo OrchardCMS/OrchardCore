@@ -1030,3 +1030,10 @@ To further verify that there is now an active SignalR connection with the server
 In this guide, we have seen how to create a Blazor application, in a Razor class library, and serve it from an Orchard Core CMS application. We have seen how to add multi-tenancy support to the Blazor application, and how to make the Blazor application interactive.
 
 The source code for this guide is available at [github.com/OrchardCMS/OrchardCore.Samples](https://github.com/OrchardCMS/OrchardCore.Samples) 
+
+## Video
+
+This video builds a Blazor Server front end for Orchard Core content.
+
+<!-- video:blazor-cms -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3-LRamRbYBc" title="Blazor: A Blazor Server Front End for Orchard Core Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

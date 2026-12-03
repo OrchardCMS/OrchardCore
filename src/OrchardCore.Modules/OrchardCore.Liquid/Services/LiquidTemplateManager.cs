@@ -102,7 +102,11 @@ public sealed class LiquidTemplateManager : ILiquidTemplateManager
             if (!_liquidViewParser.TryParse(source, out var parsed, out var error))
             {
                 // If the source string cannot be parsed, create a template that contains the parser errors
-                _liquidViewParser.TryParse(error, out parsed, out error);
+                if (!_liquidViewParser.TryParse(error, out parsed, out _) &&
+                    !_liquidViewParser.TryParse("Liquid template parsing failed.", out parsed, out _))
+                {
+                    throw new InvalidOperationException("Unable to create a Liquid template for a parser error.");
+                }
             }
 
             // Define a default sliding expiration to prevent the
