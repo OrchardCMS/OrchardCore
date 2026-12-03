@@ -79,7 +79,7 @@
 @* The details of every recipe, which the script shows in the card when the recipe is selected. *@
 @foreach (var group in Model.Groups)
 {
-    foreach (var entry in group.List.Source.Cast<OrchardCore.Recipes.Models.RecipeEntry>())
+    foreach (var entry in group.List.Source?.OfType<OrchardCore.Recipes.Models.RecipeEntry>() ?? [])
     {
         <template class="recipe-details-template" data-recipe-key="@(entry.BasePath + "/" + entry.FileName)">
             <partial name="RecipeDetails" model="entry" />
