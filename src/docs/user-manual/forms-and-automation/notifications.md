@@ -113,3 +113,10 @@ The task follows **Done** when it sent the notifications, **Failed** when it cou
 4. Click **Apply**, then **Publish** the workflow.
 
 When someone publishes an article, its owner finds the notification behind their bell, and by email if they kept **Email Notifications** checked.
+
+## Video
+
+This video keeps users informed in the admin, by email and by SMS.
+
+<!-- video:notifications -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NQt6iotuW8Y" title="Notifications: Keep Users Informed in the Admin, by Email and SMS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
