@@ -73,8 +73,8 @@ The Meta Pixel feature also lets you configure the [Meta Conversions API](https:
 
 From the **Settings → Integrations → Meta Pixel** settings page, in addition to the `Pixel Identifier`, you can configure:
 
-- **Conversions API Access Token**: The access token generated from the [Events Manager](https://business.facebook.com/events_manager2) for the pixel's dataset. This value is stored encrypted.
-- **Test Event Code**: Optional. The test event code from the Events Manager's "Test Events" tab. When set, events are sent tagged for testing and show up in the test console instead of counting as production data. Remove it before going live.
+- **Conversions API access token**: The access token generated from the [Events Manager](https://business.facebook.com/events_manager2) for the pixel's dataset. This value is stored encrypted.
+- **Test event code**: Optional. The test event code from the Events Manager's "Test Events" tab. When set, events are sent tagged for testing and show up in the test console instead of counting as production data. Remove it before going live.
 
 #### Meta Conversions API Event workflow task
 
@@ -82,9 +82,9 @@ When the `OrchardCore.Workflows` feature is also enabled, a **Meta Conversions A
 
 The task accepts:
 
-- **Event Name**: The [standard or custom event name](https://developers.facebook.com/docs/meta-pixel/reference) to send (e.g. `Purchase`, `Lead`). Supports workflow expressions.
-- **Event Source URL**: Optional. The URL of the page or resource associated with the event. Supports workflow expressions.
-- **Action Source**: Where the event happened, e.g. `Website`, `App`, `Email`, etc., as required by the Conversions API.
+- **Event name**: The [standard or custom event name](https://developers.facebook.com/docs/meta-pixel/reference) to send (e.g. `Purchase`, `Lead`). Supports workflow expressions.
+- **Event source URL**: Optional. The URL of the page or resource associated with the event. Supports workflow expressions.
+- **Action source**: Where the event happened, e.g. `Website`, `App`, `Email`, etc., as required by the Conversions API.
 - **Event ID**: Optional. A unique identifier for the event, used to [deduplicate](https://developers.facebook.com/docs/meta-pixel/implementation/conversions-api-deduplicate) events also sent by the browser-side Meta Pixel for the same action. Supports workflow expressions.
 
 The task produces two outcomes, `Done` and `Failed`, depending on whether the API call succeeded.

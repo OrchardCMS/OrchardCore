@@ -7,5 +7,5 @@ public static class AdminPermissions
 {
     public static readonly Permission AccessAdminPanel = new("AccessAdminPanel", LocalizationSource.Create("Access admin panel", typeof(AdminPermissions)));
 
-    public static readonly Permission ManageAdminSettings = new("ManageAdminSettings", LocalizationSource.Create("Manage Admin Settings", typeof(AdminPermissions)));
+    public static readonly Permission ManageAdminSettings = new("ManageAdminSettings", LocalizationSource.Create("Manage admin settings", typeof(AdminPermissions)));
 }

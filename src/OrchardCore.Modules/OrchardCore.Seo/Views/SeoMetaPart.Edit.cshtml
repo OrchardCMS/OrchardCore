@@ -13,7 +13,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="PageTitle">
-    <label asp-for="PageTitle" class="ocat-label">@T["Page Title"] </label>
+    <label asp-for="PageTitle" class="ocat-label">@T["Page title"] </label>
     <div class="ocat-end">
         <input asp-for="PageTitle" class="form-control content-preview-text shortcode-modal-input" />
         <span class="hint">@T["Override the default generated web browser page title (recommended to keep under 70 characters)."]</span>
@@ -21,7 +21,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="MetaDescription">
-    <label asp-for="MetaDescription" class="ocat-label">@T["Meta Description"] </label>
+    <label asp-for="MetaDescription" class="ocat-label">@T["Meta description"] </label>
     <div class="ocat-end">
         <textarea asp-for="MetaDescription" class="form-control content-preview-text shortcode-modal-input"></textarea>
         <span class="hint">@T["The meta description to render for this page."]</span>
@@ -31,7 +31,7 @@
 @if (Model.Settings.DisplayKeywords)
 {
     <div class="ocat-wrapper" asp-validation-class-for="MetaKeywords">
-        <label asp-for="MetaKeywords" class="ocat-label">@T["Meta Keywords"] </label>
+        <label asp-for="MetaKeywords" class="ocat-label">@T["Meta keywords"] </label>
         <div class="ocat-end">
             <input asp-for="MetaKeywords" class="form-control content-preview-text shortcode-modal-input" />
             <span class="hint">@T["The meta keywords to render for this page, comma separated."]</span>
@@ -43,12 +43,12 @@
     <label asp-for="Canonical" class="ocat-label"> @T["Canonical"] </label>
     <div class="ocat-end">
         <input asp-for="Canonical" class="form-control content-preview-text" />
-        <span class="hint">@T["Override the default canonical url."]</span>
+        <span class="hint">@T["Override the default canonical URL."]</span>
     </div>
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="MetaRobots">
-    <label asp-for="MetaRobots" class="ocat-label">@T["Meta Robots"] </label>
+    <label asp-for="MetaRobots" class="ocat-label">@T["Meta robots"] </label>
     <div class="ocat-end">
         <input asp-for="MetaRobots" class="form-control content-preview-text shortcode-modal-input" />
         <span class="hint">@T["The robots meta to render for this page."]</span>
@@ -65,7 +65,7 @@
     <script asp-src="~/OrchardCore.Seo/Scripts/seo-meta-part/seo-meta-part.min.js" debug-src="~/OrchardCore.Seo/Scripts/seo-meta-part/seo-meta-part.js" at="Foot" depends-on="vuejs, vue-draggable" type="module"></script>
 
     <div id="@Html.IdFor(m => m)" class="ocat-wrapper seo-meta-part-custom-tags" data-custom-meta-tags="@Model.CustomMetaTags" data-custom-meta-tags-input-id="@Html.IdFor(m => m.CustomMetaTags)" data-custom-meta-tags-input-name="@Html.NameFor(m => m.CustomMetaTags)" data-translations="@translationsJson">
-        <span id="@Html.IdFor(m => m.CustomMetaTags)_Label" class="ocat-label">@T["Custom Meta Tags"]</span>
+        <span id="@Html.IdFor(m => m.CustomMetaTags)_Label" class="ocat-label">@T["Custom meta tags"]</span>
         <div class="options-table-editor-mount" role="group" aria-labelledby="@Html.IdFor(m => m.CustomMetaTags)_Label"></div>
     </div>
 }

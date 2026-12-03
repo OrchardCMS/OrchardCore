@@ -198,7 +198,7 @@ msgstr ""
 
 #: Drivers/DestinationStepDisplayDrivers.cs
 msgctxt "OrchardCore.DataPipelines.Drivers.SendToWebApiStepDisplayDriver"
-msgid "Enter an absolute http or https URL, such as https://api.example.com/files."
+msgid "Enter an absolute HTTP or HTTPS URL, such as https://api.example.com/files."
 msgstr ""
 
 #: Drivers/DestinationStepDisplayDrivers.cs
@@ -283,12 +283,12 @@ msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "Enable the Email feature to email the shared links."
+msgid "Enable the 'Email' feature to email the shared links."
 msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "Enable the Users feature to share links with users."
+msgid "Enable the 'Users' feature to share links with users."
 msgstr ""
 
 #. Format arguments: {0}: title
@@ -513,7 +513,7 @@ msgstr ""
 
 #: Steps/Destinations/SendByEmailStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendByEmailStep"
-msgid "Emails can't be sent: enable the Email feature."
+msgid "Emails can't be sent: enable the 'Email' feature."
 msgstr ""
 
 #: Steps/Destinations/SendByEmailStep.cs
@@ -653,12 +653,12 @@ msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendToWebApiStep"
-msgid "The URL isn't https: the credentials and the files travel in clear text."
+msgid "The URL isn't HTTPS: the credentials and the files travel in clear text."
 msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendToWebApiStep"
-msgid "The URL of the web API must be an absolute http or https URL."
+msgid "The URL of the web API must be an absolute HTTP or HTTPS URL."
 msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
@@ -760,7 +760,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Add Pipeline"
+msgid "Add pipeline"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -1557,7 +1557,7 @@ msgstr ""
 
 #: Views/Filter.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Filter.Fields.Edit"
-msgid "The rows for which the condition is true go to the Matched output; the others to the Unmatched output."
+msgid "The rows for which the condition is true go to the 'Matched' output; the others to the 'Unmatched' output."
 msgstr ""
 
 #: Views/Items/DataPipelineRunCompletedEvent.Fields.Design.cshtml
@@ -1723,12 +1723,12 @@ msgstr ""
 
 #: Views/Items/RunDataPipelineTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.RunDataPipelineTask.Fields.Edit"
-msgid "The workflow then continues with the Skipped outcome instead of queuing another run, such as when a timer starts it more often than a run lasts."
+msgid "The workflow then continues with the 'Skipped' outcome instead of queuing another run, such as when a timer starts it more often than a run lasts."
 msgstr ""
 
 #: Views/Items/RunDataPipelineTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.RunDataPipelineTask.Fields.Edit"
-msgid "The workflow then continues with the Succeeded or Failed outcome, and the run as its last result and its DataPipelineRun output. Otherwise it continues at once with the Queued outcome."
+msgid "The workflow then continues with the 'Succeeded' or 'Failed' outcome, and the run as its last result and its DataPipelineRun output. Otherwise it continues at once with the 'Queued' outcome."
 msgstr ""
 
 #. Format arguments: {0}: "{Parameter:name}"
@@ -1948,7 +1948,7 @@ msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SaveContentItems.Fields.Edit"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
@@ -1998,7 +1998,7 @@ msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SaveContentItems.Fields.Edit"
-msgid "The parts and fields of the items, and the fields of the rows that set them. Lists such as content pickers take ids separated by commas."
+msgid "The parts and fields of the items, and the fields of the rows that set them. Lists such as content pickers take IDs separated by commas."
 msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
@@ -2966,7 +2966,7 @@ msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
 msgctxt "OrchardCore.DataSources.Contents.ContentDataColumns"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
@@ -3011,7 +3011,7 @@ msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
 msgctxt "OrchardCore.DataSources.Contents.ContentDataColumns"
-msgid "Version id"
+msgid "Version ID"
 msgstr ""
 
 #: DataSources/Contents/ContentItemsDataSource.cs
@@ -3050,7 +3050,7 @@ msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
 msgctxt "OrchardCore.DataSources.Queries.QueriesDataSource"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
@@ -3105,7 +3105,7 @@ msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
 msgctxt "OrchardCore.DataSources.Queries.QueriesDataSource"
-msgid "Version id"
+msgid "Version ID"
 msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs
@@ -3175,7 +3175,7 @@ msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs
 msgctxt "OrchardCore.DataSources.Users.UsersDataSource"
-msgid "User id"
+msgid "User ID"
 msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs

@@ -75,8 +75,8 @@ You see *The task has been updated.* The **Next run** in the list follows the ne
 | --- | --- |
 | **Title** | The name shown in the list. |
 | **Description** | The description shown in the list. |
-| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Click **Reset Schedule** to go back to the task's default schedule. |
-| **Use Tenant Pipeline** | For developers. Prepares the site's routes before the task runs, so the task can build page addresses. Leave it as it is. |
+| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Click **Reset schedule** to go back to the task's default schedule. |
+| **Use tenant pipeline** | For developers. Prepares the site's routes before the task runs, so the task can build page addresses. Leave it as it is. |
 
 On the **Advanced** tab:
 
@@ -89,7 +89,7 @@ The lock matters only on a site that runs on several servers with a shared lock 
 
 ### Write a cron schedule
 
-A cron expression has five parts, separated by spaces: minute, hour, day of the month, month, and day of the week. `*` means "every". The times follow the site's **Default Time Zone** in [General settings](general.md).
+A cron expression has five parts, separated by spaces: minute, hour, day of the month, month, and day of the week. `*` means "every". The times follow the site's **Default time zone** in [General settings](general.md).
 
 | Schedule | Runs |
 | --- | --- |

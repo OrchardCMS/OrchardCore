@@ -8,5 +8,5 @@ msgstr ""
 
 #: QueriesPermissions.cs
 msgctxt "OrchardCore.Queries.QueriesPermissions"
-msgid "Manage SQL Queries"
+msgid "Manage SQL queries"
 msgstr ""

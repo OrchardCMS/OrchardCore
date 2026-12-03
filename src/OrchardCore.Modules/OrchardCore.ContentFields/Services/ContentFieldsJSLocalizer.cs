@@ -13,13 +13,13 @@ public sealed class ContentFieldsJSLocalizer(IStringLocalizer<ContentFieldsJSLoc
         {
             return new Dictionary<string, string>
             {
-                { "OptionLabelColumn", S["Option Label"].Value },
+                { "OptionLabelColumn", S["Option label"].Value },
                 { "EnterAName", S["Enter a name"].Value },
                 { "ValueColumn", S["Value"].Value },
                 { "EnterAValue", S["Enter a value"].Value },
                 { "DefaultColumn", S["Default?"].Value },
                 { "AddAnOption", S["Add an option"].Value },
-                { "EditData", S["Edit Data"].Value },
+                { "EditData", S["Edit data"].Value },
                 { "Ok", S["OK"].Value },
                 { "Cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
                 { "RemoveElementFromList", S["Remove element from list"].Value },

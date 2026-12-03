@@ -18,11 +18,11 @@ A role is a named set of permissions, such as *Editor* or *Translator*. You give
 | **Feature** | **Roles** (`OrchardCore.Roles`) |
 
 !!! warning
-    *Manage Roles* is marked **Security Critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
+    *Manage Roles* is marked **Security critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
 
 ## See the roles
 
-Open **Access Control → Roles**. Each row shows the role name, its description, and a **System** badge for the roles that can't be deleted. Type in **Search** to filter the list by name as you type. With *Manage Roles*, each row has **Edit** and, except for system roles, **Delete**, and the top of the page has **Add Role**.
+Open **Access Control → Roles**. Each row shows the role name, its description, and a **System** badge for the roles that can't be deleted. Type in **Search** to filter the list by name as you type. With *Manage Roles*, each row has **Edit** and, except for system roles, **Delete**, and the top of the page has **Add role**.
 
 ![The Roles list](images/roles.webp)
 
@@ -30,7 +30,7 @@ The grid layout shows the same information in **Name**, **Kind** and **Actions**
 
 ## Add a role
 
-1. Open **Access Control → Roles** and click **Add Role**.
+1. Open **Access Control → Roles** and click **Add role**.
 2. On **Create Role**, type a **Name**. It is required, must be unique and can't contain `/`.
 3. Optionally type a **Description**, shown under the name in the list.
 4. Click **Save & Configure** to go straight to the permissions, or **Create** to go back to the list.
@@ -55,7 +55,7 @@ The site confirms *Role updated successfully.* To apply the change, the site end
 
 Permissions are grouped by the feature that provides them. Each group shows the feature name with its id in brackets, for example **Contents (OrchardCore.Contents)**. Content types that allow their own permissions get their own group, such as **Article Content Type - Article**. Only enabled features appear: turn a feature on first to give its permissions.
 
-Each permission is shown by its description, for example *Publish or unpublish content for others*. A red **Security Critical** badge marks permissions that could let someone raise their own access, such as *Manage Roles*, *Assign any role to users* or *Manage security settings and all users*.
+Each permission is shown by its description, for example *Publish or unpublish content for others*. A red **Security critical** badge marks permissions that could let someone raise their own access, such as *Manage Roles*, *Assign any role to users* or *Manage security settings and all users*.
 
 !!! note
     A few groups are named after a related feature rather than the one you expect. For example, *Manage Google Authentication settings* is listed under **Google Tag Manager**, *Manage Microsoft Authentication settings* under **Microsoft Entra ID (Azure Active Directory) Authentication**, and *Manage Sign in with X (Twitter) settings* under **X (Twitter) Integration**. Use **Search permissions** when you can't find one.
@@ -102,7 +102,7 @@ When a feature is turned on for the first time, it adds its default permissions 
 - Workflows can assign or remove a role, or find the users in a role. See the [User activities](../forms-and-automation/workflow-activities.md#user).
 - Deployment plans can export and import all roles. See [Import and export](../administration/import-and-export.md).
 
-If the role editor shows a red **Duplicate Permissions Detected** box, two modules define a permission with the same name. That is a problem for your developer to fix.
+If the role editor shows a red **Duplicate permissions detected** box, two modules define a permission with the same name. That is a problem for your developer to fix.
 
 !!! example "See it in practice"
     [Give an editor limited access](../use-cases/editor-with-limited-access.md) and [Set up content approval](../use-cases/content-approval.md) walk through this step by step.

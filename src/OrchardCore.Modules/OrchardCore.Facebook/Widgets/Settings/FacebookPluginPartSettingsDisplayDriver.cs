@@ -42,7 +42,7 @@ public sealed class FacebookPluginPartSettingsDisplayDriver : ContentTypePartDef
 
         if (!string.IsNullOrEmpty(model.Liquid) && !_templateManager.Validate(model.Liquid, out var errors))
         {
-            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The Body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
+            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
         }
         else
         {

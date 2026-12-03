@@ -13,6 +13,6 @@ public class ContainedInputObjectType : WhereInputObjectGraphType<ContainedPart>
         Name = "ContainedPartInput";
         Description = S["the list part of the content item"];
 
-        AddScalarFilterFields<IdGraphType>("listContentItemId", S["the content item id of the parent list of the content item to filter"]);
+        AddScalarFilterFields<IdGraphType>("listContentItemId", S["the content item ID of the parent list of the content item to filter"]);
     }
 }

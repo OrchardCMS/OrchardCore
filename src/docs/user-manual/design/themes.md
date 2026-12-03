@@ -22,17 +22,17 @@ A theme decides how pages look: the layout, colors, fonts, header, footer and wh
 
 Open **Design → Themes**. Each installed theme is a card with a preview picture, its name and description, the author, a website link, its tags and its version. The two current themes come first:
 
-- The card of the current site theme says *This is the current Site theme*.
-- The card of the current admin theme says *This is the current Admin theme*.
+- The card of the current site theme says *This is the current site theme*.
+- The card of the current admin theme says *This is the current admin theme*.
 
-Every other card has a **Make Current** button and an **Enable** or **Disable** button.
+Every other card has a **Make current** button and an **Enable** or **Disable** button.
 
-A theme marked with the **Admin** tag is an admin theme. All other themes are site themes. You can't use an admin theme for the public site, or a site theme for the admin: **Make Current** always sets a theme in the place it is made for.
+A theme marked with the **Admin** tag is an admin theme. All other themes are site themes. You can't use an admin theme for the public site, or a site theme for the admin: **Make current** always sets a theme in the place it is made for.
 
 ## Change the site theme
 
 1. Open **Design → Themes**.
-2. On the card of the theme you want, click **Make Current**.
+2. On the card of the theme you want, click **Make current**.
 
 The site confirms *... was set as the default Site theme*. If the theme was off, it is turned on first (*... was enabled*). Open the public site to see the result.
 
@@ -42,7 +42,7 @@ The site confirms *... was set as the default Site theme*. If the theme was off,
 ## Change the admin theme
 
 1. Open **Design → Themes**.
-2. On the card of an admin theme, click **Make Current**.
+2. On the card of an admin theme, click **Make current**.
 
 The site confirms *... was set as the default Admin theme*, and the admin uses it from the next page.
 
@@ -54,12 +54,12 @@ To keep the look the admin had before its color schemes, make **The Old Admin Th
 
 ## Reset the current themes
 
-At the bottom of the page, the **Reset current themes** box has two buttons:
+At the bottom of the page, the **Reset Current Themes** box has two buttons:
 
-- **Reset Site Theme** clears the site theme choice. The public site then has no theme, so pages show without a theme's layout and styling. The **Blank site** and **Headless site** recipes start this way, for sites that don't use a public theme.
-- **Reset Admin Theme** clears the admin theme choice. The admin then has no admin theme and is shown with the site theme, or without styling, which makes it hard to use.
+- **Reset site theme** clears the site theme choice. The public site then has no theme, so pages show without a theme's layout and styling. The **Blank site** and **Headless site** recipes start this way, for sites that don't use a public theme.
+- **Reset admin theme** clears the admin theme choice. The admin then has no admin theme and is shown with the site theme, or without styling, which makes it hard to use.
 
-Each asks you to confirm. Use them only for sites that don't use theming, or to recover from a theme that no longer works; pick a theme with **Make Current** afterwards.
+Each asks you to confirm. Use them only for sites that don't use theming, or to recover from a theme that no longer works; pick a theme with **Make current** afterwards.
 
 ## The built-in themes
 
@@ -92,7 +92,7 @@ The **Schemes** button is on the card of The Admin Theme in **Design → Themes*
 ### Add or edit a scheme
 
 1. Open **Design → Themes**.
-2. On the card of The Admin Theme, click **Schemes**. The **Admin schemes** list opens.
+2. On the card of The Admin Theme, click **Schemes**. The **Admin Schemes** list opens.
 3. Click **Add scheme**, or **Edit** on the row of a scheme.
 4. Type the **Name** users see in the scheme picker.
 5. Pick the **Primary**, **Deep**, **Ink** and **Accent** colors, with the color picker or as a six-digit hex code, such as #2a81bb.
@@ -108,19 +108,19 @@ The site confirms *The scheme ... was added* or *The scheme ... was saved*. Wher
 
 ### Set the default scheme
 
-1. Open the **Admin schemes** list.
+1. Open the **Admin Schemes** list.
 2. Open the actions of the scheme's row and click **Set as default**.
 
 The site confirms *The scheme ... is now the default scheme*, and the list marks it **Default**. Users who haven't picked a scheme see it from their next page.
 
 ### Delete a scheme
 
-1. Open the **Admin schemes** list.
+1. Open the **Admin Schemes** list.
 2. Open the actions of the scheme's row and click **Delete**, then confirm.
 
 Users who picked it go back to the site's default scheme. The default scheme can't be deleted, and its row has no actions menu: make another scheme the default first. A deleted scheme of the theme doesn't come back.
 
-To copy the schemes to another site, add the **Admin schemes** step to a deployment plan. See [Import and export](../administration/import-and-export.md).
+To copy the schemes to another site, add the **Admin Schemes** step to a deployment plan. See [Import and export](../administration/import-and-export.md).
 
 ## Customize a theme's look
 

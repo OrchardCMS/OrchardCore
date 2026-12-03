@@ -62,12 +62,12 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Default Time Zone"
+msgid "Default time zone"
 msgstr ""
 
 #: Views/Setup/Index.cshtml
@@ -82,7 +82,7 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Finish Setup"
+msgid "Finish setup"
 msgstr ""
 
 #. Format arguments: {0}: "dbo"
@@ -104,6 +104,11 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
+msgid "No recipes available"
+msgstr ""
+
+#: Views/Setup/Index.cshtml
+msgctxt "OrchardCore.Setup.Views.Setup.Index"
 msgid "No recipes available."
 msgstr ""
 
@@ -114,7 +119,7 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Password Confirmation"
+msgid "Password confirmation"
 msgstr ""
 
 #. Format arguments: {0}: passwordOptions
@@ -166,17 +171,17 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Super User"
+msgid "Super user"
 msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "Table Schema"
+msgid "Table schema"
 msgstr ""
 
 #. Format arguments: {0}: presetProvider.SampleConnectionString, provider.SampleConnectionString
@@ -198,7 +203,7 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "The super user has all the rights. It should be used only during Setup and for disaster recovery."
+msgid "The super user has all the rights. It should be used only during setup and for disaster recovery."
 msgstr ""
 
 #: Views/Setup/Index.cshtml
@@ -208,7 +213,7 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "User Name"
+msgid "User name"
 msgstr ""
 
 #: Views/Setup/Index.cshtml

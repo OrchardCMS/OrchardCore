@@ -91,7 +91,7 @@ internal sealed class DataAnnotationsDefaultErrorMessages
 
     public static LocalizationSource UIHintImplementationNeedEvenNumberOfControlParameters => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The number of control parameters must be even.");
 
-    public static LocalizationSource UrlAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field is not a valid fully-qualified http, https, or ftp URL.");
+    public static LocalizationSource UrlAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field is not a valid fully-qualified HTTP, HTTPS, or FTP URL.");
 
     public static LocalizationSource ValidationAttributeCannotSetErrorMessageAndResource => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("Either ErrorMessageString or ErrorMessageResourceName must be set, but not both.");
 

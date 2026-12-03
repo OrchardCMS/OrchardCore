@@ -53,7 +53,7 @@ msgstr ""
 
 #: Views/AdminDashboardDocumentation.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminDashboardDocumentation"
-msgid "Learn more"
+msgid "Learn More"
 msgstr ""
 
 #: Views/AdminDashboardDocumentation.cshtml
@@ -104,7 +104,7 @@ msgstr ""
 
 #: Views/AdminListToolbar.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminListToolbar"
-msgid "Bulk Action"
+msgid "Bulk action"
 msgstr ""
 
 #. Format arguments: {0}: startIndex; {1}: endIndex
@@ -116,7 +116,7 @@ msgstr ""
 
 #: Views/AdminListToolbar.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminListToolbar"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count
@@ -165,12 +165,12 @@ msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Navigation.Edit"
-msgid "Display New menu"
+msgid "Display 'New' menu"
 msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Navigation.Edit"
-msgid "Enable Admin Menu filter"
+msgid "Enable admin menu filter"
 msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
@@ -215,7 +215,7 @@ msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Navigation.Edit"
-msgid "Whether a New menu is displayed in the admin menu."
+msgid "Whether a 'New' menu is displayed in the admin menu."
 msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
@@ -305,6 +305,11 @@ msgstr ""
 
 #: Views/QuickNavigationNavbarItem.cshtml
 msgctxt "OrchardCore.Admin.Views.QuickNavigationNavbarItem"
+msgid "Quick Navigation"
+msgstr ""
+
+#: Views/QuickNavigationNavbarItem.cshtml
+msgctxt "OrchardCore.Admin.Views.QuickNavigationNavbarItem"
 msgid "Quick navigation"
 msgstr ""
 
@@ -335,5 +340,5 @@ msgstr ""
 
 #: Views/VisitSiteNavbarItem.cshtml
 msgctxt "OrchardCore.Admin.Views.VisitSiteNavbarItem"
-msgid "Visit Site"
+msgid "Visit site"
 msgstr ""

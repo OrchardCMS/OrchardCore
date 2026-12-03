@@ -61,7 +61,7 @@ public sealed class ActionBarTests : CmsTestBase<BlogFixture>, IClassFixture<Blo
             .AllInnerTextsAsync();
 
         // Cancel first, then the secondary actions, and the main action last.
-        Assert.Equal(["Cancel", "Preview", "Save Draft", "Publish"], labels.Select(label => label.Trim()));
+        Assert.Equal(["Cancel", "Preview", "Save draft", "Publish"], labels.Select(label => label.Trim()));
 
         await page.CloseAsync();
     }

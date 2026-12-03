@@ -262,6 +262,22 @@ For detailed patterns including Content Parts, Content Part Drivers, Content Fie
 - Local variables: `camelCase`
 - Constants: `PascalCase`
 
+### UI Text Casing
+
+Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.Create(...)`, Razor views, Liquid templates) follows one of two casings, chosen by where the text is displayed. The full standard is the docs page `src/docs/contributing/writing-ui-text.md`.
+
+| Casing | Use it for |
+|---|---|
+| **Title Case** (first and last word and every other word capitalized, except *a, an, the, and, but, or, nor, as, at, by, for, from, in, of, on, to, with, vs*) | Admin menu items, breadcrumb items, page titles and headings (including modal and dialog titles), and names of things acting as titles (workflow activities and events, deployment steps) |
+| **Sentence case** (only the first word, proper nouns, product names and acronyms capitalized) | Buttons, links and dropdown actions, field, checkbox and radio labels, select options, tab names and card titles, table column headers, tooltips, placeholders, hints, descriptions, messages, validation errors and permission descriptions |
+
+- Keep the casing of acronyms and product names in both casings: `URL`, `API`, `HTML`, `JSON`, `ID`, `SQL`, `OpenID Connect`, `JavaScript`, `Elasticsearch`. Write "API key" and "Client ID", never "Api key" or "Client Id".
+- When a text names another part of the screen (a menu, tab, button, page, card, field, option, outcome or feature), write its exact on-screen text in single quotes, as `Display 'New' menu` or `Enable it on the 'Workflow' tab`, so a word like *New* isn't read as ordinary text. Quote only a name that appears on screen; a generic noun stays lowercase and unquoted (`the admin menu`, `the display name can't be empty`), and capitalizing it mid-sentence is wrong.
+- A whole sentence (hint, description, message) is always in sentence case and ends with a period. Labels, buttons, menu items and titles don't end with a period.
+- A menu item, its breadcrumb and the title of the page it opens use the same words.
+- Leave placeholders (`{0}`) and HTML in place.
+- Quote labels in the docs exactly as they appear on screen, e.g. **Add widget**, never "Add Widget". When you change the casing of a string, update the docs, tests and Playwright selectors that quote it, and regenerate the `.pot` files.
+
 ### Configuration Sections
 
 - Name configuration sections without the redundant `OrchardCore_` prefix, and group them by service with a nested section per provider, e.g. `_shellConfiguration.GetSection("Email:Smtp")` for the `OrchardCore:Email:Smtp` section, next to `OrchardCore:Email:Azure`.
@@ -555,13 +571,14 @@ public sealed class AdminMenu : AdminNavigationProvider
 ## Pull Request Guidelines
 
 1. Follow existing code style and conventions
-2. Include unit tests for new functionality
-3. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
-4. Run asset build if modifying CSS/JS: `yarn build`
-5. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
-6. Ensure all tests pass: `dotnet test`
-7. Link related GitHub issues using `Fixes #IssueId`
-8. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
+2. Write UI text in the casing of the place it is displayed (see [UI Text Casing](#ui-text-casing))
+3. Include unit tests for new functionality
+4. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
+5. Run asset build if modifying CSS/JS: `yarn build`
+6. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
+7. Ensure all tests pass: `dotnet test`
+8. Link related GitHub issues using `Fixes #IssueId`
+9. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
 
 ## Useful Commands
 

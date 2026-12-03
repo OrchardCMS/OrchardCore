@@ -7,9 +7,9 @@ public static class DeploymentPermissions
 {
     public static readonly Permission ManageDeploymentPlan = new("ManageDeploymentPlan", LocalizationSource.Create("Manage deployment plans", typeof(DeploymentPermissions)));
 
-    public static readonly Permission Export = new("Export", LocalizationSource.Create("Export Data", typeof(DeploymentPermissions)));
+    public static readonly Permission Export = new("Export", LocalizationSource.Create("Export data", typeof(DeploymentPermissions)));
 
-    public static readonly Permission Import = new("Import", LocalizationSource.Create("Import Data", typeof(DeploymentPermissions)), isSecurityCritical: true);
+    public static readonly Permission Import = new("Import", LocalizationSource.Create("Import data", typeof(DeploymentPermissions)), isSecurityCritical: true);
 
     public static readonly Permission ManageRemoteInstances = new("ManageRemoteInstances", LocalizationSource.Create("Manage remote instances", typeof(DeploymentPermissions)));
 

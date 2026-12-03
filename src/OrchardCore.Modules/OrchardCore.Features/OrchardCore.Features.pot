@@ -89,7 +89,7 @@ msgstr ""
 
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Bulk Actions"
+msgid "Bulk actions"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -126,7 +126,7 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Features for {0} tenant"
+msgid "Features for {0} Tenant"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -175,7 +175,7 @@ msgstr ""
 
 #: Views/FeatureEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Features.Views.FeatureEntry.Buttons.SummaryAdmin"
-msgid "Disable Feature"
+msgid "Disable feature"
 msgstr ""
 
 #. Format arguments: {0}: featureName; {1}: enabledDependentFeatures

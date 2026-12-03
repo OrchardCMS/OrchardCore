@@ -15,8 +15,8 @@ public sealed class ContentWorkflowGlobalValueProvider : IWorkflowGlobalValuePro
         WorkflowGlobalValue.Liquid("Content", "object", LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The published content items, by handle: Content[\"alias:about\"]."),
         [
             new ActivityProvidedValueMember { Name = "Latest", TypeName = "object", Description = LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The latest versions, by handle: Content.Latest[\"alias:about\"].") },
-            new ActivityProvidedValueMember { Name = "ContentItemId", TypeName = "object", Description = LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The content items, by id.") },
-            new ActivityProvidedValueMember { Name = "ContentItemVersionId", TypeName = "object", Description = LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The content item versions, by version id.") },
+            new ActivityProvidedValueMember { Name = "ContentItemId", TypeName = "object", Description = LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The content items, by ID.") },
+            new ActivityProvidedValueMember { Name = "ContentItemVersionId", TypeName = "object", Description = LocalizationSource.Create<ContentWorkflowGlobalValueProvider>("The content item versions, by version ID.") },
         ]),
     ];
 

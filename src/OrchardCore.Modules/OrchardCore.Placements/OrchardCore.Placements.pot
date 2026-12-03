@@ -63,7 +63,7 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "The Shape type can't be empty."
+msgid "The shape type can't be empty."
 msgstr ""
 
 #: Deployment/PlacementsDeploymentStepDriver.cs
@@ -192,7 +192,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Add Placement"
+msgid "Add placement"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

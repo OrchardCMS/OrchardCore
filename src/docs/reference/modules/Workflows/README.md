@@ -277,7 +277,7 @@ With the default, **Follow the first transition only**, the other transitions of
 Approvals and other lifecycles can be modeled as a state machine with a variable and a loop:
 
 1. Declare a `state` [variable](#variables) of type Text, and set it to the first state, for example `Draft`, with a **Set Variable** activity.
-2. Add a **Script** task whose **Available Outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
+2. Add a **Script** task whose **Available outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
 3. From each state's outcome, wait for the events that leave the state: a **Signal**, a content or user event, or a timer. When several events can fire, use a **Fork** into the events and a **Join** whose mode is `WaitAny`. Then set `state` to the next state, and connect back to the Script task.
 4. Leave the final state's outcome unconnected, so the workflow finishes.
 

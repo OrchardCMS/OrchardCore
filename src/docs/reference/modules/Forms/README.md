@@ -50,7 +50,7 @@ Creating a workflow and associating it with a form typically involves the follow
 
 1. Make sure the **HTTP Workflows Activities** feature is enabled.
 2. Go to **Design → Workflows** and create a new Workflow Type.
-3. Add the **HTTP Request Event** event to the workflow. Make sure the **HTTP Method** field is set to **POST**.
+3. Add the **HTTP Request Event** event to the workflow. Make sure the **HTTP method** field is set to **POST**.
 4. Copy the generated workflow URL to your clipboard.
 5. Click **Save** to save the changes and return to the workflow editor.
 6. Make sure the HTTP Request Event activity is configured as the start activity (on the workflow editor, single-click the activity and click on the on/off icon). The activity will have a green color if it's the starting activity.
@@ -89,7 +89,7 @@ When you have a fresh new installation, the first thing we need to do is enable 
 * HTTP Workflow Activities
 * Email
 
-Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add Widget** button to add the **Form** widget.  
+Next, create a new Page content item and give it a title of *Contact Form*. Click the **Add widget** button to add the **Form** widget.  
 Give the Form a title of *Contact* and leave the Action field empty for now.
 
 Add the following widgets to the Form widget:
@@ -127,7 +127,7 @@ We're now asked to provide a name for the workflow. Enter "Contact Form Workflow
 ### Adding the Http Request Event
 
 Click on the **Add Event** button and look for the activity named **HTTP Request**.  
-For the Title, enter "Contact Form Submitted", and change the **HTTP Method** selection to **POST**.  
+For the Title, enter "Contact Form Submitted", and change the **HTTP method** selection to **POST**.  
 Copy the generated URL (without the scheme, host name and port number) to the clipboard, because we will need it to update the form we created.  
 Click **Save** to return to the workflow editor.
 
@@ -148,8 +148,8 @@ Connect the **Http Request** activity to the **Fork** activity you just added.
 Next, we will do the following for each of Name, Email and Message:
 
 Add the **Validate Form Field** activity. Enter a title of `"Validate Name"` for the Name field, `"Validate Email"` for the Email field and `"Validate Message"` for the Message field.  
-Enter the appropriate field name for the **Field Name** field ("Name", "Email" and "Message", respectively).  
-In the **Error Message** field, enter `"<field name here> is required"`.
+Enter the appropriate field name for the **Field name** field ("Name", "Email" and "Message", respectively).  
+In the **Error message** field, enter `"<field name here> is required"`.
 
 > The **Validate Form Field** activity in the Beta 2 version of the Forms module only supports checking if the form field is empty or not. The RC version will have support for other kinds of validation, including the ability to provide custom validation.
 

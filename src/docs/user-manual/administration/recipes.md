@@ -42,7 +42,7 @@ Your list may contain more, from other modules. These come with Orchard Core:
 | Group | Recipe | What it does |
 | --- | --- | --- |
 | **Admin** | **Admin Dashboard Widget Sample** | Adds a sample widget to the admin dashboard, see [Dashboard](../design/dashboard.md). |
-| **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link Menu Item** and **Html Menu Item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
+| **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link Menu Item** and **HTML Menu Item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
 | **The Blog Theme** | **Blog - Lucene Search** | Turns on **Search** and **Lucene**, creates a Lucene index named **Search** for the blog's content types, makes it the default search index, builds it, and lets anonymous visitors search it. See [Site search](../search/site-search.md). |
 | **The Blog Theme** | **Blog - Lucene Query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
 | **The Blog Theme** | **Blog - Elasticsearch Search** | The same as **Blog - Lucene Search** with Elasticsearch. Needs the Elasticsearch connection set up by IT. |

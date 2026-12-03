@@ -16,14 +16,14 @@ public sealed class SeoJSLocalizer(IStringLocalizer<SeoJSLocalizer> S, IStringLo
                 { "ContentColumn", S["Content"].Value },
                 { "NameColumn", localizerFactory.Localize(CommonLocalizationSources.TechnicalNames.Name).Value },
                 { "PropertyColumn", S["Property"].Value },
-                { "HttpEquivColumn", S["Http Equiv"].Value },
+                { "HttpEquivColumn", S["HTTP equiv"].Value },
                 { "CharsetColumn", S["Charset"].Value },
                 { "AddACustomMetaTag", S["Add a custom meta tag"].Value },
-                { "EditData", S["Edit Data"].Value },
+                { "EditData", S["Edit data"].Value },
                 { "Ok", S["OK"].Value },
                 { "Cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
                 { "RemoveElementFromList", S["Remove element from list"].Value },
-                { "CustomMetaTags", S["Custom Meta Tags"].Value },
+                { "CustomMetaTags", S["Custom meta tags"].Value },
                 {
                     "CustomMetaTagsJsonHint",
                     S["A JSON representation of the allowed values, e.g. {0}", "[ { content: 'First content', name: 'name1', property: 'prop1', httpEquiv: 'http-equiv1', charset: 'charset1' }, { content: 'Second content', name: 'name2', property: 'prop2', httpEquiv: 'http-equiv2', charset: 'charset2' } ]"].Value

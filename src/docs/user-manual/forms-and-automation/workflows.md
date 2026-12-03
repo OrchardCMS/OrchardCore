@@ -42,7 +42,7 @@ Open **Design → Workflows**. Each row shows the workflow's name and badges: **
 
 ## Create a workflow
 
-1. Open **Design → Workflows** and click **Create Workflow**.
+1. Open **Design → Workflows** and click **Create workflow**.
 2. Type a **Name** that says what it does, such as *Email the office when the contact form is sent*.
 3. Optionally open **More settings** (the defaults suit most workflows, and you can change them later on the designer's **Workflow** tab).
 4. Click **Create and open the designer**.
@@ -74,7 +74,7 @@ The designer has a toolbar, the **Activities** list on the left, the canvas in t
 | **Versions** | Lists every published version: **View** it, **Compare** it with another, or **Restore** it into the draft. |
 | **Instances** | The runs of this workflow. |
 | **Export** | Downloads the published workflow (not the draft) as a file. |
-| **Run…** | Runs the published version now, for workflows that start with an **Http Request Event** or a **Started By Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
+| **Run…** | Runs the published version now, for workflows that start with an **HTTP Request Event** or a **Started By Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
 | **Discard draft** | Throws away every change since the last publish. |
 | **Publish** | Makes the draft the version new instances use. |
 
@@ -86,7 +86,7 @@ The right panel has three tabs:
 
 ### Add the start event
 
-A new workflow shows **Start with an event**, with common events: **Content Published Event**, **Content Created Event**, **Http Request Event**, **Timer Event**, **User Created Event** and **Signal Event**.
+A new workflow shows **Start with an event**, with common events: **Content Published Event**, **Content Created Event**, **HTTP Request Event**, **Timer Event**, **User Created Event** and **Signal Event**.
 
 1. Click the event that starts your workflow, or drag any event from the **Activities** list onto the canvas.
 2. Its settings open in the activity panel below the canvas. Fill them in and click **Apply**.
@@ -117,23 +117,23 @@ Click **Publish**. If the workflow has warnings, the designer lists them and ask
 
 This workflow receives a contact form (see [Forms](forms.md#build-a-contact-form)), emails what the visitor typed, and shows a thank-you page. Email sending must be set up first; see [Email](../settings/email.md).
 
-1. Open **Design → Workflows**, click **Create Workflow**, name it *Contact form*, and click **Create and open the designer**.
-2. Under **Start with an event**, click **Http Request Event**.
-3. In its settings, set **HTTP Method** to **POST**. Keep **Validate Antiforgery Token** checked.
+1. Open **Design → Workflows**, click **Create workflow**, name it *Contact form*, and click **Create and open the designer**.
+2. Under **Start with an event**, click **HTTP Request Event**.
+3. In its settings, set **HTTP method** to **POST**. Keep **Validate Antiforgery Token** checked.
 4. Click **Regenerate** next to **URL**, then **Copy**. Keep the URL (the part that starts with `/workflows/Invoke?token=`).
 5. Click **Apply**.
 6. Click the circle next to **Done** on the event, and choose **Email Task** in the list.
 7. In its settings, fill in:
     - **Recipients**: your address, such as `office@example.com`.
     - **Subject**: `Contact form: {{ Request.Form.Name }}`
-    - **Text Body**: the values you want, such as `{{ Request.Form.Name }} ({{ Request.Form.Email }}) wrote: {{ Request.Form.Message }}`
+    - **Text body**: the values you want, such as `{{ Request.Form.Name }} ({{ Request.Form.Email }}) wrote: {{ Request.Form.Message }}`
 8. Click **Apply**.
-9. Click the circle next to **Done** on the **Send Email** activity, and choose **Http Redirect Task**.
+9. Click the circle next to **Done** on the **Send Email** activity, and choose **HTTP Redirect Task**.
 10. Set **Location** to the address of your thank-you page, such as `/thank-you`, and click **Apply**.
 11. Click **Publish**.
 12. Edit the page that holds the form, paste the URL from step 4 in the Form widget's **Action**, and publish the page.
 
-When a visitor sends the form, you get the email and they see the thank-you page. `{{ Request.Form.Name }}` is the value of the field whose **HTML Name** is `Name`. To make fields required and show errors, add the validation tasks described in [Forms](forms.md#handle-what-visitors-send) between the event and the email.
+When a visitor sends the form, you get the email and they see the thank-you page. `{{ Request.Form.Name }}` is the value of the field whose **HTML name** is `Name`. To make fields required and show errors, add the validation tasks described in [Forms](forms.md#handle-what-visitors-send) between the event and the email.
 
 !!! note
     The **Email Task** also has a **Failed** outcome, followed when the email can't be sent (for example when no email provider is set up). Connect it to a redirect too, or the visitor gets an empty page when sending fails.
@@ -143,12 +143,12 @@ When a visitor sends the form, you get the email and they see the thank-you page
 **Run…** in the toolbar runs the published version, without waiting for the real event.
 
 - For a workflow that starts with **Started By Workflow Event**, fill in the values of its input variables.
-- For a workflow that starts with an **Http Request Event**, the dialog sends a request as a browser would. It lists the **Query string parameters** and **Form fields** the workflow reads (such as `Name`), each with a value box. **Add a value** sends another one. For POST, choose **Form fields** or **JSON or text** for the body.
+- For a workflow that starts with an **HTTP Request Event**, the dialog sends a request as a browser would. It lists the **Query string parameters** and **Form fields** the workflow reads (such as `Name`), each with a value box. **Add a value** sends another one. For POST, choose **Form fields** or **JSON or text** for the body.
 
 Click **Run**. The **Result** shows the **Response** and the **Instance** status; **Open the instance** shows what it did.
 
 !!! warning "Antiforgery tokens"
-    The **Run…** dialog doesn't send an antiforgery token. A workflow whose **Http Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
+    The **Run…** dialog doesn't send an antiforgery token. A workflow whose **HTTP Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
 
 Other events can't be run from the dialog: they start the workflow when what they wait for happens.
 
@@ -161,7 +161,7 @@ Open **Instances** from the designer's toolbar or the workflow's row, or the **I
 - Each row shows the instance's id, its status, the version it runs on, and when it was created. **Restart** runs it again from its start with the same input; **Delete** deletes it.
 - Tick rows and use **Actions**: **Retry** runs faulted instances again from the activity that faulted, **Cancel** aborts instances that haven't finished, **Delete** deletes them.
 
-Click an instance to open its page. The **Workflow** tab shows the **Workflow ID**, **Created** date, **Status**, **Correlation ID** (the content item or user it's about, if any) and, for a faulted one, the **Fault Message**. Below, the designer shows the workflow read-only: the activities and connections the instance ran are highlighted, and the activities it waits on are marked **Blocking**. Its **Journal** tab lists the activities it ran, in order, with their status (**Completed**, **Waiting**, **Faulted**, **Failed**, **Retrying**); select an activity to see, on its **Runs** tab, what it evaluated and changed (when **Record activity data** is on). A faulted activity offers **Retry from here**. The **State** tab shows the raw data of the instance.
+Click an instance to open its page. The **Workflow** tab shows the **Workflow ID**, **Created** date, **Status**, **Correlation ID** (the content item or user it's about, if any) and, for a faulted one, the **Fault message**. Below, the designer shows the workflow read-only: the activities and connections the instance ran are highlighted, and the activities it waits on are marked **Blocking**. Its **Journal** tab lists the activities it ran, in order, with their status (**Completed**, **Waiting**, **Faulted**, **Failed**, **Retrying**); select an activity to see, on its **Runs** tab, what it evaluated and changed (when **Record activity data** is on). A faulted activity offers **Retry from here**. The **State** tab shows the raw data of the instance.
 
 ## Choose an activity
 

@@ -9,14 +9,14 @@
     <div class="btn-group action-bar-secondary">
         <div class="input-group">
             <input asp-for="ScheduledArchiveLocalDateTime" type="datetime-local" class="form-control content-preview-select" />
-            <button class="btn btn-outline-primary text-nowrap btn-archive-later" type="submit" name="submit.Publish" value="submit.ArchiveLater">@T["Archive Later"]</button>
+            <button class="btn btn-outline-primary text-nowrap btn-archive-later" type="submit" name="submit.Publish" value="submit.ArchiveLater">@T["Archive later"]</button>
         </div>
     </div>
 
     @if (Model.ScheduledArchiveUtc.HasValue)
     {
         <div class="btn-group action-bar-secondary">
-            <button class="btn btn-warning text-nowrap btn-archive-later" type="submit" name="submit.Publish" value="submit.CancelArchiveLater">@T["Cancel Archive Later"]</button>
+            <button class="btn btn-warning text-nowrap btn-archive-later" type="submit" name="submit.Publish" value="submit.CancelArchiveLater">@T["Cancel archive later"]</button>
         </div>
     }
 }

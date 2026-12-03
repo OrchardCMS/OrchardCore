@@ -170,7 +170,7 @@ public sealed class WorkflowDesignerController : Controller
 
         if (run.Mode != WorkflowDesignerRun.InputsMode)
         {
-            return Problem(title: S["Only a published workflow that starts with Started by Workflow runs with inputs."], statusCode: StatusCodes.Status400BadRequest);
+            return Problem(title: S["Only a published workflow that starts with 'Started by Workflow' runs with inputs."], statusCode: StatusCodes.Status400BadRequest);
         }
 
         // As the other ways to start an instance do, a singleton is checked and started under the lock of its type.

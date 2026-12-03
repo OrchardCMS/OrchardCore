@@ -29,11 +29,11 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="MetadataAddress">
-    <label asp-for="MetadataAddress" class="ocat-label">@T["OpenID Connect Metadata Address"]</label>
+    <label asp-for="MetadataAddress" class="ocat-label">@T["OpenID Connect metadata address"]</label>
     <div class="ocat-end">
         <input asp-for="MetadataAddress" class="form-control" />
         <span asp-validation-for="MetadataAddress"></span>
-        <span class="hint">@T["The well-formed URI for the OpenID Connect Metadata Address endpoint. This is intended for advanced scenarios where metadata is not available from the standard authority endpoint. Note: This option cannot be used with a Tenant configuration, and HTTPS is strongly recommended."]</span>
+        <span class="hint">@T["The well-formed URI for the OpenID Connect Metadata Address endpoint. This is intended for advanced scenarios where metadata is not available from the standard authority endpoint. Note: This option cannot be used with a tenant configuration, and HTTPS is strongly recommended."]</span>
     </div>
 </div>
 

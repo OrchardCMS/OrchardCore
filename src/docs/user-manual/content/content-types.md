@@ -30,21 +30,21 @@ Open **Design → Content Definition → Content Types**. Each row shows the typ
 Each row has these buttons:
 
 - **Create New ...**: creates a content item of that type. Shown only when the type is **Creatable**.
-- **List Items**: opens the content items of that type.
+- **List items**: opens the content items of that type.
 - **Edit**: opens the content type editor.
 - **Delete**: deletes the type. The button is disabled for system-defined types, which the site needs to work.
 
 ## Create a content type
 
 1. Open **Design → Content Definition → Content Types** and click **Create new type**.
-2. Type the **Display Name**, for example *Event*. The **Technical Name** fills in by itself as you type.
-3. Change the **Technical Name** if you want, then click **Create**.
-4. The **Add Parts** screen opens. Tick the parts the type needs (see [Add parts](#add-parts-to-a-content-type)) and click **Add Selected Parts**, or click **Cancel** to go straight to the type editor.
+2. Type the **Display name**, for example *Event*. The **Technical name** fills in by itself as you type.
+3. Change the **Technical name** if you want, then click **Create**.
+4. The **Add Parts** screen opens. Tick the parts the type needs (see [Add parts](#add-parts-to-a-content-type)) and click **Add selected parts**, or click **Cancel** to go straight to the type editor.
 
 | Field | What it does |
 | --- | --- |
-| **Display Name** | Required. The name shown on screens, for example in the **New** menu. It must be different from the display name of every other type. |
-| **Technical Name** | Required. The name the site uses internally, in templates and in web addresses of the admin. It must start with a letter, contain only letters and digits (no spaces, accents or punctuation), be unique, and not be a reserved name. You can't change it later. |
+| **Display name** | Required. The name shown on screens, for example in the **New** menu. It must be different from the display name of every other type. |
+| **Technical name** | Required. The name the site uses internally, in templates and in web addresses of the admin. It must start with a letter, contain only letters and digits (no spaces, accents or punctuation), be unique, and not be a reserved name. You can't change it later. |
 
 A new type is **Creatable**, **Listable**, **Draftable**, **Versionable** and **Securable**. It already has one part, named after the type, that holds the fields you add to the type.
 
@@ -56,12 +56,12 @@ Open **Design → Content Definition → Content Types** and click **Edit** on t
 
 | Setting | What it does |
 | --- | --- |
-| **Technical Name** | Read only. |
-| **Display Name** | Required. The name shown on screens. |
+| **Technical name** | Read only. |
+| **Display name** | Required. The name shown on screens. |
 | **Description** | Optional. A short explanation shown under the type in the content type list and in pickers. |
 | **Creatable** | Editors can create content items of this type from the admin: the type appears in the **New** menu and has a **Create** button. Untick it for types that are only created inside another item, such as blog posts inside a blog. |
 | **Listable** | Content items of this type appear in **Content → Content Items** and in its content type filter. |
-| **Draftable** | Editors can save a draft without publishing. When it is off, the editor has no **Save Draft** button. |
+| **Draftable** | Editors can save a draft without publishing. When it is off, the editor has no **Save draft** button. |
 | **Versionable** | The site keeps the earlier versions of a content item when it is published again. The [audit trail](audit-trail.md) uses these versions to compare and restore. |
 | **Securable** | The type gets its own permissions in the role editor (for example *Publish or unpublish Event for others*), so you can let a role edit one type but not another. See [Roles](../users/roles.md). |
 | **Stereotype** | Optional. Gives the type a special role. Pick one from the list or type it: **Widget** (a block placed in zones or inside a [flow](flows-and-bags.md)), **Menu Item**, **Custom Settings**, **Custom User Settings**, **DashboardWidget**. Leave it empty for ordinary content. It must start with a letter and contain only letters and digits. For some stereotypes, such as **Custom Settings**, some of the boxes above are hidden after you save. |
@@ -76,8 +76,8 @@ Open **Design → Content Definition → Content Types** and click **Edit** on t
 
 ![The Add Parts screen](images/add-parts.webp)
 
-1. Open the type editor and click **Add Parts** (under the list of parts).
-2. Tick each part you want and click **Add Selected Parts**. To add one part and set it up straight away, click **Add & Configure** on its row instead.
+1. Open the type editor and click **Add parts** (under the list of parts).
+2. Tick each part you want and click **Add selected parts**. To add one part and set it up straight away, click **Add & Configure** on its row instead.
 
 The list shows only the parts the type doesn't have yet and that can be attached to types.
 
@@ -85,8 +85,8 @@ The list shows only the parts the type doesn't have yet and that can be attached
 
 Some parts can be added more than once to the same type, each copy with its own name, for example two **Bag** parts called *Slides* and *Team*. These are **named parts**.
 
-1. In the type editor, click **Add Named Part**.
-2. Type the **Display Name** and the **Technical Name** (it fills in by itself), and optionally a **Description**.
+1. In the type editor, click **Add named part**.
+2. Type the **Display name** and the **Technical name** (it fills in by itself), and optionally a **Description**.
 3. Choose the part to add from the list.
 4. Click **Save**, or **Save & Configure** to open its settings.
 
@@ -96,23 +96,23 @@ Only parts marked **Reusable** are offered. When there are none, the screen says
 
 ![The Add Field screen](images/add-field.webp)
 
-1. Open the type editor and click **Add Field** (under the list of fields).
-2. Type the **Display Name**, for example *Start date*. The **Technical Name** fills in by itself.
-3. Pick the **Field Type**, for example **Date Time Field**.
+1. Open the type editor and click **Add field** (under the list of fields).
+2. Type the **Display name**, for example *Start date*. The **Technical name** fills in by itself.
+3. Pick the **Field type**, for example **Date Time Field**.
 4. Click **Save** to go back to the type, or **Save & Configure** to open the field's settings.
 
 | Field | What it does |
 | --- | --- |
-| **Display Name** | Required. The label editors see. It must be different from the other fields of the type. |
-| **Technical Name** | Required. Must start with a letter, contain only letters and digits, and be unique in the type. You can't change it later. |
-| **Field Type** | Required. The kind of value: text, number, date, media, link, content picker, and so on. The list depends on the features that are on. See [Fields](fields.md) for every field type. |
+| **Display name** | Required. The label editors see. It must be different from the other fields of the type. |
+| **Technical name** | Required. Must start with a letter, contain only letters and digits, and be unique in the type. You can't change it later. |
+| **Field type** | Required. The kind of value: text, number, date, media, link, content picker, and so on. The list depends on the features that are on. See [Fields](fields.md) for every field type. |
 
 ## Change a field's settings
 
 1. In the type editor, click **Edit** on the field's row.
-2. Change the **Display Name** if needed. The **Technical Name** is read only.
+2. Change the **Display name** if needed. The **Technical name** is read only.
 3. Set the options of the field type, such as **Required**, **Hint**, **Placeholder** or **Default value**. Each field type has its own options, described on the [Fields](fields.md) page.
-4. When the field type has several editors, pick one in **What type of editor should be used?** (for example **Standard**, **Multi-line**, **Email** or **Url** for a text field). Pick how it is shown on the site in **What type of display mode should be used?**.
+4. When the field type has several editors, pick one in **What type of editor should be used?** (for example **Standard**, **Multi-line**, **Email** or **URL** for a text field). Pick how it is shown on the site in **What type of display mode should be used?**.
 5. Click **Save**.
 
 The field settings may also show index options (**Include this element in the index**, ...), used by [site search](../search/site-search.md).
@@ -122,9 +122,9 @@ The field settings may also show index options (**Include this element in the in
 1. In the type editor, click **Edit** on the part's row.
 2. Change the options of the part, then click **Save**.
 
-The options depend on the part: for example the **Title** part has a **Behavior option**, **Render Title**, a **Pattern** and a **Placeholder**; the **List** part has a **Page Size** and **Contained Content Types**. The page of each part, listed in [Built-in parts](#built-in-parts), describes its settings. For a named part, you can also change its **Display Name** and **Description** here. Some parts also offer **What type of editor should be used?** and **What type of display mode should be used?**.
+The options depend on the part: for example the **Title** part has a **Behavior option**, **Render title**, a **Pattern** and a **Placeholder**; the **List** part has a **Page size** and **Contained content types**. The page of each part, listed in [Built-in parts](#built-in-parts), describes its settings. For a named part, you can also change its **Display name** and **Description** here. Some parts also offer **What type of editor should be used?** and **What type of display mode should be used?**.
 
-The part settings may also show **GraphQL** options (**Collapse**, **Prevent Field Name Collision**, **Hide**), which are for developers who read content through the GraphQL API, and index options used by site search.
+The part settings may also show **GraphQL** options (**Collapse**, **Prevent field name collision**, **Hide**), which are for developers who read content through the GraphQL API, and index options used by site search.
 
 The green banner at the top links to the **Part Definition**: settings there apply to the part on every type (see [Create a reusable part](#create-a-reusable-part)).
 
@@ -157,13 +157,13 @@ A part you build yourself is a group of fields you can add to several content ty
 
 1. Open **Design → Content Definition → Content Parts** and click **Create new part**.
 2. Type the **Name**, without spaces or special characters, for example *Address*, and click **Create**.
-3. The part editor opens. Fill in the settings below, add fields with **Add Field**, and click **Save**.
-4. Add the part to content types with **Add Parts** (or **Add Named Part** if you ticked **Reusable**).
+3. The part editor opens. Fill in the settings below, add fields with **Add field**, and click **Save**.
+4. Add the part to content types with **Add Parts** (or **Add named part** if you ticked **Reusable**).
 
 | Setting | What it does |
 | --- | --- |
-| **Technical Name** | Read only. |
-| **Display Name** | The name shown on screens. Leave it empty to use the technical name. |
+| **Technical name** | Read only. |
+| **Display name** | The name shown on screens. Leave it empty to use the technical name. |
 | **Description** | Optional. Shown next to the part in the **Add Parts** list. |
 | **Attachable** | The part can be added to content types. Tick it, or the part won't be offered in **Add Parts**. |
 | **Reusable** | The part can be added more than once to the same type, as a named part. |
@@ -195,7 +195,7 @@ Which parts are offered depends on the features that are on. The most common one
 | **Common** | Editors for the creation date and the owner of the item (see below). | |
 | **Sitemap** | Lets editors exclude the item from the sitemap or set its priority. | [Sitemaps](../search/sitemaps.md) |
 | **Form** and the form element parts | Turn items into forms and form elements. | [Forms](../forms-and-automation/forms.md) |
-| **LinkMenuItem**, **Content Menu Item**, **Html Menu Item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
+| **LinkMenuItem**, **Content Menu Item**, **HTML Menu Item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
 | **FacebookPlugin** | Meta (Facebook) social plugin widgets. | [Analytics and social](../settings/analytics-and-social.md) |
 | **Search Form Part** | A site search box. | [Site search](../search/site-search.md) |
 

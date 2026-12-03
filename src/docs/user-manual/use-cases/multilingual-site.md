@@ -48,9 +48,9 @@ Only content types with the **Localization** part can be translated. Add it to e
 
 1. Open **Design → Content Definition → Content Types**.
 2. Click **Edit** on **Page**.
-3. Click **Add Parts**.
+3. Click **Add parts**.
 4. Tick **Localization**.
-5. Click **Add Selected Parts**.
+5. Click **Add selected parts**.
 
 The part is added right away; there is nothing else to save. See [Content types](../content/content-types.md).
 
@@ -85,9 +85,9 @@ With **Content Culture Picker** on and more than one culture, **The Default Them
 
 | Screen | Setting | What it does |
 | --- | --- | --- |
-| **Settings → Localization → Content Culture Picker** | **Set Cookie** | Remembers the visitor's choice in a cookie. |
+| **Settings → Localization → Content Culture Picker** | **Set cookie** | Remembers the visitor's choice in a cookie. |
 | | **Homepage redirect** | When the page has no translation in the chosen culture, goes to the home page's translation instead of staying on the page. |
-| **Settings → Localization → Content Culture** | **Set Cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
+| **Settings → Localization → Content Culture** | **Set cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
 
 Whatever the cookie says, a translated page always shows in its own culture: the site takes the culture from the page being viewed.
 
@@ -108,7 +108,7 @@ To show a widget, such as a banner, only to visitors of one language:
 2. Type the layer's **Name**, such as *French*.
 3. Click **Create**.
 4. Click **Add** next to **Rules**.
-5. Click **Add** next to **Culture condition**.
+5. Click **Add** next to **Culture Condition**.
 6. Choose **Equals** in **Operation**.
 7. Type `fr-FR` in **Value**.
 8. Click **Create**.

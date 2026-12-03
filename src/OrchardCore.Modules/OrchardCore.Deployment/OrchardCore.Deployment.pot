@@ -68,7 +68,7 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Only zip or json files are supported."
+msgid "Only zip or JSON files are supported."
 msgstr ""
 
 #: Controllers/ImportController.cs
@@ -237,7 +237,7 @@ msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Display"
-msgid "Add Step"
+msgid "Add step"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
@@ -302,7 +302,7 @@ msgstr ""
 
 #: Views/DeploymentPlan/Index.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Index"
-msgid "Add Deployment Plan"
+msgid "Add deployment plan"
 msgstr ""
 
 #: Views/DeploymentPlan/Index.cshtml
@@ -317,7 +317,7 @@ msgstr ""
 
 #: Views/DeploymentPlanEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlanEntry.Buttons.SummaryAdmin"
-msgid "Manage Steps"
+msgid "Manage steps"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.DeploymentPlan.Name
@@ -364,12 +364,12 @@ msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.CustomFileDeploymentStep.Fields.Edit"
-msgid "File Content"
+msgid "File content"
 msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.CustomFileDeploymentStep.Fields.Edit"
-msgid "File Name"
+msgid "File name"
 msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Edit.cshtml
@@ -444,7 +444,7 @@ msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.JsonRecipeDeploymentStep.Fields.Edit"
-msgid "The json recipe."
+msgid "The JSON recipe."
 msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Summary.cshtml
@@ -454,7 +454,7 @@ msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.JsonRecipeDeploymentStep.Fields.Thumbnail"
-msgid "Exports a JSON Recipe."
+msgid "Exports a JSON recipe."
 msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Thumbnail.cshtml
@@ -474,12 +474,12 @@ msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStep.Fields.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStep.Fields.Edit"
-msgid "Recipe Name"
+msgid "Recipe name"
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Edit.cshtml

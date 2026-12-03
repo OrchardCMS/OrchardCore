@@ -16,7 +16,7 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
         Name = nameof(TaxonomyField);
 
         Field<ListGraphType<StringGraphType>, IEnumerable<string>>("termContentItemIds")
-            .Description(S["term content item ids"])
+            .Description(S["term content item IDs"])
             .PagingArguments()
             .Resolve(x =>
             {
@@ -24,7 +24,7 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
             });
 
         Field<StringGraphType, string>("taxonomyContentItemId")
-            .Description(S["taxonomy content item id"])
+            .Description(S["taxonomy content item ID"])
             .Resolve(x =>
             {
                 return x.Source.TaxonomyContentItemId;

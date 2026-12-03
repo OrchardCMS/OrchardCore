@@ -5,7 +5,7 @@
     var title = T["Features"];
     if (!string.IsNullOrEmpty(Model.Name))
     {
-        title = T["Features for {0} tenant", Model.Name];
+        title = T["Features for {0} Tenant", Model.Name];
     }
 
     var totalFeatures = Model.Features.Count();
@@ -31,7 +31,7 @@
                 <div class="col-auto">
                     <div class="dropdown">
                         <button class="btn btn-secondary dropdown-toggle" type="button" id="bulk-action-menu-button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            @T["Bulk Actions"]
+                            @T["Bulk actions"]
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="#" data-action="@nameof(FeaturesBulkAction.Disable)">@T["Disable"]</a></li>

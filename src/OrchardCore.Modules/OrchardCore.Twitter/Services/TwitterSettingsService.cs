@@ -67,7 +67,7 @@ public class TwitterSettingsService : ITwitterSettingsService
 
         if (string.IsNullOrWhiteSpace(settings.AccessTokenSecretSecretName) && string.IsNullOrWhiteSpace(settings.AccessTokenSecret))
         {
-            yield return new ValidationResult(S["Access Token Secret is required"], new string[] { nameof(settings.AccessTokenSecret) });
+            yield return new ValidationResult(S["The access token secret is required"], new string[] { nameof(settings.AccessTokenSecret) });
         }
     }
 }

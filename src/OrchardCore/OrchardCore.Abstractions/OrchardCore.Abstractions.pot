@@ -23,7 +23,7 @@ msgstr ""
 
 #: ProblemDetailsApiControllerExtensions.cs
 msgctxt "Microsoft.AspNetCore.Mvc.ProblemDetailsApiLocalization"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: ProblemDetailsApiControllerExtensions.cs
@@ -136,7 +136,7 @@ msgstr ""
 #. Dialog confirmation command, such as deleting a dashboard or marking notifications as read.
 #: Localization/CommonLocalizationSources.cs
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"
-msgid "Ok"
+msgid "OK"
 msgstr ""
 
 #. Command to remove a selection, relationship or editor row without deleting the referenced entity, such as removing a selection from a content picker or a link from an admin menu.
@@ -202,7 +202,7 @@ msgstr ""
 #. Accessible command label for opening or closing a dropdown menu, such as a content item's publishing actions or a media profile's save actions.
 #: Localization/CommonLocalizationSources.cs
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"
-msgid "Toggle Dropdown"
+msgid "Toggle dropdown"
 msgstr ""
 
 #. Affirmative response to a confirmation question, such as discarding a content draft or cancelling a data pipeline run.

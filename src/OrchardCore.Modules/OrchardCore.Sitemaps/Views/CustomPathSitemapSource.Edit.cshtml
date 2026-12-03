@@ -17,7 +17,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="ChangeFrequency">
-    <label asp-for="ChangeFrequency" class="ocat-label">@T["Change Frequency"] </label>
+    <label asp-for="ChangeFrequency" class="ocat-label">@T["Change frequency"] </label>
     <div class="ocat-end">
         <select asp-for="ChangeFrequency" class="form-select w-25" asp-items="Html.GetEnumSelectList<ChangeFrequency>()"></select>
         <span class="hint">@T["The default frequency with which this path is likely to change."]</span>

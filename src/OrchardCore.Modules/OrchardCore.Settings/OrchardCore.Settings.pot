@@ -83,12 +83,12 @@ msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "The Base url must be a fully qualified URL."
+msgid "The CDN base URL must be a fully qualified URL."
 msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "The CDN base url must be a fully qualified URL."
+msgid "The base URL must be a fully qualified URL."
 msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
@@ -157,7 +157,7 @@ msgstr ""
 
 #: Views/Settings-Cache.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Cache.Edit"
-msgid "Cache Mode"
+msgid "Cache mode"
 msgstr ""
 
 #: Views/Settings-Cache.Edit.cshtml
@@ -249,17 +249,17 @@ msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Resource Debug Mode"
+msgid "Resource debug mode"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Site CDN (Content Delivery Network) base url"
+msgid "Site CDN (content delivery network) base URL"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Use framework CDN (Content Delivery Network)"
+msgid "Use framework CDN (content delivery network)"
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
@@ -279,7 +279,7 @@ msgstr ""
 
 #: Views/Settings-Site.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Site.Edit"
-msgid "Base url"
+msgid "Base URL"
 msgstr ""
 
 #: Views/Settings-Site.Edit.cshtml
@@ -309,7 +309,7 @@ msgstr ""
 
 #: Views/Settings-TimeZone.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-TimeZone.Edit"
-msgid "Default Time Zone"
+msgid "Default time zone"
 msgstr ""
 
 #: Views/Settings-TimeZone.Edit.cshtml

@@ -11,14 +11,14 @@
 {
     <div class="ocat-wrapper">
         <div class="ocat-end-offset">
-            <p class="alert alert-warning">@T["No export content to deployment target plans found. Create a deployment plan and add a Export content to deployment target step to it."]</p>
+            <p class="alert alert-warning">@T["No export content to deployment target plans found. Create a deployment plan and add an 'Export Content To Deployment Target' step to it."]</p>
         </div>
     </div>
 }
 else
 {
     <div class="ocat-limited-wrapper">
-        <label asp-for="ExportContentToDeploymentTargetPlanId" class="ocat-label">@T["Deployment Plan"]</label>
+        <label asp-for="ExportContentToDeploymentTargetPlanId" class="ocat-label">@T["Deployment plan"]</label>
         <div class="ocat-limited">
             <select asp-for="ExportContentToDeploymentTargetPlanId" class="form-select">
                 @foreach (var exportContentToDeploymentTargetPlan in exportContentToDeploymentTargetPlans)

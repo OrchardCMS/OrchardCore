@@ -58,7 +58,7 @@ Recipes that set up a whole site run only at setup, so on an existing site you b
 2. Create a **Blog Post** content type with the **Title**, **Autoroute** and **MarkdownBody** (or **HtmlBody**) parts.
 3. Add the fields you want to **Blog Post**, such as a **Media Field** for a banner image and **Taxonomy Field**s for tags and a category.
 4. Create a **Blog** content type with the **Title**, **Autoroute** and **List** parts.
-5. In the **List** part settings of **Blog**, tick **Blog Post** in **Contained Content Types**.
+5. In the **List** part settings of **Blog**, tick **Blog Post** in **Contained content types**.
 6. Open **Content → Content Items → New → Blog** to create a **Blog** content item.
 7. Click **Publish**.
 
@@ -94,7 +94,7 @@ The changes to the taxonomy go live only when you publish it. In the Blog recipe
 10. Click **Tags**, type in the search box, and click an existing tag. Repeat for each tag.
 11. Under **Category**, choose one category.
 12. Click **Preview** to see the post as visitors will, in a new tab.
-13. Click **Publish**. To keep working on it first, click **Save Draft** instead.
+13. Click **Publish**. To keep working on it first, click **Save draft** instead.
 
 With **Permalink** left empty, the address is made from the blog's address and the title, such as `/blog/my-first-trip`. Creating a new tag needs the *Manage taxonomies* permission; you can add as many tags as you like. See [Media library](../media/media-library.md) for choosing images and [Content preview](../content/preview.md) for the preview.
 
@@ -106,9 +106,9 @@ Scheduling needs the **Publish Later** part on the **Blog Post** content type. A
 
 1. Open **Design → Content Definition → Content Types**.
 2. Click **Edit** on **Blog Post**.
-3. Click **Add Parts**.
+3. Click **Add parts**.
 4. Tick **PublishLater**.
-5. Click **Add Selected Parts**.
+5. Click **Add selected parts**.
 
 The part is added right away; there is nothing else to save.
 
@@ -116,9 +116,9 @@ Then, to schedule a post:
 
 1. Create or edit the post as above.
 2. Next to the action buttons at the bottom, choose the date and time in the box beside **Publish Later**.
-3. Click **Publish Later**.
+3. Click **Publish later**.
 
-The post stays a draft until that time. The site checks for scheduled items every minute and publishes the post when its time comes. In the blog's list of posts, a scheduled post shows a clock badge with the time left; hover over it to see the exact date. To call it off, open the post and click **Cancel Publish Later**. See [Scheduling](../content/scheduling.md).
+The post stays a draft until that time. The site checks for scheduled items every minute and publishes the post when its time comes. In the blog's list of posts, a scheduled post shows a clock badge with the time left; hover over it to see the exact date. To call it off, open the post and click **Cancel publish later**. See [Scheduling](../content/scheduling.md).
 
 !!! note
     The date and time are in your own time zone if your profile has one, otherwise in the site's time zone. Scheduled publishing relies on the site's background tasks; if they are turned off in **Tools → Background Tasks**, nothing gets published on time. See [Background tasks](../settings/background-tasks.md).
@@ -129,7 +129,7 @@ With the Blog recipe the blog is the home page, so the **Home** link already ope
 
 1. Open **Content → Menus**. (The admin menu also has a **Main Menu** entry.)
 2. Click **Edit** on **Main Menu**.
-3. Click **Add Menu Item**.
+3. Click **Add menu item**.
 4. Click **Add** next to **Content Menu Item**.
 5. Type the link text in **Name**, for example *Blog*.
 6. In **Selected Content Item**, choose the **Blog** item.
@@ -137,7 +137,7 @@ With the Blog recipe the blog is the home page, so the **Home** link already ope
 8. Back on the menu, drag the item to where it should appear.
 9. Click **Publish**.
 
-Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link Menu Item** works too: type the blog's address in **Url**, such as `~/blog`. See [Menus](../design/menus.md).
+Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link Menu Item** works too: type the blog's address in **URL**, such as `~/blog`. See [Menus](../design/menus.md).
 
 ## Share the RSS feed
 

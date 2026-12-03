@@ -51,8 +51,8 @@ public sealed partial class TextFieldSettingsDriver : ContentPartFieldDefinition
             model.Types = new List<SelectListItem>
             {
                 new(S["Editable"], nameof(FieldBehaviorType.Editable)),
-                new(S["Generated Hidden"], nameof(FieldBehaviorType.GeneratedHidden)),
-                new(S["Generated Disabled"], nameof(FieldBehaviorType.GeneratedDisabled)),
+                new(S["Generated hidden"], nameof(FieldBehaviorType.GeneratedHidden)),
+                new(S["Generated disabled"], nameof(FieldBehaviorType.GeneratedDisabled)),
             };
         }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
     }

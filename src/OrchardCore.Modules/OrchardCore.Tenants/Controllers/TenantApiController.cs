@@ -257,7 +257,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!shellSettings.IsRunning())
         {
-            return BadRequest(S["You can only disable a Running tenant."]);
+            return BadRequest(S["You can only disable a running tenant."]);
         }
 
         await _shellHost.UpdateShellSettingsAsync(shellSettings.AsDisabled());
@@ -287,7 +287,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!shellSettings.IsDisabled())
         {
-            return BadRequest(S["You can only enable a Disabled tenant."]);
+            return BadRequest(S["You can only enable a disabled tenant."]);
         }
 
         await _shellHost.UpdateShellSettingsAsync(shellSettings.AsRunning());

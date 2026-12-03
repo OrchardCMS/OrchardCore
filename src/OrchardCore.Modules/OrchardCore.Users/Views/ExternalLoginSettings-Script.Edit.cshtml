@@ -22,7 +22,7 @@
 
 <div class="ocat-wrapper" asp-validation-class-for="SyncPropertiesScript" id="SyncRolesScript_wrapper">
     <div class="ocat-end-offset">
-        <button type="button" class="btn btn-secondary mb-2" onclick="resetScript()">@T["Reset Script"]</button>
+        <button type="button" class="btn btn-secondary mb-2" onclick="resetScript()">@T["Reset script"]</button>
         <div id="@Html.IdFor(x => x.SyncPropertiesScript)_editor" asp-for="Text" style="min-height: 400px;" class="form-control external-login-script-editor"></div>
         <textarea asp-for="SyncPropertiesScript" hidden class="external-login-script-value">@Html.Raw(Model.SyncPropertiesScript)</textarea>
     </div>

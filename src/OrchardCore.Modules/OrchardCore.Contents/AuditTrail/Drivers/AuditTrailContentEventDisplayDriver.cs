@@ -83,7 +83,7 @@ public sealed class AuditTrailContentEventDisplayDriver : AuditTrailEventSection
                     m.Previous = previous.ToString();
                     m.Current = current.ToString();
                 }
-            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "5").Card(S["Content Item Info"], "5")),
+            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "5").Card(S["Content item info"], "5")),
             Initialize<AuditTrailContentEventDetailViewModel>("AuditTrailContentEventDiff_DetailAdmin", async m =>
             {
                 BuildSummaryViewModel(m, auditTrailEvent, contentEvent, descriptor, latestVersionId);

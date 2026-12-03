@@ -3,7 +3,7 @@
 @model ModelViewModel
 
 <zone Name="Title">
-    <breadcrumb name="IndexesCreate" title="@T["New '{0}' index", Model.DisplayName]">
+    <breadcrumb name="IndexesCreate" title="@T["New '{0}' Index", Model.DisplayName]">
         <breadcrumb-item id="Indexes" action="Index" controller="Admin" area="OrchardCore.Indexing" permission="@IndexingPermissions.ManageIndexes.Name">@T["Indexes"]</breadcrumb-item>
     </breadcrumb>
 </zone>

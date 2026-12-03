@@ -84,7 +84,7 @@
         @if (Model.ValidTwoFactorProviders.Count > 1)
         {
             <form method="post" asp-action="Index" asp-controller="TwoFactorAuthentication">
-                <label asp-for="PreferredProvider" class="form-label">@T["Preferred Two-Factor Method"]</label>
+                <label asp-for="PreferredProvider" class="form-label">@T["Preferred two-factor method"]</label>
                 <div class="d-flex gap-2">
                     <select asp-for="PreferredProvider" asp-items="Model.ValidTwoFactorProviders" class="form-select" required>
                         @if (string.IsNullOrEmpty(Model.PreferredProvider))
@@ -123,7 +123,7 @@
 
                 <div class="col p-3">
 
-                    <h4>@T["Recovery codes"]</h4>
+                    <h4>@T["Recovery Codes"]</h4>
                     <p class="mb-0">@T["Recovery codes can be used to access your account in the event you lose access to your device and cannot receive two-factor verification codes."]</p>
 
                     @if (Model.RecoveryCodesLeft == 0)

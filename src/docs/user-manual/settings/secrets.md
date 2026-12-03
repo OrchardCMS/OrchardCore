@@ -27,7 +27,7 @@ Secrets live in a **store**:
 
 ## Add a secret
 
-1. Open **Tools → Security → Secrets** and click **Add Secret**.
+1. Open **Tools → Security → Secrets** and click **Add secret**.
 2. In **Select Secret Type**, click **Create** next to the type you need (see the table below).
 3. Type a **Name**. Pick a clear name, such as `Smtp.Password` or `Payment.ApiKey`. It can't be changed later.
 4. If more than one store is available, pick the **Store**.
@@ -65,11 +65,11 @@ These settings can use secrets:
 
 | Settings | Credential |
 | --- | --- |
-| [Email](email.md): SMTP and Azure Communication Services | **Password**, **Connection String** |
-| [SMS](sms.md): Twilio and Azure Communication Services | **Auth Token**, **Connection String** |
+| [Email](email.md): SMTP and Azure Communication Services | **Password**, **Connection string** |
+| [SMS](sms.md): Twilio and Azure Communication Services | **Auth token**, **Connection string** |
 | [External sign-in](../users/external-sign-in.md): GitHub, Google, Microsoft, OpenID Connect client | The app or client secret |
-| [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret Key**, **API secret key**, **Access Token Secret** |
-| [Site search](../search/site-search.md): Azure AI Search | **Api Key** |
+| [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret key**, **API secret key**, **Access token secret** |
+| [Site search](../search/site-search.md): Azure AI Search | **API key** |
 
 With the **OpenID Connect Secrets** feature on, the OpenID Connect server can also take its signing and encryption keys from secrets. See [OpenID Connect server](../users/openid-server.md).
 
@@ -83,7 +83,7 @@ If you set up email, SMS or sign-in providers before using secrets, their creden
 2. Check the credentials to move.
 3. Next to each one, check or change the **Secret name**.
 4. Pick the **Destination store**.
-5. Click **Move to Secrets**.
+5. Click **Move to secrets**.
 
 The settings then point to the new secrets and no longer keep the values. If a secret with the same name already exists, or a value can't be read, that credential is left unchanged and the screen tells you why. When nothing is left to move, the screen says *Nothing to migrate!*
 

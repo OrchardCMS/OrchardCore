@@ -17,7 +17,7 @@ Orchard Core provides two related preview workflows:
 
 | Workflow | Where to start | Content that is rendered |
 | --- | --- | --- |
-| Preview a saved draft | Select **Preview Draft** for an item in the content items list | The latest version already stored by the Contents module |
+| Preview a saved draft | Select **Preview draft** for an item in the content items list | The latest version already stored by the Contents module |
 | Live preview | Select **Preview** while creating or editing an item | The current, unsaved values in the editor form |
 
 Live preview opens a separate window. Keep the content editor open while using it. Changes from

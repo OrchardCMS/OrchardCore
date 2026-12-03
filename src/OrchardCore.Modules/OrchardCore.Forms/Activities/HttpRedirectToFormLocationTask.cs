@@ -25,7 +25,7 @@ public class HttpRedirectToFormLocationTask : TaskActivity<HttpRedirectToFormLoc
         S = stringLocalizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectToFormLocationTask>("Http Redirect To Form Location Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectToFormLocationTask>("HTTP Redirect To Form Location Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

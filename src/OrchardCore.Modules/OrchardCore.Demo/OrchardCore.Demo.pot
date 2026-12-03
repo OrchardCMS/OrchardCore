@@ -83,7 +83,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Demo.Permissions"
-msgid "Access to Demo API "
+msgid "Access to demo API "
 msgstr ""
 
 #: Permissions.cs
@@ -105,10 +105,10 @@ msgstr ""
 
 #: Views/UserProfile.Edit.cshtml
 msgctxt "OrchardCore.Demo.Views.UserProfile.Edit"
-msgid "First Name"
+msgid "First name"
 msgstr ""
 
 #: Views/UserProfile.Edit.cshtml
 msgctxt "OrchardCore.Demo.Views.UserProfile.Edit"
-msgid "Last Name"
+msgid "Last name"
 msgstr ""

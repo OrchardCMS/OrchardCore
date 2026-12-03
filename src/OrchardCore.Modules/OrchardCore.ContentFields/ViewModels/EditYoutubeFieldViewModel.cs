@@ -7,7 +7,7 @@ namespace OrchardCore.ContentFields.ViewModels;
 
 public class EditYoutubeFieldViewModel
 {
-    [DataType(DataType.Url, ErrorMessage = "The field only accepts Urls")]
+    [DataType(DataType.Url, ErrorMessage = "The field only accepts URLs")]
     public string RawAddress { get; set; }
 
     public string EmbeddedAddress { get; set; }

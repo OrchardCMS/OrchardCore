@@ -48,7 +48,7 @@ msgstr ""
 
 #: SecurityPermissions.cs
 msgctxt "OrchardCore.Security.SecurityPermissions"
-msgid "Manage Security Headers Settings"
+msgid "Manage security headers settings"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
@@ -63,57 +63,57 @@ msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Child Source"
+msgid "Child source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Connect Source"
+msgid "Connect source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Default Source"
+msgid "Default source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Font Source"
+msgid "Font source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Form Action"
+msgid "Form action"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Frame Ancestors"
+msgid "Frame ancestors"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Frame Source"
+msgid "Frame source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Image Source"
+msgid "Image source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Manifest Source"
+msgid "Manifest source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Media Source"
+msgid "Media source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Object Source"
+msgid "Object source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
@@ -123,17 +123,17 @@ msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Script Source"
+msgid "Script source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
-msgid "Style Source"
+msgid "Style source"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings.Edit"
-msgid "Enable Sandbox"
+msgid "Enable sandbox"
 msgstr ""
 
 #: Views/ContentSecurityPolicySettings.Edit.cshtml
@@ -143,7 +143,7 @@ msgstr ""
 
 #: Views/ContentSecurityPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings.Edit"
-msgid "Upgrade Insecure Requests"
+msgid "Upgrade insecure requests"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -158,7 +158,7 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Ambient Light Sensor"
+msgid "Ambient light sensor"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -183,27 +183,27 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Display Capture"
+msgid "Display capture"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Document Domain"
+msgid "Document domain"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Encrypted Media"
+msgid "Encrypted media"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Full Screen"
+msgid "Full screen"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Game Pad"
+msgid "Game pad"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -218,12 +218,12 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Layout Animations"
+msgid "Layout animations"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Legacy ImageFormat"
+msgid "Legacy image format"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -248,7 +248,7 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Oversized Images"
+msgid "Oversized images"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -258,12 +258,12 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Picture In Picture"
+msgid "Picture in picture"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Public Key Retrieval"
+msgid "Public key retrieval"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -273,7 +273,7 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Screen Wake Lock"
+msgid "Screen wake lock"
 msgstr ""
 
 #. Column header: the feature is allowed for the origin of the site itself.
@@ -284,12 +284,12 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Speaker Selection"
+msgid "Speaker selection"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Synchronous XML Http Request"
+msgid "Synchronous XML HTTP request"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
@@ -299,22 +299,22 @@ msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Unoptimized Images"
+msgid "Unoptimized images"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Unsized Media"
-msgstr ""
-
-#: Views/PermissionsPolicySettings.Edit.cshtml
-msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
-msgid "Web Share"
+msgid "Unsized media"
 msgstr ""
 
 #: Views/PermissionsPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
 msgid "Web XR"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Web share"
 msgstr ""
 
 #: Views/ReferrerPolicySettings.Edit.cshtml
@@ -344,7 +344,7 @@ msgstr ""
 
 #: Views/ReferrerPolicySettings.Edit.cshtml
 msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
-msgid "Referrer Policy"
+msgid "Referrer policy"
 msgstr ""
 
 #: Views/ReferrerPolicySettings.Edit.cshtml

@@ -322,7 +322,7 @@ msgstr ""
 #: DataAnnotations/DataAnnotationsDefaultErrorMessages.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "The {0} field is not a valid fully-qualified http, https, or ftp URL."
+msgid "The {0} field is not a valid fully-qualified HTTP, HTTPS, or FTP URL."
 msgstr ""
 
 #. Format arguments: {0}

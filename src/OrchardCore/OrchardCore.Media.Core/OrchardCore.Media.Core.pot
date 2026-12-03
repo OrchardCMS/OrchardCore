@@ -57,52 +57,47 @@ msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage All Media Folders"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Asset Cache Folder"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Attached Media Fields Folder"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Media"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "Manage Media API authentication settings"
 msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Media For Others"
+msgid "Manage all media folders"
 msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Media Profiles"
+msgid "Manage asset cache folder"
 msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Own Media"
+msgid "Manage attached media fields folder"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media for others"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media profiles"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage own media"
 msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "Upload media file extensions requiring additional permission"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "View Media Options"
 msgstr ""
 
 #: MediaPermissions.cs
@@ -113,6 +108,11 @@ msgstr ""
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "View media content in the root folder"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "View media options"
 msgstr ""
 
 #: MediaPermissions.cs

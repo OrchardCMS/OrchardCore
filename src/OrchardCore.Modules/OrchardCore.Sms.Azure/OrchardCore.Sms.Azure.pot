@@ -75,7 +75,7 @@ msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
 msgctxt "OrchardCore.Sms.Azure.Services.AzureSmsProviderBase"
-msgid "The Azure Communication Provider is disabled."
+msgid "The Azure Communication provider is disabled."
 msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
@@ -95,7 +95,7 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
@@ -110,7 +110,7 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml

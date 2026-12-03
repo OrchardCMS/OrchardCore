@@ -15,13 +15,13 @@ The part is attachable and can be added to any content type. It stores the sched
 When editing an item that has the part:
 
 1. Enter a date and time in the **Publish Later** control in the editor actions.
-2. Select **Publish Later**.
+2. Select **Publish later**.
 
 This saves the latest version as a draft with its schedule; it does not publish the item immediately. For an item that already has a published version, that version remains live until the scheduled draft is published.
 
 The content item list also shows the scheduled publication time for items with an active schedule.
 
-To change the schedule, enter another value and save the draft. To remove it, clear the date and save, or select **Cancel Publish Later**.
+To change the schedule, enter another value and save the draft. To remove it, clear the date and save, or select **Cancel publish later**.
 
 ## Permissions
 

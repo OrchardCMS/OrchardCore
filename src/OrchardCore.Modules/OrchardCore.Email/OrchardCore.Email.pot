@@ -108,7 +108,7 @@ msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
-msgid "Reply To"
+msgid "Reply to"
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
@@ -233,12 +233,12 @@ msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "Html"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
@@ -253,7 +253,7 @@ msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
@@ -303,5 +303,5 @@ msgstr ""
 
 #: ViewModels/EmailTestViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Invalid Email."
+msgid "Invalid email."
 msgstr ""

@@ -43,7 +43,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.GitHub.Permissions"
-msgid "Manage GitHub Authentication settings"
+msgid "Manage GitHub authentication settings"
 msgstr ""
 
 #: Views/GithubAuthenticationSettings.Edit.cshtml

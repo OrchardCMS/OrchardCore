@@ -110,7 +110,7 @@ public sealed class SendByEmailStep : DataPipelineStepType<SendByEmailStep, Send
         }
 
         var emailService = context.Services?.GetService<IEmailService>()
-            ?? throw new DataPipelineDestinationException(S["Emails can't be sent: enable the Email feature."]);
+            ?? throw new DataPipelineDestinationException(S["Emails can't be sent: enable the 'Email' feature."]);
 
         var now = await DataPipelineFormulas.GetRunTimeAsync(context.Run);
         var fileNames = string.Join(", ", files.Select(file => file.FileName));

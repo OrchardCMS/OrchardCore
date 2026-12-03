@@ -22,10 +22,10 @@ Each custom settings screen is a content type with the **Custom Settings** stere
 ## Create a custom settings screen
 
 1. Open **Design → Content Definition → Content Types** and click **Create new type**.
-2. Type a **Display Name**, for example *Footer Settings*. The **Technical Name** is filled in for you (*FooterSettings*). Click **Create**.
+2. Type a **Display name**, for example *Footer Settings*. The **Technical name** is filled in for you (*FooterSettings*). Click **Create**.
 3. On the edit screen of the type, find the **Stereotype** box and type `CustomSettings`, or pick **Custom Settings** from the suggestions.
 4. Ignore **Creatable**, **Listable**, **Draftable** and **Versionable**: they don't apply to settings, and they are hidden once the type is saved with this stereotype.
-5. Click **Add Field** to add the fields you need, for example a **Text Field** named *Copyright* and a **Link Field** named *Privacy page*. You can also click **Add Parts** to add parts, such as **HtmlBody**.
+5. Click **Add field** to add the fields you need, for example a **Text Field** named *Copyright* and a **Link Field** named *Privacy page*. You can also click **Add parts** to add parts, such as **HtmlBody**.
 6. Click **Save**.
 
 Your screen appears in the admin menu under **Settings**, with the display name of the type, for example **Settings → Footer Settings**.

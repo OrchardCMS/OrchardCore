@@ -100,7 +100,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
-msgid "Add Shortcode Template"
+msgid "Add shortcode template"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -204,7 +204,7 @@ msgstr ""
 
 #: Views/ShortcodeTemplateGeneral.Edit.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
-msgid "Default Shortcode Value"
+msgid "Default shortcode value"
 msgstr ""
 
 #: Views/ShortcodeTemplateGeneral.Edit.cshtml

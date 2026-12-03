@@ -45,5 +45,5 @@ msgstr ""
 
 #: SmsPermissions.cs
 msgctxt "OrchardCore.Sms.SmsPermissions"
-msgid "Manage SMS Settings"
+msgid "Manage SMS settings"
 msgstr ""

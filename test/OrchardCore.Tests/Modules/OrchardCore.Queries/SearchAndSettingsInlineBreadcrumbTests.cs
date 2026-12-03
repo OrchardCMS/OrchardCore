@@ -37,8 +37,8 @@ public class SearchAndSettingsInlineBreadcrumbTests
         var pages = new[]
         {
             (Path: "Admin/Queries/Index", TrailClass: "breadcrumb-queries", Title: "Queries", IsList: true),
-            (Path: "Admin/Queries/Create/Sql", TrailClass: "breadcrumb-queries-create", Title: "New Sql query", IsList: false),
-            (Path: $"Admin/Queries/Edit/{Uri.EscapeDataString(queryName)}", TrailClass: "breadcrumb-queries-edit", Title: $"Edit '{queryName}' query", IsList: false),
+            (Path: "Admin/Queries/Create/Sql", TrailClass: "breadcrumb-queries-create", Title: "New Sql Query", IsList: false),
+            (Path: $"Admin/Queries/Edit/{Uri.EscapeDataString(queryName)}", TrailClass: "breadcrumb-queries-edit", Title: $"Edit '{queryName}' Query", IsList: false),
             (Path: "Admin/Queries/Sql/Query", TrailClass: "breadcrumb-queries-run", Title: "SQL Query", IsList: false),
         };
 
@@ -84,8 +84,8 @@ public class SearchAndSettingsInlineBreadcrumbTests
         var pages = new[]
         {
             (Path: "Admin/indexing", TrailClass: "breadcrumb-indexes", Title: "Indexes", IsList: true),
-            (Path: "Admin/indexing/create/Lucene/Content", TrailClass: "breadcrumb-indexes-create", Title: "New 'Content in Lucene' index", IsList: false),
-            (Path: $"Admin/indexing/edit/{indexId}", TrailClass: "breadcrumb-indexes-edit", Title: $"Edit '{indexName}' index", IsList: false),
+            (Path: "Admin/indexing/create/Lucene/Content", TrailClass: "breadcrumb-indexes-create", Title: "New 'Content in Lucene' Index", IsList: false),
+            (Path: $"Admin/indexing/edit/{indexId}", TrailClass: "breadcrumb-indexes-edit", Title: $"Edit '{indexName}' Index", IsList: false),
         };
 
         foreach (var (path, trailClass, title, isList) in pages)

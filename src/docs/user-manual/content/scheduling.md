@@ -13,7 +13,7 @@ Scheduling lets the site publish a content item for you at a set date and time, 
 
 | | |
 | --- | --- |
-| **Menu** | The **Publish Later** and **Archive Later** boxes at the bottom of the content editor |
+| **Menu** | The **Publish Later** and **Archive later** boxes at the bottom of the content editor |
 | **Permission** | Permission to publish the item: *Publish or unpublish own content* or *Publish or unpublish content for others* (or the same for one content type) |
 | **Feature** | **Publish Later** (`OrchardCore.PublishLater`), **Archive Later** (`OrchardCore.ArchiveLater`) |
 
@@ -26,19 +26,19 @@ Scheduling lets the site publish a content item for you at a set date and time, 
 
 1. Open the content item, or create it, and write its content.
 2. At the bottom of the editor, in the date and time box next to **Publish Later**, choose when the item should go live.
-3. Click **Publish Later**.
+3. Click **Publish later**.
 
 The item is saved as a draft, with the message *Your ... draft has been saved.* Visitors don't see it yet. In the content list, its row shows a clock badge with the time left; hover it to see *Scheduled to be published on* and the date. When the time comes, the site publishes the item.
 
 When the item is already published and you schedule changes, the current version stays on the site until the scheduled time, then your new version replaces it.
 
 !!! note
-    Saving the item in any way while the date box is filled in keeps or sets the schedule, for example with **Save Draft**. If you click **Publish**, the item goes live at once and the schedule no longer applies; clear the date first to avoid confusion.
+    Saving the item in any way while the date box is filled in keeps or sets the schedule, for example with **Save draft**. If you click **Publish**, the item goes live at once and the schedule no longer applies; clear the date first to avoid confusion.
 
 ## Change or cancel a scheduled publication
 
-- To change the time, choose another date and time and click **Publish Later** again.
-- To cancel, click **Cancel Publish Later**, which appears once a time is set. You can also clear the date and time box and save the draft.
+- To change the time, choose another date and time and click **Publish later** again.
+- To cancel, click **Cancel publish later**, which appears once a time is set. You can also clear the date and time box and save the draft.
 
 After you cancel, the item stays a draft until someone publishes it.
 
@@ -48,14 +48,14 @@ Archiving here means unpublishing: the item disappears from the site but stays i
 
 1. Open the content item.
 2. At the bottom of the editor, in the date and time box next to **Archive Later**, choose when the item should leave the site.
-3. Click **Archive Later**.
+3. Click **Archive later**.
 
 !!! warning "Archive Later also publishes"
-    **Archive Later** publishes the item at once, with the changes you made in the editor, then schedules it to be unpublished. Use it on an item that is ready to be seen. The same is true of **Cancel Archive Later**.
+    **Archive Later** publishes the item at once, with the changes you made in the editor, then schedules it to be unpublished. Use it on an item that is ready to be seen. The same is true of **Cancel archive later**.
 
 The row in the content list shows a box badge with the time left; hover it to see *Scheduled to be archived on* and the date. When the time comes, the site unpublishes the item.
 
-To change the time, choose another date and click **Archive Later** again. To cancel, click **Cancel Archive Later**, or clear the box and publish.
+To change the time, choose another date and click **Archive later** again. To cancel, click **Cancel archive later**, or clear the box and publish.
 
 !!! note
     If the item has unpublished changes (a draft) when the time comes, it isn't taken off the site. It is unpublished at the next check after the draft is published or discarded.
@@ -64,8 +64,8 @@ To change the time, choose another date and click **Archive Later** again. To ca
 
 A content type can have both parts, for example for a seasonal offer:
 
-1. Choose the start in the **Publish Later** box and click **Publish Later**. The item waits as a draft.
-2. After it goes live, open it again, choose the end in the **Archive Later** box and click **Archive Later**.
+1. Choose the start in the **Publish Later** box and click **Publish later**. The item waits as a draft.
+2. After it goes live, open it again, choose the end in the **Archive Later** box and click **Archive later**.
 
 Do it in this order: clicking **Archive Later** on the draft would publish it at once.
 
@@ -73,8 +73,8 @@ Do it in this order: clicking **Archive Later** on the draft would publish it at
 
 You enter the date and time in your own time zone, and the site shows them back in your time zone:
 
-- With the **User Time Zone** feature, the **Default Time Zone** of your user account, if you chose one (see [Signing in](../getting-started/signing-in.md)).
-- Otherwise, the **Default Time Zone** of the site, in **Settings → General** (see [General settings](../settings/general.md)).
+- With the **User Time Zone** feature, the **Default time zone** of your user account, if you chose one (see [Signing in](../getting-started/signing-in.md)).
+- Otherwise, the **Default time zone** of the site, in **Settings → General** (see [General settings](../settings/general.md)).
 - If neither is set, the time zone of the server.
 
 The schedule is stored as an exact moment, so it happens at the right time for everyone, wherever they are. Avoid times that don't exist or happen twice when clocks change for daylight saving time.
@@ -94,9 +94,9 @@ A scheduled publication works like a click on **Publish**: workflows, notificati
 | **Menu** | **Design → Content Definition → Content Types**, then **Edit** on the type |
 | **Permission** | *Edit content types.* |
 
-1. Turn on the **Publish Later** or **Archive Later** feature in **Tools → Features**, see [Features](../getting-started/features.md).
+1. Turn on the **Publish Later** or **Archive later** feature in **Tools → Features**, see [Features](../getting-started/features.md).
 2. Open **Design → Content Definition → Content Types** and click **Edit** on the content type.
-3. Click **Add Parts**, tick **PublishLater** or **ArchiveLater**, and click **Add Selected Parts**.
+3. Click **Add parts**, tick **PublishLater** or **ArchiveLater**, and click **Add selected parts**.
 
 The parts have no settings. See [Content types](content-types.md).
 

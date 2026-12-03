@@ -5,7 +5,7 @@
 {
     <div class="ocat-wrapper">
         <div class="ocat-end-offset">
-            <span class="hint">@T["The defaults suit most workflows. You can change these settings later, on the designer's Workflow tab."]</span>
+            <span class="hint">@T["The defaults suit most workflows. You can change these settings later, on the designer's 'Workflow' tab."]</span>
         </div>
     </div>
 }
@@ -31,7 +31,7 @@
             <option value="@WorkflowInstanceLimit.One">@T["One at a time"]</option>
             <option value="@WorkflowInstanceLimit.OnePerCorrelation">@T["One per correlated item"]</option>
         </select>
-        <span class="hint">@T["With one at a time, an event doesn't start an instance while another instance waits. With one per correlated item, it doesn't start one while an instance for the same item waits, such as the same content item or user, when the event starting it has a correlation id."]</span>
+        <span class="hint">@T["With one at a time, an event doesn't start an instance while another instance waits. With one per correlated item, it doesn't start one while an instance for the same item waits, such as the same content item or user, when the event starting it has a correlation ID."]</span>
     </div>
 </div>
 
@@ -40,7 +40,7 @@
         <div class="form-check">
             <input asp-for="IsActivity" type="checkbox" class="form-check-input">
             <label class="form-check-label" asp-for="IsActivity">@T["Usable as an activity"]</label>
-            <span class="hint dashed">@T["Check to let other workflows run this one with the Execute Workflow task. Its variables marked as inputs and outputs are what they pass and get back."]</span>
+            <span class="hint dashed">@T["Check to let other workflows run this one with the 'Execute Workflow' task. Its variables marked as inputs and outputs are what they pass and get back."]</span>
         </div>
     </div>
 </div>
@@ -52,7 +52,7 @@
             <option value="@WorkflowBranchingMode.FirstOnly">@T["Follow the first transition only"]</option>
             <option value="@WorkflowBranchingMode.All">@T["Follow every transition"]</option>
         </select>
-        <span class="hint">@T["Follow every transition to run several branches from one outcome without a Fork activity. With the first transition only, the other transitions of an outcome are ignored."]</span>
+        <span class="hint">@T["Follow every transition to run several branches from one outcome without a 'Fork' activity. With the first transition only, the other transitions of an outcome are ignored."]</span>
     </div>
 </div>
 

@@ -91,12 +91,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "You can only disable a Running tenant."
+msgid "You can only disable a running tenant."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "You can only enable a Disabled tenant."
+msgid "You can only enable a disabled tenant."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -126,7 +126,7 @@ msgstr ""
 
 #: Controllers/FeatureProfilesController.cs
 msgctxt "OrchardCore.Tenants.Controllers.FeatureProfilesController"
-msgid "Invalid json supplied."
+msgid "Invalid JSON supplied."
 msgstr ""
 
 #. Format arguments: {0}: tenantName
@@ -199,12 +199,12 @@ msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "You can only disable a Running tenant."
+msgid "You can only disable a running tenant."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "You can only enable a Disabled tenant."
+msgid "You can only enable a disabled tenant."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
@@ -290,6 +290,11 @@ msgstr ""
 
 #: Services/TenantValidator.cs
 msgctxt "OrchardCore.Tenants.Services.TenantValidator"
+msgid "The URL prefix can not contain more than one segment."
+msgstr ""
+
+#: Services/TenantValidator.cs
+msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The existing tenant to be validated was not found."
 msgstr ""
 
@@ -343,11 +348,6 @@ msgstr ""
 #: Services/TenantValidator.cs
 msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The tenant name is mandatory."
-msgstr ""
-
-#: Services/TenantValidator.cs
-msgctxt "OrchardCore.Tenants.Services.TenantValidator"
-msgid "The url prefix can not contain more than one segment."
 msgstr ""
 
 #. Workflow outcome indicating that the activity disabled a tenant; not a current-state badge.
@@ -404,7 +404,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Index"
-msgid "Add Tenant"
+msgid "Add tenant"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -503,7 +503,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Index"
-msgid "Add Feature Profile"
+msgid "Add feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
@@ -573,7 +573,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskFeatures.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskFeatures.Fields.Edit"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -600,7 +600,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskSetup.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -630,7 +630,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskUrl.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskUrl.Fields.Edit"
-msgid "Url Prefix"
+msgid "URL prefix"
 msgstr ""
 
 #: Views/Items/DisableTenantTask.Fields.Design.cshtml
@@ -752,7 +752,7 @@ msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTaskDatabase.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
@@ -807,7 +807,7 @@ msgstr ""
 
 #: Views/ProfileFeatureTags.cshtml
 msgctxt "OrchardCore.Tenants.Views.ProfileFeatureTags"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/ShellSettingsEntry.Category.SummaryAdmin.cshtml
@@ -829,7 +829,7 @@ msgstr ""
 
 #: Views/ShellSettingsEntry.Description.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Tenants.Views.ShellSettingsEntry.Description.SummaryAdmin"
-msgid "Url host"
+msgid "URL host"
 msgstr ""
 
 #: Views/ShellSettingsEntry.Recipe.SummaryAdmin.cshtml
@@ -936,7 +936,7 @@ msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Optionally specify which presets should be used for the Setup experience."
+msgid "Optionally specify which presets should be used for the setup experience."
 msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
@@ -951,12 +951,12 @@ msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Schema"
+msgid "Table schema"
 msgstr ""
 
 #. Format arguments: {0}: provider.SampleConnectionString, selectedProvider?.SampleConnectionString
@@ -1003,7 +1003,7 @@ msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantUrl.Edit"
-msgid "Url Prefix"
+msgid "URL prefix"
 msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml

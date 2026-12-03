@@ -54,7 +54,7 @@
                     <label class="ocat-label" for="filter-select">@T["Category"]</label>
                     <div class="ocat-end">
                         <select id="filter-select" class="form-select" v-model="categoryFilter">
-                            <option value="">@T["All Categories"]</option>
+                            <option value="">@T["All categories"]</option>
                             <option v-for="provider in providers" :key="provider.name" :value="provider.name">
                                 {{ provider.name }}
                             </option>

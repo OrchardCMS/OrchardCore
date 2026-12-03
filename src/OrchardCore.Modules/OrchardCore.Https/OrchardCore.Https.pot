@@ -18,12 +18,12 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Https.DeploymentStartup"
-msgid "Exports the Https settings."
+msgid "Exports the HTTPS settings."
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Https.DeploymentStartup"
-msgid "Https settings"
+msgid "HTTPS settings"
 msgstr ""
 
 #: Drivers/HttpsSettingsDisplayDriver.cs
@@ -58,17 +58,17 @@ msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "Require HTTPS Permanent"
-msgstr ""
-
-#: Views/HttpsSettings.Edit.cshtml
-msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
 msgid "Require HTTPS for all requests"
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "SSL Port"
+msgid "Require HTTPS permanent"
+msgstr ""
+
+#: Views/HttpsSettings.Edit.cshtml
+msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
+msgid "SSL port"
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml

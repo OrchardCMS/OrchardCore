@@ -65,13 +65,13 @@ Every person who signs in has a user account. This page explains how to add and 
 
 ## Add a user
 
-1. Open **Access Control > Users** and click **Add User**.
+1. Open **Access Control > Users** and click **Add user**.
 2. Type the **User name** and the **Email**.
 3. Click **Save**.
 ```
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
-- Write one action per step, and bold the exact labels shown on screen. Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
+- Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
 - List the related Technical Manual pages in `technical_manual`, as paths relative to `src/docs/`. A build hook (`.scripts/docs/manuals.py`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those Technical Manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
 - Add the page to the `User Manual` section of the `nav` in `mkdocs.yml`, in the section that matches the job, and use the page title as its nav title.

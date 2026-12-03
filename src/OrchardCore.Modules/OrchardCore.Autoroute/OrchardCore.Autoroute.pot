@@ -125,12 +125,12 @@ msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
-msgid "The url of the content item. It will be automatically generated."
+msgid "The URL of the content item. It will be automatically generated."
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
-msgid "The url of the content item. Leave empty to auto-generate it."
+msgid "The URL of the content item. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
@@ -190,7 +190,7 @@ msgstr ""
 
 #: Views/AutoroutePartSettings.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePartSettings.Edit"
-msgid "The pattern used to render the custom url of this content type. With Liquid support."
+msgid "The pattern used to render the custom URL of this content type. With Liquid support."
 msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml

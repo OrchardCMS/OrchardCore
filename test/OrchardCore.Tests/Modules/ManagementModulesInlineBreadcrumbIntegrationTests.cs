@@ -27,7 +27,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
     [InlineData("OrchardCore.BackgroundTasks", "Admin/BackgroundTasks", "breadcrumb-background-tasks", "Background Tasks", null, null)]
     [InlineData("OrchardCore.DataLocalization", "Admin/DataLocalization/Statistics", "breadcrumb-dynamic-translations-statistics", "Statistics", "Dynamic Translations", "Admin/DataLocalization/Index")]
     [InlineData("OrchardCore.Media", "Admin/MediaProfiles/Create", "breadcrumb-media-profiles-create", "Create Media Profile", "Media Profiles", "Admin/MediaProfiles")]
-    [InlineData("OrchardCore.OpenId.Management", "Admin/OpenId/Scope/Create", "breadcrumb-open-id-scopes-create", "Create a new scope", "Scopes", "Admin/OpenId/Scope")]
+    [InlineData("OrchardCore.OpenId.Management", "Admin/OpenId/Scope/Create", "breadcrumb-open-id-scopes-create", "Create a New Scope", "Scopes", "Admin/OpenId/Scope")]
     [InlineData("OrchardCore.Placements", "Admin/Placements/Create", "breadcrumb-placements-edit", "Create Placement", "Placements", "Admin/Placements")]
     [InlineData("OrchardCore.Placements", "Admin/Placements/Edit/BreadcrumbTest", "breadcrumb-placements-edit", "Edit Placement", "Placements", "Admin/Placements")]
     [InlineData("OrchardCore.Users", "Admin/Users/Create", "breadcrumb-users-create", "Create User", "Users", "Admin/Users/Index")]
@@ -184,7 +184,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
         using var document = new HtmlParser().ParseDocument(
             await GetPageAsync(context, $"Admin/UrlRewriting/Edit/{ruleId}"));
 
-        AssertBreadcrumb(context, document, "breadcrumb-url-rewriting-edit", $"Edit '{ruleName}' rule", showBreadcrumb, "URL Rewriting Rules", "Admin/UrlRewriting/Index");
+        AssertBreadcrumb(context, document, "breadcrumb-url-rewriting-edit", $"Edit '{ruleName}' Rule", showBreadcrumb, "URL Rewriting Rules", "Admin/UrlRewriting/Index");
         Assert.Empty(document.QuerySelectorAll("breadcrumb-test"));
     }
 

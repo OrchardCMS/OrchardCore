@@ -286,7 +286,7 @@ public sealed class FeatureProfilesController : Controller
             }
             catch (Exception)
             {
-                ModelState.AddModelError(nameof(FeatureProfileViewModel.FeatureRules), S["Invalid json supplied."]);
+                ModelState.AddModelError(nameof(FeatureProfileViewModel.FeatureRules), S["Invalid JSON supplied."]);
             }
         }
 

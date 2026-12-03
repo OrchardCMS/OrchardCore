@@ -1,7 +1,7 @@
 @model QueriesEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="QueriesEdit" title="@T["Edit '{0}' query", Model.Name]">
+    <breadcrumb name="QueriesEdit" title="@T["Edit '{0}' Query", Model.Name]">
         <breadcrumb-item id="Queries" action="Index" controller="Admin" area="OrchardCore.Queries" permission="@QueryPermissions.ManageQueries.Name">@T["Queries"]</breadcrumb-item>
     </breadcrumb>
 </zone>

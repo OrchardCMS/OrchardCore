@@ -14,7 +14,7 @@ public class MediaAssetObjectType : ObjectGraphType<IFileStoreEntry>
         Field(file => file.Name).Description(S["The name of the asset."]);
 
         Field<StringGraphType>("path")
-            .Description(S["The url to the asset."])
+            .Description(S["The URL to the asset."])
             .Resolve(x =>
             {
                 var path = x.Source.Path;

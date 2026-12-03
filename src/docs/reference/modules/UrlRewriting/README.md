@@ -72,7 +72,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Redirect Rule Properties
 
-- **Id**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
+- **ID**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
 - **Name**: A descriptive name for the rule (e.g., "Redirect about-us to about").
 - **Pattern**: The URL pattern to match (e.g., `^/about-us$` for an exact match).
 - **SubstitutionPattern**: The target URL to which the redirect will occur (e.g., `/about`).
@@ -88,7 +88,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Rewrite Rule Properties
 
-- **Id**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
+- **ID**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
 - **Name**: A descriptive name for the rule (e.g., "Serve media URLs from img").
 - **Pattern**: The URL pattern to match (e.g., `^/img/(.*)$` matches any URL starting with `/img/`).
 - **SubstitutionPattern**: The target URL for the rewrite (e.g., `/media/$1`, where `$1` captures the matched portion of the original URL).

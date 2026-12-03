@@ -23,7 +23,7 @@
                     {
                         <a asp-action="Index" class="btn btn-outline-secondary">@T["Clear"]</a>
                     }
-                    <a asp-action="Create" class="btn btn-secondary create">@T["Add Policy"]</a>
+                    <a asp-action="Create" class="btn btn-secondary create">@T["Add policy"]</a>
                 </div>
             </div>
         </div>
@@ -79,7 +79,7 @@
 
             @if (Model.BuiltInRouteLimits.Count > 0)
             {
-                <h6>@T["Route limits"]</h6>
+                <h6>@T["Route Limits"]</h6>
                 <ul class="list-group list-group-flush">
                     @foreach (var route in Model.BuiltInRouteLimits)
                     {
@@ -102,7 +102,7 @@
 
             @if (Model.BuiltInGroupLimits.Count > 0)
             {
-                <h6 class="mt-4">@T["Group limits"]</h6>
+                <h6 class="mt-4">@T["Group Limits"]</h6>
                 <ul class="list-group list-group-flush">
                     @foreach (var group in Model.BuiltInGroupLimits)
                     {

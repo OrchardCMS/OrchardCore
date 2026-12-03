@@ -10,7 +10,7 @@ msgstr ""
 #: Drivers/BagPartDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Flows.Drivers.BagPartDisplayDriver"
-msgid "The Widget content item with id {0} has no matching {1} content type definition."
+msgid "The Widget content item with ID {0} has no matching {1} content type definition."
 msgstr ""
 
 #. Format arguments: {0}: count; {1}: string.Join(", ", invalidWidgetDescriptions)
@@ -89,7 +89,7 @@ msgstr ""
 
 #: Views/BagPart-Blocks.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPart-Blocks.Edit"
-msgid "Add Block"
+msgid "Add block"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName
@@ -116,7 +116,7 @@ msgstr ""
 
 #: Views/BagPart.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPart.Edit"
-msgid "Add Item"
+msgid "Add item"
 msgstr ""
 
 #. Format arguments: {0}: D[type.DisplayName, DataLocalizationContext.ContentType]
@@ -138,17 +138,17 @@ msgstr ""
 
 #: Views/BagPartBlocksEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartBlocksEditorSettings.Edit"
-msgid "Add Block"
+msgid "Add block"
 msgstr ""
 
 #: Views/BagPartBlocksEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartBlocksEditorSettings.Edit"
-msgid "Add Button Text"
+msgid "Add button text"
 msgstr ""
 
 #: Views/BagPartBlocksEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartBlocksEditorSettings.Edit"
-msgid "Modal Title Text"
+msgid "Modal title text"
 msgstr ""
 
 #: Views/BagPartBlocksEditorSettings.Edit.cshtml
@@ -158,22 +158,22 @@ msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "All content types of these Stereotypes"
+msgid "All content types of these stereotypes"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "Collapse Contained Items"
+msgid "Collapse contained items"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "Contained Content Types"
+msgid "Contained content types"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "Display Type"
+msgid "Display type"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
@@ -188,17 +188,17 @@ msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "The Stereotypes of the content types that this bag can contain. You may define multiple Stereotypes using the comma (,) as a separator"
-msgstr ""
-
-#: Views/BagPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "The content types that this bag can contain, e.g. Slide for a Slide Show."
+msgid "The content types that this bag can contain, e.g. 'Slide' for a 'Slide Show'."
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
 msgid "The display type to use when rendering the content items. Default is Summary."
+msgstr ""
+
+#: Views/BagPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
+msgid "The stereotypes of the content types that this bag can contain. You may define multiple stereotypes using the comma (,) as a separator"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
@@ -225,7 +225,7 @@ msgstr ""
 
 #: Views/ContentCard-FlowPart.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.ContentCard-FlowPart.Edit"
-msgid "Insert Widget"
+msgid "Insert widget"
 msgstr ""
 
 #: Views/ContentCard-FlowPart.Edit.cshtml
@@ -247,7 +247,7 @@ msgstr ""
 
 #: Views/ContentCard-FlowPartBlocks.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.ContentCard-FlowPartBlocks.Edit"
-msgid "Insert Widget"
+msgid "Insert widget"
 msgstr ""
 
 #: Views/ContentCard-FlowPartBlocks.Edit.cshtml
@@ -334,7 +334,7 @@ msgstr ""
 
 #: Views/FlowPart-Blocks.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPart-Blocks.Edit"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/FlowPart-Blocks.Edit.cshtml
@@ -354,7 +354,7 @@ msgstr ""
 
 #: Views/FlowPart.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPart.Edit"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/FlowPart.Edit.cshtml
@@ -369,7 +369,7 @@ msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPartSettings.Edit"
-msgid "Collapse Contained Items"
+msgid "Collapse contained items"
 msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml
@@ -394,7 +394,7 @@ msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPartSettings.Edit"
-msgid "Restrict Content Types"
+msgid "Restrict content types"
 msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml

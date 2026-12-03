@@ -4,7 +4,7 @@
 
 @if (string.IsNullOrWhiteSpace(returnUrl))
 {
-    <button class="primaryAction btn btn-primary draft" type="submit" name="submit.Save" value="submit.Save">@T["Save Draft"]</button>
+    <button class="primaryAction btn btn-primary draft" type="submit" name="submit.Save" value="submit.Save">@T["Save draft"]</button>
 }
 else
 {
@@ -13,10 +13,10 @@ else
          aria-label="@Localize(CommonLocalizationSources.SaveActions)"
          data-action-group="oc-content-save-action"
          data-action-default="submit.Save"
-         data-label-default="@T["Save Draft"]"
+         data-label-default="@T["Save draft"]"
          data-action-alt="submit.SaveAndContinue"
          data-label-alt="@T["Save Draft and continue"]">
-        <button class="btn btn-primary draft" type="submit" name="submit.Save" value="submit.Save">@T["Save Draft"]</button>
+        <button class="btn btn-primary draft" type="submit" name="submit.Save" value="submit.Save">@T["Save draft"]</button>
         <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-reference="parent" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <span class="visually-hidden">@Localize(CommonLocalizationSources.ToggleDropdown)</span>
         </button>

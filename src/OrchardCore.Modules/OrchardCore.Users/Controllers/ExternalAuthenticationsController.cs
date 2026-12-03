@@ -539,7 +539,7 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         }
         else if (model.Password != model.ConfirmPassword)
         {
-            ModelState.AddModelError(nameof(model.ConfirmPassword), S["Confirm Password do not match"]);
+            ModelState.AddModelError(nameof(model.ConfirmPassword), S["The passwords don't match."]);
         }
         else if (_userManager.PasswordValidators != null)
         {
@@ -588,7 +588,7 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         }
         else if (!_emailAddressValidator.Validate(model.Email))
         {
-            ModelState.AddModelError(nameof(model.Email), S["Invalid Email."]);
+            ModelState.AddModelError(nameof(model.Email), S["Invalid email."]);
         }
     }
 

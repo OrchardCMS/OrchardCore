@@ -9,7 +9,7 @@ public static class IndexingPermissions
 {
     public static readonly Permission QuerySearchIndex = new("QuerySearchIndex", LocalizationSource.Create("Query any index", typeof(IndexingPermissions)));
 
-    public static readonly Permission ManageIndexes = new("ManageIndexes", LocalizationSource.Create("Manage Indexes", typeof(IndexingPermissions)));
+    public static readonly Permission ManageIndexes = new("ManageIndexes", LocalizationSource.Create("Manage indexes", typeof(IndexingPermissions)));
 
     private static readonly PermissionTemplate s_indexPermissionTemplate =
         new("QueryIndex_{0}", LocalizationSource.Create("Query '{0}' Index", typeof(IndexingPermissions)), ManageIndexes, QuerySearchIndex);

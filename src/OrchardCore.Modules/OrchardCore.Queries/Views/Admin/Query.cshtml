@@ -45,7 +45,7 @@
 @if (Model.Elapsed != TimeSpan.Zero)
 {
     <div class="ocat-wrapper">
-        <label asp-for="RawSql" class="ocat-label">@T["Final SQL Query"]</label>
+        <label asp-for="RawSql" class="ocat-label">@T["Final SQL query"]</label>
         <div class="ocat-end">
             <textarea asp-for="RawSql" rows="12" class="form-control codemirror-query-editor" data-mode="@sqlmode" data-options='{"readonly":true}'></textarea>
             <span class="hint">@T["The query as it will be executed by the SQL database."]</span>

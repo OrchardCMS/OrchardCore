@@ -30,7 +30,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Layers.Controllers.AdminController"
-msgid "The Widget content item with id {0} has no matching {1} content type definition."
+msgid "The Widget content item with ID {0} has no matching {1} content type definition."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -201,7 +201,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -223,14 +223,14 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">create a layer</a> before adding Widgets"
+msgid "Please <a href=\"{0}\">create a layer</a> before adding widgets"
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = LayerSiteSettingsDisplayDriver.GroupId })
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">define the available zones</a> before adding Widgets"
+msgid "Please <a href=\"{0}\">define the available zones</a> before adding widgets"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -373,5 +373,5 @@ msgstr ""
 
 #: Views/LayersCreateButton.cshtml
 msgctxt "OrchardCore.Layers.Views.LayersCreateButton"
-msgid "Add Layer"
+msgid "Add layer"
 msgstr ""

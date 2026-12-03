@@ -33,7 +33,7 @@ msgstr ""
 
 #: Views/OpenApiSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenApi.Views.OpenApiSettings.Edit"
-msgid "Enable or disable API documentation UIs via the Features page."
+msgid "Enable or disable API documentation UIs via the 'Features' page."
 msgstr ""
 
 #: Views/OpenApiSettings.Edit.cshtml

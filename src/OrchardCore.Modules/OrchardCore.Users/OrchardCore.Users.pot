@@ -25,18 +25,7 @@ msgstr ""
 #: ViewModels/RegisterViewModel.cs
 #: ViewModels/ResetPasswordViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Invalid Email."
-msgstr ""
-
-#. Format arguments: {0}
-#: ViewModels/ChangeEmailViewModel.cs
-#: ViewModels/EditUserEmailViewModel.cs
-#: ViewModels/ForgotPasswordViewModel.cs
-#: ViewModels/RegisterViewModel.cs
-#: ViewModels/ResetPasswordViewModel.cs
-#, csharp-format
-msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Invalid {0}."
+msgid "Invalid email."
 msgstr ""
 
 #: ViewModels/EditPasswordViewModel.cs
@@ -128,22 +117,22 @@ msgstr ""
 
 #: AuditTrail/Drivers/AuditTrailUserEventDisplayDriver.cs
 msgctxt "OrchardCore.Users.AuditTrail.Drivers.AuditTrailUserEventDisplayDriver"
-msgid "User Info"
+msgid "User info"
 msgstr ""
 
 #: AuditTrail/Permissions.cs
 msgctxt "OrchardCore.Users.AuditTrail.Permissions"
-msgid "Manage Audit Trail settings for user events"
+msgid "Manage audit trail settings for user events"
 msgstr ""
 
 #: AuditTrail/Permissions.cs
 msgctxt "OrchardCore.Users.AuditTrail.Permissions"
-msgid "View Audit Trail events about own user"
+msgid "View audit trail events about own user"
 msgstr ""
 
 #: AuditTrail/Permissions.cs
 msgctxt "OrchardCore.Users.AuditTrail.Permissions"
-msgid "View Audit Trail events about users"
+msgid "View audit trail events about users"
 msgstr ""
 
 #: AuditTrail/Registration/UserRegistrationAuditTrailEventConfiguration.cs
@@ -330,7 +319,7 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Users.Controllers.AdminController"
-msgid "All Users"
+msgid "All users"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -384,7 +373,7 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Users.Controllers.AdminController"
-msgid "Disabled Users"
+msgid "Disabled users"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -399,7 +388,7 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Users.Controllers.AdminController"
-msgid "Enabled Users"
+msgid "Enabled users"
 msgstr ""
 
 #. Format arguments: {0}: user.UserName
@@ -534,17 +523,12 @@ msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
-msgid "Confirm Password do not match"
-msgstr ""
-
-#: Controllers/ExternalAuthenticationsController.cs
-msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
 msgid "Email is required!"
 msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
-msgid "Invalid Email."
+msgid "Invalid email."
 msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
@@ -560,6 +544,11 @@ msgstr ""
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
 msgid "Password is required!"
+msgstr ""
+
+#: Controllers/ExternalAuthenticationsController.cs
+msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
+msgid "The passwords don't match."
 msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
@@ -773,7 +762,7 @@ msgstr ""
 #: CustomUserSettingsPermissions.cs
 #, csharp-format
 msgctxt "OrchardCore.Users.CustomUserSettingsPermissions"
-msgid "Manage Own Custom User Settings - {0}"
+msgid "Manage own custom user settings - {0}"
 msgstr ""
 
 #: Deployment/CustomUserSettingsDeploymentStepDriver.cs
@@ -868,7 +857,7 @@ msgstr ""
 
 #: Drivers/TwoFactorLoginSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.TwoFactorLoginSettingsDisplayDriver"
-msgid "Number of Recovery Codes to Generate should be grater than 0."
+msgid "The number of recovery codes to generate must be greater than 0."
 msgstr ""
 
 #: Drivers/UserDisplayDriver.cs
@@ -1056,6 +1045,11 @@ msgstr ""
 
 #: Views/Account/ChangePassword.cshtml
 msgctxt "OrchardCore.Users.Views.Account.ChangePassword"
+msgid "Change Password"
+msgstr ""
+
+#: Views/Account/ChangePassword.cshtml
+msgctxt "OrchardCore.Users.Views.Account.ChangePassword"
 msgid "Change password"
 msgstr ""
 
@@ -1086,7 +1080,7 @@ msgstr ""
 
 #: Views/Account/Login.cshtml
 msgctxt "OrchardCore.Users.Views.Account.Login"
-msgid "Log in"
+msgid "Log In"
 msgstr ""
 
 #. Format arguments: {0}: provider.DisplayName
@@ -1153,7 +1147,7 @@ msgstr ""
 
 #: Views/AdminDashboardUsers.cshtml
 msgctxt "OrchardCore.Users.Views.AdminDashboardUsers"
-msgid "Manage users"
+msgid "Manage Users"
 msgstr ""
 
 #: Views/AuditTrailAdmin/Index.cshtml
@@ -1212,7 +1206,7 @@ msgstr ""
 #: Views/AuthenticatorApp/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Index"
-msgid "Scan the QR Code below, or enter the key <kbd>{0}</kbd> into your two-factor authenticator app. You may ignore spaces and casing."
+msgid "Scan the QR code below, or enter the key <kbd>{0}</kbd> into your two-factor authenticator app. You may ignore spaces and casing."
 msgstr ""
 
 #: Views/AuthenticatorApp/Index.cshtml
@@ -1237,7 +1231,7 @@ msgstr ""
 
 #: Views/AuthenticatorApp/Reset.cshtml
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Reset"
-msgid "Configure Authenticator App"
+msgid "Configure authenticator app"
 msgstr ""
 
 #: Views/AuthenticatorApp/Reset.cshtml
@@ -1289,7 +1283,7 @@ msgstr ""
 
 #: Views/ChangeEmail/ChangeEmailConfirmation.cshtml
 msgctxt "OrchardCore.Users.Views.ChangeEmail.ChangeEmailConfirmation"
-msgid "Email changed"
+msgid "Email Changed"
 msgstr ""
 
 #: Views/ChangeEmail/ChangeEmailConfirmation.cshtml
@@ -1339,12 +1333,12 @@ msgstr ""
 
 #: Views/EmailAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.EmailAuthenticatorLoginSettings.Edit"
-msgid "Email Body"
+msgid "Email body"
 msgstr ""
 
 #: Views/EmailAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.EmailAuthenticatorLoginSettings.Edit"
-msgid "Email Subject"
+msgid "Email subject"
 msgstr ""
 
 #: Views/EmailAuthenticatorLoginSettings.Edit.cshtml
@@ -1364,7 +1358,7 @@ msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmail.cshtml
 msgctxt "OrchardCore.Users.Views.EmailConfirmation.ConfirmEmail"
-msgid "Email confirmation"
+msgid "Email Confirmation"
 msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmail.cshtml
@@ -1384,12 +1378,12 @@ msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
 msgctxt "OrchardCore.Users.Views.EmailConfirmation.ConfirmEmailSent"
-msgid "Confirm your email"
+msgid "Confirm Your Email"
 msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
 msgctxt "OrchardCore.Users.Views.EmailConfirmation.ConfirmEmailSent"
-msgid "Email confirmation sent"
+msgid "Email Confirmation Sent"
 msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
@@ -1399,7 +1393,7 @@ msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
 msgctxt "OrchardCore.Users.Views.EmailConfirmation.ConfirmEmailSent"
-msgid "Previous Page"
+msgid "Previous page"
 msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
@@ -1436,7 +1430,7 @@ msgstr ""
 #: Views/ExternalAuthentications/LinkExternalLogin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.ExternalAuthentications.LinkExternalLogin"
-msgid "You've successfully authenticated with <strong>{0}</strong>. You already have an account that can be linked with this external login. Enter your local account password and click the Register button to link the accounts and finish logging in."
+msgid "You've successfully authenticated with <strong>{0}</strong>. You already have an account that can be linked with this external login. Enter your local account password and click the 'Register' button to link the accounts and finish logging in."
 msgstr ""
 
 #: Views/ExternalAuthentications/RegisterExternalLogin.cshtml
@@ -1473,7 +1467,7 @@ msgstr ""
 #: Views/ExternalAuthentications/RegisterExternalLogin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.ExternalAuthentications.RegisterExternalLogin"
-msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill the form below and click the Register button to complete the registration."
+msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill the form below and click the 'Register' button to complete the registration."
 msgstr ""
 
 #. Format arguments: {0}: nameof(IExternalLoginEventHandler)
@@ -1485,7 +1479,7 @@ msgstr ""
 
 #: Views/ExternalLoginSettings-Script.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalLoginSettings-Script.Edit"
-msgid "Reset Script"
+msgid "Reset script"
 msgstr ""
 
 #: Views/ExternalLoginSettings-Script.Edit.cshtml
@@ -1510,7 +1504,7 @@ msgstr ""
 
 #: Views/ExternalRegistrationSettings-Script.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalRegistrationSettings-Script.Edit"
-msgid "Reset Script"
+msgid "Reset script"
 msgstr ""
 
 #: Views/ExternalRegistrationSettings-Script.Edit.cshtml
@@ -1617,12 +1611,12 @@ msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AssignUserRoleTask.Fields.Edit"
-msgid "The Role to assign. With Liquid support."
+msgid "The role to assign. With Liquid support."
 msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AssignUserRoleTask.Fields.Edit"
-msgid "The User to assign. With Liquid support."
+msgid "The user to assign. With Liquid support."
 msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
@@ -1647,7 +1641,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailUserEventDetail.DetailAdmin.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AuditTrailUserEventDetail.DetailAdmin"
-msgid "User Snapshot"
+msgid "User snapshot"
 msgstr ""
 
 #: Views/Items/AuditTrailUserEventDetail.DetailAdmin.cshtml
@@ -1712,7 +1706,7 @@ msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.RegisterUserTask.Fields.Edit"
-msgid "The message to send. Access email confirmation url with Workflow.Properties.EmailConfirmationUrl liquid property."
+msgid "The message to send. Access email confirmation URL with Workflow.Properties.EmailConfirmationUrl liquid property."
 msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
@@ -1752,7 +1746,7 @@ msgstr ""
 
 #: Views/Items/TwoFactorMethod.Authenticator.Content.cshtml
 msgctxt "OrchardCore.Users.Views.Items.TwoFactorMethod.Authenticator.Content"
-msgid "Authenticator app"
+msgid "Authenticator App"
 msgstr ""
 
 #: Views/Items/TwoFactorMethod.Authenticator.Content.cshtml
@@ -1767,7 +1761,7 @@ msgstr ""
 
 #: Views/Items/TwoFactorMethod.Email.Actions.cshtml
 msgctxt "OrchardCore.Users.Views.Items.TwoFactorMethod.Email.Actions"
-msgid "Verify Email"
+msgid "Verify email"
 msgstr ""
 
 #: Views/Items/TwoFactorMethod.Email.Actions.cshtml
@@ -1777,7 +1771,7 @@ msgstr ""
 
 #: Views/Items/TwoFactorMethod.Email.Content.cshtml
 msgctxt "OrchardCore.Users.Views.Items.TwoFactorMethod.Email.Content"
-msgid "Email authentication"
+msgid "Email Authentication"
 msgstr ""
 
 #: Views/Items/TwoFactorMethod.Email.Content.cshtml
@@ -1812,12 +1806,12 @@ msgstr ""
 
 #: Views/Items/TwoFactorMethod.Phone.Actions.cshtml
 msgctxt "OrchardCore.Users.Views.Items.TwoFactorMethod.Phone.Actions"
-msgid "Verify Phone Number"
+msgid "Verify phone number"
 msgstr ""
 
 #: Views/Items/TwoFactorMethod.Phone.Content.cshtml
 msgctxt "OrchardCore.Users.Views.Items.TwoFactorMethod.Phone.Content"
-msgid "SMS authentication"
+msgid "SMS Authentication"
 msgstr ""
 
 #: Views/Items/TwoFactorMethod.Phone.Content.cshtml
@@ -1837,7 +1831,7 @@ msgstr ""
 
 #: Views/Items/UserConfirmedEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Users.Views.Items.UserConfirmedEvent.Fields.Thumbnail"
-msgid "User Confirmed Email."
+msgid "User confirmed email."
 msgstr ""
 
 #: Views/Items/UserCreatedEvent.Fields.Design.cshtml
@@ -1867,7 +1861,7 @@ msgstr ""
 
 #: Views/Items/UserDeletedEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Users.Views.Items.UserDeletedEvent.Fields.Thumbnail"
-msgid "User is Deleted."
+msgid "User is deleted."
 msgstr ""
 
 #: Views/Items/UserDisabledEvent.Fields.Design.cshtml
@@ -1912,7 +1906,7 @@ msgstr ""
 
 #: Views/Items/UserLoggedInEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Users.Views.Items.UserLoggedInEvent.Fields.Thumbnail"
-msgid "User Logged in."
+msgid "User logged in."
 msgstr ""
 
 #: Views/Items/UserLoggedOutEvent.Fields.Design.cshtml
@@ -2142,7 +2136,7 @@ msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings.Edit"
-msgid "When Remember me is allowed, this is the default checkbox value. When Remember me is disabled, this controls whether login cookies are persistent."
+msgid "When 'Remember me' is allowed, this is the default checkbox value. When 'Remember me' is disabled, this controls whether login cookies are persistent."
 msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
@@ -2172,7 +2166,7 @@ msgstr ""
 
 #: Views/RegisterUserForm.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.RegisterUserForm.Edit"
-msgid "Register a new account"
+msgid "Register a New Account"
 msgstr ""
 
 #: Views/RegisterUserFormIdentifier.cshtml
@@ -2202,7 +2196,7 @@ msgstr ""
 
 #: Views/Registration/RegistrationPending.cshtml
 msgctxt "OrchardCore.Users.Views.Registration.RegistrationPending"
-msgid "Previous Page"
+msgid "Previous page"
 msgstr ""
 
 #: Views/Registration/RegistrationPending.cshtml
@@ -2272,6 +2266,11 @@ msgstr ""
 
 #: Views/ResetPasswordForm.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ResetPasswordForm.Edit"
+msgid "Reset Password"
+msgstr ""
+
+#: Views/ResetPasswordForm.Edit.cshtml
+msgctxt "OrchardCore.Users.Views.ResetPasswordForm.Edit"
 msgid "Reset password"
 msgstr ""
 
@@ -2322,7 +2321,7 @@ msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.Index"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
@@ -2332,7 +2331,7 @@ msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.Index"
-msgid "Request Code"
+msgid "Request code"
 msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
@@ -2342,12 +2341,12 @@ msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.Index"
-msgid "To utilize SMS as a two-factor authentication method, please click the 'Request Code' button below in order to confirm your Phone number."
+msgid "To utilize SMS as a two-factor authentication method, please click the 'Request code' button below in order to confirm your phone number."
 msgstr ""
 
 #: Views/SmsAuthenticator/ValidateCode.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.ValidateCode"
-msgid "Configure SMS Authenticator"
+msgid "Configure SMS authenticator"
 msgstr ""
 
 #: Views/SmsAuthenticator/ValidateCode.cshtml
@@ -2382,7 +2381,7 @@ msgstr ""
 
 #: Views/SmsAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticatorLoginSettings.Edit"
-msgid "Message Body"
+msgid "Message body"
 msgstr ""
 
 #: Views/SmsAuthenticatorLoginSettings.Edit.cshtml
@@ -2458,7 +2457,7 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/DisableTwoFactorAuthentication.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.DisableTwoFactorAuthentication"
-msgid "Disable Two-factor Authentication"
+msgid "Disable two-factor authentication"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/DisableTwoFactorAuthentication.cshtml
@@ -2474,6 +2473,11 @@ msgstr ""
 #: Views/TwoFactorAuthentication/GenerateRecoveryCodes.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.GenerateRecoveryCodes"
 msgid "Generate Recovery Codes"
+msgstr ""
+
+#: Views/TwoFactorAuthentication/GenerateRecoveryCodes.cshtml
+msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.GenerateRecoveryCodes"
+msgid "Generate recovery codes"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/GenerateRecoveryCodes.cshtml
@@ -2498,12 +2502,12 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithRecoveryCode.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.LoginWithRecoveryCode"
-msgid "Recovery Code"
+msgid "Recovery Code Verification"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithRecoveryCode.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.LoginWithRecoveryCode"
-msgid "Recovery code verification"
+msgid "Recovery code"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithRecoveryCode.cshtml
@@ -2542,7 +2546,7 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithTwoFactorAuthentication.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.LoginWithTwoFactorAuthentication"
-msgid "Two-factor authentication"
+msgid "Two-Factor Authentication"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithTwoFactorAuthentication.cshtml
@@ -2694,7 +2698,7 @@ msgstr ""
 
 #: Views/UserCulture.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserCulture.Edit"
-msgid "Default User Culture"
+msgid "Default user culture"
 msgstr ""
 
 #: Views/UserCulture.Edit.cshtml
@@ -2751,11 +2755,6 @@ msgstr ""
 
 #: Views/UserFields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserFields.Edit"
-msgid "Password Confirmation"
-msgstr ""
-
-#: Views/UserFields.Edit.cshtml
-msgctxt "OrchardCore.Users.Views.UserFields.Edit"
 msgid "Password confirmation"
 msgstr ""
 
@@ -2766,7 +2765,7 @@ msgstr ""
 
 #: Views/UserInfo.cshtml
 msgctxt "OrchardCore.Users.Views.UserInfo"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/UserInfo.cshtml
@@ -2858,7 +2857,7 @@ msgstr ""
 
 #: Views/UserPhoneNumber.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserPhoneNumber.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/UserPhoneNumber.Edit.cshtml
@@ -2973,7 +2972,7 @@ msgstr ""
 
 #: Views/UserSecuritySettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecuritySettings.Edit"
-msgid "The Security page, where users manage their two-factor authentication and their passkeys, and the pages it links to. Requires an active site theme."
+msgid "The 'Security' page, where users manage their two-factor authentication and their passkeys, and the pages it links to. Requires an active site theme."
 msgstr ""
 
 #: Views/UserSecuritySettings.Edit.cshtml
@@ -3008,12 +3007,12 @@ msgstr ""
 
 #: Views/UserSecurityTwoFactor.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecurityTwoFactor"
-msgid "Preferred Two-Factor Method"
+msgid "Preferred two-factor method"
 msgstr ""
 
 #: Views/UserSecurityTwoFactor.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecurityTwoFactor"
-msgid "Recovery codes"
+msgid "Recovery Codes"
 msgstr ""
 
 #: Views/UserSecurityTwoFactor.cshtml
@@ -3097,7 +3096,7 @@ msgstr ""
 
 #: Views/UserTimeZone.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserTimeZone.Edit"
-msgid "Default Time Zone"
+msgid "Default time zone"
 msgstr ""
 
 #: Views/UserTimeZone.Edit.cshtml
@@ -3144,12 +3143,12 @@ msgstr ""
 
 #: Views/UsersAdminListBulkActions.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListBulkActions"
-msgid "Bulk Action"
+msgid "Bulk action"
 msgstr ""
 
 #: Views/UsersAdminListCreate.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListCreate"
-msgid "Add User"
+msgid "Add user"
 msgstr ""
 
 #: Views/UsersAdminListFilters.cshtml
@@ -3204,7 +3203,7 @@ msgstr ""
 
 #: Views/UsersAdminListSearch.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListSearch"
-msgid "Current filter"
+msgid "Current Filter"
 msgstr ""
 
 #: Views/UsersAdminListSearch.cshtml
@@ -3215,6 +3214,11 @@ msgstr ""
 #: Views/UsersAdminListSearch.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListSearch"
 msgid "Escape operators, e.g."
+msgstr ""
+
+#: Views/UsersAdminListSearch.cshtml
+msgctxt "OrchardCore.Users.Views.UsersAdminListSearch"
+msgid "Filter Syntax"
 msgstr ""
 
 #: Views/UsersAdminListSearch.cshtml
@@ -3300,7 +3304,7 @@ msgstr ""
 
 #: Views/UsersAdminListSummary.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListSummary"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count

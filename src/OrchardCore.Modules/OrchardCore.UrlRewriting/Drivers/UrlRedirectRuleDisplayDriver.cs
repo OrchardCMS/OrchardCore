@@ -39,15 +39,15 @@ public sealed class UrlRedirectRuleDisplayDriver : DisplayDriver<RewriteRule>
 
             model.QueryStringPolicies =
             [
-                new(S["Append Query String from Original Request"], nameof(QueryStringPolicy.Append)),
-                new(S["Exclude Query String from Original Request"], nameof(QueryStringPolicy.Drop)),
+                new(S["Append query string from original request"], nameof(QueryStringPolicy.Append)),
+                new(S["Exclude query string from original request"], nameof(QueryStringPolicy.Drop)),
             ];
             model.RedirectTypes =
             [
                 new(S["Found (302)"], nameof(RedirectType.Found)),
-                new(S["Moved Permanently (301)"], nameof(RedirectType.MovedPermanently)),
-                new(S["Temporary Redirect (307)"], nameof(RedirectType.TemporaryRedirect)),
-                new(S["Permanent Redirect (308)"], nameof(RedirectType.PermanentRedirect)),
+                new(S["Moved permanently (301)"], nameof(RedirectType.MovedPermanently)),
+                new(S["Temporary redirect (307)"], nameof(RedirectType.TemporaryRedirect)),
+                new(S["Permanent redirect (308)"], nameof(RedirectType.PermanentRedirect)),
             ];
         }).Location(l => l.Zone("Content", "5").Card(S["Redirect"], "20"));
     }
@@ -70,20 +70,20 @@ public sealed class UrlRedirectRuleDisplayDriver : DisplayDriver<RewriteRule>
 
         if (string.IsNullOrWhiteSpace(model.Pattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["The Match URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["The match URL pattern is required."]);
         }
         else if (!PatternHelper.IsValidMatchPattern(model.Pattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["A valid Match URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["A valid match URL pattern is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(model.SubstitutionPattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["The Substitution URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["The substitution URL pattern is required."]);
         }
         else if (!PatternHelper.IsValidSubstitutionPattern(model.SubstitutionPattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["A valid Substitution URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["A valid substitution URL pattern is required."]);
         }
 
         rule.Put(new UrlRedirectSourceMetadata()

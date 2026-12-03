@@ -11,7 +11,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AppId">
-    <label asp-for="AppId" class="ocat-label ocat-label-required">@T["Application Identifier"]</label>
+    <label asp-for="AppId" class="ocat-label ocat-label-required">@T["Application identifier"]</label>
     <div class="ocat-end">
         <input asp-for="AppId" class="form-control" autocomplete="off" />
         <span asp-validation-for="AppId"></span>
@@ -20,7 +20,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AppSecret">
-    <label asp-for="AppSecret" class="ocat-label">@T["Secret Key"]</label>
+    <label asp-for="AppSecret" class="ocat-label">@T["Secret key"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AppSecret" secret-name="@FacebookConstants.SecretNames.AppSecret" />
         <span class="hint">@T["The Application secret key found on the Meta developer portal parameters."]</span>

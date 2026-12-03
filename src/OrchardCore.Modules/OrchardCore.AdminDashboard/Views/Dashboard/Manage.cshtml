@@ -20,13 +20,13 @@
 
 <div class="float-end mb-3 d-inline-flex">
     <a class="btn btn-success btn-sm me-1" asp-action="Index">
-        @T["Close Editor"]
+        @T["Close editor"]
     </a>
     @if (Model.Creatable.Any())
     {
         <div class="dropdown order-md-1">
             <button class="btn btn-secondary btn-sm dropdown-toggle" type="button" id="new-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                @T["Add Widget"]
+                @T["Add widget"]
             </button>
             <ul class="dropdown-menu dropdown-menu-end scrollable">
                 @foreach (var item in Model.Creatable)

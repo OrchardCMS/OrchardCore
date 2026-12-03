@@ -1,20 +1,20 @@
 @model ReCaptchaSettingsViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="SiteKey">
-    <label asp-for="SiteKey" class="ocat-label">@T["Site Key"]</label>
+    <label asp-for="SiteKey" class="ocat-label">@T["Site key"]</label>
     <div class="ocat-end">
         <input asp-for="SiteKey" class="form-control" type="text" />
         <span asp-validation-for="SiteKey"></span>
-        <span class="hint">@T["Your Google's reCaptcha Site Key."]</span>
+        <span class="hint">@T["Your Google reCAPTCHA site key."]</span>
     </div>
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="SecretKey">
-    <label asp-for="SecretKey" class="ocat-label">@T["Secret Key"]</label>
+    <label asp-for="SecretKey" class="ocat-label">@T["Secret key"]</label>
     <div class="ocat-end">
         <input asp-for="SecretKey" class="form-control" type="text" autocomplete="off" />
         <span asp-validation-for="SecretKey"></span>
-        <span class="hint">@T["Your Google's reCaptcha Secret Key."]</span>
+        <span class="hint">@T["Your Google reCAPTCHA secret key."]</span>
     </div>
 </div>
 

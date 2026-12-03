@@ -9,7 +9,7 @@ msgstr ""
 #: ViewModels/AzureADSettingsViewModel.cs
 #: ViewModels/MicrosoftAccountSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Application Id is required"
+msgid "Application ID is required"
 msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
@@ -20,7 +20,7 @@ msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Tenant Id is required"
+msgid "Tenant ID is required"
 msgstr ""
 
 #: AdminMenuAAD.cs
@@ -85,7 +85,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Permissions"
-msgid "Manage Microsoft Authentication settings"
+msgid "Manage Microsoft authentication settings"
 msgstr ""
 
 #: Services/AzureADService.cs
@@ -175,7 +175,7 @@ msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftAccountSettings.Edit"
-msgid "Secret Key"
+msgid "Secret key"
 msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
@@ -220,7 +220,7 @@ msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftEntraIDSettings.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml

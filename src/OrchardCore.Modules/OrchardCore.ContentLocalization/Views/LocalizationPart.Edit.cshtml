@@ -9,7 +9,7 @@
     <div class="accordion-item">
         <div class="accordion-header" id="contentLocalizationToggle">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#contentLocalizationCard" aria-expanded="true" aria-controls="collapseOne">
-                @T["Current Culture: {1} | {0}", Model.CultureInfo.Name, Model.CultureInfo.DisplayName]
+                @T["Current culture: {1} | {0}", Model.CultureInfo.Name, Model.CultureInfo.DisplayName]
                 <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
             </button>
         </div>
@@ -17,7 +17,7 @@
             <div class="accordion-body">
                 @if (!Model.ContentItemCultures.Any())
                 {
-                    <p>@T["Your site does not have any cultures. Current System culture is {1} | {0}", CultureInfo.InstalledUICulture.Name, CultureInfo.InstalledUICulture.DisplayName]</p>
+                    <p>@T["Your site does not have any cultures. Current system culture is {1} | {0}", CultureInfo.InstalledUICulture.Name, CultureInfo.InstalledUICulture.DisplayName]</p>
                     <p><a asp-route-area="OrchardCore.Settings" asp-controller="Admin" asp-action="Index" asp-route-groupId="localization">@T["Add or remove supported cultures for the site"]</a></p>
                 }
                 else

@@ -43,12 +43,12 @@ When it's done:
 
     | Field | What to enter |
     | --- | --- |
-    | **Index Name** | Required. The index's technical name, such as `search`. |
+    | **Index name** | Required. The index's technical name, such as `search`. |
     | **Name** | Required. A unique name for the index, such as *Search*. It's the name shown in lists and in the role editor. |
     | **Culture** | **Any culture**, or one culture on a multilingual site (make one index per language). |
     | **Content types** | Required. Tick what visitors should find, such as **Page**, **Article** and **Blog Post**. Leave out widgets, menus and taxonomies. |
-    | **Index Latest version** | Leave it cleared, so drafts are never found. |
-    | **Analyzer**, **Store Source Data**, **Query analyzer**, **Version**, **Allow Lucene queries** | Leave the defaults. |
+    | **Index latest version** | Leave it cleared, so drafts are never found. |
+    | **Analyzer**, **Store source data**, **Query analyzer**, **Version**, **Allow Lucene queries** | Leave the defaults. |
     | **Query field names** | The fields a search looks in. The full text of each item is ticked by default; leave it. |
 
 5. Click **Save**.
@@ -79,11 +79,11 @@ The permission is named after your index's **Name**. *Query any index* works too
 Visitors can type `/search` after your site's address, but a search box is friendlier. Add one with the **Search Form** widget:
 
 1. Open **Design → Widgets**.
-2. In a zone, such as **Content**, click **Add Widget**.
+2. In a zone, such as **Content**, click **Add widget**.
 3. Choose **Search Form**.
 4. Type a **Title** (required).
 5. In **The layer**, choose **Always** to show the search box on every page.
-6. Leave **Index Name** empty to use the default index.
+6. Leave **Index name** empty to use the default index.
 7. Type a **Placeholder** if you want.
 8. Click **Publish**.
 

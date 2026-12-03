@@ -226,14 +226,14 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Views.Admin.Create"
-msgid "New '{0}' index"
+msgid "New '{0}' Index"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Views.Admin.Edit"
-msgid "Edit '{0}' index"
+msgid "Edit '{0}' Index"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -303,7 +303,7 @@ msgstr ""
 
 #: Views/ContentIndexMetadata.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.ContentIndexMetadata.Edit"
-msgid "Index Latest version"
+msgid "Index latest version"
 msgstr ""
 
 #: Views/ContentIndexMetadata.Edit.cshtml
@@ -323,12 +323,17 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
+msgid "Force delete"
+msgstr ""
+
+#: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
 msgid "Rebuild"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Rebuild Index"
+msgid "Rebuild index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -338,7 +343,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Reset Index"
+msgid "Reset index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -348,7 +353,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Synchronize Index"
+msgid "Synchronize index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -405,7 +410,7 @@ msgstr ""
 
 #: Views/IndexProfileFields.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfileFields.Edit"
-msgid "Index Name"
+msgid "Index name"
 msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Fields.Edit.cshtml

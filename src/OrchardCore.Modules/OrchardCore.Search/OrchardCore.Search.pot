@@ -65,7 +65,7 @@ msgstr ""
 
 #: Views/SearchFormPart.Edit.cshtml
 msgctxt "OrchardCore.Search.Views.SearchFormPart.Edit"
-msgid "Index Name"
+msgid "Index name"
 msgstr ""
 
 #: Views/SearchFormPart.Edit.cshtml

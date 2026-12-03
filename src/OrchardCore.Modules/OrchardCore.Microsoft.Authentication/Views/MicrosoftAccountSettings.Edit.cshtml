@@ -20,7 +20,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AppSecret">
-    <label asp-for="AppSecret" class="ocat-label">@T["Secret Key"]</label>
+    <label asp-for="AppSecret" class="ocat-label">@T["Secret key"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AppSecret" secret-name="@MicrosoftAuthenticationConstants.SecretNames.AppSecret" />
         <span class="hint">@T["The Application secret key found on the Microsoft developer portal parameters."]</span>

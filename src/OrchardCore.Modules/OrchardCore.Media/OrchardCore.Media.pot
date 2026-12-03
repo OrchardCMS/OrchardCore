@@ -69,7 +69,7 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
-msgid "Custom Size"
+msgid "Custom size"
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -79,7 +79,7 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
-msgid "Default (Max)"
+msgid "Default (max)"
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -305,6 +305,11 @@ msgstr ""
 
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
+msgid "The URL to the asset."
+msgstr ""
+
+#: GraphQL/MediaAssetObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The date and time in UTC when the asset was last modified."
 msgstr ""
 
@@ -316,11 +321,6 @@ msgstr ""
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The name of the asset."
-msgstr ""
-
-#: GraphQL/MediaAssetObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
-msgid "The url to the asset."
 msgstr ""
 
 #: GraphQL/MediaAssetQuery.cs
@@ -340,7 +340,7 @@ msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFieldQueryObjectType"
-msgid "the absolute urls of the media items"
+msgid "the absolute URLs of the media items"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -366,6 +366,16 @@ msgstr ""
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "auto-orient the image based on EXIF data (defaults to true)"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL name of the media file item"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL of the media file item with image processing parameters"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -411,16 +421,6 @@ msgstr ""
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "the resize mode (pad, boxpad, max, min, stretch)"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url name of the media file item"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url of the media file item with image processing parameters"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -516,7 +516,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Clear Errors"
+msgid "Clear errors"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -653,7 +653,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Large Thumbs"
+msgid "Large thumbs"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -698,7 +698,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "No Files"
+msgid "No files"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -738,7 +738,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Reset Anchor"
+msgid "Reset anchor"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -754,11 +754,6 @@ msgstr ""
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Search and filter..."
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select All"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -783,6 +778,11 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select all"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Select an anchor"
 msgstr ""
 
@@ -793,7 +793,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Small Thumbs"
+msgid "Small thumbs"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -900,12 +900,12 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Views.Admin.Options"
-msgid "Media is configured with appsettings.json."
+msgid "Media Options"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Views.Admin.Options"
-msgid "Media options"
+msgid "Media is configured with appsettings.json."
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Edit.cshtml
@@ -995,7 +995,7 @@ msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Purge All"
+msgid "Purge all"
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
@@ -1134,12 +1134,12 @@ msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "A CDN base url that will be prefixed to the request path when serving images."
+msgid "A CDN base URL that will be prefixed to the request path when serving images."
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "Cdn base url"
+msgid "CDN base URL"
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
@@ -1299,7 +1299,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Auto Orient"
+msgid "Auto orient"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1309,7 +1309,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Background Color"
+msgid "Background color"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1329,7 +1329,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Resize Mode"
+msgid "Resize mode"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1391,7 +1391,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Auto Orient"
+msgid "Auto orient"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1401,7 +1401,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Background Color"
+msgid "Background color"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1421,7 +1421,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Resize Mode"
+msgid "Resize mode"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1496,7 +1496,7 @@ msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Index"
-msgid "Add Media Profile"
+msgid "Add media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
@@ -1521,7 +1521,7 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditAnchorModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditAnchorModal"
-msgid "Select an anchor"
+msgid "Select an Anchor"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
@@ -1531,12 +1531,12 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditLocalization"
-msgid "No Files"
+msgid "No files"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditLocalization"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
@@ -1551,7 +1551,7 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditMediaTextModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditMediaTextModal"
-msgid "Enter media text"
+msgid "Enter Media Text"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditMediaTextModal.cshtml

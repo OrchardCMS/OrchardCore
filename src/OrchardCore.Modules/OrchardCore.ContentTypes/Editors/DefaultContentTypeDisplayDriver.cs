@@ -38,7 +38,7 @@ public sealed class DefaultContentTypeDisplayDriver : ContentTypeDefinitionDispl
 
         if (string.IsNullOrWhiteSpace(model.DisplayName))
         {
-            context.Updater.ModelState.AddModelError("DisplayName", S["The Content Type name can't be empty."]);
+            context.Updater.ModelState.AddModelError("DisplayName", S["The content type name can't be empty."]);
         }
 
         return Edit(contentTypeDefinition, context);

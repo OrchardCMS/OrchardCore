@@ -18,12 +18,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Themes.Controllers.AdminController"
-msgid "The Admin theme was reset."
+msgid "The admin theme was reset."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Themes.Controllers.AdminController"
-msgid "The Site theme was reset."
+msgid "The site theme was reset."
 msgstr ""
 
 #. Format arguments: {0}: feature.Name ?? feature.Id
@@ -56,7 +56,7 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Themes.Permissions"
-msgid "Apply a Theme"
+msgid "Apply a theme"
 msgstr ""
 
 #. Format arguments: {0}: count; {1}: string.Join(", ", features.Select(f => f.Name ?? f.Id))
@@ -98,27 +98,27 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Are you sure you want to reset the Admin theme?"
+msgid "Are you sure you want to reset the admin theme?"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Are you sure you want to reset the Site theme?"
+msgid "Are you sure you want to reset the site theme?"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Reset Admin Theme"
+msgid "Reset Current Themes"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Reset Site Theme"
+msgid "Reset admin theme"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Reset current themes"
+msgid "Reset site theme"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -138,7 +138,7 @@ msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml
 msgctxt "OrchardCore.Themes.Views.AdminDashboardThemes"
-msgid "Customize theme"
+msgid "Customize Theme"
 msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml
@@ -153,7 +153,7 @@ msgstr ""
 
 #: Views/Items/ThemeEntry-ButtonsMakeCurrent.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Themes.Views.Items.ThemeEntry-ButtonsMakeCurrent.SummaryAdmin"
-msgid "Make Current"
+msgid "Make current"
 msgstr ""
 
 #: Views/Items/ThemeEntry-ButtonsToggleState.SummaryAdmin.cshtml
@@ -168,12 +168,12 @@ msgstr ""
 
 #: Views/Items/ThemeEntry-Current.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Themes.Views.Items.ThemeEntry-Current.SummaryAdmin"
-msgid "This is the current Admin theme"
+msgid "This is the current admin theme"
 msgstr ""
 
 #: Views/Items/ThemeEntry-Current.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Themes.Views.Items.ThemeEntry-Current.SummaryAdmin"
-msgid "This is the current Site theme"
+msgid "This is the current site theme"
 msgstr ""
 
 #: Views/Items/ThemesDeploymentStep.Edit.cshtml

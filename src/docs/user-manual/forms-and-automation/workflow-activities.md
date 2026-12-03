@@ -24,7 +24,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | Activity | What it does |
 | --- | --- |
 | **Catch Workflow Fault Event** | Starts when another workflow faults, to notify someone or log it. |
-| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON Expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
+| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
 
 ## Content
 
@@ -44,7 +44,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | **For Each Task** | Repeats the **Iterate** outcome for each item of a list, then **Done**. |
 | **For Loop Task** | Repeats **Iterate** from a start value to an end value, then **Done**. |
 | **While Loop Task** | Repeats **Iterate** while a condition is true, then **Done**. |
-| **Script Task** | Runs a JavaScript **Script** that picks one of its **Available Outcomes**. |
+| **Script Task** | Runs a JavaScript **Script** that picks one of its **Available outcomes**. |
 | **Liquid Task** | Evaluates a Liquid template and keeps the result as the last result. |
 
 ## Data
@@ -60,19 +60,19 @@ Most need **HTTP Workflows Activities**.
 
 | Activity | What it does |
 | --- | --- |
-| **Http Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP Method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token Life Span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form Location Key**. Anyone who has the URL can start the workflow, so keep it private. |
-| **Http Request Filter Event** | Runs when a request of the site matches its **HTTP Method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
+| **HTTP Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token life span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form location key**. Anyone who has the URL can start the workflow, so keep it private. |
+| **HTTP Request Filter Event** | Runs when a request of the site matches its **HTTP method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
 | **Signal Event** | Resumes a waiting workflow when a signal with its **Name** is triggered, for example from a link the workflow emailed (made with the Liquid `signal_url` filter). |
-| **Http Request Task** | Calls a URL on another server, such as a web API. |
-| **Http Response Task** | Writes the response sent back to the caller. |
-| **Http Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
-| **Http Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
+| **HTTP Request Task** | Calls a URL on another server, such as a web API. |
+| **HTTP Response Task** | Writes the response sent back to the caller. |
+| **HTTP Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
+| **HTTP Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
 
 ## Messaging
 
 | Activity | What it does |
 | --- | --- |
-| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **Html**), **Text Body** and **HTML Body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
+| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **HTML**), **Text body** and **HTML body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
 | **SMS Task** | Its card on the canvas reads **Send SMS**. Sends a text message. Needs **SMS**; see [SMS](../settings/sms.md). |
 
 ## Meta
@@ -100,7 +100,7 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 | **Set Property Task** | Stores a value in a property of the workflow. |
 | **Set Output Task** | Stores a value in the workflow's output. |
 | **Correlate Task** | Ties the instance to a value, such as a content item id, so events about that item resume it. |
-| **Log Task** | Writes a line (**Text**) at a **Log Level** in the site's log. |
+| **Log Task** | Writes a line (**Text**) at a **Log level** in the site's log. |
 
 ## Session
 
@@ -124,7 +124,7 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 
 | Activity | What it does |
 | --- | --- |
-| **Notify Task** | Shows a message bar (the kind that confirms a save) to the person whose action ran the workflow, with a **Notification Type** and a **Message**. It doesn't send anything; for that, see [Notifications](notifications.md). |
+| **Notify Task** | Shows a message bar (the kind that confirms a save) to the person whose action ran the workflow, with a **Notification type** and a **Message**. It doesn't send anything; for that, see [Notifications](notifications.md). |
 
 ## User
 

@@ -78,7 +78,7 @@ public partial class TenantValidator : ITenantValidator
 
         if (!string.IsNullOrWhiteSpace(model.RequestUrlPrefix) && model.RequestUrlPrefix.Contains('/'))
         {
-            errors.Add(new ModelError(nameof(model.RequestUrlPrefix), S["The url prefix can not contain more than one segment."]));
+            errors.Add(new ModelError(nameof(model.RequestUrlPrefix), S["The URL prefix can not contain more than one segment."]));
         }
 
         if (_shellHost.GetAllSettings().Any(settings =>

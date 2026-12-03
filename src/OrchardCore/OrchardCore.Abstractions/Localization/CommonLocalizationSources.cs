@@ -79,8 +79,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource SaveActions = LocalizationSource.Create("Save actions", typeof(CommonLocalizationSources),
         note: "Accessible label for a button group offering save commands, such as in the content type and media profile editors.");
 
-    /// <summary>The "Toggle Dropdown" accessible command that opens or closes a dropdown, such as the publishing actions or media profile save actions.</summary>
-    public static readonly LocalizationSource ToggleDropdown = LocalizationSource.Create("Toggle Dropdown", typeof(CommonLocalizationSources),
+    /// <summary>The "Toggle dropdown" accessible command that opens or closes a dropdown, such as the publishing actions or media profile save actions.</summary>
+    public static readonly LocalizationSource ToggleDropdown = LocalizationSource.Create("Toggle dropdown", typeof(CommonLocalizationSources),
         note: "Accessible command label for opening or closing a dropdown menu, such as a content item's publishing actions or a media profile's save actions.");
 
     /// <summary>The "Status" heading for an entity's state or an operation's execution state, such as in the content item and data pipeline run lists.</summary>
@@ -91,8 +91,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource SeeDocumentation = LocalizationSource.Create("See documentation", typeof(CommonLocalizationSources),
         note: "Link to open documentation about the current feature or editor, such as Liquid or media settings.");
 
-    /// <summary>The "Ok" command that confirms a dialog, such as deleting a dashboard or marking notifications as read.</summary>
-    public static readonly LocalizationSource Ok = LocalizationSource.Create("Ok", typeof(CommonLocalizationSources),
+    /// <summary>The "OK" command that confirms a dialog, such as deleting a dashboard or marking notifications as read.</summary>
+    public static readonly LocalizationSource Ok = LocalizationSource.Create("OK", typeof(CommonLocalizationSources),
         note: "Dialog confirmation command, such as deleting a dashboard or marking notifications as read.");
 
     /// <summary>The "Yes" affirmative response to a confirmation question, such as discarding a content draft or cancelling a data pipeline run. Use <see cref="BooleanValues.Yes"/> for a boolean value.</summary>

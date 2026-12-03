@@ -18,13 +18,13 @@ Find your symptom below and work through the checks in order. Most problems come
 1. **Check the page for that task in this manual.** The table at the top names the **Menu**, the **Permission** and the **Feature** it needs. A menu is hidden while its feature is off or your role lacks its permission.
 2. **Ask an administrator** to give you the permission or turn the feature on (in **Tools → Features**). See [Roles and permissions](getting-started/roles-and-permissions.md) for what to ask.
 3. **Some buttons depend on the content type or your permissions:**
-    - **Publish** shows only if you may publish that item. Without it you see **Save Draft** only.
-    - **Save Draft** shows only on **Draftable** content types. See [Content types](content/content-types.md).
+    - **Publish** shows only if you may publish that item. Without it you see **Save draft** only.
+    - **Save draft** shows only on **Draftable** content types. See [Content types](content/content-types.md).
     - **Publish Later** shows only on types with the **Publish Later** part, and only if you may publish.
     - **Set as homepage** shows only on types whose **Autoroute** settings allow it, and only with the permission *Set homepage.*
     - **Localizations** shows only on types with the **Localization** part, once the item has been saved.
 4. **Content Items is missing.** It needs *List content items*, or a per-type permission such as *List Page content items*. The built-in **Author** and **Contributor** roles don't have it.
-5. **The New menu is missing.** It's off by default; administrators turn it on with **Display New menu** in **Settings → Admin**. You can always create content from **Content → Content Items → New**.
+5. **The New menu is missing.** It's off by default; administrators turn it on with **Display new menu** in **Settings → Admin**. You can always create content from **Content → Content Items → New**.
 
 ## I get "You do not have access to this resource."
 
@@ -54,7 +54,7 @@ The site shows *The page could not be found.*
 
 ## My changes don't show on the site
 
-1. **Did you publish?** **Save Draft** keeps changes out of sight. Click **Publish**.
+1. **Did you publish?** **Save draft** keeps changes out of sight. Click **Publish**.
 2. **Menus, taxonomies and widgets are content too.** Adding a menu item or a term saves its menu or taxonomy as a draft; open it and click **Publish**.
 3. **A widget doesn't show?** Check its layer's rule (a layer with no rule shows nowhere), that the widget is published, and that the theme displays its zone. See [Widgets and layers](design/widgets-and-layers.md).
 4. **Reload without the browser's cache** (Ctrl+F5, or Cmd+Shift+R on a Mac), or try a private window.

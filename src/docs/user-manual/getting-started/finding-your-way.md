@@ -33,12 +33,12 @@ On a site without the **Admin Dashboard** feature, the dashboard shows a **Welco
 
 | Card | Button | Where it goes |
 | --- | --- | --- |
-| **Create content** | **Go to content** | The content list, see [Content items](../content/content-items.md). |
-| **Customize theme** | **Manage themes** | The themes page, see [Themes](../design/themes.md). |
-| **Manage users** | **Go to users** | The user list, see [Users](../users/users.md). |
+| **Create Content** | **Go to content** | The content list, see [Content items](../content/content-items.md). |
+| **Customize Theme** | **Manage themes** | The themes page, see [Themes](../design/themes.md). |
+| **Manage Users** | **Go to users** | The user list, see [Users](../users/users.md). |
 | **Learn more** | **Documentation** | The Orchard Core documentation website. |
 
-With the **Admin Dashboard** feature (`OrchardCore.AdminDashboard`) on, the dashboard shows widgets instead, and a **Manage Dashboard** button lets you arrange them. See [Dashboard](../design/dashboard.md).
+With the **Admin Dashboard** feature (`OrchardCore.AdminDashboard`) on, the dashboard shows widgets instead, and a **Manage dashboard** button lets you arrange them. See [Dashboard](../design/dashboard.md).
 
 ## The admin menu
 
@@ -82,7 +82,7 @@ The admin remembers in your browser whether you shrank the menu and, with the **
 
 ### Filter the menu
 
-When an administrator turns on **Enable Admin Menu filter**, a **Filter** box appears above the menu. Type part of a name, such as `users`, and the menu shows only the matching items. Press **Ctrl+Shift+F** to jump to the box, and **Esc** to clear it.
+When an administrator turns on **Enable admin menu filter**, a **Filter** box appears above the menu. Type part of a name, such as `users`, and the menu shows only the matching items. Press **Ctrl+Shift+F** to jump to the box, and **Esc** to clear it.
 
 ## The top bar
 
@@ -94,7 +94,7 @@ The bar across the top of every admin page holds, from left to right:
 | Page title | Shown here only when **Display titles in top bar** is on. Otherwise the title is above the page content, under the breadcrumb. |
 | **Quick navigation** (magnifying glass) | Opens a search box that jumps to any admin page, see [Jump to a page with quick navigation](#jump-to-a-page-with-quick-navigation). |
 | Language picker | Shown when the site has more than one culture and the **Admin Culture Picker** feature is on. Changes the language of the admin screens. |
-| **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification Center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
+| **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
 | **Toggle theme** (half circle) | Switches the admin between **Light**, **Dark** and **Auto** (follows your computer's setting). Your choice is kept in your browser. |
 | **Visit Site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
@@ -141,7 +141,7 @@ The bar with the search box stays at the top of the screen while you scroll.
 
 1. Tick the box at the start of each row you want, or tick the box above the rows to select every item on the page.
 2. Click **Actions** above the rows.
-3. Choose an action, such as **Publish Now** or **Delete**.
+3. Choose an action, such as **Publish now** or **Delete**.
 4. Click **Ok** in the **Bulk Action** confirmation box.
 
 **Actions** appears once two or more items are selected, in place of the list's filter menus. The label above the rows shows how many items are on the page and how many there are in total, for example *10 items / 42 items in total*. While items are selected, it shows how many you selected instead.
@@ -180,9 +180,9 @@ After you save, publish or delete something, a message appears in the top right 
 
 Click the **x** on a message to close it.
 
-When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for Title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
+When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for the title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
 
-When you leave a page by clicking **Delete**, **Discard Draft** or another action that can't be undone, a confirmation box asks you first.
+When you leave a page by clicking **Delete**, **Discard draft** or another action that can't be undone, a confirmation box asks you first.
 
 ## Keyboard shortcuts
 
@@ -210,9 +210,9 @@ Administrators decide which of these tools everyone sees.
 | Field | What it does |
 | --- | --- |
 | **Enable theme toggler** | Shows the **Toggle theme** button in the top bar. On by default. When it's off, the admin always uses the light look. |
-| **Enable Admin Menu filter** | Shows the **Filter** box above the admin menu. Off by default. |
+| **Enable admin menu filter** | Shows the **Filter** box above the admin menu. Off by default. |
 | **Enable quick navigation** | Shows the quick navigation button and turns on **Ctrl+K**. On by default. |
-| **Display New menu** | Adds a **New** section to the admin menu, with one link per content type you can create, so you can start a content item from anywhere. Off by default. |
+| **Display new menu** | Adds a **New** section to the admin menu, with one link per content type you can create, so you can start a content item from anywhere. Off by default. |
 | **Display titles in top bar** | Shows each page's title in the top bar instead of above the content. On by default. |
 | **Show breadcrumb** | Shows the breadcrumb on admin pages. On by default. |
 | **Navigation menu behavior** | **Focused** (the default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. |

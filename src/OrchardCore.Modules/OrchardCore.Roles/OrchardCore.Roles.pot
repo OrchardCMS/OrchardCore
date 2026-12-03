@@ -165,7 +165,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Index"
-msgid "Add Role"
+msgid "Add role"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -185,7 +185,7 @@ msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._DuplicatedPermissions"
-msgid "Duplicate Permissions Detected"
+msgid "Duplicate permissions detected"
 msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
@@ -249,7 +249,7 @@ msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._RolePermissions"
-msgid "Security Critical"
+msgid "Security critical"
 msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
@@ -360,7 +360,7 @@ msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.GetUsersByRoleTask.Fields.Edit"
-msgid "Output Key Name"
+msgid "Output key name"
 msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
@@ -407,7 +407,7 @@ msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.UnassignUserRoleTask.Fields.Edit"
-msgid "The User to update. With Liquid support."
+msgid "The user to update. With Liquid support."
 msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
@@ -459,7 +459,7 @@ msgstr ""
 
 #: Workflows/Activities/GetUsersByRoleTask.cs
 msgctxt "OrchardCore.Roles.Workflows.Activities.GetUsersByRoleTask"
-msgid "The users in the selected roles: their ids, by user name."
+msgid "The users in the selected roles: their IDs, by user name."
 msgstr ""
 
 #: Workflows/Activities/UnassignUserRoleTask.cs

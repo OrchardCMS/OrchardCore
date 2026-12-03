@@ -381,12 +381,12 @@ msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.Templates.Views.Preview.Index"
-msgid "Preview Disconnected"
+msgid "Preview disconnected"
 msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.Templates.Views.Preview.Index"
-msgid "Preview Error"
+msgid "Preview error"
 msgstr ""
 
 #: Views/Preview/Index.cshtml
@@ -416,7 +416,7 @@ msgstr ""
 
 #: Views/SourceTemplateEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Templates.Views.SourceTemplateEntry.Buttons.SummaryAdmin"
-msgid "Reset Template"
+msgid "Reset template"
 msgstr ""
 
 #: Views/SourceTemplateEntry.Buttons.SummaryAdmin.cshtml
@@ -722,12 +722,12 @@ msgstr ""
 
 #: Views/TemplateCreateButton.cshtml
 msgctxt "OrchardCore.Templates.Views.TemplateCreateButton"
-msgid "Add Template"
+msgid "Add template"
 msgstr ""
 
 #: Views/TemplateCreateButton.cshtml
 msgctxt "OrchardCore.Templates.Views.TemplateCreateButton"
-msgid "Inspect Content"
+msgid "Inspect content"
 msgstr ""
 
 #: Views/TemplateCreateButton.cshtml
@@ -1050,7 +1050,7 @@ msgstr ""
 
 #: Views/TemplateSourceButtons.cshtml
 msgctxt "OrchardCore.Templates.Views.TemplateSourceButtons"
-msgid "Inspect Content"
+msgid "Inspect content"
 msgstr ""
 
 #: Views/TemplateSourceButtons.cshtml

@@ -4,7 +4,7 @@
     ViewLayout = "Layout__TwoFactor";
 }
 
-<zone Name="Title"><h1>@RenderTitleSegments(T["Recovery code verification"])</h1></zone>
+<zone Name="Title"><h1>@RenderTitleSegments(T["Recovery Code Verification"])</h1></zone>
 
 <div class="container">
     <p>
@@ -22,7 +22,7 @@
         <div class="offset-lg-3 col-lg-6">
             <form method="post">
                 <div class="mb-3" asp-validation-class-for="RecoveryCode">
-                    <label asp-for="RecoveryCode" class="form-label">@T["Recovery Code"]</label>
+                    <label asp-for="RecoveryCode" class="form-label">@T["Recovery code"]</label>
                     <input asp-for="RecoveryCode" class="form-control" autocomplete="off" placeholder="RecoveryCode" />
                     <span asp-validation-for="RecoveryCode" class="text-danger"></span>
                 </div>

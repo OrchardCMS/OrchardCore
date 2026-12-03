@@ -16,9 +16,9 @@
 
     LocalizedHtmlString TitleFor(string value) => value switch
     {
-        nameof(RateLimitPolicyBulkAction.Enable) => T["Enable Policies"],
-        nameof(RateLimitPolicyBulkAction.Disable) => T["Disable Policies"],
-        _ => T["Delete Policies"],
+        nameof(RateLimitPolicyBulkAction.Enable) => T["Enable policies"],
+        nameof(RateLimitPolicyBulkAction.Disable) => T["Disable policies"],
+        _ => T["Delete policies"],
     };
 
     LocalizedHtmlString MessageFor(string value) => value switch
@@ -33,7 +33,7 @@
     <div class="col">
         <div class="form-check my-1">
             <input type="checkbox" class="form-check-input" id="select-all">
-            <label class="form-check-label" for="select-all" id="select-all-label" title="@T["Select All"]"></label>
+            <label class="form-check-label" for="select-all" id="select-all-label" title="@T["Select all"]"></label>
             <label id="items" for="select-all">@T.Plural(itemsCount, "{0} policy", "{0} policies")</label>
             <label id="selected-items" class="text-muted d-none" for="select-all"></label>
         </div>

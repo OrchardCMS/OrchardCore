@@ -62,9 +62,9 @@ A Meta app connects your site to Meta's developer platform. The [Meta widgets](#
 
 | Field | What it does |
 | --- | --- |
-| **Application Identifier** | The App ID of your Meta app. |
-| **Secret Key** | The App Secret of your Meta app. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
-| **Javascript SDK Version** | The version of Meta's Graph API and plugins to use. The default is `v3.2`. |
+| **Application identifier** | The App ID of your Meta app. |
+| **Secret key** | The App Secret of your Meta app. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
+| **Javascript SDK version** | The version of Meta's Graph API and plugins to use. The default is `v3.2`. |
 | **Javascript Sdk js** | The Meta script file to load. The default is `sdk.js`. For the chat plugin, use `sdk/xfbml.customerchat.js`. |
 | **Init on every page** | Loads and starts Meta's script on every page of the site. When it is cleared, pages that contain a Meta widget load the script themselves. |
 | **Parameters for the FB.init() call** | Optional extra options for Meta's script. The App ID and version are added for you. |
@@ -77,7 +77,7 @@ The Meta Pixel tells Meta which visitors came from your ads and what they did on
 
 1. In Meta Events Manager, copy your Pixel ID.
 2. Open **Settings → Integrations → Meta Pixel**.
-3. Paste it in **Pixel Identifier**.
+3. Paste it in **Pixel identifier**.
 4. Optionally, fill in the **Conversions API** fields (see below).
 5. Click **Save**.
 
@@ -85,11 +85,11 @@ The pixel is added to every page of the site (not to the admin).
 
 | Field | What it does |
 | --- | --- |
-| **Pixel Identifier** | The Pixel ID from Meta. |
-| **Conversions API Access Token** | Optional. Lets [workflows](../forms-and-automation/workflows.md) send events, such as a purchase or a lead, straight from the site to Meta, in addition to the pixel in the browser. Generate the token in the Conversions API settings of Events Manager. |
-| **Test Event Code** | Optional. Makes the events appear in the **Test Events** tab of Events Manager instead of counting as real data. Remove it before going live. |
+| **Pixel identifier** | The Pixel ID from Meta. |
+| **Conversions API access token** | Optional. Lets [workflows](../forms-and-automation/workflows.md) send events, such as a purchase or a lead, straight from the site to Meta, in addition to the pixel in the browser. Generate the token in the Conversions API settings of Events Manager. |
+| **Test event code** | Optional. Makes the events appear in the **Test Events** tab of Events Manager instead of counting as real data. Remove it before going live. |
 
-With the Conversions API set up, the **Meta Conversions API Event** workflow task sends an event: pick or type the **Event Name** (such as *Purchase* or *Lead*), and optionally the **Event ID**, the **Event Source URL** and the **Action Source**.
+With the Conversions API set up, the **Meta Conversions API Event** workflow task sends an event: pick or type the **Event name** (such as *Purchase* or *Lead*), and optionally the **Event ID**, the **Event source URL** and the **Action source**.
 
 If the screen says *An error occurred while decrypting a setting. Please apply and save.*, type the access token again and click **Save**.
 
@@ -124,7 +124,7 @@ The X (Twitter) integration lets a [workflow](../forms-and-automation/workflows.
 
 1. In the X developer portal, open your app's **Keys and tokens** tab, and copy the API key and secret, and an access token and its secret with write access.
 2. Open **Settings → Integrations → X (Twitter)**.
-3. Fill in **API key**, **API secret key**, **Access Token** and **Access Token Secret**.
+3. Fill in **API key**, **API secret key**, **Access token** and **Access token secret**.
 4. Click **Save**. The site reloads.
 
 The two secret fields are stored encrypted and never shown again: leave them blank to keep the current values. You can keep them in [secrets](secrets.md) instead.

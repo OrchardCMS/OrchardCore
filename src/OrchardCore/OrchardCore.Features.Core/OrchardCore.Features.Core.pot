@@ -8,5 +8,5 @@ msgstr ""
 
 #: FeaturesPermissions.cs
 msgctxt "OrchardCore.Features.FeaturesPermissions"
-msgid "Manage Features"
+msgid "Manage features"
 msgstr ""

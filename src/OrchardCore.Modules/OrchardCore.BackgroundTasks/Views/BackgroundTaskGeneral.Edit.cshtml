@@ -19,7 +19,7 @@
     <div class="ocat-end">
         <div class="input-group mb-3">
             <input asp-for="Schedule" class="form-control background-task-schedule" />
-            <button type="button" id="use-default-schedule" class="btn btn-outline-danger">@T["Reset Schedule"]</button>
+            <button type="button" id="use-default-schedule" class="btn btn-outline-danger">@T["Reset schedule"]</button>
         </div>
         <span asp-validation-for="Schedule"></span>
         <span class="hint">@T["The task schedule as a cron expression."]</span>
@@ -30,9 +30,9 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input type="checkbox" class="form-check-input" asp-for="UsePipeline" checked="@Model.UsePipeline" />
-            <label class="form-check-label" asp-for="UsePipeline">@T["Use Tenant Pipeline"]</label>
+            <label class="form-check-label" asp-for="UsePipeline">@T["Use tenant pipeline"]</label>
         </div>
-        <span class="hint">@T["Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route urls generation in the background."]</span>
+        <span class="hint">@T["Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route URLs generation in the background."]</span>
     </div>
 </div>
 

@@ -51,11 +51,11 @@ Every content type has these fields:
 
 | Field | Type | What it holds |
 | --- | --- | --- |
-| **Content item id** | Text | The id of the item. |
-| **Version id** | Text | The id of the version read. |
+| **Content item ID** | Text | The id of the item. |
+| **Version ID** | Text | The id of the version read. |
 | **Content type** | Text | The content type. |
 | **Display text** | Text | The title shown in lists. |
-| **Owner** | Text | The id of the user who owns the item (it matches **User id** in the users data set). |
+| **Owner** | Text | The id of the user who owns the item (it matches **User ID** in the users data set). |
 | **Author** | Text | The name of the user who last changed it. |
 | **Published** | Boolean | Whether the version is published. |
 | **Latest** | Boolean | Whether it is the latest version. |
@@ -73,10 +73,10 @@ Data source **Users**, available when **Users** (`OrchardCore.Users`) is on. You
 
 | Data set | Rows | Fields |
 | --- | --- | --- |
-| **Users** | One row per user. | **User id**, **User name**, **Email**, **Email confirmed**, **Phone number**, **Phone number confirmed**, **Enabled**, **Two-factor authentication**, **Lockout enabled**, **Locked out until**, **Failed sign-ins**, **Roles** (the role names separated by commas). |
-| **User roles** | One row per role of each user. | **User id**, **User name**, **Role**. |
+| **Users** | One row per user. | **User ID**, **User name**, **Email**, **Email confirmed**, **Phone number**, **Phone number confirmed**, **Enabled**, **Two-factor authentication**, **Lockout enabled**, **Locked out until**, **Failed sign-ins**, **Roles** (the role names separated by commas). |
+| **User roles** | One row per role of each user. | **User ID**, **User name**, **Role**. |
 
-To show the user names of content items, add a **Join** step with **Owner** on the left and **User id** on the right.
+To show the user names of content items, add a **Join** step with **Owner** on the left and **User ID** on the right.
 
 ## Queries
 

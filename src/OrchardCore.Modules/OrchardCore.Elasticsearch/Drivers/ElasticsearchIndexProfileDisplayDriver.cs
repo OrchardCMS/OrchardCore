@@ -70,9 +70,9 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
             model.Analyzers = _elasticsearchOptions.Analyzers.Select(x => new SelectListItem(x.Key, x.Key));
             model.SearchTypes =
             [
-                new(S["Multi-Match Query (Default)"], string.Empty),
-                new(S["Query String Query"], ElasticsearchConstants.QueryStringSearchType),
-                new(S["Custom Query"], ElasticsearchConstants.CustomSearchType),
+                new(S["Multi-match query (default)"], string.Empty),
+                new(S["Query string query"], ElasticsearchConstants.QueryStringSearchType),
+                new(S["Custom query"], ElasticsearchConstants.CustomSearchType),
             ];
 
             var metadata = indexProfile.GetOrCreate<ElasticsearchIndexMetadata>();

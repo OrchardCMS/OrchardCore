@@ -43,7 +43,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "All Categories"
+msgid "All categories"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -168,11 +168,6 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Edit Translations"
-msgstr ""
-
-#: Views/Admin/Statistics.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
 msgid "Edit translations"
 msgstr ""
 
@@ -183,7 +178,7 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Overall Progress"
+msgid "Overall progress"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
@@ -193,12 +188,12 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Progress by Category"
+msgid "Progress by category"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Progress by Culture"
+msgid "Progress by culture"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml

@@ -45,22 +45,22 @@ msgstr ""
 
 #: ElasticsearchPermissions.cs
 msgctxt "OrchardCore.Elasticsearch.ElasticsearchPermissions"
-msgid "Manage Elasticsearch Indexes"
+msgid "Manage Elasticsearch indexes"
 msgstr ""
 
 #: ElasticsearchPermissions.cs
 msgctxt "OrchardCore.Elasticsearch.ElasticsearchPermissions"
-msgid "Query Elasticsearch Api"
+msgid "Query Elasticsearch API"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Elasticsearch.Permissions"
-msgid "Manage Elasticsearch Indexes"
+msgid "Manage Elasticsearch indexes"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Elasticsearch.Permissions"
-msgid "Query Elasticsearch Api"
+msgid "Query Elasticsearch API"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs

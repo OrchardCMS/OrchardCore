@@ -86,7 +86,7 @@ public sealed class HtmlMenuItemPartDisplayDriver : ContentPartDisplayDriver<Htm
 
             if (!MenuShapes.IsSafeUrl(urlToValidate, _htmlSanitizerService))
             {
-                context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid url.", part.Url]);
+                context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid URL.", part.Url]);
             }
         }
 

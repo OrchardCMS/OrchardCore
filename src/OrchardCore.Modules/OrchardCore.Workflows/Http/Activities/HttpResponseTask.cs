@@ -36,7 +36,7 @@ public class HttpResponseTask : TaskActivity<HttpResponseTask>, IActivityDescrip
         _urlEncoder = urlEncoder;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpResponseTask>("Http Response Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpResponseTask>("HTTP Response Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

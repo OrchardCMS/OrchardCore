@@ -13,7 +13,7 @@ msgstr ""
 
 #: GraphQLPermissions.cs
 msgctxt "OrchardCore.Apis.GraphQL.GraphQLPermissions"
-msgid "Execute GraphQL Mutations."
+msgid "Execute GraphQL mutations."
 msgstr ""
 
 #: GraphQLPermissions.cs

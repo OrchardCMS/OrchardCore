@@ -6,11 +6,11 @@
 
 @if (Model.CanResendEmailConfirmation)
 {
-    <h2>@T["Confirm your email"]</h2>
+    <h2>@T["Confirm Your Email"]</h2>
 }
 else
 {
-    <h2>@T["Email confirmation sent"]</h2>
+    <h2>@T["Email Confirmation Sent"]</h2>
 }
 <div>
     @if (Model.CanResendEmailConfirmation)
@@ -33,7 +33,7 @@ else
     <p>
         @if (!string.IsNullOrWhiteSpace(Model.ReturnUrl) && Url.IsLocalUrl(Model.ReturnUrl))
         {
-            <a href="@Model.ReturnUrl">@T["Previous Page"]</a>
+            <a href="@Model.ReturnUrl">@T["Previous page"]</a>
         }
         else
         {

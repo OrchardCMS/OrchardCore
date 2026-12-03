@@ -24,10 +24,10 @@ public sealed class ContentItemType : ObjectGraphType<ContentItem>
         Name = "ContentItemType";
 
         Field(ci => ci.ContentItemId)
-            .Description(S["Content item id"]);
+            .Description(S["Content item ID"]);
 
         Field(ci => ci.ContentItemVersionId, nullable: true)
-            .Description(S["The content item version id"]);
+            .Description(S["The content item version ID"]);
 
         Field(ci => ci.ContentType)
             .Description(S["Type of content"]);

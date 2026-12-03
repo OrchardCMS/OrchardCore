@@ -38,7 +38,7 @@ When it's done:
 3. Choose **Page**.
 4. Type **Welcome** in **Title**.
 5. Leave **Permalink** empty.
-6. In **Flow**, click the **+** (**Add Widget**) button below the flow.
+6. In **Flow**, click the **+** (**Add widget**) button below the flow.
 7. Choose **Paragraph**.
 8. Type your headline and an opening sentence in the paragraph's **Content** editor.
 9. Click **+** again.
@@ -50,7 +50,7 @@ When it's done:
 15. Add a **Blockquote**.
 16. Type a customer's words in **Quote**.
 17. Add a **Raw Html** widget only if someone gave you a ready-made snippet, such as a video embed.
-18. Click **Save Draft**.
+18. Click **Save draft**.
 19. Click **Preview** to see the page in a new tab.
 
 With **Permalink** empty, the address becomes `/welcome`. The image is required, and the hint of **Caption** says it's used as the image's title or alternative text. A **Raw Html** widget shows its HTML as is.
@@ -73,7 +73,7 @@ Drag a widget by its header to move it up or down. See [Flows and bags](../conte
 2. To group several widgets into one column, add a **Container** widget.
 3. In the container's width drop-down, choose **50%**.
 4. Add widgets inside the container with its own **+** button.
-5. Click **Save Draft**.
+5. Click **Save draft**.
 6. Click **Preview** to check the result.
 
 Two widgets at **50%** show side by side on wide screens. A **Container** has its own flow, so the widgets inside it form one column.
@@ -91,7 +91,7 @@ A widget placed through **Design → Widgets** isn't part of one page: it appear
 
 1. Open **Design → Widgets**.
 2. Under **Zones**, find the zone where the banner should go, such as **Content**.
-3. Click the zone's **Add Widget** button.
+3. Click the zone's **Add widget** button.
 4. Choose **Paragraph**.
 5. Type a **Title** (required), for example *Shipping banner*.
 6. Leave **Render title** cleared, unless the title should show above the widget.
@@ -118,7 +118,7 @@ A layer decides where its widgets appear through **rules**. To make one, for exa
 8. Back on the layer, click **Save**.
 9. Place widgets on the layer as in the previous section, choosing it in **The layer**.
 
-The conditions include **Url condition** (pages whose address matches), **Content type condition**, **Culture condition**, **Role condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage condition**, and more. Several conditions on one layer must all be true; use an **Any condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
+The conditions include **URL Condition** (pages whose address matches), **Content Type Condition**, **Culture Condition**, **Role Condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage Condition**, and more. Several conditions on one layer must all be true; use an **Any Condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
 
 ## Check that it works
 

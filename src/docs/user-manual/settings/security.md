@@ -49,16 +49,16 @@ This tab controls where a page may load content from.
 
 | Field | What it does |
 | --- | --- |
-| **Enable Sandbox** | Restricts the page the way a sandboxed frame is restricted. Then type the allowed exceptions in **Sandbox** below. |
-| **Upgrade Insecure Requests** | Tells the browser to load every `http://` resource of the page over `https://` instead. |
-| **Base URI**, **Child Source**, **Connect Source**, **Default Source**, **Font Source**, **Form Action**, **Frame Ancestors**, **Frame Source**, **Image Source**, **Manifest Source**, **Media Source**, **Object Source**, **Script Source**, **Style Source**, **Sandbox** | Each box lists where that kind of content may come from, separated by spaces, for example `'self' https://cdn.example.com`. Leave a box empty to send no rule for it. **Default Source** applies to every kind you leave empty. **Frame Ancestors** decides which sites may show your pages in a frame. |
+| **Enable sandbox** | Restricts the page the way a sandboxed frame is restricted. Then type the allowed exceptions in **Sandbox** below. |
+| **Upgrade insecure requests** | Tells the browser to load every `http://` resource of the page over `https://` instead. |
+| **Base URI**, **Child source**, **Connect source**, **Default source**, **Font source**, **Form action**, **Frame ancestors**, **Frame source**, **Image source**, **Manifest source**, **Media source**, **Object source**, **Script source**, **Style source**, **Sandbox** | Each box lists where that kind of content may come from, separated by spaces, for example `'self' https://cdn.example.com`. Leave a box empty to send no rule for it. **Default source** applies to every kind you leave empty. **Frame ancestors** decides which sites may show your pages in a frame. |
 
 !!! warning
     A Content Security Policy that is too strict blocks scripts, styles, fonts or embedded videos, and pages look broken or stop working, including the admin. Test the site after every change.
 
 ### Permissions Policy tab
 
-This tab decides which browser features pages may use: **Accelerometer**, **Ambient Light Sensor**, **Autoplay**, **Battery**, **Camera**, **Display Capture**, **Document Domain**, **Encrypted Media**, **Full Screen**, **Game Pad**, **Geolocation**, **Gyroscope**, **Layout Animations**, **Legacy ImageFormat**, **Magnetometer**, **Microphone**, **Midi**, **Oversized Images**, **Payment**, **Picture In Picture**, **Public Key Retrieval**, **Speaker Selection**, **Screen Wake Lock**, **Synchronous XML Http Request**, **Unoptimized Images**, **Unsized Media**, **USB**, **Web Share** and **Web XR**.
+This tab decides which browser features pages may use: **Accelerometer**, **Ambient light sensor**, **Autoplay**, **Battery**, **Camera**, **Display capture**, **Document domain**, **Encrypted media**, **Full screen**, **Game pad**, **Geolocation**, **Gyroscope**, **Layout animations**, **Legacy image format**, **Magnetometer**, **Microphone**, **Midi**, **Oversized images**, **Payment**, **Picture in picture**, **Public key retrieval**, **Speaker selection**, **Screen wake lock**, **Synchronous XML HTTP request**, **Unoptimized images**, **Unsized media**, **USB**, **Web share** and **Web XR**.
 
 For each feature, pick one column:
 
@@ -106,7 +106,7 @@ The policy is saved right away, the site reloads, and you see *The CORS settings
 
 ### Edit or delete a CORS policy
 
-The screen lists the policies, with a **Default Policy** badge on the default one. Type in **Search** to filter them.
+The screen lists the policies, with a **Default policy** badge on the default one. Type in **Search** to filter them.
 
 - Click **Edit** to change a policy, then **Save**. Click **Cancel** to go back without saving.
 - Click **Delete** to remove a policy. It is removed and saved immediately, without a confirmation.
@@ -119,13 +119,13 @@ reCAPTCHA is a free Google service that asks visitors to prove they are not robo
 
 1. Create a reCAPTCHA site on Google's reCAPTCHA website (the link is on the screen). Google gives you a site key and a secret key.
 2. Open **Settings > Security > reCaptcha**.
-3. Type the **Site Key** and the **Secret Key**.
+3. Type the **Site key** and the **Secret key**.
 4. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
-| **Site Key** | The public key that shows the reCAPTCHA box on your pages. |
-| **Secret Key** | The private key the site uses to check the visitor's answer with Google. |
+| **Site key** | The public key that shows the reCAPTCHA box on your pages. |
+| **Secret key** | The private key the site uses to check the visitor's answer with Google. |
 
 reCAPTCHA works only when both keys are filled in. Then:
 
@@ -146,20 +146,20 @@ Each signed-in user has their own allowance. Anonymous visitors are counted by t
 Open **Tools → Rate Limits**. The **Rate Limit Policies** list shows your policies, with their status (**Enabled** or **Disabled**), author and target.
 
 - When the feature is first turned on, it adds a **Default Global Policy**: it applies to every request and allows 1000 requests per minute for each user or IP address. Raise it if many visitors share an IP address.
-- Under **Read-only Policies**, **Route limits** and **Group limits** list the limits set by features, such as the limits on the login, registration and password pages. You can't change them here.
+- Under **Read-only Policies**, **Route Limits** and **Group Limits** list the limits set by features, such as the limits on the login, registration and password pages. You can't change them here.
 
 ### Add a policy
 
 New policies start disabled, so you can prepare them without affecting the site.
 
-1. Open **Tools → Rate Limits** and click **Add Policy**.
+1. Open **Tools → Rate Limits** and click **Add policy**.
 2. Type a **Policy name** (required, unique) and, optionally, a **Description**.
 3. Pick the **Policy type**:
     - **Global**: applies to every request to the site.
     - **Endpoint**: applies to requests whose address starts with the **Request path** you type, which must start with `/`, for example `/api/`.
     - **Group**: applies to the pages a developer put in the **Rate-limit group** you pick.
-4. Click **Save and Continue**. The policy opens in **Edit Rate Limit Policy**.
-5. Click **Add Limiter**. In **Available Limiter Types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add Limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
+4. Click **Save and continue**. The policy opens in **Edit Rate Limit Policy**.
+5. Click **Add limiter**. In **Available Limiter Types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
 6. Click **Save**.
 7. Go back to **Tools → Rate Limits**, and in the policy's row click **Actions → Enable**. Confirm. The site reloads and the policy applies.
 
@@ -183,7 +183,7 @@ While a policy is enabled, you can still change its **Policy name** and **Descri
 - **Clone**: makes a disabled copy of the policy, with its limiters, that you can change and enable.
 - **Delete**: removes the policy, after a confirmation. Deleting an enabled policy reloads the site.
 
-To act on several policies, check them (or **Select All**), then pick **Enable**, **Disable** or **Delete** in the **Actions** menu above the list. Type in **Search policies** to filter the list.
+To act on several policies, check them (or **Select all**), then pick **Enable**, **Disable** or **Delete** in the **Actions** menu above the list. Type in **Search policies** to filter the list.
 
 !!! warning
     A limit that is too low blocks real visitors and editors, including you. Start with a generous limit.
@@ -219,8 +219,8 @@ The **HTTPS** feature makes sure visitors use a secure connection (`https://`). 
 | --- | --- |
 | **Require HTTPS** | Sends every visitor who uses `http://` to the `https://` address. |
 | **HSTS mode** | HTTP Strict Transport Security tells browsers to always use `https://` for your site, even if someone types `http://`. **Disabled**, **Enabled**, or **From environment — enabled in Production, disabled otherwise**. |
-| **Require HTTPS Permanent** | Uses a permanent redirect (308) instead of a temporary one (307) when sending visitors to `https://`. |
-| **SSL Port** | The port of the secure address. Leave it empty to let the site find it. |
+| **Require HTTPS permanent** | Uses a permanent redirect (308) instead of a temporary one (307) when sending visitors to `https://`. |
+| **SSL port** | The port of the secure address. Leave it empty to let the site find it. |
 
 !!! warning "Use HSTS with care"
     After a browser receives the HSTS instruction, it refuses to connect over `http://` for a long time. If your HTTPS certificate later stops working, visitors can't reach the site. Turn HSTS on only when HTTPS is set up for good.

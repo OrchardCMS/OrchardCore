@@ -180,7 +180,7 @@ The Secrets index page lists the stored secrets like the other admin lists. Each
 
 #### Creating a Secret
 
-1. Click **Add Secret** on the Secrets index page
+1. Click **Add secret** on the Secrets index page
 2. Select the type of secret (e.g., **Text Secret**)
 3. Fill in the fields:
    - **Name**: A unique name for the secret (e.g., `Smtp.Password`, `ApiKey`). Settings reference secrets by this name, so it cannot be changed later.
@@ -235,7 +235,7 @@ Features that use a credential, such as the SMTP password or an external login c
 
 1. Go to **Tools → Security → Migrate Secrets**.
 2. The page lists every credential that is kept in the settings of an enabled feature and that does not already reference a secret. Select the ones to move, and adjust the name of each new secret if needed.
-3. Select the **Destination store** when several writable stores are enabled, then click **Move to Secrets**.
+3. Select the **Destination store** when several writable stores are enabled, then click **Move to secrets**.
 
 Each selected value is decrypted with its original Data Protection purpose, saved as a `TextSecret`, and the settings then reference the new secret and no longer keep the value. A secret with the same name is never overwritten, and a credential that cannot be decrypted or saved is reported and left unchanged in its settings. Only users who can manage both the secrets and the settings of a feature see its credentials.
 
@@ -1350,7 +1350,7 @@ The secret manager, encryption service, stores, and type providers are registere
 
 ### How Secrets Are Encrypted
 
-The Secrets module uses **ASP.NET Core Data Protection** to encrypt all secrets before storing them in the database. Here's how it works:
+The Secrets module uses **ASP.NET core data protection** to encrypt all secrets before storing them in the database. Here's how it works:
 
 1. **Encryption Process**: When you save a secret, it's serialized to JSON and then encrypted using the Data Protection API
 2. **Key Management**: Data Protection automatically generates and manages encryption keys

@@ -8,7 +8,7 @@ public sealed class Permissions : IPermissionProvider
 {
     private static readonly PermissionTemplate s_viewAdminMenu = new(
         "ViewAdminMenu_{0}",
-        LocalizationSource.Create<Permissions>("View Admin Menu - {0}"),
+        LocalizationSource.Create<Permissions>("View admin menu - {0}"),
         AdminMenuPermissions.ManageAdminMenu,
         AdminMenuPermissions.ViewAdminMenuAll);
 

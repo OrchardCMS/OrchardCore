@@ -129,7 +129,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
             {
                 if (string.IsNullOrEmpty(authToken.ProtectedValue) && string.IsNullOrEmpty(authToken.SecretName))
                 {
-                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["Auth Token required a value."]);
+                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["The auth token requires a value."]);
                 }
                 else
                 {

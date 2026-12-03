@@ -50,7 +50,7 @@
                     </div>
                     <div class="card mb-3">
                         <div class="card-body">
-                            <h4>@T["Filter syntax"]</h4>
+                            <h4>@T["Filter Syntax"]</h4>
                             <ul class="fa-ul">
                                 <li class="mb-1">
                                     <span class="fa-li"><i class="fa-solid fa-sm fa-check text-primary" aria-hidden="true"></i></span>
@@ -91,7 +91,7 @@
                                     </ul>
                                 </li>
                             </ul>
-                            <h4>@T["Date range syntax"]</h4>
+                            <h4>@T["Date Range Syntax"]</h4>
                             <p>
                                 <small class="d-block">@T["You can search for dates that are greater or less than another date, or fall within a date range."]</small>
                                 <small class="d-block">@T["Dates should use the {0} operator or ISO 8601 date time format.", "@now"]</small>
@@ -133,7 +133,7 @@
                     </div>
                     <div class="card">
                         <div class="card-body">
-                            <h4>@T["Current filter"]</h4>
+                            <h4>@T["Current Filter"]</h4>
                             @if (!string.IsNullOrEmpty(Model.FilterResult.ToString()))
                             {
                                 <pre>@Model.FilterResult.ToString()</pre>

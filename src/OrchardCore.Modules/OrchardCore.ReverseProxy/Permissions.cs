@@ -5,7 +5,7 @@ namespace OrchardCore.ReverseProxy;
 
 public sealed class Permissions : IPermissionProvider
 {
-    public static readonly Permission ManageReverseProxySettings = new("ManageReverseProxySettings", LocalizationSource.Create<Permissions>("Manage Reverse Proxy Settings"));
+    public static readonly Permission ManageReverseProxySettings = new("ManageReverseProxySettings", LocalizationSource.Create<Permissions>("Manage reverse proxy settings"));
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

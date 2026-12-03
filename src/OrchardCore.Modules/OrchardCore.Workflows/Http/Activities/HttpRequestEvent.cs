@@ -27,7 +27,7 @@ public class HttpRequestEvent : EventActivity, IActivityProvidedValues, IActivit
     }
 
     public override string Name => EventName;
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestEvent>("Http Request Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestEvent>("HTTP Request Event");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

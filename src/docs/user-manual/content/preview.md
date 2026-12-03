@@ -12,34 +12,34 @@ Preview shows you a content item the way visitors will see it, before you publis
 
 | | |
 | --- | --- |
-| **Menu** | The **Preview** button at the bottom of the content editor, and **Preview Draft** in the content list |
-| **Permission** | Live preview: *Preview content* (roles with *Edit content for others* or *Publish or unpublish content for others* have it too). **Preview Draft**: *Preview own content* or *Preview content* (also per content type, such as *Preview Article by others*) |
-| **Feature** | **Content Preview** (`OrchardCore.ContentPreview`) for the live preview. **Preview Draft** in the list comes with **Contents** (`OrchardCore.Contents`). |
+| **Menu** | The **Preview** button at the bottom of the content editor, and **Preview draft** in the content list |
+| **Permission** | Live preview: *Preview content* (roles with *Edit content for others* or *Publish or unpublish content for others* have it too). **Preview draft**: *Preview own content* or *Preview content* (also per content type, such as *Preview Article by others*) |
+| **Feature** | **Content Preview** (`OrchardCore.ContentPreview`) for the live preview. **Preview draft** in the list comes with **Contents** (`OrchardCore.Contents`). |
 
-By default, **Editor** and **Administrator** may preview everyone's content. **Author** and **Contributor** can use **Preview Draft** on their own items, but not the live preview, which needs *Preview content*.
+By default, **Editor** and **Administrator** may preview everyone's content. **Author** and **Contributor** can use **Preview draft** on their own items, but not the live preview, which needs *Preview content*.
 
 ## Preview while you edit
 
 1. Open a content item in the editor, or start a new one.
 2. Click **Preview** at the bottom of the page. A new browser tab opens with the page as it would look on the site.
 3. Go back to the editor tab and keep writing. The preview tab updates by itself as you change the title, text boxes and choices.
-4. When you're happy, click **Publish** or **Save Draft** in the editor.
+4. When you're happy, click **Publish** or **Save draft** in the editor.
 
 The preview shows what you typed, even before you save. Nothing you see in the preview is visible to visitors, and closing the preview tab doesn't save or lose anything: only the buttons of the editor save.
 
 Tips:
 
 - Place the editor and the preview tab side by side, in two windows, to see each change as you make it.
-- When the preview says **Preview Disconnected**, it no longer receives your changes, for example because you closed the editor or left the page. Reopen the editor; the preview reconnects when the editor page loads again.
-- When the preview says **Preview Error**, the page couldn't be built from what you typed, for example while a required box is empty. The message lists the problems. Keep editing: the preview updates once they are fixed.
+- When the preview says **Preview disconnected**, it no longer receives your changes, for example because you closed the editor or left the page. Reopen the editor; the preview reconnects when the editor page loads again.
+- When the preview says **Preview error**, the page couldn't be built from what you typed, for example while a required box is empty. The message lists the problems. Keep editing: the preview updates once they are fixed.
 - When the **Actions layout** is **Menu**, or on a small screen, **Preview** is in the **More actions** menu at the bottom of the editor.
 
 ## Preview a saved draft from the list
 
-When an item has unpublished changes, its row in **Content → Content Items** shows a **Preview Draft** button.
+When an item has unpublished changes, its row in **Content → Content Items** shows a **Preview draft** button.
 
 1. Find the item in the list. Its row shows the **Draft** badge.
-2. Click **Preview Draft**.
+2. Click **Preview draft**.
 
 The latest saved draft opens in a new tab, as visitors would see it once published. Unlike the live preview, it shows only what was saved. To see the published version instead, click **View**.
 

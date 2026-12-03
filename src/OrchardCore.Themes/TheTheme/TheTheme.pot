@@ -63,7 +63,7 @@ msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml
 msgctxt "TheTheme.Views.UserNotificationNavbar"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml

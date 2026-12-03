@@ -90,7 +90,7 @@ msgstr ""
 
 #: Views/ContentCulturePickerSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentCulturePickerSettings.Edit"
-msgid "Set Cookie"
+msgid "Set cookie"
 msgstr ""
 
 #: Views/ContentCulturePickerSettings.Edit.cshtml
@@ -100,7 +100,7 @@ msgstr ""
 
 #: Views/ContentRequestCultureProviderSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentRequestCultureProviderSettings.Edit"
-msgid "Set Cookie"
+msgid "Set cookie"
 msgstr ""
 
 #: Views/ContentRequestCultureProviderSettings.Edit.cshtml
@@ -149,7 +149,7 @@ msgstr ""
 #: Views/LocalizationPart.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Current Culture: {1} | {0}"
+msgid "Current culture: {1} | {0}"
 msgstr ""
 
 #. Format arguments: {0}: culture.Culture.DisplayName
@@ -168,7 +168,7 @@ msgstr ""
 #: Views/LocalizationPart.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Your site does not have any cultures. Current System culture is {1} | {0}"
+msgid "Your site does not have any cultures. Current system culture is {1} | {0}"
 msgstr ""
 
 #: Views/LocalizationPart.SummaryAdmin.cshtml

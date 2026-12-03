@@ -23,12 +23,12 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "API Key"
+msgid "API Key is required when using API Key authentication type."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "API Key is required when using API Key authentication type."
+msgid "API key"
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
@@ -48,12 +48,12 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Endpoint must be a valid url."
+msgid "Endpoint must be a valid URL."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Managed Identity"
+msgid "Managed identity"
 msgstr ""
 
 #: Drivers/AzureAISearchIndexDeploymentStepDriver.cs
@@ -123,12 +123,12 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Api Key"
+msgid "API key"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Authentication Type"
+msgid "Authentication type"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -148,12 +148,12 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Identity Client Id"
+msgid "Identity client ID"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Leaving identity client id blank will use system."
+msgid "Leaving identity client ID blank will use system."
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -263,7 +263,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Edit"
-msgid "The Azure AI Search Indices to reset as part of the plan."
+msgid "The Azure AI Search indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Summary.cshtml

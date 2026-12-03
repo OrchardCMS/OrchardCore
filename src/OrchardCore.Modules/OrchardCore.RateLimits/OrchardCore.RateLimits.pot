@@ -393,7 +393,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Add Policy"
+msgid "Add policy"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -403,7 +403,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Group limits"
+msgid "Group Limits"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -423,7 +423,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Route limits"
+msgid "Route Limits"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -636,7 +636,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Delete Policy"
+msgid "Delete policy"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
@@ -646,7 +646,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Disable Policy"
+msgid "Disable policy"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
@@ -656,7 +656,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Enable Policy"
+msgid "Enable policy"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -707,7 +707,7 @@ msgstr ""
 
 #: Views/RateLimitPolicyLimiters.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyLimiters.Edit"
-msgid "Add Limiter"
+msgid "Add limiter"
 msgstr ""
 
 #: Views/RateLimitPolicyLimiters.Edit.cshtml
@@ -717,12 +717,12 @@ msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
+msgid "'Global' applies everywhere, 'Endpoint' matches a request path prefix, and 'Group' matches endpoints assigned to a named rate-limit group."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Global applies everywhere, Endpoint matches a request path prefix, and Group matches endpoints assigned to a named rate-limit group."
+msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
@@ -777,22 +777,22 @@ msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Delete Policies"
+msgid "Delete policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Disable Policies"
+msgid "Disable policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Enable Policies"
+msgid "Enable policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count

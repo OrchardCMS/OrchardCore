@@ -19,7 +19,7 @@ Everyone who signs in to the site has a user account. The user list is where adm
 | **Permission** | *List all users* to open the list. *Edit any user*, *Delete any user*, *Assign any role to users* for the actions. *Manage security settings and all users* includes all of them except *Assign any role to users*. |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
-The dashboard also shows a **Manage users** card with a **Go to users** button.
+The dashboard also shows a **Manage Users** card with a **Go to users** button.
 
 ## Find a user
 
@@ -36,7 +36,7 @@ Open **Access Control → Users**. Each row shows the user name and email addres
 To narrow the list:
 
 - Type in **Search** and press Enter. Plain words search the user name. You can also type terms such as `email:jane@example.com`, `role:Editor`, `status:Disabled` or `sort:Email`. The funnel button next to the box offers **Only enabled users**, **Only disabled users** and **Filter syntax**, which lists every term and the operators `AND`, `OR`, `NOT`, brackets and quotes.
-- Use the menus above the list: **Role** (**Any role**, **Authenticated (no roles)** for people with no role, or a role name), **Show** (**All Users**, **Enabled Users**, **Disabled Users**) and **Sort** (**Name** or **Email**).
+- Use the menus above the list: **Role** (**Any role**, **Authenticated (no roles)** for people with no role, or a role name), **Show** (**All Users**, **Enabled users**, **Disabled users**) and **Sort** (**Name** or **Email**).
 
 The list can also be shown as a grid with **User**, **Roles** and **Actions** columns. See [Finding your way](../getting-started/finding-your-way.md) for layouts and paging.
 
@@ -44,7 +44,7 @@ The list can also be shown as a grid with **User**, **Roles** and **Actions** co
 
 ![The screen to add a user](images/create-user.webp)
 
-1. Open **Access Control → Users** and click **Add User** at the top right.
+1. Open **Access Control → Users** and click **Add user** at the top right.
 2. Fill in the form on the **Create User** page (see the table).
 3. Click **Save**.
 
@@ -54,12 +54,12 @@ The list opens with *User created successfully.*
 | --- | --- |
 | **User name** | Required. The name the person signs in with. It must be unique. Which characters are allowed is set by your IT team; by default only letters, digits and the symbols `-`, `.`, `_` and `+` are allowed. |
 | **Email** | Required. Must be unique on the site. |
-| **Phone Number** | Optional. Include the country code, for example *+1* for the United States. |
+| **Phone number** | Optional. Include the country code, for example *+1* for the United States. |
 | **Password** | Required, typed twice (the second box is the confirmation). The eye button shows what you typed. **Generate password** fills both boxes with a password that follows the site's password rules, and **Copy password** copies it so you can pass it on. |
 | **Roles** | Tick the roles the person needs. You only see the roles you are allowed to assign. |
-| **Default User Culture** | The language of the admin for this person. Shown with the **User Localization** feature. |
-| **Default Time Zone** | The time zone used for dates for this person. Shown with the **User Time Zone** feature. |
-| **Notification Methods** | How the person receives notifications. See [Notifications](../forms-and-automation/notifications.md). |
+| **Default user culture** | The language of the admin for this person. Shown with the **User Localization** feature. |
+| **Default time zone** | The time zone used for dates for this person. Shown with the **User Time Zone** feature. |
+| **Notification methods** | How the person receives notifications. See [Notifications](../forms-and-automation/notifications.md). |
 
 Extra tabs appear when the site has [custom user settings](custom-user-settings.md).
 
@@ -76,7 +76,7 @@ A new account is enabled. Its email address is not confirmed, so it shows **Unco
 
 The page has the same fields as **Create User**, without the password. Keep in mind:
 
-- **User name**, **Email** and **Phone Number** are greyed out unless the matching option is on in **Settings → Security → User Login** (**Allow user to change their username**, **Allow user to change their email address**, **Allow user to change their phone number**). This applies to administrators editing someone else too.
+- **User name**, **Email** and **Phone number** are greyed out unless the matching option is on in **Settings → Security → User Login** (**Allow user to change their username**, **Allow user to change their email address**, **Allow user to change their phone number**). This applies to administrators editing someone else too.
 - When you take roles away, the person's sessions end and they sign in again.
 - You can't take the **Administrator** role away from the only enabled administrator. The site warns *Cannot remove Administrator role from the only enabled administrator.*
 
@@ -146,8 +146,8 @@ Click **Save**. Passwords, reset tokens and other secret tokens are never stored
 
 ## Let people choose their time zone and language
 
-- **User Time Zone** (`OrchardCore.Users.TimeZone`) adds **Default Time Zone** to the user editor and profile. Dates in the admin are shown and edited in that zone. **Use site's time zone** follows the site setting in [General settings](../settings/general.md).
-- **User Localization** (`OrchardCore.Users.Localization`, needs **Localization**) adds **Default User Culture**. The list holds **Use site's culture** and the cultures added in **Settings → Localization → Cultures** (see [Localization](../content/localization.md)). The admin is shown in that culture for the person.
+- **User Time Zone** (`OrchardCore.Users.TimeZone`) adds **Default time zone** to the user editor and profile. Dates in the admin are shown and edited in that zone. **Use site's time zone** follows the site setting in [General settings](../settings/general.md).
+- **User Localization** (`OrchardCore.Users.Localization`, needs **Localization**) adds **Default user culture**. The list holds **Use site's culture** and the cultures added in **Settings → Localization → Cultures** (see [Localization](../content/localization.md)). The admin is shown in that culture for the person.
 
 Both are optional for each person.
 

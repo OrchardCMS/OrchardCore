@@ -44,7 +44,7 @@ The **Localization** feature also translates the admin screens and the theme's b
 ## Make a content type translatable
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type.
-2. Click **Add Parts**, tick **Localization** and click **Add Selected Parts**. The part is added right away; there is nothing else to save.
+2. Click **Add parts**, tick **Localization** and click **Add selected parts**. The part is added right away; there is nothing else to save.
 
 Every content item of that type now has a culture, the default culture for new items. The content items list shows the culture of each item as a badge with a globe icon.
 
@@ -54,7 +54,7 @@ Every content item of that type now has a culture, the default culture for new i
 2. Click **Current Culture: ...** at the top of the editor to open the localization panel.
 3. Click a culture with a **+** icon to create that translation (cultures with a pencil icon already have one).
 4. The site copies the item into a new content item in that culture and opens its editor, with the message *Localized version of the content created successfully.*
-5. Translate the texts and click **Publish** or **Save Draft**.
+5. Translate the texts and click **Publish** or **Save draft**.
 
 You can also translate from **Content → Content Items**: open the **Localizations** menu on the item's row and click the culture to create (**+**) or edit (pencil).
 
@@ -84,7 +84,7 @@ When a visitor picks a culture, the site opens the translation of the page they 
 
 | Setting | What it does |
 | --- | --- |
-| **Set Cookie** | Remembers the visitor's chosen culture in a cookie. |
+| **Set cookie** | Remembers the visitor's chosen culture in a cookie. |
 | **Homepage redirect** | When the page has no translation in the chosen culture, go to the homepage of that culture instead. |
 
 ### Content Culture settings
@@ -92,7 +92,7 @@ When a visitor picks a culture, the site opens the translation of the page they 
 The **Content Culture Picker** feature also makes the site use the culture of the content item a visitor opens: opening the French translation of a page shows the whole page (menus, theme texts, dates) in French.
 
 1. Open **Settings → Localization → Content Culture**.
-2. Tick **Set Cookie** to remember that culture in the visitor's cookie, so the next pages they open stay in it.
+2. Tick **Set cookie** to remember that culture in the visitor's cookie, so the next pages they open stay in it.
 3. Click **Save**.
 
 Both settings screens need the *Manage ContentCulturePicker settings* permission (**Administrator** and **Editor** by default).
@@ -125,7 +125,7 @@ Each category shows how many strings it has and how many are translated.
 
 ### See translation progress
 
-Click **Statistics** at the bottom of **Dynamic Translations**. The page shows the **Overall Progress**, the **Progress by Culture** (with a button to edit each culture's translations), and the **Progress by Category** for a culture you pick. Click **Edit Translations** to go back.
+Click **Statistics** at the bottom of **Dynamic Translations**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
 
 ### Data Localization permissions
 

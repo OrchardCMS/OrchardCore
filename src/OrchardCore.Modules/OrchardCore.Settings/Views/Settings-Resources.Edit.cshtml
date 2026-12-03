@@ -20,14 +20,14 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input type="checkbox" class="form-check-input" asp-for="UseCdn" />
-            <label class="form-check-label" asp-for="UseCdn">@T["Use framework CDN (Content Delivery Network)"]</label>
+            <label class="form-check-label" asp-for="UseCdn">@T["Use framework CDN (content delivery network)"]</label>
             <span class="hint dashed">@T["Whether a framework CDN is used for registered scripts and stylesheets, such as jQuery, or their local version"]</span>
         </div>
     </div>
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="CdnBaseUrl">
-    <label asp-for="CdnBaseUrl" class="ocat-label">@T["Site CDN (Content Delivery Network) base url"]</label>
+    <label asp-for="CdnBaseUrl" class="ocat-label">@T["Site CDN (content delivery network) base URL"]</label>
     <div class="ocat-end">
         <input asp-for="CdnBaseUrl" class="form-control" type="url" />
         <span asp-validation-for="CdnBaseUrl"></span>
@@ -36,7 +36,7 @@
 </div>
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="ResourceDebugMode">
-    <label asp-for="ResourceDebugMode" class="ocat-label">@T["Resource Debug Mode"]</label>
+    <label asp-for="ResourceDebugMode" class="ocat-label">@T["Resource debug mode"]</label>
     <div class="ocat-limited">
         <select asp-for="ResourceDebugMode" class="form-select">
             <option value="@ResourceDebugMode.FromConfiguration.ToString()">@T["From environment — disabled in Production, enabled otherwise"]</option>

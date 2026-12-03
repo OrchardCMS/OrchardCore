@@ -132,7 +132,7 @@
                         {
                             <div id="noRecipes" class="dropdown disabled">
                                 <button id="noRecipeButton" aria-labelledby="RecipeName_Label noRecipeButton" title="@T["No Recipes Available"]" class="btn btn-secondary dropdown-toggle disabled" type="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    @T["No Recipes Available"]
+                                    @T["No recipes available"]
                                 </button>
                             </div>
                         }
@@ -156,7 +156,7 @@
             </div>
         }
         <div class="mb-3 col-md-4" asp-validation-class-for="SiteTimeZone">
-            <label asp-for="SiteTimeZone" class="form-label">@T["Default Time Zone"]</label>
+            <label asp-for="SiteTimeZone" class="form-label">@T["Default time zone"]</label>
             <select asp-for="SiteTimeZone" class="form-select" asp-items="timeZoneSelectList"></select>
             <span asp-validation-for="SiteTimeZone"></span>
             <span class="text-muted form-text small">@T["Determines the default time zone used when displaying and editing dates and times."]</span>
@@ -186,7 +186,7 @@
             }
 
             <div class="mb-3 col-md-6 tablePrefix" asp-validation-class-for="TablePrefix" style="@(presetProvider is not null && !presetProvider.HasTablePrefix ? "display:none" : "")">
-                <label asp-for="TablePrefix" class="form-label">@T["Table Prefix"]</label>
+                <label asp-for="TablePrefix" class="form-label">@T["Table prefix"]</label>
                 <input asp-for="TablePrefix" class="form-control" />
                 <span asp-validation-for="TablePrefix" class="text-danger"></span>
                 <span class="text-muted form-text small">@T["You can specify a table prefix if you intend to reuse the same database for multiple sites."]</span>
@@ -195,7 +195,7 @@
 
         <div class="row connectionString" asp-validation-class-for="ConnectionString" style="@(presetProvider is not null && !presetProvider.HasConnectionString ? "display:none" : "")">
             <div class="mb-3 col-md-12">
-                <label asp-for="ConnectionString" class="form-label">@T["Connection String"]</label>
+                <label asp-for="ConnectionString" class="form-label">@T["Connection string"]</label>
                 <div class="input-group mb-2 mb-sm-0">
                     <input asp-for="ConnectionString" class="form-control pwd" type="password" required />
                     <button type="button" id="toggleConnectionString" class="btn btn-secondary" tabindex="-1" aria-hidden="true" title="@T["Show/hide connection string"]"><i class="icon fa fa-eye"></i></button>
@@ -207,7 +207,7 @@
 
         <div class="row row-cols-1 row-cols-md-2">
             <div class="mb-3 col tablePrefix" style="@(presetProvider is not null && !presetProvider.HasTablePrefix ? "display:none" : "")">
-                <label asp-for="Schema" class="form-label">@T["Table Schema"]</label>
+                <label asp-for="Schema" class="form-label">@T["Table schema"]</label>
                 <input asp-for="Schema" class="form-control" />
                 <span asp-validation-for="Schema" class="text-danger"></span>
                 <div class="text-muted form-text small">@T["When left blank, the default value on the server will be used."] @T["For example, '{0}' for SQL Server.", "dbo"]</div>
@@ -215,11 +215,11 @@
         </div>
     }
     <fieldset>
-        <legend>@T["Super User"]</legend>
-        <span class="text-muted form-text small">@T["The super user has all the rights. It should be used only during Setup and for disaster recovery."]</span>
+        <legend>@T["Super user"]</legend>
+        <span class="text-muted form-text small">@T["The super user has all the rights. It should be used only during setup and for disaster recovery."]</span>
         <div class="row">
             <div class="mb-3 col-md-6" asp-validation-class-for="UserName">
-                <label asp-for="UserName" class="form-label">@T["User Name"]</label>
+                <label asp-for="UserName" class="form-label">@T["User name"]</label>
                 <input asp-for="UserName" class="form-control" required />
                 <span asp-validation-for="UserName" class="text-danger"></span>
             </div>
@@ -241,7 +241,7 @@
             </div>
 
             <div class="mb-3 col-md-6" asp-validation-class-for="PasswordConfirmation">
-                <label asp-for="PasswordConfirmation" class="form-label">@T["Password Confirmation"]</label>
+                <label asp-for="PasswordConfirmation" class="form-label">@T["Password confirmation"]</label>
                 <div class="input-group">
                     <input asp-for="PasswordConfirmation" class="form-control" autocomplete="new-password" title="@passwordTooltip" required pattern="@passwordRegex" />
                     <button tabindex="-1" class="btn btn-secondary" type="button" id="togglePasswordConfirmation" aria-label="@T["Show password confirmation"]"><i class="icon fa fa-eye" aria-hidden="true"></i></button>
@@ -253,7 +253,7 @@
     <div class="row">
         <div class="mb-3 col-md-4">
             <input type="hidden" asp-for="Secret" value="@Model.Secret" />
-            <button class="btn btn-primary" type="submit" id="SubmitButton">@T["Finish Setup"]</button>
+            <button class="btn btn-primary" type="submit" id="SubmitButton">@T["Finish setup"]</button>
         </div>
     </div>
 </form>

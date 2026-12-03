@@ -8,7 +8,7 @@ msgstr ""
 
 #: RecipePermissions.cs
 msgctxt "OrchardCore.Recipes.RecipePermissions"
-msgid "Manage Recipes"
+msgid "Manage recipes"
 msgstr ""
 
 #. Format arguments: {0}: stepResult.StepName

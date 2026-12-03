@@ -116,7 +116,7 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
 
         if (!providerOptions.IsEnabled)
         {
-            return Result.Failed(S["The Azure Email Provider is disabled."]);
+            return Result.Failed(S["The Azure email provider is disabled."]);
         }
 
         var senderAddress = string.IsNullOrWhiteSpace(message.From)

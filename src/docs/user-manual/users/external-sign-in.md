@@ -67,7 +67,7 @@ When the **Secrets** feature is on, each secret box has a list above it: **User-
 | Field | What it does |
 | --- | --- |
 | **AppId** | The Application ID from the Microsoft developer portal. Needed for the button to appear. |
-| **Secret Key** | The application secret from the same portal. Needed for the button to appear. |
+| **Secret key** | The application secret from the same portal. Needed for the button to appear. |
 | **CallbackPath** | Where Microsoft sends people back. Leave empty to use `/signin-microsoft`. |
 | **Store tokens** | Keeps the sign-in tokens Microsoft returns with the user's account, for features or custom code that call Microsoft on their behalf. Leave off unless you need it. |
 
@@ -80,7 +80,7 @@ Use this for work or school accounts in your organization's Microsoft Entra ID (
 
 | Field | What it does |
 | --- | --- |
-| **Display Name** | The text of the button on the login page, for example *Contoso staff*. Needed for the button to appear. |
+| **Display name** | The text of the button on the login page, for example *Contoso staff*. Needed for the button to appear. |
 | **AppId** | The Application ID of the app registration in Microsoft Entra ID. Needed for the button to appear. |
 | **TenantId** | The Tenant (Directory) ID of the app registration. For an app registration that accepts several organizations, type `common` or `organizations`. Needed for the button to appear. |
 | **CallbackPath** | Where Entra ID sends people back. Leave empty to use `/signin-oidc`. |
@@ -104,7 +104,7 @@ Use this for work or school accounts in your organization's Microsoft Entra ID (
 
 Facebook sign-in uses the app you register for all Meta features.
 
-1. Open **Settings → Integrations → Meta App** and fill in **Application Identifier** and **Secret Key** from the Meta developer portal. Click **Save**. The other fields on that page are for Meta's social plugins, see [Analytics and social](../settings/analytics-and-social.md).
+1. Open **Settings → Integrations → Meta App** and fill in **Application identifier** and **Secret key** from the Meta developer portal. Click **Save**. The other fields on that page are for Meta's social plugins, see [Analytics and social](../settings/analytics-and-social.md).
 2. Open **Settings → Security → Authentication → Meta**.
 3. Optionally change **CallbackPath** (empty means `/signin-facebook`) and tick **Store tokens**.
 4. Click **Save**.
@@ -124,7 +124,7 @@ The Meta page reminds you that the **Meta Integration settings** must be configu
 
 Sign-in with X uses the keys of your X app.
 
-1. Open **Settings → Integrations → X (Twitter)** and fill in **API key**, **API secret key**, **Access Token** and **Access Token Secret** from the *Keys and tokens* tab of your X app. Click **Save**.
+1. Open **Settings → Integrations → X (Twitter)** and fill in **API key**, **API secret key**, **Access token** and **Access token secret** from the *Keys and tokens* tab of your X app. Click **Save**.
 2. Open **Settings → Security → Authentication → Sign In with X (Twitter)**.
 3. Optionally change **CallbackPath** and tick **Store tokens**. When **CallbackPath** is empty, the site uses `/signin-twitter`, even though the box shows `/signin-x` as an example. Give X the path the site really uses.
 4. Click **Save**.
@@ -138,18 +138,18 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 
 | Field | What it does |
 | --- | --- |
-| **Display Name** | The text of the button on the login page. |
+| **Display name** | The text of the button on the login page. |
 | **Authority** | The address of the provider, given by the provider. Required; it must be a full address without `?` or `#` parts. |
 | **ClientId** | The client ID the provider gave your site. |
 | **CallbackPath** | Where the provider sends people back. Empty means `/signin-oidc`. |
 | **SignedOut CallbackPath** | Where the provider sends people after they sign out there. Empty means `/signout-callback-oidc`. |
-| **SignedOut Redirect Uri** | The page people land on after signing out. Empty means the home page. |
+| **SignedOut redirect URI** | The page people land on after signing out. Empty means the home page. |
 | **Scopes** | Extra information to request, separated by spaces, beyond `openid` and `profile`, for example `email roles`. |
 | **Store tokens?** | Keeps the provider's tokens with the user's account. |
 | Flow options | Tick the response type the provider expects, under **Code Authentication Flow** (**Use 'code' response type**, the usual choice), **Hybrid Authentication Flow** or **Implicit Authentication Flow**. |
-| **Client Secret** | The client secret from the provider, for the code and hybrid flows. |
-| **Response Mode** | How the provider returns the answer: `form_post` or `query`. |
-| **Advanced Parameters** | Extra name and value pairs sent to the provider with each sign-in request. Click **Add a parameter** to add a row. |
+| **Client secret** | The client secret from the provider, for the code and hybrid flows. |
+| **Response mode** | How the provider returns the answer: `form_post` or `query`. |
+| **Advanced parameters** | Extra name and value pairs sent to the provider with each sign-in request. Click **Add a parameter** to add a row. |
 
 ## Decide what happens at the first sign-in
 
@@ -170,7 +170,7 @@ Open **Settings → Security → Registration** and the **External Authenticatio
 | **Do not ask username** | The person isn't asked for a user name; one is generated. |
 | **Do not ask email address** | The person isn't asked for an email when the service provides one. |
 | **Do not create local password** | The person isn't asked for a password; they can only sign in with the service. |
-| **Use a script to generate userName based on external provider claims** | Builds the user name with a short script based on what the service returns. A script box and **Reset Script** appear. This is usually written by a developer. |
+| **Use a script to generate userName based on external provider claims** | Builds the user name with a short script based on what the service returns. A script box and **Reset script** appear. This is usually written by a developer. |
 
 When all three "Do not ask" options are on, the account is created without showing the form.
 
@@ -181,7 +181,7 @@ Open **Settings → Security → User Login** and the **External Login** tab.
 | Option | What it does |
 | --- | --- |
 | **Use external provider for login.** | When only one service is set up, the login page sends people straight to it instead of showing the page. Configure the registration options above too. |
-| **Use a script to set user roles, user claims and user properties based on external provider claims** | Runs a script at each external sign-in, for example to give the role *Editor* to people in a certain group of your identity provider. Usually written by a developer; **Reset Script** restores the example. |
+| **Use a script to set user roles, user claims and user properties based on external provider claims** | Runs a script at each external sign-in, for example to give the role *Editor* to people in a certain group of your identity provider. Usually written by a developer; **Reset script** restores the example. |
 
 To allow only external sign-in, tick **Disable local password login.** on the **General** tab of the same page, see [Login and registration](login-and-registration.md). Make sure at least one administrator has a linked account first.
 
