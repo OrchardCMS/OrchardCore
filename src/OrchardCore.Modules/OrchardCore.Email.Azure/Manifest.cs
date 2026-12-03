@@ -6,7 +6,9 @@ using OrchardCore.Modules.Manifest;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
-    Version = ManifestConstants.OrchardCoreVersion
+    Version = ManifestConstants.OrchardCoreVersion,
+    Description = "Provides email service providers leveraging Azure Communication Services (ACS).",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/"
 )]
 
 // The editor of the integrations is available as soon as email integrations can be configured, while the provider is

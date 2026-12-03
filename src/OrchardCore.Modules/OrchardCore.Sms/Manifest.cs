@@ -5,6 +5,7 @@ using OrchardCore.Sms;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/sms/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -23,6 +24,7 @@ using OrchardCore.Sms;
     Name = "SMS Notifications",
     Id = "OrchardCore.Notifications.Sms",
     Description = "Provides a way to send SMS notifications to users.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/forms-and-automation/notifications/",
     Category = "Notifications",
     Dependencies =
     [

@@ -252,3 +252,67 @@
 
 //    }
 //}
+
+using System.Text.Json.Nodes;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Logging;
+using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata.Records;
+using OrchardCore.ContentTypes.Events;
+
+namespace OrchardCore.Tests.ContentDefinition;
+
+public class ContentDefinitionManagerFieldRemovalTests
+{
+    [Fact]
+    public async Task GetPartDefinition_FieldRemovedByHandler_OmitsRemovedField()
+    {
+        var record = new ContentDefinitionRecord
+        {
+            ContentPartDefinitionRecords =
+            [
+                new ContentPartDefinitionRecord
+                {
+                    Name = "TestPart",
+                    ContentPartFieldDefinitionRecords =
+                    [
+                        new ContentPartFieldDefinitionRecord
+                        {
+                            FieldName = "TextField",
+                            Name = "Removed",
+                            Settings = new JsonObject(),
+                        },
+                        new ContentPartFieldDefinitionRecord
+                        {
+                            FieldName = "TextField",
+                            Name = "Kept",
+                            Settings = new JsonObject(),
+                        },
+                    ],
+                },
+            ],
+        };
+        var store = new Mock<IContentDefinitionStore>();
+        store.Setup(x => x.GetContentDefinitionAsync()).ReturnsAsync(record);
+
+        var handler = new Mock<IContentDefinitionHandler>();
+        handler.Setup(x => x.ContentPartFieldBuilding(It.IsAny<ContentPartFieldBuildingContext>()))
+            .Callback<ContentPartFieldBuildingContext>(context =>
+            {
+                if (context.Record.Name == "Removed")
+                {
+                    context.Record = null;
+                }
+            });
+
+        var manager = new ContentDefinitionManager(
+            store.Object,
+            [handler.Object],
+            Mock.Of<ILogger<ContentDefinitionManager>>(),
+            new MemoryCache(new MemoryCacheOptions()));
+
+        var definition = await manager.GetPartDefinitionAsync("TestPart");
+
+        Assert.Equal("Kept", Assert.Single(definition.Fields).Name);
+    }
+}

@@ -7,6 +7,7 @@ using OrchardCore.Users;
     Name = "ReCaptcha",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Version = ManifestConstants.OrchardCoreVersion)]
 
 // The 'Captcha' integrations and the editor of the reCAPTCHA integration are available as soon as integrations can be
@@ -39,6 +40,7 @@ using OrchardCore.Users;
     Id = "OrchardCore.ReCaptcha.Users",
     Name = "ReCaptcha Users",
     Description = "Provides ReCaptcha functionality to harness login, register, forgot password and forms against robots.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/login-and-registration/",
     Category = "Security",
     Dependencies =
     [

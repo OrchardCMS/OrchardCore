@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Templates",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/templates-and-placements/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -27,6 +28,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Templates.Assisted",
     Name = "Assisted Templates",
     Description = "Lists the templates of the themes and features to view and clone them, from the Templates and Admin Templates lists.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "reference/modules/Templates/#assisted-templates",
     Dependencies = ["OrchardCore.Templates"],
     Category = "Development"
 )]
@@ -35,6 +37,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Templates.ShapeTracing",
     Name = "Shape Tracing",
     Description = "Inspects the shapes a content item renders, with their templates and alternates, and suggests the alternates of the templates for the content types.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "reference/modules/Templates/#inspect-content",
     Dependencies = ["OrchardCore.Templates.Assisted", "OrchardCore.Contents", "OrchardCore.ContentFields"],
     Category = "Development"
 )]

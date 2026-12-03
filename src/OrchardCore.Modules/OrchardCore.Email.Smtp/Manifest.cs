@@ -6,7 +6,9 @@ using OrchardCore.Modules.Manifest;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
-    Version = ManifestConstants.OrchardCoreVersion
+    Version = ManifestConstants.OrchardCoreVersion,
+    Description = "Provides an email service provider leveraging Simple Mail Transfer Protocol (SMTP).",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/"
 )]
 
 // The editor of the SMTP integrations is available as soon as email integrations can be configured, while the SMTP

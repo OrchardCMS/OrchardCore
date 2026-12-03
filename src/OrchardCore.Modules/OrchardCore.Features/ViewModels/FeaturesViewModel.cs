@@ -13,6 +13,11 @@ public class FeaturesViewModel
     /// </summary>
     public bool IsProxy { get; set; }
 
+    /// <summary>
+    /// The name of the tenant whose features are managed, when it is not the current one. Otherwise <see langword="null"/>.
+    /// </summary>
+    public string Tenant { get; set; }
+
     public IEnumerable<ModuleFeature> Features { get; set; }
 
     /// <summary>

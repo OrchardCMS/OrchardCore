@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Sends email through the email integrations added from Tools > Integrations, such as SMTP or Azure Communication Services.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/",
     Category = "Communication",
     Dependencies =
     [

@@ -72,6 +72,19 @@ public class FeatureService
         return moduleFeatures;
     }
 
+    /// <summary>
+    /// Disables and enables features in a single update of the tenant, with their dependents and dependencies.
+    /// </summary>
+    /// <param name="featuresToDisable">The features to disable, with the enabled features depending on them.</param>
+    /// <param name="featuresToEnable">The features to enable, with the features they depend on.</param>
+    /// <returns>The features that were disabled and the features that were enabled.</returns>
+    public Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(
+        IEnumerable<IFeatureInfo> featuresToDisable,
+        IEnumerable<IFeatureInfo> featuresToEnable)
+    {
+        return _shellFeaturesManager.UpdateFeaturesAsync(featuresToDisable, featuresToEnable, force: true);
+    }
+
     public async Task EnableOrDisableFeaturesAsync(IEnumerable<IFeatureInfo> features, FeaturesBulkAction action, bool? force, Func<IEnumerable<IFeatureInfo>, bool, Task> notifyAsync)
     {
         switch (action)
