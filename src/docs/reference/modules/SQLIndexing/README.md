@@ -115,7 +115,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 | `ContentField`         | `nvarchar(255)`   | `false`   | `false`     |
 | `Published`            | `bit`             | `false`   | `false`     |
 | `Latest`               | `bit`             | `false`   | `false`     |
-| **Html**               | **nvarchar(max)** | **false** | **false**   |
+| **HTML**               | **nvarchar(max)** | **false** | **false**   |
 
 ### **LinkFieldIndex**
 
@@ -130,7 +130,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 | `ContentField`         | `nvarchar(255)`   | `false`   | `false`     |
 | `Published`            | `bit`             | `false`   | `false`     |
 | `Latest`               | `bit`             | `false`   | `false`     |
-| **Url**                | **nvarchar(766)** | **false** | **false**   |
+| **URL**                | **nvarchar(766)** | **false** | **false**   |
 | **BigUrl**             | **nvarchar(max)** | **false** | **false**   |
 | **Text**               | **nvarchar(766)** | **false** | **false**   |
 | **BigText**            | **nvarchar(max)** | **false** | **false**   |

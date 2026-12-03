@@ -233,12 +233,12 @@ msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "HTML body"
+msgid "HTML"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "Html"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml

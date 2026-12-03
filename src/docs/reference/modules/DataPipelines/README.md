@@ -182,7 +182,7 @@ The list holds the [built-in functions](../DataSources/README.md#functions) and 
 The **Save content items** step creates or updates content items of a content type from rows:
 
 - **Rows**: update the item a row matches, or create one; create items, and skip the rows that match one; or update the items rows match, and reject the others.
-- **Match on**: the field of the rows that finds the item a row updates, compared with the **content item id** or the **display text** of the latest version of the items. A new item matched by display text gets that display text.
+- **Match on**: the field of the rows that finds the item a row updates, compared with the **content item ID** or the **display text** of the latest version of the items. A new item matched by display text gets that display text.
 - **Values**: the parts and fields of the items, such as `TitlePart.Title` or `Product.Price`, and the fields of the rows that set them. The parts and fields that can be written are the ones the [content items data source](../DataSources/README.md#content-items) reads. Lists, such as content pickers, take ids separated by commas.
 - **Publish the items**, or save them as drafts.
 - **Items per save**: the number of items saved to the database at once (100 by default).

@@ -23,8 +23,8 @@ public sealed class ContentItemWhereInput : WhereInputObjectGraphType
 
         Description = S["the {0} content item filters", contentItemName];
 
-        AddScalarFilterFields<IdGraphType>("contentItemId", S["content item id"]);
-        AddScalarFilterFields<IdGraphType>("contentItemVersionId", S["the content item version id"]);
+        AddScalarFilterFields<IdGraphType>("contentItemId", S["content item ID"]);
+        AddScalarFilterFields<IdGraphType>("contentItemVersionId", S["the content item version ID"]);
         AddScalarFilterFields<StringGraphType>("displayText", S["the display text of the content item"]);
         AddScalarFilterFields<DateTimeGraphType>("createdUtc", S["the date and time of creation"]);
         AddScalarFilterFields<DateTimeGraphType>("modifiedUtc", S["the date and time of modification"]);

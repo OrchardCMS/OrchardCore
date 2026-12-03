@@ -30,12 +30,12 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Cors settings"
+msgid "CORS settings"
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Exports the Cors settings."
+msgid "Exports the CORS settings."
 msgstr ""
 
 #: Permissions.cs
@@ -95,7 +95,7 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with Allow Any Origin."
+msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with 'Allow any origin'."
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs

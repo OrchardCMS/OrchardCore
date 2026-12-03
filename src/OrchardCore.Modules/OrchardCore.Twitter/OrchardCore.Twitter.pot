@@ -88,11 +88,6 @@ msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "Access Token Secret is required"
-msgstr ""
-
-#: Services/TwitterSettingsService.cs
-msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
 msgid "Access Token is required"
 msgstr ""
 
@@ -104,6 +99,11 @@ msgstr ""
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
 msgid "ConsumerSecret is required"
+msgstr ""
+
+#: Services/TwitterSettingsService.cs
+msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
+msgid "The access token secret is required"
 msgstr ""
 
 #: Signin/Drivers/TwitterSigninSettingsDisplayDriver.cs
@@ -163,22 +163,22 @@ msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The API key defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The API key defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The API secret defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The API secret defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The Access Token Secret in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The access token defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The Access Token defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The access token secret in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml

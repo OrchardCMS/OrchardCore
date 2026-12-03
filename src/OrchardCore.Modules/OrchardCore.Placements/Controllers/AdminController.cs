@@ -219,7 +219,7 @@ public sealed class AdminController : Controller
 
         if (string.IsNullOrWhiteSpace(viewModel.ShapeType))
         {
-            ModelState.AddModelError(nameof(viewModel.ShapeType), S["The Shape type can't be empty."]);
+            ModelState.AddModelError(nameof(viewModel.ShapeType), S["The shape type can't be empty."]);
         }
 
         if (!ModelState.IsValid)

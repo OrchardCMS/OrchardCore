@@ -203,7 +203,7 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "The super user has all the rights. It should be used only during Setup and for disaster recovery."
+msgid "The super user has all the rights. It should be used only during setup and for disaster recovery."
 msgstr ""
 
 #: Views/Setup/Index.cshtml

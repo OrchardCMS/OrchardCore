@@ -38,7 +38,7 @@ msgstr ""
 
 #: Views/Dashboard/Index.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.Index"
-msgid "Click on Manage Dashboard button to add dashboard widget."
+msgid "Click the 'Manage dashboard' button to add a dashboard widget."
 msgstr ""
 
 #: Views/Dashboard/Index.cshtml

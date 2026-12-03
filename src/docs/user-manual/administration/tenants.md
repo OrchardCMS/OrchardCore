@@ -19,10 +19,10 @@ A tenant is a separate site that runs inside the same Orchard Core installation.
 
 ## How visitors reach a tenant
 
-Each tenant answers on its own address, set by a **Hostname**, a **Url prefix**, or both:
+Each tenant answers on its own address, set by a **Hostname**, a **URL prefix**, or both:
 
 - **Hostname** only: the tenant is a whole domain, such as `https://brand.example.com/`. Your IT team points the domain name to the server.
-- **Url prefix** only: the tenant lives under the main site's address, such as `https://www.example.com/brand`.
+- **URL prefix** only: the tenant lives under the main site's address, such as `https://www.example.com/brand`.
 - Both: the tenant answers on that domain and prefix only.
 
 No two tenants can have the same hostname and prefix.
@@ -33,7 +33,7 @@ No two tenants can have the same hostname and prefix.
 
 1. Open **Multi-Tenancy → Tenants** and click **Add tenant**.
 2. Type the **Name**.
-3. Fill in the **Url prefix**, the **Hostname**, or both.
+3. Fill in the **URL prefix**, the **Hostname**, or both.
 4. Optionally choose the **Recipe** and the database under **Database Presets**, so whoever sets up the tenant doesn't have to.
 5. Click **Create** to set the tenant up later, or **Create &amp; setup** to open its setup screen right away.
 
@@ -43,7 +43,7 @@ The tenant appears in the list as **Uninitialized** until someone completes its 
 | --- | --- |
 | **Name** | Required. The tenant's unique technical name. Use letters, digits and underscores, with no spaces. It can't be changed later, and it can't be `Default`. |
 | **Category** | Optional. A label, such as a customer or region, used to filter the tenant list. |
-| **Url prefix** | Optional. The first part of the path, such as `site1` for `https://www.example.com/site1`. One word only: it can't contain `/`. |
+| **URL prefix** | Optional. The first part of the path, such as `site1` for `https://www.example.com/site1`. One word only: it can't contain `/`. |
 | **Description** | Optional. A note about the tenant, for administrators. |
 | **Hostname** | Optional. The domain name of the tenant, such as `site1.example.com`. Separate several domains with commas, and start with `*.` to include every subdomain, such as `*.example.com`. |
 | **Recipe** | Optional. The setup recipe to use. When chosen, the tenant's setup screen doesn't ask for it. See [Choose a recipe](../getting-started/setting-up-a-site.md#choose-a-recipe). |
@@ -106,7 +106,7 @@ To disable or enable several tenants, tick them and choose **Disable** or **Enab
 ## Edit a tenant
 
 1. Click **Edit** in the tenant's row.
-2. Change the **Category**, **Url prefix**, **Description**, **Hostname** or **Feature profile**.
+2. Change the **Category**, **URL prefix**, **Description**, **Hostname** or **Feature profile**.
 3. Click **Save**.
 
 The **Name** can't be changed. The **Recipe** and database presets can be changed only while the tenant is **Uninitialized**.

@@ -54,7 +54,7 @@ public sealed class QueryBasedContentDeploymentStepDriver : DisplayDriver<Deploy
 
         if (!query.ReturnContentItems)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(step.QueryName), S["Your Query is not returning content items."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(step.QueryName), S["Your query is not returning content items."]);
         }
 
         if (queryBasedContentViewModel.QueryParameters != null)

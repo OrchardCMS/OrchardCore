@@ -8,12 +8,12 @@ msgstr ""
 
 #: Drivers/TitlePartDisplayDriver.cs
 msgctxt "OrchardCore.Title.Drivers.TitlePartDisplayDriver"
-msgid "A value is required for Title."
+msgid "A value is required for the title."
 msgstr ""
 
 #: Handlers/TitlePartHandler.cs
 msgctxt "OrchardCore.Title.Handlers.TitlePartHandler"
-msgid "A value is required for Title."
+msgid "A value is required for the title."
 msgstr ""
 
 #: Settings/TitlePartSettingsDisplayDriver.cs

@@ -23,7 +23,7 @@ msgstr ""
 
 #: GraphQL/ContainedInputObjectType.cs
 msgctxt "OrchardCore.Lists.GraphQL.ContainedInputObjectType"
-msgid "the content item id of the parent list of the content item to filter"
+msgid "the content item ID of the parent list of the content item to filter"
 msgstr ""
 
 #: GraphQL/ContainedInputObjectType.cs
@@ -107,7 +107,7 @@ msgstr ""
 
 #: RemotePublishing/MetaWeblogHandler.cs
 msgctxt "OrchardCore.Lists.RemotePublishing.MetaWeblogHandler"
-msgid "The specified Blog Post doesn't exist anymore. Please create a new Blog Post."
+msgid "The specified blog post doesn't exist anymore. Please create a new blog post."
 msgstr ""
 
 #: RemotePublishing/MetaWeblogHandler.cs
@@ -254,7 +254,7 @@ msgstr ""
 
 #: Views/ListPartFeed.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartFeed.Edit"
-msgid "Provide a custom public url which will be used to proxy the local rss feed."
+msgid "Provide a custom public URL which will be used to proxy the local RSS feed."
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Feed", new { area = "OrchardCore.Feeds", ContentItemId = Model.ContentItem.ContentItemId }, Context.Request.Scheme)
@@ -337,7 +337,7 @@ msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartSettings.Edit"
-msgid "The content types that this list can contain, e.g. Blog Post for a Blog."
+msgid "The content types that this list can contain, e.g. 'Blog Post' for a 'Blog'."
 msgstr ""
 
 #: Views/ListPartSettings.Edit.cshtml

@@ -185,7 +185,7 @@ public sealed class UsersDataSource : IDataSource
     private List<UserColumn> UserColumns()
         =>
         [
-            new(new DataField("UserId", S["User id"], DataFieldType.Text) { IsIdentifier = true, IsKeyFilterable = true }, user => user.UserId),
+            new(new DataField("UserId", S["User ID"], DataFieldType.Text) { IsIdentifier = true, IsKeyFilterable = true }, user => user.UserId),
             new(new DataField("UserName", S["User name"], DataFieldType.Text), user => user.UserName),
             new(new DataField("Email", S["Email"], DataFieldType.Text), user => user.Email),
             new(new DataField("EmailConfirmed", S["Email confirmed"], DataFieldType.Boolean), user => user.EmailConfirmed),
@@ -202,7 +202,7 @@ public sealed class UsersDataSource : IDataSource
     private DataField[] UserRoleFields()
         =>
         [
-            new("UserId", S["User id"], DataFieldType.Text) { IsIdentifier = true, References = [new(SourceName, UsersDataSet, "UserId")] },
+            new("UserId", S["User ID"], DataFieldType.Text) { IsIdentifier = true, References = [new(SourceName, UsersDataSet, "UserId")] },
             new("UserName", S["User name"], DataFieldType.Text),
             new("RoleName", S["Role"], DataFieldType.Text),
         ];

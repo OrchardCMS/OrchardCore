@@ -272,6 +272,7 @@ Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.
 | **Sentence case** (only the first word, proper nouns, product names and acronyms capitalized) | Buttons, links and dropdown actions, field, checkbox and radio labels, select options, tab names and card titles, table column headers, tooltips, placeholders, hints, descriptions, messages, validation errors and permission descriptions |
 
 - Keep the casing of acronyms and product names in both casings: `URL`, `API`, `HTML`, `JSON`, `ID`, `SQL`, `OpenID Connect`, `JavaScript`, `Elasticsearch`. Write "API key" and "Client ID", never "Api key" or "Client Id".
+- When a text names another part of the screen (a menu, tab, button, page, card, field, option, outcome or feature), write its exact on-screen text in single quotes, as `Display 'New' menu` or `Enable it on the 'Workflow' tab`, so a word like *New* isn't read as ordinary text. Quote only a name that appears on screen; a generic noun stays lowercase and unquoted (`the admin menu`, `the display name can't be empty`), and capitalizing it mid-sentence is wrong.
 - A whole sentence (hint, description, message) is always in sentence case and ends with a period. Labels, buttons, menu items and titles don't end with a period.
 - A menu item, its breadcrumb and the title of the page it opens use the same words.
 - Leave placeholders (`{0}`) and HTML in place.

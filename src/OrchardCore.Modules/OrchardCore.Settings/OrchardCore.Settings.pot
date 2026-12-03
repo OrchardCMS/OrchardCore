@@ -83,12 +83,12 @@ msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "The Base url must be a fully qualified URL."
+msgid "The CDN base URL must be a fully qualified URL."
 msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "The CDN base url must be a fully qualified URL."
+msgid "The base URL must be a fully qualified URL."
 msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
@@ -279,7 +279,7 @@ msgstr ""
 
 #: Views/Settings-Site.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Site.Edit"
-msgid "Base url"
+msgid "Base URL"
 msgstr ""
 
 #: Views/Settings-Site.Edit.cshtml

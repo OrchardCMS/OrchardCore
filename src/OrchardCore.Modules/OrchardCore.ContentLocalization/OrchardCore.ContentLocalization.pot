@@ -168,7 +168,7 @@ msgstr ""
 #: Views/LocalizationPart.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Your site does not have any cultures. Current System culture is {1} | {0}"
+msgid "Your site does not have any cultures. Current system culture is {1} | {0}"
 msgstr ""
 
 #: Views/LocalizationPart.SummaryAdmin.cshtml

@@ -58,7 +58,7 @@ public class TitlePartHandler : ContentPartHandler<TitlePart>
 
         if (settings.Options == TitlePartOptions.EditableRequired && string.IsNullOrEmpty(part.Title))
         {
-            context.Fail(S["A value is required for Title."], nameof(part.Title));
+            context.Fail(S["A value is required for the title."], nameof(part.Title));
         }
 
         return Task.CompletedTask;

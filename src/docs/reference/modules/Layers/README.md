@@ -36,7 +36,7 @@ Here are some available conditions:
 | `Is anonymous`     | Whether the current user is anonymous, i.e. not authenticated.                               |
 | `Is authenticated` | Whether the current user is authenticated.                                                   |
 | `Role`             | A role condition evaluates the current users roles against a value.                          |
-| `Url`              | A url condition evaluates the current url against a value.                                   |
+| `Url`              | A URL condition evaluates the current URL against a value.                                   |
 | `Culture`          | A culture condition evaluates the current ui culture against a value.                        |
 | `Content Type`     | A content type condition evaluates the currently displayed content types against a value.    |
 | `Javascript`       | A script condition written in JavaScript.                                                    |

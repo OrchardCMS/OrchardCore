@@ -99,13 +99,6 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "Body"
 msgstr ""
 
-#. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-#, csharp-format
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "HTML Body field does not contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "Notification"
@@ -130,11 +123,18 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "Summary field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
+#. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
+#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
+#, csharp-format
+msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
+msgid "The 'HTML Body' field does not contain a valid Liquid expression. Details: {0}"
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', textBodyErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Text Body field does not contain a valid Liquid expression. Details: {0}"
+msgid "The 'Text Body' field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #. Format arguments: {0}: NotificationConstants.NotificationTypeLength
@@ -308,7 +308,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivity.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivity.Fields.Edit"
-msgid "You may use Liquid syntax. Html is supported."
+msgid "You may use Liquid syntax. HTML is supported."
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml

@@ -15,15 +15,15 @@ Most pages and posts have a body: the main text of the item. Depending on how th
 
 | | |
 | --- | --- |
-| **Menu** | In the editor of any content item whose type has an **HtmlBody** or **MarkdownBody** part, or an **Html** or **Markdown** field |
+| **Menu** | In the editor of any content item whose type has an **HtmlBody** or **MarkdownBody** part, or an **HTML** or **Markdown** field |
 | **Permission** | Permission to edit the content item, see [Content items](content-items.md) |
-| **Feature** | **Html** (`OrchardCore.Html`), **Markdown** (`OrchardCore.Markdown`) |
+| **Feature** | **HTML** (`OrchardCore.Html`), **Markdown** (`OrchardCore.Markdown`) |
 
 The site builder chooses the editor for each content type. When you see a different editor from the one you expect, it's a choice in the content type, not something you can change while writing.
 
 ## Write in an HTML editor
 
-The **HtmlBody** box (or an **Html** field) uses one of these editors:
+The **HtmlBody** box (or an **HTML** field) uses one of these editors:
 
 | Editor | What you see |
 | --- | --- |
@@ -31,7 +31,7 @@ The **HtmlBody** box (or an **Html** field) uses one of these editors:
 | **Wysiwyg editor** | A rich text editor with a toolbar: headings, bold, italic, links, lists, alignment and so on. What you see is close to the result. |
 | **Trumbowyg editor** | The same rich text editor, with a toolbar the site builder can change. |
 | **Monaco editor** | An advanced code editor (the one used by Visual Studio Code), for HTML. |
-| **Multiline** | A plain text box. Only for **Html** fields. |
+| **Multiline** | A plain text box. Only for **HTML** fields. |
 
 In the rich text editors:
 
@@ -98,7 +98,7 @@ To protect visitors, the site cleans the HTML of bodies and fields before it sho
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| **Sanitize HTML** | The settings of the **HtmlBody** or **MarkdownBody** part, or of an **Html** or **Markdown** field, in the content type | On by default. Turn it off only for content you fully trust, such as a page where a site builder adds an embed code. |
+| **Sanitize HTML** | The settings of the **HtmlBody** or **MarkdownBody** part, or of an **HTML** or **Markdown** field, in the content type | On by default. Turn it off only for content you fully trust, such as a page where a site builder adds an embed code. |
 
 Which tags and attributes are allowed is set by your IT team, see the Technical Manual.
 
@@ -113,7 +113,7 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | **Permission** | *Edit content types.* |
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the content type.
-2. Click **Edit** next to the **HtmlBody** or **MarkdownBody** part, or next to an **Html** or **Markdown** field.
+2. Click **Edit** next to the **HtmlBody** or **MarkdownBody** part, or next to an **HTML** or **Markdown** field.
 3. Choose an editor in **What type of editor should be used?**.
 4. Set the options that appear for that editor (see the table).
 5. Click **Save**.
@@ -121,7 +121,7 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | Option | Shown for | What it does |
 | --- | --- | --- |
 | **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
-| **Hint** | **Html** and **Markdown** fields | A help text shown under the box. |
+| **Hint** | **HTML** and **Markdown** fields | A help text shown under the box. |
 | **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **Wysiwyg editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |

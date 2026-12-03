@@ -137,7 +137,7 @@ With the Blog recipe the blog is the home page, so the **Home** link already ope
 8. Back on the menu, drag the item to where it should appear.
 9. Click **Publish**.
 
-Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link Menu Item** works too: type the blog's address in **Url**, such as `~/blog`. See [Menus](../design/menus.md).
+Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link Menu Item** works too: type the blog's address in **URL**, such as `~/blog`. See [Menus](../design/menus.md).
 
 ## Share the RSS feed
 

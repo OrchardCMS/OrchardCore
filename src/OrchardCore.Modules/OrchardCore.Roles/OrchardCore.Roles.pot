@@ -407,7 +407,7 @@ msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.UnassignUserRoleTask.Fields.Edit"
-msgid "The User to update. With Liquid support."
+msgid "The user to update. With Liquid support."
 msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
@@ -459,7 +459,7 @@ msgstr ""
 
 #: Workflows/Activities/GetUsersByRoleTask.cs
 msgctxt "OrchardCore.Roles.Workflows.Activities.GetUsersByRoleTask"
-msgid "The users in the selected roles: their ids, by user name."
+msgid "The users in the selected roles: their IDs, by user name."
 msgstr ""
 
 #: Workflows/Activities/UnassignUserRoleTask.cs

@@ -717,12 +717,12 @@ msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
+msgid "'Global' applies everywhere, 'Endpoint' matches a request path prefix, and 'Group' matches endpoints assigned to a named rate-limit group."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Global applies everywhere, Endpoint matches a request path prefix, and Group matches endpoints assigned to a named rate-limit group."
+msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml

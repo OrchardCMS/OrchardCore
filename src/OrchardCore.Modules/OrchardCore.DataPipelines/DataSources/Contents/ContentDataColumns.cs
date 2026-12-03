@@ -39,8 +39,8 @@ public static class ContentDataColumns
         var common = localizerFactory.Localize(CommonLocalizationSources.ContentItem).Value;
         var columns = new List<ContentDataColumn>
         {
-            new(new DataField("ContentItemId", S["Content item id"], DataFieldType.Text, common) { IsIdentifier = true, IsKeyFilterable = true }, item => item.ContentItemId),
-            new(new DataField("ContentItemVersionId", S["Version id"], DataFieldType.Text, common) { IsIdentifier = true }, item => item.ContentItemVersionId),
+            new(new DataField("ContentItemId", S["Content item ID"], DataFieldType.Text, common) { IsIdentifier = true, IsKeyFilterable = true }, item => item.ContentItemId),
+            new(new DataField("ContentItemVersionId", S["Version ID"], DataFieldType.Text, common) { IsIdentifier = true }, item => item.ContentItemVersionId),
             new(new DataField("ContentType", S["Content type"], DataFieldType.Text, common), item => item.ContentType),
             new(new DataField("DisplayText", S["Display text"], DataFieldType.Text, common), item => item.DisplayText) { Write = (item, value) => item.DisplayText = DataValues.ToText(value) },
             new(new DataField("Owner", S["Owner"], DataFieldType.Text, common)

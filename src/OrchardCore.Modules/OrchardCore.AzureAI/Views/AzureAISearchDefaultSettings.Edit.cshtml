@@ -46,7 +46,7 @@
     </div>
 
     <div class="ocat-wrapper azure-ai-api-key-wrapper@(Model.AuthenticationType == AzureAIAuthenticationType.ApiKey ? string.Empty : " d-none")" asp-validation-class-for="ApiKey" id="@apiKeyWrapperHtmlId">
-        <label asp-for="ApiKey" class="ocat-label ocat-label-required">@T["Api key"]</label>
+        <label asp-for="ApiKey" class="ocat-label ocat-label-required">@T["API key"]</label>
         <div class="ocat-end">
         <secret-input asp-for="ApiKey" secret-name="@AzureAISearchConstants.SecretNames.ApiKey" placeholder="@T["Provide an authentication key"].Value" />
         <span asp-validation-for="ApiKey"></span>
@@ -58,7 +58,7 @@
         <div class="ocat-end">
         <input type="text" asp-for="IdentityClientId" class="form-control" />
         <span asp-validation-for="IdentityClientId"></span>
-        <span class="hint">@T["Leaving identity client id blank will use system."]</span>
+        <span class="hint">@T["Leaving identity client ID blank will use system."]</span>
         </div>
     </div>
 </div>

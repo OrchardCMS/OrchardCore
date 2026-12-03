@@ -264,7 +264,7 @@ msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
-msgid "Override the default canonical url."
+msgid "Override the default canonical URL."
 msgstr ""
 
 #: Views/SeoMetaPart.Edit.cshtml
@@ -329,32 +329,32 @@ msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
-msgid "The Meta Description is used by default, or can be overridden here."
-msgstr ""
-
-#: Views/SeoMetaPartOpenGraph.Edit.cshtml
-msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
 msgid "The Social Meta Open Graph Type is used by default, or can be overridden here."
 msgstr ""
 
 #: Views/SeoMetaPartOpenGraph.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
-msgid "The Title is used by default, then the Page Title, or can be overridden here."
+msgid "The meta description is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "The title is used by default, then the page title, or can be overridden here."
 msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Check to display the Custom Meta Tags."
+msgid "Check to display the 'Custom meta tags'."
 msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Check to display the Google Schema panel."
+msgid "Check to display the 'Google schema' panel."
 msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
-msgid "Check to display the Keywords panel."
+msgid "Check to display the 'Keywords' panel."
 msgstr ""
 
 #: Views/SeoMetaPartSettings.Edit.cshtml
@@ -394,11 +394,6 @@ msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "The Meta Description is used by default, or can be overridden here."
-msgstr ""
-
-#: Views/SeoMetaPartTwitter.Edit.cshtml
-msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
 msgid "The Social Meta Twitter Card is used by default, or can be overridden here."
 msgstr ""
 
@@ -414,7 +409,12 @@ msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "The Title is used by default, then the Page Title, or can be overridden here."
+msgid "The meta description is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The title is used by default, then the page title, or can be overridden here."
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml

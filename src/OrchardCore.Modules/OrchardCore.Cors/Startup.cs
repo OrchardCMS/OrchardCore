@@ -40,6 +40,6 @@ public sealed class DeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<CorsSettings, DeploymentStartup>(S => S["Cors settings"], S => S["Exports the Cors settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<CorsSettings, DeploymentStartup>(S => S["CORS settings"], S => S["Exports the CORS settings."]);
     }
 }

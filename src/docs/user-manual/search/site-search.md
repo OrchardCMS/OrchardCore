@@ -172,7 +172,7 @@ When your IT team gives you the connection details instead of putting them in th
 | --- | --- |
 | **Endpoint** | Required. The address of your Azure AI Search service. It must be a valid URL. |
 | **Authentication type** | **Default** uses the sign-in set up on the server. **Managed identity** uses the identity Azure gives the site. **API key** uses a key of the search service. |
-| **Api key** | Required with **API key**. Choose **User-specified value** and type the key (it is stored encrypted), or **Use a secret** and pick a stored secret, see [Secrets](../settings/secrets.md). |
+| **API key** | Required with **API key**. Choose **User-specified value** and type the key (it is stored encrypted), or **Use a secret** and pick a stored secret, see [Secrets](../settings/secrets.md). |
 | **Identity client ID** | With **Managed identity**. Leave it blank to use the system identity. |
 
 When IT has already configured Azure AI Search, the page says so and offers **Use custom Azure Search AI settings** to use different settings for this site. When IT has turned this screen off, the menu item doesn't appear.

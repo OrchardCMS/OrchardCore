@@ -523,11 +523,6 @@ msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
-msgid "Confirm Password do not match"
-msgstr ""
-
-#: Controllers/ExternalAuthenticationsController.cs
-msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
 msgid "Email is required!"
 msgstr ""
 
@@ -549,6 +544,11 @@ msgstr ""
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
 msgid "Password is required!"
+msgstr ""
+
+#: Controllers/ExternalAuthenticationsController.cs
+msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
+msgid "The passwords don't match."
 msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
@@ -857,7 +857,7 @@ msgstr ""
 
 #: Drivers/TwoFactorLoginSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.TwoFactorLoginSettingsDisplayDriver"
-msgid "Number of Recovery Codes to Generate should be grater than 0."
+msgid "The number of recovery codes to generate must be greater than 0."
 msgstr ""
 
 #: Drivers/UserDisplayDriver.cs
@@ -1206,7 +1206,7 @@ msgstr ""
 #: Views/AuthenticatorApp/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Index"
-msgid "Scan the QR Code below, or enter the key <kbd>{0}</kbd> into your two-factor authenticator app. You may ignore spaces and casing."
+msgid "Scan the QR code below, or enter the key <kbd>{0}</kbd> into your two-factor authenticator app. You may ignore spaces and casing."
 msgstr ""
 
 #: Views/AuthenticatorApp/Index.cshtml
@@ -1430,7 +1430,7 @@ msgstr ""
 #: Views/ExternalAuthentications/LinkExternalLogin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.ExternalAuthentications.LinkExternalLogin"
-msgid "You've successfully authenticated with <strong>{0}</strong>. You already have an account that can be linked with this external login. Enter your local account password and click the Register button to link the accounts and finish logging in."
+msgid "You've successfully authenticated with <strong>{0}</strong>. You already have an account that can be linked with this external login. Enter your local account password and click the 'Register' button to link the accounts and finish logging in."
 msgstr ""
 
 #: Views/ExternalAuthentications/RegisterExternalLogin.cshtml
@@ -1467,7 +1467,7 @@ msgstr ""
 #: Views/ExternalAuthentications/RegisterExternalLogin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.ExternalAuthentications.RegisterExternalLogin"
-msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill the form below and click the Register button to complete the registration."
+msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill the form below and click the 'Register' button to complete the registration."
 msgstr ""
 
 #. Format arguments: {0}: nameof(IExternalLoginEventHandler)
@@ -1611,12 +1611,12 @@ msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AssignUserRoleTask.Fields.Edit"
-msgid "The Role to assign. With Liquid support."
+msgid "The role to assign. With Liquid support."
 msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AssignUserRoleTask.Fields.Edit"
-msgid "The User to assign. With Liquid support."
+msgid "The user to assign. With Liquid support."
 msgstr ""
 
 #: Views/Items/AssignUserRoleTask.Fields.Edit.cshtml
@@ -1706,7 +1706,7 @@ msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.RegisterUserTask.Fields.Edit"
-msgid "The message to send. Access email confirmation url with Workflow.Properties.EmailConfirmationUrl liquid property."
+msgid "The message to send. Access email confirmation URL with Workflow.Properties.EmailConfirmationUrl liquid property."
 msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
@@ -2136,7 +2136,7 @@ msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings.Edit"
-msgid "When Remember me is allowed, this is the default checkbox value. When Remember me is disabled, this controls whether login cookies are persistent."
+msgid "When 'Remember me' is allowed, this is the default checkbox value. When 'Remember me' is disabled, this controls whether login cookies are persistent."
 msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
@@ -2341,7 +2341,7 @@ msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.Index"
-msgid "To utilize SMS as a two-factor authentication method, please click the 'Request Code' button below in order to confirm your Phone number."
+msgid "To utilize SMS as a two-factor authentication method, please click the 'Request code' button below in order to confirm your phone number."
 msgstr ""
 
 #: Views/SmsAuthenticator/ValidateCode.cshtml
@@ -2972,7 +2972,7 @@ msgstr ""
 
 #: Views/UserSecuritySettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecuritySettings.Edit"
-msgid "The Security page, where users manage their two-factor authentication and their passkeys, and the pages it links to. Requires an active site theme."
+msgid "The 'Security' page, where users manage their two-factor authentication and their passkeys, and the pages it links to. Requires an active site theme."
 msgstr ""
 
 #: Views/UserSecuritySettings.Edit.cshtml

@@ -170,7 +170,7 @@ Every content item records who created it (its owner), who changed it last, and 
 | **Display date editor** | Adds a **Created** box to the editor, to change the date the item was created or first published. |
 | **Display owner editor** | Adds a required **Owner** box, where you type the user name of the new owner. The box is shown only to people with *Edit the owner of a content item*. |
 
-If you type a user name that doesn't exist, the form says *Invalid username provided for Owner.* The owner matters for the "own content" permissions: an **Author** can edit only items they own.
+If you type a user name that doesn't exist, the form says *Invalid username provided for the owner.* The owner matters for the "own content" permissions: an **Author** can edit only items they own.
 
 ## Clean up old versions
 

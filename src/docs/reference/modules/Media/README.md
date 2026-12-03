@@ -338,7 +338,7 @@ The following configuration values are used by default and can be customized:
       // The maximum size of an uploaded file in bytes. 
       // NB: You might still need to configure the limit in IIS (https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/)
       "MaxFileSize": 30000000,
-      // A CDN base url that will be prefixed to the request path when serving images.
+      // A CDN base URL that will be prefixed to the request path when serving images.
       "CdnBaseUrl": "https://your-cdn.com",
       // The path used when serving media assets.
       "AssetsRequestPath": "/media",

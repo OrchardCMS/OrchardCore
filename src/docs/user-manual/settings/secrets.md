@@ -69,7 +69,7 @@ These settings can use secrets:
 | [SMS](sms.md): Twilio and Azure Communication Services | **Auth token**, **Connection string** |
 | [External sign-in](../users/external-sign-in.md): GitHub, Google, Microsoft, OpenID Connect client | The app or client secret |
 | [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret key**, **API secret key**, **Access token secret** |
-| [Site search](../search/site-search.md): Azure AI Search | **Api key** |
+| [Site search](../search/site-search.md): Azure AI Search | **API key** |
 
 With the **OpenID Connect Secrets** feature on, the OpenID Connect server can also take its signing and encryption keys from secrets. See [OpenID Connect server](../users/openid-server.md).
 

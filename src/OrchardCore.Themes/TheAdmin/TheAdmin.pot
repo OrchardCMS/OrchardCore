@@ -83,7 +83,7 @@ msgstr ""
 #: Recipes/AdminSchemesStep.cs
 #, csharp-format
 msgctxt "OrchardCore.Themes.TheAdmin.Recipes.AdminSchemesStep"
-msgid "The scheme id '{0}' is not valid: it must start with a lowercase letter and hold only lowercase letters, digits and dashes."
+msgid "The scheme ID '{0}' is not valid: it must start with a lowercase letter and hold only lowercase letters, digits and dashes."
 msgstr ""
 
 #. Format arguments: {0}: defaultId

@@ -71,7 +71,7 @@ public sealed class YoutubeFieldDisplayDriver : ContentFieldDisplayDriver<Youtub
                     }
                     else
                     {
-                        context.Updater.ModelState.AddModelError(Prefix, nameof(model.RawAddress), S["The format of the url is invalid"]);
+                        context.Updater.ModelState.AddModelError(Prefix, nameof(model.RawAddress), S["The format of the URL is invalid"]);
                     }
                 }
                 else

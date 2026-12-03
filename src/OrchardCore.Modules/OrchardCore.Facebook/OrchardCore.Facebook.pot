@@ -93,7 +93,7 @@ msgstr ""
 
 #: Drivers/MetaConversionsApiEventTaskDisplayDriver.cs
 msgctxt "OrchardCore.Facebook.Drivers.MetaConversionsApiEventTaskDisplayDriver"
-msgid "Event Name requires a value."
+msgid "The event name requires a value."
 msgstr ""
 
 #: FacebookConstants.cs
@@ -118,12 +118,12 @@ msgstr ""
 
 #: Services/FacebookService.cs
 msgctxt "OrchardCore.Facebook.Services.FacebookService"
-msgid "The App Secret is required."
+msgid "The AppId is required."
 msgstr ""
 
 #: Services/FacebookService.cs
 msgctxt "OrchardCore.Facebook.Services.FacebookService"
-msgid "The AppId is required."
+msgid "The app secret is required."
 msgstr ""
 
 #: Services/MetaConversionsApiService.cs
@@ -162,7 +162,7 @@ msgstr ""
 #: Views/FacebookLoginSettings.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Facebook.Views.FacebookLoginSettings.Edit"
-msgid "<a href='{0}'>Meta Integration settings</a> must be configured in order to use the Login Feature"
+msgid "<a href='{0}'>Meta Integration settings</a> must be configured in order to use the Login feature"
 msgstr ""
 
 #: Views/FacebookLoginSettings.Edit.cshtml
@@ -202,7 +202,7 @@ msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookPixelSettings-ConversionsApi.Edit"
-msgid "Optional. Found on the Events Manager's Test Events tab. When set, every Conversions API event includes it, so events show up in the test console instead of counting as production data. Remove it before going live."
+msgid "Optional. Found on the Events Manager's 'Test Events' tab. When set, every Conversions API event includes it, so events show up in the test console instead of counting as production data. Remove it before going live."
 msgstr ""
 
 #: Views/FacebookPixelSettings-ConversionsApi.Edit.cshtml
@@ -367,7 +367,7 @@ msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.MetaConversionsApiEventTask.Fields.Edit"
-msgid "Optional. A unique id for this event, used to deduplicate it against the same event reported by the browser Meta Pixel. With Liquid support."
+msgid "Optional. A unique ID for this event, used to deduplicate it against the same event reported by the browser Meta Pixel. With Liquid support."
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
@@ -377,7 +377,7 @@ msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.MetaConversionsApiEventTask.Fields.Edit"
-msgid "Where the conversion took place. Most server-side events triggered from a website workflow should use Website."
+msgid "Where the conversion took place. Most server-side events triggered from a website workflow should use 'Website'."
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Thumbnail.cshtml
@@ -394,7 +394,7 @@ msgstr ""
 #: Widgets/Drivers/FacebookPluginPartDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Facebook.Widgets.Drivers.FacebookPluginPartDisplayDriver"
-msgid "The FaceBook Body doesn't contain a valid Liquid expression. Details: {0}"
+msgid "The Facebook body doesn't contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #: Widgets/Drivers/FacebookPluginPartDisplayDriver.cs
@@ -406,7 +406,7 @@ msgstr ""
 #: Widgets/Settings/FacebookPluginPartSettingsDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Facebook.Widgets.Settings.FacebookPluginPartSettingsDisplayDriver"
-msgid "The Body doesn't contain a valid Liquid expression. Details: {0}"
+msgid "The body doesn't contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #: Login/ViewModels/FacebookLoginSettingsViewModel.cs

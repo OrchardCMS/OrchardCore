@@ -61,20 +61,20 @@ public sealed class UrlRewriteRuleDisplayDriver : DisplayDriver<RewriteRule>
 
         if (string.IsNullOrWhiteSpace(model.Pattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), "The Match URL Pattern is required.");
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), "The match URL pattern is required.");
         }
         else if (!PatternHelper.IsValidMatchPattern(model.Pattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["A valid Match URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Pattern), S["A valid match URL pattern is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(model.SubstitutionPattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["The Substitution URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["The substitution URL pattern is required."]);
         }
         else if (!PatternHelper.IsValidSubstitutionPattern(model.SubstitutionPattern))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["A valid Substitution URL Pattern is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.SubstitutionPattern), S["A valid substitution URL pattern is required."]);
         }
 
         rule.Put(new UrlRewriteSourceMetadata()

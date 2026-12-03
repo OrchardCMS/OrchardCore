@@ -75,7 +75,7 @@ msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
 msgctxt "OrchardCore.Sms.Azure.Services.AzureSmsProviderBase"
-msgid "The Azure Communication Provider is disabled."
+msgid "The Azure Communication provider is disabled."
 msgstr ""
 
 #: Services/AzureSmsProviderBase.cs

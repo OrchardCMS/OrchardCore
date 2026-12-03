@@ -106,7 +106,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
         S = localizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestTask>("Http Request Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestTask>("HTTP Request Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

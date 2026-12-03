@@ -165,7 +165,7 @@ msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Navigation.Edit"
-msgid "Display new menu"
+msgid "Display 'New' menu"
 msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
@@ -215,7 +215,7 @@ msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Navigation.Edit"
-msgid "Whether a New menu is displayed in the admin menu."
+msgid "Whether a 'New' menu is displayed in the admin menu."
 msgstr ""
 
 #: Views/AdminSettings-Navigation.Edit.cshtml

@@ -17,7 +17,7 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 | **Feature** | **Sitemaps** (`OrchardCore.Sitemaps`) |
 
 !!! warning "Set the base URL first"
-    Sitemaps contain full addresses, so they need the site's address. If the sitemap screens show *The site settings 'Base url' property is empty, but is required to generate sitemaps.*, open **Settings → General** and fill in **Base url**, see [General settings](../settings/general.md).
+    Sitemaps contain full addresses, so they need the site's address. If the sitemap screens show *The site settings 'Base URL' property is empty, but is required to generate sitemaps.*, open **Settings → General** and fill in **Base URL**, see [General settings](../settings/general.md).
 
 ## Create a sitemap
 

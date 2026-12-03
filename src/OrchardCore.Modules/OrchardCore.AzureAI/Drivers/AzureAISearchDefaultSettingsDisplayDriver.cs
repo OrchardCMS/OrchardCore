@@ -119,7 +119,7 @@ public sealed class AzureAISearchDefaultSettingsDisplayDriver : SiteDisplayDrive
             }
             else if (!Uri.TryCreate(model.Endpoint, UriKind.Absolute, out var _))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Endpoint), S["Endpoint must be a valid url."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Endpoint), S["Endpoint must be a valid URL."]);
             }
 
             if (model.AuthenticationType == AzureAIAuthenticationType.ApiKey)

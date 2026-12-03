@@ -28,7 +28,7 @@ Type the name of the item in **Title**, at the top of the editor. The title is w
 Depending on the content type, the title can be:
 
 - **Editable**: you type it, and you may leave it empty.
-- **Required**: you must type it. Saving without it shows *A value is required for Title.*
+- **Required**: you must type it. Saving without it shows *A value is required for the title.*
 - **Generated**: the box is greyed out or hidden, and the site builds the title for you from other boxes, for example from a date and a name. The hint *The title will be auto-generated using the pattern.* tells you so.
 
 ## Set the permalink of a content item

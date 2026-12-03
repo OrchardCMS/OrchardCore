@@ -35,5 +35,5 @@ msgstr ""
 
 #: Views/PreviewPartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.PreviewPartSettings.Edit"
-msgid "The pattern used to render the custom preview url of this content type."
+msgid "The pattern used to render the custom preview URL of this content type."
 msgstr ""

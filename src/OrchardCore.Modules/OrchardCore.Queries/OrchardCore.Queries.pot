@@ -53,7 +53,7 @@ msgstr ""
 
 #: Deployment/QueryBasedContentDeploymentStepDriver.cs
 msgctxt "OrchardCore.Queries.Deployment.QueryBasedContentDeploymentStepDriver"
-msgid "Your Query is not returning content items."
+msgid "Your query is not returning content items."
 msgstr ""
 
 #: Drivers/QueryDisplayDriver.cs
@@ -282,7 +282,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
+msgid "Check if the data should be exported as a setup recipe."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -297,7 +297,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Note: The Query must be configured to return Documents."
+msgid "Note: The query must be configured to return documents."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -312,7 +312,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "The name of the Query which will be used to fetch content items."
+msgid "The name of the query which will be used to fetch content items."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Summary.cshtml
@@ -322,7 +322,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Thumbnail"
-msgid "Exports all content items fetched by a Query."
+msgid "Exports all content items fetched by a query."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
@@ -404,7 +404,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "When checked, the result has to be a list of document ids."
+msgid "When checked, the result has to be a list of document IDs."
 msgstr ""
 
 #: Views/SqlQuery.SummaryAdmin.cshtml
@@ -419,7 +419,7 @@ msgstr ""
 
 #: Views/SqlQueryRunner.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
-msgid "An optional Json object containing the parameter values for this query."
+msgid "An optional JSON object containing the parameter values for this query."
 msgstr ""
 
 #: Views/SqlQueryRunner.Edit.cshtml

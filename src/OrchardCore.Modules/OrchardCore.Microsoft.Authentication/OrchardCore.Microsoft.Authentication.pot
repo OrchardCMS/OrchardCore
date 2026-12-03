@@ -9,7 +9,7 @@ msgstr ""
 #: ViewModels/AzureADSettingsViewModel.cs
 #: ViewModels/MicrosoftAccountSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Application Id is required"
+msgid "Application ID is required"
 msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
@@ -20,7 +20,7 @@ msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Tenant Id is required"
+msgid "Tenant ID is required"
 msgstr ""
 
 #: AdminMenuAAD.cs

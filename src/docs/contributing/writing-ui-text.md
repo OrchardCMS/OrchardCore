@@ -34,6 +34,16 @@ Keep the casing of acronyms, product names and technical terms in both casings: 
 - Write **JavaScript**, never *Javascript*.
 - Leave placeholders (`{0}`), HTML and format strings as they are. In a Title Case string, a placeholder keeps its position: `Edit Content Type - {0}`.
 
+## Naming other parts of the screen
+
+A text sometimes refers to another menu, tab, button, page, card, field, option, outcome or feature. Write its exact on-screen text in single quotes, so a word such as *New* or *Search* isn't read as ordinary text.
+
+- Write **Display 'New' menu**, never *Display New menu* or *Display new menu*, which can't be told apart from a plain sentence.
+- Write **Enable it on the 'Workflow' tab** and **Click the 'Manage dashboard' button**.
+- Quote the text as it appears on screen, in the casing of the place that shows it.
+- Quote only names. A generic noun stays lowercase and unquoted: **the admin menu**, **the display name can't be empty**. Capitalizing it in the middle of a sentence (*The Display Name can't be empty*) is wrong.
+- Don't quote a link that is already marked up, or text in bold or code.
+
 ## Examples
 
 | Place | Don't | Do |
@@ -48,6 +58,10 @@ Keep the casing of acronyms, product names and technical terms in both casings: 
 | Column header | `Content Item Id` | `Content item ID` |
 | Permission | `Manage Media Profiles` | `Manage media profiles` |
 | Workflow activity | `Create content task` | `Create Content Task` |
+| Field label naming a menu | `Display New menu` | `Display 'New' menu` |
+| Hint naming a tab | `Enable it on the Workflow tab.` | `Enable it on the 'Workflow' tab.` |
+| Validation error | `The Display Name can't be empty.` | `The display name can't be empty.` |
+| Acronym in a hint | `The url of the link.` | `The URL of the link.` |
 
 ## Applying the standard
 

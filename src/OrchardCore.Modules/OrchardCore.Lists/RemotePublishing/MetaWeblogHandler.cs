@@ -396,7 +396,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
         var user = await ValidateUserAsync(userName, password);
 
         var contentItem = (await _contentManager.GetAsync(contentItemId, VersionOptions.DraftRequired))
-            ?? throw new Exception(S["The specified Blog Post doesn't exist anymore. Please create a new Blog Post."]);
+            ?? throw new Exception(S["The specified blog post doesn't exist anymore. Please create a new blog post."]);
 
         await CheckAccessAsync(publish ? CommonPermissions.PublishContent : CommonPermissions.EditContent, user, contentItem);
 

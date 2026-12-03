@@ -27,7 +27,7 @@
     <label asp-for="ActionSource" class="ocat-label">@T["Action source"]</label>
     <div class="ocat-end">
         <select asp-for="ActionSource" class="form-select" asp-items="Html.GetEnumSelectList<MetaActionSource>()"></select>
-        <span class="hint">@T["Where the conversion took place. Most server-side events triggered from a website workflow should use Website."]</span>
+        <span class="hint">@T["Where the conversion took place. Most server-side events triggered from a website workflow should use 'Website'."]</span>
     </div>
 </div>
 
@@ -45,6 +45,6 @@
     <div class="ocat-end">
         <input type="text" asp-for="EventId" class="form-control" />
         <span asp-validation-for="EventId"></span>
-        <span class="hint">@T["Optional. A unique id for this event, used to deduplicate it against the same event reported by the browser Meta Pixel. With Liquid support."]</span>
+        <span class="hint">@T["Optional. A unique ID for this event, used to deduplicate it against the same event reported by the browser Meta Pixel. With Liquid support."]</span>
     </div>
 </div>

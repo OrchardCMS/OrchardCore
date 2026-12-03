@@ -48,7 +48,7 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Endpoint must be a valid url."
+msgid "Endpoint must be a valid URL."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
@@ -123,7 +123,7 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Api key"
+msgid "API key"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -153,7 +153,7 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Leaving identity client id blank will use system."
+msgid "Leaving identity client ID blank will use system."
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -263,7 +263,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Edit"
-msgid "The Azure AI Search Indices to reset as part of the plan."
+msgid "The Azure AI Search indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Summary.cshtml

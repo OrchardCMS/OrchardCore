@@ -453,7 +453,7 @@ msgstr ""
 
 #: Views/SitemapCreateGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCreateGeneral.Edit"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgid "The URL of the sitemap. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/SitemapCreateGeneral.Edit.cshtml
@@ -468,7 +468,7 @@ msgstr ""
 
 #: Views/SitemapEditGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapEditGeneral.Edit"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgid "The URL of the sitemap. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/SitemapEditGeneral.Edit.cshtml
@@ -538,7 +538,7 @@ msgstr ""
 
 #: Views/SitemapIndexGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexGeneral.Edit"
-msgid "The url of the sitemap index."
+msgid "The URL of the sitemap index."
 msgstr ""
 
 #: Views/SitemapIndexGeneral.Edit.cshtml

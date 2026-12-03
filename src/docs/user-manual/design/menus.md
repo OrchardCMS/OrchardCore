@@ -46,16 +46,16 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 
 | Type | Use it for |
 | --- | --- |
-| **Link Menu Item** | *Links to a custom url.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
-| **Content Menu Item** | *Links to a Content url.* A content item that you pick. The link follows the item if its address changes. |
-| **Html Menu Item** | *Links to a custom url with HTML.* Like a link, but the text can contain HTML, such as an icon. |
+| **Link Menu Item** | *Links to a custom URL.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
+| **Content Menu Item** | *Links to a Content URL.* A content item that you pick. The link follows the item if its address changes. |
+| **HTML Menu Item** | *Links to a custom URL with HTML.* Like a link, but the text can contain HTML, such as an icon. |
 
 #### Link Menu Item
 
 | Field | What it does |
 | --- | --- |
 | **Name** | The text of the link in the menu. |
-| **Url** | The address. Start addresses of your own site with `~/`, such as `~/contact`, so they keep working if the site moves to another address. An address the site can't accept is refused with *... is an invalid url.* |
+| **URL** | The address. Start addresses of your own site with `~/`, such as `~/contact`, so they keep working if the site moves to another address. An address the site can't accept is refused with *... is an invalid url.* |
 | **Target** | Where the link opens. *Opens the linked document in the same frame as it was clicked (this is default).* or *Opens the linked document in a new window or tab.* are the usual choices. |
 | **Permissions** | Optional. See [Show a menu item only to some people](#show-a-menu-item-only-to-some-people). |
 
@@ -69,7 +69,7 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 
 #### Html Menu Item
 
-It has the same **Name**, **Url**, **Target** and **Permissions** fields as a link, plus **Html**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **Html Menu Item** part in the content type editor controls this.
+It has the same **Name**, **URL**, **Target** and **Permissions** fields as a link, plus **HTML**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **HTML Menu Item** part in the content type editor controls this.
 
 ## Nest, reorder and change items
 

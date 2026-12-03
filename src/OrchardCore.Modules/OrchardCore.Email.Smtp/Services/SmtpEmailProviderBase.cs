@@ -48,7 +48,7 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
 
         if (!_optionsMonitor.CurrentValue.IsEnabled)
         {
-            return Result.Failed(S["The SMTP Email Provider is disabled."]);
+            return Result.Failed(S["The SMTP email provider is disabled."]);
         }
 
         var senderAddress = string.IsNullOrWhiteSpace(message.From)

@@ -18,12 +18,12 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Https.DeploymentStartup"
-msgid "Exports the Https settings."
+msgid "Exports the HTTPS settings."
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Https.DeploymentStartup"
-msgid "Https settings"
+msgid "HTTPS settings"
 msgstr ""
 
 #: Drivers/HttpsSettingsDisplayDriver.cs

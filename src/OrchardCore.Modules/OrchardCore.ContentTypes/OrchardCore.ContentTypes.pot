@@ -40,32 +40,32 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A field with the same Display Name already exists."
+msgid "A field with the same display name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A field with the same Technical Name already exists."
+msgid "A field with the same technical name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A part with the same Display Name already exists."
+msgid "A part with the same display name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A part with the same Technical Name already exists."
+msgid "A part with the same technical name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A type with the same Display Name already exists."
+msgid "A type with the same display name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "A type with the same Technical Name already exists."
+msgid "A type with the same technical name already exists."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -140,32 +140,12 @@ msgstr[1] ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "The Display Name can't be empty."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "The Technical Name can't be empty."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "The Technical Name contains invalid characters."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "The Technical Name is reserved for internal use."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
-msgid "The Technical Name must start with a letter."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
 msgid "The content part could not be created."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The display name can't be empty."
 msgstr ""
 
 #. Format arguments: {0}: viewModel.DisplayName
@@ -185,6 +165,26 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
 msgid "The settings of \"{0}\" have been saved."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name can't be empty."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name contains invalid characters."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name is reserved for internal use."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
+msgid "The technical name must start with a letter."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -239,7 +239,7 @@ msgstr ""
 
 #: Editors/DefaultContentTypeDisplayDriver.cs
 msgctxt "OrchardCore.ContentTypes.Editors.DefaultContentTypeDisplayDriver"
-msgid "The Content Type name can't be empty."
+msgid "The content type name can't be empty."
 msgstr ""
 
 #: GraphQL/Drivers/GraphQLContentTypePartSettingsDriver.cs
@@ -305,7 +305,7 @@ msgstr ""
 
 #: Views/AddPartsSelection.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddPartsSelection.Edit"
-msgid "Choose the Parts to add to this Content Type."
+msgid "Choose the parts to add to this content type."
 msgstr ""
 
 #: Views/AddReusablePartGeneral.Edit.cshtml
@@ -516,7 +516,7 @@ msgstr ""
 #: Views/Admin/EditTypePart.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
-msgid "Some part settings common to all types can also be defined at the <a href=\"{0}\">Part Definition</a> level."
+msgid "Some part settings common to all types can also be defined at the <a href=\"{0}\">part definition</a> level."
 msgstr ""
 
 #: Views/Admin/List.cshtml
@@ -988,7 +988,7 @@ msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Summary"
-msgid "Content Definitions should be placed before any content steps."
+msgid "Content definitions should be placed before any content steps."
 msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Summary.cshtml
@@ -1063,7 +1063,7 @@ msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Summary"
-msgid "Content Definitions should be placed before any content steps."
+msgid "Content definitions should be placed before any content steps."
 msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Summary.cshtml

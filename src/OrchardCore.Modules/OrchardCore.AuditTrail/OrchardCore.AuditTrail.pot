@@ -548,12 +548,12 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-CorrelationId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-CorrelationId.Thumbnail"
-msgid "Filters on a correlation id."
+msgid "Filters on a correlation ID."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-CorrelationId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-CorrelationId.Thumbnail"
-msgid "Id"
+msgid "ID"
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Date.Thumbnail.cshtml
@@ -583,7 +583,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Event.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-Event.Thumbnail"
-msgid "Filters on the audit trail event, when a Correlation Id is used."
+msgid "Filters on the audit trail event, when a Correlation ID is used."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Event.Thumbnail.cshtml
@@ -593,7 +593,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserId.Thumbnail"
-msgid "Filters by the id of a user."
+msgid "Filters by the ID of a user."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
@@ -603,7 +603,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserId.Thumbnail"
-msgid "User Id"
+msgid "User ID"
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserName.Thumbnail.cshtml

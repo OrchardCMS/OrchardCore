@@ -15,7 +15,7 @@
     <div class="ocat-limited">
         <input asp-for="APIKey" class="form-control" autocomplete="off" />
         <span asp-validation-for="APIKey"></span>
-        <span class="hint">@T["The API key defined in the Keys and tokens tab of X (Twitter) app dashboard."]</span>
+        <span class="hint">@T["The API key defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."]</span>
     </div>
 </div>
 
@@ -23,7 +23,7 @@
     <label asp-for="ConsumerSecret" class="ocat-label">@T["API secret key"]</label>
     <div class="ocat-end">
         <secret-input asp-for="ConsumerSecret" secret-name="@TwitterConstants.SecretNames.ConsumerSecret" />
-        <span class="hint">@T["The API secret defined in the Keys and tokens tab of X (Twitter) app dashboard."]</span>
+        <span class="hint">@T["The API secret defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."]</span>
     </div>
 </div>
 
@@ -32,7 +32,7 @@
     <div class="ocat-limited">
         <input asp-for="AccessToken" class="form-control" autocomplete="off" />
         <span asp-validation-for="AccessToken"></span>
-        <span class="hint">@T["The Access Token defined in the Keys and tokens tab of X (Twitter) app dashboard."]</span>
+        <span class="hint">@T["The access token defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."]</span>
     </div>
 </div>
 
@@ -40,6 +40,6 @@
     <label asp-for="AccessTokenSecret" class="ocat-label">@T["Access token secret"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AccessTokenSecret" secret-name="@TwitterConstants.SecretNames.AccessTokenSecret" />
-        <span class="hint">@T["The Access Token Secret in the Keys and tokens tab of X (Twitter) app dashboard."]</span>
+        <span class="hint">@T["The access token secret in the 'Keys and tokens' tab of the X (Twitter) app dashboard."]</span>
     </div>
 </div>

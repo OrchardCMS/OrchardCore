@@ -44,11 +44,11 @@
             <span asp-validation-for="Path"></span>
             @if (!string.IsNullOrWhiteSpace(Model.Settings.Pattern) && Model.Settings.AllowCustomPath)
             {
-                <span class="hint">@T["The url of the content item. Leave empty to auto-generate it."]</span>
+                <span class="hint">@T["The URL of the content item. Leave empty to auto-generate it."]</span>
             }
             else
             {
-                <span class="hint">@T["The url of the content item. It will be automatically generated."]</span>
+                <span class="hint">@T["The URL of the content item. It will be automatically generated."]</span>
             }
         </div>
     </div>

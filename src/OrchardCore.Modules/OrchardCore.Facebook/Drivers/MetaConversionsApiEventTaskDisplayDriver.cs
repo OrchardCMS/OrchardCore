@@ -38,7 +38,7 @@ public sealed class MetaConversionsApiEventTaskDisplayDriver : ActivityDisplayDr
 
         if (string.IsNullOrWhiteSpace(viewModel.EventName))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.EventName), S["Event Name requires a value."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.EventName), S["The event name requires a value."]);
         }
         else if (!_liquidTemplateManager.Validate(viewModel.EventName, out var eventNameErrors))
         {

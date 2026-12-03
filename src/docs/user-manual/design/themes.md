@@ -22,8 +22,8 @@ A theme decides how pages look: the layout, colors, fonts, header, footer and wh
 
 Open **Design → Themes**. Each installed theme is a card with a preview picture, its name and description, the author, a website link, its tags and its version. The two current themes come first:
 
-- The card of the current site theme says *This is the current Site theme*.
-- The card of the current admin theme says *This is the current Admin theme*.
+- The card of the current site theme says *This is the current site theme*.
+- The card of the current admin theme says *This is the current admin theme*.
 
 Every other card has a **Make current** button and an **Enable** or **Disable** button.
 

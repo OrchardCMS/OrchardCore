@@ -43,7 +43,7 @@ public class MediaFieldQueryObjectType : ObjectGraphType<MediaField>
                 });
 
             Field<ListGraphType<StringGraphType>, IEnumerable<string>>("urls")
-                .Description(S["the absolute urls of the media items"])
+                .Description(S["the absolute URLs of the media items"])
                 .PagingArguments()
                 .Resolve(x =>
                 {
@@ -115,11 +115,11 @@ public sealed class MediaFileItemType : ObjectGraphType<MediaFileItem>
             .Resolve(x => x.Source.Path);
 
         Field<StringGraphType>("url")
-            .Description(S["the url name of the media file item"])
+            .Description(S["the URL name of the media file item"])
             .Resolve(x => x.Source.Url);
 
         Field<StringGraphType>("resizeUrl")
-            .Description(S["the url of the media file item with image processing parameters"])
+            .Description(S["the URL of the media file item with image processing parameters"])
             .Argument<StringGraphType>("profile", arg => arg.Description = S["the media profile name to use for image processing"])
             .Argument<IntGraphType>("width", arg => arg.Description = S["the width of the image"])
             .Argument<IntGraphType>("height", arg => arg.Description = S["the height of the image"])

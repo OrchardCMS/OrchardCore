@@ -122,7 +122,7 @@ public sealed class ImportController : Controller
                 }
                 else
                 {
-                    await _notifier.ErrorAsync(H["Only zip or json files are supported."]);
+                    await _notifier.ErrorAsync(H["Only zip or JSON files are supported."]);
 
                     return RedirectToAction(nameof(Index));
                 }

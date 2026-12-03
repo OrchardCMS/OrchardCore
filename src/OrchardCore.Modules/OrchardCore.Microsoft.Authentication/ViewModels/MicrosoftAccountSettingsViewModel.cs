@@ -5,7 +5,7 @@ namespace OrchardCore.Microsoft.Authentication.ViewModels;
 
 public class MicrosoftAccountSettingsViewModel
 {
-    [Required(AllowEmptyStrings = false, ErrorMessage = "Application Id is required")]
+    [Required(AllowEmptyStrings = false, ErrorMessage = "Application ID is required")]
     public string AppId { get; set; }
 
     public SecretInputViewModel AppSecret { get; set; } = new();

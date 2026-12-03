@@ -305,6 +305,11 @@ msgstr ""
 
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
+msgid "The URL to the asset."
+msgstr ""
+
+#: GraphQL/MediaAssetObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The date and time in UTC when the asset was last modified."
 msgstr ""
 
@@ -316,11 +321,6 @@ msgstr ""
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The name of the asset."
-msgstr ""
-
-#: GraphQL/MediaAssetObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
-msgid "The url to the asset."
 msgstr ""
 
 #: GraphQL/MediaAssetQuery.cs
@@ -340,7 +340,7 @@ msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFieldQueryObjectType"
-msgid "the absolute urls of the media items"
+msgid "the absolute URLs of the media items"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -366,6 +366,16 @@ msgstr ""
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "auto-orient the image based on EXIF data (defaults to true)"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL name of the media file item"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL of the media file item with image processing parameters"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -411,16 +421,6 @@ msgstr ""
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "the resize mode (pad, boxpad, max, min, stretch)"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url name of the media file item"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url of the media file item with image processing parameters"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -1134,12 +1134,12 @@ msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "A CDN base url that will be prefixed to the request path when serving images."
+msgid "A CDN base URL that will be prefixed to the request path when serving images."
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "Cdn base url"
+msgid "CDN base URL"
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml

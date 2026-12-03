@@ -78,7 +78,7 @@ msgstr ""
 
 #: Views/MarkdownBodyPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownBodyPartWysiwygEditorSettings.Edit.cshtml
@@ -113,7 +113,7 @@ msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownFieldWysiwygEditorSettings.Edit.cshtml

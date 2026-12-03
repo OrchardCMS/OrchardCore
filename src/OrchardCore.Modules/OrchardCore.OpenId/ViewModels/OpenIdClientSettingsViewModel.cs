@@ -21,7 +21,7 @@ public class OpenIdClientSettingsViewModel
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string CallbackPath { get; set; }
 
-    [Url(ErrorMessage = "Invalid SignedOut redirect url")]
+    [Url(ErrorMessage = "Invalid SignedOut redirect URL")]
     public string SignedOutRedirectUri { get; set; }
 
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]

@@ -180,7 +180,7 @@ After you save, publish or delete something, a message appears in the top right 
 
 Click the **x** on a message to close it.
 
-When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for Title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
+When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for the title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
 
 When you leave a page by clicking **Delete**, **Discard draft** or another action that can't be undone, a confirmation box asks you first.
 

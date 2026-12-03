@@ -10,7 +10,7 @@ msgstr ""
 #: Drivers/BagPartDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Flows.Drivers.BagPartDisplayDriver"
-msgid "The Widget content item with id {0} has no matching {1} content type definition."
+msgid "The Widget content item with ID {0} has no matching {1} content type definition."
 msgstr ""
 
 #. Format arguments: {0}: count; {1}: string.Join(", ", invalidWidgetDescriptions)
@@ -158,7 +158,7 @@ msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "All content types of these Stereotypes"
+msgid "All content types of these stereotypes"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
@@ -188,17 +188,17 @@ msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "The Stereotypes of the content types that this bag can contain. You may define multiple Stereotypes using the comma (,) as a separator"
-msgstr ""
-
-#: Views/BagPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "The content types that this bag can contain, e.g. Slide for a Slide Show."
+msgid "The content types that this bag can contain, e.g. 'Slide' for a 'Slide Show'."
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
 msgid "The display type to use when rendering the content items. Default is Summary."
+msgstr ""
+
+#: Views/BagPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
+msgid "The stereotypes of the content types that this bag can contain. You may define multiple stereotypes using the comma (,) as a separator"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml

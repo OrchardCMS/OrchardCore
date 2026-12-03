@@ -96,7 +96,7 @@ public sealed class FacebookPluginPartDisplayDriver : ContentPartDisplayDriver<F
 
         if (!string.IsNullOrEmpty(viewModel.Liquid) && !_liquidTemplateManager.Validate(viewModel.Liquid, out var errors))
         {
-            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The FaceBook Body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
+            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The Facebook body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
         }
         else
         {

@@ -112,7 +112,7 @@ Only parts marked **Reusable** are offered. When there are none, the screen says
 1. In the type editor, click **Edit** on the field's row.
 2. Change the **Display name** if needed. The **Technical name** is read only.
 3. Set the options of the field type, such as **Required**, **Hint**, **Placeholder** or **Default value**. Each field type has its own options, described on the [Fields](fields.md) page.
-4. When the field type has several editors, pick one in **What type of editor should be used?** (for example **Standard**, **Multi-line**, **Email** or **Url** for a text field). Pick how it is shown on the site in **What type of display mode should be used?**.
+4. When the field type has several editors, pick one in **What type of editor should be used?** (for example **Standard**, **Multi-line**, **Email** or **URL** for a text field). Pick how it is shown on the site in **What type of display mode should be used?**.
 5. Click **Save**.
 
 The field settings may also show index options (**Include this element in the index**, ...), used by [site search](../search/site-search.md).
@@ -195,7 +195,7 @@ Which parts are offered depends on the features that are on. The most common one
 | **Common** | Editors for the creation date and the owner of the item (see below). | |
 | **Sitemap** | Lets editors exclude the item from the sitemap or set its priority. | [Sitemaps](../search/sitemaps.md) |
 | **Form** and the form element parts | Turn items into forms and form elements. | [Forms](../forms-and-automation/forms.md) |
-| **LinkMenuItem**, **Content Menu Item**, **Html Menu Item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
+| **LinkMenuItem**, **Content Menu Item**, **HTML Menu Item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
 | **FacebookPlugin** | Meta (Facebook) social plugin widgets. | [Analytics and social](../settings/analytics-and-social.md) |
 | **Search Form Part** | A site search box. | [Site search](../search/site-search.md) |
 

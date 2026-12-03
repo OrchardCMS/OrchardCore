@@ -7,7 +7,7 @@ using OrchardCore.Workflows.Models;
 namespace OrchardCore.Workflows.Events;
 
 /// <summary>
-/// The start activity of a workflow that other workflows run with the Execute Workflow task (see
+/// The start activity of a workflow that other workflows run with the 'Execute Workflow' task (see
 /// <see cref="WorkflowType.IsActivity"/>). Its input variables are set from the task's inputs.
 /// </summary>
 public class StartedByWorkflowEvent : EventActivity, IActivityDescription

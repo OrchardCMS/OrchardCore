@@ -68,7 +68,7 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Only zip or json files are supported."
+msgid "Only zip or JSON files are supported."
 msgstr ""
 
 #: Controllers/ImportController.cs
@@ -444,7 +444,7 @@ msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.JsonRecipeDeploymentStep.Fields.Edit"
-msgid "The json recipe."
+msgid "The JSON recipe."
 msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Summary.cshtml

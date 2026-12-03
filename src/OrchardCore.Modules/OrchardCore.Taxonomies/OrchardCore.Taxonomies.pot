@@ -52,17 +52,17 @@ msgstr ""
 
 #: Drivers/TaxonomyPartDisplayDriver.cs
 msgctxt "OrchardCore.Taxonomies.Drivers.TaxonomyPartDisplayDriver"
-msgid "The Term Content Type field is required."
+msgid "The 'Term content type' field is required."
 msgstr ""
 
 #: GraphQL/TaxonomyFieldQueryObjectType.cs
 msgctxt "OrchardCore.Taxonomies.GraphQL.TaxonomyFieldQueryObjectType"
-msgid "taxonomy content item id"
+msgid "taxonomy content item ID"
 msgstr ""
 
 #: GraphQL/TaxonomyFieldQueryObjectType.cs
 msgctxt "OrchardCore.Taxonomies.GraphQL.TaxonomyFieldQueryObjectType"
-msgid "term content item ids"
+msgid "term content item IDs"
 msgstr ""
 
 #: GraphQL/TaxonomyFieldQueryObjectType.cs

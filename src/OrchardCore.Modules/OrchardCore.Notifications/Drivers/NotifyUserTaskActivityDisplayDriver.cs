@@ -77,12 +77,12 @@ public abstract class NotifyUserTaskActivityDisplayDriver<TActivity, TEditViewMo
 
         if (!_liquidTemplateManager.Validate(model.TextBody, out var textBodyErrors))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TextBody), S["Text Body field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', textBodyErrors)]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TextBody), S["The 'Text Body' field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', textBodyErrors)]);
         }
 
         if (!_liquidTemplateManager.Validate(model.HtmlBody, out var htmlBodyErrors))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.HtmlBody), S["HTML Body field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', htmlBodyErrors)]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.HtmlBody), S["The 'HTML Body' field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', htmlBodyErrors)]);
         }
 
         if (!_liquidTemplateManager.Validate(model.Url, out var urlErrors))

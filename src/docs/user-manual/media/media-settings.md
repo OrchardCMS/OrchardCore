@@ -73,7 +73,7 @@ Open **Settings → Media → Options** to see how the media library is configur
 | **Max file size** | The largest file that can be uploaded, in bytes. |
 | **Max upload chunk size** | The size of the pieces large uploads are split into, in bytes. |
 | **Temporary file lifetime** | How long unfinished uploads are kept before they are cleaned up. |
-| **Cdn base url** | A content delivery network address put in front of media addresses, when your IT team uses one. |
+| **CDN base URL** | A content delivery network address put in front of media addresses, when your IT team uses one. |
 | **Assets request path** | The start of every media address on the site, `/media` by default. |
 | **Assets path** | The folder where media files are stored on the server. |
 | **Assets users folder** | The folder that holds users' personal folders, `_Users` by default. |

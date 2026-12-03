@@ -6,7 +6,7 @@
             <input type="checkbox" class="form-check-input" asp-for="SanitizeHtml" checked="@Model.SanitizeHtml" />
             <label class="form-check-label" asp-for="SanitizeHtml">@T["Sanitize HTML"]</label>
             <span class="hint dashed">
-                @T["Whether the Html is sanitized, e.g. by removing script tags (and more)."]
+                @T["Whether the HTML is sanitized, e.g. by removing script tags (and more)."]
                 <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Sanitizer" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
             </span>
         </div>

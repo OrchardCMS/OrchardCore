@@ -106,7 +106,7 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         }
         else if (!string.IsNullOrEmpty(model.BaseUrl))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The Base url must be a fully qualified URL."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The base URL must be a fully qualified URL."]);
         }
 
         // The site base URL is always HTTP or HTTPS, while the CDN base URL could be something else (like FTP) as well.
@@ -116,7 +116,7 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         }
         else if (!string.IsNullOrEmpty(model.CdnBaseUrl))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base url must be a fully qualified URL."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base URL must be a fully qualified URL."]);
         }
 
         if (model.PageSize.Value < 1)

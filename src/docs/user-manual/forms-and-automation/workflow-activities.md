@@ -60,19 +60,19 @@ Most need **HTTP Workflows Activities**.
 
 | Activity | What it does |
 | --- | --- |
-| **Http Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token life span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form location key**. Anyone who has the URL can start the workflow, so keep it private. |
-| **Http Request Filter Event** | Runs when a request of the site matches its **HTTP method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
+| **HTTP Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token life span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form location key**. Anyone who has the URL can start the workflow, so keep it private. |
+| **HTTP Request Filter Event** | Runs when a request of the site matches its **HTTP method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
 | **Signal Event** | Resumes a waiting workflow when a signal with its **Name** is triggered, for example from a link the workflow emailed (made with the Liquid `signal_url` filter). |
-| **Http Request Task** | Calls a URL on another server, such as a web API. |
-| **Http Response Task** | Writes the response sent back to the caller. |
-| **Http Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
-| **Http Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
+| **HTTP Request Task** | Calls a URL on another server, such as a web API. |
+| **HTTP Response Task** | Writes the response sent back to the caller. |
+| **HTTP Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
+| **HTTP Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
 
 ## Messaging
 
 | Activity | What it does |
 | --- | --- |
-| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **Html**), **Text body** and **HTML body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
+| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **HTML**), **Text body** and **HTML body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
 | **SMS Task** | Its card on the canvas reads **Send SMS**. Sends a text message. Needs **SMS**; see [SMS](../settings/sms.md). |
 
 ## Meta

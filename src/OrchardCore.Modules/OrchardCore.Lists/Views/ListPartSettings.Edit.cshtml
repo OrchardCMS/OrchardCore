@@ -22,7 +22,7 @@
 <div class="ocat-wrapper">
     <span id="@Html.IdFor(m => m.ContainedContentTypes)_Label" class="ocat-label ocat-label-required">@T["Contained content types"]</span>
     <div class="ocat-end" role="group" aria-labelledby="@Html.IdFor(m => m.ContainedContentTypes)_Label">
-        <span class="hint">@T["The content types that this list can contain, e.g. Blog Post for a Blog."]</span>
+        <span class="hint">@T["The content types that this list can contain, e.g. 'Blog Post' for a 'Blog'."]</span>
         @await Component.InvokeAsync("SelectContentTypes", new { selectedContentTypes = Model.ContainedContentTypes, htmlName = Html.NameFor(m => m.ContainedContentTypes) })
     </div>
 </div>

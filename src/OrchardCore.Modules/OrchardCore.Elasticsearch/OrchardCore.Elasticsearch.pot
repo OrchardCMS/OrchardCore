@@ -293,7 +293,7 @@ msgstr ""
 
 #: Views/ElasticsearchQueryRunner.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
-msgid "An optional Json object containing the parameter values for this query."
+msgid "An optional JSON object containing the parameter values for this query."
 msgstr ""
 
 #: Views/ElasticsearchQueryRunner.Edit.cshtml
@@ -442,7 +442,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Edit"
-msgid "The Elasticsearch Indices to reset as part of the plan."
+msgid "The Elasticsearch indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml

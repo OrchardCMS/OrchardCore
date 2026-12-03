@@ -48,7 +48,7 @@
         <div class="form-check">
             <input class="form-check-input" type="radio" asp-for="Source" id="SourceStereotypes" value="@ContentPickerSettingType.Stereotypes" checked="@(Model.Source == ContentPickerSettingType.Stereotypes)">
             <label for="SourceStereotypes" class="form-check-label">
-                @T["Stereotype"] <span class="hint">@T["All content types of these Stereotypes"]</span>
+                @T["Stereotype"] <span class="hint">@T["All content types of these stereotypes"]</span>
             </label>
         </div>
     </div>
@@ -58,7 +58,7 @@
     <label asp-for="Stereotypes" class="ocat-label ocat-label-required">@T["Stereotypes"]</label>
     <div class="ocat-end">
         <input asp-for="Stereotypes" class="form-control medium" />
-        <span class="hint">@T["The Stereotypes of the content types that this field can contain. You may define multiple Stereotypes using the comma (,) as a separator"]</span>
+        <span class="hint">@T["The stereotypes of the content types that this field can contain. You may define multiple stereotypes using the comma (,) as a separator"]</span>
     </div>
 </div>
 

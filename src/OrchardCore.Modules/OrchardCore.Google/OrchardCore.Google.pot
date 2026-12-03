@@ -33,12 +33,12 @@ msgstr ""
 
 #: Authentication/Services/GoogleAuthenticationService.cs
 msgctxt "OrchardCore.Google.Authentication.Services.GoogleAuthenticationService"
-msgid "The Client ID is required."
+msgid "The client ID is required."
 msgstr ""
 
 #: Authentication/Services/GoogleAuthenticationService.cs
 msgctxt "OrchardCore.Google.Authentication.Services.GoogleAuthenticationService"
-msgid "The Client Secret is required."
+msgid "The client secret is required."
 msgstr ""
 
 #: GoogleAnalyticsAdminMenu.cs
@@ -163,7 +163,7 @@ msgstr ""
 
 #: Views/GoogleAuthenticationSettings.Edit.cshtml
 msgctxt "OrchardCore.Google.Views.GoogleAuthenticationSettings.Edit"
-msgid "The client id defined in Google API console for the application."
+msgid "The client ID defined in Google API console for the application."
 msgstr ""
 
 #: Views/GoogleAuthenticationSettings.Edit.cshtml

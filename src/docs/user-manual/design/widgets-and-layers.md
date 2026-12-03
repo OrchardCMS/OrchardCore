@@ -89,11 +89,11 @@ Every rule at the top level must be true for the layer to show. To say "this **o
 | **Content Type Condition** | **Operation**, **Value** | A content item of a matching type is shown on the page, such as `BlogPost`. |
 | **Is authenticated condition** | none | The visitor is signed in. |
 | **Is anonymous condition** | none | The visitor isn't signed in. |
-| **Javascript condition** | **Script** (required) | A short script returns true. For people comfortable with code. |
+| **JavaScript condition** | **Script** (required) | A short script returns true. For people comfortable with code. |
 
 The **Operation** list offers **Equals**, **Does not equal**, **Starts with**, **Does not start with**, **Ends with**, **Does not end with**, **Contains** and **Does not contain**.
 
-For the **Javascript condition**, the script can use `isHomepage()`, `isAuthenticated()`, `isAnonymous()`, `isInRole('Editor')`, `url('/blog*')` (a `*` at the end matches the start of the address) and `culture('fr')`, combined with `&&` (and), `||` (or) and `!` (not). For example, this shows a layer on the blog pages for visitors who aren't signed in:
+For the **JavaScript condition**, the script can use `isHomepage()`, `isAuthenticated()`, `isAnonymous()`, `isInRole('Editor')`, `url('/blog*')` (a `*` at the end matches the start of the address) and `culture('fr')`, combined with `&&` (and), `||` (or) and `!` (not). For example, this shows a layer on the blog pages for visitors who aren't signed in:
 
 ```javascript
 url('/blog*') && isAnonymous()

@@ -18,7 +18,7 @@
         <select class="form-select" asp-for="BodyFormat" data-all-value="@MailMessageBodyFormat.All" data-text-value="@MailMessageBodyFormat.Text" data-html-value="@MailMessageBodyFormat.Html">
             <option selected="@(Model.BodyFormat == MailMessageBodyFormat.All)" value="@MailMessageBodyFormat.All">@T["All"]</option>
             <option selected="@(Model.BodyFormat == MailMessageBodyFormat.Text)" value="@MailMessageBodyFormat.Text">@T["Text"]</option>
-            <option selected="@(Model.BodyFormat == MailMessageBodyFormat.Html)" value="@MailMessageBodyFormat.Html">@T["Html"]</option>
+            <option selected="@(Model.BodyFormat == MailMessageBodyFormat.Html)" value="@MailMessageBodyFormat.Html">@T["HTML"]</option>
         </select>
         <span class="hint">@T["The format of the email message."]</span>
         </div>

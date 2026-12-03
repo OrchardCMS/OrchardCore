@@ -38,12 +38,12 @@ msgstr ""
 
 #: Drivers/AzureEmailSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
-msgid "The Default Sender is a required field."
+msgid "The default sender is a required field."
 msgstr ""
 
 #: Drivers/AzureEmailSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
-msgid "The Default Sender is invalid."
+msgid "The default sender is invalid."
 msgstr ""
 
 #: Services/AzureEmailProvider.cs
@@ -93,7 +93,7 @@ msgstr ""
 
 #: Services/AzureEmailProviderBase.cs
 msgctxt "OrchardCore.Email.Azure.Services.AzureEmailProviderBase"
-msgid "The Azure Email Provider is disabled."
+msgid "The Azure email provider is disabled."
 msgstr ""
 
 #. Format arguments: {0}: attachment.Filename

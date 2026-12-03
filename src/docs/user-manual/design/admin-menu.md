@@ -44,7 +44,7 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 
 | Node type | What it adds |
 | --- | --- |
-| **Link Admin Node** | *Adds a link with a text and a url.* |
+| **Link Admin Node** | *Adds a link with a text and a URL.* |
 | **Placeholder Admin Node** | *Adds a menu item that acts as a container for others.* A heading that opens to show the nodes you put inside it. |
 | **Content Types** | *Add a link for each one of the selected content types.* Each link opens the content items list of that type. Comes from the **Contents** feature. |
 | **Lists** | *Adds links for list content items* One link for each content item of a type that holds a list, such as each blog. Comes from the **Lists** feature. |

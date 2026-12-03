@@ -31,7 +31,7 @@ public sealed class CorsJSLocalizer(IStringLocalizer<CorsJSLocalizer> S, IString
                 { "Credentials", S["Credentials"].Value },
                 { "ConfigureCredentialsBehavior", S["Configure the credentials behavior."].Value },
                 { "AllowCredentials", S["Allow credentials"].Value },
-                { "AllowCredentialsHint", S["Allows credentials to be transported in requests. This setting is not allowed in combination with Allow Any Origin."].Value },
+                { "AllowCredentialsHint", S["Allows credentials to be transported in requests. This setting is not allowed in combination with 'Allow any origin'."].Value },
                 { "Origins", S["Origins"].Value },
                 { "ConfigureOriginsBehavior", S["Configure the origins behavior."].Value },
                 { "AllowAnyOrigin", S["Allow any origin"].Value },

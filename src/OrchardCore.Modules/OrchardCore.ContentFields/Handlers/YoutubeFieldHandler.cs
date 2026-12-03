@@ -35,7 +35,7 @@ public class YoutubeFieldHandler : ContentFieldHandler<YoutubeField>
                 var query = QueryHelpers.ParseQuery(uri.Query);
                 if (!query.ContainsKey("v"))
                 {
-                    context.Fail(S["The format of the url is invalid"], nameof(field.RawAddress));
+                    context.Fail(S["The format of the URL is invalid"], nameof(field.RawAddress));
                 }
             }
         }

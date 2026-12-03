@@ -101,7 +101,7 @@ The policies can be provisioned with the `settings` recipe step because `CorsSet
 }
 ```
 
-When the **Deployment** feature is enabled, add the **Cors settings** step to a deployment plan to export these settings. The generated recipe uses the same `Settings` step and `CorsSettings` structure.
+When the **Deployment** feature is enabled, add the **CORS settings** step to a deployment plan to export these settings. The generated recipe uses the same `Settings` step and `CorsSettings` structure.
 
 Recipe and deployment imports write site settings directly and do not use the admin form's validation. Validate imported policies, define no more than one default, and reload an already-running tenant shell after changing settings outside the admin UI.
 

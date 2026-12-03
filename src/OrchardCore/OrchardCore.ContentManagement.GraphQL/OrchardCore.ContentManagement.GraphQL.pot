@@ -8,7 +8,7 @@ msgstr ""
 
 #: Queries/ContentItemQuery.cs
 msgctxt "OrchardCore.ContentManagement.GraphQL.Queries.ContentItemQuery"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: Queries/ContentItemQuery.cs
@@ -75,7 +75,7 @@ msgstr ""
 
 #: Queries/Types/ContentItemType.cs
 msgctxt "OrchardCore.ContentManagement.GraphQL.Queries.Types.ContentItemType"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: Queries/Types/ContentItemType.cs
@@ -95,7 +95,7 @@ msgstr ""
 
 #: Queries/Types/ContentItemType.cs
 msgctxt "OrchardCore.ContentManagement.GraphQL.Queries.Types.ContentItemType"
-msgid "The content item version id"
+msgid "The content item version ID"
 msgstr ""
 
 #: Queries/Types/ContentItemType.cs
@@ -145,7 +145,7 @@ msgstr ""
 
 #: Queries/Types/ContentItemWhereInput.cs
 msgctxt "OrchardCore.ContentManagement.GraphQL.Queries.Types.ContentItemWhereInput"
-msgid "content item id"
+msgid "content item ID"
 msgstr ""
 
 #: Queries/Types/ContentItemWhereInput.cs
@@ -155,7 +155,7 @@ msgstr ""
 
 #: Queries/Types/ContentItemWhereInput.cs
 msgctxt "OrchardCore.ContentManagement.GraphQL.Queries.Types.ContentItemWhereInput"
-msgid "the content item version id"
+msgid "the content item version ID"
 msgstr ""
 
 #: Queries/Types/ContentItemWhereInput.cs

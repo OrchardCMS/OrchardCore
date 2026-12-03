@@ -20,12 +20,12 @@ msgstr ""
 
 #: GraphQL/UserType.cs
 msgctxt "OrchardCore.Users.GraphQL.UserType"
-msgid "The email of the user."
+msgid "The ID of the user."
 msgstr ""
 
 #: GraphQL/UserType.cs
 msgctxt "OrchardCore.Users.GraphQL.UserType"
-msgid "The id of the user."
+msgid "The email of the user."
 msgstr ""
 
 #: GraphQL/UserType.cs

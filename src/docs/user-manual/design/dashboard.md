@@ -36,7 +36,7 @@ With the **Admin Dashboard** feature on, people who can't manage the dashboard a
 
 ## Build a dashboard of widgets
 
-With **Admin Dashboard** on, the dashboard shows the published dashboard widgets as tiles in a grid. If there are none yet, someone who can manage it sees *Click on Manage Dashboard button to add dashboard widget.*
+With **Admin Dashboard** on, the dashboard shows the published dashboard widgets as tiles in a grid. If there are none yet, someone who can manage it sees *Click the 'Manage dashboard' button to add a dashboard widget.*
 
 ### Add a widget
 

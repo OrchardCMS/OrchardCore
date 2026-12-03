@@ -96,22 +96,22 @@ With **Permalink** empty, the address becomes `/contact`. The form's **Title** n
 2. Click **Create workflow**.
 3. Type a **Name**, such as *Contact form*.
 4. Click **Create and open the designer**.
-5. In the activities list on the left, search for **Http Request Event**.
-6. Click **Http Request Event** (or drag it to the canvas).
+5. In the activities list on the left, search for **HTTP Request Event**.
+6. Click **HTTP Request Event** (or drag it to the canvas).
 7. In the activity's settings, choose **POST** in **HTTP method**.
 8. Keep **Validate Antiforgery Token** ticked.
 9. Click **Copy** next to the **URL** box, and keep the address.
 
-As the first event, **Http Request Event** becomes the **Start** activity. The form sends an antiforgery token, which is why **Validate Antiforgery Token** stays ticked. The **URL** box already holds an address, and the form will post to it. Anyone with this URL can start the workflow, so don't publish it anywhere but in the form.
+As the first event, **HTTP Request Event** becomes the **Start** activity. The form sends an antiforgery token, which is why **Validate Antiforgery Token** stays ticked. The **URL** box already holds an address, and the form will post to it. Anyone with this URL can start the workflow, so don't publish it anywhere but in the form.
 
 ### Email the message to you
 
 1. Add an **Email Task**.
-2. Drag from the **Done** outcome of **Http Request Event** to **Email Task**, to connect them.
+2. Drag from the **Done** outcome of **HTTP Request Event** to **Email Task**, to connect them.
 3. Fill in the task's fields:
     - **Recipients**: type your address, such as `contact@example.com`;
     - **Subject**: type `Contact form: {{ Request.Form.Name }}`;
-    - **Format**: choose **Html**;
+    - **Format**: choose **HTML**;
     - **HTML body**: type `<p>From: {{ Request.Form.Name }} ({{ Request.Form.Email }})</p><p>{{ Request.Form.Message }}</p>`
     - **ReplyTo**: type `{{ Request.Form.Email }}`.
 
@@ -123,9 +123,9 @@ Instead of steps 1 and 2, you can click the **Done** outcome first and choose **
 2. Choose **Success** in **Notification type**.
 3. Type *Thank you, we'll get back to you soon.* in **Message**.
 4. Connect both the **Done** and the **Failed** outcomes of **Email Task** to **Notify Task**.
-5. Add an **Http Redirect Task**.
+5. Add an **HTTP Redirect Task**.
 6. Type `/contact` in **Location**.
-7. Connect the **Done** outcome of **Notify Task** to **Http Redirect Task**.
+7. Connect the **Done** outcome of **Notify Task** to **HTTP Redirect Task**.
 
 The visitor goes back to the contact page and sees the message.
 
@@ -151,17 +151,17 @@ Without checks, an empty form still sends you an email. To reject it and show er
 1. In the designer, add three **Validate Form Field Task** activities, one per box.
 2. In each, type the **Field name**: `Name`, `Email` or `Message`.
 3. In each, type an **Error message**, such as *Please enter your name.*
-4. Remove the connection from **Http Request Event** to **Email Task**.
-5. Connect the **Done** outcome of **Http Request Event** to the first check.
+4. Remove the connection from **HTTP Request Event** to **Email Task**.
+5. Connect the **Done** outcome of **HTTP Request Event** to the first check.
 6. Connect the **Done** outcome of each check to the next one.
 7. Add a **Validate Form Task**.
 8. Connect the **Done** outcome of the last check to **Validate Form Task**.
 9. Connect the **Valid** outcome of **Validate Form Task** to **Email Task**.
-10. Add an **Http Redirect To Form Location Task**.
-11. Connect the **Invalid** outcome of **Validate Form Task** to **Http Redirect To Form Location Task**.
+10. Add an **HTTP Redirect To Form Location Task**.
+11. Connect the **Invalid** outcome of **Validate Form Task** to **HTTP Redirect To Form Location Task**.
 12. Click **Publish**.
 
-The checks now run one after the other before the email is sent. **Http Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save form location** is for), where the **Validation Summary** widget lists the errors.
+The checks now run one after the other before the email is sent. **HTTP Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save form location** is for), where the **Validation Summary** widget lists the errors.
 
 To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in **Settings > Security > reCaptcha**. See [Security](../settings/security.md).
 

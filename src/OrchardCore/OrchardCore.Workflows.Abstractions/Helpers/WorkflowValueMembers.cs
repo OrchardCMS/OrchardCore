@@ -13,11 +13,11 @@ public static class WorkflowValueMembers
     /// </summary>
     public static IReadOnlyList<ActivityProvidedValueMember> ContentItem { get; } =
         [
-            Member("ContentItemId", "string", LocalizationSource.Create("The id of the content item.", typeof(WorkflowValueMembers))),
-            Member("ContentItemVersionId", "string", LocalizationSource.Create("The id of this version of the content item.", typeof(WorkflowValueMembers))),
+            Member("ContentItemId", "string", LocalizationSource.Create("The ID of the content item.", typeof(WorkflowValueMembers))),
+            Member("ContentItemVersionId", "string", LocalizationSource.Create("The ID of this version of the content item.", typeof(WorkflowValueMembers))),
             Member("ContentType", "string", LocalizationSource.Create("The content type.", typeof(WorkflowValueMembers))),
             Member("DisplayText", "string", LocalizationSource.Create("The display text, its title.", typeof(WorkflowValueMembers))),
-            Member("Owner", "string", LocalizationSource.Create("The id of the user who owns it.", typeof(WorkflowValueMembers))),
+            Member("Owner", "string", LocalizationSource.Create("The ID of the user who owns it.", typeof(WorkflowValueMembers))),
             Member("Author", "string", LocalizationSource.Create("The name of the user who last changed it.", typeof(WorkflowValueMembers))),
             Member("Published", "boolean", LocalizationSource.Create("Whether this version is published.", typeof(WorkflowValueMembers))),
             Member("Latest", "boolean", LocalizationSource.Create("Whether this is the latest version.", typeof(WorkflowValueMembers))),
@@ -33,8 +33,8 @@ public static class WorkflowValueMembers
         [
             Member("Name", "string", LocalizationSource.Create("The name of the event, for example Published.", typeof(WorkflowValueMembers))),
             Member("ContentType", "string", LocalizationSource.Create("The content type of the content item.", typeof(WorkflowValueMembers))),
-            Member("ContentItemId", "string", LocalizationSource.Create("The id of the content item.", typeof(WorkflowValueMembers))),
-            Member("ContentItemVersionId", "string", LocalizationSource.Create("The id of the version of the content item.", typeof(WorkflowValueMembers))),
+            Member("ContentItemId", "string", LocalizationSource.Create("The ID of the content item.", typeof(WorkflowValueMembers))),
+            Member("ContentItemVersionId", "string", LocalizationSource.Create("The ID of the version of the content item.", typeof(WorkflowValueMembers))),
             Member("IsStart", "boolean", LocalizationSource.Create("Whether the event started the workflow.", typeof(WorkflowValueMembers))),
         ];
 
@@ -43,7 +43,7 @@ public static class WorkflowValueMembers
     /// </summary>
     public static IReadOnlyList<ActivityProvidedValueMember> User { get; } =
         [
-            Member("UserId", "string", LocalizationSource.Create("The id of the user.", typeof(WorkflowValueMembers))),
+            Member("UserId", "string", LocalizationSource.Create("The ID of the user.", typeof(WorkflowValueMembers))),
             Member("UserName", "string", LocalizationSource.Create("The user name.", typeof(WorkflowValueMembers))),
             Member("Email", "string", LocalizationSource.Create("The email address.", typeof(WorkflowValueMembers))),
             Member("EmailConfirmed", "boolean", LocalizationSource.Create("Whether the email address is confirmed.", typeof(WorkflowValueMembers))),
@@ -57,8 +57,8 @@ public static class WorkflowValueMembers
     public static IReadOnlyList<ActivityProvidedValueMember> WorkflowFault { get; } =
         [
             Member("WorkflowName", "string", LocalizationSource.Create("The name of the workflow that faulted.", typeof(WorkflowValueMembers))),
-            Member("WorkflowId", "string", LocalizationSource.Create("The id of the instance that faulted.", typeof(WorkflowValueMembers))),
-            Member("ActivityId", "string", LocalizationSource.Create("The id of the activity that faulted.", typeof(WorkflowValueMembers))),
+            Member("WorkflowId", "string", LocalizationSource.Create("The ID of the instance that faulted.", typeof(WorkflowValueMembers))),
+            Member("ActivityId", "string", LocalizationSource.Create("The ID of the activity that faulted.", typeof(WorkflowValueMembers))),
             Member("ActivityDisplayName", "string", LocalizationSource.Create("The name of the activity that faulted.", typeof(WorkflowValueMembers))),
             Member("ActivityTypeName", "string", LocalizationSource.Create("The type of the activity that faulted.", typeof(WorkflowValueMembers))),
             Member("ErrorMessage", "string", LocalizationSource.Create("The message of the error.", typeof(WorkflowValueMembers))),

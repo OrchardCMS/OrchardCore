@@ -44,7 +44,7 @@ public sealed class TextAreaPartDisplayDriver : ContentPartDisplayDriver<TextAre
 
         if (viewModel.Rows < 1)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Rows), S["The Rows field should be greater than or equal 1."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Rows), S["The 'Rows' field must be greater than or equal to 1."]);
         }
 
         return Edit(part, context);

@@ -30,13 +30,13 @@ On the receiving site:
 
 1. Open **Tools → Deployments → Remote Clients** and click **Add remote client**.
 2. Type a **Client name**, for example `staging`.
-3. Type an **Api key**: a long, random secret. Keep a copy; you need it on the sending site.
+3. Type an **API key**: a long, random secret. Keep a copy; you need it on the sending site.
 4. Click **Create**.
 
 | Field | What it does |
 | --- | --- |
 | **Client name** | Required. The name the sending site gives when it sends a package. |
-| **Api key** | Required. The secret the sending site must give with the name. It is stored encrypted. |
+| **API key** | Required. The secret the sending site must give with the name. It is stored encrypted. |
 
 The receiving address of this site is its address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, for example `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix after the domain, such as `https://www.example.com/brand/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`.
 
@@ -50,16 +50,16 @@ On the sending site:
 
 1. Open **Tools → Deployments → Remote Instances** and click **Add remote instance**.
 2. Type a **Name**, for example `Live site`.
-3. Type the receiving address in **Url** (see above).
-4. Type the **Client name** and **Api key** of the remote client you created on the receiving site.
+3. Type the receiving address in **URL** (see above).
+4. Type the **Client name** and **API key** of the remote client you created on the receiving site.
 5. Click **Create**.
 
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name shown in the list of targets when you run a plan. |
-| **Url** | Required. The full receiving address of the other site, starting with `https://` or `http://`. |
+| **URL** | Required. The full receiving address of the other site, starting with `https://` or `http://`. |
 | **Client name** | Required. Exactly the client name on the receiving site. |
-| **Api key** | Required. Exactly the key on the receiving site. |
+| **API key** | Required. Exactly the key on the receiving site. |
 
 ## Send a plan to another site
 
@@ -71,7 +71,7 @@ On the sending site:
 You see *Deployment executed successfully.* when the receiving site accepted the package. A failure during the import itself isn't reported back: the sending site still shows this message, so check the result on the receiving site. When the package is refused, you see *An error occurred while sending the deployment to the remote instance:* followed by the reason, for example:
 
 - **Bad Request (400)**: the client name or key doesn't match, or the receiving site rejected the file. Check both sites.
-- **Not Found (404)**: the **Url** is wrong, the tenant prefix is missing, or **Remote Deployment** isn't turned on in the receiving site.
+- **Not Found (404)**: the **URL** is wrong, the tenant prefix is missing, or **Remote Deployment** isn't turned on in the receiving site.
 
 The receiving site shows import errors in its logs; ask your IT team to look.
 
@@ -79,7 +79,7 @@ You can also send single content items from the content list with **Export to de
 
 ## Manage remote clients and instances
 
-- In **Remote Clients** and **Remote Instances**, click a name or **Edit** to change it, then click **Save**. The **Api key** box keeps the stored key, hidden as dots; type over it to change it.
+- In **Remote Clients** and **Remote Instances**, click a name or **Edit** to change it, then click **Save**. The **API key** box keeps the stored key, hidden as dots; type over it to change it.
 - Click **Delete** in a row to remove it. A deleted client can no longer send packages; a deleted instance disappears from the targets.
 - Type in **Search** to filter the list. To delete several, tick them and choose **Delete** in the **Actions** menu above the list.
 

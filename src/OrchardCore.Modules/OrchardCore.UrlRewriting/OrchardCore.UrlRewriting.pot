@@ -53,12 +53,12 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -98,22 +98,22 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The Match URL Pattern is required."
+msgid "The match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
@@ -133,7 +133,7 @@ msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Recipes/UrlRewritingStep.cs

@@ -86,6 +86,6 @@ public class GetUsersByRoleTask : TaskActivity<GetUsersByRoleTask>, IActivityPro
         // A name computed by Liquid is only known when the activity runs.
         return string.IsNullOrEmpty(name) || name.Contains("{{") || name.Contains("{%")
             ? []
-            : [new ActivityProvidedValue { Source = WorkflowValueSource.Output, Name = name, TypeName = "object", Description = LocalizationSource.Create<GetUsersByRoleTask>("The users in the selected roles: their ids, by user name.") }];
+            : [new ActivityProvidedValue { Source = WorkflowValueSource.Output, Name = name, TypeName = "object", Description = LocalizationSource.Create<GetUsersByRoleTask>("The users in the selected roles: their IDs, by user name.") }];
     }
 }

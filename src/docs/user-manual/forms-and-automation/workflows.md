@@ -74,7 +74,7 @@ The designer has a toolbar, the **Activities** list on the left, the canvas in t
 | **Versions** | Lists every published version: **View** it, **Compare** it with another, or **Restore** it into the draft. |
 | **Instances** | The runs of this workflow. |
 | **Export** | Downloads the published workflow (not the draft) as a file. |
-| **Run…** | Runs the published version now, for workflows that start with an **Http Request Event** or a **Started By Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
+| **Run…** | Runs the published version now, for workflows that start with an **HTTP Request Event** or a **Started By Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
 | **Discard draft** | Throws away every change since the last publish. |
 | **Publish** | Makes the draft the version new instances use. |
 
@@ -86,7 +86,7 @@ The right panel has three tabs:
 
 ### Add the start event
 
-A new workflow shows **Start with an event**, with common events: **Content Published Event**, **Content Created Event**, **Http Request Event**, **Timer Event**, **User Created Event** and **Signal Event**.
+A new workflow shows **Start with an event**, with common events: **Content Published Event**, **Content Created Event**, **HTTP Request Event**, **Timer Event**, **User Created Event** and **Signal Event**.
 
 1. Click the event that starts your workflow, or drag any event from the **Activities** list onto the canvas.
 2. Its settings open in the activity panel below the canvas. Fill them in and click **Apply**.
@@ -118,7 +118,7 @@ Click **Publish**. If the workflow has warnings, the designer lists them and ask
 This workflow receives a contact form (see [Forms](forms.md#build-a-contact-form)), emails what the visitor typed, and shows a thank-you page. Email sending must be set up first; see [Email](../settings/email.md).
 
 1. Open **Design → Workflows**, click **Create workflow**, name it *Contact form*, and click **Create and open the designer**.
-2. Under **Start with an event**, click **Http Request Event**.
+2. Under **Start with an event**, click **HTTP Request Event**.
 3. In its settings, set **HTTP method** to **POST**. Keep **Validate Antiforgery Token** checked.
 4. Click **Regenerate** next to **URL**, then **Copy**. Keep the URL (the part that starts with `/workflows/Invoke?token=`).
 5. Click **Apply**.
@@ -128,7 +128,7 @@ This workflow receives a contact form (see [Forms](forms.md#build-a-contact-form
     - **Subject**: `Contact form: {{ Request.Form.Name }}`
     - **Text body**: the values you want, such as `{{ Request.Form.Name }} ({{ Request.Form.Email }}) wrote: {{ Request.Form.Message }}`
 8. Click **Apply**.
-9. Click the circle next to **Done** on the **Send Email** activity, and choose **Http Redirect Task**.
+9. Click the circle next to **Done** on the **Send Email** activity, and choose **HTTP Redirect Task**.
 10. Set **Location** to the address of your thank-you page, such as `/thank-you`, and click **Apply**.
 11. Click **Publish**.
 12. Edit the page that holds the form, paste the URL from step 4 in the Form widget's **Action**, and publish the page.
@@ -143,12 +143,12 @@ When a visitor sends the form, you get the email and they see the thank-you page
 **Run…** in the toolbar runs the published version, without waiting for the real event.
 
 - For a workflow that starts with **Started By Workflow Event**, fill in the values of its input variables.
-- For a workflow that starts with an **Http Request Event**, the dialog sends a request as a browser would. It lists the **Query string parameters** and **Form fields** the workflow reads (such as `Name`), each with a value box. **Add a value** sends another one. For POST, choose **Form fields** or **JSON or text** for the body.
+- For a workflow that starts with an **HTTP Request Event**, the dialog sends a request as a browser would. It lists the **Query string parameters** and **Form fields** the workflow reads (such as `Name`), each with a value box. **Add a value** sends another one. For POST, choose **Form fields** or **JSON or text** for the body.
 
 Click **Run**. The **Result** shows the **Response** and the **Instance** status; **Open the instance** shows what it did.
 
 !!! warning "Antiforgery tokens"
-    The **Run…** dialog doesn't send an antiforgery token. A workflow whose **Http Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
+    The **Run…** dialog doesn't send an antiforgery token. A workflow whose **HTTP Request Event** has **Validate Antiforgery Token** checked answers **400** and doesn't start. To test it from the dialog, uncheck the option, publish, test, then check it again and publish.
 
 Other events can't be run from the dialog: they start the workflow when what they wait for happens.
 

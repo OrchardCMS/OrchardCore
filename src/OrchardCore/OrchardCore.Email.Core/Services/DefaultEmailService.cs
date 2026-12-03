@@ -38,9 +38,9 @@ public class DefaultEmailService : IEmailService
 
         if (provider is null)
         {
-            _logger.LogError("Email settings must be configured before an Email message can be sent.");
+            _logger.LogError("Email settings must be configured before an email message can be sent.");
 
-            return Result.Failed(S["Email settings must be configured before an Email message can be sent."]);
+            return Result.Failed(S["Email settings must be configured before an email message can be sent."]);
         }
 
         var validationContext = new MailMessageValidationContext(provider);

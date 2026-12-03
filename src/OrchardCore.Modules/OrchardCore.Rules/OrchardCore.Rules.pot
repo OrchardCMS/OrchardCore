@@ -46,16 +46,16 @@ msgctxt "OrchardCore.Rules.Drivers.IsAuthenticatedConditionDisplayDriver"
 msgid "Is authenticated"
 msgstr ""
 
+#: Drivers/JavascriptConditionDisplayDriver.cs
+msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
+msgid "JavaScript"
+msgstr ""
+
 #. Format arguments: {0}: ex.Message
 #: Drivers/JavascriptConditionDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
 msgid "JavaScript evaluation resulted in an exception. Details: {0}"
-msgstr ""
-
-#: Drivers/JavascriptConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
-msgid "Javascript"
 msgstr ""
 
 #: Drivers/JavascriptConditionDisplayDriver.cs
@@ -84,7 +84,7 @@ msgstr ""
 
 #: Drivers/UrlConditionDisplayDriver.cs
 msgctxt "OrchardCore.Rules.Drivers.UrlConditionDisplayDriver"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Services/ConditionOperatorConfigureOptions.cs
@@ -359,12 +359,12 @@ msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Summary"
-msgid "Javascript condition"
+msgid "JavaScript condition"
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "A script condition written in javascript."
+msgid "A script condition written in JavaScript."
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
@@ -429,12 +429,12 @@ msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Summary"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "A url condition evaluates the current url against a value."
+msgid "A URL condition evaluates the current URL against a value."
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml

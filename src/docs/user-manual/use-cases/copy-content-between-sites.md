@@ -90,7 +90,7 @@ Set up the link once; then each run sends the content in one click. The destinat
 1. Open **Tools → Deployments → Remote Clients**.
 2. Click **Add remote client**.
 3. Type a **Client name**, such as *staging*.
-4. Type an **Api key**: a long, random password.
+4. Type an **API key**: a long, random password.
 5. Click **Create**.
 
 Both fields are required. Keep the name and key for the next step, and share them safely.
@@ -104,9 +104,9 @@ Both fields are required. Keep the name and key for the next step, and share the
     | Field | What to enter |
     | --- | --- |
     | **Name** | Required. A name for the destination, such as *Live site*. It shows as a target when you run a plan. |
-    | **Url** | Required. The destination's address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, such as `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix before it. |
+    | **URL** | Required. The destination's address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, such as `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix before it. |
     | **Client name** | Required. The client name you created on the destination. |
-    | **Api key** | Required. The same key. |
+    | **API key** | Required. The same key. |
 
 4. Click **Create**.
 

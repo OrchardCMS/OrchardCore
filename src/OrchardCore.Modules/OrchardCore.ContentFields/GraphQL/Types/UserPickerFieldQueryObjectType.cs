@@ -21,7 +21,7 @@ public class UserPickerFieldQueryObjectType : ObjectGraphType<UserPickerField>
         Name = nameof(UserPickerField);
 
         Field<ListGraphType<StringGraphType>, IEnumerable<string>>("userIds")
-            .Description(S["user ids"])
+            .Description(S["user IDs"])
             .PagingArguments()
             .Resolve(resolve => resolve.Page(resolve.Source.UserIds));
 

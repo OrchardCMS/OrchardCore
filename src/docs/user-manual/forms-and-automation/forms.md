@@ -28,7 +28,7 @@ A form is made of three things:
 
 1. **A Form widget.** It holds the other widgets and says where the visitor's answers go when they click the button (its **Action**).
 2. **Form element widgets** inside it: **Label**, **Input**, **Text Area**, **Select**, **Button**, and, to show errors, **Validation** and **Validation Summary**. With the **ReCaptcha** feature on, there is also a **Re Captcha** widget.
-3. **Something that receives the answers.** Usually a workflow that starts with an **Http Request Event**: the form sends the answers to the workflow's address, and the workflow checks them, sends an email, and sends the visitor to another page. See [Workflows](workflows.md).
+3. **Something that receives the answers.** Usually a workflow that starts with an **HTTP Request Event**: the form sends the answers to the workflow's address, and the workflow checks them, sends an email, and sends the visitor to another page. See [Workflows](workflows.md).
 
 Each field has an **HTML name**. It's the name the workflow uses to read what the visitor typed in that field, for example `Email`.
 
@@ -54,11 +54,11 @@ These are all the widgets the Forms feature adds. Each one is a widget, so you a
 | --- | --- |
 | **Title** | A name for the form, to find it in the editor. It isn't shown on the site. |
 | **ID** | Optional. The HTML id of the form. |
-| **Action** | The URL the form is sent to. For a workflow, paste the URL of its **Http Request Event**, without the site address (it starts with `/workflows/Invoke?token=`). |
+| **Action** | The URL the form is sent to. For a workflow, paste the URL of its **HTTP Request Event**, without the site address (it starts with `/workflows/Invoke?token=`). |
 | **Method** | **POST** (the default, for forms that send data) or **GET**. |
 | **EncType** | How the answers are packed when the method is POST. Keep `application/x-www-form-urlencoded`; choose `multipart/form-data` if the form has a file upload field. |
 | **Anti forgery token** | Checked by default. Adds a hidden security token, which the workflow checks to make sure the form came from your site. Keep it checked when a workflow receives the form. |
-| **Save form location** | Checked by default. Remembers the page the form was on, so a workflow can send the visitor back to it (with the **Http Redirect To Form Location Task**). |
+| **Save form location** | Checked by default. Remembers the page the form was on, so a workflow can send the visitor back to it (with the **HTTP Redirect To Form Location Task**). |
 
 Below the fields, the Form's own **Flow** holds the widgets of the form.
 
@@ -78,7 +78,7 @@ The **Input** widget adds:
 
 | Field | What it does |
 | --- | --- |
-| **Type** | The kind of field: **Text**, **Number**, **Email**, **Phone**, **Date**, **Time**, **DateTime**, **Local DateTime**, **Month**, **Week**, **Hidden**, **Password**, **Checkbox**, **Color**, **Range**, **File**, **Url**, **Image**, **Reset**, **Search** or **Submit**. The browser shows the matching control, such as a date picker. For **Hidden**, **Reset** and **Submit**, the placeholder, label and validation options are hidden, since they don't apply. |
+| **Type** | The kind of field: **Text**, **Number**, **Email**, **Phone**, **Date**, **Time**, **DateTime**, **Local DateTime**, **Month**, **Week**, **Hidden**, **Password**, **Checkbox**, **Color**, **Range**, **File**, **URL**, **Image**, **Reset**, **Search** or **Submit**. The browser shows the matching control, such as a date picker. For **Hidden**, **Reset** and **Submit**, the placeholder, label and validation options are hidden, since they don't apply. |
 | **Placeholder text** | Grey text shown in the empty field, such as *you@example.com*. |
 | **Default value** | The value already filled in. For a hidden field, the value it sends. |
 
@@ -145,13 +145,13 @@ The list offers only the operators that make sense for the other field's type. A
 
 A workflow receives the form. The usual design is:
 
-1. **Http Request Event**: starts the workflow when the form is sent. Set its **HTTP method** to **POST**, keep **Validate Antiforgery Token** checked, and click **Regenerate** to get its **URL**. Copy that URL into the Form widget's **Action**.
+1. **HTTP Request Event**: starts the workflow when the form is sent. Set its **HTTP method** to **POST**, keep **Validate Antiforgery Token** checked, and click **Regenerate** to get its **URL**. Copy that URL into the Form widget's **Action**.
 2. **Bind Model State Task**: keeps what the visitor typed, so the form isn't emptied if it has to be shown again with errors.
 3. **Validate Form Field Task**, one per required field: checks that the field isn't empty, with the **Field name** (the HTML Name) and the **Error message** to show.
 4. **Validate ReCaptcha Task**, if the form has a Re Captcha widget.
 5. **Validate Form Task**: goes on with **Valid** if no check failed, or **Invalid** otherwise.
-6. On **Invalid**: **Http Redirect To Form Location Task** (or **Http Redirect Task** with the page's URL) sends the visitor back to the form, which shows the errors and the values they typed.
-7. On **Valid**: **Email Task** (or **Create Content Task**, **Notify Specific Users Task**...), then **Http Redirect Task** to a thank-you page.
+6. On **Invalid**: **HTTP Redirect To Form Location Task** (or **HTTP Redirect Task** with the page's URL) sends the visitor back to the form, which shows the errors and the values they typed.
+7. On **Valid**: **Email Task** (or **Create Content Task**, **Notify Specific Users Task**...), then **HTTP Redirect Task** to a thank-you page.
 
 In the workflow, read what the visitor typed with Liquid: `{{ Request.Form.Email }}` is the value of the field whose HTML Name is `Email`.
 
@@ -165,7 +165,7 @@ The [Workflows](workflows.md#example-email-the-site-owner-when-a-form-is-sent) p
 | **Add Model Validation Error Task** | Adds an error of your own to a field (**Key**, its HTML Name) with an **Error message**, for checks you make with other tasks. | **Done** |
 | **Validate Form Task** | Tells whether any check added an error. | **Valid**, **Invalid** |
 | **Validate ReCaptcha Task** | Checks the captcha answer; adds *Captcha validation failed. Try again.* when it's wrong. | **Done**, **Valid**, **Invalid** |
-| **Http Redirect To Form Location Task** | Sends the visitor back to the page the form was on (needs **Save form location** on the Form). Its **Form location key** matches the one of the Http Request Event when one workflow handles several forms; leave both empty otherwise. | **Done**, **Failed** |
+| **HTTP Redirect To Form Location Task** | Sends the visitor back to the page the form was on (needs **Save form location** on the Form). Its **Form location key** matches the one of the Http Request Event when one workflow handles several forms; leave both empty otherwise. | **Done**, **Failed** |
 
 ## Send a form somewhere else
 

@@ -82,12 +82,12 @@ msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google's reCaptcha Secret Key."
+msgid "Your Google reCAPTCHA secret key."
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google's reCaptcha Site Key."
+msgid "Your Google reCAPTCHA site key."
 msgstr ""
 
 #: Workflows/ValidateReCaptchaTask.cs

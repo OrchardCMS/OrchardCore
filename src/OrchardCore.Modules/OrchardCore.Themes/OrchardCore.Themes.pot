@@ -18,12 +18,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Themes.Controllers.AdminController"
-msgid "The Admin theme was reset."
+msgid "The admin theme was reset."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Themes.Controllers.AdminController"
-msgid "The Site theme was reset."
+msgid "The site theme was reset."
 msgstr ""
 
 #. Format arguments: {0}: feature.Name ?? feature.Id
@@ -168,12 +168,12 @@ msgstr ""
 
 #: Views/Items/ThemeEntry-Current.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Themes.Views.Items.ThemeEntry-Current.SummaryAdmin"
-msgid "This is the current Admin theme"
+msgid "This is the current admin theme"
 msgstr ""
 
 #: Views/Items/ThemeEntry-Current.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Themes.Views.Items.ThemeEntry-Current.SummaryAdmin"
-msgid "This is the current Site theme"
+msgid "This is the current site theme"
 msgstr ""
 
 #: Views/Items/ThemesDeploymentStep.Edit.cshtml

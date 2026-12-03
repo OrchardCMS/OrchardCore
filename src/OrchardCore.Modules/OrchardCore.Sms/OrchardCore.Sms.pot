@@ -88,12 +88,12 @@ msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Message Body requires a value."
+msgid "Phone number requires a value."
 msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Phone number requires a value."
+msgid "The message body requires a value."
 msgstr ""
 
 #: Drivers/TwilioSecretMigrationDisplayDriver.cs
@@ -118,17 +118,17 @@ msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
-msgid "Auth Token required a value."
-msgstr ""
-
-#: Drivers/TwilioSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
 msgid "Phone number requires a value."
 msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
 msgid "Please provide a valid phone number."
+msgstr ""
+
+#: Drivers/TwilioSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
+msgid "The auth token requires a value."
 msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs

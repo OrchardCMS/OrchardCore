@@ -398,12 +398,12 @@ msgstr ""
 
 #: Drivers/OwnerEditorDriver.cs
 msgctxt "OrchardCore.Contents.Drivers.OwnerEditorDriver"
-msgid "A value is required for Owner."
+msgid "A value is required for the owner."
 msgstr ""
 
 #: Drivers/OwnerEditorDriver.cs
 msgctxt "OrchardCore.Contents.Drivers.OwnerEditorDriver"
-msgid "Invalid username provided for Owner."
+msgid "Invalid username provided for the owner."
 msgstr ""
 
 #: QuickNavigation/ContentItemNavigationSource.cs
@@ -1059,7 +1059,7 @@ msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AllContentDeploymentStep.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
+msgid "Check if the data should be exported as a setup recipe."
 msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Edit.cshtml
@@ -1069,7 +1069,7 @@ msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AllContentDeploymentStep.Fields.Edit"
-msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item ids and replace them where needed in the recipe. Any reference to these content items will be lost."
+msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item IDs and replace them where needed in the recipe. Any reference to these content items will be lost."
 msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Summary.cshtml
@@ -1284,7 +1284,7 @@ msgstr ""
 
 #: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStepExport.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
+msgid "Check if the data should be exported as a setup recipe."
 msgstr ""
 
 #: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
@@ -1294,7 +1294,7 @@ msgstr ""
 
 #: Views/Items/ContentDeploymentStepExport.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentDeploymentStepExport.Fields.Edit"
-msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item ids and replace them where needed in the recipe. Any reference to these content items will be lost."
+msgid "If checked, you will have to manually declare variables for the Content Picker fields, Taxonomy fields, Tags fields and List item IDs and replace them where needed in the recipe. Any reference to these content items will be lost."
 msgstr ""
 
 #: Views/Items/ContentDraftSavedEvent.Fields.Design.cshtml
@@ -1329,7 +1329,7 @@ msgstr ""
 
 #: Views/Items/ContentItemDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentItemDeploymentStep.Fields.Edit"
-msgid "Provide a content item id."
+msgid "Provide a content item ID."
 msgstr ""
 
 #: Views/Items/ContentItemDeploymentStep.Fields.Summary.cshtml
@@ -1659,7 +1659,7 @@ msgstr ""
 
 #: Views/Items/ContentsAdminFilters-DisplayText.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-DisplayText.Thumbnail"
-msgid "Filters on the Display Text of a content item."
+msgid "Filters on the display text of a content item."
 msgstr ""
 
 #: Views/Items/ContentsAdminFilters-DisplayText.Thumbnail.cshtml
@@ -1896,7 +1896,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetSettings.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTargetSettings.Edit"
-msgid "No export content to deployment target plans found. Create a deployment plan and add a Export content to deployment target step to it."
+msgid "No export content to deployment target plans found. Create a deployment plan and add an 'Export Content To Deployment Target' step to it."
 msgstr ""
 
 #: Views/Items/PublishContentTask.Fields.Design.cshtml
@@ -1960,7 +1960,7 @@ msgstr ""
 
 #: Views/Items/RetrieveContentTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.RetrieveContentTask.Fields.Edit"
-msgid "Enter a JavaScript expression that evaluates to the Content Item's ID (ContentItemId) to be retrieved. For example: correlationId()."
+msgid "Enter a JavaScript expression that evaluates to the content item's ID (ContentItemId) to be retrieved. For example: correlationId()."
 msgstr ""
 
 #: Views/Items/RetrieveContentTask.Fields.Thumbnail.cshtml
@@ -2044,7 +2044,7 @@ msgstr ""
 
 #: Views/Items/UpdateContentTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.UpdateContentTask.Fields.Edit"
-msgid "Enter a JavaScript expression that evaluates to the Content Item's ID (ContentItemId) to be updated. For example: correlationId()."
+msgid "Enter a JavaScript expression that evaluates to the content item's ID (ContentItemId) to be updated. For example: correlationId()."
 msgstr ""
 
 #: Views/Items/UpdateContentTask.Fields.Edit.cshtml
@@ -2298,12 +2298,12 @@ msgstr ""
 
 #: Workflows/ContentWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Contents.Workflows.ContentWorkflowGlobalValueProvider"
-msgid "The content item versions, by version id."
+msgid "The content item versions, by version ID."
 msgstr ""
 
 #: Workflows/ContentWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Contents.Workflows.ContentWorkflowGlobalValueProvider"
-msgid "The content items, by id."
+msgid "The content items, by ID."
 msgstr ""
 
 #: Workflows/ContentWorkflowGlobalValueProvider.cs

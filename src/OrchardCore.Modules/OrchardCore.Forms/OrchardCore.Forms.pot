@@ -13,17 +13,17 @@ msgstr ""
 
 #: Activities/HttpRedirectToFormLocationTask.cs
 msgctxt "OrchardCore.Forms.Activities.HttpRedirectToFormLocationTask"
-msgid "Http Redirect To Form Location Task"
+msgid "HTTP Redirect To Form Location Task"
 msgstr ""
 
 #: Drivers/FormInputElementPartDisplayDriver.cs
 msgctxt "OrchardCore.Forms.Drivers.FormInputElementPartDisplayDriver"
-msgid "A Name contains invalid characters."
+msgid "A value is required for the name."
 msgstr ""
 
 #: Drivers/FormInputElementPartDisplayDriver.cs
 msgctxt "OrchardCore.Forms.Drivers.FormInputElementPartDisplayDriver"
-msgid "A value is required for Name."
+msgid "The name contains invalid characters."
 msgstr ""
 
 #: Drivers/FormInputElementVisibilityPartDisplayDriver.cs
@@ -98,7 +98,7 @@ msgstr ""
 
 #: Drivers/TextAreaPartDisplayDriver.cs
 msgctxt "OrchardCore.Forms.Drivers.TextAreaPartDisplayDriver"
-msgid "The Rows field should be greater than or equal 1."
+msgid "The 'Rows' field must be greater than or equal to 1."
 msgstr ""
 
 #. Name of the HTML search input type in a form element type selector; not a command or search category.
@@ -375,7 +375,7 @@ msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormPart.Fields.Edit"
-msgid "Check to generate an Anti Forgery Token in the form."
+msgid "Check to generate an anti-forgery token in the form."
 msgstr ""
 
 #: Views/Items/FormPart.Fields.Edit.cshtml
@@ -555,7 +555,7 @@ msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.InputPart.Fields.Edit"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
