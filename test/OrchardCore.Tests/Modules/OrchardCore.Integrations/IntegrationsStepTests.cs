@@ -94,6 +94,45 @@ public class IntegrationsStepTests
         Assert.Equal(protectedValue, (await manager.FindByNameAsync("Imported")).GetOrCreate<TestSettings>().Password);
     }
 
+    [Fact]
+    public async Task Create_SingleInstanceProviderWithAnIntegration_UpdatesTheIntegration()
+    {
+        var (step, manager, _) = await CreateStepAsync();
+
+        var twilio = await manager.NewAsync(TwilioProvider);
+        twilio.Name = "Twilio";
+        await manager.CreateAsync(twilio);
+
+        var context = await ExecuteAsync(step, new JsonObject
+        {
+            ["Name"] = "Other Twilio",
+            ["ProviderName"] = TwilioProvider,
+            ["IsEnabled"] = false,
+        });
+
+        Assert.Empty(context.Errors);
+
+        var integration = Assert.Single(await manager.GetByProviderAsync(TwilioProvider));
+        Assert.Equal(twilio.Id, integration.Id);
+        Assert.Equal("Other Twilio", integration.Name);
+        Assert.False(integration.IsEnabled);
+    }
+
+    [Fact]
+    public async Task Create_MultipleInstanceProvider_AddsAnIntegration()
+    {
+        var (step, manager, _) = await CreateStepAsync();
+
+        var context = await ExecuteAsync(step, new JsonObject
+        {
+            ["Name"] = "Marketing",
+            ["ProviderName"] = SmtpProvider,
+        });
+
+        Assert.Empty(context.Errors);
+        Assert.Equal(2, (await manager.GetByProviderAsync(SmtpProvider)).Count());
+    }
+
     private readonly EphemeralDataProtectionProvider _dataProtectionProvider = new();
 
     private async Task<(IntegrationsStep Step, IIntegrationManager Manager, Integration Existing)> CreateStepAsync()
@@ -132,8 +171,15 @@ public class IntegrationsStepTests
         return (step, manager, existing);
     }
 
+    // The SMTP provider can have several integrations, the Twilio provider only one.
     private static IFeatureInfo CreateProviderFeature(string id)
-        => IntegrationProviderManagerTests.CreateFeature(id, new IntegrationProviderAttribute { Id = id, Name = id, IntegrationTypes = ["Test"] });
+        => IntegrationProviderManagerTests.CreateFeature(id, new IntegrationProviderAttribute
+        {
+            Id = id,
+            Name = id,
+            IntegrationTypes = ["Test"],
+            AllowMultipleInstances = id == SmtpProvider,
+        });
 
     private static async Task<RecipeExecutionContext> ExecuteAsync(IntegrationsStep step, JsonObject item)
     {

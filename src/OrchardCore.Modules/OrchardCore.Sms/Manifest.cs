@@ -31,6 +31,21 @@ using OrchardCore.Sms;
     ]
 )]
 
+// The editor of the Twilio integration is available as soon as SMS integrations can be configured, while the Twilio
+// provider is only enabled once a Twilio integration is saved.
+[assembly: Feature(
+    Id = TwilioConstants.UIFeatureId,
+    Name = "Twilio Integration UI",
+    Description = "Lets you configure the Twilio integration from Tools > Integrations.",
+    Category = "Communication",
+    EnabledWithDependencies = true,
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+        SmsConstants.FeatureId,
+    ]
+)]
+
 [assembly: IntegrationProvider(
     Id = TwilioConstants.ProviderName,
     Name = "Twilio",
@@ -42,5 +57,6 @@ using OrchardCore.Sms;
     [
         SmsConstants.FeatureId,
         IntegrationConstants.FeatureId,
+        TwilioConstants.UIFeatureId,
     ]
 )]

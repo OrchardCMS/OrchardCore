@@ -3,29 +3,30 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Integrations.Models;
+using OrchardCore.Integrations.Services;
 using OrchardCore.Integrations.ViewModels;
 
 namespace OrchardCore.Integrations.Drivers;
 
 /// <summary>
-/// Renders the rows of the Integrations page, and the editor of the name and status every integration has.
+/// Renders the rows of the page listing the integrations of a provider, and the editor of the name and status every
+/// integration has.
 /// The settings of an integration are edited by the display drivers of its provider.
 /// </summary>
 internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
 {
     private readonly IIntegrationProviderManager _providerManager;
-    private readonly IEnumerable<IDefaultIntegrationStore> _defaultStores;
-    private readonly Dictionary<string, string> _defaultIds = new(StringComparer.OrdinalIgnoreCase);
+    private readonly IntegrationDefaults _defaults;
 
     internal readonly IStringLocalizer S;
 
     public IntegrationDisplayDriver(
         IIntegrationProviderManager providerManager,
-        IEnumerable<IDefaultIntegrationStore> defaultStores,
+        IntegrationDefaults defaults,
         IStringLocalizer<IntegrationDisplayDriver> stringLocalizer)
     {
         _providerManager = providerManager;
-        _defaultStores = defaultStores;
+        _defaults = defaults;
         S = stringLocalizer;
     }
 
@@ -39,31 +40,7 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
         }
 
         var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
-        var defaultTypes = new List<IntegrationTypeEntry>();
-        var defaultCandidateTypes = new List<IntegrationTypeEntry>();
-
-        // An integration is the default one of each of its types separately.
-        if (provider is not null && provider.IsEnabled)
-        {
-            foreach (var type in provider.Types)
-            {
-                var store = _defaultStores.FirstOrDefault(store => string.Equals(store.IntegrationType, type.Name, StringComparison.OrdinalIgnoreCase));
-
-                if (store is null)
-                {
-                    continue;
-                }
-
-                if (string.Equals(await GetDefaultIdAsync(store), integration.Id, StringComparison.Ordinal))
-                {
-                    defaultTypes.Add(type);
-                }
-                else if (integration.IsEnabled)
-                {
-                    defaultCandidateTypes.Add(type);
-                }
-            }
-        }
+        var (defaultTypes, defaultCandidateTypes) = await _defaults.GetTypesAsync(provider, integration);
 
         var canBeDefault = defaultCandidateTypes.Count > 0;
 
@@ -127,15 +104,5 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
         integration.IsEnabled = model.IsEnabled;
 
         return await EditAsync(integration, context);
-    }
-
-    private async Task<string> GetDefaultIdAsync(IDefaultIntegrationStore store)
-    {
-        if (!_defaultIds.TryGetValue(store.IntegrationType, out var id))
-        {
-            _defaultIds[store.IntegrationType] = id = await store.GetDefaultIdAsync();
-        }
-
-        return id;
     }
 }

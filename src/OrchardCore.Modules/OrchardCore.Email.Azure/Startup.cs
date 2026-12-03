@@ -9,11 +9,16 @@ using OrchardCore.Email.Azure.Models;
 using OrchardCore.Email.Azure.Services;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
+using OrchardCore.Integrations;
 using OrchardCore.Integrations.Models;
+using OrchardCore.Modules;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.Email.Azure;
 
+/// <summary>
+/// The services of the provider, enabled once an integration is saved.
+/// </summary>
 public sealed class Startup
 {
     private readonly IShellConfiguration _shellConfiguration;
@@ -26,19 +31,7 @@ public sealed class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddEmailProviderOptionsConfiguration<AzureEmailProviderOptionsConfigurations>()
-            .AddDisplayDriver<Integration, AzureEmailIntegrationDisplayDriver>()
             .AddDataMigration<AzureEmailIntegrationMigrations>();
-
-        services.AddIntegrationCredential<AzureEmailIntegrationDisplayDriver>((credential, S) =>
-        {
-            credential.ProviderName = AzureEmailConstants.ProviderName;
-            credential.SettingsName = nameof(AzureEmailSettings);
-            credential.ValueProperty = nameof(AzureEmailSettings.ConnectionString);
-            credential.SecretNameProperty = nameof(AzureEmailSettings.ConnectionStringSecretName);
-            credential.ProtectorName = AzureEmailConstants.ProtectorName;
-            credential.SecretNamePrefix = AzureEmailConstants.SecretNamePrefix;
-            credential.DisplayName = S["Connection string"];
-        });
 
         services.AddOptions<DefaultAzureEmailOptions>().Configure<ShellSettings, ILoggerFactory>((options, shellSettings, loggerFactory) =>
         {
@@ -52,6 +45,30 @@ public sealed class Startup
                 shellSettings.Name, "Azure Email", "ConnectionString");
 
             options.IsEnabled = options.ConfigurationExists();
+        });
+    }
+}
+
+/// <summary>
+/// The editor of the integrations, available as soon as email integrations can be configured.
+/// </summary>
+[Feature(AzureEmailConstants.UIFeatureId)]
+[RequireFeatures(IntegrationConstants.FeatureId, EmailConstants.FeatureId)]
+public sealed class UIStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDisplayDriver<Integration, AzureEmailIntegrationDisplayDriver>();
+
+        services.AddIntegrationCredential<AzureEmailIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = AzureEmailConstants.ProviderName;
+            credential.SettingsName = nameof(AzureEmailSettings);
+            credential.ValueProperty = nameof(AzureEmailSettings.ConnectionString);
+            credential.SecretNameProperty = nameof(AzureEmailSettings.ConnectionStringSecretName);
+            credential.ProtectorName = AzureEmailConstants.ProtectorName;
+            credential.SecretNamePrefix = AzureEmailConstants.SecretNamePrefix;
+            credential.DisplayName = S["Connection string"];
         });
     }
 }

@@ -16,7 +16,7 @@ namespace OrchardCore.Sms.Drivers;
 /// <summary>
 /// Edits the <see cref="TwilioSettings"/> of Twilio integrations.
 /// </summary>
-[Feature(TwilioConstants.ProviderName)]
+[Feature(TwilioConstants.UIFeatureId)]
 internal sealed class TwilioIntegrationDisplayDriver : IntegrationProviderDisplayDriver<TwilioSettings>
 {
     private readonly IPhoneFormatValidator _phoneFormatValidator;

@@ -8,6 +8,12 @@ public static class TwilioConstants
     public const string ProviderName = "OrchardCore.Sms.Twilio";
 
     /// <summary>
+    /// The identifier of the feature holding the editor of Twilio integrations, enabled with the Integrations and the
+    /// SMS features, so that a Twilio integration can be configured before the Twilio provider is enabled.
+    /// </summary>
+    public const string UIFeatureId = "OrchardCore.Sms.Twilio.UI";
+
+    /// <summary>
     /// The prefix of the name suggested for the secret holding the auth token of a Twilio integration.
     /// </summary>
     public const string SecretNamePrefix = "Twilio";

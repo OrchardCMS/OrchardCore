@@ -29,7 +29,7 @@ namespace OrchardCore.Integrations.Recipes;
 /// }
 /// </code>
 /// An integration is matched by its <c>Id</c> when one is given, then by its <c>Name</c>, and must have the same
-/// provider. A credential described with <c>services.AddIntegrationCredential()</c> is written in clear text, protected
+/// provider. A provider that can only have one integration has its integration updated whatever its name. A credential described with <c>services.AddIntegrationCredential()</c> is written in clear text, protected
 /// as exported by a deployment plan, or referenced with the name of a secret.
 /// </remarks>
 public sealed class IntegrationsStep : NamedRecipeStepHandler
@@ -86,6 +86,17 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
             if (integration is null && !string.IsNullOrEmpty(name))
             {
                 integration = await _integrationManager.FindByNameAsync(name);
+            }
+
+            // A provider that can only have one integration has the one it already has updated.
+            if (integration is null && !string.IsNullOrEmpty(providerName) && !AllowsMultipleInstances(providerName))
+            {
+                var existing = (await _integrationManager.GetByProviderAsync(providerName)).FirstOrDefault();
+
+                if (existing is not null)
+                {
+                    integration = await _integrationManager.FindByIdAsync(existing.Id);
+                }
             }
 
             if (integration is not null)
@@ -164,6 +175,11 @@ public sealed class IntegrationsStep : NamedRecipeStepHandler
             await _shellFeaturesManager.EnableFeaturesAsync(features, force: true);
         }
     }
+
+    private bool AllowsMultipleInstances(string providerName)
+        => _extensionManager.GetFeatures()
+            .FirstOrDefault(feature => feature.Id == providerName)
+            ?.GetIntegrationProvider()?.AllowMultipleInstances ?? true;
 
     private async Task<bool> ValidateAsync(Integration integration, RecipeExecutionContext context)
     {

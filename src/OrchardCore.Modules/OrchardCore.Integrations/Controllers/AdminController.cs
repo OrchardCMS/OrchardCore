@@ -72,25 +72,40 @@ public sealed class AdminController : Controller
 
         var pager = new Pager(pagerParameters, pagerOptions.Value);
         var providers = await _providerManager.GetProvidersAsync();
+        var integrations = await _integrationManager.GetAllAsync();
 
-        IEnumerable<Integration> integrations = await _integrationManager.GetAllAsync();
+        // The page lists one row per provider that has integrations, the integrations of the configuration included.
+        IEnumerable<IntegrationProviderEntry> entries = integrations
+            .GroupBy(integration => integration.ProviderName, StringComparer.Ordinal)
+            .Select(group => new IntegrationProviderEntry
+            {
+                ProviderName = group.Key,
+                Provider = providers.FirstOrDefault(provider => provider.Name == group.Key),
+                Integrations = group
+                    .OrderBy(integration => integration.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToArray(),
+            });
 
         if (!string.IsNullOrWhiteSpace(options.Search))
         {
-            integrations = integrations.Where(integration =>
-                (integration.Name?.Contains(options.Search, StringComparison.OrdinalIgnoreCase) ?? false)
-                || (providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.DisplayName.Contains(options.Search, StringComparison.OrdinalIgnoreCase) ?? false));
+            entries = entries.Where(entry =>
+                entry.DisplayName.Contains(options.Search, StringComparison.OrdinalIgnoreCase)
+                || entry.Integrations.Any(integration => integration.Name?.Contains(options.Search, StringComparison.OrdinalIgnoreCase) ?? false));
         }
 
         if (!string.IsNullOrEmpty(options.Type))
         {
-            // An integration is of the types of its provider, the integrations of the configuration included.
-            integrations = integrations.Where(integration =>
-                providers.FirstOrDefault(provider => provider.Name == integration.ProviderName)?.HasType(options.Type) == true);
+            entries = entries.Where(entry => entry.Provider?.HasType(options.Type) == true);
         }
 
-        var matches = integrations
-            .OrderBy(integration => integration.Name, StringComparer.OrdinalIgnoreCase)
+        // The providers are sorted like in the dialog configuring them, and the unavailable ones come last.
+        var positions = providers
+            .Select((provider, index) => (provider.Name, Index: index))
+            .ToDictionary(entry => entry.Name, entry => entry.Index, StringComparer.Ordinal);
+
+        var matches = entries
+            .OrderBy(entry => positions.TryGetValue(entry.ProviderName, out var position) ? position : int.MaxValue)
+            .ThenBy(entry => entry.DisplayName, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         // Maintain previous route data when generating page links.
@@ -127,18 +142,14 @@ public sealed class AdminController : Controller
             Options = options,
             Pager = await shapeFactory.PagerAsync(pager, matches.Count, routeData),
             ProviderGroups = providerGroups,
+            IntegrationCounts = integrations
+                .GroupBy(integration => integration.ProviderName, StringComparer.Ordinal)
+                .ToDictionary(group => group.Key, group => group.Count(), StringComparer.Ordinal),
         };
 
-        model.Options.BulkActions =
-        [
-            new SelectListItem(S["Enable"], nameof(IntegrationBulkAction.Enable)),
-            new SelectListItem(S["Disable"], nameof(IntegrationBulkAction.Disable)),
-            new SelectListItem(S["Delete"], nameof(IntegrationBulkAction.Remove)),
-        ];
-
-        // The AdminList shape renders the integrations with the configured layout (List, Grid, ...).
-        // The type filter renders at the end of the toolbar, next to the bulk actions.
-        model.List = new AdminListContext<Integration>
+        // The AdminList shape renders the providers with the configured layout (List, Grid, ...).
+        // The type filter renders at the end of the toolbar.
+        model.List = new AdminListContext<IntegrationProviderEntry>
         {
             Source = model.Models,
             Pager = model.Pager,
@@ -158,11 +169,123 @@ public sealed class AdminController : Controller
     public ActionResult IndexFilterPost(IntegrationsIndexViewModel model)
         => RedirectToAction(nameof(Index), GetFilterRouteValues(model.Options ?? new IntegrationListOptions()));
 
+    /// <summary>
+    /// Opens the screen configuring a provider: the editor of its integration, new or existing, when it has a single
+    /// one, or the list of its integrations when it can have several ones. Nothing is enabled until an integration is
+    /// saved.
+    /// </summary>
+    [Admin("integrations/configure/{providerName}", "IntegrationsConfigure")]
+    public async Task<IActionResult> Configure(string providerName)
+    {
+        if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
+        {
+            return Forbid();
+        }
+
+        var provider = await GetProviderAsync(providerName);
+
+        if (provider is null)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        var integrations = (await _integrationManager.GetByProviderAsync(provider.Name)).ToArray();
+
+        // A provider that only allowed one integration more recently may still have several ones.
+        if (provider.AllowMultipleInstances || integrations.Length > 1)
+        {
+            return RedirectToAction(nameof(Instances), new { providerName = provider.Name });
+        }
+
+        if (integrations.Length == 1)
+        {
+            return RedirectToAction(nameof(Edit), new { id = integrations[0].Id });
+        }
+
+        return RedirectToAction(nameof(Create), new { providerName = provider.Name });
+    }
+
+    [Admin("integrations/provider/{providerName}", "IntegrationsInstances")]
+    public async Task<IActionResult> Instances(
+        string providerName,
+        IntegrationListOptions options,
+        PagerParameters pagerParameters,
+        [FromServices] IOptions<PagerOptions> pagerOptions,
+        [FromServices] IShapeFactory shapeFactory)
+    {
+        if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
+        {
+            return Forbid();
+        }
+
+        var provider = await GetProviderAsync(providerName);
+
+        if (provider is null)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        options ??= new IntegrationListOptions();
+
+        var pager = new Pager(pagerParameters, pagerOptions.Value);
+
+        IEnumerable<Integration> integrations = await _integrationManager.GetByProviderAsync(provider.Name);
+
+        if (!string.IsNullOrWhiteSpace(options.Search))
+        {
+            integrations = integrations.Where(integration => integration.Name?.Contains(options.Search, StringComparison.OrdinalIgnoreCase) ?? false);
+        }
+
+        var matches = integrations
+            .OrderBy(integration => integration.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        // Maintain previous route data when generating page links.
+        var routeData = new RouteData(GetFilterRouteValues(options));
+        routeData.Values[nameof(providerName)] = provider.Name;
+
+        var model = new IntegrationInstancesViewModel
+        {
+            Provider = provider,
+            Models = matches.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
+            Options = options,
+            Pager = await shapeFactory.PagerAsync(pager, matches.Count, routeData),
+        };
+
+        model.Options.BulkActions =
+        [
+            new SelectListItem(S["Enable"], nameof(IntegrationBulkAction.Enable)),
+            new SelectListItem(S["Disable"], nameof(IntegrationBulkAction.Disable)),
+            new SelectListItem(S["Delete"], nameof(IntegrationBulkAction.Remove)),
+        ];
+
+        // The AdminList shape renders the integrations with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<Integration>
+        {
+            Source = model.Models,
+            Pager = model.Pager,
+        };
+
+        return View(model);
+    }
+
     [HttpPost]
-    [ActionName(nameof(Index))]
+    [ActionName(nameof(Instances))]
+    [FormValueRequired("submit.Filter")]
+    [Admin("integrations/provider/{providerName}", "IntegrationsInstances")]
+    public ActionResult InstancesFilterPost(string providerName, IntegrationInstancesViewModel model)
+    {
+        var routeValues = GetFilterRouteValues(model.Options ?? new IntegrationListOptions());
+        routeValues[nameof(providerName)] = providerName;
+
+        return RedirectToAction(nameof(Instances), routeValues);
+    }
+
+    [HttpPost]
+    [ActionName(nameof(Instances))]
     [FormValueRequired("submit.BulkAction")]
-    [Admin("integrations", "IntegrationsIndex")]
-    public async Task<ActionResult> IndexPost(IntegrationListOptions options, IEnumerable<string> itemIds)
+    [Admin("integrations/provider/{providerName}", "IntegrationsInstances")]
+    public async Task<ActionResult> InstancesPost(string providerName, IntegrationListOptions options, IEnumerable<string> itemIds)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -171,17 +294,18 @@ public sealed class AdminController : Controller
 
         if (options is null || itemIds?.Any() != true)
         {
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Instances), new { providerName });
         }
 
         var counter = 0;
+        var enabledAny = false;
 
         foreach (var id in itemIds)
         {
             var integration = await _integrationManager.FindByIdAsync(id);
 
             // The integrations defined in the configuration of the tenant can't be changed from the admin.
-            if (integration is null || integration.IsReadOnly)
+            if (integration is null || integration.IsReadOnly || !string.Equals(integration.ProviderName, providerName, StringComparison.Ordinal))
             {
                 continue;
             }
@@ -192,6 +316,7 @@ public sealed class AdminController : Controller
                 case IntegrationBulkAction.Disable when integration.IsEnabled:
                     integration.IsEnabled = options.BulkAction == IntegrationBulkAction.Enable;
                     await _integrationManager.UpdateAsync(integration);
+                    enabledAny |= integration.IsEnabled;
                     counter++;
                     break;
 
@@ -202,6 +327,11 @@ public sealed class AdminController : Controller
                     }
                     break;
             }
+        }
+
+        if (enabledAny)
+        {
+            await EnableProviderAsync(await _providerManager.FindByNameAsync(providerName));
         }
 
         switch (options.BulkAction)
@@ -221,37 +351,7 @@ public sealed class AdminController : Controller
                 return BadRequest();
         }
 
-        return RedirectToAction(nameof(Index));
-    }
-
-    [HttpPost]
-    [Admin("integrations/add/{providerName}", "IntegrationsAdd")]
-    public async Task<IActionResult> Add(string providerName)
-    {
-        if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
-        {
-            return Forbid();
-        }
-
-        var provider = await _providerManager.FindByNameAsync(providerName);
-
-        if (provider is null)
-        {
-            await _notifier.ErrorAsync(H["Unable to find a provider named '{0}'.", providerName]);
-
-            return RedirectToAction(nameof(Index));
-        }
-
-        if (!provider.IsEnabled)
-        {
-            // The tenant is reloaded at the end of the request, so the configuration screen of the provider is
-            // available when the browser follows the redirection.
-            await _providerManager.EnableAsync(provider);
-
-            await _notifier.SuccessAsync(H["The '{0}' provider is now available. Configure the integration below.", provider.DisplayName]);
-        }
-
-        return RedirectToAction(nameof(Create), new { providerName });
+        return RedirectToAction(nameof(Instances), new { providerName });
     }
 
     [Admin("integrations/create/{providerName}", "IntegrationsCreate")]
@@ -262,13 +362,26 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var provider = await GetEnabledProviderAsync(providerName);
+        var provider = await GetProviderAsync(providerName);
 
         if (provider is null)
         {
             return RedirectToAction(nameof(Index));
         }
 
+        // A provider that can only have one integration is configured from the editor of the one it has.
+        if (!provider.AllowMultipleInstances)
+        {
+            var existing = (await _integrationManager.GetByProviderAsync(provider.Name)).FirstOrDefault();
+
+            if (existing is not null)
+            {
+                return RedirectToAction(nameof(Edit), new { id = existing.Id });
+            }
+        }
+
+        // The editor is rendered by the feature of the provider enabled with the type of integrations, so nothing is
+        // enabled until the integration is saved.
         var integration = await _integrationManager.NewAsync(provider.Name);
 
         integration.Name = await GetUniqueNameAsync(provider.DisplayName);
@@ -297,7 +410,7 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var provider = await GetEnabledProviderAsync(providerName);
+        var provider = await GetProviderAsync(providerName);
 
         if (provider is null)
         {
@@ -333,9 +446,12 @@ public sealed class AdminController : Controller
 
         await _integrationManager.CreateAsync(integration);
 
-        await _notifier.SuccessAsync(H["The '{0}' integration has been created.", integration.Name]);
+        // The provider is only enabled once it has an integration, which reloads the tenant at the end of the request.
+        await EnableProviderAsync(provider);
 
-        return RedirectToAction(nameof(Index));
+        await _notifier.SuccessAsync(H["The '{0}' integration has been saved.", integration.Name]);
+
+        return RedirectToProvider(provider);
     }
 
     [Admin("integrations/edit/{id}", "IntegrationsEdit")]
@@ -368,6 +484,7 @@ public sealed class AdminController : Controller
             IsReadOnly = integration.IsReadOnly,
             IsDefault = isDefault,
             Provider = provider,
+            HasInstances = await HasInstancesAsync(provider, integration.ProviderName),
             Editor = await _displayManager.BuildEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: false),
         };
 
@@ -398,13 +515,14 @@ public sealed class AdminController : Controller
             return RedirectToAction(nameof(Edit), new { id });
         }
 
-        var displayName = integration.Name;
+        var provider = await _providerManager.FindByNameAsync(integration.ProviderName);
 
         var model = new IntegrationEditViewModel
         {
             Id = integration.Id,
-            DisplayName = displayName,
-            Provider = await _providerManager.FindByNameAsync(integration.ProviderName),
+            DisplayName = integration.Name,
+            Provider = provider,
+            HasInstances = await HasInstancesAsync(provider, integration.ProviderName),
             Editor = await _displayManager.UpdateEditorAsync(integration, _updateModelAccessor.ModelUpdater, isNew: false),
         };
 
@@ -417,14 +535,18 @@ public sealed class AdminController : Controller
 
         await _integrationManager.UpdateAsync(integration);
 
-        await _notifier.SuccessAsync(H["The '{0}' integration has been updated.", integration.Name]);
+        await EnableProviderAsync(provider);
 
-        return RedirectToAction(nameof(Index));
+        await _notifier.SuccessAsync(H["The '{0}' integration has been saved.", integration.Name]);
+
+        return model.HasInstances
+            ? RedirectToAction(nameof(Instances), new { providerName = integration.ProviderName })
+            : RedirectToAction(nameof(Index));
     }
 
     [HttpPost]
     [Admin("integrations/delete/{id}", "IntegrationsDelete")]
-    public async Task<IActionResult> Delete(string id)
+    public async Task<IActionResult> Delete(string id, string returnUrl)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -442,7 +564,7 @@ public sealed class AdminController : Controller
         {
             await _notifier.ErrorAsync(H["The '{0}' integration is defined in the configuration of the tenant and can't be deleted here.", integration.Name]);
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToReturnUrl(returnUrl);
         }
 
         if (await _integrationManager.DeleteAsync(integration))
@@ -450,12 +572,12 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["The '{0}' integration has been deleted.", integration.Name]);
         }
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToReturnUrl(returnUrl);
     }
 
     [HttpPost]
     [Admin("integrations/default/{id}", "IntegrationsSetDefault")]
-    public async Task<IActionResult> SetDefault(string id, string type, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
+    public async Task<IActionResult> SetDefault(string id, string type, string returnUrl, [FromServices] IEnumerable<IDefaultIntegrationStore> defaultStores)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -477,11 +599,11 @@ public sealed class AdminController : Controller
             ? (stores.Length == 1 ? stores[0] : null)
             : stores.FirstOrDefault(store => string.Equals(store.IntegrationType, type, StringComparison.OrdinalIgnoreCase));
 
-        if (defaultStore is null || !provider.IsEnabled || !integration.IsEnabled)
+        if (defaultStore is null || !integration.IsEnabled)
         {
-            await _notifier.ErrorAsync(H["The '{0}' integration can't be the default one: only an enabled integration whose provider is on can.", integration.Name]);
+            await _notifier.ErrorAsync(H["The '{0}' integration can't be the default one: only an enabled integration whose provider is available can.", integration.Name]);
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToReturnUrl(returnUrl);
         }
 
         await defaultStore.SetDefaultIdAsync(integration.Id);
@@ -490,20 +612,20 @@ public sealed class AdminController : Controller
 
         await _notifier.SuccessAsync(H["The '{0}' integration is the default one of the '{1}' type.", integration.Name, integrationType.DisplayName?.Value ?? integrationType.Name]);
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToReturnUrl(returnUrl);
     }
 
     [HttpPost]
     [Admin("integrations/enable/{id}", "IntegrationsEnable")]
-    public Task<IActionResult> Enable(string id)
-        => ToggleAsync(id, isEnabled: true);
+    public Task<IActionResult> Enable(string id, string returnUrl)
+        => ToggleAsync(id, isEnabled: true, returnUrl);
 
     [HttpPost]
     [Admin("integrations/disable/{id}", "IntegrationsDisable")]
-    public Task<IActionResult> Disable(string id)
-        => ToggleAsync(id, isEnabled: false);
+    public Task<IActionResult> Disable(string id, string returnUrl)
+        => ToggleAsync(id, isEnabled: false, returnUrl);
 
-    private async Task<IActionResult> ToggleAsync(string id, bool isEnabled)
+    private async Task<IActionResult> ToggleAsync(string id, bool isEnabled, string returnUrl)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IntegrationPermissions.ManageIntegrations))
         {
@@ -521,7 +643,7 @@ public sealed class AdminController : Controller
         {
             await _notifier.ErrorAsync(H["The '{0}' integration is defined in the configuration of the tenant and can't be changed here.", integration.Name]);
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToReturnUrl(returnUrl);
         }
 
         if (integration.IsEnabled != isEnabled)
@@ -533,6 +655,8 @@ public sealed class AdminController : Controller
 
         if (isEnabled)
         {
+            await EnableProviderAsync(await _providerManager.FindByNameAsync(integration.ProviderName));
+
             await _notifier.SuccessAsync(H["The '{0}' integration has been enabled.", integration.Name]);
         }
         else
@@ -540,29 +664,44 @@ public sealed class AdminController : Controller
             await _notifier.SuccessAsync(H["The '{0}' integration has been disabled.", integration.Name]);
         }
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToReturnUrl(returnUrl);
     }
 
-    private async Task<IntegrationProvider> GetEnabledProviderAsync(string providerName)
+    private async Task<IntegrationProvider> GetProviderAsync(string providerName)
     {
         var provider = await _providerManager.FindByNameAsync(providerName);
 
         if (provider is null)
         {
             await _notifier.ErrorAsync(H["Unable to find a provider named '{0}'.", providerName]);
-
-            return null;
-        }
-
-        if (!provider.IsEnabled)
-        {
-            await _notifier.ErrorAsync(H["The '{0}' provider isn't enabled. Add an integration from the list to enable it.", provider.DisplayName]);
-
-            return null;
         }
 
         return provider;
     }
+
+    // The provider is enabled the first time one of its integrations is saved, and the tenant is reloaded at the end
+    // of the request.
+    private async Task EnableProviderAsync(IntegrationProvider provider)
+    {
+        if (provider is not null && !provider.IsEnabled)
+        {
+            await _providerManager.EnableAsync(provider);
+        }
+    }
+
+    private async Task<bool> HasInstancesAsync(IntegrationProvider provider, string providerName)
+        => provider?.AllowMultipleInstances == true
+            || (await _integrationManager.GetByProviderAsync(providerName)).Skip(1).Any();
+
+    private RedirectToActionResult RedirectToProvider(IntegrationProvider provider)
+        => provider.AllowMultipleInstances
+            ? RedirectToAction(nameof(Instances), new { providerName = provider.Name })
+            : RedirectToAction(nameof(Index));
+
+    private IActionResult RedirectToReturnUrl(string returnUrl)
+        => Url.IsLocalUrl(returnUrl)
+            ? LocalRedirect(returnUrl)
+            : RedirectToAction(nameof(Index));
 
     private async Task ValidateAsync(Integration integration)
     {

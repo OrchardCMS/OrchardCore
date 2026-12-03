@@ -6,6 +6,7 @@ using OrchardCore.Email.Smtp.ViewModels;
 using OrchardCore.Integrations;
 using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
+using OrchardCore.Modules;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Secrets;
 
@@ -14,6 +15,7 @@ namespace OrchardCore.Email.Smtp.Drivers;
 /// <summary>
 /// Edits the <see cref="SmtpSettings"/> of SMTP integrations.
 /// </summary>
+[Feature(SmtpIntegrationConstants.UIFeatureId)]
 internal sealed class SmtpIntegrationDisplayDriver : IntegrationProviderDisplayDriver<SmtpSettings>
 {
     private readonly IEmailAddressValidator _emailValidator;

@@ -12,7 +12,14 @@ namespace OrchardCore.Modules.Manifest;
 /// </para>
 /// <para>
 /// The integrations page only lists a provider when a feature that exposes one of its <see cref="IntegrationTypes"/>
-/// is enabled. The feature is enabled automatically the first time an integration is created from it.
+/// is enabled. The feature is enabled automatically the first time an integration is saved from it, so it only holds
+/// the services that send or use the integrations at run time. The editor of its integrations is registered by
+/// another feature of the same module, declared with <see cref="FeatureAttribute.EnabledWithDependencies"/> and
+/// depending on the Integrations feature and on the features exposing its types, so the editor is available before
+/// the provider is enabled.
+/// </para>
+/// <para>
+/// A provider has a single integration unless it sets <see cref="AllowMultipleInstances"/>.
 /// </para>
 /// </remarks>
 [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true, Inherited = false)]
@@ -48,4 +55,10 @@ public class IntegrationProviderAttribute : FeatureAttribute
     /// Gets or sets the CSS classes of the icon shown for the provider, e.g. <c>fa-solid fa-envelope</c>.
     /// </summary>
     public virtual string Icon { get; set; } = "";
+
+    /// <summary>
+    /// Gets or sets whether the provider can have several integrations, such as several SMTP servers. By default, a
+    /// provider has a single integration, created from the admin, a recipe or the configuration of the tenant.
+    /// </summary>
+    public virtual bool AllowMultipleInstances { get; set; }
 }

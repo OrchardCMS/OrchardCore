@@ -71,6 +71,7 @@ public sealed class DefaultIntegrationProviderManager : IIntegrationProviderMana
                 DisplayName = feature.Name,
                 Description = feature.Description,
                 Icon = string.IsNullOrWhiteSpace(declaration.Icon) ? types[0].Icon : declaration.Icon,
+                AllowMultipleInstances = declaration.AllowMultipleInstances,
                 Types = types,
                 Feature = feature,
                 IsEnabled = enabledFeatures.Contains(feature.Id),

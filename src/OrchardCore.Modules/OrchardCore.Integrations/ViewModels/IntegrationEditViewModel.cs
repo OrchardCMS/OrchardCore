@@ -24,6 +24,11 @@ public sealed class IntegrationEditViewModel
     public IntegrationProvider Provider { get; set; }
 
     /// <summary>
+    /// Gets or sets whether the provider of the integration is managed from the page listing its integrations.
+    /// </summary>
+    public bool HasInstances { get; set; }
+
+    /// <summary>
     /// Gets or sets the credentials entered on the create page before a validation error, protected, so that they are
     /// kept when the form is submitted again.
     /// </summary>

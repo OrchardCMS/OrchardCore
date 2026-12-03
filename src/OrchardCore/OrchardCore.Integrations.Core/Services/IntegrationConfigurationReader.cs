@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Extensions;
+using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Integrations.Models;
 
@@ -26,7 +28,8 @@ namespace OrchardCore.Integrations.Services;
 ///   }
 /// }
 /// </code>
-/// Each key is the identifier of an integration. A credential described with <c>services.AddIntegrationCredential()</c>
+/// Each key is the identifier of an integration. A provider that doesn't allow several integrations keeps the first
+/// one, by identifier, and the others are ignored. A credential described with <c>services.AddIntegrationCredential()</c>
 /// is written in clear text, or referenced with the name of a secret, and is protected when it's read, so that the
 /// providers use the integrations of the configuration like the ones created from the admin.
 /// </remarks>
@@ -40,6 +43,7 @@ public sealed class IntegrationConfigurationReader
     private readonly IShellConfiguration _shellConfiguration;
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IOptions<IntegrationCredentialOptions> _credentialOptions;
+    private readonly IExtensionManager _extensionManager;
     private readonly ILogger _logger;
 
     private IReadOnlyDictionary<string, Integration> _integrations;
@@ -48,11 +52,13 @@ public sealed class IntegrationConfigurationReader
         IShellConfiguration shellConfiguration,
         IDataProtectionProvider dataProtectionProvider,
         IOptions<IntegrationCredentialOptions> credentialOptions,
+        IExtensionManager extensionManager,
         ILogger<IntegrationConfigurationReader> logger)
     {
         _shellConfiguration = shellConfiguration;
         _dataProtectionProvider = dataProtectionProvider;
         _credentialOptions = credentialOptions;
+        _extensionManager = extensionManager;
         _logger = logger;
     }
 
@@ -66,6 +72,7 @@ public sealed class IntegrationConfigurationReader
     private Dictionary<string, Integration> Read()
     {
         var integrations = new Dictionary<string, Integration>(StringComparer.OrdinalIgnoreCase);
+        var singleInstanceProviders = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var section in _shellConfiguration.GetSection(SectionName).GetChildren())
         {
@@ -88,6 +95,17 @@ public sealed class IntegrationConfigurationReader
                 Properties = ToJsonObject(section.GetSection(nameof(Integration.Properties))),
             };
 
+            // A provider that doesn't allow several integrations keeps the first one.
+            if (!AllowsMultipleInstances(integration.ProviderName) && !singleInstanceProviders.Add(integration.ProviderName))
+            {
+                _logger.LogWarning(
+                    "The integration '{IntegrationId}' of the configuration is ignored: its provider '{ProviderName}' can only have one integration.",
+                    section.Key,
+                    integration.ProviderName);
+
+                continue;
+            }
+
             ProtectCredentials(integration);
 
             integrations[integration.Id] = integration;
@@ -95,6 +113,12 @@ public sealed class IntegrationConfigurationReader
 
         return integrations;
     }
+
+    // An unknown provider is kept, so that its integrations are listed with a warning.
+    private bool AllowsMultipleInstances(string providerName)
+        => _extensionManager.GetFeatures()
+            .FirstOrDefault(feature => string.Equals(feature.Id, providerName, StringComparison.Ordinal))
+            ?.GetIntegrationProvider()?.AllowMultipleInstances ?? true;
 
     // The values of the configuration are written in clear text.
     private void ProtectCredentials(Integration integration)

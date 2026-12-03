@@ -9,6 +9,21 @@ using OrchardCore.Sms.Azure;
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
+// The editor of the integrations is available as soon as SMS integrations can be configured, while the provider is
+// only enabled once an integration is saved.
+[assembly: Feature(
+    Id = AzureSmsConstants.UIFeatureId,
+    Name = "Azure Communication Services SMS Integration UI",
+    Description = "Lets you configure the Azure Communication Services SMS integration from Tools > Integrations.",
+    Category = "Communication",
+    EnabledWithDependencies = true,
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+        SmsConstants.FeatureId,
+    ]
+)]
+
 [assembly: IntegrationProvider(
     Id = AzureSmsConstants.ProviderName,
     Name = "Azure Communication Services SMS",
@@ -20,5 +35,6 @@ using OrchardCore.Sms.Azure;
     [
         SmsConstants.FeatureId,
         IntegrationConstants.FeatureId,
+        AzureSmsConstants.UIFeatureId,
     ]
 )]

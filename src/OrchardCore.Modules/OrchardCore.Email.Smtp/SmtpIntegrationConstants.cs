@@ -11,6 +11,12 @@ public static class SmtpIntegrationConstants
     public const string ProviderName = "OrchardCore.Email.Smtp";
 
     /// <summary>
+    /// The identifier of the feature holding the editor of SMTP integrations, enabled with the Integrations and the
+    /// Email features, so that an SMTP integration can be configured before the SMTP provider is enabled.
+    /// </summary>
+    public const string UIFeatureId = "OrchardCore.Email.Smtp.UI";
+
+    /// <summary>
     /// The purpose of the Data Protection protector of the password kept in the settings of SMTP integrations.
     /// </summary>
     /// <remarks>

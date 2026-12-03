@@ -20,8 +20,6 @@ public sealed class Startup : StartupBase
         services.AddEmailServices()
             .AddSignalOptionsChangeTokenSource<EmailOptions>()
             .AddSignalOptionsChangeTokenSource<EmailProviderOptions>()
-            .AddSiteDisplayDriver<EmailSettingsDisplayDriver>()
-            .AddSiteSettingsPermission(EmailSettings.GroupId, EmailPermissions.ManageEmailSettings)
             .AddPermissionProvider<Permissions>()
             .AddNavigationProvider<AdminMenu>();
 

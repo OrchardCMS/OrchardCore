@@ -53,7 +53,6 @@ public sealed class Startup : StartupBase
             .AddDataMigration<SmsMigrations>();
 
         services.AddPermissionProvider<SmsPermissionProvider>();
-        services.AddSiteDisplayDriver<SmsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
 
         // Builds the editor of the test SMS page.
@@ -61,14 +60,29 @@ public sealed class Startup : StartupBase
     }
 }
 
+/// <summary>
+/// The services of the Twilio provider, enabled once a Twilio integration is saved.
+/// </summary>
 [Feature(TwilioConstants.ProviderName)]
 public sealed class TwilioStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddTwilioSmsProvider()
-            .AddDisplayDriver<Integration, TwilioIntegrationDisplayDriver>()
             .AddDataMigration<TwilioIntegrationMigrations>();
+    }
+}
+
+/// <summary>
+/// The editor of the Twilio integration, available as soon as SMS integrations can be configured.
+/// </summary>
+[Feature(TwilioConstants.UIFeatureId)]
+[RequireFeatures(IntegrationConstants.FeatureId, SmsConstants.FeatureId)]
+public sealed class TwilioUIStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDisplayDriver<Integration, TwilioIntegrationDisplayDriver>();
 
         services.AddIntegrationCredential<TwilioIntegrationDisplayDriver>((credential, S) =>
         {

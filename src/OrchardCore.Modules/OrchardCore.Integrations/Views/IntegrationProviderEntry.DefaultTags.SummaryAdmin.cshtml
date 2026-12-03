@@ -1,0 +1,17 @@
+@model IntegrationProviderEntrySummaryViewModel
+
+@if (Model.Entry.Provider is not null)
+{
+    @foreach (var type in Model.Entry.Provider.Types)
+    {
+        <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Type"]">
+            <i class="@(string.IsNullOrEmpty(type.Icon) ? "fa-solid fa-plug" : type.Icon) text-secondary me-1" aria-hidden="true"></i>@(type.DisplayName?.Value ?? type.Name)
+        </span>
+    }
+}
+else
+{
+    <span class="badge ta-badge bg-danger-subtle fw-normal" data-bs-toggle="tooltip" title="@T["The provider of these integrations isn't available. Enable the feature exposing its type of integrations."]">
+        <i class="fa-solid fa-triangle-exclamation text-secondary me-1" aria-hidden="true"></i>@T["Unavailable"]
+    </span>
+}

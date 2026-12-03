@@ -1,11 +1,11 @@
 @model IntegrationFieldsViewModel
 
-@if (Model.Provider is null || !Model.Provider.IsEnabled)
+@if (Model.Provider is null)
 {
     <div class="ocat-wrapper">
         <div class="ocat-end-offset">
             <div class="alert alert-warning" role="alert">
-                @T["The provider of this integration is off, so the integration isn't used and its settings can't be edited. Enable the feature exposing its type of integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."]
+                @T["The provider of this integration isn't available, so the integration isn't used and its settings can't be edited. Enable the feature exposing its type of integrations, such as <strong>Email</strong> or <strong>SMS</strong>, in <strong>Tools > Features</strong>."]
             </div>
         </div>
     </div>

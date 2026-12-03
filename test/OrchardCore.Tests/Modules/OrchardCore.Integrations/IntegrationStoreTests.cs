@@ -4,10 +4,13 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using OrchardCore.Documents;
 using OrchardCore.Entities;
+using OrchardCore.Environment.Extensions;
+using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Integrations;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Integrations.Services;
+using OrchardCore.Modules.Manifest;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Integrations;
 
@@ -119,10 +122,31 @@ public class IntegrationStoreTests
         Assert.Equal("true", dataProtectionProvider.CreateProtector(ProtectorName).Unprotect(settings.Password));
     }
 
-    internal static DefaultIntegrationStore CreateStore(IDictionary<string, string> configuration = null)
-        => new(new FakeDocumentManager(), CreateReader(configuration ?? new Dictionary<string, string>(), new EphemeralDataProtectionProvider()));
+    [Fact]
+    public async Task GetAllAsync_SingleInstanceProviderInTheConfiguration_KeepsTheFirstIntegration()
+    {
+        var provider = IntegrationProviderManagerTests.CreateFeature(
+            "Test.Single",
+            new IntegrationProviderAttribute { Id = "Test.Single", Name = "Single", IntegrationTypes = ["Email"] });
 
-    private static IntegrationConfigurationReader CreateReader(IDictionary<string, string> values, IDataProtectionProvider dataProtectionProvider)
+        var store = CreateStore(
+            new Dictionary<string, string>
+            {
+                ["Integrations:first:ProviderName"] = "Test.Single",
+                ["Integrations:second:ProviderName"] = "Test.Single",
+                ["Integrations:other:ProviderName"] = ProviderName,
+            },
+            [provider]);
+
+        var integrations = await store.GetAllAsync();
+
+        Assert.Equal(["first", "other"], integrations.Select(integration => integration.Id).Order());
+    }
+
+    internal static DefaultIntegrationStore CreateStore(IDictionary<string, string> configuration = null, IFeatureInfo[] features = null)
+        => new(new FakeDocumentManager(), CreateReader(configuration ?? new Dictionary<string, string>(), new EphemeralDataProtectionProvider(), features));
+
+    private static IntegrationConfigurationReader CreateReader(IDictionary<string, string> values, IDataProtectionProvider dataProtectionProvider, IFeatureInfo[] features = null)
     {
         var shellConfiguration = new ShellConfiguration(new ConfigurationBuilder()
             .AddInMemoryCollection(values)
@@ -138,10 +162,14 @@ public class IntegrationStoreTests
             ProtectorName = ProtectorName,
         });
 
+        var extensionManager = new Mock<IExtensionManager>();
+        extensionManager.Setup(m => m.GetFeatures()).Returns(features ?? []);
+
         return new IntegrationConfigurationReader(
             shellConfiguration,
             dataProtectionProvider,
             Options.Create(credentialOptions),
+            extensionManager.Object,
             NullLogger<IntegrationConfigurationReader>.Instance);
     }
 

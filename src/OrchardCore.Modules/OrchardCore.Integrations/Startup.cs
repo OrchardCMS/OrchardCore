@@ -5,6 +5,7 @@ using OrchardCore.Integrations.Deployment;
 using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Integrations.Recipes;
+using OrchardCore.Integrations.Services;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Recipes;
@@ -21,6 +22,8 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<IntegrationPermissionProvider>();
         services.AddNavigationProvider<AdminMenu>();
         services.AddDisplayDriver<Integration, IntegrationDisplayDriver>();
+        services.AddDisplayDriver<IntegrationProviderEntry, IntegrationProviderEntryDisplayDriver>();
+        services.AddScoped<IntegrationDefaults>();
         services.AddScoped<IModularTenantEvents, ConfiguredIntegrationProvidersEnabler>();
     }
 }

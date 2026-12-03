@@ -4,6 +4,7 @@ using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Integrations;
 using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
+using OrchardCore.Modules;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Secrets;
 using OrchardCore.Sms.Azure.Models;
@@ -14,6 +15,7 @@ namespace OrchardCore.Sms.Azure.Drivers;
 /// <summary>
 /// Edits the <see cref="AzureSmsSettings"/> of Azure Communication Services SMS integrations.
 /// </summary>
+[Feature(AzureSmsConstants.UIFeatureId)]
 internal sealed class AzureSmsIntegrationDisplayDriver : IntegrationProviderDisplayDriver<AzureSmsSettings>
 {
     private readonly IPhoneFormatValidator _phoneFormatValidator;

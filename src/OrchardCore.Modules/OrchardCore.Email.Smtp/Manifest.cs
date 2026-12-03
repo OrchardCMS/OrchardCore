@@ -9,6 +9,21 @@ using OrchardCore.Modules.Manifest;
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
+// The editor of the SMTP integrations is available as soon as email integrations can be configured, while the SMTP
+// provider is only enabled once an SMTP integration is saved.
+[assembly: Feature(
+    Id = SmtpIntegrationConstants.UIFeatureId,
+    Name = "SMTP Integration UI",
+    Description = "Lets you configure SMTP integrations from Tools > Integrations.",
+    Category = "Communication",
+    EnabledWithDependencies = true,
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+        EmailConstants.FeatureId,
+    ]
+)]
+
 [assembly: IntegrationProvider(
     Id = SmtpIntegrationConstants.ProviderName,
     Name = "SMTP",
@@ -16,9 +31,11 @@ using OrchardCore.Modules.Manifest;
     IntegrationTypes = [EmailConstants.IntegrationType],
     Icon = "fa-solid fa-server",
     Category = "Communication",
+    AllowMultipleInstances = true,
     Dependencies =
     [
         EmailConstants.FeatureId,
         IntegrationConstants.FeatureId,
+        SmtpIntegrationConstants.UIFeatureId,
     ]
 )]

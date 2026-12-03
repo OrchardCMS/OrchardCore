@@ -2,11 +2,13 @@ using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.Entities;
+using OrchardCore.Environment.Extensions;
 using OrchardCore.Integrations;
 using OrchardCore.Integrations.Handlers;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Integrations.Services;
 using OrchardCore.Modules;
+using OrchardCore.Modules.Manifest;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Integrations;
 
@@ -93,6 +95,63 @@ public class IntegrationManagerTests
 
         Assert.Equal(new[] { "Creating", "Created", "Updating", "Updated", "Deleting", "Deleted" }, handler.Events);
         Assert.Empty(await store.GetAllAsync());
+    }
+
+    [Fact]
+    public async Task ValidateAsync_SecondIntegrationOfASingleInstanceProvider_Fails()
+    {
+        var (manager, _) = CreateManagerWithInstanceRules();
+
+        var first = await manager.NewAsync("Test.Single");
+        first.Name = "First";
+        Assert.True((await manager.ValidateAsync(first)).Succeeded);
+        await manager.CreateAsync(first);
+
+        // The integration it already has can still be saved.
+        Assert.True((await manager.ValidateAsync(first)).Succeeded);
+
+        var second = await manager.NewAsync("Test.Single");
+        second.Name = "Second";
+
+        var result = await manager.ValidateAsync(second);
+
+        Assert.False(result.Succeeded);
+        Assert.Contains(result.Errors, error => error.MemberNames.Contains(nameof(Integration.ProviderName)));
+    }
+
+    [Fact]
+    public async Task ValidateAsync_SecondIntegrationOfAMultipleInstanceProvider_Succeeds()
+    {
+        var (manager, _) = CreateManagerWithInstanceRules();
+
+        foreach (var name in new[] { "First", "Second" })
+        {
+            var integration = await manager.NewAsync("Test.Multiple");
+            integration.Name = name;
+
+            Assert.True((await manager.ValidateAsync(integration)).Succeeded);
+            await manager.CreateAsync(integration);
+        }
+    }
+
+    private static (IIntegrationManager Manager, IIntegrationStore Store) CreateManagerWithInstanceRules()
+    {
+        var store = new InMemoryIntegrationStore();
+
+        var extensionManager = new Mock<IExtensionManager>();
+        extensionManager.Setup(m => m.GetFeatures()).Returns(
+        [
+            IntegrationProviderManagerTests.CreateFeature("Test.Single", new IntegrationProviderAttribute { Id = "Test.Single", Name = "Single", IntegrationTypes = ["Test"] }),
+            IntegrationProviderManagerTests.CreateFeature("Test.Multiple", new IntegrationProviderAttribute { Id = "Test.Multiple", Name = "Multiple", IntegrationTypes = ["Test"], AllowMultipleInstances = true }),
+        ]);
+
+        var handlers = new IIntegrationHandler[]
+        {
+            new DefaultIntegrationHandler(store, new HttpContextAccessor(), Mock.Of<IClock>(), new PassThroughStringLocalizer<DefaultIntegrationHandler>()),
+            new SingleInstanceIntegrationHandler(store, extensionManager.Object, new PassThroughStringLocalizer<SingleInstanceIntegrationHandler>()),
+        };
+
+        return (new DefaultIntegrationManager(store, handlers, NullLogger<DefaultIntegrationManager>.Instance), store);
     }
 
     internal static (IIntegrationManager Manager, IIntegrationStore Store) CreateManager(params IIntegrationHandler[] handlers)

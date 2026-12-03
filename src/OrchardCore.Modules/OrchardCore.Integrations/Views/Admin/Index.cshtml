@@ -4,11 +4,9 @@
     <breadcrumb name="Integrations" title="@T["Integrations"]" />
 </zone>
 
-@* The form is necessary to generate an antiforgery token for the delete and toggle actions. *@
-<form asp-action="Index" method="post" class="no-multisubmit bulk-select-list" data-checkbox-name="itemIds" data-bulk-action-name="Options.BulkAction" data-selected-text="@T["selected"]">
+@* The form is necessary to generate an antiforgery token for the row actions, and to submit the filters. *@
+<form asp-action="Index" method="post" class="no-multisubmit">
     <input type="submit" name="submit.Filter" id="submitFilter" class="visually-hidden" />
-    <input asp-for="Options.BulkAction" type="hidden" />
-    <input type="submit" name="submit.BulkAction" class="visually-hidden" />
 
     <div class="card text-bg-theme mb-3 position-sticky action-bar">
         <div class="card-body">
@@ -20,21 +18,20 @@
                     </div>
                 </div>
                 <div class="col-auto">
-                    <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalAddIntegration">@T["Add integration"]</button>
+                    <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalAddIntegration">@T["Configure Integrations"]</button>
                 </div>
             </div>
         </div>
     </div>
 
-    @* The integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
+    @* The providers that have integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
     <admin-list name="Integrations" context="Model.List"
-                bulk-actions="Model.Options.BulkActions"
-                empty-message="@T["<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Add integration</strong> to connect an external service."]">
+                show-select-all="false"
+                empty-message="@T["<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure Integrations</strong> to connect an external service."]">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
-            <admin-list-column type="Select" />
-            <admin-list-column name="Name" position="20" title="@T["Name"]" />
-            <admin-list-column name="Provider" position="30" title="@T["Provider"]" width="auto" />
+            <admin-list-column name="Name" position="20" title="@T["Provider"]" />
+            <admin-list-column name="Type" position="30" title="@T["Type"]" width="auto" />
             <admin-list-column name="Status" position="40" title="@T["Status"]" width="auto" />
             <admin-list-column type="Actions" title="@T["Actions"]" />
         </admin-list-grid>
@@ -45,11 +42,12 @@
     </div>
 </form>
 
+@* The dialog only links to the screens configuring the providers: nothing is enabled until an integration is saved. *@
 <div class="modal fade" id="modalAddIntegration" tabindex="-1" role="dialog" aria-labelledby="add-integration-title" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="add-integration-title">@T["Add integration"]</h5>
+                <h5 class="modal-title" id="add-integration-title">@T["Configure Integrations"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
             </div>
             <div class="modal-body">
@@ -93,7 +91,7 @@
                                     <div class="row row-cols-1 row-cols-md-2 g-2 pb-3 border-bottom">
                                         @foreach (var provider in group.Providers)
                                         {
-                                            IShape shape = await New.IntegrationProvider_Link(Provider: provider);
+                                            IShape shape = await New.IntegrationProvider_Link(Provider: provider, IntegrationCount: Model.IntegrationCounts.TryGetValue(provider.Name, out var count) ? count : 0);
                                             shape.Metadata.Alternates.Add($"IntegrationProvider_Link__{group.Type.Name}");
         
                                             <div class="col" data-integration-provider="@($"{provider.DisplayName} {provider.Description}".ToLowerInvariant())">

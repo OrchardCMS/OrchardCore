@@ -9,6 +9,12 @@ public static class AzureSmsConstants
     public const string ProviderName = "OrchardCore.Sms.Azure";
 
     /// <summary>
+    /// The identifier of the feature holding the editor of the integrations, enabled with the Integrations and the
+    /// SMS features, so that an integration can be configured before the provider is enabled.
+    /// </summary>
+    public const string UIFeatureId = "OrchardCore.Sms.Azure.UI";
+
+    /// <summary>
     /// The purpose of the Data Protection protector of the connection string kept in the settings of the integrations.
     /// </summary>
     /// <remarks>

@@ -22,6 +22,7 @@ public static class IntegrationsCoreServiceCollectionExtensions
         services.TryAddScoped<IIntegrationManager, DefaultIntegrationManager>();
         services.TryAddScoped<IIntegrationProviderManager, DefaultIntegrationProviderManager>();
         services.AddIntegrationHandler<DefaultIntegrationHandler>();
+        services.AddIntegrationHandler<SingleInstanceIntegrationHandler>();
 
         return services;
     }

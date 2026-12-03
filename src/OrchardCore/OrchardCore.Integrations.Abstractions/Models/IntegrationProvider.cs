@@ -29,6 +29,12 @@ public sealed class IntegrationProvider
     public string Icon { get; init; }
 
     /// <summary>
+    /// Gets or sets whether the provider can have several integrations. A provider that can't has one integration
+    /// at most.
+    /// </summary>
+    public bool AllowMultipleInstances { get; init; }
+
+    /// <summary>
     /// Gets or sets the types of the integrations the provider offers that are exposed by an enabled feature, in the
     /// order the provider declares them. An integration of the provider is an integration of each of them.
     /// </summary>

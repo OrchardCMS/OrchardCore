@@ -5,6 +5,7 @@ using OrchardCore.Email.Azure.ViewModels;
 using OrchardCore.Integrations;
 using OrchardCore.Integrations.Drivers;
 using OrchardCore.Integrations.Models;
+using OrchardCore.Modules;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Secrets;
 
@@ -13,6 +14,7 @@ namespace OrchardCore.Email.Azure.Drivers;
 /// <summary>
 /// Edits the <see cref="AzureEmailSettings"/> of Azure Communication Services email integrations.
 /// </summary>
+[Feature(AzureEmailConstants.UIFeatureId)]
 internal sealed class AzureEmailIntegrationDisplayDriver : IntegrationProviderDisplayDriver<AzureEmailSettings>
 {
     private readonly IEmailAddressValidator _emailValidator;
