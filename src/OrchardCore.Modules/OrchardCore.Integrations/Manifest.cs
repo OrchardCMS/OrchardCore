@@ -5,7 +5,8 @@ using OrchardCore.Modules.Manifest;
     Name = "Integrations",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
-    Version = ManifestConstants.OrchardCoreVersion
+    Version = ManifestConstants.OrchardCoreVersion,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/administration/integrations/"
 )]
 
 [assembly: Feature(

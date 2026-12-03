@@ -23,7 +23,7 @@ The **Integrations** page lists one row per service that has integrations. The r
 
 ## Before you start
 
-The **Configure Integrations** dialog only shows the services of the features that are turned on: turn on **Email** to connect an email service, and **SMS** to connect a text message service (see [Features](../getting-started/features.md#turn-a-feature-on)). Captcha services are always listed. You don't need to turn on a feature for each service: opening the screen of a service changes nothing, and the site turns the service on when you save its first integration.
+The **Configure Integrations** dialog only shows the services of the features that are turned on: turn on **Email** to connect an email service, and **SMS** to connect a text message service (see [Features](../getting-started/features.md#turn-features-on-or-off)). Captcha services are always listed. You don't need to turn on a feature for each service: opening the screen of a service changes nothing, and the site turns the service on when you save its first integration.
 
 Get the connection details, such as server names, accounts, keys and passwords, from whoever runs the service.
 
