@@ -33,9 +33,8 @@ public class ContentCulturePickerService : IContentCulturePickerService
         // Use the cookie read by the request localization, its name is configured by the 'OrchardCore.Localization' module.
         _cookieName = requestLocalizationOptions.Value.RequestCultureProviders
             .OfType<CookieRequestCultureProvider>()
-            .FirstOrDefault()
-            ? provider.CookieName
-            : CookieRequestCultureProvider.DefaultCookieName;
+            .FirstOrDefault()?.CookieName
+            ?? CookieRequestCultureProvider.DefaultCookieName;
     }
 
     public async Task<string> GetContentItemIdFromRouteAsync(PathString url)
