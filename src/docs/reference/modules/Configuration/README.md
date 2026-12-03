@@ -384,9 +384,14 @@ The `IShellConfiguration` values stored in the `App_Data` folder, and individual
 
 Refer to the [Shells Section](../Shells/README.md) for more details on this.
 
-## Video
+## Videos
 
 This video shows how shells and configuration set up each tenant.
 
 <!-- video:shells-and-configuration -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cx--9827VjM" title="Shells and Configuration: How Tenants Are Configured" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video configures a site with appsettings, environment variables and per-tenant settings.
+
+<!-- video:configuration-appsettings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/I4IaYm3DQ4I" title="Configuration: appsettings, Environment Variables and Tenants" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

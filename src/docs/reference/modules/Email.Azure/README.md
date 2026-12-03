@@ -68,3 +68,10 @@ Azure Communication Services integrations are created with the `Integrations` re
 
 !!! note
     The Azure settings used to be kept in the site settings, as `AzureEmailSettings` set by the `Settings` recipe step. When a site is upgraded, they are moved to an integration named **Azure Communication Services**, see [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
+
+## Video
+
+This video sends email through Azure Communication Services.
+
+<!-- video:email-azure-communication-services -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FOt1wX2NPRI" title="Azure Communication Services Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
