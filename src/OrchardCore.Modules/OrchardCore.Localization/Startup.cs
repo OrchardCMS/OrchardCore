@@ -48,9 +48,9 @@ public sealed class Startup : StartupBase
                 // Only the provider reading the visitor culture, derived providers use their own cookie.
                 foreach (var provider in options.RequestCultureProviders)
                 {
-                    if (provider.GetType() == typeof(CookieRequestCultureProvider))
+                    if (provider is CookieRequestCultureProvider cultureProvider)
                     {
-                        ((CookieRequestCultureProvider)provider).CookieName = cookieOptions.Value.Culture;
+                        cultureProvider.CookieName = cookieOptions.Value.Culture;
                     }
                 }
             });
