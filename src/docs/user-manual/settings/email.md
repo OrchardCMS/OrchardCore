@@ -129,3 +129,15 @@ When it works, you see *Message sent successfully.* Otherwise the screen shows t
 
 !!! example "See it in practice"
     [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+## Videos
+
+This video sets up an SMTP provider and sends a test email.
+
+<!-- video:email-smtp -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OquGRm3GiMA" title="Email: Configure SMTP and Send a Test Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends email through Azure Communication Services.
+
+<!-- video:email-azure-communication-services -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FOt1wX2NPRI" title="Azure Communication Services Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -5,6 +5,7 @@ using OrchardCore.Users;
     Name = "Content Fields",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/fields/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Content Management"
 )]

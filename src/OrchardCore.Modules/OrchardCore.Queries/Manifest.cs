@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Queries",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/queries/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

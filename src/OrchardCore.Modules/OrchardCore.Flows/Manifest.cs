@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Flows",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/flows-and-bags/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

@@ -77,6 +77,29 @@ public class ResourceManagerTests : IDisposable
     }
 
     [Fact]
+    public void FindResource_NonNumericVersion_DoesNotThrow()
+    {
+        var options = new ResourceManagementOptions();
+        var manifest = new ResourceManifest();
+        manifest.DefineResource("foo", "bar").SetUrl("~/bar.js").SetVersion("1.0.0");
+        options.ResourceManifests.Add(manifest);
+
+        var resourceManager = new ResourceManager(
+            new OptionsWrapper<ResourceManagementOptions>(options),
+            StubFileVersionProvider.Instance
+        );
+
+        var resourceDefinition = resourceManager.FindResource(new RequireSettings
+        {
+            Type = "foo",
+            Name = "bar",
+            Version = "latest",
+        });
+
+        Assert.NotNull(resourceDefinition);
+    }
+
+    [Fact]
     public void RegisterResourceUrl_Default_Succeeds()
     {
         var resourceManager = new ResourceManager(

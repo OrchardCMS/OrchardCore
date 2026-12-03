@@ -25,3 +25,10 @@ To publish from a desktop blogging client:
 3. Authenticate with a site user that has the permissions required to create and publish the relevant content.
 
 The MetaWeblog API supports the typical operations used by blogging clients: retrieving recent posts, creating and editing posts, and uploading media.
+
+## Video
+
+This video publishes blog posts from a desktop blogging client with XML-RPC.
+
+<!-- video:xml-rpc-remote-publishing -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/EQtt6EtlN1U" title="XML-RPC: Publish From Desktop Blogging Clients" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

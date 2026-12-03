@@ -37,9 +37,14 @@ HTTPS settings can be configured using the `Settings` recipe step:
 | `Enabled` | Always enables HSTS headers, regardless of environment. |
 | `FromConfiguration` | Enables HSTS automatically in the `Production` environment and disables it in other environments. |
 
-## Video
+## Videos
 
 This video requires secure connections with HTTPS.
 
 <!-- video:security-https -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/GuGGh5yTkD4" title="HTTPS: Require Secure Connections" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through a checklist for a live Orchard Core site.
+
+<!-- video:go-to-production -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nS5B2-u_T90" title="Go to Production: A Checklist for a Live Orchard Core Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

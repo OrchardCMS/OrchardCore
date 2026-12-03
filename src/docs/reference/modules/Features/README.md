@@ -4,13 +4,41 @@ The `OrchardCore.Features` module lets the administrator of a site manage the in
 
 ## Managing features
 
-Go to **Tools → Features** in the admin (requires the `Manage features` permission). From there you can:
+Go to **Tools → Features** in the admin (requires the `Manage features` permission). Each feature has a switch, and **Apply** applies every change at once, in a single update of the tenant's shell descriptor, which reloads the tenant:
 
-- Enable a feature, which also enables any feature it depends on.
-- Disable a feature, which also disables features that depend on it.
-- See each feature's category, description and dependencies.
+- Enabling a feature also enables any feature it depends on.
+- Disabling a feature also disables the enabled features that depend on it.
 
-Some features are marked as *always enabled* by their module and cannot be turned off.
+Clicking a feature shows its details beside the list: its status, its id, its module, the features it depends on and the enabled features that depend on it, and links to its documentation and to the website of its author.
+
+Some features are marked as *always enabled* by their module and cannot be turned off. The [User Manual](../../../user-manual/getting-started/features.md) describes the screen.
+
+## Documentation link
+
+A feature links to a page documenting it with the `DocumentationUrl` property of its `Feature` attribute, shown as **Documentation** in the details of the feature in **Tools → Features**, next to the **Website** of its module. Both open in a new tab. Set it on the `Module` attribute to link all the features of a module that don't declare their own:
+
+```csharp
+[assembly: Module(
+    Name = "Reviews",
+    Author = "My Company",
+    Website = "https://example.com",
+    DocumentationUrl = "https://example.com/docs/reviews"
+)]
+
+[assembly: Feature(
+    Id = "MyCompany.Reviews.Moderation",
+    Name = "Reviews Moderation",
+    Description = "Lets editors approve the reviews before they are shown.",
+    Category = "Commerce",
+    DocumentationUrl = "https://example.com/docs/reviews/moderation"
+)]
+```
+
+Only absolute `http` and `https` addresses are rendered. Every feature of Orchard Core links to the page of the documentation describing it, built from `ManifestConstants.OrchardCoreDocumentation`.
+
+## Details of a feature
+
+The page renders the details of every feature with the `FeatureDetails` partial view, in a template that the script shows in the card beside the list when a feature is selected, without another request to the server. The rows of the list are built by the display drivers of `FeatureEntry` for the `SummaryAdmin` and `SummaryAdminGrid` display types.
 
 ## Permissions
 

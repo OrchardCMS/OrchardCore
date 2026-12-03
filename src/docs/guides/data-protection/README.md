@@ -37,3 +37,10 @@ For detailed information about implementing data protection with Azure Blob Stor
 For detailed information about implementing data protection with Redis, including configuration options and persistence considerations, see:
 
 [Redis Data Protection](../../reference/modules/Redis/README.md#data-protection)
+
+## Video
+
+This video goes through a checklist for a live Orchard Core site.
+
+<!-- video:go-to-production -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nS5B2-u_T90" title="Go to Production: A Checklist for a Live Orchard Core Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
