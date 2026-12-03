@@ -386,3 +386,10 @@ The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines fo
 - Run `yarn build` to rebuild all assets.
 - Check for type mismatches in your components.
 - Verify imports use the correct path to `OpenApiClient.ts`.
+
+## Video
+
+This video documents your APIs with Swagger, ReDoc and Scalar.
+
+<!-- video:openapi-docs -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Lg82OCVQEfA" title="OpenAPI: Document Your APIs With Swagger, ReDoc and Scalar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

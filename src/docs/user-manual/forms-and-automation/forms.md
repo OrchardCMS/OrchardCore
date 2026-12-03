@@ -181,3 +181,20 @@ Anti-forgery tokens protect against forms sent from other sites; the captcha pro
 
 !!! example "See it in practice"
     [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+## Videos
+
+This video builds a contact form from widgets.
+
+<!-- video:forms-contact-form -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5vxo4KyFz7M" title="Forms: Build a Contact Form From Widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video checks what visitors type in a form.
+
+<!-- video:forms-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lPpDrQrfd4Q" title="Forms: Validate What Visitors Type" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video processes each form submission with a workflow.
+
+<!-- video:forms-workflows -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

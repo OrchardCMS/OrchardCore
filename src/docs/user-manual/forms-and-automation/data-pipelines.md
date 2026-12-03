@@ -266,3 +266,25 @@ To give these to other roles, see [Roles](../users/roles.md).
 ## Ask IT to change the limits
 
 The size of previews, how many runs execute at once, how long runs are kept, and the memory a step may use are set in the site configuration, and the list of file extensions the media library accepts too. Your developer or IT team sets these up; see the Technical Manual.
+
+## Videos
+
+This video moves and transforms your site's data with a data pipeline.
+
+<!-- video:data-pipelines-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SfQpvuozDJw" title="Data Pipelines: Move and Transform Your Site's Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content items to a CSV file.
+
+<!-- video:data-pipelines-export-csv -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOWHyGh3LYg" title="Data Pipelines: Export Content Items to a CSV File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video schedules pipeline runs and reads their history.
+
+<!-- video:data-pipelines-schedule-history -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_guef8lw1v4" title="Data Pipelines: Schedule Runs and Read the History" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video delivers pipeline files by link, email, FTP and SFTP.
+
+<!-- video:data-pipelines-destinations -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YRxPmuRFrR8" title="Data Pipelines: Deliver Files by Link, Email, FTP and SFTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
