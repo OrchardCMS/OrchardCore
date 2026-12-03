@@ -120,6 +120,26 @@ public class IntegrationManagerTests
     }
 
     [Fact]
+    public async Task ValidateAsync_ExistingIntegrationOfASingleInstanceProviderWithSeveralIntegrations_Succeeds()
+    {
+        var (manager, store) = CreateManagerWithInstanceRules();
+
+        // Integrations created before the provider became single-instance.
+        var first = await manager.NewAsync("Test.Single");
+        first.Name = "First";
+        await store.SaveAsync(first);
+
+        var second = await manager.NewAsync("Test.Single");
+        second.Name = "Second";
+        await store.SaveAsync(second);
+
+        var existing = await manager.FindByIdAsync(first.Id);
+        existing.Name = "First renamed";
+
+        Assert.True((await manager.ValidateAsync(existing)).Succeeded);
+    }
+
+    [Fact]
     public async Task ValidateAsync_SecondIntegrationOfAMultipleInstanceProvider_Succeeds()
     {
         var (manager, _) = CreateManagerWithInstanceRules();

@@ -18,7 +18,7 @@ internal sealed class IntegrationDefaults
 
     /// <summary>
     /// Gets the types of a provider the integration is the default one of, and the ones it can be made the default
-    /// one of: it's enabled, its provider is available, and the type has a default integration that isn't this one.
+    /// one of: it's enabled, its provider is available and enabled, and the type has a default integration that isn't this one.
     /// </summary>
     /// <param name="provider">The provider of the integration, or <see langword="null"/> when it isn't available.</param>
     /// <param name="integration">The integration.</param>
@@ -48,7 +48,7 @@ internal sealed class IntegrationDefaults
             {
                 defaultTypes.Add(type);
             }
-            else if (integration.IsEnabled)
+            else if (integration.IsEnabled && provider.IsEnabled)
             {
                 candidateTypes.Add(type);
             }

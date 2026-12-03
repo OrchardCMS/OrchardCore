@@ -39,6 +39,13 @@ internal sealed class SingleInstanceIntegrationHandler : IntegrationHandlerBase
 
         var integrations = await _store.GetAllAsync();
 
+        // Only a new integration is rejected, so that integrations created before the provider became single-instance
+        // can still be edited.
+        if (integrations.Any(other => other.Id == integration.Id))
+        {
+            return;
+        }
+
         if (integrations.Any(other => other.Id != integration.Id && string.Equals(other.ProviderName, integration.ProviderName, StringComparison.Ordinal)))
         {
             context.Result.Fail(new ValidationResult(

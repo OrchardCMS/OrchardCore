@@ -260,6 +260,8 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
         var featuresToDisable = _extensionManager
             .GetDependentFeatures(featureInfo.Id)
             .Where(f => enabledFeatureIds.Contains(f.Id))
+            // The features enabled with their dependencies are disabled with them, so they don't block disabling one.
+            .Where(f => !f.EnabledWithDependencies || f.Id == featureInfo.Id)
             .ToList();
 
         if (featuresToDisable.Count > 1 && !force)

@@ -68,7 +68,7 @@ msgstr ""
 
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
-msgid "No email providers are currently enabled. Please enable at least one email provider feature."
+msgid "No email integrations are available. Configure an email integration under Tools > Integrations first."
 msgstr ""
 
 #: Views/Admin/Test.cshtml

@@ -27,7 +27,6 @@
            asp-area="OrchardCore.Integrations"
            asp-route-id="@Model.Integration.Id"
            asp-route-returnUrl="@returnUrl"
-       asp-route-returnUrl="@returnUrl"
            class="dropdown-item btn-sm"
            data-title="@T["Disable Integration"]"
            data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead until it's enabled again. Continue?"] : T["The integration will no longer be used until it's enabled again. Continue?"])"
@@ -43,7 +42,6 @@
            asp-area="OrchardCore.Integrations"
            asp-route-id="@Model.Integration.Id"
            asp-route-returnUrl="@returnUrl"
-       asp-route-returnUrl="@returnUrl"
            class="dropdown-item btn-sm"
            data-url-af="UnsafeUrl">@T["Enable"]</a>
     }

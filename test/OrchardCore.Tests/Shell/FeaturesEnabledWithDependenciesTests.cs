@@ -122,6 +122,46 @@ public class FeaturesEnabledWithDependenciesTests
     }
 
     [Fact]
+    public async Task UpdateFeaturesAsync_DisablingADependencyWithoutForce_IsNotBlockedByTheFeature()
+    {
+        var extensionManager = new FakeExtensionManager(s_features);
+        var descriptorManager = new RecordingShellDescriptorManager();
+        var descriptor = Descriptor("Integrations", "Settings", "Email", "Smtp.UI", "Smtp.UI.Extra");
+
+        await InShellScopeAsync(async () =>
+        {
+            var manager = CreateFeaturesManager(extensionManager, descriptorManager);
+
+            var (disabled, enabled) = await manager.UpdateFeaturesAsync(descriptor, [Find("Integrations")], [], force: false);
+
+            Assert.Empty(enabled);
+            Assert.Equal(["Integrations", "Smtp.UI", "Smtp.UI.Extra"], disabled.Select(feature => feature.Id).Order());
+        });
+
+        Assert.Equal(["Email", "Settings"], descriptorManager.StoredFeatureIds.Order());
+    }
+
+    [Fact]
+    public async Task UpdateFeaturesAsync_DisablingADependencyWithoutForce_IsBlockedByARegularDependent()
+    {
+        var extensionManager = new FakeExtensionManager(s_features);
+        var descriptorManager = new RecordingShellDescriptorManager();
+        var descriptor = Descriptor("Integrations", "Settings", "Email", "Smtp", "Smtp.UI", "Smtp.UI.Extra");
+
+        await InShellScopeAsync(async () =>
+        {
+            var manager = CreateFeaturesManager(extensionManager, descriptorManager);
+
+            var (disabled, enabled) = await manager.UpdateFeaturesAsync(descriptor, [Find("Email")], [], force: false);
+
+            Assert.Empty(enabled);
+            Assert.Empty(disabled);
+        });
+
+        Assert.Null(descriptorManager.StoredFeatureIds);
+    }
+
+    [Fact]
     public async Task UpdateFeaturesAsync_DisablingTheFeatureByHand_IsIgnored()
     {
         var extensionManager = new FakeExtensionManager(s_features);

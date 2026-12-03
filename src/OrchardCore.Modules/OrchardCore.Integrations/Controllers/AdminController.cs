@@ -599,7 +599,7 @@ public sealed class AdminController : Controller
             ? (stores.Length == 1 ? stores[0] : null)
             : stores.FirstOrDefault(store => string.Equals(store.IntegrationType, type, StringComparison.OrdinalIgnoreCase));
 
-        if (defaultStore is null || !integration.IsEnabled)
+        if (defaultStore is null || !integration.IsEnabled || !provider.IsEnabled)
         {
             await _notifier.ErrorAsync(H["The '{0}' integration can't be the default one: only an enabled integration whose provider is available can.", integration.Name]);
 

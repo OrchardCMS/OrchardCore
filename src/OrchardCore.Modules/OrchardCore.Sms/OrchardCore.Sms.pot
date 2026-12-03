@@ -118,7 +118,7 @@ msgstr ""
 
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Sms.Views.Admin.Test"
-msgid "No SMS providers are available. Enable at least one SMS provider feature."
+msgid "No SMS integrations are available. Configure an SMS integration under Tools > Integrations first."
 msgstr ""
 
 #: Views/Admin/Test.cshtml
