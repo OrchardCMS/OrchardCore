@@ -530,9 +530,12 @@ window.addEventListener("beforeunload", (e) => {
 // Details
 // ---------------------------------------------------------------------------------------------------------------
 
-const detailsCache = new Map<string, string>();
 let selectedFeatureId: string | null = null;
-let detailsRequest = 0;
+
+// The details of every feature are rendered with the page, in a template per feature.
+function detailsTemplateOf(id: string) {
+    return document.querySelector<HTMLTemplateElement>(`template.feature-details-template[data-feature-id="${CSS.escape(id)}"]`);
+}
 
 function detailsButtonOf(id: string) {
     return document.querySelector<HTMLButtonElement>(`.feature-details-button[data-feature-id="${CSS.escape(id)}"]`);
@@ -559,10 +562,11 @@ function offcanvas() {
     return detailsPanel ? bootstrap.Offcanvas.getOrCreateInstance(detailsPanel) : null;
 }
 
-async function openDetails(id: string) {
+function openDetails(id: string) {
     const button = detailsButtonOf(id);
+    const template = detailsTemplateOf(id);
 
-    if (!button || !detailsBody || !detailsTitle) {
+    if (!button || !template || !detailsBody || !detailsTitle) {
         return;
     }
 
@@ -583,39 +587,7 @@ async function openDetails(id: string) {
         offcanvas()?.show();
     }
 
-    const request = ++detailsRequest;
-    let html = detailsCache.get(id);
-
-    if (html === undefined) {
-        detailsBody.innerHTML = `<div class="d-flex align-items-center gap-2 text-body-secondary"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>${escapeHtml(text.loading ?? "")}</div>`;
-
-        try {
-            const response = await fetch(button.dataset.detailsUrl ?? "", {
-                headers: { "X-Requested-With": "XMLHttpRequest" },
-                credentials: "same-origin",
-            });
-
-            if (!response.ok) {
-                throw new Error(response.statusText);
-            }
-
-            html = await response.text();
-            detailsCache.set(id, html);
-        } catch {
-            if (request === detailsRequest) {
-                detailsBody.innerHTML = `<div class="alert alert-danger mb-0" role="alert">${escapeHtml(text.loadError ?? "")}</div>`;
-            }
-
-            return;
-        }
-    }
-
-    // A slower answer for a feature that is no longer selected is ignored.
-    if (request !== detailsRequest) {
-        return;
-    }
-
-    detailsBody.innerHTML = html;
+    detailsBody.replaceChildren(template.content.cloneNode(true));
     detailsBody.scrollTop = 0;
     renderDetailsPending();
 }
@@ -630,7 +602,6 @@ function closeDetails() {
     rowOf(button)?.classList.remove("feature-row-selected");
 
     selectedFeatureId = null;
-    detailsRequest++;
     detailsColumn?.classList.add("d-lg-none");
     offcanvas()?.hide();
     button?.focus();

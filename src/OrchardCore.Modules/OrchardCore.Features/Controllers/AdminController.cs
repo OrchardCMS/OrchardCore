@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
@@ -103,50 +102,6 @@ public sealed class AdminController : Controller
         }
 
         return View(viewModel);
-    }
-
-    /// <summary>
-    /// Renders the details of a feature, shown beside the list when a feature is selected.
-    /// </summary>
-    [Admin("Features/{id}/Details/{tenant?}", "FeaturesDetails")]
-    public async Task<IActionResult> Details(
-        string id,
-        string tenant,
-        [FromServices] IDisplayManager<FeatureEntry> displayManager,
-        [FromServices] IUpdateModelAccessor updateModelAccessor)
-    {
-        if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
-        {
-            return Forbid();
-        }
-
-        FeatureEntry entry = null;
-
-        await ExecuteAsync(tenant, async (featureService, settings, isProxy) =>
-        {
-            var viewModel = new FeaturesViewModel
-            {
-                IsProxy = isProxy,
-                Features = await featureService.GetModuleFeaturesAsync(),
-            };
-
-            var feature = viewModel.Features.FirstOrDefault(feature => feature.Descriptor.Id == id);
-
-            if (feature != null)
-            {
-                entry = CreateEntry(viewModel, feature, feature.Descriptor.Category ?? S["Uncategorized"].Value, isProxy ? settings.Name : null);
-            }
-        });
-
-        if (entry == null)
-        {
-            return NotFound();
-        }
-
-        var shape = await displayManager.BuildDisplayAsync(entry, updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.DetailAdmin);
-
-        // A partial view renders the details without the layout, and doesn't consume the pending notifications.
-        return PartialView("FeatureDetails", shape);
     }
 
     internal static FeatureEntry CreateEntry(FeaturesViewModel viewModel, ModuleFeature feature, string category, string tenant)

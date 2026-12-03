@@ -36,22 +36,9 @@ A feature links to a page documenting it with the `DocumentationUrl` property of
 
 Only absolute `http` and `https` addresses are rendered. Every feature of Orchard Core links to the page of the documentation describing it, built from `ManifestConstants.OrchardCoreDocumentation`.
 
-## Adding to the details of a feature
+## Details of a feature
 
-The rows of the list and the details of a feature are built by display drivers of `FeatureEntry`, the `SummaryAdmin` display type for a row and the `DetailAdmin` display type for the details. A module adds a section to the details with a display driver placing its shape in the `Content` zone:
-
-```csharp
-public sealed class FeatureUsageDisplayDriver : DisplayDriver<FeatureEntry>
-{
-    public override IDisplayResult Display(FeatureEntry entry, BuildDisplayContext context)
-    {
-        return View("FeatureEntry_Usage_DetailAdmin", entry)
-            .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:20");
-    }
-}
-```
-
-The built-in sections are at positions 1 (status and description), 10 (dependencies) and 15 (technical details, with the documentation link).
+The page renders the details of every feature with the `FeatureDetails` partial view, in a template that the script shows in the card beside the list when a feature is selected, without another request to the server. The rows of the list are built by the display drivers of `FeatureEntry` for the `SummaryAdmin` and `SummaryAdminGrid` display types.
 
 ## Permissions
 

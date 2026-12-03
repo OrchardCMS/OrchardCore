@@ -46,11 +46,9 @@
       data-confirm-title="@T["Apply changes"]"
       data-confirm-enable="@T["These features will be enabled:"]"
       data-confirm-disable="@T["These features will be disabled:"]"
-      data-confirm-restart="@T["Saving applies the changes and restarts the site, which takes a few seconds."]"
+      data-confirm-restart="@T["Applying the changes restarts the site, which takes a few seconds."]"
       data-confirm-ok="@T["Apply and Restart"]"
-      data-confirm-cancel="@Localize(CommonLocalizationSources.Cancel)"
-      data-loading="@T["Loading…"]"
-      data-load-error="@T["The details of this feature could not be loaded."]">
+      data-confirm-cancel="@Localize(CommonLocalizationSources.Cancel)">
 
     <div class="row g-3 features-layout">
         <div class="col-12 col-lg features-list-column">
@@ -138,6 +136,17 @@
     </div>
 
     <div id="features-changes" class="d-none"></div>
+
+    @* The details of every feature, which the script shows in the card when the feature is selected. *@
+    @foreach (var group in Model.Groups)
+    {
+        foreach (var entry in group.List.Source?.OfType<FeatureEntry>() ?? [])
+        {
+            <template class="feature-details-template" data-feature-id="@entry.Feature.Descriptor.Id">
+                <partial name="FeatureDetails" model="entry" />
+            </template>
+        }
+    }
 
     <div class="action-bar-bottom">
         <span id="features-pending-summary" class="flex-grow-1 text-body-secondary" role="status"></span>

@@ -72,6 +72,136 @@ msgid_plural "The following features were enabled: {1}."
 msgstr[0] ""
 msgstr[1] ""
 
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "(not available)"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Always enabled"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Author"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Category"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Copied"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Copy the feature ID"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Default tenant only"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Depends on"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Disabling this feature also disables:"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Documentation"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Enabled on demand"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Feature ID"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Module"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "No enabled features."
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "No other features."
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Required by"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Technical details"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "These enabled features depend on it:"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "This dependency is not available."
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "This feature can't be enabled on its own: it is enabled with the features that depend on it, and disabled when none of them is enabled."
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "This feature can't be enabled, as some of its dependencies are not available."
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Through its dependencies:"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Uncategorized"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Version"
+msgstr ""
+
+#: Views/Admin/FeatureDetails.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.FeatureDetails"
+msgid "Website"
+msgstr ""
+
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "1 change to apply"
@@ -100,6 +230,11 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Apply changes"
+msgstr ""
+
+#: Views/Admin/Features.cshtml
+msgctxt "OrchardCore.Features.Views.Admin.Features"
+msgid "Applying the changes restarts the site, which takes a few seconds."
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -185,11 +320,6 @@ msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Hide the details"
 msgstr ""
 
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Loading…"
-msgstr ""
-
 #. Format arguments: {0}: "__NAME__"
 #: Views/Admin/Features.cshtml
 #, csharp-format
@@ -197,21 +327,11 @@ msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Required by {0}"
 msgstr ""
 
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Saving applies the changes and restarts the site, which takes a few seconds."
-msgstr ""
-
 #. Format arguments: {0}: "__VISIBLE__", totalFeatures; {1}: "__TOTAL__", totalFeatures
 #: Views/Admin/Features.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "Showing {0} of {1} features"
-msgstr ""
-
-#: Views/Admin/Features.cshtml
-msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "The details of this feature could not be loaded."
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -268,136 +388,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
 msgid "{0} changes to apply"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "(not available)"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "Depends on"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "Disabling this feature also disables:"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "No enabled features."
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "No other features."
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "Required by"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "These enabled features depend on it:"
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "This dependency is not available."
-msgstr ""
-
-#: Views/FeatureEntry.Dependencies.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Dependencies.DetailAdmin"
-msgid "Through its dependencies:"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "(opens in a new tab)"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Author"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Category"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Copied"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Copy the feature ID"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Documentation"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Feature ID"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Module"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Technical details"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Uncategorized"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Version"
-msgstr ""
-
-#: Views/FeatureEntry.Info.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Info.DetailAdmin"
-msgid "Website"
-msgstr ""
-
-#: Views/FeatureEntry.Status.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
-msgid "Always enabled"
-msgstr ""
-
-#: Views/FeatureEntry.Status.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
-msgid "Default tenant only"
-msgstr ""
-
-#: Views/FeatureEntry.Status.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
-msgid "Enabled on demand"
-msgstr ""
-
-#: Views/FeatureEntry.Status.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
-msgid "This feature can't be enabled on its own: it is enabled with the features that depend on it, and disabled when none of them is enabled."
-msgstr ""
-
-#: Views/FeatureEntry.Status.DetailAdmin.cshtml
-msgctxt "OrchardCore.Features.Views.FeatureEntry.Status.DetailAdmin"
-msgid "This feature can't be enabled, as some of its dependencies are not available."
 msgstr ""
 
 #. Format arguments: {0}: descriptor.Name
