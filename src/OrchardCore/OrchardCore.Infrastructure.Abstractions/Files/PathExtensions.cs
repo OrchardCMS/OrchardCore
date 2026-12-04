@@ -62,6 +62,8 @@ public static class PathExtensions
     /// </summary>
     public static string ResolvePath(string path)
     {
+        ArgumentNullException.ThrowIfNull(path);
+        
         if (path.Length == 0)
         {
             return path;
