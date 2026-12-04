@@ -17,6 +17,8 @@
         imported = T["Translations imported successfully."].Value,
         importFileRequired = T["Select a PO file no larger than 2 MB."].Value,
         summary = T["{0} of {1} strings shown, {2} translated"].Value,
+        oneChange = T["1 unsaved change"].Value,
+        manyChanges = T["{0} unsaved changes"].Value,
         translation = T["Translation"].Value,
         translationForCount = T["Translation for count"].Value,
     }, JOptions.CamelCase);
@@ -326,8 +328,9 @@
         </div>
     }
 
-    <div class="action-bar-bottom" v-if="!isReadOnly">
-        <span v-if="isDirty" class="badge text-bg-warning align-self-center" role="status">@T["Unsaved changes"]</span>
+    @* The class is bound by Vue so that the admin theme initializes the mounted bar, not the template, and reserves its height. *@
+    <div :class="'action-bar-bottom'" v-if="!isReadOnly">
+        <span class="flex-grow-1 text-body-secondary" role="status">{{ pendingSummary }}</span>
         <button type="button" class="btn btn-primary save" @@click="saveTranslations" :disabled="!isDirty || isSaving" title="@T["Save (Ctrl+S)"]">
             <span v-if="isSaving" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
             @Localize(CommonLocalizationSources.Save)

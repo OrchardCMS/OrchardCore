@@ -13,6 +13,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.DataLocalization",
     Name = "Data Localization",
     Description = "Provides support for data localization.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/localization/",
     Category = "Internationalization",
     Dependencies = ["OrchardCore.Localization"]
 )]
@@ -21,6 +22,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.DataLocalization.UI",
     Name = "UI Localization Overrides",
     Description = "Manages database UI translations from embedded localization catalogs.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/localization/",
     Category = "Internationalization",
     Dependencies = ["OrchardCore.DataLocalization"]
 )]

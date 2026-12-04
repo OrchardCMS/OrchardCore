@@ -97,6 +97,11 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
+msgid "1 unsaved change"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "All Categories"
 msgstr ""
 
@@ -327,11 +332,6 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Unsaved changes"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "You have read-only access to UI translations. Contact an administrator to request edit permissions."
 msgstr ""
 
@@ -355,6 +355,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "{0} of {1} strings shown, {2} translated"
+msgstr ""
+
+#. Format arguments: {0}
+#: Views/Admin/Index.cshtml
+#, csharp-format
+msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
+msgid "{0} unsaved changes"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml

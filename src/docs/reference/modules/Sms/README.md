@@ -155,3 +155,20 @@ This module provides a health check to report the status for the Twilio SMS serv
 ### Google's libphonenumber library
 
 <https://github.com/twcclegg/libphonenumber-csharp>
+
+## Videos
+
+This video sets up an SMS provider and sends a test message.
+
+<!-- video:sms-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f_C50Hp40A8" title="SMS: Configure a Provider and Send a Test Message" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps users informed in the admin, by email and by SMS.
+
+<!-- video:notifications -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NQt6iotuW8Y" title="Notifications: Keep Users Informed in the Admin, by Email and SMS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends email, SMS and notifications from your own module.
+
+<!-- video:email-sms-in-code -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WFYZg9GzPcE" title="Send Email, SMS and Notifications From Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

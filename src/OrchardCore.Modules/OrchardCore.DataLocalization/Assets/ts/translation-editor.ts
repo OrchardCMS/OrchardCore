@@ -44,6 +44,8 @@ interface TranslationMessages {
     imported: string;
     importFileRequired: string;
     summary: string;
+    oneChange: string;
+    manyChanges: string;
     translation: string;
     translationForCount: string;
 }
@@ -66,6 +68,7 @@ interface EditorInstance {
     searchQuery: string;
     categoryFilter: string;
     showMissingOnly: boolean;
+    missingEntries: Set<TranslationString>;
     autoSave: boolean;
     isDirty: boolean;
     isLoading: boolean;
@@ -87,6 +90,7 @@ interface EditorInstance {
     hasTranslation(str: TranslationString): boolean;
     hasOverride(str: TranslationString): boolean;
     hasInvalidChanges(): boolean;
+    snapshotMissing(): void;
     onTranslationChange(str: TranslationString): void;
     cancelAutoSave(): void;
     loadCulture(culture: string): Promise<boolean>;
@@ -146,6 +150,7 @@ if (editorEl) {
                 searchQuery: editorEl.dataset.search || "",
                 categoryFilter: "",
                 showMissingOnly: false,
+                missingEntries: new Set<TranslationString>(),
                 autoSave: true,
                 isDirty: false,
                 isLoading: false,
@@ -169,6 +174,15 @@ if (editorEl) {
                 }
             });
             this.$refs.importModal?.addEventListener("hidden.bs.modal", () => this.resetImport());
+        },
+        watch: {
+            // The missing entries are captured when the filter is applied, so entries being translated stay visible.
+            showMissingOnly(this: EditorInstance, value: boolean) {
+                if (value) this.snapshotMissing();
+            },
+            providers(this: EditorInstance) {
+                this.snapshotMissing();
+            },
         },
         computed: {
             filteredProviders(this: EditorInstance) {
@@ -199,6 +213,11 @@ if (editorEl) {
                     0,
                 );
             },
+            pendingSummary(this: EditorInstance) {
+                if (!this.isDirty) return "";
+                const count = this.getEntries().filter(str => str.changed).length;
+                return count === 1 ? messages.oneChange : (messages.manyChanges ?? "").replace("{0}", String(count));
+            },
             summary(this: EditorInstance & { shownCount: number; totalCount: number; translatedCount: number }) {
                 return (messages.summary ?? "")
                     .replace("{0}", String(this.shownCount))
@@ -212,7 +231,7 @@ if (editorEl) {
                 let result = strings;
 
                 if (this.showMissingOnly) {
-                    result = result.filter((s: TranslationString) => !this.hasTranslation(s));
+                    result = result.filter((s: TranslationString) => this.missingEntries.has(s));
                 }
 
                 if (this.searchQuery) {
@@ -286,6 +305,9 @@ if (editorEl) {
                 return this.isUiLocalization
                     ? this.hasOverride(str) || Boolean(str.fallback?.some(value => value?.length > 0))
                     : Boolean(str.value?.trim());
+            },
+            snapshotMissing(this: EditorInstance) {
+                this.missingEntries = new Set(this.getEntries().filter(str => !this.hasTranslation(str)));
             },
             hasOverride(this: EditorInstance, str: TranslationString) {
                 return Boolean(str.values?.every(value => value?.length > 0));
