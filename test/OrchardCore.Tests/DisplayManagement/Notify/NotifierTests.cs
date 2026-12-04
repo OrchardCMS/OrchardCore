@@ -28,6 +28,19 @@ public class NotifierTests
         Assert.Equal(8000, entry.DismissalMilliseconds);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData(0)]
+    public async Task SuccessAsync_OutMilliseconds_NullOrZeroConfigured_DoesNotAutoDismiss(int? configured)
+    {
+        var notifier = CreateNotifier(new NotifierOptions { SuccessDismissalMilliseconds = configured });
+
+        await notifier.SuccessAsync(new LocalizedHtmlString("Saved", "Saved"));
+
+        var entry = Assert.Single(notifier.List());
+        Assert.Null(entry.DismissalMilliseconds);
+    }
+
     [Fact]
     public async Task SuccessAsync_Milliseconds_WinsOverConfiguredDefault()
     {

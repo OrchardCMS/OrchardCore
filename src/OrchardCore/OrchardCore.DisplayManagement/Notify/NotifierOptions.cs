@@ -21,7 +21,8 @@ public class NotifierOptions
     /// <summary>
     /// The auto-dismiss delay, in milliseconds, of the success notifications added without a delay of their own,
     /// e.g. with <see cref="NotifierExtensions.SuccessAsync(INotifier, Microsoft.AspNetCore.Mvc.Localization.LocalizedHtmlString)"/>.
-    /// <c>0</c>, the default, keeps them displayed until the user closes them, so that everyone has the time to read them.
+    /// When <see langword="null"/>, the default, or <c>0</c>, they stay displayed until the user closes them, so that
+    /// everyone has the time to read them.
     /// </summary>
-    public int SuccessDismissalMilliseconds { get; set; }
+    public int? SuccessDismissalMilliseconds { get; set; }
 }

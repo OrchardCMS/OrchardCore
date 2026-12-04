@@ -27,7 +27,7 @@ public class NotifierOptionsConfigurationTests
 
         var options = Configure(new NotifierOptions { SuccessDismissalMilliseconds = 5000 }, site);
 
-        Assert.Equal(0, options.SuccessDismissalMilliseconds);
+        Assert.Null(options.SuccessDismissalMilliseconds);
     }
 
     [Fact]

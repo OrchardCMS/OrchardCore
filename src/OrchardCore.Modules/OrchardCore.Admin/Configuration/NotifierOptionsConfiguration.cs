@@ -27,9 +27,10 @@ public sealed class NotifierOptionsConfiguration : IConfigureOptions<NotifierOpt
     {
         var settings = _siteService.GetSettings<AdminSettings>();
 
-        if (settings.SuccessNotificationDismissalMilliseconds.HasValue)
+        // An empty setting inherits the configured value, and 0 keeps the notifications displayed.
+        if (settings.SuccessNotificationDismissalMilliseconds is { } milliseconds)
         {
-            options.SuccessDismissalMilliseconds = settings.SuccessNotificationDismissalMilliseconds.Value;
+            options.SuccessDismissalMilliseconds = milliseconds > 0 ? milliseconds : null;
         }
     }
 }
