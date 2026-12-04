@@ -121,6 +121,8 @@ reCAPTCHA is a free Google service that asks visitors to prove they are not robo
 4. Type the **Site key** and the **Secret key**.
 5. Click **Save**.
 
+![The editor of the Google reCAPTCHA integration, with its name and enabled state in the General card and the site key and secret key in the Keys card](images/recaptcha-integration.webp)
+
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The name of the integration. |

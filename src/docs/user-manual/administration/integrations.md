@@ -11,7 +11,7 @@ An **integration** connects the site to an external service, for example an SMTP
 
 Most services have a single integration: you configure it once, and change it later. A few services can have several integrations, called instances: SMTP, for example, can have one mail server for password resets and another one for newsletters. Each integration can be turned off on its own, without losing its settings. A service that does several things, such as sending both email and text messages, is listed under each kind, and its integration works for all of them.
 
-![The Integrations page, listing two SMTP integrations and a Twilio integration with their type, provider and state, the Default badges of the default email and SMS integrations, and the Type filter in the toolbar](images/integrations.webp)
+![The Integrations page, listing SMTP with two instances, Twilio with its Support SMS integration and Google reCAPTCHA, with their kind and state, the Default badges of the default email and SMS services, and the Type filter in the toolbar](images/integrations.webp)
 
 | | |
 | --- | --- |
@@ -37,7 +37,7 @@ Get the connection details, such as server names, accounts, keys and passwords, 
 6. Fill in the settings of the service. Each service has its own, described on its page: [Email](../settings/email.md), [SMS](../settings/sms.md) and [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha).
 7. Click **Save**.
 
-![The Configure Integrations dialog, with the kinds of services on the left and the email and SMS services grouped by kind](images/add-integration.webp)
+![The Configure Integrations dialog, with the kinds of services on the left, and the email and SMS services grouped by kind, each with a Configure button and SMTP and Twilio marked as already configured](images/add-integration.webp)
 
 The first email integration you turn on becomes the site's default email integration, and the first SMS integration its default SMS integration. If you save with a mistake, such as a phone number that isn't valid, fix it and save again: the passwords and tokens you typed are kept.
 
@@ -53,6 +53,8 @@ A service that can have several integrations, such as SMTP, has a page listing t
 
 1. Open **Tools → Integrations**.
 2. Click **Manage** on the row of the service, or click its name.
+
+![The SMTP Instances page, listing the Primary SMTP instance, enabled and the default one, and the disabled Newsletter SMTP instance, with Add Instance in the toolbar](images/smtp-instances.webp)
 
 On this page, **Add Instance** adds an integration, and the actions of each instance are **Edit**, **Set as Default**, **Disable** (or **Enable**) and **Delete**. To turn several instances on or off at once, or to delete them, tick them, then choose **Enable**, **Disable** or **Delete** in the bulk actions list.
 
@@ -70,7 +72,7 @@ The **Type** list also filters the integrations set up by your IT team.
 3. Change the settings.
 4. Click **Save**.
 
-![The editor of an SMTP integration, with its name and enabled state in the General card, the sender in the Sender card and the server settings in the Network delivery card](images/smtp-integration.webp)
+![The editor of the Primary SMTP instance, with its name and enabled state in the General card, the sender in the Sender card and the server settings in the Network delivery card](images/smtp-integration.webp)
 
 Changes apply right away, without restarting the site.
 
