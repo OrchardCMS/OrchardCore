@@ -58,10 +58,15 @@ public static class PathExtensions
     }
 
     /// <summary>
-    /// Resolves relative segments in a path.
+    /// Resolves relative segments in a path. An empty path is returned unchanged.
     /// </summary>
     public static string ResolvePath(string path)
     {
+        if (path.Length == 0)
+        {
+            return path;
+        }
+
         var isWindows = OperatingSystem.IsWindows();
         
         // Normalize paths on Windows.
