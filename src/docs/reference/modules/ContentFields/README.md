@@ -883,3 +883,8 @@ This video relates content items to each other and to users with the Content Pic
 
 <!-- video:content-picker-fields -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6a2SSz2Ky60" title="Content Picker and User Picker Fields: Relate Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a content field with its editor and settings.
+
+<!-- video:content-field-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iC5NxHSDZdE" title="Write a Content Field With Its Editor and Settings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

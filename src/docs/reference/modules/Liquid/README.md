@@ -1327,7 +1327,7 @@ public static class ProductLinkTag
 Copyright (c) 2017 Sebastien Ros  
 MIT License
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -1345,3 +1345,8 @@ This video adds content that runs Liquid templates with the Liquid part and the 
 
 <!-- video:liquid-part-and-field -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/VEhtOhVEmu8" title="Liquid Part and Liquid Field: Content That Runs Templates" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a Liquid filter.
+
+<!-- video:liquid-filter-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kxuKS2Eegeg" title="Write a Liquid Filter" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
