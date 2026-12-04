@@ -141,3 +141,10 @@ When you are happy with your `CSPROJ` item lists, then you may comment out the c
 In this article we described how to leverage _Orchard Core_ `CSPROJ` _item lists_ and _properties_ in order to enrich and get the absolute most from your authoring experience.
 
 Happy coding!
+
+## Video
+
+This video sets a module's metadata in its project file.
+
+<!-- video:csproj-module-metadata -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YSItej8Z2Ys" title="Module Metadata in Your Project File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
