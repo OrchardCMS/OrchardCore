@@ -53,6 +53,7 @@ public sealed class ThemeFeaturesProvider : FeaturesProviderBase
             DefaultTenantOnly = moduleInfo.DefaultTenantOnly,
             IsAlwaysEnabled = moduleInfo.IsAlwaysEnabled,
             EnabledByDependencyOnly = moduleInfo.EnabledByDependencyOnly,
+            EnabledWithDependencies = moduleInfo.EnabledWithDependencies,
         };
 
         var mainFeatureInfo = BuildFeature(mainContext, ctx => new ThemeFeatureInfo(
@@ -67,7 +68,8 @@ public sealed class ThemeFeaturesProvider : FeaturesProviderBase
             ctx.FeatureAfterDependencyIds,
             ctx.DefaultTenantOnly,
             ctx.IsAlwaysEnabled,
-            ctx.EnabledByDependencyOnly));
+            ctx.EnabledByDependencyOnly,
+            ctx.EnabledWithDependencies));
 
         return [mainFeatureInfo];
     }
@@ -86,7 +88,8 @@ public sealed class ThemeFeaturesProvider : FeaturesProviderBase
             string[] after,
             bool defaultTenantOnly,
             bool isAlwaysEnabled,
-            bool enabledByDependencyOnly)
+            bool enabledByDependencyOnly,
+            bool enabledWithDependencies)
         {
             Id = id;
             Name = name;
@@ -100,6 +103,7 @@ public sealed class ThemeFeaturesProvider : FeaturesProviderBase
             DefaultTenantOnly = defaultTenantOnly;
             IsAlwaysEnabled = isAlwaysEnabled;
             EnabledByDependencyOnly = enabledByDependencyOnly;
+            EnabledWithDependencies = enabledWithDependencies;
         }
 
         public string Id { get; }
@@ -114,5 +118,6 @@ public sealed class ThemeFeaturesProvider : FeaturesProviderBase
         public string[] After { get; }
         public bool IsAlwaysEnabled { get; }
         public bool EnabledByDependencyOnly { get; }
+        public bool EnabledWithDependencies { get; }
     }
 }

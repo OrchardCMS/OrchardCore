@@ -1,0 +1,7 @@
+@model IntegrationSummaryViewModel
+
+<a asp-action="Edit"
+   asp-controller="Admin"
+   asp-area="OrchardCore.Integrations"
+   asp-route-id="@Model.Integration.Id"
+   class="btn btn-primary btn-sm">@(Model.Integration.IsReadOnly ? T["View"] : T["Edit"])</a>

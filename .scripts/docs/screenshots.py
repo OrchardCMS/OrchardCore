@@ -154,13 +154,10 @@ SHOTS = [
     {"file": "settings/images/general.webp", "path": "/Admin/Settings/general"},
     {"file": "settings/images/admin-settings.webp", "path": "/Admin/Settings/admin"},
     {"file": "settings/images/debugging.webp", "path": "/Admin/Settings/debugging"},
-    {"file": "settings/images/email.webp", "path": "/Admin/Settings/email"},
     {"file": "settings/images/email-test.webp", "path": "/Admin/Email/Test"},
-    {"file": "settings/images/sms.webp", "path": "/Admin/Settings/sms"},
     {"file": "settings/images/sms-test.webp", "path": "/Admin/sms/test"},
     {"file": "settings/images/security-headers.webp", "path": "/Admin/Settings/SecurityHeaders"},
     {"file": "settings/images/cors.webp", "path": "/Admin/Cors"},
-    {"file": "settings/images/recaptcha.webp", "path": "/Admin/Settings/recaptcha"},
     {"file": "settings/images/rate-limits.webp", "path": "/Admin/RateLimits"},
     {"file": "settings/images/reverse-proxy.webp", "path": "/Admin/Settings/ReverseProxy"},
     {"file": "settings/images/google-analytics.webp", "path": "/Admin/Settings/OrchardCore.Google.Analytics"},
@@ -182,6 +179,16 @@ SHOTS = [
     {"file": "administration/images/remote-clients.webp", "path": "/Admin/Deployment/RemoteClient/Index"},
     {"file": "administration/images/remote-instances.webp", "path": "/Admin/Deployment/RemoteInstance/Index"},
     {"file": "administration/images/tenants.webp", "path": "/Admin/Tenants"},
+    # Integrations, with the Email and SMS features on and four integrations: 'Primary SMTP' (an SMTP server with
+    # credentials, the default email integration), 'Newsletter SMTP' (disabled), 'Support SMS' (a Twilio account, the
+    # default SMS integration) and 'Google reCAPTCHA' (with a site key and a secret key).
+    {"file": "administration/images/integrations.webp", "path": "/Admin/integrations"},
+    {"file": "administration/images/add-integration.webp", "path": "/Admin/integrations",
+     "steps": [("click", "button[data-bs-target='#modalAddIntegration']"), ("wait", 500)]},
+    {"file": "administration/images/smtp-instances.webp", "path": "/Admin/integrations/provider/OrchardCore.Email.Smtp"},
+    {"file": "administration/images/smtp-integration.webp", "path": "/Admin/integrations/provider/OrchardCore.Email.Smtp",
+     "steps": [("follow", "a:has-text('Primary SMTP')")], "full_page": True},
+    {"file": "settings/images/recaptcha-integration.webp", "path": "/Admin/integrations/configure/OrchardCore.ReCaptcha"},
     {"file": "administration/images/create-tenant.webp", "path": "/Admin/Tenants/Create"},
     {"file": "administration/images/feature-profiles.webp", "path": "/Admin/TenantFeatureProfiles"},
     # Technical Manual: Secrets. Needs a secret to list and edit.

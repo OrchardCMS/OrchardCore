@@ -1,0 +1,57 @@
+@model IntegrationInstancesViewModel
+
+<zone Name="Title">
+    <breadcrumb name="IntegrationsInstances" title="@T["{0} Instances", Model.Provider.DisplayName]">
+        <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+@* The form is necessary to generate an antiforgery token for the bulk and row actions. *@
+<form asp-action="Instances" asp-route-providerName="@Model.Provider.Name" method="post" class="no-multisubmit bulk-select-list" data-checkbox-name="itemIds" data-bulk-action-name="Options.BulkAction" data-selected-text="@T["selected"]">
+    <input type="submit" name="submit.Filter" id="submitFilter" class="visually-hidden" />
+    <input asp-for="Options.BulkAction" type="hidden" />
+    <input type="submit" name="submit.BulkAction" class="visually-hidden" />
+
+    <div class="card text-bg-theme mb-3 position-sticky action-bar">
+        <div class="card-body">
+            <div class="row gx-2">
+                <div class="col">
+                    <div class="input-group">
+                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                @if (Model.Provider.AllowMultipleInstances)
+                {
+                    <div class="col-auto">
+                        <a class="btn btn-secondary create" role="button" asp-action="Create" asp-route-providerName="@Model.Provider.Name">@T["Add Instance"]</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Provider.Description))
+    {
+        <p class="hint">@Model.Provider.Description</p>
+    }
+
+    @* The integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
+    <admin-list name="IntegrationInstances" context="Model.List"
+                bulk-actions="Model.Options.BulkActions"
+                empty-message="@T["<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add Instance</strong> to configure one."]">
+        <admin-list-list item-css-class="list-group-item" />
+        <admin-list-grid>
+            <admin-list-column type="Select" />
+            <admin-list-column name="Name" position="20" title="@T["Name"]" />
+            <admin-list-column name="Status" position="40" title="@T["Status"]" width="auto" />
+            <admin-list-column type="Actions" title="@T["Actions"]" />
+        </admin-list-grid>
+    </admin-list>
+
+    <div id="list-alert" class="alert alert-info my-3 d-none text-center" role="alert">
+        @T["Your search returned no results."]
+    </div>
+</form>
+
+<script asp-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.min.js" debug-src="~/OrchardCore.Integrations/Scripts/integrations-admin-index/integrations-admin-index.js" at="Foot" type="module"></script>

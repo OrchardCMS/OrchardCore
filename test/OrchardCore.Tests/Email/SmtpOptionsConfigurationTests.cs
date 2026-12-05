@@ -3,13 +3,10 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using Moq;
 using OrchardCore.Email;
 using OrchardCore.Email.Smtp.Services;
-using OrchardCore.Entities;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
-using OrchardCore.Settings;
 
 namespace OrchardCore.Tests.Email;
 
@@ -20,7 +17,7 @@ public class SmtpOptionsConfigurationTests
     [InlineData("/Outbound", "Outbound")]
     [InlineData("Outbound", "Outbound")]
     [InlineData("Email/Outbound", "Email\\Outbound")]
-    public void Configure_Default_ResolvesPickupDirectoryLocationUnderDefaultTenantBase(string pickupDirectoryLocation, string expectedRelativePath)
+    public async Task Configure_Default_ResolvesPickupDirectoryLocationUnderDefaultTenantBase(string pickupDirectoryLocation, string expectedRelativePath)
     {
         var appDataPath = GetRootedPath("App", "App_Data");
         var shellSettings = new ShellSettings
@@ -32,9 +29,7 @@ public class SmtpOptionsConfigurationTests
             shellSettings,
             pickupDirectoryLocation: pickupDirectoryLocation);
 
-        var options = new SmtpOptions();
-
-        sut.Configure(options);
+        var options = await sut.CreateAsync();
 
         var expectedBasePath = Path.GetFullPath(Path.Combine(appDataPath, "Sites", shellSettings.Name, "Emails"));
         var expectedPath = string.IsNullOrEmpty(expectedRelativePath)
@@ -46,7 +41,7 @@ public class SmtpOptionsConfigurationTests
     }
 
     [Fact]
-    public void Configure_Default_UsesConfiguredPickupDirectoryLocationBaseWithFluidTokens()
+    public async Task Configure_Default_UsesConfiguredPickupDirectoryLocationBaseWithFluidTokens()
     {
         var appDataPath = GetRootedPath("App", "App_Data");
         var shellSettings = new ShellSettings
@@ -62,9 +57,7 @@ public class SmtpOptionsConfigurationTests
                 ["Email:Smtp:PickupDirectoryLocationBase"] = @"{{ AppData }}\Drops\{{ ShellSettings.Name }}",
             });
 
-        var options = new SmtpOptions();
-
-        sut.Configure(options);
+        var options = await sut.CreateAsync();
 
         var expectedBasePath = Path.GetFullPath(Path.Combine(appDataPath, "Drops", shellSettings.Name));
         Assert.Equal(expectedBasePath, options.PickupDirectoryLocationBase);
@@ -74,7 +67,7 @@ public class SmtpOptionsConfigurationTests
     [Theory]
     [InlineData("OrchardCore_Email_Smtp:PickupDirectoryLocationBase")]
     [InlineData("OrchardCore_Email:PickupDirectoryLocationBase")]
-    public void Configure_LegacySection_UsesConfiguredPickupDirectoryLocationBase(string key)
+    public async Task Configure_LegacySection_UsesConfiguredPickupDirectoryLocationBase(string key)
     {
         var appDataPath = GetRootedPath("App", "App_Data");
         var shellSettings = new ShellSettings
@@ -90,15 +83,13 @@ public class SmtpOptionsConfigurationTests
                 [key] = @"{{ AppData }}\Legacy",
             });
 
-        var options = new SmtpOptions();
-
-        sut.Configure(options);
+        var options = await sut.CreateAsync();
 
         Assert.Equal(Path.GetFullPath(Path.Combine(appDataPath, "Legacy")), options.PickupDirectoryLocationBase);
     }
 
     [Fact]
-    public void Configure_BothSections_SectionPickupDirectoryLocationBaseWins()
+    public async Task Configure_BothSections_SectionPickupDirectoryLocationBaseWins()
     {
         var appDataPath = GetRootedPath("App", "App_Data");
         var shellSettings = new ShellSettings
@@ -115,9 +106,7 @@ public class SmtpOptionsConfigurationTests
                 ["Email:Smtp:PickupDirectoryLocationBase"] = @"{{ AppData }}\Current",
             });
 
-        var options = new SmtpOptions();
-
-        sut.Configure(options);
+        var options = await sut.CreateAsync();
 
         Assert.Equal(Path.GetFullPath(Path.Combine(appDataPath, "Current")), options.PickupDirectoryLocationBase);
     }
@@ -129,7 +118,7 @@ public class SmtpOptionsConfigurationTests
     [InlineData("Email\\..\\Shared")]
     [InlineData("C:\\Emails")]
     [InlineData("\\\\server\\share\\Emails")]
-    public void Configure_DisablesPickupDirectoryOutsideConfiguredBase_Succeeds(string pickupDirectoryLocation)
+    public async Task Configure_DisablesPickupDirectoryOutsideConfiguredBase_Succeeds(string pickupDirectoryLocation)
     {
         var appDataPath = GetRootedPath("App", "App_Data");
         var shellSettings = new ShellSettings
@@ -141,9 +130,7 @@ public class SmtpOptionsConfigurationTests
             shellSettings,
             pickupDirectoryLocation: pickupDirectoryLocation);
 
-        var options = new SmtpOptions();
-
-        sut.Configure(options);
+        var options = await sut.CreateAsync();
 
         Assert.Null(options.PickupDirectoryLocationBase);
         Assert.Null(options.PickupDirectoryLocation);
@@ -242,31 +229,24 @@ public class SmtpOptionsConfigurationTests
         Assert.True(options.IsEnabled);
     }
 
-    private static SmtpOptionsConfiguration CreateSut(
+    private static Sut CreateSut(
         string appDataPath,
         ShellSettings shellSettings,
         string pickupDirectoryLocation,
         IDictionary<string, string> shellConfigurationValues = null)
     {
-        var site = new SiteSettings();
-        site.Put(new SmtpSettings
+        var settings = new SmtpSettings
         {
             DefaultSender = "admin@example.com",
             DeliveryMethod = SmtpDeliveryMethod.SpecifiedPickupDirectory,
             PickupDirectoryLocation = pickupDirectoryLocation,
-        });
-
-        var siteService = new Mock<ISiteService>();
-        siteService
-            .Setup(x => x.GetSiteSettingsAsync())
-            .ReturnsAsync(site);
+        };
 
         var shellConfiguration = new ShellConfiguration(new ConfigurationBuilder()
             .AddInMemoryCollection(shellConfigurationValues ?? new Dictionary<string, string>())
             .Build());
 
-        return new SmtpOptionsConfiguration(
-            siteService.Object,
+        var factory = new SmtpIntegrationOptionsFactory(
             new FluidParser(),
             shellConfiguration,
             Options.Create(new ShellOptions
@@ -276,7 +256,15 @@ public class SmtpOptionsConfigurationTests
             shellSettings,
             new EphemeralDataProtectionProvider(),
             new ServiceCollection().BuildServiceProvider(),
-            NullLogger<SmtpOptionsConfiguration>.Instance);
+            NullLogger<SmtpIntegrationOptionsFactory>.Instance);
+
+        return new Sut(factory, settings);
+    }
+
+    private sealed record Sut(SmtpIntegrationOptionsFactory Factory, SmtpSettings Settings)
+    {
+        public Task<SmtpOptions> CreateAsync()
+            => Factory.CreateAsync(Settings, isEnabled: true);
     }
 
     private static string GetRootedPath(params string[] segments)

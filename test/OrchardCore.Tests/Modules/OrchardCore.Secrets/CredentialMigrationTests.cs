@@ -21,10 +21,6 @@ public class CredentialMigrationTests
         "Microsoft",
         "TwitterConsumer",
         "TwitterAccessToken",
-        "Twilio",
-        "AzureSms",
-        "AzureEmail",
-        "Smtp",
         "OpenIdClient",
         "AzureAI",
     ];
@@ -42,7 +38,6 @@ public class CredentialMigrationTests
     [InlineData("OpenId.SigningCertificate", global::OrchardCore.OpenId.OpenIdConstants.SecretNames.SigningCertificate)]
     [InlineData("OpenId.EncryptionCertificate", global::OrchardCore.OpenId.OpenIdConstants.SecretNames.EncryptionCertificate)]
     [InlineData("AzureAISearch.ApiKey", global::OrchardCore.AzureAI.AzureAISearchConstants.SecretNames.ApiKey)]
-    [InlineData("Smtp.Password", global::OrchardCore.Email.Smtp.Services.SmtpOptionsConfiguration.PasswordSecretName)]
     public void DefaultSecretNames_PreservePersistedValues(string expected, string actual)
     {
         Assert.Equal(expected, actual);
@@ -180,10 +175,6 @@ public class CredentialMigrationTests
         "Microsoft" => new(typeof(global::OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver), "MicrosoftAccountSettings", "AppSecret", "AppSecretSecretName", global::OrchardCore.Microsoft.Authentication.MicrosoftAuthenticationConstants.Features.MicrosoftAccount, null),
         "TwitterConsumer" => new(typeof(global::OrchardCore.Twitter.Drivers.TwitterSecretMigrationDisplayDriver), "TwitterSettings", "ConsumerSecret", "ConsumerSecretSecretName", global::OrchardCore.Twitter.TwitterConstants.Features.Twitter, ".ConsumerSecret"),
         "TwitterAccessToken" => new(typeof(global::OrchardCore.Twitter.Drivers.TwitterSecretMigrationDisplayDriver), "TwitterSettings", "AccessTokenSecret", "AccessTokenSecretSecretName", global::OrchardCore.Twitter.TwitterConstants.Features.Twitter, ".AccessTokenSecret"),
-        "Smtp" => new(typeof(global::OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver), "SmtpSettings", "Password", "PasswordSecretName", global::OrchardCore.Email.Smtp.Services.SmtpOptionsConfiguration.ProtectorName, null),
-        "Twilio" => new(typeof(global::OrchardCore.Sms.Drivers.TwilioSecretMigrationDisplayDriver), "TwilioSettings", "AuthToken", "AuthTokenSecretName", global::OrchardCore.Sms.Services.TwilioSmsProvider.ProtectorName, null),
-        "AzureSms" => new(typeof(global::OrchardCore.Sms.Azure.Drivers.AzureSmsSecretMigrationDisplayDriver), "AzureSmsSettings", "ConnectionString", "ConnectionStringSecretName", global::OrchardCore.Sms.Azure.Services.AzureSmsOptionsConfiguration.ProtectorName, null),
-        "AzureEmail" => new(typeof(global::OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver), "AzureEmailSettings", "ConnectionString", "ConnectionStringSecretName", global::OrchardCore.Email.Services.AzureEmailOptionsConfiguration.ProtectorName, null),
         "AzureAI" => new(typeof(global::OrchardCore.AzureAI.Drivers.AzureAISearchSecretMigrationDisplayDriver), "AzureAISearchDefaultSettings", "ApiKey", "ApiKeySecretName", global::OrchardCore.AzureAI.Services.AzureAISearchDefaultOptionsConfigurations.ProtectorName, null),
         "OpenIdClient" => new(typeof(global::OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver), "OpenIdClientSettings", "ClientSecret", "ClientSecretSecretName", "OpenIdClientConfiguration", null),
         _ => throw new ArgumentOutOfRangeException(nameof(integration)),

@@ -27,7 +27,7 @@ This page is the full reference for forms. For a step-by-step walkthrough, see [
 A form is made of three things:
 
 1. **A Form widget.** It holds the other widgets and says where the visitor's answers go when they click the button (its **Action**).
-2. **Form element widgets** inside it: **Label**, **Input**, **Text Area**, **Select**, **Button**, and, to show errors, **Validation** and **Validation Summary**. With the **ReCaptcha** feature on, there is also a **Re Captcha** widget.
+2. **Form element widgets** inside it: **Label**, **Input**, **Text Area**, **Select**, **Button**, and, to show errors, **Validation** and **Validation Summary**. With the **Google reCAPTCHA** integration configured, there is also a **Re Captcha** widget.
 3. **Something that receives the answers.** Usually a workflow that starts with an **Http Request Event**: the form sends the answers to the workflow's address, and the workflow checks them, sends an email, and sends the visitor to another page. See [Workflows](workflows.md).
 
 Each field has an **HTML Name**. It's the name the workflow uses to read what the visitor typed in that field, for example `Email`.
@@ -46,7 +46,7 @@ These are all the widgets the Forms feature adds. Each one is a widget, so you a
 | **Button** | The button that sends (or resets) the form. |
 | **Validation** | Shows the error message of one field, where you place it. |
 | **Validation Summary** | Shows all the errors of the form in one list, usually at the top. |
-| **Re Captcha** | A "I'm not a robot" check. Needs the **ReCaptcha** feature (`OrchardCore.ReCaptcha`). |
+| **Re Captcha** | A "I'm not a robot" check. Needs the **Google reCAPTCHA** integration (`OrchardCore.ReCaptcha`). |
 
 ### Form
 
@@ -173,7 +173,7 @@ The **Action** of a Form widget can be any URL, not only a workflow's: a page of
 
 ## Protect a form from robots
 
-1. Ask your administrator to turn on the **ReCaptcha** feature and to fill in **Settings > Security > reCaptcha** (see [Security settings](../settings/security.md)).
+1. Ask your administrator to configure the **Google reCAPTCHA** integration in **Tools → Integrations** (see [Security settings](../settings/security.md#protect-sign-in-and-forms-with-recaptcha)).
 2. Add a **Re Captcha** widget to the form, before the button.
 3. In the workflow, add a **Validate ReCaptcha Task** before the **Validate Form Task**.
 

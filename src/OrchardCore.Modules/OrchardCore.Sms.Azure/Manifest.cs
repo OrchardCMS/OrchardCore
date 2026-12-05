@@ -1,4 +1,7 @@
+using OrchardCore.Integrations;
 using OrchardCore.Modules.Manifest;
+using OrchardCore.Sms;
+using OrchardCore.Sms.Azure;
 
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
@@ -7,13 +10,32 @@ using OrchardCore.Modules.Manifest;
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
+// The editor of the integrations is available as soon as SMS integrations can be configured, while the provider is
+// only enabled once an integration is saved.
 [assembly: Feature(
-    Name = "Azure Communication Services SMS",
-    Id = "OrchardCore.Sms.Azure",
-    Description = "Enables the ability to send SMS messages through Azure Communication Services (ACS).",
+    Id = AzureSmsConstants.UIFeatureId,
+    Name = "Azure Communication Services SMS Integration UI",
+    Description = "Lets you configure the Azure Communication Services SMS integration from Tools > Integrations.",
+    Category = "Communication",
+    EnabledWithDependencies = true,
     Dependencies =
     [
-        "OrchardCore.Sms",
-    ],
-    Category = "Communication"
+        IntegrationConstants.FeatureId,
+        SmsConstants.FeatureId,
+    ]
+)]
+
+[assembly: IntegrationProvider(
+    Id = AzureSmsConstants.ProviderName,
+    Name = "Azure Communication Services SMS",
+    Description = "Sends SMS messages through Azure Communication Services (ACS).",
+    IntegrationTypes = [SmsConstants.IntegrationType],
+    Icon = "fa-brands fa-microsoft",
+    Category = "Communication",
+    Dependencies =
+    [
+        SmsConstants.FeatureId,
+        IntegrationConstants.FeatureId,
+        AzureSmsConstants.UIFeatureId,
+    ]
 )]

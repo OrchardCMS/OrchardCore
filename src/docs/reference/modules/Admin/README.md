@@ -741,6 +741,7 @@ The columns of a list are declared in its rendering view.
 | `FeatureProfiles` | `FeatureProfileEntry` | `OrchardCore.Tenants` |
 | `Features` | `FeatureEntry` | `OrchardCore.Features` |
 | `Indexes` | `IndexProfile` | `OrchardCore.Indexing` |
+| `Integrations` | `Integration` | `OrchardCore.Integrations` |
 | `Layers` | `Layer` | `OrchardCore.Layers` |
 | `ListPartContents` | `ListPartAdminListEntry` | `OrchardCore.Lists` |
 | `MediaProfiles` | `MediaProfileEntry` | `OrchardCore.Media` |

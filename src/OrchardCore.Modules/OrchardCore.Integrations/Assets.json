@@ -1,0 +1,9 @@
+[
+  {
+    "action": "parcel",
+    "name": "integrations-admin-index",
+    "source": "Assets/ts/integrations-admin-index.ts",
+    "dest": "wwwroot/Scripts/integrations-admin-index/",
+    "tags": [ "integrations", "js" ]
+  }
+]

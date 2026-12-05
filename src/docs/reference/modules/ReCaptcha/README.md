@@ -2,12 +2,29 @@
 
 The OrchardCore.ReCaptcha module can be used to prevent robots from abusing your OrchardCore website.
 
-There are four features in the module:
-
 ## Configuration
 
-In order to activate the ReCaptcha feature, you have to create an account with Google and enter the secret and site key in the Admin section.
-You can sign up here: <https://developers.google.com/recaptcha/>
+Google reCAPTCHA is an [integration](../Integrations/README.md) provider of the `Captcha` type, with a single integration. Create an account with Google to get a site key and a secret key (<https://developers.google.com/recaptcha/>), then configure the **Google reCAPTCHA** integration from **Tools → Integrations**: **Configure Integrations**, then **Configure** under **Google reCAPTCHA**. See [Security](../../../user-manual/settings/security.md#protect-sign-in-and-forms-with-recaptcha) in the User Manual.
+
+The module has these features:
+
+| Feature | Description |
+| --- | --- |
+| **Google reCAPTCHA Integration UI** (`OrchardCore.ReCaptcha.UI`) | Hidden, enabled with the **Integrations** feature (`EnabledWithDependencies`). Exposes the `Captcha` integration type, the editor of the reCAPTCHA integration and the description of its secret key. |
+| **Google reCAPTCHA** (`OrchardCore.ReCaptcha`) | The integration provider, not listed on the Features page. Registers the reCAPTCHA services, the `reCaptcha` tag helper and shape, and reads `ReCaptchaSettings` from the enabled reCAPTCHA integration. It's enabled when the integration is saved, or as a dependency of **ReCaptcha Users**. |
+| **ReCaptcha Users** (`OrchardCore.ReCaptcha.Users`) | Protects the login, registration, forgot password and reset password forms. |
+
+The settings of the integration are stored as `ReCaptchaSettings`:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `SiteKey` | String | The reCAPTCHA site key. **Required.** |
+| `SecretKey` | String | The reCAPTCHA secret key, protected with Data Protection (purpose `OrchardCore.ReCaptcha.SecretKey`), and written in clear text in the configuration or in a recipe. **Required** unless `SecretKeySecretName` is set. |
+| `SecretKeySecretName` | String | The name of a [secret](../Secrets/README.md) holding the secret key, used instead of `SecretKey`. The suggested name is `ReCaptcha.{Integration}.SecretKey`. |
+| `ReCaptchaScriptUri` | String | The URI of the reCAPTCHA JavaScript file. Defaults to `https://www.google.com/recaptcha/api.js`. |
+| `ReCaptchaApiUri` | String | The URI of the reCAPTCHA verification API. Defaults to `https://www.google.com/recaptcha/api/`. |
+
+The options refresh, without reloading the tenant, when the integration is saved, enabled, disabled or deleted. Read them with `IOptionsMonitor<ReCaptchaSettings>`: the secret key of the options is the clear value.
 
 ### Users protection
 
@@ -61,32 +78,59 @@ Display for a reCaptcha challenge if the service is configured.
 
 ## Recipe Configuration
 
-reCAPTCHA settings can be configured using the `Settings` recipe step:
+The reCAPTCHA integration is created, or updated when it exists, with the `Integrations` recipe step, see [Integrations](../Integrations/README.md#recipes):
 
 ```json
 {
   "steps": [
     {
-      "name": "settings",
-      "ReCaptchaSettings": {
-        "SiteKey": "your-site-key",
-        "SecretKey": "your-secret-key"
-      }
+      "name": "Integrations",
+      "Integrations": [
+        {
+          "Name": "Google reCAPTCHA",
+          "ProviderName": "OrchardCore.ReCaptcha",
+          "IsEnabled": true,
+          "Properties": {
+            "ReCaptchaSettings": {
+              "SiteKey": "your-site-key",
+              "SecretKeySecretName": "ReCaptcha.Google-reCAPTCHA.SecretKey"
+            }
+          }
+        }
+      ]
     }
   ]
 }
 ```
 
-| Property             | Type   | Description                                  |
-|----------------------|--------|----------------------------------------------|
-| `SiteKey`            | String | The reCAPTCHA site key. **Required.**        |
-| `SecretKey`          | String | The reCAPTCHA secret key. **Required.**      |
-| `ReCaptchaScriptUri` | String | The URI for the reCAPTCHA JavaScript script. |
-| `ReCaptchaApiUri`    | String | The URI for the reCAPTCHA verification API.  |
+The secret key can also be written in clear text in `SecretKey`, and is protected by the step. The `ReCaptchaSettings` of the `Settings` recipe step are no longer read.
+
+## Configuration of the integration
+
+The integration can be defined in the `OrchardCore:Integrations` section of the configuration, see [Integrations](../Integrations/README.md#configuration):
+
+```json
+{
+  "OrchardCore": {
+    "Integrations": {
+      "recaptcha": {
+        "Name": "Google reCAPTCHA",
+        "ProviderName": "OrchardCore.ReCaptcha",
+        "Properties": {
+          "ReCaptchaSettings": {
+            "SiteKey": "your-site-key",
+            "SecretKey": "your-secret-key"
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 ## ReCaptcha Settings Configuration
 
-The `OrchardCore.ReCaptcha` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureReCaptchaSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
+The `OrchardCore.ReCaptcha` module also allows the user to use configuration values to override the settings of the integration by calling the `ConfigureReCaptchaSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 
 The following configuration values can be customized:
 
@@ -102,3 +146,7 @@ The following configuration values can be customized:
   }
 }
 ```
+
+## Migrating from the site settings
+
+The reCAPTCHA keys used to be kept in the site settings, edited under **Settings → Security → reCaptcha** with the `ManageReCaptchaSettings` permission, and exported by the **ReCaptcha settings** deployment step. These were removed. When a site is upgraded, the `OrchardCore.ReCaptcha` feature, which keeps its identifier, enables the **Integrations** feature and creates an enabled **Google reCAPTCHA** integration from the `ReCaptchaSettings` site settings when a key is set, protecting the secret key. The site settings are left in place, but no longer read. See [Migrating from settings to integrations](../Integrations/README.md#migrating-from-settings-to-integrations).
