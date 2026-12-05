@@ -447,4 +447,27 @@ public sealed class UserService : IUserService
 
         return result.Succeeded;
     }
+
+    /// <inheritdoc/>
+    public async Task<IList<IUser>> GetUsersWithoutRolesAsync()
+    {
+        var users = await _userManager.GetUsersInRoleAsync(OrchardCoreConstants.Roles.Authenticated);
+        if (users is null || users.Count == 0)
+        {
+            return [];
+        }
+
+        var usersWithoutRoles = new List<IUser>();
+
+        foreach (var user in users)
+        {
+            var roles = await _userManager.GetRolesAsync(user);
+            if (roles.Count == 0)
+            {
+                usersWithoutRoles.Add(user);
+            }
+        }
+
+        return usersWithoutRoles;
+    }
 }
