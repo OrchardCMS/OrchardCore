@@ -17,7 +17,10 @@
     "devDependencies": {
         "@vitejs/plugin-vue": "^6.0.8",
         "@vue/test-utils": "^2.4.11",
+        "easymde": "2.18.0",
+        "jquery": "3.7.1",
         "jsdom": "^29.1.1",
+        "trumbowyg": "2.31.0",
         "vitest": "4.1.10",
         "vue": "3.5.40"
     }
