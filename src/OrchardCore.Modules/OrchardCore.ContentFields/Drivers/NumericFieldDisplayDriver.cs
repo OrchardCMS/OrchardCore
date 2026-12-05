@@ -13,11 +13,43 @@ namespace OrchardCore.ContentFields.Drivers;
 
 public sealed class NumericFieldDisplayDriver : ContentFieldDisplayDriver<NumericField>
 {
+    // No group separators: with NumberStyles.Any, the other convention's decimal separator was read as a group separator,
+    // so "152.52" became 15252 in a culture that writes a decimal comma, and "13,5" became 135 in one that writes a point.
+    private const NumberStyles ValueStyles = NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite
+        | NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint;
+
+    private static readonly NumberFormatInfo _commaDecimal = NumberFormatInfo.ReadOnly(new NumberFormatInfo
+    {
+        NumberDecimalSeparator = ",",
+        NumberGroupSeparator = ".",
+    });
+
     internal readonly IStringLocalizer S;
 
     public NumericFieldDisplayDriver(IStringLocalizer<NumericFieldDisplayDriver> localizer)
     {
         S = localizer;
+    }
+
+    /// <summary>
+    /// Parses a typed value with the culture's decimal separator, then with a decimal point, then with a decimal comma.
+    /// Group separators are not accepted, so a value is never silently read as a different number. The decimals are kept
+    /// as typed ("1.500" has three), for the field's scale check.
+    /// </summary>
+    public static bool TryParseValue(string text, CultureInfo culture, out decimal value)
+        => decimal.TryParse(text, ValueStyles, culture, out value)
+        || decimal.TryParse(text, ValueStyles, CultureInfo.InvariantCulture, out value)
+        || decimal.TryParse(text, ValueStyles, _commaDecimal, out value);
+
+    /// <summary>
+    /// Formats a stored value for the editor, without trailing zeros beyond the field's scale (12.5000 is shown as 12.50 in a
+    /// two-decimal field), so that saving the form unchanged passes the scale check.
+    /// </summary>
+    public static string FormatValue(decimal value, int scale, CultureInfo culture)
+    {
+        var trimmed = Math.Round(value, Math.Clamp(scale, 0, 28));
+
+        return Convert.ToString(trimmed == value ? trimmed : value, culture);
     }
 
     public override IDisplayResult Display(NumericField field, BuildFieldDisplayContext context)
@@ -45,7 +77,7 @@ public sealed class NumericFieldDisplayDriver : ContentFieldDisplayDriver<Numeri
 
             if (field.Value.HasValue)
             {
-                model.Value = Convert.ToString(field.Value, CultureInfo.CurrentUICulture);
+                model.Value = FormatValue(field.Value.Value, settings.Scale, CultureInfo.CurrentUICulture);
             }
             else if (context.IsNew)
             {
@@ -76,7 +108,7 @@ public sealed class NumericFieldDisplayDriver : ContentFieldDisplayDriver<Numeri
                 context.Updater.ModelState.AddModelError(Prefix, nameof(field.Value), S["A value is required for {0}.", context.PartFieldDefinition.DisplayName()]);
             }
         }
-        else if (!decimal.TryParse(viewModel.Value, NumberStyles.Any, CultureInfo.CurrentUICulture, out var value))
+        else if (!TryParseValue(viewModel.Value, CultureInfo.CurrentUICulture, out var value))
         {
             context.Updater.ModelState.AddModelError(Prefix, nameof(field.Value), S["{0} is an invalid number.", context.PartFieldDefinition.DisplayName()]);
         }
@@ -94,8 +126,9 @@ public sealed class NumericFieldDisplayDriver : ContentFieldDisplayDriver<Numeri
                 context.Updater.ModelState.AddModelError(Prefix, nameof(field.Value), S["The value must be less than {0}.", settings.Maximum.Value]);
             }
 
-            // Check the number of decimals.
-            if (Math.Round(value, settings.Scale) != value)
+            // Check the number of decimals as typed: "1.500" in a two-decimal field is rejected rather than read as 1.5,
+            // since in a culture that groups with a point it means one thousand five hundred.
+            if (value.Scale > settings.Scale)
             {
                 if (settings.Scale == 0)
                 {
