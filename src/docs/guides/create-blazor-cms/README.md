@@ -39,7 +39,7 @@ dotnet sln add ./BlazorCms
         - MarkdownBodyPart.
 - Create a new content item and publish it.
 - Alternatively, you can import the following recipe to create the content definition and content item that we are using for this guide.
-- To import the recipe, log in to administration, and go to **Tools → Deployments → JSON Import**
+- To import the recipe, log in to administration, and go to **Tools → Deployments → Import** (with **JSON recipe** selected)
 
 ```json
 {
@@ -878,7 +878,7 @@ Now make sure the tenant 01 also imports the content type and content item, so w
 
 Import the following:
 
-Log in to administration, and go to **Tools → Deployments → JSON Import**
+Log in to administration, and go to **Tools → Deployments → Import** (with **JSON recipe** selected)
 
 ```json
 {
@@ -979,7 +979,7 @@ Log in to administration, and go to **Tools → Deployments → JSON Import**
 }
 ```
 
-![The JSON Import page of FirstTenant, with the content of the tenant pasted.](images/import-content-tenant.webp)
+![The Import page of FirstTenant, with the content of the tenant pasted.](images/import-content-tenant.webp)
 
 Now, navigate to `https://localhost:5001/tenant01` and click on the `Orchard Core` link in the left navigation. You should see the content item rendered in the Blazor App.
 

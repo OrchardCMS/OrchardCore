@@ -24,6 +24,8 @@ public sealed class Startup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
+
         services.TryAddTransient<FileCreationService>();
         services.AddDeploymentServices();
 
@@ -50,10 +52,9 @@ public sealed class Startup : StartupBase
         // Builds the rows of the deployment plans admin list.
         services.AddDisplayDriver<DeploymentPlanEntry, DeploymentPlanEntryDisplayDriver>();
 
-        // Build the editors of the pages creating and editing a deployment plan, and of the import pages.
+        // Build the editors of the pages creating and editing a deployment plan, and of the import page.
         services.AddDisplayDriver<CreateDeploymentPlanViewModel, DeploymentPlanDisplayDriver>();
-        services.AddDisplayDriver<ImportPackageViewModel, ImportPackageDisplayDriver>();
-        services.AddDisplayDriver<ImportJsonViewModel, ImportJsonDisplayDriver>();
+        services.AddDisplayDriver<ImportViewModel, ImportDisplayDriver>();
 
         services.AddRecipeExecutionStep<DeploymentPlansRecipeStep>();
 
