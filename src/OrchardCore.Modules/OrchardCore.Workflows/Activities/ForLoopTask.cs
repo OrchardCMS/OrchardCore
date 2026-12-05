@@ -20,6 +20,9 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
         _expressionManager = expressionManager;
         _localizerFactory = localizerFactory;
         S = localizer;
+
+        // New activities default to inclusive upper bounds; upgraded 3.x activities overwrite Properties and remain null (treated as false).
+        UpperBoundInclusive = true;
     }
 
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<ForLoopTask>("For Loop Task");
@@ -108,10 +111,11 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
 
     /// <summary>
     /// Whether the <see cref="To"/> value is included as the bound of the loop.
+    /// When <see langword="null"/> (such as workflows upgraded from 3.x), it defaults to <see langword="false"/>.
     /// </summary>
-    public bool UpperBoundInclusive
+    public bool? UpperBoundInclusive
     {
-        get => GetProperty(() => false);
+        get => GetProperty<bool?>();
         set => SetProperty(value);
     }
 
@@ -152,9 +156,10 @@ public class ForLoopTask : TaskActivity<ForLoopTask>, IActivityProvidedValues, I
             Index = from;
         }
 
+        var upperBoundInclusive = UpperBoundInclusive ?? false;
         var shouldContinue = step > 0
-            ? (UpperBoundInclusive ? Index <= to : Index < to)
-            : (UpperBoundInclusive ? Index >= to : Index > to);
+            ? (upperBoundInclusive ? Index <= to : Index < to)
+            : (upperBoundInclusive ? Index >= to : Index > to);
 
         if (shouldContinue)
         {

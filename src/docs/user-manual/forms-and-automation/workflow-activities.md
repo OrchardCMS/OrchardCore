@@ -42,7 +42,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | **Fork Task** | Splits the workflow into parallel branches, one outcome per name in **Forks**. |
 | **Join Task** | Joins branches back together, waiting for all of them (**WaitAll**) or the first one (**WaitAny**); outcome **Joined**. |
 | **For Each Task** | Repeats the **Iterate** outcome for each item of a list, then **Done**. |
-| **For Loop Task** | Repeats **Iterate** from **From** to **To** by **Step**, storing each value in **Looping Variable**, then **Done**; stops before **To** unless **Include end value** is checked. |
+| **For Loop Task** | Repeats **Iterate** from **From** to **To** by **Step**, storing each value in **Looping Variable**, then **Done**; includes **To** while **Include end value** is checked (checked by default), or stops before **To** when cleared. |
 | **While Loop Task** | Repeats **Iterate** while a condition is true, then **Done**. |
 | **Script Task** | Runs a JavaScript **Script** that picks one of its **Available Outcomes**. |
 | **Liquid Task** | Evaluates a Liquid template and keeps the result as the last result. |

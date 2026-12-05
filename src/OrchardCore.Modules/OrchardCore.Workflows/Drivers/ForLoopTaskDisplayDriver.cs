@@ -28,7 +28,7 @@ public sealed class ForLoopTaskDisplayDriver : ActivityDisplayDriver<ForLoopTask
         model.From = WorkflowExpressionInput.From(WorkflowExpressionSyntaxes.Resolve(activity.From, activity.LiquidFrom.Expression, activity.Syntax));
         model.To = WorkflowExpressionInput.From(WorkflowExpressionSyntaxes.Resolve(activity.To, activity.LiquidTo.Expression, activity.Syntax));
         model.Step = WorkflowExpressionInput.From(WorkflowExpressionSyntaxes.Resolve(activity.Step, activity.LiquidStep.Expression, activity.Syntax));
-        model.UpperBoundInclusive = activity.UpperBoundInclusive;
+        model.UpperBoundInclusive = activity.UpperBoundInclusive ?? false;
         model.LoopVariableName = activity.LoopVariableName;
     }
 
