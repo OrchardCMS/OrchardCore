@@ -800,6 +800,22 @@ The **Navigation menu behavior** option of the admin settings (**Settings → Ad
 
 With either behavior, the section holding the current page is always open, so the page being edited can always be found in the menu.
 
+## Success notifications delay
+
+The success notifications displayed after an action, e.g. "Your content has been saved.", stay displayed until the user closes them, so that everyone has the time to read them. To close them automatically after a delay, set **Success notifications delay** in the admin settings (**Settings → Admin**), in milliseconds. Use `0` to keep them displayed, or leave the field empty to inherit `NotifierOptions.SuccessDismissalMilliseconds`, which a site can set per tenant in `appsettings.json`. It is `null` by default, which keeps them displayed, like `0`:
+
+```json
+{
+  "OrchardCore": {
+    "Notifier": {
+      "SuccessDismissalMilliseconds": 8000
+    }
+  }
+}
+```
+
+This only applies to the success notifications that don't set their own delay: a call like `await _notifier.SuccessAsync(message, 3000)` keeps its 3 seconds. The information, warning and error notifications are never closed automatically unless their caller sets a delay.
+
 ## Recipe Configuration
 
 The admin settings can be configured using the `Settings` recipe step:

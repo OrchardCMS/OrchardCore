@@ -62,13 +62,14 @@ public static class NotifierExtensions
         => notifier.AddAsync(NotifyType.Error, message, new NotifyContext { DismissalMilliseconds = dismissalMilliseconds });
 
     /// <summary>
-    /// Adds a new UI notification of type Success.
+    /// Adds a new UI notification of type Success, auto-dismissed after <see cref="NotifierOptions.SuccessDismissalMilliseconds"/>
+    /// if it is set, otherwise displayed until the user closes it.
     /// </summary>
     /// <seealso cref="INotifier.AddAsync(NotifyType, LocalizedHtmlString, NotifyContext)"/>
     /// <param name="notifier">The <see cref="INotifier"/>.</param>
     /// <param name="message">A localized message to display.</param>
     public static ValueTask SuccessAsync(this INotifier notifier, LocalizedHtmlString message)
-        => notifier.AddAsync(NotifyType.Success, message, new NotifyContext { DismissalMilliseconds = 5000 });
+        => notifier.AddAsync(NotifyType.Success, message);
 
     /// <summary>
     /// Adds a new UI notification of type Success with an auto-dismiss delay.

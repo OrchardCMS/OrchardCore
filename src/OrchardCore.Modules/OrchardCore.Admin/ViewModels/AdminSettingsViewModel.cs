@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using OrchardCore.Admin.Models;
 
 namespace OrchardCore.Admin.ViewModels;
@@ -23,4 +24,7 @@ public class AdminSettingsViewModel
     public AdminListActionsLayout? ActionsLayout { get; set; }
 
     public bool AllowUserListLayoutSelection { get; set; }
+
+    [Range(0, int.MaxValue)]
+    public int? SuccessNotificationDismissalMilliseconds { get; set; }
 }
