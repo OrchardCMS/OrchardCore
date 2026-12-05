@@ -51,7 +51,7 @@ Some recipes contain values that must match your site before they run, such as i
 2. Find the recipe and click **Run**.
 3. Click **Yes** when asked *Are you sure you want to run the recipe?*.
 
-When it finishes, you see *The recipe '...' has been run successfully.* and the site reloads its configuration, so the next page can take a moment longer. If a step fails, you see *The recipe '...' failed to run due to the following errors: ...* followed by the errors; steps that ran before the error are not undone.
+When it finishes, you see *The recipe '...' has been run successfully.* and the site reloads its configuration, so the next page can take a moment longer. If a step fails, you see *The recipe '...' failed to run due to the following errors: ...* followed by the errors; steps that ran before the error are not undone. A feature or theme named in the recipe that this site does not have is left unchanged. The recipe still reports success, and the site log records a warning naming it and the recipe.
 
 ## Recipes that ship with Orchard Core
 
