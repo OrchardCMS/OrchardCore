@@ -880,6 +880,7 @@ public class DefaultContentManager : IContentManager
         if (!await CreateAsync(contentItem, VersionOptions.Draft))
         {
             await _session.CancelAsync();
+
             validationResult.Succeeded = false;
 
             return validationResult;
