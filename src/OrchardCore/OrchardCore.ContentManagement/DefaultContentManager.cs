@@ -877,7 +877,13 @@ public class DefaultContentManager : IContentManager
             await _session.SaveAsync(latestVersion);
         }
 
-        await CreateAsync(contentItem, VersionOptions.Draft);
+        if (!await CreateAsync(contentItem, VersionOptions.Draft))
+        {
+            await _session.CancelAsync();
+            validationResult.Succeeded = false;
+
+            return validationResult;
+        }
 
         await ReversedHandlers.InvokeAsync((handler, context) => handler.RestoredAsync(context), context, _logger);
 
