@@ -87,3 +87,10 @@ Only published widgets appear on the dashboard. **Manage Dashboard** shows the l
 Any content type with the stereotype `DashboardWidget` can be added to the dashboard. When you set that stereotype on a content type, the **Dashboard** part with **Position**, **Width** and **Height** is added to it for you. Add the parts and fields you need, such as an HTML body, a list of links, or a query result. See [Content types](../content/content-types.md).
 
 The feature comes with the **Html Dashboard Widget** type: a title and an HTML body.
+
+## Video
+
+This video builds a start page for your editors with the admin dashboard.
+
+<!-- video:admin-dashboard -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ntsvip--znA" title="Admin Dashboard: Build a Start Page for Your Editors" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
