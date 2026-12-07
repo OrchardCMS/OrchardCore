@@ -756,6 +756,11 @@ This video translates the strings of your scripts.
 <!-- video:localization-javascript -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
+This video builds a multilingual site with cultures, translations and a culture picker.
+
+<!-- video:build-a-multilingual-site -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 ## Recipe Configuration
 
 Localization settings can be configured using the `Settings` recipe step:
