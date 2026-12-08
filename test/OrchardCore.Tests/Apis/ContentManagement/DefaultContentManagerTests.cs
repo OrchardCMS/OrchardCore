@@ -263,7 +263,7 @@ public class DefaultContentManagerTests
             var session = scope.ServiceProvider.GetRequiredService<ISession>();
             var versions = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentItemId == blogPostId).ListAsync();
 
-            Assert.Equal(2, versions.Count());
+            Assert.Equal(2, versions.Count);
             Assert.Equal(draftVersionId, Assert.Single(versions, x => x.Latest).ContentItemVersionId);
             Assert.Equal(publishedVersionId, Assert.Single(versions, x => x.Published).ContentItemVersionId);
         });
