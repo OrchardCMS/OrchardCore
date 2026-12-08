@@ -1,15 +1,19 @@
 @model TitlePartViewModel
 @using OrchardCore.ContentLocalization
+@using OrchardCore.ContentTypes
+@using OrchardCore.Localization.Data
 @using OrchardCore.Localization
 @using OrchardCore.Title.Models
 @using OrchardCore.Title.ViewModels
+@inject IDataLocalizer D
 @{
     var culture = await Orchard.GetContentCultureAsync(Model.TitlePart.ContentItem);
     var isRequired = Model.Settings?.Options == TitlePartOptions.EditableRequired;
+    var customDisplayName = Model.GetCustomDisplayName();
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="Title">
-    <label asp-for="Title" class="ocat-label @(isRequired ? "ocat-label-required" : "")">@T["Title"]</label>
+    <label asp-for="Title" class="ocat-label @(isRequired ? "ocat-label-required" : "")">@(customDisplayName is null ? T["Title"] : D[customDisplayName, DataLocalizationContext.ContentType])</label>
     <div class="ocat-end">
         <input asp-for="Title" class="form-control content-preview-text content-caption-text" placeholder="@Model.Settings.Placeholder" disabled="@(Model.Settings?.Options == TitlePartOptions.GeneratedDisabled)" autofocus="autofocus" dir="@culture.GetLanguageDirection()" />
         <span asp-validation-for="Title"></span>

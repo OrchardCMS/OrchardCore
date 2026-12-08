@@ -43,6 +43,7 @@ public sealed class TitlePartDisplayDriver : ContentPartDisplayDriver<TitlePart>
             model.TitlePart = titlePart;
             model.ContentItem = titlePart.ContentItem;
             model.Settings = context.TypePartDefinition.GetSettings<TitlePartSettings>();
+            model.TypePartDefinition = context.TypePartDefinition;
         });
     }
 
