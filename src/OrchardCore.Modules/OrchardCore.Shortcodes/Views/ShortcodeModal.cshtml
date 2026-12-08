@@ -16,7 +16,7 @@ and call @await DisplayAsync(await New.ShortcodeModal()) from the fields view
         .OrderBy(category => category)
         .ToList();
 
-    var jShortcodes = JConvert.SerializeObject(shortcodeDescriptors.Select(d => new { name = d.Name, categories = d.Categories }));
+    var jShortcodes = JConvert.SerializeObject(shortcodeDescriptors.Select(d => new { name = d.Name, categories = d.Categories ?? [] }));
     var jCategories = JConvert.SerializeObject(categories);
 
     <style asp-src="~/OrchardCore.Shortcodes/Styles/shortcodes.min.css" debug-src="~/OrchardCore.Shortcodes/Styles/shortcodes.css" asp-name="shortcodes"></style>
