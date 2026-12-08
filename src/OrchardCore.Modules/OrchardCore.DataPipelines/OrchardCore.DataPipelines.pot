@@ -26,6 +26,11 @@ msgctxt "OrchardCore.DataPipelines.AdminMenu"
 msgid "Tools"
 msgstr ""
 
+#: BackgroundTasks/DataPipelineRunsBackgroundTask.cs
+msgctxt "OrchardCore.DataPipelines.BackgroundTasks.DataPipelineRunsBackgroundTask"
+msgid "Data pipeline runs"
+msgstr ""
+
 #. Format arguments: {0}: pipeline.Name
 #: Controllers/AdminController.cs
 #, csharp-format
@@ -341,6 +346,11 @@ msgstr ""
 #: SharedLinks/SharedLinksAdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinksAdminMenu"
 msgid "Tools"
+msgstr ""
+
+#: SharedLinks/SharedLinksBackgroundTask.cs
+msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinksBackgroundTask"
+msgid "Shared links cleanup"
 msgstr ""
 
 #: Steps/Media/ReadMediaFileStep.cs

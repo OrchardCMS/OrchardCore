@@ -18,7 +18,7 @@ Each task of the list shows badges next to its title telling whether it is runni
 
 The next run of a task is shown as **due** when its scheduled time passed and the background service didn't start it yet, and as **never** when its schedule never occurs, like `0 0 31 2 *` on February 31, or is not a valid cron expression. Such a schedule only prevents this task from running on schedule, it can still be run on demand and the other tasks are not affected.
 
-The title of a task is the `Title` of its `[BackgroundTask]` attribute. A task that doesn't define one is shown with a title built from the name of its type, for instance **Chunk File Upload** for `ChunkFileUploadBackgroundTask`.
+The title of a task is the `Title` of its `[BackgroundTask]` attribute. Build-time localization extraction adds each constant `[BackgroundTask(Title = "...")]` value to the project's `.pot` translation template using the task class's full name as its `msgctxt`, and the admin UI localizes it at display time with `IStringLocalizerFactory.Localize()`. A task that doesn't define a `Title` is shown with a title built from the name of its type, for instance **Chunk File Upload** for `ChunkFileUploadBackgroundTask`.
 
 Clicking the title of a task, or the **Details** item of its **Actions** menu, opens a page with:
 

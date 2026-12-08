@@ -443,6 +443,11 @@ msgctxt "OrchardCore.Contents.VersionPruning.Drivers.ContentVersionPruningSettin
 msgid "Pruning"
 msgstr ""
 
+#: VersionPruning/Tasks/ContentVersionPruningBackgroundTask.cs
+msgctxt "OrchardCore.Contents.VersionPruning.Tasks.ContentVersionPruningBackgroundTask"
+msgid "Content Version Pruning Background Task"
+msgstr ""
+
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Contents.Views.Admin.Create"
 msgid "Manage Content"

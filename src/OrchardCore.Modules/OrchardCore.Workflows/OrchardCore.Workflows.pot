@@ -211,6 +211,11 @@ msgctxt "OrchardCore.Workflows.AdminMenu"
 msgid "Workflows"
 msgstr ""
 
+#: BackgroundTasks/WorkflowRetryBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.BackgroundTasks.WorkflowRetryBackgroundTask"
+msgid "Workflow Retries"
+msgstr ""
+
 #. Format arguments: {0}: count
 #: Controllers/WorkflowController.cs
 #, csharp-format
@@ -2730,6 +2735,11 @@ msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
 msgid "{0}: {1}"
 msgstr ""
 
+#: Timers/TimerBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.Timers.TimerBackgroundTask"
+msgid "Timed Workflow Starter"
+msgstr ""
+
 #: Timers/TimerEvent.cs
 msgctxt "OrchardCore.Workflows.Timers.TimerEvent"
 msgid "The text TimerEvent."
@@ -2753,6 +2763,11 @@ msgstr ""
 #: Trimming/Drivers/WorkflowTrimmingDisplayDriver.cs
 msgctxt "OrchardCore.Workflows.Trimming.Drivers.WorkflowTrimmingDisplayDriver"
 msgid "Retention"
+msgstr ""
+
+#: Trimming/Services/WorkflowTrimmingBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.Trimming.Services.WorkflowTrimmingBackgroundTask"
+msgid "Workflow Trimming Background Task"
 msgstr ""
 
 #: UserTasks/Activities/UserTaskEvent.cs

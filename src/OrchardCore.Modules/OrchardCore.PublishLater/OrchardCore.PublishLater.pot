@@ -6,6 +6,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#: Services/ScheduledPublishingBackgroundTask.cs
+msgctxt "OrchardCore.PublishLater.Services.ScheduledPublishingBackgroundTask"
+msgid "Scheduled Content Items Publisher"
+msgstr ""
+
 #: Views/PublishLaterPart.Edit.cshtml
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
 msgid "Cancel Publish Later"
