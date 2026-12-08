@@ -1,5 +1,9 @@
+using System.Text.Json.Nodes;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Handlers;
+using OrchardCore.ContentManagement.Records;
 using OrchardCore.Tests.Apis.Context;
+using ISession = YesSql.ISession;
 
 namespace OrchardCore.Tests.Apis.ContentManagement;
 
@@ -211,6 +215,77 @@ public class DefaultContentManagerTests
                 Assert.Equal(shuffledOrder[i], resultIds[i]);
             }
         });
+    }
+
+    [Fact]
+    public async Task RestoreAsync_CreatingCanceled_ReturnsFailureAndKeepsExistingVersions()
+    {
+        using var context = new BlogContext();
+        await context.InitializeAsync();
+
+        var blogPostId = await CreateBlogPostAsync(context, "Published Blog Post");
+
+        string publishedVersionId = null;
+        string draftVersionId = null;
+        JsonObject publishedSnapshot = null;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentManager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+
+            var published = await contentManager.GetAsync(blogPostId, VersionOptions.Published);
+            publishedVersionId = published.ContentItemVersionId;
+            publishedSnapshot = JObject.FromObject(published);
+
+            var draft = await contentManager.GetAsync(blogPostId, VersionOptions.DraftRequired);
+            draft.DisplayText = "Draft Blog Post";
+            await contentManager.UpdateAsync(draft);
+            draftVersionId = draft.ContentItemVersionId;
+        });
+
+        var handler = new CancelCreatingContentHandler();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var handlers = scope.ServiceProvider.GetServices<IContentHandler>().Append(handler).ToArray();
+            var contentManager = ActivatorUtilities.CreateInstance<DefaultContentManager>(scope.ServiceProvider, (IEnumerable<IContentHandler>)handlers);
+
+            var contentItem = await contentManager.LoadAsync(publishedSnapshot.ToObject<ContentItem>());
+            var result = await contentManager.RestoreAsync(contentItem);
+
+            Assert.False(result.Succeeded);
+        });
+
+        Assert.False(handler.Restored);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+            var versions = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentItemId == blogPostId).ListAsync();
+
+            Assert.Equal(2, versions.Count);
+            Assert.Equal(draftVersionId, Assert.Single(versions, x => x.Latest).ContentItemVersionId);
+            Assert.Equal(publishedVersionId, Assert.Single(versions, x => x.Published).ContentItemVersionId);
+        });
+    }
+
+    private sealed class CancelCreatingContentHandler : ContentHandlerBase
+    {
+        public bool Restored { get; private set; }
+
+        public override Task CreatingAsync(CreateContentContext context)
+        {
+            context.Cancel = true;
+
+            return Task.CompletedTask;
+        }
+
+        public override Task RestoredAsync(RestoreContentContext context)
+        {
+            Restored = true;
+
+            return Task.CompletedTask;
+        }
     }
 
     private static async Task<string> CreateBlogPostAsync(BlogContext context, string displayText)
