@@ -174,3 +174,8 @@ A ready-to-use `dashboard-widgets-samples` recipe is included with the module.
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a start page for your editors with the admin dashboard.
+
+<!-- video:admin-dashboard -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ntsvip--znA" title="Admin Dashboard: Build a Start Page for Your Editors" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

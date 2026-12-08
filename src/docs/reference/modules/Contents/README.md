@@ -780,3 +780,8 @@ This video reads and writes content items over HTTP with the content API.
 
 <!-- video:content-rest-api -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/N9im9vzBmE8" title="Content API: Read and Write Content Items Over HTTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
