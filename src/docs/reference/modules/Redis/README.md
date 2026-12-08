@@ -75,9 +75,19 @@ public sealed class Startup : StartupBase
 }
 ```
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/etH6IJOGUe8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses Redis for the distributed cache, locks, message bus and data protection.
+
+<!-- video:redis -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/sKssHcovFW8" title="Redis: Distributed Cache, Locks, Bus and Data Protection" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shares data protection keys across several servers.
+
+<!-- video:data-protection -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z-nS-gUqUFI" title="Data Protection Keys: Share Them Across Servers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Data Protection
 

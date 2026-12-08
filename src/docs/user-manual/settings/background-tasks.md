@@ -99,3 +99,10 @@ A cron expression has five parts, separated by spaces: minute, hour, day of the 
 | `0 0 * * *` | Every day at midnight. |
 | `30 2 * * 1` | Every Monday at 2:30 in the morning. |
 | `0 6 1 * *` | On the first day of every month at 6:00. |
+
+## Video
+
+This video shows, schedules and runs background tasks.
+
+<!-- video:background-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/u5KFn7BaXKk" title="Background Tasks: See, Schedule and Run Them" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -61,3 +61,10 @@ Azure email settings can be configured using the `Settings` recipe step:
 | `IsEnabled`        | Boolean | Whether the Azure email provider is enabled.                      |
 | `DefaultSender`    | String  | The default sender email address.                                 |
 | `ConnectionString` | String  | The Azure Communication Services connection string. **Required.** |
+
+## Video
+
+This video sends email through Azure Communication Services.
+
+<!-- video:email-azure-communication-services -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FOt1wX2NPRI" title="Azure Communication Services Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

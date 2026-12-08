@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Media",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-library/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -22,6 +23,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Media.Indexing",
     Name = "Media Indexing",
     Description = "Provides a way to index media files with common format in search providers.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Dependencies =
     [
         "OrchardCore.Media"
@@ -34,6 +36,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Media.Indexing.Text",
     Name = "Text Media Indexing",
     Description = "Provides a way to index common text files like (.txt and .md) in search providers.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/site-search/",
     Dependencies =
     [
         "OrchardCore.Media.Indexing"
@@ -45,6 +48,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Media.Cache",
     Name = "Media Cache",
     Description = "The media cache module adds remote file store cache support.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Dependencies =
     [
         "OrchardCore.Media"
@@ -56,6 +60,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Media.Slugify",
     Name = "Media Slugify",
     Description = "The media slugify module transforms newly created folders and files into SEO-friendly versions by generating slugs.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Dependencies =
     [
         "OrchardCore.Media"
