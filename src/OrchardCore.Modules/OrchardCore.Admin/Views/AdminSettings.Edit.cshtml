@@ -28,8 +28,9 @@
             <option value="">@T["Use configuration default"]</option>
             <option value="@AdminListActionsLayout.Buttons">@T["Buttons"]</option>
             <option value="@AdminListActionsLayout.Menu">@T["Menu"]</option>
+            <option value="@AdminListActionsLayout.SplitButton">@T["Split button"]</option>
         </select>
         <span asp-validation-for="ActionsLayout"></span>
-        <span class="hint">@T["How the actions of each list row and the secondary actions of the bottom action bar of edit pages are displayed: as buttons, or in a single compact menu. On small screens the secondary actions of the bottom action bar are always in a menu. Use the configuration default to inherit from appsettings.json."]</span>
+        <span class="hint">@T["List rows can show buttons, a compact menu, or a split button with a default action. On edit pages, secondary actions go into a menu when Menu or Split button is selected, or on small screens. Use the configuration default to inherit from appsettings.json."]</span>
     </div>
 </div>

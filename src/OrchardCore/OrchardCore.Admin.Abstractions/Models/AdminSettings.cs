@@ -36,8 +36,8 @@ public class AdminSettings
     public AdminListLayout? ListLayout { get; set; }
 
     /// <summary>
-    /// The layout of the admin actions, either <see cref="AdminListActionsLayout.Buttons"/> or <see cref="AdminListActionsLayout.Menu"/>.
-    /// It applies to the row actions of admin lists and to the secondary actions of the bottom action bar of edit pages.
+    /// The layout of the row actions of admin lists. Both <see cref="AdminListActionsLayout.Menu"/> and
+    /// <see cref="AdminListActionsLayout.SplitButton"/> put secondary actions in a menu in the bottom action bar of edit pages.
     /// When null, <see cref="AdminListOptions.DefaultActionsLayout"/> is used.
     /// </summary>
     public AdminListActionsLayout? ActionsLayout { get; set; }

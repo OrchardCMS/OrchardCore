@@ -43,6 +43,45 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
 
     public AdminListLayoutTests(AdminListLayoutTestsFixture fixture) : base(fixture) { }
 
+    [Theory]
+    [InlineData("List")]
+    [InlineData("Grid")]
+    public async Task ActionsLayout_SplitButton_OpensEditDirectlyAndKeepsOtherActionsInMenu(string layout)
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.SetViewportSizeAsync(1280, 800);
+        await page.LoginAsync();
+        await page.SetAdminListSettingsAsync(layout, allowUserSelection: false, actionsLayout: "SplitButton");
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/Article/Create");
+        var title = $"Split button {layout} article";
+        await page.Locator("#TitlePart_Title").FillAsync(title);
+        await page.ClickPublishAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item").Filter(new() { HasText = title });
+        var splitButton = row.Locator(".admin-list-actions-split-button");
+        var edit = splitButton.GetByRole(AriaRole.Link, new() { Name = "Edit", Exact = true });
+        var toggle = splitButton.GetByRole(AriaRole.Button, new() { Name = "Actions", Exact = true });
+        var view = splitButton.Locator(".dropdown-menu a.view");
+
+        await Assertions.Expect(edit).ToBeVisibleAsync();
+        await Assertions.Expect(view).ToBeHiddenAsync();
+        await toggle.ClickAsync();
+        await Assertions.Expect(view).ToBeVisibleAsync();
+        await Assertions.Expect(splitButton.Locator(".dropdown-menu a.edit")).ToHaveCountAsync(0);
+        await edit.ClickAsync();
+        await Assertions.Expect(page.Locator("#TitlePart_Title")).ToHaveValueAsync(title);
+
+        var footer = page.Locator(".action-bar-bottom");
+        var moreActions = footer.GetByRole(AriaRole.Button, new() { Name = "More actions", Exact = true });
+        var delete = footer.Locator(".action-bar-menu-items .btn-danger").Filter(new() { HasText = "Delete" });
+
+        await Assertions.Expect(footer.Locator(".btn.publish")).ToBeVisibleAsync();
+        await Assertions.Expect(delete).ToBeHiddenAsync();
+        await moreActions.ClickAsync();
+        await Assertions.Expect(delete).ToBeVisibleAsync();
+    }
+
     [Fact]
     public async Task ActionsLayout_Menu_LocalizationsSubmenuCreatesAndEditsTranslations()
     {

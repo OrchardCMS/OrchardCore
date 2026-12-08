@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -118,7 +118,7 @@ public sealed class AdminListShapeTableProvider : ShapeTableProvider
                     ?? AdminListActionsLayout.Buttons;
                 if (!Enum.IsDefined(layout))
                 {
-                    throw new InvalidOperationException($"The admin list actions layout '{layout}' must be Buttons or Menu.");
+                    throw new InvalidOperationException($"The admin list actions layout '{layout}' is not a defined {nameof(AdminListActionsLayout)} value.");
                 }
 
                 shape.Properties["Layout"] = layout;

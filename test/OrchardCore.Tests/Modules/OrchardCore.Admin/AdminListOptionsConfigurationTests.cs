@@ -92,12 +92,13 @@ public class AdminListOptionsConfigurationTests
 
         var error = Assert.Throws<OptionsValidationException>(() => Configure(options, site));
 
-        Assert.Contains("DefaultActionsLayout must be Buttons or Menu.", error.Failures);
+        Assert.Contains("DefaultActionsLayout must be a defined AdminListActionsLayout value.", error.Failures);
     }
 
     [Theory]
     [InlineData("Buttons", AdminListActionsLayout.Buttons)]
     [InlineData("menu", AdminListActionsLayout.Menu)]
+    [InlineData("SplitButton", AdminListActionsLayout.SplitButton)]
     public void Bind_ActionsLayoutName_UsesEnum(string value, AdminListActionsLayout expected)
     {
         var configuration = new ConfigurationBuilder()
