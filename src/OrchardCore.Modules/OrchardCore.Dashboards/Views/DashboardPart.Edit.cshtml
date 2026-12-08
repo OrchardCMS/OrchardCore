@@ -1,0 +1,51 @@
+@model DashboardPartViewModel
+
+@if (Model.IsNew)
+{
+    <input type="hidden" asp-for="DashboardType" />
+}
+
+<div class="ocat-wrapper" asp-validation-class-for="Title">
+    <label asp-for="Title" class="ocat-label ocat-label-required">@T["Title"]</label>
+    <div class="ocat-end">
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title"></span>
+        <span class="hint">@T["The title of the widget, shown in the header of its card."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper">
+    <div class="ocat-end-offset">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" asp-for="ShowTitle" />
+            <label class="form-check-label" asp-for="ShowTitle">@T["Show the title"]</label>
+            <span class="hint dashed">@T["When unchecked, the widget is shown without a header on the dashboard."]</span>
+        </div>
+    </div>
+</div>
+
+<div class="ocat-limited-wrapper" asp-validation-class-for="Position">
+    <label asp-for="Position" class="ocat-label">@T["Position"]</label>
+    <div class="ocat-limited">
+        <input asp-for="Position" type="number" step="any" class="form-control" />
+        <span asp-validation-for="Position"></span>
+    </div>
+</div>
+
+<div class="ocat-limited-wrapper" asp-validation-class-for="Width">
+    <label asp-for="Width" class="ocat-label">@T["Width"]</label>
+    <div class="ocat-limited">
+        <input asp-for="Width" type="number" step="any" min="1" class="form-control" />
+        <span asp-validation-for="Width"></span>
+    </div>
+</div>
+
+<div class="ocat-limited-wrapper" asp-validation-class-for="Height">
+    <label asp-for="Height" class="ocat-label">@T["Height"]</label>
+    <div class="ocat-limited">
+        <input asp-for="Height" type="number" step="any" min="1" class="form-control" />
+        <span asp-validation-for="Height"></span>
+    </div>
+</div>
+
+<span asp-validation-for="DashboardType"></span>
