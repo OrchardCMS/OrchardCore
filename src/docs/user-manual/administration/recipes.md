@@ -80,7 +80,7 @@ The **Blog** recipes are meant for sites set up with the **Blog** recipe, which 
 
 ## Run a recipe file you were given
 
-A recipe file that isn't in the list, for example one a developer sent you, can be imported with **Tools → Deployments → Package Import** (a `.json` or `.zip` file) or **Tools → Deployments → JSON Import** (pasted text). See [Import and export](import-and-export.md). Importing runs it exactly like **Run** does.
+A recipe file that isn't in the list, for example one a developer sent you, can be imported with **Tools → Deployments → Import** using **Recipe file** (a `.json` or `.zip` file) or **JSON recipe** (pasted text). See [Import and export](import-and-export.md). Importing runs it exactly like **Run** does.
 
 ## Create a recipe
 

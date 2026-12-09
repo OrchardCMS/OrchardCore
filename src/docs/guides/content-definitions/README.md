@@ -33,8 +33,8 @@ This will download a file called `ContentDefinitions.zip` to your computer.
 
 ## Step Three - Import your Deployment Plan
 
-- Go to the **Tools → Deployments → Package Import** menu
-- Choose the file you created in Step One, and select _Import_
+- Go to the **Tools → Deployments → Import** menu
+- Select **Recipe file** as the **Import source**, choose the file you created in Step One, and select _Import_
 
 ## Summary
 

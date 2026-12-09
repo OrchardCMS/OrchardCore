@@ -22,13 +22,8 @@ public sealed class AdminMenu : AdminNavigationProvider
                         .Permission(DeploymentPermissions.Export)
                         .LocalNav()
                     )
-                    .Add(S["Package Import"], S["Package Import"].PrefixPosition(), deployment => deployment
+                    .Add(S["Import"], S["Import"].PrefixPosition(), deployment => deployment
                         .Action("Index", "Import", "OrchardCore.Deployment")
-                        .Permission(DeploymentPermissions.Import)
-                        .LocalNav()
-                    )
-                    .Add(S["JSON Import"], S["JSON Import"].PrefixPosition(), deployment => deployment
-                        .Action("Json", "Import", "OrchardCore.Deployment")
                         .Permission(DeploymentPermissions.Import)
                         .LocalNav()
                     )

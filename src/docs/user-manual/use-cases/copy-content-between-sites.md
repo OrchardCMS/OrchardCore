@@ -73,13 +73,13 @@ Your browser downloads a `.zip` file with what the steps export, including the m
 
 ### Import
 
-1. On the **destination** site, open **Tools → Deployments → Package Import**.
-2. Under **Select a file**, choose the `.zip` file (a `.json` recipe file works too).
+1. On the **destination** site, open **Tools → Deployments → Import**.
+2. Under **Import source**, select **Recipe file**, choose the `.zip` file under **Select a file** (a `.json` recipe file works too).
 3. Click **Import**.
 
-*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update Content Definitions**) and try again.
+*Recipe imported successfully.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update Content Definitions**) and try again.
 
-**Tools → Deployments → JSON Import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
+You can also keep **JSON recipe** selected and paste JSON directly into the **JSON** box, which is handy for a small recipe someone sent you.
 
 ## Copy directly to another site
 

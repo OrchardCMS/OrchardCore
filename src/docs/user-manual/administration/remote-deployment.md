@@ -20,7 +20,7 @@ Remote deployment sends a deployment plan from one site straight to another, wit
 | **Feature** | **Remote Deployment** (`OrchardCore.Deployment.Remote`), on both sites. It turns on **Deployment** (`OrchardCore.Deployment`). |
 
 !!! warning "The receiving site imports at once"
-    The receiving site imports every package sent with a valid client name and key, with no confirmation, just like [Package Import](import-and-export.md#import-a-package). Use a long, random key, use a different key for each sending site, use `https://` addresses, and delete clients you no longer use.
+    The receiving site imports every package sent with a valid client name and key, with no confirmation, just like [Import](import-and-export.md#import). Use a long, random key, use a different key for each sending site, use `https://` addresses, and delete clients you no longer use.
 
 ## Allow a site to receive deployments
 
