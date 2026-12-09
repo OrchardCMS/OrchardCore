@@ -3,13 +3,17 @@ using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Deployment.ViewModels;
 
-public class ImportJsonViewModel
+public enum ImportMethod
 {
+    Json,
+    File,
+}
+
+public class ImportRecipeViewModel
+{
+    public ImportMethod SelectedMethod { get; set; }
     public string Json { get; set; }
 
-    /// <summary>
-    /// Gets or sets the editor of the recipe to import, built by the display drivers of <see cref="ImportJsonViewModel"/>.
-    /// </summary>
     [BindNever]
     public IShape Editor { get; set; }
 }

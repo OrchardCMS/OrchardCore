@@ -1,12 +1,26 @@
-@model ImportPackageViewModel
+@model ImportRecipeViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DeploymentImport" title="@T["Import Deployment Package"]" />
+    <breadcrumb name="DeploymentImport" title="@T["Import Recipes"]" />
 </zone>
+
+<style asp-name="codemirror"></style>
+<script asp-name="codemirror" at="Foot"></script>
+<script asp-name="codemirror-addon-display-autorefresh" at="Foot"></script>
+<script asp-name="codemirror-mode-javascript" at="Foot"></script>
+
+@Html.ValidationSummary()
+
 <form asp-action="Import" enctype="multipart/form-data" class="no-multisubmit">
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <button class="btn btn-primary import" type="submit">@T["Import"]</button>
+        <button class="btn btn-primary import" type="submit">
+            @T["Import"]
+        </button>
     </div>
 </form>
+
+<script asp-src="~/OrchardCore.Deployment/Scripts/import-json/import-json.min.js"
+        debug-src="~/OrchardCore.Deployment/Scripts/import-json/import-json.js"
+        at="Foot" type="module"></script>
