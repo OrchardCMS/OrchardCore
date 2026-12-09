@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -13,16 +12,6 @@ namespace OrchardCore.Workflows.Drivers;
 /// </summary>
 internal sealed class WorkflowTypePropertiesDisplayDriver : DisplayDriver<WorkflowTypePropertiesViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public WorkflowTypePropertiesDisplayDriver(IStringLocalizer<WorkflowTypePropertiesDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(WorkflowTypePropertiesViewModel model, BuildEditorContext context)
     {
         // The clone page shows the locking settings in an Advanced tab, next to the Properties tab.
@@ -30,13 +19,13 @@ internal sealed class WorkflowTypePropertiesDisplayDriver : DisplayDriver<Workfl
 
         return Combine(
             Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeGeneral_Edit", m => Populate(model, m))
-                .Location(l => InTab(l.Zone("Content", "1"), tabs, S["Properties"], "10").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => InTab(l.Zone("Content", "1"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(CommonLocalizationSources.General, "10")),
             Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeExecution_Edit", m => Populate(model, m))
-                .Location(l => InTab(l.Zone("Content", "2"), tabs, S["Properties"], "10").Card(S["Execution"], "20")),
+                .Location(l => InTab(l.Zone("Content", "2"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(WorkflowsLocalizationSources.Execution, "20")),
             Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeHistory_Edit", m => Populate(model, m))
-                .Location(l => InTab(l.Zone("Content", "3"), tabs, S["Properties"], "10").Card(S["History"], "30")),
+                .Location(l => InTab(l.Zone("Content", "3"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(WorkflowsLocalizationSources.History, "30")),
             Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeLocking_Edit", m => Populate(model, m))
-                .Location(l => InTab(l.Zone("Content", "4"), tabs, S["Advanced"], "20").Card(S["Locking"], "40")));
+                .Location(l => InTab(l.Zone("Content", "4"), tabs, WorkflowsLocalizationSources.Advanced, "20").Card(WorkflowsLocalizationSources.Locking, "40")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(WorkflowTypePropertiesViewModel model, UpdateEditorContext context)
@@ -62,7 +51,7 @@ internal sealed class WorkflowTypePropertiesDisplayDriver : DisplayDriver<Workfl
         Prefix = htmlFieldPrefix ?? string.Empty;
     }
 
-    private static PlacementLocationBuilder InTab(PlacementLocationBuilder location, bool tabs, LocalizedString tab, string tabPosition)
+    private static PlacementLocationBuilder InTab(PlacementLocationBuilder location, bool tabs, LocalizationSource tab, string tabPosition)
     {
         if (!tabs)
         {

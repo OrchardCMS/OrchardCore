@@ -21,18 +21,20 @@ msgctxt "OrchardCore.DataLocalization.Controllers.AdminController"
 msgid "Translations saved successfully."
 msgstr ""
 
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
+msgid "Dynamic data translations"
+msgstr ""
+
 #: DataLocalizationLocalizationSources.cs
 msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Internationalization"
 msgstr ""
 
-#: Deployment/AllDataTranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.AllDataTranslationsDeploymentStepDriver"
-msgid "Dynamic data translations"
-msgstr ""
-
-#: Deployment/TranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.TranslationsDeploymentStepDriver"
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Translations"
 msgstr ""
 

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Queries.Sql.ViewModels;
@@ -10,20 +9,13 @@ namespace OrchardCore.Queries.Sql.Drivers;
 /// </summary>
 internal sealed class SqlQueryRunnerDisplayDriver : DisplayDriver<AdminQueryViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public SqlQueryRunnerDisplayDriver(IStringLocalizer<SqlQueryRunnerDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(AdminQueryViewModel model, BuildEditorContext context)
     {
         return Initialize<AdminQueryViewModel>("SqlQueryRunner_Edit", m =>
         {
             m.DecodedQuery = model.DecodedQuery;
             m.Parameters = model.Parameters;
-        }).Location(l => l.Zone("Content", "1").Card(S["Query"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(QueriesLocalizationSources.Query, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AdminQueryViewModel model, UpdateEditorContext context)

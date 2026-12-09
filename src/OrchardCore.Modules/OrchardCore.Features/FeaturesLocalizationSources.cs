@@ -12,4 +12,8 @@ internal static class FeaturesLocalizationSources
 {
     /// <summary>Gets the "All Features" text.</summary>
     public static readonly LocalizationSource AllFeatures = LocalizationSource.Create("All Features", typeof(FeaturesLocalizationSources));
+
+    /// <summary>The "Features" card name.</summary>
+    public static readonly LocalizationSource Features = LocalizationSource.Create("Features", typeof(FeaturesLocalizationSources),
+        note: "Card name.");
 }

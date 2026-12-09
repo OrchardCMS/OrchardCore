@@ -1,8 +1,8 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Indexing;
 using OrchardCore.Elasticsearch.Core.Models;
 
@@ -12,12 +12,9 @@ public sealed class ContentPickerFieldElasticEditorSettingsDriver : ContentPartF
 {
     private readonly IIndexProfileStore _store;
 
-    internal readonly IStringLocalizer S;
-
-    public ContentPickerFieldElasticEditorSettingsDriver(IIndexProfileStore store, IStringLocalizer<ContentPickerFieldElasticEditorSettingsDriver> stringLocalizer)
+    public ContentPickerFieldElasticEditorSettingsDriver(IIndexProfileStore store)
     {
         _store = store;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ContentPartFieldDefinition partFieldDefinition, BuildEditorContext context)
@@ -29,7 +26,7 @@ public sealed class ContentPickerFieldElasticEditorSettingsDriver : ContentPartF
             model.Index = settings.Index;
 
             model.Indices = (await _store.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location(l => l.Zone("Editor").Card(S["Editor"], "30"));
+        }).Location(l => l.Zone("Editor").Card(ElasticsearchLocalizationSources.Editor, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

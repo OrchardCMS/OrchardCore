@@ -24,4 +24,24 @@ internal static class DeploymentLocalizationSources
 
     /// <summary>Gets the "Recipe File" text.</summary>
     public static readonly LocalizationSource RecipeFile = LocalizationSource.Create("Recipe File", typeof(DeploymentLocalizationSources));
+
+    /// <summary>The "Deployment plans" card name.</summary>
+    public static readonly LocalizationSource DeploymentPlansCard = LocalizationSource.Create("Deployment plans", typeof(DeploymentLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Recipe" card name.</summary>
+    public static readonly LocalizationSource Recipe = LocalizationSource.Create("Recipe", typeof(DeploymentLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Package" card name.</summary>
+    public static readonly LocalizationSource Package = LocalizationSource.Create("Package", typeof(DeploymentLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "File" card name.</summary>
+    public static readonly LocalizationSource File = LocalizationSource.Create("File", typeof(DeploymentLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Metadata" card name.</summary>
+    public static readonly LocalizationSource Metadata = LocalizationSource.Create("Metadata", typeof(DeploymentLocalizationSources),
+        note: "Card name.");
 }

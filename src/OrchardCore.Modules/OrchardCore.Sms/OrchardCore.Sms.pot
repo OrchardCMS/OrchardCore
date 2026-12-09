@@ -71,21 +71,6 @@ msgctxt "OrchardCore.Sms.Controllers.AdminController"
 msgid "This is a test SMS message."
 msgstr ""
 
-#: Drivers/SmsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/SmsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsSettingsDisplayDriver"
-msgid "Providers"
-msgstr ""
-
-#: Drivers/SmsTaskDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Message"
-msgstr ""
-
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
 msgid "Message Body requires a value."
@@ -133,17 +118,37 @@ msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
+msgid "You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."
+msgstr ""
+
+#. Card name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
+msgid "Default provider"
+msgstr ""
+
+#. Card name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
+msgid "Message"
+msgstr ""
+
+#. Tab name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
+msgid "Providers"
+msgstr ""
+
+#. Tab name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
 msgid "Twilio"
 msgstr ""
 
-#: Drivers/TwilioSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
+#. Card name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
 msgid "Twilio provider"
-msgstr ""
-
-#: Drivers/TwilioSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
-msgid "You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."
 msgstr ""
 
 #: Views/Admin/Test.cshtml

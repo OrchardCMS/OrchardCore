@@ -424,21 +424,11 @@ msgctxt "OrchardCore.Workflows.Controllers.WorkflowTypeController"
 msgid "Workflow {0} deleted"
 msgstr ""
 
-#: Deployment/AllWorkflowTypeDeploymentStepDriver.cs
-msgctxt "OrchardCore.Workflows.Deployment.AllWorkflowTypeDeploymentStepDriver"
-msgid "Workflows"
-msgstr ""
-
 #. Format arguments: {0}: ActivityRetryPolicy.MaxRetriesLimit
 #: Drivers/ActivityRetryPolicyDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Drivers.ActivityRetryPolicyDisplayDriver"
 msgid "Retries must be between 0 and {0}."
-msgstr ""
-
-#: Drivers/ActivityRetryPolicyDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.ActivityRetryPolicyDisplayDriver"
-msgid "Retry policy"
 msgstr ""
 
 #. Format arguments: {0}: ActivityRetryPolicy.MaxDelay.TotalSeconds
@@ -513,31 +503,6 @@ msgstr ""
 #: Drivers/WhileLoopTaskDisplayDriver.cs
 msgctxt "OrchardCore.Workflows.Drivers.WhileLoopTaskDisplayDriver"
 msgid "Condition"
-msgstr ""
-
-#: Drivers/WorkflowTypePropertiesDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.WorkflowTypePropertiesDisplayDriver"
-msgid "Advanced"
-msgstr ""
-
-#: Drivers/WorkflowTypePropertiesDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.WorkflowTypePropertiesDisplayDriver"
-msgid "Execution"
-msgstr ""
-
-#: Drivers/WorkflowTypePropertiesDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.WorkflowTypePropertiesDisplayDriver"
-msgid "History"
-msgstr ""
-
-#: Drivers/WorkflowTypePropertiesDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.WorkflowTypePropertiesDisplayDriver"
-msgid "Locking"
-msgstr ""
-
-#: Drivers/WorkflowTypePropertiesDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Drivers.WorkflowTypePropertiesDisplayDriver"
-msgid "Properties"
 msgstr ""
 
 #: Events/StartedByWorkflowEvent.cs
@@ -2745,16 +2710,6 @@ msgctxt "OrchardCore.Workflows.Trimming.AdminMenu"
 msgid "Workflow Trimming"
 msgstr ""
 
-#: Trimming/Drivers/WorkflowTrimmingDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Trimming.Drivers.WorkflowTrimmingDisplayDriver"
-msgid "Background task"
-msgstr ""
-
-#: Trimming/Drivers/WorkflowTrimmingDisplayDriver.cs
-msgctxt "OrchardCore.Workflows.Trimming.Drivers.WorkflowTrimmingDisplayDriver"
-msgid "Retention"
-msgstr ""
-
 #: UserTasks/Activities/UserTaskEvent.cs
 msgctxt "OrchardCore.Workflows.UserTasks.Activities.UserTaskEvent"
 msgid "The action the user chose."
@@ -4678,9 +4633,57 @@ msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
 msgid "Actions"
 msgstr ""
 
+#. Tab name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Advanced"
+msgstr ""
+
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
 msgid "All Workflow Types"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Background task"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Execution"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "History"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Locking"
+msgstr ""
+
+#. Tab name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Properties"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Retention"
+msgstr ""
+
+#. Card name.
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Retry policy"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs

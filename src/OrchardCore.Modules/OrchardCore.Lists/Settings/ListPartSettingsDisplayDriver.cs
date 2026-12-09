@@ -13,8 +13,6 @@ namespace OrchardCore.Lists.Settings;
 
 public sealed class ListPartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDriver<ListPart>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IContainerService _containerService;
 
@@ -23,10 +21,8 @@ public sealed class ListPartSettingsDisplayDriver : ContentTypePartDefinitionDis
     public ListPartSettingsDisplayDriver(
         IContentDefinitionManager contentDefinitionManager,
         IContainerService containerService,
-        IStringLocalizer<ListPartSettingsDisplayDriver> localizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<ListPartSettingsDisplayDriver> localizer)
     {
-        _localizerFactory = localizerFactory;
         _contentDefinitionManager = contentDefinitionManager;
         _containerService = containerService;
         S = localizer;
@@ -48,7 +44,7 @@ public sealed class ListPartSettingsDisplayDriver : ContentTypePartDefinitionDis
             {
                 model.ContentTypes.Add(contentTypeDefinition.Name, contentTypeDefinition.DisplayName);
             }
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

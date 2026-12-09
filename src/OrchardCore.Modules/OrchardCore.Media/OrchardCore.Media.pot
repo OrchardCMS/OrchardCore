@@ -140,21 +140,6 @@ msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
 msgid "WebP"
 msgstr ""
 
-#: Deployment/AllMediaProfilesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Media.Deployment.AllMediaProfilesDeploymentStepDriver"
-msgid "Media profiles"
-msgstr ""
-
-#: Deployment/MediaDeploymentStepDriver.cs
-msgctxt "OrchardCore.Media.Deployment.MediaDeploymentStepDriver"
-msgid "Media"
-msgstr ""
-
-#: Drivers/MediaApiSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
-msgid "Authentication"
-msgstr ""
-
 #: Drivers/MediaApiSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
 msgid "Bearer — OAuth2 + PKCE (requires OpenID Connect)"
@@ -198,31 +183,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Media.Drivers.MediaFieldDisplayDriver"
 msgid "{0}: There was an error handling the files."
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Assets"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Caching"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Storage"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Uploads"
-msgstr ""
-
-#: Drivers/MediaProfileDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaProfileDisplayDriver"
-msgid "Image processing"
 msgstr ""
 
 #: Endpoints/Api/UploadMediaEndpoint.cs
@@ -438,9 +398,57 @@ msgctxt "OrchardCore.Media.MediaCacheAdminMenu"
 msgid "Media"
 msgstr ""
 
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Assets"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Authentication"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Caching"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Image processing"
+msgstr ""
+
 #: MediaLocalizationSources.cs
 msgctxt "OrchardCore.Media.MediaLocalizationSources"
 msgid "Media"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Media profiles"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Media types"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Storage"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Uploads"
 msgstr ""
 
 #. Format arguments: {0}: file.TargetPath
@@ -881,11 +889,6 @@ msgstr ""
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Your files will be uploaded to the current folder when you drop them here"
-msgstr ""
-
-#: Settings/MediaFieldSettingsDriver.cs
-msgctxt "OrchardCore.Media.Settings.MediaFieldSettingsDriver"
-msgid "Media types"
 msgstr ""
 
 #: Settings/MediaFieldSettingsDriver.cs

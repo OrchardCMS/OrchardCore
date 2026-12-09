@@ -12,18 +12,14 @@ namespace OrchardCore.UrlRewriting.Drivers;
 
 public sealed class RewriteRulesDisplayDriver : DisplayDriver<RewriteRule>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IShellReleaseManager _shellReleaseManager;
 
     internal readonly IStringLocalizer S;
 
     public RewriteRulesDisplayDriver(
         IShellReleaseManager shellReleaseManager,
-        IStringLocalizer<RewriteRulesDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<RewriteRulesDisplayDriver> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _shellReleaseManager = shellReleaseManager;
         S = stringLocalizer;
     }
@@ -60,7 +56,7 @@ public sealed class RewriteRulesDisplayDriver : DisplayDriver<RewriteRule>
         return Initialize<EditRewriteRuleViewModel>("RewriteRule_Fields_Edit", model =>
         {
             model.Name = rule.Name;
-        }).Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(RewriteRule rule, UpdateEditorContext context)

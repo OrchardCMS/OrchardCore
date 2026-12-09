@@ -16,6 +16,24 @@ msgctxt "OrchardCore.BackgroundTasks.AdminMenu"
 msgid "Tools"
 msgstr ""
 
+#. Tab name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Advanced"
+msgstr ""
+
+#. Card name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Locking"
+msgstr ""
+
+#. Tab name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Properties"
+msgstr ""
+
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "Background tasks can't be run on demand because the background service is not registered."
@@ -135,21 +153,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "{0} tasks have been queued and will run shortly."
-msgstr ""
-
-#: Drivers/BackgroundTaskDisplayDriver.cs
-msgctxt "OrchardCore.BackgroundTasks.Drivers.BackgroundTaskDisplayDriver"
-msgid "Advanced"
-msgstr ""
-
-#: Drivers/BackgroundTaskDisplayDriver.cs
-msgctxt "OrchardCore.BackgroundTasks.Drivers.BackgroundTaskDisplayDriver"
-msgid "Locking"
-msgstr ""
-
-#: Drivers/BackgroundTaskDisplayDriver.cs
-msgctxt "OrchardCore.BackgroundTasks.Drivers.BackgroundTaskDisplayDriver"
-msgid "Properties"
 msgstr ""
 
 #: Permissions.cs

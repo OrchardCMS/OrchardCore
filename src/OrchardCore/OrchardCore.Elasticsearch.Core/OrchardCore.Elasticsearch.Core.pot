@@ -6,9 +6,45 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Editor"
+msgstr ""
+
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
 msgid "Elasticsearch Search Indexes"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Indexing"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Query"
 msgstr ""
 
 #: ElasticsearchLocalizationSources.cs

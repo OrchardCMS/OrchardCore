@@ -40,8 +40,7 @@ public class ContentTypeSettingsDisplayDriverTests
             new StringLocalizer<ContentTypeSettingsDisplayDriver>(new NullStringLocalizerFactory()),
             Options.Create(options),
             Mock.Of<IStereotypeService>(),
-            Mock.Of<IContentDefinitionManager>(),
-            new NullStringLocalizerFactory());
+            Mock.Of<IContentDefinitionManager>());
 
         // Unchecked and absent checkboxes both bind to false.
         var updater = new Mock<IUpdateModel>();

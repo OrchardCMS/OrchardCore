@@ -23,11 +23,6 @@ msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
-msgid "Cultures"
-msgstr ""
-
-#: Drivers/LocalizationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
 msgid "The site has been restarted for the settings to take effect."
 msgstr ""
 
@@ -54,6 +49,12 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Localization.LocalizationDeploymentStartup"
 msgid "Exports the culture settings."
+msgstr ""
+
+#. Card name.
+#: LocalizationLocalizationSources.cs
+msgctxt "OrchardCore.Localization.LocalizationLocalizationSources"
+msgid "Cultures"
 msgstr ""
 
 #: Services/LocalizationJSLocalizer.cs

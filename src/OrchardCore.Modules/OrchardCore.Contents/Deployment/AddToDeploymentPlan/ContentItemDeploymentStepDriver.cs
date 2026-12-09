@@ -10,17 +10,13 @@ namespace OrchardCore.Contents.Deployment.AddToDeploymentPlan;
 
 public sealed class ContentItemDeploymentStepDriver : DisplayDriver<DeploymentStep, ContentItemDeploymentStep>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IContentManager _contentManager;
 
     internal readonly IStringLocalizer S;
 
     public ContentItemDeploymentStepDriver(IContentManager contentManager,
-        IStringLocalizer<ContentItemDeploymentStepDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<ContentItemDeploymentStepDriver> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _contentManager = contentManager;
         S = stringLocalizer;
     }
@@ -39,7 +35,7 @@ public sealed class ContentItemDeploymentStepDriver : DisplayDriver<DeploymentSt
         return Initialize<ContentItemDeploymentStepViewModel>("ContentItemDeploymentStep_Fields_Edit", model =>
         {
             model.ContentItemId = step.ContentItemId;
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.ContentItem), "10"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.ContentItem, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentItemDeploymentStep step, UpdateEditorContext context)

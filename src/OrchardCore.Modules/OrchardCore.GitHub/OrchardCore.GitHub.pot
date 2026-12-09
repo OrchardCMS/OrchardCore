@@ -21,11 +21,6 @@ msgctxt "OrchardCore.GitHub.AdminMenuGitHubLogin"
 msgid "Security"
 msgstr ""
 
-#: Drivers/GithubAuthenticationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.GitHub.Drivers.GitHubAuthenticationSettingsDisplayDriver"
-msgid "Application"
-msgstr ""
-
 #: Drivers/GitHubSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.GitHub.Drivers.GitHubSecretMigrationDisplayDriver"
 msgid "Client secret"
@@ -39,6 +34,12 @@ msgstr ""
 #: Drivers/GitHubSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.GitHub.Drivers.GitHubSecretMigrationDisplayDriver"
 msgid "GitHub Authentication: Client secret"
+msgstr ""
+
+#. Card name.
+#: GitHubLocalizationSources.cs
+msgctxt "OrchardCore.GitHub.GitHubLocalizationSources"
+msgid "Application"
 msgstr ""
 
 #: Permissions.cs

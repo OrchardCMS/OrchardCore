@@ -13,18 +13,14 @@ namespace OrchardCore.Title.Settings;
 
 public sealed class TitlePartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDriver<TitlePart>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly ILiquidTemplateManager _liquidTemplateManager;
 
     internal readonly IStringLocalizer S;
 
     public TitlePartSettingsDisplayDriver(
         ILiquidTemplateManager liquidTemplateManager,
-        IStringLocalizer<TitlePartSettingsDisplayDriver> localizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<TitlePartSettingsDisplayDriver> localizer)
     {
-        _localizerFactory = localizerFactory;
         _liquidTemplateManager = liquidTemplateManager;
         S = localizer;
     }
@@ -40,7 +36,7 @@ public sealed class TitlePartSettingsDisplayDriver : ContentTypePartDefinitionDi
             model.RenderTitle = settings.RenderTitle;
             model.TitlePartSettings = settings;
             model.Placeholder = settings.Placeholder;
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

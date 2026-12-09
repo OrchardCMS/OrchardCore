@@ -13,18 +13,14 @@ namespace OrchardCore.ContentFields.Settings;
 
 public sealed class ContentPickerFieldSettingsDriver : ContentPartFieldDefinitionDisplayDriver<ContentPickerField>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly ILiquidTemplateManager _templateManager;
 
     internal readonly IStringLocalizer S;
 
     public ContentPickerFieldSettingsDriver(
         ILiquidTemplateManager templateManager,
-        IStringLocalizer<ContentPickerFieldSettingsDriver> localizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<ContentPickerFieldSettingsDriver> localizer)
     {
-        _localizerFactory = localizerFactory;
         _templateManager = templateManager;
         S = localizer;
     }
@@ -42,7 +38,7 @@ public sealed class ContentPickerFieldSettingsDriver : ContentPartFieldDefinitio
             model.TitlePattern = settings.TitlePattern;
             model.Stereotypes = string.Join(',', settings.DisplayedStereotypes ?? []);
             model.Placeholder = settings.Placeholder;
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

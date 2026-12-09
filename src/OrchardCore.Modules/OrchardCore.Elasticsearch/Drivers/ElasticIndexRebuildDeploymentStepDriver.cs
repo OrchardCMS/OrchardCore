@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,12 +10,9 @@ public sealed class ElasticIndexRebuildDeploymentStepDriver : DisplayDriver<Depl
 {
     private readonly IIndexProfileStore _indexStore;
 
-    internal readonly IStringLocalizer S;
-
-    public ElasticIndexRebuildDeploymentStepDriver(IIndexProfileStore indexStore, IStringLocalizer<ElasticIndexRebuildDeploymentStepDriver> stringLocalizer)
+    public ElasticIndexRebuildDeploymentStepDriver(IIndexProfileStore indexStore)
     {
         _indexStore = indexStore;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(ElasticsearchIndexRebuildDeploymentStep step, BuildDisplayContext context)
@@ -35,7 +31,7 @@ public sealed class ElasticIndexRebuildDeploymentStepDriver : DisplayDriver<Depl
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.Indices;
             model.AllIndexNames = (await _indexStore.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location(l => l.Zone("Content").Card(S["Indexes"], "10"));
+        }).Location(l => l.Zone("Content").Card(ElasticsearchLocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ElasticsearchIndexRebuildDeploymentStep rebuildIndexStep, UpdateEditorContext context)

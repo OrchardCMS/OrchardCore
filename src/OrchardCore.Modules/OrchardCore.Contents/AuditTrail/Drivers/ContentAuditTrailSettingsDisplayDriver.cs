@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.AuditTrail;
 using OrchardCore.AuditTrail.Settings;
 using OrchardCore.Contents.AuditTrail.Settings;
@@ -15,23 +14,15 @@ namespace OrchardCore.Contents.AuditTrail.Drivers;
 
 public sealed class ContentAuditTrailSettingsDisplayDriver : SiteDisplayDriver<ContentAuditTrailSettings>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public ContentAuditTrailSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
-        IAuthorizationService authorizationService,
-        IStringLocalizer<ContentAuditTrailSettingsDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IAuthorizationService authorizationService)
     {
-        _localizerFactory = localizerFactory;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -48,7 +39,7 @@ public sealed class ContentAuditTrailSettingsDisplayDriver : SiteDisplayDriver<C
         return Initialize<ContentAuditTrailSettingsViewModel>("ContentAuditTrailSettings_Edit", model =>
         {
             model.AllowedContentTypes = section.AllowedContentTypes;
-        }).Location(l => l.Zone("Content", "10").Tab("Content", "5").Card(_localizerFactory.Localize(CommonLocalizationSources.ContentTypes), "10"))
+        }).Location(l => l.Zone("Content", "10").Tab(ContentsLocalizationSources.Content, "5").Card(CommonLocalizationSources.ContentTypes, "10"))
         .OnGroup(SettingsGroupId);
     }
 

@@ -47,14 +47,14 @@ public abstract class NotifyUserTaskActivityDisplayDriver<TActivity, TEditViewMo
             results.Add(Initialize<TEditViewModel>(EditShapeType, viewModel =>
             {
                 return EditActivityAsync(activity, viewModel);
-            }).Location(l => l.Zone("Content", "1").Card(S["Recipients"], "10")));
+            }).Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Recipients, "10")));
         }
 
         results.Add(Initialize<NotifyUserTaskActivityViewModel, NotifyUserTaskActivity>("NotifyUserTaskActivity_Fields_Edit", PopulateNotification, activity)
-            .Location(l => l.Zone("Content", "1").Card(S["Notification"], "20")));
+            .Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Notification, "20")));
 
         results.Add(Initialize<NotifyUserTaskActivityViewModel, NotifyUserTaskActivity>("NotifyUserTaskActivityBody_Fields_Edit", PopulateNotification, activity)
-            .Location(l => l.Zone("Content", "1").Card(S["Body"], "30")));
+            .Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Body, "30")));
 
         return Combine(results);
     }

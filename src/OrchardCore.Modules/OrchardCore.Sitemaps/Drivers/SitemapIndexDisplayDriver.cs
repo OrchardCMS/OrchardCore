@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,23 +10,13 @@ namespace OrchardCore.Sitemaps.Drivers;
 /// </summary>
 internal sealed class SitemapIndexDisplayDriver : DisplayDriver<CreateSitemapIndexViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public SitemapIndexDisplayDriver(IStringLocalizer<SitemapIndexDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(CreateSitemapIndexViewModel model, BuildEditorContext context)
     {
         return Combine(
             Initialize<CreateSitemapIndexViewModel>("SitemapIndexGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<CreateSitemapIndexViewModel>("SitemapIndexSitemaps_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Sitemaps"], "20")));
+                .Location(l => l.Zone("Content", "2").Card(SitemapsLocalizationSources.Sitemaps, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CreateSitemapIndexViewModel model, UpdateEditorContext context)
