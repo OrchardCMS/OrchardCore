@@ -1,6 +1,7 @@
 export {};
 
-import { openMediaPicker } from 'orchardcore-media-gallery/src/picker-api';
+import initEasyMdeMediaPaste, { type EasyMdeEditor } from '@orchardcore/bloom/components/easymde-media-paste';
+import { isMediaUploadAvailable, openMediaPicker, uploadMediaFile } from 'orchardcore-media-gallery/src/picker-api';
 
 type MediaPickerFile = {
     filePath?: string;
@@ -60,7 +61,8 @@ interface MediaPickerWindow extends Window {
     shortcodesApp?: ShortcodesApp;
     EasyMDE?: EasyMDEStatic;
     mdeToolbar?: (EasyMDEToolbarButton | '|')[];
-    initializeMdeShortcodeWrapper?: (mde: EasyMDEInstance) => void;
+    // As declared in the ambient declarations of bloom, which the editors call.
+    initializeMdeShortcodeWrapper?: (mde: EasyMdeInstance) => void;
 }
 
 const w = window as MediaPickerWindow;
@@ -229,7 +231,11 @@ w.mdeToolbar = [
     },
 ];
 
-w.initializeMdeShortcodeWrapper = function (mde: EasyMDEInstance): void {
+// Called by the editors once created.
+w.initializeMdeShortcodeWrapper = function (mde: EasyMdeInstance): void {
+    // Uploads the images pasted in the editors whose paste mode is Media, see the paste settings of the editors.
+    initEasyMdeMediaPaste(mde as unknown as EasyMdeEditor, { isAvailable: isMediaUploadAvailable, upload: uploadMediaFile });
+
     const toolbar = mde.gui.toolbar;
     const wrapper = document.createElement('div');
     wrapper.className = 'shortcode-modal-wrapper';

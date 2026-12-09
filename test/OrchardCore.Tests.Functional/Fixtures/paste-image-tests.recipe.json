@@ -1,0 +1,285 @@
+{
+  "name": "PasteImageTests",
+  "displayName": "PasteImageTests",
+  "description": "Testing the images pasted in the Trumbowyg editors of the HtmlBodyPart and the HtmlField, and in the Wysiwyg editors of the MarkdownBodyPart and the MarkdownField: uploaded to the Media library in Media mode, left to the editors in Default mode.",
+  "author": "The Orchard Core Team",
+  "website": "https://orchardcore.net",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [ "tests" ],
+  "tags": [ "tests" ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.HomeRoute",
+        "OrchardCore.Admin",
+        "OrchardCore.Navigation",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Themes",
+        "OrchardCore.Users",
+        "OrchardCore.ContentFields",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Html",
+        "OrchardCore.Markdown",
+        "OrchardCore.Media",
+        "OrchardCore.Shortcodes",
+        "OrchardCore.Title",
+        "TheAdmin",
+        "SafeMode"
+      ]
+    },
+    {
+      "name": "themes",
+      "admin": "TheAdmin",
+      "site": "SafeMode"
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "PasteMediaPage",
+          "DisplayName": "Paste Media Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Trumbowyg" },
+                "HtmlBodyPartTrumbowygEditorSettings": { "InsertMediaWithUrl": false },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
+              }
+            },
+            {
+              "PartName": "PasteMediaPage",
+              "Name": "PasteMediaPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "2" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteDefaultPage",
+          "DisplayName": "Paste Default Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Trumbowyg" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteHiddenPage",
+          "DisplayName": "Paste Hidden Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "../outside" }
+              }
+            },
+            {
+              "PartName": "PasteHiddenPage",
+              "Name": "PasteHiddenPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteHiddenMarkdownPage",
+          "DisplayName": "Paste Hidden Markdown Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "C:/temp" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteSwitchPage",
+          "DisplayName": "Paste Switch Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "Trumbowyg" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteSwitchBackPage",
+          "DisplayName": "Paste Switch Back Page",
+          "Settings": {
+            "ContentTypeSettings": { "Creatable": true, "Listable": true }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0", "Editor": "" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "../outside" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteMarkdownPage",
+          "DisplayName": "Paste Markdown Page",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Draftable": true,
+              "Listable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "0" }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "1", "Editor": "Wysiwyg" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted-markdown" }
+              }
+            },
+            {
+              "PartName": "PasteMarkdownPage",
+              "Name": "PasteMarkdownPage",
+              "Settings": {
+                "ContentTypePartSettings": { "Position": "2" }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "PasteHiddenPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Summary",
+              "Settings": {
+                "ContentPartFieldSettings": { "DisplayName": "Summary", "Editor": "Monaco", "Position": "0" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "" }
+              }
+            },
+            {
+              "FieldName": "MarkdownField",
+              "Name": "Notes",
+              "Settings": {
+                "ContentPartFieldSettings": { "DisplayName": "Notes", "Editor": "", "Position": "1" },
+                "PasteImageSettings": { "Mode": 1, "Folder": "C:/temp" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteMediaPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "HtmlField",
+              "Name": "Summary",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Summary",
+                  "Editor": "Trumbowyg",
+                  "Position": "0"
+                },
+                "HtmlFieldTrumbowygEditorSettings": { "InsertMediaWithUrl": true },
+                "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted-summaries" }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "PasteMarkdownPage",
+          "Settings": {},
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "MarkdownField",
+              "Name": "Notes",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Notes",
+                  "Editor": "Wysiwyg",
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

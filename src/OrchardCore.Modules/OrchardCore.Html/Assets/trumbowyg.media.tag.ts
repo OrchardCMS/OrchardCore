@@ -1,6 +1,7 @@
 export {};
 
-import { openMediaPicker } from 'orchardcore-media-gallery/src/picker-api';
+import registerTrumbowygMediaPaste from '@orchardcore/bloom/components/trumbowyg-media-paste';
+import { isMediaUploadAvailable, openMediaPicker, uploadMediaFile } from 'orchardcore-media-gallery/src/picker-api';
 
 type MediaPickerConfig = {
     translations?: string;
@@ -74,6 +75,9 @@ function triggerEditorChange(trumbowyg: TrumbowygInstance): void {
 const trumbowyg = (window as MediaPickerWindow).jQuery?.trumbowyg;
 
 if (trumbowyg) {
+    // Uploads the images pasted in the editors whose paste mode is Media, see the paste settings of the editors.
+    registerTrumbowygMediaPaste({ isAvailable: isMediaUploadAvailable, upload: uploadMediaFile });
+
     trumbowyg.langs ??= {};
     trumbowyg.langs.en = {
         ...trumbowyg.langs.en,

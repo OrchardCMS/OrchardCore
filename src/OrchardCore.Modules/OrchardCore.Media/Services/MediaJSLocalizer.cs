@@ -108,6 +108,17 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 // Storage info popover
                 { "StorageInfo", S["Storage Info"].Value },
                 { "AvailableStorage", S["Available Storage"].Value },
+                // Images pasted in the HTML editors
+                { "PasteUploading", S["Uploading the pasted image..."].Value },
+                { "PasteUploaded", S["The pasted image was uploaded to the Media library."].Value },
+                { "PasteUploadFailed", S["The pasted image could not be uploaded: {0}"].Value },
+                { "PasteNotInserted", S["The pasted image was uploaded to {0} but could not be inserted."].Value },
+                { "PasteIgnored", S["Pasted images are ignored in this editor."].Value },
+                { "PasteUnsupportedType", S["This type of image can't be pasted: {0}"].Value },
+                { "PasteTooLarge", S["The pasted image exceeds the maximum upload size of {0}."].Value },
+                { "PasteUnavailable", S["The Media library is not available, so the pasted image can't be uploaded."].Value },
+                { "PasteInProgress", S["Wait for the pasted images to be uploaded before saving."].Value },
+                { "PasteLocalRemoved", S["The pasted images linking to files of this device were removed, as the site can't show them."].Value },
             };
         }
 

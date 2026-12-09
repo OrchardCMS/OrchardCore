@@ -125,6 +125,42 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `Markdown.Edit.cshtml`. The WYSIWYG editor is defined by using the file named
 `Markdown-Wysiwyg.Edit.cshtml`.
 
+## Pasted images
+
+The `Wysiwyg` editor of the `MarkdownBodyPart` and the `MarkdownField` can upload the images pasted from the clipboard
+to the Media library, as the HTML editors do: see [Pasted images](../Html/README.md#pasted-images) for the folder, the
+accepted images and the uploads. The setting is part of each editor, in the **Pasted images** card of the part or field
+settings. It is available when the `OrchardCore.Media` feature is enabled, and stored in the `PasteImageSettings` of the
+part or the field.
+
+| `Mode` | Label | Behavior |
+|---|---|---|
+| `0` (`Default`) | **Not inserted (default)** | The editor keeps EasyMDE's own behavior, which doesn't insert the pasted images. |
+| `1` (`Media`) | **Upload to the Media library** | The images are uploaded to `Folder` and inserted as `[image]` shortcodes, like the **Insert Image** button does. |
+| `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. The settings only offer this mode to an editor already in it, e.g. set by a recipe, since the editor doesn't insert pasted images in `Default` mode either. |
+
+Only a paste holding image files and no text is handled; a paste that also holds text is pasted as text. Dropped files
+are left to the editor. The placeholders of the images uploading are never written to the textarea of the editor, which
+the form posts and the content preview reads: it has the text the paste replaced in their place, if any.
+
+Saving the settings of an editor that has none and is left in `Default` mode doesn't add `PasteImageSettings` to the
+definition.
+
+```json
+{
+  "PartName": "MarkdownBodyPart",
+  "Name": "MarkdownBodyPart",
+  "Settings": {
+    "ContentTypePartSettings": { "Editor": "Wysiwyg" },
+    "PasteImageSettings": { "Mode": 1, "Folder": "upload/pasted" }
+  }
+}
+```
+
+The editors without `PasteImageSettings` are in `Default` mode, as are all the editors when the `OrchardCore.Media`
+feature is disabled. The behavior is implemented by `mde.mediatoolbar.js`, which reads the mode and folder from the
+`data-paste-image-*` attributes the Media wrapper of the editor renders.
+
 ## Razor Helper
 
 To render a Markdown string to HTML within Razor use the `MarkdownToHtmlAsync` helper extension method on the view's base `Orchard` property, e.g.:
