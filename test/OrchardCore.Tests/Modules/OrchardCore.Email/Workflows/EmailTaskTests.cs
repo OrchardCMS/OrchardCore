@@ -66,7 +66,7 @@ public class EmailTaskTests
         options.Setup(o => o.CurrentValue)
             .Returns(smtpOptions);
 
-        var smtp = new SmtpEmailProvider(options.Object, emailValidator.Object, logger.Object, localizer.Object);
+        var smtp = new global::OrchardCore.Tests.Email.TestSmtpEmailProvider(options.Object, emailValidator.Object, logger.Object, localizer.Object);
 
         var resolver = new Mock<IEmailProviderResolver>();
         resolver.Setup(x => x.GetAsync(It.IsAny<string>()))

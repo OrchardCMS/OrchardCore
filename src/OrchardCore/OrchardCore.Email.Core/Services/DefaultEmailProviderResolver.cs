@@ -33,7 +33,11 @@ public class DefaultEmailProviderResolver : IEmailProviderResolver
         {
             if (providerOptions.Providers.TryGetValue(name, out var providerType))
             {
-                return ValueTask.FromResult(_serviceProvider.CreateInstance<IEmailProvider>(providerType.Type));
+                var provider = providerType.Factory is not null
+                    ? providerType.Factory(_serviceProvider)
+                    : _serviceProvider.CreateInstance<IEmailProvider>(providerType.Type);
+
+                return ValueTask.FromResult(provider);
             }
 
             throw new InvalidEmailProviderException(name);

@@ -2,18 +2,24 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Email.Smtp.Drivers;
 using OrchardCore.Email.Smtp.Extensions;
+using OrchardCore.Email.Smtp.Migrations;
 using OrchardCore.Email.Smtp.Services;
-using OrchardCore.Environment.Options;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
+using OrchardCore.Integrations;
+using OrchardCore.Integrations.Models;
 using OrchardCore.Modules;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.Email.Smtp;
 
+/// <summary>
+/// The services of the SMTP provider, enabled once an SMTP integration is saved.
+/// </summary>
 public sealed class Startup
 {
     private readonly IShellConfiguration _shellConfiguration;
@@ -26,9 +32,8 @@ public sealed class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddSmtpEmailProvider()
-            .AddSiteDisplayDriver<SmtpSettingsDisplayDriver>()
-            .AddSignalOptionsChangeTokenSource<SmtpOptions>()
-            .AddTransient<IConfigureOptions<SmtpOptions>, SmtpOptionsConfiguration>()
+            .AddScoped<SmtpIntegrationOptionsFactory>()
+            .AddDataMigration<SmtpIntegrationMigrations>()
             .AddTransient<IPostConfigureOptions<DefaultSmtpOptions>, DefaultSmtpOptionsConfiguration>();
 
         services.AddOptions<DefaultSmtpOptions>().Configure<ShellSettings, ILoggerFactory>((options, shellSettings, loggerFactory) =>
@@ -46,11 +51,26 @@ public sealed class Startup
     }
 }
 
-[RequireFeatures("OrchardCore.Secrets")]
-public sealed class SecretsStartup : StartupBase
+/// <summary>
+/// The editor of the SMTP integrations, available as soon as email integrations can be configured.
+/// </summary>
+[Feature(SmtpIntegrationConstants.UIFeatureId)]
+[RequireFeatures(IntegrationConstants.FeatureId, EmailConstants.FeatureId)]
+public sealed class UIStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddDisplayDriver<SecretMigration, SmtpSecretMigrationDisplayDriver>();
+        services.AddDisplayDriver<Integration, SmtpIntegrationDisplayDriver>();
+
+        services.AddIntegrationCredential<SmtpIntegrationDisplayDriver>((credential, S) =>
+        {
+            credential.ProviderName = SmtpIntegrationConstants.ProviderName;
+            credential.SettingsName = nameof(SmtpSettings);
+            credential.ValueProperty = nameof(SmtpSettings.Password);
+            credential.SecretNameProperty = nameof(SmtpSettings.PasswordSecretName);
+            credential.ProtectorName = SmtpIntegrationConstants.ProtectorName;
+            credential.SecretNamePrefix = SmtpIntegrationConstants.SecretNamePrefix;
+            credential.DisplayName = S["Password"];
+        });
     }
 }

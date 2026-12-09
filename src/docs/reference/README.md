@@ -126,6 +126,7 @@ Here's a categorized overview of all built-in Orchard Core features at a glance.
 - [Logging Serilog](modules/Logging.Serilog/README.md)
 - [Mini Profiler](modules/MiniProfiler/README.md)
 - [Response Compression](modules/ResponseCompression/README.md)
+- [Integrations](modules/Integrations/README.md)
 - [Email](modules/Email/README.md)
 - [SMTP Provider](modules/Email.Smtp/README.md)
 - [Azure Email Provider](modules/Email.Azure/README.md)

@@ -14,4 +14,10 @@ public interface IFeatureInfo
     string[] Dependencies { get; }
     bool IsAlwaysEnabled { get; }
     bool EnabledByDependencyOnly { get; }
+
+    /// <summary>
+    /// Gets whether the feature is enabled automatically whenever all its <see cref="Dependencies"/> are enabled.
+    /// </summary>
+    /// <seealso cref="Modules.Manifest.FeatureAttribute.EnabledWithDependencies"/>
+    bool EnabledWithDependencies => false;
 }

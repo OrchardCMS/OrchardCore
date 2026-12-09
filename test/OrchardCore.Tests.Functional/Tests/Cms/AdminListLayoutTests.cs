@@ -360,6 +360,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             "OrchardCore.Workflows",
             "OrchardCore.DataPipelines",
             "OrchardCore.Secrets",
+            "OrchardCore.Integrations",
         ];
         foreach (var feature in features)
         {
@@ -388,6 +389,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             "/Admin/DataPipelines",
             "/Admin/DataPipelines/Runs",
             "/Admin/Secrets/Index",
+            "/Admin/integrations",
         ];
         string[] layouts = ["List", "Grid"];
         foreach (var layout in layouts)

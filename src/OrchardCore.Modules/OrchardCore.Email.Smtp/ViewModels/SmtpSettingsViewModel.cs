@@ -1,12 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.Email.Smtp.ViewModels;
 
 public class SmtpSettingsViewModel
 {
-    public bool IsEnabled { get; set; }
-
     public string DefaultSender { get; set; }
 
     public string Host { get; set; }
@@ -35,4 +34,10 @@ public class SmtpSettingsViewModel
     public SmtpDeliveryMethod DeliveryMethod { get; set; }
 
     public string PickupDirectoryLocation { get; set; } = Services.SmtpPickupDirectoryResolver.DefaultPickupDirectoryLocation;
+
+    /// <summary>
+    /// Gets or sets the name suggested for a new secret holding the password.
+    /// </summary>
+    [BindNever]
+    public string PasswordSecretName { get; set; }
 }

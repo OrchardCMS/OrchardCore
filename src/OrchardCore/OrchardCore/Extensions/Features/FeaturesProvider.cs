@@ -45,6 +45,7 @@ public sealed class FeaturesProvider : FeaturesProviderBase
                 var featureDefaultTenantOnly = feature.DefaultTenantOnly;
                 var featureIsAlwaysEnabled = feature.IsAlwaysEnabled;
                 var featureEnabledByDependencyOnly = feature.EnabledByDependencyOnly;
+                var featureEnabledWithDependencies = feature.EnabledWithDependencies;
 
                 var context = new FeatureBuildingContext
                 {
@@ -61,6 +62,7 @@ public sealed class FeaturesProvider : FeaturesProviderBase
                     DefaultTenantOnly = featureDefaultTenantOnly,
                     IsAlwaysEnabled = featureIsAlwaysEnabled,
                     EnabledByDependencyOnly = featureEnabledByDependencyOnly,
+                    EnabledWithDependencies = featureEnabledWithDependencies,
                 };
 
                 var featureInfo = BuildFeature(context, ctx => new FeatureInfo(
@@ -75,7 +77,8 @@ public sealed class FeaturesProvider : FeaturesProviderBase
                     ctx.FeatureAfterDependencyIds,
                     ctx.DefaultTenantOnly,
                     ctx.IsAlwaysEnabled,
-                    ctx.EnabledByDependencyOnly));
+                    ctx.EnabledByDependencyOnly,
+                    ctx.EnabledWithDependencies));
 
                 featuresInfos.Add(featureInfo);
             }
@@ -97,6 +100,7 @@ public sealed class FeaturesProvider : FeaturesProviderBase
             var featureDefaultTenantOnly = manifestInfo.ModuleInfo.DefaultTenantOnly;
             var featureIsAlwaysEnabled = manifestInfo.ModuleInfo.IsAlwaysEnabled;
             var featureEnabledByDependencyOnly = manifestInfo.ModuleInfo.EnabledByDependencyOnly;
+            var featureEnabledWithDependencies = manifestInfo.ModuleInfo.EnabledWithDependencies;
 
             var context = new FeatureBuildingContext
             {
@@ -113,6 +117,7 @@ public sealed class FeaturesProvider : FeaturesProviderBase
                 DefaultTenantOnly = featureDefaultTenantOnly,
                 IsAlwaysEnabled = featureIsAlwaysEnabled,
                 EnabledByDependencyOnly = featureEnabledByDependencyOnly,
+                EnabledWithDependencies = featureEnabledWithDependencies,
             };
 
             var featureInfo = BuildFeature(context, ctx => new FeatureInfo(
@@ -127,7 +132,8 @@ public sealed class FeaturesProvider : FeaturesProviderBase
                 ctx.FeatureAfterDependencyIds,
                 ctx.DefaultTenantOnly,
                 ctx.IsAlwaysEnabled,
-                ctx.EnabledByDependencyOnly));
+                ctx.EnabledByDependencyOnly,
+                ctx.EnabledWithDependencies));
 
             featuresInfos.Add(featureInfo);
         }

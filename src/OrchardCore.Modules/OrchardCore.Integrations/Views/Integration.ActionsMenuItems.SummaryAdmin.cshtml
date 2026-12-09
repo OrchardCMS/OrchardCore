@@ -1,0 +1,57 @@
+@model IntegrationSummaryViewModel
+
+@{
+    // The actions return to the page listing the integrations.
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+}
+
+@foreach (var type in Model.DefaultCandidateTypes)
+{
+    <a asp-action="SetDefault"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-id="@Model.Integration.Id"
+       asp-route-returnUrl="@returnUrl"
+       asp-route-type="@type.Name"
+       class="dropdown-item btn-sm"
+       data-url-af="UnsafeUrl">@(Model.Provider.Types.Count == 1 ? T["Set as Default"] : T["Set as Default for {0}", type.DisplayName?.Value ?? type.Name])</a>
+}
+
+@* The integrations defined in the configuration of the tenant can't be changed from the admin. *@
+@if (!Model.Integration.IsReadOnly)
+{
+    @if (Model.Integration.IsEnabled)
+    {
+        <a asp-action="Disable"
+           asp-controller="Admin"
+           asp-area="OrchardCore.Integrations"
+           asp-route-id="@Model.Integration.Id"
+           asp-route-returnUrl="@returnUrl"
+           class="dropdown-item btn-sm"
+           data-title="@T["Disable Integration"]"
+           data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead until it's enabled again. Continue?"] : T["The integration will no longer be used until it's enabled again. Continue?"])"
+           data-ok-text="@T["Yes"]"
+           data-cancel-text="@T["No"]"
+           data-ok-class="btn-primary"
+           data-url-af="RemoveUrl UnsafeUrl">@T["Disable"]</a>
+    }
+    else
+    {
+        <a asp-action="Enable"
+           asp-controller="Admin"
+           asp-area="OrchardCore.Integrations"
+           asp-route-id="@Model.Integration.Id"
+           asp-route-returnUrl="@returnUrl"
+           class="dropdown-item btn-sm"
+           data-url-af="UnsafeUrl">@T["Enable"]</a>
+    }
+
+    <a asp-action="Delete"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-id="@Model.Integration.Id"
+       asp-route-returnUrl="@returnUrl"
+       class="dropdown-item btn-sm"
+       data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead. Are you sure you want to delete it?"] : T["Are you sure you want to delete this integration?"])"
+       data-url-af="RemoveUrl UnsafeUrl">@T["Delete"]</a>
+}

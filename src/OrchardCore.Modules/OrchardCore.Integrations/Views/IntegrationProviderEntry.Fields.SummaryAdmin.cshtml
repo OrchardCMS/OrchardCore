@@ -1,0 +1,20 @@
+@model IntegrationProviderEntrySummaryViewModel
+
+@* Plain link to the screen configuring the provider, like the title of a content item in the Manage Content list. *@
+@if (Model.Entry.Provider is not null)
+{
+    <a asp-action="Configure" asp-controller="Admin" asp-area="OrchardCore.Integrations" asp-route-providerName="@Model.Entry.ProviderName">@Model.Entry.DisplayName</a>
+}
+else if (Model.Entry.Single is not null)
+{
+    @* The provider isn't available, so its screens can't be opened, but the integration can still be viewed. *@
+    <a asp-action="Edit" asp-controller="Admin" asp-area="OrchardCore.Integrations" asp-route-id="@Model.Entry.Single.Id">@Model.Entry.DisplayName</a>
+}
+else
+{
+    <span>@Model.Entry.DisplayName</span>
+}
+@if (Model.Entry.Single is not null && !string.Equals(Model.Entry.Single.Name, Model.Entry.DisplayName, StringComparison.OrdinalIgnoreCase))
+{
+    <span class="text-body-secondary ms-1">@Model.Entry.Single.Name</span>
+}

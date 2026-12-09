@@ -105,6 +105,21 @@ And for convenience, you may specify all of your assembly Orchard Core attribute
 
 Otherwise, the `OrchardCoreAttributes` should include all the same _properties_ that the desired `Type` would require.
 
+### Features enabled with their dependencies
+
+The `EnabledWithDependencies` option of a feature isn't available as item metadata: set it with the property of the `Feature` attribute in the manifest of the module. Such a feature is enabled, in memory, whenever all its `Dependencies` are enabled, and disabled with them. It can't be enabled or disabled by hand, isn't listed on the **Tools → Features** page, and nothing is stored for it, so existing tenants whose features satisfy its dependencies enable it on their next start. A feature without dependencies is always enabled.
+
+```csharp
+[assembly: Feature(
+    Id = "MyModule.Editor",
+    Name = "My Module Editor",
+    EnabledWithDependencies = true,
+    Dependencies = ["OrchardCore.Integrations", "OrchardCore.Email"]
+)]
+```
+
+`IFeatureInfo.EnabledWithDependencies` tells whether a feature is declared this way. The editors of the integration providers are declared this way, see [Integrations](../../reference/modules/Integrations/README.md#declaring-a-provider).
+
 ## Targets order dependencies
 
 A couple of convenience [`MSBuild` _properties_](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild-properties) are provided, which authors may leverage in order to accommodate their internal target build orders.

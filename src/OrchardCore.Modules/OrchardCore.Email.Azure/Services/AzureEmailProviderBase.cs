@@ -94,13 +94,36 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
         IOptionsMonitor<TOptions> optionsMonitor,
         ILogger logger,
         IStringLocalizer stringLocalizer)
+        : this(logger, stringLocalizer)
     {
         _optionsMonitor = optionsMonitor;
+    }
+
+    /// <summary>
+    /// Initializes a provider whose options are returned by <see cref="GetOptionsAsync"/>, which must be overridden.
+    /// </summary>
+    protected AzureEmailProviderBase(
+        ILogger logger,
+        IStringLocalizer stringLocalizer)
+    {
         _logger = logger;
         S = stringLocalizer;
     }
 
     public abstract LocalizedString DisplayName { get; }
+
+    /// <summary>
+    /// Gets the options to send an email with. By default, the current value of the options monitor.
+    /// </summary>
+    protected virtual ValueTask<TOptions> GetOptionsAsync()
+    {
+        if (_optionsMonitor is null)
+        {
+            throw new InvalidOperationException($"'{nameof(GetOptionsAsync)}' must be overridden when no options monitor is provided.");
+        }
+
+        return ValueTask.FromResult(_optionsMonitor.CurrentValue);
+    }
 
     /// <summary>
     /// Sends the specified email message by using the configured Azure Communication Services email provider.
@@ -112,9 +135,9 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
     {
         ArgumentNullException.ThrowIfNull(message);
 
-        var providerOptions = _optionsMonitor.CurrentValue;
+        var providerOptions = await GetOptionsAsync();
 
-        if (!providerOptions.IsEnabled)
+        if (providerOptions is null || !providerOptions.IsEnabled)
         {
             return Result.Failed(S["The Azure Email Provider is disabled."]);
         }

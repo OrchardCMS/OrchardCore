@@ -1,4 +1,6 @@
+using OrchardCore.Integrations;
 using OrchardCore.Modules.Manifest;
+using OrchardCore.ReCaptcha;
 using OrchardCore.Users;
 
 [assembly: Module(
@@ -8,11 +10,31 @@ using OrchardCore.Users;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Version = ManifestConstants.OrchardCoreVersion)]
 
+// The 'Captcha' integrations and the editor of the reCAPTCHA integration are available as soon as integrations can be
+// configured, while the reCAPTCHA provider is only enabled once its integration is saved.
 [assembly: Feature(
-    Id = "OrchardCore.ReCaptcha",
-    Name = "ReCaptcha",
+    Id = ReCaptchaIntegrationConstants.UIFeatureId,
+    Name = "Google reCAPTCHA Integration UI",
+    Description = "Lets you configure the Google reCAPTCHA integration from Tools > Integrations.",
     Category = "Security",
-    Description = "Provides core ReCaptcha functionality.")]
+    EnabledWithDependencies = true,
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+    ])]
+
+[assembly: IntegrationProvider(
+    Id = ReCaptchaIntegrationConstants.ProviderName,
+    Name = "Google reCAPTCHA",
+    Description = "Protects the forms of the site against robots with Google reCAPTCHA.",
+    IntegrationTypes = [ReCaptchaIntegrationConstants.CaptchaIntegrationType],
+    Icon = "fa-brands fa-google",
+    Category = "Security",
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+        ReCaptchaIntegrationConstants.UIFeatureId,
+    ])]
 
 [assembly: Feature(
     Id = "OrchardCore.ReCaptcha.Users",
@@ -22,6 +44,6 @@ using OrchardCore.Users;
     Category = "Security",
     Dependencies =
     [
-        "OrchardCore.ReCaptcha",
+        ReCaptchaIntegrationConstants.ProviderName,
         UserConstants.Features.Users,
     ])]

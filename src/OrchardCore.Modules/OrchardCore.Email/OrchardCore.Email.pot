@@ -8,16 +8,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Communication"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Email"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Email.AdminMenu"
 msgid "Email Test"
 msgstr ""
 
@@ -46,16 +36,6 @@ msgctxt "OrchardCore.Email.Controllers.AdminController"
 msgid "Unable to send the message using the selected provider."
 msgstr ""
 
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Providers"
-msgstr ""
-
 #: Drivers/EmailTestDisplayDriver.cs
 msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
 msgid "Addresses"
@@ -71,6 +51,16 @@ msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
 msgid "Provider"
 msgstr ""
 
+#: Startup.cs
+msgctxt "OrchardCore.Email.Startup"
+msgid "Email"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.Email.Startup"
+msgid "Services that send the email of the site, such as notifications and password resets."
+msgstr ""
+
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
 msgid "Email"
@@ -78,22 +68,12 @@ msgstr ""
 
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
-msgid "No email providers are currently enabled. Please enable at least one email provider feature."
+msgid "No email integrations are available. Configure an email integration under Tools > Integrations first."
 msgstr ""
 
 #: Views/Admin/Test.cshtml
 msgctxt "OrchardCore.Email.Views.Admin.Test"
 msgid "Send"
-msgstr ""
-
-#: Views/EmailSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "Default provider"
-msgstr ""
-
-#: Views/EmailSettings.Edit.cshtml
-msgctxt "OrchardCore.Email.Views.EmailSettings.Edit"
-msgid "No email providers are currently enabled."
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml

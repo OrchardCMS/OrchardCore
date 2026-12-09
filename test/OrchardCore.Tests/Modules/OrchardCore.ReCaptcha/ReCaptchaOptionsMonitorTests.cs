@@ -1,34 +1,27 @@
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.Entities;
-using OrchardCore.Environment.Options;
-using OrchardCore.Environment.Shell;
+using OrchardCore.Integrations;
+using OrchardCore.ReCaptcha;
 using OrchardCore.ReCaptcha.Configuration;
 using OrchardCore.Settings;
 using OrchardCore.Tests.Apis.Context;
+using OrchardCore.Tests.Modules.OrchardCore.Integrations;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.ReCaptcha;
 
 public class ReCaptchaOptionsMonitorTests
 {
     [Fact]
-    public async Task RequestUpdate_ShouldRefreshReCaptchaOptionsWithoutReleasingTenant()
+    public async Task SavingTheIntegration_ShouldRefreshReCaptchaOptionsWithoutReleasingTenant()
     {
         using var context = new SiteContext()
             .WithRecipe("SaaS");
 
         await context.InitializeAsync();
 
-        await context.UsingTenantScopeAsync(async scope =>
-        {
-            var shellFeaturesManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
-            var availableFeatures = await shellFeaturesManager.GetAvailableFeaturesAsync();
-            var featuresToEnable = availableFeatures.Where(feature => feature.Id == "OrchardCore.ReCaptcha");
-
-            await shellFeaturesManager.EnableFeaturesAsync(featuresToEnable, force: true);
-        });
-
-        await context.WaitForDeferredTasksAsync(CancellationToken.None);
+        await IntegrationTestHelper.EnableFeatureAsync(context, ReCaptchaIntegrationConstants.ProviderName);
 
         long shellContextTicks = 0;
 
@@ -45,19 +38,18 @@ public class ReCaptchaOptionsMonitorTests
 
         await context.UsingTenantScopeAsync(async scope =>
         {
-            var siteService = scope.ServiceProvider.GetRequiredService<ISiteService>();
-            var notifier = scope.ServiceProvider.GetRequiredService<IOptionsUpdateNotifier>();
+            var integrationManager = scope.ServiceProvider.GetRequiredService<IIntegrationManager>();
+            var protector = scope.ServiceProvider.GetRequiredService<IDataProtectionProvider>().CreateProtector(ReCaptchaIntegrationConstants.ProtectorName);
 
-            var site = await siteService.LoadSiteSettingsAsync();
-            site.Put(new ReCaptchaSettings
+            var integration = await integrationManager.NewAsync(ReCaptchaIntegrationConstants.ProviderName);
+            integration.Name = "Google reCAPTCHA";
+            integration.Put(new ReCaptchaSettings
             {
                 SiteKey = "site-key",
-                SecretKey = "secret-key",
+                SecretKey = protector.Protect("secret-key"),
             });
 
-            notifier.RequestUpdate<ReCaptchaSettings>();
-
-            await siteService.UpdateSiteSettingsAsync(site);
+            await integrationManager.CreateAsync(integration);
         });
 
         await context.WaitForDeferredTasksAsync(CancellationToken.None);
@@ -73,6 +65,51 @@ public class ReCaptchaOptionsMonitorTests
             Assert.Equal("secret-key", options.SecretKey);
 
             return Task.CompletedTask;
+        });
+    }
+
+    [Fact]
+    public async Task EnablingTheProvider_MovesTheSiteSettingsToAnIntegration()
+    {
+        using var context = new SiteContext()
+            .WithRecipe("SaaS");
+
+        await context.InitializeAsync();
+
+        // The reCAPTCHA settings used to be kept in the site settings.
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var siteService = scope.ServiceProvider.GetRequiredService<ISiteService>();
+            var site = await siteService.LoadSiteSettingsAsync();
+
+            site.Put(new ReCaptchaSettings
+            {
+                SiteKey = "legacy-site-key",
+                SecretKey = "legacy-secret-key",
+            });
+
+            await siteService.UpdateSiteSettingsAsync(site);
+        });
+
+        await IntegrationTestHelper.EnableFeatureAsync(context, ReCaptchaIntegrationConstants.ProviderName);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var integrationManager = scope.ServiceProvider.GetRequiredService<IIntegrationManager>();
+
+            var integration = Assert.Single(await integrationManager.GetByProviderAsync(ReCaptchaIntegrationConstants.ProviderName));
+            var settings = integration.GetOrCreate<ReCaptchaSettings>();
+
+            Assert.True(integration.IsEnabled);
+            Assert.Equal("legacy-site-key", settings.SiteKey);
+
+            // The secret key is protected in the integration, and clear in the options.
+            Assert.NotEqual("legacy-secret-key", settings.SecretKey);
+
+            var options = scope.ServiceProvider.GetRequiredService<IOptionsMonitor<ReCaptchaSettings>>().CurrentValue;
+
+            Assert.Equal("legacy-site-key", options.SiteKey);
+            Assert.Equal("legacy-secret-key", options.SecretKey);
         });
     }
 }

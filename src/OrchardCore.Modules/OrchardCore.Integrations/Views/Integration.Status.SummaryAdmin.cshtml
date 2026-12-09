@@ -1,0 +1,36 @@
+@model IntegrationSummaryViewModel
+
+@* An integration whose provider is off isn't used, whatever its status. *@
+@if (Model.Provider is null || !Model.Provider.IsEnabled)
+{
+    <span class="badge ta-badge bg-danger-subtle fw-normal" data-bs-toggle="tooltip" title="@T["The provider of this integration is off, so the integration isn't used."]">
+        <i class="fa-solid fa-plug-circle-xmark text-secondary me-1" aria-hidden="true"></i>@T["Provider off"]
+    </span>
+}
+else if (Model.Integration.IsEnabled)
+{
+    <span class="badge ta-badge bg-success-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+        <i class="fa-solid fa-circle-check text-secondary me-1" aria-hidden="true"></i>@T["Enabled"]
+    </span>
+}
+else
+{
+    <span class="badge ta-badge bg-secondary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+        <i class="fa-solid fa-circle-pause text-secondary me-1" aria-hidden="true"></i>@T["Disabled"]
+    </span>
+}
+
+@* A provider with several types is the default integration of each type separately. *@
+@foreach (var type in Model.DefaultTypes)
+{
+    <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Used when no integration of this type is selected."]">
+        <i class="fa-solid fa-star text-secondary me-1" aria-hidden="true"></i>@(Model.Provider.Types.Count == 1 ? T["Default"] : T["Default {0}", type.DisplayName?.Value ?? type.Name])
+    </span>
+}
+
+@if (Model.Integration.IsReadOnly)
+{
+    <span class="badge ta-badge bg-info-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Defined in the configuration of the tenant, and can't be changed from the admin."]">
+        <i class="fa-solid fa-file-code text-secondary me-1" aria-hidden="true"></i>@T["Configuration"]
+    </span>
+}
