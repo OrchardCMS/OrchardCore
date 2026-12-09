@@ -52,6 +52,12 @@ public sealed class AdminScheme
     public bool HorizontalFormLayout { get; set; }
 
     /// <summary>
+    /// The maximum width of the admin's content, in pixels, 960 to 2560: on a wider screen the content is centered and the
+    /// buttons of the bottom action bar end where it ends. Empty: the content takes the whole width.
+    /// </summary>
+    public int? ContentWidth { get; set; }
+
+    /// <summary>
     /// The hue of the page, borders and dark mode surfaces, 0 to 360; the deep color's when empty.
     /// </summary>
     public double? Hue { get; set; }

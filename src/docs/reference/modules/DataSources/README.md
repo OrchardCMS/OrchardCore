@@ -866,3 +866,30 @@ services.Configure<ContentDataSourceOptions>(options =>
 ```
 
 `ContentDataValueDiscovery.Describe(type)` describes the values of a class as the data source reads them, which other modules can use to list the values of a part or a field type.
+
+## Videos
+
+This video moves and transforms your site's data with a data pipeline.
+
+<!-- video:data-pipelines-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SfQpvuozDJw" title="Data Pipelines: Move and Transform Your Site's Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content items to a CSV file.
+
+<!-- video:data-pipelines-export-csv -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOWHyGh3LYg" title="Data Pipelines: Export Content Items to a CSV File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video schedules pipeline runs and reads their history.
+
+<!-- video:data-pipelines-schedule-history -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_guef8lw1v4" title="Data Pipelines: Schedule Runs and Read the History" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video delivers pipeline files by link, email, FTP and SFTP.
+
+<!-- video:data-pipelines-destinations -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YRxPmuRFrR8" title="Data Pipelines: Deliver Files by Link, Email, FTP and SFTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exposes your module's data to data pipelines.
+
+<!-- video:data-sources-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YEozKEzJfz0" title="Data Sources: Expose Your Module's Data to Pipelines" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

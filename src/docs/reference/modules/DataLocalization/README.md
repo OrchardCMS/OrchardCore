@@ -320,3 +320,10 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 ## Liquid filters
 
 For more information on using data locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+
+## Video
+
+This video translates content type names and other site data.
+
+<!-- video:data-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3XMB-lN80Q" title="Dynamic Translations: Translate Type Names and Other Site Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

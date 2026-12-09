@@ -221,6 +221,8 @@ public class ResourceManager : IResourceManager
             {
                 return new Version(major + 1, 0, 0);
             }
+
+            return null;
         }
 
         if (version.Build != -1)

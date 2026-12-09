@@ -44,9 +44,12 @@
 // secondary actions with .action-bar-secondary. actionBar.ts moves the secondary
 // actions to an overflow menu when the actions layout is "Menu" or on small screens.
 .action-bar-bottom {
+    // Where the bar starts: after the menu, the compact menu, or at the edge of a small screen (see below).
+    --ta-bar-start: var(--oc-start-navigation-width);
+
     position: fixed !important;
     bottom: 0;
-    left: var(--oc-start-navigation-width);
+    left: var(--ta-bar-start);
     right: 0;
     z-index: var(--oc-action-bar-bottom-zindex);
     display: flex;
@@ -56,6 +59,10 @@
     gap: 0.25rem;
     margin: 0 !important;
     padding: 0.75rem var(--ta-content-padding-x) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    // The buttons end where the page's column ends: the larger of the content's padding and half of what the window
+    // leaves beside the column of a scheme's content width (the bar is fixed, so 100% is the window's width). Without a
+    // content width, or at the whole width, the second term is negative and the content's padding stays.
+    padding-inline: max(var(--ta-content-padding-x), calc((100% - var(--ta-bar-start) - var(--ta-content-max-width, 100%)) / 2));
     color: var(--bs-body-color);
     // The bar takes the color of the page, like the top bar, lifted by a soft shadow.
     background-color: var(--ta-topbar-bg);
@@ -77,14 +84,15 @@
 
 @include media-breakpoint-up(md) {
     .left-sidebar-compact .action-bar-bottom {
-        left: var(--oc-start-navigation-width-when-compact);
+        --ta-bar-start: var(--oc-start-navigation-width-when-compact);
     }
 }
 
 // Below the medium breakpoint the menu is an off canvas drawer, so the bar uses the whole width.
 @include media-breakpoint-down(md) {
     .action-bar-bottom {
-        left: 0;
+        --ta-bar-start: 0px;
+
         padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
 
         .btn,

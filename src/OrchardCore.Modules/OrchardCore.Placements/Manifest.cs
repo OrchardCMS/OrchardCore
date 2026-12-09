@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Placements",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/templates-and-placements/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

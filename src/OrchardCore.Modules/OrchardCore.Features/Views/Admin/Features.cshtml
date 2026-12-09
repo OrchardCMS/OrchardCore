@@ -17,92 +17,141 @@
 
 <style asp-name="bootstrap-select" at="Head"></style>
 <script asp-name="bootstrap-select" at="Foot"></script>
+<style asp-src="~/OrchardCore.Features/Styles/features-index.min.css" debug-src="~/OrchardCore.Features/Styles/features-index.css" at="Head"></style>
 
-<form autocomplete="off" class="position-sticky action-bar">
+<form id="features-filter" autocomplete="off" class="position-sticky action-bar">
     <div class="card text-bg-theme mb-3">
         <div class="card-body">
-            <div class="row gx-2">
-                <div class="col">
-                    <div class="input-group">
-                        <input id="search-box" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-                    </div>
-                </div>
-                <div class="col-auto">
-                    <div class="dropdown">
-                        <button class="btn btn-secondary dropdown-toggle" type="button" id="bulk-action-menu-button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            @T["Bulk Actions"]
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#" data-action="@nameof(FeaturesBulkAction.Disable)">@T["Disable"]</a></li>
-                            <li><a class="dropdown-item" href="#" data-action="@nameof(FeaturesBulkAction.Enable)">@T["Enable"]</a></li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="input-group">
+                <input id="search-box" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus autocomplete="off" />
+                <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
             </div>
         </div>
     </div>
 </form>
 
-<form asp-action="Features" method="post" class="no-multisubmit">
-    <input name="BulkAction" type="hidden" />
-    <input name="Force" type="hidden" value="true" />
-    <input type="submit" name="submit.BulkAction" class="d-none" />
+@* The switches post nothing themselves: the script adds the features whose switch was turned when the changes are applied. *@
+<form id="features-form" asp-action="Features" asp-route-tenant="@Model.Tenant" method="post" class="no-multisubmit"
+      data-one-change="@T["1 change to apply"]"
+      data-many-changes="@T["{0} changes to apply", "__COUNT__"]"
+      data-will-enable="@T["Will be enabled"]"
+      data-will-disable="@T["Will be disabled"]"
+      data-enabled-with="@T["Enabled with {0}", "__NAME__"]"
+      data-disabled-with="@T["Disabled with {0}", "__NAME__"]"
+      data-locked="@T["Required by {0}", "__NAME__"]"
+      data-pending-enable="@T["This feature will be enabled when you apply the changes."]"
+      data-pending-disable="@T["This feature will be disabled when you apply the changes."]"
+      data-pending-enabled-with="@T["This feature will be enabled with {0}, which depends on it. Turn {0} off to change it.", "__NAME__"]"
+      data-pending-disabled-with="@T["This feature will be disabled with {0}, which it depends on. Turn {0} on to change it.", "__NAME__"]"
+      data-confirm-title="@T["Apply changes"]"
+      data-confirm-enable="@T["These features will be enabled:"]"
+      data-confirm-disable="@T["These features will be disabled:"]"
+      data-confirm-restart="@T["Applying the changes restarts the site, which takes a few seconds."]"
+      data-confirm-ok="@T["Apply and Restart"]"
+      data-confirm-cancel="@Localize(CommonLocalizationSources.Cancel)">
 
-    <div class="card text-bg-theme mb-3">
-        <div class="card-body">
-            <div class="row gx-2 align-items-center">
-                <div class="col">
-                    <span id="list-summary"
-                          data-summary-text="@T["Showing {0} of {1} features", "__VISIBLE__", "__TOTAL__"]"
-                          data-total-count="@totalFeatures">
-                        @T["Showing {0} of {1} features", totalFeatures, totalFeatures]
-                    </span>
-                </div>
-                <div class="col col-md-auto text-end d-flex align-items-center justify-content-end gap-2">
-                    <div class="btn-group filter">
-                        <select id="visibility-filter" class="selectpicker show-tick nosubmit me-2" multiple data-list-filter data-header="@T["Filter by visibility"]" data-selected-text-format="static" data-width="fit" title="@T["Visibility"]" data-style="btn-sm">
-                            <option value="true" data-list-filter-attribute="data-is-on-demand" data-list-filter-mode="exclude" selected>@T["Hide on demand"]</option>
-                            <option value="true" data-list-filter-attribute="data-is-always-enabled" data-list-filter-mode="exclude" selected>@T["Hide always enabled"]</option>
-                        </select>
-                        <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@T["Status"]" data-style="btn-sm">
-                            <option value="" selected>@T["Any status"]</option>
-                            <option value="true">@T["Enabled only"]</option>
-                            <option value="false">@T["Disabled only"]</option>
-                        </select>
+    <div class="row g-3 features-layout">
+        <div class="col-12 col-lg features-list-column">
+            @* The bar above the lists has the markup of the toolbar of an admin list, so it takes the same colors. *@
+            <div class="list-group admin-list admin-list-list mb-3">
+                <div class="list-group-item text-bg-theme">
+                    <div class="row gx-2 align-items-center">
+                        @* On a small screen the filters come first and the count last, like the toolbar of an admin list. *@
+                        <div class="col-12 col-md order-last order-md-first">
+                            <span id="list-summary"
+                                  data-summary-text="@T["Showing {0} of {1} features", "__VISIBLE__", "__TOTAL__"]"
+                                  data-total-count="@totalFeatures">
+                                @T["Showing {0} of {1} features", totalFeatures, totalFeatures]
+                            </span>
+                        </div>
+                        <div class="col-12 col-md-auto text-end d-flex flex-wrap align-items-center justify-content-end gap-2 mb-2 mb-md-0">
+                            <div class="btn-group filter col-12 col-md-auto">
+                                <select id="visibility-filter" class="selectpicker show-tick nosubmit" multiple data-list-filter data-header="@T["Filter by visibility"]" data-selected-text-format="static" data-width="fit" title="@T["Visibility"]" data-style="btn-sm">
+                                    <option value="true" data-list-filter-attribute="data-is-on-demand" data-list-filter-mode="exclude" selected>@T["Hide on demand"]</option>
+                                    <option value="true" data-list-filter-attribute="data-is-always-enabled" data-list-filter-mode="exclude" selected>@T["Hide always enabled"]</option>
+                                </select>
+                                <select id="status-filter" class="selectpicker show-tick nosubmit" data-list-filter data-list-filter-attribute="data-is-enabled" data-header="@T["Filter by status"]" data-selected-text-format="static" data-width="fit" title="@Localize(CommonLocalizationSources.Status)" data-style="btn-sm">
+                                    <option value="" selected>@T["Any status"]</option>
+                                    <option value="true">@T["Enabled only"]</option>
+                                    <option value="false">@T["Disabled only"]</option>
+                                </select>
+                            </div>
+                            @if (Model.LayoutSelector != null)
+                            {
+                                @await DisplayAsync(Model.LayoutSelector)
+                            }
+                        </div>
                     </div>
-                    @if (Model.LayoutSelector != null)
-                    {
-                        @await DisplayAsync(Model.LayoutSelector)
-                    }
+                </div>
+            </div>
+
+            @for (var i = 0; i < Model.Groups.Count; i++)
+            {
+                var group = Model.Groups[i];
+                var groupSwitchId = $"feature-group-switch-{i}";
+
+                @* No data-filter-value on the group itself: only the rows are counted by the search, and a category
+                   whose rows are all filtered out is hidden with them. *@
+                <section class="feature-group mb-3" aria-labelledby="feature-group-title-@i">
+                    @* The header of the category, in both layouts: its name, and a switch turning all its features on or off. *@
+                    <div class="feature-group-header">
+                        <h3 id="feature-group-title-@i" class="feature-group-title">@group.Category</h3>
+                        <span class="form-check form-switch m-0">
+                            <input type="checkbox" class="form-check-input feature-group-switch" role="switch" id="@groupSwitchId" />
+                            <label class="form-check-label visually-hidden" for="@groupSwitchId">@T["Enable all the features of {0}", group.Category]</label>
+                        </span>
+                    </div>
+
+                    @* The features of this category are rendered by the AdminList shape using the configured layout. *@
+                    <admin-list name="@FeaturesAdminList.Name" context="group.List" show-toolbar="false">
+                        <admin-list-list item-css-class="list-group-item" />
+                        <admin-list-grid>
+                            <admin-list-column name="Name" title="@T["Feature"]" position="20" />
+                            <admin-list-column name="Enabled" title="@Localize(CommonLocalizationSources.BooleanFields.Enabled)" position="40" width="auto" alignment="End" no-wrap="true" />
+                        </admin-list-grid>
+                    </admin-list>
+                </section>
+            }
+
+            <div id="list-alert" class="alert alert-info d-none" role="alert">
+                @T["<strong>Nothing here!</strong> Your search or filters returned no results."]
+            </div>
+        </div>
+
+        @* The details of the selected feature: a card beside the list on large screens, a panel over it on small ones. *@
+        <div class="col-12 col-lg-5 col-xl-4 features-details-column d-lg-none">
+            <div id="feature-details" class="offcanvas-lg offcanvas-end features-details" tabindex="-1" aria-labelledby="feature-details-title">
+                @* A panel of the page rather than a dialog: its button hides it, and the selected row stays highlighted. *@
+                <div class="card features-details-card">
+                    <div class="features-details-top">
+                        <h2 id="feature-details-title" class="features-details-title"></h2>
+                        <button type="button" class="btn btn-sm btn-outline-secondary feature-details-close" aria-label="@T["Hide the details"]">
+                            <i class="fa-solid fa-angles-right" aria-hidden="true"></i> @T["Hide"]
+                        </button>
+                    </div>
+                    <div id="feature-details-body" class="card-body" aria-live="polite"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <div id="features-changes" class="d-none"></div>
+
+    @* The details of every feature, which the script shows in the card when the feature is selected. *@
     @foreach (var group in Model.Groups)
     {
-        @* No data-filter-value on the group itself: only the rows are counted by the search, and a category
-           whose rows are all filtered out is hidden with them. *@
-        <div class="feature-group list-management-group mb-3">
-            <h3 class="mb-2">@group.Category</h3>
-
-            @* The features of this category are rendered by the AdminList shape using the configured layout. *@
-            <admin-list name="@FeaturesAdminList.Name" context="group.List" show-toolbar="false">
-                <admin-list-list item-css-class="list-group-item" />
-                <admin-list-grid>
-                    <admin-list-column type="Select" />
-                    <admin-list-column name="Name" title="@T["Name"]" position="20" />
-                    <admin-list-column name="Dependencies" title="@T["Dependencies"]" position="30" />
-                    <admin-list-column name="Status" title="@T["Status"]" position="40" width="auto" no-wrap="true" />
-                    <admin-list-column type="Actions" title="@T["Actions"]" alignment="End" />
-                </admin-list-grid>
-            </admin-list>
-        </div>
+        foreach (var entry in group.List.Source?.OfType<FeatureEntry>() ?? [])
+        {
+            <template class="feature-details-template" data-feature-id="@entry.Feature.Descriptor.Id">
+                <partial name="FeatureDetails" model="entry" />
+            </template>
+        }
     }
 
-    <div id="list-alert" class="alert alert-info d-none" role="alert">
-        @T["<strong>Nothing here!</strong> Your search or filters returned no results."]
+    <div class="action-bar-bottom">
+        <span id="features-pending-summary" class="flex-grow-1 text-body-secondary" role="status"></span>
+        <button type="button" id="features-discard" class="btn btn-secondary cancel" disabled>@T["Discard Changes"]</button>
+        <button type="submit" id="features-save" name="submit.Save" value="submit.Save" class="btn btn-primary save" disabled>@T["Apply"]</button>
     </div>
 </form>
 
