@@ -225,6 +225,26 @@ public class PlacementInfo
     }
 
     /// <summary>
+    /// Returns a copy of this placement whose tab and card names are supplied by data, such as a placement rule, or the
+    /// current instance if it has no tab or card, or they are already marked.
+    /// </summary>
+    /// <remarks>
+    /// The captions of these names are translated with data localization. See <see cref="GroupingMetadata.IsDataOwned"/>.
+    /// </remarks>
+    public PlacementInfo AsDataOwned()
+    {
+        var tab = Tab.AsDataOwned();
+        var card = Card.AsDataOwned();
+
+        if (tab == Tab && card == Card)
+        {
+            return this;
+        }
+
+        return new PlacementInfo(_location, Source, ShapeType, DefaultPosition, Alternates, Wrappers, Zones, _position, tab, Group, card, Column, _isLayoutZone);
+    }
+
+    /// <summary>
     /// Creates a new <see cref="PlacementInfo"/> by merging this instance with defaults from another PlacementInfo.
     /// Returns this instance if no properties need to be changed.
     /// </summary>

@@ -3,10 +3,12 @@
 @using OrchardCore.DisplayManagement.Descriptors
 @using OrchardCore.DisplayManagement.Shapes
 @using OrchardCore.DisplayManagement.ViewModels
+@using Microsoft.Extensions.Localization
 @using OrchardCore.Localization.Data
 @using OrchardCore.Mvc.Utilities
 
 @inject IShapeFactory ShapeFactory
+@inject IStringLocalizerFactory LocalizerFactory
 @inject IDataLocalizer D
 
 @*
@@ -16,9 +18,9 @@
 *@
 
 @{
-    // The name identifies the card, its caption is the translation the card is placed with, or its data translation.
+    // The name identifies the card, its caption is its translation in the current culture.
     var name = Model.Grouping.Key;
-    var caption = TabAndCardNames.GetCardCaption(Model.Grouping, D);
+    var caption = TabAndCardNames.GetCardCaption(Model.Grouping, LocalizerFactory, D);
 
     // The columns of the shapes placed in this card, e.g. with a "Content:5%Server|Left" placement.
     var columns = await ShapeFactory.CreateAsync<GroupingViewModel>("ColumnGrouping", m =>

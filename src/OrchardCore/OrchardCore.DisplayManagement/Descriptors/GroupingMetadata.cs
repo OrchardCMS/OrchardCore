@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using Cysharp.Text;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DisplayManagement.Descriptors;
 
@@ -31,14 +33,21 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     public string Width { get; }
 
     /// <summary>
-    /// Gets the name the grouping is shown with, such as the translation of a tab or card name given as a localized
-    /// string, or <see langword="null"/> when it is shown by its <see cref="Name"/>.
+    /// Gets the untranslated source of a tab or card name that a driver declares, which the caption is translated from
+    /// when the group is rendered, or <see langword="null"/> when the name is a plain string.
     /// </summary>
     /// <remarks>
-    /// <see cref="Name"/> remains the identifier of the grouping. The display name isn't part of the location string, so
-    /// it is only kept when the location is built with <see cref="PlacementLocationBuilder"/>.
+    /// The source isn't part of the location string, so it is only kept when the grouping is created from it, such as
+    /// with <see cref="PlacementLocationBuilder.Tab(LocalizationSource, string)"/>.
     /// </remarks>
-    public string DisplayName { get; }
+    [JsonIgnore]
+    public LocalizationSource LocalizationSource { get; }
+
+    /// <summary>
+    /// Gets whether the name is supplied by data, such as a placement rule or a content type, so that its caption can
+    /// be translated with data localization.
+    /// </summary>
+    public bool IsDataOwned { get; }
 
     /// <summary>
     /// Gets whether this grouping metadata has a value.
@@ -49,20 +58,35 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     /// Creates a new grouping metadata with parsed values.
     /// </summary>
     public GroupingMetadata(string name, string position = null, string width = null)
-        : this(name, position, width, displayName: null)
+        : this(name, position, width, localizationSource: null, isDataOwned: false)
     {
     }
 
     /// <summary>
-    /// Creates a new grouping metadata with parsed values and the name it is shown with.
+    /// Creates a new tab or card grouping metadata named by an untranslated source, such as
+    /// <see cref="CommonLocalizationSources.General"/>. The value of the source is the name of the grouping, and its
+    /// translation is the caption.
     /// </summary>
-    public GroupingMetadata(string name, string position, string width, string displayName)
+    public GroupingMetadata(LocalizationSource name, string position = null)
+        : this(name?.Value, position, width: null, name, isDataOwned: false)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+    }
+
+    internal GroupingMetadata(string name, string position, string width, LocalizationSource localizationSource, bool isDataOwned)
     {
         Name = name;
         Position = position;
         Width = width;
-        DisplayName = displayName;
+        LocalizationSource = localizationSource;
+        IsDataOwned = isDataOwned;
     }
+
+    /// <summary>
+    /// Returns a copy of this grouping metadata whose name is supplied by data.
+    /// </summary>
+    public GroupingMetadata AsDataOwned()
+        => !HasValue || IsDataOwned ? this : new(Name, Position, Width, LocalizationSource, isDataOwned: true);
 
     /// <summary>
     /// Parses a Tab or Card string into a <see cref="GroupingMetadata"/>.
@@ -152,13 +176,14 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     }
 
     public bool Equals(GroupingMetadata other)
-        => Name == other.Name && Position == other.Position && Width == other.Width && DisplayName == other.DisplayName;
+        => Name == other.Name && Position == other.Position && Width == other.Width &&
+            LocalizationSource == other.LocalizationSource && IsDataOwned == other.IsDataOwned;
 
     public override bool Equals(object obj)
         => obj is GroupingMetadata other && Equals(other);
 
     public override int GetHashCode()
-        => HashCode.Combine(Name, Position, Width, DisplayName);
+        => HashCode.Combine(Name, Position, Width, LocalizationSource, IsDataOwned);
 
     public static bool operator ==(GroupingMetadata left, GroupingMetadata right)
         => left.Equals(right);

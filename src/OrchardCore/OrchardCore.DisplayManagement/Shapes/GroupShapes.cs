@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Localization.Data;
@@ -17,10 +18,12 @@ public class GroupShapes : IShapeAttributeProvider
     /// </summary>
     public const string InTabPaneProperty = "InTabPane";
 
+    private readonly IStringLocalizerFactory _localizerFactory;
     private readonly IDataLocalizer _dataLocalizer;
 
-    public GroupShapes(IDataLocalizer dataLocalizer)
+    public GroupShapes(IStringLocalizerFactory localizerFactory, IDataLocalizer dataLocalizer)
     {
+        _localizerFactory = localizerFactory;
         _dataLocalizer = dataLocalizer;
     }
 
@@ -72,7 +75,7 @@ public class GroupShapes : IShapeAttributeProvider
             aTag.Attributes["aria-selected"] = "false";
 
             // The name stays the identifier of the tab, only its caption is translated.
-            aTag.InnerHtml.Append(TabAndCardNames.GetTabCaption(tab, _dataLocalizer));
+            aTag.InnerHtml.Append(TabAndCardNames.GetTabCaption(tab, _localizerFactory, _dataLocalizer));
 
             linkTag.InnerHtml.AppendHtml(aTag);
             tagBuilder.InnerHtml.AppendHtml(linkTag);
@@ -102,7 +105,7 @@ public class GroupShapes : IShapeAttributeProvider
 
         var headerTitleTag = new TagBuilder("h5");
         headerTitleTag.AddCssClass("float-start mb-0 mt-1");
-        headerTitleTag.InnerHtml.Append(TabAndCardNames.GetCardCaption(shape.Grouping, _dataLocalizer));
+        headerTitleTag.InnerHtml.Append(TabAndCardNames.GetCardCaption(shape.Grouping, _localizerFactory, _dataLocalizer));
 
         var buttonTag = new TagBuilder("button");
         buttonTag.AddCssClass("btn btn-link btn-block text-start float-end");

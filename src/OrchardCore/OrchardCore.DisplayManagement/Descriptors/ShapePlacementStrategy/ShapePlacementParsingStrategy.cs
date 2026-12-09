@@ -86,6 +86,7 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
                     _predicateCache[filter] = predicate;
                 }
 
+                // The tab and card names of a placement file are data, translated with data localization.
                 var placement = new PlacementInfo(
                     filter.Location,
                     null,
@@ -93,7 +94,7 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
                     null,
                     filter.Alternates,
                     filter.Wrappers
-                );
+                ).AsDataOwned();
 
                 builder.Describe(shapeType)
                     .From(featureDescriptor)
