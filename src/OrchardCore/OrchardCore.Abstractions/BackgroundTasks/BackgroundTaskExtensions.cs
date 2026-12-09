@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text;
+using OrchardCore.Localization;
 
 namespace OrchardCore.BackgroundTasks;
 
@@ -38,6 +39,25 @@ public static class BackgroundTaskExtensions
         => tasks.LastOrDefault(task => task.GetTaskName() == name);
 
     public static string GetTaskName(this IBackgroundTask task) => task.GetType().FullName;
+
+    /// <summary>
+    /// Gets the <see cref="LocalizationSource"/> for the display title declared on <see cref="BackgroundTaskAttribute.Title"/>,
+    /// or <see langword="null"/> when no attribute title is specified.
+    /// </summary>
+    /// <param name="task">The background task.</param>
+    /// <returns>The title localization source, or <see langword="null"/>.</returns>
+    [SkipLocalizationExtraction]
+    public static LocalizationSource GetTitle(this IBackgroundTask task)
+    {
+        ArgumentNullException.ThrowIfNull(task);
+
+        var taskType = task.GetType();
+        var attribute = taskType.GetCustomAttribute<BackgroundTaskAttribute>();
+
+        return !string.IsNullOrWhiteSpace(attribute?.Title)
+            ? LocalizationSource.Create(attribute.Title, taskType)
+            : null;
+    }
 
     /// <summary>
     /// Builds a readable title from the name of a task type that doesn't define one, for instance

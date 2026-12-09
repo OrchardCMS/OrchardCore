@@ -44,6 +44,28 @@ public class BackgroundTaskExtensionsTests
         Assert.Equal(typeof(NoAttributeSampleTask).FullName, settings.Name);
     }
 
+    [Fact]
+    public void GetTitle_AttributeWithTitle_ReturnsLocalizationSourceWithTaskContext()
+    {
+        var source = new TitledSampleBackgroundTask().GetTitle();
+
+        Assert.NotNull(source);
+        Assert.Equal("Sample Title", source.Value);
+        Assert.Equal(typeof(TitledSampleBackgroundTask), source.Type);
+    }
+
+    [Fact]
+    public void GetTitle_AttributeWithoutTitle_ReturnsNull()
+    {
+        Assert.Null(new UntitledSampleBackgroundTask().GetTitle());
+    }
+
+    [Fact]
+    public void GetTitle_NoAttribute_ReturnsNull()
+    {
+        Assert.Null(new NoAttributeSampleTask().GetTitle());
+    }
+
     [BackgroundTask(Schedule = "0 0 * * *")]
     private sealed class UntitledSampleBackgroundTask : IBackgroundTask
     {

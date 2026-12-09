@@ -56,6 +56,11 @@ msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
 msgid "Tools"
 msgstr ""
 
+#: Services/AuditTrailBackgroundTask.cs
+msgctxt "OrchardCore.AuditTrail.Services.AuditTrailBackgroundTask"
+msgid "Audit Trail Events Purger"
+msgstr ""
+
 #: Services/DefaultAuditTrailAdminListQueryService.cs
 msgctxt "OrchardCore.AuditTrail.Services.DefaultAuditTrailAdminListQueryService"
 msgid "All categories"

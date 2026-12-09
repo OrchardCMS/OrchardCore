@@ -883,6 +883,16 @@ msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Your files will be uploaded to the current folder when you drop them here"
 msgstr ""
 
+#: Services/RemoteMediaCacheBackgroundTask.cs
+msgctxt "OrchardCore.Media.Services.RemoteMediaCacheBackgroundTask"
+msgid "Remote Media Cache Cleaner"
+msgstr ""
+
+#: Services/ResizedMediaCacheBackgroundTask.cs
+msgctxt "OrchardCore.Media.Services.ResizedMediaCacheBackgroundTask"
+msgid "Resized Media Cache Cleaner"
+msgstr ""
+
 #: Settings/MediaFieldSettingsDriver.cs
 msgctxt "OrchardCore.Media.Settings.MediaFieldSettingsDriver"
 msgid "Media types"

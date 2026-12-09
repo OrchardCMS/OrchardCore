@@ -517,3 +517,8 @@ msgstr ""
 msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
 msgid "Reset all or specified indexes."
 msgstr ""
+
+#: ContentIndexingBackgroundTask.cs
+msgctxt "OrchardCore.Search.Indexing.Core.ContentIndexingBackgroundTask"
+msgid "Indexes Content Updater"
+msgstr ""

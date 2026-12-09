@@ -6,6 +6,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#: Services/ScheduledArchivingBackgroundTask.cs
+msgctxt "OrchardCore.ArchiveLater.Services.ScheduledArchivingBackgroundTask"
+msgid "Content Items Archiver"
+msgstr ""
+
 #: Views/ArchiveLaterPart.Edit.cshtml
 msgctxt "OrchardCore.ArchiveLater.Views.ArchiveLaterPart.Edit"
 msgid "Archive Later"

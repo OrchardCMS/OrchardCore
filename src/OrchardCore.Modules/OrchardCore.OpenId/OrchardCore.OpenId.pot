@@ -481,6 +481,11 @@ msgctxt "OrchardCore.OpenId.Services.OpenIdValidationService"
 msgid "Token type validation can only be disabled for remote servers."
 msgstr ""
 
+#: Tasks/OpenIdBackgroundTask.cs
+msgctxt "OrchardCore.OpenId.Tasks.OpenIdBackgroundTask"
+msgid "OpenID Cleaner"
+msgstr ""
+
 #: ValidationAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ValidationAdminMenu"
 msgid "OpenID Connect"
