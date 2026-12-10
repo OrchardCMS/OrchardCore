@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.AuditTrail.Services;
 using OrchardCore.AuditTrail.Settings;
 using OrchardCore.AuditTrail.ViewModels;
@@ -18,20 +17,16 @@ public sealed class AuditTrailSettingsDisplayDriver : SiteDisplayDriver<AuditTra
     private readonly IAuthorizationService _authorizationService;
     private readonly IServiceProvider _serviceProvider;
 
-    internal readonly IStringLocalizer S;
-
     public AuditTrailSettingsDisplayDriver(
         IAuditTrailManager auditTrailManager,
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IServiceProvider serviceProvider,
-        IStringLocalizer<AuditTrailSettingsDisplayDriver> stringLocalizer)
+        IServiceProvider serviceProvider)
     {
         _auditTrailManager = auditTrailManager;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _serviceProvider = serviceProvider;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -46,10 +41,10 @@ public sealed class AuditTrailSettingsDisplayDriver : SiteDisplayDriver<AuditTra
 
         return Combine(
             Initialize<AuditTrailSettingsViewModel>("AuditTrailSettings_Edit", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "1").Tab("Events").Card(S["Events"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(AuditTrailLocalizationSources.Events).Card(AuditTrailLocalizationSources.Events, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<AuditTrailSettingsViewModel>("AuditTrailSettingsPrivacy_Edit", model => model.ClientIpAddressAllowed = settings.ClientIpAddressAllowed)
-                .Location(l => l.Zone("Content", "2").Tab("Events").Card(S["Privacy"], "20"))
+                .Location(l => l.Zone("Content", "2").Tab(AuditTrailLocalizationSources.Events).Card(AuditTrailLocalizationSources.Privacy, "20"))
                 .OnGroup(SettingsGroupId));
     }
 

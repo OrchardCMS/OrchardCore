@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Placements.ViewModels;
@@ -10,13 +9,6 @@ namespace OrchardCore.Placements.Drivers;
 /// </summary>
 internal sealed class EditShapePlacementDisplayDriver : DisplayDriver<EditShapePlacementViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public EditShapePlacementDisplayDriver(IStringLocalizer<EditShapePlacementDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditShapePlacementViewModel model, BuildEditorContext context)
     {
         return Initialize<EditShapePlacementViewModel>("ShapePlacementRules_Edit", m =>
@@ -24,7 +16,7 @@ internal sealed class EditShapePlacementDisplayDriver : DisplayDriver<EditShapeP
             m.Creating = model.Creating;
             m.ShapeType = model.ShapeType;
             m.Nodes = model.Nodes;
-        }).Location(l => l.Zone("Content", "1").Card(S["Placement"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(PlacementsLocalizationSources.Placement, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EditShapePlacementViewModel model, UpdateEditorContext context)

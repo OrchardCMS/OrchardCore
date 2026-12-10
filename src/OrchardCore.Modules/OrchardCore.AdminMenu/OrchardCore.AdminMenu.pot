@@ -21,14 +21,28 @@ msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Admin Menus"
 msgstr ""
 
-#: AdminNodes/LinkAdminNodeDriver.cs
-msgctxt "OrchardCore.AdminMenu.AdminNodes.LinkAdminNodeDriver"
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Admin menus"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Link"
 msgstr ""
 
-#: AdminNodes/PlaceholderAdminNodeDriver.cs
-msgctxt "OrchardCore.AdminMenu.AdminNodes.PlaceholderAdminNodeDriver"
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Placeholder"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Position"
 msgstr ""
 
 #: Controllers/MenuController.cs
@@ -89,16 +103,6 @@ msgstr ""
 #: Controllers/NodeController.cs
 msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
 msgid "The admin node has validation errors."
-msgstr ""
-
-#: Deployment/AdminMenuDeploymentStepDriver.cs
-msgctxt "OrchardCore.AdminMenu.Deployment.AdminMenuDeploymentStepDriver"
-msgid "Admin menus"
-msgstr ""
-
-#: Drivers/AdminNodePositionDisplayDriver.cs
-msgctxt "OrchardCore.AdminMenu.Drivers.AdminNodePositionDisplayDriver"
-msgid "Position"
 msgstr ""
 
 #. Format arguments: {0}

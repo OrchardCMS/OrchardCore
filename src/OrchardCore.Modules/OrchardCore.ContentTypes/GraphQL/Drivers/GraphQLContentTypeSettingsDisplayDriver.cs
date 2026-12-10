@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement.GraphQL.Options;
 using OrchardCore.ContentManagement.GraphQL.Settings;
@@ -14,14 +13,10 @@ public sealed class GraphQLContentTypeSettingsDisplayDriver : ContentTypeDefinit
 {
     private readonly GraphQLContentOptions _contentOptions;
 
-    internal readonly IStringLocalizer S;
-
     public GraphQLContentTypeSettingsDisplayDriver(
-        IOptions<GraphQLContentOptions> optionsAccessor,
-        IStringLocalizer<GraphQLContentTypeSettingsDisplayDriver> stringLocalizer)
+        IOptions<GraphQLContentOptions> optionsAccessor)
     {
         _contentOptions = optionsAccessor.Value;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ContentTypeDefinition contentTypeDefinition, BuildEditorContext context)
@@ -31,7 +26,7 @@ public sealed class GraphQLContentTypeSettingsDisplayDriver : ContentTypeDefinit
             model.Definition = contentTypeDefinition;
             model.Settings = contentTypeDefinition.GetSettings<GraphQLContentTypeSettings>();
             model.Options = _contentOptions;
-        }).Location(l => l.Zone("Content", "5").Card(S["GraphQL"], "50"));
+        }).Location(l => l.Zone("Content", "5").Card(ContentTypesLocalizationSources.GraphQL, "50"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeDefinition contentTypeDefinition, UpdateTypeEditorContext context)

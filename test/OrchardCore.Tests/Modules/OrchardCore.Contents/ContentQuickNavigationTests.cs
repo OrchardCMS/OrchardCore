@@ -244,8 +244,7 @@ public class ContentQuickNavigationTests : IAsyncLifetime
     {
         var driver = new ContentQuickNavigationSettingsDisplayDriver(
             _httpContextAccessor.Object,
-            _authorization.Object,
-            new StringLocalizer<ContentQuickNavigationSettingsDisplayDriver>(new NullStringLocalizerFactory()));
+            _authorization.Object);
         var settings = new ContentQuickNavigationSettings();
 
         Assert.Null(await driver.EditAsync(_site, settings, new BuildEditorContext(new Shape(), "admin", false, "", null, null, null)));

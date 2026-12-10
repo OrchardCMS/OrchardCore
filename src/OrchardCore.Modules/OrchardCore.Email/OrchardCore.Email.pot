@@ -46,29 +46,34 @@ msgctxt "OrchardCore.Email.Controllers.AdminController"
 msgid "Unable to send the message using the selected provider."
 msgstr ""
 
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Providers"
-msgstr ""
-
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Addresses"
 msgstr ""
 
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Default provider"
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Message"
 msgstr ""
 
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Provider"
+msgstr ""
+
+#. Tab name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Providers"
 msgstr ""
 
 #: Views/Admin/Test.cshtml
@@ -289,16 +294,6 @@ msgstr ""
 #: Workflows/Activities/EmailTask.cs
 msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
 msgid "The result of sending the email."
-msgstr ""
-
-#: Workflows/Drivers/EmailTaskDisplayDriver.cs
-msgctxt "OrchardCore.Email.Workflows.Drivers.EmailTaskDisplayDriver"
-msgid "Addresses"
-msgstr ""
-
-#: Workflows/Drivers/EmailTaskDisplayDriver.cs
-msgctxt "OrchardCore.Email.Workflows.Drivers.EmailTaskDisplayDriver"
-msgid "Message"
 msgstr ""
 
 #: ViewModels/EmailTestViewModel.cs

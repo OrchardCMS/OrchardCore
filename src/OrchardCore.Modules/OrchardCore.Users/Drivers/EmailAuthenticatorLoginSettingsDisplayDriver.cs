@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -18,18 +17,14 @@ public sealed class EmailAuthenticatorLoginSettingsDisplayDriver : SiteDisplayDr
     private readonly IAuthorizationService _authorizationService;
     private readonly ILiquidTemplateManager _liquidTemplateManager;
 
-    internal readonly IStringLocalizer S;
-
     public EmailAuthenticatorLoginSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        ILiquidTemplateManager liquidTemplateManager,
-        IStringLocalizer<EmailAuthenticatorLoginSettingsDisplayDriver> stringLocalizer)
+        ILiquidTemplateManager liquidTemplateManager)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _liquidTemplateManager = liquidTemplateManager;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -41,7 +36,7 @@ public sealed class EmailAuthenticatorLoginSettingsDisplayDriver : SiteDisplayDr
         {
             model.Subject = string.IsNullOrWhiteSpace(settings.Subject) ? EmailAuthenticatorLoginSettings.DefaultSubject : settings.Subject;
             model.Body = string.IsNullOrWhiteSpace(settings.Body) ? EmailAuthenticatorLoginSettings.DefaultBody : settings.Body;
-        }).Location(l => l.Zone("Content", "10").Tab("Two-Factor Authentication").Card(S["Email authenticator"], "30"))
+        }).Location(l => l.Zone("Content", "10").Tab(UsersLocalizationSources.TwoFactorAuthentication).Card(UsersLocalizationSources.EmailAuthenticator, "30"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
         .OnGroup(SettingsGroupId);
     }

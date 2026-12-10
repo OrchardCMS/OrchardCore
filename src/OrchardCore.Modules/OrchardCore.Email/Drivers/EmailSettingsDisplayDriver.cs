@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -22,8 +21,6 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
     private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
     private readonly IOptionsMonitor<EmailProviderOptions> _emailProviders;
 
-    internal readonly IStringLocalizer S;
-
     protected override string SettingsGroupId
         => EmailSettings.GroupId;
 
@@ -33,8 +30,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         IOptionsMonitor<EmailProviderOptions> emailProviders,
         IOptionsMonitor<EmailOptions> emailOptions,
         IEmailProviderResolver emailProviderResolver,
-        IOptionsUpdateNotifier optionsUpdateNotifier,
-        IStringLocalizer<EmailSettingsDisplayDriver> stringLocalizer)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
@@ -42,7 +38,6 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         _emailProviderResolver = emailProviderResolver;
         _emailProviders = emailProviders;
         _optionsUpdateNotifier = optionsUpdateNotifier;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, EmailSettings settings, BuildEditorContext context)
@@ -56,7 +51,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         {
             model.DefaultProvider = settings.DefaultProviderName ?? _emailOptions.CurrentValue.DefaultProviderName;
             model.Providers = await GetProviderOptionsAsync();
-        }).Location(l => l.Zone("Content", "1").Tab(S["Providers"]).Card(S["Default provider"], "10"))
+        }).Location(l => l.Zone("Content", "1").Tab(EmailLocalizationSources.Providers).Card(EmailLocalizationSources.DefaultProvider, "10"))
         .OnGroup(SettingsGroupId);
     }
 

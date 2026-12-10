@@ -107,6 +107,12 @@ msgctxt "OrchardCore.Forms.FormsLocalizationSources"
 msgid "Search"
 msgstr ""
 
+#. Tab name, of the rules that show or hide a form element.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources"
+msgid "Visibility Settings"
+msgstr ""
+
 #. Option to show a regular visible form label; not a validation or content editor mode.
 #: FormsLocalizationSources.cs
 msgctxt "OrchardCore.Forms.FormsLocalizationSources.LabelRendering"

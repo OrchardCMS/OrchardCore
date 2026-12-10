@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata.Models;
@@ -15,14 +14,10 @@ internal sealed class ContentPartFieldsDisplayDriver : ContentPartDefinitionDisp
 {
     private readonly ContentOptions _contentOptions;
 
-    internal readonly IStringLocalizer S;
-
     public ContentPartFieldsDisplayDriver(
-        IOptions<ContentOptions> contentOptions,
-        IStringLocalizer<ContentPartFieldsDisplayDriver> stringLocalizer)
+        IOptions<ContentOptions> contentOptions)
     {
         _contentOptions = contentOptions.Value;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ContentPartDefinition contentPartDefinition, BuildEditorContext context)
@@ -36,7 +31,7 @@ internal sealed class ContentPartFieldsDisplayDriver : ContentPartDefinitionDisp
         return Initialize<ContentPartFieldsViewModel>("ContentPartFields_Edit", model =>
         {
             model.PartDefinition = contentPartDefinition;
-        }).Location(l => l.Zone("Content", "10").Card(S["Fields"], "70"));
+        }).Location(l => l.Zone("Content", "10").Card(ContentTypesLocalizationSources.Fields, "70"));
     }
 
     // The order of the fields is posted as 'OrderedFieldNames', which the controller binds.

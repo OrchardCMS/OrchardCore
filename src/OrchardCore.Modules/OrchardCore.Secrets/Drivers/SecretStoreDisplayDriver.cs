@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Secrets.ViewModels;
@@ -10,13 +9,6 @@ namespace OrchardCore.Secrets.Drivers;
 /// </summary>
 internal sealed class SecretStoreDisplayDriver : DisplayDriver<SecretStoreViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public SecretStoreDisplayDriver(IStringLocalizer<SecretStoreDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(SecretStoreViewModel model, BuildEditorContext context)
     {
         return Initialize<SecretStoreViewModel>("SecretStoreDestination_Edit", m =>
@@ -28,7 +20,7 @@ internal sealed class SecretStoreDisplayDriver : DisplayDriver<SecretStoreViewMo
             m.ActiveCount = model.ActiveCount;
             m.AvailableStores = model.AvailableStores;
             m.Results = model.Results;
-        }).Location(l => l.Zone("Content", "1").Card(S["Destination"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(SecretsLocalizationSources.Destination, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(SecretStoreViewModel model, UpdateEditorContext context)

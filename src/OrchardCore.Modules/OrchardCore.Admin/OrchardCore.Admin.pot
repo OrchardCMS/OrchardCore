@@ -6,6 +6,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Appearance"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Lists"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Navigation"
+msgstr ""
+
 #: AdminMenu.cs
 msgctxt "OrchardCore.Admin.AdminMenu"
 msgid "Admin"
@@ -19,21 +37,6 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Admin.DeploymentStartup"
 msgid "Exports the admin settings."
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Appearance"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Lists"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Navigation"
 msgstr ""
 
 #: Views/AdminDashboard.cshtml

@@ -9,13 +9,10 @@ namespace OrchardCore.ContentTypes.Editors;
 
 public sealed class DefaultContentTypeDisplayDriver : ContentTypeDefinitionDisplayDriver
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     internal readonly IStringLocalizer S;
 
-    public DefaultContentTypeDisplayDriver(IStringLocalizer<DefaultContentTypeDisplayDriver> localizer, IStringLocalizerFactory localizerFactory)
+    public DefaultContentTypeDisplayDriver(IStringLocalizer<DefaultContentTypeDisplayDriver> localizer)
     {
-        _localizerFactory = localizerFactory;
         S = localizer;
     }
 
@@ -25,7 +22,7 @@ public sealed class DefaultContentTypeDisplayDriver : ContentTypeDefinitionDispl
         {
             model.DisplayName = contentTypeDefinition.DisplayName;
             model.Name = contentTypeDefinition.Name;
-        }).Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeDefinition contentTypeDefinition, UpdateTypeEditorContext context)

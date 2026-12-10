@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,12 +10,9 @@ public sealed class CultureConditionDisplayDriver : DisplayDriver<Condition, Cul
 {
     private readonly ConditionOperatorOptions _options;
 
-    internal readonly IStringLocalizer S;
-
-    public CultureConditionDisplayDriver(IOptions<ConditionOperatorOptions> options, IStringLocalizer<CultureConditionDisplayDriver> stringLocalizer)
+    public CultureConditionDisplayDriver(IOptions<ConditionOperatorOptions> options)
     {
         _options = options.Value;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(CultureCondition condition, BuildDisplayContext context)
@@ -38,7 +34,7 @@ public sealed class CultureConditionDisplayDriver : DisplayDriver<Condition, Cul
                 }
                 m.Value = condition.Value;
                 m.Condition = condition;
-            }).Location(l => l.Zone("Content").Card(S["Culture"], "10"));
+            }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Culture, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CultureCondition condition, UpdateEditorContext context)

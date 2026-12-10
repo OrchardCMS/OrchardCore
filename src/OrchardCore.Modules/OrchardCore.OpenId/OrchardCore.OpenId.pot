@@ -109,46 +109,6 @@ msgctxt "OrchardCore.OpenId.Controllers.ValidationConfigurationController"
 msgid "OpenID validation configuration successfully updated."
 msgstr ""
 
-#: Drivers/CreateOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.CreateOpenIdApplicationDisplayDriver"
-msgid "Allowed scopes"
-msgstr ""
-
-#: Drivers/CreateOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.CreateOpenIdApplicationDisplayDriver"
-msgid "Authorization"
-msgstr ""
-
-#: Drivers/CreateOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.CreateOpenIdApplicationDisplayDriver"
-msgid "Client credentials roles"
-msgstr ""
-
-#: Drivers/CreateOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.CreateOpenIdApplicationDisplayDriver"
-msgid "Flows"
-msgstr ""
-
-#: Drivers/EditOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.EditOpenIdApplicationDisplayDriver"
-msgid "Allowed scopes"
-msgstr ""
-
-#: Drivers/EditOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.EditOpenIdApplicationDisplayDriver"
-msgid "Authorization"
-msgstr ""
-
-#: Drivers/EditOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.EditOpenIdApplicationDisplayDriver"
-msgid "Client credentials roles"
-msgstr ""
-
-#: Drivers/EditOpenIdApplicationDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.EditOpenIdApplicationDisplayDriver"
-msgid "Flows"
-msgstr ""
-
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
 msgid "Client secret"
@@ -166,52 +126,7 @@ msgstr ""
 
 #: Drivers/OpenIdClientSettingsDisplayDriver.cs
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
-msgid "Advanced"
-msgstr ""
-
-#: Drivers/OpenIdClientSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
-msgid "Code flow"
-msgstr ""
-
-#: Drivers/OpenIdClientSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
-msgid "Hybrid flow"
-msgstr ""
-
-#: Drivers/OpenIdClientSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
-msgid "Implicit flow"
-msgstr ""
-
-#: Drivers/OpenIdClientSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSettingsDisplayDriver"
 msgid "The parameters are written in an incorrect format."
-msgstr ""
-
-#: Drivers/OpenIdServerSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdServerSettingsDisplayDriver"
-msgid "Advanced"
-msgstr ""
-
-#: Drivers/OpenIdServerSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdServerSettingsDisplayDriver"
-msgid "Certificates"
-msgstr ""
-
-#: Drivers/OpenIdServerSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdServerSettingsDisplayDriver"
-msgid "Client requirements"
-msgstr ""
-
-#: Drivers/OpenIdServerSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdServerSettingsDisplayDriver"
-msgid "Endpoints"
-msgstr ""
-
-#: Drivers/OpenIdServerSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Drivers.OpenIdServerSettingsDisplayDriver"
-msgid "Flows"
 msgstr ""
 
 #: ManagementAdminMenu.cs
@@ -234,14 +149,81 @@ msgctxt "OrchardCore.OpenId.ManagementAdminMenu"
 msgid "Scopes"
 msgstr ""
 
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Advanced"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Allowed scopes"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Authorization"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Certificates"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Client credentials roles"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Client requirements"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Code flow"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Endpoints"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Flows"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Hybrid flow"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Implicit flow"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Keys from secrets"
+msgstr ""
+
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "OpenID Connect"
-msgstr ""
-
-#: Secrets/Drivers/OpenIdSecretSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenId.Secrets.Drivers.OpenIdSecretSettingsDisplayDriver"
-msgid "Keys from secrets"
 msgstr ""
 
 #: Services/OpenIdClientService.cs

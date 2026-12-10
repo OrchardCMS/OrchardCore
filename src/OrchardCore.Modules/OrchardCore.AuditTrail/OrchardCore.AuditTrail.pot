@@ -6,6 +6,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Event Info"
+msgstr ""
+
+#. Tab and card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Events"
+msgstr ""
+
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Privacy"
+msgstr ""
+
+#. Tab name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Trimming"
+msgstr ""
+
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Trimming task"
+msgstr ""
+
 #: Startup.cs
 msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
 msgid "Audit Trail Trimming settings"
@@ -24,26 +54,6 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
 msgid "Exports the audit trail trimming settings."
-msgstr ""
-
-#: Drivers/AuditTrailEventDisplayDriver.cs
-msgctxt "OrchardCore.AuditTrail.Drivers.AuditTrailEventDisplayDriver"
-msgid "Event Info"
-msgstr ""
-
-#: Drivers/AuditTrailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AuditTrail.Drivers.AuditTrailSettingsDisplayDriver"
-msgid "Events"
-msgstr ""
-
-#: Drivers/AuditTrailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AuditTrail.Drivers.AuditTrailSettingsDisplayDriver"
-msgid "Privacy"
-msgstr ""
-
-#: Drivers/AuditTrailTrimmingSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AuditTrail.Drivers.AuditTrailTrimmingSettingsDisplayDriver"
-msgid "Trimming task"
 msgstr ""
 
 #: Navigation/AuditTrailAdminMenu.cs

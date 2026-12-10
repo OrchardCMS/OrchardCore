@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -10,17 +9,10 @@ namespace OrchardCore.Deployment.Drivers;
 /// </summary>
 internal sealed class ImportJsonDisplayDriver : DisplayDriver<ImportJsonViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public ImportJsonDisplayDriver(IStringLocalizer<ImportJsonDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ImportJsonViewModel model, BuildEditorContext context)
     {
         return Initialize<ImportJsonViewModel>("ImportJsonRecipe_Edit", m => m.Json = model.Json)
-            .Location(l => l.Zone("Content", "1").Card(S["Recipe"], "10"));
+            .Location(l => l.Zone("Content", "1").Card(DeploymentLocalizationSources.Recipe, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ImportJsonViewModel model, UpdateEditorContext context)

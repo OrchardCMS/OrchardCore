@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,23 +10,13 @@ namespace OrchardCore.Roles.Drivers;
 /// </summary>
 internal sealed class CreateRoleDisplayDriver : DisplayDriver<CreateRoleViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public CreateRoleDisplayDriver(IStringLocalizer<CreateRoleDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(CreateRoleViewModel model, BuildEditorContext context)
     {
         return Initialize<CreateRoleViewModel>("CreateRoleGeneral_Edit", m =>
         {
             m.RoleName = model.RoleName;
             m.RoleDescription = model.RoleDescription;
-        }).Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CreateRoleViewModel model, UpdateEditorContext context)

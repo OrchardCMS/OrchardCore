@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -19,18 +18,14 @@ public sealed class WorkflowTrimmingDisplayDriver : SiteDisplayDriver<WorkflowTr
     private readonly IAuthorizationService _authorizationService;
     private readonly IDocumentManager<WorkflowTrimmingState> _workflowTrimmingStateDocumentManager;
 
-    internal readonly IStringLocalizer S;
-
     public WorkflowTrimmingDisplayDriver(
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor,
-        IDocumentManager<WorkflowTrimmingState> workflowTrimmingStateDocumentManager,
-        IStringLocalizer<WorkflowTrimmingDisplayDriver> stringLocalizer)
+        IDocumentManager<WorkflowTrimmingState> workflowTrimmingStateDocumentManager)
     {
         _authorizationService = authorizationService;
         _httpContextAccessor = httpContextAccessor;
         _workflowTrimmingStateDocumentManager = workflowTrimmingStateDocumentManager;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -52,13 +47,13 @@ public sealed class WorkflowTrimmingDisplayDriver : SiteDisplayDriver<WorkflowTr
                 {
                     model.Statuses.Single(statusItem => statusItem.Status == status).IsSelected = true;
                 }
-            }).Location(l => l.Zone("Content", "5").Card(S["Retention"], "10"))
+            }).Location(l => l.Zone("Content", "5").Card(WorkflowsLocalizationSources.Retention, "10"))
             .OnGroup(GroupId),
             Initialize<WorkflowTrimmingViewModel>("WorkflowTrimmingTask_Fields_Edit", async model =>
             {
                 model.Disabled = settings.Disabled;
                 model.LastRunUtc = (await _workflowTrimmingStateDocumentManager.GetOrCreateImmutableAsync()).LastRunUtc;
-            }).Location(l => l.Zone("Content", "6").Card(S["Background task"], "20"))
+            }).Location(l => l.Zone("Content", "6").Card(WorkflowsLocalizationSources.BackgroundTask, "20"))
             .OnGroup(GroupId)
         );
     }
