@@ -118,7 +118,17 @@ public sealed class AdminController : Controller
 
             if (contentDefinitions.Any(c => c.Name == widget.ContentItem.ContentType))
             {
-                list.Add(await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, "SummaryAdmin"));
+                var widgetSummary = await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, "SummaryAdmin");
+
+                if (widgetSummary.TryGetProperty<IShape>("Type", out var typeZone) &&
+                    typeZone.Items.OfType<IShape>().FirstOrDefault(shape => shape.Metadata.Type == "ContentsType_SummaryAdmin") is { } typeShape)
+                {
+                    typeShape.Metadata.Alternates.Add("ContentsType_SummaryAdmin_NoLink");
+                }
+
+                widgetSummary.Properties["Checkbox"] = null;
+
+                list.Add(widgetSummary);
             }
             else
             {
