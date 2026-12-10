@@ -72,6 +72,11 @@ public sealed class OpenIdClientConfiguration :
         options.ResponseType = settings.ResponseType;
         options.SaveTokens = settings.StoreExternalTokens;
 
+        if (settings.PushedAuthorizationBehavior is { } pushedAuthorizationBehavior)
+        {
+            options.PushedAuthorizationBehavior = pushedAuthorizationBehavior;
+        }
+
         options.CallbackPath = settings.CallbackPath ?? options.CallbackPath;
 
         if (settings.Scopes != null)

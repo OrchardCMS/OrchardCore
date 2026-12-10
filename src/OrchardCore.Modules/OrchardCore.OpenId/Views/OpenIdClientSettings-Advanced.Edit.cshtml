@@ -1,6 +1,7 @@
 @using OpenIddict.Abstractions
 @using OrchardCore.OpenId.ViewModels
 @using Microsoft.IdentityModel.Protocols.OpenIdConnect
+@using Microsoft.AspNetCore.Authentication.OpenIdConnect
 @model OpenIdClientSettingsViewModel
 
 @{
@@ -17,6 +18,19 @@
         </select>
         <span asp-validation-for="ResponseMode"></span>
         <span class="hint">@T["Configure Response Mode. Click <a href=\"{0}\" target=\"_blank\">here</a> for more info.", "http://openid.net/specs/openid-connect-core-1_0.html#ImplicitAuthResponse"]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="PushedAuthorizationBehavior">
+    <label asp-for="PushedAuthorizationBehavior" class="ocat-label">@T["Pushed Authorization"]</label>
+    <div class="ocat-end">
+        <select asp-for="PushedAuthorizationBehavior" class="form-select">
+            <option value="">@T["Use if available (default)"]</option>
+            <option value="@PushedAuthorizationBehavior.Disable">@T["Disable"]</option>
+            <option value="@PushedAuthorizationBehavior.Require">@T["Require"]</option>
+        </select>
+        <span asp-validation-for="PushedAuthorizationBehavior"></span>
+        <span class="hint">@T["Whether a pushed authorization request (PAR) is sent before the user is redirected to the identity provider. By default, PAR is used when the provider advertises a PAR endpoint. Disable it if the provider's PAR endpoint does not work. Click <a href=\"{0}\" target=\"_blank\">here</a> for more info.", "https://datatracker.ietf.org/doc/html/rfc9126"]</span>
     </div>
 </div>
 

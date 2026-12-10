@@ -108,6 +108,7 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
         settings.SignedOutRedirectUri = model.SignedOutRedirectUri;
         settings.ResponseMode = model.ResponseMode;
         settings.StoreExternalTokens = model.StoreExternalTokens;
+        settings.PushedAuthorizationBehavior = model.PushedAuthorizationBehavior;
 
         var useClientSecret = true;
 
@@ -199,6 +200,7 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
         model.SignedOutRedirectUri = settings.SignedOutRedirectUri;
         model.ResponseMode = settings.ResponseMode;
         model.StoreExternalTokens = settings.StoreExternalTokens;
+        model.PushedAuthorizationBehavior = settings.PushedAuthorizationBehavior;
 
         if (settings.ResponseType == OpenIdConnectResponseType.Code)
         {

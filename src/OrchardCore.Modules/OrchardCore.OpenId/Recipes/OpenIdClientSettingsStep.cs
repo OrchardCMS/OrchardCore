@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.Recipes.Models;
@@ -35,6 +36,7 @@ public sealed class OpenIdClientSettingsStep : NamedRecipeStepHandler
         settings.SignedOutCallbackPath = model.SignedOutCallbackPath;
         settings.SignedOutRedirectUri = model.SignedOutRedirectUri;
         settings.StoreExternalTokens = model.StoreExternalTokens;
+        settings.PushedAuthorizationBehavior = model.PushedAuthorizationBehavior;
         settings.Parameters = model.Parameters;
 
         await _clientService.UpdateSettingsAsync(settings);
@@ -57,5 +59,6 @@ public sealed class OpenIdClientSettingsStepModel
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
+    public PushedAuthorizationBehavior? PushedAuthorizationBehavior { get; set; }
     public ParameterSetting[] Parameters { get; set; }
 }

@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+
 namespace OrchardCore.OpenId.Settings;
 
 public class OpenIdClientSettings
@@ -24,6 +26,13 @@ public class OpenIdClientSettings
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether a pushed authorization request (PAR) is sent to the identity provider.
+    /// When <see langword="null"/>, the default of <see cref="OpenIdConnectOptions.PushedAuthorizationBehavior"/> is used.
+    /// </summary>
+    public PushedAuthorizationBehavior? PushedAuthorizationBehavior { get; set; }
+
     public ParameterSetting[] Parameters { get; set; } = [];
 }
 
