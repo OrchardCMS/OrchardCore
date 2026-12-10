@@ -1133,6 +1133,11 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
+msgid "Disable"
+msgstr ""
+
+#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Edit Data"
 msgstr ""
 
@@ -1153,7 +1158,17 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
+msgid "Pushed Authorization"
+msgstr ""
+
+#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Remove parameter from list"
+msgstr ""
+
+#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
+msgid "Require"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1163,7 +1178,19 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
+msgid "Use if available (default)"
+msgstr ""
+
+#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
 msgid "Value"
+msgstr ""
+
+#. Format arguments: {0}: "https://datatracker.ietf.org/doc/html/rfc9126"
+#: Views/OpenIdClientSettings-Advanced.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
+msgid "Whether a pushed authorization request (PAR) is sent before the user is redirected to the identity provider. By default, PAR is used when the provider advertises a PAR endpoint. Disable it if the provider's PAR endpoint does not work. Click <a href=\"{0}\" target=\"_blank\">here</a> for more info."
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
