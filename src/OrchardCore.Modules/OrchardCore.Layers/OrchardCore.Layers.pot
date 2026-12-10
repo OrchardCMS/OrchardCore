@@ -253,6 +253,11 @@ msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Zones"
 msgstr ""
 
+#: Views/ContentsType_SummaryAdmin_NoLink.cshtml
+msgctxt "OrchardCore.Layers.Views.ContentsType_SummaryAdmin_NoLink"
+msgid "Content type"
+msgstr ""
+
 #: Views/Items/AllLayersDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Edit"
 msgid "Adds all the layers to the plan."
