@@ -108,7 +108,7 @@ public static class TabAndCardNames
 
             isDataOwned |= metadata.IsDataOwned;
 
-            if (metadata.LocalizationSource is { } candidate && (source is null || Compare(candidate, source) < 0))
+            if (metadata.DisplayName is { } candidate && (source is null || Compare(candidate, source) < 0))
             {
                 source = candidate;
             }

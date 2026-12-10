@@ -145,8 +145,9 @@ public class PlacementProvider : IShapePlacementProvider
                     currentShapeType,
                     null,
                     combinedAlternates,
-                    combinedWrappers
-                ).AsDataOwned();
+                    combinedWrappers,
+                    isDataOwned: true
+                );
             }
 
             return placement;

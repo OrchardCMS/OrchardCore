@@ -33,15 +33,16 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     public string Width { get; }
 
     /// <summary>
-    /// Gets the untranslated source of a tab or card name that a driver declares, which the caption is translated from
-    /// when the group is rendered, or <see langword="null"/> when the name is a plain string.
+    /// Gets the name the grouping is shown with: the untranslated source of a tab or card name that a driver declares,
+    /// whose translation is the caption when the group is rendered, or <see langword="null"/> when the name is a plain
+    /// string.
     /// </summary>
     /// <remarks>
-    /// The source isn't part of the location string, so it is only kept when the grouping is created from it, such as
-    /// with <see cref="PlacementLocationBuilder.Tab(LocalizationSource, string)"/>.
+    /// The display name isn't part of the location string, so it is only kept when the grouping is created from it,
+    /// such as with <see cref="PlacementLocationBuilder.Tab(LocalizationSource, string)"/>.
     /// </remarks>
     [JsonIgnore]
-    public LocalizationSource LocalizationSource { get; }
+    public LocalizationSource DisplayName { get; }
 
     /// <summary>
     /// Gets whether the name is supplied by data, such as a placement rule or a content type, so that its caption can
@@ -58,7 +59,7 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     /// Creates a new grouping metadata with parsed values.
     /// </summary>
     public GroupingMetadata(string name, string position = null, string width = null)
-        : this(name, position, width, localizationSource: null, isDataOwned: false)
+        : this(name, position, width, displayName: null, isDataOwned: false)
     {
     }
 
@@ -73,12 +74,12 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
         ArgumentNullException.ThrowIfNull(name);
     }
 
-    internal GroupingMetadata(string name, string position, string width, LocalizationSource localizationSource, bool isDataOwned)
+    internal GroupingMetadata(string name, string position, string width, LocalizationSource displayName, bool isDataOwned)
     {
         Name = name;
         Position = position;
         Width = width;
-        LocalizationSource = localizationSource;
+        DisplayName = displayName;
         IsDataOwned = isDataOwned;
     }
 
@@ -86,7 +87,7 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     /// Returns a copy of this grouping metadata whose name is supplied by data.
     /// </summary>
     public GroupingMetadata AsDataOwned()
-        => !HasValue || IsDataOwned ? this : new(Name, Position, Width, LocalizationSource, isDataOwned: true);
+        => !HasValue || IsDataOwned ? this : new(Name, Position, Width, DisplayName, isDataOwned: true);
 
     /// <summary>
     /// Parses a Tab or Card string into a <see cref="GroupingMetadata"/>.
@@ -177,13 +178,13 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
 
     public bool Equals(GroupingMetadata other)
         => Name == other.Name && Position == other.Position && Width == other.Width &&
-            LocalizationSource == other.LocalizationSource && IsDataOwned == other.IsDataOwned;
+            DisplayName == other.DisplayName && IsDataOwned == other.IsDataOwned;
 
     public override bool Equals(object obj)
         => obj is GroupingMetadata other && Equals(other);
 
     public override int GetHashCode()
-        => HashCode.Combine(Name, Position, Width, LocalizationSource, IsDataOwned);
+        => HashCode.Combine(Name, Position, Width, DisplayName, IsDataOwned);
 
     public static bool operator ==(GroupingMetadata left, GroupingMetadata right)
         => left.Equals(right);

@@ -931,9 +931,9 @@ public class PlacementLocationBuilderTests
 
         Assert.Equal("Settings", placement.Tab.Name);
         Assert.Equal("1", placement.Tab.Position);
-        Assert.Same(s_settingsTab, placement.Tab.LocalizationSource);
+        Assert.Same(s_settingsTab, placement.Tab.DisplayName);
         Assert.Equal("Details", placement.Card.Name);
-        Assert.Same(s_detailsCard, placement.Card.LocalizationSource);
+        Assert.Same(s_detailsCard, placement.Card.DisplayName);
         Assert.False(placement.Tab.IsDataOwned);
 
         // The location string, which placement rules use, keeps the names only.
@@ -950,7 +950,7 @@ public class PlacementLocationBuilderTests
             .Build();
 
         Assert.Equal("Advanced", placement.Tab.Name);
-        Assert.Null(placement.Tab.LocalizationSource);
+        Assert.Null(placement.Tab.DisplayName);
     }
 
     [Fact]
@@ -984,23 +984,25 @@ public class PlacementLocationBuilderTests
     }
 
     [Fact]
-    public void AsDataOwned_PlacementFromALocation_MarksItsTabAndCard()
+    public void PlacementInfo_DataOwnedLocation_MarksItsTabAndCardOnly()
     {
-        var placement = new PlacementInfo("Parts:1#SEO;5%Open Graph;2").AsDataOwned();
+        var placement = new PlacementInfo("Parts:1#SEO;5%Open Graph;2|Left", null, null, null, null, null, isDataOwned: true);
 
         Assert.True(placement.Tab.IsDataOwned);
         Assert.True(placement.Card.IsDataOwned);
         Assert.Equal("SEO", placement.Tab.Name);
         Assert.Equal("5", placement.Tab.Position);
-        Assert.Equal("Parts:1#SEO;5%Open Graph;2", placement.Location);
+        Assert.False(placement.Column.IsDataOwned);
+        Assert.Equal("Parts:1#SEO;5%Open Graph;2|Left", placement.Location);
     }
 
     [Fact]
-    public void AsDataOwned_PlacementWithoutTabOrCard_ReturnsTheSameInstance()
+    public void PlacementInfo_LocationNotDataOwned_DoesNotMarkItsTab()
     {
-        var placement = new PlacementInfo("Content:1");
+        var placement = new PlacementInfo("Parts:1#SEO;5");
 
-        Assert.Same(placement, placement.AsDataOwned());
+        Assert.Equal("SEO", placement.Tab.Name);
+        Assert.False(placement.Tab.IsDataOwned);
     }
 
     [Fact]
@@ -1011,8 +1013,8 @@ public class PlacementLocationBuilderTests
         // A placement rule that only adds an alternate keeps the location of the driver.
         var placement = new PlacementInfo(location: null, alternates: ["Alternate"]).WithDefaults(driverLocation, defaultPosition: null);
 
-        Assert.Same(s_settingsTab, placement.Tab.LocalizationSource);
-        Assert.Same(s_detailsCard, placement.Card.LocalizationSource);
+        Assert.Same(s_settingsTab, placement.Tab.DisplayName);
+        Assert.Same(s_detailsCard, placement.Card.DisplayName);
         Assert.False(placement.Tab.IsDataOwned);
     }
 
@@ -1020,13 +1022,13 @@ public class PlacementLocationBuilderTests
     public void Combine_RuleLocation_KeepsItsDataOwnership()
     {
         PlacementInfo driverLocation = new PlacementLocationBuilder().Zone("Content", "1").Tab(s_settingsTab);
-        var rule = new PlacementInfo("Content:2#Settings").AsDataOwned();
+        var rule = new PlacementInfo("Content:2#Settings", null, null, null, null, null, isDataOwned: true);
 
         var placement = driverLocation.Combine(rule);
 
         Assert.Equal("Settings", placement.Tab.Name);
         Assert.True(placement.Tab.IsDataOwned);
-        Assert.Null(placement.Tab.LocalizationSource);
+        Assert.Null(placement.Tab.DisplayName);
     }
 
     #endregion

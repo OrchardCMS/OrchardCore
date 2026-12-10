@@ -93,8 +93,9 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
                     filter.ShapeType,
                     null,
                     filter.Alternates,
-                    filter.Wrappers
-                ).AsDataOwned();
+                    filter.Wrappers,
+                    isDataOwned: true
+                );
 
                 builder.Describe(shapeType)
                     .From(featureDescriptor)

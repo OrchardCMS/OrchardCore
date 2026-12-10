@@ -52,11 +52,11 @@ public sealed class PlacementLocationBuilder
     private string _position;
     private string _tabName;
     private string _tabPosition;
-    private LocalizationSource _tabSource;
+    private LocalizationSource _tabDisplayName;
     private string _group;
     private string _cardName;
     private string _cardPosition;
-    private LocalizationSource _cardSource;
+    private LocalizationSource _cardDisplayName;
     private string _columnName;
     private string _columnPosition;
     private string _columnWidth;
@@ -131,7 +131,7 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name);
         _tabName = name;
         _tabPosition = position;
-        _tabSource = null;
+        _tabDisplayName = null;
         _cachedPlacementInfo = null;
         return this;
     }
@@ -154,7 +154,7 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name.Value, nameof(name));
         _tabName = name.Value;
         _tabPosition = position;
-        _tabSource = name;
+        _tabDisplayName = name;
         _cachedPlacementInfo = null;
         return this;
     }
@@ -168,6 +168,11 @@ public sealed class PlacementLocationBuilder
     /// <c>.Tab(S["Settings"])</c> would name the tab with the translation, and its element id and the placement rules
     /// that name it would change with the culture.
     /// </remarks>
+    // DO NOT REMOVE.
+    //
+    // This overload is intentionally marked Obsolete(error: true) to block
+    // LocalizedString from binding to Tab(string) via its implicit conversion.
+    // It is a compile-time safeguard, not a deprecated API.
     [Obsolete(LocalizedNameMessage, error: true)]
     [EditorBrowsable(EditorBrowsableState.Never)]
     public PlacementLocationBuilder Tab(LocalizedString name, string position = null)
@@ -190,7 +195,7 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name);
         _cardName = name;
         _cardPosition = position;
-        _cardSource = null;
+        _cardDisplayName = null;
         _cachedPlacementInfo = null;
         return this;
     }
@@ -214,7 +219,7 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name.Value, nameof(name));
         _cardName = name.Value;
         _cardPosition = position;
-        _cardSource = name;
+        _cardDisplayName = name;
         _cachedPlacementInfo = null;
         return this;
     }
@@ -228,6 +233,11 @@ public sealed class PlacementLocationBuilder
     /// <c>.Card(S["Details"])</c> would name the card with the translation, and its element ids and the placement rules
     /// that name it would change with the culture.
     /// </remarks>
+    // DO NOT REMOVE.
+    //
+    // This overload is intentionally marked Obsolete(error: true) to block
+    // LocalizedString from binding to Card(string) via its implicit conversion.
+    // It is a compile-time safeguard, not a deprecated API.
     [Obsolete(LocalizedNameMessage, error: true)]
     [EditorBrowsable(EditorBrowsableState.Never)]
     public PlacementLocationBuilder Card(LocalizedString name, string position = null)
@@ -291,11 +301,11 @@ public sealed class PlacementLocationBuilder
 
         // Create GroupingMetadata directly without string allocation.
         var tabGrouping = !string.IsNullOrEmpty(_tabName)
-            ? new GroupingMetadata(_tabName, _tabPosition, width: null, _tabSource, _isDataOwned)
+            ? new GroupingMetadata(_tabName, _tabPosition, width: null, _tabDisplayName, _isDataOwned)
             : GroupingMetadata.Empty;
 
         var cardGrouping = !string.IsNullOrEmpty(_cardName)
-            ? new GroupingMetadata(_cardName, _cardPosition, width: null, _cardSource, _isDataOwned)
+            ? new GroupingMetadata(_cardName, _cardPosition, width: null, _cardDisplayName, _isDataOwned)
             : GroupingMetadata.Empty;
 
         var columnGrouping = !string.IsNullOrEmpty(_columnName)
