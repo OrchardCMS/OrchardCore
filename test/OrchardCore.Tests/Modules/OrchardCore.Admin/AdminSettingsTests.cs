@@ -9,6 +9,7 @@ public class AdminSettingsTests
     [Theory]
     [InlineData("Buttons", AdminListActionsLayout.Buttons)]
     [InlineData("Menu", AdminListActionsLayout.Menu)]
+    [InlineData("SplitButton", AdminListActionsLayout.SplitButton)]
     public void Deserialize_ActionsLayout_ReadsEnumByName(string value, AdminListActionsLayout expected)
     {
         var settings = JsonSerializer.Deserialize<AdminSettings>($$"""{ "ActionsLayout": "{{value}}" }""", JOptions.Default);

@@ -1,6 +1,13 @@
 [
   {
     "action": "parcel",
+    "name": "admin-list-split-button",
+    "source": "Assets/js/admin-list-split-button.ts",
+    "dest": "wwwroot/Scripts/admin-list-split-button/",
+    "tags": ["admin", "js"]
+  },
+  {
+    "action": "parcel",
     "name": "admin-quick-navigation",
     "source": "Assets/js/quick-navigation.ts",
     "dest": "wwwroot/Scripts/quick-navigation/",

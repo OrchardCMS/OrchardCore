@@ -201,6 +201,7 @@ public class AdminListShapeTableProviderTests
     [Theory]
     [InlineData(AdminListActionsLayout.Buttons)]
     [InlineData(AdminListActionsLayout.Menu)]
+    [InlineData(AdminListActionsLayout.SplitButton)]
     public async Task AdminListActions_ExplicitLayout_OverridesConfiguration(AdminListActionsLayout layout)
     {
         var shape = new Shape();
