@@ -21,6 +21,45 @@ This module provides a database-backed localization system for translating dynam
 4. Edit translations for each category (Permissions, Content Types, etc.)
 5. Use the **Statistics** page to track translation progress
 
+## Default translations
+
+Orchard Core provides default translations of the data strings that its setup recipes create, such as the display names of the content types and content fields of the Blog and Agency recipes, and the items of their admin menus. The translation packages (`OrchardCore.Translations.*`) carry them in their PO files, next to the translations of the static strings.
+
+A data string is translated in the current culture with, in this order:
+
+1. The translation that the site stores in Data Localization for the culture.
+2. The default translation of the culture.
+3. When the site falls back to parent cultures, the same two for the parent culture, then its parent. For instance, a default `fr-CA` translation is used before a `fr` translation of the site. The site falls back when **Fall back to parent culture(s)** is checked in **Settings → Localization → Cultures** (`RequestLocalizationOptions.FallBackToParentUICultures`), which is not the default. As the translation packages mostly translate cultures without a region, such as `fr`, a site whose culture is `fr-FR` only uses their default translations with this setting.
+4. Otherwise, the string itself.
+
+The **Localization** feature (`OrchardCore.Localization`) registers the `IDataLocalizer`, so the default translations are used as soon as it is enabled, even without Data Localization. The **Data Localization** feature adds the translations of the site, which replace the default ones, and the screens to edit them. Without the Localization feature, `IDataLocalizer` returns every string untranslated.
+
+### Default translations in PO files
+
+A PO entry is a default translation of a data string when its `msgctxt` is the data localization context of the string prefixed with `data:` (`Constants.PortableObjectContextPrefix`), and its `msgid` is the string:
+
+```text
+msgctxt "data:Content Types"
+msgid "Blog Post"
+msgstr "Billet de blog"
+
+msgctxt "data:Content Fields:BlogPost"
+msgid "Subtitle"
+msgstr "Sous-titre"
+```
+
+The entries can be in any PO file that the Localization feature loads, see [PO files locations](../Localize/README.md#po-files-locations), so a module or a theme can provide the default translations of the data strings that its recipes or migrations create, in its own PO files.
+
+### The data translations template
+
+The default translations of Orchard Core are translated from the `OrchardCore.DataTranslations.pot` template, in the `OrchardCore.DataLocalization` module, like the templates of the projects. The template lists the strings that the Data Localization editor lists on a site set up with each setup recipe, except the permission descriptions and categories, which are templates filled with data, such as "Edit Blog Post" or "Manage French (France) translations". Each entry notes the setup recipes whose sites have the string.
+
+The `DataTranslationsTemplateTests` test sets up a site with each setup recipe and fails when the template is out of date, for instance when a recipe adds or renames a content type. Update the template with the same test, with the `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS` environment variable set to `true`, and commit it:
+
+```bash
+ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Template_SetupRecipes_ListsTheirDataStrings"
+```
+
 ## Admin UI
 
 ### Translation Editor
@@ -30,8 +69,11 @@ The translation editor displays all translatable strings grouped by category:
 - **Culture Selector**: Choose which culture to edit translations for
 - **Search**: Filter strings by original text or translation
 - **Category Filter**: Focus on a specific category
+- **Missing only**: Show only the strings that are shown untranslated in the culture
 - **Auto-save**: Toggle automatic saving (enabled by default, saves after 2 seconds of inactivity)
 - **Save Button**: Manually save all changes
+
+When the site has no translation of a string, its input shows, as a placeholder, the translation used instead: the default translation of the culture or, when the site falls back to parent cultures, the translation of a parent culture. Such a string counts as translated, in the editor and in the statistics. Clearing a translation of the site, or saving a blank one, brings the string back to it.
 
 Each category is displayed as an accordion section showing:
 
@@ -309,13 +351,13 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 
 ### Comparison with IStringLocalizer
 
-| Feature       | `IStringLocalizer` (T) | `IDataLocalizer` (D)                      |
-|---------------|------------------------|-------------------------------------------|
-| Source        | PO files (static)      | Database (dynamic)                        |
-| HTML encoding | Auto-encoded by Razor  | Auto-encoded by Razor                     |
-| Pluralization | Supported              | Not supported                             |
-| Arguments     | `T["Hello {0}", name]` | `D["Hello {0}", "Context", name]`         |
-| Use case      | Static UI strings      | Dynamic data (content types, permissions) |
+| Feature       | `IStringLocalizer` (T) | `IDataLocalizer` (D)                            |
+|---------------|------------------------|-------------------------------------------------|
+| Source        | PO files (static)      | Database, then default translations of PO files |
+| HTML encoding | Auto-encoded by Razor  | Auto-encoded by Razor                           |
+| Pluralization | Supported              | Not supported                                   |
+| Arguments     | `T["Hello {0}", name]` | `D["Hello {0}", "Context", name]`               |
+| Use case      | Static UI strings      | Dynamic data (content types, permissions)       |
 
 ## Liquid filters
 

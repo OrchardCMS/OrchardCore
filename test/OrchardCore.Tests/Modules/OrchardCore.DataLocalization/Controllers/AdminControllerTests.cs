@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.DataLocalization.Controllers;
 using OrchardCore.DataLocalization.Models;
 using OrchardCore.DataLocalization.Services;
@@ -47,11 +49,43 @@ public sealed class AdminControllerTests
         Assert.Equal(1, culture.Translated);
     }
 
+    [Fact]
+    public async Task GetStrings_DefaultTranslation_IsTheDefaultValue()
+    {
+        // Arrange
+        var controller = CreateController(CreateLocalizationManager("el-GR", ("Content", "Περιεχόμενο"), ("Settings", "Ρυθμίσεις (προεπιλογή)")));
+
+        // Act
+        var result = Assert.IsType<OkObjectResult>(await controller.GetStrings("el-GR"));
+
+        // Assert
+        var groups = (IList<TranslatableStringGroupViewModel>)result.Value.GetType().GetProperty("providers").GetValue(result.Value);
+        var strings = Assert.Single(groups).Strings;
+        Assert.Equal(["Ρυθμίσεις (προεπιλογή)", "Περιεχόμενο", null], strings.Select(value => value.DefaultValue));
+        Assert.Equal(["Ρυθμίσεις", string.Empty, string.Empty], strings.Select(value => value.Value));
+    }
+
+    [Fact]
+    public async Task GetStatisticsJson_DefaultTranslation_CountsAsTranslated()
+    {
+        // Arrange
+        var controller = CreateController(CreateLocalizationManager("el-GR", ("Content", "Περιεχόμενο")));
+
+        // Act
+        var result = Assert.IsType<OkObjectResult>(await controller.GetStatisticsJson());
+
+        // Assert
+        var culture = Assert.Single(Assert.IsType<TranslationStatisticsViewModel>(result.Value).ByCulture);
+        Assert.Equal(3, culture.Total);
+        Assert.Equal(2, culture.Translated);
+    }
+
     /// <summary>
     /// Creates a controller whose two providers both list "Settings", in another case, and whose translations store
     /// translates it.
     /// </summary>
-    private static AdminController CreateController()
+    /// <param name="localizationManager">The PO files holding the default translations, or <c>null</c> for none.</param>
+    private static AdminController CreateController(ILocalizationManager localizationManager = null)
     {
         var authorizationService = new Mock<IAuthorizationService>();
         authorizationService
@@ -73,11 +107,33 @@ public sealed class AdminControllerTests
             localizationService,
             [CreateProvider("Settings", "Content"), CreateProvider("settings", "Metadata")],
             new TranslationsManager(documentManager.Object, new MemoryCache(new MemoryCacheOptions())),
+            new DataResourceManager(Mock.Of<IDataTranslationProvider>(), new MemoryCache(new MemoryCacheOptions()), localizationManager),
+            Options.Create(new RequestLocalizationOptions()),
             Mock.Of<IStringLocalizer<AdminController>>());
 
         controller.ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() };
 
         return controller;
+    }
+
+    private static ILocalizationManager CreateLocalizationManager(string cultureName, params (string Name, string Value)[] translations)
+    {
+        var localizationManager = new Mock<ILocalizationManager>();
+        localizationManager
+            .Setup(manager => manager.GetDictionary(It.IsAny<CultureInfo>()))
+            .Returns<CultureInfo>(culture =>
+            {
+                var dictionary = new CultureDictionary(culture.Name, n => 0);
+                if (culture.Name == cultureName)
+                {
+                    dictionary.MergeTranslations(translations.Select(t =>
+                        new CultureDictionaryRecord(t.Name, OrchardCore.Localization.Data.Constants.PortableObjectContextPrefix + Context, [t.Value])));
+                }
+
+                return dictionary;
+            });
+
+        return localizationManager.Object;
     }
 
     private static ILocalizationDataProvider CreateProvider(params string[] names)

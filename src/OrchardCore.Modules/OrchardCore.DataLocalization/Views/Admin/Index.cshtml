@@ -125,7 +125,7 @@
                                 <input type="text" class="form-control" :id="'translation-' + index + '-' + strIndex"
                                        v-model="str.value"
                                        :disabled="isReadOnly"
-                                       :placeholder="str.key"
+                                       :placeholder="str.defaultValue || str.key"
                                        @@input="onTranslationChange(str)" />
                             </td>
                         </tr>
@@ -154,7 +154,7 @@
                                     <input type="text" class="form-control form-control-sm" :id="'translation-' + index + '-' + subGroupIndex + '-' + strIndex"
                                            v-model="str.value"
                                            :disabled="isReadOnly"
-                                           :placeholder="str.key"
+                                           :placeholder="str.defaultValue || str.key"
                                            @@input="onTranslationChange(str)" />
                                 </td>
                             </tr>

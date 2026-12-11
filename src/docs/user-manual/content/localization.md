@@ -115,13 +115,17 @@ With the **Localized Content Item Sitemaps** feature on, content item sitemaps l
 
 **Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
 
+Orchard Core comes with translations of the names that its setup recipes create, such as the content types and fields of the **Blog** and **Agency** recipes, for the languages of its translation packages. A site shows them as soon as the **Localization** feature is on, even without **Data Localization**. These translations are mostly made for a language without a region, such as `fr`: for a culture such as `fr-FR` to use them, check **Fall back to parent culture(s)** in **Settings → Localization → Cultures**. Turn on **Data Localization** to change them, or to translate the names you add.
+
 1. Open **Settings → Localization → Dynamic Translations**.
 2. Pick the **Culture** to translate into.
 3. Optionally pick a **Category** (such as the content types or the fields), type in **Search translations**, or tick **Missing only** to show only texts without a translation.
 4. Type the translation in the **Translation** column, next to the **Original** text.
 5. Click **Save**. **Auto-save** is ticked when the page opens: your changes are then saved two seconds after you stop typing. An **Unsaved changes** badge shows when there is something to save, and switching to another culture asks before discarding it.
 
-Each category shows how many strings it has and how many are translated.
+When the site has no translation of a text, its **Translation** box shows in gray the translation used instead: the one that comes with Orchard Core, or the translation of the parent culture, such as `fr` for `fr-FR`. Type a translation to replace it, or clear yours to go back to it. **Missing only** hides these texts.
+
+Each category shows how many strings it has and how many are translated, counting the ones shown in gray.
 
 ### See translation progress
 

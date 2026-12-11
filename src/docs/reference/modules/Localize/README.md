@@ -603,6 +603,8 @@ The `OrchardCore.Localization.Build` package provides both. Add it to each proje
 
 Use the package version matching your Orchard Core version (or a centrally managed package version). The build worker targets Orchard Core's `DefaultTargetFramework`, configured in `src/OrchardCore.Build/TargetFrameworks.props`. The corresponding .NET runtime, or a later major version, must be installed on the build machine, including when the consuming project targets .NET Standard 2.0. The worker is packaged under `tools/any/` and is resolved independently of the consuming project's target framework. Its dependencies are build-only and are not copied into the application's publish output.
 
+The default translations of data strings, such as the content type names that the setup recipes create, are translated from a separate template, `OrchardCore.DataTranslations.pot`, see [Default translations](../DataLocalization/README.md#default-translations).
+
 #### Updating the templates
 
 Update the template of one project with its `UpdateLocalizationCatalog` target:
