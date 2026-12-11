@@ -25,7 +25,7 @@
     <label asp-for="PushedAuthorizationBehavior" class="ocat-label">@T["Pushed Authorization"]</label>
     <div class="ocat-end">
         <select asp-for="PushedAuthorizationBehavior" class="form-select">
-            <option value="">@T["Use if available (default)"]</option>
+            <option value="@PushedAuthorizationBehavior.UseIfAvailable">@T["Use if available (default)"]</option>
             <option value="@PushedAuthorizationBehavior.Disable">@T["Disable"]</option>
             <option value="@PushedAuthorizationBehavior.Require">@T["Require"]</option>
         </select>
