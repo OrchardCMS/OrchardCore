@@ -109,4 +109,10 @@ public interface IUserService
     /// </summary>
     /// <param name="user">The user to disable.</param>
     Task<bool> DisableAsync(IUser user);
+
+    /// <summary>
+    /// Gets all users that have no roles assigned.
+    /// </summary>
+    /// <returns>A list of <see cref="IUser"/> instances without any assigned roles.</returns>
+    Task<IList<IUser>> GetUsersWithoutRolesAsync();
 }
