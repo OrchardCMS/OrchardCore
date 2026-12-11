@@ -3087,12 +3087,29 @@ msgstr ""
 #: Views/Items/ForLoopTask.Fields.Design.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Design"
-msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em>"
+msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (exclusive)"
+msgstr ""
+
+#. Format arguments: {0}: Model.Activity.LoopVariableName; {1}: fromExpression; {2}: toExpression
+#: Views/Items/ForLoopTask.Fields.Design.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Design"
+msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (inclusive)"
+msgstr ""
+
+#: Views/Items/ForLoopTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
+msgid "Check to include the end value in the loop (inclusive upper bound). Leave unchecked to stop before the end value."
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
 msgid "From"
+msgstr ""
+
+#: Views/Items/ForLoopTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
+msgid "Include end value"
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
@@ -3107,7 +3124,7 @@ msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
-msgid "The end value, which isn't included."
+msgid "The end value."
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
