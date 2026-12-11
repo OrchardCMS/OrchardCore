@@ -4,6 +4,7 @@ using OrchardCore.Admin.Models;
 using OrchardCore.Admin.ViewModels;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Options;
 using OrchardCore.Settings;
@@ -93,6 +94,14 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         settings.ActionsLayout = actionsLayout;
         settings.AllowUserListLayoutSelection = model.AllowUserListLayoutSelection;
 
+        if (settings.SuccessNotificationDismissalMilliseconds != model.SuccessNotificationDismissalMilliseconds)
+        {
+            // Refreshes IOptionsMonitor<NotifierOptions> once this shell scope commits.
+            _optionsUpdateNotifier.RequestUpdate<NotifierOptions>();
+        }
+
+        settings.SuccessNotificationDismissalMilliseconds = model.SuccessNotificationDismissalMilliseconds;
+
         return await EditAsync(site, settings, context);
     }
 
@@ -108,5 +117,6 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         model.ListLayout = settings.ListLayout;
         model.ActionsLayout = settings.ActionsLayout;
         model.AllowUserListLayoutSelection = settings.AllowUserListLayoutSelection;
+        model.SuccessNotificationDismissalMilliseconds = settings.SuccessNotificationDismissalMilliseconds;
     }
 }

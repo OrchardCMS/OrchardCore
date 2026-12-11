@@ -6,7 +6,7 @@ namespace OrchardCore.Tests.DisplayManagement.Notify;
 public class NotifierTests
 {
     [Fact]
-    public async Task SuccessAsync_OutMilliseconds_SetsDefaultMilliseconds()
+    public async Task SuccessAsync_OutMilliseconds_DoesNotAutoDismissByDefault()
     {
         var notifier = new Notifier(NullLogger<Notifier>.Instance);
 
@@ -14,7 +14,53 @@ public class NotifierTests
 
         var entry = Assert.Single(notifier.List());
         Assert.Equal(NotifyType.Success, entry.Type);
-        Assert.Equal(5000, entry.DismissalMilliseconds);
+        Assert.Null(entry.DismissalMilliseconds);
+    }
+
+    [Fact]
+    public async Task SuccessAsync_OutMilliseconds_UsesConfiguredDefault()
+    {
+        var notifier = CreateNotifier(new NotifierOptions { SuccessDismissalMilliseconds = 8000 });
+
+        await notifier.SuccessAsync(new LocalizedHtmlString("Saved", "Saved"));
+
+        var entry = Assert.Single(notifier.List());
+        Assert.Equal(8000, entry.DismissalMilliseconds);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(0)]
+    public async Task SuccessAsync_OutMilliseconds_NullOrZeroConfigured_DoesNotAutoDismiss(int? configured)
+    {
+        var notifier = CreateNotifier(new NotifierOptions { SuccessDismissalMilliseconds = configured });
+
+        await notifier.SuccessAsync(new LocalizedHtmlString("Saved", "Saved"));
+
+        var entry = Assert.Single(notifier.List());
+        Assert.Null(entry.DismissalMilliseconds);
+    }
+
+    [Fact]
+    public async Task SuccessAsync_Milliseconds_WinsOverConfiguredDefault()
+    {
+        var notifier = CreateNotifier(new NotifierOptions { SuccessDismissalMilliseconds = 8000 });
+
+        await notifier.SuccessAsync(new LocalizedHtmlString("Saved", "Saved"), 3000);
+
+        var entry = Assert.Single(notifier.List());
+        Assert.Equal(3000, entry.DismissalMilliseconds);
+    }
+
+    [Fact]
+    public async Task ErrorAsync_OutMilliseconds_IgnoresConfiguredSuccessDefault()
+    {
+        var notifier = CreateNotifier(new NotifierOptions { SuccessDismissalMilliseconds = 8000 });
+
+        await notifier.ErrorAsync(new LocalizedHtmlString("Problem", "Problem"));
+
+        var entry = Assert.Single(notifier.List());
+        Assert.Null(entry.DismissalMilliseconds);
     }
 
     [Fact]
@@ -62,5 +108,13 @@ public class NotifierTests
         Assert.Equal(NotifyType.Warning, result.Type);
         Assert.Equal(3000, result.DismissalMilliseconds);
         Assert.Equal("<strong>Heads up</strong>", result.ToHtmlString(HtmlEncoder.Default));
+    }
+
+    private static Notifier CreateNotifier(NotifierOptions options)
+    {
+        var monitor = new Mock<IOptionsMonitor<NotifierOptions>>();
+        monitor.Setup(m => m.CurrentValue).Returns(options);
+
+        return new Notifier(NullLogger<Notifier>.Instance, monitor.Object);
     }
 }

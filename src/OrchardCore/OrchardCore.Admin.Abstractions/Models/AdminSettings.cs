@@ -48,4 +48,11 @@ public class AdminSettings
     /// <see cref="ListLayout"/>. It is on by default.
     /// </summary>
     public bool AllowUserListLayoutSelection { get; set; } = true;
+
+    /// <summary>
+    /// The auto-dismiss delay, in milliseconds, of the success notifications that do not set their own delay.
+    /// <c>0</c> keeps them displayed until the user closes them. When null, the <c>SuccessDismissalMilliseconds</c>
+    /// value of the <c>Notifier</c> configuration section is used.
+    /// </summary>
+    public int? SuccessNotificationDismissalMilliseconds { get; set; }
 }

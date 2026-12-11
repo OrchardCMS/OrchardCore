@@ -19,6 +19,21 @@
               }
             }
           }
+        },
+        "Notifier": {
+          "type": "object",
+          "description": "Configures the UI notifications displayed after an action, such as 'Your content has been saved'. See https://docs.orchardcore.net/en/latest/reference/modules/Admin/#success-notifications-delay.",
+          "properties": {
+            "SuccessDismissalMilliseconds": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "default": null,
+              "description": "The auto-dismiss delay, in milliseconds, of the success notifications that don't set their own delay. When null, the default, or 0, they stay displayed until the user closes them. An administrator can override it in Settings > Admin."
+            }
+          }
         }
       }
     }
