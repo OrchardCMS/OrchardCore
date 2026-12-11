@@ -119,6 +119,8 @@ Open the content type, click **Edit** next to the **Title**, **Autoroute** or **
 | **Placeholder** | Grey example text in the empty **Title** box. |
 | **Render Title** | Shows the title on the page on the site. |
 
+The box is labeled **Title** in the content editor. To label it differently, for example *Subject*, open **Design → Content Definition → Content Parts**, click the **Title** part, type a **Display Name** and click **Save**. The label changes on every content type that has the part.
+
 ### Autoroute settings
 
 | Setting | What it does |
