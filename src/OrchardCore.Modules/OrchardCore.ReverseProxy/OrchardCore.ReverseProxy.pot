@@ -11,11 +11,6 @@ msgctxt "OrchardCore.ReverseProxy.AdminMenu"
 msgid "Reverse Proxy"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReverseProxy.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Startup.cs
 msgctxt "OrchardCore.ReverseProxy.DeploymentStartup"
 msgid "Exports the Reverse Proxy settings."
@@ -28,17 +23,18 @@ msgstr ""
 
 #: Drivers/ReverseProxySettingsDisplayDriver.cs
 msgctxt "OrchardCore.ReverseProxy.Drivers.ReverseProxySettingsDisplayDriver"
-msgid "Forwarded headers"
-msgstr ""
-
-#: Drivers/ReverseProxySettingsDisplayDriver.cs
-msgctxt "OrchardCore.ReverseProxy.Drivers.ReverseProxySettingsDisplayDriver"
 msgid "The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.ReverseProxy.Permissions"
 msgid "Manage Reverse Proxy Settings"
+msgstr ""
+
+#. Card name.
+#: ReverseProxyLocalizationSources.cs
+msgctxt "OrchardCore.ReverseProxy.ReverseProxyLocalizationSources"
+msgid "Forwarded headers"
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml

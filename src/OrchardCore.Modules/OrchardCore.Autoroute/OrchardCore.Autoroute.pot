@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AutorouteLocalizationSources.cs
+msgctxt "OrchardCore.Autoroute.AutorouteLocalizationSources"
+msgid "Contained items"
+msgstr ""
+
 #: Drivers/AutoroutePartDisplayDriver.cs
 msgctxt "OrchardCore.Autoroute.Drivers.AutoroutePartDisplayDriver"
 msgid "Your permalink is already in use."
@@ -55,21 +61,11 @@ msgctxt "OrchardCore.Autoroute.Models.AutoroutePartExtensions"
 msgid "Your permalink is too long. The permalink can only be up to {0} characters."
 msgstr ""
 
-#: Settings/AutoroutePartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Autoroute.Settings.AutoroutePartSettingsDisplayDriver"
-msgid "Contained items"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(" ", errors)
 #: Settings/AutoroutePartSettingsDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Autoroute.Settings.AutoroutePartSettingsDisplayDriver"
 msgid "Pattern doesn't contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
-#: Settings/AutoroutePartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Autoroute.Settings.AutoroutePartSettingsDisplayDriver"
-msgid "Settings"
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
@@ -102,6 +98,7 @@ msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
 msgid "Check to specify that a child content item will be routed to an absolute path."
 msgstr ""
 
+#. Checkbox label for disabling this content item's route; not a current-state badge.
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
 msgid "Disabled"

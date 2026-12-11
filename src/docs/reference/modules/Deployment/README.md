@@ -141,3 +141,23 @@ To send packages directly to another Orchard Core site, see [Remote Deployment](
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video moves configuration and content between sites with deployment.
+
+<!-- video:deployment-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FdvZOOeoi9A" title="Deployment: Move Configuration and Content Between Sites" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what to export with a deployment plan.
+
+<!-- video:deployment-plans -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IdScRa614tg" title="Deployment Plans: Choose What to Export" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video imports a package or JSON into a site.
+
+<!-- video:deployment-import -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a deployment step.
+
+<!-- video:deployment-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gVsqRULJGHc" title="Write a Deployment Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

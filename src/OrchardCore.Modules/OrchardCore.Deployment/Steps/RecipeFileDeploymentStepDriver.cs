@@ -1,19 +1,12 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Deployment.Steps;
 
 public sealed class RecipeFileDeploymentStepDriver : DisplayDriver<DeploymentStep, RecipeFileDeploymentStep>
 {
-    internal readonly IStringLocalizer S;
-
-    public RecipeFileDeploymentStepDriver(IStringLocalizer<RecipeFileDeploymentStepDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override Task<IDisplayResult> DisplayAsync(RecipeFileDeploymentStep step, BuildDisplayContext context)
     {
         return
@@ -32,7 +25,7 @@ public sealed class RecipeFileDeploymentStepDriver : DisplayDriver<DeploymentSte
                 model.DisplayName = step.DisplayName;
                 model.Description = step.Description;
                 model.IsSetupRecipe = step.IsSetupRecipe;
-            }).Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+            }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<RecipeFileDeploymentStepViewModel>("RecipeFileDeploymentStepMetadata_Fields_Edit", model =>
             {
                 model.Author = step.Author;
@@ -40,7 +33,7 @@ public sealed class RecipeFileDeploymentStepDriver : DisplayDriver<DeploymentSte
                 model.Version = step.Version;
                 model.Categories = step.Categories;
                 model.Tags = step.Tags;
-            }).Location(l => l.Zone("Content", "2").Card(S["Metadata"], "20"))
+            }).Location(l => l.Zone("Content", "2").Card(DeploymentLocalizationSources.Metadata, "20"))
         );
     }
 

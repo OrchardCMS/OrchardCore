@@ -98,9 +98,14 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
   - **Drop**: Ignores the query string during the rewrite.
 - **SkipFurtherRules**: When set to `true`, any subsequent rules will not be processed if this rule matches.
 
-## Video
+## Videos
 
 This video redirects and rewrites requests with URL rewriting rules.
 
 <!-- video:url-rewriting -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qS6sm_CT4i0" title="URL Rewriting: Redirect and Rewrite Requests" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up and updates sites from a recipe file.
+
+<!-- video:recipes-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nBSha86Fk8c" title="Recipes: Set Up and Update Sites From a File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

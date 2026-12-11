@@ -5,6 +5,7 @@ using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Liquid;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Alias.Settings;
 
@@ -31,7 +32,7 @@ public sealed class AliasPartSettingsDisplayDriver : ContentTypePartDefinitionDi
             model.Pattern = settings.Pattern;
             model.Options = settings.Options;
             model.AliasPartSettings = settings;
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

@@ -111,11 +111,11 @@ Once you have generated a Site Key and Site Secret with Google, copy & paste tho
 
 The final form configuration should look something like this:
 
-![Contact Form - Expanded](./assets/contact-form-expanded-1.png)
+![The editor of the Contact Form page, with the Form widget and its fields.](images/contact-form-editor.webp)
 
 And on the front-end, it will look like this:
 
-![Contact Form - front-end](./assets/contact-form-front-end-1.png)
+![The contact form on the site, with the Name, Email and Message fields and the Submit! button.](images/contact-form.webp)
 
 ### Create the Contact Form Workflow
 
@@ -233,8 +233,28 @@ To fix this, we must add the **Bind Form Model State** activity to the workflow,
 
 The final workflow should look like this:
 
-![Contact Form Workflow](./assets/contact-form-workflow-1.png)
+![The Contact Form Workflow in the workflow designer.](images/contact-form-workflow.webp)
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a contact form from widgets.
+
+<!-- video:forms-contact-form -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5vxo4KyFz7M" title="Forms: Build a Contact Form From Widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video checks what visitors type in a form.
+
+<!-- video:forms-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lPpDrQrfd4Q" title="Forms: Validate What Visitors Type" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video processes each form submission with a workflow.
+
+<!-- video:forms-workflows -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a company website with the Agency theme.
+
+<!-- video:build-a-company-website -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8z2sq65-xWs" title="Build a Company Website With the Agency Theme" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

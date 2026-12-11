@@ -8,11 +8,6 @@ msgstr ""
 
 #: Activities/MetaConversionsApiEventTask.cs
 msgctxt "OrchardCore.Facebook.Activities.MetaConversionsApiEventTask"
-msgid "Done"
-msgstr ""
-
-#: Activities/MetaConversionsApiEventTask.cs
-msgctxt "OrchardCore.Facebook.Activities.MetaConversionsApiEventTask"
 msgid "Failed"
 msgstr ""
 
@@ -34,11 +29,6 @@ msgstr ""
 #: AdminMenu.cs
 msgctxt "OrchardCore.Facebook.AdminMenu"
 msgid "Meta App"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Facebook.AdminMenu"
-msgid "Settings"
 msgstr ""
 
 #: AdminMenuLogin.cs
@@ -66,22 +56,6 @@ msgctxt "OrchardCore.Facebook.AdminMenuLogin"
 msgid "Security"
 msgstr ""
 
-#: AdminMenuLogin.cs
-#: AdminMenuPixel.cs
-msgctxt "OrchardCore.Facebook.AdminMenuLogin"
-msgid "Settings"
-msgstr ""
-
-#: Drivers/FacebookPixelSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Drivers.FacebookPixelSettingsDisplayDriver"
-msgid "Conversions API"
-msgstr ""
-
-#: Drivers/FacebookPixelSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Drivers.FacebookPixelSettingsDisplayDriver"
-msgid "Pixel"
-msgstr ""
-
 #: Drivers/FacebookSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Facebook.Drivers.FacebookSecretMigrationDisplayDriver"
 msgid "App secret"
@@ -97,16 +71,6 @@ msgctxt "OrchardCore.Facebook.Drivers.FacebookSecretMigrationDisplayDriver"
 msgid "Meta: App secret"
 msgstr ""
 
-#: Drivers/FacebookSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Drivers.FacebookSettingsDisplayDriver"
-msgid "Application"
-msgstr ""
-
-#: Drivers/FacebookSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Drivers.FacebookSettingsDisplayDriver"
-msgid "JavaScript SDK"
-msgstr ""
-
 #: Drivers/MetaConversionsApiEventTaskDisplayDriver.cs
 msgctxt "OrchardCore.Facebook.Drivers.MetaConversionsApiEventTaskDisplayDriver"
 msgid "Event Name requires a value."
@@ -117,14 +81,39 @@ msgctxt "OrchardCore.Facebook.FacebookConstants"
 msgid "Manage Facebook Pixel settings."
 msgstr ""
 
+#. Card name.
+#: FacebookLocalizationSources.cs
+msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
+msgid "Application"
+msgstr ""
+
+#. Card name.
+#: FacebookLocalizationSources.cs
+msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
+msgid "Conversions API"
+msgstr ""
+
+#. Card name.
+#: FacebookLocalizationSources.cs
+msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
+msgid "JavaScript SDK"
+msgstr ""
+
+#. Card name.
+#: FacebookLocalizationSources.cs
+msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
+msgid "Login"
+msgstr ""
+
 #: FacebookLocalizationSources.cs
 msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
 msgid "Meta"
 msgstr ""
 
-#: Login/Drivers/FacebookLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Login.Drivers.FacebookLoginSettingsDisplayDriver"
-msgid "Login"
+#. Card name.
+#: FacebookLocalizationSources.cs
+msgctxt "OrchardCore.Facebook.FacebookLocalizationSources"
+msgid "Pixel"
 msgstr ""
 
 #: Permissions.cs
@@ -184,11 +173,6 @@ msgstr ""
 #: Views/FacebookLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookLoginSettings.Edit"
 msgid "CallbackPath"
-msgstr ""
-
-#: Views/FacebookLoginSettings.Edit.cshtml
-msgctxt "OrchardCore.Facebook.Views.FacebookLoginSettings.Edit"
-msgid "See documentation"
 msgstr ""
 
 #: Views/FacebookLoginSettings.Edit.cshtml
@@ -318,11 +302,6 @@ msgstr ""
 
 #: Views/FacebookSettings.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings.Edit"
-msgid "See documentation"
-msgstr ""
-
-#: Views/FacebookSettings.Edit.cshtml
-msgctxt "OrchardCore.Facebook.Views.FacebookSettings.Edit"
 msgid "The Application ID found on the Meta developer portal parameters."
 msgstr ""
 
@@ -426,11 +405,6 @@ msgstr ""
 #: Widgets/Drivers/FacebookPluginPartDisplayDriver.cs
 msgctxt "OrchardCore.Facebook.Widgets.Drivers.FacebookPluginPartDisplayDriver"
 msgid "You do not have permission to manage Liquid templates."
-msgstr ""
-
-#: Widgets/Settings/FacebookPluginPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Facebook.Widgets.Settings.FacebookPluginPartSettingsDisplayDriver"
-msgid "Settings"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(" ", errors)

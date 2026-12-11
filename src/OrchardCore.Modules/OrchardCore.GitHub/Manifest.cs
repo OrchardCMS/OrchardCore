@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "GitHub",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "GitHub"
 )]

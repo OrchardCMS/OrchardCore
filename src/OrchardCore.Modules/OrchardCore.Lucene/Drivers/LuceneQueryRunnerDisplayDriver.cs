@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Lucene.ViewModels;
@@ -10,13 +9,6 @@ namespace OrchardCore.Lucene.Drivers;
 /// </summary>
 internal sealed class LuceneQueryRunnerDisplayDriver : DisplayDriver<AdminQueryViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public LuceneQueryRunnerDisplayDriver(IStringLocalizer<LuceneQueryRunnerDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(AdminQueryViewModel model, BuildEditorContext context)
     {
         return Initialize<AdminQueryViewModel>("LuceneQueryRunner_Edit", m =>
@@ -26,7 +18,7 @@ internal sealed class LuceneQueryRunnerDisplayDriver : DisplayDriver<AdminQueryV
             m.Parameters = model.Parameters;
             m.Indexes = model.Indexes;
             m.MatchAllQuery = model.MatchAllQuery;
-        }).Location(l => l.Zone("Content", "1").Card(S["Query"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(LuceneLocalizationSources.Query, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AdminQueryViewModel model, UpdateEditorContext context)

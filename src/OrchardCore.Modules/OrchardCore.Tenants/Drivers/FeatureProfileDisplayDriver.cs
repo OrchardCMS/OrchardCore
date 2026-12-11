@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Tenants.ViewModels;
 
 namespace OrchardCore.Tenants.Drivers;
@@ -10,17 +10,10 @@ namespace OrchardCore.Tenants.Drivers;
 /// </summary>
 internal sealed class FeatureProfileDisplayDriver : DisplayDriver<FeatureProfileViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public FeatureProfileDisplayDriver(IStringLocalizer<FeatureProfileDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(FeatureProfileViewModel model, BuildEditorContext context)
     {
         return Initialize<FeatureProfileViewModel>("FeatureProfileGeneral_Edit", m => Populate(model, m))
-            .Location(l => l.Zone("Content", "1").Card(S["General"], "10"));
+            .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(FeatureProfileViewModel model, UpdateEditorContext context)

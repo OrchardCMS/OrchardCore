@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Secrets.ViewModels;
 
 namespace OrchardCore.Secrets.Drivers;
@@ -10,26 +10,19 @@ namespace OrchardCore.Secrets.Drivers;
 /// </summary>
 internal sealed class SecretEditDisplayDriver : DisplayDriver<SecretEditViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public SecretEditDisplayDriver(IStringLocalizer<SecretEditDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(SecretEditViewModel model, BuildEditorContext context)
     {
         // The card of the value is named after what the secret keeps.
         var valueCardName = model.SecretType switch
         {
-            nameof(RsaKeySecret) => S["Key"],
-            nameof(X509Secret) => S["Certificate"],
-            _ => S["Value"],
+            nameof(RsaKeySecret) => SecretsLocalizationSources.Key,
+            nameof(X509Secret) => SecretsLocalizationSources.Certificate,
+            _ => SecretsLocalizationSources.Value,
         };
 
         return Combine(
             Initialize<SecretEditViewModel>("SecretEditGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<SecretEditViewModel>("SecretEditValue_Edit", m => Populate(model, m))
                 .Location(l => l.Zone("Content", "2").Card(valueCardName, "20")));
     }

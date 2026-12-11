@@ -25,7 +25,7 @@ By default, the `ocat-*` classes render a stacked (vertical) form layout equival
 
 Every admin form groups its fields in cards, each a logical section of the form with a short title, e.g. "Server", "Authentication" and "Sender" in the SMTP settings. Every card comes from placement: the editor shapes of display drivers declare the card they belong to, and placement files can move them to other cards. Views never write card markup.
 
-- **Editors built by display drivers** (site settings, users, content type, part and field settings, workflow activities, deployment steps, ...): each editor shape declares its card in its placement location, with a name localized by the driver, e.g. `.Location(l => l.Zone("Content", "1").Card(S["Server"], "10"))`. Shapes placed in the same card share it, and a placement file can move a shape to another card, e.g. `"place": "Content:5%Server;10"`. See [Editor shape placement](../modules/Placement/README.md#editor-shape-placement).
+- **Editors built by display drivers** (site settings, users, content type, part and field settings, workflow activities, deployment steps, ...): each editor shape declares its card in its placement location, named by a localization source whose translation is its title, e.g. `.Location(l => l.Zone("Content", "1").Card(SettingsLocalizationSources.Cache, "10"))`. Shapes placed in the same card share it, and a placement file can move a shape to another card, e.g. `"place": "Content:5%Server;10"`. See [Editor shape placement](../modules/Placement/README.md#editor-shape-placement).
 - **Admin pages with a form**, a controller editing a view model (e.g. a template or an OpenID application): the page renders an editor built by the display drivers of its view model, `@await DisplayAsync(Model.Editor)`, and the drivers place its shapes in cards. The controller builds the editor with `IDisplayManager<TViewModel>.BuildEditorAsync` and updates it with `UpdateEditorAsync` before validating the model. Other modules can add fields and cards to these pages with drivers of the same view model.
 
 The admin theme renders a card (the `Card` shape) as a `<fieldset>`, the HTML element grouping related form fields, styled as a Bootstrap card: `card` with its `card-header` legend and `card-body`, always expanded: cards group fields, they don't hide them. In a tab, which already frames them (e.g. the general, email and SMS settings), the cards render as plain fieldsets titled by their legends, except the ones holding a table, such as the events of the audit trail. The legend titles the card for assistive technologies, and the card carries the `ocat-card`, `ocat-card-title` and `ocat-card-body` classes as hooks. A card whose shapes render nothing is not shown. To render cards differently, override the `Card` and `CardContainer` shapes in a custom admin theme.
@@ -135,6 +135,12 @@ Bootstrap tooltips for elements with the `data-bs-toggle="tooltip"` attribute.
 
 **TheAdmin** has this layout built in, and it is off by default: the forms are stacked. It is an option of a [scheme](#admin-schemes), so it follows the scheme of the site, or the one a user picks. Check **Horizontal form layout** when you edit a scheme, or set `HorizontalFormLayout` to `true` on the scheme in the `AdminSchemes` recipe step. Its rules are written in `~/TheAdmin/schemes.css`, under the selector of the scheme, from screens as wide as a tablet (768 pixels) up; no other stylesheet is added to the pages. It is also the way to check that a new view builds its forms from the `ocat-*` classes: a view that doesn't keeps its stacked layout when the option is on.
 
+### Content Width
+
+On a wide screen the admin's content takes the whole width by default. A [scheme](#admin-schemes) can set a **Content width** instead (1140, 1320 or 1600 pixels in the editor, 960 to 2560 with `ContentWidth` in the `AdminSchemes` recipe step): on a wider screen the page's column (its breadcrumbs, title, messages and content) is centered at that width, and the buttons of the bottom action bar end where the column ends, with the menu expanded or collapsed. Below that width nothing changes.
+
+The rules are TheAdmin's own: the layout wraps the page in `<div class="ta-content-column">`, whose maximum width is `--ta-content-max-width`, a variable the scheme's rules in `~/TheAdmin/schemes.css` set. A page that needs the whole width, such as a designer, a board or a calendar, carries the `ta-content-fluid` class on any element of its content; the media library takes the whole width. While the scheme in use sets a content width, a button in the top bar switches the content to the whole width and back; the choice is kept in the browser, with the menu's state.
+
 A custom admin theme that doesn't build on **TheAdmin** can override the `ocat-*` classes in your custom admin theme CSS or SCSS. Here's a pure CSS example:
 
 ```css
@@ -200,9 +206,7 @@ A custom admin theme that doesn't build on **TheAdmin** can override the `ocat-*
 
 With these styles applied, admin editors display with a horizontal form layout:
 
-![content-fields](https://user-images.githubusercontent.com/24724371/195202615-d61a13f4-3b8e-4b6c-ab91-720fdf6e4d2e.gif)
-
-![content-parts](https://user-images.githubusercontent.com/24724371/195202640-1f7c7dcf-191e-4246-9690-5a7a2bf8c03f.gif)
+![The editor of a new blog post with the horizontal form layout, each label beside its editor.](images/horizontal-form-layout.webp)
 
 ### Content Part & Field Wrapper Classes
 
@@ -220,7 +224,7 @@ These classes enable targeted styling of specific content type editors without r
 
 ## Admin Schemes
 
-The look of **TheAdmin** comes from a scheme: its colors, typefaces, base font size, density and corners. Admins manage the schemes from the **Schemes** button of TheAdmin's card on **Design > Themes** (they need the `ApplyTheme` permission). The default scheme is set with the **Set as default** action of the list and shown with a **Default** badge; it can't be deleted. Each user can pick another scheme from the theme menu of the top bar, under the light and dark modes, where the default scheme is marked "(default)": picking it follows the site's choice again. A user's pick is kept in a `{tenant}-TheAdmin-scheme` cookie.
+The look of **TheAdmin** comes from a scheme: its colors, typefaces, base font size, density and corners. Admins manage the schemes from the **Schemes** button of TheAdmin's card on **Design > Themes** (they need the `ApplyTheme` permission). The default scheme is set with the **Set as default** action of the list and shown with a **Default** badge; it can't be deleted. Each user can pick another scheme from the theme menu of the top bar, under the light and dark modes, where the default scheme is marked "(default)": picking it follows the site's choice again. A user's pick is kept in a `{tenant}-TheAdmin-scheme` cookie, whose name can be configured with `OrchardCore:Cookies:TheAdmin:Scheme` (see [Cookie names](../modules/Configuration/README.md#cookie-names)).
 
 A scheme is made of four colors, from which every other color of the admin is derived for the light and the dark mode, each checked against the surfaces it is drawn on so that text reaches 4.5:1 and the boundaries of controls and focus indicators 3:1 (WCAG 2.2 AA):
 
@@ -282,6 +286,7 @@ Schemes are exported with the **Admin schemes** deployment step and imported wit
 | `Position` | Optional. The place of the scheme in the pickers; after the others when empty. |
 | `LightMenu` | Optional. `true` for a light gray menu with dark text. |
 | `HorizontalFormLayout` | Optional. `true` to lay out the admin forms horizontally, with the label of a field beside its editor, from the width of a tablet. `false` (stacked forms) when empty. |
+| `ContentWidth` | Optional. The maximum width of the admin's content in pixels, 960 to 2560, centered on wider screens (see [Content Width](#content-width)). The whole width when empty. |
 | `Hue`, `Saturation` | Optional. The hue (0 to 360) and saturation (0 to 1) of the page, borders and dark mode surfaces. |
 | `OnPrimary`, `Page`, `Toolbar`, `Tint`, `TintDark` | Optional. `#rrggbb` colors of the text on the primary, the page, the toolbar of lists and the page gradient in light and dark mode. |
 | `FontFamily`, `HeadingFontFamily` | Optional. `lato`, `system`, or any font families separated by commas (e.g. `Georgia, serif`). An empty `HeadingFontFamily` uses the body font. |

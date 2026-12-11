@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
@@ -49,7 +50,7 @@ public sealed partial class TextFieldSettingsDriver : ContentPartFieldDefinition
                 new(S["Generated Hidden"], nameof(FieldBehaviorType.GeneratedHidden)),
                 new(S["Generated Disabled"], nameof(FieldBehaviorType.GeneratedDisabled)),
             };
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

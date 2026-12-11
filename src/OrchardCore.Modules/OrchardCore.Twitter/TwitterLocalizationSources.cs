@@ -12,4 +12,12 @@ internal static class TwitterLocalizationSources
 {
     /// <summary>Gets the "Social" activity category.</summary>
     public static readonly LocalizationSource Social = LocalizationSource.Create("Social", typeof(TwitterLocalizationSources));
+
+    /// <summary>The "API credentials" card name.</summary>
+    public static readonly LocalizationSource ApiCredentials = LocalizationSource.Create("API credentials", typeof(TwitterLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Sign in" card name.</summary>
+    public static readonly LocalizationSource SignIn = LocalizationSource.Create("Sign in", typeof(TwitterLocalizationSources),
+        note: "Card name.");
 }

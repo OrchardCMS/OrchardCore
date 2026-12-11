@@ -23,11 +23,6 @@ msgctxt "OrchardCore.Elasticsearch.AdminMenu"
 msgid "Run Elasticsearch Query"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Search"
-msgstr ""
-
 #: Startup.cs
 msgctxt "OrchardCore.Elasticsearch.ContentsStartup"
 msgid "Content in Elasticsearch"
@@ -38,49 +33,9 @@ msgctxt "OrchardCore.Elasticsearch.ContentsStartup"
 msgid "Create an Elasticsearch index based on site contents."
 msgstr ""
 
-#: Drivers/ElasticIndexDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ElasticIndexRebuildDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexRebuildDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ElasticIndexResetDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexResetDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ContentPartFieldIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentPartFieldIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
-#: Drivers/ContentPickerFieldElasticEditorSettingsDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentPickerFieldElasticEditorSettingsDriver"
-msgid "Editor"
-msgstr ""
-
-#: Drivers/ContentTypePartIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentTypePartIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
 msgid "Custom Query"
-msgstr ""
-
-#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Default query"
-msgstr ""
-
-#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Index settings"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
@@ -105,22 +60,12 @@ msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
-msgid "Query"
-msgstr ""
-
-#: Drivers/ElasticsearchQueryDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
 msgid "The index field is required"
 msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
 msgid "The query field is required"
-msgstr ""
-
-#: Drivers/ElasticsearchQueryRunnerDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryRunnerDisplayDriver"
-msgid "Query"
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name

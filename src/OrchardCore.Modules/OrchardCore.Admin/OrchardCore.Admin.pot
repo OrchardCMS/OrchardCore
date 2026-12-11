@@ -6,14 +6,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Admin.AdminMenu"
-msgid "Admin"
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Appearance"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Lists"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Navigation"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Admin.AdminMenu"
-msgid "Settings"
+msgid "Admin"
 msgstr ""
 
 #: Startup.cs
@@ -24,21 +37,6 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Admin.DeploymentStartup"
 msgid "Exports the admin settings."
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Appearance"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Lists"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Navigation"
 msgstr ""
 
 #: Views/AdminDashboard.cshtml
@@ -76,16 +74,6 @@ msgctxt "OrchardCore.Admin.Views.AdminList-Grid"
 msgid "No results found."
 msgstr ""
 
-#: Views/AdminListActions.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminListActions"
-msgid "Actions"
-msgstr ""
-
-#: Views/AdminListActions-Menu.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminListActions-Menu"
-msgid "Actions"
-msgstr ""
-
 #: Views/AdminListLayoutSelector.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminListLayoutSelector"
 msgid "Grid"
@@ -101,11 +89,6 @@ msgctxt "OrchardCore.Admin.Views.AdminListLayoutSelector"
 msgid "List"
 msgstr ""
 
-#: Views/AdminListSearch.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminListSearch"
-msgid "Search"
-msgstr ""
-
 #. Format arguments: {0}: count
 #: Views/AdminListToolbar.cshtml
 #, csharp-format
@@ -114,11 +97,6 @@ msgid " / {0} item in total"
 msgid_plural " / {0} items in total"
 msgstr[0] ""
 msgstr[1] ""
-
-#: Views/AdminListToolbar.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminListToolbar"
-msgid "Actions"
-msgstr ""
 
 #. Format arguments: {0}: item.Text.ToLower()
 #: Views/AdminListToolbar.cshtml
@@ -155,31 +133,12 @@ msgstr[1] ""
 
 #: Views/AdminSettings-Lists.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
-msgid "Actions layout"
-msgstr ""
-
-#: Views/AdminSettings-Lists.Edit.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
-msgid "Buttons"
-msgstr ""
-
-#: Views/AdminSettings-Lists.Edit.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
 msgid "Grid"
 msgstr ""
 
-#. Format arguments: {0}: "OrchardCore:Admin:List:DefaultActionsLayout"
 #: Views/AdminSettings-Lists.Edit.cshtml
-#, csharp-format
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
-msgid "How the actions of each list row and the secondary actions of the bottom action bar of edit pages are displayed: as buttons, or in a single compact menu. On small screens the secondary actions of the bottom action bar are always in a menu. Use the configuration default to inherit {0} from appsettings.json."
-msgstr ""
-
-#. Format arguments: {0}: "OrchardCore:Admin:List:DefaultLayout"
-#: Views/AdminSettings-Lists.Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
-msgid "How the admin lists are rendered, e.g. the content items list. Use the configuration default to inherit {0} from appsettings.json."
+msgid "How the admin lists are rendered, e.g. the content items list. Use the configuration default to inherit from appsettings.json."
 msgstr ""
 
 #: Views/AdminSettings-Lists.Edit.cshtml
@@ -195,11 +154,6 @@ msgstr ""
 #: Views/AdminSettings-Lists.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
 msgid "List layout"
-msgstr ""
-
-#: Views/AdminSettings-Lists.Edit.cshtml
-msgctxt "OrchardCore.Admin.Views.AdminSettings-Lists.Edit"
-msgid "Menu"
 msgstr ""
 
 #: Views/AdminSettings-Lists.Edit.cshtml
@@ -284,12 +238,37 @@ msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "Actions layout"
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "Buttons"
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
 msgid "Display titles in top bar"
 msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
 msgid "Enable theme toggler"
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "How the actions of each list row and the secondary actions of the bottom action bar of edit pages are displayed: as buttons, or in a single compact menu. On small screens the secondary actions of the bottom action bar are always in a menu. Use the configuration default to inherit from appsettings.json."
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "Menu"
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "Use configuration default"
 msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml

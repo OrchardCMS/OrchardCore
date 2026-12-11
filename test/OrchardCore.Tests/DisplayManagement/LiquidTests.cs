@@ -12,6 +12,16 @@ namespace OrchardCore.Tests.DisplayManagement;
 public class LiquidTests
 {
     [Fact]
+    public async Task RenderString_InvalidTemplate_RendersParserError()
+    {
+        var source = $"{Guid.NewGuid()} " + "{{ 'unclosed'";
+
+        var result = await RenderRequestValueAsync(source, _ => { });
+
+        Assert.StartsWith("End of tag &#x27;}}&#x27; was expected at (1:51)", result);
+    }
+
+    [Fact]
     public async Task ComparingTextField_Default_ReturnsCorrectValue()
     {
         var context = new SiteContext();

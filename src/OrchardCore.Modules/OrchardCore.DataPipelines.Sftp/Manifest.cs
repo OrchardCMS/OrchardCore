@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Lets data pipelines upload the files they create to SFTP servers, over SSH.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/forms-and-automation/data-pipelines/",
     Dependencies =
     [
         "OrchardCore.DataPipelines",

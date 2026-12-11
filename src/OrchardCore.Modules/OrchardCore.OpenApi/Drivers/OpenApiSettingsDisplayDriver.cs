@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -20,20 +19,16 @@ public sealed class OpenApiSettingsDisplayDriver : SiteDisplayDriver<OpenApiSett
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public OpenApiSettingsDisplayDriver(
         IEnumerable<IOpenApiUIFeature> uiFeatures,
         IShellReleaseManager shellReleaseManager,
         IHttpContextAccessor httpContextAccessor,
-        IAuthorizationService authorizationService,
-        IStringLocalizer<OpenApiSettingsDisplayDriver> stringLocalizer)
+        IAuthorizationService authorizationService)
     {
         _uiFeatures = uiFeatures;
         _shellReleaseManager = shellReleaseManager;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -52,10 +47,10 @@ public sealed class OpenApiSettingsDisplayDriver : SiteDisplayDriver<OpenApiSett
 
         return Combine(
             Initialize<OpenApiSettingsViewModel>("OpenApiSettings_Edit", model => PopulateViewModel(model, settings))
-                .Location(l => l.Zone("Content", "1").Card(S["Documentation UIs"], "10"))
+                .Location(l => l.Zone("Content", "1").Card(OpenApiLocalizationSources.DocumentationUIs, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<OpenApiSettingsViewModel>("OpenApiSettings_Edit__Schema", model => PopulateViewModel(model, settings))
-                .Location(l => l.Zone("Content", "2").Card(S["Schema access"], "20"))
+                .Location(l => l.Zone("Content", "2").Card(OpenApiLocalizationSources.SchemaAccess, "20"))
                 .OnGroup(SettingsGroupId));
     }
 

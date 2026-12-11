@@ -11,7 +11,6 @@ using OrchardCore.Modules;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Recipes.ViewModels;
 
 namespace OrchardCore.Recipes.Controllers;
@@ -70,17 +69,7 @@ public sealed class AdminController : Controller
         var features = await _shellFeaturesManager.GetAvailableFeaturesAsync();
         var recipes = await GetRecipesAsync(features);
 
-        var entries = recipes.Select(recipe => new RecipeEntry
-        {
-            Name = recipe.Name,
-            DisplayName = recipe.DisplayName,
-            FileName = recipe.RecipeFileInfo.Name,
-            BasePath = recipe.BasePath,
-            Tags = recipe.Tags,
-            IsSetupRecipe = recipe.IsSetupRecipe,
-            Feature = features.FirstOrDefault(f => recipe.BasePath.Contains(f.Extension.SubPath))?.Name ?? "Application",
-            Description = recipe.Description,
-        }).ToArray();
+        var entries = recipes.Select(recipe => CreateEntry(recipe, features)).ToArray();
 
         var model = new RecipesIndexViewModel();
 
@@ -107,6 +96,29 @@ public sealed class AdminController : Controller
         }
 
         return View(model);
+    }
+
+    internal static RecipeEntry CreateEntry(RecipeDescriptor recipe, IEnumerable<IFeatureInfo> features)
+    {
+        return new RecipeEntry
+        {
+            Name = recipe.Name,
+            DisplayName = recipe.DisplayName,
+            FileName = recipe.RecipeFileInfo.Name,
+            BasePath = recipe.BasePath,
+            Tags = recipe.Tags,
+            Categories = recipe.Categories,
+            IsSetupRecipe = recipe.IsSetupRecipe,
+            Feature = features.FirstOrDefault(f => recipe.BasePath.Contains(f.Extension.SubPath))?.Name ?? "Application",
+            Description = recipe.Description,
+            Author = recipe.Author,
+            Version = recipe.Version,
+
+            // Only an absolute web address is rendered as a link, so a recipe can't run a script from the admin.
+            WebSite = Uri.TryCreate(recipe.WebSite, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
+                ? uri.AbsoluteUri
+                : null,
+        };
     }
 
     [HttpPost]

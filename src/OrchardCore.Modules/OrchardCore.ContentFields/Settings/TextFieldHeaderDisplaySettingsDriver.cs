@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentFields.ViewModels;
 using OrchardCore.ContentManagement.Metadata.Models;
@@ -10,13 +9,6 @@ namespace OrchardCore.ContentFields.Settings;
 
 public sealed class TextFieldHeaderDisplaySettingsDriver : ContentPartFieldDefinitionDisplayDriver<TextField>
 {
-    internal readonly IStringLocalizer S;
-
-    public TextFieldHeaderDisplaySettingsDriver(IStringLocalizer<TextFieldHeaderDisplaySettingsDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ContentPartFieldDefinition partFieldDefinition, BuildEditorContext context)
     {
         return Initialize<HeaderSettingsViewModel>("TextFieldHeaderDisplaySettings_Edit", model =>
@@ -24,7 +16,7 @@ public sealed class TextFieldHeaderDisplaySettingsDriver : ContentPartFieldDefin
             var settings = partFieldDefinition.GetSettings<TextFieldHeaderDisplaySettings>();
 
             model.Level = settings.Level;
-        }).Location(l => l.Zone("DisplayMode").Card(S["Display mode"], "60"));
+        }).Location(l => l.Zone("DisplayMode").Card(ContentFieldsLocalizationSources.DisplayMode, "60"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

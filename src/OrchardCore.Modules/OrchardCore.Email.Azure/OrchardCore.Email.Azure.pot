@@ -23,16 +23,6 @@ msgstr ""
 
 #: Drivers/AzureEmailSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
-msgid "Azure Communication Services"
-msgstr ""
-
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
-msgid "Azure provider"
-msgstr ""
-
-#: Drivers/AzureEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
 msgid "Connection string is required."
 msgstr ""
 
@@ -44,6 +34,18 @@ msgstr ""
 #: Drivers/AzureEmailSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSettingsDisplayDriver"
 msgid "The Default Sender is invalid."
+msgstr ""
+
+#. Tab name.
+#: EmailAzureLocalizationSources.cs
+msgctxt "OrchardCore.Email.Azure.EmailAzureLocalizationSources"
+msgid "Azure Communication Services"
+msgstr ""
+
+#. Card name.
+#: EmailAzureLocalizationSources.cs
+msgctxt "OrchardCore.Email.Azure.EmailAzureLocalizationSources"
+msgid "Azure provider"
 msgstr ""
 
 #: Services/AzureEmailProvider.cs

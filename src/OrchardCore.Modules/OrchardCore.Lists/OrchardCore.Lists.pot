@@ -16,11 +16,6 @@ msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
 msgid "Invalid Content type provided."
 msgstr ""
 
-#: AdminNodes/ListsAdminNodeDriver.cs
-msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
-msgid "Lists"
-msgstr ""
-
 #: GraphQL/ContainedInputObjectType.cs
 msgctxt "OrchardCore.Lists.GraphQL.ContainedInputObjectType"
 msgid "the content item id of the parent list of the content item to filter"
@@ -85,6 +80,12 @@ msgctxt "OrchardCore.Lists.Handlers.ContainedPartHandler"
 msgid "The content item of type '{0}' must have a valid ListContentItemId as it is contained by a list."
 msgstr ""
 
+#. Card name.
+#: ListsLocalizationSources.cs
+msgctxt "OrchardCore.Lists.ListsLocalizationSources"
+msgid "Lists"
+msgstr ""
+
 #: RemotePublishing/MetaWeblogHandler.cs
 msgctxt "OrchardCore.Lists.RemotePublishing.MetaWeblogHandler"
 msgid "Not authorized to delete this content"
@@ -125,11 +126,6 @@ msgstr ""
 #: Settings/ListPartSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Lists.Settings.ListPartSettingsDisplayDriver"
 msgid "At least one content type must be selected."
-msgstr ""
-
-#: Settings/ListPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Lists.Settings.ListPartSettingsDisplayDriver"
-msgid "Settings"
 msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
@@ -192,16 +188,6 @@ msgctxt "OrchardCore.Lists.Views.ListPart"
 msgid "The list is empty"
 msgstr ""
 
-#: Views/ListPart.DisplayOption.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPart.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/ListPartDetailAdmin.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
-msgid "Actions"
-msgstr ""
-
 #: Views/ListPartDetailAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
 msgid "Last modified"
@@ -210,11 +196,6 @@ msgstr ""
 #: Views/ListPartDetailAdmin.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
 msgid "Please specify at least one contained content type."
-msgstr ""
-
-#: Views/ListPartDetailAdmin.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdmin"
-msgid "Status"
 msgstr ""
 
 #: Views/ListPartDetailAdmin.cshtml
@@ -255,11 +236,6 @@ msgstr ""
 #: Views/ListPartDetailAdminSearchPanel.cshtml
 msgctxt "OrchardCore.Lists.Views.ListPartDetailAdminSearchPanel"
 msgid "Owned by me"
-msgstr ""
-
-#: Views/ListPartDetailAdminSearchPanel.cshtml
-msgctxt "OrchardCore.Lists.Views.ListPartDetailAdminSearchPanel"
-msgid "Search"
 msgstr ""
 
 #: Views/ListPartFeed.Edit.cshtml

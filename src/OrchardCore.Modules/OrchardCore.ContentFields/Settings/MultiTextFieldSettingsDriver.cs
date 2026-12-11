@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.Json;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentFields.Fields;
@@ -27,7 +28,7 @@ public sealed class MultiTextFieldSettingsDriver : ContentPartFieldDefinitionDis
             model.Required = settings.Required;
             model.Hint = settings.Hint;
             model.Options = JConvert.SerializeObject(settings.Options, JOptions.Indented);
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

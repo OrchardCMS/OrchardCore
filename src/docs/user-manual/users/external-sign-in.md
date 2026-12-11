@@ -184,3 +184,45 @@ Open **Settings → Security → User Login** and the **External Login** tab.
 | **Use a script to set user roles, user claims and user properties based on external provider claims** | Runs a script at each external sign-in, for example to give the role *Editor* to people in a certain group of your identity provider. Usually written by a developer; **Reset Script** restores the example. |
 
 To allow only external sign-in, tick **Disable local password login.** on the **General** tab of the same page, see [Login and registration](login-and-registration.md). Make sure at least one administrator has a linked account first.
+
+## Videos
+
+This video lets users sign in with accounts from other services.
+
+<!-- video:external-login-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rdvzMqmB2g8" title="External Login: Let Users Sign In With Other Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets people sign in with their personal Microsoft accounts.
+
+<!-- video:microsoft-account-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0BsXC43cXJ0" title="Microsoft Account: Sign In With Personal Microsoft Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets people sign in with their Microsoft Entra ID work accounts.
+
+<!-- video:microsoft-entra-id-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OXEUydnCudc" title="Microsoft Entra ID: Sign In With Work Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets users sign in with Google.
+
+<!-- video:google-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lWP48Su6cP4" title="Google Sign-In: Let Users Sign In With Google" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets users sign in with Facebook through Meta Login.
+
+<!-- video:meta-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BDSxWTUElDI" title="Meta Login: Let Users Sign In With Facebook" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets developers sign in with GitHub.
+
+<!-- video:github-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1NYmVLhTuQA" title="GitHub Sign-In: Let Developers Sign In With GitHub" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video signs in with X and posts to X from workflows.
+
+<!-- video:x-twitter-integration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qKNr76AGAiM" title="X (Twitter): Sign In With X and Post From Workflows" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video signs in with another identity provider through the OpenID Connect client.
+
+<!-- video:openid-client -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K1jIAxzrB3U" title="OpenID Connect Client: Sign In With Another Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

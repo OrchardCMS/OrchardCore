@@ -6,6 +6,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Indexing.ViewModels;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 
 namespace OrchardCore.Indexing.Drivers;
@@ -65,7 +66,7 @@ internal sealed class IndexProfileDisplayDriver : DisplayDriver<IndexProfile>
             model.Name = indexProfile.Name;
             model.IndexName = indexProfile.IndexName;
             model.IsNew = context.IsNew;
-        }).Location(l => l.Zone("Content", "1").Card(S["General"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(IndexProfile indexProfile, UpdateEditorContext context)

@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Tenants.Workflows.Activities;
 using OrchardCore.Tenants.Workflows.ViewModels;
 using OrchardCore.Workflows.Models;
@@ -9,24 +9,17 @@ namespace OrchardCore.Tenants.Workflows.Drivers;
 
 public sealed class CreateTenantTaskDisplayDriver : TenantTaskDisplayDriver<CreateTenantTask, CreateTenantTaskViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public CreateTenantTaskDisplayDriver(IStringLocalizer<CreateTenantTaskDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(CreateTenantTask activity, BuildEditorContext context)
     {
         return Combine(
             Initialize<CreateTenantTaskViewModel>("CreateTenantTask_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<CreateTenantTaskViewModel>("CreateTenantTaskUrl_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["URL"], "20")),
+                .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.Url, "20")),
             Initialize<CreateTenantTaskViewModel>("CreateTenantTaskSetup_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["Setup presets"], "30")),
+                .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.SetupPresets, "30")),
             Initialize<CreateTenantTaskViewModel>("CreateTenantTaskFeatures_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["Features"], "40")));
+                .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.Features, "40")));
     }
 
     protected override void EditActivity(CreateTenantTask activity, CreateTenantTaskViewModel model)

@@ -183,3 +183,10 @@ The instances list shows each run of the workflow, and where a failed one stoppe
 - **The form does nothing, or shows an error page?** Check that the form's **Action** is the workflow's current URL (it changes if someone clicks **Regenerate**), that **HTTP Method** is **POST**, and that the workflow is published and enabled.
 - Keep the **HTML Name** of each box and the `Request.Form...` names in the workflow identical, including case.
 - To keep submissions, not only email them, a workflow can also create a content item with **Create Content Task**.
+
+## Video
+
+This video builds a contact form from widgets.
+
+<!-- video:forms-contact-form -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5vxo4KyFz7M" title="Forms: Build a Contact Form From Widgets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

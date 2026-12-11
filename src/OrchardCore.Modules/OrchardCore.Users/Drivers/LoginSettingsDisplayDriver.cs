@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
 
@@ -16,16 +16,12 @@ public sealed class LoginSettingsDisplayDriver : SiteDisplayDriver<LoginSettings
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public LoginSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
-        IAuthorizationService authorizationService,
-        IStringLocalizer<LoginSettingsDisplayDriver> stringLocalizer)
+        IAuthorizationService authorizationService)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -35,11 +31,11 @@ public sealed class LoginSettingsDisplayDriver : SiteDisplayDriver<LoginSettings
     {
         return Combine(
             Initialize<LoginSettings>("LoginSettings_Edit", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5").Tab("General").Card(S["Login"], "10"))
+                .Location(l => l.Zone("Content", "5").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.Login, "10"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId),
             Initialize<LoginSettings>("LoginSettings_Edit__Account", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5.1").Tab("General").Card(S["Account changes"], "20"))
+                .Location(l => l.Zone("Content", "5.1").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.AccountChanges, "20"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId)
         );

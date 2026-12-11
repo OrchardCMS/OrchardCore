@@ -132,3 +132,10 @@ The conditions include **Url condition** (pages whose address matches), **Conten
 - Write a real **Caption** for each **Image**: screen readers and search engines read it.
 - A flow belongs to its page; a layer widget belongs to the whole site. Use a layer for anything that repeats across pages, such as banners and footers, so you change it in one place.
 - To remove a layer, first delete or move its widgets: a layer with widgets can't be deleted.
+
+## Video
+
+This video builds a landing page with flows, widgets and layers.
+
+<!-- video:build-a-landing-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

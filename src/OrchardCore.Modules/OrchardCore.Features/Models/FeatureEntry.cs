@@ -35,9 +35,9 @@ public class FeatureEntry
     public bool CanDisable { get; set; }
 
     /// <summary>
-    /// Whether the row has a checkbox, i.e. the feature can be enabled or disabled by a bulk action.
+    /// Whether the switch of the row can be turned, i.e. the feature can be enabled or disabled from here.
     /// </summary>
-    public bool IsSelectable
+    public bool CanToggle
         => (CanEnable && !Feature.IsEnabled) || (CanDisable && Feature.IsEnabled);
 
     /// <summary>
@@ -54,4 +54,14 @@ public class FeatureEntry
     /// The dependencies that are not available, which is why the feature cannot be enabled.
     /// </summary>
     public IList<IFeatureInfo> MissingDependencies { get; set; } = [];
+
+    /// <summary>
+    /// The enabled features that depend on this feature, and are disabled with it.
+    /// </summary>
+    public IList<IFeatureInfo> EnabledDependents { get; set; } = [];
+
+    /// <summary>
+    /// The URL of a page documenting the feature, or <see langword="null"/> when its manifest declares none.
+    /// </summary>
+    public string DocumentationUrl { get; set; }
 }

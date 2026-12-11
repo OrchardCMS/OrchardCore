@@ -26,7 +26,7 @@ public sealed class MarkdownBodyPartWysiwygEditorSettingsDriver : ContentTypePar
             var settings = contentTypePartDefinition.GetSettings<MarkdownBodyPartWysiwygEditorSettings>();
 
             model.Options = settings.Options;
-        }).Location(l => l.Zone("Editor").Card(S["Editor"], "30"));
+        }).Location(l => l.Zone("Editor").Card(MarkdownLocalizationSources.Editor, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

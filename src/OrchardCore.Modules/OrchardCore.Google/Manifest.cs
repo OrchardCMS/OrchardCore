@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Google",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/analytics-and-social/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Google"
 )]
@@ -14,6 +15,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Google Authentication",
     Category = "Google",
     Description = "Authenticates users with their Google Account.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Dependencies =
     [
         "OrchardCore.Users.ExternalAuthentication",

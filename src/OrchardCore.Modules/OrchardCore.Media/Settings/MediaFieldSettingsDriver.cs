@@ -5,6 +5,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Media.Fields;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.ViewModels;
@@ -33,9 +34,9 @@ public sealed class MediaFieldSettingsDriver : ContentPartFieldDefinitionDisplay
     {
         return Combine(
             Initialize<MediaFieldSettingsViewModel>("MediaFieldSettings_Edit", model => PopulateViewModel(partFieldDefinition, model))
-                .Location(l => l.Zone("Content").Card(S["Settings"], "20")),
+                .Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20")),
             Initialize<MediaFieldSettingsViewModel>("MediaFieldSettingsMediaTypes_Edit", model => PopulateViewModel(partFieldDefinition, model))
-                .Location(l => l.Zone("Content").Card(S["Media types"], "25")));
+                .Location(l => l.Zone("Content").Card(MediaLocalizationSources.MediaTypes, "25")));
     }
 
     private void PopulateViewModel(ContentPartFieldDefinition partFieldDefinition, MediaFieldSettingsViewModel model)

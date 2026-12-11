@@ -13,17 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Seo.AdminMenu"
-msgid "Search"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Seo.AdminMenu"
 msgid "Search Engine Optimization"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Seo.AdminMenu"
-msgid "Settings"
 msgstr ""
 
 #. Format arguments: {0}: SeoConstants.RobotsFileName
@@ -31,11 +21,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Seo.Drivers.RobotsSettingsDisplayDriver"
 msgid "A physical {0} file is found for the current site. Until removed, the settings below will have no effect."
-msgstr ""
-
-#: Drivers/RobotsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Seo.Drivers.RobotsSettingsDisplayDriver"
-msgid "Rules"
 msgstr ""
 
 #: Drivers/SeoMetaPartDisplayDriver.cs
@@ -168,6 +153,30 @@ msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
 msgid "Whether to render the seo metas"
 msgstr ""
 
+#. Card name, of the structured data for Google.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Google Schema"
+msgstr ""
+
+#. Card name, of the Open Graph protocol meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Open Graph"
+msgstr ""
+
+#. Card name.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name, of the Twitter card meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Twitter"
+msgstr ""
+
 #. Format arguments: {0}: "[ { content: 'First content', name: 'name1', property: 'prop1', httpEquiv: 'http-equiv1', charset: 'charset1' }, { content: 'Second content', name: 'name2', property: 'prop2', httpEquiv: 'http-equiv2', charset: 'charset2' } ]"
 #: Services/SeoJSLocalizer.cs
 #, csharp-format
@@ -178,11 +187,6 @@ msgstr ""
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
 msgid "Add a custom meta tag"
-msgstr ""
-
-#: Services/SeoJSLocalizer.cs
-msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
-msgid "Cancel"
 msgstr ""
 
 #: Services/SeoJSLocalizer.cs
@@ -208,11 +212,6 @@ msgstr ""
 #: Services/SeoJSLocalizer.cs
 msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
 msgid "Http Equiv"
-msgstr ""
-
-#: Services/SeoJSLocalizer.cs
-msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
-msgid "Name"
 msgstr ""
 
 #: Services/SeoJSLocalizer.cs
@@ -460,9 +459,4 @@ msgstr ""
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
 msgid "Twitter Title"
-msgstr ""
-
-#: Settings/SeoMetaPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.SeoMeta.Settings.SeoMetaPartSettingsDisplayDriver"
-msgid "Settings"
 msgstr ""
