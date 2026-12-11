@@ -2,65 +2,14 @@ import { initializeMenu } from "./sidebar";
 import "./sidebarBreakpointDetector";
 import "./actionBar";
 import "./actionGroup";
+// The confirmation modal sets its texts as text, never as HTML: they can be text a user typed.
+import { confirmDialog } from "@orchardcore/bloom/components/confirm-dialog";
 
 // Bootstrap is loaded as a shared global script resource (see ResourceManagementOptionsConfiguration.cs),
 // not bundled here — this brings in its types only, with no runtime import/bundling.
 declare const bootstrap: typeof import("bootstrap");
 
 initializeMenu();
-
-type ConfirmDialogCallback = (response: boolean) => void;
-
-function confirmDialog({ callback, ...options }: { callback: ConfirmDialogCallback; [key: string]: string | ConfirmDialogCallback }) {
-    const defaultOptions = document.getElementById("confirmRemoveModalMetadata")?.dataset ?? {};
-    const { title, message, okText, cancelText, okClass, cancelClass } = { ...defaultOptions, ...options };
-
-    const wrapper = document.createElement("div");
-    wrapper.innerHTML = `<div id="confirmRemoveModal" class="modal" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">${title}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>${message}</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="modalCancelButton" type="button" class="btn ${cancelClass}" data-bs-dismiss="modal">${cancelText}</button>
-                    <button id="modalOkButton" type="button" class="btn ${okClass}">${okText}</button>
-                </div>
-            </div>
-        </div>
-    </div>`;
-    document.body.appendChild(wrapper.firstElementChild as HTMLElement);
-
-    const modalElement = document.getElementById("confirmRemoveModal");
-
-    if (modalElement) {
-        const confirmModal = new bootstrap.Modal(modalElement, {
-            backdrop: "static",
-            keyboard: false,
-        });
-
-        confirmModal.show();
-
-        document.getElementById("confirmRemoveModal")?.addEventListener("hidden.bs.modal", function () {
-            document.getElementById("confirmRemoveModal")?.remove();
-            confirmModal.dispose();
-        });
-
-        document.getElementById("modalOkButton")?.addEventListener("click", function () {
-            callback(true);
-            confirmModal.hide();
-        });
-
-        document.getElementById("modalCancelButton")?.addEventListener("click", function () {
-            callback(false);
-            confirmModal.hide();
-        });
-    }
-}
 
 (function () {
     // Prevents page flickering while downloading css
