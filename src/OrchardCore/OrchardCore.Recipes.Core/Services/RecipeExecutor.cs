@@ -65,6 +65,8 @@ public class RecipeExecutor : IRecipeExecutor
                     throw new FormatException($"Top-level JSON element must be an object. Instead, '{doc.RootElement.ValueKind}' was found.");
                 }
 
+                var recipeName = ResolveRecipeName(recipeDescriptor, doc.RootElement);
+
                 foreach (var property in doc.RootElement.EnumerateObject())
                 {
                     if (property.Name == "variables")
@@ -101,7 +103,7 @@ public class RecipeExecutor : IRecipeExecutor
                             ExceptionDispatchInfo capturedException = null;
                             try
                             {
-                                await ExecuteStepAsync(recipeStep, cancellationToken);
+                                await ExecuteStepAsync(recipeStep, recipeName, cancellationToken);
 
                                 if (recipeStep.Errors.Count > 0)
                                 {
@@ -165,7 +167,7 @@ public class RecipeExecutor : IRecipeExecutor
         }
     }
 
-    private async Task ExecuteStepAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
+    private async Task ExecuteStepAsync(RecipeExecutionContext recipeStep, string recipeName, CancellationToken cancellationToken)
     {
         using var activity = OrchardCoreTelemetry.ActivitySource.StartActivity(GetActivityName("Execute recipe step", recipeStep.Name));
         activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.TenantName, _shellSettings.Name);
@@ -174,7 +176,7 @@ public class RecipeExecutor : IRecipeExecutor
 
         try
         {
-            await ExecuteStepInternalAsync(recipeStep, cancellationToken);
+            await ExecuteStepInternalAsync(recipeStep, recipeName, cancellationToken);
         }
         catch (Exception ex)
         {
@@ -191,7 +193,7 @@ public class RecipeExecutor : IRecipeExecutor
         }
     }
 
-    private async Task ExecuteStepInternalAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
+    private async Task ExecuteStepInternalAsync(RecipeExecutionContext recipeStep, string recipeName, CancellationToken cancellationToken)
     {
         var shellScope = recipeStep.RecipeDescriptor.RequireNewScope
             ? await _shellHost.GetScopeAsync(_shellSettings)
@@ -217,6 +219,13 @@ public class RecipeExecutor : IRecipeExecutor
                 await recipeStepHandler.ExecuteAsync(recipeStep);
             }
 
+            // A handler that does not target this step returns without marking it handled. The step is skipped
+            // and the recipe still succeeds; the warning is the signal that nothing processed it.
+            if (!recipeStep.IsHandled && _logger.IsEnabled(LogLevel.Warning))
+            {
+                _logger.LogWarning("No recipe step handler processed the '{StepName}' step of recipe '{RecipeName}'. The step was skipped.", recipeStep.Name, recipeName);
+            }
+
             await _recipeEventHandlers.InvokeAsync((handler, recipeStep) => handler.RecipeStepExecutedAsync(recipeStep), recipeStep, _logger);
 
             if (_logger.IsEnabled(LogLevel.Information))
@@ -229,6 +238,35 @@ public class RecipeExecutor : IRecipeExecutor
     private static string GetActivityName(string operation, string name)
     {
         return string.IsNullOrEmpty(name) ? operation : $"{operation} {name}";
+    }
+
+    /// <summary>
+    /// Resolves the recipe name written in the unhandled-step warning.
+    /// </summary>
+    /// <remarks>
+    /// A recipe run from the admin has its name on the descriptor. A deployment import builds the descriptor
+    /// without one, and the name is the <c>name</c> property of the recipe file. The file name is the last resort.
+    /// </remarks>
+    private static string ResolveRecipeName(RecipeDescriptor recipeDescriptor, JsonElement root)
+    {
+        if (!string.IsNullOrWhiteSpace(recipeDescriptor.Name))
+        {
+            return recipeDescriptor.Name;
+        }
+
+        if (root.TryGetProperty("name", out var nameProperty)
+            && nameProperty.ValueKind == JsonValueKind.String
+            && !string.IsNullOrWhiteSpace(nameProperty.GetString()))
+        {
+            return nameProperty.GetString();
+        }
+
+        if (!string.IsNullOrWhiteSpace(recipeDescriptor.RecipeFileInfo?.Name))
+        {
+            return recipeDescriptor.RecipeFileInfo.Name;
+        }
+
+        return string.Empty;
     }
 
     /// <summary>
