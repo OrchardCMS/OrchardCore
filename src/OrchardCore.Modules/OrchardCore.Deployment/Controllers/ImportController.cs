@@ -305,6 +305,11 @@ public sealed class ImportController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // Preserve bookmarks and links to the previous JSON import page.
+    [HttpGet]
+    public IActionResult Json()
+        => RedirectToAction(nameof(Index));
+
     private void DeleteTemporaryDirectory(string directory)
     {
         try
