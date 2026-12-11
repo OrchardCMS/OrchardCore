@@ -13,8 +13,6 @@ namespace OrchardCore.Indexing.Drivers;
 
 internal sealed class IndexProfileDisplayDriver : DisplayDriver<IndexProfile>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IIndexProfileStore _indexProfileStore;
     private readonly IServiceProvider _serviceProvider;
 
@@ -23,10 +21,8 @@ internal sealed class IndexProfileDisplayDriver : DisplayDriver<IndexProfile>
     public IndexProfileDisplayDriver(
         IIndexProfileStore indexProfileStore,
         IServiceProvider serviceProvider,
-        IStringLocalizer<IndexProfileDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<IndexProfileDisplayDriver> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _indexProfileStore = indexProfileStore;
         _serviceProvider = serviceProvider;
         S = stringLocalizer;
@@ -70,7 +66,7 @@ internal sealed class IndexProfileDisplayDriver : DisplayDriver<IndexProfile>
             model.Name = indexProfile.Name;
             model.IndexName = indexProfile.IndexName;
             model.IsNew = context.IsNew;
-        }).Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(IndexProfile indexProfile, UpdateEditorContext context)

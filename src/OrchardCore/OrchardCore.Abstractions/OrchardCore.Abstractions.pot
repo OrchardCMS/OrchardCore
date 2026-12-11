@@ -145,6 +145,12 @@ msgctxt "OrchardCore.Localization.CommonLocalizationSources"
 msgid "Remove"
 msgstr ""
 
+#. Abbreviation of search engine optimization, the name of the content item editor tab that the SEO meta and sitemap parts share.
+#: Localization/CommonLocalizationSources.cs
+msgctxt "OrchardCore.Localization.CommonLocalizationSources"
+msgid "SEO"
+msgstr ""
+
 #. Command to persist changes made in an editor, such as changes to an admin menu or background task.
 #: Localization/CommonLocalizationSources.cs
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"

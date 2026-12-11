@@ -9,6 +9,10 @@ internal static class FormsLocalizationSources
     public static readonly LocalizationSource SearchInputType = LocalizationSource.Create("Search", typeof(FormsLocalizationSources),
         note: "Name of the HTML search input type in a form element type selector; not a command or search category.");
 
+    /// <summary>The "Visibility Settings" tab name, of the rules that show or hide a form element.</summary>
+    public static readonly LocalizationSource VisibilitySettings = LocalizationSource.Create("Visibility Settings", typeof(FormsLocalizationSources),
+        note: "Tab name, of the rules that show or hide a form element.");
+
     /// <summary>Options for rendering a form element's label.</summary>
     public static class LabelRendering
     {

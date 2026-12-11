@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -21,22 +20,18 @@ public sealed class GitHubAuthenticationSettingsDisplayDriver : SiteDisplayDrive
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly IServiceProvider _serviceProvider;
 
-    internal readonly IStringLocalizer S;
-
     public GitHubAuthenticationSettingsDisplayDriver(
         IShellReleaseManager shellReleaseManager,
         IAuthorizationService authorizationService,
         IHttpContextAccessor httpContextAccessor,
         IDataProtectionProvider dataProtectionProvider,
-        IServiceProvider serviceProvider,
-        IStringLocalizer<GitHubAuthenticationSettingsDisplayDriver> stringLocalizer)
+        IServiceProvider serviceProvider)
     {
         _shellReleaseManager = shellReleaseManager;
         _authorizationService = authorizationService;
         _httpContextAccessor = httpContextAccessor;
         _dataProtectionProvider = dataProtectionProvider;
         _serviceProvider = serviceProvider;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -59,7 +54,7 @@ public sealed class GitHubAuthenticationSettingsDisplayDriver : SiteDisplayDrive
                 model.CallbackUrl = settings.CallbackPath.Value;
             }
             model.SaveTokens = settings.SaveTokens;
-        }).Location(l => l.Zone("Content", "5").Card(S["Application"], "10"))
+        }).Location(l => l.Zone("Content", "5").Card(GitHubLocalizationSources.Application, "10"))
         .OnGroup(SettingsGroupId);
     }
 

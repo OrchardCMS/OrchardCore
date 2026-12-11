@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
@@ -11,20 +10,12 @@ namespace OrchardCore.ContentFields.Settings;
 
 public sealed class UserPickerFieldSettingsDriver : ContentPartFieldDefinitionDisplayDriver<UserPickerField>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IRoleService _roleService;
 
-    internal readonly IStringLocalizer S;
-
     public UserPickerFieldSettingsDriver(
-        IRoleService roleService,
-        IStringLocalizer<UserPickerFieldSettingsDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IRoleService roleService)
     {
-        _localizerFactory = localizerFactory;
         _roleService = roleService;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ContentPartFieldDefinition partFieldDefinition, BuildEditorContext context)
@@ -45,7 +36,7 @@ public sealed class UserPickerFieldSettingsDriver : ContentPartFieldDefinitionDi
             model.Roles = roleEntries;
             model.DisplayAllUsers = settings.DisplayAllUsers || !roleEntries.Where(x => x.IsSelected).Any();
             model.Placeholder = settings.Placeholder;
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

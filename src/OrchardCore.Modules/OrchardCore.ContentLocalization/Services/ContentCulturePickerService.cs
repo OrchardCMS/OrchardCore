@@ -31,9 +31,11 @@ public class ContentCulturePickerService : IContentCulturePickerService
         _httpContextAccessor = httpContextAccessor;
         _culturePickerOptions = culturePickerOptions.Value;
         // Use the cookie read by the request localization, its name is configured by the 'OrchardCore.Localization' module.
+        // Only the provider reading the visitor culture, not a derived one, e.g. the 'AdminCookieCultureProvider' that the
+        // admin culture picker adds first.
         _cookieName = requestLocalizationOptions.Value.RequestCultureProviders
             .OfType<CookieRequestCultureProvider>()
-            .FirstOrDefault()?.CookieName
+            .FirstOrDefault(provider => provider.GetType() == typeof(CookieRequestCultureProvider))?.CookieName
             ?? CookieRequestCultureProvider.DefaultCookieName;
     }
 

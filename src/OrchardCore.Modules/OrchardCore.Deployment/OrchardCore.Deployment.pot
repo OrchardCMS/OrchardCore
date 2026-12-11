@@ -123,11 +123,6 @@ msgctxt "OrchardCore.Deployment.Controllers.StepController"
 msgid "The deployment plan step has validation errors."
 msgstr ""
 
-#: Deployment/DeploymentPlanDeploymentStepDriver.cs
-msgctxt "OrchardCore.Deployment.Deployment.DeploymentPlanDeploymentStepDriver"
-msgid "Deployment plans"
-msgstr ""
-
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Custom File"
@@ -143,24 +138,44 @@ msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Deployment Plans"
 msgstr ""
 
+#. Card name.
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Deployment plans"
+msgstr ""
+
+#. Card name.
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "File"
+msgstr ""
+
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "JSON Recipe"
 msgstr ""
 
+#. Card name.
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Recipe File"
+msgid "Metadata"
 msgstr ""
 
-#: Drivers/ImportJsonDisplayDriver.cs
-msgctxt "OrchardCore.Deployment.Drivers.ImportJsonDisplayDriver"
+#. Card name.
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Package"
+msgstr ""
+
+#. Card name.
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Recipe"
 msgstr ""
 
-#: Drivers/ImportPackageDisplayDriver.cs
-msgctxt "OrchardCore.Deployment.Drivers.ImportPackageDisplayDriver"
-msgid "Package"
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Recipe File"
 msgstr ""
 
 #: Services/FileDownloadDeploymentTargetProvider.cs
@@ -187,11 +202,6 @@ msgstr ""
 
 #: Steps/CustomFileDeploymentStepDriver.cs
 msgctxt "OrchardCore.Deployment.Steps.CustomFileDeploymentStepDriver"
-msgid "File"
-msgstr ""
-
-#: Steps/CustomFileDeploymentStepDriver.cs
-msgctxt "OrchardCore.Deployment.Steps.CustomFileDeploymentStepDriver"
 msgid "Path must be relative to the base directory."
 msgstr ""
 
@@ -202,17 +212,7 @@ msgstr ""
 
 #: Steps/JsonRecipeDeploymentStepDriver.cs
 msgctxt "OrchardCore.Deployment.Steps.JsonRecipeDeploymentStepDriver"
-msgid "Recipe"
-msgstr ""
-
-#: Steps/JsonRecipeDeploymentStepDriver.cs
-msgctxt "OrchardCore.Deployment.Steps.JsonRecipeDeploymentStepDriver"
 msgid "The recipe must have a name property"
-msgstr ""
-
-#: Steps/RecipeFileDeploymentStepDriver.cs
-msgctxt "OrchardCore.Deployment.Steps.RecipeFileDeploymentStepDriver"
-msgid "Metadata"
 msgstr ""
 
 #: Views/DeploymentPlan/Create.cshtml

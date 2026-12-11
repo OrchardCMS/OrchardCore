@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Users.ViewModels;
@@ -10,13 +9,6 @@ namespace OrchardCore.Users.Drivers;
 /// </summary>
 internal sealed class EditPasswordDisplayDriver : DisplayDriver<EditPasswordViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public EditPasswordDisplayDriver(IStringLocalizer<EditPasswordDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditPasswordViewModel model, BuildEditorContext context)
     {
         return Initialize<EditPasswordViewModel>("EditPasswordFields_Edit", m =>
@@ -25,7 +17,7 @@ internal sealed class EditPasswordDisplayDriver : DisplayDriver<EditPasswordView
             m.CurrentPassword = model.CurrentPassword;
             m.NewPassword = model.NewPassword;
             m.PasswordConfirmation = model.PasswordConfirmation;
-        }).Location(l => l.Zone("Content", "1").Card(S["Password"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(UsersLocalizationSources.Password, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EditPasswordViewModel model, UpdateEditorContext context)

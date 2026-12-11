@@ -8,16 +8,6 @@ msgstr ""
 
 #: Drivers/AzureSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSettingsDisplayDriver"
-msgid "Azure Communication Services"
-msgstr ""
-
-#: Drivers/AzureSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSettingsDisplayDriver"
-msgid "Azure provider"
-msgstr ""
-
-#: Drivers/AzureSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSettingsDisplayDriver"
 msgid "Connection string is required."
 msgstr ""
 
@@ -91,6 +81,18 @@ msgstr ""
 #: Services/DefaultAzureSmsProvider.cs
 msgctxt "OrchardCore.Sms.Azure.Services.DefaultAzureSmsProvider"
 msgid "Default Azure Communication Services"
+msgstr ""
+
+#. Tab name.
+#: SmsAzureLocalizationSources.cs
+msgctxt "OrchardCore.Sms.Azure.SmsAzureLocalizationSources"
+msgid "Azure Communication Services"
+msgstr ""
+
+#. Card name.
+#: SmsAzureLocalizationSources.cs
+msgctxt "OrchardCore.Sms.Azure.SmsAzureLocalizationSources"
+msgid "Azure provider"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml

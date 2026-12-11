@@ -223,6 +223,15 @@ Provides search-related strings for translation.
 - **Context**: `Search`
 - **Strings**: Display names of all search-related items
 
+### Tabs and Cards Providers
+
+Provide the tab and card names that placement groups editor shapes into and that are supplied by data, whose captions are displayed translated. See [Translating tab and card names](../Placement/README.md#translating-tab-and-card-names).
+
+- **Context**: `Tabs and Cards`
+- **Strings**: The tab and card names of the `placement.json` files of the enabled modules and themes. The Placements module adds the names of the stored placement rules, and the Users module the tabs of the custom user settings. The tabs and cards that drivers name with a `LocalizationSource`, such as `.Card(CommonLocalizationSources.General)`, are translated with PO files and aren't listed.
+
+A data translation of a name takes precedence over the PO translation of a driver that names the same group. A string that several providers list, such as a tab name set both by a placement file and by a stored placement rule, is shown once in the translation editor and counted once in the statistics.
+
 ## Creating Custom Providers
 
 Implement `ILocalizationDataProvider` to add your own translatable strings:

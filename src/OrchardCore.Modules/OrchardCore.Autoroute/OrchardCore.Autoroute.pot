@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AutorouteLocalizationSources.cs
+msgctxt "OrchardCore.Autoroute.AutorouteLocalizationSources"
+msgid "Contained items"
+msgstr ""
+
 #: Drivers/AutoroutePartDisplayDriver.cs
 msgctxt "OrchardCore.Autoroute.Drivers.AutoroutePartDisplayDriver"
 msgid "Your permalink is already in use."
@@ -53,11 +59,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Autoroute.Models.AutoroutePartExtensions"
 msgid "Your permalink is too long. The permalink can only be up to {0} characters."
-msgstr ""
-
-#: Settings/AutoroutePartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Autoroute.Settings.AutoroutePartSettingsDisplayDriver"
-msgid "Contained items"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(" ", errors)

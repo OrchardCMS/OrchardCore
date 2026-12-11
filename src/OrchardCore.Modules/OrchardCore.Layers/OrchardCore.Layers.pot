@@ -68,16 +68,6 @@ msgctxt "OrchardCore.Layers.Controllers.LayerRuleController"
 msgid "The condition has validation errors."
 msgstr ""
 
-#: Deployment/AllLayersDeploymentStepDriver.cs
-msgctxt "OrchardCore.Layers.Deployment.AllLayersDeploymentStepDriver"
-msgid "Layers"
-msgstr ""
-
-#: Drivers/LayerEditDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerEditDisplayDriver"
-msgid "Rules"
-msgstr ""
-
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Layer is missing field."
@@ -91,11 +81,6 @@ msgstr ""
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Zone is missing"
-msgstr ""
-
-#: Drivers/LayerSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerSiteSettingsDisplayDriver"
-msgid "Zones"
 msgstr ""
 
 #: GraphQL/LayerQueryObjectType.cs
@@ -146,6 +131,24 @@ msgstr ""
 #: GraphQL/SiteLayersQuery.cs
 msgctxt "OrchardCore.Layers.GraphQL.SiteLayersQuery"
 msgid "Site layers define the rules and zone placement for widgets."
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Layers"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Zones"
 msgstr ""
 
 #: Permissions.cs
@@ -251,6 +254,11 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Zones"
+msgstr ""
+
+#: Views/ContentsType_SummaryAdmin_NoLink.cshtml
+msgctxt "OrchardCore.Layers.Views.ContentsType_SummaryAdmin_NoLink"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Edit.cshtml

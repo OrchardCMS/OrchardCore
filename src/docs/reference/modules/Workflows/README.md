@@ -1259,3 +1259,8 @@ This video processes each form submission with a workflow.
 
 <!-- video:forms-workflows -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a workflow activity.
+
+<!-- video:workflow-activity-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f3JLgx_ru8E" title="Write a Workflow Activity" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

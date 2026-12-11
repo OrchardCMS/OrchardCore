@@ -205,21 +205,6 @@ msgctxt "OrchardCore.Templates.Controllers.TemplateSourceController"
 msgid "{0} template(s) reset to their source."
 msgstr ""
 
-#: Deployment/AllAdminTemplatesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Templates.Deployment.AllAdminTemplatesDeploymentStepDriver"
-msgid "Admin templates"
-msgstr ""
-
-#: Deployment/AllTemplatesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Templates.Deployment.AllTemplatesDeploymentStepDriver"
-msgid "Templates"
-msgstr ""
-
-#: Drivers/TemplateDisplayDriver.cs
-msgctxt "OrchardCore.Templates.Drivers.TemplateDisplayDriver"
-msgid "Template"
-msgstr ""
-
 #: Permissions.cs
 msgctxt "OrchardCore.Templates.Permissions"
 msgid "Manage templates"
@@ -309,6 +294,12 @@ msgctxt "OrchardCore.Templates.Settings.TemplateContentTypePartDefinitionDriver"
 msgid "Template for the {0} part in a {1} type in summary views"
 msgstr ""
 
+#. Card name.
+#: TemplatesLocalizationSources.cs
+msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
+msgid "Admin templates"
+msgstr ""
+
 #: TemplatesLocalizationSources.cs
 msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
 msgid "All Admin Templates"
@@ -317,6 +308,18 @@ msgstr ""
 #: TemplatesLocalizationSources.cs
 msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
 msgid "All Templates"
+msgstr ""
+
+#. Card name.
+#: TemplatesLocalizationSources.cs
+msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
+msgid "Template"
+msgstr ""
+
+#. Card name.
+#: TemplatesLocalizationSources.cs
+msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
+msgid "Templates"
 msgstr ""
 
 #: Views/Items/AllAdminTemplatesDeploymentStep.Fields.Edit.cshtml

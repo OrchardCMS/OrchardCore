@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentLocalization.Models;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -12,25 +11,17 @@ namespace OrchardCore.ContentLocalization.Drivers;
 
 public sealed class ContentCulturePickerSettingsDriver : SiteDisplayDriver<ContentCulturePickerSettings>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     public const string GroupId = "ContentCulturePicker";
 
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public ContentCulturePickerSettingsDriver(
         IHttpContextAccessor httpContextAccessor,
-        IAuthorizationService authorizationService,
-        IStringLocalizer<ContentCulturePickerSettingsDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IAuthorizationService authorizationService)
     {
-        _localizerFactory = localizerFactory;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -49,7 +40,7 @@ public sealed class ContentCulturePickerSettingsDriver : SiteDisplayDriver<Conte
         {
             model.SetCookie = settings.SetCookie;
             model.RedirectToHomepage = settings.RedirectToHomepage;
-        }).Location(l => l.Zone("Content", "5").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"))
+        }).Location(l => l.Zone("Content", "5").Card(CommonLocalizationSources.General, "10"))
         .OnGroup(SettingsGroupId);
     }
 

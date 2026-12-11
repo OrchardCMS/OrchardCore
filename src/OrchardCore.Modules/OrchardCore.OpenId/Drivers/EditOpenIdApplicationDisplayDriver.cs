@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,33 +10,23 @@ namespace OrchardCore.OpenId.Drivers;
 /// </summary>
 internal sealed class EditOpenIdApplicationDisplayDriver : DisplayDriver<EditOpenIdApplicationViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public EditOpenIdApplicationDisplayDriver(IStringLocalizer<EditOpenIdApplicationDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditOpenIdApplicationViewModel model, BuildEditorContext context)
     {
         return Combine(
             Initialize<EditOpenIdApplicationViewModel>("EditOpenIdApplicationGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<EditOpenIdApplicationViewModel>("EditOpenIdApplicationFlows_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Flows"], "20")),
+                .Location(l => l.Zone("Content", "2").Card(OpenIdLocalizationSources.Flows, "20")),
 
             // The scripts of the page show the redirect settings when a flow uses them.
             Initialize<EditOpenIdApplicationViewModel>("EditOpenIdApplicationAuthorization_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "3").Card(S["Authorization"], "30")),
+                .Location(l => l.Zone("Content", "3").Card(OpenIdLocalizationSources.Authorization, "30")),
             Initialize<EditOpenIdApplicationViewModel>("EditOpenIdApplicationScopes_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "4").Card(S["Allowed scopes"], "40")),
+                .Location(l => l.Zone("Content", "4").Card(OpenIdLocalizationSources.AllowedScopes, "40")),
 
             // The scripts of the page show the roles when the client credentials flow is allowed.
             Initialize<EditOpenIdApplicationViewModel>("EditOpenIdApplicationRoles_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "5").Card(S["Client credentials roles"], "50")));
+                .Location(l => l.Zone("Content", "5").Card(OpenIdLocalizationSources.ClientCredentialsRoles, "50")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EditOpenIdApplicationViewModel model, UpdateEditorContext context)

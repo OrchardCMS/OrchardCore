@@ -6,56 +6,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Drivers/AllConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.AllConditionDisplayDriver"
-msgid "All"
-msgstr ""
-
-#: Drivers/AnyConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.AnyConditionDisplayDriver"
-msgid "Any"
-msgstr ""
-
-#: Drivers/BooleanConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.BooleanConditionDisplayDriver"
-msgid "Boolean"
-msgstr ""
-
-#: Drivers/ContentTypeConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.ContentTypeConditionDisplayDriver"
-msgid "Content type"
-msgstr ""
-
-#: Drivers/CultureConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.CultureConditionDisplayDriver"
-msgid "Culture"
-msgstr ""
-
-#: Drivers/HomepageConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.HomepageConditionDisplayDriver"
-msgid "Homepage"
-msgstr ""
-
-#: Drivers/IsAnonymousConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.IsAnonymousConditionDisplayDriver"
-msgid "Is anonymous"
-msgstr ""
-
-#: Drivers/IsAuthenticatedConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.IsAuthenticatedConditionDisplayDriver"
-msgid "Is authenticated"
-msgstr ""
-
 #. Format arguments: {0}: ex.Message
 #: Drivers/JavascriptConditionDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
 msgid "JavaScript evaluation resulted in an exception. Details: {0}"
-msgstr ""
-
-#: Drivers/JavascriptConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
-msgid "Javascript"
 msgstr ""
 
 #: Drivers/JavascriptConditionDisplayDriver.cs
@@ -77,13 +32,69 @@ msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
 msgid "The script evaluation failed. Details: {0}"
 msgstr ""
 
-#: Drivers/RoleConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.RoleConditionDisplayDriver"
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "All"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Any"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Boolean"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Content type"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Culture"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Homepage"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Is anonymous"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Is authenticated"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Javascript"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
 msgid "Role"
 msgstr ""
 
-#: Drivers/UrlConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.UrlConditionDisplayDriver"
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
 msgid "Url"
 msgstr ""
 

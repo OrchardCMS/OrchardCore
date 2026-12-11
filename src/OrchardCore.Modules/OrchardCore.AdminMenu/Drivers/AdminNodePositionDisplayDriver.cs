@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.AdminMenu.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,13 +10,6 @@ namespace OrchardCore.AdminMenu.Drivers;
 /// </summary>
 internal sealed class AdminNodePositionDisplayDriver : DisplayDriver<MenuItem>
 {
-    internal readonly IStringLocalizer S;
-
-    public AdminNodePositionDisplayDriver(IStringLocalizer<AdminNodePositionDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(MenuItem treeNode, BuildEditorContext context)
     {
         // The page creating a node doesn't edit its position.
@@ -30,7 +22,7 @@ internal sealed class AdminNodePositionDisplayDriver : DisplayDriver<MenuItem>
         {
             m.Priority = treeNode.Priority;
             m.Position = treeNode.Position;
-        }).Location(l => l.Zone("Content", "10").Card(S["Position"], "20"));
+        }).Location(l => l.Zone("Content", "10").Card(AdminMenuLocalizationSources.Position, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(MenuItem treeNode, UpdateEditorContext context)

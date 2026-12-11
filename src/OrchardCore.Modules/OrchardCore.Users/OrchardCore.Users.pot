@@ -126,11 +126,6 @@ msgctxt "OrchardCore.Users.AuditTrail.DeploymentStartup"
 msgid "User Audit Trail settings"
 msgstr ""
 
-#: AuditTrail/Drivers/AuditTrailUserEventDisplayDriver.cs
-msgctxt "OrchardCore.Users.AuditTrail.Drivers.AuditTrailUserEventDisplayDriver"
-msgid "User Info"
-msgstr ""
-
 #: AuditTrail/Permissions.cs
 msgctxt "OrchardCore.Users.AuditTrail.Permissions"
 msgid "Manage Audit Trail settings for user events"
@@ -776,61 +771,6 @@ msgctxt "OrchardCore.Users.CustomUserSettingsPermissions"
 msgid "Manage Own Custom User Settings - {0}"
 msgstr ""
 
-#: Deployment/CustomUserSettingsDeploymentStepDriver.cs
-msgctxt "OrchardCore.Users.Deployment.CustomUserSettingsDeploymentStepDriver"
-msgid "Custom user settings"
-msgstr ""
-
-#: Drivers/AuthenticatorAppLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.AuthenticatorAppLoginSettingsDisplayDriver"
-msgid "Authenticator app"
-msgstr ""
-
-#: Drivers/ChangeEmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ChangeEmailSettingsDisplayDriver"
-msgid "Email change"
-msgstr ""
-
-#: Drivers/EditPasswordDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.EditPasswordDisplayDriver"
-msgid "Password"
-msgstr ""
-
-#: Drivers/EmailAuthenticatorLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.EmailAuthenticatorLoginSettingsDisplayDriver"
-msgid "Email authenticator"
-msgstr ""
-
-#: Drivers/ExternalLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ExternalLoginSettingsDisplayDriver"
-msgid "Login"
-msgstr ""
-
-#: Drivers/ExternalLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ExternalLoginSettingsDisplayDriver"
-msgid "User synchronization"
-msgstr ""
-
-#: Drivers/ExternalRegistrationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ExternalRegistrationSettingsDisplayDriver"
-msgid "Registration"
-msgstr ""
-
-#: Drivers/ExternalRegistrationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ExternalRegistrationSettingsDisplayDriver"
-msgid "User name generation"
-msgstr ""
-
-#: Drivers/LoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.LoginSettingsDisplayDriver"
-msgid "Account changes"
-msgstr ""
-
-#: Drivers/LoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.LoginSettingsDisplayDriver"
-msgid "Login"
-msgstr ""
-
 #: Drivers/RegisterUserFormDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.RegisterUserFormDisplayDriver"
 msgid "A user with the same email address already exists."
@@ -841,29 +781,9 @@ msgctxt "OrchardCore.Users.Drivers.RegisterUserFormDisplayDriver"
 msgid "A user with the same username already exists."
 msgstr ""
 
-#: Drivers/RegistrationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.RegistrationSettingsDisplayDriver"
-msgid "Registration"
-msgstr ""
-
-#: Drivers/ResetPasswordSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.ResetPasswordSettingsDisplayDriver"
-msgid "Password reset"
-msgstr ""
-
-#: Drivers/RoleLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.RoleLoginSettingsDisplayDriver"
-msgid "Roles"
-msgstr ""
-
 #: Drivers/RoleLoginSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.RoleLoginSettingsDisplayDriver"
 msgid "Select at least one role."
-msgstr ""
-
-#: Drivers/SmsAuthenticatorLoginSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.SmsAuthenticatorLoginSettingsDisplayDriver"
-msgid "SMS authenticator"
 msgstr ""
 
 #: Drivers/TwoFactorLoginSettingsDisplayDriver.cs
@@ -878,17 +798,7 @@ msgstr ""
 
 #: Drivers/UserDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.UserDisplayDriver"
-msgid "Password"
-msgstr ""
-
-#: Drivers/UserDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.UserDisplayDriver"
 msgid "The password and the password confirmation fields must match."
-msgstr ""
-
-#: Drivers/UserInformationDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.UserInformationDisplayDriver"
-msgid "Account"
 msgstr ""
 
 #: Drivers/UserInformationDisplayDriver.cs
@@ -901,16 +811,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Users.Drivers.UserRoleDisplayDriver"
 msgid "Cannot remove {0} role from the only enabled administrator."
-msgstr ""
-
-#: Drivers/UserRoleDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.UserRoleDisplayDriver"
-msgid "Roles"
-msgstr ""
-
-#: Drivers/UserSecuritySettingsDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.UserSecuritySettingsDisplayDriver"
-msgid "Theme"
 msgstr ""
 
 #: Endpoints/EmailAuthenticator/SendCode.cs
@@ -961,11 +861,6 @@ msgstr ""
 #: Handlers/DisabledUserLoginFormEvent.cs
 msgctxt "OrchardCore.Users.Handlers.DisabledUserLoginFormEvent"
 msgid "The specified user is not allowed to sign in."
-msgstr ""
-
-#: Localization/Drivers/UserLocalizationDisplayDriver.cs
-msgctxt "OrchardCore.Users.Localization.Drivers.UserLocalizationDisplayDriver"
-msgid "Regional settings"
 msgstr ""
 
 #: Localization/Drivers/UserLocalizationDisplayDriver.cs
@@ -1038,9 +933,22 @@ msgctxt "OrchardCore.Users.Services.UserEmailService"
 msgid "Reset your password"
 msgstr ""
 
-#: TimeZone/Drivers/UserTimeZoneDisplayDriver.cs
-msgctxt "OrchardCore.Users.TimeZone.Drivers.UserTimeZoneDisplayDriver"
-msgid "Regional settings"
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Account"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Account changes"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Authenticator app"
 msgstr ""
 
 #: UsersLocalizationSources.cs
@@ -1048,10 +956,118 @@ msgctxt "OrchardCore.Users.UsersLocalizationSources"
 msgid "Custom User Settings"
 msgstr ""
 
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Custom user settings"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Email authenticator"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Email change"
+msgstr ""
+
+#. Tab name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "External Authentication"
+msgstr ""
+
+#. Tab name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "External Login"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Login"
+msgstr ""
+
 #. Sort option for the user's account username, not a personal name or a technical field identifier.
 #: UsersLocalizationSources.cs
 msgctxt "OrchardCore.Users.UsersLocalizationSources"
 msgid "Name"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Password"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Password reset"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Regional settings"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Registration"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Roles"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "SMS authenticator"
+msgstr ""
+
+#. Tab name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Security Page"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Theme"
+msgstr ""
+
+#. Tab name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "Two-Factor Authentication"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "User Info"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "User name generation"
+msgstr ""
+
+#. Card name.
+#: UsersLocalizationSources.cs
+msgctxt "OrchardCore.Users.UsersLocalizationSources"
+msgid "User synchronization"
 msgstr ""
 
 #: Views/Account/ChangePassword.cshtml

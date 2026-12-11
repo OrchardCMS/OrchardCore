@@ -43,6 +43,10 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource Security = LocalizationSource.Create("Security", typeof(CommonLocalizationSources),
         note: "Category noun for application security and related deployment steps, such as roles and rate limit policies.");
 
+    /// <summary>The "SEO" tab of the content item editor, which the SEO meta and sitemap parts share.</summary>
+    public static readonly LocalizationSource Seo = LocalizationSource.Create("SEO", typeof(CommonLocalizationSources),
+        note: "Abbreviation of search engine optimization, the name of the content item editor tab that the SEO meta and sitemap parts share.");
+
     /// <summary>The "Settings" heading for configuration menus, editor sections and categories, such as Audit Trail navigation and Autoroute options.</summary>
     public static readonly LocalizationSource Settings = LocalizationSource.Create("Settings", typeof(CommonLocalizationSources),
         note: "Plural noun heading for configuration settings, such as the Audit Trail settings menu and the Autoroute settings card.");

@@ -21,43 +21,10 @@ msgctxt "OrchardCore.DataLocalization.Controllers.AdminController"
 msgid "Translations saved successfully."
 msgstr ""
 
-#. Format arguments: {0}: exception.Message
-#: Controllers/UITranslationsController.cs
-#, csharp-format
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Invalid PO import: {0}"
-msgstr ""
-
-#: Controllers/UITranslationsController.cs
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Invalid translation request."
-msgstr ""
-
-#. Format arguments: {0}: exception.Message
-#: Controllers/UITranslationsController.cs
-#, csharp-format
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Invalid translation: {0}"
-msgstr ""
-
-#: Controllers/UITranslationsController.cs
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Select a PO file no larger than 2 MB."
-msgstr ""
-
-#: Controllers/UITranslationsController.cs
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Select an authorized configured culture."
-msgstr ""
-
-#: Controllers/UITranslationsController.cs
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Translations imported successfully."
-msgstr ""
-
-#: Controllers/UITranslationsController.cs
-msgctxt "OrchardCore.DataLocalization.Controllers.UITranslationsController"
-msgid "Translations saved successfully."
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: DataLocalizationLocalizationSources.cs
@@ -65,13 +32,9 @@ msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Internationalization"
 msgstr ""
 
-#: Deployment/AllDataTranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.AllDataTranslationsDeploymentStepDriver"
-msgid "Dynamic data translations"
-msgstr ""
-
-#: Deployment/TranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.TranslationsDeploymentStepDriver"
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Translations"
 msgstr ""
 

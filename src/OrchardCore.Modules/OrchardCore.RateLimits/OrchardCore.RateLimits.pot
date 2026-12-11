@@ -180,11 +180,6 @@ msgstr ""
 
 #: Drivers/ConcurrencyRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.ConcurrencyRateLimiterDisplayDriver"
-msgid "Limits"
-msgstr ""
-
-#: Drivers/ConcurrencyRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.ConcurrencyRateLimiterDisplayDriver"
 msgid "Newest first (latest request first)"
 msgstr ""
 
@@ -200,32 +195,12 @@ msgstr ""
 
 #: Drivers/FixedWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
-msgid "Limits"
-msgstr ""
-
-#: Drivers/FixedWindowRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
 msgid "Permit limit must be greater than zero."
 msgstr ""
 
 #: Drivers/FixedWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
 msgid "Window must be greater than zero."
-msgstr ""
-
-#: Drivers/RateLimitPolicyEditDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.RateLimitPolicyEditDisplayDriver"
-msgid "Limiters"
-msgstr ""
-
-#: Drivers/RateLimitPolicyEditDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.RateLimitPolicyEditDisplayDriver"
-msgid "Target"
-msgstr ""
-
-#: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.SlidingWindowRateLimiterDisplayDriver"
-msgid "Limits"
 msgstr ""
 
 #: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
@@ -241,11 +216,6 @@ msgstr ""
 #: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.SlidingWindowRateLimiterDisplayDriver"
 msgid "Window must be greater than zero."
-msgstr ""
-
-#: Drivers/TokenBucketRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.TokenBucketRateLimiterDisplayDriver"
-msgid "Limits"
 msgstr ""
 
 #: Drivers/TokenBucketRateLimiterDisplayDriver.cs
@@ -271,6 +241,24 @@ msgstr ""
 #: Drivers/TokenBucketRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.TokenBucketRateLimiterDisplayDriver"
 msgid "Tokens per period must be greater than zero."
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Limiters"
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Limits"
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Target"
 msgstr ""
 
 #: Services/ConcurrencyRateLimiterSource.cs

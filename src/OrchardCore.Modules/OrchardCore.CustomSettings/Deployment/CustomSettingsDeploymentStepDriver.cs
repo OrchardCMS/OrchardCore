@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.CustomSettings.Services;
 using OrchardCore.CustomSettings.ViewModels;
 using OrchardCore.Deployment;
@@ -11,14 +10,10 @@ public sealed class CustomSettingsDeploymentStepDriver : DisplayDriver<Deploymen
 {
     private readonly CustomSettingsService _customSettingsService;
 
-    internal readonly IStringLocalizer S;
-
     public CustomSettingsDeploymentStepDriver(
-        CustomSettingsService customSettingsService,
-        IStringLocalizer<CustomSettingsDeploymentStepDriver> stringLocalizer)
+        CustomSettingsService customSettingsService)
     {
         _customSettingsService = customSettingsService;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(CustomSettingsDeploymentStep step, BuildDisplayContext context)
@@ -37,7 +32,7 @@ public sealed class CustomSettingsDeploymentStepDriver : DisplayDriver<Deploymen
             model.IncludeAll = step.IncludeAll;
             model.SettingsTypeNames = step.SettingsTypeNames;
             model.AllSettingsTypeNames = (await _customSettingsService.GetAllSettingsTypeNamesAsync()).ToArray();
-        }).Location(l => l.Zone("Content").Card(S["Custom settings"], "10"));
+        }).Location(l => l.Zone("Content").Card(CustomSettingsLocalizationSources.CustomSettingsCard, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CustomSettingsDeploymentStep step, UpdateEditorContext context)
