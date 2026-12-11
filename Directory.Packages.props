@@ -58,12 +58,12 @@
     <PackageVersion Include="NJsonSchema" Version="11.6.2" />
     <PackageVersion Include="NLog.Web.AspNetCore" Version="6.2.2" />
     <PackageVersion Include="NodaTime" Version="3.3.7" />
-    <PackageVersion Include="OpenIddict.Core" Version="7.8.0" />
-    <PackageVersion Include="OpenIddict.Server.AspNetCore" Version="7.8.0" />
-    <PackageVersion Include="OpenIddict.Server.DataProtection" Version="7.8.0" />
-    <PackageVersion Include="OpenIddict.Validation.AspNetCore" Version="7.8.0" />
-    <PackageVersion Include="OpenIddict.Validation.DataProtection" Version="7.8.0" />
-    <PackageVersion Include="OpenIddict.Validation.SystemNetHttp" Version="7.8.0" />
+    <PackageVersion Include="OpenIddict.Core" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.Server.AspNetCore" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.Server.DataProtection" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.Validation.AspNetCore" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.Validation.DataProtection" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.Validation.SystemNetHttp" Version="7.9.0" />
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.2" />
