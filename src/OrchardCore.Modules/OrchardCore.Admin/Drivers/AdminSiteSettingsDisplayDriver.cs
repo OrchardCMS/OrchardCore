@@ -99,13 +99,13 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         settings.ActionsLayout = actionsLayout;
         settings.AllowUserListLayoutSelection = model.AllowUserListLayoutSelection;
 
-        if (settings.SuccessNotificationDismissalMilliseconds != model.SuccessNotificationDismissalMilliseconds)
+        if (settings.SuccessNotificationDismissalSeconds != model.SuccessNotificationDismissalSeconds)
         {
             // Refreshes IOptionsMonitor<NotifierOptions> once this shell scope commits.
             _optionsUpdateNotifier.RequestUpdate<NotifierOptions>();
         }
 
-        settings.SuccessNotificationDismissalMilliseconds = model.SuccessNotificationDismissalMilliseconds;
+        settings.SuccessNotificationDismissalSeconds = model.SuccessNotificationDismissalSeconds;
 
         return await EditAsync(site, settings, context);
     }
@@ -122,6 +122,6 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         model.ListLayout = settings.ListLayout;
         model.ActionsLayout = settings.ActionsLayout;
         model.AllowUserListLayoutSelection = settings.AllowUserListLayoutSelection;
-        model.SuccessNotificationDismissalMilliseconds = settings.SuccessNotificationDismissalMilliseconds;
+        model.SuccessNotificationDismissalSeconds = settings.SuccessNotificationDismissalSeconds;
     }
 }

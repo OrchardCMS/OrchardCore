@@ -802,13 +802,13 @@ With either behavior, the section holding the current page is always open, so th
 
 ## Success notifications delay
 
-The success notifications displayed after an action, e.g. "Your content has been saved.", stay displayed until the user closes them, so that everyone has the time to read them. To close them automatically after a delay, set **Success notifications delay** in the admin settings (**Settings → Admin**), in milliseconds. Use `0` to keep them displayed, or leave the field empty to inherit `NotifierOptions.SuccessDismissalMilliseconds`, which a site can set per tenant in `appsettings.json`. It is `null` by default, which keeps them displayed, like `0`:
+The success notifications displayed after an action, e.g. "Your content has been saved.", stay displayed until the user closes them, so that everyone has the time to read them. To close them automatically after a delay, set **Success notifications delay** in the admin settings (**Settings → Admin**), in seconds. Use `0` to keep them displayed, or leave the field empty to inherit `NotifierOptions.SuccessDismissalSeconds`, which a site can set per tenant in `appsettings.json`. It is `null` by default, which keeps them displayed, like `0`:
 
 ```json
 {
   "OrchardCore": {
     "Notifier": {
-      "SuccessDismissalMilliseconds": 8000
+      "SuccessDismissalSeconds": 8
     }
   }
 }

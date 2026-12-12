@@ -290,7 +290,7 @@ msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
-msgid "ms"
+msgid "s"
 msgstr ""
 
 #: Views/QuickNavigationNavbarItem.cshtml

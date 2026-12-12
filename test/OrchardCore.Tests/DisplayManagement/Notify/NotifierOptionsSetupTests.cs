@@ -11,10 +11,10 @@ public class NotifierOptionsSetupTests
     {
         var options = Configure(new Dictionary<string, string>
         {
-            ["Notifier:SuccessDismissalMilliseconds"] = "8000",
+            ["Notifier:SuccessDismissalSeconds"] = "8",
         });
 
-        Assert.Equal(8000, options.SuccessDismissalMilliseconds);
+        Assert.Equal(8, options.SuccessDismissalSeconds);
     }
 
     [Fact]
@@ -22,7 +22,7 @@ public class NotifierOptionsSetupTests
     {
         var options = Configure([]);
 
-        Assert.Null(options.SuccessDismissalMilliseconds);
+        Assert.Null(options.SuccessDismissalSeconds);
     }
 
     private static NotifierOptions Configure(Dictionary<string, string> values)

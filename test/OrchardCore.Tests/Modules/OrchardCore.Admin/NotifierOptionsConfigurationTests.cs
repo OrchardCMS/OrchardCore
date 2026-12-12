@@ -12,30 +12,30 @@ public class NotifierOptionsConfigurationTests
     public void Configure_SiteSetting_WinsOverTheConfiguredValue()
     {
         var site = new SiteSettings();
-        site.Put(new AdminSettings { SuccessNotificationDismissalMilliseconds = 10000 });
+        site.Put(new AdminSettings { SuccessNotificationDismissalSeconds = 10 });
 
-        var options = Configure(new NotifierOptions { SuccessDismissalMilliseconds = 5000 }, site);
+        var options = Configure(new NotifierOptions { SuccessDismissalSeconds = 5 }, site);
 
-        Assert.Equal(10000, options.SuccessDismissalMilliseconds);
+        Assert.Equal(10, options.SuccessDismissalSeconds);
     }
 
     [Fact]
     public void Configure_SiteSettingZero_TurnsOffAutoDismiss()
     {
         var site = new SiteSettings();
-        site.Put(new AdminSettings { SuccessNotificationDismissalMilliseconds = 0 });
+        site.Put(new AdminSettings { SuccessNotificationDismissalSeconds = 0 });
 
-        var options = Configure(new NotifierOptions { SuccessDismissalMilliseconds = 5000 }, site);
+        var options = Configure(new NotifierOptions { SuccessDismissalSeconds = 5 }, site);
 
-        Assert.Null(options.SuccessDismissalMilliseconds);
+        Assert.Null(options.SuccessDismissalSeconds);
     }
 
     [Fact]
     public void Configure_SiteWithoutChoice_KeepsTheConfiguredValue()
     {
-        var options = Configure(new NotifierOptions { SuccessDismissalMilliseconds = 5000 }, new SiteSettings());
+        var options = Configure(new NotifierOptions { SuccessDismissalSeconds = 5 }, new SiteSettings());
 
-        Assert.Equal(5000, options.SuccessDismissalMilliseconds);
+        Assert.Equal(5, options.SuccessDismissalSeconds);
     }
 
     private static NotifierOptions Configure(NotifierOptions options, ISite site)

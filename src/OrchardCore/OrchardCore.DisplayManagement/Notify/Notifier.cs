@@ -34,9 +34,9 @@ public class Notifier : INotifier
         var dismissalMilliseconds = context?.DismissalMilliseconds;
 
         // A success notification without options of its own uses the configured default delay.
-        if (context is null && type == NotifyType.Success && _options?.CurrentValue.SuccessDismissalMilliseconds is > 0 and var defaultMilliseconds)
+        if (context is null && type == NotifyType.Success && _options?.CurrentValue.SuccessDismissalSeconds is > 0 and var defaultSeconds)
         {
-            dismissalMilliseconds = defaultMilliseconds;
+            dismissalMilliseconds = defaultSeconds * 1000;
         }
 
         _entries.Add(new NotifyEntry

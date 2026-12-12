@@ -26,5 +26,5 @@ public class AdminSettingsViewModel
     public bool AllowUserListLayoutSelection { get; set; }
 
     [Range(0, int.MaxValue)]
-    public int? SuccessNotificationDismissalMilliseconds { get; set; }
+    public int? SuccessNotificationDismissalSeconds { get; set; }
 }

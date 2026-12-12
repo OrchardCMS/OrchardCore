@@ -21,14 +21,14 @@
     </div>
 </div>
 
-<div class="ocat-wrapper" asp-validation-class-for="SuccessNotificationDismissalMilliseconds">
-    <label asp-for="SuccessNotificationDismissalMilliseconds" class="ocat-label">@T["Success notifications delay"]</label>
+<div class="ocat-wrapper" asp-validation-class-for="SuccessNotificationDismissalSeconds">
+    <label asp-for="SuccessNotificationDismissalSeconds" class="ocat-label">@T["Success notifications delay"]</label>
     <div class="ocat-end">
         <div class="input-group">
-            <input asp-for="SuccessNotificationDismissalMilliseconds" class="form-control" type="number" min="0" step="500" />
-            <span class="input-group-text">@T["ms"]</span>
+            <input asp-for="SuccessNotificationDismissalSeconds" class="form-control" type="number" min="0" step="1" />
+            <span class="input-group-text">@T["s"]</span>
         </div>
-        <span asp-validation-for="SuccessNotificationDismissalMilliseconds"></span>
+        <span asp-validation-for="SuccessNotificationDismissalSeconds"></span>
         <span class="hint">@T["How long a success notification stays displayed before it closes by itself. Use 0 to keep it displayed until the user closes it, so that everyone has the time to read it. Leave empty to inherit from appsettings.json."]</span>
     </div>
 </div>

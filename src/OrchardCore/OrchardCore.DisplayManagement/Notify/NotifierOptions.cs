@@ -9,7 +9,7 @@ namespace OrchardCore.DisplayManagement.Notify;
 /// {
 ///   "OrchardCore": {
 ///     "Notifier": {
-///       "SuccessDismissalMilliseconds": 8000
+///       "SuccessDismissalSeconds": 8
 ///     }
 ///   }
 /// }
@@ -19,10 +19,10 @@ namespace OrchardCore.DisplayManagement.Notify;
 public class NotifierOptions
 {
     /// <summary>
-    /// The auto-dismiss delay, in milliseconds, of the success notifications added without a delay of their own,
+    /// The auto-dismiss delay, in seconds, of the success notifications added without a delay of their own,
     /// e.g. with <see cref="NotifierExtensions.SuccessAsync(INotifier, Microsoft.AspNetCore.Mvc.Localization.LocalizedHtmlString)"/>.
     /// When <see langword="null"/>, the default, or <c>0</c>, they stay displayed until the user closes them, so that
     /// everyone has the time to read them.
     /// </summary>
-    public int? SuccessDismissalMilliseconds { get; set; }
+    public int? SuccessDismissalSeconds { get; set; }
 }
