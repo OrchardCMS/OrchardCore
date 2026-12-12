@@ -15,6 +15,7 @@ using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.Contents.AdminNodes;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Extensions.Features;
@@ -269,6 +270,20 @@ public class LocalizedViewEncodingTests
         using var document = new HtmlParser().ParseDocument(html);
 
         Assert.Equal("List Billet de blog Items", Assert.Single(document.QuerySelectorAll("a.btn")).TextContent);
+    }
+
+    [Fact]
+    public async Task ContentTypesAdminNodeTreeSummary_DataLocalizedContentType_TranslatesDisplayName()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        var node = new ContentTypesAdminNode { ContentTypes = [new ContentTypeEntry { ContentTypeName = "BlogPost" }] };
+
+        var html = await RenderAsync(context, "OrchardCore.Contents", "Items/ContentTypesAdminNode.Fields.TreeSummary", new ShapeViewModel<ContentTypesAdminNode>(node), dataLocalizer: CreateDataLocalizer("Content Types", "Blog Post", "Billet de blog"));
+        using var document = new HtmlParser().ParseDocument(html);
+
+        Assert.Equal("Billet de blog", Assert.Single(document.QuerySelectorAll(".ta-badge")).TextContent);
     }
 
     private static IDataLocalizer CreateDataLocalizer(string context, string name, string translation)

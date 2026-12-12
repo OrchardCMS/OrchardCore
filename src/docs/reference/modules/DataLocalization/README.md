@@ -137,7 +137,7 @@ Provides admin menu display names for translation.
 Admin menu providers, including content-type admin menu nodes, require both `OrchardCore.DataLocalization` and `OrchardCore.AdminMenu`. Content type and content field display names remain available for translation when `OrchardCore.Contents` and `OrchardCore.DataLocalization` are enabled, even if `OrchardCore.AdminMenu` is disabled.
 
 - **Context**: `Admin Menus` or `Admin Menus:{menuName}`
-- **Strings**: Names of the admin menus, and texts of their links, placeholders and selected content types, at any level
+- **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show All Content Types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content Localization](../ContentLocalization/README.md)
 
 ### Content Type Provider
 
