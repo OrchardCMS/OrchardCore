@@ -23,7 +23,10 @@ public class DataTranslationProvider : IDataTranslationProvider
 
         if (translationsDocument.Translations.TryGetValue(cultureName, out var translations))
         {
-            var records = translations.Select(t => new CultureDictionaryRecord(t.Key, t.Context, [t.Value]));
+            // A blank value, such as one imported by a recipe, is no translation: it doesn't replace the default one.
+            var records = translations
+                .Where(t => !string.IsNullOrWhiteSpace(t.Key) && !string.IsNullOrWhiteSpace(t.Value))
+                .Select(t => new CultureDictionaryRecord(t.Key, t.Context, [t.Value]));
 
             dictionary.MergeTranslations(records);
         }

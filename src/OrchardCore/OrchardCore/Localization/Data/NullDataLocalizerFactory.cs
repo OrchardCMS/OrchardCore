@@ -2,7 +2,7 @@ namespace OrchardCore.Localization.Data;
 
 /// <summary>
 /// A factory that creates instances of <see cref="NullDataLocalizer"/>.
-/// This is used when the OrchardCore.DataLocalization feature is not enabled.
+/// This is used when the OrchardCore.Localization feature is not enabled.
 /// </summary>
 public sealed class NullDataLocalizerFactory : IDataLocalizerFactory
 {

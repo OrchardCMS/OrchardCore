@@ -2,7 +2,7 @@ namespace OrchardCore.Localization.Data;
 
 /// <summary>
 /// A no-op implementation of <see cref="IDataLocalizer"/> that returns the original values without translation.
-/// This is used when the OrchardCore.DataLocalization feature is not enabled.
+/// This is used when the OrchardCore.Localization feature is not enabled.
 /// </summary>
 public sealed class NullDataLocalizer : IDataLocalizer
 {

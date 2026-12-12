@@ -61,14 +61,20 @@ public static class LocalizationServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Registers the services to enable localization using data storage.
+    /// Registers the services that translate data strings, such as the display names of content types.
     /// </summary>
     /// <param name="services">The <see cref="IServiceCollection"/>.</param>
+    /// <remarks>
+    /// The data strings are translated with the default translations of the PO files, when
+    /// <see cref="AddPortableObjectLocalization(IServiceCollection)"/> registers an <see cref="ILocalizationManager"/>,
+    /// replaced by the translations of the registered <see cref="IDataTranslationProvider"/>. Unless another one is
+    /// registered, before or after this call, the provider has no translations.
+    /// </remarks>
     public static IServiceCollection AddDataLocalization(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddSingleton<IDataTranslationProvider, NullDataTranslationProvider>();
+        services.TryAddSingleton<IDataTranslationProvider, NullDataTranslationProvider>();
         services.AddTransient<DataResourceManager>();
         services.AddSingleton<IDataLocalizerFactory, DataLocalizerFactory>();
 

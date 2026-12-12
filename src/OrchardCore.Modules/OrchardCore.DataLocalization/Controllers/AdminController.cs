@@ -1,7 +1,9 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DataLocalization.Models;
 using OrchardCore.DataLocalization.Services;
@@ -19,6 +21,8 @@ public class AdminController : Controller
     private readonly ILocalizationService _localizationService;
     private readonly IEnumerable<ILocalizationDataProvider> _localizationDataProviders;
     private readonly TranslationsManager _translationsManager;
+    private readonly DataResourceManager _dataResourceManager;
+    private readonly bool _fallBackToParentCultures;
 
     protected readonly IStringLocalizer S;
 
@@ -27,12 +31,16 @@ public class AdminController : Controller
         ILocalizationService localizationService,
         IEnumerable<ILocalizationDataProvider> localizationDataProviders,
         TranslationsManager translationsManager,
+        DataResourceManager dataResourceManager,
+        IOptions<RequestLocalizationOptions> requestLocalizationOptions,
         IStringLocalizer<AdminController> stringLocalizer)
     {
         _authorizationService = authorizationService;
         _localizationService = localizationService;
         _localizationDataProviders = localizationDataProviders;
         _translationsManager = translationsManager;
+        _dataResourceManager = dataResourceManager;
+        _fallBackToParentCultures = requestLocalizationOptions.Value.FallBackToParentUICultures;
         S = stringLocalizer;
     }
 
@@ -241,6 +249,7 @@ public class AdminController : Controller
 
     private async Task<IList<TranslatableStringGroupViewModel>> GetTranslatableStringsAsync(string culture)
     {
+        var cultureInfo = GetCultureInfo(culture);
         var translationsDocument = await _translationsManager.GetTranslationsDocumentAsync();
         var existingTranslations = translationsDocument.Translations.TryGetValue(culture, out var translations)
             ? translations.ToDictionary(t => $"{t.Context}|{t.Key}", t => t.Value, StringComparer.OrdinalIgnoreCase)
@@ -308,6 +317,7 @@ public class AdminController : Controller
                             Context = descriptor.Context,
                             Key = descriptor.Name,
                             Value = translatedValue ?? string.Empty,
+                            DefaultValue = GetDefaultTranslation(descriptor, cultureInfo),
                         };
 
                         if (existingSubGroup is null)
@@ -367,8 +377,13 @@ public class AdminController : Controller
                 ? translations.ToDictionary(t => $"{t.Context}|{t.Key}", t => t.Value, StringComparer.OrdinalIgnoreCase)
                 : new Dictionary<string, string>();
 
-            var cultureTranslated = allDescriptors.Count(d => cultureTranslations.TryGetValue($"{d.Context}|{d.Name}", out var value) &&
-                !string.IsNullOrWhiteSpace(value));
+            // A string is translated when the site translates it, or when it is shown with a default translation or
+            // with the translation of a parent culture.
+            bool IsTranslated(DataLocalizedString descriptor)
+                => (cultureTranslations.TryGetValue($"{descriptor.Context}|{descriptor.Name}", out var value) && !string.IsNullOrWhiteSpace(value)) ||
+                    GetDefaultTranslation(descriptor, cultureInfo) is not null;
+
+            var cultureTranslated = allDescriptors.Count(IsTranslated);
 
             totalTranslated += cultureTranslated;
 
@@ -387,8 +402,7 @@ public class AdminController : Controller
                 {
                     Category = g.Key,
                     Total = g.Count(),
-                    Translated = g.Count(d => cultureTranslations.TryGetValue($"{d.Context}|{d.Name}", out var value) &&
-                        !string.IsNullOrWhiteSpace(value)),
+                    Translated = g.Count(IsTranslated),
                 })
                 .OrderBy(c => c.Category)
                 .ToList();
@@ -403,6 +417,23 @@ public class AdminController : Controller
         };
 
         return statistics;
+    }
+
+    private string GetDefaultTranslation(DataLocalizedString descriptor, CultureInfo culture)
+        => culture is null || string.IsNullOrEmpty(descriptor.Name) || string.IsNullOrEmpty(descriptor.Context)
+            ? null
+            : _dataResourceManager.GetDefaultString(descriptor.Name, descriptor.Context, culture, _fallBackToParentCultures);
+
+    private static CultureInfo GetCultureInfo(string culture)
+    {
+        try
+        {
+            return CultureInfo.GetCultureInfo(culture);
+        }
+        catch (CultureNotFoundException)
+        {
+            return null;
+        }
     }
 
     private static string GetPrimaryContext(string context)

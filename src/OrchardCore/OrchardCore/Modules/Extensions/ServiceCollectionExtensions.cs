@@ -145,7 +145,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IHtmlLocalizerFactory, NullHtmlLocalizerFactory>();
 
         // Register no-op data localization services as defaults.
-        // These can be replaced when the OrchardCore.DataLocalization module is enabled.
+        // The OrchardCore.Localization feature replaces them.
         services.TryAddSingleton<IDataLocalizerFactory, NullDataLocalizerFactory>();
         services.TryAddTransient<IDataLocalizer>(sp =>
         {

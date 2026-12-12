@@ -14,7 +14,7 @@ public class ContentTypesAdminNodeDataLocalizationProvider : AdminNodeDataLocali
     {
         var adminMenuList = await GetAdminMenusAsync();
 
-        return adminMenuList.SelectMany(m => m.MenuItems.OfType<ContentTypesAdminNode>()
+        return adminMenuList.SelectMany(m => GetNodes<ContentTypesAdminNode>(m)
             .SelectMany(n => n.ContentTypes)
             .Select(e => new DataLocalizedString(OrchardCore.AdminMenu.DataLocalizationContext.AdminMenu(m.Name), e.ContentTypeDisplayName, string.Empty))
         );
