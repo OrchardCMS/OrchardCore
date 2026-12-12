@@ -29,9 +29,9 @@ public class OpenIdClientSettings
 
     /// <summary>
     /// Gets or sets whether a pushed authorization request (PAR) is sent to the identity provider.
-    /// When <see langword="null"/>, the default of <see cref="OpenIdConnectOptions.PushedAuthorizationBehavior"/> is used.
+    /// Defaults to <see cref="PushedAuthorizationBehavior.UseIfAvailable"/>.
     /// </summary>
-    public PushedAuthorizationBehavior? PushedAuthorizationBehavior { get; set; }
+    public PushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = PushedAuthorizationBehavior.UseIfAvailable;
 
     public ParameterSetting[] Parameters { get; set; } = [];
 }

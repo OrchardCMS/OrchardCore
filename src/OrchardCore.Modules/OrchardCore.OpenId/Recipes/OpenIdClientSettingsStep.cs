@@ -59,6 +59,6 @@ public sealed class OpenIdClientSettingsStepModel
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
-    public PushedAuthorizationBehavior? PushedAuthorizationBehavior { get; set; }
+    public PushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = PushedAuthorizationBehavior.UseIfAvailable;
     public ParameterSetting[] Parameters { get; set; }
 }
