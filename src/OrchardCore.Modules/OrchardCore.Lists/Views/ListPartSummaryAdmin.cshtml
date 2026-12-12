@@ -5,9 +5,9 @@
 
 @inject IDataLocalizer D
 
-@if (Model.ContainedContentTypes.Length == 1)
+@if (Model.ContainedContentTypeDefinitions.Length == 1)
 {
-    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List {0} Items", D[Model.ContainedContentTypes[0], DataLocalizationContext.ContentType]]</a>
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List {0} Items", D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]]</a>
 }
 else
 {

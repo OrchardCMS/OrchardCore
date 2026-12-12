@@ -13,11 +13,15 @@ using Microsoft.Extensions.Compliance.Redaction;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Display.ViewModels;
+using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Features.Models;
 using OrchardCore.Features.ViewModels;
+using OrchardCore.Lists.ViewModels;
+using OrchardCore.Localization.Data;
 using OrchardCore.Navigation;
 using OrchardCore.OpenId.ViewModels;
 using OrchardCore.RateLimits.Models;
@@ -224,6 +228,58 @@ public class LocalizedViewEncodingTests
         Assert.Equal("Expand " + text, toggle.GetAttribute("aria-label"));
     }
 
+    [Theory]
+    [InlineData("BlogPost", "Billet \"blog\" & <texte>")]
+    [InlineData("UnknownType", "UnknownType")]
+    public async Task ContentsType_DataLocalizedContentType_TranslatesDisplayName(string contentType, string expected)
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        var contentItem = new ContentItem { ContentType = contentType };
+        var dataLocalizer = CreateDataLocalizer("Content Types", "Blog Post", "Billet \"blog\" & <texte>");
+
+        var model = new Shape();
+        model.Properties["ContentItem"] = contentItem;
+
+        var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsType_SummaryAdmin", model, dataLocalizer: dataLocalizer);
+        using var document = new HtmlParser().ParseDocument(html);
+        Assert.Equal(expected, Assert.Single(document.QuerySelectorAll(".ta-badge a")).TextContent);
+
+        // The layers show the same badge without a link.
+        html = await RenderAsync(context, "OrchardCore.Layers", "ContentsType_SummaryAdmin_NoLink", new ContentItemViewModel(contentItem), dataLocalizer: dataLocalizer);
+        using var layersDocument = new HtmlParser().ParseDocument(html);
+        Assert.Equal(expected, Assert.Single(layersDocument.QuerySelectorAll(".ta-badge [data-bs-toggle='tooltip']")).TextContent);
+    }
+
+    [Fact]
+    public async Task ListPartSummaryAdmin_DataLocalizedContentType_TranslatesDisplayName()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        var model = new ListPartSummaryAdminViewModel
+        {
+            ContentItem = new ContentItem { ContentItemId = "blog", ContentType = "Blog" },
+            ContainedContentTypes = ["BlogPost"],
+            ContainedContentTypeDefinitions = [new ContentTypeDefinition("BlogPost", "Blog Post")],
+        };
+
+        var html = await RenderAsync(context, "OrchardCore.Lists", "ListPartSummaryAdmin", model, dataLocalizer: CreateDataLocalizer("Content Types", "Blog Post", "Billet de blog"));
+        using var document = new HtmlParser().ParseDocument(html);
+
+        Assert.Equal("List Billet de blog Items", Assert.Single(document.QuerySelectorAll("a.btn")).TextContent);
+    }
+
+    private static IDataLocalizer CreateDataLocalizer(string context, string name, string translation)
+    {
+        var localizer = new Mock<IDataLocalizer>();
+        localizer.Setup(l => l[It.IsAny<string>(), It.IsAny<string>()])
+            .Returns((string n, string c) => new DataLocalizedString(c, n, n == name && c == context ? translation : n));
+
+        return localizer.Object;
+    }
+
     private static FeaturesViewModel CreateFeaturesModel(string category)
         => new()
         {
@@ -239,7 +295,7 @@ public class LocalizedViewEncodingTests
             ],
         };
 
-    private static async Task<string> RenderAsync(SiteContext context, string module, string viewName, object model, string resource = null, string translation = null)
+    private static async Task<string> RenderAsync(SiteContext context, string module, string viewName, object model, string resource = null, string translation = null, IDataLocalizer dataLocalizer = null)
     {
         var html = string.Empty;
         await context.UsingTenantScopeAsync(async scope =>
@@ -258,7 +314,7 @@ public class LocalizedViewEncodingTests
             var httpContext = SiteContext.HttpContextAccessor.HttpContext;
             var services = httpContext.RequestServices;
             var endpoint = httpContext.GetEndpoint();
-            httpContext.RequestServices = new LocalizedViewServiceProvider(scope.ServiceProvider, localizer.Object);
+            httpContext.RequestServices = new LocalizedViewServiceProvider(scope.ServiceProvider, localizer.Object, dataLocalizer);
             httpContext.SetEndpoint(new Endpoint(_ => Task.CompletedTask, new EndpointMetadataCollection(), "Localized view test"));
 
             try
@@ -289,9 +345,21 @@ public class LocalizedViewEncodingTests
         return html;
     }
 
-    private sealed class LocalizedViewServiceProvider(IServiceProvider services, IViewLocalizer localizer) : IServiceProvider
+    private sealed class LocalizedViewServiceProvider(IServiceProvider services, IViewLocalizer localizer, IDataLocalizer dataLocalizer) : IServiceProvider
     {
         public object GetService(Type serviceType)
-            => serviceType == typeof(IViewLocalizer) ? localizer : services.GetService(serviceType);
+        {
+            if (serviceType == typeof(IViewLocalizer))
+            {
+                return localizer;
+            }
+
+            if (serviceType == typeof(IDataLocalizer) && dataLocalizer is not null)
+            {
+                return dataLocalizer;
+            }
+
+            return services.GetService(serviceType);
+        }
     }
 }

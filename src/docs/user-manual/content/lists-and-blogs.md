@@ -30,7 +30,7 @@ A site set up with the **Blog** recipe has a ready-made list:
 ![The items of the blog, with the Create Blog Post button](images/blog-items.webp)
 
 1. Open **Content → Content Items**.
-2. On the row of the list (for example your blog), click **List ... Items** (for example **List BlogPost Items**), or **List Items** when the list holds several types.
+2. On the row of the list (for example your blog), click **List ... Items** (for example **List Blog Post Items**), or **List Items** when the list holds several types.
 
 On a Blog site, click **Blog** at the top of the admin menu instead.
 

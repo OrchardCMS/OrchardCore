@@ -96,6 +96,9 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
 
             model.ContentItem = listPart.ContentItem;
             model.ContainedContentTypes = listPartSettings?.ContainedContentTypes ?? Array.Empty<string>();
+            model.ContainedContentTypeDefinitions = listPartSettings is null
+                ? []
+                : (await GetContainedContentTypesAsync(listPartSettings)).ToArray();
         })
         .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:4")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:4");

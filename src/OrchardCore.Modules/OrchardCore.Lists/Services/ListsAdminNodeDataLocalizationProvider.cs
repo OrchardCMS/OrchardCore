@@ -19,7 +19,7 @@ public class ListsAdminNodeDataLocalizationProvider : AdminNodeDataLocalizationP
         {
             var context = DataLocalizationContext.AdminMenu(m.Name);
 
-            return m.MenuItems.OfType<ListsAdminNode>()
+            return GetNodes<ListsAdminNode>(m)
                 .Select(n => new DataLocalizedString(context, n.ContentType, string.Empty));
         });
     }

@@ -13,6 +13,11 @@ msgstr ""
 
 #. Setup recipes: Blog
 msgctxt "data:Admin Menus:Admin menus"
+msgid "Article"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
 msgid "Blog"
 msgstr ""
 
@@ -23,7 +28,22 @@ msgstr ""
 
 #. Setup recipes: Blog
 msgctxt "data:Admin Menus:Admin menus"
+msgid "Content Items"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
 msgid "Main Menu"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Page"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Taxonomy"
 msgstr ""
 
 #. Setup recipes: Blog
