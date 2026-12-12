@@ -138,6 +138,7 @@ Admin menu providers, including content-type admin menu nodes, require both `Orc
 
 - **Context**: `Admin Menus` or `Admin Menus:{menuName}`
 - **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show All Content Types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content Localization](../ContentLocalization/README.md)
+- **Renaming a menu**: The `MenuName` of the items of a menu is set to the name of the menu each time it is saved, by the admin or by the `AdminMenu` recipe step. When the name changes, the translations of the site move from the context of the previous name to the one of the new name, or are copied when another menu still has the previous name. A translation that the new context already has is kept. The name of the menu itself is a new string to translate, in the `Admin Menus` context. The default translations of PO files don't follow a renamed menu, as their context holds the name that the recipe gives to it
 
 ### Content Type Provider
 
@@ -314,6 +315,17 @@ public interface ITranslationsManager
     Task UpdateTranslationAsync(string name, IEnumerable<Translation> translations);
 }
 ```
+
+### IDataTranslationStore
+
+```csharp
+public interface IDataTranslationStore
+{
+    Task MoveContextAsync(string context, string newContext, bool keepOriginals = false);
+}
+```
+
+Use this service, defined in `OrchardCore.Abstractions`, in a module whose data localization contexts are built from a name that can change, to keep the translations of the site when it does. It is only registered when the Data Localization feature is enabled, so inject an `IEnumerable<IDataTranslationStore>` when the feature is optional.
 
 ## Caching
 

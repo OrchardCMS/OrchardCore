@@ -27,6 +27,7 @@ public class Startup : StartupBase
         services.AddLiquidFilter<DataLocalizationFilter>("d");
 
         services.AddScoped<TranslationsManager>();
+        services.AddScoped<IDataTranslationStore>(sp => sp.GetRequiredService<TranslationsManager>());
         services.AddRecipeExecutionStep<TranslationsStep>();
 
         services.AddDeployment<TranslationsDeploymentSource, TranslationsDeploymentStep, TranslationsDeploymentStepDriver>();
