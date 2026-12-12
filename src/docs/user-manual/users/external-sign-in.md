@@ -149,6 +149,7 @@ Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core s
 | Flow options | Tick the response type the provider expects, under **Code Authentication Flow** (**Use 'code' response type**, the usual choice), **Hybrid Authentication Flow** or **Implicit Authentication Flow**. |
 | **Client Secret** | The client secret from the provider, for the code and hybrid flows. |
 | **Response Mode** | How the provider returns the answer: `form_post` or `query`. |
+| **Pushed Authorization** | Whether the sign-in request is sent to the provider first (PAR). **Use if available** is the default; it does so when the provider supports it. Choose **Disable** if every sign-in fails with an error about the pushed authorization, or **Require** to refuse providers without it. |
 | **Advanced Parameters** | Extra name and value pairs sent to the provider with each sign-in request. Click **Add a parameter** to add a row. |
 
 ## Decide what happens at the first sign-in

@@ -314,6 +314,7 @@ Available settings are:
     - Use `id_token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_tokenExample>)
     - Use `id_token token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_token-tokenExample>)
 - Client Secret: It is used with one of the 'confidential' flows, code or hybrid.
+- Pushed Authorization: Whether a pushed authorization request (PAR, see <https://datatracker.ietf.org/doc/html/rfc9126>) is sent before the user is redirected to the identity provider. `UseIfAvailable` (the default) uses PAR when the provider advertises a PAR endpoint, `Disable` never uses it, and `Require` fails the sign-in when the provider doesn't support it. Disable it when the provider's PAR endpoint doesn't work.
 
 A sample of OpenID Connect Client Settings recipe step:
 
@@ -328,7 +329,8 @@ A sample of OpenID Connect Client Settings recipe step:
       "Scopes": "email phone",
       "ResponseMode": "form_post",
       "ResponseType": "code id_token",
-      "ClientSecret": "secret"
+      "ClientSecret": "secret",
+      "PushedAuthorizationBehavior": "UseIfAvailable"
 }
 ```
 
