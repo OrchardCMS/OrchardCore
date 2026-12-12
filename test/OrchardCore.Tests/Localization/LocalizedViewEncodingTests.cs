@@ -43,7 +43,7 @@ public class LocalizedViewEncodingTests
 
         var model = new Shape();
         model.Properties["ContentItem"] = new ContentItem { Author = "admin" };
-        model.Metadata.DisplayType = "SummaryAdmin";
+        model.Metadata.DisplayType = OrchardCoreConstants.DisplayType.SummaryAdmin;
 
         var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsMeta_SummaryAdmin", model, "Author", translation);
         using var document = new HtmlParser().ParseDocument(html);
