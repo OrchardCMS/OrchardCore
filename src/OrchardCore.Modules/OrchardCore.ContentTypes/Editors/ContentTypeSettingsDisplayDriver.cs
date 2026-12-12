@@ -97,27 +97,62 @@ public sealed class ContentTypeSettingsDisplayDriver : ContentTypeDefinitionDisp
     {
         if (options.ShowVersionable)
         {
-            context.Builder.Versionable(model.Versionable);
+            if (model.Versionable)
+            {
+                context.Builder.Versionable();
+            }
+            else
+            {
+                context.Builder.NotVersionable();
+            }
         }
 
         if (options.ShowCreatable)
         {
-            context.Builder.Creatable(model.Creatable);
+            if (model.Creatable)
+            {
+                context.Builder.Creatable();
+            }
+            else
+            {
+                context.Builder.NotCreatable();
+            }
         }
 
         if (options.ShowSecurable)
         {
-            context.Builder.Securable(model.Securable);
+            if (model.Securable)
+            {
+                context.Builder.Securable();
+            }
+            else
+            {
+                context.Builder.NotSecurable();
+            }
         }
 
         if (options.ShowListable)
         {
-            context.Builder.Listable(model.Listable);
+            if (model.Listable)
+            {
+                context.Builder.Listable();
+            }
+            else
+            {
+                context.Builder.NotListable();
+            }
         }
 
         if (options.ShowDraftable)
         {
-            context.Builder.Draftable(model.Draftable);
+            if (model.Draftable)
+            {
+                context.Builder.Draftable();
+            }
+            else
+            {
+                context.Builder.NotDraftable();
+            }
         }
     }
 
