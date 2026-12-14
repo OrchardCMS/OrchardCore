@@ -17,7 +17,6 @@ using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Infrastructure.Entities;
-using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Models;
