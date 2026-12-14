@@ -1,4 +1,3 @@
-using OrchardCore.DisplayManagement.Manifest;
 using OrchardCore.Environment.Extensions;
 
 namespace OrchardCore.Themes.Models;
@@ -23,21 +22,12 @@ public class ThemeEntry
     public ThemeEntry(IExtensionInfo extensionInfo)
     {
         Extension = extensionInfo;
-
-        var baseTheme = (extensionInfo?.Manifest?.ModuleInfo as ThemeAttribute)?.BaseTheme;
-        BaseTheme = string.IsNullOrWhiteSpace(baseTheme) ? null : baseTheme;
     }
 
     /// <summary>
     /// The theme's extension info.
     /// </summary>
     public IExtensionInfo Extension { get; set; }
-
-    /// <summary>
-    /// The id of the theme this theme is built on (<c>BaseTheme</c> in its manifest), or <see langword="null"/> when it
-    /// has none, e.g. "TheAdmin" for an admin theme built on TheAdmin.
-    /// </summary>
-    public string BaseTheme { get; set; }
 
     /// <summary>
     /// Boolean value indicating whether the theme is enabled.

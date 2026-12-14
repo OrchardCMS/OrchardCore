@@ -595,14 +595,18 @@ public sealed class AdminSchemeTests
     [InlineData("theadmin", "TheAdmin", true, true)]
     [InlineData("TheTheme", "TheAdmin", true, false)]
     [InlineData("TheAdmin", "TheAdmin", false, false)]
-    // An admin theme built on TheAdmin is in use: TheAdmin's shapes are there, and its card has the button.
+    // The cards of the themes built on TheAdmin, at any depth, have the button too.
+    [InlineData("DerivedAdmin", "TheAdmin", true, true)]
+    [InlineData("NestedAdmin", "TheAdmin", true, true)]
+    // An admin theme built on TheAdmin is in use: TheAdmin's shapes are there.
     [InlineData("TheAdmin", "DerivedAdmin", true, true)]
-    // A theme built on TheAdmin adds the button to its own card with a driver of its own.
-    [InlineData("DerivedAdmin", "DerivedAdmin", true, false)]
-    [InlineData("DerivedAdmin", "TheAdmin", true, false)]
+    [InlineData("DerivedAdmin", "DerivedAdmin", true, true)]
+    [InlineData("TheAdmin", "NestedAdmin", true, true)]
+    [InlineData("DerivedAdmin", "DerivedAdmin", false, false)]
     // Another admin theme is in use: TheAdmin's shapes, the button's included, are not there.
     [InlineData("TheAdmin", "AdminThemeSample", true, false)]
-    public async Task SchemesButton_RendersOnlyOnTheCardOfTheAdmin_WhileItsShapesAreThere_ForUsersWhoCanApplyThemes(string themeId, string currentThemeId, bool authorized, bool rendered)
+    [InlineData("DerivedAdmin", "AdminThemeSample", true, false)]
+    public async Task SchemesButton_RendersOnTheCardsOfTheAdminAndThemesBuiltOnIt_WhileItsShapesAreThere_ForUsersWhoCanApplyThemes(string themeId, string currentThemeId, bool authorized, bool rendered)
     {
         var authorizationService = new Mock<IAuthorizationService>();
         authorizationService
@@ -621,12 +625,15 @@ public sealed class AdminSchemeTests
         var themeManager = new Mock<IThemeManager>();
         themeManager.Setup(x => x.GetThemeAsync()).ReturnsAsync(currentTheme.Object);
 
-        // "DerivedAdmin" is an admin theme built on TheAdmin.
+        // "DerivedAdmin" is an admin theme built on TheAdmin, and "NestedAdmin" one built on "DerivedAdmin".
         var theAdminFeature = new Mock<IFeatureInfo>();
         theAdminFeature.SetupGet(x => x.Id).Returns("TheAdmin");
+        var derivedAdminFeature = new Mock<IFeatureInfo>();
+        derivedAdminFeature.SetupGet(x => x.Id).Returns("DerivedAdmin");
         var extensionManager = new Mock<IExtensionManager>();
         extensionManager.Setup(x => x.GetFeatureDependencies(It.IsAny<string>())).Returns([]);
         extensionManager.Setup(x => x.GetFeatureDependencies("DerivedAdmin")).Returns([theAdminFeature.Object]);
+        extensionManager.Setup(x => x.GetFeatureDependencies("NestedAdmin")).Returns([theAdminFeature.Object, derivedAdminFeature.Object]);
 
         var driver = Assert.IsAssignableFrom<DisplayDriver<ThemeEntry>>(Activator.CreateInstance(driverType, authorizationService.Object, httpContextAccessor, themeManager.Object, extensionManager.Object));
 
