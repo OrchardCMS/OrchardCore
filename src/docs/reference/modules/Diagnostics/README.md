@@ -38,3 +38,10 @@ To illustrate, if you want to alter the view of the `403 (Forbidden)` page using
 ```
 <h2 class="text-danger">{{ "You do not have access permission to this page." | t }}</h2>
 ```
+
+## Video
+
+This video customizes the Not Found and error pages.
+
+<!-- video:diagnostics-error-pages -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f173AUT0wJM" title="Error Pages: Customize Not Found and Error Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

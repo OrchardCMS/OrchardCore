@@ -467,3 +467,8 @@ This video defines content types in code, with migrations and recipes.
 
 <!-- video:content-definitions-in-code -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NvF7c7HLinc" title="Content Definitions in Code: Migrations and Recipes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

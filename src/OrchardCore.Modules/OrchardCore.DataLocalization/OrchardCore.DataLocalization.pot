@@ -16,14 +16,15 @@ msgctxt "OrchardCore.DataLocalization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.DataLocalization.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.DataLocalization.Controllers.AdminController"
 msgid "Translations saved successfully."
+msgstr ""
+
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: DataLocalizationLocalizationSources.cs
@@ -31,13 +32,9 @@ msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Internationalization"
 msgstr ""
 
-#: Deployment/AllDataTranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.AllDataTranslationsDeploymentStepDriver"
-msgid "Dynamic data translations"
-msgstr ""
-
-#: Deployment/TranslationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataLocalization.Deployment.TranslationsDeploymentStepDriver"
+#. Card name.
+#: DataLocalizationLocalizationSources.cs
+msgctxt "OrchardCore.DataLocalization.DataLocalizationLocalizationSources"
 msgid "Translations"
 msgstr ""
 
@@ -104,16 +101,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "Original"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

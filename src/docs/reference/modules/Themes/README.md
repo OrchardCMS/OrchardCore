@@ -304,3 +304,8 @@ This video changes the look of your site by choosing a theme.
 
 <!-- video:themes-choose -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gi1KWyaQ7mI" title="Themes: Change the Look of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows a coming soon page while you build your site.
+
+<!-- video:build-a-coming-soon-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/UDUaR46vPZ4" title="Launch a Coming Soon Page While You Build Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

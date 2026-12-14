@@ -4,6 +4,8 @@ description: See the recipes your site offers, know what the built-in ones do, a
 technical_manual:
   - reference/modules/Recipes/README.md
   - getting-started/starter-recipes.md
+  - reference/modules/OpenApi/README.md
+  - reference/modules/Media/MediaGallery.md
 ---
 
 # Recipes
@@ -21,11 +23,27 @@ A recipe is a file that changes a site in one go: it can turn on features, add c
 
 ## Find a recipe
 
-Open **Tools → Recipes**. The recipes are grouped under the name of the feature or theme that ships them, and each one shows its name, its tags and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
+Open **Tools → Recipes**. The recipes are grouped under a header with the name of the feature or theme that ships them, and each one shows its name and a short description. Type in **Search** to filter the list by recipe name or group name. The layout button switches between the list and grid views, see [Finding your way](../getting-started/finding-your-way.md).
 
 ![The Recipes list](images/recipes.webp)
 
 The page lists the recipes of every module and theme of your installation, even when the feature or theme isn't turned on. It doesn't list setup recipes, nor recipes marked as hidden.
+
+## See the details of a recipe
+
+1. Open **Tools → Recipes** and find the recipe.
+2. Click its name, or anywhere on its row but its **Run** button.
+
+A card opens beside the list, or over it on a small screen, with:
+
+- its tags and description,
+- under **Technical details**, its **Name**, which other recipes use to run it and which you can copy, the feature or theme it's **Shipped by**, and its **Categories**, **Version**, **Author** and **Website**.
+
+![The details of the Media API — Standalone external app recipe beside the recipes list, with its tags and technical details](images/recipe-details.webp)
+
+Hide the card with its **Hide** button, or with the Esc key.
+
+Some recipes contain values that must match your site before they run, such as its address in the OpenAPI and Media API recipes. Ask your developer to adapt them first: the technical documentation of these recipes says what to change.
 
 ## Run a recipe
 

@@ -131,6 +131,11 @@ Results expire from the default in-memory storage after 30 minutes. A process re
 
 YesSql timings are produced only for database work executed through the tenant's wrapped YesSql connection. Shape timings appear only for shapes rendered through Orchard Core display management. Other data-access libraries and rendering pipelines need their own instrumentation.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tFLZ4Ha7PZE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video finds what makes a page slow with the Mini Profiler.
+
+<!-- video:mini-profiler -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vKBbZ6mAe28" title="Mini Profiler: Find What Makes a Page Slow" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

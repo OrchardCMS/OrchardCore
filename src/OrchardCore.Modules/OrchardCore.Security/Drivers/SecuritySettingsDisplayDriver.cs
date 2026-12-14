@@ -8,6 +8,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Security.Options;
 using OrchardCore.Security.Settings;
 using OrchardCore.Security.ViewModels;
@@ -25,8 +26,6 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
     private readonly SecuritySettings _securitySettings;
     private readonly INotifier _notifier;
 
-    internal readonly IStringLocalizer S;
-
     internal readonly IHtmlLocalizer H;
 
     protected override string SettingsGroupId
@@ -38,8 +37,7 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
         IAuthorizationService authorizationService,
         IOptionsSnapshot<SecuritySettings> securitySettings,
         INotifier notifier,
-        IHtmlLocalizer<SecuritySettingsDisplayDriver> htmlLocalizer,
-        IStringLocalizer<SecuritySettingsDisplayDriver> stringLocalizer)
+        IHtmlLocalizer<SecuritySettingsDisplayDriver> htmlLocalizer)
     {
         _shellReleaseManager = shellReleaseManager;
         _httpContextAccessor = httpContextAccessor;
@@ -47,7 +45,6 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
         _securitySettings = securitySettings.Value;
         _notifier = notifier;
         H = htmlLocalizer;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, SecuritySettings settings, BuildEditorContext context)
@@ -84,21 +81,21 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
         }
 
         var contentSecurityPolicyShapeResult = Initialize<SecuritySettingsViewModel>("ContentSecurityPolicySettings_Edit", PopulateContentSecurityPolicy)
-            .Location(l => l.Zone("Content", "2").Tab("Content Security Policy", "5").Card(S["General"], "10"))
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.ContentSecurityPolicy, "5").Card(CommonLocalizationSources.General, "10"))
             .OnGroup(SettingsGroupId);
 
         var contentSecurityPolicyDirectivesShapeResult = Initialize<SecuritySettingsViewModel>("ContentSecurityPolicySettings_Edit__Directives", PopulateContentSecurityPolicy)
-            .Location(l => l.Zone("Content", "2.1").Tab("Content Security Policy", "5").Card(S["Directives"], "20"))
+            .Location(l => l.Zone("Content", "2.1").Tab(SecurityLocalizationSources.ContentSecurityPolicy, "5").Card(SecurityLocalizationSources.Directives, "20"))
             .OnGroup(SettingsGroupId);
 
         var permissionsPolicyShapeResult = Initialize<SecuritySettingsViewModel>("PermissionsPolicySettings_Edit", model
             => model.PermissionsPolicy = currentSettings.PermissionsPolicy)
-            .Location(l => l.Zone("Content", "2").Tab("Permissions Policy", "10").Card(S["Features"], "10"))
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.PermissionsPolicy, "10").Card(SecurityLocalizationSources.Features, "10"))
             .OnGroup(SettingsGroupId);
 
         var referrerPolicyShapeResult = Initialize<SecuritySettingsViewModel>("ReferrerPolicySettings_Edit", model
             => model.ReferrerPolicy = currentSettings.ReferrerPolicy)
-            .Location(l => l.Zone("Content", "2").Tab("Referrer Policy", "15").Card(S["Policy"], "10"))
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.ReferrerPolicy, "15").Card(SecurityLocalizationSources.Policy, "10"))
             .OnGroup(SettingsGroupId);
 
         return Combine(contentSecurityPolicyShapeResult, contentSecurityPolicyDirectivesShapeResult, permissionsPolicyShapeResult, referrerPolicyShapeResult);

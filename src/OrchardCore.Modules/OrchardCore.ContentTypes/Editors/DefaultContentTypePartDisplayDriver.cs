@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentTypes.ViewModels;
@@ -6,6 +5,7 @@ using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Editors;
 
@@ -22,16 +22,12 @@ internal sealed class DefaultContentTypePartDisplayDriver : ContentTypePartDefin
     private readonly IThemeManager _themeManager;
     private readonly IShapeTableManager _shapeTableManager;
 
-    internal readonly IStringLocalizer S;
-
     public DefaultContentTypePartDisplayDriver(
         IThemeManager themeManager,
-        IShapeTableManager shapeTableManager,
-        IStringLocalizer<DefaultContentTypePartDisplayDriver> stringLocalizer)
+        IShapeTableManager shapeTableManager)
     {
         _themeManager = themeManager;
         _shapeTableManager = shapeTableManager;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> EditAsync(ContentTypePartDefinition model, BuildEditorContext context)
@@ -84,6 +80,6 @@ internal sealed class DefaultContentTypePartDisplayDriver : ContentTypePartDefin
             model.TypePartDefinition = typePartDefinition;
             model.EditorShapes = editorShapes;
             model.DisplayShapes = displayShapes;
-        }).Location(l => l.Zone("Header", "1").Card(S["General"], "10"));
+        }).Location(l => l.Zone("Header", "1").Card(CommonLocalizationSources.General, "10"));
     }
 }
