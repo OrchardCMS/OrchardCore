@@ -168,3 +168,13 @@ This video adds OpenID Connect applications and scopes.
 
 <!-- video:openid-applications-scopes -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pk4EjS09Atg" title="OpenID Connect Applications and Scopes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video protects your APIs by validating OpenID Connect tokens.
+
+<!-- video:openid-token-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7FoqN91h4fE" title="OpenID Connect Token Validation: Protect Your APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps the signing and encryption keys of OpenID Connect as secrets.
+
+<!-- video:openid-secrets -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-jL4PsIxIfk" title="OpenID Connect Signing and Encryption Keys as Secrets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

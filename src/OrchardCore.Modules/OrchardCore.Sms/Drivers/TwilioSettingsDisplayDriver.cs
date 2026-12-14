@@ -64,7 +64,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
             model.PhoneNumber = settings.PhoneNumber;
             model.AccountSID = settings.AccountSID;
             model.AuthToken = SecretInputViewModel.Create(settings.AuthToken, settings.AuthTokenSecretName);
-        }).Location(l => l.Zone("Content", "5").Tab(S["Twilio"]).Card(S["Twilio provider"], "10"))
+        }).Location(l => l.Zone("Content", "5").Tab(SmsLocalizationSources.Twilio).Card(SmsLocalizationSources.TwilioProvider, "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, SmsPermissions.ManageSmsSettings), this)
         .OnGroup(SettingsGroupId);
     }

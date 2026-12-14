@@ -23,11 +23,6 @@ msgstr ""
 
 #: Activities/NotifyUserTaskActivity.cs
 msgctxt "OrchardCore.Notifications.Activities.NotifyUserTaskActivity"
-msgid "Done"
-msgstr ""
-
-#: Activities/NotifyUserTaskActivity.cs
-msgctxt "OrchardCore.Notifications.Activities.NotifyUserTaskActivity"
 msgid "Failed"
 msgstr ""
 
@@ -68,11 +63,6 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Notifications.Controllers.AdminController"
-msgid "Remove"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Notifications.Controllers.AdminController"
 msgid "Unread"
 msgstr ""
 
@@ -104,26 +94,11 @@ msgctxt "OrchardCore.Notifications.Controllers.AdminController"
 msgid "{0} {1} unread successfully."
 msgstr ""
 
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Body"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "HTML Body field does not contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Notification"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Recipients"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(' ', subjectErrors)
@@ -166,14 +141,27 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskDisplayDriver"
 msgid "Please provide at least one username to notify."
 msgstr ""
 
-#: Drivers/UserNotificationPreferencesPartDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.UserNotificationPreferencesPartDisplayDriver"
-msgid "Notifications"
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Body"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Notification"
 msgstr ""
 
 #: NotificationsLocalizationSources.cs
 msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
 msgid "Notifications"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Recipients"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -358,11 +346,6 @@ msgstr ""
 
 #: Views/NotificationsActions_DetailAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
 msgid "Delete a notification"
 msgstr ""
 
@@ -373,27 +356,12 @@ msgstr ""
 
 #: Views/NotificationsActions_DetailAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
 msgid "Open"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "Yes"
 msgstr ""
 
 #: Views/NotificationsActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_SummaryAdmin"
 msgid "Mark as read"
-msgstr ""
-
-#: Views/NotificationsAdminList.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList"
-msgid "Actions"
 msgstr ""
 
 #: Views/NotificationsAdminList.cshtml
@@ -416,11 +384,6 @@ msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList"
 msgid "selected"
 msgstr ""
 
-#: Views/NotificationsAdminList.Fields.BulkActions.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList.Fields.BulkActions"
-msgid "Actions"
-msgstr ""
-
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
 msgid "Are you sure you to mark all notifications as read?"
@@ -428,22 +391,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Cancel"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
 msgid "Mark All as Read"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Ok"
 msgstr ""
 
 #. Format arguments: {0}: @item.Text.ToLower()
@@ -498,11 +446,6 @@ msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListFilters"
 msgid "Type"
 msgstr ""
 
-#: Views/NotificationsAdminListSearch.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListSearch"
-msgid "Search"
-msgstr ""
-
 #. Format arguments: {0}: count
 #: Views/NotificationsAdminListSummary.cshtml
 #, csharp-format
@@ -545,11 +488,6 @@ msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "Delete a notification"
 msgstr ""
 
@@ -560,22 +498,12 @@ msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "Unread a message"
 msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "View"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "Yes"
 msgstr ""
 
 #. Format arguments: {0}: Model.Notification.Summary

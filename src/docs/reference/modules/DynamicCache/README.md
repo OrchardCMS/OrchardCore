@@ -244,6 +244,11 @@ There are four options that can be configured for Dynamic Cache in the `General 
 - **Disabled**: Disables the Dynamic Cache feature.
 - **Enabled with cache debug mode**: Enables the Dynamic Cache feature and activates debug mode, which logs the cache context metadata on the page - as HTML comments - this is useful for troubleshooting cache-related issues.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Fx2e-Sy9FF8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video caches parts of a page with the dynamic cache.
+
+<!-- video:dynamic-cache -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7MslkEaF1uU" title="Dynamic Cache: Cache Parts of a Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

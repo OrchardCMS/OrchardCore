@@ -3,5 +3,13 @@
 
 @model ShapeViewModel<RecipeEntry>
 
-@* Plain text, like the title of a content item in the Manage Content list: a recipe has no edit screen. *@
-<span class="list-item-search-text">@Model.Value.DisplayName</span>
+@{
+    var entry = Model.Value;
+}
+
+@* The name opens the details of the recipe beside the list: its tags, description and technical details. *@
+<button type="button"
+        class="btn btn-link recipe-details-button list-item-search-text"
+        aria-controls="recipe-details"
+        aria-expanded="false"
+        data-recipe-key="@(entry.BasePath + "/" + entry.FileName)">@entry.DisplayName</button>

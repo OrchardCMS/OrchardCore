@@ -1,8 +1,8 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Markdown.Models;
 using OrchardCore.Markdown.ViewModels;
 
@@ -10,13 +10,6 @@ namespace OrchardCore.Markdown.Settings;
 
 public sealed class MarkdownBodyPartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDriver<MarkdownBodyPart>
 {
-    internal readonly IStringLocalizer S;
-
-    public MarkdownBodyPartSettingsDisplayDriver(IStringLocalizer<MarkdownBodyPartSettingsDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ContentTypePartDefinition contentTypePartDefinition, BuildEditorContext context)
     {
         return Initialize<MarkdownBodyPartSettingsViewModel>("MarkdownBodyPartSettings_Edit", model =>
@@ -24,7 +17,7 @@ public sealed class MarkdownBodyPartSettingsDisplayDriver : ContentTypePartDefin
             var settings = contentTypePartDefinition.GetSettings<MarkdownBodyPartSettings>();
 
             model.SanitizeHtml = settings.SanitizeHtml;
-        }).Location(l => l.Zone("Content", "20").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content", "20").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

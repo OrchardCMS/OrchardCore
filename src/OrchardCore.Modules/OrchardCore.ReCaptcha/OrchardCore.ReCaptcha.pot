@@ -13,11 +13,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ReCaptcha.AdminMenu"
-msgid "Settings"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReCaptcha.AdminMenu"
 msgid "reCaptcha"
 msgstr ""
 
@@ -31,8 +26,9 @@ msgctxt "OrchardCore.ReCaptcha.DeploymentStartup"
 msgid "ReCaptcha settings"
 msgstr ""
 
-#: Drivers/ReCaptchaSettingsDisplayDriver.cs
-msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaSettingsDisplayDriver"
+#. Card name.
+#: ReCaptchaLocalizationSources.cs
+msgctxt "OrchardCore.ReCaptcha.ReCaptchaLocalizationSources"
 msgid "Keys"
 msgstr ""
 
@@ -98,11 +94,6 @@ msgstr ""
 #: Workflows/ValidateReCaptchaTask.cs
 msgctxt "OrchardCore.ReCaptcha.Workflows.ValidateReCaptchaTask"
 msgid "Captcha validation failed. Try again."
-msgstr ""
-
-#: Workflows/ValidateReCaptchaTask.cs
-msgctxt "OrchardCore.ReCaptcha.Workflows.ValidateReCaptchaTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/ValidateReCaptchaTask.cs

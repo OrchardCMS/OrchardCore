@@ -7,6 +7,7 @@ using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentTypes.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Editors;
 
@@ -39,14 +40,14 @@ public sealed class ContentTypeSettingsDisplayDriver : ContentTypeDefinitionDisp
         var results = new List<IDisplayResult>
         {
             Initialize<ContentTypeSettingsViewModel>("ContentTypeSettings_Edit", model => PopulateViewModel(model, settings, options))
-                .Location(l => l.Zone("Content", "5").Card(S["General"], "10")),
+                .Location(l => l.Zone("Content", "5").Card(CommonLocalizationSources.General, "10")),
         };
 
         // The behavior card is only rendered when at least one of its options can be changed.
         if (options.ShowCreatable || options.ShowListable || options.ShowDraftable || options.ShowVersionable || options.ShowSecurable)
         {
             results.Add(Initialize<ContentTypeSettingsViewModel>("ContentTypeSettingsBehavior_Edit", model => PopulateViewModel(model, settings, options))
-                .Location(l => l.Zone("Content", "5").Card(S["Behavior"], "15")));
+                .Location(l => l.Zone("Content", "5").Card(ContentTypesLocalizationSources.Behavior, "15")));
         }
 
         return Combine(results);

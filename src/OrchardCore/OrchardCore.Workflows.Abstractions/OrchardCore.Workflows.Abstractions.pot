@@ -61,6 +61,12 @@ msgctxt "OrchardCore.Workflows.Activities.ActivityCategoryLocalizationSources"
 msgid "Validation"
 msgstr ""
 
+#. Workflow activity completion outcome, for example after a loop, email task or form validation task. Completion does not necessarily mean validation succeeded.
+#: Activities/ActivityOutcomeLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.Activities.ActivityOutcomeLocalizationSources"
+msgid "Done"
+msgstr ""
+
 #: Helpers/ActivityExtensions.cs
 msgctxt "OrchardCore.Workflows.Helpers.ActivityExtensions"
 msgid "Aborted"

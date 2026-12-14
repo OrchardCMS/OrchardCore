@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using Cysharp.Text;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DisplayManagement.Descriptors;
 
@@ -31,6 +33,24 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     public string Width { get; }
 
     /// <summary>
+    /// Gets the name the grouping is shown with: the untranslated source of a tab or card name that a driver declares,
+    /// whose translation is the caption when the group is rendered, or <see langword="null"/> when the name is a plain
+    /// string.
+    /// </summary>
+    /// <remarks>
+    /// The display name isn't part of the location string, so it is only kept when the grouping is created from it,
+    /// such as with <see cref="PlacementLocationBuilder.Tab(LocalizationSource, string)"/>.
+    /// </remarks>
+    [JsonIgnore]
+    public LocalizationSource DisplayName { get; }
+
+    /// <summary>
+    /// Gets whether the name is supplied by data, such as a placement rule or a content type, so that its caption can
+    /// be translated with data localization.
+    /// </summary>
+    public bool IsDataOwned { get; }
+
+    /// <summary>
     /// Gets whether this grouping metadata has a value.
     /// </summary>
     public bool HasValue => !string.IsNullOrEmpty(Name);
@@ -39,11 +59,35 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     /// Creates a new grouping metadata with parsed values.
     /// </summary>
     public GroupingMetadata(string name, string position = null, string width = null)
+        : this(name, position, width, displayName: null, isDataOwned: false)
+    {
+    }
+
+    /// <summary>
+    /// Creates a new tab or card grouping metadata named by an untranslated source, such as
+    /// <see cref="CommonLocalizationSources.General"/>. The value of the source is the name of the grouping, and its
+    /// translation is the caption.
+    /// </summary>
+    public GroupingMetadata(LocalizationSource name, string position = null)
+        : this(name?.Value, position, width: null, name, isDataOwned: false)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+    }
+
+    internal GroupingMetadata(string name, string position, string width, LocalizationSource displayName, bool isDataOwned)
     {
         Name = name;
         Position = position;
         Width = width;
+        DisplayName = displayName;
+        IsDataOwned = isDataOwned;
     }
+
+    /// <summary>
+    /// Returns a copy of this grouping metadata whose name is supplied by data.
+    /// </summary>
+    public GroupingMetadata AsDataOwned()
+        => !HasValue || IsDataOwned ? this : new(Name, Position, Width, DisplayName, isDataOwned: true);
 
     /// <summary>
     /// Parses a Tab or Card string into a <see cref="GroupingMetadata"/>.
@@ -133,13 +177,14 @@ public readonly struct GroupingMetadata : IEquatable<GroupingMetadata>
     }
 
     public bool Equals(GroupingMetadata other)
-        => Name == other.Name && Position == other.Position && Width == other.Width;
+        => Name == other.Name && Position == other.Position && Width == other.Width &&
+            DisplayName == other.DisplayName && IsDataOwned == other.IsDataOwned;
 
     public override bool Equals(object obj)
         => obj is GroupingMetadata other && Equals(other);
 
     public override int GetHashCode()
-        => HashCode.Combine(Name, Position, Width);
+        => HashCode.Combine(Name, Position, Width, DisplayName, IsDataOwned);
 
     public static bool operator ==(GroupingMetadata left, GroupingMetadata right)
         => left.Equals(right);

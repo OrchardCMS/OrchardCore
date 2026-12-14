@@ -5,6 +5,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Facebook.Widgets.Models;
 using OrchardCore.Liquid;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Facebook.Widgets.Settings;
 
@@ -26,7 +27,7 @@ public sealed class FacebookPluginPartSettingsDisplayDriver : ContentTypePartDef
         {
             model.FacebookPluginPartSettings = contentTypePartDefinition.GetSettings<FacebookPluginPartSettings>();
             model.Liquid = model.FacebookPluginPartSettings.Liquid;
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

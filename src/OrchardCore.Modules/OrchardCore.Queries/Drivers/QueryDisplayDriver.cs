@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Queries.ViewModels;
@@ -60,14 +61,14 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+            }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<EditQueryViewModel>("QuerySchema_Edit", model =>
             {
                 model.Name = query.Name;
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location(l => l.Zone("Content", "10").Card(S["GraphQL"], "30")),
+            }).Location(l => l.Zone("Content", "10").Card(QueriesLocalizationSources.GraphQL, "30")),
             Initialize<EditQueryViewModel>("Query_Fields_Buttons", model =>
             {
                 model.Name = query.Name;

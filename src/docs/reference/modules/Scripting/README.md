@@ -320,3 +320,8 @@ This video uses expressions, variables, branches and loops in a workflow.
 
 <!-- video:workflows-expressions-and-loops -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jcUHIQeiUR0" title="Workflows in Depth: Expressions, Variables, Branches and Loops" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses JavaScript in workflows and recipes.
+
+<!-- video:scripting-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iQoWH7hFu9Y" title="Scripting: JavaScript in Workflows and Recipes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

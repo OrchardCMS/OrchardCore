@@ -16,19 +16,9 @@ msgctxt "OrchardCore.Localization.AdminMenu"
 msgid "Localization"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Localization.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Drivers/LocalizationSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
 msgid "A culture is required"
-msgstr ""
-
-#: Drivers/LocalizationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
-msgid "Cultures"
 msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs
@@ -59,6 +49,12 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Localization.LocalizationDeploymentStartup"
 msgid "Exports the culture settings."
+msgstr ""
+
+#. Card name.
+#: LocalizationLocalizationSources.cs
+msgctxt "OrchardCore.Localization.LocalizationLocalizationSources"
+msgid "Cultures"
 msgstr ""
 
 #: Services/LocalizationJSLocalizer.cs

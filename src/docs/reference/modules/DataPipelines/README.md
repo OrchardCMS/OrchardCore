@@ -889,3 +889,30 @@ A module can export data incrementally to a system of its own, such as an analyt
 4. **The schedule**: a [workflow](#scheduling-runs) with a timer, and the Run Data Pipeline Task with **Skip when a run is already queued or running**.
 
 Users then choose the fields to export and rename them with **Select fields**, filter the rows with the filters of the source or with **Filter rows**, add [calculated fields](#writing-formulas), and follow each run, its rows and its errors in the [run history](#run-history). One run of a pipeline executes at a time, with the access of the user who published the pipeline, and the secrets of the destination are [encrypted](#secrets).
+
+## Videos
+
+This video moves and transforms your site's data with a data pipeline.
+
+<!-- video:data-pipelines-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SfQpvuozDJw" title="Data Pipelines: Move and Transform Your Site's Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content items to a CSV file.
+
+<!-- video:data-pipelines-export-csv -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOWHyGh3LYg" title="Data Pipelines: Export Content Items to a CSV File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video schedules pipeline runs and reads their history.
+
+<!-- video:data-pipelines-schedule-history -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_guef8lw1v4" title="Data Pipelines: Schedule Runs and Read the History" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video delivers pipeline files by link, email, FTP and SFTP.
+
+<!-- video:data-pipelines-destinations -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YRxPmuRFrR8" title="Data Pipelines: Deliver Files by Link, Email, FTP and SFTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exposes your module's data to data pipelines.
+
+<!-- video:data-sources-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YEozKEzJfz0" title="Data Sources: Expose Your Module's Data to Pipelines" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

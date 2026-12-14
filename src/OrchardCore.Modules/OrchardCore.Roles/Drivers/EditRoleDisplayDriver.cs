@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Roles.ViewModels;
 
 namespace OrchardCore.Roles.Drivers;
@@ -10,13 +10,6 @@ namespace OrchardCore.Roles.Drivers;
 /// </summary>
 internal sealed class EditRoleDisplayDriver : DisplayDriver<EditRoleViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public EditRoleDisplayDriver(IStringLocalizer<EditRoleDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditRoleViewModel model, BuildEditorContext context)
     {
         return Combine(
@@ -24,11 +17,11 @@ internal sealed class EditRoleDisplayDriver : DisplayDriver<EditRoleViewModel>
             {
                 m.Role = model.Role;
                 m.RoleDescription = model.RoleDescription;
-            }).Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+            }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
 
             // The permissions are posted as checkboxes that the controller reads from the form.
             Initialize<RolePermissionsViewModel>("RolePermissions_Edit", m => RolePermissionsEditor.Populate(model.Permissions, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Permissions"], "20")));
+                .Location(l => l.Zone("Content", "2").Card(RolesLocalizationSources.Permissions, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EditRoleViewModel model, UpdateEditorContext context)

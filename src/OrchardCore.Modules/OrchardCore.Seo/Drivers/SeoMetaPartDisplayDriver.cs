@@ -3,6 +3,7 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Seo.Models;
@@ -36,7 +37,7 @@ public sealed class SeoMetaPartDisplayDriver : ContentPartDisplayDriver<SeoMetaP
                 model.CustomMetaTags = JConvert.SerializeObject(part.CustomMetaTags, JOptions.CamelCaseIndented);
                 model.SeoMetaPart = part;
                 model.Settings = settings;
-            }).Location("Parts#SEO;50"),
+            }).Location(l => l.Zone("Parts").Tab(CommonLocalizationSources.Seo, "50")),
         };
 
         if (settings.DisplayOpenGraph)
@@ -47,7 +48,7 @@ public sealed class SeoMetaPartDisplayDriver : ContentPartDisplayDriver<SeoMetaP
                 model.OpenGraphTitle = part.OpenGraphTitle;
                 model.OpenGraphDescription = part.OpenGraphDescription;
                 model.SeoMetaPart = part;
-            }).Location("Parts#SEO;50%Open Graph;20"));
+            }).Location(l => l.Zone("Parts").Tab(CommonLocalizationSources.Seo, "50").Card(SeoLocalizationSources.OpenGraph, "20")));
         }
 
         if (settings.DisplayTwitter)
@@ -60,7 +61,7 @@ public sealed class SeoMetaPartDisplayDriver : ContentPartDisplayDriver<SeoMetaP
                 model.TwitterCreator = part.TwitterCreator;
                 model.TwitterSite = part.TwitterSite;
                 model.SeoMetaPart = part;
-            }).Location("Parts#SEO;50%Twitter;30"));
+            }).Location(l => l.Zone("Parts").Tab(CommonLocalizationSources.Seo, "50").Card(SeoLocalizationSources.Twitter, "30")));
         }
 
         if (settings.DisplayGoogleSchema)
@@ -69,7 +70,7 @@ public sealed class SeoMetaPartDisplayDriver : ContentPartDisplayDriver<SeoMetaP
             {
                 model.GoogleSchema = part.GoogleSchema;
                 model.SeoMetaPart = part;
-            }).Location("Parts#SEO;50%Google Schema;40"));
+            }).Location(l => l.Zone("Parts").Tab(CommonLocalizationSources.Seo, "50").Card(SeoLocalizationSources.GoogleSchema, "40")));
         }
 
         return Combine(results);

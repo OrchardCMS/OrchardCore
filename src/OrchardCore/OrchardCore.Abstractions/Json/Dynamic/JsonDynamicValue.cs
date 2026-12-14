@@ -480,7 +480,9 @@ public sealed class JsonDynamicValue : JsonDynamicBase, IComparable, IComparable
 
     public static explicit operator Uri?(JsonDynamicValue value)
     {
-        return new(value?._jsonValue?.GetValue<string>() ?? string.Empty);
+        var uri = value?._jsonValue?.GetValue<string>();
+
+        return string.IsNullOrEmpty(uri) ? null : new Uri(uri);
     }
 
     public static implicit operator JsonDynamicValue(bool value)

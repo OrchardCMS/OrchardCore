@@ -13,11 +13,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Layers.AdminMenu"
-msgid "Settings"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Layers.AdminMenu"
 msgid "Widgets"
 msgstr ""
 
@@ -73,21 +68,6 @@ msgctxt "OrchardCore.Layers.Controllers.LayerRuleController"
 msgid "The condition has validation errors."
 msgstr ""
 
-#: Deployment/AllLayersDeploymentStepDriver.cs
-msgctxt "OrchardCore.Layers.Deployment.AllLayersDeploymentStepDriver"
-msgid "Layers"
-msgstr ""
-
-#: Drivers/LayerEditDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerEditDisplayDriver"
-msgid "General"
-msgstr ""
-
-#: Drivers/LayerEditDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerEditDisplayDriver"
-msgid "Rules"
-msgstr ""
-
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Layer is missing field."
@@ -101,11 +81,6 @@ msgstr ""
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Zone is missing"
-msgstr ""
-
-#: Drivers/LayerSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerSiteSettingsDisplayDriver"
-msgid "Zones"
 msgstr ""
 
 #: GraphQL/LayerQueryObjectType.cs
@@ -158,6 +133,24 @@ msgctxt "OrchardCore.Layers.GraphQL.SiteLayersQuery"
 msgid "Site layers define the rules and zone placement for widgets."
 msgstr ""
 
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Layers"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Zones"
+msgstr ""
+
 #: Permissions.cs
 msgctxt "OrchardCore.Layers.Permissions"
 msgid "Manage layers"
@@ -179,11 +172,6 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Create"
 msgid "Create"
 msgstr ""
 
@@ -195,11 +183,6 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
 msgid "Widgets and Layers"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Cancel"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
@@ -216,17 +199,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Edit"
 msgid "Widgets and Layers"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Actions"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -237,11 +210,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Layers"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Name"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -270,11 +238,6 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "See documentation"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Select a layer to reveal its associated widgets."
 msgstr ""
 
@@ -291,6 +254,11 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Zones"
+msgstr ""
+
+#: Views/ContentsType_SummaryAdmin_NoLink.cshtml
+msgctxt "OrchardCore.Layers.Views.ContentsType_SummaryAdmin_NoLink"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Edit.cshtml
@@ -318,16 +286,6 @@ msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Thumbnail"
 msgid "Exports all layers."
 msgstr ""
 
-#: Views/Layer.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Layers.Views.Layer.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/Layer.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Layers.Views.Layer.Buttons.SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
 #. Format arguments: {0}: Model.Value.Name
 #: Views/Layer.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
@@ -338,11 +296,6 @@ msgstr ""
 #: Views/LayerGeneral.Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerGeneral.Edit"
 msgid "Description"
-msgstr ""
-
-#: Views/LayerGeneral.Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerGeneral.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/LayerMetadata.Edit.cshtml
@@ -377,11 +330,6 @@ msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/LayerRule/Create.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
 msgid "Create"
 msgstr ""
 
@@ -402,11 +350,6 @@ msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
 msgid "Widgets and Layers"
 msgstr ""
 
-#: Views/LayerRule/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Cancel"
-msgstr ""
-
 #. Format arguments: {0}: Model.Name
 #: Views/LayerRule/Edit.cshtml
 #, csharp-format
@@ -417,11 +360,6 @@ msgstr ""
 #: Views/LayerRule/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
 msgid "Edit Rule"
-msgstr ""
-
-#: Views/LayerRule/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Save"
 msgstr ""
 
 #: Views/LayerRule/Edit.cshtml
