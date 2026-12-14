@@ -37,7 +37,7 @@ internal sealed class AzureEmailIntegrationDisplayDriver : IntegrationProviderDi
             model.DefaultSender = settings.DefaultSender;
             model.ConnectionString = SecretInputViewModel.Create(settings.ConnectionString, settings.ConnectionStringSecretName);
             model.ConnectionStringSecretName = IntegrationSecretNames.Suggest(AzureEmailConstants.SecretNamePrefix, integration.Name, nameof(AzureEmailSettings.ConnectionString));
-        }).Location(l => l.Zone("Content", "5").Card(S["Azure Communication Services"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(EmailAzureLocalizationSources.AzureCommunicationServices, "10"));
 
     protected override async Task UpdateSettingsAsync(Integration integration, AzureEmailSettings settings, UpdateEditorContext context)
     {

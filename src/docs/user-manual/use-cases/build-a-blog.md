@@ -167,3 +167,10 @@ With a **Feed proxy Url**, the blog points readers to the feed service. **Disabl
 - Use a few broad categories and many specific tags.
 - Large images slow pages down. Resize photos before you upload them. The Blog recipe also adds a **banner** media profile (2048 x 600 pixels, cropped) that templates can use; see [Media settings](../media/media-settings.md).
 - To let someone write posts without publishing them, see [Set up content approval](content-approval.md).
+
+## Video
+
+This video builds a blog with posts, categories, tags and a menu.
+
+<!-- video:build-a-blog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

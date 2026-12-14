@@ -8,17 +8,18 @@ msgstr ""
 
 #: Drivers/ReCaptchaIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaIntegrationDisplayDriver"
-msgid "Keys"
-msgstr ""
-
-#: Drivers/ReCaptchaIntegrationDisplayDriver.cs
-msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaIntegrationDisplayDriver"
 msgid "The secret key is required."
 msgstr ""
 
 #: Drivers/ReCaptchaIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaIntegrationDisplayDriver"
 msgid "The site key is required."
+msgstr ""
+
+#. Card name.
+#: ReCaptchaLocalizationSources.cs
+msgctxt "OrchardCore.ReCaptcha.ReCaptchaLocalizationSources"
+msgid "Keys"
 msgstr ""
 
 #: Startup.cs

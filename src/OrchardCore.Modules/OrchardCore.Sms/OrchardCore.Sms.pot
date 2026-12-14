@@ -63,11 +63,6 @@ msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Message"
-msgstr ""
-
-#: Drivers/SmsTaskDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
 msgid "Message Body requires a value."
 msgstr ""
 
@@ -96,8 +91,15 @@ msgctxt "OrchardCore.Sms.Drivers.TwilioIntegrationDisplayDriver"
 msgid "Please provide a valid phone number."
 msgstr ""
 
-#: Drivers/TwilioIntegrationDisplayDriver.cs
-msgctxt "OrchardCore.Sms.Drivers.TwilioIntegrationDisplayDriver"
+#. Card name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
+msgid "Message"
+msgstr ""
+
+#. Card name.
+#: SmsLocalizationSources.cs
+msgctxt "OrchardCore.Sms.SmsLocalizationSources"
 msgid "Twilio account"
 msgstr ""
 

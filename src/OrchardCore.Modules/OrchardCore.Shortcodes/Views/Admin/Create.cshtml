@@ -1,4 +1,5 @@
 @model ShortcodeTemplateViewModel
+@using OrchardCore
 @using OrchardCore.DisplayManagement.Zones
 @inject IDisplayManager<ShortcodeDescriptor> ShortcodeDescriptorDisplayManager
 @{
@@ -42,7 +43,7 @@
         <div id="shortcodePreview" style="display: none;">
             @{
                 var descriptor = new ShortcodeDescriptor();
-                var shape = await ShortcodeDescriptorDisplayManager.BuildDisplayAsync(descriptor, null, "SummaryAdmin");
+                var shape = await ShortcodeDescriptorDisplayManager.BuildDisplayAsync(descriptor, null, OrchardCoreConstants.DisplayType.SummaryAdmin);
                 shape.Properties["Actions"] = null;
                 @await DisplayAsync(shape)
             }

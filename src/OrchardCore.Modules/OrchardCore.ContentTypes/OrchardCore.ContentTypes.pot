@@ -21,6 +21,36 @@ msgctxt "OrchardCore.ContentTypes.AdminMenu"
 msgid "Design"
 msgstr ""
 
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Behavior"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Content definitions"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Fields"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "GraphQL"
+msgstr ""
+
+#. Card name.
+#: ContentTypesLocalizationSources.cs
+msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
+msgid "Parts"
+msgstr ""
+
 #: ContentTypesLocalizationSources.cs
 msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
 msgid "Replace Content Definitions"
@@ -192,46 +222,6 @@ msgctxt "OrchardCore.ContentTypes.Controllers.AdminController"
 msgid "There are no fields."
 msgstr ""
 
-#: Deployment/ContentDefinitionDeploymentStepDriver.cs
-msgctxt "OrchardCore.ContentTypes.Deployment.ContentDefinitionDeploymentStepDriver"
-msgid "Content definitions"
-msgstr ""
-
-#: Deployment/DeleteContentDefinitionDeploymentStepDriver.cs
-msgctxt "OrchardCore.ContentTypes.Deployment.DeleteContentDefinitionDeploymentStepDriver"
-msgid "Content definitions"
-msgstr ""
-
-#: Deployment/ReplaceContentDefinitionDeploymentStepDriver.cs
-msgctxt "OrchardCore.ContentTypes.Deployment.ReplaceContentDefinitionDeploymentStepDriver"
-msgid "Content definitions"
-msgstr ""
-
-#: Drivers/AddPartsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.Drivers.AddPartsDisplayDriver"
-msgid "Parts"
-msgstr ""
-
-#: Editors/ContentPartFieldsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.Editors.ContentPartFieldsDisplayDriver"
-msgid "Fields"
-msgstr ""
-
-#: Editors/ContentTypeFieldsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.Editors.ContentTypeFieldsDisplayDriver"
-msgid "Fields"
-msgstr ""
-
-#: Editors/ContentTypePartsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.Editors.ContentTypePartsDisplayDriver"
-msgid "Parts"
-msgstr ""
-
-#: Editors/ContentTypeSettingsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.Editors.ContentTypeSettingsDisplayDriver"
-msgid "Behavior"
-msgstr ""
-
 #: Editors/ContentTypeSettingsDisplayDriver.cs
 msgctxt "OrchardCore.ContentTypes.Editors.ContentTypeSettingsDisplayDriver"
 msgid "The stereotype should be alphanumeric."
@@ -240,16 +230,6 @@ msgstr ""
 #: Editors/DefaultContentTypeDisplayDriver.cs
 msgctxt "OrchardCore.ContentTypes.Editors.DefaultContentTypeDisplayDriver"
 msgid "The Content Type name can't be empty."
-msgstr ""
-
-#: GraphQL/Drivers/GraphQLContentTypePartSettingsDriver.cs
-msgctxt "OrchardCore.ContentTypes.GraphQL.Drivers.GraphQLContentTypePartSettingsDriver"
-msgid "GraphQL"
-msgstr ""
-
-#: GraphQL/Drivers/GraphQLContentTypeSettingsDisplayDriver.cs
-msgctxt "OrchardCore.ContentTypes.GraphQL.Drivers.GraphQLContentTypeSettingsDisplayDriver"
-msgid "GraphQL"
 msgstr ""
 
 #. Format arguments: {0}: part.Name

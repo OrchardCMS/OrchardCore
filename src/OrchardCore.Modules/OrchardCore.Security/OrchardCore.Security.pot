@@ -18,21 +18,6 @@ msgstr ""
 
 #: Drivers/SecuritySettingsDisplayDriver.cs
 msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
-msgid "Directives"
-msgstr ""
-
-#: Drivers/SecuritySettingsDisplayDriver.cs
-msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
-msgid "Features"
-msgstr ""
-
-#: Drivers/SecuritySettingsDisplayDriver.cs
-msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
-msgid "Policy"
-msgstr ""
-
-#: Drivers/SecuritySettingsDisplayDriver.cs
-msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
 msgid "The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."
 msgstr ""
 
@@ -44,6 +29,42 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Security.SecurityDeploymentStartup"
 msgid "Security settings"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Content Security Policy"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Directives"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Features"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Permissions Policy"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Policy"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Referrer Policy"
 msgstr ""
 
 #: SecurityPermissions.cs

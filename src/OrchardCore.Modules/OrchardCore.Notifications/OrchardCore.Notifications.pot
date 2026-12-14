@@ -94,26 +94,11 @@ msgctxt "OrchardCore.Notifications.Controllers.AdminController"
 msgid "{0} {1} unread successfully."
 msgstr ""
 
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Body"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "HTML Body field does not contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Notification"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Recipients"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(' ', subjectErrors)
@@ -156,14 +141,27 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskDisplayDriver"
 msgid "Please provide at least one username to notify."
 msgstr ""
 
-#: Drivers/UserNotificationPreferencesPartDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.UserNotificationPreferencesPartDisplayDriver"
-msgid "Notifications"
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Body"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Notification"
 msgstr ""
 
 #: NotificationsLocalizationSources.cs
 msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
 msgid "Notifications"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Recipients"
 msgstr ""
 
 #: Views/Admin/Display.cshtml

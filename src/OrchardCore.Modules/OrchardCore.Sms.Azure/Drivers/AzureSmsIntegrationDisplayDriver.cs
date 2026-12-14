@@ -38,7 +38,7 @@ internal sealed class AzureSmsIntegrationDisplayDriver : IntegrationProviderDisp
             model.PhoneNumber = settings.PhoneNumber;
             model.ConnectionString = SecretInputViewModel.Create(settings.ConnectionString, settings.ConnectionStringSecretName);
             model.ConnectionStringSecretName = IntegrationSecretNames.Suggest(AzureSmsConstants.SecretNamePrefix, integration.Name, nameof(AzureSmsSettings.ConnectionString));
-        }).Location(l => l.Zone("Content", "5").Card(S["Azure Communication Services"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(SmsAzureLocalizationSources.AzureCommunicationServices, "10"));
 
     protected override async Task UpdateSettingsAsync(Integration integration, AzureSmsSettings settings, UpdateEditorContext context)
     {

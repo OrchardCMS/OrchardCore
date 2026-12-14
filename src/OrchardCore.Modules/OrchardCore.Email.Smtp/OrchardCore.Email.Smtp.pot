@@ -8,21 +8,6 @@ msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "Network delivery"
-msgstr ""
-
-#: Drivers/SmtpIntegrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "Pickup directory"
-msgstr ""
-
-#: Drivers/SmtpIntegrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "Sender"
-msgstr ""
-
-#: Drivers/SmtpIntegrationDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The Default Sender is a required field."
 msgstr ""
 
@@ -41,6 +26,24 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
 msgid "The {0} field is required."
+msgstr ""
+
+#. Card name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "Network delivery"
+msgstr ""
+
+#. Card name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "Pickup directory"
+msgstr ""
+
+#. Card name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "Sender"
 msgstr ""
 
 #: Services/DefaultSmtpEmailProvider.cs

@@ -59,11 +59,11 @@ internal sealed class SmtpIntegrationDisplayDriver : IntegrationProviderDisplayD
         // The cards of the delivery methods that aren't selected are hidden by the 'smtp-settings' script.
         return Combine(
             Initialize<SmtpSettingsViewModel>("SmtpSettings_Edit", Populate)
-                .Location(l => l.Zone("Content", "5").Card(S["Sender"], "10")),
+                .Location(l => l.Zone("Content", "5").Card(EmailSmtpLocalizationSources.Sender, "10")),
             Initialize<SmtpSettingsViewModel>("SmtpSettingsNetwork_Edit", Populate)
-                .Location(l => l.Zone("Content", "5").Card(S["Network delivery"], "20")),
+                .Location(l => l.Zone("Content", "5").Card(EmailSmtpLocalizationSources.NetworkDelivery, "20")),
             Initialize<SmtpSettingsViewModel>("SmtpSettingsPickupDirectory_Edit", Populate)
-                .Location(l => l.Zone("Content", "5").Card(S["Pickup directory"], "30")));
+                .Location(l => l.Zone("Content", "5").Card(EmailSmtpLocalizationSources.PickupDirectory, "30")));
     }
 
     protected override async Task UpdateSettingsAsync(Integration integration, SmtpSettings settings, UpdateEditorContext context)

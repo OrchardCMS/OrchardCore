@@ -606,3 +606,8 @@ This video writes a recipe with its steps, variables and content.
 
 <!-- video:recipes-write -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hVMj_NCehak" title="Write a Recipe: Steps, Variables and Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe step.
+
+<!-- video:recipe-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7s9VnL0rDbI" title="Write a Recipe Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

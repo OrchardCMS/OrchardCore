@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
@@ -10,16 +9,6 @@ namespace OrchardCore.ContentFields.Settings;
 
 public sealed class YoutubeFieldSettingsDriver : ContentPartFieldDefinitionDisplayDriver<YoutubeField>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public YoutubeFieldSettingsDriver(IStringLocalizer<YoutubeFieldSettingsDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ContentPartFieldDefinition partFieldDefinition, BuildEditorContext context)
     {
         return Initialize<YoutubeFieldSettings>("YoutubeFieldSetting_Edit", model =>
@@ -32,7 +21,7 @@ public sealed class YoutubeFieldSettingsDriver : ContentPartFieldDefinitionDispl
             model.Width = settings.Width != default ? settings.Width : 560;
             model.Required = settings.Required;
             model.Placeholder = settings.Placeholder;
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

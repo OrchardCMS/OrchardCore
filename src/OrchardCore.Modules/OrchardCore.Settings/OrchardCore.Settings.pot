@@ -21,11 +21,6 @@ msgctxt "OrchardCore.Settings.Controllers.AdminController"
 msgid "Site settings updated successfully."
 msgstr ""
 
-#: Deployment/SiteSettingsDeploymentStepDriver.cs
-msgctxt "OrchardCore.Settings.Deployment.SiteSettingsDeploymentStepDriver"
-msgid "Site settings"
-msgstr ""
-
 #: Startup.cs
 msgctxt "OrchardCore.Settings.DeploymentStartup"
 msgid "Debugging settings"
@@ -36,49 +31,9 @@ msgctxt "OrchardCore.Settings.DeploymentStartup"
 msgid "Exports the debugging settings."
 msgstr ""
 
-#: Drivers/DebugSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DebugSettingsDisplayDriver"
-msgid "Shapes"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Cache"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Dynamic cache"
-msgstr ""
-
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
 msgid "Enter at least one page size when page size selection is allowed."
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Pagination"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Regional settings"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Resources"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Scripts and stylesheets"
-msgstr ""
-
-#: Drivers/DefaultSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
-msgid "Site"
 msgstr ""
 
 #: Drivers/DefaultSiteSettingsDisplayDriver.cs
@@ -115,9 +70,63 @@ msgctxt "OrchardCore.Settings.Drivers.DefaultSiteSettingsDisplayDriver"
 msgid "The page size options must be less than or equal to {0}."
 msgstr ""
 
+#. Tab name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Cache"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Dynamic cache"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Pagination"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Regional settings"
+msgstr ""
+
+#. Tab name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Resources"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Scripts and stylesheets"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Shapes"
+msgstr ""
+
+#. Tab name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Site"
+msgstr ""
+
 #: SettingsLocalizationSources.cs
 msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
 msgid "Site Settings"
+msgstr ""
+
+#. Card name.
+#: SettingsLocalizationSources.cs
+msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
+msgid "Site settings"
 msgstr ""
 
 #: Views/DebugSettings.Edit.cshtml

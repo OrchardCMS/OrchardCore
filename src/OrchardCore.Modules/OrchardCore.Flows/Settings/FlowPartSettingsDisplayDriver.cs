@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
@@ -12,20 +11,12 @@ namespace OrchardCore.Flows.Settings;
 
 public sealed class FlowPartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDriver<FlowPart>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IContentDefinitionManager _contentDefinitionManager;
 
-    internal readonly IStringLocalizer S;
-
     public FlowPartSettingsDisplayDriver(
-        IContentDefinitionManager contentDefinitionManager,
-        IStringLocalizer<FlowPartSettingsDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IContentDefinitionManager contentDefinitionManager)
     {
-        _localizerFactory = localizerFactory;
         _contentDefinitionManager = contentDefinitionManager;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ContentTypePartDefinition contentTypePartDefinition, BuildEditorContext context)
@@ -42,7 +33,7 @@ public sealed class FlowPartSettingsDisplayDriver : ContentTypePartDefinitionDis
             {
                 model.ContentTypes.Add(contentTypeDefinition.Name, contentTypeDefinition.DisplayName);
             }
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

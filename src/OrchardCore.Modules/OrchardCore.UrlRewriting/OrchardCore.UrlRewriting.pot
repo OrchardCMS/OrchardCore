@@ -88,11 +88,6 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Redirect"
-msgstr ""
-
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
 msgid "Temporary Redirect (307)"
 msgstr ""
 
@@ -128,11 +123,6 @@ msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Rewrite"
-msgstr ""
-
-#: Drivers/UrlRewriteRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
 msgid "The Substitution URL Pattern is required."
 msgstr ""
 
@@ -144,6 +134,18 @@ msgstr ""
 #: Recipes/UrlRewritingStep.cs
 msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
 msgid "Unable to find a rule-source that can handle the source '{Source}'."
+msgstr ""
+
+#. Card name.
+#: UrlRewritingLocalizationSources.cs
+msgctxt "OrchardCore.UrlRewriting.UrlRewritingLocalizationSources"
+msgid "Redirect"
+msgstr ""
+
+#. Card name.
+#: UrlRewritingLocalizationSources.cs
+msgctxt "OrchardCore.UrlRewriting.UrlRewritingLocalizationSources"
+msgid "Rewrite"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName

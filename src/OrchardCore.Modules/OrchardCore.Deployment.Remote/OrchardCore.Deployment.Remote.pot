@@ -125,13 +125,9 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
 msgid "The url is mandatory."
 msgstr ""
 
-#: Drivers/EditRemoteClientDisplayDriver.cs
-msgctxt "OrchardCore.Deployment.Remote.Drivers.EditRemoteClientDisplayDriver"
-msgid "Credentials"
-msgstr ""
-
-#: Drivers/EditRemoteInstanceDisplayDriver.cs
-msgctxt "OrchardCore.Deployment.Remote.Drivers.EditRemoteInstanceDisplayDriver"
+#. Card name.
+#: DeploymentRemoteLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.Remote.DeploymentRemoteLocalizationSources"
 msgid "Credentials"
 msgstr ""
 

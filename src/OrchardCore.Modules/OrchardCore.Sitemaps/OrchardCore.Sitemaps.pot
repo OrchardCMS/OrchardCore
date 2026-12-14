@@ -116,16 +116,6 @@ msgctxt "OrchardCore.Sitemaps.Controllers.SourceController"
 msgid "The sitemap source has validation errors."
 msgstr ""
 
-#: Deployment/AllSitemapsDeploymentStepDriver.cs
-msgctxt "OrchardCore.Sitemaps.Deployment.AllSitemapsDeploymentStepDriver"
-msgid "Sitemaps"
-msgstr ""
-
-#: Drivers/CustomPathSitemapSourceDriver.cs
-msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
-msgid "Custom path"
-msgstr ""
-
 #. Format arguments: {0}: invalidCharactersForMessage
 #: Drivers/CustomPathSitemapSourceDriver.cs
 #, csharp-format
@@ -138,16 +128,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
 msgid "Your path is too long. The path can only be up to {0} characters."
-msgstr ""
-
-#: Drivers/SitemapIndexDisplayDriver.cs
-msgctxt "OrchardCore.Sitemaps.Drivers.SitemapIndexDisplayDriver"
-msgid "Sitemaps"
-msgstr ""
-
-#: Drivers/SitemapsRobotsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Sitemaps.Drivers.SitemapsRobotsSettingsDisplayDriver"
-msgid "Sitemaps"
 msgstr ""
 
 #. Format arguments: {0}: invalidCharactersForMessage
@@ -179,6 +159,18 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Services.SitemapHelperService"
 msgid "Your permalink must end with {0}."
+msgstr ""
+
+#. Card name.
+#: SitemapsLocalizationSources.cs
+msgctxt "OrchardCore.Sitemaps.SitemapsLocalizationSources"
+msgid "Custom path"
+msgstr ""
+
+#. Card name.
+#: SitemapsLocalizationSources.cs
+msgctxt "OrchardCore.Sitemaps.SitemapsLocalizationSources"
+msgid "Sitemaps"
 msgstr ""
 
 #: Views/Admin/Create.cshtml

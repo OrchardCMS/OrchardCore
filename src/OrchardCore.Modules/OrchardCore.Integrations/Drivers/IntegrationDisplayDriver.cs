@@ -1,10 +1,10 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Integrations.Models;
 using OrchardCore.Integrations.Services;
 using OrchardCore.Integrations.ViewModels;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Integrations.Drivers;
 
@@ -18,16 +18,12 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
     private readonly IIntegrationProviderManager _providerManager;
     private readonly IntegrationDefaults _defaults;
 
-    internal readonly IStringLocalizer S;
-
     public IntegrationDisplayDriver(
         IIntegrationProviderManager providerManager,
-        IntegrationDefaults defaults,
-        IStringLocalizer<IntegrationDisplayDriver> stringLocalizer)
+        IntegrationDefaults defaults)
     {
         _providerManager = providerManager;
         _defaults = defaults;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> DisplayAsync(Integration integration, BuildDisplayContext context)
@@ -91,7 +87,7 @@ internal sealed class IntegrationDisplayDriver : DisplayDriver<Integration>
             model.Name = integration.Name;
             model.IsEnabled = integration.IsEnabled;
             model.Provider = provider;
-        }).Location(l => l.Zone("Content", "1").Card(S["General"], "1"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "1"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(Integration integration, UpdateEditorContext context)

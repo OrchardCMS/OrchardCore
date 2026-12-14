@@ -40,7 +40,7 @@ internal sealed class TwilioIntegrationDisplayDriver : IntegrationProviderDispla
             model.AccountSID = settings.AccountSID;
             model.AuthToken = SecretInputViewModel.Create(settings.AuthToken, settings.AuthTokenSecretName);
             model.AuthTokenSecretName = IntegrationSecretNames.Suggest(TwilioConstants.SecretNamePrefix, integration.Name, nameof(TwilioSettings.AuthToken));
-        }).Location(l => l.Zone("Content", "5").Card(S["Twilio account"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(SmsLocalizationSources.TwilioAccount, "10"));
 
     protected override async Task UpdateSettingsAsync(Integration integration, TwilioSettings settings, UpdateEditorContext context)
     {

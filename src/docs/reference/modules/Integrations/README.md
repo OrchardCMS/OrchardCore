@@ -143,7 +143,7 @@ internal sealed class SendGridIntegrationDisplayDriver : IntegrationProviderDisp
         {
             model.ApiKey = SecretInputViewModel.Create(settings.ApiKey, settings.ApiKeySecretName);
             model.ApiKeySecretName = IntegrationSecretNames.Suggest("SendGrid", integration.Name, nameof(SendGridSettings.ApiKey));
-        }).Location(l => l.Zone("Content", "5").Card(S["SendGrid account"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(SendGridLocalizationSources.SendGridAccount, "10"));
 
     protected override async Task UpdateSettingsAsync(Integration integration, SendGridSettings settings, UpdateEditorContext context)
     {
@@ -162,7 +162,7 @@ internal sealed class SendGridIntegrationDisplayDriver : IntegrationProviderDisp
 }
 ```
 
-Override `EditSettingsAsync` instead of `EditSettings` when the editor needs asynchronous work. Validation errors are added to `context.Updater.ModelState`, e.g. `context.Updater.ModelState.AddModelError(Prefix, nameof(model.ApiKey), S["The API key is required."])`. The SMTP, Azure Communication Services and Twilio providers are written this way.
+Name cards with a `LocalizationSource`, such as a member of the module's `SendGridLocalizationSources` class, so the card keeps the same id in every culture, see [Translating tab and card names](../Placement/README.md#translating-tab-and-card-names). Override `EditSettingsAsync` instead of `EditSettings` when the editor needs asynchronous work. Validation errors are added to `context.Updater.ModelState`, e.g. `context.Updater.ModelState.AddModelError(Prefix, nameof(model.ApiKey), S["The API key is required."])`. The SMTP, Azure Communication Services and Twilio providers are written this way.
 
 Register it in the startup of the UI feature of the provider, not in the provider feature: `services.AddDisplayDriver<Integration, SendGridIntegrationDisplayDriver>()`. The SMTP, Azure Communication Services, Twilio and Google reCAPTCHA editors are registered this way.
 

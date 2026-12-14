@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Contents.Indexing;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Entities;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Mvc.ModelBinding;
@@ -58,7 +59,7 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
             model.StoreSourceData = metadata.StoreSourceData;
             model.AnalyzerName = metadata.AnalyzerName ?? ElasticsearchConstants.DefaultAnalyzer;
             model.Analyzers = _elasticsearchOptions.Analyzers.Select(x => new SelectListItem(x.Key, x.Key));
-        }).Location(l => l.Zone("Content", "5").Card(S["Index settings"], "30"));
+        }).Location(l => l.Zone("Content", "5").Card(ElasticsearchLocalizationSources.IndexSettings, "30"));
 
         var queryData = Initialize<ElasticsearchDefaultQueryViewModel>("ElasticsearchQuerySettings_Edit", model =>
         {
@@ -95,7 +96,7 @@ internal sealed class ElasticsearchIndexProfileDisplayDriver : DisplayDriver<Ind
                     }).OrderBy(x => x.Text)
                     .ToArray();
             }
-        }).Location(l => l.Zone("Content", "10").Card(S["Default query"], "40"));
+        }).Location(l => l.Zone("Content", "10").Card(ElasticsearchLocalizationSources.DefaultQuery, "40"));
 
         return Combine(data, queryData);
     }

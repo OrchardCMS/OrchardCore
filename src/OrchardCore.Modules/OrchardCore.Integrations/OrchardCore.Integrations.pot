@@ -126,21 +126,17 @@ msgctxt "OrchardCore.Integrations.Controllers.AdminController"
 msgid "Unable to find a provider named '{0}'."
 msgstr ""
 
-#: Deployment/AllIntegrationsDeploymentStepDriver.cs
-msgctxt "OrchardCore.Integrations.Deployment.AllIntegrationsDeploymentStepDriver"
-msgid "Integrations"
-msgstr ""
-
-#: Drivers/IntegrationDisplayDriver.cs
-msgctxt "OrchardCore.Integrations.Drivers.IntegrationDisplayDriver"
-msgid "General"
-msgstr ""
-
 #. Format arguments: {0}: item.Integration.Name; {1}: credential.DisplayName
 #: Drivers/IntegrationSecretMigrationDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Drivers.IntegrationSecretMigrationDisplayDriver"
 msgid "{0}: {1}"
+msgstr ""
+
+#. Card name.
+#: IntegrationsLocalizationSources.cs
+msgctxt "OrchardCore.Integrations.IntegrationsLocalizationSources"
+msgid "Integrations"
 msgstr ""
 
 #. Format arguments: {0}: providerName; {1}: name ?? id

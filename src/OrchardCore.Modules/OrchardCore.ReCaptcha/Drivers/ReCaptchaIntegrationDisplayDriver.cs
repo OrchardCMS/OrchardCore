@@ -34,7 +34,7 @@ internal sealed class ReCaptchaIntegrationDisplayDriver : IntegrationProviderDis
             model.SiteKey = settings.SiteKey;
             model.SecretKey = SecretInputViewModel.Create(settings.SecretKey, settings.SecretKeySecretName);
             model.SecretKeySecretName = IntegrationSecretNames.Suggest(ReCaptchaIntegrationConstants.SecretNamePrefix, integration.Name, nameof(ReCaptchaSettings.SecretKey));
-        }).Location(l => l.Zone("Content", "5").Card(S["Keys"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(ReCaptchaLocalizationSources.Keys, "10"));
 
     protected override async Task UpdateSettingsAsync(Integration integration, ReCaptchaSettings settings, UpdateEditorContext context)
     {

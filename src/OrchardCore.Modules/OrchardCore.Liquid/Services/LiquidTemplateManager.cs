@@ -102,11 +102,7 @@ public sealed class LiquidTemplateManager : ILiquidTemplateManager
             if (!_liquidViewParser.TryParse(source, out var parsed, out var error))
             {
                 // If the source string cannot be parsed, create a template that contains the parser errors
-                if (!_liquidViewParser.TryParse(error, out parsed, out _) &&
-                    !_liquidViewParser.TryParse("Liquid template parsing failed.", out parsed, out _))
-                {
-                    throw new InvalidOperationException("Unable to create a Liquid template for a parser error.");
-                }
+                parsed = new ParserErrorTemplate(error);
             }
 
             // Define a default sliding expiration to prevent the
@@ -133,5 +129,22 @@ public sealed class LiquidTemplateManager : ILiquidTemplateManager
         errors = [error];
 
         return success;
+    }
+
+    private sealed class ParserErrorTemplate : IFluidTemplate
+    {
+        private readonly string _error;
+
+        public ParserErrorTemplate(string error)
+        {
+            _error = error;
+        }
+
+        public ValueTask RenderAsync(IFluidOutput output, TextEncoder encoder, TemplateContext context)
+        {
+            output.Write(encoder.Encode(_error));
+
+            return output.FlushAsync();
+        }
     }
 }
