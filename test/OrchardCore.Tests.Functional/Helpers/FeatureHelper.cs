@@ -4,34 +4,45 @@ namespace OrchardCore.Tests.Functional.Helpers;
 
 public static class FeatureHelper
 {
-    public static async Task EnableFeatureAsync(this IPage page, string prefix, string featureName)
+    public static Task EnableFeatureAsync(this IPage page, string prefix, string featureName)
     {
-        await page.GotoAsync($"{prefix}/Admin/Features");
-        await ClickFeatureActionAsync(page, $"#btn-enable-{featureName.Replace('.', '_')}");
-
-        // The click submits a form; wait for the resulting navigation so a caller navigating
-        // away immediately afterwards cannot cancel the in-flight enable request.
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        return page.SetFeatureStateAsync(prefix, featureName, true);
     }
 
-    public static async Task DisableFeatureAsync(this IPage page, string prefix, string featureName)
+    public static Task DisableFeatureAsync(this IPage page, string prefix, string featureName)
     {
-        await page.GotoAsync($"{prefix}/Admin/Features");
-        await ClickFeatureActionAsync(page, $"#btn-disable-{featureName.Replace('.', '_')}");
-        await page.Locator("#modalOkButton").ClickAsync();
-        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        return page.SetFeatureStateAsync(prefix, featureName, false);
     }
 
-    // With the 'Menu' actions layout of the admin lists, the row actions are in a closed dropdown that is opened first.
-    private static async Task ClickFeatureActionAsync(IPage page, string selector)
+    /// <summary>
+    /// Returns the switch of a feature on the features page.
+    /// </summary>
+    public static ILocator FeatureToggle(this IPage page, string featureName)
     {
-        var action = page.Locator(selector);
-        var menu = page.Locator(".admin-list-actions-menu").Filter(new() { Has = action });
-        if (await menu.CountAsync() > 0 && !await action.IsVisibleAsync())
+        return page.Locator($"#feature-toggle-{featureName.Replace('.', '_')}");
+    }
+
+    private static async Task SetFeatureStateAsync(this IPage page, string prefix, string featureName, bool enabled)
+    {
+        await page.GotoAsync($"{prefix}/Admin/Features");
+
+        var toggle = page.FeatureToggle(featureName);
+
+        if (await toggle.IsCheckedAsync() == enabled)
         {
-            await menu.Locator(":scope > [data-bs-toggle='dropdown']").ClickAsync();
+            return;
         }
 
-        await action.ClickAsync();
+        // Turns the switch, saves, and confirms the changes in the dialog listing them.
+        await toggle.SetCheckedAsync(enabled);
+        await page.Locator("#features-save").ClickAsync();
+
+        // The save posts the form and redirects to the features page; wait for that page so a caller navigating
+        // away immediately afterwards cannot cancel the in-flight request.
+        await page.RunAndWaitForResponseAsync(
+            () => page.Locator("#modalOkButton").ClickAsync(),
+            response => response.Request.RedirectedFrom?.Method == "POST");
+
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
 }

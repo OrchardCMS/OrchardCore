@@ -3,7 +3,8 @@ using OrchardCore.Modules.Manifest;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
-    Version = ManifestConstants.OrchardCoreVersion
+    Version = ManifestConstants.OrchardCoreVersion,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/dashboard/"
 )]
 
 [assembly: Feature(

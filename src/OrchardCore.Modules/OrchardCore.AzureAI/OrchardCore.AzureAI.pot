@@ -11,6 +11,36 @@ msgctxt "OrchardCore.AzureAI.AdminMenu"
 msgid "Azure AI Search"
 msgstr ""
 
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Connection"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Indexing"
+msgstr ""
+
 #: Startup.cs
 msgctxt "OrchardCore.AzureAI.ContentsStartup"
 msgid "Content in Azure AI Search"
@@ -33,11 +63,6 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Connection"
-msgstr ""
-
-#: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
 msgid "Default"
 msgstr ""
 
@@ -56,31 +81,6 @@ msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
 msgid "Managed Identity"
 msgstr ""
 
-#: Drivers/AzureAISearchIndexDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexProfileDisplayDriver"
-msgid "Default query"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexProfileDisplayDriver"
-msgid "Index settings"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexRebuildDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexRebuildDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexResetDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexResetDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
 #: Drivers/AzureAISearchSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchSecretMigrationDisplayDriver"
 msgid "API key"
@@ -94,16 +94,6 @@ msgstr ""
 #: Drivers/AzureAISearchSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchSecretMigrationDisplayDriver"
 msgid "Azure AI Search: API key"
-msgstr ""
-
-#: Drivers/ContentPartFieldIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.ContentPartFieldIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
-#: Drivers/ContentTypePartIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.ContentTypePartIndexSettingsDisplayDriver"
-msgid "Indexing"
 msgstr ""
 
 #: Views/AzureAISearchContentIndexSettings.Edit.cshtml

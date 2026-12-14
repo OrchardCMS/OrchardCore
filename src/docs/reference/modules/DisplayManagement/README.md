@@ -213,3 +213,8 @@ This video customizes the display of one content type or one content item with s
 
 <!-- video:display-alternates -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NNNv1RErv2k" title="Shape Alternates: Customize the Display of One Type or One Item" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a content part with its display driver.
+
+<!-- video:content-part-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/HGpQ5-i4Dz4" title="Write a Content Part With a Display Driver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

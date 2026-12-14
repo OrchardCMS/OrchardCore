@@ -464,3 +464,13 @@ This video finds the content items of a term in Liquid templates and queries.
 
 <!-- video:taxonomies-query-content -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hwRD0KJ3e4o" title="Taxonomies in Code: Query Content Items by Term" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a blog with posts, categories, tags and a menu.
+
+<!-- video:build-a-blog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

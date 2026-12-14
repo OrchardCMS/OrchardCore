@@ -94,3 +94,10 @@ The site sends the message *This is a test SMS message.* to that number. When it
 - The **Two-Factor SMS Method** feature sends sign-in codes by text message. See [Login and registration](../users/login-and-registration.md).
 - [Notifications](../forms-and-automation/notifications.md): the **SMS Notifications** feature sends notifications to users by text message.
 - [Workflow activities](../forms-and-automation/workflow-activities.md#messaging): the **Send SMS** task sends a message to a **Phone Number**, with an optional sender number and a **Body**, all with Liquid support.
+
+## Video
+
+This video sets up an SMS provider and sends a test message.
+
+<!-- video:sms-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f_C50Hp40A8" title="SMS: Configure a Provider and Send a Test Message" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

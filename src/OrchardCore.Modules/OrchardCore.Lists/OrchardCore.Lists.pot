@@ -16,11 +16,6 @@ msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
 msgid "Invalid Content type provided."
 msgstr ""
 
-#: AdminNodes/ListsAdminNodeDriver.cs
-msgctxt "OrchardCore.Lists.AdminNodes.ListsAdminNodeDriver"
-msgid "Lists"
-msgstr ""
-
 #: GraphQL/ContainedInputObjectType.cs
 msgctxt "OrchardCore.Lists.GraphQL.ContainedInputObjectType"
 msgid "the content item id of the parent list of the content item to filter"
@@ -83,6 +78,12 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Lists.Handlers.ContainedPartHandler"
 msgid "The content item of type '{0}' must have a valid ListContentItemId as it is contained by a list."
+msgstr ""
+
+#. Card name.
+#: ListsLocalizationSources.cs
+msgctxt "OrchardCore.Lists.ListsLocalizationSources"
+msgid "Lists"
 msgstr ""
 
 #: RemotePublishing/MetaWeblogHandler.cs

@@ -16,6 +16,7 @@ using OrchardCore.Admin.Services;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Scope;
@@ -76,6 +77,7 @@ public sealed class Startup : StartupBase
         services.AddScoped(typeof(IAdminListItemDisplayManager<>), typeof(DefaultAdminListItemDisplayManager<>));
         services.AddScoped<AdminListLayoutResolver>();
         services.AddScoped<IAdminListColumnsBuilder, DefaultAdminListColumnsBuilder>();
+        services.ConfigureOptions<AdminCookieOptionsSetup>();
         services.AddScoped<AdminListLayoutPreference>();
 
         // The 'OrchardCore_Admin' section is deprecated and will be removed in a future major version, use 'Admin' instead.
@@ -86,6 +88,9 @@ public sealed class Startup : StartupBase
         services.Configure<AdminListOptions>(_configuration.GetSection("Admin:List"))
             .AddTransient<IConfigureOptions<AdminListOptions>, AdminListOptionsConfiguration>()
             .AddSignalOptionsChangeTokenSource<AdminListOptions>();
+
+        services.AddTransient<IConfigureOptions<NotifierOptions>, NotifierOptionsConfiguration>()
+            .AddSignalOptionsChangeTokenSource<NotifierOptions>();
     }
 
     public override void Configure(IApplicationBuilder builder, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

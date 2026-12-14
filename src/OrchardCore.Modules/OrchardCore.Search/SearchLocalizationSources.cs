@@ -12,4 +12,8 @@ internal static class SearchLocalizationSources
 {
     /// <summary>Gets the "Search Settings" text.</summary>
     public static readonly LocalizationSource SearchSettings = LocalizationSource.Create("Search Settings", typeof(SearchLocalizationSources));
+
+    /// <summary>The "Search page" card name.</summary>
+    public static readonly LocalizationSource SearchPage = LocalizationSource.Create("Search page", typeof(SearchLocalizationSources),
+        note: "Card name.");
 }

@@ -12,8 +12,6 @@ namespace OrchardCore.Settings.Drivers;
 
 public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     public const string GroupId = "general";
 
     private readonly IHttpContextAccessor _httpContextAccessor;
@@ -25,10 +23,8 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
         IShellReleaseManager shellReleaseManager,
-        IStringLocalizer<DefaultSiteSettingsDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<DefaultSiteSettingsDisplayDriver> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _shellReleaseManager = shellReleaseManager;
@@ -53,19 +49,19 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         var result = Combine(
             Initialize<SiteSettingsViewModel>("Settings_Edit__Site", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Site"], "10").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Site, "10").Card(CommonLocalizationSources.General, "10"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__TimeZone", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "2").Tab(S["Site"], "10").Card(S["Regional settings"], "20"))
+                .Location(l => l.Zone("Content", "2").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.RegionalSettings, "20"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Pagination", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "3").Tab(S["Site"], "10").Card(S["Pagination"], "30"))
+                .Location(l => l.Zone("Content", "3").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.Pagination, "30"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Resources", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Resources"], "20").Card(S["Scripts and stylesheets"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Resources, "20").Card(SettingsLocalizationSources.ScriptsAndStylesheets, "10"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Cache", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Cache"], "30").Card(S["Dynamic cache"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Cache, "30").Card(SettingsLocalizationSources.DynamicCache, "10"))
                 .OnGroup(GroupId)
         );
 

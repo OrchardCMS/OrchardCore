@@ -63,7 +63,7 @@ The search UI is rendered through shapes that you can override in your theme:
 
 Copy these templates into your theme to customize the markup. Result highlighting is provided when the underlying search provider returns highlights.
 
-## Video
+## Videos
 
 This video adds site search to your site.
 
@@ -74,3 +74,8 @@ This video sets the index, the fields and the results page of site search.
 
 <!-- video:search-settings -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/d3WzdaAHEw0" title="Site Search Settings: Index, Fields and Results Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

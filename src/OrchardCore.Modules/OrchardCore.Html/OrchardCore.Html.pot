@@ -16,19 +16,15 @@ msgctxt "OrchardCore.Html.GraphQL.HtmlBodyQueryObjectType"
 msgid "the HTML content"
 msgstr ""
 
-#: Settings/HtmlBodyPartMonacoEditorSettingsDriver.cs
-msgctxt "OrchardCore.Html.Settings.HtmlBodyPartMonacoEditorSettingsDriver"
+#. Card name.
+#: HtmlLocalizationSources.cs
+msgctxt "OrchardCore.Html.HtmlLocalizationSources"
 msgid "Editor"
 msgstr ""
 
 #: Settings/HtmlBodyPartMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.Html.Settings.HtmlBodyPartMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
-msgstr ""
-
-#: Settings/HtmlBodyPartTrumbowygEditorSettingsDriver.cs
-msgctxt "OrchardCore.Html.Settings.HtmlBodyPartTrumbowygEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/HtmlBodyPartTrumbowygEditorSettingsDriver.cs

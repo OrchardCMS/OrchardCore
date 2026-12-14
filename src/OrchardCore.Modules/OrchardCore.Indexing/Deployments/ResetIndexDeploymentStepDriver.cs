@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -12,12 +11,9 @@ public sealed class ResetIndexDeploymentStepDriver
 {
     private readonly IIndexProfileStore _store;
 
-    internal readonly IStringLocalizer S;
-
-    public ResetIndexDeploymentStepDriver(IIndexProfileStore store, IStringLocalizer<ResetIndexDeploymentStepDriver> stringLocalizer)
+    public ResetIndexDeploymentStepDriver(IIndexProfileStore store)
     {
         _store = store;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(ResetIndexDeploymentStep step, BuildDisplayContext context)
@@ -35,7 +31,7 @@ public sealed class ResetIndexDeploymentStepDriver
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.IndexNames;
             model.AllIndexNames = (await _store.GetAllAsync()).Select(x => x.Name).ToArray();
-        }).Location(l => l.Zone("Content").Card(S["Indexes"], "10"));
+        }).Location(l => l.Zone("Content").Card(IndexingLocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ResetIndexDeploymentStep step, UpdateEditorContext context)

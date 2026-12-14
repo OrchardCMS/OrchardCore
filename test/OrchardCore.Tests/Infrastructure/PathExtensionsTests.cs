@@ -2,6 +2,24 @@ namespace OrchardCore.Infrastructure.Tests;
 
 public class PathExtensionsTests
 {
+    [Fact]
+    public void ResolvePath_EmptyPath_ReturnsEmpty()
+    {
+        Assert.Equal(string.Empty, PathExtensions.ResolvePath(string.Empty));
+    }
+
+    [Fact]
+    public void IsOutsideOfBasePath_EmptyPaths_ThrowsArgumentException()
+    {
+        Assert.Throws<ArgumentException>(() => PathExtensions.IsOutsideOfBasePath(string.Empty, string.Empty));
+    }
+
+    [Fact]
+    public void IsOutsideOfBasePath_EmptyPath_ReturnsFalse()
+    {
+        Assert.False(PathExtensions.IsOutsideOfBasePath(Path.GetTempPath(), string.Empty));
+    }
+
     [Theory]
     [InlineData("safe-location")]
     [InlineData("safe/location/")]
