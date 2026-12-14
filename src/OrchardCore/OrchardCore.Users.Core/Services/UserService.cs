@@ -356,7 +356,19 @@ public sealed class UserService : IUserService
     {
         var registrationOptions = _registrationOptions.CurrentValue;
 
-        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) => report(key, message)), reportError, _logger);
+        var hasValidationErrors = false;
+
+        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) =>
+        {
+            hasValidationErrors = true;
+            report(key, message);
+        }), reportError, _logger);
+
+        // A registration rejected by a validation handler must not create the user.
+        if (hasValidationErrors)
+        {
+            return null;
+        }
 
         var user = await CreateUserAsync(new User
         {
