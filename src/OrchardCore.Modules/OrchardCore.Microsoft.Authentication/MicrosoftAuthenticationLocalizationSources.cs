@@ -12,4 +12,8 @@ internal static class MicrosoftAuthenticationLocalizationSources
 {
     /// <summary>Gets the "Microsoft Authentication" text.</summary>
     public static readonly LocalizationSource MicrosoftAuthentication = LocalizationSource.Create("Microsoft Authentication", typeof(MicrosoftAuthenticationLocalizationSources));
+
+    /// <summary>The "Application" card name.</summary>
+    public static readonly LocalizationSource Application = LocalizationSource.Create("Application", typeof(MicrosoftAuthenticationLocalizationSources),
+        note: "Card name.");
 }

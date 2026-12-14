@@ -160,3 +160,10 @@ namespace OrchardCore.Cms.Web
     }
 }
 ```
+
+## Video
+
+This video shows how shells and configuration set up each tenant.
+
+<!-- video:shells-and-configuration -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cx--9827VjM" title="Shells and Configuration: How Tenants Are Configured" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

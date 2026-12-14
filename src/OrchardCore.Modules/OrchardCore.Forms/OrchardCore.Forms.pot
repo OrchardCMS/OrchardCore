@@ -8,11 +8,6 @@ msgstr ""
 
 #: Activities/HttpRedirectToFormLocationTask.cs
 msgctxt "OrchardCore.Forms.Activities.HttpRedirectToFormLocationTask"
-msgid "Done"
-msgstr ""
-
-#: Activities/HttpRedirectToFormLocationTask.cs
-msgctxt "OrchardCore.Forms.Activities.HttpRedirectToFormLocationTask"
 msgid "Failed"
 msgstr ""
 
@@ -106,6 +101,30 @@ msgctxt "OrchardCore.Forms.Drivers.TextAreaPartDisplayDriver"
 msgid "The Rows field should be greater than or equal 1."
 msgstr ""
 
+#. Name of the HTML search input type in a form element type selector; not a command or search category.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources"
+msgid "Search"
+msgstr ""
+
+#. Tab name, of the rules that show or hide a form element.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources"
+msgid "Visibility Settings"
+msgstr ""
+
+#. Option to show a regular visible form label; not a validation or content editor mode.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources.LabelRendering"
+msgid "Standard"
+msgstr ""
+
+#. Option to show validation messages for a form element; not a label or content editor mode.
+#: FormsLocalizationSources.cs
+msgctxt "OrchardCore.Forms.FormsLocalizationSources.ValidationRendering"
+msgid "Standard"
+msgstr ""
+
 #: Services/FormsJSLocalizer.cs
 msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
 msgid "(Optional) The value to assign to the select field."
@@ -121,11 +140,6 @@ msgstr ""
 #: Services/FormsJSLocalizer.cs
 msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
 msgid "Add an option"
-msgstr ""
-
-#: Services/FormsJSLocalizer.cs
-msgctxt "OrchardCore.Forms.Services.FormsJSLocalizer"
-msgid "Cancel"
 msgstr ""
 
 #: Services/FormsJSLocalizer.cs
@@ -307,11 +321,6 @@ msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
-msgid "Standard"
-msgstr ""
-
-#: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
-msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
 msgid "The text to display in the label."
 msgstr ""
 
@@ -333,11 +342,6 @@ msgstr ""
 #: Views/Items/FormElementValidationPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementValidationPart.Fields.Edit"
 msgid "None"
-msgstr ""
-
-#: Views/Items/FormElementValidationPart.Fields.Edit.cshtml
-msgctxt "OrchardCore.Forms.Views.Items.FormElementValidationPart.Fields.Edit"
-msgid "Standard"
 msgstr ""
 
 #: Views/Items/FormElementValidationPart.Fields.Edit.cshtml
@@ -518,11 +522,6 @@ msgstr ""
 #: Views/Items/InputPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.InputPart.Fields.Edit"
 msgid "Reset"
-msgstr ""
-
-#: Views/Items/InputPart.Fields.Edit.cshtml
-msgctxt "OrchardCore.Forms.Views.Items.InputPart.Fields.Edit"
-msgid "Search"
 msgstr ""
 
 #: Views/Items/InputPart.Fields.Edit.cshtml
@@ -738,24 +737,9 @@ msgctxt "OrchardCore.Forms.Workflows.Activities.AddModelValidationErrorTask"
 msgid "Add Model Validation Error Task"
 msgstr ""
 
-#: Workflows/Activities/AddModelValidationErrorTask.cs
-msgctxt "OrchardCore.Forms.Workflows.Activities.AddModelValidationErrorTask"
-msgid "Done"
-msgstr ""
-
 #: Workflows/Activities/BindModelStateTask.cs
 msgctxt "OrchardCore.Forms.Workflows.Activities.BindModelStateTask"
 msgid "Bind Model State Task"
-msgstr ""
-
-#: Workflows/Activities/BindModelStateTask.cs
-msgctxt "OrchardCore.Forms.Workflows.Activities.BindModelStateTask"
-msgid "Done"
-msgstr ""
-
-#: Workflows/Activities/ValidateAntiforgeryTokenTask.cs
-msgctxt "OrchardCore.Forms.Workflows.Activities.ValidateAntiforgeryTokenTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/Activities/ValidateAntiforgeryTokenTask.cs
@@ -771,11 +755,6 @@ msgstr ""
 #: Workflows/Activities/ValidateAntiforgeryTokenTask.cs
 msgctxt "OrchardCore.Forms.Workflows.Activities.ValidateAntiforgeryTokenTask"
 msgid "Validate Antiforgery Token Task"
-msgstr ""
-
-#: Workflows/Activities/ValidateFormFieldTask.cs
-msgctxt "OrchardCore.Forms.Workflows.Activities.ValidateFormFieldTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/Activities/ValidateFormFieldTask.cs

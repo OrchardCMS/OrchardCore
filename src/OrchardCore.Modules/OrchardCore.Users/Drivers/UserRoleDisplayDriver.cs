@@ -22,8 +22,6 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
     private readonly INotifier _notifier;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     internal readonly IHtmlLocalizer H;
 
     public UserRoleDisplayDriver(
@@ -33,8 +31,7 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
         IHttpContextAccessor httpContextAccessor,
         INotifier notifier,
         IAuthorizationService authorizationService,
-        IHtmlLocalizer<UserRoleDisplayDriver> htmlLocalizer,
-        IStringLocalizer<UserRoleDisplayDriver> stringLocalizer)
+        IHtmlLocalizer<UserRoleDisplayDriver> htmlLocalizer)
     {
         _userManager = userManager;
         _roleService = roleService;
@@ -43,7 +40,6 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
         _notifier = notifier;
         _authorizationService = authorizationService;
         H = htmlLocalizer;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(User user, BuildDisplayContext context)
@@ -94,7 +90,7 @@ public sealed class UserRoleDisplayDriver : DisplayDriver<User>
 
             model.Roles = roleEntries.OrderBy(role => role.Role).ToArray();
         })
-        .Location(l => l.Zone("Content", "1.10").Card(S["Roles"], "30"));
+        .Location(l => l.Zone("Content", "1.10").Card(UsersLocalizationSources.Roles, "30"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(User user, UpdateEditorContext context)

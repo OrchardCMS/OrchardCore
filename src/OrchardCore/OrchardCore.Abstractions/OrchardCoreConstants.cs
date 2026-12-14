@@ -113,6 +113,8 @@ public static class OrchardCoreConstants
         /// The display type for admin rows rendered in columns, with shapes placed directly in column zones.
         /// </summary>
         public const string SummaryAdminGrid = "SummaryAdminGrid";
+
+        public const string Thumbnail = "Thumbnail";
     }
 
     public static class Security

@@ -122,3 +122,10 @@ If only one store is available, the screen says *There is no other writable stor
 
 !!! note
     Moving deletes the secret from the source with that store's normal delete. Copies in database backups or in the vault's deleted-items retention are not erased. If old copies must stop working, change the credential with the service that issued it.
+
+## Video
+
+This video stores passwords and API keys safely as secrets.
+
+<!-- video:secrets-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6e4X3KDbogs" title="Secrets: Store Passwords and API Keys Safely" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

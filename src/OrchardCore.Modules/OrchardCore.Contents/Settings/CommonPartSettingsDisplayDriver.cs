@@ -1,22 +1,15 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.Contents.Models;
 using OrchardCore.Contents.ViewModels;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Lists.Settings;
 
 public sealed class CommonPartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDriver<CommonPart>
 {
-    internal readonly IStringLocalizer S;
-
-    public CommonPartSettingsDisplayDriver(IStringLocalizer<CommonPartSettingsDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ContentTypePartDefinition contentTypePartDefinition, BuildEditorContext context)
     {
         return Initialize<CommonPartSettingsViewModel>("CommonPartSettings_Edit", model =>
@@ -24,7 +17,7 @@ public sealed class CommonPartSettingsDisplayDriver : ContentTypePartDefinitionD
             var settings = contentTypePartDefinition.GetSettings<CommonPartSettings>();
             model.DisplayDateEditor = settings.DisplayDateEditor;
             model.DisplayOwnerEditor = settings.DisplayOwnerEditor;
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

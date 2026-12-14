@@ -510,3 +510,13 @@ This video keeps sign-in tickets on the server with the authentication ticket st
 
 <!-- video:users-ticket-store -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/X1TKmwKmo3g" title="Authentication Ticket Store: Keep Sign-In Tickets on the Server" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses the events, the retention and the user events of the audit trail.
+
+<!-- video:audit-trail-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/USRg14mPtHI" title="Audit Trail Settings: Events, Retention and User Events" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets users sign in with accounts from other services.
+
+<!-- video:external-login-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rdvzMqmB2g8" title="External Login: Let Users Sign In With Other Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

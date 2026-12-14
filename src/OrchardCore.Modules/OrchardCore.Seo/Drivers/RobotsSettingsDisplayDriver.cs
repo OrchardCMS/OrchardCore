@@ -19,7 +19,6 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
     private readonly INotifier _notifier;
 
     internal readonly IHtmlLocalizer H;
-    internal readonly IStringLocalizer S;
 
     protected override string SettingsGroupId
         => SeoConstants.RobotsSettingsGroupId;
@@ -29,8 +28,7 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
         IAuthorizationService authorizationService,
         IStaticFileProvider staticFileProvider,
         INotifier notifier,
-        IHtmlLocalizer<RobotsSettingsDisplayDriver> htmlLocalizer,
-        IStringLocalizer<RobotsSettingsDisplayDriver> stringLocalizer)
+        IHtmlLocalizer<RobotsSettingsDisplayDriver> htmlLocalizer)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
@@ -38,7 +36,6 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
         _notifier = notifier;
 
         H = htmlLocalizer;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, RobotsSettings settings, BuildEditorContext context)
@@ -62,7 +59,7 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
             model.AllowAllAgents = settings.AllowAllAgents;
             model.DisallowAdmin = settings.DisallowAdmin;
             model.AdditionalRules = settings.AdditionalRules;
-        }).Location(l => l.Zone("Content", "5").Card(S["Rules"], "10"))
+        }).Location(l => l.Zone("Content", "5").Card(SeoLocalizationSources.Rules, "10"))
         .OnGroup(SettingsGroupId);
     }
 

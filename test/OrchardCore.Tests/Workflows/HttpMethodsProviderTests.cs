@@ -40,6 +40,14 @@ public class HttpMethodsProviderTests
     }
 
     [Fact]
+    public void DeserializeRequestData_EmptyForm_ReturnsEmptyObject()
+    {
+        var (engine, scope) = CreateScope(PostForm([]));
+
+        Assert.Equal("{}", engine.Evaluate(scope, "return JSON.stringify(deserializeRequestData());"));
+    }
+
+    [Fact]
     public void DeserializeRequestData_ReturnsTheSameValuesAsQueryString()
     {
         var (engine, scope) = CreateScope(Get("?name=jane&tag=a&tag=b"));

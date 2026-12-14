@@ -87,3 +87,10 @@ When you change a key, change it on both sites.
 
 !!! example "See it in practice"
     [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+
+## Video
+
+This video sends a deployment plan straight to another site.
+
+<!-- video:deployment-remote -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SWhrx2FB9bM" title="Remote Deployment: Send a Plan Straight to Another Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

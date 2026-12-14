@@ -192,8 +192,7 @@ public class SettingsAuthorizationTests
         => new(
             CreateHttpContextAccessor(),
             CreateAuthorizationService(SettingsPermissions.ManageDebuggingSettings, granted),
-            Mock.Of<IOptionsUpdateNotifier>(),
-            new StringLocalizer<DebugSettingsDisplayDriver>(new NullStringLocalizerFactory()));
+            Mock.Of<IOptionsUpdateNotifier>());
 
     private static HttpContextAccessor CreateHttpContextAccessor()
         => new HttpContextAccessor

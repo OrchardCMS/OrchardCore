@@ -144,3 +144,10 @@ The screens of the admin itself come in a language once IT installs its translat
 - Translate the home page first: the culture picker and **Homepage redirect** depend on it.
 - Choose addresses that show the language, such as `/fr/...`, so visitors and search engines can tell the versions apart.
 - Translations are separate content items: publishing, unpublishing or deleting one doesn't change the others.
+
+## Video
+
+This video builds a multilingual site with cultures, translations and a culture picker.
+
+<!-- video:build-a-multilingual-site -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

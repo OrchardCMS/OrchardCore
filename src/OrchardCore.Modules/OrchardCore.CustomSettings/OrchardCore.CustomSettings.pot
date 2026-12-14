@@ -6,18 +6,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.CustomSettings.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: CustomSettingsLocalizationSources.cs
 msgctxt "OrchardCore.CustomSettings.CustomSettingsLocalizationSources"
 msgid "Custom Settings"
 msgstr ""
 
-#: Deployment/CustomSettingsDeploymentStepDriver.cs
-msgctxt "OrchardCore.CustomSettings.Deployment.CustomSettingsDeploymentStepDriver"
+#. Card name.
+#: CustomSettingsLocalizationSources.cs
+msgctxt "OrchardCore.CustomSettings.CustomSettingsLocalizationSources"
 msgid "Custom settings"
 msgstr ""
 

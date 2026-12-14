@@ -1,7 +1,7 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DataPipelines.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DataPipelines.Drivers;
 
@@ -10,20 +10,13 @@ namespace OrchardCore.DataPipelines.Drivers;
 /// </summary>
 internal sealed class DataPipelineCreateDisplayDriver : DisplayDriver<DataPipelineCreateViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public DataPipelineCreateDisplayDriver(IStringLocalizer<DataPipelineCreateDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(DataPipelineCreateViewModel model, BuildEditorContext context)
     {
         return Initialize<DataPipelineCreateViewModel>("DataPipelineCreateGeneral_Edit", m =>
         {
             m.Name = model.Name;
             m.Description = model.Description;
-        }).Location(l => l.Zone("Content", "1").Card(S["General"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(DataPipelineCreateViewModel model, UpdateEditorContext context)

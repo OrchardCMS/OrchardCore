@@ -11,7 +11,7 @@
 @{
     var widgetTemplatePlaceholderId = Html.Id("widgetTemplatePlaceholder");
     var htmlFieldPrefix = ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix;
-    var contentTypesStringified = string.Join(";", Model.ContainedContentTypeDefinitions);
+    var contentTypesStringified = string.Join(";", Model.ContainedContentTypeDefinitions.Select(x => x.Name));
     var parentContentType = Model.BagPart.ContentItem.ContentType;
     string partName = ((dynamic)Model).Metadata.Name;
     var totalItems = Model.ContainedContentTypeDefinitions.Count();

@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
@@ -64,19 +65,19 @@ public sealed class OpenIdClientSettingsDisplayDriver : SiteDisplayDriver<OpenId
 
         return Combine(
             Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "2").Card(S["General"], "10"))
+                .Location(l => l.Zone("Content", "2").Card(CommonLocalizationSources.General, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__CodeFlow", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "2.1").Card(S["Code flow"], "20"))
+                .Location(l => l.Zone("Content", "2.1").Card(OpenIdLocalizationSources.CodeFlow, "20"))
                 .OnGroup(SettingsGroupId),
             Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__HybridFlow", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "2.2").Card(S["Hybrid flow"], "30"))
+                .Location(l => l.Zone("Content", "2.2").Card(OpenIdLocalizationSources.HybridFlow, "30"))
                 .OnGroup(SettingsGroupId),
             Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__ImplicitFlow", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "2.3").Card(S["Implicit flow"], "40"))
+                .Location(l => l.Zone("Content", "2.3").Card(OpenIdLocalizationSources.ImplicitFlow, "40"))
                 .OnGroup(SettingsGroupId),
             Initialize<OpenIdClientSettingsViewModel>("OpenIdClientSettings_Edit__Advanced", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "2.4").Card(S["Advanced"], "50"))
+                .Location(l => l.Zone("Content", "2.4").Card(OpenIdLocalizationSources.Advanced, "50"))
                 .OnGroup(SettingsGroupId)
         );
     }

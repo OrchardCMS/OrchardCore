@@ -26,6 +26,10 @@ const userPreferencesLoader = () => {
                 if (adminPreferences.leftSidebarCompact) {
                     document.body.classList.add('left-sidebar-compact');
                 }
+                // The whole width the user picked in the top bar (contentWidth.ts), before the page is drawn.
+                if (adminPreferences.contentFluid) {
+                    document.body.classList.add('ta-content-fluid');
+                }
             } catch (error) {
                 console.error('Error while loading user preferences:', error);
             }

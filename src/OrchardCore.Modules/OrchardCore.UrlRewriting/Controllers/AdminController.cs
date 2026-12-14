@@ -22,6 +22,8 @@ namespace OrchardCore.UrlRewriting.Controllers;
 [Admin("UrlRewriting/{action}/{id?}", "UrlRewriting{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
     private readonly IDisplayManager<RewriteRule> _rewriteRuleDisplayManager;
@@ -49,8 +51,10 @@ public sealed class AdminController : Controller
         IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _rewriteRuleDisplayManager = rewriteRuleDisplayManager;
         _authorizationService = authorizationService;
         _notifier = notifier;
@@ -84,7 +88,7 @@ public sealed class AdminController : Controller
 
         model.Options.BulkActions =
         [
-            new SelectListItem(S["Delete"], nameof(RewriteRuleAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(RewriteRuleAction.Remove)),
         ];
 
         // The AdminList shape renders the rules with the configured layout (List, Grid, ...).

@@ -156,7 +156,8 @@ Register the named client in the host as shown in [Azure Key Vault Store](#azure
 
 1. Navigate to **Admin → Tools → Features**
 2. Search for "Secrets"
-3. Click **Enable** on the "Secrets" feature
+3. Turn on the switch of the "Secrets" feature
+4. Click **Apply**, then **Apply and Restart**
 
 ![Enabling the Secrets feature](images/features-secrets.webp)
 
@@ -1457,6 +1458,18 @@ For production environments, consider Azure Key Vault for:
 4. **Audit access**: Enable logging to track who accesses secrets
 5. **Principle of least privilege**: Grant only necessary permissions to users and services
 6. **Configure Data Protection**: Always configure key persistence for production deployments
+
+## Videos
+
+This video stores passwords and API keys safely as secrets.
+
+<!-- video:secrets-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6e4X3KDbogs" title="Secrets: Store Passwords and API Keys Safely" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video offers secret inputs in the settings of your own module.
+
+<!-- video:secrets-in-your-module -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0xHGH85UjSE" title="Secrets in Your Module: Offer Secret Inputs in Your Settings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Related Issues
 

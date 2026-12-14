@@ -75,3 +75,10 @@ For more granular isolation, you can configure a separate container for each ten
     Only the default Liquid filters and tags are available during parsing of the Liquid template. Extra filters like `slugify` will not be available.
 
 Refer also to the [Configuration Section](../Configuration/README.md).
+
+## Video
+
+This video shares data protection keys across several servers.
+
+<!-- video:data-protection -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z-nS-gUqUFI" title="Data Protection Keys: Share Them Across Servers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

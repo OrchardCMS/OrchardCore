@@ -9,6 +9,7 @@ using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.ViewModels;
 using OrchardCore.RateLimits;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.RateLimits;
 
@@ -205,7 +206,8 @@ public class AdminControllerTests
             Options.Create(new RateLimiterSourceOptions()),
             Mock.Of<IStringLocalizerFactory>(),
             Mock.Of<IStringLocalizer<AdminController>>(),
-            Mock.Of<IHtmlLocalizer<AdminController>>())
+            Mock.Of<IHtmlLocalizer<AdminController>>(),
+            new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext
             {

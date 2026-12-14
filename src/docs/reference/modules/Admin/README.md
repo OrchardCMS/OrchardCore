@@ -541,12 +541,14 @@ Most lists share their first and last columns, so `AdminListColumns` declares th
 
 ### Row actions
 
-The `Actions` and `ActionsMenu` zones of a row are rendered by the `AdminListActions` shape in the layout selected under **Settings → Admin → Actions layout**. `AdminSettings.ActionsLayout` is a nullable `AdminListActionsLayout` enum. Select **Use configuration default** to clear the override and inherit `AdminListOptions.DefaultActionsLayout`. Exactly two layouts are supported:
+The `Actions` and `ActionsMenu` zones of a row are rendered by the `AdminListActions` shape in the layout selected under **Settings → Admin → Appearance → Actions layout**. `AdminSettings.ActionsLayout` is a nullable `AdminListActionsLayout` enum. Select **Use configuration default** to clear the override and inherit `AdminListOptions.DefaultActionsLayout`. Exactly two layouts are supported:
 
 | Layout    | Description                                                                                                   |
 | --------- | ------------------------------------------------------------------------------------------------------------- |
 | `Buttons` | The default. The shapes of the `Actions` zone as buttons, followed by an "Actions" dropdown for `ActionsMenu`. |
 | `Menu`    | A single dropdown opened by an ellipsis button, holding the `Actions` shapes (restyled as menu items) and the `ActionsMenu` shapes. |
+
+In TheAdmin, dropdown actions such as **Localizations** expand inside the containing menu. Opening or closing a submenu keeps the containing menu open; selecting an action or dismissing the containing menu closes its submenus.
 
 Row templates render it with `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`, which creates the shape with its properties rather than through the dynamic `New`, since it is rendered once per row. The `Grid` layout renders it in the `Actions` column, so the actions layout applies to every list layout. The alternates are `AdminListActions__{Layout}`, `AdminListActions__{ListName}` and `AdminListActions__{ListName}__{Layout}`. Themes can override the Buttons or Menu templates, including per list, but option shapes do not register additional choices. For example, override the Buttons presentation to render icon buttons without adding a third selectable mode.
 
@@ -798,6 +800,22 @@ The **Navigation menu behavior** option of the admin settings (**Settings → Ad
 
 With either behavior, the section holding the current page is always open, so the page being edited can always be found in the menu.
 
+## Success notifications delay
+
+The success notifications displayed after an action, e.g. "Your content has been saved.", stay displayed until the user closes them, so that everyone has the time to read them. To close them automatically after a delay, set **Success notifications delay** in the admin settings (**Settings → Admin**), in seconds. Use `0` to keep them displayed, or leave the field empty to inherit `NotifierOptions.SuccessDismissalSeconds`, which a site can set per tenant in `appsettings.json`. It is `null` by default, which keeps them displayed, like `0`:
+
+```json
+{
+  "OrchardCore": {
+    "Notifier": {
+      "SuccessDismissalSeconds": 8
+    }
+  }
+}
+```
+
+This only applies to the success notifications that don't set their own delay: a call like `await _notifier.SuccessAsync(message, 3000)` keeps its 3 seconds. The information, warning and error notifications are never closed automatically unless their caller sets a delay.
+
 ## Recipe Configuration
 
 The admin settings can be configured using the `Settings` recipe step:
@@ -826,7 +844,7 @@ The admin settings can be configured using the `Settings` recipe step:
 | `DisplayMenuFilter`     | Boolean | Whether to display the menu filter input in the admin navigation. |
 | `DisplayQuickNavigation` | Boolean | Whether to display the quick navigation palette (Ctrl+K / Cmd+K) in the admin navbar. Defaults to `true`. |
 | `DisplayNewMenu`        | Boolean | Whether to display the 'New' menu in the admin navigation.        |
-| `DisplayTitlesInTopbar` | Boolean | Whether to display page titles in the top bar.                    |
+| `DisplayTitlesInTopbar` | Boolean | Whether to display page titles in the top bar. Defaults to `true`. |
 | `MenuBehavior`          | String  | How the sections of the admin menu open and close: `Focused` (default) or `Persistent`. See [Navigation menu behavior](#navigation-menu-behavior). |
 
 ## Videos

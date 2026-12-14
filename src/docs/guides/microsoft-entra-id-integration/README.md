@@ -137,3 +137,10 @@ Logout from OrchardCore. Navigate to <https://localhost:5001/admin> and use the 
 ## Summary
 
 You just integrated Microsoft Entra ID to the admin of your Blog! You can experiment with other login settings, such as disabling local login and challenging the AzureAD provider instead of showing the login screen.
+
+## Video
+
+This video lets people sign in with their Microsoft Entra ID work accounts.
+
+<!-- video:microsoft-entra-id-login -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OXEUydnCudc" title="Microsoft Entra ID: Sign In With Work Accounts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

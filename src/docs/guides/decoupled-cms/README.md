@@ -411,6 +411,11 @@ In this tutorial we have learned how to
 - Load content items with different identifiers
 - Render wysiwyg preview screens while editing the content
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yWpz8p-oaKg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds Razor Pages with Orchard Core content as a decoupled CMS.
+
+<!-- video:decoupled-cms -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vM_i1tQ175A" title="Decoupled CMS: Razor Pages With Orchard Core Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

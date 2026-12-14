@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Rules",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/widgets-and-layers/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

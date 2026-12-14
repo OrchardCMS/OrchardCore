@@ -23,16 +23,6 @@ msgstr ""
 
 #: Drivers/SmtpSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP provider"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
 msgid "The Default Sender is a required field."
 msgstr ""
 
@@ -51,6 +41,18 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
 msgid "The {0} field is required."
+msgstr ""
+
+#. Tab name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "SMTP"
+msgstr ""
+
+#. Card name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "SMTP provider"
 msgstr ""
 
 #: Services/DefaultSmtpEmailProvider.cs
