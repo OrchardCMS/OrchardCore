@@ -338,4 +338,68 @@ public static class MediaHelper
         // Click the target folder.
         await overlay.GetByText(folderName, new() { Exact = true }).First.ClickAsync();
     }
+
+    /// <summary>
+    /// Holds the TUS PATCH requests of the page until the returned hold is released, so that uploads stay
+    /// in progress for as long as a test needs, however fast or slow the machine is. A file smaller than the
+    /// upload chunk size is sent in a single request, which a fixed delay can't keep in progress reliably.
+    /// </summary>
+    public static async Task<TusUploadHold> HoldTusUploadsAsync(IPage page)
+    {
+        var hold = new TusUploadHold(page);
+
+        await page.RouteAsync("**/*", hold.HandleAsync);
+
+        return hold;
+    }
+}
+
+/// <summary>
+/// Keeps the TUS PATCH requests of a page pending until <see cref="ReleaseAsync"/> is called.
+/// </summary>
+public sealed class TusUploadHold
+{
+    // Safety net, so that a test that never releases the hold doesn't hang.
+    private static readonly TimeSpan s_maxHold = TimeSpan.FromMinutes(2);
+
+    private readonly IPage _page;
+    private readonly TaskCompletionSource _released = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    public TusUploadHold(IPage page)
+    {
+        _page = page;
+    }
+
+    internal async Task HandleAsync(IRoute route)
+    {
+        if (route.Request.Method == "PATCH" && route.Request.Url.Contains("/api/media/tus", StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                await _released.Task.WaitAsync(s_maxHold);
+            }
+            catch (TimeoutException)
+            {
+            }
+        }
+
+        try
+        {
+            await route.ContinueAsync();
+        }
+        catch (PlaywrightException)
+        {
+            // The request was aborted while it was held, for example when the upload was paused.
+        }
+    }
+
+    /// <summary>
+    /// Lets the held requests go, and stops holding the next ones.
+    /// </summary>
+    public async Task ReleaseAsync()
+    {
+        _released.TrySetResult();
+
+        await _page.UnrouteAllAsync(new() { Behavior = UnrouteBehavior.Wait });
+    }
 }
