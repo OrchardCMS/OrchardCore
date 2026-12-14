@@ -11,11 +11,6 @@ msgctxt "OrchardCore.Search.AdminMenu"
 msgid "Site Search"
 msgstr ""
 
-#: Drivers/SearchSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Search.Drivers.SearchSettingsDisplayDriver"
-msgid "Search page"
-msgstr ""
-
 #: Controllers/SearchController.cs
 msgctxt "OrchardCore.Search.SearchController"
 msgid "No default search index has been configured."
@@ -31,6 +26,12 @@ msgstr ""
 #: SearchLocalizationSources.cs
 msgctxt "OrchardCore.Search.SearchLocalizationSources"
 msgid "Search Settings"
+msgstr ""
+
+#. Card name.
+#: SearchLocalizationSources.cs
+msgctxt "OrchardCore.Search.SearchLocalizationSources"
+msgid "Search page"
 msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Summary.cshtml

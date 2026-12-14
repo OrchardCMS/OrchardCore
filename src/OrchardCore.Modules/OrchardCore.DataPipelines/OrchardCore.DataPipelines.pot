@@ -142,8 +142,9 @@ msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data Pipelines"
 msgstr ""
 
-#: Deployment/DataPipelinesDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataPipelines.Deployment.DataPipelinesDeploymentStepDriver"
+#. Card name.
+#: DataPipelinesLocalizationSources.cs
+msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data pipelines"
 msgstr ""
 

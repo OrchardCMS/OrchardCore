@@ -25,7 +25,7 @@ Creating a form typically involves the following steps:
 
 Once your form's basic structure is in place, you can enhance it with conditional visibility rules. These allow you to hide or show certain fields based on the values of other fields. For example:
 
-1. In the **Form editor**, select the input widget you want to control and expand its **Visibility Settings** pane.  
+1. In the **Form editor**, select the input widget you want to control and expand its **Visibility settings** pane.  
 2. Choose an **Action**:
    - **Always Visible** – the widget is never hidden.  
    - **Conditionally Show** – the widget appears only when your rules evaluate to true; when your rules evaluate to false, the widget is hidden.  
@@ -253,3 +253,8 @@ This video processes each form submission with a workflow.
 
 <!-- video:forms-workflows -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a company website with the Agency theme.
+
+<!-- video:build-a-company-website -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8z2sq65-xWs" title="Build a Company Website With the Agency Theme" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

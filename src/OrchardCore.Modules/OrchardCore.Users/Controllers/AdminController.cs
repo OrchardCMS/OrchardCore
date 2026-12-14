@@ -438,7 +438,7 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var model = await _userDisplayManager.BuildDisplayAsync(user, _updateModelAccessor.ModelUpdater, "DetailAdmin");
+        var model = await _userDisplayManager.BuildDisplayAsync(user, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.DetailAdmin);
 
         return View(model);
     }

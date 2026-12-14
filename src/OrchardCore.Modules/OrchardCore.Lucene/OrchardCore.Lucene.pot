@@ -43,39 +43,9 @@ msgctxt "OrchardCore.Lucene.Controllers.AdminController"
 msgid "Invalid query: {0}"
 msgstr ""
 
-#: Deployment/LuceneIndexDeploymentStepDriver.cs
-msgctxt "OrchardCore.Lucene.Deployment.LuceneIndexDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Deployment/LuceneIndexRebuildDeploymentStepDriver.cs
-msgctxt "OrchardCore.Lucene.Deployment.LuceneIndexRebuildDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Deployment/LuceneIndexResetDeploymentStepDriver.cs
-msgctxt "OrchardCore.Lucene.Deployment.LuceneIndexResetDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/LuceneIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Drivers.LuceneIndexProfileDisplayDriver"
-msgid "Default query"
-msgstr ""
-
-#: Drivers/LuceneIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Drivers.LuceneIndexProfileDisplayDriver"
-msgid "Index settings"
-msgstr ""
-
 #: Drivers/LuceneIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Lucene.Drivers.LuceneIndexProfileDisplayDriver"
 msgid "Lucene 4.8"
-msgstr ""
-
-#: Drivers/LuceneQueryDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Drivers.LuceneQueryDisplayDriver"
-msgid "Query"
 msgstr ""
 
 #: Drivers/LuceneQueryDisplayDriver.cs
@@ -86,11 +56,6 @@ msgstr ""
 #: Drivers/LuceneQueryDisplayDriver.cs
 msgctxt "OrchardCore.Lucene.Drivers.LuceneQueryDisplayDriver"
 msgid "The query field is required"
-msgstr ""
-
-#: Drivers/LuceneQueryRunnerDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Drivers.LuceneQueryRunnerDisplayDriver"
-msgid "Query"
 msgstr ""
 
 #: Shapes/LuceneContentPickerShapeProvider.cs
@@ -105,9 +70,45 @@ msgctxt "OrchardCore.Lucene.LuceneIndexPermissionHelper"
 msgid "Query Lucene {0} Index"
 msgstr ""
 
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Editor"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Indexing"
+msgstr ""
+
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
 msgid "Lucene Search Indexes"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Query"
 msgstr ""
 
 #: LuceneLocalizationSources.cs
@@ -118,21 +119,6 @@ msgstr ""
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
 msgid "Reset Lucene Search Indices"
-msgstr ""
-
-#: Settings/ContentPartFieldIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Settings.ContentPartFieldIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
-#: Settings/ContentPickerFieldLuceneEditorSettingsDriver.cs
-msgctxt "OrchardCore.Lucene.Settings.ContentPickerFieldLuceneEditorSettingsDriver"
-msgid "Editor"
-msgstr ""
-
-#: Settings/ContentTypePartIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Lucene.Settings.ContentTypePartIndexSettingsDisplayDriver"
-msgid "Indexing"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()

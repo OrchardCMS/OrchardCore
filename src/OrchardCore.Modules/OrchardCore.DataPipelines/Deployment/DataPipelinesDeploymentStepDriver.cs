@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DataPipelines.Services;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
@@ -10,12 +9,9 @@ public sealed class DataPipelinesDeploymentStepDriver : DisplayDriver<Deployment
 {
     private readonly DataPipelineManager _pipelineManager;
 
-    internal readonly IStringLocalizer S;
-
-    public DataPipelinesDeploymentStepDriver(DataPipelineManager pipelineManager, IStringLocalizer<DataPipelinesDeploymentStepDriver> stringLocalizer)
+    public DataPipelinesDeploymentStepDriver(DataPipelineManager pipelineManager)
     {
         _pipelineManager = pipelineManager;
-        S = stringLocalizer;
     }
 
     public override Task<IDisplayResult> DisplayAsync(DataPipelinesDeploymentStep step, BuildDisplayContext context)
@@ -34,7 +30,7 @@ public sealed class DataPipelinesDeploymentStepDriver : DisplayDriver<Deployment
             model.Pipelines = (await _pipelineManager.ListAsync())
                 .Select(pipeline => new DataPipelineOption(pipeline.PipelineId, pipeline.Name))
                 .ToList();
-        }).Location(l => l.Zone("Content").Card(S["Data pipelines"], "10"));
+        }).Location(l => l.Zone("Content").Card(DataPipelinesLocalizationSources.DataPipelinesCard, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(DataPipelinesDeploymentStep step, UpdateEditorContext context)

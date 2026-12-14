@@ -92,8 +92,9 @@ msgctxt "OrchardCore.Taxonomies.Permissions"
 msgid "Manage taxonomies"
 msgstr ""
 
-#: Settings/TaxonomyContentsAdminListSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Taxonomies.Settings.TaxonomyContentsAdminListSettingsDisplayDriver"
+#. Card name.
+#: TaxonomiesLocalizationSources.cs
+msgctxt "OrchardCore.Taxonomies.TaxonomiesLocalizationSources"
 msgid "Taxonomies"
 msgstr ""
 

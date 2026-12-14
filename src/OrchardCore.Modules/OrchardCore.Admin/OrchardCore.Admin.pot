@@ -6,6 +6,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Appearance"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Lists"
+msgstr ""
+
+#. Card name.
+#: AdminLocalizationSources.cs
+msgctxt "OrchardCore.Admin.AdminLocalizationSources"
+msgid "Navigation"
+msgstr ""
+
 #: AdminMenu.cs
 msgctxt "OrchardCore.Admin.AdminMenu"
 msgid "Admin"
@@ -19,21 +37,6 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Admin.DeploymentStartup"
 msgid "Exports the admin settings."
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Appearance"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Lists"
-msgstr ""
-
-#: Drivers/AdminSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Admin.Drivers.AdminSiteSettingsDisplayDriver"
-msgid "Navigation"
 msgstr ""
 
 #: Views/AdminDashboard.cshtml
@@ -255,12 +258,22 @@ msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "How long a success notification stays displayed before it closes by itself. Use 0 to keep it displayed until the user closes it, so that everyone has the time to read it. Leave empty to inherit from appsettings.json."
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
 msgid "How the actions of each list row and the secondary actions of the bottom action bar of edit pages are displayed: as buttons, or in a single compact menu. On small screens the secondary actions of the bottom action bar are always in a menu. Use the configuration default to inherit from appsettings.json."
 msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
 msgid "Menu"
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "Success notifications delay"
 msgstr ""
 
 #: Views/AdminSettings.Edit.cshtml
@@ -276,6 +289,11 @@ msgstr ""
 #: Views/AdminSettings.Edit.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
 msgid "Whether the titles are displayed in the top bar."
+msgstr ""
+
+#: Views/AdminSettings.Edit.cshtml
+msgctxt "OrchardCore.Admin.Views.AdminSettings.Edit"
+msgid "s"
 msgstr ""
 
 #: Views/QuickNavigationNavbarItem.cshtml

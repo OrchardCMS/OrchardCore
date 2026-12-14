@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides a part that allows to localize content items.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/localization/",
     Category = "Internationalization"
 )]
 
@@ -29,6 +30,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.ContentLocalization.Sitemaps",
     Name = "Localized Content Item Sitemaps",
     Description = "Provides support for localized content item sitemaps.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/sitemaps/",
     Dependencies = ["OrchardCore.ContentLocalization", "OrchardCore.Sitemaps"],
     Category = "Internationalization"
 )]

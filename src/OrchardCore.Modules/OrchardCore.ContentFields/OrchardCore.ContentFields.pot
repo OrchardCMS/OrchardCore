@@ -6,6 +6,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: ContentFieldsLocalizationSources.cs
+msgctxt "OrchardCore.ContentFields.ContentFieldsLocalizationSources"
+msgid "Display mode"
+msgstr ""
+
+#. Card name.
+#: ContentFieldsLocalizationSources.cs
+msgctxt "OrchardCore.ContentFields.ContentFieldsLocalizationSources"
+msgid "Editor"
+msgstr ""
+
 #. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
 #: Drivers/ContentPickerFieldDisplayDriver.cs
 #, csharp-format
@@ -502,17 +514,7 @@ msgstr ""
 
 #: Settings/HtmlFieldMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldMonacoEditorSettingsDriver"
-msgid "Editor"
-msgstr ""
-
-#: Settings/HtmlFieldMonacoEditorSettingsDriver.cs
-msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
-msgstr ""
-
-#: Settings/HtmlFieldTrumbowygEditorSettingsDriver.cs
-msgctxt "OrchardCore.ContentFields.Settings.HtmlFieldTrumbowygEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/HtmlFieldTrumbowygEditorSettingsDriver.cs
@@ -525,24 +527,9 @@ msgctxt "OrchardCore.ContentFields.Settings.MultiTextFieldSettingsDriver"
 msgid "The options are written in an incorrect format."
 msgstr ""
 
-#: Settings/TextFieldHeaderDisplaySettingsDriver.cs
-msgctxt "OrchardCore.ContentFields.Settings.TextFieldHeaderDisplaySettingsDriver"
-msgid "Display mode"
-msgstr ""
-
-#: Settings/TextFieldMonacoEditorSettingsDriver.cs
-msgctxt "OrchardCore.ContentFields.Settings.TextFieldMonacoEditorSettingsDriver"
-msgid "Editor"
-msgstr ""
-
 #: Settings/TextFieldMonacoEditorSettingsDriver.cs
 msgctxt "OrchardCore.ContentFields.Settings.TextFieldMonacoEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
-msgstr ""
-
-#: Settings/TextFieldPredefinedListEditorSettingsDriver.cs
-msgctxt "OrchardCore.ContentFields.Settings.TextFieldPredefinedListEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/TextFieldPredefinedListEditorSettingsDriver.cs

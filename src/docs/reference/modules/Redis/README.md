@@ -84,6 +84,11 @@ This video uses Redis for the distributed cache, locks, message bus and data pro
 <!-- video:redis -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/sKssHcovFW8" title="Redis: Distributed Cache, Locks, Bus and Data Protection" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
+This video shares data protection keys across several servers.
+
+<!-- video:data-protection -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z-nS-gUqUFI" title="Data Protection Keys: Share Them Across Servers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
 ## Data Protection
 
 The `OrchardCore.Redis.DataProtection` feature enables storing data protection keys in Redis, providing a high-performance solution for distributed applications.

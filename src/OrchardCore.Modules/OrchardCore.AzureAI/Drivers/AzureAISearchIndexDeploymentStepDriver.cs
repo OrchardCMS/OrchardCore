@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -12,12 +11,9 @@ public sealed class AzureAISearchIndexDeploymentStepDriver : DisplayDriver<Deplo
 {
     private readonly IIndexProfileStore _store;
 
-    internal readonly IStringLocalizer S;
-
-    public AzureAISearchIndexDeploymentStepDriver(IIndexProfileStore store, IStringLocalizer<AzureAISearchIndexDeploymentStepDriver> stringLocalizer)
+    public AzureAISearchIndexDeploymentStepDriver(IIndexProfileStore store)
     {
         _store = store;
-        S = stringLocalizer;
     }
     public override Task<IDisplayResult> DisplayAsync(AzureAISearchIndexDeploymentStep step, BuildDisplayContext context)
     {
@@ -34,7 +30,7 @@ public sealed class AzureAISearchIndexDeploymentStepDriver : DisplayDriver<Deplo
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.IndexNames;
             model.AllIndexNames = (await _store.GetByProviderAsync(AzureAISearchConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location(l => l.Zone("Content").Card(S["Indexes"], "10"));
+        }).Location(l => l.Zone("Content").Card(AzureAILocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AzureAISearchIndexDeploymentStep step, UpdateEditorContext context)

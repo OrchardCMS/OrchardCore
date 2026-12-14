@@ -339,3 +339,13 @@ This video renders menus, breadcrumbs and pagers in a theme.
 
 <!-- video:navigation-in-themes -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/AVmhUepSEgQ" title="Navigation in Themes: Render Menus, Breadcrumbs and Pagers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a blog with posts, categories, tags and a menu.
+
+<!-- video:build-a-blog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a company website with the Agency theme.
+
+<!-- video:build-a-company-website -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8z2sq65-xWs" title="Build a Company Website With the Agency Theme" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

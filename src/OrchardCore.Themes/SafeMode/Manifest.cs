@@ -7,5 +7,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "A fail-safe theme when no other themes are available.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/themes/",
     Tags = ["Safe"]
 )]

@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Home Route",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/urls-and-homepage/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

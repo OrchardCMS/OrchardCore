@@ -1,3 +1,4 @@
+@using OrchardCore
 @using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.ModelBinding
 @using OrchardCore.Themes.Models
@@ -22,7 +23,7 @@ else
         @foreach (var themeEntry in Model.Themes)
         {
             <div class="col-sm-12 col-md-6 col-lg-4 d-flex align-items-stretch">
-                @await DisplayAsync(await ThemeEntryDisplayManager.BuildDisplayAsync(themeEntry, UpdateModelAccessor.ModelUpdater, "SummaryAdmin"))
+                @await DisplayAsync(await ThemeEntryDisplayManager.BuildDisplayAsync(themeEntry, UpdateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin))
             </div>
         }
     </div>

@@ -180,3 +180,8 @@ This video lets users sign in with Facebook through Meta Login.
 
 <!-- video:meta-login -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BDSxWTUElDI" title="Meta Login: Let Users Sign In With Facebook" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

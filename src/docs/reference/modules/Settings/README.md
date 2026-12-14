@@ -135,3 +135,8 @@ This video finds the template behind any part of a page.
 
 <!-- video:debugging-settings -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FX6WE3WQqKU" title="Debugging Settings: Find the Template Behind Any Part of a Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds site settings to your module.
+
+<!-- video:site-settings-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ymTNJVPvY6w" title="Add Site Settings to Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

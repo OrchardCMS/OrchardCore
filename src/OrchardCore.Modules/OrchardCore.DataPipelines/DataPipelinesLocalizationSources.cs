@@ -15,4 +15,8 @@ internal static class DataPipelinesLocalizationSources
 
     /// <summary>Gets the "Data Pipelines" text.</summary>
     public static readonly LocalizationSource DataPipelines = LocalizationSource.Create("Data Pipelines", typeof(DataPipelinesLocalizationSources));
+
+    /// <summary>The "Data pipelines" card name.</summary>
+    public static readonly LocalizationSource DataPipelinesCard = LocalizationSource.Create("Data pipelines", typeof(DataPipelinesLocalizationSources),
+        note: "Card name.");
 }

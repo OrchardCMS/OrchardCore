@@ -53,11 +53,6 @@ msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuMicrosoftAccount"
 msgid "Security"
 msgstr ""
 
-#: Drivers/AzureADSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Microsoft.Authentication.Drivers.AzureADSettingsDisplayDriver"
-msgid "Application"
-msgstr ""
-
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
 msgid "App secret"
@@ -73,8 +68,9 @@ msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigr
 msgid "Microsoft Account Authentication: App secret"
 msgstr ""
 
-#: Drivers/MicrosoftAccountSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSettingsDisplayDriver"
+#. Card name.
+#: MicrosoftAuthenticationLocalizationSources.cs
+msgctxt "OrchardCore.Microsoft.Authentication.MicrosoftAuthenticationLocalizationSources"
 msgid "Application"
 msgstr ""
 

@@ -40,7 +40,7 @@ public sealed class UrlRewriteRuleDisplayDriver : DisplayDriver<RewriteRule>
                 new(S["Append query string from original request"], nameof(QueryStringPolicy.Append)),
                 new(S["Exclude query string from original request"], nameof(QueryStringPolicy.Drop)),
             ];
-        }).Location(l => l.Zone("Content", "5").Card(S["Rewrite"], "20"));
+        }).Location(l => l.Zone("Content", "5").Card(UrlRewritingLocalizationSources.Rewrite, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(RewriteRule rule, UpdateEditorContext context)

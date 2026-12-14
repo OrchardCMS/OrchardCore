@@ -22,6 +22,12 @@ msgid_plural "The following widget content items have no matching content type d
 msgstr[0] ""
 msgstr[1] ""
 
+#. Card name.
+#: FlowsLocalizationSources.cs
+msgctxt "OrchardCore.Flows.FlowsLocalizationSources"
+msgid "Editor"
+msgstr ""
+
 #: GraphQL/BagPartQueryObjectType.cs
 msgctxt "OrchardCore.Flows.GraphQL.BagPartQueryObjectType"
 msgid "A BagPart allows to add content items directly within another content item"
@@ -65,11 +71,6 @@ msgstr ""
 #: GraphQL/FlowPartQueryObjectType.cs
 msgctxt "OrchardCore.Flows.GraphQL.FlowPartQueryObjectType"
 msgid "The widgets."
-msgstr ""
-
-#: Settings/BagPartBlocksEditorSettingsDriver.cs
-msgctxt "OrchardCore.Flows.Settings.BagPartBlocksEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/BagPartSettingsDisplayDriver.cs

@@ -164,3 +164,8 @@ This video lets users sign in with Google.
 
 <!-- video:google-login -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lWP48Su6cP4" title="Google Sign-In: Let Users Sign In With Google" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

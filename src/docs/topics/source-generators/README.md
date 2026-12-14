@@ -459,3 +459,10 @@ public class ExtendedArgs : BaseArgs
 ```
 
 Note: Only properties on the class marked with `[GenerateArguments]` will be included in the generated accessor.
+
+## Video
+
+This video uses source generators to write less boilerplate in your modules.
+
+<!-- video:source-generators -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JqeMrAxt5Ns" title="Source Generators: Less Boilerplate in Your Modules" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

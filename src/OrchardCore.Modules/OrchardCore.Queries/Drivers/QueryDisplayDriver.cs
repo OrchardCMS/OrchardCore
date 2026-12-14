@@ -10,18 +10,14 @@ namespace OrchardCore.Queries.Drivers;
 
 public sealed class QueryDisplayDriver : DisplayDriver<Query>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IQueryManager _queryManager;
 
     internal readonly IStringLocalizer S;
 
     public QueryDisplayDriver(
         IQueryManager queryManager,
-        IStringLocalizer<QueryDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IStringLocalizer<QueryDisplayDriver> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _queryManager = queryManager;
         S = stringLocalizer;
     }
@@ -65,14 +61,14 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+            }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<EditQueryViewModel>("QuerySchema_Edit", model =>
             {
                 model.Name = query.Name;
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location(l => l.Zone("Content", "10").Card(S["GraphQL"], "30")),
+            }).Location(l => l.Zone("Content", "10").Card(QueriesLocalizationSources.GraphQL, "30")),
             Initialize<EditQueryViewModel>("Query_Fields_Buttons", model =>
             {
                 model.Name = query.Name;
