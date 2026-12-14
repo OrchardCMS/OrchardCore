@@ -32,10 +32,10 @@
     <PackageVersion Include="GraphQL.SystemTextJson" Version="8.8.5" />
     <PackageVersion Include="Jint" Version="4.17.0" />
     <PackageVersion Include="JsonPath.Net" Version="2.2.0" />
-    <PackageVersion Include="HtmlSanitizer" Version="11.0.26" />
+    <PackageVersion Include="HtmlSanitizer" Version="11.0.74" />
     <PackageVersion Include="Microsoft.Extensions.Compliance.Redaction" Version="10.11.1" />
     <PackageVersion Include="Parlot" Version="2.2.1" />
-    <PackageVersion Include="libphonenumber-csharp" Version="9.0.43" />
+    <PackageVersion Include="libphonenumber-csharp" Version="9.0.44" />
     <PackageVersion Include="Lorem.Universal.NET" Version="5.0.0" />
     <PackageVersion Include="Lucene.Net" Version="4.8.0-beta00018" />
     <PackageVersion Include="Lucene.Net.Analysis.Common" Version="4.8.0-beta00018" />
@@ -48,7 +48,7 @@
     <PackageVersion Include="Microsoft.Identity.Web" Version="4.18.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.23.0" />
     <PackageVersion Include="Microsoft.IO.RecyclableMemoryStream" Version="4.0.1" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" />
     <PackageVersion Include="Microsoft.OpenApi" Version="2.13.1" />
     <PackageVersion Include="Microsoft.Testing.Extensions.HangDump" Version="2.5.2" />
     <PackageVersion Include="MimeKit" Version="4.18.2" />
