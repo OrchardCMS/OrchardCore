@@ -246,7 +246,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.GotoAndAssertOkAsync("/Admin/Features?layout=Grid");
         await Assertions.Expect(page.Locator(".admin-list-layout-selector")).ToHaveCountAsync(1);
         Assert.True(await page.Locator(".admin-list").CountAsync() > 1, "Expected the features to render one list per category.");
-        Assert.Equal(["", "Name", "Dependencies", "Status", "Actions"], await HeadersAsync(page));
+        // A feature is turned with the switch of its Enabled column, and its details open beside the list: it has no
+        // select box and no actions.
+        Assert.Equal(["Feature", "Enabled"], await HeadersAsync(page));
         await Assertions.Expect(page.Locator(".admin-list-grid-row .admin-list-column-name").First).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("admin-list, admin-list-grid, admin-list-list, admin-list-column")).ToHaveCountAsync(0);
         await VerifyFeatureSearchAsync(page);
@@ -292,7 +294,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             // than seen: a list in a narrow column, e.g. the layers beside their zones, stacks its rows and hides them.
             var headers = await HeadersAsync(page);
 
-            Assert.True(headers.Contains("Actions"), $"Expected {url} to render its list as a grid, but its headers are [{string.Join(", ", headers)}].");
+            // The features have a switch in their Enabled column instead of actions.
+            var lastColumn = url == "/Admin/Features" ? "Enabled" : "Actions";
+            Assert.True(headers.Contains(lastColumn), $"Expected {url} to render its list as a grid, but its headers are [{string.Join(", ", headers)}].");
 
             // A column renders the zone named after it, which the display drivers of the rows fill with their
             // SummaryAdminGrid locations, so a column no driver places a shape in stays empty on every row.

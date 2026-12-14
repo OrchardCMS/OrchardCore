@@ -335,3 +335,10 @@ catch (Exception ex)
 A module can also use its own `ActivitySource` or `Meter`, and add its name to the `Tracing:Sources` or `Metrics:Meters` settings.
 
 As these sources only depend on `System.Diagnostics`, the Orchard Core telemetry can also be watched without OpenTelemetry, e.g. with `dotnet-counters monitor --counters OrchardCore,System.Runtime`. The `orchardcore.tenants` and `orchardcore.tenants.loaded` gauges are the exception, as they are only observed once `AddOrchardCoreInstrumentation()` or `AddOpenTelemetry()` has configured the metrics.
+
+## Video
+
+This video collects traces, metrics and logs for each tenant with OpenTelemetry.
+
+<!-- video:opentelemetry -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ITonRQ3gOR0" title="OpenTelemetry: Traces, Metrics and Logs for Each Tenant" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

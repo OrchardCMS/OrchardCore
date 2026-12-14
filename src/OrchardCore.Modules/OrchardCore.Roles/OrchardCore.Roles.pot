@@ -77,13 +77,9 @@ msgctxt "OrchardCore.Roles.Controllers.AdminController"
 msgid "{0} Feature"
 msgstr ""
 
-#: Drivers/CloneRoleDisplayDriver.cs
-msgctxt "OrchardCore.Roles.Drivers.CloneRoleDisplayDriver"
-msgid "Permissions"
-msgstr ""
-
-#: Drivers/EditRoleDisplayDriver.cs
-msgctxt "OrchardCore.Roles.Drivers.EditRoleDisplayDriver"
+#. Card name.
+#: RolesLocalizationSources.cs
+msgctxt "OrchardCore.Roles.RolesLocalizationSources"
 msgid "Permissions"
 msgstr ""
 

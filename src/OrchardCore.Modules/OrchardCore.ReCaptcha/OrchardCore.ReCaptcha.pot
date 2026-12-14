@@ -26,8 +26,9 @@ msgctxt "OrchardCore.ReCaptcha.DeploymentStartup"
 msgid "ReCaptcha settings"
 msgstr ""
 
-#: Drivers/ReCaptchaSettingsDisplayDriver.cs
-msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaSettingsDisplayDriver"
+#. Card name.
+#: ReCaptchaLocalizationSources.cs
+msgctxt "OrchardCore.ReCaptcha.ReCaptchaLocalizationSources"
 msgid "Keys"
 msgstr ""
 

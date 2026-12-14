@@ -12017,6 +12017,22 @@ div.editor-widget.find-widget .button.codicon:active {
   padding-inline-end: var(--ta-surface-padding-x);
 }
 
+.ta-content .card > .table > :first-child > tr:first-child > :first-child {
+  border-start-start-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :first-child > tr:first-child > :last-child {
+  border-start-end-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :last-child > tr:last-child > :first-child {
+  border-end-start-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :last-child > tr:last-child > :last-child {
+  border-end-end-radius: var(--bs-card-inner-border-radius);
+}
+
 ul.pager {
   margin-top: 1rem;
   margin-bottom: 1rem;

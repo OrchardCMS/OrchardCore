@@ -53,13 +53,15 @@ msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
 msgid "The template doesn't contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
-#: Deployment/AllShortcodeTemplatesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Shortcodes.Deployment.AllShortcodeTemplatesDeploymentStepDriver"
+#. Card name.
+#: ShortcodesLocalizationSources.cs
+msgctxt "OrchardCore.Shortcodes.ShortcodesLocalizationSources"
 msgid "Shortcode templates"
 msgstr ""
 
-#: Drivers/ShortcodeTemplateDisplayDriver.cs
-msgctxt "OrchardCore.Shortcodes.Drivers.ShortcodeTemplateDisplayDriver"
+#. Card name.
+#: ShortcodesLocalizationSources.cs
+msgctxt "OrchardCore.Shortcodes.ShortcodesLocalizationSources"
 msgid "Template"
 msgstr ""
 

@@ -115,3 +115,13 @@ This video sets content permissions by content type and by owner.
 
 <!-- video:roles-content-permissions -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/dm2dLVWDg08" title="Content Permissions: By Content Type and by Owner" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video declares permissions and checks them in your module.
+
+<!-- video:permissions-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Agv3a67CId4" title="Permissions: Declare Them and Check Them in Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

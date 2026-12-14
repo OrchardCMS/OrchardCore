@@ -56,11 +56,6 @@ msgid_plural "'{1}' was not restored, the version is not valid. Errors: {2}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: AuditTrail/Drivers/AuditTrailContentEventDisplayDriver.cs
-msgctxt "OrchardCore.Contents.AuditTrail.Drivers.AuditTrailContentEventDisplayDriver"
-msgid "Content Item Info"
-msgstr ""
-
 #: AuditTrail/Services/ContentAuditTrailEventConfiguration.cs
 msgctxt "OrchardCore.Contents.AuditTrail.Services.ContentAuditTrailEventConfiguration"
 msgid "A content item was cloned."
@@ -141,15 +136,63 @@ msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "All Content"
 msgstr ""
 
+#. Tab name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Content"
+msgstr ""
+
 #. Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "Content Item"
 msgstr ""
 
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Content Item Info"
+msgstr ""
+
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Deployment plan"
+msgstr ""
+
+#. Tab name, of the changes of a content item in the details of an audit trail event.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Diff"
+msgstr ""
+
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Export"
+msgstr ""
+
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "Export Content To Deployment Target"
+msgstr ""
+
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Full-text search"
+msgstr ""
+
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Pruning"
+msgstr ""
+
+#. Card name.
+#: ContentsLocalizationSources.cs
+msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
+msgid "Quick navigation"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -361,21 +404,6 @@ msgctxt "OrchardCore.Contents.Deployment.AddToDeploymentPlan.ContentItemDeployme
 msgid "Your content item does not exist."
 msgstr ""
 
-#: Deployment/AllContentDeploymentStepDriver.cs
-msgctxt "OrchardCore.Contents.Deployment.AllContentDeploymentStepDriver"
-msgid "Export"
-msgstr ""
-
-#: Deployment/ContentDeploymentStepDriver.cs
-msgctxt "OrchardCore.Contents.Deployment.ContentDeploymentStepDriver"
-msgid "Export"
-msgstr ""
-
-#: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetSettingsDisplayDriver"
-msgid "Deployment plan"
-msgstr ""
-
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
 msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetStartup"
 msgid "Export Content To Deployment Target settings"
@@ -411,21 +439,11 @@ msgctxt "OrchardCore.Contents.QuickNavigation.ContentItemNavigationSource"
 msgid "Content"
 msgstr ""
 
-#: QuickNavigation/ContentQuickNavigationSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Contents.QuickNavigation.ContentQuickNavigationSettingsDisplayDriver"
-msgid "Quick navigation"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(' ', errors)
 #: Settings/FullTextAspectSettingsDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Contents.Settings.FullTextAspectSettingsDisplayDriver"
 msgid "Full-text doesn't contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
-#: Settings/FullTextAspectSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Contents.Settings.FullTextAspectSettingsDisplayDriver"
-msgid "Full-text search"
 msgstr ""
 
 #: VersionPruning/AdminMenu.cs
@@ -436,11 +454,6 @@ msgstr ""
 #: VersionPruning/ContentVersionPruningPermissions.cs
 msgctxt "OrchardCore.Contents.VersionPruning.ContentVersionPruningPermissions"
 msgid "Manage Content Version Pruning settings"
-msgstr ""
-
-#: VersionPruning/Drivers/ContentVersionPruningSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Contents.VersionPruning.Drivers.ContentVersionPruningSettingsDisplayDriver"
-msgid "Pruning"
 msgstr ""
 
 #: Views/Admin/Create.cshtml

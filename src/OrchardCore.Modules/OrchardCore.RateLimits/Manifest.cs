@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Rate Limits",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

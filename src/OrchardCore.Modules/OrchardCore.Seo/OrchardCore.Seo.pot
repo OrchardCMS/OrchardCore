@@ -23,11 +23,6 @@ msgctxt "OrchardCore.Seo.Drivers.RobotsSettingsDisplayDriver"
 msgid "A physical {0} file is found for the current site. Until removed, the settings below will have no effect."
 msgstr ""
 
-#: Drivers/RobotsSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Seo.Drivers.RobotsSettingsDisplayDriver"
-msgid "Rules"
-msgstr ""
-
 #: Drivers/SeoMetaPartDisplayDriver.cs
 msgctxt "OrchardCore.Seo.Drivers.SeoMetaPartDisplayDriver"
 msgid "The canonical entry contains invalid characters."
@@ -156,6 +151,30 @@ msgstr ""
 #: GraphQL/SeoMetaQueryObjectType.cs
 msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
 msgid "Whether to render the seo metas"
+msgstr ""
+
+#. Card name, of the structured data for Google.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Google Schema"
+msgstr ""
+
+#. Card name, of the Open Graph protocol meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Open Graph"
+msgstr ""
+
+#. Card name.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name, of the Twitter card meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Twitter"
 msgstr ""
 
 #. Format arguments: {0}: "[ { content: 'First content', name: 'name1', property: 'prop1', httpEquiv: 'http-equiv1', charset: 'charset1' }, { content: 'Second content', name: 'name2', property: 'prop2', httpEquiv: 'http-equiv2', charset: 'charset2' } ]"

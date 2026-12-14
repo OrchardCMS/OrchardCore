@@ -224,3 +224,10 @@ If an application needs separate liveness and readiness semantics, add appropria
 | The response is `Healthy` but lists no checks | The feature provides the endpoint but no check implementation. Enable a feature that contributes a check or register a custom `IHealthCheck`. |
 | A custom check is missing | Confirm that its feature is enabled in the same tenant and that its startup registration loads only after or together with `OrchardCore.HealthChecks`. |
 | Configuration changes have no effect | Reload the tenant or restart the application so the tenant pipeline and endpoint are rebuilt. |
+
+## Video
+
+This video lets your host know that the site is up.
+
+<!-- video:health-checks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ObVvtPI39Zg" title="Health Checks: Let Your Host Know the Site Is Up" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

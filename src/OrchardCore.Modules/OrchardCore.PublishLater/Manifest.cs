@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "The Publish Later module adds the ability to schedule content items to be published at a given future date and time.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/scheduling/",
     Dependencies = ["OrchardCore.Contents"],
     Category = "Content Management"
 )]

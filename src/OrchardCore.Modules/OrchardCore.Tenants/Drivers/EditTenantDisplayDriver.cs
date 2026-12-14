@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,16 +10,6 @@ namespace OrchardCore.Tenants.Drivers;
 /// </summary>
 internal sealed class EditTenantDisplayDriver : DisplayDriver<EditTenantViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public EditTenantDisplayDriver(IStringLocalizer<EditTenantDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditTenantViewModel model, BuildEditorContext context)
     {
         var isNew = context.IsNew;
@@ -28,22 +17,22 @@ internal sealed class EditTenantDisplayDriver : DisplayDriver<EditTenantViewMode
         var results = new List<IDisplayResult>
         {
             Initialize<EditTenantViewModel>("TenantGeneral_Edit", m => Populate(model, m, isNew))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<EditTenantViewModel>("TenantUrl_Edit", m => Populate(model, m, isNew))
-                .Location(l => l.Zone("Content", "2").Card(S["URL"], "20")),
+                .Location(l => l.Zone("Content", "2").Card(TenantsLocalizationSources.Url, "20")),
         };
 
         // The setup presets of an existing tenant can only be changed until it is set up.
         if (isNew || model.Recipes is not null)
         {
             results.Add(Initialize<EditTenantViewModel>("TenantSetup_Edit", m => Populate(model, m, isNew))
-                .Location(l => l.Zone("Content", "3").Card(S["Setup presets"], "30")));
+                .Location(l => l.Zone("Content", "3").Card(TenantsLocalizationSources.SetupPresets, "30")));
         }
 
         if (model.FeatureProfilesItems?.Count > 0)
         {
             results.Add(Initialize<EditTenantViewModel>("TenantFeatures_Edit", m => Populate(model, m, isNew))
-                .Location(l => l.Zone("Content", "4").Card(S["Features"], "40")));
+                .Location(l => l.Zone("Content", "4").Card(TenantsLocalizationSources.Features, "40")));
         }
 
         return Combine(results);
