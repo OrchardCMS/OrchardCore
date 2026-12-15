@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.AdminMenu"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: AdminMenu.cs
@@ -18,7 +18,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.AdminMenu"
-msgid "Run History"
+msgid "Run history"
 msgstr ""
 
 #: AdminMenu.cs
@@ -336,7 +336,7 @@ msgstr ""
 
 #: SharedLinks/SharedLinksAdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinksAdminMenu"
-msgid "Shared Links"
+msgid "Shared links"
 msgstr ""
 
 #: SharedLinks/SharedLinksAdminMenu.cs
@@ -746,7 +746,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Create"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -766,7 +766,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -791,7 +791,7 @@ msgstr ""
 
 #: Views/Admin/Run.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Run.cshtml
@@ -841,7 +841,7 @@ msgstr ""
 
 #: Views/Admin/Run.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Run History"
+msgid "Run history"
 msgstr ""
 
 #. Format arguments: {0}: run.PipelineName
@@ -890,7 +890,7 @@ msgstr ""
 
 #: Views/Admin/Runs.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Runs.cshtml
@@ -913,16 +913,16 @@ msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
 msgid "Queued"
 msgstr ""
 
-#: Views/Admin/Runs.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Run History"
-msgstr ""
-
 #. Format arguments: {0}: Model.Pipeline.Name
 #: Views/Admin/Runs.cshtml
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
 msgid "Run History of {0}"
+msgstr ""
+
+#: Views/Admin/Runs.cshtml
+msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
+msgid "Run history"
 msgstr ""
 
 #: Views/Admin/Runs.cshtml
@@ -2816,12 +2816,12 @@ msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Shared Links"
+msgid "Shared by"
 msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Shared by"
+msgid "Shared links"
 msgstr ""
 
 #. Format arguments: {0}: link.Title

@@ -15,10 +15,11 @@ In Title Case, write these words in lowercase unless they are the first or the l
 
 | Use Title Case for | Use sentence case for |
 | --- | --- |
-| Admin menu items | Buttons and submit actions (**Save**, **Add widget**) |
-| Breadcrumb items | Links and dropdown actions (**Edit nodes**) |
-| Page titles and headings, including modal and dialog titles | Field labels, checkbox and radio labels (**Display name**) |
-| Names of things that act as titles: workflow activities and events, deployment steps | Select options, tab names and card titles (**Sender**) |
+| Breadcrumb items | Admin menu items (**Remote clients**) |
+| Page titles and headings, including modal and dialog titles | Buttons and submit actions (**Save**, **Add widget**) |
+| Names of things that act as titles: workflow activities and events, deployment steps | Links and dropdown actions (**Edit nodes**) |
+| | Field labels, checkbox and radio labels (**Display name**) |
+| | Select options, tab names and card titles (**Sender**) |
 | | Table column headers (**Content item ID**) |
 | | Tooltips, placeholders, hints, descriptions (**Exports the admin settings.**) |
 | | Messages, notifications and validation errors |
@@ -49,7 +50,7 @@ A text sometimes refers to another menu, tab, button, page, card, field, option,
 
 | Place | Don't | Do |
 | --- | --- | --- |
-| Admin menu item | `Remote clients` | `Remote Clients` |
+| Admin menu item | `Remote Clients` | `Remote clients` |
 | Breadcrumb | `Create a new scope` | `Create a New Scope` |
 | Page heading | `Change password` | `Change Password` |
 | Button | `Add Widget` | `Add widget` |
@@ -66,8 +67,8 @@ A text sometimes refers to another menu, tab, button, page, card, field, option,
 
 ## Applying the standard
 
-- Write each string with the casing of the place where it is displayed. When the same words appear in two places, such as the **Content Types** menu item and a **Content types** field label, each follows its own rule.
-- Use the same words in the menu item, the breadcrumb and the page title of a screen, so that the three read alike.
+- Write each string with the casing of the place where it is displayed. When the same words appear in two places, such as the **Content types** menu item and the **Content Types** heading of a deployment step, each follows its own rule.
+- Use the same words in the menu item, the breadcrumb and the page title of a screen, so that the three read alike. They follow the menu item, so they are in sentence case. The other breadcrumbs and titles stay in Title Case.
 - Regenerate the translation templates (`.pot` files) after changing a string, and commit the files that change: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true`.
 - Documentation quotes the labels exactly as they appear on screen, in bold: write **Add widget**, not "Add Widget". See [Contributing documentation](contributing-documentation.md).
 - Pull requests that add or change UI text are reviewed against this page.

@@ -23,9 +23,9 @@ namespace OrchardCore.Tests.Modules;
 public class ManagementModulesInlineBreadcrumbIntegrationTests
 {
     [Theory]
-    [InlineData("OrchardCore.AuditTrail", "Admin/AuditTrail", "breadcrumb-audit-trail", "Audit Trail", null, null)]
-    [InlineData("OrchardCore.BackgroundTasks", "Admin/BackgroundTasks", "breadcrumb-background-tasks", "Background Tasks", null, null)]
-    [InlineData("OrchardCore.DataLocalization", "Admin/DataLocalization/Statistics", "breadcrumb-dynamic-translations-statistics", "Statistics", "Dynamic Translations", "Admin/DataLocalization/Index")]
+    [InlineData("OrchardCore.AuditTrail", "Admin/AuditTrail", "breadcrumb-audit-trail", "Audit trail", null, null)]
+    [InlineData("OrchardCore.BackgroundTasks", "Admin/BackgroundTasks", "breadcrumb-background-tasks", "Background tasks", null, null)]
+    [InlineData("OrchardCore.DataLocalization", "Admin/DataLocalization/Statistics", "breadcrumb-dynamic-translations-statistics", "Statistics", "Dynamic translations", "Admin/DataLocalization/Index")]
     [InlineData("OrchardCore.Media", "Admin/MediaProfiles/Create", "breadcrumb-media-profiles-create", "Create Media Profile", "Media Profiles", "Admin/MediaProfiles")]
     [InlineData("OrchardCore.OpenId.Management", "Admin/OpenId/Scope/Create", "breadcrumb-open-id-scopes-create", "Create a New Scope", "Scopes", "Admin/OpenId/Scope")]
     [InlineData("OrchardCore.Placements", "Admin/Placements/Create", "breadcrumb-placements-edit", "Create Placement", "Placements", "Admin/Placements")]
@@ -103,7 +103,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
             }
         });
 
-        var parentText = adminTemplates ? "Admin Templates" : "Templates";
+        var parentText = adminTemplates ? "Admin templates" : "Templates";
         var parentPath = adminTemplates ? "Admin/Templates/Admin" : "Admin/Templates";
         var query = $"?adminTemplates={adminTemplates}";
 
@@ -150,7 +150,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
             "breadcrumb-templates-create",
             "Create Template",
             showBreadcrumb: true,
-            "Admin Templates",
+            "Admin templates",
             "Admin/Templates/Admin",
             parentLinkEnabled: canManageTemplates);
     }

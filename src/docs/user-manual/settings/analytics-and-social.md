@@ -56,7 +56,7 @@ A Meta app connects your site to Meta's developer platform. The [Meta widgets](#
 ![The Meta App settings](images/meta-app.webp)
 
 1. On the Meta for Developers website, create an app and copy its App ID and App Secret.
-2. Open **Settings → Integrations → Meta App**.
+2. Open **Settings → Integrations → Meta app**.
 3. Fill in the fields (see the table below).
 4. Click **Save**. The site reloads.
 
@@ -116,7 +116,7 @@ With the **Meta Social Plugins Widgets** feature on, editors can add Meta's soci
 4. Click **Publish**.
 
 !!! warning "Check the default code"
-    The **Facebook Chat** widget contains `<PAGE_ID>`: replace it with the ID of your Facebook page. The **Facebook Save** widget's `data-uri` starts with another website's address: replace it with your own site's address. A site builder can change the default code of each widget type in **Design → Content Definition → Content Types**, in the settings of the type's Facebook plugin part.
+    The **Facebook Chat** widget contains `<PAGE_ID>`: replace it with the ID of your Facebook page. The **Facebook Save** widget's `data-uri` starts with another website's address: replace it with your own site's address. A site builder can change the default code of each widget type in **Design → Content definition → Content types**, in the settings of the type's Facebook plugin part.
 
 ## Post to X (Twitter) from a workflow
 

@@ -35,7 +35,7 @@ Turning on the Authorization Server also turns on the Management UI and **OpenID
 
 ![The Authorization Server settings](images/openid-server.webp)
 
-1. Open **Settings → OpenID Connect → Authorization Server**.
+1. Open **Settings → OpenID Connect → Authorization server**.
 2. Set the options on **Configure OpenID Connect server settings**.
 3. Click **Save**.
 
@@ -87,7 +87,7 @@ With the **OpenID Connect Secrets** feature (`OrchardCore.OpenId.Secrets`, which
 
 ![The OpenID Connect Applications list](images/openid-applications.webp)
 
-1. Open **Access Control → OpenID Connect → Applications** and click **New application**.
+1. Open **Access control → OpenID Connect → Applications** and click **New application**.
 2. Fill in the form on **Create a new application** (see the table).
 3. Click **Save**.
 
@@ -119,7 +119,7 @@ A scope is a named piece of access. A site may already list **Email**, **Phone**
 
 ![The OpenID Connect Scopes list](images/openid-scopes.webp)
 
-1. Open **Access Control → OpenID Connect → Scopes** and click **New scope**, or **Edit** on a row.
+1. Open **Access control → OpenID Connect → Scopes** and click **New scope**, or **Edit** on a row.
 2. Fill in the fields.
 3. Click **Save**.
 
@@ -134,11 +134,11 @@ To delete a scope, click **Delete** on its row and confirm. Remove it from appli
 
 ## Validate tokens
 
-The **Token Validation** feature lets your site accept tokens, so that an application can call your site's APIs with a token. The tokens can come from this site's own server, from another tenant of the same installation, or from another server.
+The **Token validation** feature lets your site accept tokens, so that an application can call your site's APIs with a token. The tokens can come from this site's own server, from another tenant of the same installation, or from another server.
 
 ![The Token Validation settings](images/openid-validation.webp)
 
-1. Open **Settings → OpenID Connect → Token Validation**.
+1. Open **Settings → OpenID Connect → Token validation**.
 2. Fill in the fields on **Configure OpenID Connect validation settings**.
 3. Click **Save**. Saving may restart the site for a moment.
 

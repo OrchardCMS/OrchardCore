@@ -14,7 +14,7 @@ Import and export moves content and configuration from one site to another: from
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Deployments → Plans**, **Package Import** and **JSON Import**; **Settings → Deployment Targets** |
+| **Menu** | **Tools → Deployments → Plans**, **Package import** and **JSON import**; **Settings → Deployment targets** |
 | **Permission** | *Manage deployment plans* and *Export Data*, both, to open **Plans**, create and change plans and run them. *Import Data* to import. Administrators have them by default. |
 | **Feature** | **Deployment** (`OrchardCore.Deployment`) |
 
@@ -85,7 +85,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 | **All Feature Profiles** | Every tenant feature profile. |
 | **All Rate Limit Policies** | Every rate limit policy. |
 | **Secrets** | Every secret. Without an **Encryption key**, only the names and details of the secrets are exported; with one, their values are exported encrypted, and the target site needs the same key to read them. |
-| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset Password settings**, **Security settings**, **Reverse Proxy settings**, **ReCaptcha settings**, **Google Analytics Settings**, **Microsoft Entra ID Settings**, **OpenID Server Settings** and others. |
+| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics Settings**, **Microsoft Entra ID Settings**, **OpenID Server Settings** and others. |
 
 ### Search, languages, workflows and data
 
@@ -126,7 +126,7 @@ In **Tools → Deployments → Plans**, each row has **Manage steps**, **Edit** 
 
 ![The Package Import screen](images/package-import.webp)
 
-1. Open **Tools → Deployments → Package Import** on the site that receives the data.
+1. Open **Tools → Deployments → Package import** on the site that receives the data.
 2. Click **Select a file** and choose the `.zip` package, or a single `.json` recipe file.
 3. Click **Import**.
 
@@ -138,7 +138,7 @@ You see *Deployment package imported.* when it worked. If a step fails, you see 
 
 To import a recipe without a file, for example steps a developer sent you:
 
-1. Open **Tools → Deployments → JSON Import**.
+1. Open **Tools → Deployments → JSON import**.
 2. Paste the recipe into **JSON**. It is required.
 3. Click **Import**.
 
@@ -161,7 +161,7 @@ Three features add export actions to **Content → Content Items**, see [Content
 To use another plan:
 
 1. Create the plan and add the **Export Content To Deployment Target** step to it.
-2. Open **Settings → Deployment Targets**.
+2. Open **Settings → Deployment targets**.
 3. Pick the plan in **Deployment Plan**.
 4. Click **Save**.
 

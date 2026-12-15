@@ -29,7 +29,7 @@ public sealed class ChangeEmailAdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["Change Email"], S["Change Email"].PrefixPosition(), email => email
+                    .Add(S["Change email"], S["Change email"].PrefixPosition(), email => email
                         .Permission(UsersPermissions.ManageUsers)
                         .Action("Index", "Admin", s_routeValues)
                         .LocalNav()

@@ -18,7 +18,7 @@ public class ContentTypesBreadcrumbTests
 
         var nodes = await GetTrailAsync(context, "Admin/ContentParts/Article/Fields/Subtitle/Edit", "\"Subtitle\" settings");
 
-        Assert.Equal(["Content Types", "Edit Content Type - Article", "\"Subtitle\" settings"], nodes);
+        Assert.Equal(["Content types", "Edit Content Type - Article", "\"Subtitle\" settings"], nodes);
     }
 
     [Theory]
@@ -40,7 +40,7 @@ public class ContentTypesBreadcrumbTests
 
         var nodes = await GetTrailAsync(context, path, title);
 
-        Assert.Equal(["Content Parts", $"Edit Content Part - {ReusablePartDisplayName}", title], nodes);
+        Assert.Equal(["Content parts", $"Edit Content Part - {ReusablePartDisplayName}", title], nodes);
     }
 
     private static async Task<string[]> GetTrailAsync(SiteContext context, string path, string title)

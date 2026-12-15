@@ -12,7 +12,7 @@ A **taxonomy** is a list of words used to classify content: *Categories* (*News*
 
 | | |
 | --- | --- |
-| **Menu** | **Content → Content Items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy Filters** |
+| **Menu** | **Content → Content Items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy filters** |
 | **Permission** | *Manage taxonomies* (add, edit, delete terms; settings) and the usual content permissions on the **Taxonomy** type |
 | **Feature** | **Taxonomies** (`OrchardCore.Taxonomies`), **Taxonomies Contents List Filters** (`OrchardCore.Taxonomies.ContentsAdminList`) |
 
@@ -22,7 +22,7 @@ A site set up with the **Blog** recipe already has two taxonomies, **Tags** and 
 
 Each term is a small content item. Before you create a taxonomy, you need a content type for its terms (the Blog recipe has **Tag** and **Category**).
 
-1. Open **Design → Content Definition → Content Types** and click **Create new type**, for example *Region*.
+1. Open **Design → Content definition → Content types** and click **Create new type**, for example *Region*.
 2. Add the **Title** part, and the **Autoroute** part if each term should have its own page on the site.
 3. On the type, untick **Creatable** and **Listable**: terms are created only inside their taxonomy.
 4. Click **Save**.
@@ -68,7 +68,7 @@ To reorder terms or change their parent, drag a term up, down, or to the right u
 
 ## Add a Taxonomy field to a content type
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type, for example **Article**.
 2. Click **Add field**, type a **Display name** (for example *Region*), pick **Taxonomy Field** and click **Save and configure**.
 3. Fill in the settings below and click **Save**.
 
@@ -103,7 +103,7 @@ When the taxonomy has **Route contained items** ticked and the term type has an 
 
 With the **Taxonomies Contents List Filters** feature on, you can filter **Content → Content Items** by term.
 
-1. Open **Settings → Taxonomy Filters**.
+1. Open **Settings → Taxonomy filters**.
 2. Under **Taxonomies**, tick the taxonomies to offer as filters, for example **Tags** and **Categories**.
 3. Click **Save**.
 

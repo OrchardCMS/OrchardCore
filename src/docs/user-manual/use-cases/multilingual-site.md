@@ -46,7 +46,7 @@ The **Default culture** button's tooltip says *Set as default*. With **Fall back
 
 Only content types with the **Localization** part can be translated. Add it to each type you translate, such as **Page**, **Article** and **Blog Post**.
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Click **Edit** on **Page**.
 3. Click **Add parts**.
 4. Tick **Localization**.
@@ -73,7 +73,7 @@ New items are marked as written in the default culture. Items that existed befor
 
 ### The culture picker
 
-With **Content Culture Picker** on and more than one culture, **The Default Theme** shows a picker in its top bar, named after the current language. It lists the other cultures; choosing one takes the visitor to:
+With **Content culture picker** on and more than one culture, **The Default Theme** shows a picker in its top bar, named after the current language. It lists the other cultures; choosing one takes the visitor to:
 
 1. the translation of the page they're on, if there is one;
 2. otherwise, if **Homepage redirect** is ticked, the translation of the home page in that culture;
@@ -85,9 +85,9 @@ With **Content Culture Picker** on and more than one culture, **The Default Them
 
 | Screen | Setting | What it does |
 | --- | --- | --- |
-| **Settings → Localization → Content Culture Picker** | **Set cookie** | Remembers the visitor's choice in a cookie. |
+| **Settings → Localization → Content culture picker** | **Set cookie** | Remembers the visitor's choice in a cookie. |
 | | **Homepage redirect** | When the page has no translation in the chosen culture, goes to the home page's translation instead of staying on the page. |
-| **Settings → Localization → Content Culture** | **Set cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
+| **Settings → Localization → Content culture** | **Set cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
 
 Whatever the cookie says, a translated page always shows in its own culture: the site takes the culture from the page being viewed.
 
@@ -120,9 +120,9 @@ Make an *English* layer the same way for the English version. See [Widgets and l
 
 ## Translate the admin's own words (optional)
 
-**Settings → Localization → Dynamic Translations** (feature **Data Localization**, `OrchardCore.DataLocalization`) translates texts that people typed in the admin rather than texts built into Orchard Core, such as the names of content types and fields and of custom admin menus.
+**Settings → Localization → Dynamic translations** (feature **Data Localization**, `OrchardCore.DataLocalization`) translates texts that people typed in the admin rather than texts built into Orchard Core, such as the names of content types and fields and of custom admin menus.
 
-1. Open **Settings → Localization → Dynamic Translations**.
+1. Open **Settings → Localization → Dynamic translations**.
 2. Choose a **Culture**.
 3. Type each **Translation**.
 4. Click **Save**.

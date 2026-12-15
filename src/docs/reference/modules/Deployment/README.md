@@ -32,8 +32,8 @@ The Deployment module provides these general-purpose steps:
 
 In the admin, go to **Tools → Deployments** and use one of these options:
 
-- **Package Import** accepts a `.zip` deployment package or a `.json` recipe file.
-- **JSON Import** accepts recipe JSON entered directly in the editor.
+- **Package import** accepts a `.zip` deployment package or a `.json` recipe file.
+- **JSON import** accepts recipe JSON entered directly in the editor.
 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 

@@ -91,7 +91,7 @@ The media library, the media pickers and uploads talk to the server through the 
 1. Open **Settings → Media → API**.
 2. Choose the **Media API authentication**:
     - **Cookie (default)** uses your admin sign-in. It works without any other setup.
-    - **Bearer — OAuth2 + PKCE (requires OpenID Connect)** uses access tokens from the site's OpenID Connect server. It needs the **OpenID Connect Token Validation** feature and a registered client, which your IT team prepares, usually with a recipe.
+    - **Bearer — OAuth2 + PKCE (requires OpenID Connect)** uses access tokens from the site's OpenID Connect server. It needs the **OpenID Connect Token validation** feature and a registered client, which your IT team prepares, usually with a recipe.
 3. Click **Save**.
 
 !!! warning
@@ -141,8 +141,8 @@ The features listed as **(Obsolete)** on **Tools → Features** are old names ke
 
 When a storage feature is on, a read-only page shows its configuration:
 
-- **Settings → Media → Azure Blob Options** (permission *View Azure Media Options*): **Connection string** (only **Configured** or **Not configured**), **Container name**, **Base path**, **Create container**, **Remove container** and **Remove files from base path**.
-- **Settings → Media → Amazon S3 Options** (permission *View Amazon S3 Media Options*): **Bucket name**, **Base path** and **Create bucket**.
+- **Settings → Media → Azure Blob options** (permission *View Azure Media Options*): **Connection string** (only **Configured** or **Not configured**), **Container name**, **Base path**, **Create container**, **Remove container** and **Remove files from base path**.
+- **Settings → Media → Amazon S3 options** (permission *View Amazon S3 Media Options*): **Bucket name**, **Base path** and **Create bucket**.
 
 !!! warning
     Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not Found**.

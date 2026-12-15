@@ -13,7 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.UrlRewriting.AdminMenu"
-msgid "URL Rewriting"
+msgid "URL rewriting"
 msgstr ""
 
 #: Controllers/AdminController.cs

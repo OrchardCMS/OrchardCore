@@ -2707,7 +2707,7 @@ msgstr ""
 
 #: Trimming/AdminMenu.cs
 msgctxt "OrchardCore.Workflows.Trimming.AdminMenu"
-msgid "Workflow Trimming"
+msgid "Workflow trimming"
 msgstr ""
 
 #: UserTasks/Activities/UserTaskEvent.cs

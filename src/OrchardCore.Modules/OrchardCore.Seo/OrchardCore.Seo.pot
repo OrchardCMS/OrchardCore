@@ -13,7 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Seo.AdminMenu"
-msgid "Search Engine Optimization"
+msgid "Search engine optimization"
 msgstr ""
 
 #. Format arguments: {0}: SeoConstants.RobotsFileName

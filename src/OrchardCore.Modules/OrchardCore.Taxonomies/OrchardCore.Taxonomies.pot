@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Taxonomies.AdminMenu"
-msgid "Taxonomy Filters"
+msgid "Taxonomy filters"
 msgstr ""
 
 #: Startup.cs

@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Queries.AdminMenu"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: AdminMenu.cs
@@ -114,7 +114,7 @@ msgstr ""
 
 #: Sql/AdminMenu.cs
 msgctxt "OrchardCore.Queries.Sql.AdminMenu"
-msgid "Run SQL Query"
+msgid "Run SQL query"
 msgstr ""
 
 #. Format arguments: {0}: e.Message

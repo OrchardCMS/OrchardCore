@@ -99,7 +99,7 @@ public class TestController
 
 ## Testing Provider
 
-After configuring a provider, you may test it by visiting **Tools → Testing → Email Test**.
+After configuring a provider, you may test it by visiting **Tools → Testing → Email test**.
 
 ## Events
 

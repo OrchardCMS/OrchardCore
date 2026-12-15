@@ -49,7 +49,7 @@ Some sites show their pages with a separate application (a "headless" or decoupl
 
 | | |
 | --- | --- |
-| **Menu** | **Design → Content Definition → Content Types**, **Edit** on the type, then **Edit** next to the **Preview** part |
+| **Menu** | **Design → Content definition → Content types**, **Edit** on the type, then **Edit** next to the **Preview** part |
 | **Permission** | *Edit content types.* |
 
 | Setting | What it does |

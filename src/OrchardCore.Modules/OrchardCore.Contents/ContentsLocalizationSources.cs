@@ -17,8 +17,8 @@ internal static class ContentsLocalizationSources
     public static readonly LocalizationSource ContentItemTitle = LocalizationSource.Create("Content Item", typeof(ContentsLocalizationSources),
         note: "Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.");
 
-    /// <summary>Gets the "Content Types" text.</summary>
-    public static readonly LocalizationSource ContentTypes = CommonLocalizationSources.ContentTypesTitle;
+    /// <summary>Gets the "Content types" text.</summary>
+    public static readonly LocalizationSource ContentTypes = CommonLocalizationSources.ContentTypes;
 
     /// <summary>Gets the "Export Content To Deployment Target" text.</summary>
     public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export Content To Deployment Target", typeof(ContentsLocalizationSources));

@@ -18,7 +18,7 @@ The widgets and items live inside the content item: they have no page of their o
 
 | | |
 | --- | --- |
-| **Menu** | The editor of a content item whose type has a **Flow** or **Bag** part (**Content → Content Items**). Settings: **Design → Content Definition → Content Types** |
+| **Menu** | The editor of a content item whose type has a **Flow** or **Bag** part (**Content → Content Items**). Settings: **Design → Content definition → Content types** |
 | **Permission** | The permission to edit the content item; *Edit content types* to change the part settings |
 | **Feature** | **Flows** (`OrchardCore.Flows`), which also turns on **Widgets** (`OrchardCore.Widgets`) |
 
@@ -68,7 +68,7 @@ Drag an item by its handle to reorder the bag, use the arrow buttons to collapse
 
 ## Set up a Flow part
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type.
 2. Add the part with **Add Parts** (**Flow**), or click **Edit** on its row if the type already has it.
 3. Fill in the settings and click **Save**.
 

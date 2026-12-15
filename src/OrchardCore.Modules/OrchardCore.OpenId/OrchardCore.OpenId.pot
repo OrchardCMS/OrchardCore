@@ -43,12 +43,12 @@ msgstr ""
 
 #: ClientAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ClientAdminMenu"
-msgid "Authentication Client"
+msgid "Authentication client"
 msgstr ""
 
 #: ServerAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ClientAdminMenu"
-msgid "Authorization Server"
+msgid "Authorization server"
 msgstr ""
 
 #: ClientAdminMenu.cs
@@ -131,7 +131,7 @@ msgstr ""
 
 #: ManagementAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ManagementAdminMenu"
-msgid "Access Control"
+msgid "Access control"
 msgstr ""
 
 #: ManagementAdminMenu.cs
@@ -470,7 +470,7 @@ msgstr ""
 
 #: ValidationAdminMenu.cs
 msgctxt "OrchardCore.OpenId.ValidationAdminMenu"
-msgid "Token Validation"
+msgid "Token validation"
 msgstr ""
 
 #. .NET standard date format of the dates shown on this page (short date). Keep it unless the culture needs another .NET date format.

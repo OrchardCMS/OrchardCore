@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ReverseProxy.AdminMenu"
-msgid "Reverse Proxy"
+msgid "Reverse proxy"
 msgstr ""
 
 #: Startup.cs

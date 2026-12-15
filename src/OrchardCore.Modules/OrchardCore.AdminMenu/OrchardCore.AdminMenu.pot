@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.AdminMenu.AdminMenu"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: AdminMenu.cs
@@ -355,7 +355,7 @@ msgstr ""
 
 #: Views/Menu/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Menu/Create.cshtml
@@ -370,7 +370,7 @@ msgstr ""
 
 #: Views/Menu/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #. Format arguments: {0}: localizedAdminMenuName
@@ -397,7 +397,7 @@ msgstr ""
 
 #: Views/Menu/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Menu/List.cshtml
@@ -434,7 +434,7 @@ msgstr ""
 
 #: Views/Node/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/Create.cshtml
@@ -456,7 +456,7 @@ msgstr ""
 
 #: Views/Node/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/Edit.cshtml
@@ -488,7 +488,7 @@ msgstr ""
 
 #: Views/Node/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/List.cshtml

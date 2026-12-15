@@ -18,7 +18,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Email Test"
+msgid "Email test"
 msgstr ""
 
 #: AdminMenu.cs

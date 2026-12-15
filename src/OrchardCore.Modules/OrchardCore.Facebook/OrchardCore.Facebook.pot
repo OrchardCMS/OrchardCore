@@ -28,7 +28,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Facebook.AdminMenu"
-msgid "Meta App"
+msgid "Meta app"
 msgstr ""
 
 #: AdminMenuLogin.cs

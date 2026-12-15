@@ -32,7 +32,7 @@ scripts.
 
 To preview the complete frontend page:
 
-1. Go to **Content → Content Definition → Content Types**.
+1. Go to **Content → Content definition → Content types**.
 2. Edit the content type.
 3. Add `PreviewPart`.
 4. Set **Pattern** to a Liquid expression that returns the tenant-relative path of the frontend

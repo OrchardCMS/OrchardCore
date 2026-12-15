@@ -14,8 +14,8 @@ Secret values are encrypted, and once saved they are never shown again, not even
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Security → Secrets**, **Tools → Security → Migrate Secrets**, **Tools → Security → Secret Stores** |
-| **Permission** | *View secrets* (to see the list) and *Manage secrets* (to add, change, move and delete). The Administrator role has both by default. **Migrate Secrets** and **Secret Stores** need *Manage secrets*. |
+| **Menu** | **Tools → Security → Secrets**, **Tools → Security → Migrate secrets**, **Tools → Security → Secret stores** |
+| **Permission** | *View secrets* (to see the list) and *Manage secrets* (to add, change, move and delete). The Administrator role has both by default. **Migrate secrets** and **Secret stores** need *Manage secrets*. |
 | **Feature** | **Secrets** (`OrchardCore.Secrets`); optionally **Secrets - Azure Key Vault** (`OrchardCore.Secrets.AzureKeyVault`) |
 
 ## Where secrets are kept
@@ -77,9 +77,9 @@ If a setting points to a secret while the **Secrets** feature is off, the settin
 
 ## Move credentials from settings into secrets
 
-If you set up email, SMS or sign-in providers before using secrets, their credentials are stored with their settings. **Migrate Secrets** moves them into secrets in one step.
+If you set up email, SMS or sign-in providers before using secrets, their credentials are stored with their settings. **Migrate secrets** moves them into secrets in one step.
 
-1. Open **Tools → Security → Migrate Secrets**. The screen lists every credential kept in settings, with the feature it belongs to.
+1. Open **Tools → Security → Migrate secrets**. The screen lists every credential kept in settings, with the feature it belongs to.
 2. Check the credentials to move.
 3. Next to each one, check or change the **Secret name**.
 4. Pick the **Destination store**.
@@ -106,11 +106,11 @@ When a secret has an **Expiration date**, the admin dashboard shows a warning to
 
 ## Move secrets to another store
 
-Use **Tools → Security → Secret Stores** to move secrets between stores, for example from the database to Azure Key Vault before you stop using the database store.
+Use **Tools → Security → Secret stores** to move secrets between stores, for example from the database to Azure Key Vault before you stop using the database store.
 
 ![The Secret Stores screen](images/secret-stores.webp)
 
-1. Open **Tools → Security → Secret Stores**.
+1. Open **Tools → Security → Secret stores**.
 2. Pick the **Source store**. The screen shows how many active secrets it holds.
 3. Under **Move all active secrets from this store to**, pick the **Destination store**.
 4. Check *I confirm this move, and the deletion from the source store once the destination is verified.*

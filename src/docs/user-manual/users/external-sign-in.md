@@ -104,7 +104,7 @@ Use this for work or school accounts in your organization's Microsoft Entra ID (
 
 Facebook sign-in uses the app you register for all Meta features.
 
-1. Open **Settings → Integrations → Meta App** and fill in **Application identifier** and **Secret key** from the Meta developer portal. Click **Save**. The other fields on that page are for Meta's social plugins, see [Analytics and social](../settings/analytics-and-social.md).
+1. Open **Settings → Integrations → Meta app** and fill in **Application identifier** and **Secret key** from the Meta developer portal. Click **Save**. The other fields on that page are for Meta's social plugins, see [Analytics and social](../settings/analytics-and-social.md).
 2. Open **Settings → Security → Authentication → Meta**.
 3. Optionally change **CallbackPath** (empty means `/signin-facebook`) and tick **Store tokens**.
 4. Click **Save**.
@@ -125,7 +125,7 @@ The Meta page reminds you that the **Meta Integration settings** must be configu
 Sign-in with X uses the keys of your X app.
 
 1. Open **Settings → Integrations → X (Twitter)** and fill in **API key**, **API secret key**, **Access token** and **Access token secret** from the *Keys and tokens* tab of your X app. Click **Save**.
-2. Open **Settings → Security → Authentication → Sign In with X (Twitter)**.
+2. Open **Settings → Security → Authentication → Sign in with X (Twitter)**.
 3. Optionally change **CallbackPath** and tick **Store tokens**. When **CallbackPath** is empty, the site uses `/signin-twitter`, even though the box shows `/signin-x` as an example. Give X the path the site really uses.
 4. Click **Save**.
 
@@ -133,7 +133,7 @@ Sign-in with X uses the keys of your X app.
 
 Many identity providers, such as Okta, Auth0, Keycloak or another Orchard Core site acting as a server, speak OpenID Connect. Setting this up usually takes a developer or the provider's administrator next to you: the right flow depends on the provider.
 
-1. Open **Settings → OpenID Connect → Authentication Client**.
+1. Open **Settings → OpenID Connect → Authentication client**.
 2. Fill in the fields and click **Save**. The site checks the values and shows an error if something is missing, for example *The authority cannot be null or empty.*
 
 | Field | What it does |
@@ -176,7 +176,7 @@ When all three "Do not ask" options are on, the account is created without showi
 
 ### Login options
 
-Open **Settings → Security → User Login** and the **External Login** tab.
+Open **Settings → Security → User login** and the **External Login** tab.
 
 | Option | What it does |
 | --- | --- |

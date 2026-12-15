@@ -77,7 +77,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Users.AdminMenu"
-msgid "Access Control"
+msgid "Access control"
 msgstr ""
 
 #: AdminMenu.cs
@@ -87,7 +87,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Users.AdminMenu"
-msgid "User Login"
+msgid "User login"
 msgstr ""
 
 #: AdminMenu.cs
@@ -102,7 +102,7 @@ msgstr ""
 
 #: AuditTrail/AdminMenu.cs
 msgctxt "OrchardCore.Users.AuditTrail.AdminMenu"
-msgid "User Audit Trail"
+msgid "User audit trail"
 msgstr ""
 
 #: AuditTrail/Startup.cs
@@ -269,7 +269,7 @@ msgstr ""
 
 #: ChangeEmailAdminMenu.cs
 msgctxt "OrchardCore.Users.ChangeEmailAdminMenu"
-msgid "Change Email"
+msgid "Change email"
 msgstr ""
 
 #: ChangeEmailAdminMenu.cs
@@ -884,7 +884,7 @@ msgstr ""
 
 #: ResetPasswordAdminMenu.cs
 msgctxt "OrchardCore.Users.ResetPasswordAdminMenu"
-msgid "Reset Password"
+msgid "Reset password"
 msgstr ""
 
 #: ResetPasswordAdminMenu.cs
@@ -1304,7 +1304,7 @@ msgstr ""
 
 #: Views/ChangeEmail/Index.cshtml
 msgctxt "OrchardCore.Users.Views.ChangeEmail.Index"
-msgid "Change Email"
+msgid "Change email"
 msgstr ""
 
 #: Views/ChangeEmail/Index.cshtml
@@ -2267,17 +2267,12 @@ msgstr ""
 
 #: Views/ResetPassword/ResetPasswordConfirmation.cshtml
 msgctxt "OrchardCore.Users.Views.ResetPassword.ResetPasswordConfirmation"
-msgid "Reset Password"
+msgid "Reset password"
 msgstr ""
 
 #: Views/ResetPassword/ResetPasswordConfirmation.cshtml
 msgctxt "OrchardCore.Users.Views.ResetPassword.ResetPasswordConfirmation"
 msgid "Your password has been reset."
-msgstr ""
-
-#: Views/ResetPasswordForm.Edit.cshtml
-msgctxt "OrchardCore.Users.Views.ResetPasswordForm.Edit"
-msgid "Reset Password"
 msgstr ""
 
 #: Views/ResetPasswordForm.Edit.cshtml
@@ -2801,7 +2796,7 @@ msgstr ""
 
 #: Views/UserMenuItems-ChangeEmail.cshtml
 msgctxt "OrchardCore.Users.Views.UserMenuItems-ChangeEmail"
-msgid "Change Email"
+msgid "Change email"
 msgstr ""
 
 #: Views/UserMenuItems-ChangePassword.cshtml

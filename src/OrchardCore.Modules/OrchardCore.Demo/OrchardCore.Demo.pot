@@ -13,52 +13,52 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This Menu Item 1"
+msgid "This is menu item 1.1"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This Menu Item 2"
+msgid "This is menu item 1.2"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This Menu Item 3"
+msgid "This is menu item 2.1"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 1.1"
+msgid "This is menu item 2.2"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 1.2"
+msgid "This is menu item 3.1"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 2.1"
+msgid "This is menu item 3.2"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 2.2"
+msgid "This menu item 1"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 3.1"
+msgid "This menu item 2"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "This is Menu Item 3.2"
+msgid "This menu item 3"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Demo.AdminMenu"
-msgid "Todo (Liquid - Frontend)"
+msgid "Todo (Liquid - frontend)"
 msgstr ""
 
 #: Pages/Admin/Hello.cshtml

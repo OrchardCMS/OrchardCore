@@ -23,7 +23,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Lucene.AdminMenu"
-msgid "Run Lucene Query"
+msgid "Run Lucene query"
 msgstr ""
 
 #: Startup.cs

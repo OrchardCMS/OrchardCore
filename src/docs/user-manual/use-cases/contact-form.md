@@ -50,7 +50,7 @@ If you enabled more than one provider, choose the one the site uses:
 
 The **Providers** tab lists a provider only once it's enabled and saved. Then send a test email:
 
-1. Open **Tools → Testing → Email Test**.
+1. Open **Tools → Testing → Email test**.
 2. Choose the **Provider**.
 3. Type your address in **To**.
 4. Type a **Subject** and a **Body**.
@@ -179,7 +179,7 @@ The instances list shows each run of the workflow, and where a failed one stoppe
 
 ## Tips
 
-- **No email?** First send a test from **Tools → Testing → Email Test**. If that works, open the workflow's instances to see whether **Email Task** took the **Failed** outcome. See [Troubleshooting](../troubleshooting.md).
+- **No email?** First send a test from **Tools → Testing → Email test**. If that works, open the workflow's instances to see whether **Email Task** took the **Failed** outcome. See [Troubleshooting](../troubleshooting.md).
 - **The form does nothing, or shows an error page?** Check that the form's **Action** is the workflow's current URL (it changes if someone clicks **Regenerate**), that **HTTP method** is **POST**, and that the workflow is published and enabled.
 - Keep the **HTML name** of each box and the `Request.Form...` names in the workflow identical, including case.
 - To keep submissions, not only email them, a workflow can also create a content item with **Create Content Task**.

@@ -66,11 +66,11 @@ The page is the `UserSecurity` shape, built by the display drivers of the `UserS
 
 The `/TwoFactor` path, and its custom value set in `TwoFactorAuthenticationPath`, redirects to the Two-Factor Authentication section.
 
-By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User Login**, on the **Security Page** tab.
+By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User login**, on the **Security Page** tab.
 
 ## Two-factor Authentication
 
-Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from **Settings → Security → User Login** on the "Two-Factor Authentication" tab.
+Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from **Settings → Security → User login** on the "Two-Factor Authentication" tab.
 
 ## Passkeys
 
@@ -185,9 +185,9 @@ If you want to specify custom paths to access the authentication related urls, y
 
 ## Audit Trail Integration
 
-By enabling the "Users Audit Trail" feature within this module, user events such as user creation, updating, or deletion are logged in **Tools → Audit Trail**. By default, the event stores the user's name and ID beyond the common Audit Trail data.
+By enabling the "Users Audit Trail" feature within this module, user events such as user creation, updating, or deletion are logged in **Tools → Audit trail**. By default, the event stores the user's name and ID beyond the common Audit Trail data.
 
-It's also possible to include a partial JSON snapshot of the `User` object. To prevent storing particularly sensitive data, this functionality is limited out of the box. You have to go to **Settings → Security → User Audit Trail** and select which properties or custom user settings should be stored. The following options are available:
+It's also possible to include a partial JSON snapshot of the `User` object. To prevent storing particularly sensitive data, this functionality is limited out of the box. You have to go to **Settings → Security → User audit trail** and select which properties or custom user settings should be stored. The following options are available:
 
 - Store: Stores the value of the property as a string.
 - ErasingRedactor: Stores an empty string instead of the value. This is to indicate that the property exists for the `User` object in question.

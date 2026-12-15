@@ -12,7 +12,7 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Search Engine Optimization → Sitemaps**, **Sitemap Indexes** and **Sitemaps Cache** |
+| **Menu** | **Tools → Search engine optimization → Sitemaps**, **Sitemap indexes** and **Sitemaps cache** |
 | **Permission** | *Manage sitemaps*. Administrators have it by default. |
 | **Feature** | **Sitemaps** (`OrchardCore.Sitemaps`) |
 
@@ -21,7 +21,7 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 
 ## Create a sitemap
 
-1. Open **Tools → Search Engine Optimization → Sitemaps** and click **Add sitemap**.
+1. Open **Tools → Search engine optimization → Sitemaps** and click **Add sitemap**.
 2. Type a **Name**.
 3. Type a **Permalink**, or leave it empty to build one from the name.
 4. Leave **Enabled** ticked.
@@ -36,9 +36,9 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 
 ## List content items in a sitemap
 
-1. Open **Tools → Search Engine Optimization → Sitemaps** and click **Manage sources** in the sitemap's row.
+1. Open **Tools → Search engine optimization → Sitemaps** and click **Manage sources** in the sitemap's row.
 2. Click **Add source**.
-3. In **Available Sources**, click **Add** under **Sitemap Content Types**.
+3. In **Available Sources**, click **Add** under **Sitemap Content types**.
 4. Choose which content types to list (see below).
 5. Click **Create**.
 
@@ -48,7 +48,7 @@ The sitemap lists the published content items of the chosen types, with their ad
 | --- | --- |
 | **Index all content types** | Lists every content type that has an address. When ticked, set one **Change frequency** and **Priority** for all of them. |
 | **Limit items** | Lists only part of one content type, to keep large sitemaps small. Pick one type, then type **Skip** (how many items to leave out first) and **Take** (how many to list). |
-| **Select Content Types** | When neither box above is ticked, tick each content type to list and set its own **Change frequency** and **Priority**. |
+| **Select Content types** | When neither box above is ticked, tick each content type to list and set its own **Change frequency** and **Priority**. |
 | **Change frequency** | Tells search engines how often the pages change: **Always**, **Hourly**, **Daily**, **Weekly**, **Monthly**, **Yearly** or **Never**. |
 | **Priority** | How important the pages are compared with other pages of your site, from **0.0** to **1.0**. |
 
@@ -79,7 +79,7 @@ On the **Manage sources** screen, each source has **Edit** and **Delete** button
 
 ![The Sitemaps list](images/sitemaps.webp)
 
-In **Tools → Search Engine Optimization → Sitemaps**, each row shows the sitemap's name and **Status** (**Enabled** or **Disabled**), with these buttons:
+In **Tools → Search engine optimization → Sitemaps**, each row shows the sitemap's name and **Status** (**Enabled** or **Disabled**), with these buttons:
 
 - **View** opens the sitemap as search engines see it.
 - **Manage sources** opens its sources.
@@ -93,7 +93,7 @@ Type in **Search** to filter the list. To delete several sitemaps, tick them and
 
 A sitemap index is one address that points search engines to several sitemaps.
 
-1. Open **Tools → Search Engine Optimization → Sitemap Indexes** and click **Add sitemap index**.
+1. Open **Tools → Search engine optimization → Sitemap indexes** and click **Add sitemap index**.
 2. Type a **Name** and a **Permalink**, for example `sitemap-index.xml`.
 3. Tick the sitemaps it contains under **Contained sitemaps**.
 4. Leave **Enabled** ticked and click **Save**.
@@ -109,7 +109,7 @@ The list of sitemap indexes has the same **View**, **Edit**, **Delete**, **Enabl
 
 ## Tell search engines about your sitemaps
 
-Give the sitemap or sitemap index address to the search engines' webmaster tools (such as Google Search Console). With the **SEO** feature on, you can also list every sitemap in your `robots.txt` file: tick **Include all sitemaps.** in **Settings → Search → Search Engine Optimization → Robots**, see [SEO](../content/seo.md).
+Give the sitemap or sitemap index address to the search engines' webmaster tools (such as Google Search Console). With the **SEO** feature on, you can also list every sitemap in your `robots.txt` file: tick **Include all sitemaps.** in **Settings → Search → Search engine optimization → Robots**, see [SEO](../content/seo.md).
 
 ## Exclude or adjust one content item
 
@@ -128,7 +128,7 @@ Add the **Sitemap** part (`SitemapPart`) to a content type to control each item,
 
 The site builds each sitemap the first time it is requested and keeps the result in a cache file. Publishing or unpublishing content, or changing a sitemap, updates it. If a sitemap looks out of date, clear its cache:
 
-1. Open **Tools → Search Engine Optimization → Sitemaps Cache**.
+1. Open **Tools → Search engine optimization → Sitemaps cache**.
 2. Click **Purge** in the row of a cached file, or **Purge all** to clear every one, and confirm.
 
 The next visit to the sitemap builds it again. Type in **Search** to find a file by name.

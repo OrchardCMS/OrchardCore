@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Roles.AdminMenu"
-msgid "Access Control"
+msgid "Access control"
 msgstr ""
 
 #: AdminMenu.cs

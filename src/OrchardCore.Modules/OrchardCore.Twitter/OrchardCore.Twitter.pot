@@ -43,7 +43,7 @@ msgstr ""
 
 #: AdminMenuSignin.cs
 msgctxt "OrchardCore.Twitter.AdminMenuSignIn"
-msgid "Sign In with X (Twitter)"
+msgid "Sign in with X (Twitter)"
 msgstr ""
 
 #: Drivers/TwitterSecretMigrationDisplayDriver.cs

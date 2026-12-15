@@ -13,7 +13,7 @@ A workflow does work for you when something happens. *When* a visitor sends the 
 
 | | |
 | --- | --- |
-| **Menu** | **Design → Workflows**; **Settings → Workflow Trimming** |
+| **Menu** | **Design → Workflows**; **Settings → Workflow trimming** |
 | **Permission** | *Manage workflows*; *Execute workflows* to run them from the designer and retry instances; *Manage workflow settings* for trimming |
 | **Feature** | **Workflows** (`OrchardCore.Workflows`), plus **HTTP Workflows Activities** (`OrchardCore.Workflows.Http`), **Timer Workflows Activities** (`OrchardCore.Workflows.Timers`) and **Session Workflows Activities** (`OrchardCore.Workflows.Session`) for their activities |
 
@@ -171,7 +171,7 @@ The **Activities** list groups activities by category. A category appears only w
 
 Instances pile up over time. A background task deletes old ones once a day.
 
-1. Open **Settings → Workflow Trimming**.
+1. Open **Settings → Workflow trimming**.
 2. Set the **Retention period**: the number of days an instance is kept (90 by default).
 3. Under **Statuses**, check the statuses of the instances to delete: **Idle**, **Starting**, **Resuming**, **Executing**, **Halted**, **Finished**, **Faulted**, **Aborted**.
 4. Click **Save**.
@@ -187,7 +187,7 @@ Instances pile up over time. A background task deletes old ones once a day.
 | --- | --- | --- |
 | *Manage workflows* | Create, edit, publish, clone, export and delete workflows; see, restart, cancel and delete instances. | Administrator |
 | *Execute workflows* | Run workflows from the designer's **Run…** dialog, and retry faulted instances. | Administrator, Editor |
-| *Manage workflow settings* | Change **Settings → Workflow Trimming**. Anyone with *Manage workflows* has it too. | Administrator |
+| *Manage workflow settings* | Change **Settings → Workflow trimming**. Anyone with *Manage workflows* has it too. | Administrator |
 
 *Manage workflows* is a powerful permission: a workflow can create users, give roles, create tenants and call other servers. Give it only to people you trust with the whole site.
 

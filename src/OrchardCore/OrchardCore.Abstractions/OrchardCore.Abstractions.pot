@@ -61,12 +61,6 @@ msgctxt "OrchardCore.Localization.CommonLocalizationSources"
 msgid "Content Management"
 msgstr ""
 
-#. Title-case plural noun for Orchard content-type definitions, such as in Content Management navigation and content picker settings.
-#: Localization/CommonLocalizationSources.cs
-msgctxt "OrchardCore.Localization.CommonLocalizationSources"
-msgid "Content Types"
-msgstr ""
-
 #. Singular noun for an Orchard content entity, such as in the template inspector or on data pipeline columns.
 #: Localization/CommonLocalizationSources.cs
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"

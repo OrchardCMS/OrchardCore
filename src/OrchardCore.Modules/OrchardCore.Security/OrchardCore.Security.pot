@@ -13,7 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Security.AdminMenu"
-msgid "Security Headers"
+msgid "Security headers"
 msgstr ""
 
 #: Drivers/SecuritySettingsDisplayDriver.cs

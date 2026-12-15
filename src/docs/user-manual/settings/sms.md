@@ -12,7 +12,7 @@ The site can send text messages (SMS), for example two-factor sign-in codes, not
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Communication → SMS**, **Tools → Testing → SMS Test** |
+| **Menu** | **Settings → Communication → SMS**, **Tools → Testing → SMS test** |
 | **Permission** | *Manage SMS Settings* (the Administrator role has it by default) |
 | **Feature** | **SMS** (`OrchardCore.Sms`), which includes Twilio. For Azure, also **Azure Communication Services SMS** (`OrchardCore.Sms.Azure`). |
 
@@ -82,7 +82,7 @@ The list shows the providers that are turned on, by their short names:
 
 ![The SMS Test screen](images/sms-test.webp)
 
-1. Open **Tools → Testing → SMS Test**.
+1. Open **Tools → Testing → SMS test**.
 2. Pick the **Provider**.
 3. Type the **Phone number** that receives the test, with the country code.
 4. Click **Send**.

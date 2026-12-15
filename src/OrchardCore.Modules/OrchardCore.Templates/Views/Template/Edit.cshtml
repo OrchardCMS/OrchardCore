@@ -5,7 +5,7 @@
 
 <zone Name="Title">
     <breadcrumb name="TemplatesEdit" title="@(Model.AdminTemplates ? T["Edit Admin Template"] : T["Edit Template"])">
-        <breadcrumb-item id="Templates" action="@(Model.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@Permissions.ManageTemplates.Name">@(Model.AdminTemplates ? T["Admin Templates"] : T["Templates"])</breadcrumb-item>
+        <breadcrumb-item id="Templates" action="@(Model.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@Permissions.ManageTemplates.Name">@(Model.AdminTemplates ? T["Admin templates"] : T["Templates"])</breadcrumb-item>
     </breadcrumb>
 </zone>
 

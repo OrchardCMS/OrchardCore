@@ -8,12 +8,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentTypes.AdminMenu"
-msgid "Content Definition"
+msgid "Content definition"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentTypes.AdminMenu"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #: AdminMenu.cs
@@ -327,7 +327,7 @@ msgstr ""
 
 #: Views/Admin/AddFieldTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #. Format arguments: {0}: localizedPartName
@@ -400,7 +400,7 @@ msgstr ""
 
 #: Views/Admin/CreatePart.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.CreatePart"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #: Views/Admin/CreatePart.cshtml
@@ -444,7 +444,7 @@ msgstr ""
 
 #: Views/Admin/EditField.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #. Format arguments: {0}: localizedPartName
@@ -468,7 +468,7 @@ msgstr ""
 
 #: Views/Admin/EditPart.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditPart"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #. Format arguments: {0}: localizedPartName
@@ -531,7 +531,7 @@ msgstr ""
 
 #: Views/Admin/ListParts.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.ListParts"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #: Views/Admin/ListParts.cshtml
@@ -948,7 +948,7 @@ msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Edit"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Edit.cshtml
@@ -1023,7 +1023,7 @@ msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Edit"
-msgid "Content Parts"
+msgid "Content parts"
 msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Edit.cshtml

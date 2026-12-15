@@ -13,12 +13,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.AdminMenu"
-msgid "JSON Import"
+msgid "JSON import"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.AdminMenu"
-msgid "Package Import"
+msgid "Package import"
 msgstr ""
 
 #: AdminMenu.cs
@@ -349,7 +349,7 @@ msgstr ""
 
 #: Views/Import/Json.cshtml
 msgctxt "OrchardCore.Deployment.Views.Import.Json"
-msgid "JSON Import"
+msgid "JSON import"
 msgstr ""
 
 #: Views/ImportJsonRecipe.Edit.cshtml

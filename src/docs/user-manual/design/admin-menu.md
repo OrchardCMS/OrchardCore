@@ -7,17 +7,17 @@ technical_manual:
 
 # Admin menus
 
-The admin menu on the left of every admin page is built by the features you turn on. With **Admin Menus** you can add your own entries to it: a shortcut to the articles list, a link to each blog, a group of links for one team, or a link to any admin page. Each set of entries is an **admin menu** made of **nodes**, and you can turn a whole admin menu on or off and decide which roles see it.
+The admin menu on the left of every admin page is built by the features you turn on. With **Admin menus** you can add your own entries to it: a shortcut to the articles list, a link to each blog, a group of links for one team, or a link to any admin page. Each set of entries is an **admin menu** made of **nodes**, and you can turn a whole admin menu on or off and decide which roles see it.
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Admin Menus** |
+| **Menu** | **Tools → Admin menus** |
 | **Permission** | *Manage the admin menu* |
 | **Feature** | **Admin Menu** (`OrchardCore.AdminMenu`) |
 
 ## See the admin menus
 
-Open **Tools → Admin Menus**. Each row shows the admin menu's name and a status badge, **Enabled** or **Disabled**, with the buttons **Edit nodes**, **Edit** and **Delete**, and an **Actions** menu with **Disable** or **Enable**. Type in **Search** and press Enter to filter by name. To delete several admin menus, tick them and choose **Delete** from the **Actions** menu at the top.
+Open **Tools → Admin menus**. Each row shows the admin menu's name and a status badge, **Enabled** or **Disabled**, with the buttons **Edit nodes**, **Edit** and **Delete**, and an **Actions** menu with **Disable** or **Enable**. Type in **Search** and press Enter to filter by name. To delete several admin menus, tick them and choose **Delete** from the **Actions** menu at the top.
 
 ![The Admin Menus list](images/admin-menus.webp)
 
@@ -25,7 +25,7 @@ The **Blog** recipe creates an admin menu that adds shortcuts such as **Blog** a
 
 ## Create an admin menu
 
-1. Open **Tools → Admin Menus** and click **Add admin menu**.
+1. Open **Tools → Admin menus** and click **Add admin menu**.
 2. Type a **Name**. It is required. The name also names the permission that lets people see this admin menu.
 3. Click **Create**.
 
@@ -46,7 +46,7 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 | --- | --- |
 | **Link Admin Node** | *Adds a link with a text and a URL.* |
 | **Placeholder Admin Node** | *Adds a menu item that acts as a container for others.* A heading that opens to show the nodes you put inside it. |
-| **Content Types** | *Add a link for each one of the selected content types.* Each link opens the content items list of that type. Comes from the **Contents** feature. |
+| **Content types** | *Add a link for each one of the selected content types.* Each link opens the content items list of that type. Comes from the **Contents** feature. |
 | **Lists** | *Adds links for list content items* One link for each content item of a type that holds a list, such as each blog. Comes from the **Lists** feature. |
 
 #### Link Admin Node
@@ -74,7 +74,7 @@ If a placeholder or link has the same text as an existing section of the admin m
 | --- | --- |
 | **Show all content types** | Adds a link for every content type you can list. |
 | **Default icon** | The icon shared by all the links. |
-| **Select Content Types** | Otherwise, tick the content types to add, and pick an **Icon** for each. |
+| **Select Content types** | Otherwise, tick the content types to add, and pick an **Icon** for each. |
 
 #### Lists
 
@@ -108,7 +108,7 @@ Click **Back** to return to the list of admin menus.
 
 ## Turn an admin menu off
 
-On **Tools → Admin Menus**, open the row's **Actions** menu and click **Disable**. Its entries disappear from the admin menu for everyone, and the badge shows **Disabled**. Click **Enable** to bring them back.
+On **Tools → Admin menus**, open the row's **Actions** menu and click **Disable**. Its entries disappear from the admin menu for everyone, and the badge shows **Disabled**. Click **Enable** to bring them back.
 
 ## Choose who sees an admin menu
 

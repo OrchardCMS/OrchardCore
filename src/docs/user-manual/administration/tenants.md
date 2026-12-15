@@ -13,7 +13,7 @@ A tenant is a separate site that runs inside the same Orchard Core installation.
 
 | | |
 | --- | --- |
-| **Menu** | **Multi-Tenancy → Tenants**; **Multi-Tenancy → Feature Profiles** |
+| **Menu** | **Multi-Tenancy → Tenants**; **Multi-Tenancy → Feature profiles** |
 | **Permission** | *Manage tenants* for tenants. *Manage tenant feature profiles* for feature profiles. Administrators have them by default. |
 | **Feature** | **Tenants** (`OrchardCore.Tenants`) and **Tenant Feature Profiles** (`OrchardCore.Tenants.FeatureProfiles`), on the **Default** tenant only |
 
@@ -129,7 +129,7 @@ A feature profile is a list of rules that hides features from the tenants that u
 
 ![The Feature Profiles list](images/feature-profiles.webp)
 
-1. Open **Multi-Tenancy → Feature Profiles** and click **Add feature profile**.
+1. Open **Multi-Tenancy → Feature profiles** and click **Add feature profile**.
 2. Type a **Name**.
 3. Write the **Rules** (see below).
 4. Click **Save**, or **Save and continue** in the menu next to it to stay on the page.

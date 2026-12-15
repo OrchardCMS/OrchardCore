@@ -38,7 +38,7 @@ When you edit a published item and click **Save draft**, the published version s
 Content types can be set up differently (see [Content types](content-types.md)):
 
 - When a type is not **Draftable**, there is no **Save draft** button: you can only publish.
-- When a type is **Versionable** (the usual case), each publish keeps the previous version. You don't see old versions in the list, but the **Audit Trail** feature lets you compare and restore them, see [Audit trail](audit-trail.md).
+- When a type is **Versionable** (the usual case), each publish keeps the previous version. You don't see old versions in the list, but the **Audit trail** feature lets you compare and restore them, see [Audit trail](audit-trail.md).
 - When a type is not **Versionable**, the item has only one version. Saving a draft of a published item then takes it off the site until you publish it again.
 
 ## Find content
@@ -130,10 +130,10 @@ The **Actions** menu at the end of the row holds:
 | **Unpublish** | The item is published and you may publish. | Takes it off the site after you confirm. Your content is kept as a draft. |
 | **Delete** | You may delete the item. | Deletes it after you confirm. |
 | **Clone** | You may clone the item. | Makes a copy, saved as a draft. |
-| **Audit Trail** | The **Audit Trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
+| **Audit trail** | The **Audit trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
 | **View as JSON**, **Download as JSON** | The **View Or Download Content As JSON** feature is on and you have *Export Data*. | Shows or downloads the item in a technical format. With a draft, the menu offers the draft and the published version separately. |
 | **Add to deployment plan** | The **Add Content To Deployment Plan** feature is on. | Adds the item to a deployment plan, to copy it to another site. |
-| **Export to deployment target** | The **Export Content To Deployment Target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment Targets**. |
+| **Export to deployment target** | The **Export Content To Deployment Target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment targets**. |
 
 The last three are for moving content between sites, see [Import and export](../administration/import-and-export.md).
 
@@ -151,7 +151,7 @@ The message *Successfully cloned. The clone was saved as a draft.* appears, and 
 1. In the list, open the row's **Actions** menu and click **Delete**, or click **Delete** at the bottom of the editor.
 2. Click **Ok** to confirm.
 
-The item disappears from the site and from the admin lists, with all its versions. With the **Audit Trail** feature, an administrator can find and restore deleted items, but only for the content types the audit trail is set to record (none by default), see [Audit trail](audit-trail.md).
+The item disappears from the site and from the admin lists, with all its versions. With the **Audit trail** feature, an administrator can find and restore deleted items, but only for the content types the audit trail is set to record (none by default), see [Audit trail](audit-trail.md).
 
 ## Act on several items at once
 
@@ -174,15 +174,15 @@ If you type a user name that doesn't exist, the form says *Invalid username prov
 
 ## Clean up old versions
 
-Each publish of a versionable content type keeps the previous version. Over time a site can hold many old versions. **Content Version Pruning** deletes old versions once a day.
+Each publish of a versionable content type keeps the previous version. Over time a site can hold many old versions. **Content version pruning** deletes old versions once a day.
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Content Version Pruning** |
+| **Menu** | **Settings → Content version pruning** |
 | **Permission** | *Manage Content Version Pruning settings* (given to the **Administrator** role by default) |
 | **Feature** | **Content Version Pruning** (`OrchardCore.Contents.VersionPruning`) |
 
-1. Open **Settings → Content Version Pruning**.
+1. Open **Settings → Content version pruning**.
 2. Fill in the form (see the table).
 3. Click **Save**.
 
@@ -193,7 +193,7 @@ Each publish of a versionable content type keeps the previous version. Over time
 | **Archived versions to keep per item** | How many of the most recent old versions to keep for each item, whatever their age. The default is 1. Set 0 to keep none. |
 | **Content types to prune** | The content types to clean up. When none is ticked, nothing is deleted. |
 
-The latest version and the published version of an item are never deleted. The cleanup runs as the **Content Version Pruning Background Task**, which you can see in **Tools → Background Tasks**, see [Background tasks](../settings/background-tasks.md).
+The latest version and the published version of an item are never deleted. The cleanup runs as the **Content version pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
 
 !!! warning
     Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.

@@ -14,7 +14,7 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 | | |
 | --- | --- |
-| **Menu** | **Design → Content Definition → Content Types**, **Design → Content Definition → Content Parts** |
+| **Menu** | **Design → Content definition → Content types**, **Design → Content definition → Content parts** |
 | **Permission** | *View content types.* (see the lists), *Edit content types.* (create, change and delete) |
 | **Feature** | **Content Types** (`OrchardCore.ContentTypes`) |
 
@@ -25,7 +25,7 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 ## Find a content type
 
-Open **Design → Content Definition → Content Types**. Each row shows the type's display name, its technical name and, when it has one, its stereotype and description. Type in the **Search** box to narrow the list as you type.
+Open **Design → Content definition → Content types**. Each row shows the type's display name, its technical name and, when it has one, its stereotype and description. Type in the **Search** box to narrow the list as you type.
 
 Each row has these buttons:
 
@@ -36,7 +36,7 @@ Each row has these buttons:
 
 ## Create a content type
 
-1. Open **Design → Content Definition → Content Types** and click **Create new type**.
+1. Open **Design → Content definition → Content types** and click **Create new type**.
 2. Type the **Display name**, for example *Event*. The **Technical name** fills in by itself as you type.
 3. Change the **Technical name** if you want, then click **Create**.
 4. The **Add Parts** screen opens. Tick the parts the type needs (see [Add parts](#add-parts-to-a-content-type)) and click **Add selected parts**, or click **Cancel** to go straight to the type editor.
@@ -50,7 +50,7 @@ A new type is **Creatable**, **Listable**, **Draftable**, **Versionable** and **
 
 ## Change a content type's settings
 
-Open **Design → Content Definition → Content Types** and click **Edit** on the type. The top of the editor holds the type's settings. Click **Save** at the bottom to apply them, or open the arrow next to **Save** and choose **and continue** to save and stay on the page.
+Open **Design → Content definition → Content types** and click **Edit** on the type. The top of the editor holds the type's settings. Click **Save** at the bottom to apply them, or open the arrow next to **Save** and choose **and continue** to save and stay on the page.
 
 ![The editor of the Blog Post content type, with its settings, parts and fields](images/edit-content-type.webp)
 
@@ -146,7 +146,7 @@ The **Remove** button is disabled for system-defined parts and fields, which the
 
 ## Delete a content type
 
-1. Open **Design → Content Definition → Content Types** and click **Delete** on the type's row, or click **Delete** at the bottom of the type editor.
+1. Open **Design → Content definition → Content types** and click **Delete** on the type's row, or click **Delete** at the bottom of the type editor.
 2. Confirm with **Ok**.
 
 The type and the part that held its fields are removed. The content items created with the type are not deleted, but they no longer show in the admin lists. Delete or move those content items first if you don't need them. System-defined types can't be deleted.
@@ -155,7 +155,7 @@ The type and the part that held its fields are removed. The content items create
 
 A part you build yourself is a group of fields you can add to several content types, for example an *Address* part with street, city and postal code fields.
 
-1. Open **Design → Content Definition → Content Parts** and click **Create new part**.
+1. Open **Design → Content definition → Content parts** and click **Create new part**.
 2. Type the **Name**, without spaces or special characters, for example *Address*, and click **Create**.
 3. The part editor opens. Fill in the settings below, add fields with **Add field**, and click **Save**.
 4. Add the part to content types with **Add Parts** (or **Add named part** if you ticked **Reusable**).
@@ -168,7 +168,7 @@ A part you build yourself is a group of fields you can add to several content ty
 | **Attachable** | The part can be added to content types. Tick it, or the part won't be offered in **Add Parts**. |
 | **Reusable** | The part can be added more than once to the same type, as a named part. |
 
-The **Content Parts** list shows every part that has stored settings, including built-in ones. Its **Edit** button opens the same part editor, where settings apply to the part on all types. Its **Delete** button deletes the part definition after you confirm: use it only for parts you created and no longer use.
+The **Content parts** list shows every part that has stored settings, including built-in ones. Its **Edit** button opens the same part editor, where settings apply to the part on all types. Its **Delete** button deletes the part definition after you confirm: use it only for parts you created and no longer use.
 
 ## Built-in parts
 

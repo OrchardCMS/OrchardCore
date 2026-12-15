@@ -13,7 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Media.AmazonS3.AdminMenu"
-msgid "Amazon S3 Options"
+msgid "Amazon S3 options"
 msgstr ""
 
 #: AdminMenu.cs

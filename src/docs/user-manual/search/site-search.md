@@ -13,13 +13,13 @@ technical_manual:
 
 # Site search and indexes
 
-Site search lets visitors type words and find matching pages, blog posts and other content items. It works in two parts. An **index** is a copy of your content that a search engine can search fast. The **search page** and the **Search Form** widget let visitors search that index. You create indexes in **Search → Indexes**, pick the one the search page uses in **Settings → Search → Site Search**, and give visitors permission to search it.
+Site search lets visitors type words and find matching pages, blog posts and other content items. It works in two parts. An **index** is a copy of your content that a search engine can search fast. The **search page** and the **Search Form** widget let visitors search that index. You create indexes in **Search → Indexes**, pick the one the search page uses in **Settings → Search → Site search**, and give visitors permission to search it.
 
 This page is the full reference for site search and indexes. For a step-by-step walkthrough, see [Add site search](../use-cases/site-search.md).
 
 | | |
 | --- | --- |
-| **Menu** | **Search → Indexes**; **Settings → Search → Site Search**; **Settings → Search → Azure AI Search** |
+| **Menu** | **Search → Indexes**; **Settings → Search → Site search**; **Settings → Search → Azure AI Search** |
 | **Permission** | *Manage Indexes* for the indexes and the **Azure AI Search** menu item. *Manage Search Settings* for the site search settings. The Azure AI Search connection form itself is shown only to administrators. Administrators have these permissions by default. |
 | **Feature** | **Indexing** (`OrchardCore.Indexing`), **Search** (`OrchardCore.Search`), and at least one search engine: **Lucene** (`OrchardCore.Lucene`), **Elasticsearch** (`OrchardCore.Elasticsearch`) or **Azure AI Search** (`OrchardCore.AzureAI`) |
 
@@ -74,7 +74,7 @@ These settings decide how the search page reads what a visitor types.
 
 ### Decide what is indexed in each content type
 
-What goes into the index is set on the content type, in **Design → Content Definition → Content Types**:
+What goes into the index is set on the content type, in **Design → Content definition → Content types**:
 
 - Each part and field of the type has index settings, for example **Index settings** for Lucene with **Include this element in the index**, **Stored** and **Keyword**, **Elasticsearch Index settings** and **Azure AI Search Index Settings** with **Include this element in the index**. A part or field is indexed only when **Include this element in the index** is ticked.
 - The **Full-text** settings of the type (**Include display text**, **Include body parts**, **Use custom full-text**) decide the text that free-text searches look in.
@@ -107,7 +107,7 @@ To fix an index by hand, open **Search → Indexes** and use the row's **Actions
 | **Reset** | Starts indexing every content item again, without deleting the index first. |
 | **Rebuild** | Deletes the index in the search engine, creates it again and indexes every content item. Use it after changing the analyzer, the index settings of a content type, or media indexing. Search results are incomplete until it finishes. |
 | **Force delete** | Deletes the index even when the search engine can't be reached. |
-| **Query index** | Lucene and Elasticsearch: opens **Run Lucene Query** or **Run Elasticsearch Query** for this index, see [Queries](queries.md). |
+| **Query index** | Lucene and Elasticsearch: opens **Run Lucene query** or **Run Elasticsearch query** for this index, see [Queries](queries.md). |
 | **Index info** | Elasticsearch: shows the technical details of the index, for reference only. |
 
 **Synchronize**, **Reset**, **Rebuild** and **Force delete** ask you to confirm; synchronizing, resetting and rebuilding run in the background. To act on several indexes, tick them and use the **Actions** button above the list: **Synchronize**, **Reset**, **Rebuild** or **Delete**.
@@ -123,7 +123,7 @@ The list shows the **Name**, the **Source** (search engine and type) and when ea
 
 ![The Site Search settings](images/site-search-settings.webp)
 
-1. Open **Settings → Search → Site Search**.
+1. Open **Settings → Search → Site search**.
 2. Pick the **Default search index**.
 3. Type a **Placeholder** if you want, the hint shown in the empty search box.
 4. Click **Save**.
@@ -137,7 +137,7 @@ If the page shows *No available indexes. Add at least one index to search.*, cre
 
 ### Let visitors search
 
-The search page checks the visitor's permission. In **Access Control → Roles**, give the **Anonymous** role (and **Authenticated**, for signed-in people) one of these permissions, see [Roles](../users/roles.md):
+The search page checks the visitor's permission. In **Access control → Roles**, give the **Anonymous** role (and **Authenticated**, for signed-in people) one of these permissions, see [Roles](../users/roles.md):
 
 - *Query 'Name' Index*, where *Name* is the name of the index. There is one for each index.
 - *Query any index*, to allow every index.

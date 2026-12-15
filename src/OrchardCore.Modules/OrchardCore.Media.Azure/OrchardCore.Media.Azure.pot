@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Media.Azure.AdminMenu"
-msgid "Azure Blob Options"
+msgid "Azure Blob options"
 msgstr ""
 
 #: AdminMenu.cs

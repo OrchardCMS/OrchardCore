@@ -8,7 +8,7 @@
 <script asp-src="~/OrchardCore.ContentTypes/Scripts/autocomplete/autocomplete.js" at="Foot"></script>
 <zone Name="Title">
     <breadcrumb name="ContentTypesAddReusablePart" title="@T["Add Named Part"]">
-        <breadcrumb-item id="ContentTypes" action="List" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@Localize(CommonLocalizationSources.ContentTypesTitle)</breadcrumb-item>
+        <breadcrumb-item id="ContentTypes" action="List" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@Localize(CommonLocalizationSources.ContentTypes)</breadcrumb-item>
         <breadcrumb-item id="ContentType" action="Edit" controller="Admin" area="OrchardCore.ContentTypes" route-id="@Model.Type.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit Content Type - {0}", localizedTypeName]</breadcrumb-item>
     </breadcrumb>
 </zone>

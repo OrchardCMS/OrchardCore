@@ -41,11 +41,11 @@ public class InlineContentBreadcrumbTests
 
         AssertTitle(document, "Add Parts");
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Content Types");
+        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Content types");
 
         if (canViewTypes)
         {
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
         }
         else
         {
@@ -196,7 +196,7 @@ public class InlineContentBreadcrumbTests
         if (showBreadcrumb)
         {
             var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
             AssertLink(trail, "Edit Content Type - Article", "/Admin/ContentTypes/Edit/Article");
             Assert.Equal("Add Parts", Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
         }
@@ -222,7 +222,7 @@ public class InlineContentBreadcrumbTests
         if (showBreadcrumb)
         {
             var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
             AssertLink(trail, "Edit Content Type - Article", "/Admin/ContentTypes/Edit/Article");
         }
         else

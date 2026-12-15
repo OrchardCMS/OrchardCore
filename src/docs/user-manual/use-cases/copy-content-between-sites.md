@@ -73,13 +73,13 @@ Your browser downloads a `.zip` file with what the steps export, including the m
 
 ### Import
 
-1. On the **destination** site, open **Tools → Deployments → Package Import**.
+1. On the **destination** site, open **Tools → Deployments → Package import**.
 2. Under **Select a file**, choose the `.zip` file (a `.json` recipe file works too).
 3. Click **Import**.
 
 *Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update Content Definitions**) and try again.
 
-**Tools → Deployments → JSON Import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
+**Tools → Deployments → JSON import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
 
 ## Copy directly to another site
 
@@ -87,7 +87,7 @@ Set up the link once; then each run sends the content in one click. The destinat
 
 ### On the destination site: allow a client
 
-1. Open **Tools → Deployments → Remote Clients**.
+1. Open **Tools → Deployments → Remote clients**.
 2. Click **Add remote client**.
 3. Type a **Client name**, such as *staging*.
 4. Type an **API key**: a long, random password.
@@ -97,7 +97,7 @@ Both fields are required. Keep the name and key for the next step, and share the
 
 ### On the source site: add the destination
 
-1. Open **Tools → Deployments → Remote Instances**.
+1. Open **Tools → Deployments → Remote instances**.
 2. Click **Add remote instance**.
 3. Fill in:
 
@@ -121,7 +121,7 @@ See [Remote deployment](../administration/remote-deployment.md).
 
 ## Send single items from the content list
 
-With the **Export Content To Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment Targets**. See [Import and export](../administration/import-and-export.md).
+With the **Export Content To Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
 
 ## Check that it works
 

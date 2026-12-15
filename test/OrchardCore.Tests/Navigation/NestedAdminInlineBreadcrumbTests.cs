@@ -58,16 +58,16 @@ public class NestedAdminInlineBreadcrumbTests
 
         await AssertPageAsync(context, $"Admin/AdminMenu/Edit/{menu.Id}", showBreadcrumb,
             "breadcrumb-admin-menus-edit", $"Edit Admin Menu: {EscapedName}",
-            ("Admin Menus", "Admin/AdminMenu/List"));
+            ("Admin menus", "Admin/AdminMenu/List"));
         await AssertPageAsync(context, menuLink, showBreadcrumb,
             "breadcrumb-admin-menus-nodes", nodesTitle,
-            ("Admin Menus", "Admin/AdminMenu/List"));
+            ("Admin menus", "Admin/AdminMenu/List"));
         await AssertPageAsync(context, $"Admin/AdminMenu/Node/Create?id={menu.Id}&type=LinkAdminNode", showBreadcrumb,
             "breadcrumb-admin-menus-node-create", "Create Node",
-            ("Admin Menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
+            ("Admin menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
         await AssertPageAsync(context, $"Admin/AdminMenu/Node/Edit?id={menu.Id}&treeNodeId={node.UniqueId}", showBreadcrumb,
             "breadcrumb-admin-menus-node-edit", "Edit Node",
-            ("Admin Menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
+            ("Admin menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
     }
 
     [Theory]
@@ -205,9 +205,9 @@ public class NestedAdminInlineBreadcrumbTests
             ("Sitemaps", "Admin/Sitemaps/List"), (EscapedName, sitemapLink));
         await AssertPageAsync(context, "Admin/SitemapIndexes/Create", showBreadcrumb,
             "breadcrumb-sitemap-indexes-create", "Create Sitemap Index",
-            ("Sitemap Indexes", "Admin/SitemapIndexes/List"));
+            ("Sitemap indexes", "Admin/SitemapIndexes/List"));
         await AssertPageAsync(context, "Admin/SitemapsCache/List", showBreadcrumb,
-            "breadcrumb-sitemap-cache", "Sitemaps Cache");
+            "breadcrumb-sitemap-cache", "Sitemaps cache");
     }
 
     [Theory]
@@ -303,11 +303,11 @@ public class NestedAdminInlineBreadcrumbTests
 
         await AssertPageAsync(context, "Admin/Deployment/RemoteInstance/Create", showBreadcrumb,
             "breadcrumb-remote-instances-create", "Create Remote Instance",
-            ("Remote Instances", "Admin/Deployment/RemoteInstance/Index"));
+            ("Remote instances", "Admin/Deployment/RemoteInstance/Index"));
         await AssertPageAsync(context, "Admin/Deployment/RemoteClient/Index", showBreadcrumb,
-            "breadcrumb-remote-clients", "Remote Clients");
+            "breadcrumb-remote-clients", "Remote clients");
         await AssertPageAsync(context, "Admin/Deployment/RemoteInstance/Index", showBreadcrumb,
-            "breadcrumb-remote-instances", "Remote Instances");
+            "breadcrumb-remote-instances", "Remote instances");
     }
 
     private static async Task EnableFeaturesAsync(SiteContext context, params string[] featureIds)

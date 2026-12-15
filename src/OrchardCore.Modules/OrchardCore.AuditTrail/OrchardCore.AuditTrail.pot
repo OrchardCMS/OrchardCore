@@ -58,7 +58,7 @@ msgstr ""
 
 #: Navigation/AuditTrailAdminMenu.cs
 msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
-msgid "Audit Trail"
+msgid "Audit trail"
 msgstr ""
 
 #: Navigation/AuditTrailAdminMenu.cs
@@ -153,17 +153,17 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit Trail"
+msgid "Audit Trail Event"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit Trail Event"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Index"
-msgid "Audit Trail"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/AuditTrailAdminList.cshtml
@@ -463,12 +463,12 @@ msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit Trail"
+msgid "Audit Trail Settings"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit Trail Settings"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml

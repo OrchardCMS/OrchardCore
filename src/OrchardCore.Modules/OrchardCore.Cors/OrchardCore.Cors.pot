@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Cors.AdminMenu"
-msgid "Cross-Origin Resource Sharing"
+msgid "Cross-origin resource sharing"
 msgstr ""
 
 #: AdminMenu.cs

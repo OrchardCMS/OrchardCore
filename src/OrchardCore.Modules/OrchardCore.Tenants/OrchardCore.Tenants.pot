@@ -214,7 +214,7 @@ msgstr ""
 
 #: FeatureProfilesAdminMenu.cs
 msgctxt "OrchardCore.Tenants.FeatureProfilesAdminMenu"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: FeatureProfilesAdminMenu.cs
@@ -488,7 +488,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Create"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
@@ -503,7 +503,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Edit"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
@@ -523,7 +523,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Index"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml

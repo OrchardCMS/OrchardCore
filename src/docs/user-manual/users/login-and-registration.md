@@ -16,7 +16,7 @@ These settings decide what people meet on the login page: whether they can stay 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → User Login**, **Registration**, **Reset Password**, **Change Email** |
+| **Menu** | **Settings → Security → User login**, **Registration**, **Reset password**, **Change email** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`), plus the features named in each section |
 
@@ -27,7 +27,7 @@ These settings decide what people meet on the login page: whether they can stay 
 
 ![The User Login settings](images/user-login-settings.webp)
 
-1. Open **Settings → Security → User Login**.
+1. Open **Settings → Security → User login**.
 2. Change the options on the **General** tab (see the table).
 3. Click **Save**.
 
@@ -72,10 +72,10 @@ The **External Authentication** tab on the same page holds the rules for people 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → Reset Password** |
+| **Menu** | **Settings → Security → Reset password** |
 | **Feature** | **Users Reset Password** (`OrchardCore.Users.ResetPassword`), which needs **Email** |
 
-1. Open **Settings → Security → Reset Password**.
+1. Open **Settings → Security → Reset password**.
 2. Tick **Allow the users to reset their password**. An email with a reset link is sent to the person's address when they ask for it.
 3. Optionally tick **Use site theme for password reset page**.
 4. Click **Save**.
@@ -86,10 +86,10 @@ The login page then shows **Forgot your password?**. When the option is off, the
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → Change Email** |
+| **Menu** | **Settings → Security → Change email** |
 | **Feature** | **Users Change Email** (`OrchardCore.Users.ChangeEmail`) |
 
-Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change Email**, which changes the address right away. This is separate from **Allow users to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
+Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change email**, which changes the address right away. This is separate from **Allow users to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
 
 ## Set up two-factor authentication
 
@@ -107,7 +107,7 @@ Each person then sets up their own method from **Security** in the user menu, se
 
 ### Two-Factor Authentication tab
 
-1. Open **Settings → Security → User Login** and the **Two-Factor Authentication** tab.
+1. Open **Settings → Security → User login** and the **Two-Factor Authentication** tab.
 2. Set the options.
 3. Click **Save**.
 
@@ -134,7 +134,7 @@ When the matching method is on, the tab also has:
 
 After several wrong passwords in a row, the site locks the account for a while. The person sees *The account is locked out*. The number of attempts, the length of the lock, and the password rules (minimum length, digits, upper case and so on) are set by your IT team, not in the admin. To let someone in before the lock ends, use **Unlock** in [Users](users.md).
 
-When the **Rate Limits** feature is on, the login, registration, password and two-factor pages can also limit how many attempts come from one place in a given time, see [Security](../settings/security.md).
+When the **Rate limits** feature is on, the login, registration, password and two-factor pages can also limit how many attempts come from one place in a given time, see [Security](../settings/security.md).
 
 ## Protect the forms with reCAPTCHA
 

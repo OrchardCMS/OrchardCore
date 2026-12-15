@@ -49,7 +49,7 @@ Orchard Core comes with roles that fit this process:
 
 The **Contributor** role lacks one permission writers need: it can't list content, so the **Content → Content Items** menu is hidden from them. Add it:
 
-1. Open **Access Control → Roles**.
+1. Open **Access control → Roles**.
 2. Click **Edit** on **Contributor**.
 3. Under **Contents**, tick *List content items*.
 4. Click **Save**.
@@ -58,7 +58,7 @@ To let them see some content types only, tick the per-type permission instead, s
 
 Then give people their roles:
 
-1. Open **Access Control → Users**.
+1. Open **Access control → Users**.
 2. Click **Edit** on a writer.
 3. Under **Roles**, tick **Contributor**.
 4. Clear any role that can publish (**Author**, **Editor**, **Administrator**).
@@ -93,7 +93,7 @@ A contributor can also edit their own published items, but their changes stay in
 5. To approve it, click **Publish**.
 6. To send it back instead, leave it as a draft and tell the writer what to change.
 
-**Only draft items** shows items that have a draft: new items never published, and published items with unpublished changes. To approve several items at once, tick them in the list and choose **Publish now** in the **Actions** menu above the list. The **Audit Trail** of an item, if that feature is on, shows who changed what; see [Audit trail](../content/audit-trail.md).
+**Only draft items** shows items that have a draft: new items never published, and published items with unpublished changes. To approve several items at once, tick them in the list and choose **Publish now** in the **Actions** menu above the list. The **Audit trail** of an item, if that feature is on, shows who changed what; see [Audit trail](../content/audit-trail.md).
 
 See [Content items](../content/content-items.md) for the list's filters and bulk actions.
 
@@ -106,7 +106,7 @@ A workflow can send reviewers a notification each time someone saves a draft.
 3. Type a **Name**, such as *Notify reviewers*.
 4. Click **Create and open the designer**.
 5. Add a **Content Save Draft Event** from the activities list.
-6. In **Content Types**, choose the types to watch, such as **Article** and **Page**.
+6. In **Content types**, choose the types to watch, such as **Article** and **Page**.
 7. Add a **Notify Specific Users Task**.
 8. Connect the event's **Done** outcome to **Notify Specific Users Task**.
 9. Fill in the task's fields:

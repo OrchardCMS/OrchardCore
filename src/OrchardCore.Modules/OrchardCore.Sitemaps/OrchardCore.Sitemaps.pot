@@ -8,12 +8,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Search Engine Optimization"
+msgid "Search engine optimization"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: AdminMenu.cs
@@ -23,7 +23,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Sitemaps Cache"
+msgid "Sitemaps cache"
 msgstr ""
 
 #: AdminMenu.cs
@@ -420,7 +420,7 @@ msgstr ""
 
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Sitemaps Cache"
+msgid "Sitemaps cache"
 msgstr ""
 
 #: Views/SitemapCache/List.cshtml
@@ -475,7 +475,7 @@ msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
@@ -490,7 +490,7 @@ msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
@@ -510,7 +510,7 @@ msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml

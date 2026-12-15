@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.BackgroundTasks.AdminMenu"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: AdminMenu.cs
@@ -174,7 +174,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Details.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Details.cshtml
@@ -326,7 +326,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
@@ -341,7 +341,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml

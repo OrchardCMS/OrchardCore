@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.RateLimits.AdminMenu"
-msgid "Rate Limits"
+msgid "Rate limits"
 msgstr ""
 
 #: AdminMenu.cs

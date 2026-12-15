@@ -17,7 +17,7 @@ If you have never written HTML, start small, keep a copy of what you change, and
 
 | | |
 | --- | --- |
-| **Menu** | **Design → Templates**; **Design → Admin Templates**; **Design → Placements** |
+| **Menu** | **Design → Templates**; **Design → Admin templates**; **Design → Placements** |
 | **Permission** | *Manage templates* and *Manage Liquid templates*; *Manage admin templates* and *Manage Liquid templates*; *Manage placements* |
 | **Feature** | **Templates** (`OrchardCore.Templates`); **Admin Templates** (`OrchardCore.AdminTemplates`); **Placements** (`OrchardCore.Placements`). Templates need **Liquid** (`OrchardCore.Liquid`). |
 
@@ -39,7 +39,7 @@ Every piece of a page, such as a whole content item, its title, a field or a men
 
 The full list, with the names used by fields, parts, menus and more, is in the Technical Manual.
 
-The easiest way to get the right name: open **Design → Content Definition → Content Types**, edit a type, and use the **Edit templates** button. It lists *Template for a ... content item in detail views* and *Template for a ... content item in summary views*, and opens the template editor with the name filled in. The **Edit** page of each part of the type, opened from the content type editor, has the same button.
+The easiest way to get the right name: open **Design → Content definition → Content types**, edit a type, and use the **Edit templates** button. It lists *Template for a ... content item in detail views* and *Template for a ... content item in summary views*, and opens the template editor with the name filled in. The **Edit** page of each part of the type, opened from the content type editor, has the same button.
 
 ## Create a template
 
@@ -76,7 +76,7 @@ Deleting a template puts back the theme's own design for that shape.
 
 ## Change the admin with admin templates
 
-**Design → Admin Templates** works the same way, but its templates replace shapes in the admin instead of the public site, for example to change how a content type looks in the admin list. Click **Add template**, type the **Name** and **Content**, and save. There is no preview for admin templates.
+**Design → Admin templates** works the same way, but its templates replace shapes in the admin instead of the public site, for example to change how a content type looks in the admin list. Click **Add template**, type the **Name** and **Content**, and save. There is no preview for admin templates.
 
 !!! warning
     A broken admin template can make parts of the admin hard to use. Keep the original text so you can put it back, and delete the admin template to return to normal.

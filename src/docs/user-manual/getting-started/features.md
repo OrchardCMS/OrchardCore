@@ -69,7 +69,7 @@ Until you apply them, the switches show the result of your changes:
 
 The switch of a feature turned on or off with another one is locked: turn the switch of that other feature back to change it.
 
-Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access Control → Roles**. See [Roles](../users/roles.md).
+Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access control → Roles**. See [Roles](../users/roles.md).
 
 !!! warning
     Some features change how the whole site works, such as **HTTPS** (which sends visitors to the secure address of the site) or the sign-in features. Turn them on or off only when you know what they do, and preferably on a test site first.

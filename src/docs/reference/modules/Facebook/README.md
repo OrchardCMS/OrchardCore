@@ -8,7 +8,7 @@
 - Meta Login
 - Meta Widgets
 
-Configuration can be set through the **Settings → Integrations → Meta App** settings menu in the admin dashboard.
+Configuration can be set through the **Settings → Integrations → Meta app** settings menu in the admin dashboard.
 
 ## Core Components
 

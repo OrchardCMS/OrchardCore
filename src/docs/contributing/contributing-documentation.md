@@ -26,7 +26,7 @@ The documentation has two manuals, for two kinds of readers. Before you write, d
 Both manuals describe the current code, not memory or older docs. Before you write or change a page:
 
 - Take menu paths from the module's `AdminMenu.cs` and button and field labels from its Razor views (the text in `T["..."]`), and copy them exactly, case included.
-- Write a menu path as one bold run with an arrow between the labels, like **Settings → Security → User Login**: never `>`, `->` or italics, and never one bold run per label.
+- Write a menu path as one bold run with an arrow between the labels, like **Settings → Security → User login**: never `>`, `->` or italics, and never one bold run per label.
 - Take permission names from the module's permission provider: the role editor shows each permission's description, so write the description.
 - Take feature names and ids from the module's `Manifest.cs`, as shown in **Tools → Features**.
 - Check defaults, required fields and behavior in the drivers, controllers and settings classes, and on a locally running site when in doubt.
@@ -59,13 +59,13 @@ Every person who signs in has a user account. This page explains how to add and 
 
 | | |
 | --- | --- |
-| **Menu** | **Access Control > Users** |
+| **Menu** | **Access control > Users** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
 ## Add a user
 
-1. Open **Access Control > Users** and click **Add user**.
+1. Open **Access control > Users** and click **Add user**.
 2. Type the **User name** and the **Email**.
 3. Click **Save**.
 ```

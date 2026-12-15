@@ -20,7 +20,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Run Elasticsearch Query"
+msgid "Run Elasticsearch query"
 msgstr ""
 
 #: Startup.cs

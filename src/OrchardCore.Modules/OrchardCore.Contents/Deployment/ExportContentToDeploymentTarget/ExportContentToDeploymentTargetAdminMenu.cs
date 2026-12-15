@@ -28,7 +28,7 @@ public sealed class ExportContentToDeploymentTargetAdminMenu : AdminNavigationPr
     {
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Deployment Targets"], S["Deployment Targets"].PrefixPosition(), targetSettings => targetSettings
+                .Add(S["Deployment targets"], S["Deployment targets"].PrefixPosition(), targetSettings => targetSettings
                     .Action("Index", "Admin", s_routeValues)
                     .Permission(DeploymentPermissions.ManageDeploymentPlan)
                     .LocalNav()

@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Search.AdminMenu"
-msgid "Site Search"
+msgid "Site search"
 msgstr ""
 
 #: Controllers/SearchController.cs

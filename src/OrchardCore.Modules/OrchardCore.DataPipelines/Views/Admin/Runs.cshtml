@@ -1,8 +1,8 @@
 @model DataPipelineRunsViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DataPipelinesRuns" title="@(Model.Pipeline is null ? T["Run History"] : T["Run History of {0}", Model.Pipeline.Name])">
-        <breadcrumb-item action="Index" controller="Admin" area="OrchardCore.DataPipelines">@T["Data Pipelines"]</breadcrumb-item>
+    <breadcrumb name="DataPipelinesRuns" title="@(Model.Pipeline is null ? T["Run history"] : T["Run History of {0}", Model.Pipeline.Name])">
+        <breadcrumb-item action="Index" controller="Admin" area="OrchardCore.DataPipelines">@T["Data pipelines"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 

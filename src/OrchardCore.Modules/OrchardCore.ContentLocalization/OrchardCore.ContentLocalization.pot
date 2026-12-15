@@ -8,12 +8,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Content Culture"
+msgid "Content culture"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Content Culture Picker"
+msgid "Content culture picker"
 msgstr ""
 
 #: AdminMenu.cs

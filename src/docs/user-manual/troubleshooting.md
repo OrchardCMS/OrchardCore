@@ -67,7 +67,7 @@ To see a draft as visitors will once it's published, use **Preview**. See [Conte
 
 1. Open the item: it must show the scheduled date, set with **Publish Later**.
 2. Check the time zone: the date is in your profile's time zone, or the site's if you haven't set one.
-3. Ask an administrator to check **Tools → Background Tasks**: the **Scheduled Content Items Publisher** task must be enabled. See [Background tasks](settings/background-tasks.md).
+3. Ask an administrator to check **Tools → Background tasks**: the **Scheduled Content Items Publisher** task must be enabled. See [Background tasks](settings/background-tasks.md).
 
 ## My upload is rejected
 
@@ -83,7 +83,7 @@ Administrators can see the limits in **Settings → Media → Options**: **Allow
 ## Emails aren't sent
 
 1. **Is a provider set up?** Open **Settings → Communication → Email**. A provider must be enabled on its tab and picked in **Default provider**. *No email providers are currently enabled.* means an administrator must first turn on a provider feature, such as **SMTP Email Provider**.
-2. **Send a test.** In **Tools → Testing → Email Test**, send an email to yourself. *Unable to send the message using the selected provider.* means the provider's details are wrong or its server refused; check them with IT.
+2. **Send a test.** In **Tools → Testing → Email test**, send an email to yourself. *Unable to send the message using the selected provider.* means the provider's details are wrong or its server refused; check them with IT.
 3. **Check the spam folder** of the recipient.
 4. **From a workflow?** Open **Design → Workflows**, click **Instances**, and open the run: if **Send Email** took its **Failed** outcome, the problem is the provider; if the workflow never ran, check it's published and enabled.
 5. **Password reset or registration emails?** They use the same provider; fix it as above.
@@ -98,7 +98,7 @@ See [Email](settings/email.md).
 | *The specified user is not allowed to sign in.* | Your account is disabled. | Ask an administrator to enable it. |
 | *The account is locked out* | Too many wrong passwords in a row. | Wait a while and try again, or ask an administrator to unlock you. |
 
-Administrators: in **Access Control → Users**, open the person's **Actions** menu and click **Unlock** (shown only for a
+Administrators: in **Access control → Users**, open the person's **Actions** menu and click **Unlock** (shown only for a
 locked account), **Enable** for a disabled account, or **Disable two-factor authentication** when someone lost their authenticator device and recovery codes. How many attempts lock an account, and for how long, is set by IT. See [Users](users/users.md) and [Signing in](getting-started/signing-in.md).
 
 ## There's no "Forgot your password?" link
@@ -106,13 +106,13 @@ locked account), **Enable** for a disabled account, or **Disable two-factor auth
 The link appears on the sign-in page only when both are true:
 
 1. the feature **Users Reset Password** (`OrchardCore.Users.ResetPassword`) is on;
-2. **Allow the users to reset their password** is ticked in **Settings → Security → Reset Password**.
+2. **Allow the users to reset their password** is ticked in **Settings → Security → Reset password**.
 
 Email must work too, because the reset link is sent by email. See [Login and registration](users/login-and-registration.md).
 
 ## Search returns nothing
 
-1. **"No default search index has been configured."** Pick an index in **Settings → Search → Site Search**.
+1. **"No default search index has been configured."** Pick an index in **Settings → Search → Site search**.
 2. **Visitors are sent to the sign-in page.** The **Anonymous** role needs the permission *Query '...' Index* for the index (in the **Indexing** group of the role editor).
 3. **Some items are missing.** Check that the index includes their content type (**Search → Indexes**, **Edit**), and that they're published.
 4. **Still nothing?** In **Search → Indexes**, open the index's actions menu and click **Rebuild**, then wait a moment.
@@ -142,7 +142,7 @@ If a site that was working suddenly shows the setup screen, don't run the setup:
 2. If you changed something shortly before (a template in **Design → Templates**, a feature, a setting), undo it and try again.
 3. Ask IT to check the site's logs for that time. Logs aren't visible in the admin.
 
-*You have sent too many requests within a specified time frame.* means the site's rate limits blocked you for a moment. Wait and try again; administrators manage the limits in **Tools → Rate Limits**. See [Security](settings/security.md).
+*You have sent too many requests within a specified time frame.* means the site's rate limits blocked you for a moment. Wait and try again; administrators manage the limits in **Tools → Rate limits**. See [Security](settings/security.md).
 
 ## Still stuck?
 

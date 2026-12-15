@@ -13,12 +13,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: AdminMenu.cs
@@ -150,7 +150,7 @@ msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -170,7 +170,7 @@ msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -207,7 +207,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
@@ -217,7 +217,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -232,7 +232,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml

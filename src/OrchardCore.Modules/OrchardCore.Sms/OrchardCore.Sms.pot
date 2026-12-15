@@ -33,7 +33,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sms.AdminMenu"
-msgid "SMS Test"
+msgid "SMS test"
 msgstr ""
 
 #: AdminMenu.cs

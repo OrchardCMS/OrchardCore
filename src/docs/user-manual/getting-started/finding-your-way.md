@@ -49,7 +49,7 @@ The menu on the left lists every area of the admin you can open. The items are g
 | **Content** | **Content Items** (all content) and one entry per content type, such as **Article** or **Page**. |
 | **Design** | Content types, themes, widgets, templates, placements, shortcodes and workflows. |
 | **Search** | Search indexes and queries. |
-| **Access Control** | **Users**, **Roles** and sign-in applications. |
+| **Access control** | **Users**, **Roles** and sign-in applications. |
 | **Media** | The media **Library** and media profiles. |
 | **Multi-Tenancy** | **Tenants** and feature profiles. |
 | **Tools** | Features, recipes, deployments, audit trail, background tasks and other tools. |
@@ -99,7 +99,7 @@ The bar across the top of every admin page holds, from left to right:
 | **Visit Site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
 
-The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External Logins**, when the site offers sign-in with an outside account, and **Change Email**, when the site lets users change their email address.
+The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External Logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
 
 ## Jump to a page with quick navigation
 

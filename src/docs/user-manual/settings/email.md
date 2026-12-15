@@ -13,7 +13,7 @@ The site sends email for many tasks: password reset links, registration confirma
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Communication → Email** (providers), **Tools → Testing → Email Test** |
+| **Menu** | **Settings → Communication → Email** (providers), **Tools → Testing → Email test** |
 | **Permission** | *Manage Email Settings* (the Administrator role has it by default) |
 | **Feature** | **Email** (`OrchardCore.Email`), with at least one provider: **SMTP Email Provider** (`OrchardCore.Email.Smtp`) or **Azure Communication Services Email** (`OrchardCore.Email.Azure`) |
 
@@ -103,7 +103,7 @@ If no provider is on, the tab says *No email providers are currently enabled.*
 
 ![The Email Test screen](images/email-test.webp)
 
-1. Open **Tools → Testing → Email Test**.
+1. Open **Tools → Testing → Email test**.
 2. Pick the **Provider** to test. The default provider is selected for you.
 3. Fill in **To**, **Subject** and **Body**. The other fields are optional.
 4. Click **Send**.

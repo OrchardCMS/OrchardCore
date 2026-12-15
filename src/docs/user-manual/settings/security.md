@@ -37,7 +37,7 @@ Security headers are instructions the site sends to the browser with every page.
 
 ![The Security Headers settings](images/security-headers.webp)
 
-1. Open **Settings → Security → Security Headers**. The screen has three tabs.
+1. Open **Settings → Security → Security headers**. The screen has three tabs.
 2. Change the values on the tabs you need.
 3. Click **Save**.
 
@@ -82,7 +82,7 @@ Browsers stop a web page on one website from reading data from another website, 
 
 ### Add a CORS policy
 
-1. Open **Settings → Security → Cross-Origin Resource Sharing**.
+1. Open **Settings → Security → Cross-origin resource sharing**.
 2. Click **Add a policy**.
 3. Fill in the form (see the table below). A new policy starts with **Allow credentials**, **Allow any header** and **Allow any method** checked.
 4. To add an origin, header or method, type it in the box under **Allowed origins**, **Allowed headers**, **Allowed methods** or **Exposed headers**, and click **Add Origin**, **Add Header** or **Add Method**. Click **Delete** next to an entry to remove it.
@@ -143,7 +143,7 @@ Each signed-in user has their own allowance. Anonymous visitors are counted by t
 
 ### Read the list of policies
 
-Open **Tools → Rate Limits**. The **Rate Limit Policies** list shows your policies, with their status (**Enabled** or **Disabled**), author and target.
+Open **Tools → Rate limits**. The **Rate Limit Policies** list shows your policies, with their status (**Enabled** or **Disabled**), author and target.
 
 - When the feature is first turned on, it adds a **Default Global Policy**: it applies to every request and allows 1000 requests per minute for each user or IP address. Raise it if many visitors share an IP address.
 - Under **Read-only Policies**, **Route Limits** and **Group Limits** list the limits set by features, such as the limits on the login, registration and password pages. You can't change them here.
@@ -152,7 +152,7 @@ Open **Tools → Rate Limits**. The **Rate Limit Policies** list shows your poli
 
 New policies start disabled, so you can prepare them without affecting the site.
 
-1. Open **Tools → Rate Limits** and click **Add policy**.
+1. Open **Tools → Rate limits** and click **Add policy**.
 2. Type a **Policy name** (required, unique) and, optionally, a **Description**.
 3. Pick the **Policy type**:
     - **Global**: applies to every request to the site.
@@ -161,7 +161,7 @@ New policies start disabled, so you can prepare them without affecting the site.
 4. Click **Save and continue**. The policy opens in **Edit Rate Limit Policy**.
 5. Click **Add limiter**. In **Available Limiter Types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
 6. Click **Save**.
-7. Go back to **Tools → Rate Limits**, and in the policy's row click **Actions → Enable**. Confirm. The site reloads and the policy applies.
+7. Go back to **Tools → Rate limits**, and in the policy's row click **Actions → Enable**. Confirm. The site reloads and the policy applies.
 
 ### Limiter types
 
@@ -194,7 +194,7 @@ Many sites run behind another server, such as a load balancer, a CDN or a hostin
 
 ![The Reverse Proxy settings](images/reverse-proxy.webp)
 
-1. Open **Settings → Reverse Proxy**.
+1. Open **Settings → Reverse proxy**.
 2. Check the options your IT team asks for.
 3. Click **Save**.
 

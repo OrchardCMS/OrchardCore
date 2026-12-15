@@ -4,7 +4,7 @@
 
 <zone Name="Title">
     <breadcrumb name="AdminMenusNodeCreate" title="@T["Create Node"]">
-        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin Menus"]</breadcrumb-item>
+        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin menus"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(Model.AdminMenuId))
         {
             var adminMenu = AdminMenuService.GetAdminMenuById(await AdminMenuService.GetAdminMenuListAsync(), Model.AdminMenuId);

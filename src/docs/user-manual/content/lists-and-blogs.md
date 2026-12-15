@@ -12,7 +12,7 @@ Some content belongs inside other content: blog posts inside a blog, episodes in
 
 | | |
 | --- | --- |
-| **Menu** | The list's content item: **Content → Content Items**, then **List ... items** on its row. Settings: **Design → Content Definition → Content Types** |
+| **Menu** | The list's content item: **Content → Content Items**, then **List ... items** on its row. Settings: **Design → Content definition → Content types** |
 | **Permission** | The content permissions of the list and of its contained types (for example *Edit content for others*, *Publish or unpublish content for others*); *Edit content types* to change the list settings |
 | **Feature** | **Lists** (`OrchardCore.Lists`) |
 
@@ -69,7 +69,7 @@ Use the buttons of each row, exactly as in the content items list: **Edit**, **V
 
 ## Make a content type a list
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type that should hold items (create a type for the items first if needed).
+1. Open **Design → Content definition → Content types** and click **Edit** on the type that should hold items (create a type for the items first if needed).
 2. Click **Add parts**, click **Add and configure** on the **List** row.
 3. Fill in the settings below and click **Save**.
 

@@ -105,7 +105,7 @@ When the content type has a pattern, leave **Alias** empty to build it again fro
 
 | | |
 | --- | --- |
-| **Menu** | **Design → Content Definition → Content Types**, then **Edit** on the type, then **Edit** next to the part |
+| **Menu** | **Design → Content definition → Content types**, then **Edit** on the type, then **Edit** next to the part |
 | **Permission** | *Edit content types.* |
 
 Open the content type, click **Edit** next to the **Title**, **Autoroute** or **Alias** part, change the settings and click **Save**. To add one of these parts to a type, see [Content types](content-types.md).

@@ -15,7 +15,7 @@ Remote deployment sends a deployment plan from one site straight to another, wit
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Deployments → Remote Clients** (receiving site); **Tools → Deployments → Remote Instances** (sending site) |
+| **Menu** | **Tools → Deployments → Remote clients** (receiving site); **Tools → Deployments → Remote instances** (sending site) |
 | **Permission** | *Manage remote clients* for remote clients. *Manage remote instances* for remote instances. *Export Data* to send a plan. Administrators have them by default. |
 | **Feature** | **Remote Deployment** (`OrchardCore.Deployment.Remote`), on both sites. It turns on **Deployment** (`OrchardCore.Deployment`). |
 
@@ -28,7 +28,7 @@ Remote deployment sends a deployment plan from one site straight to another, wit
 
 On the receiving site:
 
-1. Open **Tools → Deployments → Remote Clients** and click **Add remote client**.
+1. Open **Tools → Deployments → Remote clients** and click **Add remote client**.
 2. Type a **Client name**, for example `staging`.
 3. Type an **API key**: a long, random secret. Keep a copy; you need it on the sending site.
 4. Click **Create**.
@@ -48,7 +48,7 @@ Also turn on, in the receiving site, every feature the packages need, see [Featu
 
 On the sending site:
 
-1. Open **Tools → Deployments → Remote Instances** and click **Add remote instance**.
+1. Open **Tools → Deployments → Remote instances** and click **Add remote instance**.
 2. Type a **Name**, for example `Live site`.
 3. Type the receiving address in **URL** (see above).
 4. Type the **Client name** and **API key** of the remote client you created on the receiving site.
@@ -79,7 +79,7 @@ You can also send single content items from the content list with **Export to de
 
 ## Manage remote clients and instances
 
-- In **Remote Clients** and **Remote Instances**, click a name or **Edit** to change it, then click **Save**. The **API key** box keeps the stored key, hidden as dots; type over it to change it.
+- In **Remote clients** and **Remote instances**, click a name or **Edit** to change it, then click **Save**. The **API key** box keeps the stored key, hidden as dots; type over it to change it.
 - Click **Delete** in a row to remove it. A deleted client can no longer send packages; a deleted instance disappears from the targets.
 - Type in **Search** to filter the list. To delete several, tick them and choose **Delete** in the **Actions** menu above the list.
 

@@ -111,13 +111,9 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource ContentItem = LocalizationSource.Create("Content item", typeof(CommonLocalizationSources),
         note: "Singular noun for an Orchard content entity, such as in the template inspector or on data pipeline columns.");
 
-    /// <summary>The plural "Content types" noun for Orchard content-type definitions in sentence case, such as in content deployment and indexing settings.</summary>
+    /// <summary>The plural "Content types" noun for Orchard content-type definitions, such as in content deployment and indexing settings and the content types menu item.</summary>
     public static readonly LocalizationSource ContentTypes = LocalizationSource.Create("Content types", typeof(CommonLocalizationSources),
         note: "Plural noun for Orchard content-type definitions, such as in content deployment and indexing settings.");
-
-    /// <summary>The title-case "Content Types" noun for Orchard content-type definitions, such as in Content Management navigation and content picker settings. Use <see cref="ContentTypes"/> for sentence case.</summary>
-    public static readonly LocalizationSource ContentTypesTitle = LocalizationSource.Create("Content Types", typeof(CommonLocalizationSources),
-        note: "Title-case plural noun for Orchard content-type definitions, such as in Content Management navigation and content picker settings.");
 
     /// <summary>The "Name" label for an entity's name, such as a template, role or admin menu. Use <see cref="TechnicalNames.Name"/> for a technical identifier. Not a username.</summary>
     public static readonly LocalizationSource Name = LocalizationSource.Create("Name", typeof(CommonLocalizationSources),

@@ -54,7 +54,7 @@ See [Setting up a site](../getting-started/setting-up-a-site.md).
 
 Recipes that set up a whole site run only at setup, so on an existing site you build the two content types yourself.
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Create a **Blog Post** content type with the **Title**, **Autoroute** and **MarkdownBody** (or **HtmlBody**) parts.
 3. Add the fields you want to **Blog Post**, such as a **Media Field** for a banner image and **Taxonomy Field**s for tags and a category.
 4. Create a **Blog** content type with the **Title**, **Autoroute** and **List** parts.
@@ -104,7 +104,7 @@ The post shows on the blog page, newest first. See [Content items](../content/co
 
 Scheduling needs the **Publish Later** part on the **Blog Post** content type. Add it once:
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Click **Edit** on **Blog Post**.
 3. Click **Add parts**.
 4. Tick **PublishLater**.
@@ -121,7 +121,7 @@ Then, to schedule a post:
 The post stays a draft until that time. The site checks for scheduled items every minute and publishes the post when its time comes. In the blog's list of posts, a scheduled post shows a clock badge with the time left; hover over it to see the exact date. To call it off, open the post and click **Cancel publish later**. See [Scheduling](../content/scheduling.md).
 
 !!! note
-    The date and time are in your own time zone if your profile has one, otherwise in the site's time zone. Scheduled publishing relies on the site's background tasks; if they are turned off in **Tools → Background Tasks**, nothing gets published on time. See [Background tasks](../settings/background-tasks.md).
+    The date and time are in your own time zone if your profile has one, otherwise in the site's time zone. Scheduled publishing relies on the site's background tasks; if they are turned off in **Tools → Background tasks**, nothing gets published on time. See [Background tasks](../settings/background-tasks.md).
 
 ## Add the blog to the menu
 

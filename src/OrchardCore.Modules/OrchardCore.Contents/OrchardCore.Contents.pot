@@ -25,7 +25,7 @@ msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetAdminMenu.cs
 msgctxt "OrchardCore.Contents.AdminMenu"
-msgid "Deployment Targets"
+msgid "Deployment targets"
 msgstr ""
 
 #: AdminMenu.cs
@@ -448,7 +448,7 @@ msgstr ""
 
 #: VersionPruning/AdminMenu.cs
 msgctxt "OrchardCore.Contents.VersionPruning.AdminMenu"
-msgid "Content Version Pruning"
+msgid "Content version pruning"
 msgstr ""
 
 #: VersionPruning/ContentVersionPruningPermissions.cs

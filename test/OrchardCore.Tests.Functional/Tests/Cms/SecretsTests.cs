@@ -253,7 +253,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await Assertions.Expect(page.Locator("#adminMenu a[href$='/Admin/Secrets/Migration/Index']")).ToHaveCountAsync(1);
         await page.GotoAndAssertOkAsync($"{Tenant.Prefix}/Admin/Secrets/Migration/Index");
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Migrate Secrets");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Migrate secrets");
         await Assertions.Expect(page.Locator(".alert-info")).ToContainTextAsync("Nothing to migrate");
     }
 

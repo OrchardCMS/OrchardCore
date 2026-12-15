@@ -39,7 +39,7 @@ public class TheAdminBreadcrumbTests
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
         Assert.NotNull(trail.Closest(".ta-content"));
         Assert.Equal(
-            ["Content Types", "Edit Content Type - Article"],
+            ["Content types", "Edit Content Type - Article"],
             trail.QuerySelectorAll(".breadcrumb-item").Select(node => node.TextContent));
     }
 

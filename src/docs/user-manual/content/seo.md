@@ -17,13 +17,13 @@ Search engine optimization (SEO) is about helping search engines and social netw
 
 | | |
 | --- | --- |
-| **Menu** | The editor of a content item with the **SeoMeta** part; **Settings → Social Meta Settings**; **Settings → Search → Search Engine Optimization → Robots** |
+| **Menu** | The editor of a content item with the **SeoMeta** part; **Settings → Social Meta Settings**; **Settings → Search → Search engine optimization → Robots** |
 | **Permission** | The permission to edit the content item; *Manage Custom Settings - Social Meta Settings*; *Manage SEO related settings* |
 | **Feature** | **SEO** (`OrchardCore.Seo`); **Custom Settings** (`OrchardCore.CustomSettings`) for **Social Meta Settings** |
 
 ## Add SEO options to a content type
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type, for example **Article**.
 2. Click **Add parts**, then **Add and configure** on the **SeoMeta** row.
 3. Tick the panels editors should see, then click **Save**.
 
@@ -100,7 +100,7 @@ Search engine robots read `https://your-site/robots.txt` to learn what they may 
 
 ![The Robots settings](images/robots.webp)
 
-1. Open **Settings → Search → Search Engine Optimization → Robots**.
+1. Open **Settings → Search → Search engine optimization → Robots**.
 2. Set the options and click **Save**.
 
 | Setting | What it does |
