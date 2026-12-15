@@ -30,7 +30,6 @@ public sealed class AdminController : Controller
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IServiceProvider _serviceProvider;
     private readonly IShellReleaseManager _shellReleaseManager;
-    private readonly IEnumerable<IUrlRewriteRuleSource> _urlRewritingRuleSources;
     private readonly IRewriteRulesManager _rewriteRulesManager;
     private readonly UrlRewriteRuleSourceOptions _ruleSourceOptions;
     private readonly IStringLocalizerFactory _stringLocalizerFactory;
@@ -43,7 +42,6 @@ public sealed class AdminController : Controller
         IAuthorizationService authorizationService,
         INotifier notifier,
         IShellReleaseManager shellReleaseManager,
-        IEnumerable<IUrlRewriteRuleSource> urlRewritingRuleSources,
         IRewriteRulesManager rewriteRulesManager,
         IUpdateModelAccessor updateModelAccessor,
         IServiceProvider serviceProvider,
@@ -59,7 +57,6 @@ public sealed class AdminController : Controller
         _authorizationService = authorizationService;
         _notifier = notifier;
         _shellReleaseManager = shellReleaseManager;
-        _urlRewritingRuleSources = urlRewritingRuleSources;
         _rewriteRulesManager = rewriteRulesManager;
         _updateModelAccessor = updateModelAccessor;
         _serviceProvider = serviceProvider;
@@ -83,7 +80,7 @@ public sealed class AdminController : Controller
         {
             Rules = rules.ToList(),
             Options = options,
-            SourceNames = _urlRewritingRuleSources.Select(x => x.TechnicalName),
+            SourceNames = _ruleSourceOptions.Sources.Keys,
         };
 
         model.Options.BulkActions =
@@ -107,7 +104,7 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(id);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(id);
 
         if (ruleSource == null)
         {
@@ -143,7 +140,7 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(id);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(id);
 
         if (ruleSource == null)
         {

@@ -29,4 +29,37 @@ public class UrlRewriteRuleSourceOptionsTests
         Assert.Equal(description, descriptor.Description.Value);
         Assert.Equal(sourceType, descriptor.Description.Type);
     }
+
+    [Theory]
+    [InlineData(UrlRedirectRuleSource.SourceName, typeof(UrlRedirectRuleSource))]
+    [InlineData(UrlRewriteRuleSource.SourceName, typeof(UrlRewriteRuleSource))]
+    public void GetKeyedRewriteRuleSource_RegisteredSource_ReturnsTheSource(string name, Type sourceType)
+    {
+        // Arrange
+        var services = new ServiceCollection()
+            .AddOptions()
+            .AddRewriteRuleSource<UrlRedirectRuleSource>(UrlRedirectRuleSource.SourceName)
+            .AddRewriteRuleSource<UrlRewriteRuleSource>(UrlRewriteRuleSource.SourceName)
+            .BuildServiceProvider();
+
+        // Act
+        var source = services.GetKeyedRewriteRuleSource(name);
+
+        // Assert
+        Assert.IsType(sourceType, source);
+        Assert.Same(services.GetRequiredService(sourceType), source);
+    }
+
+    [Fact]
+    public void GetKeyedRewriteRuleSource_UnknownSource_ReturnsNull()
+    {
+        // Arrange
+        var services = new ServiceCollection()
+            .AddOptions()
+            .AddRewriteRuleSource<UrlRedirectRuleSource>(UrlRedirectRuleSource.SourceName)
+            .BuildServiceProvider();
+
+        // Act & Assert
+        Assert.Null(services.GetKeyedRewriteRuleSource("Missing"));
+    }
 }

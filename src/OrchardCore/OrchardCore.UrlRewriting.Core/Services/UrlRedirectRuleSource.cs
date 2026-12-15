@@ -7,7 +7,7 @@ using OrchardCore.UrlRewriting.Models;
 
 namespace OrchardCore.UrlRewriting.Services;
 
-public sealed class UrlRedirectRuleSource : IUrlRewriteRuleSource, IUrlRewriteRuleSourceDescription
+public sealed class UrlRedirectRuleSource : IUrlRewriteRuleSource
 {
     public const string SourceName = "Redirect";
 

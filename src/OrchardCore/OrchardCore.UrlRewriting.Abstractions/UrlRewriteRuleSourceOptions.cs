@@ -23,7 +23,7 @@ public class UrlRewriteRuleSourceOptions
     /// <param name="sourceName">The technical name of the rule source.</param>
     /// <returns>The options.</returns>
     public UrlRewriteRuleSourceOptions TryAddSource<TSource>(string sourceName)
-        where TSource : class, IUrlRewriteRuleSource, IUrlRewriteRuleSourceDescription
+        where TSource : class, IUrlRewriteRuleSource
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 
