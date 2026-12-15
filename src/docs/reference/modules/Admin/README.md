@@ -246,7 +246,7 @@ The layout is selected in **Settings → Admin** under **List layout**, and stor
   }
 ```
 
-`AdminListOptions` is the single place the shipped defaults are decided, so changing them for a site never means editing a template or a driver. The values are `List` and `Grid` for `DefaultLayout`, and `Buttons` or `Menu` for `DefaultActionsLayout`. Missing values default to `List` and `Buttons`. Both properties are enums; an invalid configured list or actions layout is an error. Templates can override these presentations but cannot register additional layouts.
+`AdminListOptions` is the single place the shipped defaults are decided, so changing them for a site never means editing a template or a driver. The values are `List` and `Grid` for `DefaultLayout`, and `Buttons`, `Menu`, or `SplitButton` for `DefaultActionsLayout`. Missing values default to `List` and `Buttons`. Both properties are enums; an invalid configured list or actions layout is an error. Templates can override these presentations but cannot register additional layouts.
 
 ### Letting a user choose
 
@@ -541,16 +541,19 @@ Most lists share their first and last columns, so `AdminListColumns` declares th
 
 ### Row actions
 
-The `Actions` and `ActionsMenu` zones of a row are rendered by the `AdminListActions` shape in the layout selected under **Settings → Admin → Appearance → Actions layout**. `AdminSettings.ActionsLayout` is a nullable `AdminListActionsLayout` enum. Select **Use configuration default** to clear the override and inherit `AdminListOptions.DefaultActionsLayout`. Exactly two layouts are supported:
+The `Actions` and `ActionsMenu` zones of a row are rendered by the `AdminListActions` shape in the layout selected under **Settings → Admin → Appearance → Actions layout**. `AdminSettings.ActionsLayout` is a nullable `AdminListActionsLayout` enum. Select **Use configuration default** to clear the override and inherit `AdminListOptions.DefaultActionsLayout`.
 
 | Layout    | Description                                                                                                   |
 | --------- | ------------------------------------------------------------------------------------------------------------- |
 | `Buttons` | The default. The shapes of the `Actions` zone as buttons, followed by an "Actions" dropdown for `ActionsMenu`. |
 | `Menu`    | A single dropdown opened by an ellipsis button, holding the `Actions` shapes (restyled as menu items) and the `ActionsMenu` shapes. |
+| `SplitButton` | One default action shown as a button, with the remaining actions in an adjacent dropdown. |
+
+`SplitButton` promotes an enabled, standalone `.btn` link or button from `Actions`. It prefers `data-admin-list-default-action`, then an action with the `.edit` class, then the first eligible action that isn't styled as destructive or marked `data-url-af`. If there is no default, the row uses the ellipsis menu. If there are no other actions, the default button appears on its own.
 
 In TheAdmin, dropdown actions such as **Localizations** expand inside the containing menu. Opening or closing a submenu keeps the containing menu open; selecting an action or dismissing the containing menu closes its submenus.
 
-Row templates render it with `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`, which creates the shape with its properties rather than through the dynamic `New`, since it is rendered once per row. The `Grid` layout renders it in the `Actions` column, so the actions layout applies to every list layout. The alternates are `AdminListActions__{Layout}`, `AdminListActions__{ListName}` and `AdminListActions__{ListName}__{Layout}`. Themes can override the Buttons or Menu templates, including per list, but option shapes do not register additional choices. For example, override the Buttons presentation to render icon buttons without adding a third selectable mode.
+Row templates render it with `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`, which creates the shape with its properties rather than through the dynamic `New`, since it is rendered once per row. The `Grid` layout renders it in the `Actions` column, so the actions layout applies to every list layout. The alternates are `AdminListActions__{Layout}`, `AdminListActions__{ListName}` and `AdminListActions__{ListName}__{Layout}`. Themes can override these templates, including per list, but option shapes do not register additional choices.
 
 ### Edit page action bar
 
@@ -566,7 +569,7 @@ The submit buttons of admin edit pages, such as **Publish**, **Save** and **Canc
 
 Every page orders its actions the same way, from the least to the most important one: **Cancel** first, then the secondary actions, and the main action, such as **Save**, **Create** or **Publish**, last. Keep this order in the markup rather than reordering the buttons with CSS, so the keyboard focus follows the visual order. Style the buttons the same way on every page too: **Cancel** and the alternative actions with `btn-secondary`, destructive actions with `btn-danger`, and the main action with `btn-primary`, except **Publish**, which uses `btn-success` next to **Save Draft**. The footers of modal dialogs, including the confirmation dialog opened by `confirmDialog()`, follow the same order: **Cancel** or **Close** first, then any secondary action, and the action that confirms the dialog, such as **OK**, last. Shapes rendered in the `Actions` zone of a content item editor follow it through their positions: **Preview** is at `Actions:5`, **Delete** at `Actions:10`, **Unpublish** at `Actions:20`, **Archive Later** at `Actions:20.5`, **Publish Later** at `Actions:25`, the workflow user task actions at `Actions:28`, **Save Draft** at `Actions:30` and **Publish** at `Actions:40`, and the editor renders **Cancel** before the zone.
 
-Mark every action other than the main ones with the `action-bar-secondary` class. A secondary action can be a single button or a whole control group, for example the date input and the button of **Publish Later**. When the **Actions layout** setting resolves to `Menu`, the admin theme moves the secondary actions into a single menu opened by an ellipsis button at the end of the bar, and keeps only the main actions visible. The menu lists the destructive actions, those with the `btn-danger` or `btn-outline-danger` class, last, below a divider. On small screens the secondary actions are always moved into this menu, whatever the setting. The page content is padded so the bar never hides the end of the form.
+Mark every action other than the main ones with the `action-bar-secondary` class. A secondary action can be a single button or a whole control group, for example the date input and the button of **Publish Later**. When the **Actions layout** setting resolves to `Menu` or `SplitButton`, the admin theme moves the secondary actions into a single menu opened by an ellipsis button at the end of the bar, and keeps only the main actions visible. The menu lists the destructive actions, those with the `btn-danger` or `btn-outline-danger` class, last, below a divider. On small screens the secondary actions are always moved into this menu, whatever the setting. The page content is padded so the bar never hides the end of the form.
 
 #### Remembering the last used action
 

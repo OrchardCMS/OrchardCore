@@ -87,7 +87,7 @@ Whether the switcher appears in the admin, and other admin options such as the m
 
 The look of **The Admin Theme** comes from a **scheme**: four colors from which the admin works out every other color, for light and dark mode, and its fonts, text size, corners and spacing. The theme starts with seven schemes: Gray (the default), Blue, Ocean, Forest, Plum, Sunset and Graphite. Everyone sees the default scheme until they pick another one in **Toggle theme**.
 
-The **Schemes** button is on the card of The Admin Theme in **Design → Themes**, while it is the current admin theme, for users who can apply a theme. The Old Admin Theme has no schemes.
+The **Schemes** button is on the card of The Admin Theme in **Design → Themes**, and on the cards of the admin themes built on it, while one of them is the current admin theme, for users who can apply a theme. The Old Admin Theme has no schemes.
 
 ### Add or edit a scheme
 
