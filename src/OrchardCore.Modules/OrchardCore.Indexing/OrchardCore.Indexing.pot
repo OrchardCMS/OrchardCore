@@ -224,14 +224,14 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Views.Admin.Create"
-msgid "New '{0}' Index"
+msgid "New '{0}' index"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Views.Admin.Edit"
-msgid "Edit '{0}' Index"
+msgid "Edit '{0}' index"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -251,7 +251,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Available Sources"
+msgid "Available sources"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -312,11 +312,6 @@ msgstr ""
 #: Views/ContentIndexMetadata.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.ContentIndexMetadata.Edit"
 msgid "The content types to index. Choose at least one."
-msgstr ""
-
-#: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Force Delete"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -433,7 +428,7 @@ msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.IndexProfileDeploymentStep.Summary"
-msgid "Index Profiles"
+msgid "Index profiles"
 msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Summary.cshtml
@@ -448,7 +443,7 @@ msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.IndexProfileDeploymentStep.Thumbnail"
-msgid "Index Profiles"
+msgid "Index profiles"
 msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Edit.cshtml
@@ -473,17 +468,17 @@ msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Summary"
-msgid "Rebuild Indexes"
-msgstr ""
-
-#: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
-msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Indexes"
+msgid "Rebuild indexes"
 msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
 msgid "Rebuild all or specified indexes."
+msgstr ""
+
+#: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
+msgid "Rebuild indexes"
 msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Edit.cshtml
@@ -508,15 +503,15 @@ msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Summary"
-msgid "Reset Indexes"
-msgstr ""
-
-#: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
-msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
-msgid "Reset Indexes"
+msgid "Reset indexes"
 msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
 msgid "Reset all or specified indexes."
+msgstr ""
+
+#: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
+msgid "Reset indexes"
 msgstr ""

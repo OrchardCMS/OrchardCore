@@ -37,7 +37,7 @@
                 @T["ASP.NET Core data protection"]
             </option>
             <option value="@OpenIdServerSettings.TokenFormat.JsonWebToken" selected="@(Model.AccessTokenFormat == OpenIdServerSettings.TokenFormat.JsonWebToken)" data-is-json-web-token="true">
-                @T["JSON Web Token (JWT)"]
+                @T["JSON web token (JWT)"]
             </option>
         </select>
         <span asp-validation-for="AccessTokenFormat"></span>

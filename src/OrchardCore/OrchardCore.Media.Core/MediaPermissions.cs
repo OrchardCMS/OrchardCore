@@ -24,7 +24,7 @@ public static class MediaPermissions
 
     public static readonly Permission ViewMediaOptions = new("ViewMediaOptions", LocalizationSource.Create("View media options", typeof(MediaPermissions)));
 
-    public static readonly Permission ManageMediaApiSettings = new("ManageMediaApiSettings", LocalizationSource.Create("Manage Media API authentication settings", typeof(MediaPermissions)));
+    public static readonly Permission ManageMediaApiSettings = new("ManageMediaApiSettings", LocalizationSource.Create("Manage media API authentication settings", typeof(MediaPermissions)));
 
     public static readonly Permission ManageAssetCache = new("ManageAssetCache", LocalizationSource.Create("Manage asset cache folder", typeof(MediaPermissions)));
 

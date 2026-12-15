@@ -55,16 +55,16 @@ msgctxt "OrchardCore.Localization.CommonLocalizationSources"
 msgid "Content"
 msgstr ""
 
-#. Category for managing site content, including deployment of content definitions and media profiles.
-#: Localization/CommonLocalizationSources.cs
-msgctxt "OrchardCore.Localization.CommonLocalizationSources"
-msgid "Content Management"
-msgstr ""
-
 #. Singular noun for an Orchard content entity, such as in the template inspector or on data pipeline columns.
 #: Localization/CommonLocalizationSources.cs
 msgctxt "OrchardCore.Localization.CommonLocalizationSources"
 msgid "Content item"
+msgstr ""
+
+#. Category for managing site content, including deployment of content definitions and media profiles.
+#: Localization/CommonLocalizationSources.cs
+msgctxt "OrchardCore.Localization.CommonLocalizationSources"
+msgid "Content management"
 msgstr ""
 
 #. Plural noun for Orchard content-type definitions, such as in content deployment and indexing settings.

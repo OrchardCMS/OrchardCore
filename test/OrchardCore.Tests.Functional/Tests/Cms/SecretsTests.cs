@@ -122,7 +122,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await CreateTextSecretAsync(page, "TestApiKey", "original-secret-value", "API key description", "2030-01-01");
 
         var entry = SecretEntry(page, "TestApiKey");
-        await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Text Secret" })).ToHaveCountAsync(1);
+        await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Text secret" })).ToHaveCountAsync(1);
         await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Database" })).ToHaveCountAsync(1);
         await Assertions.Expect(entry).ToContainTextAsync("API key description");
         await Assertions.Expect(page.Locator("body")).Not.ToContainTextAsync("original-secret-value");
@@ -130,7 +130,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await entry.GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "TestApiKey", Exact = true }).ClickAsync();
 
         await Assertions.Expect(page).ToHaveURLAsync(new Regex(@"/Admin/Secrets/Edit/TestApiKey\?store=Database$"));
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Edit 'TestApiKey' Secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Edit 'TestApiKey' secret");
         await Assertions.Expect(page.Locator("#Name")).ToHaveValueAsync("TestApiKey");
         await Assertions.Expect(page.Locator("#Name")).ToHaveAttributeAsync("type", "hidden");
         await Assertions.Expect(page.Locator("#Store")).ToHaveValueAsync("Database");
@@ -240,7 +240,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
 
         // The type badge shows the secrets of that type, and the filters keep the list header to clear them.
         await page.GotoAndAssertOkAsync($"{Tenant.Prefix}/Admin/Secrets/Index");
-        await SecretEntry(page, "LaterKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Text Secret" }).ClickAsync();
+        await SecretEntry(page, "LaterKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Text secret" }).ClickAsync();
         await Assertions.Expect(page).ToHaveURLAsync(new Regex(@"Options\.Type=TextSecret"));
         await Assertions.Expect(page.Locator("input[name=itemIds]")).ToHaveCountAsync(4);
         await Assertions.Expect(page.Locator("select[name='Options.Type']")).ToHaveValueAsync("TextSecret");

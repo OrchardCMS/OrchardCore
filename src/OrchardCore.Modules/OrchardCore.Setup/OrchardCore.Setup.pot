@@ -99,11 +99,6 @@ msgstr ""
 
 #: Views/Setup/Index.cshtml
 msgctxt "OrchardCore.Setup.Views.Setup.Index"
-msgid "No Recipes Available"
-msgstr ""
-
-#: Views/Setup/Index.cshtml
-msgctxt "OrchardCore.Setup.Views.Setup.Index"
 msgid "No recipes available"
 msgstr ""
 

@@ -8,12 +8,12 @@ msgstr ""
 
 #: Drivers/AzureEmailSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver"
-msgid "Azure Communication Services Email"
+msgid "Azure Communication Services email"
 msgstr ""
 
 #: Drivers/AzureEmailSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Azure.Email.Drivers.AzureEmailSecretMigrationDisplayDriver"
-msgid "Azure Communication Services Email: Connection string"
+msgid "Azure Communication Services email: connection string"
 msgstr ""
 
 #: Drivers/AzureEmailSecretMigrationDisplayDriver.cs

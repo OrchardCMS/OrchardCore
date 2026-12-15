@@ -40,7 +40,7 @@ public sealed class FeatureTemplateSource : ITemplateSource
 
     public string Name => SourceName;
 
-    public LocalizedString DisplayName => S["Feature Templates"];
+    public LocalizedString DisplayName => S["Feature templates"];
 
     public LocalizedString GetDescription(bool adminTemplates) => adminTemplates
         ? S["The templates of the enabled features. They are Razor templates, which can be viewed as a reference to write an admin template overriding them. A template overridden by the admin theme or another feature is not the one rendered."]

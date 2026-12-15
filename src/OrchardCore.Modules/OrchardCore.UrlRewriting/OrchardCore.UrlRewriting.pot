@@ -152,24 +152,24 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "New '{0}' Rule"
+msgid "New '{0}' rule"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "URL Rewriting Rules"
+msgid "URL rewriting rules"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "Edit '{0}' Rule"
+msgid "Edit '{0}' rule"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "URL Rewriting Rules"
+msgid "URL rewriting rules"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -184,7 +184,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Available Rule Types"
+msgid "Available rule types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -199,7 +199,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "URL Rewriting Rules"
+msgid "URL rewriting rules"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

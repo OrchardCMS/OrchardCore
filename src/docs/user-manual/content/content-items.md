@@ -43,7 +43,7 @@ Content types can be set up differently (see [Content types](content-types.md)):
 
 ## Find content
 
-Open **Content → Content Items**. The page is called **Manage Content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
+Open **Content → Content Items**. The page is called **Manage content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
 
 Each row shows the title, the content type, the status badges, when it was last changed (hover for the exact date and time) and who changed it last. Click the title or **Edit** to open the item. Click the content type badge to list only items of that type.
 
@@ -63,7 +63,7 @@ To narrow the list:
 
 ### Type filters in the search box
 
-The search box also accepts filter words. Click the funnel button, then **Filter syntax**, to see the **Available Filters** box with every filter and the filter you are using now.
+The search box also accepts filter words. Click the funnel button, then **Filter syntax**, to see the **Available filters** box with every filter and the filter you are using now.
 
 | Filter | What it does | Example |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ When an administrator turns on **Display new menu** in **Settings → Admin**, a
 | **Preview** | Opens a live preview in a new tab, with the **Content Preview** feature. See [Preview](preview.md). |
 | **Cancel** | Goes back to the list without saving. Shown when you came from a list. |
 
-After you click **Publish**, **Save draft** or **Unpublish**, you go back to the list you came from. To stay on the item instead, click the arrow next to the button and choose **and continue** (**Publish and continue**, **Save Draft and continue**, **Unpublish and continue**). The admin remembers this choice for the next time.
+After you click **Publish**, **Save draft** or **Unpublish**, you go back to the list you came from. To stay on the item instead, click the arrow next to the button and choose **and continue** (**Publish and continue**, **Save draft and continue**, **Unpublish and continue**). The admin remembers this choice for the next time.
 
 Depending on the content type, the buttons area can also hold **Publish Later** and **Archive later**, see [Scheduling](scheduling.md). When an administrator chooses the **Menu** actions layout, or on a small screen, the less common buttons are grouped in a **More actions** menu.
 

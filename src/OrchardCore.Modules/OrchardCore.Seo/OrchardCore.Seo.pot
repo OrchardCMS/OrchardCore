@@ -438,7 +438,7 @@ msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml
 msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
-msgid "Twitter Card"
+msgid "Twitter card"
 msgstr ""
 
 #: Views/SeoMetaPartTwitter.Edit.cshtml

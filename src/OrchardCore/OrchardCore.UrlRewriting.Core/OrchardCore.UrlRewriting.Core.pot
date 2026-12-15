@@ -63,7 +63,7 @@ msgstr ""
 
 #: Services/UrlRedirectRuleSource.cs
 msgctxt "OrchardCore.UrlRewriting.Services.UrlRedirectRuleSource"
-msgid "URL Redirect Rule"
+msgid "URL redirect rule"
 msgstr ""
 
 #: Services/UrlRewriteRuleSource.cs
@@ -73,7 +73,7 @@ msgstr ""
 
 #: Services/UrlRewriteRuleSource.cs
 msgctxt "OrchardCore.UrlRewriting.Services.UrlRewriteRuleSource"
-msgid "URL Rewrite Rule"
+msgid "URL rewrite rule"
 msgstr ""
 
 #: UrlRewritingPermissions.cs

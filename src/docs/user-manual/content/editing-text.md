@@ -79,7 +79,7 @@ A shortcode is a short code in square brackets that the site replaces with somet
 
 1. Place the cursor where the shortcode should go.
 2. Click **Insert Shortcode** in the toolbar of a rich text or Markdown editor. In the **Standard** HTML editor, the **Standard** Markdown editor and the **Multiline** editor, click the small code button (`</>`) at the corner of the box.
-3. In the **Available Shortcodes** window, find the shortcode: type in **Filter**, or click a category on the left, such as **HTML Content**, **Media** or **Localization**. Each card shows how to use the shortcode and its options.
+3. In the **Available shortcodes** window, find the shortcode: type in **Filter**, or click a category on the left, such as **HTML Content**, **Media** or **Localization**. Each card shows how to use the shortcode and its options.
 4. Click **Add** on the card.
 
 The shortcode's starting text is placed at the cursor. Fill in the blanks, for example the file name between `[image]` and `[/image]`. The built-in shortcodes are:

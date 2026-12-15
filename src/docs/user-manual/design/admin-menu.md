@@ -34,7 +34,7 @@ The new admin menu is empty. Click **Edit nodes** to add entries. To rename it l
 ## Add a node
 
 1. On the admin menu's row, click **Edit nodes**. The page is titled **Edit Nodes for '*name*'**.
-2. Click **Add node**. The **Available Admin Nodes** window lists the node types.
+2. Click **Add node**. The **Available admin nodes** window lists the node types.
 3. Click **Add** on the type you want.
 4. Fill in the node's fields (see below) and click **Create**.
 
@@ -44,8 +44,8 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 
 | Node type | What it adds |
 | --- | --- |
-| **Link Admin Node** | *Adds a link with a text and a URL.* |
-| **Placeholder Admin Node** | *Adds a menu item that acts as a container for others.* A heading that opens to show the nodes you put inside it. |
+| **Link admin node** | *Adds a link with a text and a URL.* |
+| **Placeholder admin node** | *Adds a menu item that acts as a container for others.* A heading that opens to show the nodes you put inside it. |
 | **Content types** | *Add a link for each one of the selected content types.* Each link opens the content items list of that type. Comes from the **Contents** feature. |
 | **Lists** | *Adds links for list content items* One link for each content item of a type that holds a list, such as each blog. Comes from the **Lists** feature. |
 
@@ -56,7 +56,7 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 | **Link text** | Required. The text shown in the admin menu. |
 | **Link URL** | Required. The address. An address such as `Contents/ContentItems/Article` is taken from the start of the admin, so it opens `/Admin/Contents/ContentItems/Article`. Addresses that start with `/` or `https://` are used as they are. |
 | **Target** | Where the link opens: the same window (the default) or a new tab, for example. |
-| **Icon** | Click **Pick** to choose an icon in **Pick an Icon**. It is shown when the link is at the first level of the menu. |
+| **Icon** | Click **Pick** to choose an icon in **Pick an icon**. It is shown when the link is at the first level of the menu. |
 | **Permissions** | Optional. The link shows only to people who have **all** the permissions you pick. |
 
 !!! tip

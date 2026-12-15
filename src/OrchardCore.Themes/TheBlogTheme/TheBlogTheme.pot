@@ -86,7 +86,7 @@ msgstr ""
 
 #: Views/HttpError-NotFound.liquid
 msgctxt "TheBlogTheme.Views.HttpError-NotFound"
-msgid "Page Not Found"
+msgid "Page not found"
 msgstr ""
 
 #: Views/Layout.liquid

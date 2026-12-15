@@ -89,7 +89,7 @@ public sealed class DeploymentPlanStepOrderTests : CmsTestBase<DeploymentPlanSte
         var modal = page.Locator("#modalSteps");
         await Assertions.Expect(modal).ToBeVisibleAsync();
 
-        // AllContent is in the "Content Management" category, AllRoles in the "Security" one.
+        // AllContent is in the "Content management" category, AllRoles in the "Security" one.
         var allContentStep = modal.Locator(".deployment-step-item", new LocatorLocatorOptions { Has = page.Locator("a[href*='type=AllContent']") });
         var allRolesStep = modal.Locator(".deployment-step-item", new LocatorLocatorOptions { Has = page.Locator("a[href*='type=AllRoles']") });
 

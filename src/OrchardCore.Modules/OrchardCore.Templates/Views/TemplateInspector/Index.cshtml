@@ -26,7 +26,7 @@
 }
 
 <zone Name="Title">
-    <breadcrumb name="TemplateInspector" title="@T["Inspect Content"]">
+    <breadcrumb name="TemplateInspector" title="@T["Inspect content"]">
         <breadcrumb-item id="Templates" action="@(Model.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@permission">@(Model.AdminTemplates ? T["Admin templates"] : T["Templates"])</breadcrumb-item>
     </breadcrumb>
 </zone>

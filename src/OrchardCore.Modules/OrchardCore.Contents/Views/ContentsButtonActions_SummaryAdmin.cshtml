@@ -27,7 +27,7 @@
 
 @if (hasDraft && hasEditPermission)
 {
-    <a asp-action="DiscardDraft" asp-controller="Admin" asp-route-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" data-url-af="UnsafeUrl RemoveUrl" data-title=@T["Discard Draft"] data-message=@T["Are you sure you want to discard this draft?"] data-ok-text="@Localize(CommonLocalizationSources.Yes)" data-cancel-text="@Localize(CommonLocalizationSources.No)" data-ok-class="btn-primary" class="dropdown-item btn-sm">@T["Discard Draft"]</a>
+    <a asp-action="DiscardDraft" asp-controller="Admin" asp-route-area="OrchardCore.Contents" asp-route-contentItemId="@contentItem.ContentItemId" asp-route-returnUrl="@FullRequestPath" data-url-af="UnsafeUrl RemoveUrl" data-title=@T["Discard draft"] data-message=@T["Are you sure you want to discard this draft?"] data-ok-text="@Localize(CommonLocalizationSources.Yes)" data-cancel-text="@Localize(CommonLocalizationSources.No)" data-ok-class="btn-primary" class="dropdown-item btn-sm">@T["Discard draft"]</a>
 }
 
 @if (hasPublished && hasPublishPermission)

@@ -72,12 +72,12 @@ msgstr ""
 #: GraphQL/ElasticsearchQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Elasticsearch.GraphQL.Queries.ElasticsearchQueryFieldTypeProvider"
-msgid "Represents the {0} Query: {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""
 
 #: Views/Admin/IndexInfo.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.IndexInfo"
-msgid "Elasticsearch Index Information"
+msgid "Elasticsearch index information"
 msgstr ""
 
 #. Format arguments: {0}: Model.IndexDisplayText
@@ -106,7 +106,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Elasticsearch Query"
+msgid "Elasticsearch query"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()
@@ -332,7 +332,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Summary"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
@@ -342,7 +342,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Thumbnail"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
@@ -372,12 +372,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -407,12 +407,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml

@@ -25,8 +25,8 @@ The media library holds the files your site uses: pictures, PDFs, office documen
 
 Open **Media → Library**. The screen has three areas:
 
-- **The folder tree**, on the left. The top folder is the root of the library. Click a folder to open it. Each folder has a **⋮** button (**Folder Action**) for creating a subfolder or deleting the folder.
-- **The top bar**, above the files. It shows the path of the open folder (click a part of the path to go back up), a drive icon (**Storage Info**) that shows the **Available Storage** when the storage can report it, and a gear icon (**Settings**).
+- **The folder tree**, on the left. The top folder is the root of the library. Click a folder to open it. Each folder has a **⋮** button (**Folder action**) for creating a subfolder or deleting the folder.
+- **The top bar**, above the files. It shows the path of the open folder (click a part of the path to go back up), a drive icon (**Storage info**) that shows the **Available storage** when the storage can report it, and a gear icon (**Settings**).
 - **The file list**, in the middle, with the action bar above it and the pager below it.
 
 The action bar has, from left to right:
@@ -83,7 +83,7 @@ The new folder appears in the tree, inside its parent.
 3. Confirm with **Ok** when the library asks *Are you sure you want to delete this folder?*
 
 !!! warning
-    Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not Found** in those items.
+    Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not found** in those items.
 
 You can't delete the root folder, the `_Users` folder that holds personal folders, or the `mediafields` folder used by attached uploads.
 
@@ -121,7 +121,7 @@ With the **Media TUS Uploads** (`OrchardCore.Media.Tus`) feature on, uploads are
 4. Click **Ok**.
 
 !!! warning
-    Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not Found** until you pick the file again.
+    Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not found** until you pick the file again.
 
 ## Move files
 
@@ -160,7 +160,7 @@ Content types can have a **Media** field, such as the image of a blog post. How 
 
 ### Standard editor
 
-1. Click **Add media**. The **Select Media** window opens with the media library inside it.
+1. Click **Add media**. The **Select media** window opens with the media library inside it.
 2. Browse to the file. You can upload files here too, with **Upload files** or by dragging them in.
 3. Select one file, or several if the field allows multiple files. The footer shows how many are selected.
 4. Click **OK**.
@@ -176,13 +176,13 @@ The files appear as thumbnails in the field. Click a thumbnail to select it, the
 
 When the field allows several files, drag the thumbnails to change their order. When it allows only one, **Add media** is unavailable until you remove the current file. Save or publish the content item to keep your changes.
 
-A thumbnail marked **Not Found** points to a file that was renamed, moved or deleted in the library. Remove it and pick the file again.
+A thumbnail marked **Not found** points to a file that was renamed, moved or deleted in the library. Remove it and pick the file again.
 
 ### Gallery editor
 
 The gallery editor shows the picked files as cards or as a list, which is easier for many files.
 
-- Click **Add media** to open the same **Select Media** window.
+- Click **Add media** to open the same **Select media** window.
 - Use the icons at the top to switch between **List view** and **Grid view**, and between **Small thumbnails** and **Large thumbnails**.
 - Each card has buttons to **Edit media text**, **Set anchor** (images only, when allowed), **Download** and **Remove**.
 - Drag cards to change their order.

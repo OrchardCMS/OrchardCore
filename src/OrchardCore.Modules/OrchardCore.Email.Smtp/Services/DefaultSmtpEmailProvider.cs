@@ -17,5 +17,5 @@ public class DefaultSmtpEmailProvider : SmtpEmailProviderBase<DefaultSmtpOptions
     {
     }
 
-    public override LocalizedString DisplayName => S["Simple Mail Transfer Protocol (Default SMTP)"];
+    public override LocalizedString DisplayName => S["Simple mail transfer protocol (default SMTP)"];
 }

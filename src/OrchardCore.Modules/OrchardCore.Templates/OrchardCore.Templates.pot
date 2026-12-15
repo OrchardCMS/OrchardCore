@@ -217,7 +217,7 @@ msgstr ""
 
 #: Services/FeatureTemplateSource.cs
 msgctxt "OrchardCore.Templates.Services.FeatureTemplateSource"
-msgid "Feature Templates"
+msgid "Feature templates"
 msgstr ""
 
 #: Services/FeatureTemplateSource.cs
@@ -242,7 +242,7 @@ msgstr ""
 
 #: Services/ThemeTemplateSource.cs
 msgctxt "OrchardCore.Templates.Services.ThemeTemplateSource"
-msgid "Theme Templates"
+msgid "Theme templates"
 msgstr ""
 
 #. Format arguments: {0}: name
@@ -339,12 +339,12 @@ msgstr ""
 
 #: Views/Items/AllAdminTemplatesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Templates.Views.Items.AllAdminTemplatesDeploymentStep.Summary"
-msgid "All Admin Templates"
+msgid "All admin templates"
 msgstr ""
 
 #: Views/Items/AllAdminTemplatesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Templates.Views.Items.AllAdminTemplatesDeploymentStep.Thumbnail"
-msgid "All Admin Templates"
+msgid "All admin templates"
 msgstr ""
 
 #: Views/Items/AllAdminTemplatesDeploymentStep.Thumbnail.cshtml
@@ -369,12 +369,12 @@ msgstr ""
 
 #: Views/Items/AllTemplatesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Templates.Views.Items.AllTemplatesDeploymentStep.Summary"
-msgid "All Templates"
+msgid "All templates"
 msgstr ""
 
 #: Views/Items/AllTemplatesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Templates.Views.Items.AllTemplatesDeploymentStep.Thumbnail"
-msgid "All Templates"
+msgid "All templates"
 msgstr ""
 
 #: Views/Items/AllTemplatesDeploymentStep.Thumbnail.cshtml
@@ -394,7 +394,7 @@ msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.Templates.Views.Preview.Index"
-msgid "Template Preview"
+msgid "Template preview"
 msgstr ""
 
 #: Views/SourceTemplateEntry.Buttons.SummaryAdmin.cshtml
@@ -552,7 +552,7 @@ msgstr ""
 
 #: Views/Template/Create.cshtml
 msgctxt "OrchardCore.Templates.Views.Template.Create"
-msgid "Create Template"
+msgid "Create template"
 msgstr ""
 
 #: Views/Template/Create.cshtml
@@ -577,12 +577,12 @@ msgstr ""
 
 #: Views/Template/Edit.cshtml
 msgctxt "OrchardCore.Templates.Views.Template.Edit"
-msgid "Edit Admin Template"
+msgid "Edit admin template"
 msgstr ""
 
 #: Views/Template/Edit.cshtml
 msgctxt "OrchardCore.Templates.Views.Template.Edit"
-msgid "Edit Template"
+msgid "Edit template"
 msgstr ""
 
 #: Views/Template/Edit.cshtml
@@ -816,7 +816,7 @@ msgstr ""
 
 #: Views/TemplateInspector/Index.cshtml
 msgctxt "OrchardCore.Templates.Views.TemplateInspector.Index"
-msgid "Inspect Content"
+msgid "Inspect content"
 msgstr ""
 
 #. Format arguments: {0}: shape.RenderedWith

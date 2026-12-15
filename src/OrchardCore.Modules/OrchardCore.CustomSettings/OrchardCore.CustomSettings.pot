@@ -26,7 +26,7 @@ msgstr ""
 
 #: Services/CustomSettingsStereotypesProvider.cs
 msgctxt "OrchardCore.CustomSettings.Services.CustomSettingsStereotypesProvider"
-msgid "Custom Settings"
+msgid "Custom settings"
 msgstr ""
 
 #: Views/Items/CustomSettingsDeploymentStep.Fields.Edit.cshtml
@@ -46,7 +46,7 @@ msgstr ""
 
 #: Views/Items/CustomSettingsDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.CustomSettings.Views.Items.CustomSettingsDeploymentStep.Fields.Summary"
-msgid "Custom Settings"
+msgid "Custom settings"
 msgstr ""
 
 #: Views/Items/CustomSettingsDeploymentStep.Fields.Summary.cshtml
@@ -56,7 +56,7 @@ msgstr ""
 
 #: Views/Items/CustomSettingsDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.CustomSettings.Views.Items.CustomSettingsDeploymentStep.Fields.Thumbnail"
-msgid "Custom Settings"
+msgid "Custom settings"
 msgstr ""
 
 #: Views/Items/CustomSettingsDeploymentStep.Fields.Thumbnail.cshtml

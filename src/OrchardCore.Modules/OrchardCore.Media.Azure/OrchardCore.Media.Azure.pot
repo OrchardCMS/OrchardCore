@@ -66,7 +66,7 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Azure.Views.Admin.Options"
-msgid "Azure Blob Storage Options"
+msgid "Azure Blob Storage options"
 msgstr ""
 
 #: Views/Admin/Options.cshtml

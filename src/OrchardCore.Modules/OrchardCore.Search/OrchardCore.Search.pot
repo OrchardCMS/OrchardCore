@@ -41,7 +41,7 @@ msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Search.Views.Items.SearchSettingsDeploymentStep.Fields.Summary"
-msgid "Search Settings"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Thumbnail.cshtml
@@ -51,7 +51,7 @@ msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Search.Views.Items.SearchSettingsDeploymentStep.Fields.Thumbnail"
-msgid "Search Settings"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Search-Form.cshtml

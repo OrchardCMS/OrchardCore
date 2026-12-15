@@ -185,7 +185,7 @@ msgstr ""
 
 #: Services/FileDownloadDeploymentTargetProvider.cs
 msgctxt "OrchardCore.Deployment.FileDownloadDeploymentTargetProvider"
-msgid "File Download"
+msgid "File download"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(", ", unknownTypes)
@@ -222,12 +222,12 @@ msgstr ""
 
 #: Views/DeploymentPlan/Create.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Create"
-msgid "Create Deployment Plan"
+msgid "Create deployment plan"
 msgstr ""
 
 #: Views/DeploymentPlan/Create.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Create"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
@@ -247,22 +247,22 @@ msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Display"
-msgid "Available Steps"
+msgid "Available steps"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Display"
-msgid "Available Targets"
+msgid "Available targets"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Display"
-msgid "Deployment Plan"
+msgid "Deployment plan"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Display"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/DeploymentPlan/Display.cshtml
@@ -287,12 +287,12 @@ msgstr ""
 
 #: Views/DeploymentPlan/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Edit"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/DeploymentPlan/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Edit"
-msgid "Edit Deployment Plan"
+msgid "Edit deployment plan"
 msgstr ""
 
 #: Views/DeploymentPlan/Index.cshtml
@@ -307,7 +307,7 @@ msgstr ""
 
 #: Views/DeploymentPlan/Index.cshtml
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlan.Index"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/DeploymentPlan/Index.cshtml
@@ -339,7 +339,7 @@ msgstr ""
 
 #: Views/Import/Index.cshtml
 msgctxt "OrchardCore.Deployment.Views.Import.Index"
-msgid "Import Deployment Package"
+msgid "Import deployment package"
 msgstr ""
 
 #: Views/Import/Json.cshtml
@@ -389,12 +389,12 @@ msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.CustomFileDeploymentStep.Fields.Summary"
-msgid "Custom File"
+msgid "Custom file"
 msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.CustomFileDeploymentStep.Fields.Thumbnail"
-msgid "Custom File"
+msgid "Custom file"
 msgstr ""
 
 #: Views/Items/CustomFileDeploymentStep.Fields.Thumbnail.cshtml
@@ -419,7 +419,7 @@ msgstr ""
 
 #: Views/Items/DeploymentPlanDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.DeploymentPlanDeploymentStep.Fields.Summary"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/Items/DeploymentPlanDeploymentStep.Fields.Summary.cshtml
@@ -429,7 +429,7 @@ msgstr ""
 
 #: Views/Items/DeploymentPlanDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.DeploymentPlanDeploymentStep.Fields.Thumbnail"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/Items/DeploymentPlanDeploymentStep.Fields.Thumbnail.cshtml
@@ -449,7 +449,7 @@ msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.JsonRecipeDeploymentStep.Fields.Summary"
-msgid "JSON Recipe"
+msgid "JSON recipe"
 msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Thumbnail.cshtml
@@ -459,7 +459,7 @@ msgstr ""
 
 #: Views/Items/JsonRecipeDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.JsonRecipeDeploymentStep.Fields.Thumbnail"
-msgid "JSON Recipe"
+msgid "JSON recipe"
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Edit.cshtml
@@ -509,7 +509,7 @@ msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStep.Fields.Summary"
-msgid "Recipe File"
+msgid "Recipe file"
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Thumbnail.cshtml
@@ -519,7 +519,7 @@ msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStep.Fields.Thumbnail"
-msgid "Recipe File"
+msgid "Recipe file"
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml
@@ -591,12 +591,12 @@ msgstr ""
 
 #: Views/Step/Create.cshtml
 msgctxt "OrchardCore.Deployment.Views.Step.Create"
-msgid "Deployment Plan"
+msgid "Deployment plan"
 msgstr ""
 
 #: Views/Step/Create.cshtml
 msgctxt "OrchardCore.Deployment.Views.Step.Create"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/Step/Create.cshtml
@@ -606,12 +606,12 @@ msgstr ""
 
 #: Views/Step/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Step.Edit"
-msgid "Deployment Plan"
+msgid "Deployment plan"
 msgstr ""
 
 #: Views/Step/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Step.Edit"
-msgid "Deployment Plans"
+msgid "Deployment plans"
 msgstr ""
 
 #: Views/Step/Edit.cshtml

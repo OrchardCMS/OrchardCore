@@ -51,7 +51,7 @@ Short introduction.
 3. Click **Save**.
 ```
 
-- Quote labels exactly as they appear on screen (buttons, labels, options and menu items are in sentence case, page titles in Title Case, see `src/docs/contributing/writing-ui-text.md`).
+- Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities, events and deployment steps, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
 - `technical_manual` paths are relative to `src/docs/`. The hook `.scripts/docs/manuals.py` turns them into the boxes linking the two manuals; never write those boxes by hand.
 - Add the page to the `User Manual` section of `nav` in `mkdocs.yml`, under the job it belongs to, with the page title as nav title. A new feature also needs its row in `user-manual/getting-started/features.md`.

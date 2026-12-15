@@ -43,8 +43,8 @@ The admin opens, or the page you were trying to reach. When something goes wrong
 
 Instead of the form you may see one of these pages:
 
-- **Confirm Your Email**: the site requires a confirmed email address before you can sign in. Open the confirmation email you received when the account was created, or click **Send confirmation email** to get a new one. You can ask for a new email only once a minute.
-- **User Registration Pending**: your account was created but an administrator must approve it first.
+- **Confirm your email**: the site requires a confirmed email address before you can sign in. Open the confirmation email you received when the account was created, or click **Send confirmation email** to get a new one. You can ask for a new email only once a minute.
+- **User registration pending**: your account was created but an administrator must approve it first.
 - **Two-factor authentication**: your account uses a second step. See [Complete two-factor sign-in](#complete-two-factor-sign-in).
 
 ### Sign in with another service
@@ -83,15 +83,15 @@ The **Forgot your password?** link appears under the login form when the adminis
 Some sites let visitors create their own account. The login page then shows **Register as a new user**.
 
 1. Click **Register as a new user**.
-2. On the **Register a New Account** page, type a **Username** and your **Email address**.
+2. On the **Register a new account** page, type a **Username** and your **Email address**.
 3. Type a password in **Password** and in **Confirm password**.
 4. Click **Register**.
 
 What happens next depends on the site:
 
 - You are signed in right away.
-- The page **Email Confirmation Sent** asks you to click the link in the email you received. The link opens **Email Confirmation**: *Thank you for confirming your email.* You can then sign in.
-- The page **User Registration Pending** tells you an administrator must approve the account before you can use it.
+- The page **Email confirmation sent** asks you to click the link in the email you received. The link opens **Email confirmation**: *Thank you for confirming your email.* You can then sign in.
+- The page **User registration pending** tells you an administrator must approve the account before you can use it.
 
 A new account gets no role, so it usually can't open the admin until an administrator gives it one. See [Roles and permissions](roles-and-permissions.md).
 
@@ -114,7 +114,7 @@ With two-factor authentication, signing in takes your password plus a one-time c
 When you have lost your phone or can't receive codes:
 
 1. On the **Two-factor authentication** page, click **log in with a recovery code**.
-2. On **Recovery Code Verification**, type one of your saved recovery codes in **Recovery code**.
+2. On **Recovery code verification**, type one of your saved recovery codes in **Recovery code**.
 3. Click **Log in**.
 
 Each recovery code works once. After signing in this way, set up your method again and create new codes (see [Manage your two-factor authentication](#manage-your-two-factor-authentication)).
@@ -136,7 +136,7 @@ The user menu shows **Signed in as** and your user name above **Log off**.
 
 1. Open the user menu at the top right.
 2. Click **Profile**.
-3. Change the fields you need on the **Edit User** page.
+3. Change the fields you need on the **Edit user** page.
 4. Click **Save**.
 
 | Field | What it does |
@@ -175,11 +175,11 @@ The user menu shows **Change Email** when the administrator allows it and the **
 3. Type the new address in **Email**.
 4. Click **Submit**.
 
-The page **Email Changed** confirms the change. The site refuses an address that is already your current one or that another user has.
+The page **Email changed** confirms the change. The site refuses an address that is already your current one or that another user has.
 
 ## Manage your two-factor authentication
 
-Open the user menu and click **Security**. The **Two-Factor Authentication** page shows whether two-factor authentication is on, and lists the methods the site offers under **Two-factor methods**.
+Open the user menu and click **Security**. The **Two-factor authentication** page shows whether two-factor authentication is on, and lists the methods the site offers under **Two-factor methods**.
 
 ### Set up an authenticator app
 
@@ -189,18 +189,18 @@ Open the user menu and click **Security**. The **Two-Factor Authentication** pag
 4. Type the code the app shows in **Verification code**.
 5. Click **Verify**.
 
-The first time, the site turns two-factor authentication on and shows your **Recovery Codes**. Write them down or store them somewhere safe: they are the only way in if you lose your phone.
+The first time, the site turns two-factor authentication on and shows your **Recovery codes**. Write them down or store them somewhere safe: they are the only way in if you lose your phone.
 
 Later, **Set** shows the QR code again (to add another device), and **Reset** gives you a new key, after which the old app entry stops working until you set it up again.
 
 ### Use your email or phone
 
-**Email Authentication** shows **Verified** when your email address is confirmed. Otherwise:
+**Email authentication** shows **Verified** when your email address is confirmed. Otherwise:
 
 1. Click **Verify email**.
 2. Open the email you receive.
 
-To verify your phone for **SMS Authentication**:
+To verify your phone for **SMS authentication**:
 
 1. Click **Verify phone number**.
 2. Check or type your number in **Phone number**, with the country code.
@@ -224,4 +224,4 @@ Once a method is verified, click **Enable** at the top of the card to turn two-f
 
 ### Manage linked services
 
-When the site offers external services, the user menu has **External Logins**. That page lists the services linked to your account under **Registered Logins**, with **Remove** next to each, and offers buttons to link another one. **Remove** is shown only when you would still have a way to sign in: a local password or another linked service.
+When the site offers external services, the user menu has **External logins**. That page lists the services linked to your account under **Registered Logins**, with **Remove** next to each, and offers buttons to link another one. **Remove** is shown only when you would still have a way to sign in: a local password or another linked service.

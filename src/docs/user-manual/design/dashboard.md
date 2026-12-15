@@ -27,9 +27,9 @@ Without the **Admin Dashboard** feature, the dashboard shows *Welcome to Orchard
 
 | Card | Link | Opens |
 | --- | --- | --- |
-| **Create Content** | **Go to content** | The content items list. See [Content items](../content/content-items.md). |
-| **Customize Theme** | **Manage themes** | **Design → Themes**. See [Themes](themes.md). |
-| **Manage Users** | **Go to users** | The users list. See [Users](../users/users.md). |
+| **Create content** | **Go to content** | The content items list. See [Content items](../content/content-items.md). |
+| **Customize theme** | **Manage themes** | **Design → Themes**. See [Themes](themes.md). |
+| **Manage users** | **Go to users** | The users list. See [Users](../users/users.md). |
 | **Learn more** | **Documentation** | The Orchard Core documentation. |
 
 With the **Admin Dashboard** feature on, people who can't manage the dashboard and have no widget to see get this same welcome page.

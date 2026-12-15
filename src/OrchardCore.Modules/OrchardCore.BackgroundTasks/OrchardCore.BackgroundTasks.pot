@@ -331,7 +331,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Edit Task Settings"
+msgid "Edit task settings"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml

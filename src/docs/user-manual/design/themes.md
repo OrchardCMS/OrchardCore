@@ -54,7 +54,7 @@ To keep the look the admin had before its color schemes, make **The Old Admin Th
 
 ## Reset the current themes
 
-At the bottom of the page, the **Reset Current Themes** box has two buttons:
+At the bottom of the page, the **Reset current themes** box has two buttons:
 
 - **Reset site theme** clears the site theme choice. The public site then has no theme, so pages show without a theme's layout and styling. The **Blank site** and **Headless site** recipes start this way, for sites that don't use a public theme.
 - **Reset admin theme** clears the admin theme choice. The admin then has no admin theme and is shown with the site theme, or without styling, which makes it hard to use.

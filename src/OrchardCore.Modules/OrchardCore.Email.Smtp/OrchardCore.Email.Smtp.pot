@@ -18,7 +18,7 @@ msgstr ""
 
 #: Drivers/SmtpSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver"
-msgid "SMTP: Password"
+msgid "SMTP: password"
 msgstr ""
 
 #: Drivers/SmtpSettingsDisplayDriver.cs
@@ -57,12 +57,12 @@ msgstr ""
 
 #: Services/DefaultSmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.DefaultSmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (Default SMTP)"
+msgid "Simple mail transfer protocol (default SMTP)"
 msgstr ""
 
 #: Services/SmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (SMTP)"
+msgid "Simple mail transfer protocol (SMTP)"
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -146,7 +146,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Network Delivery Options"
+msgid "Network delivery options"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -201,12 +201,12 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Specified Pickup Directory Delivery Options"
+msgid "Specified pickup directory"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Specified pickup directory"
+msgid "Specified pickup directory delivery options"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml

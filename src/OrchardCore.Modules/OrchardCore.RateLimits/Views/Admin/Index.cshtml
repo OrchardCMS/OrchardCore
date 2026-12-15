@@ -4,7 +4,7 @@
 @model OrchardCore.RateLimits.ViewModels.RateLimitsIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="RateLimits" title="@T["Rate Limit Policies"]" />
+    <breadcrumb name="RateLimits" title="@T["Rate limit policies"]" />
 </zone>
 
 <form asp-action="Index" method="get" class="mb-3">
@@ -66,7 +66,7 @@
 
 <div class="card mt-4">
     <div class="card-header">
-        <h5 class="mb-0">@T["Read-only Policies"]</h5>
+        <h5 class="mb-0">@T["Read-only policies"]</h5>
     </div>
     <div class="card-body">
         @if (Model.BuiltInRouteLimits.Count == 0 && Model.BuiltInGroupLimits.Count == 0)
@@ -79,7 +79,7 @@
 
             @if (Model.BuiltInRouteLimits.Count > 0)
             {
-                <h6>@T["Route Limits"]</h6>
+                <h6>@T["Route limits"]</h6>
                 <ul class="list-group list-group-flush">
                     @foreach (var route in Model.BuiltInRouteLimits)
                     {
@@ -102,7 +102,7 @@
 
             @if (Model.BuiltInGroupLimits.Count > 0)
             {
-                <h6 class="mt-4">@T["Group Limits"]</h6>
+                <h6 class="mt-4">@T["Group limits"]</h6>
                 <ul class="list-group list-group-flush">
                     @foreach (var group in Model.BuiltInGroupLimits)
                     {

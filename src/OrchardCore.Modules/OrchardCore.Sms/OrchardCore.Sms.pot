@@ -93,7 +93,7 @@ msgstr ""
 
 #: Drivers/TwilioSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioSecretMigrationDisplayDriver"
-msgid "Twilio: Auth token"
+msgid "Twilio: auth token"
 msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs

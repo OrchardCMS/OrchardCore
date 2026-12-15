@@ -143,10 +143,10 @@ Each signed-in user has their own allowance. Anonymous visitors are counted by t
 
 ### Read the list of policies
 
-Open **Tools → Rate limits**. The **Rate Limit Policies** list shows your policies, with their status (**Enabled** or **Disabled**), author and target.
+Open **Tools → Rate limits**. The **Rate limit policies** list shows your policies, with their status (**Enabled** or **Disabled**), author and target.
 
 - When the feature is first turned on, it adds a **Default Global Policy**: it applies to every request and allows 1000 requests per minute for each user or IP address. Raise it if many visitors share an IP address.
-- Under **Read-only Policies**, **Route Limits** and **Group Limits** list the limits set by features, such as the limits on the login, registration and password pages. You can't change them here.
+- Under **Read-only policies**, **Route limits** and **Group limits** list the limits set by features, such as the limits on the login, registration and password pages. You can't change them here.
 
 ### Add a policy
 
@@ -158,8 +158,8 @@ New policies start disabled, so you can prepare them without affecting the site.
     - **Global**: applies to every request to the site.
     - **Endpoint**: applies to requests whose address starts with the **Request path** you type, which must start with `/`, for example `/api/`.
     - **Group**: applies to the pages a developer put in the **Rate-limit group** you pick.
-4. Click **Save and continue**. The policy opens in **Edit Rate Limit Policy**.
-5. Click **Add limiter**. In **Available Limiter Types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
+4. Click **Save and continue**. The policy opens in **Edit rate limit policy**.
+5. Click **Add limiter**. In **Available limiter types**, click **Add** next to a limiter type, fill in its settings (see below), and click **Add limiter**. You can add several limiters; a request must pass all of them. A policy without limiters limits nothing.
 6. Click **Save**.
 7. Go back to **Tools → Rate limits**, and in the policy's row click **Actions → Enable**. Confirm. The site reloads and the policy applies.
 

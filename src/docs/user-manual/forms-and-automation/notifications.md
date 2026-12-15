@@ -57,10 +57,10 @@ If a notification is about something you can no longer open (your role changed, 
 
 ## Choose how you receive notifications
 
-Every notification goes to your notification center. With **Email Notifications** or **SMS Notifications** on, it can also be sent to you by email or by text message.
+Every notification goes to your notification center. With **Email notifications** or **SMS notifications** on, it can also be sent to you by email or by text message.
 
 1. Open your profile from the user menu at the top right (or, as an administrator, edit the user in **Access control → Users**).
-2. Find **Notification methods**. It lists the methods the site offers: **Email Notifications** and **SMS Notifications**.
+2. Find **Notification methods**. It lists the methods the site offers: **Email notifications** and **SMS notifications**.
 3. Check the methods you want, and uncheck the ones you don't.
 4. When there are several, drag them to put the most important one on top.
 5. Click **Save**.
@@ -73,12 +73,12 @@ Every notification goes to your notification center. With **Email Notifications*
 The notification center itself can't be turned off.
 
 !!! note
-    **Notification methods** doesn't appear when neither **Email Notifications** nor **SMS Notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
+    **Notification methods** doesn't appear when neither **Email notifications** nor **SMS notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
 
 ## Turn on email and SMS notifications
 
 1. Make sure email (or SMS) sending works: set up a provider in **Settings → Communication → Email** (or **SMS**) and try **Tools → Testing → Email test** (or **SMS test**). See [Email](../settings/email.md) and [SMS](../settings/sms.md).
-2. Open **Tools → Features** and enable **Email Notifications** or **SMS Notifications** (category **Notifications**). See [Features](../getting-started/features.md).
+2. Open **Tools → Features** and enable **Email notifications** or **SMS notifications** (category **Notifications**). See [Features](../getting-started/features.md).
 
 From then on, each notification is also sent by the methods each person keeps checked. The email uses the notification's **Subject**, and its HTML body when **Use HTML Body when possible** is checked (otherwise the text body). The text message is the notification's text body.
 
@@ -112,7 +112,7 @@ The task follows **Done** when it sent the notifications, **Failed** when it cou
 3. Set **Subject** to `Your article "{{ Workflow.Input.ContentItem | display_text }}" is live`.
 4. Click **Apply**, then **Publish** the workflow.
 
-When someone publishes an article, its owner finds the notification behind their bell, and by email if they kept **Email Notifications** checked.
+When someone publishes an article, its owner finds the notification behind their bell, and by email if they kept **Email notifications** checked.
 
 ## Video
 

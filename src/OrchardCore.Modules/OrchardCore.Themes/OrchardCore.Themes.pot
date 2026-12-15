@@ -108,12 +108,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Reset Current Themes"
+msgid "Reset admin theme"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Themes.Views.Admin.Index"
-msgid "Reset admin theme"
+msgid "Reset current themes"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -138,7 +138,7 @@ msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml
 msgctxt "OrchardCore.Themes.Views.AdminDashboardThemes"
-msgid "Customize Theme"
+msgid "Customize theme"
 msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml

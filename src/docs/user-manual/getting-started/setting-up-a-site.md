@@ -39,7 +39,7 @@ The link works for 24 hours. When it expires, open the tenant list again to get 
 2. Pick a **Recipe**. Each recipe shows a short description in the list. See [Choose a recipe](#choose-a-recipe).
 3. Check the **Default time zone**.
 4. Choose the database in **What type of database to use?** and fill in the database fields that appear.
-5. Fill in the **Super user** account: **User Name**, **Email**, **Password** and **Password confirmation**.
+5. Fill in the **Super user** account: **User name**, **Email**, **Password** and **Password confirmation**.
 6. Click **Finish setup**.
 
 Setup takes a few seconds to a minute, depending on the recipe. When it is done, the browser opens the home page of the new site. Sign in with the super user name and password, see [Signing in](signing-in.md).
@@ -54,7 +54,7 @@ Setup takes a few seconds to a minute, depending on the recipe. When it is done,
 | **Table prefix** | Optional, shown for Sql Server, MySql and Postgres. A short word put in front of every table name, so several sites can share one database. |
 | **Connection string** | Required for Sql Server, MySql and Postgres. The address and credentials of the database, given by your IT team. The hint under the box shows an example. Click the eye button to show or hide what you typed. |
 | **Table schema** | Optional, shown for Sql Server, MySql and Postgres. The database schema for the tables. Leave it blank to use the server's default, for example `dbo` for SQL Server. |
-| **User Name** | Required. The sign-in name of the super user. Use letters, digits and the characters `-` `.` `_` `+`; the screen rejects other characters with an error. |
+| **User name** | Required. The sign-in name of the super user. Use letters, digits and the characters `-` `.` `_` `+`; the screen rejects other characters with an error. |
 | **Email** | Required. A valid email address for the super user. |
 | **Password** | Required. Click in the box to see the rules. By default it needs at least 6 characters with an uppercase letter, a lowercase letter, a digit and a symbol. A bar under the box shows how strong it is, and the eye button shows what you typed. Your IT team can change the rules. |
 | **Password confirmation** | Required. Type the password again. It must match. |

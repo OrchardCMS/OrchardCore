@@ -193,7 +193,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexDeploymentStep.Fields.Summary"
-msgid "Azure AI Search Indexes"
+msgid "Azure AI Search indexes"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Summary.cshtml
@@ -203,7 +203,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexDeploymentStep.Fields.Thumbnail"
-msgid "Azure AI Search Indexes"
+msgid "Azure AI Search indexes"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Thumbnail.cshtml
@@ -233,12 +233,12 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Azure AI Search Indices"
+msgid "Rebuild Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Azure AI Search Indices"
+msgid "Rebuild Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -268,7 +268,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Azure AI Search Indices"
+msgid "Reset Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail.cshtml

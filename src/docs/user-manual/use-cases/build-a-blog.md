@@ -130,14 +130,14 @@ With the Blog recipe the blog is the home page, so the **Home** link already ope
 1. Open **Content → Menus**. (The admin menu also has a **Main Menu** entry.)
 2. Click **Edit** on **Main Menu**.
 3. Click **Add menu item**.
-4. Click **Add** next to **Content Menu Item**.
+4. Click **Add** next to **Content menu item**.
 5. Type the link text in **Name**, for example *Blog*.
 6. In **Selected Content Item**, choose the **Blog** item.
 7. Click **Publish**.
 8. Back on the menu, drag the item to where it should appear.
 9. Click **Publish**.
 
-Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link Menu Item** works too: type the blog's address in **URL**, such as `~/blog`. See [Menus](../design/menus.md).
+Adding an item saves the menu as a draft, so the link appears on the site only once you publish the menu. A **Link menu item** works too: type the blog's address in **URL**, such as `~/blog`. See [Menus](../design/menus.md).
 
 ## Share the RSS feed
 

@@ -91,7 +91,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 
 ## N
 
-- **Notification**: a message to a user, shown in the bell icon of the admin's top bar and the **Notification Center**, and optionally sent by email or SMS. See [Notifications](forms-and-automation/notifications.md).
+- **Notification**: a message to a user, shown in the bell icon of the admin's top bar and the **Notification center**, and optionally sent by email or SMS. See [Notifications](forms-and-automation/notifications.md).
 
 ## O
 
@@ -128,7 +128,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Shortcode**: a short code in square brackets, such as `[image]photo.jpg[/image]`, that you type in text and that the site replaces with something richer. See [Shortcodes](design/shortcodes.md).
 - **Site**: the public website that visitors see, as opposed to the admin.
 - **Sitemap**: a file that lists your pages for search engines. See [Sitemaps](search/sitemaps.md).
-- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu Item** or **Custom Settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
+- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu item** or **Custom Settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
 
 ## T
 

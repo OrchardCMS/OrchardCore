@@ -121,7 +121,7 @@ msgstr ""
 
 #: Drivers/OpenIdClientSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.OpenId.Drivers.OpenIdClientSecretMigrationDisplayDriver"
-msgid "OpenID Connect: Client secret"
+msgid "OpenID Connect: client secret"
 msgstr ""
 
 #: Drivers/OpenIdClientSettingsDisplayDriver.cs
@@ -503,7 +503,7 @@ msgstr ""
 
 #: Views/Access/Logout.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Logout"
-msgid "Log Out"
+msgid "Log out"
 msgstr ""
 
 #: Views/Application/Create.cshtml
@@ -513,7 +513,7 @@ msgstr ""
 
 #: Views/Application/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.Application.Create"
-msgid "Create a New Application"
+msgid "Create a new application"
 msgstr ""
 
 #: Views/Application/Edit.cshtml
@@ -523,7 +523,7 @@ msgstr ""
 
 #: Views/Application/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Application.Edit"
-msgid "Edit an Application"
+msgid "Edit an application"
 msgstr ""
 
 #: Views/Application/Index.cshtml
@@ -1115,7 +1115,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings-Advanced.Edit"
-msgid "Edit Data"
+msgid "Edit data"
 msgstr ""
 
 #: Views/OpenIdClientSettings-Advanced.Edit.cshtml
@@ -1238,7 +1238,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings.Edit"
-msgid "Authority URL for OpenID Connect Requests"
+msgid "Authority URL for OpenID Connect requests"
 msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
@@ -1319,7 +1319,7 @@ msgstr ""
 
 #: Views/OpenIdClientSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings.Edit"
-msgid "User-Friendly Display Name of the identity provider"
+msgid "User-friendly display name of the identity provider"
 msgstr ""
 
 #: Views/OpenIdSecretSettings.Edit.cshtml
@@ -1369,7 +1369,7 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Advanced.Edit"
-msgid "JSON Web Token (JWT)"
+msgid "JSON web token (JWT)"
 msgstr ""
 
 #: Views/OpenIdServerSettings-Advanced.Edit.cshtml
@@ -1683,7 +1683,7 @@ msgstr ""
 
 #: Views/Scope/Create.cshtml
 msgctxt "OrchardCore.OpenId.Views.Scope.Create"
-msgid "Create a New Scope"
+msgid "Create a new scope"
 msgstr ""
 
 #: Views/Scope/Create.cshtml
@@ -1693,7 +1693,7 @@ msgstr ""
 
 #: Views/Scope/Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Scope.Edit"
-msgid "Edit a Scope"
+msgid "Edit a scope"
 msgstr ""
 
 #: Views/Scope/Edit.cshtml
@@ -1728,7 +1728,7 @@ msgstr ""
 
 #: Views/ServerConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ServerConfiguration.Index"
-msgid "Configure OpenID Connect Server Settings"
+msgid "Configure OpenID Connect server settings"
 msgstr ""
 
 #: Views/ServerConfiguration/Index.cshtml
@@ -1738,7 +1738,7 @@ msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml
 msgctxt "OrchardCore.OpenId.Views.ValidationConfiguration.Index"
-msgid "Configure OpenID Connect Validation Settings"
+msgid "Configure OpenID Connect validation settings"
 msgstr ""
 
 #: Views/ValidationConfiguration/Index.cshtml

@@ -28,7 +28,7 @@ public class DeploymentStepCategoryTests
 
     [Theory]
     [InlineData(typeof(IndexProfileDeploymentStep), "Indexing", "OrchardCore.Indexing.Core.IndexingLocalizationSources", "Index Profiles", "OrchardCore.Indexing.Core.IndexingLocalizationSources")]
-    [InlineData(typeof(AllContentDeploymentStep), "Content Management", "OrchardCore.Localization.CommonLocalizationSources", "All Content", "OrchardCore.Contents.ContentsLocalizationSources")]
+    [InlineData(typeof(AllContentDeploymentStep), "Content management", "OrchardCore.Localization.CommonLocalizationSources", "All Content", "OrchardCore.Contents.ContentsLocalizationSources")]
     [InlineData(typeof(DeploymentPlanDeploymentStep), "Deployment", "OrchardCore.Deployment.DeploymentLocalizationSources", "Deployment Plans", "OrchardCore.Deployment.DeploymentLocalizationSources")]
     public void Create_FromFactory_SetsUntranslatedCategoryAndTitle(Type stepType, string category, string categoryContext, string title, string titleContext)
     {
@@ -55,7 +55,7 @@ public class DeploymentStepCategoryTests
     }
 
     [Theory]
-    [InlineData(typeof(AllContentDeploymentStep), "Content Management", "Gestion du contenu")]
+    [InlineData(typeof(AllContentDeploymentStep), "Content management", "Gestion du contenu")]
     [InlineData(typeof(AllRolesDeploymentStep), "Security", "Sécurité")]
     public void LocalizeCategory_TranslationInCommonContext_ReturnsTranslation(Type stepType, string category, string translation)
     {

@@ -38,12 +38,12 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
-msgid "Audit Trail Trimming settings"
+msgid "Audit trail settings"
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
-msgid "Audit Trail settings"
+msgid "Audit trail trimming settings"
 msgstr ""
 
 #: Startup.cs
@@ -153,12 +153,12 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit Trail Event"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit trail"
+msgid "Audit trail event"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -223,7 +223,7 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Available Filters"
+msgid "Available filters"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -240,12 +240,12 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Current Filter"
+msgid "Current filter"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Date Range Syntax"
+msgid "Date range syntax"
 msgstr ""
 
 #. Format arguments: {0}: "@now"
@@ -280,11 +280,6 @@ msgstr ""
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
 msgid "Filter"
-msgstr ""
-
-#: Views/AuditTrailAdminListSearch.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Filter Syntax"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -463,12 +458,12 @@ msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit Trail Settings"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit trail"
+msgid "Audit trail settings"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
@@ -633,5 +628,5 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserName.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserName.Thumbnail"
-msgid "User Name"
+msgid "User name"
 msgstr ""

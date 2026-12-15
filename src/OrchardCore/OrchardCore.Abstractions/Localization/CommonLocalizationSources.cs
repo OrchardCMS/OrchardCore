@@ -23,8 +23,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource Content = LocalizationSource.Create("Content", typeof(CommonLocalizationSources),
         note: "Category noun for site content, such as layers and shortcode templates; not a field value or message body.");
 
-    /// <summary>The "Content Management" category for managing site content, such as content definitions and media profiles.</summary>
-    public static readonly LocalizationSource ContentManagement = LocalizationSource.Create("Content Management", typeof(CommonLocalizationSources),
+    /// <summary>The "Content management" category for managing site content, such as content definitions and media profiles.</summary>
+    public static readonly LocalizationSource ContentManagement = LocalizationSource.Create("Content management", typeof(CommonLocalizationSources),
         note: "Category for managing site content, including deployment of content definitions and media profiles.");
 
     /// <summary>The "Development" category for developer tools, such as placements and admin templates.</summary>

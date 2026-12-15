@@ -67,7 +67,7 @@ msgstr ""
 #: LuceneIndexPermissionHelper.cs
 #, csharp-format
 msgctxt "OrchardCore.Lucene.LuceneIndexPermissionHelper"
-msgid "Query Lucene {0} Index"
+msgid "Query Lucene {0} index"
 msgstr ""
 
 #. Card name.
@@ -130,7 +130,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Lucene Query"
+msgid "Lucene query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -175,7 +175,7 @@ msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexDeploymentStep.Fields.Summary"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
 msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Summary.cshtml
@@ -190,7 +190,7 @@ msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexDeploymentStep.Fields.Thumbnail"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Edit.cshtml
@@ -215,12 +215,12 @@ msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -250,12 +250,12 @@ msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Lucene Search Indices"
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Lucene Search Indices"
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Thumbnail.cshtml
@@ -461,5 +461,5 @@ msgstr ""
 #: GraphQL/LuceneQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Queries.Lucene.GraphQL.Queries.LuceneQueryFieldTypeProvider"
-msgid "Represents the {0} Query: {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""

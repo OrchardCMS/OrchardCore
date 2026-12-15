@@ -18,7 +18,7 @@ Data sources are what lets a [data pipeline](data-pipelines.md) read the data of
 | **Feature** | **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`), turned on automatically with **Data Pipelines** (`OrchardCore.DataPipelines`) |
 
 !!! note "No screen of its own"
-    You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+    You don't turn **Data Pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
 
 ## Where you choose a data source
 
@@ -127,7 +127,7 @@ The same feature provides the file formats that the **Create a file** step write
 | **CSV (comma-separated values) (.csv)** | Opens in any spreadsheet. The delimiter is a comma unless you change it (type `tab` for tabs). Every column read from a CSV file is text. |
 | **Excel workbook (.xlsx)** | Keeps numbers, dates and yes/no values as such. A workbook can hold several worksheets. A worksheet holds at most 1,048,576 rows, the limit of Excel; for more, use CSV or several worksheets. |
 | **JSON (.json)** | A list of objects, one per row. |
-| **JSON Lines (.jsonl)** | One object per line, suited to very large exports. |
+| **JSON lines (.jsonl)** | One object per line, suited to very large exports. |
 
 ## Write formulas
 

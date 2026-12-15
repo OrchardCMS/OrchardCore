@@ -186,5 +186,5 @@ msgstr ""
 
 #: Files/JsonLinesDataFileFormat.cs
 msgctxt "OrchardCore.DataSources.Files.JsonLinesDataFileFormat"
-msgid "JSON Lines"
+msgid "JSON lines"
 msgstr ""

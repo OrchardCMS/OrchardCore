@@ -19,7 +19,7 @@ Everyone who signs in to the site has a user account. The user list is where adm
 | **Permission** | *List all users* to open the list. *Edit any user*, *Delete any user*, *Assign any role to users* for the actions. *Manage security settings and all users* includes all of them except *Assign any role to users*. |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
-The dashboard also shows a **Manage Users** card with a **Go to users** button.
+The dashboard also shows a **Manage users** card with a **Go to users** button.
 
 ## Find a user
 
@@ -45,7 +45,7 @@ The list can also be shown as a grid with **User**, **Roles** and **Actions** co
 ![The screen to add a user](images/create-user.webp)
 
 1. Open **Access control → Users** and click **Add user** at the top right.
-2. Fill in the form on the **Create User** page (see the table).
+2. Fill in the form on the **Create user** page (see the table).
 3. Click **Save**.
 
 The list opens with *User created successfully.*
@@ -71,10 +71,10 @@ A new account is enabled. Its email address is not confirmed, so it shows **Unco
 ## Edit a user
 
 1. In the user list, click **Edit** on the person's row.
-2. Change the fields on the **Edit User** page.
+2. Change the fields on the **Edit user** page.
 3. Click **Save**.
 
-The page has the same fields as **Create User**, without the password. Keep in mind:
+The page has the same fields as **Create user**, without the password. Keep in mind:
 
 - **User name**, **Email** and **Phone number** are greyed out unless the matching option is on in **Settings → Security → User login** (**Allow users to change their username**, **Allow users to change their email address**, **Allow users to change their phone number**). This applies to administrators editing someone else too.
 - When you take roles away, the person's sessions end and they sign in again.
@@ -82,7 +82,7 @@ The page has the same fields as **Create User**, without the password. Keep in m
 
 The editor has no "enabled", "email confirmed" or "locked" boxes. Those are actions in the list, described below.
 
-To see an account without changing it, click **View** on the row. The **View User** page shows **User Info** (user name, email, phone number and status) and **Roles**. **View** needs *View user profiles* and is not shown on your own row.
+To see an account without changing it, click **View** on the row. The **View user** page shows **User info** (user name, email, phone number and status) and **Roles**. **View** needs *View user profiles* and is not shown on your own row.
 
 ## Use the Actions menu on a row
 
@@ -90,7 +90,7 @@ Click **Actions** on a row (or the actions cell in the grid). You see only the a
 
 | Action | What it does |
 | --- | --- |
-| **Change password** | Opens **Change Password**. Type the **New password** and **New password confirmation**, then click **Submit**. For your own account you also type your **Current password**. |
+| **Change password** | Opens **Change password**. Type the **New password** and **New password confirmation**, then click **Submit**. For your own account you also type your **Current password**. |
 | **Disable** / **Enable** | Disable stops the account from signing in; the person sees *The specified user is not allowed to sign in.* Enable lets them in again. Both ask you to confirm. You can't disable the only enabled administrator. |
 | **Unlock** | Shown when the account is locked. Clears the lock and the count of failed attempts so the person can sign in at once. |
 | **Confirm email** | Shown when the email address is unconfirmed. Marks it as confirmed without sending anything. |

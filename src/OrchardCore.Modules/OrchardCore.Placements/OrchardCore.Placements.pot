@@ -169,12 +169,12 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Create Placement"
+msgid "Create placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Edit Placement"
+msgid "Edit placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml

@@ -7,7 +7,7 @@
     string localizedPartName = D[Model.DisplayName, "Content Types"];
 }
 <zone Name="Title">
-    <breadcrumb name="ContentPartsEdit" title="@T["Edit Content Part - {0}", localizedPartName]">
+    <breadcrumb name="ContentPartsEdit" title="@T["Edit content part - {0}", localizedPartName]">
         <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content parts"]</breadcrumb-item>
     </breadcrumb>
 </zone>

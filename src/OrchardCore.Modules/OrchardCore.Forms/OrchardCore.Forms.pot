@@ -316,7 +316,7 @@ msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.FormElementLabelPart.Fields.Edit"
-msgid "Screen Readers"
+msgid "Screen readers"
 msgstr ""
 
 #: Views/Items/FormElementLabelPart.Fields.Edit.cshtml

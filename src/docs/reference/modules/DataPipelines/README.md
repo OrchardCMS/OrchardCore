@@ -52,7 +52,7 @@ Each step describes the fields it produces from the fields it receives, so the d
 
 The **Tools → Data pipelines** menu has two pages:
 
-- **Pipelines** lists the pipelines, which can be searched by name. Each one shows its published version, whether it has unpublished changes or is disabled, and the status of its last run. **Edit** opens the designer, and the **Actions** menu runs the pipeline now, opens its run history, or deletes it. **Add Pipeline** creates a pipeline from its name and description, then opens the designer.
+- **Pipelines** lists the pipelines, which can be searched by name. Each one shows its published version, whether it has unpublished changes or is disabled, and the status of its last run. **Edit** opens the designer, and the **Actions** menu runs the pipeline now, opens its run history, or deletes it. **Add pipeline** creates a pipeline from its name and description, then opens the designer.
 - **Run history** lists the runs, see [Run history](#run-history).
 
 The designer has:

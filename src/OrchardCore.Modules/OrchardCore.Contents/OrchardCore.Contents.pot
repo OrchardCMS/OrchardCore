@@ -20,7 +20,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Contents.AdminMenu"
-msgid "Content Items"
+msgid "Content items"
 msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetAdminMenu.cs
@@ -145,7 +145,7 @@ msgstr ""
 #. Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Content Item"
+msgid "Content item"
 msgstr ""
 
 #. Card name.
@@ -406,7 +406,7 @@ msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
 msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetStartup"
-msgid "Export Content To Deployment Target settings"
+msgid "Export content to deployment target settings"
 msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
@@ -416,7 +416,7 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Contents.DeploymentStartup"
-msgid "Content Audit Trail settings"
+msgid "Content audit trail settings"
 msgstr ""
 
 #: Startup.cs
@@ -453,12 +453,12 @@ msgstr ""
 
 #: VersionPruning/ContentVersionPruningPermissions.cs
 msgctxt "OrchardCore.Contents.VersionPruning.ContentVersionPruningPermissions"
-msgid "Manage Content Version Pruning settings"
+msgid "Manage content version pruning settings"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Contents.Views.Admin.Create"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeDisplayName
@@ -477,12 +477,12 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Admin.Edit"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Contents.Views.Admin.List"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #: Views/AdminDashboardContents.cshtml
@@ -492,7 +492,7 @@ msgstr ""
 
 #: Views/AdminDashboardContents.cshtml
 msgctxt "OrchardCore.Contents.Views.AdminDashboardContents"
-msgid "Create Content"
+msgid "Create content"
 msgstr ""
 
 #: Views/AdminDashboardContents.cshtml
@@ -502,7 +502,7 @@ msgstr ""
 
 #: Views/AuditTrailContent/Display.cshtml
 msgctxt "OrchardCore.Contents.Views.AuditTrailContent.Display"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: contentItem.ContentType; {1}: contentItem.DisplayText; {2}: versionNumber
@@ -579,7 +579,7 @@ msgstr ""
 
 #: Views/Content.DetailAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.DetailAdmin"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #: Views/Content.PublishButton.cshtml
@@ -604,12 +604,12 @@ msgstr ""
 
 #: Views/Content.SaveDraftButton.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.SaveDraftButton"
-msgid "Save Draft and continue"
+msgid "Save draft"
 msgstr ""
 
 #: Views/Content.SaveDraftButton.cshtml
 msgctxt "OrchardCore.Contents.Views.Content.SaveDraftButton"
-msgid "Save draft"
+msgid "Save draft and continue"
 msgstr ""
 
 #: Views/Content.SaveDraftButton.cshtml
@@ -768,7 +768,7 @@ msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
-msgid "Available Filters"
+msgid "Available filters"
 msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
@@ -783,7 +783,7 @@ msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
-msgid "Current Filter"
+msgid "Current filter"
 msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
@@ -794,11 +794,6 @@ msgstr ""
 #: Views/ContentsAdminListSearch.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
 msgid "Escape operators, e.g."
-msgstr ""
-
-#: Views/ContentsAdminListSearch.cshtml
-msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
-msgid "Filter Syntax"
 msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
@@ -923,7 +918,7 @@ msgstr ""
 
 #: Views/ContentsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsButtonActions_SummaryAdmin"
-msgid "Discard Draft"
+msgid "Discard draft"
 msgstr ""
 
 #: Views/ContentsButtonActions_SummaryAdmin.cshtml
@@ -980,14 +975,14 @@ msgstr ""
 
 #: Views/Download/Display.cshtml
 msgctxt "OrchardCore.Contents.Views.Download.Display"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeDisplayName
 #: Views/Download/Display.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Contents.Views.Download.Display"
-msgid "View As JSON {0}"
+msgid "View as JSON {0}"
 msgstr ""
 
 #: Views/FullTextAspectSettings.Edit.cshtml
@@ -1032,7 +1027,7 @@ msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ActionDeploymentPlan.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ActionDeploymentPlan.Modal"
-msgid "Available Deployment Plans"
+msgid "Available deployment plans"
 msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ActionDeploymentPlan.Modal.cshtml
@@ -1062,7 +1057,7 @@ msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal"
-msgid "Available Deployment Plans"
+msgid "Available deployment plans"
 msgstr ""
 
 #: Views/Items/AddToDeploymentPlan-ContentsBulkActionsDeploymentPlan.Modal.cshtml
@@ -1092,12 +1087,12 @@ msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AllContentDeploymentStep.Fields.Summary"
-msgid "All Content"
+msgid "All content"
 msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AllContentDeploymentStep.Fields.Thumbnail"
-msgid "All Content"
+msgid "All content"
 msgstr ""
 
 #: Views/Items/AllContentDeploymentStep.Fields.Thumbnail.cshtml
@@ -1397,7 +1392,7 @@ msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeEdit"
-msgid "Pick an Icon"
+msgid "Pick an icon"
 msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeEdit.cshtml
@@ -1422,7 +1417,7 @@ msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeSummary.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesAdminNode.Fields.TreeSummary"
-msgid "Show all Content Types"
+msgid "Show all content types"
 msgstr ""
 
 #: Views/Items/ContentTypesAdminNode.Fields.TreeThumbnail.cshtml
@@ -1567,7 +1562,7 @@ msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Thumbnail"
-msgid "Sitemap Content Types"
+msgid "Sitemap content types"
 msgstr ""
 
 #: Views/Items/ContentUnpublishedEvent.Fields.Design.cshtml
@@ -1652,7 +1647,7 @@ msgstr ""
 
 #: Views/Items/ContentsAdminFilters-ContentType.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-ContentType.Thumbnail"
-msgid "Content Type"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/ContentsAdminFilters-ContentType.Thumbnail.cshtml
@@ -1667,7 +1662,7 @@ msgstr ""
 
 #: Views/Items/ContentsAdminFilters-DisplayText.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-DisplayText.Thumbnail"
-msgid "Display Text"
+msgid "Display text"
 msgstr ""
 
 #: Views/Items/ContentsAdminFilters-DisplayText.Thumbnail.cshtml
@@ -1712,7 +1707,7 @@ msgstr ""
 
 #: Views/Items/ContentsAdminFilters-Stereotype.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentsAdminFilters-Stereotype.Thumbnail"
-msgid "Content Type Stereotype"
+msgid "Content type stereotype"
 msgstr ""
 
 #: Views/Items/ContentsAdminFilters-Stereotype.Thumbnail.cshtml
@@ -1722,7 +1717,7 @@ msgstr ""
 
 #: Views/Items/CreateContentTask.Fields.Design.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.CreateContentTask.Fields.Design"
-msgid "Create Content"
+msgid "Create content"
 msgstr ""
 
 #: Views/Items/CreateContentTask.Fields.Edit.cshtml
@@ -1757,12 +1752,12 @@ msgstr ""
 
 #: Views/Items/CreateContentTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.CreateContentTask.Fields.Thumbnail"
-msgid "Create Content"
+msgid "Create a content item."
 msgstr ""
 
 #: Views/Items/CreateContentTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.CreateContentTask.Fields.Thumbnail"
-msgid "Create a content item."
+msgid "Create content"
 msgstr ""
 
 #: Views/Items/DeleteContentTask.Fields.Design.cshtml
@@ -1834,7 +1829,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal"
-msgid "Available Targets"
+msgid "Available targets"
 msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ActionDeploymentTarget.Modal.cshtml
@@ -1874,7 +1869,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal"
-msgid "Available Targets"
+msgid "Available targets"
 msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTarget-ContentsBulkActionsDeploymentTarget.Modal.cshtml
@@ -1889,7 +1884,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTargetDeploymentStep.Fields.Summary"
-msgid "Export Content To Deployment Target"
+msgid "Export content to deployment target"
 msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetDeploymentStep.Fields.Thumbnail.cshtml
@@ -1899,7 +1894,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTargetDeploymentStep.Fields.Thumbnail"
-msgid "Export Content To Deployment Target"
+msgid "Export content to deployment target"
 msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetSettings.Edit.cshtml
@@ -1909,7 +1904,7 @@ msgstr ""
 
 #: Views/Items/ExportContentToDeploymentTargetSettings.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ExportContentToDeploymentTargetSettings.Edit"
-msgid "No export content to deployment target plans found. Create a deployment plan and add an 'Export Content To Deployment Target' step to it."
+msgid "No export content to deployment target plans found. Create a deployment plan and add an 'Export content to deployment target' step to it."
 msgstr ""
 
 #: Views/Items/PublishContentTask.Fields.Design.cshtml

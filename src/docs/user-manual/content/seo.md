@@ -65,7 +65,7 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 | **Open Graph description** | The **Meta description**. |
 | **Twitter title** | The **Page title**, then the content item's title. |
 | **Twitter description** | The **Meta description**. |
-| **Twitter Card**, **Twitter creator**, **Twitter site** | The matching values of the Social Meta Settings. |
+| **Twitter card**, **Twitter creator**, **Twitter site** | The matching values of the Social Meta Settings. |
 | **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The google schema is written in an incorrect format.* |
 
 ## Set site-wide sharing defaults
@@ -86,7 +86,7 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 | **Default Open Graph Description** | Used when a page has no Open Graph description and no meta description. |
 | **Open Graph Site Name** | The site name shown on shared links. When empty, the site name from **Settings → General** is used. |
 | **Open Graph App Id** | The Meta (Facebook) app id, if you have one. |
-| **Twitter Card** | The card style on X, for example `summary` or `summary_large_image`. |
+| **Twitter card** | The card style on X, for example `summary` or `summary_large_image`. |
 | **Default Twitter Description** | Used when a page has no Twitter description and no meta description. |
 | **Twitter creator**, **Twitter site** | The X handles of the author and of the site, for example `@yourcompany`. |
 | **Google schema** | Default structured data for search engines. |

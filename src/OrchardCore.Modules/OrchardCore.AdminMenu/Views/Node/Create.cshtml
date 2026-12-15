@@ -3,12 +3,12 @@
 @inject IAdminMenuService AdminMenuService
 
 <zone Name="Title">
-    <breadcrumb name="AdminMenusNodeCreate" title="@T["Create Node"]">
+    <breadcrumb name="AdminMenusNodeCreate" title="@T["Create node"]">
         <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin menus"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(Model.AdminMenuId))
         {
             var adminMenu = AdminMenuService.GetAdminMenuById(await AdminMenuService.GetAdminMenuListAsync(), Model.AdminMenuId);
-            <breadcrumb-item id="Nodes" action="List" controller="Node" area="OrchardCore.AdminMenu" route-id="@Model.AdminMenuId" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Edit Nodes for '{0}'", adminMenu?.Name]</breadcrumb-item>
+            <breadcrumb-item id="Nodes" action="List" controller="Node" area="OrchardCore.AdminMenu" route-id="@Model.AdminMenuId" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Edit nodes for '{0}'", adminMenu?.Name]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>

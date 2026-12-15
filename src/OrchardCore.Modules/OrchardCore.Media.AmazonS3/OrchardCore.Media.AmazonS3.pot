@@ -35,12 +35,12 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.AmazonS3.Views.Admin.Options"
-msgid "Amazon S3 Storage Options"
+msgid "Amazon S3 storage is configured with appsettings.json."
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.AmazonS3.Views.Admin.Options"
-msgid "Amazon S3 storage is configured with appsettings.json."
+msgid "Amazon S3 storage options"
 msgstr ""
 
 #: Views/Admin/Options.cshtml

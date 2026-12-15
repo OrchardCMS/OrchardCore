@@ -30,7 +30,7 @@ msgstr ""
 
 #: Views/Widget.DetailAdmin.cshtml
 msgctxt "OrchardCore.Widgets.Views.Widget.DetailAdmin"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #: Views/WidgetsListPart.Edit.cshtml

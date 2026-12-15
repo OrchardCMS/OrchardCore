@@ -33,7 +33,7 @@ msgstr ""
 
 #: Drivers/AzureSmsSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSmsSecretMigrationDisplayDriver"
-msgid "Azure Communication Services SMS: Connection string"
+msgid "Azure Communication Services SMS: connection string"
 msgstr ""
 
 #: Drivers/AzureSmsSecretMigrationDisplayDriver.cs

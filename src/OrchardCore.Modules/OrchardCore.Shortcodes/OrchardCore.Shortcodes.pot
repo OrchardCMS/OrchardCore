@@ -67,7 +67,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Create"
-msgid "Create Shortcode"
+msgid "Create shortcode"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -82,7 +82,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Edit"
-msgid "Edit Shortcode"
+msgid "Edit shortcode"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -152,7 +152,7 @@ msgstr ""
 
 #: Views/ShortcodeModal.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.ShortcodeModal"
-msgid "Available Shortcodes"
+msgid "Available shortcodes"
 msgstr ""
 
 #: Views/ShortcodeModal.cshtml

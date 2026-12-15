@@ -14,7 +14,7 @@ To create and execute a plan:
 2. Select **Add deployment plan**, enter a name, and save the plan.
 3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
-5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
+5. Select **Execute**, then select **File download** to generate and download a `.zip` package.
 
 The Deployment module provides these general-purpose steps:
 

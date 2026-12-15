@@ -33,9 +33,9 @@ On a site without the **Admin Dashboard** feature, the dashboard shows a **Welco
 
 | Card | Button | Where it goes |
 | --- | --- | --- |
-| **Create Content** | **Go to content** | The content list, see [Content items](../content/content-items.md). |
-| **Customize Theme** | **Manage themes** | The themes page, see [Themes](../design/themes.md). |
-| **Manage Users** | **Go to users** | The user list, see [Users](../users/users.md). |
+| **Create content** | **Go to content** | The content list, see [Content items](../content/content-items.md). |
+| **Customize theme** | **Manage themes** | The themes page, see [Themes](../design/themes.md). |
+| **Manage users** | **Go to users** | The user list, see [Users](../users/users.md). |
 | **Learn more** | **Documentation** | The Orchard Core documentation website. |
 
 With the **Admin Dashboard** feature (`OrchardCore.AdminDashboard`) on, the dashboard shows widgets instead, and a **Manage dashboard** button lets you arrange them. See [Dashboard](../design/dashboard.md).
@@ -99,7 +99,7 @@ The bar across the top of every admin page holds, from left to right:
 | **Visit Site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
 
-The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External Logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
+The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
 
 ## Jump to a page with quick navigation
 
@@ -118,9 +118,9 @@ With the **Content Quick Navigation** feature (`OrchardCore.Contents.QuickNaviga
 
 ## Breadcrumbs and page titles
 
-Most admin pages show a breadcrumb above the title, for example **Dashboard / Manage Content / Article**. Click any part of it to go back to that page. Administrators can hide the breadcrumb with **Show breadcrumb**.
+Most admin pages show a breadcrumb above the title, for example **Dashboard / Manage content / Article**. Click any part of it to go back to that page. Administrators can hide the breadcrumb with **Show breadcrumb**.
 
-When you create or edit an item that belongs to a list, such as a blog post in a blog, the breadcrumb includes the list, for example **Dashboard / Manage Content / Blog / New Blog Post**. Click the list's name to see all of its items.
+When you create or edit an item that belongs to a list, such as a blog post in a blog, the breadcrumb includes the list, for example **Dashboard / Manage content / Blog / New Blog Post**. Click the list's name to see all of its items.
 
 ## Work with admin lists
 

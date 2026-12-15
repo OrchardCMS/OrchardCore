@@ -99,7 +99,7 @@ msgstr ""
 #: Views/Admin/Clone.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Roles.Views.Admin.Clone"
-msgid "Clone '{0}' Role"
+msgid "Clone '{0}' role"
 msgstr ""
 
 #: Views/Admin/Clone.cshtml
@@ -114,7 +114,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Create"
-msgid "Create Role"
+msgid "Create role"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -141,7 +141,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Roles.Views.Admin.Edit"
-msgid "Edit '{0}' Role"
+msgid "Edit '{0}' role"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml

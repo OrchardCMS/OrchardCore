@@ -736,7 +736,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Create"
-msgid "Add Pipeline"
+msgid "Add pipeline"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -913,16 +913,16 @@ msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
 msgid "Queued"
 msgstr ""
 
+#: Views/Admin/Runs.cshtml
+msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
+msgid "Run history"
+msgstr ""
+
 #. Format arguments: {0}: Model.Pipeline.Name
 #: Views/Admin/Runs.cshtml
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Run History of {0}"
-msgstr ""
-
-#: Views/Admin/Runs.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Run history"
+msgid "Run history of {0}"
 msgstr ""
 
 #: Views/Admin/Runs.cshtml
@@ -1669,12 +1669,12 @@ msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.DataPipelinesDeploymentStep.Fields.Summary"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.DataPipelinesDeploymentStep.Fields.Thumbnail"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Thumbnail.cshtml

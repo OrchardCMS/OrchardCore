@@ -414,7 +414,7 @@ msgstr[1] ""
 
 #: Controllers/WorkflowTypeController.cs
 msgctxt "OrchardCore.Workflows.Controllers.WorkflowTypeController"
-msgid "Workflow Types"
+msgid "Workflow types"
 msgstr ""
 
 #. Format arguments: {0}: workflowType.Name
@@ -2919,7 +2919,7 @@ msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Summary"
-msgid "All Workflow Types"
+msgid "All workflow types"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Thumbnail.cshtml
@@ -4390,7 +4390,7 @@ msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Clone Workflow"
+msgid "Clone workflow"
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
@@ -4410,7 +4410,7 @@ msgstr ""
 
 #: Views/WorkflowType/CompareVersions.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.CompareVersions"
-msgid "Compare Versions"
+msgid "Compare versions"
 msgstr ""
 
 #: Views/WorkflowType/CompareVersions.cshtml
@@ -4420,12 +4420,12 @@ msgstr ""
 
 #: Views/WorkflowType/Create.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Create"
-msgid "Create Workflow"
+msgid "Create and open the designer"
 msgstr ""
 
 #: Views/WorkflowType/Create.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Create"
-msgid "Create and open the designer"
+msgid "Create workflow"
 msgstr ""
 
 #: Views/WorkflowType/Create.cshtml

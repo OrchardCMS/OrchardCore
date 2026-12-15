@@ -145,7 +145,7 @@ msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Edit Remote Client"
+msgid "Edit remote client"
 msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
@@ -202,7 +202,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Create Remote Instance"
+msgid "Create remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
@@ -212,7 +212,7 @@ msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Edit Remote Instance"
+msgid "Edit remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml

@@ -66,7 +66,7 @@ Here is a small template for `Content__Article`. It shows the title in a heading
 
 ### Preview a template while you type
 
-On **Design → Templates**, while creating or editing a template, click **Preview** at the bottom of the form. A new tab, **Template Preview**, opens your site. As you type in the template editor, the preview tab refreshes with your unsaved template. Browse to a page that uses the template to see it. If the tabs lose contact, the preview shows *Preview Disconnected*; errors in the template show *Preview Error* with details.
+On **Design → Templates**, while creating or editing a template, click **Preview** at the bottom of the form. A new tab, **Template preview**, opens your site. As you type in the template editor, the preview tab refreshes with your unsaved template. Browse to a page that uses the template to see it. If the tabs lose contact, the preview shows *Preview Disconnected*; errors in the template show *Preview Error* with details.
 
 ### Edit or delete a template
 

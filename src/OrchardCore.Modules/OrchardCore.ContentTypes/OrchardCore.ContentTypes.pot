@@ -322,7 +322,7 @@ msgstr ""
 #: Views/Admin/AddFieldTo.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Add New Field To \"{0}\""
+msgid "Add new field to \"{0}\""
 msgstr ""
 
 #: Views/Admin/AddFieldTo.cshtml
@@ -334,14 +334,14 @@ msgstr ""
 #: Views/Admin/AddFieldTo.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Edit Content Part - {0}"
+msgid "Edit content part - {0}"
 msgstr ""
 
 #. Format arguments: {0}: D[typeDefinition.DisplayName, "Content Types"]
 #: Views/Admin/AddFieldTo.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #: Views/Admin/AddFieldTo.cshtml
@@ -351,7 +351,7 @@ msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
-msgid "Add Parts"
+msgid "Add parts"
 msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
@@ -363,19 +363,19 @@ msgstr ""
 #: Views/Admin/AddPartsTo.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddPartsTo"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
-msgid "Add Named Part"
+msgid "Add named part"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeName
 #: Views/Admin/AddReusablePartTo.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml
@@ -395,7 +395,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.Create"
-msgid "New Content Type"
+msgid "New content type"
 msgstr ""
 
 #: Views/Admin/CreatePart.cshtml
@@ -410,7 +410,7 @@ msgstr ""
 
 #: Views/Admin/CreatePart.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.CreatePart"
-msgid "New Content Part"
+msgid "New content part"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -422,7 +422,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.Edit"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -451,14 +451,14 @@ msgstr ""
 #: Views/Admin/EditField.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
-msgid "Edit Content Part - {0}"
+msgid "Edit content part - {0}"
 msgstr ""
 
 #. Format arguments: {0}: D[typeDefinition.DisplayName, "Content Types"]
 #: Views/Admin/EditField.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditField"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #: Views/Admin/EditPart.cshtml
@@ -475,21 +475,21 @@ msgstr ""
 #: Views/Admin/EditPart.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditPart"
-msgid "Edit Content Part - {0}"
+msgid "Edit content part - {0}"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeName
 #: Views/Admin/EditTypePart.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
-msgid "Edit Content Type - {0}"
+msgid "Edit content type - {0}"
 msgstr ""
 
 #. Format arguments: {0}: localizedDisplayName
 #: Views/Admin/EditTypePart.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentTypes.Views.Admin.EditTypePart"
-msgid "Edit Part - {0}"
+msgid "Edit part - {0}"
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("EditPart", new { id = typePart.PartDefinition.Name })
@@ -783,17 +783,17 @@ msgstr ""
 
 #: Views/ContentTypeSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
-msgid "(Optional) Description of the content type"
-msgstr ""
-
-#: Views/ContentTypeSettings.Edit.cshtml
-msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
 msgid "(Optional) Path to thumbnail image for content type pickers."
 msgstr ""
 
 #: Views/ContentTypeSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
 msgid "(Optional) The stereotype of the content type. e.g., Widget, MenuItem, ..."
+msgstr ""
+
+#: Views/ContentTypeSettings.Edit.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettings.Edit"
+msgid "(Optional) description of the content type"
 msgstr ""
 
 #: Views/ContentTypeSettings.Edit.cshtml
@@ -973,7 +973,7 @@ msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Summary"
-msgid "Update Content Definitions"
+msgid "Update content definitions"
 msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
@@ -983,7 +983,7 @@ msgstr ""
 
 #: Views/Items/ContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ContentDefinitionDeploymentStep.Fields.Thumbnail"
-msgid "Update Content Definitions"
+msgid "Update content definitions"
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
@@ -1048,7 +1048,7 @@ msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Summary"
-msgid "Replace Content Definitions"
+msgid "Replace content definitions"
 msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
@@ -1058,7 +1058,7 @@ msgstr ""
 
 #: Views/Items/ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.ReplaceContentDefinitionDeploymentStep.Fields.Thumbnail"
-msgid "Replace Content Definitions"
+msgid "Replace content definitions"
 msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditPartViewModel.cshtml
@@ -1080,7 +1080,7 @@ msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Shared.DisplayTemplates.EditTypeViewModel"
-msgid "List Items"
+msgid "List items"
 msgstr ""
 
 #: Views/Shared/DisplayTemplates/EditTypeViewModel.cshtml

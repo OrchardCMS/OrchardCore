@@ -33,7 +33,7 @@ msgstr ""
 
 #: Views/Dashboard.DiscardDraftButton.cshtml
 msgctxt "OrchardCore.AdminDashboard.Views.Dashboard.DiscardDraftButton"
-msgid "Discard Draft"
+msgid "Discard draft"
 msgstr ""
 
 #: Views/Dashboard/Index.cshtml

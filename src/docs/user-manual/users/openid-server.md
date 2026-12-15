@@ -75,7 +75,7 @@ Tick the flows the server accepts: **Allow authorization code flow**, **Allow im
 | **Encryption certificate store location**, **Encryption certificate store name**, **Encryption certificate** | A certificate installed on the server, used to encrypt tokens. Leave on **None** to let the site create and manage its own keys. Installing certificates is a job for your IT team. |
 | **Signing certificate store location**, **Signing certificate store name**, **Signing certificate** | The same for the certificate that signs tokens. |
 | **Disable rolling refresh tokens** | A refresh token can be reused until it expires, instead of being replaced each time it is used. |
-| **Token format** | **ASP.NET Core data protection** or **JSON Web Token (JWT)**. Ask the application's developer which one they expect. |
+| **Token format** | **ASP.NET Core data protection** or **JSON web token (JWT)**. Ask the application's developer which one they expect. |
 | **Disable Access Token Encryption (only for JWT tokens)** | JWT access tokens are signed but not encrypted, so other services can read them. Only with the JWT format. |
 | **Use reference access tokens** | Access tokens are kept in the database and applications receive a short reference instead. Useful when tokens carry many claims. Can't be used when other tenants validate tokens from this server. |
 

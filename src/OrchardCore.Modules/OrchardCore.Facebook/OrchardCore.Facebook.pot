@@ -68,7 +68,7 @@ msgstr ""
 
 #: Drivers/FacebookSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Facebook.Drivers.FacebookSecretMigrationDisplayDriver"
-msgid "Meta: App secret"
+msgid "Meta: app secret"
 msgstr ""
 
 #: Drivers/MetaConversionsApiEventTaskDisplayDriver.cs

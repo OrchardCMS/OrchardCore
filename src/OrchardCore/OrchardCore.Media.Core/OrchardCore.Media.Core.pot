@@ -57,11 +57,6 @@ msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "Manage Media API authentication settings"
-msgstr ""
-
-#: MediaPermissions.cs
-msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "Manage all media folders"
 msgstr ""
 
@@ -78,6 +73,11 @@ msgstr ""
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
 msgid "Manage media"
+msgstr ""
+
+#: MediaPermissions.cs
+msgctxt "OrchardCore.Media.MediaPermissions"
+msgid "Manage media API authentication settings"
 msgstr ""
 
 #: MediaPermissions.cs

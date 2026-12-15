@@ -68,17 +68,17 @@ msgstr ""
 
 #: Drivers/TwitterSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Twitter.Drivers.TwitterSecretMigrationDisplayDriver"
-msgid "X (Twitter): Access token secret"
-msgstr ""
-
-#: Permissions.cs
-msgctxt "OrchardCore.Twitter.Permissions"
-msgid "Manage Sign in with X (Twitter) settings"
+msgid "X (Twitter): access token secret"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Twitter.Permissions"
 msgid "Manage X (Twitter) settings"
+msgstr ""
+
+#: Permissions.cs
+msgctxt "OrchardCore.Twitter.Permissions"
+msgid "Manage sign in with X (Twitter) settings"
 msgstr ""
 
 #: Services/TwitterSettingsService.cs

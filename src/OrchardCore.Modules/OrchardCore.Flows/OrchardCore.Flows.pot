@@ -107,7 +107,7 @@ msgstr ""
 
 #: Views/BagPart-Blocks.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPart-Blocks.Edit"
-msgid "Select Block"
+msgid "Select block"
 msgstr ""
 
 #: Views/BagPart-Blocks.Option.cshtml
@@ -154,7 +154,7 @@ msgstr ""
 
 #: Views/BagPartBlocksEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartBlocksEditorSettings.Edit"
-msgid "Select Block"
+msgid "Select block"
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
@@ -345,7 +345,7 @@ msgstr ""
 
 #: Views/FlowPart-Blocks.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPart-Blocks.Edit"
-msgid "Select Widget"
+msgid "Select widget"
 msgstr ""
 
 #: Views/FlowPart-Blocks.Option.cshtml

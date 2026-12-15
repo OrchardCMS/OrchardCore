@@ -171,12 +171,12 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Notifications.Views.Admin.Display"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Notifications.Views.Admin.List"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Design.cshtml
@@ -387,11 +387,6 @@ msgstr ""
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
 msgid "Are you sure you want to mark all notifications as read?"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Mark All as Read"
 msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml

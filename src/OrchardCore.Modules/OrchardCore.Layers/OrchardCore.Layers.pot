@@ -177,19 +177,19 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Create Layer"
+msgid "Create layer"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -199,7 +199,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -248,7 +248,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -335,36 +335,36 @@ msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Create Rule"
+msgid "Create rule"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/LayerRule/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/LayerRule/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/LayerRule/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Edit Rule"
+msgid "Edit rule"
 msgstr ""
 
 #: Views/LayerRule/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Layers" })
@@ -376,7 +376,7 @@ msgstr ""
 
 #: Views/LayerSettings.Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerSettings.Edit"
-msgid "Available zones for Layers"
+msgid "Available zones for layers"
 msgstr ""
 
 #: Views/LayersCreateButton.cshtml

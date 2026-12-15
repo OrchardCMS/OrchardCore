@@ -27,7 +27,7 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 2. Type part of the feature's name, its technical name or a word of its description in the **Search** box. The list narrows as you type, and **Showing ... of ... features** tells you how many match.
 3. Use the **Status** menu to show **Any status**, **Enabled only** or **Disabled only**.
 
-Features are grouped by category, such as **Content Management**, **Security** or **Search**, each under a header with the category's name. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
+Features are grouped by category, such as **Content management**, **Security** or **Search**, each under a header with the category's name. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
 
 The **Visibility** menu hides two kinds of features by default:
 

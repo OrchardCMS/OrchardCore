@@ -39,7 +39,7 @@ Each row has these buttons:
 1. Open **Design → Content definition → Content types** and click **Create new type**.
 2. Type the **Display name**, for example *Event*. The **Technical name** fills in by itself as you type.
 3. Change the **Technical name** if you want, then click **Create**.
-4. The **Add Parts** screen opens. Tick the parts the type needs (see [Add parts](#add-parts-to-a-content-type)) and click **Add selected parts**, or click **Cancel** to go straight to the type editor.
+4. The **Add parts** screen opens. Tick the parts the type needs (see [Add parts](#add-parts-to-a-content-type)) and click **Add selected parts**, or click **Cancel** to go straight to the type editor.
 
 | Field | What it does |
 | --- | --- |
@@ -64,7 +64,7 @@ Open **Design → Content definition → Content types** and click **Edit** on t
 | **Draftable** | Editors can save a draft without publishing. When it is off, the editor has no **Save draft** button. |
 | **Versionable** | The site keeps the earlier versions of a content item when it is published again. The [audit trail](audit-trail.md) uses these versions to compare and restore. |
 | **Securable** | The type gets its own permissions in the role editor (for example *Publish or unpublish Event for others*), so you can let a role edit one type but not another. See [Roles](../users/roles.md). |
-| **Stereotype** | Optional. Gives the type a special role. Pick one from the list or type it: **Widget** (a block placed in zones or inside a [flow](flows-and-bags.md)), **Menu Item**, **Custom Settings**, **Custom User Settings**, **DashboardWidget**. Leave it empty for ordinary content. It must start with a letter and contain only letters and digits. For some stereotypes, such as **Custom Settings**, some of the boxes above are hidden after you save. |
+| **Stereotype** | Optional. Gives the type a special role. Pick one from the list or type it: **Widget** (a block placed in zones or inside a [flow](flows-and-bags.md)), **Menu item**, **Custom Settings**, **Custom User Settings**, **DashboardWidget**. Leave it empty for ordinary content. It must start with a letter and contain only letters and digits. For some stereotypes, such as **Custom Settings**, some of the boxes above are hidden after you save. |
 | **Category** | Optional. Groups types in content type pickers, for example *Layout* or *Media*. |
 | **Thumbnail** | Optional. The path of a small picture shown for the type in content type pickers. |
 | **Full-text** | Decides which text of the content items is used for free-text searches: the display text, the body parts, and an optional Liquid template. See [Site search](../search/site-search.md). |
@@ -158,14 +158,14 @@ A part you build yourself is a group of fields you can add to several content ty
 1. Open **Design → Content definition → Content parts** and click **Create new part**.
 2. Type the **Name**, without spaces or special characters, for example *Address*, and click **Create**.
 3. The part editor opens. Fill in the settings below, add fields with **Add field**, and click **Save**.
-4. Add the part to content types with **Add Parts** (or **Add named part** if you ticked **Reusable**).
+4. Add the part to content types with **Add parts** (or **Add named part** if you ticked **Reusable**).
 
 | Setting | What it does |
 | --- | --- |
 | **Technical name** | Read only. |
 | **Display name** | The name shown on screens. Leave it empty to use the technical name. |
-| **Description** | Optional. Shown next to the part in the **Add Parts** list. |
-| **Attachable** | The part can be added to content types. Tick it, or the part won't be offered in **Add Parts**. |
+| **Description** | Optional. Shown next to the part in the **Add parts** list. |
+| **Attachable** | The part can be added to content types. Tick it, or the part won't be offered in **Add parts**. |
 | **Reusable** | The part can be added more than once to the same type, as a named part. |
 
 The **Content parts** list shows every part that has stored settings, including built-in ones. Its **Edit** button opens the same part editor, where settings apply to the part on all types. Its **Delete** button deletes the part definition after you confirm: use it only for parts you created and no longer use.
@@ -195,7 +195,7 @@ Which parts are offered depends on the features that are on. The most common one
 | **Common** | Editors for the creation date and the owner of the item (see below). | |
 | **Sitemap** | Lets editors exclude the item from the sitemap or set its priority. | [Sitemaps](../search/sitemaps.md) |
 | **Form** and the form element parts | Turn items into forms and form elements. | [Forms](../forms-and-automation/forms.md) |
-| **LinkMenuItem**, **Content Menu Item**, **HTML Menu Item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
+| **LinkMenuItem**, **Content menu item**, **HTML menu item**, **MenuItemPermission** | Menu items and their options. | [Menus](../design/menus.md) |
 | **FacebookPlugin** | Meta (Facebook) social plugin widgets. | [Analytics and social](../settings/analytics-and-social.md) |
 | **Search Form Part** | A site search box. | [Site search](../search/site-search.md) |
 

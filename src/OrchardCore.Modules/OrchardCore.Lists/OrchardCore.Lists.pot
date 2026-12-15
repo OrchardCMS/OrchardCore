@@ -160,7 +160,7 @@ msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.Lists.Views.Items.ListsAdminNode.Fields.TreeEdit"
-msgid "Pick an Icon"
+msgid "Pick an icon"
 msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeEdit.cshtml

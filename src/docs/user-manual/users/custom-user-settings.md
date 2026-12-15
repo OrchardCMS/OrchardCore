@@ -22,7 +22,7 @@ Each set of settings is a content type with the **Custom User Settings** stereot
 
 1. Turn on **Custom User Settings** in **Tools → Features** (see [Features](../getting-started/features.md)).
 2. Open **Design → Content definition → Content types** and click **Create new type**.
-3. Type a **Display name**, for example *Staff details*, check the **Technical name**, and click **Create**. The **Add Parts** page opens; click **Cancel** to go to the content type editor.
+3. Type a **Display name**, for example *Staff details*, check the **Technical name**, and click **Create**. The **Add parts** page opens; click **Cancel** to go to the content type editor.
 4. Untick **Creatable**, **Listable**, **Draftable** and **Securable**: these settings are not content items people create, list or publish on their own. Open the arrow next to **Save** and choose **and continue**. Do this before the next step: once the stereotype is saved, **Creatable**, **Listable** and **Draftable** are hidden and keep their values.
 5. Type `CustomUserSettings` in **Stereotype**. You can also pick **Custom User Settings** from the suggestions the box offers. Choose **and continue** again.
 6. Add the fields you need with **Add field**, for example a text field named *Job title* and a boolean (yes/no) field named *Newsletter*.

@@ -34,7 +34,7 @@ The widgets and items live inside the content item: they have no page of their o
 
 To add a widget between two others, click the **+** button (**Insert Widget**) in the header of a widget: the new widget is inserted just before it.
 
-When the flow uses the **Blocks** editor, the **+** button opens a **Select Widget** window instead of a list: search by name, browse the categories on the left, and click **Add** on a widget's card.
+When the flow uses the **Blocks** editor, the **+** button opens a **Select widget** window instead of a list: search by name, browse the categories on the left, and click **Add** on a widget's card.
 
 !!! note
     The list offers only content types with the **Widget** stereotype, limited to the ones chosen in the part settings. When a widget type is **Securable**, the site saves your additions, changes and removals of those widgets only if your role has the matching permissions for that type.
@@ -62,14 +62,14 @@ A widget starts at **100%** width with the default alignment set in the part set
 3. Fill in the new item's editor, which opens in place.
 4. Click **Publish** or **Save draft** for the whole content item.
 
-With the **Blocks** editor, the button reads **Add block** (or the text set in the settings) and opens a **Select Block** window where you pick the type.
+With the **Blocks** editor, the button reads **Add block** (or the text set in the settings) and opens a **Select block** window where you pick the type.
 
 Drag an item by its handle to reorder the bag, use the arrow buttons to collapse or expand it, and click the trash button to remove it after you confirm.
 
 ## Set up a Flow part
 
 1. Open **Design → Content definition → Content types** and click **Edit** on the type.
-2. Add the part with **Add Parts** (**Flow**), or click **Edit** on its row if the type already has it.
+2. Add the part with **Add parts** (**Flow**), or click **Edit** on its row if the type already has it.
 3. Fill in the settings and click **Save**.
 
 | Setting | What it does |
@@ -83,7 +83,7 @@ The **Blocks** picker shows each widget type's **Description**, **Category** and
 
 ## Set up a Bag part
 
-The **Bag** part is reusable: a type can have several bags, each with its own name (add them with **Add Named Part**, see [Content types](content-types.md#add-a-named-part)).
+The **Bag** part is reusable: a type can have several bags, each with its own name (add them with **Add named part**, see [Content types](content-types.md#add-a-named-part)).
 
 1. Open the type editor and add the part, or click **Edit** on its row.
 2. Fill in the settings and click **Save**.

@@ -41,7 +41,7 @@ Each search engine is a feature. Turn on the ones you need in **Tools → Featur
 ![The Indexes list](images/indexes.webp)
 
 1. Open **Search → Indexes** and click **Add index**.
-2. In **Available Sources**, find the search engine and click **Add** under **Content in Lucene**, **Content in Elasticsearch** or **Content in Azure AI Search**. If the box says *You need to enable a feature which provides an index source.*, turn on a search engine feature first.
+2. In **Available sources**, find the search engine and click **Add** under **Content in Lucene**, **Content in Elasticsearch** or **Content in Azure AI Search**. If the box says *You need to enable a feature which provides an index source.*, turn on a search engine feature first.
 3. Type an **Index name**. The **Name** is filled in for you; change it if you want.
 4. Pick the **Culture** and tick the **Content types** to search.
 5. Choose the other options described below.
@@ -107,7 +107,7 @@ To fix an index by hand, open **Search → Indexes** and use the row's **Actions
 | **Reset** | Starts indexing every content item again, without deleting the index first. |
 | **Rebuild** | Deletes the index in the search engine, creates it again and indexes every content item. Use it after changing the analyzer, the index settings of a content type, or media indexing. Search results are incomplete until it finishes. |
 | **Force delete** | Deletes the index even when the search engine can't be reached. |
-| **Query index** | Lucene and Elasticsearch: opens **Run Lucene query** or **Run Elasticsearch query** for this index, see [Queries](queries.md). |
+| **Query index** | Lucene and Elasticsearch: opens **Run Lucene Query** or **Run Elasticsearch Query** for this index, see [Queries](queries.md). |
 | **Index info** | Elasticsearch: shows the technical details of the index, for reference only. |
 
 **Synchronize**, **Reset**, **Rebuild** and **Force delete** ask you to confirm; synchronizing, resetting and rebuilding run in the background. To act on several indexes, tick them and use the **Actions** button above the list: **Synchronize**, **Reset**, **Rebuild** or **Delete**.

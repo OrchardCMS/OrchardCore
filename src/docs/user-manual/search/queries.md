@@ -14,8 +14,8 @@ A query is a saved question to the site's data, such as "the three latest blog p
 
 | | |
 | --- | --- |
-| **Menu** | **Search → Queries → All queries**; **Search → Queries → Run SQL query**; **Search → Queries → Run Lucene query**; **Search → Queries → Run Elasticsearch query** |
-| **Permission** | *Manage queries* for **All queries**. *Manage SQL Queries* for SQL queries and **Run SQL query**. *Manage Lucene Indexes* for **Run Lucene query**. *Manage Elasticsearch Indexes* for **Run Elasticsearch query**. Administrators and Editors have *Manage queries* and *Manage SQL Queries* by default. |
+| **Menu** | **Search → Queries → All queries**; **Search → Queries → Run SQL Query**; **Search → Queries → Run Lucene Query**; **Search → Queries → Run Elasticsearch Query** |
+| **Permission** | *Manage queries* for **All queries**. *Manage SQL Queries* for SQL queries and **Run SQL Query**. *Manage Lucene Indexes* for **Run Lucene Query**. *Manage Elasticsearch Indexes* for **Run Elasticsearch Query**. Administrators and Editors have *Manage queries* and *Manage SQL Queries* by default. |
 | **Feature** | **Queries** (`OrchardCore.Queries`), plus **SQL Queries** (`OrchardCore.Queries.Sql`), **Lucene** (`OrchardCore.Lucene`) or **Elasticsearch** (`OrchardCore.Elasticsearch`) for each kind of query |
 
 !!! warning "SQL queries can read everything"
@@ -38,7 +38,7 @@ Type in **Search** to filter the list by name. To delete several queries, tick t
 ## Add a query
 
 1. Open **Search → Queries → All queries** and click **Add query**.
-2. In **Available Query Types**, click **Add** under **SQL**, **Lucene** or **Elasticsearch**. If the box says *You need to enable a feature which provides a query source.*, click **Go to features** and turn on **SQL Queries**, **Lucene** or **Elasticsearch**.
+2. In **Available query types**, click **Add** under **SQL**, **Lucene** or **Elasticsearch**. If the box says *You need to enable a feature which provides a query source.*, click **Go to features** and turn on **SQL Queries**, **Lucene** or **Elasticsearch**.
 3. Type the **Name**.
 4. Fill in the fields of the query type, described below.
 5. Click **Save**.
@@ -85,22 +85,22 @@ SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY Cr
 
 ## Try a SQL query
 
-**Run SQL query** lets you try a SQL query on the live database before you save it.
+**Run SQL Query** lets you try a SQL query on the live database before you save it.
 
 ![The Run SQL Query screen](images/run-sql-query.webp)
 
-1. Open **Search → Queries → Run SQL query**.
+1. Open **Search → Queries → Run SQL Query**.
 2. Type the query in **Template**. To start from an example, click the **click here** link in the hint, which fills in a query for all content items.
 3. If the query has parameters, type their values in **Parameters** as JSON, for example `{"limit": 5}`.
 4. Click **Query**.
 
-The screen shows the **Final SQL query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
+The screen shows the **Final SQL Query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
 
 ## Try a Lucene or Elasticsearch query
 
 ![The Run Lucene Query screen](images/run-lucene-query.webp)
 
-1. Open **Search → Queries → Run Lucene query** or **Run Elasticsearch query**. You can also choose **Query index** in an index's **Actions** menu in **Search → Indexes**.
+1. Open **Search → Queries → Run Lucene Query** or **Run Elasticsearch Query**. You can also choose **Query index** in an index's **Actions** menu in **Search → Indexes**.
 2. Pick the **Index**.
 3. Type the **Query**. The **Match All query** link in the hint fills in a query that returns every document of the index.
 4. Type values for any parameters in **Parameters**, as JSON.

@@ -38,7 +38,7 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 
 1. Open **Tools → Search engine optimization → Sitemaps** and click **Manage sources** in the sitemap's row.
 2. Click **Add source**.
-3. In **Available Sources**, click **Add** under **Sitemap Content types**.
+3. In **Available sources**, click **Add** under **Sitemap Content types**.
 4. Choose which content types to list (see below).
 5. Click **Create**.
 
@@ -60,7 +60,7 @@ The sitemap lists the published content items of the chosen types, with their ad
 For a page that isn't a content item, such as a page built by a developer:
 
 1. Open the sitemap's sources with **Manage sources** and click **Add source**.
-2. Click **Add** under **Sitemap Custom Path**.
+2. Click **Add** under **Sitemap custom path**.
 3. Type the **Path**, for example `contact/office-hours`, without the site address.
 4. Choose the **Change frequency** and **Priority**.
 5. Click **Create**.

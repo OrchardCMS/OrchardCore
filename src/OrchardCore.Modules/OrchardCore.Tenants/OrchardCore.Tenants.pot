@@ -389,12 +389,12 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create Tenant"
+msgid "Create and set up"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create and set up"
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -404,7 +404,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Edit"
-msgid "Edit Tenant"
+msgid "Edit tenant"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -483,7 +483,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Create"
-msgid "Create Feature Profile"
+msgid "Create feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
@@ -498,7 +498,7 @@ msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Edit"
-msgid "Edit Feature Profile"
+msgid "Edit feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
@@ -558,7 +558,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Design.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Design"
-msgid "Create Tenant"
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Edit.cshtml
@@ -578,12 +578,12 @@ msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Thumbnail"
-msgid "Create Tenant"
+msgid "Create a tenant."
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Thumbnail"
-msgid "Create a tenant."
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskFeatures.Fields.Edit.cshtml

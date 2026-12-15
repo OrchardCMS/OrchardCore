@@ -105,7 +105,7 @@ When your files are stored in the cloud (Azure or Amazon S3), the **Media Cache*
 
 To clear these copies, for example after files were changed directly in the cloud storage:
 
-1. Open **Settings → Media → Cache**. The page is titled **Asset Cache**.
+1. Open **Settings → Media → Cache**. The page is titled **Asset cache**.
 2. Click **Purge all**.
 3. Confirm with *Are you sure you want to purge the entire asset cache?*
 
@@ -145,7 +145,7 @@ When a storage feature is on, a read-only page shows its configuration:
 - **Settings → Media → Amazon S3 options** (permission *View Amazon S3 Media Options*): **Bucket name**, **Base path** and **Create bucket**.
 
 !!! warning
-    Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not Found**.
+    Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not found**.
 
 ## Videos
 

@@ -31,7 +31,7 @@ The grid layout shows the same information in **Name**, **Kind** and **Actions**
 ## Add a role
 
 1. Open **Access control → Roles** and click **Add role**.
-2. On **Create Role**, type a **Name**. It is required, must be unique and can't contain `/`.
+2. On **Create role**, type a **Name**. It is required, must be unique and can't contain `/`.
 3. Optionally type a **Description**, shown under the name in the list.
 4. Click **Save and configure** to go straight to the permissions, or **Create** to go back to the list.
 
@@ -97,7 +97,7 @@ When a feature is turned on for the first time, it adds its default permissions 
 
 ## Other places roles are used
 
-- **Settings → Security → User login**, on the **Two-Factor Authentication** tab, can require two-factor authentication for chosen roles. See [Login and registration](login-and-registration.md).
+- **Settings → Security → User login**, on the **Two-factor authentication** tab, can require two-factor authentication for chosen roles. See [Login and registration](login-and-registration.md).
 - OpenID Connect applications can be given roles for the client credentials flow. See [OpenID Connect server](openid-server.md).
 - Workflows can assign or remove a role, or find the users in a role. See the [User activities](../forms-and-automation/workflow-activities.md#user).
 - Deployment plans can export and import all roles. See [Import and export](../administration/import-and-export.md).

@@ -28,7 +28,7 @@ Secrets live in a **store**:
 ## Add a secret
 
 1. Open **Tools → Security → Secrets** and click **Add secret**.
-2. In **Select Secret Type**, click **Create** next to the type you need (see the table below).
+2. In **Select secret type**, click **Create** next to the type you need (see the table below).
 3. Type a **Name**. Pick a clear name, such as `Smtp.Password` or `Payment.ApiKey`. It can't be changed later.
 4. If more than one store is available, pick the **Store**.
 5. Fill in the fields of the type.
@@ -39,9 +39,9 @@ You see *Secret created successfully.* If the name is taken, you see *A secret w
 
 | Type | Use it for | Fields |
 | --- | --- | --- |
-| **Text Secret** | A password, an API key, a token or a connection string. | **Value** (required). |
-| **RSA Key** | A key pair to sign or encrypt data, for example for the OpenID Connect server. | **Key size**: **2048 bits**, **3072 bits** or **4096 bits**. The site generates a new key pair for you. |
-| **X.509 Certificate** | A certificate, for example to sign tokens. | **Source**: **Certificate store** (a certificate installed on the server: pick the **Store location**, **Current user** or **Local machine**, the **Store name**, and type its **Thumbprint**), or **PEM-encoded certificate** (paste the **Certificate**, and optionally its **Private key**). |
+| **Text secret** | A password, an API key, a token or a connection string. | **Value** (required). |
+| **RSA key** | A key pair to sign or encrypt data, for example for the OpenID Connect server. | **Key size**: **2048 bits**, **3072 bits** or **4096 bits**. The site generates a new key pair for you. |
+| **X.509 certificate** | A certificate, for example to sign tokens. | **Source**: **Certificate store** (a certificate installed on the server: pick the **Store location**, **Current user** or **Local machine**, the **Store name**, and type its **Thumbprint**), or **PEM-encoded certificate** (paste the **Certificate**, and optionally its **Private key**). |
 
 | Common field | What it does |
 | --- | --- |

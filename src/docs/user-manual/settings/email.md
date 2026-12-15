@@ -30,7 +30,7 @@ Get the connection details from whoever runs your email service:
 1. Open **Settings → Communication → Email** and click the **SMTP** tab.
 2. Check **Enable SMTP provider**. The rest of the form appears.
 3. Type the **Sender email address**.
-4. Leave **Delivery method** on **Network**, then fill in the **Network Delivery Options** (see the table below).
+4. Leave **Delivery method** on **Network**, then fill in the **Network delivery options** (see the table below).
 5. If the server needs a sign-in, check **Require credentials**, then type the **User name** and **Password**.
 6. Click **Save**.
 
@@ -93,9 +93,9 @@ The list shows only the providers that are turned on:
 
 | Provider in the list | Where it comes from |
 | --- | --- |
-| **Simple Mail Transfer Protocol (SMTP)** | The **SMTP** tab of this screen. |
+| **Simple mail transfer protocol (SMTP)** | The **SMTP** tab of this screen. |
 | **Azure Communication Services** | The **Azure Communication Services** tab of this screen. |
-| **Simple Mail Transfer Protocol (Default SMTP)**, **Default Azure Communication Services** | Set up by your IT team in the site configuration, if they did so. You can't edit them here. |
+| **Simple mail transfer protocol (default SMTP)**, **Default Azure Communication Services** | Set up by your IT team in the site configuration, if they did so. You can't edit them here. |
 
 If no provider is on, the tab says *No email providers are currently enabled.*
 
@@ -124,7 +124,7 @@ When it works, you see *Message sent successfully.* Otherwise the screen shows t
 
 - [Login and registration](../users/login-and-registration.md): password reset, email confirmation and changing an email address.
 - The **Two-Factor Email Method** feature sends sign-in codes by email.
-- [Notifications](../forms-and-automation/notifications.md): the **Email Notifications** feature sends notifications to users by email.
+- [Notifications](../forms-and-automation/notifications.md): the **Email notifications** feature sends notifications to users by email.
 - [Workflow activities](../forms-and-automation/workflow-activities.md#messaging): the **Send Email** task.
 
 !!! example "See it in practice"

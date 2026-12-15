@@ -29,7 +29,7 @@ A **widget** is a small block of content, such as a paragraph, an image, a raw H
 ![The Zones settings](images/zones.webp)
 
 1. Open **Settings → Zones**.
-2. In **Available zones for Layers**, type the zone names separated by commas, for example `Content, Footer`.
+2. In **Available zones for layers**, type the zone names separated by commas, for example `Content, Footer`.
 3. Click **Save**.
 
 The names must match the zones of your site theme, letter for letter. The built-in site themes show these zones:
@@ -48,7 +48,7 @@ The Coming Soon theme shows all of them except `Messages`, and the Safe Mode the
 
 ![The Widgets screen, with the zones of the theme and the layers](images/layers.webp)
 
-Open **Design → Widgets**. The page is titled **Widgets and Layers** and has two columns:
+Open **Design → Widgets**. The page is titled **Widgets and layers** and has two columns:
 
 - **Zones**, on the left: one box per zone, listing its widgets in order. Each widget shows its title and type, a badge with its layer, its status (such as **Published**) and its actions. Under the widgets, **Add widget** lists the widget types you can add.
 - **Layers**, on the right: each layer with its description and **Edit** and **Delete** buttons, and an **Add** button below. Tick a layer's box to highlight its widgets in green in the zones.
@@ -68,25 +68,25 @@ The layer is created without rules. **A layer without rules never shows its widg
 ## Add rules to a layer
 
 1. On **Design → Widgets**, click **Edit** on the layer. The page is titled **Edit Layer - *name***.
-2. Next to **Rules**, click **Add**. The **Available Rules** window opens; type in **Filter** to find a rule.
+2. Next to **Rules**, click **Add**. The **Available rules** window opens; type in **Filter** to find a rule.
 3. Click **Add** on the rule you want.
 4. Fill in the rule's fields (see below) and click **Create**.
 5. Back on the layer, click **Save** if you changed the description.
 
-Every rule at the top level must be true for the layer to show. To say "this **or** that", add an **Any Condition** group and put the rules inside it with the group's own **Add** button. Each rule has **Edit** and **Delete** buttons, and you can drag rules to change their order.
+Every rule at the top level must be true for the layer to show. To say "this **or** that", add an **Any condition** group and put the rules inside it with the group's own **Add** button. Each rule has **Edit** and **Delete** buttons, and you can drag rules to change their order.
 
 ### Rule types
 
 | Rule | Fields | True when |
 | --- | --- | --- |
-| **All Condition Group** | **Name** (optional label) | Every rule inside it is true. An empty group is never true. |
-| **Any Condition** | **Name** (optional label) | At least one rule inside it is true. |
+| **All condition group** | **Name** (optional label) | Every rule inside it is true. An empty group is never true. |
+| **Any condition** | **Name** (optional label) | At least one rule inside it is true. |
 | **Boolean condition** | **True** or **False** | Always true, or always false. Use **True** for "every page", **False** to hide a layer for a while. |
-| **Homepage Condition** | **Is homepage** or **Is not homepage** | The visitor is, or isn't, on the home page. |
-| **URL Condition** | **Operation**, **Value** | The address of the page matches the value, such as `/blog` with **Starts with**. Start the value with `/` (or `~/`). |
-| **Culture Condition** | **Operation**, **Value** | The language of the page matches, such as `fr` or `fr-CA`. A value of `fr` also matches `fr-CA`. |
-| **Role Condition** | **Operation**, **Value** | The visitor has a role matching the value, such as `Editor`. |
-| **Content Type Condition** | **Operation**, **Value** | A content item of a matching type is shown on the page, such as `BlogPost`. |
+| **Homepage condition** | **Is homepage** or **Is not homepage** | The visitor is, or isn't, on the home page. |
+| **URL condition** | **Operation**, **Value** | The address of the page matches the value, such as `/blog` with **Starts with**. Start the value with `/` (or `~/`). |
+| **Culture condition** | **Operation**, **Value** | The language of the page matches, such as `fr` or `fr-CA`. A value of `fr` also matches `fr-CA`. |
+| **Role condition** | **Operation**, **Value** | The visitor has a role matching the value, such as `Editor`. |
+| **Content type condition** | **Operation**, **Value** | A content item of a matching type is shown on the page, such as `BlogPost`. |
 | **Is authenticated condition** | none | The visitor is signed in. |
 | **Is anonymous condition** | none | The visitor isn't signed in. |
 | **JavaScript condition** | **Script** (required) | A short script returns true. For people comfortable with code. |

@@ -40,7 +40,7 @@ For example, a rule with the **Match URL pattern** `^/img/(.*)$` and the **Subst
 ## Add a redirect rule
 
 1. Open **Tools → URL rewriting** and click **Add rule**.
-2. In **Available Rule Types**, click **Add** next to **Redirect**.
+2. In **Available rule types**, click **Add** next to **Redirect**.
 3. Fill in the form (see the table below).
 4. Click **Save**.
 
@@ -61,7 +61,7 @@ You see *Rule created successfully.* and the site reloads so the rule applies.
 ## Add a rewrite rule
 
 1. Open **Tools → URL rewriting** and click **Add rule**.
-2. In **Available Rule Types**, click **Add** next to **Rewrite**.
+2. In **Available rule types**, click **Add** next to **Rewrite**.
 3. Fill in the form.
 4. Click **Save**.
 

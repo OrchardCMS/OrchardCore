@@ -18,7 +18,7 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Taxonomies.ContentsAdminListDeploymentStartup"
-msgid "Taxonomy Filters settings"
+msgid "Taxonomy filters settings"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -107,7 +107,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Create"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeDisplayName
@@ -133,7 +133,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Edit"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: taxonomyDisplayText

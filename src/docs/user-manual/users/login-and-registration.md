@@ -31,7 +31,7 @@ These settings decide what people meet on the login page: whether they can stay 
 2. Change the options on the **General** tab (see the table).
 3. Click **Save**.
 
-The page has more tabs when features add them: **Two-Factor Authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External Login** (see [External sign-in](external-sign-in.md)).
+The page has more tabs when features add them: **Two-factor authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External Login** (see [External sign-in](external-sign-in.md)).
 
 | Option | What it does |
 | --- | --- |
@@ -56,7 +56,7 @@ Self-registration is open as soon as the **Users Registration** feature (`Orchar
 | Option | What it does |
 | --- | --- |
 | **Users must verify their email address** | New accounts must click the link in a confirmation email before they can sign in. Ticking it shows a warning: *The users whose email address has not been confirmed will not be able to login or reset their password.* This applies to every account with an unconfirmed address, including accounts you create in the admin. |
-| **Users must be approved before they can log in** | New accounts are created disabled. The person sees **User Registration Pending** until an administrator enables the account in [Users](users.md). |
+| **Users must be approved before they can log in** | New accounts are created disabled. The person sees **User registration pending** until an administrator enables the account in [Users](users.md). |
 | **Use site theme for registration page** | Shows the registration page in the site's theme. Requires an active site theme. |
 
 People who register get no role. Give them the roles they need in [Users](users.md), or add permissions to the **Authenticated** role if every account should have them.
@@ -107,14 +107,14 @@ Each person then sets up their own method from **Security** in the user menu, se
 
 ### Two-Factor Authentication tab
 
-1. Open **Settings → Security → User login** and the **Two-Factor Authentication** tab.
+1. Open **Settings → Security → User login** and the **Two-factor authentication** tab.
 2. Set the options.
 3. Click **Save**.
 
 | Option | What it does |
 | --- | --- |
 | **Allow users to remember client** | Shows **Remember this device** when entering a code, so the person isn't asked again on that browser for a while. The hint shows how long. |
-| **Require two-factor authentication** | Everyone must use two-factor authentication. People who haven't set it up are sent to their **Two-Factor Authentication** page after signing in and can't use the site until they add a method. They also can't turn it off. |
+| **Require two-factor authentication** | Everyone must use two-factor authentication. People who haven't set it up are sent to their **Two-factor authentication** page after signing in and can't use the site until they add a method. They also can't turn it off. |
 | **Number of recovery codes to generate** | How many one-time recovery codes each person gets. Must be at least 1. The default is 5. |
 | **Use site theme for two-factor authentication pages** | Shows those pages in the site's theme. Requires an active site theme. |
 | **Require two-factor authentication specific roles** | Shown when the **Roles** feature is on. Tick it, then tick the roles under *Select the roles to require two-factor authentication for.* People with one of those roles must set up two-factor authentication, as above. You must select at least one role. |

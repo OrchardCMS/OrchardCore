@@ -89,7 +89,7 @@ The **Select** widget adds:
 | Field | What it does |
 | --- | --- |
 | **Editor** | **Dropdown** (a drop-down list), **Checkbox** (several choices can be ticked) or **Radio** (one choice among buttons). |
-| **Options** | The choices. Click **Add an option**, then type the **Option text** (what visitors see) and the **Value** (what is sent). Drag options to reorder them, mark one with **Set as default** to preselect it, or remove one. **Edit Data** shows the options as text, to paste a long list at once. |
+| **Options** | The choices. Click **Add an option**, then type the **Option text** (what visitors see) and the **Value** (what is sent). Drag options to reorder them, mark one with **Set as default** to preselect it, or remove one. **Edit data** shows the options as text, to paste a long list at once. |
 
 ### Label, Button, Validation and Validation Summary
 

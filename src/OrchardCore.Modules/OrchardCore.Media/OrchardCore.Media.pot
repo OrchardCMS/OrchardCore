@@ -514,7 +514,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Available Storage"
+msgid "Available storage"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -651,7 +651,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Folder Action"
+msgid "Folder action"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -711,7 +711,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -766,16 +766,6 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select Media"
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select None"
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Select a file"
 msgstr ""
 
@@ -796,6 +786,16 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select media"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select none"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Size"
 msgstr ""
 
@@ -806,7 +806,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Storage Info"
+msgid "Storage info"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -903,12 +903,12 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Views.Admin.Options"
-msgid "Media Options"
+msgid "Media is configured with appsettings.json."
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.Views.Admin.Options"
-msgid "Media is configured with appsettings.json."
+msgid "Media options"
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Edit.cshtml
@@ -988,7 +988,7 @@ msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Asset Cache"
+msgid "Asset cache"
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
@@ -1464,12 +1464,12 @@ msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Create"
-msgid "Create Media Profile"
+msgid "Create media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Create"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
@@ -1479,12 +1479,12 @@ msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Edit"
-msgid "Edit Media Profile"
+msgid "Edit media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Edit"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
@@ -1504,7 +1504,7 @@ msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Index"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
@@ -1519,12 +1519,12 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditAnchorModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditAnchorModal"
-msgid "Reset Anchor"
+msgid "Reset anchor"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditAnchorModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditAnchorModal"
-msgid "Select an Anchor"
+msgid "Select an anchor"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
@@ -1554,7 +1554,7 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditMediaTextModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditMediaTextModal"
-msgid "Enter Media Text"
+msgid "Enter media text"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditMediaTextModal.cshtml

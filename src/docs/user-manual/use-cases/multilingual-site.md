@@ -95,7 +95,7 @@ Whatever the cookie says, a translated page always shows in its own culture: the
 
 Orchard Core has no screen that translates the items of a menu. The built-in themes show one menu, the one with the alias **main-menu**, whatever the visitor's language. You have these options:
 
-- **Link to translated pages.** A **Content Menu Item** links to the page you choose. When a visitor on the French site uses the culture picker on that page, they're taken to the French translation, but the menu label itself stays the same in every language.
+- **Link to translated pages.** A **Content menu item** links to the page you choose. When a visitor on the French site uses the culture picker on that page, they're taken to the French translation, but the menu label itself stays the same in every language.
 - **One menu per language.** Create a second menu (for example *Menu principal*) under **Content → Menus**, and ask your developer to change the theme so it shows the menu of the visitor's culture.
 
 See [Menus](../design/menus.md).
@@ -108,7 +108,7 @@ To show a widget, such as a banner, only to visitors of one language:
 2. Type the layer's **Name**, such as *French*.
 3. Click **Create**.
 4. Click **Add** next to **Rules**.
-5. Click **Add** next to **Culture Condition**.
+5. Click **Add** next to **Culture condition**.
 6. Choose **Equals** in **Operation**.
 7. Type `fr-FR` in **Value**.
 8. Click **Create**.

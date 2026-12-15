@@ -56,7 +56,7 @@ msgstr ""
 
 #: Services/MenuItemStereotypesProvider.cs
 msgctxt "OrchardCore.Menu.Services.MenuItemStereotypesProvider"
-msgid "Menu Item"
+msgid "Menu item"
 msgstr ""
 
 #. Format arguments: {0}: menuDisplayText
@@ -68,7 +68,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Menu.Views.Admin.Create"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeDisplayName
@@ -94,7 +94,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.Admin.Edit"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: menuDisplayText
@@ -116,7 +116,7 @@ msgstr ""
 
 #: Views/ContentMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.ContentMenuItemPart.Thumbnail"
-msgid "Content Menu Item"
+msgid "Content menu item"
 msgstr ""
 
 #: Views/ContentMenuItemPart.Thumbnail.cshtml
@@ -166,7 +166,7 @@ msgstr ""
 
 #: Views/HtmlMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Thumbnail"
-msgid "HTML Menu Item"
+msgid "HTML menu item"
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Thumbnail.cshtml
@@ -221,7 +221,7 @@ msgstr ""
 
 #: Views/LinkMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.LinkMenuItemPart.Thumbnail"
-msgid "Link Menu Item"
+msgid "Link menu item"
 msgstr ""
 
 #: Views/LinkMenuItemPart.Thumbnail.cshtml
@@ -273,7 +273,7 @@ msgstr ""
 
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
-msgid "Available Menu Items"
+msgid "Available menu items"
 msgstr ""
 
 #: Views/MenuPart.Edit.cshtml

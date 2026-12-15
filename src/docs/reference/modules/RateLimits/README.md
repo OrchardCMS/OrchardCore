@@ -107,7 +107,7 @@ An endpoint can belong to one or more groups. A group policy does nothing when n
 
 Each policy can contain one or more limiter sources. When an enabled policy matches a request, every limiter on that policy is applied.
 
-In the admin UI, **Available Limiter Types** shows a short description for each limiter and links directly to the matching section of this document.
+In the admin UI, **Available limiter types** shows a short description for each limiter and links directly to the matching section of this document.
 
 ## Choosing a limiter source
 

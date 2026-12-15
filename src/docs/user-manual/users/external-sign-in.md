@@ -33,7 +33,7 @@ Each of these features turns on **External Authentication** (`OrchardCore.Users.
 
 ## What people see
 
-Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for an OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External Logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
+Once a service is set up, the login page shows a column **Use another service to log in** with one button per service: **Microsoft Account**, **Google**, **Facebook**, **GitHub**, **X (Twitter)**, and the display name you choose for Microsoft Entra ID and for an OpenID Connect provider. Clicking a button takes the person to the service to sign in, then back to your site. A signed-in person finds **External logins** in their user menu to link or remove services, see [Signing in](../getting-started/signing-in.md#manage-linked-services).
 
 A button appears only when its settings are complete. If a button is missing after you save, check that the ID and the secret are both filled in.
 

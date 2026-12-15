@@ -28,12 +28,12 @@ msgstr ""
 
 #: Drivers/GitHubSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.GitHub.Drivers.GitHubSecretMigrationDisplayDriver"
-msgid "GitHub Authentication"
+msgid "GitHub authentication"
 msgstr ""
 
 #: Drivers/GitHubSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.GitHub.Drivers.GitHubSecretMigrationDisplayDriver"
-msgid "GitHub Authentication: Client secret"
+msgid "GitHub authentication: client secret"
 msgstr ""
 
 #. Card name.

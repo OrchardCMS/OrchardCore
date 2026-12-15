@@ -288,7 +288,7 @@ msgstr ""
 #: Views/Admin/Features.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Features.Views.Admin.Features"
-msgid "Features for {0} Tenant"
+msgid "Features for {0} tenant"
 msgstr ""
 
 #: Views/Admin/Features.cshtml
@@ -489,12 +489,12 @@ msgstr ""
 
 #: Views/Items/AllFeaturesDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Features.Views.Items.AllFeaturesDeploymentStep.Fields.Summary"
-msgid "All Features"
+msgid "All features"
 msgstr ""
 
 #: Views/Items/AllFeaturesDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Features.Views.Items.AllFeaturesDeploymentStep.Fields.Thumbnail"
-msgid "All Features"
+msgid "All features"
 msgstr ""
 
 #: Views/Items/AllFeaturesDeploymentStep.Fields.Thumbnail.cshtml

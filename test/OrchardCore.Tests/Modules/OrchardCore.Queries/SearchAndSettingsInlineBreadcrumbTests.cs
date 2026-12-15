@@ -37,9 +37,9 @@ public class SearchAndSettingsInlineBreadcrumbTests
         var pages = new[]
         {
             (Path: "Admin/Queries/Index", TrailClass: "breadcrumb-queries", Title: "Queries", IsList: true),
-            (Path: "Admin/Queries/Create/Sql", TrailClass: "breadcrumb-queries-create", Title: "New Sql Query", IsList: false),
-            (Path: $"Admin/Queries/Edit/{Uri.EscapeDataString(queryName)}", TrailClass: "breadcrumb-queries-edit", Title: $"Edit '{queryName}' Query", IsList: false),
-            (Path: "Admin/Queries/Sql/Query", TrailClass: "breadcrumb-queries-run", Title: "SQL Query", IsList: false),
+            (Path: "Admin/Queries/Create/Sql", TrailClass: "breadcrumb-queries-create", Title: "New Sql query", IsList: false),
+            (Path: $"Admin/Queries/Edit/{Uri.EscapeDataString(queryName)}", TrailClass: "breadcrumb-queries-edit", Title: $"Edit '{queryName}' query", IsList: false),
+            (Path: "Admin/Queries/Sql/Query", TrailClass: "breadcrumb-queries-run", Title: "SQL query", IsList: false),
         };
 
         foreach (var (path, trailClass, title, isList) in pages)
@@ -84,8 +84,8 @@ public class SearchAndSettingsInlineBreadcrumbTests
         var pages = new[]
         {
             (Path: "Admin/indexing", TrailClass: "breadcrumb-indexes", Title: "Indexes", IsList: true),
-            (Path: "Admin/indexing/create/Lucene/Content", TrailClass: "breadcrumb-indexes-create", Title: "New 'Content in Lucene' Index", IsList: false),
-            (Path: $"Admin/indexing/edit/{indexId}", TrailClass: "breadcrumb-indexes-edit", Title: $"Edit '{indexName}' Index", IsList: false),
+            (Path: "Admin/indexing/create/Lucene/Content", TrailClass: "breadcrumb-indexes-create", Title: "New 'Content in Lucene' index", IsList: false),
+            (Path: $"Admin/indexing/edit/{indexId}", TrailClass: "breadcrumb-indexes-edit", Title: $"Edit '{indexName}' index", IsList: false),
         };
 
         foreach (var (path, trailClass, title, isList) in pages)
@@ -102,8 +102,8 @@ public class SearchAndSettingsInlineBreadcrumbTests
         }
 
         using var queryDocument = await GetAdminPageAsync(context, "Admin/Lucene/query");
-        AssertTitle(queryDocument, "Lucene Query");
-        AssertTrail(queryDocument, showBreadcrumb, "breadcrumb-lucene-query", ["Lucene Query"]);
+        AssertTitle(queryDocument, "Lucene query");
+        AssertTrail(queryDocument, showBreadcrumb, "breadcrumb-lucene-query", ["Lucene query"]);
     }
 
     [Theory]
@@ -118,7 +118,7 @@ public class SearchAndSettingsInlineBreadcrumbTests
 
         var pages = new[]
         {
-            (Path: "Admin/Cors", TrailClass: "breadcrumb-cors-settings", Title: "CORS Settings"),
+            (Path: "Admin/Cors", TrailClass: "breadcrumb-cors-settings", Title: "CORS settings"),
             (Path: "Admin/Email/Test", TrailClass: "breadcrumb-email-settings", Title: "Email"),
             (Path: "Admin/Features", TrailClass: "breadcrumb-features", Title: "Features"),
             (Path: "Admin/Recipes", TrailClass: "breadcrumb-recipes", Title: "Recipes"),
@@ -163,8 +163,8 @@ public class SearchAndSettingsInlineBreadcrumbTests
 
         using var document = await GetAdminPageAsync(context, "Admin/Queries/Sql/Query");
 
-        AssertTitle(document, "SQL Query");
-        AssertTrail(document, true, "breadcrumb-queries-run", ["Queries", "SQL Query"]);
+        AssertTitle(document, "SQL query");
+        AssertTrail(document, true, "breadcrumb-queries-run", ["Queries", "SQL query"]);
 
         var parent = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb .breadcrumb-item"),
             node => node.TextContent == "Queries");

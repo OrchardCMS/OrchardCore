@@ -33,7 +33,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "FolderFilterEmpty", S["Nothing to show with this filter"].Value },
                 // File items table
                 { "SelectAll", S["Select all"].Value },
-                { "SelectNone", S["Select None"].Value },
+                { "SelectNone", S["Select none"].Value },
                 { "NameHeader", localizerFactory.Localize(CommonLocalizationSources.Name).Value },
                 { "LastModifyHeader", S["Last modified"].Value },
                 { "SizeHeader", S["Size"].Value },
@@ -59,7 +59,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "MoveFileMessage", S["Are you sure you want to move the selected file(s) to this folder?"].Value },
                 { "SameFolderMessage", S["The file is already in this folder"].Value },
                 // Folder action modal
-                { "ActionFolderTitle", S["Folder Action"].Value },
+                { "ActionFolderTitle", S["Folder action"].Value },
                 { "ActionFolderMessage", S["What do you want to do with this folder?"].Value },
                 { "CreateSubFolder", S["Create a subfolder"].Value },
                 { "CreateFolderTitle", S["Create folder"].Value },
@@ -106,8 +106,8 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "ValidationFilenameRequired", S["File name is required."].Value },
                 { "ValidationFolderRequired", S["A folder must be selected."].Value },
                 // Storage info popover
-                { "StorageInfo", S["Storage Info"].Value },
-                { "AvailableStorage", S["Available Storage"].Value },
+                { "StorageInfo", S["Storage info"].Value },
+                { "AvailableStorage", S["Available storage"].Value },
             };
         }
 
@@ -126,7 +126,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "resetAnchor", S["Reset anchor"].Value },
                 { "ok", S["OK"].Value },
                 { "cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
-                { "mediaNotFound", S["Not Found"].Value },
+                { "mediaNotFound", S["Not found"].Value },
                 { "mediaTemporarilyUnavailable", S["Temporarily unavailable"].Value },
                 { "smallThumbsTitle", S["Small thumbs"].Value },
                 { "largeThumbsTitle", S["Large thumbs"].Value },
@@ -135,7 +135,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "errors", S["Errors"].Value },
                 { "clearErrors", S["Clear errors"].Value },
                 { "fileTooLarge", S["This file exceeds the maximum upload size of {0}."].Value },
-                { "selectMedia", S["Select Media"].Value },
+                { "selectMedia", S["Select media"].Value },
                 { "loadingMediaBrowser", S["Loading media browser..."].Value },
             };
         }

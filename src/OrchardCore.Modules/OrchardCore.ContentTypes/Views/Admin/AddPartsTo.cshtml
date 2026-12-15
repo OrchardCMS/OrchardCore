@@ -6,9 +6,9 @@
     string localizedTypeName = D[Model.Type.DisplayName, "Content Types"];
 }
 <zone Name="Title">
-    <breadcrumb name="ContentTypesAddParts" title="@T["Add Parts"]">
+    <breadcrumb name="ContentTypesAddParts" title="@T["Add parts"]">
         <breadcrumb-item id="ContentTypes" action="List" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@Localize(CommonLocalizationSources.ContentTypes)</breadcrumb-item>
-        <breadcrumb-item id="ContentType" action="Edit" controller="Admin" area="OrchardCore.ContentTypes" route-id="@Model.Type.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit Content Type - {0}", localizedTypeName]</breadcrumb-item>
+        <breadcrumb-item id="ContentType" action="Edit" controller="Admin" area="OrchardCore.ContentTypes" route-id="@Model.Type.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit content type - {0}", localizedTypeName]</breadcrumb-item>
     </breadcrumb>
 </zone>
 

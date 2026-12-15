@@ -331,37 +331,37 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "New Rate Limit Policy"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
 msgid "New policies are created as disabled drafts. Add limiters, save your changes, then enable the policy from the policies list when it is ready to publish."
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "Rate Limit Policies"
+msgid "New rate limit policy"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "Save and Continue"
+msgid "Rate limit policies"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
+msgid "Save and continue"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Available Limiter Types"
+msgid "Available limiter types"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Edit Rate Limit Policy"
+msgid "Edit rate limit policy"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -391,7 +391,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Group Limits"
+msgid "Group limits"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -401,17 +401,17 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Read-only Policies"
+msgid "Read-only policies"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Route Limits"
+msgid "Route limits"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -537,12 +537,12 @@ msgstr ""
 #: Views/Limiter/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Add '{0}' Limiter"
+msgid "Add '{0}' limiter"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Add Limiter"
+msgid "Add limiter"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
@@ -552,12 +552,12 @@ msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Rate Limit Policy"
+msgid "Rate limit policy"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
@@ -569,7 +569,7 @@ msgstr ""
 #: Views/Limiter/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Edit '{0}' Limiter"
+msgid "Edit '{0}' limiter"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
@@ -579,12 +579,12 @@ msgstr ""
 
 #: Views/Limiter/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Rate Limit Policy"
+msgid "Rate limit policy"
 msgstr ""
 
 #: Views/RateLimitLimiter.Link.cshtml

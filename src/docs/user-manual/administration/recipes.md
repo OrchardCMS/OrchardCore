@@ -60,13 +60,13 @@ Your list may contain more, from other modules. These come with Orchard Core:
 | Group | Recipe | What it does |
 | --- | --- | --- |
 | **Admin** | **Admin Dashboard Widget Sample** | Adds a sample widget to the admin dashboard, see [Dashboard](../design/dashboard.md). |
-| **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link Menu Item** and **HTML Menu Item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
+| **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link menu item** and **HTML menu item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
 | **The Blog Theme** | **Blog - Lucene Search** | Turns on **Search** and **Lucene**, creates a Lucene index named **Search** for the blog's content types, makes it the default search index, builds it, and lets anonymous visitors search it. See [Site search](../search/site-search.md). |
-| **The Blog Theme** | **Blog - Lucene Query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
+| **The Blog Theme** | **Blog - Lucene query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
 | **The Blog Theme** | **Blog - Elasticsearch Search** | The same as **Blog - Lucene Search** with Elasticsearch. Needs the Elasticsearch connection set up by IT. |
-| **The Blog Theme** | **Blog - Elasticsearch Query** | Runs **Blog - Elasticsearch Search** and replaces **RecentBlogPosts** with an Elasticsearch query. |
+| **The Blog Theme** | **Blog - Elasticsearch query** | Runs **Blog - Elasticsearch Search** and replaces **RecentBlogPosts** with an Elasticsearch query. |
 | **The Blog Theme** | **Blog - SQL Search** | Turns on **SQL Queries**. |
-| **The Blog Theme** | **Blog - SQL Query** | Runs **Blog - SQL Search** and replaces **RecentBlogPosts** with a SQL query. |
+| **The Blog Theme** | **Blog - SQL query** | Runs **Blog - SQL Search** and replaces **RecentBlogPosts** with a SQL query. |
 | **Workflows** | **Workflow Variables Samples** | Adds sample workflows that show how workflow variables work, see [Workflows](../forms-and-automation/workflows.md). |
 | **OpenApi** | **OpenAPI Documentation — Bearer/PKCE** | For developers. Sets up the OpenID Connect server so the API documentation pages can call the API. |
 | **OpenApi** | **OpenApi Generation** | For developers. Turns on every feature that has an API and allows reading the API description without signing in. |

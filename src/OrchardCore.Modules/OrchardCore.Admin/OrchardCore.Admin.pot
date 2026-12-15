@@ -56,7 +56,7 @@ msgstr ""
 
 #: Views/AdminDashboardDocumentation.cshtml
 msgctxt "OrchardCore.Admin.Views.AdminDashboardDocumentation"
-msgid "Learn More"
+msgid "Learn more"
 msgstr ""
 
 #: Views/AdminDashboardDocumentation.cshtml
@@ -319,11 +319,6 @@ msgstr ""
 #: Views/QuickNavigationNavbarItem.cshtml
 msgctxt "OrchardCore.Admin.Views.QuickNavigationNavbarItem"
 msgid "No destinations found"
-msgstr ""
-
-#: Views/QuickNavigationNavbarItem.cshtml
-msgctxt "OrchardCore.Admin.Views.QuickNavigationNavbarItem"
-msgid "Quick Navigation"
 msgstr ""
 
 #: Views/QuickNavigationNavbarItem.cshtml

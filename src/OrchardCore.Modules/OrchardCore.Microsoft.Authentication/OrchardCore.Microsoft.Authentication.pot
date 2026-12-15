@@ -60,12 +60,12 @@ msgstr ""
 
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
-msgid "Microsoft Account Authentication"
+msgid "Microsoft Account authentication"
 msgstr ""
 
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
-msgid "Microsoft Account Authentication: App secret"
+msgid "Microsoft Account authentication: app secret"
 msgstr ""
 
 #. Card name.
@@ -76,7 +76,7 @@ msgstr ""
 
 #: MicrosoftAuthenticationLocalizationSources.cs
 msgctxt "OrchardCore.Microsoft.Authentication.MicrosoftAuthenticationLocalizationSources"
-msgid "Microsoft Authentication"
+msgid "Microsoft authentication"
 msgstr ""
 
 #: Permissions.cs

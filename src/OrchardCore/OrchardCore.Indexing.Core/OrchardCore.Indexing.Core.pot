@@ -89,7 +89,7 @@ msgstr ""
 #: IndexingPermissions.cs
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Core.IndexingPermissions"
-msgid "Query '{0}' Index"
+msgid "Query '{0}' index"
 msgstr ""
 
 #: IndexingPermissions.cs

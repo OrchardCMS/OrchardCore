@@ -118,7 +118,7 @@ A layer decides where its widgets appear through **rules**. To make one, for exa
 8. Back on the layer, click **Save**.
 9. Place widgets on the layer as in the previous section, choosing it in **The layer**.
 
-The conditions include **URL Condition** (pages whose address matches), **Content Type Condition**, **Culture Condition**, **Role Condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage Condition**, and more. Several conditions on one layer must all be true; use an **Any Condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
+The conditions include **URL condition** (pages whose address matches), **Content type condition**, **Culture condition**, **Role condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage condition**, and more. Several conditions on one layer must all be true; use an **Any condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
 
 ## Check that it works
 

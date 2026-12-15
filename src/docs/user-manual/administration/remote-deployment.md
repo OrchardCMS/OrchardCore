@@ -66,12 +66,12 @@ On the sending site:
 1. On the sending site, open **Tools → Deployments → Plans**.
 2. Click **Manage steps** in the plan's row.
 3. Click **Execute**.
-4. In **Available Targets**, click **Select** under the remote instance's name.
+4. In **Available targets**, click **Select** under the remote instance's name.
 
 You see *Deployment executed successfully.* when the receiving site accepted the package. A failure during the import itself isn't reported back: the sending site still shows this message, so check the result on the receiving site. When the package is refused, you see *An error occurred while sending the deployment to the remote instance:* followed by the reason, for example:
 
 - **Bad Request (400)**: the client name or key doesn't match, or the receiving site rejected the file. Check both sites.
-- **Not Found (404)**: the **URL** is wrong, the tenant prefix is missing, or **Remote Deployment** isn't turned on in the receiving site.
+- **Not found (404)**: the **URL** is wrong, the tenant prefix is missing, or **Remote Deployment** isn't turned on in the receiving site.
 
 The receiving site shows import errors in its logs; ask your IT team to look.
 
