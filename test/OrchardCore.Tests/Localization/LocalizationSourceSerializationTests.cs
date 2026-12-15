@@ -186,6 +186,6 @@ public class LocalizationSourceSerializationTests
 
     public sealed class PlainStep : DeploymentStep
     {
-        public override string Name => "PlainStep";
+        public static string Name => "PlainStep";
     }
 }

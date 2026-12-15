@@ -8,7 +8,7 @@ namespace OrchardCore.Media.Deployment;
 /// </summary>
 public class AllMediaProfilesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllMediaProfiles";
+    public static string Name => "AllMediaProfiles";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

@@ -41,6 +41,20 @@ public class DeploymentStepCategoryTests
         Assert.Equal(titleContext, factory.Title.Type.FullName);
     }
 
+    [Theory]
+    [InlineData(typeof(IndexProfileDeploymentStep))]
+    [InlineData(typeof(AllContentDeploymentStep))]
+    [InlineData(typeof(DeploymentPlanDeploymentStep))]
+    public void Factory_StepType_IsTheTypeItCreates(Type stepType)
+    {
+        // Act
+        var factory = CreateFactory(stepType);
+
+        // Assert
+        Assert.Equal(stepType, factory.StepType);
+        Assert.Equal(stepType, factory.Create().GetType());
+    }
+
     [Fact]
     public void Create_StepsOfDifferentModules_ShareTheirCategory()
     {

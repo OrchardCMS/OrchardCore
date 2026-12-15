@@ -8,7 +8,7 @@ namespace OrchardCore.Facebook.Deployment;
 /// </summary>
 public class FacebookLoginDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "Facebook Login";
+    public static string Name => "Facebook Login";
 
     public static LocalizationSource Category => FacebookLocalizationSources.Meta;
 }

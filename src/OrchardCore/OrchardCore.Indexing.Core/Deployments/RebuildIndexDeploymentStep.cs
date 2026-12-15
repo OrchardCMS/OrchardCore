@@ -6,7 +6,7 @@ namespace OrchardCore.Indexing.Core.Deployments;
 
 public sealed class RebuildIndexDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => RebuildIndexStep.Key;
+    public static string Name => RebuildIndexStep.Key;
 
     public static LocalizationSource Category => IndexingLocalizationSources.Indexing;
 

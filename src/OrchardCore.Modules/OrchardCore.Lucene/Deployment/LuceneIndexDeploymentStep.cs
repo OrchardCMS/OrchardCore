@@ -8,7 +8,7 @@ namespace OrchardCore.Lucene.Deployment;
 /// </summary>
 public class LuceneIndexDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "LuceneIndex";
+    public static string Name => "LuceneIndex";
 
     public static LocalizationSource Category => CommonLocalizationSources.Search;
 

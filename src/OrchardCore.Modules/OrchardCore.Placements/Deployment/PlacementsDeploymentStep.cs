@@ -8,7 +8,7 @@ namespace OrchardCore.Placements.Deployment;
 /// </summary>
 public class PlacementsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "Placements";
+    public static string Name => "Placements";
 
     public static LocalizationSource Category => CommonLocalizationSources.Development;
 }

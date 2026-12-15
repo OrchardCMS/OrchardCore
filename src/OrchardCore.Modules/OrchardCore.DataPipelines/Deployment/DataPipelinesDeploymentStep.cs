@@ -9,7 +9,7 @@ namespace OrchardCore.DataPipelines.Deployment;
 /// </summary>
 public class DataPipelinesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "DataPipelines";
+    public static string Name => "DataPipelines";
 
     public static LocalizationSource Category => DataPipelinesLocalizationSources.Data;
 

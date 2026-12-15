@@ -9,7 +9,7 @@ namespace OrchardCore.Queries.Deployment;
 /// </summary>
 public class QueryBasedContentDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "QueryBasedContentDeploymentStep";
+    public static string Name => "QueryBasedContentDeploymentStep";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

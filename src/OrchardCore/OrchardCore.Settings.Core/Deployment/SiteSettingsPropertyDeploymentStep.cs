@@ -10,7 +10,7 @@ public class SiteSettingsPropertyDeploymentStep<TModel> : DeploymentStep, IDeplo
 {
     private static readonly string s_name = typeof(TModel).Name + "_SiteSettingsPropertyDeploymentStep";
 
-    public override string Name => s_name;
+    public static string Name => s_name;
 
     public static LocalizationSource Category => CommonLocalizationSources.Configuration;
 }

@@ -5,7 +5,7 @@ namespace OrchardCore.Shortcodes.Deployment;
 
 public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllShortcodeTemplates";
+    public static string Name => "AllShortcodeTemplates";
 
     public static LocalizationSource Category => CommonLocalizationSources.Content;
 }

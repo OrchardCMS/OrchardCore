@@ -6,7 +6,7 @@ namespace OrchardCore.Indexing.Core.Deployments;
 
 public sealed class IndexProfileDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => CreateOrUpdateIndexProfileStep.StepKey;
+    public static string Name => CreateOrUpdateIndexProfileStep.StepKey;
 
     public static LocalizationSource Category => IndexingLocalizationSources.Indexing;
 

@@ -8,7 +8,7 @@ namespace OrchardCore.Features.Deployment;
 /// </summary>
 public class AllFeaturesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllFeatures";
+    public static string Name => "AllFeatures";
 
     public static LocalizationSource Category => CommonLocalizationSources.Infrastructure;
 

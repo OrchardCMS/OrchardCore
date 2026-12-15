@@ -8,7 +8,7 @@ namespace OrchardCore.OpenId.Deployment;
 /// </summary>
 public class OpenIdValidationDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "OpenID Validation";
+    public static string Name => "OpenID Validation";
 
     public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
 }

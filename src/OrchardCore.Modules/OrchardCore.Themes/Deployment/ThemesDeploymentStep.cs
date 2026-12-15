@@ -8,7 +8,7 @@ namespace OrchardCore.Themes.Deployment;
 /// </summary>
 public class ThemesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "Themes";
+    public static string Name => "Themes";
 
     public static LocalizationSource Category => ThemesLocalizationSources.Theming;
 }

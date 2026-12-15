@@ -5,7 +5,7 @@ namespace OrchardCore.AzureAI.Deployment;
 
 public class AzureAISearchIndexResetDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AzureAISearchIndexReset";
+    public static string Name => "AzureAISearchIndexReset";
 
     public static LocalizationSource Category => CommonLocalizationSources.Search;
 

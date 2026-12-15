@@ -8,7 +8,7 @@ namespace OrchardCore.Microsoft.Authentication.Deployment;
 /// </summary>
 public class AzureADDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "Microsoft Entra ID";
+    public static string Name => "Microsoft Entra ID";
 
     public static LocalizationSource Category => MicrosoftAuthenticationLocalizationSources.MicrosoftAuthentication;
 }

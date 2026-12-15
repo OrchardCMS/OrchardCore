@@ -8,7 +8,7 @@ namespace OrchardCore.AdminMenu.Deployment;
 /// </summary>
 public class AdminMenuDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AdminMenu";
+    public static string Name => "AdminMenu";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

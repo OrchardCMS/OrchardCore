@@ -5,7 +5,7 @@ namespace OrchardCore.CustomSettings.Deployment;
 
 public class CustomSettingsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "CustomSettings";
+    public static string Name => "CustomSettings";
 
     public static LocalizationSource Category => CommonLocalizationSources.Settings;
 

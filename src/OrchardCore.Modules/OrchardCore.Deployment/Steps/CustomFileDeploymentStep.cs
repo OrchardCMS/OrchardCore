@@ -8,7 +8,7 @@ namespace OrchardCore.Deployment.Steps;
 /// </summary>
 public class CustomFileDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => nameof(CustomFileDeploymentStep);
+    public static string Name => nameof(CustomFileDeploymentStep);
 
     public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
 

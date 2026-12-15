@@ -5,7 +5,7 @@ namespace OrchardCore.DataLocalization.Deployment;
 
 public class AllDataTranslationsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllDataTranslations";
+    public static string Name => "AllDataTranslations";
 
     public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 }

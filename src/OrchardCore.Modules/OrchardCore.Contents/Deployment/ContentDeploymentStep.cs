@@ -8,7 +8,7 @@ namespace OrchardCore.Contents.Deployment;
 /// </summary>
 public class ContentDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "ContentDeploymentStep";
+    public static string Name => "ContentDeploymentStep";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

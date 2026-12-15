@@ -8,7 +8,7 @@ namespace OrchardCore.DataLocalization.Deployment;
 /// </summary>
 public class TranslationsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "Translations";
+    public static string Name => "Translations";
 
     public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 

@@ -12,6 +12,9 @@ public class SiteSettingsPropertyDeploymentStepFactory<TModel> : IDeploymentStep
     public string Name => s_genericTypeKey;
 
     [JsonIgnore]
+    public Type StepType => typeof(SiteSettingsPropertyDeploymentStep<TModel>);
+
+    [JsonIgnore]
     public LocalizationSource Category => SiteSettingsPropertyDeploymentStep<TModel>.Category;
 
     [JsonIgnore]

@@ -8,7 +8,7 @@ namespace OrchardCore.Layers.Deployment;
 /// </summary>
 public class AllLayersDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllLayers";
+    public static string Name => "AllLayers";
 
     public static LocalizationSource Category => CommonLocalizationSources.Content;
 }

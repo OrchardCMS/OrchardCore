@@ -8,7 +8,7 @@ namespace OrchardCore.Search.Deployment;
 /// </summary>
 public class SearchSettingsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "SearchSettings";
+    public static string Name => "SearchSettings";
 
     public static LocalizationSource Category => CommonLocalizationSources.Search;
 

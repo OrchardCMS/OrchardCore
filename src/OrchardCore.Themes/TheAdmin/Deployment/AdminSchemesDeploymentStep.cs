@@ -29,7 +29,7 @@ public sealed class AdminSchemesDeploymentStep : DeploymentStep, IDeploymentStep
     /// </summary>
     public const string ItemIdName = "ItemId";
 
-    public override string Name => StepName;
+    public static string Name => StepName;
 
     public static LocalizationSource Category => TheAdminLocalizationSources.Theming;
 

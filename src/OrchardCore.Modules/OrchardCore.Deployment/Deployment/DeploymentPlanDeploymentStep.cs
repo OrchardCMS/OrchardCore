@@ -7,7 +7,7 @@ namespace OrchardCore.Deployment.Deployment;
 /// </summary>
 public class DeploymentPlanDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "DeploymentPlan";
+    public static string Name => "DeploymentPlan";
 
     public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
 

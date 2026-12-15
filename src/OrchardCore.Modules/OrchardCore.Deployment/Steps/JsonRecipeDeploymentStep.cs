@@ -8,7 +8,7 @@ namespace OrchardCore.Deployment.Steps;
 /// </summary>
 public class JsonRecipeDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "JsonRecipe";
+    public static string Name => "JsonRecipe";
 
     public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
 

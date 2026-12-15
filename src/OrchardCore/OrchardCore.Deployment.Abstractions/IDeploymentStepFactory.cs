@@ -9,6 +9,11 @@ public interface IDeploymentStepFactory
     string Name { get; }
 
     /// <summary>
+    /// Gets the type of the steps the factory creates.
+    /// </summary>
+    Type StepType { get; }
+
+    /// <summary>
     /// Gets the category of the steps the factory creates, to localize with <c>IStringLocalizerFactory.Localize</c>.
     /// </summary>
     LocalizationSource Category { get; }
@@ -33,6 +38,9 @@ public class DeploymentStepFactory<TStep> : IDeploymentStepFactory where TStep :
     }
 
     public string Name => s_typeName;
+
+    [JsonIgnore]
+    public Type StepType => typeof(TStep);
 
     [JsonIgnore]
     public LocalizationSource Category => TStep.Category;

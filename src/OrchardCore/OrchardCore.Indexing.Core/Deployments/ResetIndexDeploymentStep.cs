@@ -6,7 +6,7 @@ namespace OrchardCore.Indexing.Core.Deployments;
 
 public sealed class ResetIndexDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => ResetIndexStep.Key;
+    public static string Name => ResetIndexStep.Key;
 
     public static LocalizationSource Category => IndexingLocalizationSources.Indexing;
 

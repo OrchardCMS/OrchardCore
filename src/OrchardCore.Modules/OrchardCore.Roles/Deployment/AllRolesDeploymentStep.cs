@@ -8,7 +8,7 @@ namespace OrchardCore.Roles.Deployment;
 /// </summary>
 public class AllRolesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllRoles";
+    public static string Name => "AllRoles";
 
     public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

@@ -8,31 +8,28 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Deployment;
 public class DeploymentStepSerializationTests
 {
     [Fact]
-    public void DeploymentStep_WithLocalizedNames_RoundTrips()
+    public void DeploymentStep_WithStaticMembers_RoundTrips()
     {
-        var step = new StubDeploymentStep();
+        var step = new StubDeploymentStep { Id = "1", Value = "Data" };
 
         var json = JsonSerializer.Serialize(step, JOptions.Base);
 
         var deserialized = JsonSerializer.Deserialize<StubDeploymentStep>(json, JOptions.Base);
 
-        Assert.Equal("Stub", deserialized.Name);
+        Assert.Equal("1", deserialized.Id);
+        Assert.Equal("Data", deserialized.Value);
     }
 
     [Fact]
-    public void DeploymentStep_WithName_PersistsItsName()
+    public void DeploymentStep_StaticName_IsDeclaredByTheStepType()
     {
-        // Act
-        var json = JsonSerializer.Serialize(new StubDeploymentStep(), JOptions.Default);
-
-        // Assert
-        Assert.Contains("\"Name\":\"Stub\"", json, StringComparison.Ordinal);
+        Assert.Equal("Stub", GetName<StubDeploymentStep>());
     }
 
     [Theory]
     [InlineData("Stub")]
     [InlineData("Renamed")]
-    public void DeploymentStep_StoredStep_ReadsItsNameFromItsType(string storedName)
+    public void DeploymentStep_StoredStep_IgnoresItsStoredName(string storedName)
     {
         // Arrange
         var json = $$"""{"Id":"1","Name":"{{storedName}}","Value":"Data"}""";
@@ -41,7 +38,7 @@ public class DeploymentStepSerializationTests
         var deserialized = JsonSerializer.Deserialize<StubDeploymentStep>(json, JOptions.Default);
 
         // Assert
-        Assert.Equal("Stub", deserialized.Name);
+        Assert.Equal("Stub", GetName<StubDeploymentStep>());
         Assert.Equal("1", deserialized.Id);
         Assert.Equal("Data", deserialized.Value);
     }
@@ -60,7 +57,7 @@ public class DeploymentStepSerializationTests
     }
 
     [Fact]
-    public void DeploymentStep_DoesNotPersistItsStaticLocalizedNames()
+    public void DeploymentStep_DoesNotPersistItsStaticMembers()
     {
         // They are static members of the step's type, never from the stored plan, so writing them
         // would only be dead data.
@@ -68,8 +65,14 @@ public class DeploymentStepSerializationTests
 
         var json = JsonSerializer.Serialize(step, JOptions.Base);
 
+        Assert.DoesNotContain("Name", json, StringComparison.Ordinal);
         Assert.DoesNotContain("Category", json, StringComparison.Ordinal);
         Assert.DoesNotContain("Title", json, StringComparison.Ordinal);
+    }
+
+    private static string GetName<TStep>() where TStep : DeploymentStep, IDeploymentStep
+    {
+        return TStep.Name;
     }
 
     private sealed class StubDeploymentStep : DeploymentStep, IDeploymentStep
@@ -78,7 +81,7 @@ public class DeploymentStepSerializationTests
 
         public static LocalizationSource Title => LocalizationSource.Create<StubDeploymentStep>("All Content");
 
-        public override string Name => "Stub";
+        public static string Name => "Stub";
 
         public string Value { get; set; }
     }

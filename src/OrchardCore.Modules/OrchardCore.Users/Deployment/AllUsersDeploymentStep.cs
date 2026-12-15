@@ -8,7 +8,7 @@ namespace OrchardCore.Users.Deployment;
 /// </summary>
 public class AllUsersDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllUsers";
+    public static string Name => "AllUsers";
 
     public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

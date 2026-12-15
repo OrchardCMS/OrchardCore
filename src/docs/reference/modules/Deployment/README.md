@@ -92,7 +92,7 @@ A module can provide a custom deployment step by implementing an `IDeploymentSou
 services.AddDeployment<MyDeploymentSource, MyDeploymentStep, MyDeploymentStepDisplayDriver>();
 ```
 
-The step model overrides its `Name` property, and declares the static `Category` and `Title` members of `IDeploymentStep`. The name is persisted with the plan, and the category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
+The step model declares the static `Name`, `Category` and `Title` members of `IDeploymentStep`, and inherits its `Id` from `DeploymentStep`. The name identifies the step, for example as the name of the recipe step it exports. The category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
 
 - The category groups the step in the list of steps that can be added to a plan. Use a category of `CommonLocalizationSources` when the steps of several modules share it, such as `CommonLocalizationSources.ContentManagement`, `Security`, or `Search`, so that the step is listed with the other steps of the same category and the category is translated once. A category used only by the steps of one module, such as "Workflows", is declared in the module's class.
 - The title is the display name of the step. It is shown as the heading of the step's add and edit screens, and in their breadcrumb, so the screens do not need an `<h5>` of their own. Declare it in the class of the module's localization sources.
@@ -116,7 +116,7 @@ namespace MyModule.Deployment;
 
 public sealed class MyDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "MyStep";
+    public static string Name => "MyStep";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
@@ -124,7 +124,7 @@ public sealed class MyDeploymentStep : DeploymentStep, IDeploymentStep
 }
 ```
 
-The members are static, so the steps can be listed and grouped without creating them, and the sources are not allocated for every step instance. They can be shared across tenants and cultures because they are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the class that declares the source as the context, so a PO file entry for the title above uses `msgctxt "MyModule.MyModuleLocalizationSources"`, and the categories use `msgctxt "OrchardCore.Localization.CommonLocalizationSources"`. These sources are not persisted with the deployment plan, because static members are never serialized. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
+The members are static, so the steps can be listed and grouped without creating them, and the sources are not allocated for every step instance. They can be shared across tenants and cultures because they are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the class that declares the source as the context, so a PO file entry for the title above uses `msgctxt "MyModule.MyModuleLocalizationSources"`, and the categories use `msgctxt "OrchardCore.Localization.CommonLocalizationSources"`. The name, category and title are not persisted with the deployment plan, because static members are never serialized. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 

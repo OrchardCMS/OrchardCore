@@ -8,7 +8,7 @@ namespace OrchardCore.Templates.Deployment;
 /// </summary>
 public class AllAdminTemplatesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllAdminTemplates";
+    public static string Name => "AllAdminTemplates";
 
     public static LocalizationSource Category => CommonLocalizationSources.Development;
 

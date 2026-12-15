@@ -8,7 +8,7 @@ namespace OrchardCore.Settings.Deployment;
 /// </summary>
 public class SiteSettingsDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => nameof(SiteSettings);
+    public static string Name => nameof(SiteSettings);
 
     public static LocalizationSource Category => CommonLocalizationSources.Configuration;
 

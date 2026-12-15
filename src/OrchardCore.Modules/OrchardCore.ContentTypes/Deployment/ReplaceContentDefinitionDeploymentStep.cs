@@ -5,7 +5,7 @@ namespace OrchardCore.ContentTypes.Deployment;
 
 public class ReplaceContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "ReplaceContentDefinition";
+    public static string Name => "ReplaceContentDefinition";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

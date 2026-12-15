@@ -8,7 +8,7 @@ namespace OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget;
 /// </summary>
 public class ExportContentToDeploymentTargetDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => nameof(ExportContentToDeploymentTargetDeploymentStep);
+    public static string Name => nameof(ExportContentToDeploymentTargetDeploymentStep);
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

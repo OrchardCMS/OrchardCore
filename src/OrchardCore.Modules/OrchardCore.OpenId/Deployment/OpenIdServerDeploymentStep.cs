@@ -8,7 +8,7 @@ namespace OrchardCore.OpenId.Deployment;
 /// </summary>
 public class OpenIdServerDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "OpenID Server";
+    public static string Name => "OpenID Server";
 
     public static LocalizationSource Category => OpenIdLocalizationSources.OpenIdConnect;
 }

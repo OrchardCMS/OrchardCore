@@ -7,7 +7,7 @@ namespace OrchardCore.Deployment.Steps;
 /// </summary>
 public class RecipeFileDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => nameof(RecipeFileDeploymentStep);
+    public static string Name => nameof(RecipeFileDeploymentStep);
 
     public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
 

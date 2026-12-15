@@ -8,7 +8,7 @@ namespace OrchardCore.ContentTypes.Deployment;
 /// </summary>
 public class DeleteContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "DeleteContentDefinition";
+    public static string Name => "DeleteContentDefinition";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 

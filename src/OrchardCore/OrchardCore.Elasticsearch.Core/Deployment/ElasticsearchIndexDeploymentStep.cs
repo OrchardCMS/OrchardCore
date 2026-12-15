@@ -8,7 +8,7 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// </summary>
 public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "ElasticIndexSettings";
+    public static string Name => "ElasticIndexSettings";
 
     public static LocalizationSource Category => CommonLocalizationSources.Search;
 

@@ -8,7 +8,7 @@ namespace OrchardCore.Queries.Deployment;
 /// </summary>
 public class AllQueriesDeploymentStep : DeploymentStep, IDeploymentStep
 {
-    public override string Name => "AllQueries";
+    public static string Name => "AllQueries";
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

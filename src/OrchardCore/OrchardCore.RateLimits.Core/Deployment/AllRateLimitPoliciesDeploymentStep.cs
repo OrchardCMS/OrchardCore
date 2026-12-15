@@ -12,7 +12,7 @@ public sealed class AllRateLimitPoliciesDeploymentStep : DeploymentStep, IDeploy
     /// <summary>
     /// Initializes a new instance of the <see cref="AllRateLimitPoliciesDeploymentStep"/> class.
     /// </summary>
-    public override string Name => CreateOrUpdateRateLimitPoliciesStep.StepKey;
+    public static string Name => CreateOrUpdateRateLimitPoliciesStep.StepKey;
 
     public static LocalizationSource Category => CommonLocalizationSources.Security;
 }
