@@ -9,8 +9,8 @@
 <div asp-validation-summary="ModelOnly"></div>
 <form asp-action="Clone" method="post" class="no-multisubmit">
     @* The locking settings are on the Advanced tab: their errors show above the tabs too. *@
-    <div><span asp-validation-for="LockTimeout" class="text-danger">@T["Invalid lock timeout value in the advanced tab"]</span></div>
-    <div><span asp-validation-for="LockExpiration" class="text-danger">@T["Invalid lock expiration value in the advanced tab"]</span></div>
+    <div><span asp-validation-for="LockTimeout" class="text-danger">@T["Invalid lock timeout value in the advanced tab."]</span></div>
+    <div><span asp-validation-for="LockExpiration" class="text-danger">@T["Invalid lock expiration value in the advanced tab."]</span></div>
 
     @await DisplayAsync(Model.Editor)
 

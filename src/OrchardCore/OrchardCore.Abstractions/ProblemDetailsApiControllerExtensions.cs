@@ -27,7 +27,7 @@ public static class ProblemDetailsApiControllerExtensions
 
         return controllerBase.Problem(
             title: S["Forbidden"],
-            detail: S["You do not have sufficient permissions to complete this request"],
+            detail: S["You do not have sufficient permissions to complete this request."],
             statusCode: StatusCodes.Status403Forbidden
         );
     }
@@ -132,7 +132,7 @@ public static class ProblemDetailsApiControllerExtensions
 
         return TypedResults.Problem(
             title: S["Forbidden"],
-            detail: S["You do not have sufficient permissions to complete this request"],
+            detail: S["You do not have sufficient permissions to complete this request."],
             statusCode: StatusCodes.Status403Forbidden
         );
     }

@@ -90,7 +90,7 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         {
             _logger.LogError("Error from external provider: {Error}", remoteError);
 
-            ModelState.AddModelError(string.Empty, S["An error occurred in external provider."]);
+            ModelState.AddModelError(string.Empty, S["An error occurred in the external provider."]);
 
             return RedirectToLogin(returnUrl);
         }
@@ -101,7 +101,7 @@ public sealed class ExternalAuthenticationsController : AccountBaseController
         {
             _logger.LogError("Could not get external login info.");
 
-            ModelState.AddModelError(string.Empty, S["An error occurred in external provider."]);
+            ModelState.AddModelError(string.Empty, S["An error occurred in the external provider."]);
 
             return RedirectToLogin(returnUrl);
         }

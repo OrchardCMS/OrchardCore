@@ -35,11 +35,11 @@ The page has more tabs when features add them: **Two-Factor Authentication** (se
 
 | Option | What it does |
 | --- | --- |
-| **Allow user to be remembered during login** | Shows the **Remember me** box on the login page, so people can stay signed in after closing the browser. |
+| **Allow users to be remembered during login** | Shows the **Remember me** box on the login page, so people can stay signed in after closing the browser. |
 | **Use persistent authentication cookies by default** | When **Remember me** is shown, this is whether the box starts ticked. When **Remember me** is hidden, this decides for everyone whether they stay signed in after closing the browser. |
-| **Allow user to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
-| **Allow user to change their email address** | The same for **Email**. |
-| **Allow user to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. |
+| **Allow users to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
+| **Allow users to change their email address** | The same for **Email**. |
+| **Allow users to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. |
 | **Use site theme for login page** | Shows the login page in the site's theme instead of the admin theme. Requires an active site theme. |
 | **Disable local password login.** | Hides the user name and password form: people can only sign in with an external service. **Change password** disappears from the user menu. Before you tick it, make sure at least one administrator has linked an external account, or nobody can get into the admin. |
 
@@ -89,7 +89,7 @@ The login page then shows **Forgot your password?**. When the option is off, the
 | **Menu** | **Settings → Security → Change Email** |
 | **Feature** | **Users Change Email** (`OrchardCore.Users.ChangeEmail`) |
 
-Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change Email**, which changes the address right away. This is separate from **Allow user to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
+Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change Email**, which changes the address right away. This is separate from **Allow users to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
 
 ## Set up two-factor authentication
 

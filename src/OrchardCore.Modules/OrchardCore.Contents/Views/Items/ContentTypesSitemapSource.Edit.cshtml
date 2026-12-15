@@ -16,7 +16,7 @@
         <div class="form-check">
             <input asp-for="LimitItems" class="form-check-input content-types-sitemap-limit-items" />
             <label asp-for="LimitItems" class="form-check-label">@T["Limit items"]</label>
-            <span class="hint">@T["Limit the amount of content items to provide from this source. Note: Only one content type is selectable when this option is selected."]</span>
+            <span class="hint">@T["Limit the number of content items to provide from this source. Note: Only one content type is selectable when this option is selected."]</span>
         </div>
     </div>
 </div>
@@ -173,7 +173,7 @@
                                 <input asp-for="LimitedContentTypes[i].Take" class="form-control w-100" readonly="@notChecked" />
                             </div>
                         </div>
-                        <span class="hint">@T["Adjust quantity of content items in sitemap."]</span>
+                        <span class="hint">@T["Adjust the quantity of content items in the sitemap."]</span>
                     </div>
                 </div>
             </li>

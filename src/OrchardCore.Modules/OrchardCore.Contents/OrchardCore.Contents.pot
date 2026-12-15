@@ -763,7 +763,7 @@ msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
 msgctxt "OrchardCore.Contents.Views.ContentsAdminListSearch"
-msgid "A single value can be entered"
+msgid "A single value can be entered."
 msgstr ""
 
 #: Views/ContentsAdminListSearch.cshtml
@@ -997,7 +997,7 @@ msgstr ""
 
 #: Views/FullTextAspectSettings.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.FullTextAspectSettings.Edit"
-msgid "Check to include the body parts content in the full-text content."
+msgid "Check to include the body part's content in the full-text content."
 msgstr ""
 
 #: Views/FullTextAspectSettings.Edit.cshtml
@@ -1141,7 +1141,7 @@ msgstr ""
 #: Views/Items/AuditTrailContentEventData.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventData.SummaryAdmin"
-msgid "The {0} {1} was restored as {2}"
+msgid "The {0} {1} was restored as {2}."
 msgstr ""
 
 #. Format arguments: {0}: contentItem.ContentType; {1}: contentItem.DisplayText; {2}: eventName
@@ -1192,7 +1192,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailContentEventDiff.DetailAdmin.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.AuditTrailContentEventDiff.DetailAdmin"
-msgid "No previous content item available to diff against"
+msgid "No previous content item available to diff against."
 msgstr ""
 
 #: Views/Items/AuditTrailContentEventDiff.DetailAdmin.cshtml
@@ -1487,7 +1487,7 @@ msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
-msgid "Adjust quantity of content items in sitemap."
+msgid "Adjust the quantity of content items in the sitemap."
 msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
@@ -1507,7 +1507,7 @@ msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Contents.Views.Items.ContentTypesSitemapSource.Edit"
-msgid "Limit the amount of content items to provide from this source. Note: Only one content type is selectable when this option is selected."
+msgid "Limit the number of content items to provide from this source. Note: Only one content type is selectable when this option is selected."
 msgstr ""
 
 #: Views/Items/ContentTypesSitemapSource.Edit.cshtml

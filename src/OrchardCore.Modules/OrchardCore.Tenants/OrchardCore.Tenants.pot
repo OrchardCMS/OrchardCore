@@ -81,7 +81,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "The tenant '{0}' was removed, see the log file for more info."
+msgid "The tenant '{0}' was removed. See the log file for more info."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -187,14 +187,14 @@ msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "The tenant can't be setup."
+msgid "The tenant can't be set up."
 msgstr ""
 
 #. Format arguments: {0}: model.UserName
 #: Controllers/TenantApiController.cs
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "User name '{0}' is invalid, can only contain letters or digits."
+msgid "User name '{0}' is invalid and can only contain letters or digits."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
@@ -275,7 +275,7 @@ msgstr ""
 
 #: Services/TenantValidator.cs
 msgctxt "OrchardCore.Tenants.Services.TenantValidator"
-msgid "The URL prefix can not contain more than one segment."
+msgid "The URL prefix cannot contain more than one segment."
 msgstr ""
 
 #: Services/TenantValidator.cs
@@ -473,7 +473,7 @@ msgstr ""
 #: Views/FeatureProfileGeneral.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Views.FeatureProfileGeneral.Edit"
-msgid "The feature rules. Here is an example if a rule that would exclude '{0}' feature."
+msgid "The feature rules. Here is an example of a rule that would exclude '{0}' feature."
 msgstr ""
 
 #: Views/FeatureProfileGeneral.Edit.cshtml
@@ -563,7 +563,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Edit"
-msgid "(Optional) the description of the tenant to create."
+msgid "(Optional) The description of the tenant to create."
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Edit.cshtml
@@ -710,7 +710,7 @@ msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Edit"
-msgid "Select the name of tenant to setup."
+msgid "Select the name of the tenant to set up."
 msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Edit.cshtml
@@ -725,12 +725,12 @@ msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Thumbnail"
-msgid "Setup Tenant"
+msgid "Set up a tenant."
 msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Thumbnail"
-msgid "Setup a tenant."
+msgid "Setup Tenant"
 msgstr ""
 
 #: Views/Items/SetupTenantTaskAdministrator.Fields.Edit.cshtml

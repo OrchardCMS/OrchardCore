@@ -167,8 +167,8 @@ Open **Settings → Security → Registration** and the **External Authenticatio
 | Option | What it does |
 | --- | --- |
 | **Disable new external registration** | Only people who already have an account can sign in with a service. Others see *New registrations are disabled for this site.* |
-| **Do not ask username** | The person isn't asked for a user name; one is generated. |
-| **Do not ask email address** | The person isn't asked for an email when the service provides one. |
+| **Do not ask for a username** | The person isn't asked for a user name; one is generated. |
+| **Do not ask for an email address** | The person isn't asked for an email when the service provides one. |
 | **Do not create local password** | The person isn't asked for a password; they can only sign in with the service. |
 | **Use a script to generate userName based on external provider claims** | Builds the user name with a short script based on what the service returns. A script box and **Reset script** appear. This is usually written by a developer. |
 
@@ -180,7 +180,7 @@ Open **Settings → Security → User Login** and the **External Login** tab.
 
 | Option | What it does |
 | --- | --- |
-| **Use external provider for login.** | When only one service is set up, the login page sends people straight to it instead of showing the page. Configure the registration options above too. |
+| **Use an external provider for login** | When only one service is set up, the login page sends people straight to it instead of showing the page. Configure the registration options above too. |
 | **Use a script to set user roles, user claims and user properties based on external provider claims** | Runs a script at each external sign-in, for example to give the role *Editor* to people in a certain group of your identity provider. Usually written by a developer; **Reset script** restores the example. |
 
 To allow only external sign-in, tick **Disable local password login.** on the **General** tab of the same page, see [Login and registration](login-and-registration.md). Make sure at least one administrator has a linked account first.

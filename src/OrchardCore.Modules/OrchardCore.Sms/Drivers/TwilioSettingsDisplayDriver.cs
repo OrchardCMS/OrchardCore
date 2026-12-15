@@ -88,7 +88,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
         {
             if (hasChanges && smsSettings.DefaultProviderName == TwilioSmsProvider.TechnicalName)
             {
-                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."]);
+                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disabled and will remain disabled until you designate a new default provider."]);
 
                 smsSettings.DefaultProviderName = null;
 

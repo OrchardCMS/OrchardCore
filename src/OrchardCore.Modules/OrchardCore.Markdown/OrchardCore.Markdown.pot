@@ -54,12 +54,12 @@ msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Edit"
-msgid "The markdown text of the content item."
+msgid "The Markdown text of the content item."
 msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownBodyPart.Edit.cshtml
@@ -89,7 +89,7 @@ msgstr ""
 
 #: Views/MarkdownField-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownField-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml

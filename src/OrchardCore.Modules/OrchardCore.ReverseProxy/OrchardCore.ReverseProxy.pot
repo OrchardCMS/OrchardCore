@@ -23,7 +23,7 @@ msgstr ""
 
 #: Drivers/ReverseProxySettingsDisplayDriver.cs
 msgctxt "OrchardCore.ReverseProxy.Drivers.ReverseProxySettingsDisplayDriver"
-msgid "The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."
+msgid "The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."
 msgstr ""
 
 #: Permissions.cs
@@ -51,15 +51,15 @@ msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-For"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-For."
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-Host"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-Host."
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-Proto"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-Proto."
 msgstr ""

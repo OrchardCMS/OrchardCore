@@ -758,7 +758,7 @@ msgstr ""
 
 #: Views/ContentTypeParts.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.ContentTypeParts.Edit"
-msgid "Contains the fields for the current type"
+msgid "Contains the fields for the current type."
 msgstr ""
 
 #: Views/ContentTypeParts.Edit.cshtml
@@ -868,7 +868,7 @@ msgstr ""
 
 #: Views/CreatePartGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.CreatePartGeneral.Edit"
-msgid "Use no spaces or special characters. For example, \"MyCustomPart\""
+msgid "Use no spaces or special characters. For example, \"MyCustomPart\"."
 msgstr ""
 
 #: Views/CreateTypeGeneral.Edit.cshtml
@@ -898,12 +898,12 @@ msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
-msgid "Check to hide part from the GraphQL schema."
+msgid "Check to hide the part from the GraphQL schema."
 msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
-msgid "Check to prevent fields' names collisions in the GraphQL schema when they are collapsed."
+msgid "Check to prevent field name collisions in the GraphQL schema when they are collapsed."
 msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
@@ -918,7 +918,7 @@ msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypePartSettings.Edit"
-msgid "NB. Setting is collapsed by default, and cannot be overwritten."
+msgid "NB. This setting is collapsed by default and cannot be overwritten."
 msgstr ""
 
 #: Views/GraphQLContentTypePartSettings.Edit.cshtml
@@ -933,7 +933,7 @@ msgstr ""
 
 #: Views/GraphQLContentTypeSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.GraphQLContentTypeSettings.Edit"
-msgid "Check to hide type from the GraphQL schema."
+msgid "Check to hide the type from the GraphQL schema."
 msgstr ""
 
 #: Views/GraphQLContentTypeSettings.Edit.cshtml
@@ -988,12 +988,12 @@ msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
-msgid "A comma separated list of content part definitions to delete"
+msgid "A comma-separated list of content part definitions to delete."
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Edit"
-msgid "A comma separated list of content type definitions to delete"
+msgid "A comma-separated list of content type definitions to delete."
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Edit.cshtml

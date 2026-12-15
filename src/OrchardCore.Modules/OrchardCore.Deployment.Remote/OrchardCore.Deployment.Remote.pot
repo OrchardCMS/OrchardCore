@@ -38,16 +38,16 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceControlle
 msgid "Deployment executed successfully."
 msgstr ""
 
+#: Controllers/ImportRemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
+msgid "An unexpected error occurred while executing a deployment plan."
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', e.StepResult.Errors)
 #: Controllers/ImportRemoteInstanceController.cs
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
 msgid "The deployment plan failed with the following errors: {0}"
-msgstr ""
-
-#: Controllers/ImportRemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
-msgid "Unexpected error occurred while executing a deployment plan."
 msgstr ""
 
 #: Controllers/RemoteClientController.cs

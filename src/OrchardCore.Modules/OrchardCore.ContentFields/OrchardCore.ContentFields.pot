@@ -181,7 +181,7 @@ msgstr ""
 
 #: Drivers/YoutubeFieldDisplayDriver.cs
 msgctxt "OrchardCore.ContentFields.Drivers.YoutubeFieldDisplayDriver"
-msgid "The format of the URL is invalid"
+msgid "The format of the URL is invalid."
 msgstr ""
 
 #. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
@@ -425,7 +425,7 @@ msgstr ""
 
 #: Handlers/YoutubeFieldHandler.cs
 msgctxt "OrchardCore.ContentFields.Handlers.YoutubeFieldHandler"
-msgid "The format of the URL is invalid"
+msgid "The format of the URL is invalid."
 msgstr ""
 
 #: Services/ContentFieldsJSLocalizer.cs
@@ -598,7 +598,7 @@ msgstr ""
 
 #: Views/BooleanFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.BooleanFieldSettings.Edit"
-msgid "Default value is true"
+msgid "Default value is true."
 msgstr ""
 
 #: Views/BooleanFieldSettings.Edit.cshtml
@@ -720,7 +720,7 @@ msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.ContentPickerFieldSettings.Edit"
-msgid "The stereotypes of the content types that this field can contain. You may define multiple stereotypes using the comma (,) as a separator"
+msgid "The stereotypes of the content types that this field can contain. You may define multiple stereotypes using the comma (,) as a separator."
 msgstr ""
 
 #: Views/ContentPickerFieldSettings.Edit.cshtml
@@ -800,7 +800,7 @@ msgstr ""
 
 #: Views/HtmlField-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlField-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/HtmlFieldMonacoEditorSettings.Edit.cshtml
@@ -810,7 +810,7 @@ msgstr ""
 
 #: Views/HtmlFieldMonacoEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.HtmlFieldMonacoEditorSettings.Edit"
-msgid "Enter the editor options, language is always set to `html` when saved."
+msgid "Enter the editor options. The language is always set to `html` when saved."
 msgstr ""
 
 #: Views/HtmlFieldSettings.Edit.cshtml
@@ -1434,7 +1434,7 @@ msgstr ""
 
 #: Views/TimeFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TimeFieldSettings.Edit"
-msgid "For seconds use a divisor of 60 e.g. '15', for ms a decimal equal to a divisor of 1000 divided by 1000 e.g. '0.250'."
+msgid "For seconds, use a divisor of 60, e.g. '15'; for ms, a decimal equal to a divisor of 1000 divided by 1000, e.g. '0.250'."
 msgstr ""
 
 #: Views/TimeFieldSettings.Edit.cshtml
@@ -1459,7 +1459,7 @@ msgstr ""
 
 #: Views/TimeFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TimeFieldSettings.Edit"
-msgid "The step attribute of the time input allowing to edit seconds and ms."
+msgid "The step attribute of the time input, which allows editing seconds and milliseconds."
 msgstr ""
 
 #: Views/TimeFieldSettings.Edit.cshtml
@@ -1561,7 +1561,7 @@ msgstr ""
 
 #: Views/UserPickerFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentFields.Views.UserPickerFieldSettings.Edit"
-msgid "Whether to allow picker to display users from all roles."
+msgid "Whether to allow the picker to display users from all roles."
 msgstr ""
 
 #: Views/UserPickerFieldSettings.Edit.cshtml
@@ -1621,5 +1621,5 @@ msgstr ""
 
 #: ViewModels/EditYoutubeFieldViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "The field only accepts URLs"
+msgid "The field only accepts URLs."
 msgstr ""

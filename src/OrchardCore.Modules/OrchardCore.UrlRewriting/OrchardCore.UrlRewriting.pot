@@ -128,7 +128,7 @@ msgstr ""
 
 #: Recipes/UrlRewritingStep.cs
 msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
-msgid "Could not find rule source value. The rule will not be imported"
+msgid "Could not find rule source value. The rule will not be imported."
 msgstr ""
 
 #: Recipes/UrlRewritingStep.cs
@@ -204,7 +204,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Unable to sort the list. Try refreshing your page and try again."
+msgid "Unable to sort the list. Try refreshing your page and then try again."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -296,7 +296,7 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "When checked, the pattern will be case insensitive."
+msgid "When checked, the pattern will be case-insensitive."
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
@@ -336,7 +336,7 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "When checked, the pattern will be case insensitive."
+msgid "When checked, the pattern will be case-insensitive."
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml

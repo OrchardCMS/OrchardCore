@@ -28,7 +28,7 @@ The **HtmlBody** box (or an **HTML** field) uses one of these editors:
 | Editor | What you see |
 | --- | --- |
 | **Standard** | A code editor with colored HTML, for people who write HTML tags. |
-| **Wysiwyg editor** | A rich text editor with a toolbar: headings, bold, italic, links, lists, alignment and so on. What you see is close to the result. |
+| **WYSIWYG editor** | A rich text editor with a toolbar: headings, bold, italic, links, lists, alignment and so on. What you see is close to the result. |
 | **Trumbowyg editor** | The same rich text editor, with a toolbar the site builder can change. |
 | **Monaco editor** | An advanced code editor (the one used by Visual Studio Code), for HTML. |
 | **Multiline** | A plain text box. Only for **HTML** fields. |
@@ -48,7 +48,7 @@ The **MarkdownBody** box (or a **Markdown** field) uses one of these editors:
 | Editor | What you see |
 | --- | --- |
 | **Standard** | A plain text box where you type Markdown. |
-| **Wysiwyg editor** | A Markdown editor with a toolbar (**Bold**, **Italic**, **Strikethrough**, **Heading**, **Code**, **Quote**, **Create Link**, **Insert Shortcode**, **Insert Image**, lists, **Insert Table**, **Insert Horizontal Line**), a **Toggle Preview** button to see the result, **Toggle Side by Side** to write and see the result at the same time, and **Toggle Fullscreen**. **Markdown Guide** opens a help page on Markdown. |
+| **WYSIWYG editor** | A Markdown editor with a toolbar (**Bold**, **Italic**, **Strikethrough**, **Heading**, **Code**, **Quote**, **Create Link**, **Insert Shortcode**, **Insert Image**, lists, **Insert Table**, **Insert Horizontal Line**), a **Toggle Preview** button to see the result, **Toggle Side by Side** to write and see the result at the same time, and **Toggle Fullscreen**. **Markdown Guide** opens a help page on Markdown. |
 
 A few Markdown basics:
 
@@ -62,7 +62,7 @@ A few Markdown basics:
 
 ## Insert an image or other media
 
-In the rich text editors and the Markdown **Wysiwyg editor**:
+In the rich text editors and the Markdown **WYSIWYG editor**:
 
 1. Place the cursor where the image should go.
 2. Click **Insert Media** (in the HTML editors) or **Insert Image** (in the Markdown editor).
@@ -123,7 +123,7 @@ Which tags and attributes are allowed is set by your IT team, see the Technical 
 | **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **HTML** and **Markdown** fields | A help text shown under the box. |
 | **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
-| **Enter the editor options** | **Trumbowyg editor**, Markdown **Wysiwyg editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
+| **Enter the editor options** | **Trumbowyg editor**, Markdown **WYSIWYG editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |
 
 For the parts and fields of content types in general, see [Content types](content-types.md).

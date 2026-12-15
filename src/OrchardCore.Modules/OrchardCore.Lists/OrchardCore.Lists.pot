@@ -113,7 +113,7 @@ msgstr ""
 
 #: RemotePublishing/MetaWeblogHandler.cs
 msgctxt "OrchardCore.Lists.RemotePublishing.MetaWeblogHandler"
-msgid "The username or e-mail or password provided is incorrect."
+msgid "The username, e-mail or password provided is incorrect."
 msgstr ""
 
 #. Format arguments: {0}: extension
@@ -175,7 +175,7 @@ msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeThumbnail.cshtml
 msgctxt "OrchardCore.Lists.Views.Items.ListsAdminNode.Fields.TreeThumbnail"
-msgid "Adds links for list content items"
+msgid "Adds links for list content items."
 msgstr ""
 
 #: Views/Items/ListsAdminNode.Fields.TreeThumbnail.cshtml

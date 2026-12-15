@@ -474,7 +474,7 @@ public class MetaWeblogHandler : IXmlRpcHandler
     {
         if (!await _membershipService.CheckPasswordAsync(userName, password))
         {
-            throw new InvalidOperationException(S["The username or e-mail or password provided is incorrect."].Value);
+            throw new InvalidOperationException(S["The username, e-mail or password provided is incorrect."].Value);
         }
 
         var storeUser = await _membershipService.GetUserAsync(userName);

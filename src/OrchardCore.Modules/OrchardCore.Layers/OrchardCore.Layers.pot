@@ -75,7 +75,7 @@ msgstr ""
 
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
-msgid "Title is required field."
+msgid "Title is a required field."
 msgstr ""
 
 #: Drivers/LayerMetadataWelder.cs
@@ -226,14 +226,14 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">create a layer</a> before adding widgets"
+msgid "Please <a href=\"{0}\">create a layer</a> before adding widgets."
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = LayerSiteSettingsDisplayDriver.GroupId })
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">define the available zones</a> before adding widgets"
+msgid "Please <a href=\"{0}\">define the available zones</a> before adding widgets."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -371,7 +371,7 @@ msgstr ""
 #: Views/LayerSettings.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerSettings.Edit"
-msgid "A comma separated list of values, representing the available zones for <a href=\"{0}\">widgets</a>. Note that you'll need to render these zones in the layout template, as they do not automatically render."
+msgid "A comma-separated list of values, representing the available zones for <a href=\"{0}\">widgets</a>. Note that you'll need to render these zones in the layout template, as they do not automatically render."
 msgstr ""
 
 #: Views/LayerSettings.Edit.cshtml

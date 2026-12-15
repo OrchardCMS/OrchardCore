@@ -117,7 +117,7 @@ msgstr ""
 
 #: MediaPermissions.cs
 msgctxt "OrchardCore.Media.MediaPermissions"
-msgid "View others media content"
+msgid "View others' media content"
 msgstr ""
 
 #: MediaPermissions.cs

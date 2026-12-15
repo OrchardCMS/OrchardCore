@@ -766,7 +766,7 @@ public sealed class AdminController : Controller
                 _logger.LogWarning("The tenant '{TenantName}' was removed.", shellSettings.Name);
             }
 
-            await _notifier.SuccessAsync(H["The tenant '{0}' was removed, see the log file for more info.", shellSettings.Name]);
+            await _notifier.SuccessAsync(H["The tenant '{0}' was removed. See the log file for more info.", shellSettings.Name]);
         }
 
         return RedirectToAction(nameof(Index));

@@ -76,7 +76,7 @@ public sealed class SharedLinkManager : ISharedLinkManager
 
         if (recipients.Count == 0)
         {
-            throw new InvalidOperationException(S["A link is shared with one user of the site at least."]);
+            throw new InvalidOperationException(S["A link is shared with at least one user of the site."]);
         }
 
         var token = SharedLinkAccess.CreateToken();

@@ -251,7 +251,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTask.Fields.Edit"
-msgid "Please provide a comma separated list of user names. You may use Liquid syntax."
+msgid "Please provide a comma-separated list of user names. You may use Liquid syntax."
 msgstr ""
 
 #: Views/Items/NotifyUserTask.Fields.Edit.cshtml
@@ -386,7 +386,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Are you sure you to mark all notifications as read?"
+msgid "Are you sure you want to mark all notifications as read?"
 msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
@@ -566,7 +566,7 @@ msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "From the list above, you can sort the notification priority where the most important method is on the top."
+msgid "From the list above, you can sort the notification priority where the most important method is at the top."
 msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml

@@ -124,7 +124,7 @@ The same feature provides the file formats that the **Create a file** step write
 
 | Format | Notes |
 | --- | --- |
-| **CSV (comma separated values) (.csv)** | Opens in any spreadsheet. The delimiter is a comma unless you change it (type `tab` for tabs). Every column read from a CSV file is text. |
+| **CSV (comma-separated values) (.csv)** | Opens in any spreadsheet. The delimiter is a comma unless you change it (type `tab` for tabs). Every column read from a CSV file is text. |
 | **Excel workbook (.xlsx)** | Keeps numbers, dates and yes/no values as such. A workbook can hold several worksheets. A worksheet holds at most 1,048,576 rows, the limit of Excel; for more, use CSV or several worksheets. |
 | **JSON (.json)** | A list of objects, one per row. |
 | **JSON Lines (.jsonl)** | One object per line, suited to very large exports. |

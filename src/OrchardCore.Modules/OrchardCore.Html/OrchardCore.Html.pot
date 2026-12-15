@@ -59,7 +59,7 @@ msgstr ""
 
 #: Views/HtmlBodyPart-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Html.Views.HtmlBodyPart-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/HtmlBodyPart.Edit.cshtml
@@ -74,7 +74,7 @@ msgstr ""
 
 #: Views/HtmlBodyPartMonacoSettings.Edit.cshtml
 msgctxt "OrchardCore.Html.Views.HtmlBodyPartMonacoSettings.Edit"
-msgid "Enter the editor options, language is always set to `html` when saved."
+msgid "Enter the editor options. The language is always set to `html` when saved."
 msgstr ""
 
 #: Views/HtmlBodyPartSettings.Edit.cshtml

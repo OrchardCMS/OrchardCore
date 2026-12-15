@@ -118,7 +118,7 @@ msgstr ""
 
 #: Drivers/TwilioSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.TwilioSettingsDisplayDriver"
-msgid "You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."
+msgid "You have successfully disabled the default SMS provider. The SMS service is now disabled and will remain disabled until you designate a new default provider."
 msgstr ""
 
 #. Card name.
@@ -178,7 +178,7 @@ msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Optionally, set the send from phone number must include a country code. For example, +1 for United States. With Liquid support."
+msgid "Optionally, set the phone number to send from. It must include a country code. For example, +1 for the United States. With Liquid support."
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
@@ -188,7 +188,7 @@ msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States. With Liquid support."
+msgid "Phone number must include a country code. For example, +1 for the United States. With Liquid support."
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
@@ -223,7 +223,7 @@ msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.SmsTestGeneral.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
@@ -258,5 +258,5 @@ msgstr ""
 
 #: Views/TwilioSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.TwilioSettings.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""

@@ -28,7 +28,7 @@ msgstr ""
 
 #: ProblemDetailsApiControllerExtensions.cs
 msgctxt "Microsoft.AspNetCore.Mvc.ProblemDetailsApiLocalization"
-msgid "You do not have sufficient permissions to complete this request"
+msgid "You do not have sufficient permissions to complete this request."
 msgstr ""
 
 #. Plural noun for a menu, toolbar or column of commands on items, such as admin menus and background tasks; not workflow user-task action names.

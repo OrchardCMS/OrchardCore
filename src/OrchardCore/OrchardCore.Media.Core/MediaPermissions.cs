@@ -33,7 +33,7 @@ public static class MediaPermissions
 
     public static readonly Permission ViewRootMedia = new("ViewRootMediaContent", LocalizationSource.Create("View media content in the root folder", typeof(MediaPermissions)), new[] { ViewMedia });
 
-    public static readonly Permission ViewOthersMedia = new("ViewOthersMediaContent", LocalizationSource.Create("View others media content", typeof(MediaPermissions)), new[] { ManageMediaFolder });
+    public static readonly Permission ViewOthersMedia = new("ViewOthersMediaContent", LocalizationSource.Create("View others' media content", typeof(MediaPermissions)), new[] { ManageMediaFolder });
 
     public static readonly Permission ViewOwnMedia = new("ViewOwnMediaContent", LocalizationSource.Create("View own media content", typeof(MediaPermissions)), new[] { ViewOthersMedia });
 }

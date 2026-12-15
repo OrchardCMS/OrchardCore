@@ -221,7 +221,7 @@ msgstr ""
 
 #: Authentication/ViewModels/GoogleAuthenticationSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "ClientID key is required"
+msgid "ClientID key is required."
 msgstr ""
 
 #: Authentication/ViewModels/GoogleAuthenticationSettingsViewModel.cs
@@ -233,5 +233,5 @@ msgstr ""
 #: Authentication/ViewModels/GoogleAuthenticationSettingsViewModel.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "{0} key is required"
+msgid "{0} key is required."
 msgstr ""

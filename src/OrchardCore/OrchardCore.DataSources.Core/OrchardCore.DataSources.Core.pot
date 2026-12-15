@@ -152,7 +152,7 @@ msgstr ""
 
 #: Files/CsvDataFileFormat.cs
 msgctxt "OrchardCore.DataSources.Files.CsvDataFileFormat"
-msgid "CSV (comma separated values)"
+msgid "CSV (comma-separated values)"
 msgstr ""
 
 #: Files/ExcelDataFileFormat.cs

@@ -366,7 +366,7 @@ msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.GetUsersByRoleTask.Fields.Edit"
-msgid "The designated key name for storing the users' list in the workflow output. This key enables later access to the list within the workflow.With Liquid support."
+msgid "The designated key name for storing the users' list in the workflow output. This key enables later access to the list within the workflow. With Liquid support."
 msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Thumbnail.cshtml

@@ -39,7 +39,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Placement rules for \"{0}\" already exists. Please edit existing rule."
+msgid "Placement rules for \"{0}\" already exist. Please edit the existing rule."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -58,7 +58,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "The \"{0}\" placement have been saved."
+msgid "The \"{0}\" placement has been saved."
 msgstr ""
 
 #: Controllers/AdminController.cs

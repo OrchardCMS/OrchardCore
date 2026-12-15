@@ -33,7 +33,7 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Lucene.ContentsStartup"
-msgid "Create an Lucene index based on site contents."
+msgid "Create a Lucene index based on site contents."
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -55,7 +55,7 @@ msgstr ""
 
 #: Drivers/LuceneQueryDisplayDriver.cs
 msgctxt "OrchardCore.Lucene.Drivers.LuceneQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #: Shapes/LuceneContentPickerShapeProvider.cs
@@ -461,5 +461,5 @@ msgstr ""
 #: GraphQL/LuceneQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Queries.Lucene.GraphQL.Queries.LuceneQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} Query: {1}"
 msgstr ""

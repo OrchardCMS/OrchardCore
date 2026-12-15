@@ -130,7 +130,7 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 
 | Activity | What it does |
 | --- | --- |
-| **User Created Event**, **User Updated Event**, **User Deleted Event**, **User Enabled Event**, **User Disabled Event**, **User Confirmed Event**, **User Loggedin Event**, **User Loggedout Event** | Start when a user account is created, updated, deleted, enabled, disabled, confirms their email, signs in or signs out. |
+| **User Created Event**, **User Updated Event**, **User Deleted Event**, **User Enabled Event**, **User Disabled Event**, **User Confirmed Event**, **User Logged In Event**, **User Logged Out Event** | Start when a user account is created, updated, deleted, enabled, disabled, confirms their email, signs in or signs out. |
 | **Register User Task** | Creates a user account from form fields. Also needs **Email**. |
 | **Validate User Task** | Checks that the current visitor is signed in and has the given roles. |
 | **Assign User Role Task** | Adds a role to a user. |

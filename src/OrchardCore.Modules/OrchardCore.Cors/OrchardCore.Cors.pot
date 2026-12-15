@@ -25,7 +25,7 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Cors.Controllers.AdminController"
-msgid "The CORS settings have updated successfully."
+msgid "The CORS settings have been updated successfully."
 msgstr ""
 
 #: Startup.cs

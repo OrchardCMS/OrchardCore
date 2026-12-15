@@ -20,8 +20,8 @@
             <div class="ocat-end-offset">
             <div class="form-check">
                 <input type="checkbox" class="form-check-input" asp-for="UseCustomConfiguration" checked="@Model.UseCustomConfiguration" role="button" data-bs-toggle="collapse" data-bs-target="#Custom_AzureAI_Settings" aria-expanded="false" aria-controls="Custom_AzureAI_Settings" />
-                <label class="form-check-label" asp-for="UseCustomConfiguration">@T["Use custom Azure Search AI settings"]</label>
-                <span class="hint dashed">@T["Check to configure a custom Azure Search AI instance."]</span>
+                <label class="form-check-label" asp-for="UseCustomConfiguration">@T["Use custom Azure AI Search settings"]</label>
+                <span class="hint dashed">@T["Check to configure a custom Azure AI Search instance."]</span>
             </div>
             </div>
         </div>
@@ -58,7 +58,7 @@
         <div class="ocat-end">
         <input type="text" asp-for="IdentityClientId" class="form-control" />
         <span asp-validation-for="IdentityClientId"></span>
-        <span class="hint">@T["Leaving identity client ID blank will use system."]</span>
+        <span class="hint">@T["Leaving the identity client ID blank will use the system-assigned identity."]</span>
         </div>
     </div>
 </div>

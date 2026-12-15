@@ -23,7 +23,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
             {
                 // App layout
                 { "DropHere", S["Drop your file here"].Value },
-                { "DropTitle", S["Your files will be uploaded to the current folder when you drop them here"].Value },
+                { "DropTitle", S["Your files will be uploaded to the current folder when you drop them here."].Value },
                 { "UploadFiles", S["Upload files"].Value },
                 { "DeleteAll", localizerFactory.Localize(CommonLocalizationSources.Delete).Value },
                 { "DownloadAll", S["Download"].Value },
@@ -84,17 +84,17 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "PagerNextButton", S["Next"].Value },
                 { "PagerLastButton", S["Last"].Value },
                 // Error messages
-                { "Error", S["This file exceeds the maximum upload size"].Value },
+                { "Error", S["This file exceeds the maximum upload size."].Value },
                 { "ErrorMovingFile", S["Error moving file"].Value },
                 { "ErrorGetFolders", S["Error getting folders"].Value },
-                { "ErrorDeleteRootFolder", S["Cannot delete the root folder"].Value },
+                { "ErrorDeleteRootFolder", S["Cannot delete the root folder."].Value },
                 { "FailedDownload", S["Failed to download file"].Value },
                 // Authorization messages
                 { "MediaAuthFailed", S["Could not sign in to the Media API. The sign-in service at {0} could not be reached — check that OpenID Connect is enabled and the Media API bearer client is configured, or switch the Media API to Cookie authentication in the Media settings."].Value },
                 { "Unauthorized", S["Unauthorized"].Value },
-                { "UnauthorizedFile", S["You are not authorized to perform this action on this file"].Value },
-                { "UnauthorizedFiles", S["You are not authorized to perform this action on these files"].Value },
-                { "UnauthorizedFolder", S["You are not authorized to perform this action on this folder"].Value },
+                { "UnauthorizedFile", S["You are not authorized to perform this action on this file."].Value },
+                { "UnauthorizedFiles", S["You are not authorized to perform this action on these files."].Value },
+                { "UnauthorizedFolder", S["You are not authorized to perform this action on this folder."].Value },
                 // Success messages
                 { "Success", S["Success"].Value },
                 { "FilesMoved", S["File(s) moved successfully."].Value },
@@ -103,8 +103,8 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "ValidationError", S["Validation error"].Value },
                 { "ValidationErrorUploadFileExist", S["A file with this name already exists in the current folder."].Value },
                 { "ValidationFileExtensionRequired", S["Invalid file extension"].Value },
-                { "ValidationFilenameRequired", S["File name is required"].Value },
-                { "ValidationFolderRequired", S["A folder must be selected"].Value },
+                { "ValidationFilenameRequired", S["File name is required."].Value },
+                { "ValidationFolderRequired", S["A folder must be selected."].Value },
                 // Storage info popover
                 { "StorageInfo", S["Storage Info"].Value },
                 { "AvailableStorage", S["Available Storage"].Value },
@@ -134,7 +134,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocal
                 { "uploads", S["Uploads"].Value },
                 { "errors", S["Errors"].Value },
                 { "clearErrors", S["Clear errors"].Value },
-                { "fileTooLarge", S["This file exceeds the maximum upload size of {0}"].Value },
+                { "fileTooLarge", S["This file exceeds the maximum upload size of {0}."].Value },
                 { "selectMedia", S["Select Media"].Value },
                 { "loadingMediaBrowser", S["Loading media browser..."].Value },
             };

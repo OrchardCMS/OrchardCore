@@ -35,7 +35,7 @@ msgstr ""
 #: Handlers/DefaultIndexProfileHandler.cs
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Core.Handlers.DefaultIndexProfileHandler"
-msgid "The index full name is required. Unable to find a index name provider that with the provider name '{0}'."
+msgid "The index full name is required. Unable to find an index name provider with the provider name '{0}'."
 msgstr ""
 
 #: Handlers/DefaultIndexProfileHandler.cs
@@ -99,12 +99,12 @@ msgstr ""
 
 #: Recipes/CreateOrUpdateIndexProfileStep.cs
 msgctxt "OrchardCore.Indexing.Core.Recipes.CreateOrUpdateIndexProfileStep"
-msgid "Could not find provider value. The index will not be imported"
+msgid "Could not find provider value. The index will not be imported."
 msgstr ""
 
 #: Recipes/CreateOrUpdateIndexProfileStep.cs
 msgctxt "OrchardCore.Indexing.Core.Recipes.CreateOrUpdateIndexProfileStep"
-msgid "Could not find type value. The index will not be imported"
+msgid "Could not find type value. The index will not be imported."
 msgstr ""
 
 #. Format arguments: {0}: indexProfile.IndexName; {1}: providerName

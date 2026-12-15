@@ -101,14 +101,14 @@
                             @T["None"] - @T["Connect to server using insecure connection."]
                         </option>
                         <option value="@SmtpEncryptionMethod.SslTls" selected="@(SmtpEncryptionMethod.SslTls == Model.EncryptionMethod ? true : false)">
-                            @T["SSL/TLS"] - @T["Connect to server using SSL/TSL secure connection"]
+                            @T["SSL/TLS"] - @T["Connect to server using SSL/TLS secure connection"]
                         </option>
                         <option value="@SmtpEncryptionMethod.StartTls" selected="@(SmtpEncryptionMethod.StartTls == Model.EncryptionMethod ? true : false)">
                             @T["STARTTLS"] - @T["Connect to server using insecure connection and upgrade to secure using SSL/TLS"]
                         </option>
                     </select>
                     <span asp-validation-for="EncryptionMethod"></span>
-                    <span class="hint">@T["The encryption method used when connecting to mail server."]</span>
+                    <span class="hint">@T["The encryption method used when connecting to the mail server."]</span>
                 </div>
             </div>
 

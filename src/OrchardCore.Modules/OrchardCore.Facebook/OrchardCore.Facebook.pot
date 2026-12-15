@@ -167,7 +167,7 @@ msgstr ""
 #: Views/FacebookLoginSettings.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Facebook.Views.FacebookLoginSettings.Edit"
-msgid "<a href='{0}'>Meta Integration settings</a> must be configured in order to use the Login feature"
+msgid "<a href='{0}'>Meta Integration settings</a> must be configured in order to use the Login feature."
 msgstr ""
 
 #: Views/FacebookLoginSettings.Edit.cshtml
@@ -257,17 +257,17 @@ msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings-Sdk.Edit"
-msgid "AppId and Version are filled automatically. Check the <a target=\"_blank\" href=\"https://developers.facebook.com/docs/javascript/reference/FB.init/v3.2\">reference doc for the <code>FB.init</code></a> function for more info"
+msgid "AppId and Version are filled automatically. Check the <a target=\"_blank\" href=\"https://developers.facebook.com/docs/javascript/reference/FB.init/v3.2\">reference doc for the <code>FB.init</code></a> function for more info."
 msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings-Sdk.Edit"
-msgid "Determines which sdk js file to load. Default is sdk.js but you can change it as needed. Eg. to render the chat plugin use sdk/xfbml.customerchat.js and <a target=\"_blank\" href=\"https://developers.facebook.com/docs/messenger-platform/discovery/customer-chat-plugin#steps\">follow instructions</a>"
+msgid "Determines which SDK JavaScript file to load. The default is sdk.js, but you can change it as needed, e.g. to render the chat plugin use sdk/xfbml.customerchat.js and <a target=\"_blank\" href=\"https://developers.facebook.com/docs/messenger-platform/discovery/customer-chat-plugin#steps\">follow the instructions</a>."
 msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.FacebookSettings-Sdk.Edit"
-msgid "Determines which versions of the Graph API and any API dialogs or plugins are invoked. Default is v3.2"
+msgid "Determines which versions of the Graph API and any API dialogs or plugins are invoked. The default is v3.2."
 msgstr ""
 
 #: Views/FacebookSettings-Sdk.Edit.cshtml

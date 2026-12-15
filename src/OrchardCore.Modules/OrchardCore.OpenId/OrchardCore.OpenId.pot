@@ -8,12 +8,12 @@ msgstr ""
 
 #: ViewModels/OpenIdClientSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Authority is required"
+msgid "Authority is required."
 msgstr ""
 
 #: ViewModels/OpenIdClientSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "ClientId is required"
+msgid "ClientId is required."
 msgstr ""
 
 #: ViewModels/OpenIdClientSettingsViewModel.cs
@@ -38,7 +38,7 @@ msgstr ""
 #: ViewModels/OpenIdClientSettingsViewModel.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "{0} is required"
+msgid "{0} is required."
 msgstr ""
 
 #: ClientAdminMenu.cs
@@ -258,7 +258,7 @@ msgstr ""
 
 #: Services/OpenIdClientService.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdClientService"
-msgid "Unknown response type ."
+msgid "Unknown response type."
 msgstr ""
 
 #. Format arguments: {0}: "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"
@@ -420,7 +420,7 @@ msgstr ""
 
 #: Services/OpenIdValidationService.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdValidationService"
-msgid "No metatada address can be set when using another tenant."
+msgid "No metadata address can be set when using another tenant."
 msgstr ""
 
 #: Services/OpenIdValidationService.cs
@@ -493,7 +493,7 @@ msgstr ""
 
 #: Views/Access/Error.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Error"
-msgid "Ooooops, something went really bad! :("
+msgid "Oops, something went really wrong! :("
 msgstr ""
 
 #: Views/Access/Logout.cshtml
@@ -563,12 +563,12 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Ensure that the client application and OAuth or OIDC library being used supports PAR before enabling this option."
+msgid "Ensure that the client application and OAuth or OIDC library being used support PAR before enabling this option."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Ensure that the client application and OAuth or OIDC library being used supports PKCE before enabling this option."
+msgid "Ensure that the client application and OAuth or OIDC library being used support PKCE before enabling this option."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
@@ -608,12 +608,12 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Space delimited list of post-logout redirect URIs."
+msgid "Space-delimited list of post-logout redirect URIs."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationAuthorization.Edit"
-msgid "Space delimited list of redirect URIs."
+msgid "Space-delimited list of redirect URIs."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationAuthorization.Edit.cshtml
@@ -720,12 +720,12 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Click here to generate new value"
+msgid "Click here to generate a new value"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Click here toggle secret visibility"
+msgid "Click here to toggle secret visibility"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
@@ -740,7 +740,7 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legit client can exchange an authorization code or get a refresh token."
+msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legitimate client can exchange an authorization code or get a refresh token."
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
@@ -842,12 +842,12 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Space delimited list of post-logout redirect URIs."
+msgid "Space-delimited list of post-logout redirect URIs."
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationAuthorization.Edit"
-msgid "Space delimited list of redirect URIs."
+msgid "Space-delimited list of redirect URIs."
 msgstr ""
 
 #: Views/EditOpenIdApplicationAuthorization.Edit.cshtml
@@ -964,12 +964,12 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Click here to generate new value"
+msgid "Click here to generate a new value"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Click here toggle secret visibility"
+msgid "Click here to toggle secret visibility"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -984,7 +984,7 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legit client can exchange an authorization code or get a refresh token."
+msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legitimate client can exchange an authorization code or get a refresh token."
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -1484,7 +1484,7 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Certificates.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Certificates.Edit"
-msgid "You need to add a certificate to your server for setting up OpenID Connect module."
+msgid "You need to add a certificate to your server for setting up the OpenID Connect module."
 msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml

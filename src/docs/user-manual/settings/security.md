@@ -219,7 +219,7 @@ The **HTTPS** feature makes sure visitors use a secure connection (`https://`). 
 | --- | --- |
 | **Require HTTPS** | Sends every visitor who uses `http://` to the `https://` address. |
 | **HSTS mode** | HTTP Strict Transport Security tells browsers to always use `https://` for your site, even if someone types `http://`. **Disabled**, **Enabled**, or **From environment — enabled in Production, disabled otherwise**. |
-| **Require HTTPS permanent** | Uses a permanent redirect (308) instead of a temporary one (307) when sending visitors to `https://`. |
+| **Require HTTPS permanently** | Uses a permanent redirect (308) instead of a temporary one (307) when sending visitors to `https://`. |
 | **SSL port** | The port of the secure address. Leave it empty to let the site find it. |
 
 !!! warning "Use HSTS with care"

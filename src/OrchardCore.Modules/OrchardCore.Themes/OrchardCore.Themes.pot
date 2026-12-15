@@ -143,7 +143,7 @@ msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml
 msgctxt "OrchardCore.Themes.Views.AdminDashboardThemes"
-msgid "Install and configure current theme for your site."
+msgid "Install and configure the current theme for your site."
 msgstr ""
 
 #: Views/AdminDashboardThemes.cshtml

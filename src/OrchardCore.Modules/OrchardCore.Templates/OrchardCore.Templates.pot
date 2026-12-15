@@ -893,7 +893,7 @@ msgstr ""
 #: Views/TemplateInspector/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Templates.Views.TemplateInspector.Index"
-msgid "{0} has a template with this name, create a local template with this name"
+msgid "{0} has a template with this name. Create a local template with this name."
 msgstr ""
 
 #: Views/TemplateInspectorAction_SummaryAdmin.cshtml

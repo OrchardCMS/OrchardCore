@@ -65,14 +65,14 @@ msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name
 #: GraphQL/ElasticsearchQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Elasticsearch.GraphQL.Queries.ElasticsearchQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} Query: {1}"
 msgstr ""
 
 #: Views/Admin/IndexInfo.cshtml
@@ -94,7 +94,7 @@ msgstr ""
 
 #: Views/Admin/NotConfigured.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.NotConfigured"
-msgid "Elasticsearch is not configured"
+msgid "Elasticsearch is not configured."
 msgstr ""
 
 #. Format arguments: {0}: documentationUrl

@@ -30,7 +30,7 @@ msgstr ""
 
 #: GraphQL/BagPartQueryObjectType.cs
 msgctxt "OrchardCore.Flows.GraphQL.BagPartQueryObjectType"
-msgid "A BagPart allows to add content items directly within another content item"
+msgid "A BagPart allows adding content items directly within another content item."
 msgstr ""
 
 #: GraphQL/BagPartQueryObjectType.cs
@@ -65,7 +65,7 @@ msgstr ""
 
 #: GraphQL/FlowPartQueryObjectType.cs
 msgctxt "OrchardCore.Flows.GraphQL.FlowPartQueryObjectType"
-msgid "A FlowPart allows to add content items directly within another content item"
+msgid "A FlowPart allows adding content items directly within another content item."
 msgstr ""
 
 #: GraphQL/FlowPartQueryObjectType.cs
@@ -199,7 +199,7 @@ msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.BagPartSettings.Edit"
-msgid "The stereotypes of the content types that this bag can contain. You may define multiple stereotypes using the comma (,) as a separator"
+msgid "The stereotypes of the content types that this bag can contain. You may define multiple stereotypes using the comma (,) as a separator."
 msgstr ""
 
 #: Views/BagPartSettings.Edit.cshtml
@@ -390,7 +390,7 @@ msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Flows.Views.FlowPartSettings.Edit"
-msgid "Please choose an alignment"
+msgid "Please choose an alignment."
 msgstr ""
 
 #: Views/FlowPartSettings.Edit.cshtml

@@ -230,7 +230,7 @@ public sealed class AdminController : Controller
         if (viewModel.Creating && await _placementsManager.GetShapePlacementsAsync(viewModel.ShapeType) != null)
         {
             // Prevent overriding existing rules on creation.
-            await _notifier.WarningAsync(H["Placement rules for \"{0}\" already exists. Please edit existing rule.", viewModel.ShapeType]);
+            await _notifier.WarningAsync(H["Placement rules for \"{0}\" already exist. Please edit the existing rule.", viewModel.ShapeType]);
             return View(viewModel);
         }
 
@@ -254,7 +254,7 @@ public sealed class AdminController : Controller
                 await _placementsManager.UpdateShapePlacementsAsync(viewModel.ShapeType, placementNodes);
                 viewModel.Creating = false;
 
-                await _notifier.SuccessAsync(H["The \"{0}\" placement have been saved.", viewModel.ShapeType]);
+                await _notifier.SuccessAsync(H["The \"{0}\" placement has been saved.", viewModel.ShapeType]);
             }
             else
             {

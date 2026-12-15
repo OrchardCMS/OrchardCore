@@ -196,7 +196,7 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "PublishAnyway", S["Publish anyway"].Value },
             { "PublishWarningsMessage", S["The workflow has {0} warning(s):"].Value },
             { "RunningInstancesContinue", S["{0} running instance(s) keep running on the version they started on. New instances start on the new version."].Value },
-            { "PublishBlockedTitle", S["The workflow can't be published"].Value },
+            { "PublishBlockedTitle", S["The workflow can't be published."].Value },
             { "PublishBlockedMessage", S["Fix these {0} error(s) first:"].Value },
             { "Published", S["The workflow was published."].Value },
             { "PublishFailed", S["The workflow couldn't be published. Try again."].Value },

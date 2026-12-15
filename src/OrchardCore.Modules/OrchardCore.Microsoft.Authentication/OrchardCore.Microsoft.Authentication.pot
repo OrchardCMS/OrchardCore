@@ -9,7 +9,7 @@ msgstr ""
 #: ViewModels/AzureADSettingsViewModel.cs
 #: ViewModels/MicrosoftAccountSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Application ID is required"
+msgid "Application ID is required."
 msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
@@ -20,7 +20,7 @@ msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Tenant ID is required"
+msgid "Tenant ID is required."
 msgstr ""
 
 #: AdminMenuAAD.cs
@@ -86,27 +86,27 @@ msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "AppId is required"
+msgid "AppId is required."
 msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "DisplayName is required"
+msgid "DisplayName is required."
 msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "TenantId is required"
+msgid "TenantId is required."
 msgstr ""
 
 #: Services/MicrosoftAccountService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.MicrosoftAccountService"
-msgid "AppId is required"
+msgid "AppId is required."
 msgstr ""
 
 #: Services/MicrosoftAccountService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.MicrosoftAccountService"
-msgid "AppSecret is required"
+msgid "AppSecret is required."
 msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Edit.cshtml

@@ -10,10 +10,10 @@ public class OpenIdClientSettingsViewModel
 
     public bool TestingModeEnabled { get; set; }
 
-    [Required(ErrorMessage = "Authority is required")]
+    [Required(ErrorMessage = "Authority is required.")]
     public string Authority { get; set; }
 
-    [Required(ErrorMessage = "ClientId is required")]
+    [Required(ErrorMessage = "ClientId is required.")]
     public string ClientId { get; set; }
 
     public SecretInputViewModel ClientSecret { get; set; } = new();

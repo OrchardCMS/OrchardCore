@@ -482,7 +482,7 @@ msgstr ""
 
 #: Drivers/LiquidTaskDisplayDriver.cs
 msgctxt "OrchardCore.Workflows.Drivers.LiquidTaskDisplayDriver"
-msgid "Expression is required field."
+msgid "Expression is a required field."
 msgstr ""
 
 #: Drivers/SetOutputTaskDisplayDriver.cs
@@ -2208,7 +2208,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "The workflow can't be published"
+msgid "The workflow can't be published."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2914,7 +2914,7 @@ msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Summary"
-msgid "Adds all Workflow types"
+msgid "Adds all Workflow types."
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Summary.cshtml
@@ -3249,7 +3249,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Number of days to expire the token. 0 for the token to never expire"
+msgid "Number of days to expire the token. 0 for the token to never expire."
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3289,7 +3289,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Thumbnail"
-msgid "Executes when a HTTP request comes in that matches a given path."
+msgid "Executes when an HTTP request comes in that matches a given path."
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Thumbnail.cshtml
@@ -3431,7 +3431,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Thumbnail"
-msgid "Perform a HTTP request to a given URL."
+msgid "Perform an HTTP request to a given URL."
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Design.cshtml
@@ -3486,7 +3486,7 @@ msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Thumbnail"
-msgid "Write a HTTP response."
+msgid "Write an HTTP response."
 msgstr ""
 
 #. Format arguments: {0}: expression
@@ -3933,7 +3933,7 @@ msgstr ""
 
 #: Views/Items/UserTaskEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.UserTaskEvent.Fields.Thumbnail"
-msgid "Halt the workflow until the user executed an action on a content item."
+msgid "Halt the workflow until the user executes an action on a content item."
 msgstr ""
 
 #: Views/Items/UserTaskEvent.Fields.Thumbnail.cshtml
@@ -3992,75 +3992,75 @@ msgstr ""
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "You can use input('{0}') to get error information, contains the following attributes："
+msgid "You can use input('{0}') to get error information, which contains the following attributes:"
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityId)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Activity ID."
+msgid "{0}: Activity ID."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityTypeName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Activity Type Name."
+msgid "{0}: Activity Type Name."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.FaultMessage)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Contains error messages manually raised by workflow activity."
+msgid "{0}: Contains error messages manually raised by workflow activity."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ExceptionDetails)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Exception Details."
+msgid "{0}: Exception Details."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ErrorMessage)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Exception Information Summary."
+msgid "{0}: Exception Information Summary."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ExecutedActivityCount)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Executed activity count."
+msgid "{0}: Executed activity count."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityDisplayName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：The name of the activity."
+msgid "{0}: The name of the activity."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.WorkflowId)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Workflow ID."
+msgid "{0}: Workflow ID."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.WorkflowName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Workflow name."
+msgid "{0}: Workflow name."
 msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Thumbnail"
-msgid "Trigger and capture exception information when exception occurs in any other workflow."
+msgid "Trigger and capture exception information when an exception occurs in any other workflow."
 msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Thumbnail.cshtml
@@ -4395,12 +4395,12 @@ msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Invalid lock expiration value in the advanced tab"
+msgid "Invalid lock expiration value in the advanced tab."
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Invalid lock timeout value in the advanced tab"
+msgid "Invalid lock timeout value in the advanced tab."
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml

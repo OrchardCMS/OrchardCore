@@ -14,7 +14,7 @@
 </nav>
 
 <div>
-    <p>@T["To use an authenticator app go through the following steps:"]</p>
+    <p>@T["To use an authenticator app, go through the following steps:"]</p>
     <ol class="list">
         <li>
             <p>
@@ -43,7 +43,7 @@
                     <form id="send-code" method="post">
                         <div class="mb-3" asp-validation-class-for="Code">
                             <label asp-for="Code" class="form-label">@T["Verification code"]</label>
-                            <input asp-for="Code" class="form-control" autocomplete="off" placeholder="@T["Please enter the code"]" />
+                            <input asp-for="Code" class="form-control" autocomplete="off" placeholder="@T["Please enter the code."]" />
                             <span asp-validation-for="Code" class="text-danger"></span>
                         </div>
                         <button type="submit" class="w-100 btn btn-lg btn-primary">@T["Verify"]</button>

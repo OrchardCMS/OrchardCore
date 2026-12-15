@@ -24,7 +24,7 @@
     <label asp-for="DefaultAlignment" class="ocat-label">@T["What default alignment should be used?"]</label>
     <div class="ocat-end">
         <select asp-for="DefaultAlignment" class="form-select">
-            <option value="">@T["Please choose an alignment"]</option>
+            <option value="">@T["Please choose an alignment."]</option>
             @foreach (var alignment in Enum.GetValues(typeof(FlowAlignment)))
             {
                 IHtmlContent alignmentText = alignment switch

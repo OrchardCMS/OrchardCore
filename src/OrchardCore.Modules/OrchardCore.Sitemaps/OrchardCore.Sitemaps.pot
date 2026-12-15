@@ -73,7 +73,7 @@ msgstr ""
 
 #: Controllers/SitemapIndexController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
-msgid "Sitemap index created successfully"
+msgid "Sitemap index created successfully."
 msgstr ""
 
 #: Controllers/SitemapIndexController.cs
@@ -88,7 +88,7 @@ msgstr ""
 
 #: Controllers/SitemapIndexController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
-msgid "Sitemap index updated successfully"
+msgid "Sitemap index updated successfully."
 msgstr ""
 
 #: Controllers/SitemapIndexController.cs
@@ -355,7 +355,7 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
-msgid "The path to add to the sitemap. e.g. path/to/something"
+msgid "The path to add to the sitemap, e.g. path/to/something."
 msgstr ""
 
 #: Views/CustomPathSitemapSource.SummaryAdmin.cshtml

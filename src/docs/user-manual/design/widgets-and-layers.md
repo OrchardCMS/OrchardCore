@@ -141,7 +141,7 @@ To create your own widget type, create a content type and set its stereotype to 
 
 ## Put widgets inside a content item
 
-The **WidgetsList** part lets a single content item, such as a landing page, carry its own widgets in its own zones, without layers. Add the part to a content type (see [Content types](../content/content-types.md)) and set **Available widgets zones** in the part's settings, a comma-separated list such as `Header, Footer`.
+The **WidgetsList** part lets a single content item, such as a landing page, carry its own widgets in its own zones, without layers. Add the part to a content type (see [Content types](../content/content-types.md)) and set **Available widget zones** in the part's settings, a comma-separated list such as `Header, Footer`.
 
 On the content item's editor, each zone is a box with a **+** button (**Add widget**) that lists the widget types. Each added widget is a card you can expand or collapse, drag by its handle to reorder, insert another widget next to (**Insert Widget**), or remove with the trash button (*Are you sure you want to remove this item?*). The widgets are saved with the content item.
 

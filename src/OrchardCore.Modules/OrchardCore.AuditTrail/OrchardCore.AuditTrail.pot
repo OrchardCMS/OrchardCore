@@ -218,7 +218,7 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "A single value can be entered"
+msgid "A single value can be entered."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -257,7 +257,7 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Dates without a ISO 8601 UTC or time component will be parsed to the users timezone"
+msgid "Dates without an ISO 8601 UTC or time component will be parsed to the user's time zone."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -313,7 +313,7 @@ msgstr ""
 #: Views/AuditTrailAdminListSearch.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Matches dates greater than the current date minus one. {0} is also suported"
+msgid "Matches dates greater than the current date minus one. {0} is also supported."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml

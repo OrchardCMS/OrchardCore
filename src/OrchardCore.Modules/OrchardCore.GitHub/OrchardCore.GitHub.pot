@@ -94,7 +94,7 @@ msgstr ""
 
 #: ViewModels/GithubAuthenticationSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "API key is required"
+msgid "API key is required."
 msgstr ""
 
 #: ViewModels/GithubAuthenticationSettingsViewModel.cs

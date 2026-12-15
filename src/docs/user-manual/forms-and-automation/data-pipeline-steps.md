@@ -46,7 +46,7 @@ The **Filter rows** and **Add calculated fields** editors list the input fields 
 
 | Step | What it does and its key settings |
 | --- | --- |
-| **Create a file** | Writes the rows to a file. **Format** (required): **CSV (comma separated values) (.csv)**, **Excel workbook (.xlsx)**, **JSON (.json)**, **JSON Lines (.jsonl)**. **File name** without the extension (default `{PipelineName}-{Date:yyyyMMdd-HHmmss}`). **Start with a row of column names**, **Name the columns with the labels of the fields**, **CSV delimiter** (type `tab` for tabs), **Indent the JSON**. For a workbook, connect several steps to the input to write each one to its own worksheet, and name them in **Worksheet names**, one per line. |
+| **Create a file** | Writes the rows to a file. **Format** (required): **CSV (comma-separated values) (.csv)**, **Excel workbook (.xlsx)**, **JSON (.json)**, **JSON Lines (.jsonl)**. **File name** without the extension (default `{PipelineName}-{Date:yyyyMMdd-HHmmss}`). **Start with a row of column names**, **Name the columns with the labels of the fields**, **CSV delimiter** (type `tab` for tabs), **Indent the JSON**. For a workbook, connect several steps to the input to write each one to its own worksheet, and name them in **Worksheet names**, one per line. |
 | **Zip files** | Compresses every file it receives into one archive. **Archive name** without `.zip`. |
 
 ## Destinations

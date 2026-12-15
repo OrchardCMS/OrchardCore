@@ -40,10 +40,10 @@ msgstr ""
 
 #: Views/WidgetsPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsPartSettings.Edit"
-msgid "A comma separated list of values, representing the available zones for widgets."
+msgid "A comma-separated list of values, representing the available zones for widgets."
 msgstr ""
 
 #: Views/WidgetsPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsPartSettings.Edit"
-msgid "Available widgets zones"
+msgid "Available widget zones"
 msgstr ""

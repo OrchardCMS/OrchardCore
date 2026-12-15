@@ -274,7 +274,7 @@ msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "A link is shared with one user of the site at least."
+msgid "A link is shared with at least one user of the site."
 msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs

@@ -18,12 +18,12 @@ msgstr ""
 
 #: Drivers/AzureSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSettingsDisplayDriver"
-msgid "The phone number is a required."
+msgid "The phone number is required."
 msgstr ""
 
 #: Drivers/AzureSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSettingsDisplayDriver"
-msgid "You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."
+msgid "You have successfully disabled the default SMS provider. The SMS service is now disabled and will remain disabled until you designate a new default provider."
 msgstr ""
 
 #: Drivers/AzureSmsSecretMigrationDisplayDriver.cs
@@ -117,5 +117,5 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "The default phone number to use as a sender. Phone number must include a country code. For example, +1 for United States."
+msgid "The default phone number to use as a sender. The phone number must include a country code. For example, +1 for the United States."
 msgstr ""

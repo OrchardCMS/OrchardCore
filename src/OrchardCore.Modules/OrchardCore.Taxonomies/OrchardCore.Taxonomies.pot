@@ -84,7 +84,7 @@ msgstr ""
 #: Handlers/TaxonomyFieldHandler.cs
 #, csharp-format
 msgctxt "OrchardCore.Taxonomies.Handlers.TaxonomyFieldHandler"
-msgid "A value is required for '{0}'"
+msgid "A value is required for '{0}'."
 msgstr ""
 
 #: Permissions.cs
@@ -169,7 +169,7 @@ msgstr ""
 
 #: Views/TaxonomyContentsAdminListSettings.Edit.cshtml
 msgctxt "OrchardCore.Taxonomies.Views.TaxonomyContentsAdminListSettings.Edit"
-msgid "The taxonomies to filters in the contents list."
+msgid "The taxonomies to filter in the contents list."
 msgstr ""
 
 #: Views/TaxonomyField-Tags.DisplayOption.cshtml
@@ -289,7 +289,7 @@ msgstr ""
 
 #: Views/TaxonomyFieldTagsEditorSettings.Edit.cshtml
 msgctxt "OrchardCore.Taxonomies.Views.TaxonomyFieldTagsEditorSettings.Edit"
-msgid "Whether new tags can be created inline. Note: When creating tags inline only the display text term property will be set."
+msgid "Whether new tags can be created inline. Note: When creating tags inline, only the display text term property will be set."
 msgstr ""
 
 #. Format arguments: {0}: D[termContentType.DisplayName, "Content Types"]

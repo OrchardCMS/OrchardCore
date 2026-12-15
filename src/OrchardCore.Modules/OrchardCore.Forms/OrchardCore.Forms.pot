@@ -729,7 +729,7 @@ msgstr ""
 
 #: Views/Items/ValidationSummaryPart.Fields.Edit.cshtml
 msgctxt "OrchardCore.Forms.Views.Items.ValidationSummaryPart.Fields.Edit"
-msgid "When checked, model level errors will be visible otherwise all errors will be visible."
+msgid "When checked, model-level errors will be visible; otherwise, all errors will be visible."
 msgstr ""
 
 #: Workflows/Activities/AddModelValidationErrorTask.cs

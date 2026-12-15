@@ -8,12 +8,12 @@ msgstr ""
 
 #: Handlers/RewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.RewriteRuleHandler"
-msgid "Rule name is required"
+msgid "Rule name is required."
 msgstr ""
 
 #: Handlers/RewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.RewriteRuleHandler"
-msgid "Source name is required"
+msgid "Source name is required."
 msgstr ""
 
 #: Handlers/UrlRedirectRuleHandler.cs

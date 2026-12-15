@@ -8,12 +8,12 @@ msgstr ""
 
 #: ViewModels/TwitterSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "API key is required"
+msgid "API key is required."
 msgstr ""
 
 #: ViewModels/TwitterSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Access token is required"
+msgid "Access token is required."
 msgstr ""
 
 #: Signin/ViewModels/TwitterSigninSettingsViewModel.cs
@@ -83,22 +83,22 @@ msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "Access Token is required"
+msgid "Access Token is required."
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "ConsumerKey is required"
+msgid "ConsumerKey is required."
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "ConsumerSecret is required"
+msgid "ConsumerSecret is required."
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "The access token secret is required"
+msgid "The access token secret is required."
 msgstr ""
 
 #. Card name.

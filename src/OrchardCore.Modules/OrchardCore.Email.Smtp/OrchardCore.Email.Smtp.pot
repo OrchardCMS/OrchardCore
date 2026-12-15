@@ -96,7 +96,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Connect to server using SSL/TSL secure connection"
+msgid "Connect to server using SSL/TLS secure connection"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -231,7 +231,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The encryption method used when connecting to mail server."
+msgid "The encryption method used when connecting to the mail server."
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml

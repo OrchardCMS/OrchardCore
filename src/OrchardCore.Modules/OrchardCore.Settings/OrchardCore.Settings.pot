@@ -278,12 +278,12 @@ msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Whether a framework CDN is used for registered scripts and stylesheets, such as jQuery, or their local version"
+msgid "Whether a framework CDN is used for registered scripts and stylesheets, such as jQuery, or their local version."
 msgstr ""
 
 #: Views/Settings-Resources.Edit.cshtml
 msgctxt "OrchardCore.Settings.Views.Settings-Resources.Edit"
-msgid "Whether cache busting (append a version) is used for scripts and stylesheets"
+msgid "Whether cache busting (appending a version) is used for scripts and stylesheets."
 msgstr ""
 
 #: Views/Settings-Site.Edit.cshtml

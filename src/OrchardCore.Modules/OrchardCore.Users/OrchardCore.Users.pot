@@ -207,12 +207,12 @@ msgstr ""
 
 #: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
 msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
-msgid "An attempt to login failed because the user is locked out."
+msgid "An attempt to log in failed because the user is locked out."
 msgstr ""
 
 #: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
 msgctxt "OrchardCore.Users.AuditTrail.Services.UserAuditTrailEventConfiguration"
-msgid "An attempt to login failed."
+msgid "An attempt to log in failed."
 msgstr ""
 
 #: AuditTrail/Services/UserAuditTrailEventConfiguration.cs
@@ -304,7 +304,7 @@ msgstr ""
 
 #: Controllers/AccountController.cs
 msgctxt "OrchardCore.Users.Controllers.AccountController"
-msgid "The account is locked out"
+msgid "The account is locked out."
 msgstr ""
 
 #: Controllers/AccountController.cs
@@ -513,7 +513,7 @@ msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
 msgctxt "OrchardCore.Users.Controllers.ExternalAuthenticationsController"
-msgid "An error occurred in external provider."
+msgid "An error occurred in the external provider."
 msgstr ""
 
 #: Controllers/ExternalAuthenticationsController.cs
@@ -575,7 +575,7 @@ msgstr ""
 
 #: Controllers/PasskeyController.cs
 msgctxt "OrchardCore.Users.Controllers.PasskeyController"
-msgid "The account is locked out"
+msgid "The account is locked out."
 msgstr ""
 
 #: Controllers/PasskeyController.cs
@@ -650,7 +650,7 @@ msgstr ""
 
 #: Controllers/SmsAuthenticatorController.cs
 msgctxt "OrchardCore.Users.Controllers.SmsAuthenticatorController"
-msgid "We have successfully sent an verification code to your phone number. Please retrieve the code from your device."
+msgid "We have successfully sent a verification code to your phone number. Please retrieve the code from your device."
 msgstr ""
 
 #: Controllers/SmsAuthenticatorController.cs
@@ -680,6 +680,11 @@ msgstr ""
 
 #: Controllers/TwoFactorAuthenticationController.cs
 msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
+msgid "An unexpected error occurred while disabling two-factor authentication."
+msgstr ""
+
+#: Controllers/TwoFactorAuthenticationController.cs
+msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
 msgid "Cannot generate recovery codes for user because they do not have 2FA enabled."
 msgstr ""
 
@@ -700,17 +705,12 @@ msgstr ""
 
 #: Controllers/TwoFactorAuthenticationController.cs
 msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
-msgid "The account is locked out"
-msgstr ""
-
-#: Controllers/TwoFactorAuthenticationController.cs
-msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
 msgid "The account is locked out."
 msgstr ""
 
 #: Controllers/TwoFactorAuthenticationController.cs
 msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
-msgid "The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code."
+msgid "The current browser has been forgotten. When you log in again from this browser, you will be prompted for your 2FA code."
 msgstr ""
 
 #: Controllers/TwoFactorAuthenticationController.cs
@@ -741,11 +741,6 @@ msgstr ""
 #: Controllers/TwoFactorAuthenticationController.cs
 msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
 msgid "Unable to update preferences."
-msgstr ""
-
-#: Controllers/TwoFactorAuthenticationController.cs
-msgctxt "OrchardCore.Users.Controllers.TwoFactorAuthenticationController"
-msgid "Unexpected error occurred disabling two-factor authentication."
 msgstr ""
 
 #: Controllers/TwoFactorAuthenticationController.cs
@@ -782,7 +777,7 @@ msgstr ""
 
 #: Drivers/UserDisplayDriver.cs
 msgctxt "OrchardCore.Users.Drivers.UserDisplayDriver"
-msgid "A password is required"
+msgid "A password is required."
 msgstr ""
 
 #: Drivers/UserDisplayDriver.cs
@@ -1215,7 +1210,7 @@ msgstr ""
 
 #: Views/AuthenticatorApp/Index.cshtml
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Index"
-msgid "Please enter the code"
+msgid "Please enter the code."
 msgstr ""
 
 #. Format arguments: {0}: Model.SharedKey
@@ -1232,7 +1227,7 @@ msgstr ""
 
 #: Views/AuthenticatorApp/Index.cshtml
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Index"
-msgid "To use an authenticator app go through the following steps:"
+msgid "To use an authenticator app, go through the following steps:"
 msgstr ""
 
 #: Views/AuthenticatorApp/Index.cshtml
@@ -1252,7 +1247,7 @@ msgstr ""
 
 #: Views/AuthenticatorApp/Reset.cshtml
 msgctxt "OrchardCore.Users.Views.AuthenticatorApp.Reset"
-msgid "If you reset your authenticator key your authenticator app will not work until you reconfigure it."
+msgid "If you reset your authenticator key, your authenticator app will not work until you reconfigure it."
 msgstr ""
 
 #: Views/AuthenticatorApp/Reset.cshtml
@@ -1294,7 +1289,7 @@ msgstr ""
 
 #: Views/AuthenticatorAppValidation.cshtml
 msgctxt "OrchardCore.Users.Views.AuthenticatorAppValidation"
-msgid "Please use your authenticator app to obtain one-time verification code, and enter it below"
+msgid "Please use your authenticator app to obtain a one-time verification code, and enter it below."
 msgstr ""
 
 #: Views/ChangeEmail/ChangeEmailConfirmation.cshtml
@@ -1359,12 +1354,12 @@ msgstr ""
 
 #: Views/EmailAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.EmailAuthenticatorLoginSettings.Edit"
-msgid "The body to the email for sending the verification code. Liquid syntax is supported."
+msgid "The body of the email for sending the verification code. Liquid syntax is supported."
 msgstr ""
 
 #: Views/EmailAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.EmailAuthenticatorLoginSettings.Edit"
-msgid "The subject to the email for sending the verification code. Liquid syntax is supported."
+msgid "The subject of the email for sending the verification code. Liquid syntax is supported."
 msgstr ""
 
 #: Views/EmailAuthenticatorValidation.cshtml
@@ -1389,7 +1384,7 @@ msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
 msgctxt "OrchardCore.Users.Views.EmailConfirmation.ConfirmEmailSent"
-msgid "An email has been sent to you. Please click on the link it contains in order to have access on this site."
+msgid "An email has been sent to you. Please click the link it contains to access this site."
 msgstr ""
 
 #: Views/EmailConfirmation/ConfirmEmailSent.cshtml
@@ -1483,7 +1478,7 @@ msgstr ""
 #: Views/ExternalAuthentications/RegisterExternalLogin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.ExternalAuthentications.RegisterExternalLogin"
-msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill the form below and click the 'Register' button to complete the registration."
+msgid "You've successfully authenticated with <strong>{0}</strong>. Please fill out the form below and click the 'Register' button to complete the registration."
 msgstr ""
 
 #. Format arguments: {0}: nameof(IExternalLoginEventHandler)
@@ -1505,17 +1500,17 @@ msgstr ""
 
 #: Views/ExternalLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalLoginSettings.Edit"
-msgid "If only one external provider is defined, auto challenge the provider to login. You should also configure registration options"
+msgid "If only one external provider is defined, auto challenge the provider to log in. You should also configure registration options."
 msgstr ""
 
 #: Views/ExternalLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalLoginSettings.Edit"
-msgid "Use external provider for login."
+msgid "Use an external provider for login."
 msgstr ""
 
 #: Views/ExternalRegistrationSettings-Script.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalRegistrationSettings-Script.Edit"
-msgid "If selected, any IExternalLoginEventHandlers defined in modules are not triggered"
+msgid "If selected, any IExternalLoginEventHandlers defined in modules are not triggered."
 msgstr ""
 
 #: Views/ExternalRegistrationSettings-Script.Edit.cshtml
@@ -1535,12 +1530,12 @@ msgstr ""
 
 #: Views/ExternalRegistrationSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalRegistrationSettings.Edit"
-msgid "Do not ask email address"
+msgid "Do not ask for a username"
 msgstr ""
 
 #: Views/ExternalRegistrationSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.ExternalRegistrationSettings.Edit"
-msgid "Do not ask username"
+msgid "Do not ask for an email address"
 msgstr ""
 
 #: Views/ExternalRegistrationSettings.Edit.cshtml
@@ -1722,7 +1717,7 @@ msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.RegisterUserTask.Fields.Edit"
-msgid "The message to send. Access email confirmation URL with Workflow.Properties.EmailConfirmationUrl liquid property."
+msgid "The message to send. Access the email confirmation URL with the Workflow.Properties.EmailConfirmationUrl Liquid property."
 msgstr ""
 
 #: Views/Items/RegisterUserTask.Fields.Edit.cshtml
@@ -2112,22 +2107,22 @@ msgstr ""
 
 #: Views/LoginSettings-Account.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings-Account.Edit"
-msgid "Allow user to change their email address"
+msgid "Allow users to change their email address"
 msgstr ""
 
 #: Views/LoginSettings-Account.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings-Account.Edit"
-msgid "Allow user to change their phone number"
+msgid "Allow users to change their phone number"
 msgstr ""
 
 #: Views/LoginSettings-Account.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings-Account.Edit"
-msgid "Allow user to change their username"
+msgid "Allow users to change their username"
 msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings.Edit"
-msgid "Allow user to be remembered during login"
+msgid "Allow users to be remembered during login"
 msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
@@ -2157,12 +2152,12 @@ msgstr ""
 
 #: Views/LoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettings.Edit"
-msgid "When selected, users are not allowed to login with username/password. Make sure there is at least one admin with linked account"
+msgid "When selected, users are not allowed to log in with username/password. Make sure there is at least one admin with a linked account."
 msgstr ""
 
 #: Views/LoginSettingsRoles.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.LoginSettingsRoles.Edit"
-msgid "Require two-factor authentication specific roles"
+msgid "Require two-factor authentication for specific roles"
 msgstr ""
 
 #: Views/LoginSettingsRoles.Edit.cshtml
@@ -2232,7 +2227,7 @@ msgstr ""
 
 #: Views/RegistrationSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.RegistrationSettings.Edit"
-msgid "The users whose email address has not been confirmed will not be able to login or reset their password."
+msgid "The users whose email address has not been confirmed will not be able to log in or reset their password."
 msgstr ""
 
 #: Views/RegistrationSettings.Edit.cshtml
@@ -2342,7 +2337,7 @@ msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.Index"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""
 
 #: Views/SmsAuthenticator/Index.cshtml
@@ -2372,7 +2367,7 @@ msgstr ""
 
 #: Views/SmsAuthenticator/ValidateCode.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticator.ValidateCode"
-msgid "Please enter the code"
+msgid "Please enter the code."
 msgstr ""
 
 #: Views/SmsAuthenticator/ValidateCode.cshtml
@@ -2402,7 +2397,7 @@ msgstr ""
 
 #: Views/SmsAuthenticatorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.SmsAuthenticatorLoginSettings.Edit"
-msgid "The body to the message for sending the verification code. Liquid syntax is supported."
+msgid "The body of the message for sending the verification code. Liquid syntax is supported."
 msgstr ""
 
 #: Views/SmsAuthenticatorValidation.cshtml
@@ -2440,7 +2435,7 @@ msgstr ""
 
 #: Views/TemplateUserLostPassword.cshtml
 msgctxt "OrchardCore.Users.Views.TemplateUserLostPassword"
-msgid "If you did not request a password reset please ignore this email - your password will not be changed."
+msgid "If you did not request a password reset, please ignore this email. Your password will not be changed."
 msgstr ""
 
 #. Format arguments: {0}: count
@@ -2463,7 +2458,7 @@ msgstr ""
 #: Views/TemplateUserLostPassword.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Users.Views.TemplateUserLostPassword"
-msgid "To reset your password please click this link: <a href=\"{0}\">Reset Password</a>"
+msgid "To reset your password, please click this link: <a href=\"{0}\">Reset Password</a>"
 msgstr ""
 
 #: Views/TwoFactorAuthentication/DisableTwoFactorAuthentication.cshtml
@@ -2498,7 +2493,7 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/GenerateRecoveryCodes.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.GenerateRecoveryCodes"
-msgid "If you lose your device and don't have the recovery codes you will lose access to your account."
+msgid "If you lose your device and don't have the recovery codes, you will lose access to your account."
 msgstr ""
 
 #: Views/TwoFactorAuthentication/GenerateRecoveryCodes.cshtml
@@ -2528,7 +2523,7 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/LoginWithRecoveryCode.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.LoginWithRecoveryCode"
-msgid "You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at log in or disable 2FA and log in again."
+msgid "You have requested to log in with a recovery code. This login will not be remembered until you provide an authenticator app code at login or disable 2FA and log in again."
 msgstr ""
 
 #. Format arguments: {0}: url
@@ -2582,12 +2577,12 @@ msgstr ""
 
 #: Views/TwoFactorAuthentication/ShowRecoveryCodes.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.ShowRecoveryCodes"
-msgid "Any of the following codes can be used to login."
+msgid "Any of the following codes can be used to log in."
 msgstr ""
 
 #: Views/TwoFactorAuthentication/ShowRecoveryCodes.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorAuthentication.ShowRecoveryCodes"
-msgid "If you lose your device and don't have the recovery codes you will lose access to your account."
+msgid "If you lose your device and don't have the recovery codes, you will lose access to your account."
 msgstr ""
 
 #: Views/TwoFactorAuthentication/ShowRecoveryCodes.cshtml
@@ -2627,7 +2622,7 @@ msgstr ""
 
 #: Views/TwoFactorLoginSettings.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.TwoFactorLoginSettings.Edit"
-msgid "When selected, any user with enabled two-factor authentication authentication will be required to use it."
+msgid "When selected, any user with enabled two-factor authentication will be required to use it."
 msgstr ""
 
 #: Views/User.DetailAdmin.cshtml
@@ -2878,7 +2873,7 @@ msgstr ""
 
 #: Views/UserPhoneNumber.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.UserPhoneNumber.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""
 
 #: Views/UserPhoneNumber.Edit.cshtml
@@ -3199,7 +3194,7 @@ msgstr ""
 
 #: Views/UsersAdminListSearch.cshtml
 msgctxt "OrchardCore.Users.Views.UsersAdminListSearch"
-msgid "A single value can be entered"
+msgid "A single value can be entered."
 msgstr ""
 
 #: Views/UsersAdminListSearch.cshtml
@@ -3414,7 +3409,7 @@ msgstr ""
 
 #: Workflows/Activities/UserLoggedInEvent.cs
 msgctxt "OrchardCore.Users.Workflows.Activities.UserLoggedInEvent"
-msgid "User Loggedin Event"
+msgid "User Logged In Event"
 msgstr ""
 
 #: Workflows/Activities/UserLoggedOutEvent.cs
@@ -3429,7 +3424,7 @@ msgstr ""
 
 #: Workflows/Activities/UserLoggedOutEvent.cs
 msgctxt "OrchardCore.Users.Workflows.Activities.UserLoggedOutEvent"
-msgid "User Loggedout Event"
+msgid "User Logged Out Event"
 msgstr ""
 
 #: Workflows/Activities/UserUpdatedEvent.cs

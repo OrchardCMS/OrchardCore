@@ -18,7 +18,7 @@ msgstr ""
 
 #: Drivers/SecuritySettingsDisplayDriver.cs
 msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
-msgid "The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."
+msgid "The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."
 msgstr ""
 
 #: Startup.cs

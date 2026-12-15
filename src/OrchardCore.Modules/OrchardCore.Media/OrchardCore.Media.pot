@@ -192,54 +192,54 @@ msgstr ""
 
 #: Endpoints/Api/CopyMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot copy media because a file already exists with the same name"
+msgid "Cannot copy media because a file already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because a file already exists with the same name"
+msgid "Cannot create folder because a file already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because a folder already exists with the same name"
+msgid "Cannot create folder because a folder already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because the folder name contains invalid characters"
+msgid "Cannot create folder because the folder name contains invalid characters."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder inside a system folder"
+msgid "Cannot create folder inside a system folder."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete a system folder"
+msgid "Cannot delete a system folder."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete path because it is not a directory"
+msgid "Cannot delete path because it is not a directory."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete root media folder"
+msgid "Cannot delete root media folder."
 msgstr ""
 
 #: Endpoints/Api/MoveMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot move media because a file already exists with the same name"
+msgid "Cannot move media because a file already exists with the same name."
 msgstr ""
 
 #. Format arguments: {0}: string.Join(",", filesOnError)
 #: Endpoints/Api/MoveMediaListEndpoint.cs
 #, csharp-format
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Error when moving files. Maybe they already exist on the target folder? Files on error: {0}"
+msgid "Error when moving files. Maybe they already exist in the target folder? Files on error: {0}"
 msgstr ""
 
 #. Format arguments: {0}: extension, newExtension
@@ -479,7 +479,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "A folder must be selected"
+msgid "A folder must be selected."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -519,7 +519,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Cannot delete the root folder"
+msgid "Cannot delete the root folder."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -631,7 +631,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "File name is required"
+msgid "File name is required."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -824,16 +824,16 @@ msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "The file is already in this folder"
 msgstr ""
 
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "This file exceeds the maximum upload size"
-msgstr ""
-
 #. Format arguments: {0}
 #: Services/MediaJSLocalizer.cs
 #, csharp-format
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "This file exceeds the maximum upload size of {0}"
+msgid "This file exceeds the maximum upload size of {0}."
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "This file exceeds the maximum upload size."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -873,22 +873,22 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on these files"
+msgid "You are not authorized to perform this action on these files."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on this file"
+msgid "You are not authorized to perform this action on this file."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on this folder"
+msgid "You are not authorized to perform this action on this folder."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Your files will be uploaded to the current folder when you drop them here"
+msgid "Your files will be uploaded to the current folder when you drop them here."
 msgstr ""
 
 #: Settings/MediaFieldSettingsDriver.cs
@@ -1003,7 +1003,7 @@ msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Purge all the assets from the cache"
+msgid "Purge all the assets from the cache."
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
@@ -1053,7 +1053,7 @@ msgstr ""
 
 #: Views/MediaFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaFieldSettings.Edit"
-msgid "Whether a media is required."
+msgid "Whether a media item is required."
 msgstr ""
 
 #: Views/MediaFieldSettings.Edit.cshtml
@@ -1117,7 +1117,7 @@ msgstr ""
 
 #: Views/MediaOptionsAssets.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsAssets.DetailAdmin"
-msgid "The folder under AssetsPath used to store users own media assets."
+msgid "The folder under AssetsPath used to store users' own media assets."
 msgstr ""
 
 #: Views/MediaOptionsAssets.DetailAdmin.cshtml

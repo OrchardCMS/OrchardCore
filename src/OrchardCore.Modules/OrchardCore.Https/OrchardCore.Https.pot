@@ -63,7 +63,7 @@ msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "Require HTTPS permanent"
+msgid "Require HTTPS permanently"
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
@@ -73,12 +73,12 @@ msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "Specifies whether a permanent redirect, 308 Moved Permanently, should be used instead of a temporary redirect, 307 Found, when redirecting to HTTPS"
+msgid "Specifies whether a permanent redirect, 308 Moved Permanently, should be used instead of a temporary redirect, 307 Found, when redirecting to HTTPS."
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml
 msgctxt "OrchardCore.Https.Views.HttpsSettings.Edit"
-msgid "The SSL Port Number, leave empty to let the middleware try to determinate it."
+msgid "The SSL Port Number. Leave empty to let the middleware try to determine it."
 msgstr ""
 
 #: Views/HttpsSettings.Edit.cshtml

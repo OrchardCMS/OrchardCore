@@ -63,6 +63,16 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "An unexpected error occurred while importing the deployment package."
+msgstr ""
+
+#: Controllers/ImportController.cs
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "An unexpected error occurred while importing the recipe."
+msgstr ""
+
+#: Controllers/ImportController.cs
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "Deployment package imported."
 msgstr ""
 
@@ -91,16 +101,6 @@ msgstr ""
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The recipe is written in an incorrect JSON format."
-msgstr ""
-
-#: Controllers/ImportController.cs
-msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Unexpected error occurred while importing the deployment package."
-msgstr ""
-
-#: Controllers/ImportController.cs
-msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Unexpected error occurred while importing the recipe."
 msgstr ""
 
 #: Controllers/StepController.cs
@@ -207,12 +207,12 @@ msgstr ""
 
 #: Steps/JsonRecipeDeploymentStepDriver.cs
 msgctxt "OrchardCore.Deployment.Steps.JsonRecipeDeploymentStepDriver"
-msgid "Invalid JSON supplied"
+msgid "Invalid JSON supplied."
 msgstr ""
 
 #: Steps/JsonRecipeDeploymentStepDriver.cs
 msgctxt "OrchardCore.Deployment.Steps.JsonRecipeDeploymentStepDriver"
-msgid "The recipe must have a name property"
+msgid "The recipe must have a name property."
 msgstr ""
 
 #: Views/DeploymentPlan/Create.cshtml
@@ -544,12 +544,12 @@ msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStepMetadata.Fields.Edit"
-msgid "The recipe categories (comma separated values)."
+msgid "The recipe categories (comma-separated values)."
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStepMetadata.Fields.Edit"
-msgid "The recipe tags (comma separated values)."
+msgid "The recipe tags (comma-separated values)."
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml
@@ -559,7 +559,7 @@ msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStepMetadata.Fields.Edit"
-msgid "The recipe web site."
+msgid "The recipe website."
 msgstr ""
 
 #: Views/Items/RecipeFileDeploymentStepMetadata.Fields.Edit.cshtml

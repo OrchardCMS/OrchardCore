@@ -187,9 +187,9 @@ Let's create a new content type named `Blog Post` and add some necessary content
 You can notice an __Edit__ button in front of each content part. This lets us define some settings that might be available for each of them, only for this type.
 
 - On the `MarkdownBody` part, click __Edit__.
-- Select __`Wysiwyg editor`__ as the type of editor to use, then click __Save__:
+- Select __`WYSIWYG editor`__ as the type of editor to use, then click __Save__:
 
-![The MarkdownBody part settings of Blog Post, with the Wysiwyg editor.](images/edit-markdownbody.webp)
+![The MarkdownBody part settings of Blog Post, with the WYSIWYG editor.](images/edit-markdownbody.webp)
 
 The __Blog Post__ content type is ready to use.
 

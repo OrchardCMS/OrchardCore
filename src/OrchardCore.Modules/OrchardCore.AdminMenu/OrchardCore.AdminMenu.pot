@@ -253,7 +253,7 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "The URL of the link. A link will be shown only if it or one of their children have a URL. The URL will be relative to the root of the admin site"
+msgid "The URL of the link. A link will be shown only if it or one of its children has a URL. The URL will be relative to the root of the admin site."
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml

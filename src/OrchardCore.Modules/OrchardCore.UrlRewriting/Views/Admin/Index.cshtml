@@ -38,7 +38,7 @@
                 rows-data-checkbox-name="ruleIds"
                 rows-data-selected-text="@T["selected"].Value"
                 rows-data-sort-url="@Url.RouteUrl(SortRulesEndpoint.RouteName, new { area = "OrchardCore.UrlRewriting" })"
-                rows-data-sort-error-message="@T["Unable to sort the list. Try refreshing your page and try again."].Value"
+                rows-data-sort-error-message="@T["Unable to sort the list. Try refreshing your page and then try again."].Value"
                 bulk-actions="Model.Options.BulkActions"
                 empty-message="@T["<strong>Nothing here!</strong> There are no rewrite rules at the moment."]">
         <admin-list-list item-css-class="list-group-item" />

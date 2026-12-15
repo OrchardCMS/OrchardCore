@@ -76,7 +76,7 @@ A new account is enabled. Its email address is not confirmed, so it shows **Unco
 
 The page has the same fields as **Create User**, without the password. Keep in mind:
 
-- **User name**, **Email** and **Phone number** are greyed out unless the matching option is on in **Settings → Security → User Login** (**Allow user to change their username**, **Allow user to change their email address**, **Allow user to change their phone number**). This applies to administrators editing someone else too.
+- **User name**, **Email** and **Phone number** are greyed out unless the matching option is on in **Settings → Security → User Login** (**Allow users to change their username**, **Allow users to change their email address**, **Allow users to change their phone number**). This applies to administrators editing someone else too.
 - When you take roles away, the person's sessions end and they sign in again.
 - You can't take the **Administrator** role away from the only enabled administrator. The site warns *Cannot remove Administrator role from the only enabled administrator.*
 

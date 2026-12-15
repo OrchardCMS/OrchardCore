@@ -86,22 +86,22 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index were rebuilt."
+msgid "No indexes were rebuilt."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index were removed."
+msgid "No indexes were removed."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index were reset."
+msgid "No indexes were reset."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index were synchronized."
+msgid "No indexes were synchronized."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -184,7 +184,7 @@ msgstr ""
 
 #: Drivers/IndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
-msgid "The name is required field."
+msgid "The name is a required field."
 msgstr ""
 
 #: Drivers/IndexProfileDisplayDriver.cs
@@ -366,7 +366,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Your index will be forcing to delete, which might alter some services during the process. Continue?"
+msgid "Your index will be forcibly deleted, which might alter some services during the process. Continue?"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml

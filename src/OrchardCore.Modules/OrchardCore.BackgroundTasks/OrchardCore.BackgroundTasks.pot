@@ -504,12 +504,12 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Invalid lock expiration value in the advanced tab"
+msgid "Invalid lock expiration value in the advanced tab."
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Invalid lock timeout value in the advanced tab"
+msgid "Invalid lock timeout value in the advanced tab."
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
@@ -539,7 +539,7 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route URLs generation in the background."
+msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route URL generation in the background."
 msgstr ""
 
 #: Views/BackgroundTaskLocking.Edit.cshtml
