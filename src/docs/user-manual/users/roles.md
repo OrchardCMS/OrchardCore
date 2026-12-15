@@ -33,7 +33,7 @@ The grid layout shows the same information in **Name**, **Kind** and **Actions**
 1. Open **Access Control → Roles** and click **Add role**.
 2. On **Create Role**, type a **Name**. It is required, must be unique and can't contain `/`.
 3. Optionally type a **Description**, shown under the name in the list.
-4. Click **Save & Configure** to go straight to the permissions, or **Create** to go back to the list.
+4. Click **Save and configure** to go straight to the permissions, or **Create** to go back to the list.
 
 The site confirms *Role created successfully.* The name can't be changed later; to rename a role, create a new one and move the users.
 

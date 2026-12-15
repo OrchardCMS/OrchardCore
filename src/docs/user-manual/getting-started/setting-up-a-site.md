@@ -27,7 +27,7 @@ A tenant's setup page is protected by a secret link, so strangers can't set it u
 
 1. On the main site, open **Multi-Tenancy → Tenants**.
 2. Find the tenant. Its row shows **Uninitialized**.
-3. Click **Setup** in its row. You can also click **Create &amp; setup** when you add the tenant.
+3. Click **Setup** in its row. You can also click **Create and set up** when you add the tenant.
 
 The link works for 24 hours. When it expires, open the tenant list again to get a fresh link. Opening the tenant's address without the link shows a "not found" page.
 

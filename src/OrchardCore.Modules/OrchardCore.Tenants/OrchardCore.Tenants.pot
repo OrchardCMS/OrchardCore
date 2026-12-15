@@ -389,12 +389,12 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create &amp; Setup"
+msgid "Create Tenant"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create Tenant"
+msgid "Create and set up"
 msgstr ""
 
 #: Views/Admin/Create.cshtml

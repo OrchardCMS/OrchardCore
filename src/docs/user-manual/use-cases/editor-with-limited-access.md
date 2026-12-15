@@ -56,7 +56,7 @@ A group for the type appears in the role editor. See [Content types](../content/
 2. Click **Add role**.
 3. Type **Page Editor** in **Name**.
 4. Type a **Description**, such as *Edits and publishes pages only*.
-5. Click **Save & Configure** to open the role's permission editor.
+5. Click **Save and configure** to open the role's permission editor.
 6. Tick these permissions in the **Allow** column:
 
     | Group | Permission | Why |

@@ -69,7 +69,7 @@ To reorder terms or change their parent, drag a term up, down, or to the right u
 ## Add a Taxonomy field to a content type
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
-2. Click **Add field**, type a **Display name** (for example *Region*), pick **Taxonomy Field** and click **Save & Configure**.
+2. Click **Add field**, type a **Display name** (for example *Region*), pick **Taxonomy Field** and click **Save and configure**.
 3. Fill in the settings below and click **Save**.
 
 | Setting | What it does |

@@ -70,7 +70,7 @@ Use the buttons of each row, exactly as in the content items list: **Edit**, **V
 ## Make a content type a list
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type that should hold items (create a type for the items first if needed).
-2. Click **Add parts**, click **Add & Configure** on the **List** row.
+2. Click **Add parts**, click **Add and configure** on the **List** row.
 3. Fill in the settings below and click **Save**.
 
 | Setting | What it does |

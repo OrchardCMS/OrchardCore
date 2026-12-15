@@ -32,6 +32,7 @@ Keep the casing of acronyms, product names and technical terms in both casings: 
 
 - Write **API key**, **Link URL** and **Client ID**, never *Api key*, *Link Url* or *Client Id*.
 - Write **JavaScript**, never *Javascript*.
+- Write "and", never an ampersand (`&`, `&amp;`): `Save and configure`, not `Save & Configure`. A product or proper name that contains one is the only exception.
 - Leave placeholders (`{0}`), HTML and format strings as they are. In a Title Case string, a placeholder keeps its position: `Edit Content Type - {0}`.
 
 ## Naming other parts of the screen

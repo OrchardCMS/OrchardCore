@@ -124,7 +124,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Create"
-msgid "Save &amp; Configure"
+msgid "Save and configure"
 msgstr ""
 
 #: Views/Admin/Display.cshtml

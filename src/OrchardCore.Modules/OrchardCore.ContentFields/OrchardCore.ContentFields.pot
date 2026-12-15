@@ -213,7 +213,7 @@ msgstr ""
 
 #: GraphQL/Fields/ContentFieldsProvider.cs
 msgctxt "OrchardCore.ContentFields.GraphQL.Fields.ContentFieldsProvider"
-msgid "Date & time field"
+msgid "Date and time field"
 msgstr ""
 
 #: GraphQL/Fields/ContentFieldsProvider.cs

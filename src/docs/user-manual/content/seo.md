@@ -24,7 +24,7 @@ Search engine optimization (SEO) is about helping search engines and social netw
 ## Add SEO options to a content type
 
 1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
-2. Click **Add parts**, then **Add & Configure** on the **SeoMeta** row.
+2. Click **Add parts**, then **Add and configure** on the **SeoMeta** row.
 3. Tick the panels editors should see, then click **Save**.
 
 | Setting | What it does |

@@ -280,7 +280,7 @@ msgstr ""
 
 #: Views/AddPartsSelection.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.AddPartsSelection.Edit"
-msgid "Add &amp; configure"
+msgid "Add and configure"
 msgstr ""
 
 #: Views/AddPartsSelection.Edit.cshtml
@@ -346,7 +346,7 @@ msgstr ""
 
 #: Views/Admin/AddFieldTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddFieldTo"
-msgid "Save &amp; Configure"
+msgid "Save and configure"
 msgstr ""
 
 #: Views/Admin/AddPartsTo.cshtml
@@ -380,7 +380,7 @@ msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Admin.AddReusablePartTo"
-msgid "Save &amp; Configure"
+msgid "Save and configure"
 msgstr ""
 
 #: Views/Admin/AddReusablePartTo.cshtml

@@ -275,6 +275,7 @@ Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.
 - When a text names another part of the screen (a menu, tab, button, page, card, field, option, outcome or feature), write its exact on-screen text in single quotes, as `Display 'New' menu` or `Enable it on the 'Workflow' tab`, so a word like *New* isn't read as ordinary text. Quote only a name that appears on screen; a generic noun stays lowercase and unquoted (`the admin menu`, `the display name can't be empty`), and capitalizing it mid-sentence is wrong.
 - A whole sentence (hint, description, message) is always in sentence case and ends with a period. Labels, buttons, menu items and titles don't end with a period.
 - A menu item, its breadcrumb and the title of the page it opens use the same words.
+- Write "and", never an ampersand: `Save and configure`, not `Save & Configure` or `Save &amp; configure`. A product or proper name that contains one (`Q&A`) is the only exception.
 - Leave placeholders (`{0}`) and HTML in place.
 - Quote labels in the docs exactly as they appear on screen, e.g. **Add widget**, never "Add Widget". When you change the casing of a string, update the docs, tests and Playwright selectors that quote it, and regenerate the `.pot` files.
 

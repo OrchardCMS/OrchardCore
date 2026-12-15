@@ -35,7 +35,7 @@ No two tenants can have the same hostname and prefix.
 2. Type the **Name**.
 3. Fill in the **URL prefix**, the **Hostname**, or both.
 4. Optionally choose the **Recipe** and the database under **Database Presets**, so whoever sets up the tenant doesn't have to.
-5. Click **Create** to set the tenant up later, or **Create &amp; setup** to open its setup screen right away.
+5. Click **Create** to set the tenant up later, or **Create and set up** to open its setup screen right away.
 
 The tenant appears in the list as **Uninitialized** until someone completes its setup, see [Set up a tenant](#set-up-a-tenant).
 

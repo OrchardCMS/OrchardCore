@@ -77,7 +77,7 @@ Open **Design → Content Definition → Content Types** and click **Edit** on t
 ![The Add Parts screen](images/add-parts.webp)
 
 1. Open the type editor and click **Add parts** (under the list of parts).
-2. Tick each part you want and click **Add selected parts**. To add one part and set it up straight away, click **Add & Configure** on its row instead.
+2. Tick each part you want and click **Add selected parts**. To add one part and set it up straight away, click **Add and configure** on its row instead.
 
 The list shows only the parts the type doesn't have yet and that can be attached to types.
 
@@ -88,7 +88,7 @@ Some parts can be added more than once to the same type, each copy with its own 
 1. In the type editor, click **Add named part**.
 2. Type the **Display name** and the **Technical name** (it fills in by itself), and optionally a **Description**.
 3. Choose the part to add from the list.
-4. Click **Save**, or **Save & Configure** to open its settings.
+4. Click **Save**, or **Save and configure** to open its settings.
 
 Only parts marked **Reusable** are offered. When there are none, the screen says *There are no available named parts.*
 
@@ -99,7 +99,7 @@ Only parts marked **Reusable** are offered. When there are none, the screen says
 1. Open the type editor and click **Add field** (under the list of fields).
 2. Type the **Display name**, for example *Start date*. The **Technical name** fills in by itself.
 3. Pick the **Field type**, for example **Date Time Field**.
-4. Click **Save** to go back to the type, or **Save & Configure** to open the field's settings.
+4. Click **Save** to go back to the type, or **Save and configure** to open the field's settings.
 
 | Field | What it does |
 | --- | --- |
