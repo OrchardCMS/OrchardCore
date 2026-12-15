@@ -58,7 +58,7 @@ These are all the widgets the Forms feature adds. Each one is a widget, so you a
 | **Method** | **POST** (the default, for forms that send data) or **GET**. |
 | **EncType** | How the answers are packed when the method is POST. Keep `application/x-www-form-urlencoded`; choose `multipart/form-data` if the form has a file upload field. |
 | **Anti forgery token** | Checked by default. Adds a hidden security token, which the workflow checks to make sure the form came from your site. Keep it checked when a workflow receives the form. |
-| **Save form location** | Checked by default. Remembers the page the form was on, so a workflow can send the visitor back to it (with the **HTTP Redirect To Form Location Task**). |
+| **Save form location** | Checked by default. Remembers the page the form was on, so a workflow can send the visitor back to it (with the **HTTP Redirect to Form Location Task**). |
 
 Below the fields, the Form's own **Flow** holds the widgets of the form.
 
@@ -150,7 +150,7 @@ A workflow receives the form. The usual design is:
 3. **Validate Form Field Task**, one per required field: checks that the field isn't empty, with the **Field name** (the HTML Name) and the **Error message** to show.
 4. **Validate ReCaptcha Task**, if the form has a Re Captcha widget.
 5. **Validate Form Task**: goes on with **Valid** if no check failed, or **Invalid** otherwise.
-6. On **Invalid**: **HTTP Redirect To Form Location Task** (or **HTTP Redirect Task** with the page's URL) sends the visitor back to the form, which shows the errors and the values they typed.
+6. On **Invalid**: **HTTP Redirect to Form Location Task** (or **HTTP Redirect Task** with the page's URL) sends the visitor back to the form, which shows the errors and the values they typed.
 7. On **Valid**: **Email Task** (or **Create Content Task**, **Notify Specific Users Task**...), then **HTTP Redirect Task** to a thank-you page.
 
 In the workflow, read what the visitor typed with Liquid: `{{ Request.Form.Email }}` is the value of the field whose HTML Name is `Email`.
@@ -165,7 +165,7 @@ The [Workflows](workflows.md#example-email-the-site-owner-when-a-form-is-sent) p
 | **Add Model Validation Error Task** | Adds an error of your own to a field (**Key**, its HTML Name) with an **Error message**, for checks you make with other tasks. | **Done** |
 | **Validate Form Task** | Tells whether any check added an error. | **Valid**, **Invalid** |
 | **Validate ReCaptcha Task** | Checks the captcha answer; adds *Captcha validation failed. Try again.* when it's wrong. | **Done**, **Valid**, **Invalid** |
-| **HTTP Redirect To Form Location Task** | Sends the visitor back to the page the form was on (needs **Save form location** on the Form). Its **Form location key** matches the one of the Http Request Event when one workflow handles several forms; leave both empty otherwise. | **Done**, **Failed** |
+| **HTTP Redirect to Form Location Task** | Sends the visitor back to the page the form was on (needs **Save form location** on the Form). Its **Form location key** matches the one of the Http Request Event when one workflow handles several forms; leave both empty otherwise. | **Done**, **Failed** |
 
 ## Send a form somewhere else
 

@@ -507,7 +507,7 @@ msgstr ""
 
 #: Events/StartedByWorkflowEvent.cs
 msgctxt "OrchardCore.Workflows.Events.StartedByWorkflowEvent"
-msgid "Started By Workflow Event"
+msgid "Started by Workflow Event"
 msgstr ""
 
 #: Events/WorkflowFaultEvent.cs
@@ -3832,12 +3832,12 @@ msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Design.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.StartedByWorkflowEvent.Fields.Design"
-msgid "Started By Workflow"
+msgid "Started by Workflow"
 msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.StartedByWorkflowEvent.Fields.Thumbnail"
-msgid "Started By Workflow"
+msgid "Started by Workflow"
 msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Thumbnail.cshtml

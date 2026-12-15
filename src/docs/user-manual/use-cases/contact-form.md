@@ -157,11 +157,11 @@ Without checks, an empty form still sends you an email. To reject it and show er
 7. Add a **Validate Form Task**.
 8. Connect the **Done** outcome of the last check to **Validate Form Task**.
 9. Connect the **Valid** outcome of **Validate Form Task** to **Email Task**.
-10. Add an **HTTP Redirect To Form Location Task**.
-11. Connect the **Invalid** outcome of **Validate Form Task** to **HTTP Redirect To Form Location Task**.
+10. Add an **HTTP Redirect to Form Location Task**.
+11. Connect the **Invalid** outcome of **Validate Form Task** to **HTTP Redirect to Form Location Task**.
 12. Click **Publish**.
 
-The checks now run one after the other before the email is sent. **HTTP Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save form location** is for), where the **Validation Summary** widget lists the errors.
+The checks now run one after the other before the email is sent. **HTTP Redirect to Form Location Task** sends the visitor back to the page the form was on (that's what **Save form location** is for), where the **Validation Summary** widget lists the errors.
 
 To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in **Settings > Security > reCaptcha**. See [Security](../settings/security.md).
 

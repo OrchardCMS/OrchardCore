@@ -174,7 +174,7 @@ msgstr ""
 
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Export Content To Deployment Target"
+msgid "Export Content to Deployment Target"
 msgstr ""
 
 #. Card name.
@@ -411,7 +411,7 @@ msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
 msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetStartup"
-msgid "Exports the Export Content To Deployment Target settings."
+msgid "Exports the Export Content to Deployment Target settings."
 msgstr ""
 
 #: Startup.cs

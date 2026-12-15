@@ -24,7 +24,7 @@ public class StartedByWorkflowEvent : EventActivity, IActivityDescription
         S = localizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<StartedByWorkflowEvent>("Started By Workflow Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<StartedByWorkflowEvent>("Started by Workflow Event");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Primitives;
 

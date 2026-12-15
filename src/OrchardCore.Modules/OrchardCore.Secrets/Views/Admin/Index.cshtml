@@ -46,7 +46,7 @@
     <admin-list name="Secrets" context="Model.List"
                 empty-message="@(Model.Options.HasFilters
                     ? T["No results found."]
-                    : T["<strong>Nothing here!</strong> There are no secrets stored. Click 'Add Secret' to create one."])">
+                    : T["<strong>Nothing here!</strong> There are no secrets stored. Click 'Add secret' to create one."])">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             @if (canManage)

@@ -112,14 +112,14 @@ msgstr ""
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "The 'HTML Body' field does not contain a valid Liquid expression. Details: {0}"
+msgid "The 'HTML body' field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(' ', textBodyErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "The 'Text Body' field does not contain a valid Liquid expression. Details: {0}"
+msgid "The 'Text body' field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #. Format arguments: {0}: NotificationConstants.NotificationTypeLength

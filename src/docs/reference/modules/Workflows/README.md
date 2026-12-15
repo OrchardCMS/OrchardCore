@@ -289,7 +289,7 @@ A workflow can run another workflow as one of its activities, pass it values, an
 
 1. In the settings of the workflow to run, check **Usable as an activity**.
 2. In its **Variables** tab, mark the variables it takes as **Input**, and those it returns as **Output**.
-3. Make its start activity a **Started By Workflow** event. A workflow without one starts on its first start activity.
+3. Make its start activity a **Started by Workflow** event. A workflow without one starts on its first start activity.
 
 The workflows usable as an activity are listed in the **Workflows** category of the activities pane. Each one adds an **Execute Workflow** task that runs it. The task can also be added from the **Primitives** category, and its workflow selected in its editor. The task has these settings:
 

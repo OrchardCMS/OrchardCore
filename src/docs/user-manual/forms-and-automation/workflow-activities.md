@@ -66,7 +66,7 @@ Most need **HTTP Workflows Activities**.
 | **HTTP Request Task** | Calls a URL on another server, such as a web API. |
 | **HTTP Response Task** | Writes the response sent back to the caller. |
 | **HTTP Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
-| **HTTP Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
+| **HTTP Redirect to Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
 
 ## Messaging
 
@@ -94,7 +94,7 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 
 | Activity | What it does |
 | --- | --- |
-| **Started By Workflow Event** | Starts this workflow when another one runs it with **Execute Workflow Task**. |
+| **Started by Workflow Event** | Starts this workflow when another one runs it with **Execute Workflow Task**. |
 | **Execute Workflow Task** | Runs a workflow marked **Usable as an activity**, passes it inputs and gets its outputs. |
 | **Set Variable Task** | Stores a value in a **Variable**. |
 | **Set Property Task** | Stores a value in a property of the workflow. |

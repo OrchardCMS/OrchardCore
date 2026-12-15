@@ -121,7 +121,7 @@ See [Remote deployment](../administration/remote-deployment.md).
 
 ## Send single items from the content list
 
-With the **Export Content To Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
+With the **Export Content to Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
 
 ## Check that it works
 

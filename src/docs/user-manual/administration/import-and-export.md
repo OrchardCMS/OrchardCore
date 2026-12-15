@@ -59,7 +59,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 | **All Sitemaps** | Every sitemap. |
 | **Admin Menus** | Every custom admin menu. |
 | **All Shortcode Templates** | Every shortcode template. |
-| **Export Content To Deployment Target** | The content items chosen in the content list, see [Export content items from the content list](#export-content-items-from-the-content-list). |
+| **Export Content to Deployment Target** | The content items chosen in the content list, see [Export content items from the content list](#export-content-items-from-the-content-list). |
 
 **Export as setup recipe** writes the content so it can be used in a setup recipe. Links between content items, such as Content Picker, Taxonomy and Tags fields and list items, are lost and a developer has to fix them by hand, so leave it unticked for an ordinary copy.
 
@@ -156,16 +156,16 @@ Three features add export actions to **Content → Content Items**, see [Content
 
 ### Choose the plan used by Export to Deployment Target
 
-**Export to deployment target** runs a deployment plan that contains the **Export Content To Deployment Target** step, with the items you chose. Turning the feature on creates a plan named **Export content to deployment plan target** for this. You can add other steps to that plan, for example the content definitions.
+**Export to deployment target** runs a deployment plan that contains the **Export Content to Deployment Target** step, with the items you chose. Turning the feature on creates a plan named **Export content to deployment plan target** for this. You can add other steps to that plan, for example the content definitions.
 
 To use another plan:
 
-1. Create the plan and add the **Export Content To Deployment Target** step to it.
+1. Create the plan and add the **Export Content to Deployment Target** step to it.
 2. Open **Settings → Deployment targets**.
 3. Pick the plan in **Deployment Plan**.
 4. Click **Save**.
 
-If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export Content To Deployment Target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.
+If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export Content to Deployment Target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.
 
 !!! example "See it in practice"
     [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.

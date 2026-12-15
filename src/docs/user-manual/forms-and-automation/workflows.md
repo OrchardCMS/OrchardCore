@@ -74,7 +74,7 @@ The designer has a toolbar, the **Activities** list on the left, the canvas in t
 | **Versions** | Lists every published version: **View** it, **Compare** it with another, or **Restore** it into the draft. |
 | **Instances** | The runs of this workflow. |
 | **Export** | Downloads the published workflow (not the draft) as a file. |
-| **Run…** | Runs the published version now, for workflows that start with an **HTTP Request Event** or a **Started By Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
+| **Run…** | Runs the published version now, for workflows that start with an **HTTP Request Event** or a **Started by Workflow Event**. See [Run a workflow to test it](#run-a-workflow-to-test-it). |
 | **Discard draft** | Throws away every change since the last publish. |
 | **Publish** | Makes the draft the version new instances use. |
 
@@ -142,7 +142,7 @@ When a visitor sends the form, you get the email and they see the thank-you page
 
 **Run…** in the toolbar runs the published version, without waiting for the real event.
 
-- For a workflow that starts with **Started By Workflow Event**, fill in the values of its input variables.
+- For a workflow that starts with **Started by Workflow Event**, fill in the values of its input variables.
 - For a workflow that starts with an **HTTP Request Event**, the dialog sends a request as a browser would. It lists the **Query string parameters** and **Form fields** the workflow reads (such as `Name`), each with a value box. **Add a value** sends another one. For POST, choose **Form fields** or **JSON or text** for the body.
 
 Click **Run**. The **Result** shows the **Response** and the **Instance** status; **Open the instance** shows what it did.

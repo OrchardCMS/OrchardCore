@@ -20,8 +20,8 @@ internal static class ContentsLocalizationSources
     /// <summary>Gets the "Content types" text.</summary>
     public static readonly LocalizationSource ContentTypes = CommonLocalizationSources.ContentTypes;
 
-    /// <summary>Gets the "Export Content To Deployment Target" text.</summary>
-    public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export Content To Deployment Target", typeof(ContentsLocalizationSources));
+    /// <summary>Gets the "Export Content to Deployment Target" text.</summary>
+    public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export Content to Deployment Target", typeof(ContentsLocalizationSources));
 
     /// <summary>The "Content item info" card name.</summary>
     public static readonly LocalizationSource ContentItemInfo = LocalizationSource.Create("Content item info", typeof(ContentsLocalizationSources),

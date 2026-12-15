@@ -133,7 +133,7 @@ The **Actions** menu at the end of the row holds:
 | **Audit trail** | The **Audit trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
 | **View as JSON**, **Download as JSON** | The **View Or Download Content As JSON** feature is on and you have *Export Data*. | Shows or downloads the item in a technical format. With a draft, the menu offers the draft and the published version separately. |
 | **Add to deployment plan** | The **Add Content To Deployment Plan** feature is on. | Adds the item to a deployment plan, to copy it to another site. |
-| **Export to deployment target** | The **Export Content To Deployment Target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment targets**. |
+| **Export to deployment target** | The **Export Content to Deployment Target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment targets**. |
 
 The last three are for moving content between sites, see [Import and export](../administration/import-and-export.md).
 
