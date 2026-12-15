@@ -454,25 +454,20 @@ discardButton?.addEventListener("click", () => {
     render();
 });
 
-function escapeHtml(value: string) {
-    const element = document.createElement("span");
-    element.textContent = value;
-
-    return element.innerHTML;
-}
-
-function listHtml(title: string | undefined, ids: string[]) {
+// confirmDialog sets its texts as text, keeping the message's line breaks, so the list is plain text:
+// the heading, one feature per line, then a blank line.
+function listText(title: string | undefined, ids: string[]) {
     if (ids.length === 0) {
         return "";
     }
 
-    const items = ids
+    const names = ids
         .map((id) => nameOf(id))
         .sort((a, b) => a.localeCompare(b))
-        .map((name) => `<li>${escapeHtml(name)}</li>`)
-        .join("");
+        .map((name) => `• ${name}`)
+        .join("\n");
 
-    return `<span class="d-block fw-semibold">${escapeHtml(title ?? "")}</span><ul class="mb-3">${items}</ul>`;
+    return `${title ?? ""}\n${names}\n\n`;
 }
 
 let confirmed = false;
@@ -492,13 +487,10 @@ form?.addEventListener("submit", (e) => {
     const disabledIds = Array.from(currentChanges).filter(([, change]) => !change.enabled).map(([id]) => id);
 
     confirmDialog({
-        title: escapeHtml(text.confirmTitle ?? ""),
-        message:
-            listHtml(text.confirmEnable, enabledIds) +
-            listHtml(text.confirmDisable, disabledIds) +
-            `<span class="d-block text-body-secondary">${escapeHtml(text.confirmRestart ?? "")}</span>`,
-        okText: escapeHtml(text.confirmOk ?? ""),
-        cancelText: escapeHtml(text.confirmCancel ?? ""),
+        title: text.confirmTitle ?? "",
+        message: listText(text.confirmEnable, enabledIds) + listText(text.confirmDisable, disabledIds) + (text.confirmRestart ?? ""),
+        okText: text.confirmOk ?? "",
+        cancelText: text.confirmCancel ?? "",
         okClass: "btn-primary",
         cancelClass: "btn-secondary",
         callback: (response: boolean) => {
