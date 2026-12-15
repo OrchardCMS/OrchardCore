@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Elasticsearch.Core.Models;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Elasticsearch.ViewModels;
 
 namespace OrchardCore.Elasticsearch.Drivers;
@@ -15,16 +15,12 @@ public sealed class ContentPartFieldIndexSettingsDisplayDriver : ContentPartFiel
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public ContentPartFieldIndexSettingsDisplayDriver(
         IAuthorizationService authorizationService,
-        IHttpContextAccessor httpContextAccessor,
-        IStringLocalizer<ContentPartFieldIndexSettingsDisplayDriver> stringLocalizer)
+        IHttpContextAccessor httpContextAccessor)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ContentPartFieldDefinition contentPartFieldDefinition, BuildEditorContext context)
@@ -37,7 +33,7 @@ public sealed class ContentPartFieldIndexSettingsDisplayDriver : ContentPartFiel
         return Initialize<ElasticContentIndexSettingsViewModel>("ElasticContentIndexSettings_Edit", model =>
         {
             model.ElasticContentIndexSettings = contentPartFieldDefinition.GetSettings<ElasticContentIndexSettings>();
-        }).Location(l => l.Zone("Content", "10").Card(S["Indexing"], "40"));
+        }).Location(l => l.Zone("Content", "10").Card(ElasticsearchLocalizationSources.Indexing, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition contentPartFieldDefinition, UpdatePartFieldEditorContext context)

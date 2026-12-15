@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.Remote.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,13 +10,6 @@ namespace OrchardCore.Deployment.Remote.Drivers;
 /// </summary>
 internal sealed class EditRemoteClientDisplayDriver : DisplayDriver<EditRemoteClientViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public EditRemoteClientDisplayDriver(IStringLocalizer<EditRemoteClientDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EditRemoteClientViewModel model, BuildEditorContext context)
     {
         return Initialize<EditRemoteClientViewModel>("RemoteClientCredentials_Edit", m =>
@@ -25,7 +17,7 @@ internal sealed class EditRemoteClientDisplayDriver : DisplayDriver<EditRemoteCl
             m.Id = model.Id;
             m.ClientName = model.ClientName;
             m.ApiKey = model.ApiKey;
-        }).Location(l => l.Zone("Content", "1").Card(S["Credentials"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(DeploymentRemoteLocalizationSources.Credentials, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EditRemoteClientViewModel model, UpdateEditorContext context)

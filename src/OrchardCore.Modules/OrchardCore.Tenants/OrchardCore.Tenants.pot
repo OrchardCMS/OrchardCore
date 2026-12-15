@@ -212,21 +212,6 @@ msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
 msgid "You can only remove a 'Disabled' or an 'Uninitialized' tenant."
 msgstr ""
 
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "Features"
-msgstr ""
-
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "Setup presets"
-msgstr ""
-
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "URL"
-msgstr ""
-
 #: FeatureProfilesAdminMenu.cs
 msgctxt "OrchardCore.Tenants.FeatureProfilesAdminMenu"
 msgid "Feature Profiles"
@@ -350,6 +335,18 @@ msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The url prefix can not contain more than one segment."
 msgstr ""
 
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Administrator"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Database"
+msgstr ""
+
 #. Workflow outcome indicating that the activity disabled a tenant; not a current-state badge.
 #: TenantsLocalizationSources.cs
 msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
@@ -362,9 +359,27 @@ msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
 msgid "Enabled"
 msgstr ""
 
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Features"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Setup presets"
+msgstr ""
+
 #: TenantsLocalizationSources.cs
 msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
 msgid "Tenant"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "URL"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -1084,39 +1099,4 @@ msgstr ""
 #: Workflows/Activities/SetupTenantTask.cs
 msgctxt "OrchardCore.Tenants.Workflows.Activities.SetupTenantTask"
 msgid "Setup Tenant Task"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "Features"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "Setup presets"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "URL"
-msgstr ""
-
-#: Workflows/Drivers/DisableTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.DisableTenantTaskDisplayDriver"
-msgid "Tenant"
-msgstr ""
-
-#: Workflows/Drivers/EnableTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.EnableTenantTaskDisplayDriver"
-msgid "Tenant"
-msgstr ""
-
-#: Workflows/Drivers/SetupTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.SetupTenantTaskDisplayDriver"
-msgid "Administrator"
-msgstr ""
-
-#: Workflows/Drivers/SetupTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.SetupTenantTaskDisplayDriver"
-msgid "Database"
 msgstr ""

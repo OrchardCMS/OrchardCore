@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -14,16 +13,12 @@ public sealed class ExternalRegistrationSettingsDisplayDriver : SiteDisplayDrive
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     public ExternalRegistrationSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
-        IAuthorizationService authorizationService,
-        IStringLocalizer<ExternalRegistrationSettingsDisplayDriver> stringLocalizer)
+        IAuthorizationService authorizationService)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -40,10 +35,10 @@ public sealed class ExternalRegistrationSettingsDisplayDriver : SiteDisplayDrive
 
         return Combine(
             Initialize<ExternalRegistrationSettings>("ExternalRegistrationSettings_Edit", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5").Tab("External Authentication", "5").Card(S["Registration"], "10"))
+                .Location(l => l.Zone("Content", "5").Tab(UsersLocalizationSources.ExternalAuthentication, "5").Card(UsersLocalizationSources.Registration, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<ExternalRegistrationSettings>("ExternalRegistrationSettings_Edit__Script", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5.1").Tab("External Authentication", "5").Card(S["User name generation"], "20"))
+                .Location(l => l.Zone("Content", "5.1").Tab(UsersLocalizationSources.ExternalAuthentication, "5").Card(UsersLocalizationSources.UserNameGeneration, "20"))
                 .OnGroup(SettingsGroupId)
         );
     }

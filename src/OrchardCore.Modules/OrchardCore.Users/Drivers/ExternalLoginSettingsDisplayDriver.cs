@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -16,18 +15,14 @@ public sealed class ExternalLoginSettingsDisplayDriver : SiteDisplayDriver<Exter
     private readonly IAuthorizationService _authorizationService;
     private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
 
-    internal readonly IStringLocalizer S;
-
     public ExternalLoginSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IOptionsUpdateNotifier optionsUpdateNotifier,
-        IStringLocalizer<ExternalLoginSettingsDisplayDriver> stringLocalizer)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _optionsUpdateNotifier = optionsUpdateNotifier;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -37,11 +32,11 @@ public sealed class ExternalLoginSettingsDisplayDriver : SiteDisplayDriver<Exter
     {
         return Combine(
             Initialize<ExternalLoginSettings>("ExternalLoginSettings_Edit", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5").Tab("External Login", "10").Card(S["Login"], "10"))
+                .Location(l => l.Zone("Content", "5").Tab(UsersLocalizationSources.ExternalLogin, "10").Card(UsersLocalizationSources.Login, "10"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId),
             Initialize<ExternalLoginSettings>("ExternalLoginSettings_Edit__Script", model => PopulateViewModel(settings, model))
-                .Location(l => l.Zone("Content", "5.1").Tab("External Login", "10").Card(S["User synchronization"], "20"))
+                .Location(l => l.Zone("Content", "5.1").Tab(UsersLocalizationSources.ExternalLogin, "10").Card(UsersLocalizationSources.UserSynchronization, "20"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId)
         );

@@ -44,14 +44,15 @@ msgctxt "OrchardCore.Features.Controllers.AdminController"
 msgid "Uncategorized"
 msgstr ""
 
-#: Deployment/AllFeaturesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Features.Deployment.AllFeaturesDeploymentStepDriver"
-msgid "Features"
-msgstr ""
-
 #: FeaturesLocalizationSources.cs
 msgctxt "OrchardCore.Features.FeaturesLocalizationSources"
 msgid "All Features"
+msgstr ""
+
+#. Card name.
+#: FeaturesLocalizationSources.cs
+msgctxt "OrchardCore.Features.FeaturesLocalizationSources"
+msgid "Features"
 msgstr ""
 
 #. Format arguments: {0}: count; {1}: string.Join(", ", features.Select(f => f.Name ?? f.Id))

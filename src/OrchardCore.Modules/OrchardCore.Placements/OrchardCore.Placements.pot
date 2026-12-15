@@ -66,19 +66,21 @@ msgctxt "OrchardCore.Placements.Controllers.AdminController"
 msgid "The Shape type can't be empty."
 msgstr ""
 
-#: Deployment/PlacementsDeploymentStepDriver.cs
-msgctxt "OrchardCore.Placements.Deployment.PlacementsDeploymentStepDriver"
-msgid "Placements"
-msgstr ""
-
-#: Drivers/EditShapePlacementDisplayDriver.cs
-msgctxt "OrchardCore.Placements.Drivers.EditShapePlacementDisplayDriver"
-msgid "Placement"
-msgstr ""
-
 #: Permissions.cs
 msgctxt "OrchardCore.Placements.Permissions"
 msgid "Manage placements"
+msgstr ""
+
+#. Card name.
+#: PlacementsLocalizationSources.cs
+msgctxt "OrchardCore.Placements.PlacementsLocalizationSources"
+msgid "Placement"
+msgstr ""
+
+#. Card name.
+#: PlacementsLocalizationSources.cs
+msgctxt "OrchardCore.Placements.PlacementsLocalizationSources"
+msgid "Placements"
 msgstr ""
 
 #. Format arguments: {0}: displayName

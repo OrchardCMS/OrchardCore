@@ -11,8 +11,9 @@ msgctxt "OrchardCore.CustomSettings.CustomSettingsLocalizationSources"
 msgid "Custom Settings"
 msgstr ""
 
-#: Deployment/CustomSettingsDeploymentStepDriver.cs
-msgctxt "OrchardCore.CustomSettings.Deployment.CustomSettingsDeploymentStepDriver"
+#. Card name.
+#: CustomSettingsLocalizationSources.cs
+msgctxt "OrchardCore.CustomSettings.CustomSettingsLocalizationSources"
 msgid "Custom settings"
 msgstr ""
 
