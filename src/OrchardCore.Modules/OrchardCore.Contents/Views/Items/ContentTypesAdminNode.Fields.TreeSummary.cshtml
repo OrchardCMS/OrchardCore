@@ -1,5 +1,5 @@
 @model ShapeViewModel<ContentTypesAdminNode>
-@using OrchardCore.ContentManagement.Metadata.Models
+@using OrchardCore.ContentTypes
 @using OrchardCore.Localization.Data
 
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
@@ -8,8 +8,7 @@
 @{
     var contentTypes = await ContentDefinitionManager.ListTypeDefinitionsAsync();
 
-    var selectedContentTypes = contentTypes.Where(t => Model.Value.ContentTypes
-        .Any(e => string.Equals(t.Name, e.ContentTypeName, StringComparison.OrdinalIgnoreCase)));
+    var selectedContentTypes = contentTypes.Where(Model.Value.IncludesContentType);
 }
 
 <div class="@(Model.Value.Enabled ? "" : "disabled")">
@@ -24,7 +23,7 @@
         {
             foreach (var contentType in selectedContentTypes)
             {
-                <span class="badge ta-badge">@D[contentType.Name, "Content Types"]</span>
+                <span class="badge ta-badge">@D[contentType.DisplayName, DataLocalizationContext.ContentType]</span>
             }
         }
         else

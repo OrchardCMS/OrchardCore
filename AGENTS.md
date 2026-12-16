@@ -329,6 +329,7 @@ dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true
 - Build the whole solution, not a single project: moving a string between projects changes the templates of both.
 - Regenerate after merging the base branch too, since strings merged from either side can leave a template out of date.
 - The `Localization` CI job runs the same build in Release and fails when a `.pot` file changes, so run it before pushing.
+- When a change adds, renames or removes a content type, a content field or an admin menu item that a setup recipe creates, or another data string a fresh site lists in Data Localization, regenerate `src/OrchardCore.Modules/OrchardCore.DataLocalization/OrchardCore.DataTranslations.pot`, the template of the default translations of data strings: run `dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Template_SetupRecipes_ListsTheirDataStrings"` with `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true`, and commit the template. The same test fails in CI when it is out of date.
 
 ## Database Patterns
 

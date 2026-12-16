@@ -1,0 +1,377 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.DataTranslations\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus"
+msgid "Admin menus"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Article"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Blog"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Content"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Content Items"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Main Menu"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Page"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Admin Menus:Admin menus"
+msgid "Taxonomy"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:Article"
+msgid "Banner Image"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:Article"
+msgid "Subtitle"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Fields:Blockquote"
+msgid "Quote"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:Blog"
+msgid "Banner Image"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:BlogPost"
+msgid "Banner Image"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:BlogPost"
+msgid "Category"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:BlogPost"
+msgid "Subtitle"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:BlogPost"
+msgid "Tags"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Fields:Category"
+msgid "Icon"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Client"
+msgid "Logo"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Client"
+msgid "Url"
+msgstr ""
+
+#. Setup recipes: Agency, Blank, Blog, Headless
+msgctxt "data:Content Fields:ContentMenuItemPart"
+msgid "Selected Content Item"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Fields:Image"
+msgid "Caption"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Fields:Image"
+msgid "Image"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Milestone"
+msgid "Date"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Milestone"
+msgid "Image"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Fields:Paragraph"
+msgid "Content"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Project"
+msgid "Category"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Project"
+msgid "Image"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Fields:RawHtml"
+msgid "Content"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Fields:Register"
+msgid "Button"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Fields:Register"
+msgid "InputFieldName"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Fields:Register"
+msgid "Placeholder"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:Service"
+msgid "Icon Class"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Fields:SocialIcon"
+msgid "Icon Class"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Fields:SocialIcon"
+msgid "Social Site Url"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:TeamMember"
+msgid "Facebook"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:TeamMember"
+msgid "LinkedIn"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:TeamMember"
+msgid "Occupation"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:TeamMember"
+msgid "Picture"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Fields:TeamMember"
+msgid "Twitter"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Article"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Types"
+msgid "Blockquote"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Blog"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Blog Post"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Button"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Category"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Client"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Coming Soon"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Types"
+msgid "Container"
+msgstr ""
+
+#. Setup recipes: Agency, Blank, Blog, Headless
+msgctxt "data:Content Types"
+msgid "Content Menu Item"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Form"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Html"
+msgstr ""
+
+#. Setup recipes: Agency, Blank, Blog, Headless
+msgctxt "data:Content Types"
+msgid "Html Menu Item"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Types"
+msgid "Image"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Input"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Label"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Landing Page"
+msgstr ""
+
+#. Setup recipes: Agency, Blank, Blog, Headless
+msgctxt "data:Content Types"
+msgid "Link Menu Item"
+msgstr ""
+
+#. Setup recipes: Agency, Blank, Blog, Headless
+msgctxt "data:Content Types"
+msgid "Menu"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Milestone"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Types"
+msgid "Page"
+msgstr ""
+
+#. Setup recipes: Agency, Blog
+msgctxt "data:Content Types"
+msgid "Paragraph"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Project"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Raw Html"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Re Captcha"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Register"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Select"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Service"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Social Icon"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Tag"
+msgstr ""
+
+#. Setup recipes: Blog
+msgctxt "data:Content Types"
+msgid "Taxonomy"
+msgstr ""
+
+#. Setup recipes: Agency
+msgctxt "data:Content Types"
+msgid "Team Member"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Text Area"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Validation"
+msgstr ""
+
+#. Setup recipes: ComingSoon
+msgctxt "data:Content Types"
+msgid "Validation Summary"
+msgstr ""
