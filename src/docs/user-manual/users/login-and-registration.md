@@ -16,7 +16,7 @@ These settings decide what people meet on the login page: whether they can stay 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → User Login**, **Registration**, **Reset Password**, **Change Email** |
+| **Menu** | **Settings → Security → User login**, **Registration**, **Reset password**, **Change email** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`), plus the features named in each section |
 
@@ -27,19 +27,19 @@ These settings decide what people meet on the login page: whether they can stay 
 
 ![The User Login settings](images/user-login-settings.webp)
 
-1. Open **Settings → Security → User Login**.
+1. Open **Settings → Security → User login**.
 2. Change the options on the **General** tab (see the table).
 3. Click **Save**.
 
-The page has more tabs when features add them: **Two-Factor Authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External Login** (see [External sign-in](external-sign-in.md)).
+The page has more tabs when features add them: **Two-factor authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External Login** (see [External sign-in](external-sign-in.md)).
 
 | Option | What it does |
 | --- | --- |
-| **Allow user to be remembered during login** | Shows the **Remember me** box on the login page, so people can stay signed in after closing the browser. |
+| **Allow users to be remembered during login** | Shows the **Remember me** box on the login page, so people can stay signed in after closing the browser. |
 | **Use persistent authentication cookies by default** | When **Remember me** is shown, this is whether the box starts ticked. When **Remember me** is hidden, this decides for everyone whether they stay signed in after closing the browser. |
-| **Allow user to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
-| **Allow user to change their email address** | The same for **Email**. |
-| **Allow user to change their phone number** | The same for **Phone Number**. It also lets people change the number they use for SMS two-factor codes. |
+| **Allow users to change their username** | Lets people change their **User name** on their profile. Also unlocks the box when an administrator edits someone else's account. |
+| **Allow users to change their email address** | The same for **Email**. |
+| **Allow users to change their phone number** | The same for **Phone number**. It also lets people change the number they use for SMS two-factor codes. |
 | **Use site theme for login page** | Shows the login page in the site's theme instead of the admin theme. Requires an active site theme. |
 | **Disable local password login.** | Hides the user name and password form: people can only sign in with an external service. **Change password** disappears from the user menu. Before you tick it, make sure at least one administrator has linked an external account, or nobody can get into the admin. |
 
@@ -56,7 +56,7 @@ Self-registration is open as soon as the **Users Registration** feature (`Orchar
 | Option | What it does |
 | --- | --- |
 | **Users must verify their email address** | New accounts must click the link in a confirmation email before they can sign in. Ticking it shows a warning: *The users whose email address has not been confirmed will not be able to login or reset their password.* This applies to every account with an unconfirmed address, including accounts you create in the admin. |
-| **Users must be approved before they can log in** | New accounts are created disabled. The person sees **User Registration Pending** until an administrator enables the account in [Users](users.md). |
+| **Users must be approved before they can log in** | New accounts are created disabled. The person sees **User registration pending** until an administrator enables the account in [Users](users.md). |
 | **Use site theme for registration page** | Shows the registration page in the site's theme. Requires an active site theme. |
 
 People who register get no role. Give them the roles they need in [Users](users.md), or add permissions to the **Authenticated** role if every account should have them.
@@ -72,10 +72,10 @@ The **External Authentication** tab on the same page holds the rules for people 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → Reset Password** |
+| **Menu** | **Settings → Security → Reset password** |
 | **Feature** | **Users Reset Password** (`OrchardCore.Users.ResetPassword`), which needs **Email** |
 
-1. Open **Settings → Security → Reset Password**.
+1. Open **Settings → Security → Reset password**.
 2. Tick **Allow the users to reset their password**. An email with a reset link is sent to the person's address when they ask for it.
 3. Optionally tick **Use site theme for password reset page**.
 4. Click **Save**.
@@ -86,10 +86,10 @@ The login page then shows **Forgot your password?**. When the option is off, the
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Security → Change Email** |
+| **Menu** | **Settings → Security → Change email** |
 | **Feature** | **Users Change Email** (`OrchardCore.Users.ChangeEmail`) |
 
-Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change Email**, which changes the address right away. This is separate from **Allow user to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
+Tick **Allow the users to change their email** and click **Save**. Each person's user menu then has **Change email**, which changes the address right away. This is separate from **Allow users to change their email address** on the User Login page, which unlocks the **Email** box on the profile.
 
 ## Set up two-factor authentication
 
@@ -107,14 +107,14 @@ Each person then sets up their own method from **Security** in the user menu, se
 
 ### Two-Factor Authentication tab
 
-1. Open **Settings → Security → User Login** and the **Two-Factor Authentication** tab.
+1. Open **Settings → Security → User login** and the **Two-factor authentication** tab.
 2. Set the options.
 3. Click **Save**.
 
 | Option | What it does |
 | --- | --- |
 | **Allow users to remember client** | Shows **Remember this device** when entering a code, so the person isn't asked again on that browser for a while. The hint shows how long. |
-| **Require two-factor authentication** | Everyone must use two-factor authentication. People who haven't set it up are sent to their **Two-Factor Authentication** page after signing in and can't use the site until they add a method. They also can't turn it off. |
+| **Require two-factor authentication** | Everyone must use two-factor authentication. People who haven't set it up are sent to their **Two-factor authentication** page after signing in and can't use the site until they add a method. They also can't turn it off. |
 | **Number of recovery codes to generate** | How many one-time recovery codes each person gets. Must be at least 1. The default is 5. |
 | **Use site theme for two-factor authentication pages** | Shows those pages in the site's theme. Requires an active site theme. |
 | **Require two-factor authentication specific roles** | Shown when the **Roles** feature is on. Tick it, then tick the roles under *Select the roles to require two-factor authentication for.* People with one of those roles must set up two-factor authentication, as above. You must select at least one role. |
@@ -123,9 +123,9 @@ When the matching method is on, the tab also has:
 
 | Section | Option | What it does |
 | --- | --- | --- |
-| **Email Authenticator Settings** | **Email Subject**, **Email Body** | The email that carries the code. Liquid is supported; `{{ Code }}` is replaced by the code. The default subject is *Your verification code*. |
+| **Email Authenticator Settings** | **Email subject**, **Email body** | The email that carries the code. Liquid is supported; `{{ Code }}` is replaced by the code. The default subject is *Your verification code*. |
 | **Authenticator App Settings** | **Show email address in the app** | The entry in the person's app shows their email address instead of their user name. |
-| **SMS Authenticator Settings** | **Message Body** | The text message that carries the code. Liquid is supported; include `{{ Code }}`. |
+| **SMS Authenticator Settings** | **Message body** | The text message that carries the code. Liquid is supported; include `{{ Code }}`. |
 
 !!! tip
     Ask everyone to keep their recovery codes. If someone loses their phone and their codes, an administrator can use **Disable two-factor authentication** in the person's **Actions** menu in [Users](users.md), so they can sign in with their password and set it up again.
@@ -134,11 +134,11 @@ When the matching method is on, the tab also has:
 
 After several wrong passwords in a row, the site locks the account for a while. The person sees *The account is locked out*. The number of attempts, the length of the lock, and the password rules (minimum length, digits, upper case and so on) are set by your IT team, not in the admin. To let someone in before the lock ends, use **Unlock** in [Users](users.md).
 
-When the **Rate Limits** feature is on, the login, registration, password and two-factor pages can also limit how many attempts come from one place in a given time, see [Security](../settings/security.md).
+When the **Rate limits** feature is on, the login, registration, password and two-factor pages can also limit how many attempts come from one place in a given time, see [Security](../settings/security.md).
 
 ## Protect the forms with reCAPTCHA
 
-The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a new account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
+The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a New Account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
 
 The check appears only after the site key and secret key are filled in on **Settings > Security > reCaptcha**, see [Security](../settings/security.md). People who sign in with an external service aren't asked to solve it.
 
@@ -167,3 +167,8 @@ This video lets users update their email address.
 
 <!-- video:users-change-email -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/v6h8bw8iS6w" title="Change Email: Let Users Update Their Email Address" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -6,6 +6,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Liquid;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 
 namespace OrchardCore.ContentFields.Settings;
@@ -37,7 +38,7 @@ public sealed class ContentPickerFieldSettingsDriver : ContentPartFieldDefinitio
             model.TitlePattern = settings.TitlePattern;
             model.Stereotypes = string.Join(',', settings.DisplayedStereotypes ?? []);
             model.Placeholder = settings.Placeholder;
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)
@@ -80,7 +81,7 @@ public sealed class ContentPickerFieldSettingsDriver : ContentPartFieldDefinitio
     {
         if (!string.IsNullOrEmpty(model.TitlePattern) && !_templateManager.Validate(model.TitlePattern, out var titleErrors))
         {
-            context.Updater.ModelState.AddModelError(nameof(model.TitlePattern), S["Title Pattern does not contain a valid Liquid expression. Details: {0}", string.Join(" ", titleErrors)]);
+            context.Updater.ModelState.AddModelError(nameof(model.TitlePattern), S["The title pattern does not contain a valid Liquid expression. Details: {0}", string.Join(" ", titleErrors)]);
 
             return false;
         }

@@ -12,8 +12,8 @@
 }
 
 <zone Name="Title">
-    <breadcrumb name="LayersEdit" title="@T["Edit Layer - {0}", Model.Name]">
-        <breadcrumb-item id="Layers" action="Index" controller="Admin" area="OrchardCore.Layers" permission="@Permissions.ManageLayers.Name">@T["Widgets and Layers"]</breadcrumb-item>
+    <breadcrumb name="LayersEdit" title="@T["Edit layer - {0}", Model.Name]">
+        <breadcrumb-item id="Layers" action="Index" controller="Admin" area="OrchardCore.Layers" permission="@Permissions.ManageLayers.Name">@T["Widgets and layers"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -25,8 +25,8 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@T["Cancel"]</a>
-        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>
 

@@ -13,11 +13,6 @@ msgctxt "OrchardCore.ContentPreview.Settings.PreviewPartSettingsDisplayDriver"
 msgid "Pattern doesn't contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
-#: Settings/PreviewPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.ContentPreview.Settings.PreviewPartSettingsDisplayDriver"
-msgid "Settings"
-msgstr ""
-
 #: Views/ContentPreview.Button.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.ContentPreview.Button"
 msgid "Preview"
@@ -25,12 +20,12 @@ msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.Preview.Index"
-msgid "Preview Disconnected"
+msgid "Preview disconnected"
 msgstr ""
 
 #: Views/Preview/Index.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.Preview.Index"
-msgid "Preview Error"
+msgid "Preview error"
 msgstr ""
 
 #: Views/PreviewPartSettings.Edit.cshtml
@@ -40,5 +35,5 @@ msgstr ""
 
 #: Views/PreviewPartSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentPreview.Views.PreviewPartSettings.Edit"
-msgid "The pattern used to render the custom preview url of this content type."
+msgid "The pattern used to render the custom preview URL of this content type."
 msgstr ""

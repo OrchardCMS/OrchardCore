@@ -8,6 +8,8 @@ namespace OrchardCore.Workflows.Services;
 /// </summary>
 public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     /// <summary>
     /// The localization group the designer requests.
     /// </summary>
@@ -15,8 +17,9 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
 
     internal readonly IStringLocalizer S;
 
-    public WorkflowsDesignerJSLocalizer(IStringLocalizer<WorkflowsDesignerJSLocalizer> stringLocalizer)
+    public WorkflowsDesignerJSLocalizer(IStringLocalizer<WorkflowsDesignerJSLocalizer> stringLocalizer, IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
@@ -41,7 +44,7 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "RedoShortcut", S["Redo (Ctrl+Y)"].Value },
             { "Toolbox", S["Toolbox"].Value },
             { "Close", S["Close"].Value },
-            { "Cancel", S["Cancel"].Value },
+            { "Cancel", _localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
 
             // Toolbox.
             { "SearchActivities", S["Search activities"].Value },
@@ -70,14 +73,14 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "VariablesTabHint", S["The variables of this workflow, with their types and default values. Read them with variable(\"name\") in JavaScript or {{ Workflow.Variables.name }} in Liquid."].Value },
             { "VariablesTabHintReadOnly", S["The variables of this workflow, and the values this instance has."].Value },
             { "NoVariables", S["This workflow has no variables."].Value },
-            { "VariableName", S["Name"].Value },
+            { "VariableName", _localizerFactory.Localize(CommonLocalizationSources.TechnicalNames.Name).Value },
             { "VariableType", S["Type"].Value },
             { "VariableDefault", S["Default value"].Value },
             { "VariableValue", S["Value"].Value },
             { "VariableDescription", S["Description"].Value },
             { "AvailableData", S["Available data"].Value },
             { "AvailableDataHint", S["The data this activity can use. Click an expression to insert it where the cursor was in the settings, or to copy it."].Value },
-            { "ActivitySettings", S["Settings"].Value },
+            { "ActivitySettings", _localizerFactory.Localize(CommonLocalizationSources.Settings).Value },
             { "AvailableFrom", S["From {0}"].Value },
             { "AvailableWorkflow", S["Workflow"].Value },
             { "AvailableThisActivity", S["This activity"].Value },
@@ -91,8 +94,8 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "LastResult", S["Last result"].Value },
             { "LastResultHint", S["The value the activity that ran just before returned. Its type depends on that activity."].Value },
             { "LastResultFrom", S["{0}: {1}"].Value },
-            { "CorrelationId", S["Correlation id"].Value },
-            { "CorrelationIdHint", S["The id this instance is correlated with, for example a content item id."].Value },
+            { "CorrelationId", S["Correlation ID"].Value },
+            { "CorrelationIdHint", S["The ID this instance is correlated with, for example a content item ID."].Value },
             { "SourceInput", S["input"].Value },
             { "SourceOutput", S["output"].Value },
             { "SourceProperty", S["property"].Value },
@@ -117,7 +120,7 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "Outputs", S["Outputs"].Value },
             { "OutputsHint", S["Store each value this activity produces in a variable of the workflow, so the activities after it can read it."].Value },
             { "OutputsHintReadOnly", S["The workflow variables that store the values this activity produces."].Value },
-            { "NoVariablesToBind", S["Add variables in the Variables tab to store the values this activity produces."].Value },
+            { "NoVariablesToBind", S["Add variables in the 'Variables' tab to store the values this activity produces."].Value },
             { "NotBound", S["Not stored"].Value },
             { "StoreIn", S["Store in"].Value },
             { "DontStore", S["Don't store"].Value },
@@ -156,7 +159,7 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "RunsTab", S["Runs"].Value },
             { "RunsTabHint", S["Each time the instance ran this activity, and what it evaluated, set and changed."].Value },
             { "NoRuns", S["The instance didn't run this activity."].Value },
-            { "RunNoData", S["No data was recorded for this run: the activity changed nothing, or the workflow doesn't record activity data (see Record activity data in its settings)."].Value },
+            { "RunNoData", S["No data was recorded for this run: the activity changed nothing, or the workflow doesn't record activity data (see 'Record activity data' in its settings)."].Value },
             { "RunDataLoadFailed", S["The data of this run couldn't be loaded."].Value },
             { "RunExpressions", S["Expressions"].Value },
             { "RunProperties", S["Other properties"].Value },
@@ -193,7 +196,7 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "PublishAnyway", S["Publish anyway"].Value },
             { "PublishWarningsMessage", S["The workflow has {0} warning(s):"].Value },
             { "RunningInstancesContinue", S["{0} running instance(s) keep running on the version they started on. New instances start on the new version."].Value },
-            { "PublishBlockedTitle", S["The workflow can't be published"].Value },
+            { "PublishBlockedTitle", S["The workflow can't be published."].Value },
             { "PublishBlockedMessage", S["Fix these {0} error(s) first:"].Value },
             { "Published", S["The workflow was published."].Value },
             { "PublishFailed", S["The workflow couldn't be published. Try again."].Value },
@@ -289,18 +292,18 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "RunTitle", S["Run the workflow"].Value },
             { "RunLoading", S["Loading…"].Value },
             { "RunPublishedVersionNote", S["This runs the published version. Publish your changes to run them."].Value },
-            { "RunUnavailable", S["To run it here, publish a workflow that starts with Started by Workflow or with an HTTP Request event. Other events start the workflow when what they wait for happens."].Value },
-            { "RunDisabled", S["The workflow is disabled. Enable it on the Workflow tab, and publish, to run it."].Value },
+            { "RunUnavailable", S["To run it here, publish a workflow that starts with 'Started by Workflow' or with an 'HTTP Request' event. Other events start the workflow when what they wait for happens."].Value },
+            { "RunDisabled", S["The workflow is disabled. Enable it on the 'Workflow' tab, and publish, to run it."].Value },
             { "RunInputsHint", S["The values of the input variables. Leave a field empty to use the variable's default value."].Value },
             { "RunNoInputs", S["The workflow has no input variables."].Value },
             { "RunRequestHint", S["Sends a {0} request to the workflow, as a client would. Fill in the values the workflow reads, and add others if needed."].Value },
             { "RunQueryString", S["Query string parameters"].Value },
             { "RunNoQueryParameters", S["The workflow doesn't read any parameter by name."].Value },
             { "RunReadByTheWorkflow", S["The workflow reads this value. Leave it empty to not send it."].Value },
-            { "RunName", S["Name"].Value },
+            { "RunName", _localizerFactory.Localize(CommonLocalizationSources.Name).Value },
             { "RunValue", S["Value"].Value },
             { "RunValueOf", S["Value of {0}"].Value },
-            { "RunRemove", S["Remove"].Value },
+            { "RunRemove", _localizerFactory.Localize(CommonLocalizationSources.Commands.Remove).Value },
             { "RunAddParameter", S["Add a value"].Value },
             { "RunFormFields", S["Form fields"].Value },
             { "RunBodyText", S["JSON or text"].Value },
@@ -342,10 +345,10 @@ public sealed class WorkflowsDesignerJSLocalizer : IJSLocalizer
             { "ConnectionReplaced", S["The outcome {0} already had a connection; it was replaced."].Value },
             { "RemoveConnection", S["Remove connection {0} → {1}"].Value },
             { "DeleteConnection", S["Delete connection"].Value },
-            { "Edit", S["Edit"].Value },
+            { "Edit", _localizerFactory.Localize(CommonLocalizationSources.Edit).Value },
             { "SetAsStart", S["Set as start activity"].Value },
             { "UnsetStart", S["Unset start activity"].Value },
-            { "Delete", S["Delete"].Value },
+            { "Delete", _localizerFactory.Localize(CommonLocalizationSources.Delete).Value },
             { "DeleteSelected", S["Delete {0} activities"].Value },
             { "ActivityActions", S["Actions for {0}"].Value },
             { "ConnectionActions", S["Connection actions"].Value },

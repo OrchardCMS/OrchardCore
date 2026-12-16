@@ -1,0 +1,7 @@
+@using OrchardCore.ContentManagement
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
+@{
+    var contentItem = Model.ContentItem;
+}
+
+<span class="badge ta-badge fw-normal"><i class="fa-regular fa-file-alt text-secondary" aria-hidden="true"></i> <span data-bs-toggle="tooltip" title="@T["Content type"]">@contentItem.ContentType</span></span>

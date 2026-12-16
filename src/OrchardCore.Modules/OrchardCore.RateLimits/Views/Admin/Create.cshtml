@@ -1,8 +1,8 @@
 @model OrchardCore.RateLimits.ViewModels.RateLimitPolicyEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="RateLimitsCreate" title="@T["New Rate Limit Policy"]">
-        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate Limit Policies"]</breadcrumb-item>
+    <breadcrumb name="RateLimitsCreate" title="@T["New rate limit policy"]">
+        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate limit policies"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -20,7 +20,7 @@
     </div>
 
     <div class="action-bar-bottom">
-        <a asp-action="Index" class="btn btn-secondary">@T["Cancel"]</a>
-        <button class="btn btn-primary" type="submit">@T["Save and Continue"]</button>
+        <a asp-action="Index" class="btn btn-secondary">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary" type="submit">@T["Save and continue"]</button>
     </div>
 </form>

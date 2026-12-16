@@ -4,7 +4,7 @@
 // That is why we use a MutationObserver instead of document.Ready().
 import { getAdminPreferences, setCompactExplicit, AdminPreferences } from '../adminPreferences';
 import { applyActionGroupStateToNode } from '../TheOldAdmin/actionGroup';
-import { applyNavStateFromPreferences, applySelectedNavFromSessionStorage } from '../TheOldAdmin/sidebar';
+import { applyNavStateFromPreferences, applySelectedNavFromNavigationContext } from '../TheOldAdmin/sidebar';
 
 const userPreferencesLoader = () => {
     const adminPreferences = getAdminPreferences() as AdminPreferences;
@@ -50,7 +50,7 @@ const userPreferencesLoader = () => {
         }
 
         if (!selectedNavApplied) {
-            selectedNavApplied = applySelectedNavFromSessionStorage();
+            selectedNavApplied = applySelectedNavFromNavigationContext();
         }
 
         return bodyInitialized && actionGroupStateApplied && navGroupsApplied && selectedNavApplied;

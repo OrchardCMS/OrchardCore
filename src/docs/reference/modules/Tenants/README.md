@@ -29,7 +29,7 @@ This feature allows the `Default` tenant to create Feature Profiles which can re
 ### Creating a feature profile
 
 1. Enable the _Tenant Feature Profiles_ feature on the `Default` tenant.
-2. Go to the **Multi-Tenancy → Feature Profiles** menu.
+2. Go to the **Multi-Tenancy → Feature profiles** menu.
 3. Select _Add Feature Profile_.
 4. Add a _Name_ and a set of _Rules_.
 
@@ -205,3 +205,33 @@ This video commits, forks and joins the database session in a workflow.
 
 <!-- video:workflows-session-activities -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qGmjXRYENVI" title="Workflows and the Database Session: Commit, Fork and Join" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video runs many sites from one application with tenants.
+
+<!-- video:tenants-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Bf5UuejN_4w" title="Tenants: Run Many Sites From One Application" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates a tenant and sets it up.
+
+<!-- video:tenants-create-and-setup -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jBlV1QTiOdQ" title="Tenants: Create a Tenant and Set It Up" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video edits, disables, reloads and removes tenants.
+
+<!-- video:tenants-manage -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Vyo6Sw8toPM" title="Tenants: Edit, Disable, Reload and Remove" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video limits the features of each tenant with feature profiles.
+
+<!-- video:tenants-feature-profiles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SeNaGbYA-Gc" title="Tenant Feature Profiles: Limit the Features of Each Tenant" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates and sets up tenants automatically with workflows.
+
+<!-- video:tenants-workflow-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/TkNsVJq5Hh8" title="Workflows for Tenants: Create and Set Up Tenants Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video serves each tenant's own static files.
+
+<!-- video:tenants-static-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ZmzkELDXgno" title="Static Files per Tenant: Serve Each Tenant's Own Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

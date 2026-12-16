@@ -16,7 +16,7 @@ internal sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(S["Tools"], tools => tools
-                .Add(S["Rate Limits"], S["Rate Limits"].PrefixPosition(), rateLimits => rateLimits
+                .Add(S["Rate limits"], S["Rate limits"].PrefixPosition(), rateLimits => rateLimits
                     .Action("Index", "Admin", "OrchardCore.RateLimits")
                     .Permission(RateLimitsPermissions.ManageRateLimits)
                     .LocalNav()

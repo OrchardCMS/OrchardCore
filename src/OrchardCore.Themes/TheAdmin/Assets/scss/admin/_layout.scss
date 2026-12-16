@@ -49,6 +49,34 @@ body.ta-admin {
     }
 }
 
+// The page's column (Views/Layout.cshtml): breadcrumbs, title, messages and the page. A scheme's content width
+// (--ta-content-max-width, written by the scheme's rules) centers it on a wider screen; without one it takes the whole
+// width. The bottom action bar's buttons end where it ends (_action-bar.scss).
+.ta-content-column {
+    max-width: var(--ta-content-max-width, none);
+    margin-inline: auto;
+}
+
+// The whole width on demand: the top bar's toggle (body.ta-content-fluid, kept in the admin preferences), a page that
+// needs it (an element with .ta-content-fluid in its content: a designer, a board, a calendar), and the media library.
+body.ta-content-fluid,
+body:has(.ta-content .ta-content-fluid),
+body:has(.ta-content-column > #media-gallery) {
+    --ta-content-max-width: 100%;
+}
+
+// The top bar's full width toggle shows only while the scheme in use sets a content width (the scheme's rules show it).
+.ta-content-width-toggle {
+    display: none;
+}
+
+// Below the medium breakpoint the content is always narrower than any content width: the toggle would do nothing.
+@include media-breakpoint-down(md) {
+    .ta-content-width-toggle {
+        display: none !important;
+    }
+}
+
 // Below the medium breakpoint the menu is an off canvas drawer, so the content uses the whole width of the screen.
 @include media-breakpoint-down(md) {
     .ta-content {

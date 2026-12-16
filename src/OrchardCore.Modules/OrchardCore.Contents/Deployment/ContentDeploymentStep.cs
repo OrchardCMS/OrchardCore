@@ -15,7 +15,7 @@ public class ContentDeploymentStep : DeploymentStep
     public override LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     [JsonIgnore]
-    public override LocalizationSource Title => ContentsLocalizationSources.ContentTypes;
+    public override LocalizationSource Title => CommonLocalizationSources.ContentTypes;
 
     public string[] ContentTypes { get; set; }
     public bool ExportAsSetupRecipe { get; set; }

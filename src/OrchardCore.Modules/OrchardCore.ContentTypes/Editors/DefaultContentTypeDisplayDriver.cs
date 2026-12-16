@@ -3,6 +3,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentTypes.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Editors;
 
@@ -21,7 +22,7 @@ public sealed class DefaultContentTypeDisplayDriver : ContentTypeDefinitionDispl
         {
             model.DisplayName = contentTypeDefinition.DisplayName;
             model.Name = contentTypeDefinition.Name;
-        }).Location(l => l.Zone("Content", "1").Card(S["General"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypeDefinition contentTypeDefinition, UpdateTypeEditorContext context)
@@ -34,7 +35,7 @@ public sealed class DefaultContentTypeDisplayDriver : ContentTypeDefinitionDispl
 
         if (string.IsNullOrWhiteSpace(model.DisplayName))
         {
-            context.Updater.ModelState.AddModelError("DisplayName", S["The Content Type name can't be empty."]);
+            context.Updater.ModelState.AddModelError("DisplayName", S["The content type name can't be empty."]);
         }
 
         return Edit(contentTypeDefinition, context);

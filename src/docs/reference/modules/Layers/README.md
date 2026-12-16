@@ -10,9 +10,11 @@ _The Layer needs to be saved first to reveal the Rule option._
 
 When you add a widget into a zone, you must also select a Layer to associate the widget with. The widget is displayed if the Layer's corresponding display rule evaluates to true.
 
-![The Widgets and Layers page, with the Add Widget menu of the Content zone open.](images/add-widget.webp)
+![The Widgets and Layers page, with the Add widget menu of the Content zone open.](images/add-widget.webp)
 
 You can select the checkbox next to each Layer in order to highlight the associated Widgets on the left.
+
+When a request is re-executed to display an error page, layer rules are evaluated for that page. Previously added layer widgets are replaced, without duplicating widgets or removing unrelated zone content.
 
 In the rule you may specify multiple conditions which must evaluate to true, or you can use condition groups, `All` or `Any`, to vary the rule.
 
@@ -34,7 +36,7 @@ Here are some available conditions:
 | `Is anonymous`     | Whether the current user is anonymous, i.e. not authenticated.                               |
 | `Is authenticated` | Whether the current user is authenticated.                                                   |
 | `Role`             | A role condition evaluates the current users roles against a value.                          |
-| `Url`              | A url condition evaluates the current url against a value.                                   |
+| `Url`              | A URL condition evaluates the current URL against a value.                                   |
 | `Culture`          | A culture condition evaluates the current ui culture against a value.                        |
 | `Content Type`     | A content type condition evaluates the currently displayed content types against a value.    |
 | `Javascript`       | A script condition written in JavaScript.                                                    |
@@ -66,7 +68,7 @@ You must have declared the corresponding zones as sections in your theme:
     @await RenderSectionAsync("Header", required: false)
     ```
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -74,6 +76,11 @@ This video shows widgets on the right pages with layers and zones.
 
 <!-- video:layers-zones -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pTtKqJHzB8E" title="Layers: Show Widgets on the Right Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a landing page with flows, widgets and layers.
+
+<!-- video:build-a-landing-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 

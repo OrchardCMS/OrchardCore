@@ -122,7 +122,7 @@ public sealed class ImportController : Controller
                 }
                 else
                 {
-                    await _notifier.ErrorAsync(H["Only zip or json files are supported."]);
+                    await _notifier.ErrorAsync(H["Only zip or JSON files are supported."]);
 
                     return RedirectToAction(nameof(Index));
                 }
@@ -141,7 +141,7 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a deployment package.");
 
-                await _notifier.ErrorAsync(H["Unexpected error occurred while importing the deployment package."]);
+                await _notifier.ErrorAsync(H["An unexpected error occurred while importing the deployment package."]);
             }
             finally
             {
@@ -215,7 +215,7 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a recipe from JSON input.");
 
-                ModelState.AddModelError(string.Empty, S["Unexpected error occurred while importing the recipe."]);
+                ModelState.AddModelError(string.Empty, S["An unexpected error occurred while importing the recipe."]);
             }
             finally
             {

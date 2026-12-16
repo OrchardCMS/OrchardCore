@@ -54,24 +54,24 @@
                             }
 
                             <div class="float-end">
-                                <a asp-route-action="EditTypePart" asp-route-id="@Model.TypeDefinition.Name" asp-route-name="@partDefinition.Name" class="btn btn-primary btn-sm" role="button">@T["Edit"]</a>
+                                <a asp-route-action="EditTypePart" asp-route-id="@Model.TypeDefinition.Name" asp-route-name="@partDefinition.Name" class="btn btn-primary btn-sm" role="button">@Localize(CommonLocalizationSources.Edit)</a>
                                 @if (settings.IsSystemDefined)
                                 {
                                     <div class="d-inline" data-bs-toggle="tooltip" data-bs-title="@T["System-defined parts are integral components of the system and cannot be removed."]">
                                         <button type="button" class="btn btn-danger btn-sm" disabled>
-                                            @T["Remove"]
+                                            @Localize(CommonLocalizationSources.Remove)
                                         </button>
                                     </div>
                                 }
                                 else
                                 {
-                                    <a asp-route-action="RemovePart" asp-route-id="@Model.TypeDefinition.Name" asp-route-name="@partDefinition.Name" class="btn btn-danger btn-sm" role="button" data-url-af="UnsafeUrl RemoveUrl">@T["Remove"]</a>
+                                    <a asp-route-action="RemovePart" asp-route-id="@Model.TypeDefinition.Name" asp-route-name="@partDefinition.Name" class="btn btn-danger btn-sm" role="button" data-url-af="UnsafeUrl RemoveUrl">@Localize(CommonLocalizationSources.Remove)</a>
                                 }
                             </div>
                         }
                         else
                         {
-                            <span class="hint dashed">@T["Contains the fields for the current type"]</span>
+                            <span class="hint dashed">@T["Contains the fields for the current type."]</span>
                         }
 
                         @if (!string.IsNullOrEmpty(partDefinition.DisplayMode()))
@@ -92,7 +92,7 @@
 
 <div class="ocat-wrapper">
     <div class="ocat-end-offset">
-        <a asp-route-action="AddPartsTo" asp-route-id="@Model.TypeDefinition.Name" class="btn btn-info btn-sm" role="button">@T["Add Parts"]</a>
-        <a asp-route-action="AddReusablePartTo" asp-route-id="@Model.TypeDefinition.Name" class="btn btn-info btn-sm" role="button">@T["Add Named Part"]</a>
+        <a asp-route-action="AddPartsTo" asp-route-id="@Model.TypeDefinition.Name" class="btn btn-info btn-sm" role="button">@T["Add parts"]</a>
+        <a asp-route-action="AddReusablePartTo" asp-route-id="@Model.TypeDefinition.Name" class="btn btn-info btn-sm" role="button">@T["Add named part"]</a>
     </div>
 </div>

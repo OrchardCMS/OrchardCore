@@ -78,7 +78,7 @@ public class DeploymentStepSerializationTests
         public override LocalizationSource Category => CommonLocalizationSources.Content;
 
         [JsonIgnore]
-        public override LocalizationSource Title => LocalizationSource.Create<StubDeploymentStep>("All Content");
+        public override LocalizationSource Title => LocalizationSource.Create<StubDeploymentStep>("All content");
 
         public override string Name => "Stub";
 

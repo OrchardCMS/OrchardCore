@@ -5,7 +5,7 @@
     <div class="ocat-end-offset">
         <p class="alert alert-warning" role="alert">
             @T["The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process."]
-            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Microsoft.Authentication/#microsoft-account" target="_blank">@T["See documentation"]</a>
+            <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Microsoft.Authentication/#microsoft-account" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
         </p>
     </div>
 </div>
@@ -20,7 +20,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="AppSecret">
-    <label asp-for="AppSecret" class="ocat-label">@T["Secret Key"]</label>
+    <label asp-for="AppSecret" class="ocat-label">@T["Secret key"]</label>
     <div class="ocat-end">
         <secret-input asp-for="AppSecret" secret-name="@MicrosoftAuthenticationConstants.SecretNames.AppSecret" />
         <span class="hint">@T["The Application secret key found on the Microsoft developer portal parameters."]</span>

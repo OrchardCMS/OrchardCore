@@ -3,6 +3,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 
 namespace OrchardCore.Contents.Deployment.AddToDeploymentPlan;
@@ -34,7 +35,7 @@ public sealed class ContentItemDeploymentStepDriver : DisplayDriver<DeploymentSt
         return Initialize<ContentItemDeploymentStepViewModel>("ContentItemDeploymentStep_Fields_Edit", model =>
         {
             model.ContentItemId = step.ContentItemId;
-        }).Location(l => l.Zone("Content").Card(S["Content item"], "10"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.ContentItem, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentItemDeploymentStep step, UpdateEditorContext context)

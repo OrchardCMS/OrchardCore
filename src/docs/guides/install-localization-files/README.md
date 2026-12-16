@@ -57,3 +57,10 @@ The `?culture=fr` is just one way to simulate that the current request should us
 ## Summary
 
 You just downloaded and enabled a new localization in Orchard Core CMS.
+
+## Video
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

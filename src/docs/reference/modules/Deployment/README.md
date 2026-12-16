@@ -11,10 +11,10 @@ A deployment plan is an ordered list of deployment steps. Each step contributes 
 To create and execute a plan:
 
 1. In the admin, go to **Tools → Deployments → Plans**.
-2. Select **Add Deployment Plan**, enter a name, and save the plan.
-3. Open the plan and select **Add Step**.
+2. Select **Add deployment plan**, enter a name, and save the plan.
+3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
-5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
+5. Select **Execute**, then select **File download** to generate and download a `.zip` package.
 
 The Deployment module provides these general-purpose steps:
 
@@ -32,13 +32,13 @@ The Deployment module provides these general-purpose steps:
 
 In the admin, go to **Tools → Deployments** and use one of these options:
 
-- **Package Import** accepts a `.zip` deployment package or a `.json` recipe file.
-- **JSON Import** accepts recipe JSON entered directly in the editor.
+- **Package import** accepts a `.zip` deployment package or a `.json` recipe file.
+- **JSON import** accepts recipe JSON entered directly in the editor.
 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
 !!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import Data** permission is security-critical and should be granted only to trusted roles.
+    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
 
 ## Create deployment plans from a recipe
 
@@ -141,3 +141,23 @@ To send packages directly to another Orchard Core site, see [Remote Deployment](
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video moves configuration and content between sites with deployment.
+
+<!-- video:deployment-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FdvZOOeoi9A" title="Deployment: Move Configuration and Content Between Sites" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what to export with a deployment plan.
+
+<!-- video:deployment-plans -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IdScRa614tg" title="Deployment Plans: Choose What to Export" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video imports a package or JSON into a site.
+
+<!-- video:deployment-import -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a deployment step.
+
+<!-- video:deployment-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gVsqRULJGHc" title="Write a Deployment Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -252,3 +252,10 @@ This is the recommended successor to POExtractor. Follow the [build-time POT exp
 
 !!! note
     Extraction reads the C# localizer calls in `GetLocalizations`; it does not scan JavaScript or TypeScript assets. Declare localizable strings as constant C# localizer keys and expose them through `IJSLocalizer` as shown above. The existing PO-file-backed runtime translation workflow is unchanged.
+
+## Video
+
+This video translates the strings of your scripts.
+
+<!-- video:localization-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

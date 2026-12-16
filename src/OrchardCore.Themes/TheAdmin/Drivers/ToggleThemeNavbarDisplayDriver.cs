@@ -28,9 +28,14 @@ public sealed class ToggleThemeNavbarDisplayDriver : DisplayDriver<Navbar>
         // A theme's drivers run while it is enabled, not only while it is the theme of the page: another admin theme
         // that adds its own toggle, e.g. TheOldAdmin, may be enabled too. So the toggle renders only while TheAdmin,
         // or an admin theme built on it, is the theme of the page.
-        return View("ToggleTheme", model)
-            .RenderWhen(async () => await IsThemeOfThePageAsync() && (await _siteService.GetSettingsAsync<AdminSettings>()).DisplayThemeToggler)
-            .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10");
+        return Combine(
+            View("ToggleTheme", model)
+                .RenderWhen(async () => await IsThemeOfThePageAsync() && (await _siteService.GetSettingsAsync<AdminSettings>()).DisplayThemeToggler)
+                .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10"),
+            // The full width toggle, before the theme toggle; it shows only while the scheme in use sets a content width.
+            View("ToggleContentWidth", model)
+                .RenderWhen(IsThemeOfThePageAsync)
+                .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:9"));
     }
 
     private async Task<bool> IsThemeOfThePageAsync()

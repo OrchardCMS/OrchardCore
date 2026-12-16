@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.RateLimits.AdminMenu"
-msgid "Rate Limits"
+msgid "Rate limits"
 msgstr ""
 
 #: AdminMenu.cs
@@ -34,11 +34,6 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.RateLimits.Controllers.AdminController"
 msgid "Any"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.RateLimits.Controllers.AdminController"
-msgid "Delete"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -185,11 +180,6 @@ msgstr ""
 
 #: Drivers/ConcurrencyRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.ConcurrencyRateLimiterDisplayDriver"
-msgid "Limits"
-msgstr ""
-
-#: Drivers/ConcurrencyRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.ConcurrencyRateLimiterDisplayDriver"
 msgid "Newest first (latest request first)"
 msgstr ""
 
@@ -205,37 +195,12 @@ msgstr ""
 
 #: Drivers/FixedWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
-msgid "Limits"
-msgstr ""
-
-#: Drivers/FixedWindowRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
 msgid "Permit limit must be greater than zero."
 msgstr ""
 
 #: Drivers/FixedWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.FixedWindowRateLimiterDisplayDriver"
 msgid "Window must be greater than zero."
-msgstr ""
-
-#: Drivers/RateLimitPolicyEditDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.RateLimitPolicyEditDisplayDriver"
-msgid "General"
-msgstr ""
-
-#: Drivers/RateLimitPolicyEditDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.RateLimitPolicyEditDisplayDriver"
-msgid "Limiters"
-msgstr ""
-
-#: Drivers/RateLimitPolicyEditDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.RateLimitPolicyEditDisplayDriver"
-msgid "Target"
-msgstr ""
-
-#: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.SlidingWindowRateLimiterDisplayDriver"
-msgid "Limits"
 msgstr ""
 
 #: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
@@ -251,11 +216,6 @@ msgstr ""
 #: Drivers/SlidingWindowRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.SlidingWindowRateLimiterDisplayDriver"
 msgid "Window must be greater than zero."
-msgstr ""
-
-#: Drivers/TokenBucketRateLimiterDisplayDriver.cs
-msgctxt "OrchardCore.RateLimits.Drivers.TokenBucketRateLimiterDisplayDriver"
-msgid "Limits"
 msgstr ""
 
 #: Drivers/TokenBucketRateLimiterDisplayDriver.cs
@@ -281,6 +241,24 @@ msgstr ""
 #: Drivers/TokenBucketRateLimiterDisplayDriver.cs
 msgctxt "OrchardCore.RateLimits.Drivers.TokenBucketRateLimiterDisplayDriver"
 msgid "Tokens per period must be greater than zero."
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Limiters"
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Limits"
+msgstr ""
+
+#. Card name.
+#: RateLimitsLocalizationSources.cs
+msgctxt "OrchardCore.RateLimits.RateLimitsLocalizationSources"
+msgid "Target"
 msgstr ""
 
 #: Services/ConcurrencyRateLimiterSource.cs
@@ -353,52 +331,37 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "New Rate Limit Policy"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
 msgid "New policies are created as disabled drafts. Add limiters, save your changes, then enable the policy from the policies list when it is ready to publish."
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "Rate Limit Policies"
+msgid "New rate limit policy"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
-msgid "Save and Continue"
+msgid "Rate limit policies"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.RateLimits.Views.Admin.Create"
+msgid "Save and continue"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Available Limiter Types"
+msgid "Available limiter types"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Cancel"
+msgid "Edit rate limit policy"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Edit Rate Limit Policy"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Rate Limit Policies"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Edit"
-msgid "Save"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -418,12 +381,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Add Policy"
+msgid "Add policy"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -433,17 +391,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Enabled"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
 msgid "Group limits"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Name"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -453,12 +401,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Read-only Policies"
+msgid "Read-only policies"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -469,11 +417,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
 msgid "Search policies"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Admin.Index"
-msgid "Status"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -562,12 +505,12 @@ msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Edit"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Summary"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Summary.cshtml
@@ -577,22 +520,12 @@ msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Thumbnail"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Thumbnail"
 msgid "Exports every tenant rate limit policy."
-msgstr ""
-
-#: Views/Items/RateLimitLimiter.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Items.RateLimitLimiter.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/Items/RateLimitLimiter.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Items.RateLimitLimiter.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #: Views/Items/RateLimitPolicy.DefaultMeta.SummaryAdmin.cshtml
@@ -604,17 +537,12 @@ msgstr ""
 #: Views/Limiter/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Add '{0}' Limiter"
+msgid "Add '{0}' limiter"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Add Limiter"
-msgstr ""
-
-#: Views/Limiter/Create.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Cancel"
+msgid "Add limiter"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
@@ -624,12 +552,12 @@ msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Limiter/Create.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Create"
-msgid "Rate Limit Policy"
+msgid "Rate limit policy"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
@@ -641,7 +569,7 @@ msgstr ""
 #: Views/Limiter/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Edit '{0}' Limiter"
+msgid "Edit '{0}' limiter"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
@@ -651,17 +579,12 @@ msgstr ""
 
 #: Views/Limiter/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Rate Limit Policies"
+msgid "Rate limit policies"
 msgstr ""
 
 #: Views/Limiter/Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Rate Limit Policy"
-msgstr ""
-
-#: Views/Limiter/Edit.cshtml
-msgctxt "OrchardCore.RateLimits.Views.Limiter.Edit"
-msgid "Save"
+msgid "Rate limit policy"
 msgstr ""
 
 #: Views/RateLimitLimiter.Link.cshtml
@@ -701,12 +624,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Delete Policy"
+msgid "Delete policy"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
@@ -716,7 +634,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Disable Policy"
+msgid "Disable policy"
 msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
@@ -726,12 +644,7 @@ msgstr ""
 
 #: Views/RateLimitPolicy.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAdmin"
-msgid "Enable Policy"
-msgstr ""
-
-#: Views/RateLimitPolicy.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.Buttons.SummaryAdmin"
-msgid "Edit"
+msgid "Enable policy"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -739,21 +652,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.Checkbox.SummaryAdmin"
 msgid "Select {0}"
-msgstr ""
-
-#: Views/RateLimitPolicy.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.DefaultTags.SummaryAdmin"
-msgid "Disabled"
-msgstr ""
-
-#: Views/RateLimitPolicy.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.DefaultTags.SummaryAdmin"
-msgid "Enabled"
-msgstr ""
-
-#: Views/RateLimitPolicy.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.DefaultTags.SummaryAdmin"
-msgid "Status"
 msgstr ""
 
 #: Views/RateLimitPolicy.Description.SummaryAdmin.cshtml
@@ -797,7 +695,7 @@ msgstr ""
 
 #: Views/RateLimitPolicyLimiters.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyLimiters.Edit"
-msgid "Add Limiter"
+msgid "Add limiter"
 msgstr ""
 
 #: Views/RateLimitPolicyLimiters.Edit.cshtml
@@ -807,12 +705,12 @@ msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
+msgid "'Global' applies everywhere, 'Endpoint' matches a request path prefix, and 'Group' matches endpoints assigned to a named rate-limit group."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicyTarget.Edit"
-msgid "Global applies everywhere, Endpoint matches a request path prefix, and Group matches endpoints assigned to a named rate-limit group."
+msgid "Choose a group declared on one or more endpoints with the RateLimitGroup attribute or WithRateLimitGroups()."
 msgstr ""
 
 #: Views/RateLimitPolicyTarget.Edit.cshtml
@@ -852,11 +750,6 @@ msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Actions"
-msgstr ""
-
-#: Views/RateLimitsToolbar.cshtml
-msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
 msgid "Are you sure you want to delete the selected policies? If any selected policy is enabled, this website will restart after deletion."
 msgstr ""
 
@@ -872,22 +765,22 @@ msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Delete Policies"
+msgid "Delete policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Disable Policies"
+msgid "Disable policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Enable Policies"
+msgid "Enable policies"
 msgstr ""
 
 #: Views/RateLimitsToolbar.cshtml
 msgctxt "OrchardCore.RateLimits.Views.RateLimitsToolbar"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count

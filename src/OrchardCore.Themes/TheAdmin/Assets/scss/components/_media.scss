@@ -24,7 +24,7 @@ html .oc-media-empty-state {
 
 // The media library page is a card like the others: their corners, shadow and border. Only the page's own gallery,
 // not the one the media picker opens in a dialog.
-.ta-content > #media-gallery > .fileApp {
+.ta-content-column > #media-gallery > .fileApp {
     overflow: hidden;
     border: var(--bs-border-width) solid var(--ta-border);
     border-radius: var(--ta-radius);

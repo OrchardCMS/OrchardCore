@@ -1,8 +1,8 @@
 @model AdminMenuCreateViewModel
 
 <zone Name="Title">
-    <breadcrumb name="AdminMenusCreate" title="@T["Create Admin Menu"]">
-        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin Menus"]</breadcrumb-item>
+    <breadcrumb name="AdminMenusCreate" title="@T["Create admin menu"]">
+        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin menus"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -12,7 +12,7 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="List">@T["Cancel"]</a>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="List">@Localize(CommonLocalizationSources.Cancel)</a>
         <button class="btn btn-primary create" type="submit">@T["Create"]</button>
     </div>
 </form>

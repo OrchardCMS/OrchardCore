@@ -38,7 +38,7 @@ In the admin, select __Design__ then __Content Definition__ then __Content Types
 
 Select __Title__ and __Markdown__ for the parts we can add already, then click __Save__.
 
-Click __Edit__ for the __Markdown__ part. Select __Wysiwyg editor__ and click __Save__. This will provide a richer markdown editing experience.
+Click __Edit__ for the __Markdown__ part. Select __WYSIWYG editor__ and click __Save__. This will provide a richer markdown editing experience.
 
 Click __Add Field__, give it a display name `Url`, and select __Text Field__. Click __Save__ then __Save__ again.
 
@@ -304,3 +304,8 @@ This video changes the look of your site by choosing a theme.
 
 <!-- video:themes-choose -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gi1KWyaQ7mI" title="Themes: Change the Look of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows a coming soon page while you build your site.
+
+<!-- video:build-a-coming-soon-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/UDUaR46vPZ4" title="Launch a Coming Soon Page While You Build Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

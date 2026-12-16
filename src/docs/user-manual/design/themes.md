@@ -22,17 +22,17 @@ A theme decides how pages look: the layout, colors, fonts, header, footer and wh
 
 Open **Design → Themes**. Each installed theme is a card with a preview picture, its name and description, the author, a website link, its tags and its version. The two current themes come first:
 
-- The card of the current site theme says *This is the current Site theme*.
-- The card of the current admin theme says *This is the current Admin theme*.
+- The card of the current site theme says *This is the current site theme*.
+- The card of the current admin theme says *This is the current admin theme*.
 
-Every other card has a **Make Current** button and an **Enable** or **Disable** button.
+Every other card has a **Make current** button and an **Enable** or **Disable** button.
 
-A theme marked with the **Admin** tag is an admin theme. All other themes are site themes. You can't use an admin theme for the public site, or a site theme for the admin: **Make Current** always sets a theme in the place it is made for.
+A theme marked with the **Admin** tag is an admin theme. All other themes are site themes. You can't use an admin theme for the public site, or a site theme for the admin: **Make current** always sets a theme in the place it is made for.
 
 ## Change the site theme
 
 1. Open **Design → Themes**.
-2. On the card of the theme you want, click **Make Current**.
+2. On the card of the theme you want, click **Make current**.
 
 The site confirms *... was set as the default Site theme*. If the theme was off, it is turned on first (*... was enabled*). Open the public site to see the result.
 
@@ -42,7 +42,7 @@ The site confirms *... was set as the default Site theme*. If the theme was off,
 ## Change the admin theme
 
 1. Open **Design → Themes**.
-2. On the card of an admin theme, click **Make Current**.
+2. On the card of an admin theme, click **Make current**.
 
 The site confirms *... was set as the default Admin theme*, and the admin uses it from the next page.
 
@@ -56,10 +56,10 @@ To keep the look the admin had before its color schemes, make **The Old Admin Th
 
 At the bottom of the page, the **Reset current themes** box has two buttons:
 
-- **Reset Site Theme** clears the site theme choice. The public site then has no theme, so pages show without a theme's layout and styling. The **Blank site** and **Headless site** recipes start this way, for sites that don't use a public theme.
-- **Reset Admin Theme** clears the admin theme choice. The admin then has no admin theme and is shown with the site theme, or without styling, which makes it hard to use.
+- **Reset site theme** clears the site theme choice. The public site then has no theme, so pages show without a theme's layout and styling. The **Blank site** and **Headless site** recipes start this way, for sites that don't use a public theme.
+- **Reset admin theme** clears the admin theme choice. The admin then has no admin theme and is shown with the site theme, or without styling, which makes it hard to use.
 
-Each asks you to confirm. Use them only for sites that don't use theming, or to recover from a theme that no longer works; pick a theme with **Make Current** afterwards.
+Each asks you to confirm. Use them only for sites that don't use theming, or to recover from a theme that no longer works; pick a theme with **Make current** afterwards.
 
 ## The built-in themes
 
@@ -87,7 +87,7 @@ Whether the switcher appears in the admin, and other admin options such as the m
 
 The look of **The Admin Theme** comes from a **scheme**: four colors from which the admin works out every other color, for light and dark mode, and its fonts, text size, corners and spacing. The theme starts with seven schemes: Gray (the default), Blue, Ocean, Forest, Plum, Sunset and Graphite. Everyone sees the default scheme until they pick another one in **Toggle theme**.
 
-The **Schemes** button is on the card of The Admin Theme in **Design → Themes**, while it is the current admin theme, for users who can apply a theme. The Old Admin Theme has no schemes.
+The **Schemes** button is on the card of The Admin Theme in **Design → Themes**, and on the cards of the admin themes built on it, while one of them is the current admin theme, for users who can apply a theme. The Old Admin Theme has no schemes.
 
 ### Add or edit a scheme
 
@@ -97,7 +97,7 @@ The **Schemes** button is on the card of The Admin Theme in **Design → Themes*
 4. Type the **Name** users see in the scheme picker.
 5. Pick the **Primary**, **Deep**, **Ink** and **Accent** colors, with the color picker or as a six-digit hex code, such as #2a81bb.
 6. Optionally, check **Light menu** for a light gray menu with dark text in light mode.
-7. Optionally, under **Typography and shape**, set the **Font**, **Heading font**, **Font size**, **Corners** and **Density**, and check **Horizontal form layout** to show the label of each field beside its editor instead of above it, on screens at least as wide as a tablet.
+7. Optionally, under **Typography and shape**, set the **Font**, **Heading font**, **Font size**, **Corners** and **Density**, and check **Horizontal form layout** to show the label of each field beside its editor instead of above it, on screens at least as wide as a tablet. Pick a **Content width** to center the content of the admin pages at that width on wider screens, with the buttons of the bottom action bar ending where it ends; **Full width** keeps the content across the whole screen. Users can still switch to the full width with the button the top bar then shows.
 8. Optionally, under **Advanced**, fine tune what is worked out from the four colors: **Surface hue**, **Surface saturation**, **Text on primary**, **Page**, **List toolbar**, **Page tint**, **Dark page tint**, and the **Position** of the scheme in the pickers. Leave a setting empty to keep it automatic.
 9. Check the **Preview**, which shows a small admin page in light and dark mode as you type.
 10. Click **Save**.

@@ -13,11 +13,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Layers.AdminMenu"
-msgid "Settings"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Layers.AdminMenu"
 msgid "Widgets"
 msgstr ""
 
@@ -35,7 +30,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Layers.Controllers.AdminController"
-msgid "The Widget content item with id {0} has no matching {1} content type definition."
+msgid "The Widget content item with ID {0} has no matching {1} content type definition."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -73,21 +68,6 @@ msgctxt "OrchardCore.Layers.Controllers.LayerRuleController"
 msgid "The condition has validation errors."
 msgstr ""
 
-#: Deployment/AllLayersDeploymentStepDriver.cs
-msgctxt "OrchardCore.Layers.Deployment.AllLayersDeploymentStepDriver"
-msgid "Layers"
-msgstr ""
-
-#: Drivers/LayerEditDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerEditDisplayDriver"
-msgid "General"
-msgstr ""
-
-#: Drivers/LayerEditDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerEditDisplayDriver"
-msgid "Rules"
-msgstr ""
-
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Layer is missing field."
@@ -95,17 +75,12 @@ msgstr ""
 
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
-msgid "Title is required field."
+msgid "Title is a required field."
 msgstr ""
 
 #: Drivers/LayerMetadataWelder.cs
 msgctxt "OrchardCore.Layers.Drivers.LayerMetadataWelder"
 msgid "Zone is missing"
-msgstr ""
-
-#: Drivers/LayerSiteSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Layers.Drivers.LayerSiteSettingsDisplayDriver"
-msgid "Zones"
 msgstr ""
 
 #: GraphQL/LayerQueryObjectType.cs
@@ -158,6 +133,24 @@ msgctxt "OrchardCore.Layers.GraphQL.SiteLayersQuery"
 msgid "Site layers define the rules and zone placement for widgets."
 msgstr ""
 
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Layers"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name.
+#: LayersLocalizationSources.cs
+msgctxt "OrchardCore.Layers.LayersLocalizationSources"
+msgid "Zones"
+msgstr ""
+
 #: Permissions.cs
 msgctxt "OrchardCore.Layers.Permissions"
 msgid "Manage layers"
@@ -179,34 +172,24 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Create"
 msgid "Create"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Create Layer"
+msgid "Create layer"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Create"
-msgid "Widgets and Layers"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Cancel"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -216,32 +199,17 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Edit"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Add Widget"
+msgid "Add widget"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Layers"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Name"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -258,19 +226,14 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">create a layer</a> before adding Widgets"
+msgid "Please <a href=\"{0}\">create a layer</a> before adding widgets."
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = LayerSiteSettingsDisplayDriver.GroupId })
 #: Views/Admin/Index.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Please <a href=\"{0}\">define the available zones</a> before adding Widgets"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "See documentation"
+msgid "Please <a href=\"{0}\">define the available zones</a> before adding widgets."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -285,12 +248,17 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Layers.Views.Admin.Index"
 msgid "Zones"
+msgstr ""
+
+#: Views/ContentsType_SummaryAdmin_NoLink.cshtml
+msgctxt "OrchardCore.Layers.Views.ContentsType_SummaryAdmin_NoLink"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Edit.cshtml
@@ -305,27 +273,17 @@ msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Summary"
-msgid "All Layers"
+msgid "All layers"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Thumbnail"
-msgid "All Layers"
+msgid "All layers"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Thumbnail"
 msgid "Exports all layers."
-msgstr ""
-
-#: Views/Layer.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Layers.Views.Layer.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/Layer.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Layers.Views.Layer.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -338,11 +296,6 @@ msgstr ""
 #: Views/LayerGeneral.Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerGeneral.Edit"
 msgid "Description"
-msgstr ""
-
-#: Views/LayerGeneral.Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerGeneral.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/LayerMetadata.Edit.cshtml
@@ -377,71 +330,56 @@ msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Cancel"
-msgstr ""
-
-#: Views/LayerRule/Create.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
 msgid "Create"
 msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Create Rule"
+msgid "Create rule"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/LayerRule/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/LayerRule/Create.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Create"
-msgid "Widgets and Layers"
-msgstr ""
-
-#: Views/LayerRule/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Cancel"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Model.Name
 #: Views/LayerRule/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Edit Layer - {0}"
+msgid "Edit layer - {0}"
 msgstr ""
 
 #: Views/LayerRule/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Edit Rule"
+msgid "Edit rule"
 msgstr ""
 
 #: Views/LayerRule/Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/LayerRule/Edit.cshtml
-msgctxt "OrchardCore.Layers.Views.LayerRule.Edit"
-msgid "Widgets and Layers"
+msgid "Widgets and layers"
 msgstr ""
 
 #. Format arguments: {0}: Url.Action("Index", "Admin", new { area = "OrchardCore.Layers" })
 #: Views/LayerSettings.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Layers.Views.LayerSettings.Edit"
-msgid "A comma separated list of values, representing the available zones for <a href=\"{0}\">widgets</a>. Note that you'll need to render these zones in the layout template, as they do not automatically render."
+msgid "A comma-separated list of values, representing the available zones for <a href=\"{0}\">widgets</a>. Note that you'll need to render these zones in the layout template, as they do not automatically render."
 msgstr ""
 
 #: Views/LayerSettings.Edit.cshtml
 msgctxt "OrchardCore.Layers.Views.LayerSettings.Edit"
-msgid "Available zones for Layers"
+msgid "Available zones for layers"
 msgstr ""
 
 #: Views/LayersCreateButton.cshtml
 msgctxt "OrchardCore.Layers.Views.LayersCreateButton"
-msgid "Add Layer"
+msgid "Add layer"
 msgstr ""
