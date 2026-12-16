@@ -8,12 +8,12 @@ msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.AdminDashboard.Permissions"
-msgid "Access the Admin Dashboard"
+msgid "Access the admin dashboard"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.AdminDashboard.Permissions"
-msgid "Manage the Admin Dashboard"
+msgid "Manage the admin dashboard"
 msgstr ""
 
 #: Services/DashboardBreadcrumbProvider.cs

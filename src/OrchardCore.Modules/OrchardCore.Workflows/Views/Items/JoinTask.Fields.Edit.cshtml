@@ -6,6 +6,6 @@
     <div class="ocat-end">
         <select asp-for="Mode" asp-items="@Html.GetEnumSelectList(Model.Mode.GetType())" class="form-select"></select>
         <span asp-validation-for="Mode"></span>
-        <span class="hint">@T["Controls whether the Join task should wait for all or any inbound activity to be completed."]</span>
+        <span class="hint">@T["Controls whether the 'Join' task should wait for all or any inbound activity to be completed."]</span>
     </div>
 </div>

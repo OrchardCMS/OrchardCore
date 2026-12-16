@@ -188,8 +188,8 @@ public sealed class QueriesDataSource : IDataSource
     private DataField[] ContentFields()
         =>
         [
-            new("ContentItemId", S["Content item id"], DataFieldType.Text) { IsIdentifier = true },
-            new("ContentItemVersionId", S["Version id"], DataFieldType.Text) { IsIdentifier = true },
+            new("ContentItemId", S["Content item ID"], DataFieldType.Text) { IsIdentifier = true },
+            new("ContentItemVersionId", S["Version ID"], DataFieldType.Text) { IsIdentifier = true },
             new("ContentType", S["Content type"], DataFieldType.Text),
             new("DisplayText", S["Display text"], DataFieldType.Text),
             new("Owner", S["Owner"], DataFieldType.Text) { IsIdentifier = true, References = [new("Users", "Users", "UserId")] },

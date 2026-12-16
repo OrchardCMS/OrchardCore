@@ -24,7 +24,7 @@ public sealed class UserDashboardAdminMenu : AdminNavigationProvider
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(S["My Dashboard"], "0", myDashboard => myDashboard
+            .Add(S["My dashboard"], "0", myDashboard => myDashboard
                 .Id("myDashboard")
                 .AddClass("myDashboard")
                 .Action(nameof(DashboardController.Index), typeof(DashboardController).ControllerName(), s_routeValues)

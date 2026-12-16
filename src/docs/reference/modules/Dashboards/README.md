@@ -110,8 +110,8 @@ When the widget type has no `TitlePart`, the title of the widget is also its dis
 
 ### Adding a widget
 
-1. Navigate to the dashboard, and click the **Manage Dashboard** button. It is shown to the users who can manage the dashboard.
-2. Click **Add Widget** and select a widget type.
+1. Navigate to the dashboard, and click the **Manage dashboard** button. It is shown to the users who can manage the dashboard.
+2. Click **Add widget** and select a widget type.
 3. Complete the form and click **Publish**.
 
 In manage mode, drag a widget by its handle to change its position, and resize it from its right and bottom edges. The changes are saved to both the latest and published versions of the widget, so the arrangement is shown immediately on the dashboard.

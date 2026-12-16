@@ -38,7 +38,7 @@ In the admin, select __Design__ then __Content Definition__ then __Content Types
 
 Select __Title__ and __Markdown__ for the parts we can add already, then click __Save__.
 
-Click __Edit__ for the __Markdown__ part. Select __Wysiwyg editor__ and click __Save__. This will provide a richer markdown editing experience.
+Click __Edit__ for the __Markdown__ part. Select __WYSIWYG editor__ and click __Save__. This will provide a richer markdown editing experience.
 
 Click __Add Field__, give it a display name `Url`, and select __Text Field__. Click __Save__ then __Save__ again.
 

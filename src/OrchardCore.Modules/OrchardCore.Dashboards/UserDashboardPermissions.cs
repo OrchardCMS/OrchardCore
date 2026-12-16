@@ -8,7 +8,7 @@ public sealed class UserDashboardPermissions : IPermissionProvider
     /// <summary>
     /// The name of the dashboard every user has for themselves.
     /// </summary>
-    public static readonly LocalizationSource DisplayName = LocalizationSource.Create<UserDashboardPermissions>("My Dashboard");
+    public static readonly LocalizationSource DisplayName = LocalizationSource.Create<UserDashboardPermissions>("My dashboard");
 
     public static readonly Permission ManageOwnDashboard = new("ManageOwnDashboard", LocalizationSource.Create<UserDashboardPermissions>("Manage their own dashboard"));
 

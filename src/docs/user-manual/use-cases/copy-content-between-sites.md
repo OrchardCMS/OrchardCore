@@ -37,11 +37,11 @@ When it's done:
 ## Create the deployment plan
 
 1. On the **source** site, open **Tools → Deployments → Plans**.
-2. Click **Add Deployment Plan**.
+2. Click **Add deployment plan**.
 3. Type a **Name**, such as *Pages to live*.
 4. Click **Create**.
-5. On the plans list, click **Manage Steps** on your plan.
-6. Click **Add Step**.
+5. On the plans list, click **Manage steps** on your plan.
+6. Click **Add step**.
 7. Click **Add** next to the step you want.
 8. Fill in the step's settings.
 9. Click **Create**.
@@ -53,12 +53,12 @@ To find a step, use the categories or the search box. The steps you'll use most 
 | --- | --- |
 | **Content** | All the content items of the content types you tick. |
 | **Content Item** | One content item you choose. |
-| **All Content** | Every content item of the site. |
+| **All content** | Every content item of the site. |
 | **Media** | The media files you choose, or all of them with **Include all media.** Content refers to its images by path; without this step the destination shows broken images unless it already has the files. |
-| **Update Content Definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
-| **All Layers**, **Site Settings**, **All Templates**, **All Workflows**, **All Roles**, ... | Other parts of the site setup. |
+| **Update content definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
+| **All layers**, **Site settings**, **All templates**, **All workflows**, **All roles**, ... | Other parts of the site setup. |
 
-Leave **Export As Setup recipe** cleared on the content steps; it's for developers who build a recipe that sets up new sites.
+Leave **Export as setup recipe** cleared on the content steps; it's for developers who build a recipe that sets up new sites.
 
 To add single items without editing the plan, use the content items list: in an item's **Actions** menu, or after ticking several items, choose **Add to deployment plan**, then choose the plan. See [Import and export](../administration/import-and-export.md).
 
@@ -66,20 +66,20 @@ To add single items without editing the plan, use the content items list: in an 
 
 ### Export
 
-1. On the plan's **Manage Steps** page, click **Execute**.
+1. On the plan's **Manage steps** page, click **Execute**.
 2. In **Available Targets**, click **Select** next to **File Download**.
 
 Your browser downloads a `.zip` file with what the steps export, including the media files if the plan has a **Media** step.
 
 ### Import
 
-1. On the **destination** site, open **Tools → Deployments → Package Import**.
+1. On the **destination** site, open **Tools → Deployments → Package import**.
 2. Under **Select a file**, choose the `.zip` file (a `.json` recipe file works too).
 3. Click **Import**.
 
-*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update Content Definitions**) and try again.
+*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update content definitions**) and try again.
 
-**Tools → Deployments → JSON Import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
+**Tools → Deployments → JSON import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
 
 ## Copy directly to another site
 
@@ -87,32 +87,32 @@ Set up the link once; then each run sends the content in one click. The destinat
 
 ### On the destination site: allow a client
 
-1. Open **Tools → Deployments → Remote Clients**.
-2. Click **Add Remote Client**.
-3. Type a **Client Name**, such as *staging*.
-4. Type an **Api Key**: a long, random password.
+1. Open **Tools → Deployments → Remote clients**.
+2. Click **Add remote client**.
+3. Type a **Client name**, such as *staging*.
+4. Type an **API key**: a long, random password.
 5. Click **Create**.
 
 Both fields are required. Keep the name and key for the next step, and share them safely.
 
 ### On the source site: add the destination
 
-1. Open **Tools → Deployments → Remote Instances**.
-2. Click **Add Remote Instance**.
+1. Open **Tools → Deployments → Remote instances**.
+2. Click **Add remote instance**.
 3. Fill in:
 
     | Field | What to enter |
     | --- | --- |
     | **Name** | Required. A name for the destination, such as *Live site*. It shows as a target when you run a plan. |
-    | **Url** | Required. The destination's address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, such as `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix before it. |
-    | **Client Name** | Required. The client name you created on the destination. |
-    | **Api Key** | Required. The same key. |
+    | **URL** | Required. The destination's address followed by `/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`, such as `https://www.example.com/OrchardCore.Deployment.Remote/ImportRemoteInstance/Import`. For a tenant with a URL prefix, put the prefix before it. |
+    | **Client name** | Required. The client name you created on the destination. |
+    | **API key** | Required. The same key. |
 
 4. Click **Create**.
 
 ### Send the content
 
-1. On the plan's **Manage Steps** page, click **Execute**.
+1. On the plan's **Manage steps** page, click **Execute**.
 2. In **Available Targets**, click **Select** next to your remote instance (*Sends the deployment plan to a remote instance.*).
 
 *Deployment executed successfully.* means the destination imported it. Otherwise, the message shows the error the destination returned.
@@ -121,7 +121,7 @@ See [Remote deployment](../administration/remote-deployment.md).
 
 ## Send single items from the content list
 
-With the **Export Content To Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment Targets**. See [Import and export](../administration/import-and-export.md).
+With the **Export content to deployment target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
 
 ## Check that it works
 
@@ -132,6 +132,6 @@ With the **Export Content To Deployment Target** feature on, the content items l
 ## Tips
 
 - Copy in small, named plans (*Pages*, *Blog posts*, *Site settings*) rather than one big plan, so you know what each run changes.
-- Users are exported only by the **All Users** step, which includes their passwords in scrambled (hashed) form, so they can sign in on the other site; think twice before copying accounts between sites.
+- Users are exported only by the **All users** step, which includes their passwords in scrambled (hashed) form, so they can sign in on the other site; think twice before copying accounts between sites.
 - The **Secrets** step exports only the names and details of the secrets, unless you choose an **Encryption key** in it: then the values are exported encrypted, and the destination needs the same key to read them. Without a key, set the values again on the destination. See [Secrets](../settings/secrets.md).
 - To copy a whole site to a new one, an IT team can also use the export as the site's setup recipe; see the Technical Manual.

@@ -20,7 +20,7 @@ public sealed class CsvDataFileFormat : IDataFileFormat
 
     public static string Name => FormatName;
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<CsvDataFileFormat>("CSV (comma separated values)");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<CsvDataFileFormat>("CSV (comma-separated values)");
 
     public static string Extension => ".csv";
 

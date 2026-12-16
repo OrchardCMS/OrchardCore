@@ -126,7 +126,7 @@ That's all a dashboard needs. Run the site, enable your module and navigate to:
 - `/Admin/dashboards/Sales` to view the sales dashboard, and `/Admin/dashboards/Sales/manage` to arrange it.
 - `/Admin/dashboards/MyWork` to view your own work dashboard, and `/Admin/dashboards/MyWork/manage` to arrange it.
 
-In manage mode, the **Add Widget** button lists the widget types, for example the built-in **Html Dashboard Widget**. A widget added from a dashboard belongs to that dashboard, and on the **My Work** dashboard to the user who added it.
+In manage mode, the **Add widget** button lists the widget types, for example the built-in **Html Dashboard Widget**. A widget added from a dashboard belongs to that dashboard, and on the **My Work** dashboard to the user who added it.
 
 !!! note
     A dashboard type has no dependencies and keeps no state: it is stored in the `DashboardOptions` and shared by every request of the tenant. Registering a type with the name of another type replaces it.

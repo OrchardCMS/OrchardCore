@@ -57,7 +57,7 @@ public sealed class SmsTaskDisplayDriver : ActivityDisplayDriver<SmsTask, SmsTas
 
         if (string.IsNullOrWhiteSpace(viewModel.Body))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Body), S["Message Body requires a value."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Body), S["The message body requires a value."]);
         }
         else if (!_liquidTemplateManager.Validate(viewModel.Body, out var bodyErrors))
         {

@@ -23,12 +23,8 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
 
         Assert.DoesNotContain("?admin=", page.Url, StringComparison.OrdinalIgnoreCase);
 
-        var selectedNavHash = await page.EvaluateAsync<string>("""
-            () => {
-                const tenant = document.documentElement.getAttribute('data-tenant') || 'default';
-                return sessionStorage.getItem(`${tenant}-selectedNavHash`);
-            }
-            """);
+        // The selected menu item is kept in the history entry of the page, for Back, Forward and Reload.
+        var selectedNavHash = await page.EvaluateAsync<string>("() => history.state?.adminNavHash ?? null");
 
         Assert.False(string.IsNullOrWhiteSpace(selectedNavHash));
 
@@ -108,13 +104,122 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
         await Assertions.Expect(activeArticleItem).ToHaveCountAsync(1);
 
         // Direct navigation (bookmark, typed URL, in-page link) to a page whose URL
-        // exactly matches another menu item must be selected instead of the previously
-        // clicked menu item, if a new browser session is used.
-        await page.SessionStorage.ClearAsync();
+        // exactly matches another menu item must select that item instead of the
+        // previously clicked menu item, in the same browser session.
         await page.GotoAndAssertOkAsync("/Admin/Features");
 
         await Assertions.Expect(activeFeaturesItem).ToHaveCountAsync(1);
         await Assertions.Expect(activeArticleItem).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AdminNavigation_DirectNavigationAfterFirstPage_SelectsCurrentPageMenuItem()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+
+        // The first admin page of the browser session is remembered, it must not stay
+        // selected on the next pages, which match menu items of their own.
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        var featuresLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Features\"]").First;
+        var recipesLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Recipes\"]").First;
+        var currentFeaturesItem = featuresLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' current ')]");
+        var activeFeaturesItem = featuresLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' active ')]");
+        var currentRecipesItem = recipesLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' current ')]");
+
+        await Assertions.Expect(currentFeaturesItem).ToHaveCountAsync(1);
+
+        await page.GotoAndAssertOkAsync("/Admin/Recipes");
+
+        await Assertions.Expect(currentRecipesItem).ToHaveCountAsync(1);
+        await Assertions.Expect(activeFeaturesItem).ToHaveCountAsync(0);
+        await Assertions.Expect(page.Locator("#adminMenu li.current")).ToHaveCountAsync(1);
+
+        await page.GotoAndAssertOkAsync("/Admin/Features");
+
+        await Assertions.Expect(currentFeaturesItem).ToHaveCountAsync(1);
+        await Assertions.Expect(currentRecipesItem).ToHaveCountAsync(0);
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AdminNavigation_PageLinkFromMenuItem_KeepsMenuItemActive()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        await page.GotoAndAssertOkAsync("/Admin");
+
+        var mainMenuLink = page.GetByRole(AriaRole.Link, new() { Name = "Main Menu", Exact = true });
+        var currentMainMenuItem = GetMenuItem(mainMenuLink, "current");
+
+        await mainMenuLink.ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await Assertions.Expect(currentMainMenuItem).ToHaveCountAsync(1);
+
+        // The editor of a node of the menu isn't in the admin menu: it stays under the item it was opened from.
+        await ClickAndWaitAsync(page, page.Locator("a[href*='/Admin/Menu/Edit']").First);
+
+        Assert.Contains("/Admin/Menu/Edit", page.Url, StringComparison.OrdinalIgnoreCase);
+        await Assertions.Expect(currentMainMenuItem).ToHaveCountAsync(1);
+        await Assertions.Expect(page.Locator("#adminMenu li.current")).ToHaveCountAsync(1);
+
+        // Reload and Back give the page the item it had.
+        await page.ReloadAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await Assertions.Expect(currentMainMenuItem).ToHaveCountAsync(1);
+
+        await page.GoBackAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await Assertions.Expect(currentMainMenuItem).ToHaveCountAsync(1);
+
+        await page.CloseAsync();
+    }
+
+    [Fact]
+    public async Task AdminNavigation_EditLinkAndFormFromList_KeepListMenuItemActive()
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.LoginAsync();
+        await page.GotoAndAssertOkAsync("/Admin");
+
+        await page.GetByRole(AriaRole.Button, new() { Name = "Content", Exact = true }).ClickAsync();
+
+        var menusLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Contents/ContentItems/Menu?\"]");
+        var mainMenuLink = page.GetByRole(AriaRole.Link, new() { Name = "Main Menu", Exact = true });
+        var currentMenusItem = GetMenuItem(menusLink, "current");
+        var activeMainMenuItem = GetMenuItem(mainMenuLink, "active");
+
+        await menusLink.ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await Assertions.Expect(currentMenusItem).ToHaveCountAsync(1);
+
+        // The editor of the main menu is also the page of the "Main Menu" item, but it was opened from the Menus list.
+        await ClickAndWaitAsync(page, page.Locator("li.list-group-item").Filter(new() { HasText = "Main Menu" }).Locator("a.edit"));
+
+        await Assertions.Expect(currentMenusItem).ToHaveCountAsync(1);
+        await Assertions.Expect(activeMainMenuItem).ToHaveCountAsync(0);
+
+        await ClickAndWaitAsync(page, page.Locator("a[href*='/Admin/Menu/Edit']").First);
+
+        await Assertions.Expect(currentMenusItem).ToHaveCountAsync(1);
+
+        // Saving the node redirects to the editor of the main menu, the form keeps the item it was submitted from.
+        await page.Locator("button.save").ClickAsync();
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        Assert.DoesNotContain("/Admin/Menu/Edit", page.Url, StringComparison.OrdinalIgnoreCase);
+        await Assertions.Expect(currentMenusItem).ToHaveCountAsync(1);
+        await Assertions.Expect(activeMainMenuItem).ToHaveCountAsync(0);
+
+        // A typed URL gets the item the server selects for it.
+        await page.GotoAndAssertOkAsync(page.Url);
+
+        await Assertions.Expect(GetMenuItem(mainMenuLink, "current")).ToHaveCountAsync(1);
+        await Assertions.Expect(currentMenusItem).ToHaveCountAsync(0);
 
         await page.CloseAsync();
     }
@@ -140,8 +245,8 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
 
         await page.GotoAndAssertOkAsync(aboutEditUrl);
 
-        // The edit page declares the Article list page as its owner, so the Article menu item
-        // must be active even without any URL match or stored preference.
+        // The edit URL returns to the Article list, so the Article menu item must be active even
+        // though nothing tells how the page was opened.
         var articleLink = page.Locator("#adminMenu a[data-admin-hash][href=\"/Admin/Contents/ContentItems/Article\"]");
         var contentItemsLink = page.Locator("#adminMenu a[data-admin-hash][href=\"/Admin/Contents/ContentItems\"]");
         var activeArticleItem = articleLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' active ')]");
@@ -170,7 +275,7 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
         Assert.Contains("/Edit", page.Url, StringComparison.OrdinalIgnoreCase);
 
         var activeMainMenuItem = mainMenuLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' active ')]");
-        var menusLink = page.Locator("#adminMenu a[data-admin-hash][href=\"/Admin/Contents/ContentItems/Menu\"]");
+        var menusLink = page.Locator("#adminMenu a[data-admin-hash][href^=\"/Admin/Contents/ContentItems/Menu?\"]");
         var activeMenusItem = menusLink.Locator("xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' active ')]");
 
         await Assertions.Expect(activeMainMenuItem).ToHaveCountAsync(1);
@@ -216,9 +321,9 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
         await Assertions.Expect(menusLink).ToBeVisibleAsync();
 
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems/Menu");
-        // The content list renders a breadcrumb in place of its title: "Manage Content" is now a link, and the
+        // The content list renders a breadcrumb in place of its title: "Manage content" is now a link, and the
         // content type filtered on becomes the current node heading.
-        await Assertions.Expect(page.GetByRole(AriaRole.Link, new() { Name = "Manage Content", Exact = true })).ToBeVisibleAsync();
+        await Assertions.Expect(page.GetByRole(AriaRole.Link, new() { Name = "Manage content", Exact = true })).ToBeVisibleAsync();
 
         var editUrl = await page.GetByRole(AriaRole.Link, new() { Name = "Edit", Exact = true })
             .First
@@ -257,6 +362,21 @@ public sealed class AdminNavigationTests : CmsTestBase<BlogFixture>, IClassFixtu
         Assert.Contains("/Error/403", page.Url, StringComparison.OrdinalIgnoreCase);
 
         await page.CloseAsync();
+    }
+
+    private static ILocator GetMenuItem(ILocator link, string className)
+    {
+        return link.Locator($"xpath=ancestor::li[1][contains(concat(' ', normalize-space(@class), ' '), ' {className} ')]");
+    }
+
+    // Clicks a link of the page, even when it is in a closed actions menu, as a user would.
+    private static async Task ClickAndWaitAsync(IPage page, ILocator link)
+    {
+        var currentUrl = page.Url;
+
+        await link.EvaluateAsync("a => a.click()");
+        await page.WaitForURLAsync(url => url != currentUrl);
+        await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
 
     private static async Task CreateRoleWithPermissionsAsync(

@@ -3,7 +3,7 @@
 
 <div data-task-editor="content">
     <div class="ocat-wrapper" asp-validation-class-for="ContentType">
-        <label asp-for="ContentType" class="ocat-label">@T["Content Type"]</label>
+        <label asp-for="ContentType" class="ocat-label">@T["Content type"]</label>
         <div class="ocat-end">
             <select asp-for="ContentType" asp-items="@Model.AvailableContentTypes" class="form-select" asp-validation-class-for="ContentType"></select>
             <span asp-validation-for="ContentType"></span>
@@ -22,7 +22,7 @@
     </div>
 
     <div class="ocat-wrapper" asp-validation-class-for="ContentProperties">
-        <label asp-for="ContentProperties" class="ocat-label">@T["Content Properties"]</label>
+        <label asp-for="ContentProperties" class="ocat-label">@T["Content properties"]</label>
         <div class="ocat-end">
             <textarea asp-for="ContentProperties" class="form-control"></textarea>
             <span asp-validation-for="ContentProperties"></span>

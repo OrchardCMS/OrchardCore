@@ -97,13 +97,13 @@ public sealed class LinkFieldDisplayDriver : ContentFieldDisplayDriver<LinkField
             // Validate Url
             if (settings.Required && string.IsNullOrWhiteSpace(field.Url))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["The url is required for {0}.", context.PartFieldDefinition.DisplayName()]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["The URL is required for {0}.", context.PartFieldDefinition.DisplayName()]);
             }
             else if (!string.IsNullOrWhiteSpace(field.Url))
             {
                 if (!Uri.IsWellFormedUriString(urlToValidate, UriKind.RelativeOrAbsolute))
                 {
-                    context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["{0} is an invalid url.", field.Url]);
+                    context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["{0} is an invalid URL.", field.Url]);
                 }
                 else
                 {
@@ -111,7 +111,7 @@ public sealed class LinkFieldDisplayDriver : ContentFieldDisplayDriver<LinkField
 
                     if (!string.Equals(link, _htmlSanitizerService.Sanitize(link), StringComparison.OrdinalIgnoreCase))
                     {
-                        context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["{0} is an invalid url.", field.Url]);
+                        context.Updater.ModelState.AddModelError(Prefix, nameof(field.Url), S["{0} is an invalid URL.", field.Url]);
                     }
                 }
             }

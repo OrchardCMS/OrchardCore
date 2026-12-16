@@ -17,7 +17,7 @@ public sealed class TaxonomyTermEditorTests : CmsTestBase<BlogFixture>, IClassFi
 
     private static async Task SaveTermAsync(IPage page)
     {
-        await page.GetByRole(AriaRole.Button, new() { Name = "Save Term" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Save term" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await page.Locator("#menu").WaitForAsync();
     }

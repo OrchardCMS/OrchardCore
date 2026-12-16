@@ -50,12 +50,12 @@ public class MicrosoftAccountService : IMicrosoftAccountService
 
         if (string.IsNullOrWhiteSpace(settings.AppId))
         {
-            yield return new ValidationResult(S["AppId is required"], new string[] { nameof(settings.AppId) });
+            yield return new ValidationResult(S["AppId is required."], new string[] { nameof(settings.AppId) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.AppSecretSecretName) && string.IsNullOrWhiteSpace(settings.AppSecret))
         {
-            yield return new ValidationResult(S["AppSecret is required"], new string[] { nameof(settings.AppSecret) });
+            yield return new ValidationResult(S["AppSecret is required."], new string[] { nameof(settings.AppSecret) });
         }
     }
 }

@@ -36,20 +36,20 @@ With the **Admin Dashboard** feature on, people who can't manage the dashboard a
 
 ## Build a dashboard of widgets
 
-With **Admin Dashboard** on, the dashboard shows the published dashboard widgets as tiles in a grid. If there are none yet, someone who can manage it sees *Click on Manage Dashboard button to add dashboard widget.*
+With **Admin Dashboard** on, the dashboard shows the published dashboard widgets as tiles in a grid. If there are none yet, someone who can manage it sees *Click the 'Manage dashboard' button to add a dashboard widget.*
 
 ### Add a widget
 
-1. Open the dashboard and click **Manage Dashboard** (top right).
-2. Click **Add Widget** and choose a widget type, such as **Html Dashboard Widget**.
+1. Open the dashboard and click **Manage dashboard** (top right).
+2. Click **Add widget** and choose a widget type, such as **Html Dashboard Widget**.
 3. Enter the **Title** of the widget, and fill in its other fields, such as the HTML body of the Html Dashboard Widget.
 4. Click **Publish**. You return to the dashboard editor.
-5. Click **Close Editor** to see the dashboard as everyone else does.
+5. Click **Close editor** to see the dashboard as everyone else does.
 
 | Field | What it does |
 | --- | --- |
 | **Title** | The name of the widget, required. It's shown in the header of the widget's card. |
-| **Show the title** | Checked by default. Uncheck it to show the widget without a header on the dashboard. In **Manage Dashboard**, the title stays visible, dimmed, so you can tell the widgets apart. |
+| **Show the title** | Checked by default. Uncheck it to show the widget without a header on the dashboard. In **Manage dashboard**, the title stays visible, dimmed, so you can tell the widgets apart. |
 | **Position** | The order of the widget on the dashboard. Lower numbers come first. |
 | **Width** | How many grid columns the widget spans. 1 by default. |
 | **Height** | How many grid rows the widget spans. 1 by default. |
@@ -58,7 +58,7 @@ The grid has six columns on a large screen, three on a tablet and one on a phone
 
 ### Arrange and resize widgets
 
-In **Manage Dashboard**:
+In **Manage dashboard**:
 
 - Drag a widget by its handle to move it to another place.
 - Drag the corner of a widget to make it wider or taller; it snaps to whole grid cells.
@@ -67,22 +67,22 @@ Each change is saved at once and the page shows *Dashboard successfully updated.
 
 ### Edit, unpublish or remove a widget
 
-In **Manage Dashboard**, each widget has an **Actions** menu (the three dots at the top right of the widget) with these entries, depending on your permissions for that widget type:
+In **Manage dashboard**, each widget has an **Actions** menu (the three dots at the top right of the widget) with these entries, depending on your permissions for that widget type:
 
 | Entry | What it does |
 | --- | --- |
 | **Edit** | Opens the widget's editor. |
 | **Delete** | Deletes the widget, after you confirm. |
 | **Unpublish** | Hides a published widget from the dashboard without deleting it. |
-| **Publish Draft** | Publishes the changes saved as a draft. |
-| **Discard Draft** | Throws away the draft and keeps the published version. |
+| **Publish draft** | Publishes the changes saved as a draft. |
+| **Discard draft** | Throws away the draft and keeps the published version. |
 
-Only published widgets appear on the dashboard. **Manage Dashboard** shows the latest version of each widget, including drafts.
+Only published widgets appear on the dashboard. **Manage dashboard** shows the latest version of each widget, including drafts.
 
 ## Who sees which widget
 
 - People with *Access the Admin Dashboard* see the published widgets that their roles are allowed to view. Use the view permissions of each widget type in [Roles](../users/roles.md) to show a widget to some roles only.
-- People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add Widget**.
+- People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add widget**.
 
 ## Create your own widget types
 

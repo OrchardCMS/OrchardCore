@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Integrations"], S["Integrations"].PrefixPosition(), integrations => integrations
-                    .Add(S["Meta App"], S["Meta App"].PrefixPosition(), metaApp => metaApp
+                    .Add(S["Meta app"], S["Meta app"].PrefixPosition(), metaApp => metaApp
                         .AddClass("facebookApp")
                         .Id("facebookApp")
                         .Action("Index", "Admin", s_routeValues)

@@ -35,8 +35,8 @@ The `Admin` dashboard type is the default type of the dashboards: a widget saved
 To create a new widget of the recently created content type, perform the following steps:
 
 1. Log in with a user with `ManageAdminDashboard` permission and navigate to the admin dashboard (accessible at `/admin` endpoint).
-2. Locate and click on the `Manage Dashboard` button. If the button is not visible, ensure that you have the `ManageAdminDashboard` permission.
-3. Click the `Add Widget` button and select the newly created content type.
+2. Locate and click on the **Manage dashboard** button. If the button is not visible, ensure that you have the `ManageAdminDashboard` permission.
+3. Click the `Add widget` button and select the newly created content type.
 4. Complete the form and click the `Publish` button.
 
 ### Widget Configuration
@@ -45,7 +45,7 @@ Each widget stores its dashboard, title, position and size on the `DashboardPart
 
 ### Arranging widgets
 
-In `Manage Dashboard` mode, widgets can be reordered and resized directly from the UI:
+In **Manage dashboard** mode, widgets can be reordered and resized directly from the UI:
 
 - Drag a widget by its handle to change its `Position`.
 - Resize a widget to change its `Width` and `Height`.

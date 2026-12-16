@@ -2,7 +2,7 @@
 
 <zone Name="Title">
     <breadcrumb name="TemplateSources" title="@(new OrchardCore.DisplayManagement.Html.HtmlContentString(Model.Source.DisplayName.Value ?? string.Empty))">
-        <breadcrumb-item id="Templates" action="@(Model.Options.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@(Model.Options.AdminTemplates ? AdminTemplatesPermissions.ManageAdminTemplates.Name : Permissions.ManageTemplates.Name)">@(Model.Options.AdminTemplates ? T["Admin Templates"] : T["Templates"])</breadcrumb-item>
+        <breadcrumb-item id="Templates" action="@(Model.Options.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@(Model.Options.AdminTemplates ? AdminTemplatesPermissions.ManageAdminTemplates.Name : Permissions.ManageTemplates.Name)">@(Model.Options.AdminTemplates ? T["Admin templates"] : T["Templates"])</breadcrumb-item>
     </breadcrumb>
 </zone>
 
