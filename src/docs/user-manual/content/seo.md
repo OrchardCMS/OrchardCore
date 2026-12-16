@@ -70,7 +70,7 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 
 ## Set site-wide sharing defaults
 
-**Social Meta Settings** holds the defaults used by every content item with the SEO part. The menu appears when the **Custom Settings** feature is on.
+**Social Meta Settings** holds the defaults used by every content item with the SEO part. The menu appears when the **Custom settings** feature is on.
 
 ![The Social Meta Settings](images/social-meta-settings.webp)
 

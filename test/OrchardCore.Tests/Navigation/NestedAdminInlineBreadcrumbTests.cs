@@ -109,7 +109,7 @@ public class NestedAdminInlineBreadcrumbTests
         };
 
         // The parameterless constructor sets the untranslated title. The step pages translate it with the step type as the context.
-        Assert.Equal("Custom File", step.Title.Value);
+        Assert.Equal("Custom file", step.Title.Value);
 
         var plan = new DeploymentPlan { Name = EscapedName, DeploymentSteps = [step] };
         await context.UsingTenantScopeAsync(async scope =>
@@ -121,10 +121,10 @@ public class NestedAdminInlineBreadcrumbTests
         var planLink = canExport ? $"Admin/DeploymentPlan/Display/{plan.Id}" : null;
 
         await AssertPageAsync(context, $"Admin/DeploymentPlan/{plan.Id}/Step/Create?type=CustomFileDeploymentStep", showBreadcrumb,
-            "breadcrumb-deployment-steps-create", "Custom File",
+            "breadcrumb-deployment-steps-create", "Custom file",
             ("Deployment plans", listLink), (EscapedName, planLink));
         await AssertPageAsync(context, $"Admin/DeploymentPlan/{plan.Id}/Step/{step.Id}/Edit", showBreadcrumb,
-            "breadcrumb-deployment-steps-edit", "Custom File",
+            "breadcrumb-deployment-steps-edit", "Custom file",
             ("Deployment plans", listLink), (EscapedName, planLink));
     }
 

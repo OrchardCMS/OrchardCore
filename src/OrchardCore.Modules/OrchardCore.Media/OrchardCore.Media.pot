@@ -923,12 +923,12 @@ msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Media.Views.Items.AllMediaProfilesDeploymentStep.Summary"
-msgid "All Media Profiles"
+msgid "All media profiles"
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Media.Views.Items.AllMediaProfilesDeploymentStep.Thumbnail"
-msgid "All Media Profiles"
+msgid "All media profiles"
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Thumbnail.cshtml

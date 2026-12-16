@@ -133,19 +133,13 @@ msgstr ""
 
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "All Content"
+msgid "All content"
 msgstr ""
 
 #. Tab name.
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
 msgid "Content"
-msgstr ""
-
-#. Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.
-#: ContentsLocalizationSources.cs
-msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Content item"
 msgstr ""
 
 #. Card name.
@@ -174,7 +168,7 @@ msgstr ""
 
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Export Content to Deployment Target"
+msgid "Export content to deployment target"
 msgstr ""
 
 #. Card name.
@@ -411,7 +405,7 @@ msgstr ""
 
 #: Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs
 msgctxt "OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget.ExportContentToDeploymentTargetStartup"
-msgid "Exports the Export Content to Deployment Target settings."
+msgid "Exports the export content to deployment target settings."
 msgstr ""
 
 #: Startup.cs

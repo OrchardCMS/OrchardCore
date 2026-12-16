@@ -374,7 +374,7 @@ To save these files to the media library, add their extensions to the `AllowedFi
 
 ## Recipes and deployment
 
-The **Data Pipelines** deployment step, in the **Data** category of deployment plans, exports the pipelines with their published definition, or their draft when they were never published:
+The **Data pipelines** deployment step, in the **Data** category of deployment plans, exports the pipelines with their published definition, or their draft when they were never published:
 
 - with **Include all the data pipelines**, the default, it exports every pipeline, including the ones created after the step was added to the plan;
 - otherwise, it exports the pipelines checked in its list.

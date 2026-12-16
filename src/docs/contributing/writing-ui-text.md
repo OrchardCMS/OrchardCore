@@ -15,7 +15,7 @@ In Title Case, write these words in lowercase unless they are the first or the l
 
 Write everything in sentence case: admin menu items, breadcrumb items, page titles and headings (including modal and dialog titles), buttons and submit actions (**Save**, **Add widget**), links and dropdown actions (**Edit nodes**), field, checkbox and radio labels (**Display name**), select options, tab names and card titles (**Sender**), table column headers (**Content item ID**), tooltips, placeholders, hints, descriptions (**Exports the admin settings.**), messages, notifications and validation errors, and permission descriptions (**Manage admin settings**).
 
-The only exception is the name of a workflow activity or event and of a deployment step, which is a name given to a thing and stays in Title Case (**Create Content Task**, **Content Created Event**, **All Queries**).
+The only exception is the name of a workflow activity or event, which is a name given to a thing and stays in Title Case (**Create Content Task**, **Content Created Event**).
 
 A string that is a whole sentence (a hint, a description, a message) ends with a period. Labels, buttons, menu items and titles don't end with a period.
 
@@ -59,7 +59,7 @@ A text sometimes refers to another menu, tab, button, page, card, field, option,
 
 ## Applying the standard
 
-- Write each string in sentence case, except the name of a workflow activity or event and of a deployment step.
+- Write each string in sentence case, except the name of a workflow activity or event.
 - Use the same words in the menu item, the breadcrumb and the page title of a screen, so that the three read alike.
 - Regenerate the translation templates (`.pot` files) after changing a string, and commit the files that change: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true`.
 - Documentation quotes the labels exactly as they appear on screen, in bold: write **Add widget**, not "Add Widget". See [Contributing documentation](contributing-documentation.md).

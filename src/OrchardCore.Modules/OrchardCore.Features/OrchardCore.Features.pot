@@ -46,7 +46,7 @@ msgstr ""
 
 #: FeaturesLocalizationSources.cs
 msgctxt "OrchardCore.Features.FeaturesLocalizationSources"
-msgid "All Features"
+msgid "All features"
 msgstr ""
 
 #. Card name.

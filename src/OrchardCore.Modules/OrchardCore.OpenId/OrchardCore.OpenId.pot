@@ -1036,7 +1036,7 @@ msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdServerDeploymentStep.Edit"
-msgid "OpenID Server Settings"
+msgid "OpenID server settings"
 msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Summary.cshtml
@@ -1046,7 +1046,7 @@ msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdServerDeploymentStep.Summary"
-msgid "OpenID Server Settings"
+msgid "OpenID server settings"
 msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Thumbnail.cshtml
@@ -1056,12 +1056,12 @@ msgstr ""
 
 #: Views/Items/OpenIdServerDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdServerDeploymentStep.Thumbnail"
-msgid "OpenID Server Settings"
+msgid "OpenID server settings"
 msgstr ""
 
 #: Views/Items/OpenIdValidationDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdValidationDeploymentStep.Edit"
-msgid "OpenID Validation Settings"
+msgid "OpenID validation settings"
 msgstr ""
 
 #: Views/Items/OpenIdValidationDeploymentStep.Summary.cshtml
@@ -1071,7 +1071,7 @@ msgstr ""
 
 #: Views/Items/OpenIdValidationDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdValidationDeploymentStep.Summary"
-msgid "OpenID Validation Settings"
+msgid "OpenID validation settings"
 msgstr ""
 
 #: Views/Items/OpenIdValidationDeploymentStep.Thumbnail.cshtml
@@ -1081,7 +1081,7 @@ msgstr ""
 
 #: Views/Items/OpenIdValidationDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.OpenId.Views.Items.OpenIdValidationDeploymentStep.Thumbnail"
-msgid "OpenID Validation Settings"
+msgid "OpenID validation settings"
 msgstr ""
 
 #. Format arguments: {0}: "[ { name: 'First parameter', value: 'parameter1' }, { name: 'Second parameter', value: 'parameter2' } ]"

@@ -23,15 +23,15 @@ msgctxt "OrchardCore.Search.SearchController"
 msgid "No search service provider found for {0} provider."
 msgstr ""
 
-#: SearchLocalizationSources.cs
-msgctxt "OrchardCore.Search.SearchLocalizationSources"
-msgid "Search Settings"
-msgstr ""
-
 #. Card name.
 #: SearchLocalizationSources.cs
 msgctxt "OrchardCore.Search.SearchLocalizationSources"
 msgid "Search page"
+msgstr ""
+
+#: SearchLocalizationSources.cs
+msgctxt "OrchardCore.Search.SearchLocalizationSources"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Summary.cshtml

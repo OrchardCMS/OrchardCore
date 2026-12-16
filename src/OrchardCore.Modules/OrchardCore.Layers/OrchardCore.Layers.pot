@@ -273,12 +273,12 @@ msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Summary"
-msgid "All Layers"
+msgid "All layers"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Layers.Views.Items.AllLayersDeploymentStep.Thumbnail"
-msgid "All Layers"
+msgid "All layers"
 msgstr ""
 
 #: Views/Items/AllLayersDeploymentStep.Thumbnail.cshtml

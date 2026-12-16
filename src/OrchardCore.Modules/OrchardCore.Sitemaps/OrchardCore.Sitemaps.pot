@@ -385,12 +385,12 @@ msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Items.AllSitemapsDeploymentStep.Summary"
-msgid "All Sitemaps"
+msgid "All sitemaps"
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Items.AllSitemapsDeploymentStep.Thumbnail"
-msgid "All Sitemaps"
+msgid "All sitemaps"
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Thumbnail.cshtml

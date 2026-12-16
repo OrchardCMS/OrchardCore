@@ -533,7 +533,7 @@ msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Edit"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Summary.cshtml
@@ -543,12 +543,12 @@ msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Summary"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Thumbnail"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Thumbnail.cshtml

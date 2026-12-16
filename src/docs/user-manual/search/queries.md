@@ -110,7 +110,7 @@ The screen shows *Found ... result(s) in ... ms* and a table of the results. For
 
 ## Use a query
 
-Developers and template designers run saved queries by name from Liquid and Razor templates (see [Templates and placements](../design/templates-and-placements.md)), from GraphQL (with a **Schema**) and from the queries API. You can also export the content items a query returns with the **Queried Content Items** deployment step, see [Import and export](../administration/import-and-export.md).
+Developers and template designers run saved queries by name from Liquid and Razor templates (see [Templates and placements](../design/templates-and-placements.md)), from GraphQL (with a **Schema**) and from the queries API. You can also export the content items a query returns with the **Queried content items** deployment step, see [Import and export](../administration/import-and-export.md).
 
 To let an application or a role run queries through the API, give the role one of these permissions in **Access control → Roles**, see [Roles](../users/roles.md):
 
@@ -121,7 +121,7 @@ Roles with *Query Lucene Api* or *Query Elasticsearch Api* can also send searche
 
 ## Copy queries to another site
 
-Add the **All Queries** step to a deployment plan to export every query, see [Import and export](../administration/import-and-export.md).
+Add the **All queries** step to a deployment plan to export every query, see [Import and export](../administration/import-and-export.md).
 
 ## Videos
 

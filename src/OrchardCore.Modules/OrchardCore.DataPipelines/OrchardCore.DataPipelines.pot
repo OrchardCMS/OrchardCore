@@ -139,12 +139,6 @@ msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Data Pipelines"
-msgstr ""
-
-#. Card name.
-#: DataPipelinesLocalizationSources.cs
-msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data pipelines"
 msgstr ""
 

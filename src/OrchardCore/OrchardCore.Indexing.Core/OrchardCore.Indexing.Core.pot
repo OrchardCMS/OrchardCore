@@ -62,7 +62,7 @@ msgstr ""
 
 #: IndexingLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.Core.IndexingLocalizationSources"
-msgid "Index Profiles"
+msgid "Index profiles"
 msgstr ""
 
 #: IndexingLocalizationSources.cs
@@ -72,12 +72,12 @@ msgstr ""
 
 #: IndexingLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.Core.IndexingLocalizationSources"
-msgid "Rebuild Indexes"
+msgid "Rebuild indexes"
 msgstr ""
 
 #: IndexingLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.Core.IndexingLocalizationSources"
-msgid "Reset Indexes"
+msgid "Reset indexes"
 msgstr ""
 
 #: IndexingPermissions.cs

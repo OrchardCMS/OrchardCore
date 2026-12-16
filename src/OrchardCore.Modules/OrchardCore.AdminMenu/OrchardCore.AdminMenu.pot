@@ -18,12 +18,6 @@ msgstr ""
 
 #: AdminMenuLocalizationSources.cs
 msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
-msgid "Admin Menus"
-msgstr ""
-
-#. Card name.
-#: AdminMenuLocalizationSources.cs
-msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Admin menus"
 msgstr ""
 

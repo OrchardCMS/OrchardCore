@@ -505,12 +505,12 @@ msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Edit"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Summary"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Summary.cshtml
@@ -520,7 +520,7 @@ msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.RateLimits.Views.Items.AllRateLimitPoliciesDeploymentStep.Thumbnail"
-msgid "All Rate Limit Policies"
+msgid "All rate limit policies"
 msgstr ""
 
 #: Views/Items/AllRateLimitPoliciesDeploymentStep.Thumbnail.cshtml

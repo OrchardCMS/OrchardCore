@@ -120,12 +120,6 @@ msgstr ""
 
 #: SettingsLocalizationSources.cs
 msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
-msgid "Site Settings"
-msgstr ""
-
-#. Card name.
-#: SettingsLocalizationSources.cs
-msgctxt "OrchardCore.Settings.SettingsLocalizationSources"
 msgid "Site settings"
 msgstr ""
 

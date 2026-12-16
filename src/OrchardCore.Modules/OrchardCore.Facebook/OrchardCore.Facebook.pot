@@ -317,7 +317,7 @@ msgstr ""
 
 #: Views/Items/FacebookLoginDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.FacebookLoginDeploymentStep.Edit"
-msgid "Facebook Login Settings"
+msgid "Facebook login settings"
 msgstr ""
 
 #: Views/Items/FacebookLoginDeploymentStep.Summary.cshtml
@@ -327,7 +327,7 @@ msgstr ""
 
 #: Views/Items/FacebookLoginDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.FacebookLoginDeploymentStep.Summary"
-msgid "Facebook Login Settings"
+msgid "Facebook login settings"
 msgstr ""
 
 #: Views/Items/FacebookLoginDeploymentStep.Thumbnail.cshtml
@@ -337,7 +337,7 @@ msgstr ""
 
 #: Views/Items/FacebookLoginDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Facebook.Views.Items.FacebookLoginDeploymentStep.Thumbnail"
-msgid "Facebook Login Settings"
+msgid "Facebook login settings"
 msgstr ""
 
 #: Views/Items/MetaConversionsApiEventTask.Fields.Design.cshtml

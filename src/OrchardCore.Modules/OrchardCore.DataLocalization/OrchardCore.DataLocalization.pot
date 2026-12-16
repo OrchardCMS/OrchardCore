@@ -220,12 +220,12 @@ msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.AllDataTranslationsDeploymentStep.Summary"
-msgid "Dynamic Data Translations"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.AllDataTranslationsDeploymentStep.Thumbnail"
-msgid "Dynamic Data Translations"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Thumbnail.cshtml

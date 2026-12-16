@@ -162,7 +162,7 @@ You find feature ids in **Tools → Features**, see [Features](../getting-starte
 
 ## Copy feature profiles to another site
 
-Add the **All Feature Profiles** step to a deployment plan, see [Import and export](import-and-export.md).
+Add the **All feature profiles** step to a deployment plan, see [Import and export](import-and-export.md).
 
 ## Serve files for each tenant
 

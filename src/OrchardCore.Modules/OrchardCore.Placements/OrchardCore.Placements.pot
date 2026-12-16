@@ -229,7 +229,7 @@ msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Placements.Views.Items.PlacementsDeploymentStep.Thumbnail"
-msgid "All Placements"
+msgid "All placements"
 msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml

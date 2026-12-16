@@ -36,7 +36,7 @@ Open **Access control → Users**. Each row shows the user name and email addres
 To narrow the list:
 
 - Type in **Search** and press Enter. Plain words search the user name. You can also type terms such as `email:jane@example.com`, `role:Editor`, `status:Disabled` or `sort:Email`. The funnel button next to the box offers **Only enabled users**, **Only disabled users** and **Filter syntax**, which lists every term and the operators `AND`, `OR`, `NOT`, brackets and quotes.
-- Use the menus above the list: **Role** (**Any role**, **Authenticated (no roles)** for people with no role, or a role name), **Show** (**All Users**, **Enabled users**, **Disabled users**) and **Sort** (**Name** or **Email**).
+- Use the menus above the list: **Role** (**Any role**, **Authenticated (no roles)** for people with no role, or a role name), **Show** (**All users**, **Enabled users**, **Disabled users**) and **Sort** (**Name** or **Email**).
 
 The list can also be shown as a grid with **User**, **Roles** and **Actions** columns. See [Finding your way](../getting-started/finding-your-way.md) for layouts and paging.
 

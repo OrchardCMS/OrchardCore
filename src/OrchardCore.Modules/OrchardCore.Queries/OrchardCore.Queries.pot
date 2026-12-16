@@ -79,7 +79,7 @@ msgstr ""
 
 #: QueriesLocalizationSources.cs
 msgctxt "OrchardCore.Queries.QueriesLocalizationSources"
-msgid "Queried Content Items"
+msgid "Queried content items"
 msgstr ""
 
 #. Card name.
@@ -244,7 +244,7 @@ msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Edit"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
@@ -254,12 +254,12 @@ msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Summary"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Thumbnail"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
@@ -309,7 +309,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Summary"
-msgid "Content Items Fetched by a Query"
+msgid "Content items fetched by a query"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml

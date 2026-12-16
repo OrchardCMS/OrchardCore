@@ -102,7 +102,7 @@ msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
 msgstr ""
 
 #. Card name.
@@ -113,12 +113,12 @@ msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Reset Lucene Search Indices"
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()

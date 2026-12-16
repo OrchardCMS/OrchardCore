@@ -250,7 +250,7 @@ The **Share a download link** step keeps the file on the site and emails each re
 
 ## Copy pipelines to another site
 
-When **Deployment** is on, deployment plans have a **Data Pipelines** step that exports every pipeline (**Include all the data pipelines**) or the ones you check. Runs, history, shared links and passwords are not exported. An imported pipeline arrives as a draft: enter its passwords again and publish it. See [Import and export](../administration/import-and-export.md).
+When **Deployment** is on, deployment plans have a **Data pipelines** step that exports every pipeline (**Include all the data pipelines**) or the ones you check. Runs, history, shared links and passwords are not exported. An imported pipeline arrives as a draft: enter its passwords again and publish it. See [Import and export](../administration/import-and-export.md).
 
 ## Permissions
 

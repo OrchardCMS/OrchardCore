@@ -41,8 +41,8 @@ public sealed class DeploymentPlanStepOrderTests : CmsTestBase<DeploymentPlanSte
         await Assertions.Expect(stepItems).ToHaveCountAsync(2);
 
         // AllContent was added first, so it should currently be first.
-        await Assertions.Expect(stepItems.Nth(0)).ToContainTextAsync("All Content");
-        await Assertions.Expect(stepItems.Nth(1)).ToContainTextAsync("All Roles");
+        await Assertions.Expect(stepItems.Nth(0)).ToContainTextAsync("All content");
+        await Assertions.Expect(stepItems.Nth(1)).ToContainTextAsync("All roles");
 
         // Drag the second item's handle above the first item to reorder. Simulating a
         // real SortableJS pointer drag via synthetic mouse events proved too flaky across
@@ -64,8 +64,8 @@ public sealed class DeploymentPlanStepOrderTests : CmsTestBase<DeploymentPlanSte
 
         var reloadedItems = page.Locator("#stepOrder li.list-group-item");
         await Assertions.Expect(reloadedItems).ToHaveCountAsync(2);
-        await Assertions.Expect(reloadedItems.Nth(0)).ToContainTextAsync("All Roles");
-        await Assertions.Expect(reloadedItems.Nth(1)).ToContainTextAsync("All Content");
+        await Assertions.Expect(reloadedItems.Nth(0)).ToContainTextAsync("All roles");
+        await Assertions.Expect(reloadedItems.Nth(1)).ToContainTextAsync("All content");
 
         Assert.Empty(consoleErrors);
         await page.CloseAsync();

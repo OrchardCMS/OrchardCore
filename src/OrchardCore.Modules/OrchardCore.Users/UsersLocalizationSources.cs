@@ -10,8 +10,8 @@ namespace OrchardCore.Users;
 /// </remarks>
 internal static class UsersLocalizationSources
 {
-    /// <summary>Gets the "Custom User Settings" text.</summary>
-    public static readonly LocalizationSource CustomUserSettings = LocalizationSource.Create("Custom User Settings", typeof(UsersLocalizationSources));
+    /// <summary>Gets the "Custom user settings" text.</summary>
+    public static readonly LocalizationSource CustomUserSettings = LocalizationSource.Create("Custom user settings", typeof(UsersLocalizationSources));
 
     /// <summary>The "Name" sort option shown next to "Email" in the users list. Sorts by account username.</summary>
     public static readonly LocalizationSource UserNameSort = LocalizationSource.Create("Name", typeof(UsersLocalizationSources),
@@ -21,9 +21,6 @@ internal static class UsersLocalizationSources
     public static readonly LocalizationSource UserInfo = LocalizationSource.Create("User info", typeof(UsersLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Custom user settings" card name.</summary>
-    public static readonly LocalizationSource CustomUserSettingsCard = LocalizationSource.Create("Custom user settings", typeof(UsersLocalizationSources),
-        note: "Card name.");
 
     /// <summary>The "Two-factor authentication" tab name.</summary>
     public static readonly LocalizationSource TwoFactorAuthentication = LocalizationSource.Create("Two-factor authentication", typeof(UsersLocalizationSources),

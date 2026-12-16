@@ -125,7 +125,7 @@ msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Custom File"
+msgid "Custom file"
 msgstr ""
 
 #: DeploymentLocalizationSources.cs
@@ -133,12 +133,6 @@ msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Deployment"
 msgstr ""
 
-#: DeploymentLocalizationSources.cs
-msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Deployment Plans"
-msgstr ""
-
-#. Card name.
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Deployment plans"
@@ -152,7 +146,7 @@ msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "JSON Recipe"
+msgid "JSON recipe"
 msgstr ""
 
 #. Card name.
@@ -175,7 +169,7 @@ msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Recipe File"
+msgid "Recipe file"
 msgstr ""
 
 #: Services/FileDownloadDeploymentTargetProvider.cs

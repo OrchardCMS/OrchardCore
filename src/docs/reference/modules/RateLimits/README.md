@@ -398,7 +398,7 @@ Rate limit policies can also be moved between tenants with recipes and deploymen
 
 - The recipe step name is `CreateOrUpdateRateLimitPolicies`.
 - Recipe payloads use a `policies` array.
-- The deployment UI exposes **All Rate Limit Policies**, which exports every stored policy.
+- The deployment UI exposes **All rate limit policies**, which exports every stored policy.
 - Setup-style recipe exports stamp policy owner and author values with the tenant admin parameters.
 
 The initial default global policy is seeded through a migration recipe stored under the module's `Migrations` folder.

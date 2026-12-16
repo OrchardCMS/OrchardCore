@@ -132,12 +132,12 @@ msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Summary"
-msgid "All Shortcode Templates"
+msgid "All shortcode templates"
 msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Thumbnail"
-msgid "All Shortcode Templates"
+msgid "All shortcode templates"
 msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml

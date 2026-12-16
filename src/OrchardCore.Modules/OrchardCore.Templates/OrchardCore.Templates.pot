@@ -302,12 +302,12 @@ msgstr ""
 
 #: TemplatesLocalizationSources.cs
 msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
-msgid "All Admin Templates"
+msgid "All admin templates"
 msgstr ""
 
 #: TemplatesLocalizationSources.cs
 msgctxt "OrchardCore.Templates.TemplatesLocalizationSources"
-msgid "All Templates"
+msgid "All templates"
 msgstr ""
 
 #. Card name.

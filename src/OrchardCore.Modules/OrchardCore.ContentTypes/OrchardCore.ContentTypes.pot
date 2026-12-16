@@ -53,12 +53,12 @@ msgstr ""
 
 #: ContentTypesLocalizationSources.cs
 msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
-msgid "Replace Content Definitions"
+msgid "Replace content definitions"
 msgstr ""
 
 #: ContentTypesLocalizationSources.cs
 msgctxt "OrchardCore.ContentTypes.ContentTypesLocalizationSources"
-msgid "Update Content Definitions"
+msgid "Update content definitions"
 msgstr ""
 
 #. Format arguments: {0}: partViewModel.DisplayName, typeViewModel.DisplayName
@@ -1008,12 +1008,12 @@ msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Summary"
-msgid "Delete Content Definitions"
+msgid "Delete content definitions"
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.Items.DeleteContentDefinitionDeploymentStep.Fields.Thumbnail"
-msgid "Delete Content Definitions"
+msgid "Delete content definitions"
 msgstr ""
 
 #: Views/Items/DeleteContentDefinitionDeploymentStep.Fields.Thumbnail.cshtml

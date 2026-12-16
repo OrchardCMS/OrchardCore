@@ -18,13 +18,13 @@ Every account has a user name, an email and a phone number. When you need more, 
 
 ## Create a set of custom user settings
 
-Each set of settings is a content type with the **Custom User Settings** stereotype. Each set becomes one tab.
+Each set of settings is a content type with the **Custom user settings** stereotype. Each set becomes one tab.
 
-1. Turn on **Custom User Settings** in **Tools → Features** (see [Features](../getting-started/features.md)).
+1. Turn on **Custom user settings** in **Tools → Features** (see [Features](../getting-started/features.md)).
 2. Open **Design → Content definition → Content types** and click **Create new type**.
 3. Type a **Display name**, for example *Staff details*, check the **Technical name**, and click **Create**. The **Add parts** page opens; click **Cancel** to go to the content type editor.
 4. Untick **Creatable**, **Listable**, **Draftable** and **Securable**: these settings are not content items people create, list or publish on their own. Open the arrow next to **Save** and choose **and continue**. Do this before the next step: once the stereotype is saved, **Creatable**, **Listable** and **Draftable** are hidden and keep their values.
-5. Type `CustomUserSettings` in **Stereotype**. You can also pick **Custom User Settings** from the suggestions the box offers. Choose **and continue** again.
+5. Type `CustomUserSettings` in **Stereotype**. You can also pick **Custom user settings** from the suggestions the box offers. Choose **and continue** again.
 6. Add the fields you need with **Add field**, for example a text field named *Job title* and a boolean (yes/no) field named *Newsletter*.
 7. Click **Save**.
 
@@ -37,7 +37,7 @@ You can create several sets, for example *Staff details* and *Preferences*. Each
 
 ## Let people see and edit the settings
 
-Each set has its own permission, *Manage Own Custom User Settings - Staff details* (with the display name of your type), in the **Custom User Settings** group of the role editor. Nobody has it by default except through *Manage security settings and all users*, which administrators have.
+Each set has its own permission, *Manage Own Custom User Settings - Staff details* (with the display name of your type), in the **Custom user settings** group of the role editor. Nobody has it by default except through *Manage security settings and all users*, which administrators have.
 
 1. Open **Access control → Roles** and edit the role, for example *Editor*.
 2. Tick *Manage Own Custom User Settings - Staff details*.
@@ -63,7 +63,7 @@ The values are saved with the user account right away; there is no draft or publ
 ## Use the settings elsewhere
 
 - Developers and template designers can show the values on the site, for example a job title next to an author's name. The Technical Manual explains how.
-- In **Tools → Deployments**, the **Custom User Settings** step exports all sets or the ones you choose, so you can copy them to another site. See [Import and export](../administration/import-and-export.md).
+- In **Tools → Deployments**, the **Custom user settings** step exports all sets or the ones you choose, so you can copy them to another site. See [Import and export](../administration/import-and-export.md).
 - With the **Users Audit trail** feature, each set can be kept in the snapshot of user events, see [Users](users.md#record-what-happens-to-user-accounts).
 
 ## Remove a set

@@ -183,7 +183,7 @@ When IT has already configured Azure AI Search, the page says so and offers **Us
 
 ## Copy indexes to another site
 
-Deployment plans have steps that export index definitions and rebuild or reset indexes on the target site: **Index Profiles**, **Rebuild Indexes**, **Reset Indexes**, the Lucene, Elasticsearch and Azure AI Search index steps, and **Search Settings**. See [Import and export](../administration/import-and-export.md).
+Deployment plans have steps that export index definitions and rebuild or reset indexes on the target site: **Index profiles**, **Rebuild indexes**, **Reset indexes**, the Lucene, Elasticsearch and Azure AI Search index steps, and **Search settings**. See [Import and export](../administration/import-and-export.md).
 
 ## Other features
 

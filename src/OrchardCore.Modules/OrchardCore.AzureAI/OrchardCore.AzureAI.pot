@@ -273,7 +273,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Azure AI Indices"
+msgid "Reset Azure AI indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail.cshtml

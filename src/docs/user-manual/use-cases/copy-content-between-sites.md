@@ -53,10 +53,10 @@ To find a step, use the categories or the search box. The steps you'll use most 
 | --- | --- |
 | **Content** | All the content items of the content types you tick. |
 | **Content Item** | One content item you choose. |
-| **All Content** | Every content item of the site. |
+| **All content** | Every content item of the site. |
 | **Media** | The media files you choose, or all of them with **Include all media.** Content refers to its images by path; without this step the destination shows broken images unless it already has the files. |
-| **Update Content Definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
-| **All Layers**, **Site Settings**, **All Templates**, **All Workflows**, **All Roles**, ... | Other parts of the site setup. |
+| **Update content definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
+| **All layers**, **Site settings**, **All templates**, **All workflows**, **All roles**, ... | Other parts of the site setup. |
 
 Leave **Export as setup recipe** cleared on the content steps; it's for developers who build a recipe that sets up new sites.
 
@@ -77,7 +77,7 @@ Your browser downloads a `.zip` file with what the steps export, including the m
 2. Under **Select a file**, choose the `.zip` file (a `.json` recipe file works too).
 3. Click **Import**.
 
-*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update Content Definitions**) and try again.
+*Deployment package imported.* means it worked. If something's wrong, the message lists the errors, such as a content type that doesn't exist on the destination. Fix the plan (for example add **Update content definitions**) and try again.
 
 **Tools → Deployments → JSON import** does the same with JSON you paste in the **JSON** box, which is handy for a small recipe someone sent you.
 
@@ -121,7 +121,7 @@ See [Remote deployment](../administration/remote-deployment.md).
 
 ## Send single items from the content list
 
-With the **Export Content to Deployment Target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
+With the **Export content to deployment target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
 
 ## Check that it works
 
@@ -132,6 +132,6 @@ With the **Export Content to Deployment Target** feature on, the content items l
 ## Tips
 
 - Copy in small, named plans (*Pages*, *Blog posts*, *Site settings*) rather than one big plan, so you know what each run changes.
-- Users are exported only by the **All Users** step, which includes their passwords in scrambled (hashed) form, so they can sign in on the other site; think twice before copying accounts between sites.
+- Users are exported only by the **All users** step, which includes their passwords in scrambled (hashed) form, so they can sign in on the other site; think twice before copying accounts between sites.
 - The **Secrets** step exports only the names and details of the secrets, unless you choose an **Encryption key** in it: then the values are exported encrypted, and the destination needs the same key to read them. Without a key, set the values again on the destination. See [Secrets](../settings/secrets.md).
 - To copy a whole site to a new one, an IT team can also use the export as the site's setup recipe; see the Technical Manual.

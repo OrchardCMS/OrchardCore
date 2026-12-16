@@ -18,7 +18,7 @@ Data sources are what lets a [data pipeline](data-pipelines.md) read the data of
 | **Feature** | **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`), turned on automatically with **Data Pipelines** (`OrchardCore.DataPipelines`) |
 
 !!! note "No screen of its own"
-    You don't turn **Data Pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+    You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
 
 ## Where you choose a data source
 

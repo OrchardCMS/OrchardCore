@@ -149,7 +149,7 @@ When the [Rate Limits](../RateLimits/README.md) feature is enabled, the `Passkey
 
 ### Storage
 
-The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All Users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
+The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
 
 ## User Localization
 

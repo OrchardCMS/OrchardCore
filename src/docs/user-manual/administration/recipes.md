@@ -84,7 +84,7 @@ A recipe file that isn't in the list, for example one a developer sent you, can 
 
 ## Create a recipe
 
-Developers write recipes as files in a module or theme. You can also build one in the admin: a deployment plan with a **Recipe File** step produces a package whose `Recipe.json` is a recipe, see [Import and export](import-and-export.md).
+Developers write recipes as files in a module or theme. You can also build one in the admin: a deployment plan with a **Recipe file** step produces a package whose `Recipe.json` is a recipe, see [Import and export](import-and-export.md).
 
 ## Videos
 

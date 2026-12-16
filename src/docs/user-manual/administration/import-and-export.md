@@ -45,21 +45,21 @@ The steps offered depend on the features turned on in your site; each feature ad
 
 | Step | What it exports |
 | --- | --- |
-| **All Content** | The published version of every content item. Option: **Export as setup recipe**. |
+| **All content** | The published version of every content item. Option: **Export as setup recipe**. |
 | **Content** | The content items of the content types you tick. Option: **Export as setup recipe**. |
 | **Content Item** | One content item, by its **Content item ID**. The **Add to deployment plan** action of the content list adds this step for you. |
-| **Queried Content Items** | The content items returned by a saved **Query**, with optional **Parameters** as JSON. The query must be set to return documents. Option: **Export as setup recipe**. See [Queries](../search/queries.md). |
-| **Update Content Definitions** | The content types and parts you tick (or all of them with **Include all content types and parts definitions.**), merged into the target site's definitions. |
-| **Replace Content Definitions** | The same, but replacing the target site's definitions of those types and parts. |
-| **Delete Content Definitions** | Deletes the content types and parts you tick on the target site. |
+| **Queried content items** | The content items returned by a saved **Query**, with optional **Parameters** as JSON. The query must be set to return documents. Option: **Export as setup recipe**. See [Queries](../search/queries.md). |
+| **Update content definitions** | The content types and parts you tick (or all of them with **Include all content types and parts definitions.**), merged into the target site's definitions. |
+| **Replace content definitions** | The same, but replacing the target site's definitions of those types and parts. |
+| **Delete content definitions** | Deletes the content types and parts you tick on the target site. |
 | **Media** | The media files you tick, or all of them with **Include all media.**. The files are added to the package. |
-| **All Media Profiles** | Every media profile. |
-| **All Layers** | Every layer and its rules. |
-| **All Queries** | Every saved query. |
-| **All Sitemaps** | Every sitemap. |
-| **Admin Menus** | Every custom admin menu. |
-| **All Shortcode Templates** | Every shortcode template. |
-| **Export Content to Deployment Target** | The content items chosen in the content list, see [Export content items from the content list](#export-content-items-from-the-content-list). |
+| **All media profiles** | Every media profile. |
+| **All layers** | Every layer and its rules. |
+| **All queries** | Every saved query. |
+| **All sitemaps** | Every sitemap. |
+| **Admin menus** | Every custom admin menu. |
+| **All shortcode templates** | Every shortcode template. |
+| **Export content to deployment target** | The content items chosen in the content list, see [Export content items from the content list](#export-content-items-from-the-content-list). |
 
 **Export as setup recipe** writes the content so it can be used in a setup recipe. Links between content items, such as Content Picker, Taxonomy and Tags fields and list items, are lost and a developer has to fix them by hand, so leave it unticked for an ordinary copy.
 
@@ -68,46 +68,46 @@ The steps offered depend on the features turned on in your site; each feature ad
 | Step | What it exports |
 | --- | --- |
 | **Themes** | The selected site theme and admin theme. |
-| **All Templates** | Every template. |
-| **All Admin Templates** | Every admin template. |
-| **All Placements** | Every placement defined in **Design → Placements**. |
+| **All templates** | Every template. |
+| **All admin templates** | Every admin template. |
+| **All placements** | Every placement defined in **Design → Placements**. |
 
 ### Users, security and settings
 
 | Step | What it exports |
 | --- | --- |
-| **All Roles** | Every role and its permissions. |
-| **All Users** | Every user account. |
-| **Custom User Settings** | All or some custom user settings. |
-| **Site Settings** | The general site settings you tick, such as the site name, time zone, page size or home page. |
-| **Custom Settings** | All or some custom settings. |
-| **All Features** | Which features are on and off. Option: **Ignore disabled features**, to export only the features that are on. |
-| **All Feature Profiles** | Every tenant feature profile. |
-| **All Rate Limit Policies** | Every rate limit policy. |
+| **All roles** | Every role and its permissions. |
+| **All users** | Every user account. |
+| **Custom user settings** | All or some custom user settings. |
+| **Site settings** | The general site settings you tick, such as the site name, time zone, page size or home page. |
+| **Custom settings** | All or some custom settings. |
+| **All features** | Which features are on and off. Option: **Ignore disabled features**, to export only the features that are on. |
+| **All feature profiles** | Every tenant feature profile. |
+| **All rate limit policies** | Every rate limit policy. |
 | **Secrets** | Every secret. Without an **Encryption key**, only the names and details of the secrets are exported; with one, their values are exported encrypted, and the target site needs the same key to read them. |
-| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics Settings**, **Microsoft Entra ID Settings**, **OpenID Server Settings** and others. |
+| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics settings**, **Microsoft Entra ID settings**, **OpenID server settings** and others. |
 
 ### Search, languages, workflows and data
 
 | Step | What it exports or does |
 | --- | --- |
-| **Index Profiles** | All or some search index definitions. |
-| **Lucene Search Indexes**, **Elasticsearch Search Indexes**, **Azure AI Search Indexes** | All or some indexes of that search engine. |
-| **Rebuild Indexes**, **Reset Indexes** and their Lucene, Elasticsearch and Azure AI Search versions | Rebuilds or resets the chosen indexes on the target site after the import, see [Site search](../search/site-search.md). |
-| **Search Settings** | The site search settings. |
+| **Index profiles** | All or some search index definitions. |
+| **Lucene search indexes**, **Elasticsearch search indexes**, **Azure AI Search indexes** | All or some indexes of that search engine. |
+| **Rebuild indexes**, **Reset indexes** and their Lucene, Elasticsearch and Azure AI Search versions | Rebuilds or resets the chosen indexes on the target site after the import, see [Site search](../search/site-search.md). |
+| **Search settings** | The site search settings. |
 | **Translations** | The translations of the cultures and categories you choose, see [Localization](../content/localization.md). |
-| **Dynamic Data Translations** | Every dynamic data translation. |
-| **All Workflows** | Every workflow. |
-| **Data Pipelines** | All or some data pipelines, without the secrets of their steps. |
+| **Dynamic data translations** | Every dynamic data translation. |
+| **All workflows** | Every workflow. |
+| **Data pipelines** | All or some data pipelines, without the secrets of their steps. |
 
 ### Deployment
 
 | Step | What it does |
 | --- | --- |
-| **Deployment Plans** | All or some deployment plans, so the target site gets the same plans. |
-| **Recipe File** | Sets the name, description, author and other details written at the top of `Recipe.json`. Tick **Setup recipe** when a developer will use the package as a setup recipe. |
-| **JSON Recipe** | Adds recipe steps that you paste as JSON. Ask a developer for the JSON. |
-| **Custom File** | Adds a file to the package: type its **File name** and **File content**. |
+| **Deployment plans** | All or some deployment plans, so the target site gets the same plans. |
+| **Recipe file** | Sets the name, description, author and other details written at the top of `Recipe.json`. Tick **Setup recipe** when a developer will use the package as a setup recipe. |
+| **JSON recipe** | Adds recipe steps that you paste as JSON. Ask a developer for the JSON. |
+| **Custom file** | Adds a file to the package: type its **File name** and **File content**. |
 
 ## Run a plan and download the package
 
@@ -130,7 +130,7 @@ In **Tools → Deployments → Plans**, each row has **Manage steps**, **Edit** 
 2. Click **Select a file** and choose the `.zip` package, or a single `.json` recipe file.
 3. Click **Import**.
 
-You see *Deployment package imported.* when it worked. If a step fails, you see *The import failed with the following errors: ...*. A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All Features** step.
+You see *Deployment package imported.* when it worked. If a step fails, you see *The import failed with the following errors: ...*. A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All features** step.
 
 ## Import JSON
 
@@ -156,16 +156,16 @@ Three features add export actions to **Content → Content Items**, see [Content
 
 ### Choose the plan used by Export to Deployment Target
 
-**Export to deployment target** runs a deployment plan that contains the **Export Content to Deployment Target** step, with the items you chose. Turning the feature on creates a plan named **Export content to deployment plan target** for this. You can add other steps to that plan, for example the content definitions.
+**Export to deployment target** runs a deployment plan that contains the **Export content to deployment target** step, with the items you chose. Turning the feature on creates a plan named **Export content to deployment plan target** for this. You can add other steps to that plan, for example the content definitions.
 
 To use another plan:
 
-1. Create the plan and add the **Export Content to Deployment Target** step to it.
+1. Create the plan and add the **Export content to deployment target** step to it.
 2. Open **Settings → Deployment targets**.
 3. Pick the plan in **Deployment Plan**.
 4. Click **Save**.
 
-If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export Content to Deployment Target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.
+If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export content to deployment target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.
 
 !!! example "See it in practice"
     [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.

@@ -937,12 +937,6 @@ msgstr ""
 
 #: UsersLocalizationSources.cs
 msgctxt "OrchardCore.Users.UsersLocalizationSources"
-msgid "Custom User Settings"
-msgstr ""
-
-#. Card name.
-#: UsersLocalizationSources.cs
-msgctxt "OrchardCore.Users.UsersLocalizationSources"
 msgid "Custom user settings"
 msgstr ""
 
@@ -1575,7 +1569,7 @@ msgstr ""
 
 #: Views/Items/AllUsersDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AllUsersDeploymentStep.Edit"
-msgid "All Users"
+msgid "All users"
 msgstr ""
 
 #: Views/Items/AllUsersDeploymentStep.Summary.cshtml
@@ -1585,12 +1579,12 @@ msgstr ""
 
 #: Views/Items/AllUsersDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AllUsersDeploymentStep.Summary"
-msgid "All Users"
+msgid "All users"
 msgstr ""
 
 #: Views/Items/AllUsersDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Users.Views.Items.AllUsersDeploymentStep.Thumbnail"
-msgid "All Users"
+msgid "All users"
 msgstr ""
 
 #: Views/Items/AllUsersDeploymentStep.Thumbnail.cshtml

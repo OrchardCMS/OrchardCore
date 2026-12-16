@@ -95,7 +95,7 @@ msgstr ""
 
 #: TheAdminLocalizationSources.cs
 msgctxt "OrchardCore.Themes.TheAdmin.TheAdminLocalizationSources"
-msgid "Admin Schemes"
+msgid "Admin schemes"
 msgstr ""
 
 #: TheAdminLocalizationSources.cs

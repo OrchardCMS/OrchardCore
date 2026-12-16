@@ -314,7 +314,7 @@ msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Edit"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Summary.cshtml
@@ -324,12 +324,12 @@ msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Summary"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Thumbnail"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Thumbnail.cshtml

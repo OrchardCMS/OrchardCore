@@ -38,7 +38,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Content type**: the blueprint of a kind of content item, such as **Page** or **Blog Post**: which parts and fields it has and how it behaves. See [Content types](content/content-types.md).
 - **Culture**: a language, often with a country, written like `en-US` or `fr-FR`. A multilingual site supports several cultures, one of them the default. See [Localization](content/localization.md).
 - **Culture picker**: the menu that lets visitors switch the site's language. See [Localization](content/localization.md).
-- **Custom settings**: site settings that you design yourself, from a content type with the **Custom Settings** stereotype. See [Custom settings](settings/custom-settings.md).
+- **Custom settings**: site settings that you design yourself, from a content type with the **Custom settings** stereotype. See [Custom settings](settings/custom-settings.md).
 
 ## D
 
@@ -128,7 +128,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Shortcode**: a short code in square brackets, such as `[image]photo.jpg[/image]`, that you type in text and that the site replaces with something richer. See [Shortcodes](design/shortcodes.md).
 - **Site**: the public website that visitors see, as opposed to the admin.
 - **Sitemap**: a file that lists your pages for search engines. See [Sitemaps](search/sitemaps.md).
-- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu item** or **Custom Settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
+- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu item** or **Custom settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
 
 ## T
 

@@ -268,7 +268,7 @@ Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.
 
 | Casing | Use it for |
 |---|---|
-| **Title Case** (first and last word and every other word capitalized, except *a, an, the, and, but, or, nor, as, at, by, for, from, in, of, on, to, with, vs*) | Names of workflow activities and events and of deployment steps, the only strings left in Title Case |
+| **Title Case** (first and last word and every other word capitalized, except *a, an, the, and, but, or, nor, as, at, by, for, from, in, of, on, to, with, vs*) | Names of workflow activities and events, the only strings left in Title Case |
 | **Sentence case** (only the first word, proper nouns, product names and acronyms capitalized) | Admin menu items, breadcrumb items, page titles and headings (including modal and dialog titles), buttons, links and dropdown actions, field, checkbox and radio labels, select options, tab names and card titles, table column headers, tooltips, placeholders, hints, descriptions, messages, validation errors and permission descriptions |
 
 - Keep the casing of acronyms and product names in both casings: `URL`, `API`, `HTML`, `JSON`, `ID`, `SQL`, `OpenID Connect`, `JavaScript`, `Elasticsearch`. Write "API key" and "Client ID", never "Api key" or "Client Id".

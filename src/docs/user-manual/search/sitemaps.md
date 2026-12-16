@@ -145,7 +145,7 @@ With **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitem
 
 ## Copy sitemaps to another site
 
-Add the **All Sitemaps** step to a deployment plan to export every sitemap, see [Import and export](../administration/import-and-export.md).
+Add the **All sitemaps** step to a deployment plan to export every sitemap, see [Import and export](../administration/import-and-export.md).
 
 ## Videos
 

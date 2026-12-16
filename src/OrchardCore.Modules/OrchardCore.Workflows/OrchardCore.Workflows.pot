@@ -2924,7 +2924,7 @@ msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Thumbnail"
-msgid "All Workflows"
+msgid "All workflows"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Thumbnail.cshtml
@@ -4641,7 +4641,7 @@ msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "All Workflow Types"
+msgid "All workflow types"
 msgstr ""
 
 #. Card name.

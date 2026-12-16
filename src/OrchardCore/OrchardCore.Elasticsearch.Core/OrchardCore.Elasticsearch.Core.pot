@@ -20,7 +20,7 @@ msgstr ""
 
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #. Card name.
@@ -49,12 +49,12 @@ msgstr ""
 
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Handlers/ElasticsearchIndexProfileHandler.cs
