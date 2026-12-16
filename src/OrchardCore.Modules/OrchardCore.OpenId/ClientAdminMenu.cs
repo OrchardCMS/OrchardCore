@@ -29,7 +29,7 @@ public sealed class ClientAdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["OpenID Connect"], S["OpenID Connect"].PrefixPosition(), openId => openId
-                    .Add(S["Authentication Client"], S["Authentication Client"].PrefixPosition(), client => client
+                    .Add(S["Authentication client"], S["Authentication client"].PrefixPosition(), client => client
                         .Action("Index", "Admin", s_clientRouteValues)
                         .Permission(OpenIdPermissions.ManageClientSettings)
                         .LocalNav()

@@ -210,7 +210,7 @@ public sealed class AdminController : Controller, IUpdateModel
 
         options.ContentsBulkAction =
         [
-            new SelectListItem(S["Publish Now"], nameof(ContentsBulkAction.PublishNow)),
+            new SelectListItem(S["Publish now"], nameof(ContentsBulkAction.PublishNow)),
             new SelectListItem(S["Unpublish"], nameof(ContentsBulkAction.Unpublish)),
             new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];

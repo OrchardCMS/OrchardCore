@@ -79,7 +79,7 @@ public class DeploymentStepSerializationTests
     {
         public static LocalizationSource Category => CommonLocalizationSources.Content;
 
-        public static LocalizationSource Title => LocalizationSource.Create<StubDeploymentStep>("All Content");
+        public static LocalizationSource Title => LocalizationSource.Create<StubDeploymentStep>("All content");
 
         public static string Name => "Stub";
 

@@ -8,52 +8,52 @@ msgstr ""
 
 #: Handlers/RewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.RewriteRuleHandler"
-msgid "Rule name is required"
+msgid "Rule name is required."
 msgstr ""
 
 #: Handlers/RewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.RewriteRuleHandler"
-msgid "Source name is required"
+msgid "Source name is required."
 msgstr ""
 
 #: Handlers/UrlRedirectRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRedirectRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRedirectRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
-msgid "The Match URL Pattern is required."
+msgid "The match URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRedirectRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "The Match URL Pattern is required."
+msgid "The match URL pattern is required."
 msgstr ""
 
 #: Handlers/UrlRewriteRuleHandler.cs
 msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Services/UrlRedirectRuleSource.cs
@@ -63,7 +63,7 @@ msgstr ""
 
 #: Services/UrlRedirectRuleSource.cs
 msgctxt "OrchardCore.UrlRewriting.Services.UrlRedirectRuleSource"
-msgid "URL Redirect Rule"
+msgid "URL redirect rule"
 msgstr ""
 
 #: Services/UrlRewriteRuleSource.cs
@@ -73,7 +73,7 @@ msgstr ""
 
 #: Services/UrlRewriteRuleSource.cs
 msgctxt "OrchardCore.UrlRewriting.Services.UrlRewriteRuleSource"
-msgid "URL Rewrite Rule"
+msgid "URL rewrite rule"
 msgstr ""
 
 #: UrlRewritingPermissions.cs

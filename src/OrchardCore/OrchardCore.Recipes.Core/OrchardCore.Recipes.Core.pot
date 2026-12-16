@@ -8,14 +8,14 @@ msgstr ""
 
 #: RecipePermissions.cs
 msgctxt "OrchardCore.Recipes.RecipePermissions"
-msgid "Manage Recipes"
+msgid "Manage recipes"
 msgstr ""
 
 #. Format arguments: {0}: stepResult.StepName
 #: Services/RecipeExecutor.cs
 #, csharp-format
 msgctxt "OrchardCore.Recipes.Services.RecipeExecutor"
-msgid "Unexpected error occurred while executing the '{0}' step."
+msgid "An unexpected error occurred while executing the '{0}' step."
 msgstr ""
 
 #. Format arguments: {0}: name; {1}: GlobalMethodName

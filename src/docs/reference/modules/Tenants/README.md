@@ -29,7 +29,7 @@ This feature allows the `Default` tenant to create Feature Profiles which can re
 ### Creating a feature profile
 
 1. Enable the _Tenant Feature Profiles_ feature on the `Default` tenant.
-2. Go to the **Multi-Tenancy → Feature Profiles** menu.
+2. Go to the **Multi-Tenancy → Feature profiles** menu.
 3. Select _Add Feature Profile_.
 4. Add a _Name_ and a set of _Rules_.
 

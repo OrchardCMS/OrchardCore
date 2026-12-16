@@ -65,8 +65,8 @@ public sealed class AzureAISearchDefaultSettingsDisplayDriver : SiteDisplayDrive
             model.AuthenticationTypes =
             [
                 new SelectListItem(S["Default"], nameof(AzureAIAuthenticationType.Default)),
-                new SelectListItem(S["Managed Identity"], nameof(AzureAIAuthenticationType.ManagedIdentity)),
-                new SelectListItem(S["API Key"], nameof(AzureAIAuthenticationType.ApiKey)),
+                new SelectListItem(S["Managed identity"], nameof(AzureAIAuthenticationType.ManagedIdentity)),
+                new SelectListItem(S["API key"], nameof(AzureAIAuthenticationType.ApiKey)),
             ];
 
             model.ConfigurationsAreOptional = searchOptions.FileConfigurationExists();
@@ -119,7 +119,7 @@ public sealed class AzureAISearchDefaultSettingsDisplayDriver : SiteDisplayDrive
             }
             else if (!Uri.TryCreate(model.Endpoint, UriKind.Absolute, out var _))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Endpoint), S["Endpoint must be a valid url."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Endpoint), S["Endpoint must be a valid URL."]);
             }
 
             if (model.AuthenticationType == AzureAIAuthenticationType.ApiKey)

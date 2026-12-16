@@ -7,8 +7,8 @@ namespace OrchardCore.Tests.Email;
 public class EmailProviderTypeOptionsTests
 {
     [Theory]
-    [InlineData(typeof(SmtpEmailProvider), "Simple Mail Transfer Protocol (SMTP)")]
-    [InlineData(typeof(DefaultSmtpEmailProvider), "Simple Mail Transfer Protocol (Default SMTP)")]
+    [InlineData(typeof(SmtpEmailProvider), "Simple mail transfer protocol (SMTP)")]
+    [InlineData(typeof(DefaultSmtpEmailProvider), "Simple mail transfer protocol (default SMTP)")]
     [InlineData(typeof(AzureEmailProvider), "Azure Communication Services")]
     [InlineData(typeof(DefaultAzureEmailProvider), "Default Azure Communication Services")]
     public void Create_Provider_DescribesItWithItsStaticDisplayName(Type providerType, string displayName)

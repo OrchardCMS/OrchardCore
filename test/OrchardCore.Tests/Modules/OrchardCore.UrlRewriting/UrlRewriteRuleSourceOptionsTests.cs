@@ -8,8 +8,8 @@ namespace OrchardCore.Tests.Modules.OrchardCore.UrlRewriting;
 public class UrlRewriteRuleSourceOptionsTests
 {
     [Theory]
-    [InlineData(UrlRedirectRuleSource.SourceName, "Redirect", "URL Redirect Rule", typeof(UrlRedirectRuleSource))]
-    [InlineData(UrlRewriteRuleSource.SourceName, "Rewrite", "URL Rewrite Rule", typeof(UrlRewriteRuleSource))]
+    [InlineData(UrlRedirectRuleSource.SourceName, "Redirect", "URL redirect rule", typeof(UrlRedirectRuleSource))]
+    [InlineData(UrlRewriteRuleSource.SourceName, "Rewrite", "URL rewrite rule", typeof(UrlRewriteRuleSource))]
     public void AddRewriteRuleSource_BuiltInSource_DescribesItWithItsStaticMembers(string name, string displayName, string description, Type sourceType)
     {
         // Arrange

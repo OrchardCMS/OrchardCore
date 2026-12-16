@@ -26,9 +26,9 @@ public class DeploymentStepCategoryTests
     }
 
     [Theory]
-    [InlineData(typeof(IndexProfileDeploymentStep), "Indexing", "OrchardCore.Indexing.Core.IndexingLocalizationSources", "Index Profiles", "OrchardCore.Indexing.Core.IndexingLocalizationSources")]
-    [InlineData(typeof(AllContentDeploymentStep), "Content Management", "OrchardCore.Localization.CommonLocalizationSources", "All Content", "OrchardCore.Contents.ContentsLocalizationSources")]
-    [InlineData(typeof(DeploymentPlanDeploymentStep), "Deployment", "OrchardCore.Deployment.DeploymentLocalizationSources", "Deployment Plans", "OrchardCore.Deployment.DeploymentLocalizationSources")]
+    [InlineData(typeof(IndexProfileDeploymentStep), "Indexing", "OrchardCore.Indexing.Core.IndexingLocalizationSources", "Index profiles", "OrchardCore.Indexing.Core.IndexingLocalizationSources")]
+    [InlineData(typeof(AllContentDeploymentStep), "Content management", "OrchardCore.Localization.CommonLocalizationSources", "All content", "OrchardCore.Contents.ContentsLocalizationSources")]
+    [InlineData(typeof(DeploymentPlanDeploymentStep), "Deployment", "OrchardCore.Deployment.DeploymentLocalizationSources", "Deployment plans", "OrchardCore.Deployment.DeploymentLocalizationSources")]
     public void Factory_Describes_UntranslatedCategoryAndTitle(Type stepType, string category, string categoryContext, string title, string titleContext)
     {
         // Act
@@ -68,7 +68,7 @@ public class DeploymentStepCategoryTests
     }
 
     [Theory]
-    [InlineData(typeof(AllContentDeploymentStep), "Content Management", "Gestion du contenu")]
+    [InlineData(typeof(AllContentDeploymentStep), "Content management", "Gestion du contenu")]
     [InlineData(typeof(AllRolesDeploymentStep), "Security", "Sécurité")]
     public void LocalizeCategory_TranslationInCommonContext_ReturnsTranslation(Type stepType, string category, string translation)
     {
@@ -106,7 +106,7 @@ public class DeploymentStepCategoryTests
     {
         // Arrange
         var factory = CreateFactory(typeof(IndexProfileDeploymentStep));
-        var localizerFactory = CreateLocalizerFactory("fr", new CultureDictionaryRecord("Index Profiles", "OrchardCore.Indexing.Core.IndexingLocalizationSources", ["Profils d'index"]));
+        var localizerFactory = CreateLocalizerFactory("fr", new CultureDictionaryRecord("Index profiles", "OrchardCore.Indexing.Core.IndexingLocalizationSources", ["Profils d'index"]));
 
         using var scope = CultureScope.Create("fr");
 

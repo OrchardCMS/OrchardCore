@@ -12,7 +12,7 @@ public class ContentDeploymentStep : DeploymentStep, IDeploymentStep
 
     public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
-    public static LocalizationSource Title => ContentsLocalizationSources.ContentTypes;
+    public static LocalizationSource Title => CommonLocalizationSources.ContentTypes;
 
     public string[] ContentTypes { get; set; }
     public bool ExportAsSetupRecipe { get; set; }

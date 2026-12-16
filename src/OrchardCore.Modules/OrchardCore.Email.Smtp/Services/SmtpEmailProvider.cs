@@ -18,5 +18,5 @@ public class SmtpEmailProvider : SmtpEmailProviderBase<SmtpOptions>, IEmailProvi
     {
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<SmtpEmailProvider>("Simple Mail Transfer Protocol (SMTP)");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<SmtpEmailProvider>("Simple mail transfer protocol (SMTP)");
 }

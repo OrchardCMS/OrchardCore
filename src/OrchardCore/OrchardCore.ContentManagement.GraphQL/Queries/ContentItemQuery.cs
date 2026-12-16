@@ -32,7 +32,7 @@ public sealed class ContentItemQuery : ISchemaBuilder
                 new QueryArgument<NonNullGraphType<StringGraphType>>
                 {
                     Name = "contentItemId",
-                    Description = S["Content item id"],
+                    Description = S["Content item ID"],
                 }
             ),
             Resolver = new FuncFieldResolver<ContentItem>(ResolveAsync),

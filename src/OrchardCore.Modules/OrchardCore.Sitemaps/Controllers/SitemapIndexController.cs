@@ -204,7 +204,7 @@ public sealed class SitemapIndexController : Controller
 
             await _sitemapManager.UpdateSitemapAsync(sitemap);
 
-            await _notifier.SuccessAsync(H["Sitemap index created successfully"]);
+            await _notifier.SuccessAsync(H["Sitemap index created successfully."]);
 
             return RedirectToAction(nameof(List));
         }
@@ -297,7 +297,7 @@ public sealed class SitemapIndexController : Controller
 
             await _sitemapManager.UpdateSitemapAsync(sitemap);
 
-            await _notifier.SuccessAsync(H["Sitemap index updated successfully"]);
+            await _notifier.SuccessAsync(H["Sitemap index updated successfully."]);
 
             return RedirectToAction(nameof(List));
         }

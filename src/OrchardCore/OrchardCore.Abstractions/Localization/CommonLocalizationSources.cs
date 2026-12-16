@@ -23,8 +23,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource Content = LocalizationSource.Create("Content", typeof(CommonLocalizationSources),
         note: "Category noun for site content, such as layers and shortcode templates; not a field value or message body.");
 
-    /// <summary>The "Content Management" category for managing site content, such as content definitions and media profiles.</summary>
-    public static readonly LocalizationSource ContentManagement = LocalizationSource.Create("Content Management", typeof(CommonLocalizationSources),
+    /// <summary>The "Content management" category for managing site content, such as content definitions and media profiles.</summary>
+    public static readonly LocalizationSource ContentManagement = LocalizationSource.Create("Content management", typeof(CommonLocalizationSources),
         note: "Category for managing site content, including deployment of content definitions and media profiles.");
 
     /// <summary>The "Development" category for developer tools, such as placements and admin templates.</summary>
@@ -83,8 +83,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource SaveActions = LocalizationSource.Create("Save actions", typeof(CommonLocalizationSources),
         note: "Accessible label for a button group offering save commands, such as in the content type and media profile editors.");
 
-    /// <summary>The "Toggle Dropdown" accessible command that opens or closes a dropdown, such as the publishing actions or media profile save actions.</summary>
-    public static readonly LocalizationSource ToggleDropdown = LocalizationSource.Create("Toggle Dropdown", typeof(CommonLocalizationSources),
+    /// <summary>The "Toggle dropdown" accessible command that opens or closes a dropdown, such as the publishing actions or media profile save actions.</summary>
+    public static readonly LocalizationSource ToggleDropdown = LocalizationSource.Create("Toggle dropdown", typeof(CommonLocalizationSources),
         note: "Accessible command label for opening or closing a dropdown menu, such as a content item's publishing actions or a media profile's save actions.");
 
     /// <summary>The "Status" heading for an entity's state or an operation's execution state, such as in the content item and data pipeline run lists.</summary>
@@ -95,8 +95,8 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource SeeDocumentation = LocalizationSource.Create("See documentation", typeof(CommonLocalizationSources),
         note: "Link to open documentation about the current feature or editor, such as Liquid or media settings.");
 
-    /// <summary>The "Ok" command that confirms a dialog, such as deleting a dashboard or marking notifications as read.</summary>
-    public static readonly LocalizationSource Ok = LocalizationSource.Create("Ok", typeof(CommonLocalizationSources),
+    /// <summary>The "OK" command that confirms a dialog, such as deleting a dashboard or marking notifications as read.</summary>
+    public static readonly LocalizationSource Ok = LocalizationSource.Create("OK", typeof(CommonLocalizationSources),
         note: "Dialog confirmation command, such as deleting a dashboard or marking notifications as read.");
 
     /// <summary>The "Yes" affirmative response to a confirmation question, such as discarding a content draft or cancelling a data pipeline run. Use <see cref="BooleanValues.Yes"/> for a boolean value.</summary>
@@ -111,13 +111,9 @@ public static class CommonLocalizationSources
     public static readonly LocalizationSource ContentItem = LocalizationSource.Create("Content item", typeof(CommonLocalizationSources),
         note: "Singular noun for an Orchard content entity, such as in the template inspector or on data pipeline columns.");
 
-    /// <summary>The plural "Content types" noun for Orchard content-type definitions in sentence case, such as in content deployment and indexing settings.</summary>
+    /// <summary>The plural "Content types" noun for Orchard content-type definitions, such as in content deployment and indexing settings and the content types menu item.</summary>
     public static readonly LocalizationSource ContentTypes = LocalizationSource.Create("Content types", typeof(CommonLocalizationSources),
         note: "Plural noun for Orchard content-type definitions, such as in content deployment and indexing settings.");
-
-    /// <summary>The title-case "Content Types" noun for Orchard content-type definitions, such as in Content Management navigation and content picker settings. Use <see cref="ContentTypes"/> for sentence case.</summary>
-    public static readonly LocalizationSource ContentTypesTitle = LocalizationSource.Create("Content Types", typeof(CommonLocalizationSources),
-        note: "Title-case plural noun for Orchard content-type definitions, such as in Content Management navigation and content picker settings.");
 
     /// <summary>The "Name" label for an entity's name, such as a template, role or admin menu. Use <see cref="TechnicalNames.Name"/> for a technical identifier. Not a username.</summary>
     public static readonly LocalizationSource Name = LocalizationSource.Create("Name", typeof(CommonLocalizationSources),

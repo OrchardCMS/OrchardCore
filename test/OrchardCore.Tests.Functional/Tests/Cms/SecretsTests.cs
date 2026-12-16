@@ -105,7 +105,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         var page = await CreateAdminPageAsync();
         await OpenCreateEditorAsync(page);
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("New Text Secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("New Text secret");
         await Assertions.Expect(page.Locator("#SecretType")).ToHaveValueAsync("TextSecret");
         await Assertions.Expect(page.Locator("#Store")).ToHaveValueAsync("Database");
 
@@ -122,7 +122,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await CreateTextSecretAsync(page, "TestApiKey", "original-secret-value", "API key description", "2030-01-01");
 
         var entry = SecretEntry(page, "TestApiKey");
-        await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Text Secret" })).ToHaveCountAsync(1);
+        await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Text secret" })).ToHaveCountAsync(1);
         await Assertions.Expect(entry.Locator(".badge").Filter(new LocatorFilterOptions { HasText = "Database" })).ToHaveCountAsync(1);
         await Assertions.Expect(entry).ToContainTextAsync("API key description");
         await Assertions.Expect(page.Locator("body")).Not.ToContainTextAsync("original-secret-value");
@@ -240,7 +240,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
 
         // The type badge shows the secrets of that type, and the filters keep the list header to clear them.
         await page.GotoAndAssertOkAsync($"{Tenant.Prefix}/Admin/Secrets/Index");
-        await SecretEntry(page, "LaterKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Text Secret" }).ClickAsync();
+        await SecretEntry(page, "LaterKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Text secret" }).ClickAsync();
         await Assertions.Expect(page).ToHaveURLAsync(new Regex(@"Options\.Type=TextSecret"));
         await Assertions.Expect(page.Locator("input[name=itemIds]")).ToHaveCountAsync(4);
         await Assertions.Expect(page.Locator("select[name='Options.Type']")).ToHaveValueAsync("TextSecret");
@@ -253,7 +253,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await Assertions.Expect(page.Locator("#adminMenu a[href$='/Admin/Secrets/Migration/Index']")).ToHaveCountAsync(1);
         await page.GotoAndAssertOkAsync($"{Tenant.Prefix}/Admin/Secrets/Migration/Index");
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Migrate Secrets");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Migrate secrets");
         await Assertions.Expect(page.Locator(".alert-info")).ToContainTextAsync("Nothing to migrate");
     }
 

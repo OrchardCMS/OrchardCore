@@ -15,7 +15,7 @@ public interface ITemplateSource
     string Name { get; }
 
     /// <summary>
-    /// Gets the name of the source shown to the user, e.g. "Theme Templates".
+    /// Gets the name of the source shown to the user, e.g. "Theme templates".
     /// </summary>
     LocalizedString DisplayName { get; }
 

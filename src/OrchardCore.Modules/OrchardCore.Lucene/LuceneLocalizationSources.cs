@@ -10,14 +10,14 @@ namespace OrchardCore.Lucene;
 /// </remarks>
 internal static class LuceneLocalizationSources
 {
-    /// <summary>Gets the "Lucene Search Indexes" text.</summary>
-    public static readonly LocalizationSource LuceneSearchIndexes = LocalizationSource.Create("Lucene Search Indexes", typeof(LuceneLocalizationSources));
+    /// <summary>Gets the "Lucene search indexes" text.</summary>
+    public static readonly LocalizationSource LuceneSearchIndexes = LocalizationSource.Create("Lucene search indexes", typeof(LuceneLocalizationSources));
 
-    /// <summary>Gets the "Rebuild Lucene Search Indices" text.</summary>
-    public static readonly LocalizationSource RebuildLuceneSearchIndices = LocalizationSource.Create("Rebuild Lucene Search Indices", typeof(LuceneLocalizationSources));
+    /// <summary>Gets the "Rebuild Lucene search indices" text.</summary>
+    public static readonly LocalizationSource RebuildLuceneSearchIndices = LocalizationSource.Create("Rebuild Lucene search indices", typeof(LuceneLocalizationSources));
 
-    /// <summary>Gets the "Reset Lucene Search Indices" text.</summary>
-    public static readonly LocalizationSource ResetLuceneSearchIndices = LocalizationSource.Create("Reset Lucene Search Indices", typeof(LuceneLocalizationSources));
+    /// <summary>Gets the "Reset Lucene search indices" text.</summary>
+    public static readonly LocalizationSource ResetLuceneSearchIndices = LocalizationSource.Create("Reset Lucene search indices", typeof(LuceneLocalizationSources));
 
     /// <summary>The "Indexes" card name.</summary>
     public static readonly LocalizationSource Indexes = LocalizationSource.Create("Indexes", typeof(LuceneLocalizationSources),

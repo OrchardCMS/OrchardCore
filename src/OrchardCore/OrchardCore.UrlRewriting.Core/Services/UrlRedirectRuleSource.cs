@@ -16,7 +16,7 @@ public sealed class UrlRedirectRuleSource : IUrlRewriteRuleSource
 
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UrlRedirectRuleSource>("Redirect");
 
-    public static LocalizationSource Description { get; } = LocalizationSource.Create<UrlRedirectRuleSource>("URL Redirect Rule");
+    public static LocalizationSource Description { get; } = LocalizationSource.Create<UrlRedirectRuleSource>("URL redirect rule");
 
     public void Configure(RewriteOptions options, RewriteRule rule)
     {

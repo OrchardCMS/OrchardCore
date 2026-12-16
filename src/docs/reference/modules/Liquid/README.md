@@ -469,7 +469,7 @@ When using the `users_by_id` or `users_by_name` filters to load user objects fro
 
 | Property             | Example                      | Description                                                                           |
 |----------------------|------------------------------|---------------------------------------------------------------------------------------|
-| `UserId`             | `42z3ps88pm8d40zn9cfwbee45c` | The id of the user.                                                                   |
+| `UserId`             | `42z3ps88pm8d40zn9cfwbee45c` | The ID of the user.                                                                   |
 | `UserName`           | `admin`                      | The name of the user.                                                                 |
 | `NormalizedUserName` | `ADMIN`                      | The normalized name of the user.                                                      |
 | `Email`              | `admin@gmail.com`            | The email of the user.                                                                |

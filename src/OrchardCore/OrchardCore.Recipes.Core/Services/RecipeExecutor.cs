@@ -116,7 +116,7 @@ public class RecipeExecutor : IRecipeExecutor
                             catch (Exception e)
                             {
                                 stepResult.IsSuccessful = false;
-                                stepResult.Errors = [S["Unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
+                                stepResult.Errors = [S["An unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
 
                                 // Because we can't do some async processing the in catch or finally
                                 // blocks, we store the exception to throw it later.

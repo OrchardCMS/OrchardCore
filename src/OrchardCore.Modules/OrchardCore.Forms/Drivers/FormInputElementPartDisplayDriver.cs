@@ -34,7 +34,7 @@ public sealed class FormInputElementPartDisplayDriver : ContentPartDisplayDriver
 
         if (string.IsNullOrWhiteSpace(viewModel.Name))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Name), S["A value is required for Name."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Name), S["A value is required for the name."]);
         }
         else
         {
@@ -42,7 +42,7 @@ public sealed class FormInputElementPartDisplayDriver : ContentPartDisplayDriver
 
             if (viewModel.Name != safeName)
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Name), S["A Name contains invalid characters."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Name), S["The name contains invalid characters."]);
             }
         }
 
