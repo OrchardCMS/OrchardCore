@@ -548,7 +548,7 @@ public sealed class AdminController : Controller
 
                     if (removeCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were removed."]);
+                        await _notifier.WarningAsync(H["No indexes were removed."]);
                     }
                     else
                     {
@@ -577,7 +577,7 @@ public sealed class AdminController : Controller
 
                     if (resetCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were reset."]);
+                        await _notifier.WarningAsync(H["No indexes were reset."]);
                     }
                     else
                     {
@@ -604,7 +604,7 @@ public sealed class AdminController : Controller
 
                     if (synchronizedCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were synchronized."]);
+                        await _notifier.WarningAsync(H["No indexes were synchronized."]);
                     }
                     else
                     {
@@ -647,7 +647,7 @@ public sealed class AdminController : Controller
 
                     if (rebuildCounter == 0)
                     {
-                        await _notifier.WarningAsync(H["No index were rebuilt."]);
+                        await _notifier.WarningAsync(H["No indexes were rebuilt."]);
                     }
                     else
                     {

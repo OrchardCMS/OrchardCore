@@ -33,7 +33,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Localization"], S["Localization"].PrefixPosition(), localization => localization
-                    .Add(S["Dynamic Translations"], S["Dynamic Translations"].PrefixPosition(), translations => translations
+                    .Add(S["Dynamic translations"], S["Dynamic translations"].PrefixPosition(), translations => translations
                         .AddClass("dynamic-translations")
                         .Id("dynamicTranslations")
                         .Permission(DataLocalizationPermissions.ViewDynamicTranslations)

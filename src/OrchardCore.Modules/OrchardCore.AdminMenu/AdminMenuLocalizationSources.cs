@@ -10,8 +10,8 @@ namespace OrchardCore.AdminMenu;
 /// </remarks>
 internal static class AdminMenuLocalizationSources
 {
-    /// <summary>Gets the "Admin Menus" text.</summary>
-    public static readonly LocalizationSource AdminMenus = LocalizationSource.Create("Admin Menus", typeof(AdminMenuLocalizationSources));
+    /// <summary>Gets the "Admin menus" text.</summary>
+    public static readonly LocalizationSource AdminMenus = LocalizationSource.Create("Admin menus", typeof(AdminMenuLocalizationSources));
 
     /// <summary>The "Link" card name.</summary>
     public static readonly LocalizationSource Link = LocalizationSource.Create("Link", typeof(AdminMenuLocalizationSources),
@@ -21,9 +21,6 @@ internal static class AdminMenuLocalizationSources
     public static readonly LocalizationSource Placeholder = LocalizationSource.Create("Placeholder", typeof(AdminMenuLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Admin menus" card name.</summary>
-    public static readonly LocalizationSource AdminMenusCard = LocalizationSource.Create("Admin menus", typeof(AdminMenuLocalizationSources),
-        note: "Card name.");
 
     /// <summary>The "Position" card name.</summary>
     public static readonly LocalizationSource Position = LocalizationSource.Create("Position", typeof(AdminMenuLocalizationSources),

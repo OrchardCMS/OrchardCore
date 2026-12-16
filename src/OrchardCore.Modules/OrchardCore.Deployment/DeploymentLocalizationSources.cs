@@ -10,24 +10,21 @@ namespace OrchardCore.Deployment;
 /// </remarks>
 internal static class DeploymentLocalizationSources
 {
-    /// <summary>Gets the "Custom File" text.</summary>
-    public static readonly LocalizationSource CustomFile = LocalizationSource.Create("Custom File", typeof(DeploymentLocalizationSources));
+    /// <summary>Gets the "Custom file" text.</summary>
+    public static readonly LocalizationSource CustomFile = LocalizationSource.Create("Custom file", typeof(DeploymentLocalizationSources));
 
     /// <summary>Gets the "Deployment" text.</summary>
     public static readonly LocalizationSource Deployment = LocalizationSource.Create("Deployment", typeof(DeploymentLocalizationSources));
 
-    /// <summary>Gets the "Deployment Plans" text.</summary>
-    public static readonly LocalizationSource DeploymentPlans = LocalizationSource.Create("Deployment Plans", typeof(DeploymentLocalizationSources));
+    /// <summary>Gets the "Deployment plans" text.</summary>
+    public static readonly LocalizationSource DeploymentPlans = LocalizationSource.Create("Deployment plans", typeof(DeploymentLocalizationSources));
 
-    /// <summary>Gets the "JSON Recipe" text.</summary>
-    public static readonly LocalizationSource JsonRecipe = LocalizationSource.Create("JSON Recipe", typeof(DeploymentLocalizationSources));
+    /// <summary>Gets the "JSON recipe" text.</summary>
+    public static readonly LocalizationSource JsonRecipe = LocalizationSource.Create("JSON recipe", typeof(DeploymentLocalizationSources));
 
-    /// <summary>Gets the "Recipe File" text.</summary>
-    public static readonly LocalizationSource RecipeFile = LocalizationSource.Create("Recipe File", typeof(DeploymentLocalizationSources));
+    /// <summary>Gets the "Recipe file" text.</summary>
+    public static readonly LocalizationSource RecipeFile = LocalizationSource.Create("Recipe file", typeof(DeploymentLocalizationSources));
 
-    /// <summary>The "Deployment plans" card name.</summary>
-    public static readonly LocalizationSource DeploymentPlansCard = LocalizationSource.Create("Deployment plans", typeof(DeploymentLocalizationSources),
-        note: "Card name.");
 
     /// <summary>The "Recipe" card name.</summary>
     public static readonly LocalizationSource Recipe = LocalizationSource.Create("Recipe", typeof(DeploymentLocalizationSources),

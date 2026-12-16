@@ -108,7 +108,7 @@ internal sealed class IndexProfileDisplayDriver : DisplayDriver<IndexProfile>
 
         if (string.IsNullOrEmpty(model.Name))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["The name is required field."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["The name is a required field."]);
         }
         else
         {

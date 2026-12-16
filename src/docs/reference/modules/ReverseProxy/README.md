@@ -31,7 +31,7 @@ Reverse proxy settings can be configured using the `Settings` recipe step:
 
 ### Admin Configuration
 
-You can configure reverse proxy settings from the admin area by navigating to **Settings → Reverse Proxy**.
+You can configure reverse proxy settings from the admin area by navigating to **Settings → Reverse proxy**.
 
 The following settings are available:
 

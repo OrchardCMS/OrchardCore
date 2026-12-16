@@ -30,7 +30,7 @@ public sealed class DataPipelinesDeploymentStepDriver : DisplayDriver<Deployment
             model.Pipelines = (await _pipelineManager.ListAsync())
                 .Select(pipeline => new DataPipelineOption(pipeline.PipelineId, pipeline.Name))
                 .ToList();
-        }).Location(l => l.Zone("Content").Card(DataPipelinesLocalizationSources.DataPipelinesCard, "10"));
+        }).Location(l => l.Zone("Content").Card(DataPipelinesLocalizationSources.DataPipelines, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(DataPipelinesDeploymentStep step, UpdateEditorContext context)

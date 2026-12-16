@@ -85,7 +85,7 @@ public sealed class FacebookSecretMigrationDisplayDriver : DisplayDriver<SecretM
                 _dataProtectionProvider.CreateProtector(FacebookConstants.Features.Core),
                 settings.AppSecret,
                 model.SecretName,
-                S["Meta: App secret"],
+                S["Meta: app secret"],
                 async secretName =>
                 {
                     settings.AppSecretSecretName = secretName;

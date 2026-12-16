@@ -72,7 +72,7 @@ public sealed class LayerMetadataWelder : ContentDisplayDriver
 
         if (string.IsNullOrEmpty(viewModel.Title))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Title), S["Title is required field."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Title), S["Title is a required field."]);
         }
 
         if (string.IsNullOrEmpty(viewModel.LayerMetadata.Zone))
