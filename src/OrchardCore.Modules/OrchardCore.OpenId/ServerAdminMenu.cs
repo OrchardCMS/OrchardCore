@@ -23,7 +23,7 @@ public sealed class ServerAdminMenu : AdminNavigationProvider
                 .Add(S["OpenID Connect"], S["OpenID Connect"].PrefixPosition(), openId => openId
                     .AddClass("openid")
                     .Id("openid")
-                    .Add(S["Authorization Server"], S["Authorization Server"].PrefixPosition(), server => server
+                    .Add(S["Authorization server"], S["Authorization server"].PrefixPosition(), server => server
                         .Action("Index", "ServerConfiguration", "OrchardCore.OpenId")
                         .Permission(OpenIdPermissions.ManageServerSettings)
                         .LocalNav()

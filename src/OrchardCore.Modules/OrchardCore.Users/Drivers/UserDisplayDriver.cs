@@ -78,7 +78,7 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
         {
             if (string.IsNullOrWhiteSpace(model.Password))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required."]);
             }
 
             if (model.Password != model.PasswordConfirmation)

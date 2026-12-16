@@ -67,7 +67,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Create"
-msgid "Create Shortcode"
+msgid "Create shortcode"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -82,7 +82,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Edit"
-msgid "Edit Shortcode"
+msgid "Edit shortcode"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -102,7 +102,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
-msgid "Add Shortcode Template"
+msgid "Add shortcode template"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -132,12 +132,12 @@ msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Summary"
-msgid "All Shortcode Templates"
+msgid "All shortcode templates"
 msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Thumbnail"
-msgid "All Shortcode Templates"
+msgid "All shortcode templates"
 msgstr ""
 
 #: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml
@@ -152,7 +152,7 @@ msgstr ""
 
 #: Views/ShortcodeModal.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.ShortcodeModal"
-msgid "Available Shortcodes"
+msgid "Available shortcodes"
 msgstr ""
 
 #: Views/ShortcodeModal.cshtml
@@ -206,7 +206,7 @@ msgstr ""
 
 #: Views/ShortcodeTemplateGeneral.Edit.cshtml
 msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
-msgid "Default Shortcode Value"
+msgid "Default shortcode value"
 msgstr ""
 
 #: Views/ShortcodeTemplateGeneral.Edit.cshtml

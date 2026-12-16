@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Roles.AdminMenu"
-msgid "Access Control"
+msgid "Access control"
 msgstr ""
 
 #: AdminMenu.cs
@@ -99,7 +99,7 @@ msgstr ""
 #: Views/Admin/Clone.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Roles.Views.Admin.Clone"
-msgid "Clone '{0}' Role"
+msgid "Clone '{0}' role"
 msgstr ""
 
 #: Views/Admin/Clone.cshtml
@@ -114,7 +114,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Create"
-msgid "Create Role"
+msgid "Create role"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -124,7 +124,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Create"
-msgid "Save &amp; Configure"
+msgid "Save and configure"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -141,7 +141,7 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Roles.Views.Admin.Edit"
-msgid "Edit '{0}' Role"
+msgid "Edit '{0}' role"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -161,7 +161,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin.Index"
-msgid "Add Role"
+msgid "Add role"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -181,7 +181,7 @@ msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._DuplicatedPermissions"
-msgid "Duplicate Permissions Detected"
+msgid "Duplicate permissions detected"
 msgstr ""
 
 #: Views/Admin/_DuplicatedPermissions.cshtml
@@ -245,7 +245,7 @@ msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
 msgctxt "OrchardCore.Roles.Views.Admin._RolePermissions"
-msgid "Security Critical"
+msgid "Security critical"
 msgstr ""
 
 #: Views/Admin/_RolePermissions.cshtml
@@ -314,7 +314,7 @@ msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Edit"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Summary.cshtml
@@ -324,12 +324,12 @@ msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Summary"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.AllRolesDeploymentStep.Thumbnail"
-msgid "All Roles"
+msgid "All roles"
 msgstr ""
 
 #: Views/Items/AllRolesDeploymentStep.Thumbnail.cshtml
@@ -356,7 +356,7 @@ msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.GetUsersByRoleTask.Fields.Edit"
-msgid "Output Key Name"
+msgid "Output key name"
 msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
@@ -366,7 +366,7 @@ msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.GetUsersByRoleTask.Fields.Edit"
-msgid "The designated key name for storing the users' list in the workflow output. This key enables later access to the list within the workflow.With Liquid support."
+msgid "The designated key name for storing the users' list in the workflow output. This key enables later access to the list within the workflow. With Liquid support."
 msgstr ""
 
 #: Views/Items/GetUsersByRoleTask.Fields.Thumbnail.cshtml
@@ -403,7 +403,7 @@ msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Roles.Views.Items.UnassignUserRoleTask.Fields.Edit"
-msgid "The User to update. With Liquid support."
+msgid "The user to update. With Liquid support."
 msgstr ""
 
 #: Views/Items/UnassignUserRoleTask.Fields.Edit.cshtml
@@ -455,7 +455,7 @@ msgstr ""
 
 #: Workflows/Activities/GetUsersByRoleTask.cs
 msgctxt "OrchardCore.Roles.Workflows.Activities.GetUsersByRoleTask"
-msgid "The users in the selected roles: their ids, by user name."
+msgid "The users in the selected roles: their IDs, by user name."
 msgstr ""
 
 #: Workflows/Activities/UnassignUserRoleTask.cs

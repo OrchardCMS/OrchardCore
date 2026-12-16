@@ -20,7 +20,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder.Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
             .Add(S["Media"], S["Media"].PrefixPosition(), media => media
-                .Add(S["Amazon S3 Options"], S["Amazon S3 Options"].PrefixPosition(), options => options
+                .Add(S["Amazon S3 options"], S["Amazon S3 options"].PrefixPosition(), options => options
                     .Action("Options", "Admin", "OrchardCore.Media.AmazonS3")
                     .Permission(Permissions.ViewAmazonS3MediaOptions)
                     .LocalNav()

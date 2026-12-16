@@ -7,7 +7,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 var clamAv = builder.AddClamAV("antivirus")
     .WithDataVolume("clamavdb");
 
-builder.AddProject<Projects.OrchardCore_Cms_Web>("OrchardCoreCms")
+builder.AddDotnetProject("OrchardCoreCms", "../OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithReference(clamAv)
     .WithEnvironment("OrchardCore__Antivirus__ClamAV__Host", clamAv.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))

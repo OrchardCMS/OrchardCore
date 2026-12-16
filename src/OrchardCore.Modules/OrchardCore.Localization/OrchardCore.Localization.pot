@@ -18,7 +18,7 @@ msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Localization.Drivers.LocalizationSettingsDisplayDriver"
-msgid "A culture is required"
+msgid "A culture is required."
 msgstr ""
 
 #: Drivers/LocalizationSettingsDisplayDriver.cs

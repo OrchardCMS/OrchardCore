@@ -194,6 +194,63 @@ public sealed class BuiltInDataSourcesTests
     }
 
     [Fact]
+    public async Task Users_FieldProvider_AddsItsFieldAfterTheSourceFieldsAndFillsItWhenUsed()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var provider = new ShoutedUserNameProvider();
+            var source = (IDataSource)ActivatorUtilities.CreateInstance(scope.ServiceProvider, GetSource(scope, "Users").GetType(), (object)new IDataSetFieldProvider[] { provider });
+            var dataSourceContext = new DataSourceContext { User = await GetUserAsync(scope, "admin") };
+
+            // Act
+            var schema = await source.GetSchemaAsync("Users", dataSourceContext);
+            var (fields, rows) = await DataTestHelpers.ReadAllAsync(source.ReadAsync(new DataSourceQuery { DataSet = "Users", Context = dataSourceContext }));
+            var fills = provider.Fills;
+            var (_, withoutIt) = await DataTestHelpers.ReadAllAsync(source.ReadAsync(new DataSourceQuery { DataSet = "Users", Context = dataSourceContext, Fields = new HashSet<string>(["UserName"]) }));
+
+            // Assert
+            Assert.Equal("ShoutedName", schema.Fields[^1].Name);
+            Assert.DoesNotContain(schema.Fields.Take(schema.Fields.Count - 1), field => field.Name == "ShoutedName");
+            var admin = Assert.Single(rows, row => (string)row[fields.IndexOf("UserName")] == "admin");
+            Assert.Equal("ADMIN", admin[fields.IndexOf("ShoutedName")]);
+            Assert.True(fills > 0);
+
+            // A read that doesn't use the field never asks the provider.
+            Assert.Equal(fills, provider.Fills);
+            Assert.NotEmpty(withoutIt);
+        });
+    }
+
+    private sealed class ShoutedUserNameProvider : IDataSetFieldProvider
+    {
+        public int Fills { get; private set; }
+
+        public ValueTask<IReadOnlyList<DataField>> GetFieldsAsync(string source, string dataSet, DataSourceContext context, CancellationToken cancellationToken = default)
+        {
+            IReadOnlyList<DataField> fields = source == "Users" && dataSet == "Users"
+                ? [new DataField("ShoutedName", "Shouted name", DataFieldType.Text), new DataField("UserName", "Clash", DataFieldType.Text)]
+                : [];
+
+            return ValueTask.FromResult(fields);
+        }
+
+        public ValueTask FillAsync(DataSetFieldBatch batch, CancellationToken cancellationToken = default)
+        {
+            Fills++;
+
+            for (var index = 0; index < batch.Records.Count; index++)
+            {
+                batch.SetValue(index, "ShoutedName", ((IUser)batch.Records[index]).UserName.ToUpperInvariant());
+            }
+
+            return ValueTask.CompletedTask;
+        }
+    }
+
+    [Fact]
     public async Task Queries_SavedContentQuery_ExposesContentColumns()
     {
         // Arrange

@@ -87,7 +87,7 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
 
         if (string.IsNullOrWhiteSpace(viewModel.Query))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Index))

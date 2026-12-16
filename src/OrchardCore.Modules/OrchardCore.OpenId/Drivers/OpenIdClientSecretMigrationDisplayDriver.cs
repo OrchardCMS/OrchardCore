@@ -84,7 +84,7 @@ public sealed class OpenIdClientSecretMigrationDisplayDriver : DisplayDriver<Sec
                 _dataProtectionProvider.CreateProtector(nameof(OpenIdClientConfiguration)),
                 settings.ClientSecret,
                 model.SecretName,
-                S["OpenID Connect: Client secret"],
+                S["OpenID Connect: client secret"],
                 secretName =>
                 {
                     settings.ClientSecretSecretName = secretName;

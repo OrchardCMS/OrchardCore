@@ -46,7 +46,7 @@ public abstract class AzureSmsProviderBase<TOptions> : ISmsProvider
 
         if (!providerOptions.IsEnabled)
         {
-            return Result.Failed(S["The Azure Communication Provider is disabled."]);
+            return Result.Failed(S["The Azure Communication provider is disabled."]);
         }
 
         if (_logger.IsEnabled(LogLevel.Debug))

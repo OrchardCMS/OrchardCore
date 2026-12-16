@@ -29,7 +29,7 @@ public sealed class CustomUserSettingsDeploymentStepDriver : DisplayDriver<Deplo
             model.IncludeAll = step.IncludeAll;
             model.SettingsTypeNames = step.SettingsTypeNames;
             model.AllSettingsTypeNames = (await _customUserSettingsService.GetAllSettingsTypeNamesAsync()).ToArray();
-        }).Location(l => l.Zone("Content").Card(UsersLocalizationSources.CustomUserSettingsCard, "10"));
+        }).Location(l => l.Zone("Content").Card(UsersLocalizationSources.CustomUserSettings, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CustomUserSettingsDeploymentStep step, UpdateEditorContext context)

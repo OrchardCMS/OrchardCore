@@ -23,10 +23,10 @@ msgstr ""
 
 #: RolesPermissions.cs
 msgctxt "OrchardCore.Roles.RolesPermissions"
-msgid "Manage Roles"
+msgid "Manage roles"
 msgstr ""
 
 #: RolesPermissions.cs
 msgctxt "OrchardCore.Roles.RolesPermissions"
-msgid "View Roles"
+msgid "View roles"
 msgstr ""

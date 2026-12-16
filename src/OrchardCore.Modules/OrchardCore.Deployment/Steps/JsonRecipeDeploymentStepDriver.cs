@@ -65,13 +65,13 @@ public sealed class JsonRecipeDeploymentStepDriver : DisplayDriver<DeploymentSte
             if (!jObject.ContainsKey("name"))
             {
 
-                context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["The recipe must have a name property"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["The recipe must have a name property."]);
             }
 
         }
         catch (Exception)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["Invalid JSON supplied"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["Invalid JSON supplied."]);
 
         }
 

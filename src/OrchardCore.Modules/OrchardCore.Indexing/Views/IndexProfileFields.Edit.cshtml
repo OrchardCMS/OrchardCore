@@ -3,7 +3,7 @@
 @model EditIndexProfileViewModel
 
 <div class="ocat-wrapper @(Model.IsNew ? "index-profile-technical-name-generator" : "")" asp-validation-class-for="IndexName" data-display-id="@Html.IdFor(m => m.IndexName)" data-name-id="@Html.IdFor(m => m.Name)">
-    <label asp-for="IndexName" class="ocat-label @(Model.IsNew ? "ocat-label-required" : null)">@T["Index Name"]</label>
+    <label asp-for="IndexName" class="ocat-label @(Model.IsNew ? "ocat-label-required" : null)">@T["Index name"]</label>
     <div class="ocat-end">
     <input asp-for="IndexName" class="form-control" asp-is-disabled="!Model.IsNew" />
     <span asp-validation-for="IndexName" class="text-danger"></span>

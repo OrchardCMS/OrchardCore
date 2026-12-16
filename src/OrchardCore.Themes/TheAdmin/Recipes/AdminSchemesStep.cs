@@ -95,7 +95,7 @@ public sealed class AdminSchemesStep : NamedRecipeStepHandler
 
         if (!AdminSchemeStore.IsValidId(scheme.Id))
         {
-            context.Errors.Add(S["The scheme id '{0}' is not valid: it must start with a lowercase letter and hold only lowercase letters, digits and dashes.", scheme.Id]);
+            context.Errors.Add(S["The scheme ID '{0}' is not valid: it must start with a lowercase letter and hold only lowercase letters, digits and dashes.", scheme.Id]);
 
             return position;
         }

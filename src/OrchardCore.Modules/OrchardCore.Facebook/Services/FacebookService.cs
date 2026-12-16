@@ -48,7 +48,7 @@ public class FacebookService : IFacebookService
 
         if (string.IsNullOrWhiteSpace(settings.AppSecretSecretName) && string.IsNullOrWhiteSpace(settings.AppSecret))
         {
-            results.Add(new ValidationResult(S["The App Secret is required."], new[]
+            results.Add(new ValidationResult(S["The app secret is required."], new[]
             {
                 nameof(settings.AppSecret),
             }));

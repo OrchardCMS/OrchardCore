@@ -68,7 +68,7 @@
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.2" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.20.2" />
-    <PackageVersion Include="OrchardCore.Translations.All" Version="[4.0.0-preview-20121]" />
+    <PackageVersion Include="OrchardCore.Translations.All" Version="[4.0.0-preview-20124]" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
     <PackageVersion Include="Scalar.AspNetCore" Version="3.2.0" />
     <PackageVersion Include="Shortcodes" Version="1.4.0" />
@@ -143,9 +143,8 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Aspire Packages -->
-    <!-- When updating Aspire package versions, also update the corresponding SDK version in '<Project Sdk="Aspire.AppHost.Sdk/13.4.4">'
-    within 'src/OrchardCore.AspireHost/OrchardCore.AspireHost.csproj'. -->
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- Transitive Packages -->

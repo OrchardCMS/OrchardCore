@@ -81,7 +81,7 @@ public sealed class SitemapCacheTests : CmsTestBase<SitemapCacheTestsFixture>, I
         await Assertions.Expect(page.Locator($"form ul.list-group li.list-group-item[data-filter-value='{cachedFileName}']")).ToHaveCountAsync(0);
 
         // Purge All clears everything, regardless of how many entries remain.
-        await page.Locator("a").Filter(new LocatorFilterOptions { HasText = "Purge All" }).ClickAsync();
+        await page.Locator("a").Filter(new LocatorFilterOptions { HasText = "Purge all" }).ClickAsync();
         await Assertions.Expect(page.Locator("#confirmRemoveModal")).ToBeVisibleAsync();
         await page.Locator("#modalOkButton").ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -93,7 +93,7 @@ public sealed class SitemapCacheTests : CmsTestBase<SitemapCacheTestsFixture>, I
         await page.GotoAndAssertOkAsync("/Admin/SitemapsCache/List");
         Assert.True(await cacheItems.CountAsync() >= 1);
 
-        await page.Locator("a").Filter(new LocatorFilterOptions { HasText = "Purge All" }).ClickAsync();
+        await page.Locator("a").Filter(new LocatorFilterOptions { HasText = "Purge all" }).ClickAsync();
         await Assertions.Expect(page.Locator("#confirmRemoveModal")).ToBeVisibleAsync();
         await page.Locator("#modalOkButton").ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);

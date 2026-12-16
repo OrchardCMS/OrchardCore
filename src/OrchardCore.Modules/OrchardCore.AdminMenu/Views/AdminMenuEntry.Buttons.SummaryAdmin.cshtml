@@ -3,7 +3,7 @@
 
 @model ShapeViewModel<AdminMenuEntry>
 
-<a asp-controller="Node" asp-action="List" asp-route-id="@Model.Value.AdminMenu.Id" class="btn btn-secondary btn-sm">@T["Edit Nodes"]</a>
+<a asp-controller="Node" asp-action="List" asp-route-id="@Model.Value.AdminMenu.Id" class="btn btn-secondary btn-sm">@T["Edit nodes"]</a>
 
 <a asp-controller="Menu" asp-action="Edit" asp-route-id="@Model.Value.AdminMenu.Id" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
 

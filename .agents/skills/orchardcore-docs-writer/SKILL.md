@@ -40,17 +40,18 @@ Short introduction.
 
 | | |
 | --- | --- |
-| **Menu** | **Access Control > Users** |
+| **Menu** | **Access control > Users** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
 ## Add a user
 
-1. Open **Access Control > Users** and click **Add User**.
+1. Open **Access control > Users** and click **Add user**.
 2. Type the **User name** and the **Email**.
 3. Click **Save**.
 ```
 
+- Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities and events, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
 - `technical_manual` paths are relative to `src/docs/`. The hook `.scripts/docs/manuals.py` turns them into the boxes linking the two manuals; never write those boxes by hand.
 - Add the page to the `User Manual` section of `nav` in `mkdocs.yml`, under the job it belongs to, with the page title as nav title. A new feature also needs its row in `user-manual/getting-started/features.md`.
