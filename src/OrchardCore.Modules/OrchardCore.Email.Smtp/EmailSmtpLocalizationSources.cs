@@ -10,11 +10,15 @@ namespace OrchardCore.Email.Smtp;
 /// </remarks>
 internal static class EmailSmtpLocalizationSources
 {
-    /// <summary>The "SMTP" tab name.</summary>
-    public static readonly LocalizationSource Smtp = LocalizationSource.Create("SMTP", typeof(EmailSmtpLocalizationSources),
-        note: "Tab name.");
+    /// <summary>The "Sender" card name.</summary>
+    public static readonly LocalizationSource Sender = LocalizationSource.Create("Sender", typeof(EmailSmtpLocalizationSources),
+        note: "Card name.");
 
-    /// <summary>The "SMTP provider" card name.</summary>
-    public static readonly LocalizationSource SmtpProvider = LocalizationSource.Create("SMTP provider", typeof(EmailSmtpLocalizationSources),
+    /// <summary>The "Network delivery" card name.</summary>
+    public static readonly LocalizationSource NetworkDelivery = LocalizationSource.Create("Network delivery", typeof(EmailSmtpLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Pickup directory" card name.</summary>
+    public static readonly LocalizationSource PickupDirectory = LocalizationSource.Create("Pickup directory", typeof(EmailSmtpLocalizationSources),
         note: "Card name.");
 }

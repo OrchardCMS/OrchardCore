@@ -23,14 +23,38 @@ public abstract class AzureSmsProviderBase<TOptions> : ISmsProvider
         IPhoneFormatValidator phoneFormatValidator,
         ILogger logger,
         IStringLocalizer stringLocalizer)
+        : this(phoneFormatValidator, logger, stringLocalizer)
     {
         _optionsMonitor = optionsMonitor;
+    }
+
+    /// <summary>
+    /// Initializes a provider whose options are returned by <see cref="GetOptionsAsync"/>, which must be overridden.
+    /// </summary>
+    protected AzureSmsProviderBase(
+        IPhoneFormatValidator phoneFormatValidator,
+        ILogger logger,
+        IStringLocalizer stringLocalizer)
+    {
         _phoneFormatValidator = phoneFormatValidator;
         _logger = logger;
         S = stringLocalizer;
     }
 
     public abstract LocalizedString Name { get; }
+
+    /// <summary>
+    /// Gets the options to send a message with. By default, the current value of the options monitor.
+    /// </summary>
+    protected virtual ValueTask<TOptions> GetOptionsAsync()
+    {
+        if (_optionsMonitor is null)
+        {
+            throw new InvalidOperationException($"'{nameof(GetOptionsAsync)}' must be overridden when no options monitor is provided.");
+        }
+
+        return ValueTask.FromResult(_optionsMonitor.CurrentValue);
+    }
 
     /// <summary>
     /// Sends the specified SMS message by using the configured Azure Communication Services SMS provider.
@@ -42,9 +66,9 @@ public abstract class AzureSmsProviderBase<TOptions> : ISmsProvider
     {
         ArgumentNullException.ThrowIfNull(message);
 
-        var providerOptions = _optionsMonitor.CurrentValue;
+        var providerOptions = await GetOptionsAsync();
 
-        if (!providerOptions.IsEnabled)
+        if (providerOptions is null || !providerOptions.IsEnabled)
         {
             return Result.Failed(S["The Azure Communication Provider is disabled."]);
         }

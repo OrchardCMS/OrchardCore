@@ -1,44 +1,25 @@
-using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
-using OrchardCore.Localization;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Navigation;
 using OrchardCore.Sms.Controllers;
 
 namespace OrchardCore.Sms;
 
+/// <summary>
+/// Adds the SMS Test page. The SMS integrations, and the default one, are managed from Tools > Integrations.
+/// </summary>
 public sealed class AdminMenu : AdminNavigationProvider
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    private static readonly RouteValueDictionary s_routeValues = new()
-    {
-        { "area", "OrchardCore.Settings" },
-        { "groupId", SmsSettings.GroupId },
-    };
-
     internal readonly IStringLocalizer S;
 
-    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
+    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Communication"], S["Communication"].PrefixPosition(), communication => communication
-                    .Add(S["SMS"], S["SMS"].PrefixPosition(), sms => sms
-                        .AddClass("sms")
-                        .Id("sms")
-                        .Action("Index", "Admin", s_routeValues)
-                        .Permission(SmsPermissions.ManageSmsSettings)
-                        .LocalNav()
-                    )
-                )
-            )
             .Add(S["Tools"], tools => tools
                 .Add(S["Testing"], S["Testing"].PrefixPosition(), testing => testing
                     .Add(S["SMS Test"], S["SMS Test"].PrefixPosition(), sms => sms

@@ -2916,6 +2916,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@orchardcore/integrations@workspace:src/OrchardCore.Modules/OrchardCore.Integrations/Assets":
+  version: 0.0.0-use.local
+  resolution: "@orchardcore/integrations@workspace:src/OrchardCore.Modules/OrchardCore.Integrations/Assets"
+  languageName: unknown
+  linkType: soft
+
 "@orchardcore/layers@workspace:src/OrchardCore.Modules/OrchardCore.Layers/Assets":
   version: 0.0.0-use.local
   resolution: "@orchardcore/layers@workspace:src/OrchardCore.Modules/OrchardCore.Layers/Assets"

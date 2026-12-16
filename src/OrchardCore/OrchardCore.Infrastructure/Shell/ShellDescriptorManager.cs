@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Data.Documents;
 using OrchardCore.Environment.Extensions;
+using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Descriptor;
 using OrchardCore.Environment.Shell.Descriptor.Models;
@@ -71,20 +72,35 @@ public class ShellDescriptorManager : IShellDescriptorManager
         var configuredFeatures = new ConfiguredFeatures();
         _shellConfiguration.Bind(configuredFeatures);
 
+        // The features enabled with their dependencies are computed below, so they are never taken from the stored
+        // features, which would otherwise enable their dependencies.
+        var enabledWithDependenciesIds = _extensionManager.GetFeatures()
+            .Where(feature => feature.EnabledWithDependencies)
+            .Select(feature => feature.Id)
+            .ToHashSet(StringComparer.Ordinal);
+
         var features = _alwaysEnabledFeatures
             .Concat(configuredFeatures.Features.Select(id => new ShellFeature(id) { AlwaysEnabled = true }))
-            .Concat(shellDescriptor.Features)
-            .Distinct();
+            .Concat(shellDescriptor.Features.Where(feature => !enabledWithDependenciesIds.Contains(feature.Id)))
+            .Distinct()
+            .ToArray();
 
-        var featureIds = features.Select(sf => sf.Id);
+        IEnumerable<string> featureIds = features.Select(sf => sf.Id).ToArray();
 
         var missingDependencies = (await _extensionManager.LoadFeaturesAsync(featureIds))
             .Select(entry => entry.Id)
             .Except(featureIds)
+            .Select(id => new ShellFeature(id))
+            .ToArray();
+
+        // The features declared with 'EnabledWithDependencies' are enabled, in memory, when all their dependencies are.
+        var enabledWithDependencies = _extensionManager
+            .GetFeaturesEnabledWithDependencies(featureIds.Concat(missingDependencies.Select(feature => feature.Id)))
             .Select(id => new ShellFeature(id));
 
         shellDescriptor.Features = features
             .Concat(missingDependencies)
+            .Concat(enabledWithDependencies)
             .ToList();
 
         return _shellDescriptor = shellDescriptor;

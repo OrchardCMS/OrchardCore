@@ -2,10 +2,11 @@
 @model OrchardCore.ReCaptcha.Forms.ReCaptchaPartViewModel
 
 @{
-    var settingsUrl = Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = OrchardCore.ReCaptcha.Drivers.ReCaptchaSettingsDisplayDriver.GroupId });
+    // The reCAPTCHA keys are configured from the Google reCAPTCHA integration.
+    var settingsUrl = Url.Action("Configure", "Admin", new { area = "OrchardCore.Integrations", providerName = OrchardCore.ReCaptcha.ReCaptchaIntegrationConstants.ProviderName });
     var hyperLinkAttributes = $"class=alert-link target=_blank href={settingsUrl}";
-    var successMessage = T["<a {0}>ReCaptcha settings</a> are configured.", hyperLinkAttributes];
-    var warningMessage = T["<a {0}>ReCaptcha settings</a> are not configured. The captcha will not be displayed.", hyperLinkAttributes];
+    var successMessage = T["The <a {0}>Google reCAPTCHA integration</a> is configured.", hyperLinkAttributes];
+    var warningMessage = T["The <a {0}>Google reCAPTCHA integration</a> isn't configured. The captcha will not be displayed.", hyperLinkAttributes];
 }
 
 @{

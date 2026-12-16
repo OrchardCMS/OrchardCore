@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "properties": {
+    "OrchardCore": {
+      "type": "object",
+      "properties": {
+        "Integrations": {
+          "type": "object",
+          "description": "Integrations defined in configuration, by identifier. They are listed on the Integrations page, can't be changed from the admin, and their providers are enabled automatically. See https://docs.orchardcore.net/en/latest/reference/modules/Integrations/.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [ "ProviderName" ],
+            "properties": {
+              "Name": {
+                "type": "string",
+                "description": "The name of the integration, unique within the tenant. Defaults to its identifier."
+              },
+              "ProviderName": {
+                "type": "string",
+                "description": "The technical name of the provider of the integration, which is the identifier of its feature, e.g. 'OrchardCore.Email.Smtp', 'OrchardCore.Email.Azure', 'OrchardCore.Sms.Twilio' or 'OrchardCore.Sms.Azure'."
+              },
+              "IsEnabled": {
+                "type": "boolean",
+                "default": true,
+                "description": "Whether the integration is enabled."
+              },
+              "Properties": {
+                "type": "object",
+                "description": "The settings of the integration, one object per settings type of its provider, e.g. 'SmtpSettings'. Credentials, such as a password, are written in clear text or referenced with the name of a secret. They are sensitive values: provide them through user secrets, environment variables or a key vault rather than appsettings.json."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

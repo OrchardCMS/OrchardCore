@@ -15,4 +15,10 @@ public class EmailProviderTypeOptions
     }
 
     public bool IsEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets a function creating the provider, used instead of creating an instance of <see cref="Type"/>
+    /// when the provider needs arguments, such as the integration it sends the email with.
+    /// </summary>
+    public Func<IServiceProvider, IEmailProvider> Factory { get; set; }
 }

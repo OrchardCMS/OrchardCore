@@ -10,11 +10,7 @@ namespace OrchardCore.Email.Azure;
 /// </remarks>
 internal static class EmailAzureLocalizationSources
 {
-    /// <summary>The "Azure Communication Services" tab name.</summary>
+    /// <summary>The "Azure Communication Services" card name.</summary>
     public static readonly LocalizationSource AzureCommunicationServices = LocalizationSource.Create("Azure Communication Services", typeof(EmailAzureLocalizationSources),
-        note: "Tab name.");
-
-    /// <summary>The "Azure provider" card name.</summary>
-    public static readonly LocalizationSource AzureProvider = LocalizationSource.Create("Azure provider", typeof(EmailAzureLocalizationSources),
         note: "Card name.");
 }

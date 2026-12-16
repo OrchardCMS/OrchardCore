@@ -92,4 +92,16 @@ public class SmsProviderTypeOptions
     }
 
     public bool IsEnabled { get; set; }
+
+    /// <summary>
+    /// Gets or sets the name of the provider shown to users, such as the name of the integration it sends the
+    /// messages with. When not set, the technical name of the provider is shown.
+    /// </summary>
+    public string DisplayName { get; set; }
+
+    /// <summary>
+    /// Gets or sets a function creating the provider, used instead of creating an instance of <see cref="Type"/>
+    /// when the provider needs arguments, such as the integration it sends the messages with.
+    /// </summary>
+    public Func<IServiceProvider, ISmsProvider> Factory { get; set; }
 }

@@ -16,7 +16,10 @@ public sealed class AllFeaturesDeploymentSource
 
     protected override async Task ProcessAsync(AllFeaturesDeploymentStep step, DeploymentPlanResult result)
     {
-        var features = await _moduleService.GetAvailableFeaturesAsync();
+        // The features enabled with their dependencies follow them, so they are not exported.
+        var features = (await _moduleService.GetAvailableFeaturesAsync())
+            .Where(feature => !feature.Descriptor.EnabledWithDependencies)
+            .ToArray();
         var featureStep = new JsonObject
         {
             ["name"] = "Feature",

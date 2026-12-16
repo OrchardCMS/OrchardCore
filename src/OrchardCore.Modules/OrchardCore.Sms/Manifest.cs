@@ -1,4 +1,6 @@
+using OrchardCore.Integrations;
 using OrchardCore.Modules.Manifest;
+using OrchardCore.Sms;
 
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
@@ -9,9 +11,13 @@ using OrchardCore.Modules.Manifest;
 
 [assembly: Feature(
     Name = "SMS",
-    Id = "OrchardCore.Sms",
-    Description = "Provides settings and services to send SMS messages.",
-    Category = "Communication"
+    Id = SmsConstants.FeatureId,
+    Description = "Sends SMS messages through the SMS integrations added from Tools > Integrations, such as Twilio or Azure Communication Services.",
+    Category = "Communication",
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+    ]
 )]
 
 [assembly: Feature(
@@ -23,6 +29,36 @@ using OrchardCore.Modules.Manifest;
     Dependencies =
     [
         "OrchardCore.Notifications",
-        "OrchardCore.Sms",
+        SmsConstants.FeatureId,
+    ]
+)]
+
+// The editor of the Twilio integration is available as soon as SMS integrations can be configured, while the Twilio
+// provider is only enabled once a Twilio integration is saved.
+[assembly: Feature(
+    Id = TwilioConstants.UIFeatureId,
+    Name = "Twilio Integration UI",
+    Description = "Lets you configure the Twilio integration from Tools > Integrations.",
+    Category = "Communication",
+    EnabledWithDependencies = true,
+    Dependencies =
+    [
+        IntegrationConstants.FeatureId,
+        SmsConstants.FeatureId,
+    ]
+)]
+
+[assembly: IntegrationProvider(
+    Id = TwilioConstants.ProviderName,
+    Name = "Twilio",
+    Description = "Sends SMS messages through a Twilio account.",
+    IntegrationTypes = [SmsConstants.IntegrationType],
+    Icon = "fa-solid fa-comment-sms",
+    Category = "Communication",
+    Dependencies =
+    [
+        SmsConstants.FeatureId,
+        IntegrationConstants.FeatureId,
+        TwilioConstants.UIFeatureId,
     ]
 )]

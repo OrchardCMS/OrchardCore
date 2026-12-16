@@ -27,14 +27,38 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
         IEmailAddressValidator emailAddressValidator,
         ILogger logger,
         IStringLocalizer stringLocalizer)
+        : this(emailAddressValidator, logger, stringLocalizer)
     {
         _optionsMonitor = optionsMonitor;
+    }
+
+    /// <summary>
+    /// Initializes a provider whose options are returned by <see cref="GetOptionsAsync"/>, which must be overridden.
+    /// </summary>
+    protected SmtpEmailProviderBase(
+        IEmailAddressValidator emailAddressValidator,
+        ILogger logger,
+        IStringLocalizer stringLocalizer)
+    {
         _emailAddressValidator = emailAddressValidator;
         _logger = logger;
         S = stringLocalizer;
     }
 
     public abstract LocalizedString DisplayName { get; }
+
+    /// <summary>
+    /// Gets the options to send an email with. By default, the current value of the options monitor.
+    /// </summary>
+    protected virtual ValueTask<TOptions> GetOptionsAsync()
+    {
+        if (_optionsMonitor is null)
+        {
+            throw new InvalidOperationException($"'{nameof(GetOptionsAsync)}' must be overridden when no options monitor is provided.");
+        }
+
+        return ValueTask.FromResult(_optionsMonitor.CurrentValue);
+    }
 
     /// <summary>
     /// Sends the specified email message by using the configured SMTP delivery method.
@@ -46,13 +70,15 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
     {
         ArgumentNullException.ThrowIfNull(message);
 
-        if (!_optionsMonitor.CurrentValue.IsEnabled)
+        var options = await GetOptionsAsync();
+
+        if (options is null || !options.IsEnabled)
         {
             return Result.Failed(S["The SMTP Email Provider is disabled."]);
         }
 
         var senderAddress = string.IsNullOrWhiteSpace(message.From)
-            ? _optionsMonitor.CurrentValue.DefaultSender
+            ? options.DefaultSender
             : message.From;
 
         if (_logger.IsEnabled(LogLevel.Debug))
@@ -75,25 +101,25 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
             message.From = senderAddress;
         }
 
-        var mimeMessage = GetMimeMessage(message);
+        var mimeMessage = GetMimeMessage(message, options);
 
         try
         {
-            if (_optionsMonitor.CurrentValue.DeliveryMethod == SmtpDeliveryMethod.Network)
+            if (options.DeliveryMethod == SmtpDeliveryMethod.Network)
             {
-                var response = await SendOnlineMessageAsync(mimeMessage);
+                var response = await SendOnlineMessageAsync(mimeMessage, options);
 
                 return Result.Success(response);
             }
 
-            if (_optionsMonitor.CurrentValue.DeliveryMethod == SmtpDeliveryMethod.SpecifiedPickupDirectory)
+            if (options.DeliveryMethod == SmtpDeliveryMethod.SpecifiedPickupDirectory)
             {
-                await SendOfflineMessageAsync(mimeMessage, _optionsMonitor.CurrentValue.PickupDirectoryLocation);
+                await SendOfflineMessageAsync(mimeMessage, options.PickupDirectoryLocation);
 
                 return Result.Success();
             }
 
-            throw new NotSupportedException($"The '{_optionsMonitor.CurrentValue.DeliveryMethod}' delivery method is not supported.");
+            throw new NotSupportedException($"The '{options.DeliveryMethod}' delivery method is not supported.");
         }
         catch (Exception ex)
         {
@@ -101,11 +127,11 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
         }
     }
 
-    private MimeMessage GetMimeMessage(MailMessage message)
+    private static MimeMessage GetMimeMessage(MailMessage message, TOptions options)
     {
         var mimeMessage = new MimeMessage();
         var submitterAddress = string.IsNullOrWhiteSpace(message.Sender)
-            ? _optionsMonitor.CurrentValue.DefaultSender
+            ? options.DefaultSender
             : message.Sender;
 
         if (!string.IsNullOrEmpty(submitterAddress))
@@ -144,13 +170,13 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
         return mimeMessage;
     }
 
-    private async Task<string> SendOnlineMessageAsync(MimeMessage message)
+    private async Task<string> SendOnlineMessageAsync(MimeMessage message, TOptions options)
     {
         var secureSocketOptions = SecureSocketOptions.Auto;
 
-        if (!_optionsMonitor.CurrentValue.AutoSelectEncryption)
+        if (!options.AutoSelectEncryption)
         {
-            secureSocketOptions = _optionsMonitor.CurrentValue.EncryptionMethod switch
+            secureSocketOptions = options.EncryptionMethod switch
             {
                 SmtpEncryptionMethod.None => SecureSocketOptions.None,
                 SmtpEncryptionMethod.SslTls => SecureSocketOptions.SslOnConnect,
@@ -161,26 +187,27 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
 
         using var client = new SmtpClient();
 
-        client.ServerCertificateValidationCallback = CertificateValidationCallback;
+        client.ServerCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors)
+            => CertificateValidationCallback(certificate, chain, sslPolicyErrors, options.IgnoreInvalidSslCertificate);
 
-        await client.ConnectAsync(_optionsMonitor.CurrentValue.Host, _optionsMonitor.CurrentValue.Port, secureSocketOptions);
+        await client.ConnectAsync(options.Host, options.Port, secureSocketOptions);
 
-        if (_optionsMonitor.CurrentValue.RequireCredentials)
+        if (options.RequireCredentials)
         {
-            if (_optionsMonitor.CurrentValue.UseDefaultCredentials)
+            if (options.UseDefaultCredentials)
             {
                 // There's no notion of 'UseDefaultCredentials' in MailKit, so empty credentials is passed in.
                 await client.AuthenticateAsync(string.Empty, string.Empty);
             }
-            else if (!string.IsNullOrWhiteSpace(_optionsMonitor.CurrentValue.UserName))
+            else if (!string.IsNullOrWhiteSpace(options.UserName))
             {
-                await client.AuthenticateAsync(_optionsMonitor.CurrentValue.UserName, _optionsMonitor.CurrentValue.Password);
+                await client.AuthenticateAsync(options.UserName, options.Password);
             }
         }
 
-        if (!string.IsNullOrEmpty(_optionsMonitor.CurrentValue.ProxyHost))
+        if (!string.IsNullOrEmpty(options.ProxyHost))
         {
-            client.ProxyClient = new Socks5Client(_optionsMonitor.CurrentValue.ProxyHost, _optionsMonitor.CurrentValue.ProxyPort);
+            client.ProxyClient = new Socks5Client(options.ProxyHost, options.ProxyPort);
         }
 
         var response = await client.SendAsync(message);
@@ -199,7 +226,7 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
         return message.WriteToAsync(mailPath, CancellationToken.None);
     }
 
-    private bool CertificateValidationCallback(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
+    private bool CertificateValidationCallback(X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors, bool ignoreInvalidSslCertificate)
     {
         if (sslPolicyErrors == SslPolicyErrors.None)
         {
@@ -225,6 +252,6 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
             }
         }
 
-        return _optionsMonitor.CurrentValue.IgnoreInvalidSslCertificate;
+        return ignoreInvalidSslCertificate;
     }
 }

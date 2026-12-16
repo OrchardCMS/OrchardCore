@@ -137,20 +137,27 @@ public class AuthenticationSecretReferenceTests
     }
 
     [Fact]
-    public void Twilio_ResolvesReferenceInOptions()
+    public async Task Twilio_ResolvesReferenceInOptions()
     {
-        _site.Put(new TwilioSettings
+        var integration = new global::OrchardCore.Integrations.Models.Integration
         {
+            Id = "twilio",
+            Name = "Twilio",
+            ProviderName = global::OrchardCore.Sms.TwilioConstants.ProviderName,
             IsEnabled = true,
+        };
+
+        integration.Put(new TwilioSettings
+        {
             AccountSID = "account",
             PhoneNumber = "+15555555555",
             AuthTokenSecretName = "reference",
         });
-        var configuration = new TwilioOptionsConfiguration(_siteService.Object, new EphemeralDataProtectionProvider(), _services,
-            NullLogger<TwilioOptionsConfiguration>.Instance);
-        var options = new TwilioOptions();
 
-        configuration.Configure(options);
+        var factory = new TwilioOptionsFactory(new EphemeralDataProtectionProvider(), _services,
+            NullLogger<TwilioOptionsFactory>.Instance);
+
+        var options = await factory.CreateAsync(integration);
 
         Assert.True(options.IsEnabled);
         Assert.Equal("resolved", options.AuthToken);

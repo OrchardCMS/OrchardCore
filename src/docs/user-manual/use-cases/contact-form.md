@@ -27,28 +27,21 @@ When it's done:
 | You need | Where or who |
 | --- | --- |
 | The features **Forms** (`OrchardCore.Forms`), **Flows** (`OrchardCore.Flows`), **Workflows** (`OrchardCore.Workflows`) and **HTTP Workflows Activities** (`OrchardCore.Workflows.Http`) | An administrator, in **Tools → Features** |
-| The feature **Email** (`OrchardCore.Email`) and an email provider feature: **SMTP Email Provider** (`OrchardCore.Email.Smtp`) or **Azure Communication Services Email** (`OrchardCore.Email.Azure`) | An administrator, in **Tools → Features** |
+| The feature **Email** (`OrchardCore.Email`) | An administrator, in **Tools → Features** |
 | The details of your mail server (host, port, user name, password) or Azure Communication Services account | Your IT team or email provider |
 | A content type with a **Flow** part, such as **Page** in the Blog recipe | Already there with the Blog recipe; otherwise see [Content types](../content/content-types.md) |
-| The permissions *Manage Email Settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
+| The permissions *Manage integrations*, *Manage Email Settings*, *Manage workflows*, and permission to create and publish pages | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
 ## Set up email
 
-The site can't send anything until an email provider is set up.
+The site can't send anything until an email integration is set up.
 
-1. Open **Settings → Communication → Email**.
-2. Open the tab of your provider: **SMTP** or **Azure Communication Services**.
-3. Tick **Enable SMTP Provider** (or **Enable Azure Provider**).
-4. Type the **Sender email address** and the connection details your IT team gave you.
-5. Click **Save**.
+1. Open **Tools → Integrations** and click **Configure Integrations**.
+2. Under **Email**, click **Configure** under your service: **SMTP** or **Azure Communication Services Email**. For **SMTP**, click **Add Instance** on the page that opens.
+3. Type a **Name**, the **Sender email address** and the connection details your IT team gave you.
+4. Click **Save**.
 
-If you enabled more than one provider, choose the one the site uses:
-
-1. Open the **Providers** tab.
-2. Choose the provider in **Default provider**.
-3. Click **Save** again.
-
-The **Providers** tab lists a provider only once it's enabled and saved. Then send a test email:
+The first email integration becomes the site's default one. If you added more than one, open the actions of the one the site should use in **Tools → Integrations** and click **Set as Default**; for an SMTP server, click **Manage** on the **SMTP** row first. Only an enabled integration can be the default. Then send a test email:
 
 1. Open **Tools → Testing → Email Test**.
 2. Choose the **Provider**.
@@ -163,7 +156,7 @@ Without checks, an empty form still sends you an email. To reject it and show er
 
 The checks now run one after the other before the email is sent. **Http Redirect To Form Location Task** sends the visitor back to the page the form was on (that's what **Save Form Location** is for), where the **Validation Summary** widget lists the errors.
 
-To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in **Settings > Security > reCaptcha**. See [Security](../settings/security.md).
+To stop spam robots, the **ReCaptcha** features add a **Re Captcha** form widget and a **Validate ReCaptcha Task**; they need keys from Google set in the **Google reCAPTCHA** integration of **Tools → Integrations**. See [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha).
 
 ## Check that it works
 

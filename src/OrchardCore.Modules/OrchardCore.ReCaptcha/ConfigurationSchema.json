@@ -6,7 +6,7 @@
       "properties": {
         "ReCaptcha": {
           "type": "object",
-          "description": "Settings of the reCAPTCHA service. These values override the ones configured in the admin settings, and they are only applied when the 'ConfigureReCaptchaSettings()' extension method is called on the OrchardCoreBuilder. See https://docs.orchardcore.net/en/latest/reference/modules/ReCaptcha/.",
+          "description": "Settings of the reCAPTCHA service. These values override the ones of the Google reCAPTCHA integration configured in the admin, and they are only applied when the 'ConfigureReCaptchaSettings()' extension method is called on the OrchardCoreBuilder. See https://docs.orchardcore.net/en/latest/reference/modules/ReCaptcha/.",
           "properties": {
             "SiteKey": {
               "type": "string",

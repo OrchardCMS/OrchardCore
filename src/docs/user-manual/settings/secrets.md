@@ -65,8 +65,8 @@ These settings can use secrets:
 
 | Settings | Credential |
 | --- | --- |
-| [Email](email.md): SMTP and Azure Communication Services | **Password**, **Connection String** |
-| [SMS](sms.md): Twilio and Azure Communication Services | **Auth Token**, **Connection String** |
+| [Email](email.md) integrations: SMTP and Azure Communication Services | **Password**, **Connection String** |
+| [SMS](sms.md) integrations: Twilio and Azure Communication Services | **Auth Token**, **Connection String** |
 | [External sign-in](../users/external-sign-in.md): GitHub, Google, Microsoft, OpenID Connect client | The app or client secret |
 | [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret Key**, **API secret key**, **Access Token Secret** |
 | [Site search](../search/site-search.md): Azure AI Search | **Api Key** |

@@ -10,11 +10,7 @@ namespace OrchardCore.Sms.Azure;
 /// </remarks>
 internal static class SmsAzureLocalizationSources
 {
-    /// <summary>The "Azure Communication Services" tab name.</summary>
+    /// <summary>The "Azure Communication Services" card name.</summary>
     public static readonly LocalizationSource AzureCommunicationServices = LocalizationSource.Create("Azure Communication Services", typeof(SmsAzureLocalizationSources),
-        note: "Tab name.");
-
-    /// <summary>The "Azure provider" card name.</summary>
-    public static readonly LocalizationSource AzureProvider = LocalizationSource.Create("Azure provider", typeof(SmsAzureLocalizationSources),
         note: "Card name.");
 }

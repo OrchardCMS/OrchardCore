@@ -1,0 +1,18 @@
+@model IntegrationProviderEntrySummaryViewModel
+
+@if (Model.Entry.Provider is not null)
+{
+    <a asp-action="Configure"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-providerName="@Model.Entry.ProviderName"
+       class="btn btn-primary btn-sm">@(Model.Entry.HasInstances ? T["Manage"] : T["Configure"])</a>
+}
+else if (Model.Entry.Single is not null)
+{
+    <a asp-action="Edit"
+       asp-controller="Admin"
+       asp-area="OrchardCore.Integrations"
+       asp-route-id="@Model.Entry.Single.Id"
+       class="btn btn-primary btn-sm">@T["View"]</a>
+}

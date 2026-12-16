@@ -1,27 +1,19 @@
-using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Email.Controllers;
-using OrchardCore.Localization;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.Email;
 
+/// <summary>
+/// Adds the Email Test page. The email integrations, and the default one, are managed from Tools > Integrations.
+/// </summary>
 public sealed class AdminMenu : AdminNavigationProvider
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    private static readonly RouteValueDictionary s_routeValues = new()
-    {
-        { "area", "OrchardCore.Settings" },
-        { "groupId", EmailSettings.GroupId },
-    };
-
     internal readonly IStringLocalizer S;
 
-    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
+    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer)
     {
-        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
@@ -34,17 +26,6 @@ public sealed class AdminMenu : AdminNavigationProvider
                         .AddClass("emailtest")
                         .Id("emailtest")
                         .Action(nameof(AdminController.Test), typeof(AdminController).ControllerName(), "OrchardCore.Email")
-                        .Permission(EmailPermissions.ManageEmailSettings)
-                        .LocalNav()
-                    )
-                )
-            )
-            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Communication"], S["Communication"].PrefixPosition(), communication => communication
-                    .Add(S["Email"], S["Email"].PrefixPosition(), entry => entry
-                        .AddClass("email")
-                        .Id("email")
-                        .Action("Index", "Admin", s_routeValues)
                         .Permission(EmailPermissions.ManageEmailSettings)
                         .LocalNav()
                     )

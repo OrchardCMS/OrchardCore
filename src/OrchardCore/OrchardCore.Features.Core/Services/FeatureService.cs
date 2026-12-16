@@ -61,7 +61,8 @@ public class FeatureService
                 IsEnabled = enabledFeatures.Contains(moduleFeatureInfo),
                 EnabledByDependencyOnly = moduleFeatureInfo.EnabledByDependencyOnly,
                 IsAlwaysEnabled = alwaysEnabledFeatures.Contains(moduleFeatureInfo),
-                EnabledDependentFeatures = dependentFeatures.Where(x => x.Id != moduleFeatureInfo.Id && enabledFeatures.Contains(x)).ToList(),
+                // The features enabled with their dependencies follow them, so they don't prevent disabling a feature.
+                EnabledDependentFeatures = dependentFeatures.Where(x => x.Id != moduleFeatureInfo.Id && !x.EnabledWithDependencies && enabledFeatures.Contains(x)).ToList(),
                 FeatureDependencies = featureDependencies.Where(d => d.Id != moduleFeatureInfo.Id).ToList(),
             };
 

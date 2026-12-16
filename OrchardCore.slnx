@@ -117,6 +117,7 @@
     <Project Path="src/OrchardCore.Modules/OrchardCore.HomeRoute/OrchardCore.HomeRoute.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Html/OrchardCore.Html.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Indexing/OrchardCore.Indexing.csproj" />
+    <Project Path="src/OrchardCore.Modules/OrchardCore.Integrations/OrchardCore.Integrations.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Layers/OrchardCore.Layers.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Liquid/OrchardCore.Liquid.csproj" />
     <Project Path="src/OrchardCore.Modules/OrchardCore.Lists/OrchardCore.Lists.csproj" />
@@ -270,6 +271,8 @@
     <Project Path="src/OrchardCore/OrchardCore.Indexing.Core/OrchardCore.Indexing.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure.Abstractions/OrchardCore.Infrastructure.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Infrastructure/OrchardCore.Infrastructure.csproj" />
+    <Project Path="src/OrchardCore/OrchardCore.Integrations.Abstractions/OrchardCore.Integrations.Abstractions.csproj" />
+    <Project Path="src/OrchardCore/OrchardCore.Integrations.Core/OrchardCore.Integrations.Core.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Liquid.Abstractions/OrchardCore.Liquid.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Abstractions/OrchardCore.Localization.Abstractions.csproj" />
     <Project Path="src/OrchardCore/OrchardCore.Localization.Analyzers/OrchardCore.Localization.Analyzers.csproj" />

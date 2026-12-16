@@ -1,0 +1,50 @@
+@model IntegrationProviderEntrySummaryViewModel
+
+@{
+    var single = Model.Entry.Single;
+    var provider = Model.Entry.Provider;
+}
+
+@if (Model.Entry.HasInstances)
+{
+    <span class="badge ta-badge bg-secondary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Instances"]">
+        <i class="fa-solid fa-layer-group text-secondary me-1" aria-hidden="true"></i>@T.Plural(Model.Entry.Integrations.Count, "1 instance", "{0} instances")
+    </span>
+}
+else if (single is not null)
+{
+    @* An integration whose provider is off isn't used, whatever its status. *@
+    @if (provider is not null && !provider.IsEnabled)
+    {
+        <span class="badge ta-badge bg-danger-subtle fw-normal" data-bs-toggle="tooltip" title="@T["The provider of this integration is off, so the integration isn't used."]">
+            <i class="fa-solid fa-plug-circle-xmark text-secondary me-1" aria-hidden="true"></i>@T["Provider off"]
+        </span>
+    }
+    else if (single.IsEnabled)
+    {
+        <span class="badge ta-badge bg-success-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+            <i class="fa-solid fa-circle-check text-secondary me-1" aria-hidden="true"></i>@T["Enabled"]
+        </span>
+    }
+    else
+    {
+        <span class="badge ta-badge bg-secondary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Status"]">
+            <i class="fa-solid fa-circle-pause text-secondary me-1" aria-hidden="true"></i>@T["Disabled"]
+        </span>
+    }
+
+    @if (single.IsReadOnly)
+    {
+        <span class="badge ta-badge bg-info-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Defined in the configuration of the tenant, and can't be changed from the admin."]">
+            <i class="fa-solid fa-file-code text-secondary me-1" aria-hidden="true"></i>@T["Configuration"]
+        </span>
+    }
+}
+
+@* A provider with several types holds the default integration of each type separately. *@
+@foreach (var type in Model.DefaultTypes)
+{
+    <span class="badge ta-badge bg-primary-subtle fw-normal" data-bs-toggle="tooltip" title="@T["One of the integrations of this provider is used when no integration of this type is selected."]">
+        <i class="fa-solid fa-star text-secondary me-1" aria-hidden="true"></i>@(provider.Types.Count == 1 ? T["Default"] : T["Default {0}", type.DisplayName?.Value ?? type.Name])
+    </span>
+}

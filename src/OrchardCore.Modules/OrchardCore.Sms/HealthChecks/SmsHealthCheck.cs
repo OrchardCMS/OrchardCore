@@ -1,8 +1,7 @@
 using System.Net.Http.Headers;
 using System.Text;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Microsoft.Extensions.Options;
-using OrchardCore.Sms.Models;
+using OrchardCore.Integrations;
 using OrchardCore.Sms.Services;
 
 namespace OrchardCore.Sms.HealthChecks;
@@ -11,16 +10,19 @@ internal sealed class SmsHealthCheck : IHealthCheck
 {
     private readonly ISmsService _smsService;
     private readonly IHttpClientFactory _httpClientFactory;
-    private readonly IOptionsMonitor<TwilioOptions> _twilioOptions;
+    private readonly IIntegrationStore _integrationStore;
+    private readonly TwilioOptionsFactory _twilioOptionsFactory;
 
     public SmsHealthCheck(
         ISmsService smsService,
         IHttpClientFactory httpClientFactory,
-        IOptionsMonitor<TwilioOptions> twilioOptions)
+        IIntegrationStore integrationStore,
+        TwilioOptionsFactory twilioOptionsFactory)
     {
         _smsService = smsService;
         _httpClientFactory = httpClientFactory;
-        _twilioOptions = twilioOptions;
+        _integrationStore = integrationStore;
+        _twilioOptionsFactory = twilioOptionsFactory;
     }
 
     public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
@@ -32,16 +34,26 @@ internal sealed class SmsHealthCheck : IHealthCheck
                 return HealthCheckResult.Unhealthy(description: $"The service '{nameof(ISmsService)}' isn't registered.");
             }
 
-            var settings = _twilioOptions.CurrentValue;
+            var integrations = (await _integrationStore.GetAllAsync())
+                .Where(integration => integration.IsEnabled && integration.ProviderName == TwilioConstants.ProviderName)
+                .ToArray();
 
-            if (await ValidateTwilioCredentialsAsync(settings.AccountSID, settings.AuthToken))
+            if (integrations.Length == 0)
             {
-                return HealthCheckResult.Healthy();
+                return HealthCheckResult.Healthy(description: "No Twilio integration is enabled.");
             }
-            else
+
+            foreach (var integration in integrations)
             {
-                return HealthCheckResult.Unhealthy(description: "The client is not connected to the Twilio service.");
+                var options = await _twilioOptionsFactory.CreateAsync(integration);
+
+                if (!await ValidateTwilioCredentialsAsync(options.AccountSID, options.AuthToken))
+                {
+                    return HealthCheckResult.Unhealthy(description: $"The '{integration.Name}' integration is not connected to the Twilio service.");
+                }
             }
+
+            return HealthCheckResult.Healthy();
         }
         catch (Exception ex)
         {

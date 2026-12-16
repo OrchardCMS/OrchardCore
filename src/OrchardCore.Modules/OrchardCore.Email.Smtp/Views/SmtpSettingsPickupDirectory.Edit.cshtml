@@ -1,0 +1,16 @@
+@using OrchardCore.Email.Smtp.ViewModels
+@using OrchardCore.Email
+
+@model SmtpSettingsViewModel
+
+@* Shown while the Specified pickup directory delivery method is selected. *@
+<div data-smtp-delivery-method="SpecifiedPickupDirectory">
+    <div class="ocat-wrapper" asp-validation-class-for="PickupDirectoryLocation">
+        <label asp-for="PickupDirectoryLocation" class="ocat-label">@T["Pickup directory location"]</label>
+        <div class="ocat-end">
+            <input asp-for="PickupDirectoryLocation" class="form-control" type="text" />
+            <span asp-validation-for="PickupDirectoryLocation"></span>
+            <span class="hint">@T[@"Use <code>/</code> for the tenant's default pickup folder or a subfolder such as <code>/Outbound</code>. The configured base path defaults to <code>{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails</code>, is expanded from configuration only, and mail stays sandboxed under that folder."]</span>
+        </div>
+    </div>
+</div>

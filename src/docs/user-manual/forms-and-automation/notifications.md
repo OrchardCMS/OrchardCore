@@ -77,7 +77,7 @@ The notification center itself can't be turned off.
 
 ## Turn on email and SMS notifications
 
-1. Make sure email (or SMS) sending works: set up a provider in **Settings → Communication → Email** (or **SMS**) and try **Tools → Testing → Email Test** (or **SMS Test**). See [Email](../settings/email.md) and [SMS](../settings/sms.md).
+1. Make sure email (or SMS) sending works: set up an email (or SMS) integration in **Tools → Integrations** and try **Tools → Testing → Email Test** (or **SMS Test**). See [Email](../settings/email.md) and [SMS](../settings/sms.md).
 2. Open **Tools → Features** and enable **Email Notifications** or **SMS Notifications** (category **Notifications**). See [Features](../getting-started/features.md).
 
 From then on, each notification is also sent by the methods each person keeps checked. The email uses the notification's **Subject**, and its HTML body when **Use HTML Body when possible** is checked (otherwise the text body). The text message is the notification's text body.
