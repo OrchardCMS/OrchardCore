@@ -118,12 +118,22 @@ public sealed class AdminController : Controller
 
             if (contentDefinitions.Any(c => c.Name == widget.ContentItem.ContentType))
             {
-                list.Add(await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, "SummaryAdmin"));
+                var widgetSummary = await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin);
+
+                if (widgetSummary.TryGetProperty<IShape>("Type", out var typeZone) &&
+                    typeZone.Items.OfType<IShape>().FirstOrDefault(shape => shape.Metadata.Type == "ContentsType_SummaryAdmin") is { } typeShape)
+                {
+                    typeShape.Metadata.Alternates.Add("ContentsType_SummaryAdmin_NoLink");
+                }
+
+                widgetSummary.Properties["Checkbox"] = null;
+
+                list.Add(widgetSummary);
             }
             else
             {
                 _logger.LogWarning("The Widget content item with id {ContentItemId} has no matching {ContentType} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType);
-                await _notifier.WarningAsync(H["The Widget content item with id {0} has no matching {1} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType]);
+                await _notifier.WarningAsync(H["The Widget content item with ID {0} has no matching {1} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType]);
             }
         }
 
@@ -203,14 +213,14 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, "Summary");
+        var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Summary);
         rule.Properties["ConditionId"] = layer.LayerRule.ConditionId;
 
         var thumbnails = new Dictionary<string, dynamic>();
         foreach (var factory in _conditionFactories)
         {
             var condition = factory.Create();
-            var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, "Thumbnail");
+            var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Thumbnail);
             thumbnail.Properties["Condition"] = condition;
             thumbnail.Properties["TargetUrl"] = Url.ActionLink("Create", "LayerRule", new { name, type = factory.Name });
             thumbnails.Add(factory.Name, thumbnail);

@@ -17,7 +17,7 @@
 <script asp-name="Sortable" at="Foot"></script>
 
 <zone Name="Title">
-    <breadcrumb name="Layers" title="@T["Widgets and Layers"]" />
+    <breadcrumb name="Layers" title="@T["Widgets and layers"]" />
 </zone>
 
 <form id="undo-form" asp-action="UpdatePosition" method="post" class="no-multisubmit" data-update-position-url="@Url.Action("UpdatePosition", "Admin", new { area = "OrchardCore.Layers" })">
@@ -35,7 +35,7 @@
         <form asp-action="Index">
             @if (Model.Zones == null || Model.Zones.Length == 0)
             {
-                <p class="alert alert-warning">@T["Please <a href=\"{0}\">define the available zones</a> before adding Widgets", Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = LayerSiteSettingsDisplayDriver.GroupId })]</p>
+                <p class="alert alert-warning">@T["Please <a href=\"{0}\">define the available zones</a> before adding widgets.", Url.Action("Index", "Admin", new { area = "OrchardCore.Settings", groupId = LayerSiteSettingsDisplayDriver.GroupId })]</p>
             }
             else
             {
@@ -82,7 +82,7 @@
 
                                     <div class="dropdown">
                                         <button type="button" class="btn btn-primary btn-sm dropdown-toggle" id="@htmlId" data-bs-toggle="dropdown" aria-expanded="false">
-                                            @T["Add Widget"]
+                                            @T["Add widget"]
                                         </button>
                                         <ul class="dropdown-menu px-2 overflow-auto" style="max-height: 15rem;">
                                             @foreach (var type in widgetContentTypes)
@@ -122,7 +122,7 @@
         <p>
             <span class="hint">
                 @T["Select a layer to reveal its associated widgets."]
-                <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Layers/#rules" target="_blank">@T["See documentation"]</a>
+                <a class="seedoc" href="@(OrchardCore.Admin.Constants.DocsUrl)reference/modules/Layers/#rules" target="_blank">@Localize(CommonLocalizationSources.SeeDocumentation)</a>
             </span>
         </p>
         @if (Model.Layers.Count > 0)
@@ -134,8 +134,8 @@
                     <admin-list-list item-css-class="list-group-item" />
                     <admin-list-grid>
                         <admin-list-column type="Select" />
-                        <admin-list-column name="Name" position="20" title="@T["Name"]" />
-                        <admin-list-column type="Actions" title="@T["Actions"]" />
+                        <admin-list-column name="Name" position="20" title="@Localize(CommonLocalizationSources.Name)" />
+                        <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
                     </admin-list-grid>
                 </admin-list>
             </div>
@@ -143,7 +143,7 @@
         else
         {
             @* The warning takes the place of the empty list: it is the one carrying the link to create a layer. *@
-            <p class="alert alert-warning">@T["Please <a href=\"{0}\">create a layer</a> before adding Widgets", Url.Action("Create", "Admin", new { area = "OrchardCore.Layers" })]</p>
+            <p class="alert alert-warning">@T["Please <a href=\"{0}\">create a layer</a> before adding widgets.", Url.Action("Create", "Admin", new { area = "OrchardCore.Layers" })]</p>
         }
 
     </div>

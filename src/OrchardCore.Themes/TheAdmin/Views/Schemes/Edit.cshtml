@@ -57,6 +57,21 @@
         }
     }
 
+    // The content widths the editor offers, and the current width if a recipe set another one.
+    var contentWidths = AdminSchemeLayout.ContentWidths
+        .Select(width => (Value: width, Label: width switch
+        {
+            1140 => T["Narrow ({0}px)", width],
+            1320 => T["Comfortable ({0}px)", width],
+            _ => T["Wide ({0}px)", width],
+        }))
+        .ToList();
+
+    if (Model.ContentWidth is { } customWidth && !AdminSchemeLayout.ContentWidths.Contains(customWidth))
+    {
+        contentWidths.Add((customWidth, T["Custom ({0}px)", customWidth]));
+    }
+
     var scales = new[]
     {
         (Name: nameof(Model.FontScale), Label: T["Font size"], Value: Model.FontScale, Steps: fontScales, Hint: T["The base size of the text. Headings, labels and controls follow it."]),
@@ -88,7 +103,7 @@
         <div class="card-header">@T["Scheme"]</div>
         <div class="card-body">
             <div class="ocat-wrapper" asp-validation-class-for="Name">
-                <label asp-for="Name" class="ocat-label ocat-label-required">@T["Name"]</label>
+                <label asp-for="Name" class="ocat-label ocat-label-required">@Localize(CommonLocalizationSources.Name)</label>
                 <div class="ocat-end">
                     <input asp-for="Name" class="form-control" autofocus />
                     <span asp-validation-for="Name"></span>
@@ -171,6 +186,21 @@
                 </div>
             }
 
+            <div class="ocat-wrapper" asp-validation-class-for="ContentWidth">
+                <label asp-for="ContentWidth" class="ocat-label">@T["Content width"]</label>
+                <div class="ocat-end">
+                    <select asp-for="ContentWidth" class="form-select">
+                        <option value="">@T["Full width"]</option>
+                        @foreach (var width in contentWidths)
+                        {
+                            <option value="@width.Value">@width.Label</option>
+                        }
+                    </select>
+                    <span asp-validation-for="ContentWidth"></span>
+                    <span class="hint">@T["How wide the content of the admin pages can be. On a wider screen it is centered, and the buttons of the bottom action bar end where it ends. A user can still switch to the full width from the top bar."]</span>
+                </div>
+            </div>
+
             <div class="ocat-wrapper">
                 <div class="ocat-end-offset">
                     <div class="form-check">
@@ -247,8 +277,8 @@
     </div>
 
     <div class="action-bar-bottom">
-        <a asp-action="Index" class="btn btn-secondary cancel" role="button">@T["Cancel"]</a>
-        <button type="submit" class="btn btn-primary save">@T["Save"]</button>
+        <a asp-action="Index" class="btn btn-secondary cancel" role="button">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button type="submit" class="btn btn-primary save">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>
 

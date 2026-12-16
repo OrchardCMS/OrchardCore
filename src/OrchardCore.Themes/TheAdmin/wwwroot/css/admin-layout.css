@@ -101,6 +101,27 @@ body.ta-admin {
   }
 }
 
+.ta-content-column {
+  max-width: var(--ta-content-max-width, none);
+  margin-inline: auto;
+}
+
+body.ta-content-fluid,
+body:has(.ta-content .ta-content-fluid),
+body:has(.ta-content-column > #media-gallery) {
+  --ta-content-max-width: 100%;
+}
+
+.ta-content-width-toggle {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .ta-content-width-toggle {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767.98px) {
   [dir="ltr"] .ta-content {
     margin-left: 0;

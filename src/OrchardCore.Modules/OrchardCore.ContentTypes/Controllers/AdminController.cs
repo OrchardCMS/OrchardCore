@@ -136,38 +136,38 @@ public sealed class AdminController : Controller
 
         if (string.IsNullOrWhiteSpace(viewModel.DisplayName))
         {
-            ModelState.AddModelError("DisplayName", S["The Display Name can't be empty."]);
+            ModelState.AddModelError("DisplayName", S["The display name can't be empty."]);
         }
         var types = await LoadTypesAsync();
 
         if (types.Any(t => string.Equals(t.DisplayName.Trim(), viewModel.DisplayName.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("DisplayName", S["A type with the same Display Name already exists."]);
+            ModelState.AddModelError("DisplayName", S["A type with the same display name already exists."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Name))
         {
-            ModelState.AddModelError("Name", S["The Technical Name can't be empty."]);
+            ModelState.AddModelError("Name", S["The technical name can't be empty."]);
         }
 
         if (!string.IsNullOrWhiteSpace(viewModel.Name) && !char.IsLetter(viewModel.Name[0]))
         {
-            ModelState.AddModelError("Name", S["The Technical Name must start with a letter."]);
+            ModelState.AddModelError("Name", S["The technical name must start with a letter."]);
         }
 
         if (!string.Equals(viewModel.Name, viewModel.Name.ToSafeName(), StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError("Name", S["The Technical Name contains invalid characters."]);
+            ModelState.AddModelError("Name", S["The technical name contains invalid characters."]);
         }
 
         if (viewModel.Name.IsReservedContentName())
         {
-            ModelState.AddModelError("Name", S["The Technical Name is reserved for internal use."]);
+            ModelState.AddModelError("Name", S["The technical name is reserved for internal use."]);
         }
 
         if (types.Any(t => string.Equals(t.Name.Trim(), viewModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("Name", S["A type with the same Technical Name already exists."]);
+            ModelState.AddModelError("Name", S["A type with the same technical name already exists."]);
         }
 
         if (!ModelState.IsValid)
@@ -436,37 +436,37 @@ public sealed class AdminController : Controller
 
         if (string.IsNullOrWhiteSpace(viewModel.DisplayName))
         {
-            ModelState.AddModelError("DisplayName", S["The Display Name can't be empty."]);
+            ModelState.AddModelError("DisplayName", S["The display name can't be empty."]);
         }
 
         if (typeViewModel.TypeDefinition.Parts.Any(f => string.Equals(f.DisplayName().Trim(), viewModel.DisplayName.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("DisplayName", S["A part with the same Display Name already exists."]);
+            ModelState.AddModelError("DisplayName", S["A part with the same display name already exists."]);
         }
 
         if (!string.IsNullOrWhiteSpace(viewModel.Name) && !char.IsLetter(viewModel.Name[0]))
         {
-            ModelState.AddModelError("Name", S["The Technical Name must start with a letter."]);
+            ModelState.AddModelError("Name", S["The technical name must start with a letter."]);
         }
 
         if (!string.Equals(viewModel.Name, viewModel.Name.ToSafeName(), StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError("Name", S["The Technical Name contains invalid characters."]);
+            ModelState.AddModelError("Name", S["The technical name contains invalid characters."]);
         }
 
         if (viewModel.Name.IsReservedContentName())
         {
-            ModelState.AddModelError("Name", S["The Technical Name is reserved for internal use."]);
+            ModelState.AddModelError("Name", S["The technical name is reserved for internal use."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Name))
         {
-            ModelState.AddModelError("Name", S["The Technical Name can't be empty."]);
+            ModelState.AddModelError("Name", S["The technical name can't be empty."]);
         }
 
         if (typeViewModel.TypeDefinition.Parts.Any(f => string.Equals(f.Name.Trim(), viewModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("Name", S["A part with the same Technical Name already exists."]);
+            ModelState.AddModelError("Name", S["A part with the same technical name already exists."]);
         }
 
         if (!ModelState.IsValid)
@@ -575,27 +575,27 @@ public sealed class AdminController : Controller
 
         if (string.IsNullOrWhiteSpace(viewModel.Name))
         {
-            ModelState.AddModelError("Name", S["The Technical Name can't be empty."]);
+            ModelState.AddModelError("Name", S["The technical name can't be empty."]);
         }
 
         if ((await LoadPartsAsync(false)).Any(p => string.Equals(p.Name.Trim(), viewModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("Name", S["A part with the same Technical Name already exists."]);
+            ModelState.AddModelError("Name", S["A part with the same technical name already exists."]);
         }
 
         if (!string.IsNullOrWhiteSpace(viewModel.Name) && !char.IsLetter(viewModel.Name[0]))
         {
-            ModelState.AddModelError("Name", S["The Technical Name must start with a letter."]);
+            ModelState.AddModelError("Name", S["The technical name must start with a letter."]);
         }
 
         if (!string.Equals(viewModel.Name, viewModel.Name.ToSafeName(), StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError("Name", S["The Technical Name contains invalid characters."]);
+            ModelState.AddModelError("Name", S["The technical name contains invalid characters."]);
         }
 
         if (viewModel.Name.IsReservedContentName())
         {
-            ModelState.AddModelError("Name", S["The Technical Name is reserved for internal use."]);
+            ModelState.AddModelError("Name", S["The technical name is reserved for internal use."]);
         }
 
         if (!ModelState.IsValid)
@@ -765,32 +765,32 @@ public sealed class AdminController : Controller
 
         if (string.IsNullOrWhiteSpace(viewModel.DisplayName))
         {
-            ModelState.AddModelError("DisplayName", S["The Display Name can't be empty."]);
+            ModelState.AddModelError("DisplayName", S["The display name can't be empty."]);
         }
 
         if (partDefinition.Fields.Any(f => string.Equals(f.DisplayName().Trim(), viewModel.DisplayName.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("DisplayName", S["A field with the same Display Name already exists."]);
+            ModelState.AddModelError("DisplayName", S["A field with the same display name already exists."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Name))
         {
-            ModelState.AddModelError("Name", S["The Technical Name can't be empty."]);
+            ModelState.AddModelError("Name", S["The technical name can't be empty."]);
         }
 
         if (partDefinition.Fields.Any(f => string.Equals(f.Name.Trim(), viewModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
-            ModelState.AddModelError("Name", S["A field with the same Technical Name already exists."]);
+            ModelState.AddModelError("Name", S["A field with the same technical name already exists."]);
         }
 
         if (!string.IsNullOrWhiteSpace(viewModel.Name) && !char.IsLetter(viewModel.Name[0]))
         {
-            ModelState.AddModelError("Name", S["The Technical Name must start with a letter."]);
+            ModelState.AddModelError("Name", S["The technical name must start with a letter."]);
         }
 
         if (!string.Equals(viewModel.Name, viewModel.Name.ToSafeName(), StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError("Name", S["The Technical Name contains invalid characters."]);
+            ModelState.AddModelError("Name", S["The technical name contains invalid characters."]);
         }
 
         if (!ModelState.IsValid)
@@ -899,12 +899,12 @@ public sealed class AdminController : Controller
 
             if (string.IsNullOrWhiteSpace(viewModel.DisplayName))
             {
-                ModelState.AddModelError("DisplayName", S["The Display Name can't be empty."]);
+                ModelState.AddModelError("DisplayName", S["The display name can't be empty."]);
             }
 
             if ((await LoadPartAsync(partViewModel.Name)).PartDefinition.Fields.Any(t => t.Name != viewModel.Name && string.Equals(t.DisplayName().Trim(), viewModel.DisplayName.Trim(), StringComparison.OrdinalIgnoreCase)))
             {
-                ModelState.AddModelError("DisplayName", S["A field with the same Display Name already exists."]);
+                ModelState.AddModelError("DisplayName", S["A field with the same display name already exists."]);
             }
 
             if (!ModelState.IsValid)
@@ -1075,12 +1075,12 @@ public sealed class AdminController : Controller
 
                 if (string.IsNullOrWhiteSpace(viewModel.DisplayName))
                 {
-                    ModelState.AddModelError("DisplayName", S["The Display Name can't be empty."]);
+                    ModelState.AddModelError("DisplayName", S["The display name can't be empty."]);
                 }
 
                 if (typeDefinition.Parts.Any(t => t.Name != viewModel.Name && string.Equals(t.DisplayName()?.Trim(), viewModel.DisplayName.Trim(), StringComparison.OrdinalIgnoreCase)))
                 {
-                    ModelState.AddModelError("DisplayName", S["A part with the same Display Name already exists."]);
+                    ModelState.AddModelError("DisplayName", S["A part with the same display name already exists."]);
                 }
 
                 if (!ModelState.IsValid)

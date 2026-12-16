@@ -187,9 +187,9 @@ Let's create a new content type named `Blog Post` and add some necessary content
 You can notice an __Edit__ button in front of each content part. This lets us define some settings that might be available for each of them, only for this type.
 
 - On the `MarkdownBody` part, click __Edit__.
-- Select __`Wysiwyg editor`__ as the type of editor to use, then click __Save__:
+- Select __`WYSIWYG editor`__ as the type of editor to use, then click __Save__:
 
-![The MarkdownBody part settings of Blog Post, with the Wysiwyg editor.](images/edit-markdownbody.webp)
+![The MarkdownBody part settings of Blog Post, with the WYSIWYG editor.](images/edit-markdownbody.webp)
 
 The __Blog Post__ content type is ready to use.
 
@@ -314,7 +314,7 @@ Even though we can load blog posts from their Content Item Id, this is not user 
 
 In Orchard Core CMS the __Alias Part__ allows to provide a custom user friendly text to identify a content item.
 
-- In the admin section of the site, open **Design → Content Definition → Content Types → Blog Post**
+- In the admin section of the site, open **Design → Content definition → Content types → Blog Post**
 - At the bottom of the page, select __Add Parts__
 - Select __Alias__ and click __Save__
 - Move __Alias__ under __Title__ and save
@@ -411,6 +411,11 @@ In this tutorial we have learned how to
 - Load content items with different identifiers
 - Render wysiwyg preview screens while editing the content
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yWpz8p-oaKg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds Razor Pages with Orchard Core content as a decoupled CMS.
+
+<!-- video:decoupled-cms -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vM_i1tQ175A" title="Decoupled CMS: Razor Pages With Orchard Core Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

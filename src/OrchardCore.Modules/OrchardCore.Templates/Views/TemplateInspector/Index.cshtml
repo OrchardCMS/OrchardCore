@@ -26,8 +26,8 @@
 }
 
 <zone Name="Title">
-    <breadcrumb name="TemplateInspector" title="@T["Inspect Content"]">
-        <breadcrumb-item id="Templates" action="@(Model.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@permission">@(Model.AdminTemplates ? T["Admin Templates"] : T["Templates"])</breadcrumb-item>
+    <breadcrumb name="TemplateInspector" title="@T["Inspect content"]">
+        <breadcrumb-item id="Templates" action="@(Model.AdminTemplates ? "Admin" : "Index")" controller="Template" area="OrchardCore.Templates" permission="@permission">@(Model.AdminTemplates ? T["Admin templates"] : T["Templates"])</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -49,9 +49,9 @@
             <div class="row g-2 align-items-center">
                 @* The picker of the content items, the one of the content picker field, searching the content items the user can inspect. *@
                 <div class="col-md">
-                    <div id="TemplateInspector_ContentItem" class="remote-picker" data-remote-picker data-search-url="@searchUrl" data-multiple="false" data-selected-items="@selectedItems" data-values-input="contentItemId" data-remove-text="@T["Remove"]">
+                    <div id="TemplateInspector_ContentItem" class="remote-picker" data-remote-picker data-search-url="@searchUrl" data-multiple="false" data-selected-items="@selectedItems" data-values-input="contentItemId" data-remove-text="@Localize(CommonLocalizationSources.Remove)">
                         <input type="hidden" id="contentItemId" name="contentItemId" value="@Model.ContentItem?.ContentItemId" />
-                        <select id="TemplateInspector_ContentItem_Search" data-remote-picker-search placeholder="@T["Type to search"]" data-live-search-placeholder="@T["Search"]" data-none-results-text="@T["No results match {0}", "{0}"]" aria-label="@T["Content item"]"></select>
+                        <select id="TemplateInspector_ContentItem_Search" data-remote-picker-search placeholder="@T["Type to search"]" data-live-search-placeholder="@Localize(CommonLocalizationSources.Commands.Search)" data-none-results-text="@T["No results match {0}", "{0}"]" aria-label="@Localize(CommonLocalizationSources.ContentItem)"></select>
                     </div>
                 </div>
                 <div class="col-md-auto">
@@ -132,7 +132,7 @@
                             <span class="d-inline-flex flex-wrap align-items-center gap-1 @(hasSourceActions ? "me-2" : null)">
                             <a asp-action="@(isLocal ? "Edit" : "Create")" asp-controller="Template" asp-route-name="@alternate" asp-route-admintemplates="@Model.AdminTemplates" asp-route-returnUrl="@FullRequestPath"
                                class="badge ta-badge fw-normal text-decoration-none @(isUsed ? "border-success" : null)"
-                               title="@(isUsed ? T["The template rendering the shape is bound to this name"] : isLocal ? T["Edit the local template"] : sourceTemplate != null ? T["{0} has a template with this name, create a local template with this name", sourceTemplate.Template.ExtensionId] : T["Create a template with this name"])">
+                               title="@(isUsed ? T["The template rendering the shape is bound to this name"] : isLocal ? T["Edit the local template"] : sourceTemplate != null ? T["{0} has a template with this name. Create a local template with this name.", sourceTemplate.Template.ExtensionId] : T["Create a template with this name"])">
                                 @if (isUsed)
                                 {
                                     <i class="fa-solid fa-check text-success" aria-hidden="true"></i>

@@ -36,8 +36,8 @@
 
 <zone Name="Title">
     <breadcrumb name="DeploymentStepsCreate" title="@stepName">
-        <breadcrumb-item id="DeploymentPlans" action="Index" controller="DeploymentPlan" area="OrchardCore.Deployment" permission="@DeploymentPermissions.Export.Name">@T["Deployment Plans"]</breadcrumb-item>
-        <breadcrumb-item id="DeploymentPlan" action="Display" controller="DeploymentPlan" area="OrchardCore.Deployment" route-id="@Model.DeploymentPlanId" permission="@DeploymentPermissions.Export.Name">@(plan?.Name ?? (object)T["Deployment Plan"])</breadcrumb-item>
+        <breadcrumb-item id="DeploymentPlans" action="Index" controller="DeploymentPlan" area="OrchardCore.Deployment" permission="@DeploymentPermissions.Export.Name">@T["Deployment plans"]</breadcrumb-item>
+        <breadcrumb-item id="DeploymentPlan" action="Display" controller="DeploymentPlan" area="OrchardCore.Deployment" route-id="@Model.DeploymentPlanId" permission="@DeploymentPermissions.Export.Name">@(plan?.Name ?? (object)T["Deployment plan"])</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -50,7 +50,7 @@
     <input type="hidden" asp-for="DeploymentStepType" />
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="Display" asp-route-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlanId">@T["Cancel"]</a>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Display" asp-route-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlanId">@Localize(CommonLocalizationSources.Cancel)</a>
         <button class="btn btn-primary create" type="submit">@T["Create"]</button>
     </div>
 </form>

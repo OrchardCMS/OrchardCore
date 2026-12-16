@@ -1,8 +1,8 @@
 @model CreatePartViewModel
 
 <zone Name="Title">
-    <breadcrumb name="ContentPartsCreate" title="@T["New Content Part"]">
-        <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content Parts"]</breadcrumb-item>
+    <breadcrumb name="ContentPartsCreate" title="@T["New content part"]">
+        <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content parts"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -12,7 +12,7 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="ListParts">@T["Cancel"]</a>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="ListParts">@Localize(CommonLocalizationSources.Cancel)</a>
         <button class="btn btn-primary create" type="submit">@T["Create"]</button>
     </div>
 </form>

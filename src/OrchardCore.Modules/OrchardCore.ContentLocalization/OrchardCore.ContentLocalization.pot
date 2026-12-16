@@ -8,22 +8,17 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Content Culture"
+msgid "Content culture"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Content Culture Picker"
+msgid "Content culture picker"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ContentLocalization.AdminMenu"
 msgid "Localization"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.ContentLocalization.AdminMenu"
-msgid "Settings"
 msgstr ""
 
 #. Format arguments: {0}: targetCulture
@@ -41,16 +36,6 @@ msgstr ""
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.ContentLocalization.Controllers.AdminController"
 msgid "Localized version of the content created successfully."
-msgstr ""
-
-#: Drivers/ContentCulturePickerSettingsDriver.cs
-msgctxt "OrchardCore.ContentLocalization.Drivers.ContentCulturePickerSettingsDriver"
-msgid "General"
-msgstr ""
-
-#: Drivers/ContentRequestCultureProviderSettingsDriver.cs
-msgctxt "OrchardCore.ContentLocalization.Drivers.ContentRequestCultureProviderSettingsDriver"
-msgid "General"
 msgstr ""
 
 #: Drivers/LocalizationContentsAdminListDisplayDriver.cs
@@ -105,17 +90,17 @@ msgstr ""
 
 #: Views/ContentCulturePickerSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentCulturePickerSettings.Edit"
-msgid "Set Cookie"
+msgid "Set cookie"
 msgstr ""
 
 #: Views/ContentCulturePickerSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentCulturePickerSettings.Edit"
-msgid "Sets the localization cookie when switching cultures using the ContentCulturePicker"
+msgid "Sets the localization cookie when switching cultures using the ContentCulturePicker."
 msgstr ""
 
 #: Views/ContentRequestCultureProviderSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentRequestCultureProviderSettings.Edit"
-msgid "Set Cookie"
+msgid "Set cookie"
 msgstr ""
 
 #: Views/ContentRequestCultureProviderSettings.Edit.cshtml
@@ -145,7 +130,7 @@ msgstr ""
 
 #: Views/Items/ContentsAdminFilters-Culture.Thumbnail.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.Items.ContentsAdminFilters-Culture.Thumbnail"
-msgid "Filters on a content items localization culture."
+msgid "Filters on a content item's localization culture."
 msgstr ""
 
 #: Views/LocalizationPart.Edit.cshtml
@@ -164,7 +149,7 @@ msgstr ""
 #: Views/LocalizationPart.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Current Culture: {1} | {0}"
+msgid "Current culture: {1} | {0}"
 msgstr ""
 
 #. Format arguments: {0}: culture.Culture.DisplayName
@@ -176,14 +161,14 @@ msgstr ""
 
 #: Views/LocalizationPart.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Please save your content item before creating localizations"
+msgid "Please save your content item before creating localizations."
 msgstr ""
 
 #. Format arguments: {0}: CultureInfo.InstalledUICulture.Name; {1}: CultureInfo.InstalledUICulture.DisplayName
 #: Views/LocalizationPart.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Views.LocalizationPart.Edit"
-msgid "Your site does not have any cultures. Current System culture is {1} | {0}"
+msgid "Your site does not have any cultures. The current system culture is {1} | {0}"
 msgstr ""
 
 #: Views/LocalizationPart.SummaryAdmin.cshtml

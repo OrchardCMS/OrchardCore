@@ -11,11 +11,6 @@ msgctxt "OrchardCore.Widgets.Services.WidgetStereotypesProvider"
 msgid "Widget"
 msgstr ""
 
-#: Settings/WidgetsListPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Widgets.Settings.WidgetsListPartSettingsDisplayDriver"
-msgid "Settings"
-msgstr ""
-
 #: Views/ContentCard-WidgetsListPart.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.ContentCard-WidgetsListPart.Edit"
 msgid "Are you sure you want to remove this item?"
@@ -23,12 +18,7 @@ msgstr ""
 
 #: Views/ContentCard-WidgetsListPart.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.ContentCard-WidgetsListPart.Edit"
-msgid "Delete"
-msgstr ""
-
-#: Views/ContentCard-WidgetsListPart.Edit.cshtml
-msgctxt "OrchardCore.Widgets.Views.ContentCard-WidgetsListPart.Edit"
-msgid "Insert Widget"
+msgid "Insert widget"
 msgstr ""
 
 #. Format arguments: {0}: contentItemDisplayText; {1}: contentTypeDisplayText
@@ -40,25 +30,20 @@ msgstr ""
 
 #: Views/Widget.DetailAdmin.cshtml
 msgctxt "OrchardCore.Widgets.Views.Widget.DetailAdmin"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #: Views/WidgetsListPart.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsListPart.Edit"
-msgid "Add Widget"
-msgstr ""
-
-#: Views/WidgetsListPart.Option.cshtml
-msgctxt "OrchardCore.Widgets.Views.WidgetsListPart.Option"
-msgid "Standard"
+msgid "Add widget"
 msgstr ""
 
 #: Views/WidgetsPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsPartSettings.Edit"
-msgid "A comma separated list of values, representing the available zones for widgets."
+msgid "A comma-separated list of values, representing the available zones for widgets."
 msgstr ""
 
 #: Views/WidgetsPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Widgets.Views.WidgetsPartSettings.Edit"
-msgid "Available widgets zones"
+msgid "Available widget zones"
 msgstr ""

@@ -106,7 +106,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
         S = localizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestTask>("Http Request Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestTask>("HTTP Request Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 
@@ -165,7 +165,7 @@ public class HttpRequestTask : TaskActivity<HttpRequestTask>, IActivityOutputs, 
                 return new Outcome(status.ToString(), new LocalizedString(description, description));
             }).ToList()
             : [];
-        outcomes.Add(new Outcome("UnhandledHttpStatus", S["Unhandled Http Status"]));
+        outcomes.Add(new Outcome("UnhandledHttpStatus", S["Unhandled HTTP status"]));
 
         return outcomes;
     }

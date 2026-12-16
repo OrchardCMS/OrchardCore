@@ -52,22 +52,22 @@ public class TwitterSettingsService : ITwitterSettingsService
 
         if (string.IsNullOrWhiteSpace(settings.ConsumerKey))
         {
-            yield return new ValidationResult(S["ConsumerKey is required"], new string[] { nameof(settings.ConsumerKey) });
+            yield return new ValidationResult(S["ConsumerKey is required."], new string[] { nameof(settings.ConsumerKey) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.ConsumerSecretSecretName) && string.IsNullOrWhiteSpace(settings.ConsumerSecret))
         {
-            yield return new ValidationResult(S["ConsumerSecret is required"], new string[] { nameof(settings.ConsumerSecret) });
+            yield return new ValidationResult(S["ConsumerSecret is required."], new string[] { nameof(settings.ConsumerSecret) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.AccessToken))
         {
-            yield return new ValidationResult(S["Access Token is required"], new string[] { nameof(settings.AccessToken) });
+            yield return new ValidationResult(S["Access Token is required."], new string[] { nameof(settings.AccessToken) });
         }
 
         if (string.IsNullOrWhiteSpace(settings.AccessTokenSecretSecretName) && string.IsNullOrWhiteSpace(settings.AccessTokenSecret))
         {
-            yield return new ValidationResult(S["Access Token Secret is required"], new string[] { nameof(settings.AccessTokenSecret) });
+            yield return new ValidationResult(S["The access token secret is required."], new string[] { nameof(settings.AccessTokenSecret) });
         }
     }
 }

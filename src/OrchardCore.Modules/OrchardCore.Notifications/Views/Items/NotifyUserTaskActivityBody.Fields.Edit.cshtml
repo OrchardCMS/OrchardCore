@@ -2,7 +2,7 @@
 
 <div data-task-editor="notification">
     <div class="ocat-wrapper" asp-validation-class-for="TextBody">
-        <label asp-for="TextBody" class="ocat-label">@T["Text Body"]</label>
+        <label asp-for="TextBody" class="ocat-label">@T["Text body"]</label>
         <div class="ocat-end">
             <textarea asp-for="TextBody" rows="5" class="form-control"></textarea>
             <span asp-validation-for="TextBody"></span>
@@ -11,7 +11,7 @@
     </div>
 
     <div class="ocat-wrapper" asp-validation-class-for="HtmlBody">
-        <label asp-for="HtmlBody" class="ocat-label">@T["HTML Body"]</label>
+        <label asp-for="HtmlBody" class="ocat-label">@T["HTML body"]</label>
         <div class="ocat-end">
             <textarea asp-for="HtmlBody" rows="10" class="form-control"></textarea>
             <span asp-validation-for="HtmlBody"></span>
@@ -23,7 +23,7 @@
         <div class="ocat-end-offset">
             <div class="form-check">
                 <input asp-for="IsHtmlPreferred" type="checkbox" class="form-check-input" />
-                <label class="form-check-label" asp-for="IsHtmlPreferred">@T["Use HTML Body when possible"]</label>
+                <label class="form-check-label" asp-for="IsHtmlPreferred">@T["Use HTML body when possible"]</label>
                 <span class="hint dashed">@T["When checked, the notification provider will use the HTML body if it supports HTML."]</span>
             </div>
         </div>

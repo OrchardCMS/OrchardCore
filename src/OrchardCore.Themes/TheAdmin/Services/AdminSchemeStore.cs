@@ -220,6 +220,16 @@ public sealed partial class AdminSchemeStore
             && AdminSchemeTypography.IsValidDensity(scheme.Density);
     }
 
+    /// <summary>
+    /// Whether the layout settings of a scheme are empty or valid: a content width in its range.
+    /// </summary>
+    public static bool HasValidLayout(AdminScheme scheme)
+    {
+        ArgumentNullException.ThrowIfNull(scheme);
+
+        return AdminSchemeLayout.IsValidContentWidth(scheme.ContentWidth);
+    }
+
     private async Task<AdminSchemesDocument> GetMutableAsync()
     {
         var document = await _documents.GetOrCreateMutableAsync();

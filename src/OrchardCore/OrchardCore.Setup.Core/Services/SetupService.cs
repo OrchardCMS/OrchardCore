@@ -257,7 +257,7 @@ public class SetupService : ISetupService
             {
                 _logger.LogError(e, "Unable to import a recipe during setup.");
 
-                context.Errors.Add(string.Empty, S["Unexpected error occurred while importing the recipe."]);
+                context.Errors.Add(string.Empty, S["An unexpected error occurred while importing the recipe."]);
             }
         }
         catch (Exception e) when (!e.IsFatal())

@@ -11,14 +11,34 @@ msgctxt "OrchardCore.AzureAI.AdminMenu"
 msgid "Azure AI Search"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.AzureAI.AdminMenu"
-msgid "Search"
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Connection"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.AzureAI.AdminMenu"
-msgid "Settings"
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: AzureAILocalizationSources.cs
+msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
+msgid "Indexing"
 msgstr ""
 
 #: Startup.cs
@@ -33,17 +53,12 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "API Key"
-msgstr ""
-
-#: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
 msgid "API Key is required when using API Key authentication type."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Connection"
+msgid "API key"
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
@@ -58,37 +73,12 @@ msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Endpoint must be a valid url."
+msgid "Endpoint must be a valid URL."
 msgstr ""
 
 #: Drivers/AzureAISearchDefaultSettingsDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchDefaultSettingsDisplayDriver"
-msgid "Managed Identity"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexProfileDisplayDriver"
-msgid "Default query"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexProfileDisplayDriver"
-msgid "Index settings"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexRebuildDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexRebuildDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/AzureAISearchIndexResetDeploymentStepDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchIndexResetDeploymentStepDriver"
-msgid "Indexes"
+msgid "Managed identity"
 msgstr ""
 
 #: Drivers/AzureAISearchSecretMigrationDisplayDriver.cs
@@ -104,16 +94,6 @@ msgstr ""
 #: Drivers/AzureAISearchSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.AzureAI.Drivers.AzureAISearchSecretMigrationDisplayDriver"
 msgid "Azure AI Search: API key"
-msgstr ""
-
-#: Drivers/ContentPartFieldIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.ContentPartFieldIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
-#: Drivers/ContentTypePartIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.AzureAI.Drivers.ContentTypePartIndexSettingsDisplayDriver"
-msgid "Indexing"
 msgstr ""
 
 #: Views/AzureAISearchContentIndexSettings.Edit.cshtml
@@ -133,12 +113,12 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Api Key"
+msgid "API key"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Authentication Type"
+msgid "Authentication type"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -148,7 +128,7 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Check to configure a custom Azure Search AI instance."
+msgid "Check to configure a custom Azure AI Search instance."
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -158,12 +138,12 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Identity Client Id"
+msgid "Identity client ID"
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Leaving identity client id blank will use system."
+msgid "Leaving the identity client ID blank will use the system-assigned identity."
 msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
@@ -173,7 +153,7 @@ msgstr ""
 
 #: Views/AzureAISearchDefaultSettings.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.AzureAISearchDefaultSettings.Edit"
-msgid "Use custom Azure Search AI settings"
+msgid "Use custom Azure AI Search settings"
 msgstr ""
 
 #: Views/AzureAISearchIndexProfile.Edit.cshtml
@@ -213,7 +193,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexDeploymentStep.Fields.Summary"
-msgid "Azure AI Search Indexes"
+msgid "Azure AI Search indexes"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Summary.cshtml
@@ -223,7 +203,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexDeploymentStep.Fields.Thumbnail"
-msgid "Azure AI Search Indexes"
+msgid "Azure AI Search indexes"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexDeploymentStep.Fields.Thumbnail.cshtml
@@ -253,12 +233,12 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Azure AI Search Indices"
+msgid "Rebuild Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Azure AI Search Indices"
+msgid "Rebuild Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -273,7 +253,7 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Edit"
-msgid "The Azure AI Search Indices to reset as part of the plan."
+msgid "The Azure AI Search indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Summary.cshtml
@@ -288,12 +268,12 @@ msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Azure AI Search Indices"
+msgid "Reset Azure AI Search indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AzureAI.Views.Items.AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Azure AI Indices"
+msgid "Reset Azure AI indices"
 msgstr ""
 
 #: Views/Items/AzureAISearchIndexResetDeploymentStep.Fields.Thumbnail.cshtml

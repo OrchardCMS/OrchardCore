@@ -10,7 +10,7 @@
 <script asp-src="~/OrchardCore.AdminMenu/Scripts/admin-menu-icon-picker.min.js" debug-src="~/OrchardCore.AdminMenu/Scripts/admin-menu-icon-picker.js" at="Foot" depends-on="vuejs, bootstrap, jQuery, fontawesome-iconpicker"></script>
 
 <div class="ocat-wrapper" asp-validation-class-for="LinkText">
-    <label asp-for="LinkText" class="ocat-label ocat-label-required">@T["Link Text"]</label>
+    <label asp-for="LinkText" class="ocat-label ocat-label-required">@T["Link text"]</label>
     <div class="ocat-end">
         <input asp-for="LinkText" class="form-control" />
         <span asp-validation-for="LinkText"></span>
@@ -19,10 +19,10 @@
 </div>
 
 <div class="ocat-wrapper">
-    <label asp-for="LinkUrl" class="ocat-label ocat-label-required">@T["Link Url"]</label>
+    <label asp-for="LinkUrl" class="ocat-label ocat-label-required">@T["Link URL"]</label>
     <div class="ocat-end">
         <input asp-for="LinkUrl" class="form-control" />
-        <span class="hint">@T["The url of the link. A link will be shown only if it or one of their children have a url. The url will be relative to the root of the admin site"]</span>
+        <span class="hint">@T["The URL of the link. A link will be shown only if it or one of its children has a URL. The URL will be relative to the root of the admin site."]</span>
     </div>
 </div>
 
@@ -76,7 +76,7 @@
     <div class="ocat-end">
         <div class="w-xl-50">
             <input type="hidden" asp-for="SelectedPermissionNames" />
-            <select id="PermissionPicker" multiple data-permission-picker data-values-input="@Html.IdFor(m => m.SelectedPermissionNames)" data-live-search="true" data-show-selected-tags="true" data-selected-items-style="list" data-width="100%" placeholder="@T["Type to search"]" data-live-search-placeholder="@T["Search"]" data-none-results-text="@T["No permissions match {0}", "{0}"]" data-selected-tag-remove-label="@T["Remove"]">
+            <select id="PermissionPicker" multiple data-permission-picker data-values-input="@Html.IdFor(m => m.SelectedPermissionNames)" data-live-search="true" data-show-selected-tags="true" data-selected-items-style="list" data-width="100%" placeholder="@T["Type to search"]" data-live-search-placeholder="@Localize(CommonLocalizationSources.Commands.Search)" data-none-results-text="@T["No permissions match {0}", "{0}"]" data-selected-tag-remove-label="@Localize(CommonLocalizationSources.Remove)">
                 @foreach (var permission in Model.AllItems)
                 {
                     <option value="@permission.Name" selected="@Model.SelectedItems.Any(item => item.Name == permission.Name)">@permission.DisplayText</option>

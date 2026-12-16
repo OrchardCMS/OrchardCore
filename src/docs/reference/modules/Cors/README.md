@@ -8,7 +8,7 @@ CORS is enforced by browsers. It is not an authentication mechanism, an authoriz
 
 Enable the **CORS Configuration** feature (`OrchardCore.Cors`) for each tenant that needs CORS. In the admin, go to **Tools → Features**.
 
-After enabling the feature, go to **Settings → Security → Cross-Origin Resource Sharing**. Access to this page requires the security-critical **Managing CORS Settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
+After enabling the feature, go to **Settings → Security → Cross-origin resource sharing**. Access to this page requires the security-critical **Managing CORS Settings** permission (`ManageCorsSettings`), which is granted to the Administrator role by default.
 
 CORS settings are stored in the current tenant's site settings. Policies are isolated between tenants, and the module does not define an `appsettings.json` configuration section.
 
@@ -101,7 +101,7 @@ The policies can be provisioned with the `settings` recipe step because `CorsSet
 }
 ```
 
-When the **Deployment** feature is enabled, add the **Cors settings** step to a deployment plan to export these settings. The generated recipe uses the same `Settings` step and `CorsSettings` structure.
+When the **Deployment** feature is enabled, add the **CORS settings** step to a deployment plan to export these settings. The generated recipe uses the same `Settings` step and `CorsSettings` structure.
 
 Recipe and deployment imports write site settings directly and do not use the admin form's validation. Validate imported policies, define no more than one default, and reload an already-running tenant shell after changing settings outside the admin UI.
 
@@ -138,7 +138,7 @@ A rejected CORS request commonly appears to client-side code as a generic networ
 
 For protocol details, see [Cross-Origin Resource Sharing (CORS) on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) and [Enable CORS in ASP.NET Core](https://learn.microsoft.com/aspnet/core/security/cors).
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -146,3 +146,8 @@ This video lets other sites call your APIs with CORS policies.
 
 <!-- video:security-cors -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jkep9BfFLXM" title="CORS: Allow Other Sites to Call Your APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video serves content to any front end with a headless site.
+
+<!-- video:headless-front-end -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Kv9_JD4QIj8" title="Headless: Serve Content to Any Front End" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

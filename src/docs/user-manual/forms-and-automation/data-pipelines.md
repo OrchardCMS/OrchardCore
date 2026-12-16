@@ -13,7 +13,7 @@ A data pipeline moves data for you, without code. It reads rows from a source, s
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Data Pipelines → Pipelines**, **Tools → Data Pipelines → Run History**, **Tools → Shared Links** |
+| **Menu** | **Tools → Data pipelines → Pipelines**, **Tools → Data pipelines → Run history**, **Tools → Shared links** |
 | **Permission** | *View data pipelines and their runs*, *Run data pipelines*, *Manage data pipelines*, *Manage shared links* |
 | **Feature** | **Data Pipelines** (`OrchardCore.DataPipelines`), **Data Pipelines - FTP** (`OrchardCore.DataPipelines.Ftp`), **Data Pipelines - SFTP** (`OrchardCore.DataPipelines.Sftp`), **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`) |
 
@@ -35,8 +35,8 @@ Some steps are available only when another feature is on:
 | **Media** | **Read a media file**, **Save to the media library** |
 | **Email** | **Send by email**, **Share a download link** |
 | **Contents** | **Save content items** |
-| **Data Pipelines - FTP** | **Upload to an FTP server** |
-| **Data Pipelines - SFTP** | **Upload to an SFTP server** |
+| **Data pipelines - FTP** | **Upload to an FTP server** |
+| **Data pipelines - SFTP** | **Upload to an SFTP server** |
 | **Workflows** | The **Run Data Pipeline Task** and **Data Pipeline Run Completed Event** activities, see [Run a pipeline from a workflow](#run-a-pipeline-from-a-workflow) |
 
 What a pipeline can read depends on the data sources of the site; see [Data sources](data-sources.md).
@@ -48,7 +48,7 @@ What a pipeline can read depends on the data sources of the site; see [Data sour
 
 ![The Pipelines list](images/data-pipelines.webp)
 
-Open **Tools → Data Pipelines → Pipelines**. Type in the **Search** box to find pipelines by name. Each row shows:
+Open **Tools → Data pipelines → Pipelines**. Type in the **Search** box to find pipelines by name. Each row shows:
 
 - **Draft**, when the pipeline was never published, or **Version 1**, **Version 2** and so on, the published version that runs.
 - **Unpublished changes**, when the draft has changes that are not published yet.
@@ -67,7 +67,7 @@ Click **Edit** (or **View**, if you can't manage pipelines) to open the designer
 
 ## Add a pipeline
 
-1. Open **Tools → Data Pipelines → Pipelines** and click **Add Pipeline**.
+1. Open **Tools → Data pipelines → Pipelines** and click **Add pipeline**.
 2. Type a **Name**. It is required.
 3. Click **Create**.
 
@@ -77,7 +77,7 @@ The designer opens on the empty pipeline. Add a description and the steps there.
 
 The designer fills the page:
 
-- **Toolbar** (top): a **Data Pipelines** link back to the list, the pipeline name, the published version, **Add a data source**, the save status (**Saving…**, **Draft saved**, **No unpublished changes**, **Not saved**), **Undo** and **Redo**, **Versions**, **Run**, **Discard draft** and **Publish**.
+- **Toolbar** (top): a **Data pipelines** link back to the list, the pipeline name, the published version, **Add a data source**, the save status (**Saving…**, **Draft saved**, **No unpublished changes**, **Not saved**), **Undo** and **Redo**, **Versions**, **Run**, **Discard draft** and **Publish**.
 - **Steps** toolbox (left): every available step by category (**Sources**, **Transforms**, **Files**, **Destinations**), each with what it does and its ports (for example *In: Rows · Out: Files*). Use **Search the steps** to filter it. The double arrow collapses it.
 - **Canvas** (middle): your steps and their connections. The buttons at the bottom right zoom in and out, reset the zoom and fit the steps on the screen.
 - **Step panel**: opens over the canvas when you open a step, with three tabs, **Settings**, **Data** and **Fields**. The pin button keeps it below the canvas instead, the trash button deletes the step, and the cross closes it.
@@ -177,13 +177,13 @@ A few things to know about runs:
 Pipelines have no schedule setting of their own. To run one on a schedule, use a workflow (see [Workflows](workflows.md)):
 
 1. Make sure **Timer Workflows Activities** (`OrchardCore.Workflows.Timers`) is on.
-2. Create a workflow that starts with a **Timer Event** and set its **CRON Expression**, for example every night.
+2. Create a workflow that starts with a **Timer Event** and set its **CRON expression**, for example every night.
 3. Add a **Run Data Pipeline Task** and choose the pipeline.
 4. If the timer may fire while a run is still going, check **Skip when a run is already queued or running** on the task.
 
 ## Read the run history
 
-Open **Tools → Data Pipelines → Run History** to see the runs of every pipeline, the most recent first, or choose **Run history** in a pipeline's **Actions** menu to see only its runs. Use **Search by pipeline** to find runs by pipeline name, and the **Status** menu to show **Every status** or only **Queued**, **Running**, **Succeeded**, **Failed** or **Cancelled** runs.
+Open **Tools → Data pipelines → Run history** to see the runs of every pipeline, the most recent first, or choose **Run history** in a pipeline's **Actions** menu to see only its runs. Use **Search by pipeline** to find runs by pipeline name, and the **Status** menu to show **Every status** or only **Queued**, **Running**, **Succeeded**, **Failed** or **Cancelled** runs.
 
 ![The Run History list](images/data-pipeline-runs.webp)
 
@@ -246,11 +246,11 @@ Runs started by a workflow show **Workflow** as what started them in the run his
 
 ## Manage shared links
 
-The **Share a download link** step keeps the file on the site and emails each recipient a link to it. **Tools → Shared Links** lists these links, so you can see who received what and stop a link before it expires. See [Shared links](shared-links.md).
+The **Share a download link** step keeps the file on the site and emails each recipient a link to it. **Tools → Shared links** lists these links, so you can see who received what and stop a link before it expires. See [Shared links](shared-links.md).
 
 ## Copy pipelines to another site
 
-When **Deployment** is on, deployment plans have a **Data Pipelines** step that exports every pipeline (**Include all the data pipelines**) or the ones you check. Runs, history, shared links and passwords are not exported. An imported pipeline arrives as a draft: enter its passwords again and publish it. See [Import and export](../administration/import-and-export.md).
+When **Deployment** is on, deployment plans have a **Data pipelines** step that exports every pipeline (**Include all the data pipelines**) or the ones you check. Runs, history, shared links and passwords are not exported. An imported pipeline arrives as a draft: enter its passwords again and publish it. See [Import and export](../administration/import-and-export.md).
 
 ## Permissions
 
@@ -259,10 +259,32 @@ When **Deployment** is on, deployment plans have a **Data Pipelines** step that 
 | *View data pipelines and their runs* | See the list, open pipelines and their versions read-only, see the run history. | Administrator |
 | *Run data pipelines* | Run published pipelines and cancel runs. Includes viewing. | Administrator |
 | *Manage data pipelines* | Create, design, preview, publish, start over and delete pipelines. Includes running and viewing. Security critical. | Administrator |
-| *Manage shared links* | See, revoke and delete shared links on **Tools → Shared Links**. | Administrator |
+| *Manage shared links* | See, revoke and delete shared links on **Tools → Shared links**. | Administrator |
 
 To give these to other roles, see [Roles](../users/roles.md).
 
 ## Ask IT to change the limits
 
 The size of previews, how many runs execute at once, how long runs are kept, and the memory a step may use are set in the site configuration, and the list of file extensions the media library accepts too. Your developer or IT team sets these up; see the Technical Manual.
+
+## Videos
+
+This video moves and transforms your site's data with a data pipeline.
+
+<!-- video:data-pipelines-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SfQpvuozDJw" title="Data Pipelines: Move and Transform Your Site's Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content items to a CSV file.
+
+<!-- video:data-pipelines-export-csv -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOWHyGh3LYg" title="Data Pipelines: Export Content Items to a CSV File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video schedules pipeline runs and reads their history.
+
+<!-- video:data-pipelines-schedule-history -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_guef8lw1v4" title="Data Pipelines: Schedule Runs and Read the History" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video delivers pipeline files by link, email, FTP and SFTP.
+
+<!-- video:data-pipelines-destinations -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YRxPmuRFrR8" title="Data Pipelines: Deliver Files by Link, Email, FTP and SFTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

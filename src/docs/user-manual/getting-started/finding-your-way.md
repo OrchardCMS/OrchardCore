@@ -38,7 +38,7 @@ On a site without the **Admin Dashboard** feature, the dashboard shows a **Welco
 | **Manage users** | **Go to users** | The user list, see [Users](../users/users.md). |
 | **Learn more** | **Documentation** | The Orchard Core documentation website. |
 
-With the **Admin Dashboard** feature (`OrchardCore.AdminDashboard`) on, the dashboard shows widgets instead, and a **Manage Dashboard** button lets you arrange them. See [Dashboard](../design/dashboard.md).
+With the **Admin Dashboard** feature (`OrchardCore.AdminDashboard`) on, the dashboard shows widgets instead, and a **Manage dashboard** button lets you arrange them. See [Dashboard](../design/dashboard.md).
 
 ## The admin menu
 
@@ -49,7 +49,7 @@ The menu on the left lists every area of the admin you can open. The items are g
 | **Content** | **Content Items** (all content) and one entry per content type, such as **Article** or **Page**. |
 | **Design** | Content types, themes, widgets, templates, placements, shortcodes and workflows. |
 | **Search** | Search indexes and queries. |
-| **Access Control** | **Users**, **Roles** and sign-in applications. |
+| **Access control** | **Users**, **Roles** and sign-in applications. |
 | **Media** | The media **Library** and media profiles. |
 | **Multi-Tenancy** | **Tenants** and feature profiles. |
 | **Tools** | Features, recipes, deployments, audit trail, background tasks and other tools. |
@@ -82,7 +82,7 @@ The admin remembers in your browser whether you shrank the menu and, with the **
 
 ### Filter the menu
 
-When an administrator turns on **Enable Admin Menu filter**, a **Filter** box appears above the menu. Type part of a name, such as `users`, and the menu shows only the matching items. Press **Ctrl+Shift+F** to jump to the box, and **Esc** to clear it.
+When an administrator turns on **Enable admin menu filter**, a **Filter** box appears above the menu. Type part of a name, such as `users`, and the menu shows only the matching items. Press **Ctrl+Shift+F** to jump to the box, and **Esc** to clear it.
 
 ## The top bar
 
@@ -94,12 +94,12 @@ The bar across the top of every admin page holds, from left to right:
 | Page title | Shown here only when **Display titles in top bar** is on. Otherwise the title is above the page content, under the breadcrumb. |
 | **Quick navigation** (magnifying glass) | Opens a search box that jumps to any admin page, see [Jump to a page with quick navigation](#jump-to-a-page-with-quick-navigation). |
 | Language picker | Shown when the site has more than one culture and the **Admin Culture Picker** feature is on. Changes the language of the admin screens. |
-| **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification Center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
+| **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
 | **Toggle theme** (half circle) | Switches the admin between **Light**, **Dark** and **Auto** (follows your computer's setting). Your choice is kept in your browser. |
 | **Visit Site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
 
-The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External Logins**, when the site offers sign-in with an outside account, and **Change Email**, when the site lets users change their email address.
+The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
 
 ## Jump to a page with quick navigation
 
@@ -118,9 +118,9 @@ With the **Content Quick Navigation** feature (`OrchardCore.Contents.QuickNaviga
 
 ## Breadcrumbs and page titles
 
-Most admin pages show a breadcrumb above the title, for example **Dashboard / Manage Content / Article**. Click any part of it to go back to that page. Administrators can hide the breadcrumb with **Show breadcrumb**.
+Most admin pages show a breadcrumb above the title, for example **Dashboard / Manage content / Article**. Click any part of it to go back to that page. Administrators can hide the breadcrumb with **Show breadcrumb**.
 
-When you create or edit an item that belongs to a list, such as a blog post in a blog, the breadcrumb includes the list, for example **Dashboard / Manage Content / Blog / New Blog Post**. Click the list's name to see all of its items.
+When you create or edit an item that belongs to a list, such as a blog post in a blog, the breadcrumb includes the list, for example **Dashboard / Manage content / Blog / New Blog Post**. Click the list's name to see all of its items.
 
 ## Work with admin lists
 
@@ -141,7 +141,7 @@ The bar with the search box stays at the top of the screen while you scroll.
 
 1. Tick the box at the start of each row you want, or tick the box above the rows to select every item on the page.
 2. Click **Actions** above the rows.
-3. Choose an action, such as **Publish Now** or **Delete**.
+3. Choose an action, such as **Publish now** or **Delete**.
 4. Click **Ok** in the **Bulk Action** confirmation box.
 
 **Actions** appears once two or more items are selected, in place of the list's filter menus. The label above the rows shows how many items are on the page and how many there are in total, for example *10 items / 42 items in total*. While items are selected, it shows how many you selected instead.
@@ -151,7 +151,7 @@ The bar with the search box stays at the top of the screen while you scroll.
 
 ### Use the actions of a row
 
-Each row has its own buttons, such as **Edit** or **View**. Less common actions are in the **Actions** menu at the end of the row. When an administrator chooses the **Menu** actions layout, all of a row's actions are in one menu, opened with the three-dots button.
+Each row has its own buttons, such as **Edit** or **View**. Less common actions are in the **Actions** menu at the end of the row. In the **Menu** layout, the three-dots button opens all row actions. In the **Split button** layout, click the main button (often **Edit**) to run that action, or click the arrow next to it for the others.
 
 ### Switch between the List and Grid layouts
 
@@ -180,9 +180,9 @@ After you save, publish or delete something, a message appears in the top right 
 
 Click the **x** on a message to close it.
 
-When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for Title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
+When a form has a problem, nothing is saved. The page stays open, a list of the problems appears at the top of the form, and each wrong field shows its own message in red, for example *A value is required for the title.* Fix the fields and save again. Sections of the form that hold a wrong field open by themselves so you can see it.
 
-When you leave a page by clicking **Delete**, **Discard Draft** or another action that can't be undone, a confirmation box asks you first.
+When you leave a page by clicking **Delete**, **Discard draft** or another action that can't be undone, a confirmation box asks you first.
 
 ## Keyboard shortcuts
 
@@ -210,14 +210,14 @@ Administrators decide which of these tools everyone sees.
 | Field | What it does |
 | --- | --- |
 | **Enable theme toggler** | Shows the **Toggle theme** button in the top bar. On by default. When it's off, the admin always uses the light look. |
-| **Enable Admin Menu filter** | Shows the **Filter** box above the admin menu. Off by default. |
+| **Enable admin menu filter** | Shows the **Filter** box above the admin menu. Off by default. |
 | **Enable quick navigation** | Shows the quick navigation button and turns on **Ctrl+K**. On by default. |
-| **Display New menu** | Adds a **New** section to the admin menu, with one link per content type you can create, so you can start a content item from anywhere. Off by default. |
-| **Display titles in top bar** | Shows each page's title in the top bar instead of above the content. Off by default. |
+| **Display new menu** | Adds a **New** section to the admin menu, with one link per content type you can create, so you can start a content item from anywhere. Off by default. |
+| **Display titles in top bar** | Shows each page's title in the top bar instead of above the content. On by default. |
 | **Show breadcrumb** | Shows the breadcrumb on admin pages. On by default. |
 | **Navigation menu behavior** | **Focused** (the default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. |
 | **List layout** | The layout every list starts with: **List** or **Grid**. **Use configuration default** keeps the layout your IT team set up, which is **List** unless they changed it. |
-| **Actions layout** | How the actions of each row, and the less common buttons at the bottom of edit pages, are shown: **Buttons**, or a single compact **Menu**. **Use configuration default** keeps the setting your IT team chose. On small screens the less common buttons of edit pages are always in a menu. |
+| **Actions layout** | Under **Appearance**. Show row actions as **Buttons**, in a single **Menu**, or as a **Split button** with one default action. **Use configuration default** keeps the setting your IT team chose. On edit screens, secondary actions go into a menu when you choose **Menu** or **Split button**, or use a small screen. |
 | **Let users choose the layout of a list** | Shows the **List** / **Grid** buttons on each list. On by default. Each person's choice applies to them only. |
 | **Recent content items in quick navigation** | Shown with the **Content Quick Navigation** feature. How many of the most recently updated content items quick navigation includes. Must be at least 1; the default is 50. |
 

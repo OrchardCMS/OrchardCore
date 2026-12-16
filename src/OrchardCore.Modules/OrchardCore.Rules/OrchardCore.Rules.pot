@@ -6,56 +6,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Drivers/AllConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.AllConditionDisplayDriver"
-msgid "All"
-msgstr ""
-
-#: Drivers/AnyConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.AnyConditionDisplayDriver"
-msgid "Any"
-msgstr ""
-
-#: Drivers/BooleanConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.BooleanConditionDisplayDriver"
-msgid "Boolean"
-msgstr ""
-
-#: Drivers/ContentTypeConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.ContentTypeConditionDisplayDriver"
-msgid "Content type"
-msgstr ""
-
-#: Drivers/CultureConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.CultureConditionDisplayDriver"
-msgid "Culture"
-msgstr ""
-
-#: Drivers/HomepageConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.HomepageConditionDisplayDriver"
-msgid "Homepage"
-msgstr ""
-
-#: Drivers/IsAnonymousConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.IsAnonymousConditionDisplayDriver"
-msgid "Is anonymous"
-msgstr ""
-
-#: Drivers/IsAuthenticatedConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.IsAuthenticatedConditionDisplayDriver"
-msgid "Is authenticated"
-msgstr ""
-
 #. Format arguments: {0}: ex.Message
 #: Drivers/JavascriptConditionDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
 msgid "JavaScript evaluation resulted in an exception. Details: {0}"
-msgstr ""
-
-#: Drivers/JavascriptConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
-msgid "Javascript"
 msgstr ""
 
 #: Drivers/JavascriptConditionDisplayDriver.cs
@@ -77,14 +32,70 @@ msgctxt "OrchardCore.Rules.Drivers.JavascriptConditionDisplayDriver"
 msgid "The script evaluation failed. Details: {0}"
 msgstr ""
 
-#: Drivers/RoleConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.RoleConditionDisplayDriver"
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "All"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Any"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Boolean"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Content type"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Culture"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Homepage"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Is anonymous"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "Is authenticated"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "JavaScript"
+msgstr ""
+
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
 msgid "Role"
 msgstr ""
 
-#: Drivers/UrlConditionDisplayDriver.cs
-msgctxt "OrchardCore.Rules.Drivers.UrlConditionDisplayDriver"
-msgid "Url"
+#. Card name.
+#: RulesLocalizationSources.cs
+msgctxt "OrchardCore.Rules.RulesLocalizationSources"
+msgid "URL"
 msgstr ""
 
 #: Services/ConditionOperatorConfigureOptions.cs
@@ -127,24 +138,9 @@ msgctxt "OrchardCore.Rules.Services.ConditionOperatorConfigureOptions"
 msgid "Starts with"
 msgstr ""
 
-#: Views/Condition.Edit.cshtml
-msgctxt "OrchardCore.Rules.Views.Condition.Edit"
-msgid "General"
-msgstr ""
-
 #: Views/Condition.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Condition.Summary"
 msgid "Add"
-msgstr ""
-
-#: Views/Condition.Summary.cshtml
-msgctxt "OrchardCore.Rules.Views.Condition.Summary"
-msgid "Delete"
-msgstr ""
-
-#: Views/Condition.Summary.cshtml
-msgctxt "OrchardCore.Rules.Views.Condition.Summary"
-msgid "Edit"
 msgstr ""
 
 #: Views/Condition.Thumbnail.cshtml
@@ -154,22 +150,12 @@ msgstr ""
 
 #: Views/ConditionsModal.cshtml
 msgctxt "OrchardCore.Rules.Views.ConditionsModal"
-msgid "Available Rules"
-msgstr ""
-
-#: Views/ConditionsModal.cshtml
-msgctxt "OrchardCore.Rules.Views.ConditionsModal"
-msgid "Cancel"
+msgid "Available rules"
 msgstr ""
 
 #: Views/ConditionsModal.cshtml
 msgctxt "OrchardCore.Rules.Views.ConditionsModal"
 msgid "Filter"
-msgstr ""
-
-#: Views/Items/AllCondition.Fields.Edit.cshtml
-msgctxt "OrchardCore.Rules.Views.Items.AllCondition.Fields.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/Items/AllCondition.Fields.Summary.cshtml
@@ -185,11 +171,6 @@ msgstr ""
 #: Views/Items/AllCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.AllCondition.Fields.Thumbnail"
 msgid "An all condition group contains other conditions which are all required to be true."
-msgstr ""
-
-#: Views/Items/AnyCondition.Fields.Edit.cshtml
-msgctxt "OrchardCore.Rules.Views.Items.AnyCondition.Fields.Edit"
-msgid "Name"
 msgstr ""
 
 #: Views/Items/AnyCondition.Fields.Summary.cshtml
@@ -299,7 +280,7 @@ msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.CultureCondition.Fields.Thumbnail"
-msgid "A culture condition evaluates the current ui culture against a value."
+msgid "A culture condition evaluates the current UI culture against a value."
 msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Thumbnail.cshtml
@@ -389,17 +370,17 @@ msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Summary"
-msgid "Javascript condition"
+msgid "JavaScript condition"
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "A script condition written in javascript."
+msgid "A script condition written in JavaScript."
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "Javascript condition"
+msgid "JavaScript condition"
 msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Edit.cshtml
@@ -429,7 +410,7 @@ msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.RoleCondition.Fields.Thumbnail"
-msgid "A role condition evaluates the current users roles against a value."
+msgid "A role condition evaluates the current user's roles against a value."
 msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Thumbnail.cshtml
@@ -459,17 +440,17 @@ msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Summary"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "A url condition evaluates the current url against a value."
+msgid "A URL condition evaluates the current URL against a value."
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "Url condition"
+msgid "URL condition"
 msgstr ""
 
 #: Views/Rule.Summary.cshtml

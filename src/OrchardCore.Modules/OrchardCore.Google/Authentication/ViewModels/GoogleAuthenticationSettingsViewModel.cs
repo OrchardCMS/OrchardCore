@@ -5,7 +5,7 @@ namespace OrchardCore.Google.Authentication.ViewModels;
 
 public class GoogleAuthenticationSettingsViewModel
 {
-    [Required(AllowEmptyStrings = false, ErrorMessage = "ClientID key is required")]
+    [Required(AllowEmptyStrings = false, ErrorMessage = "ClientID key is required.")]
     public string ClientID { get; set; }
 
     public SecretInputViewModel ClientSecret { get; set; } = new();
