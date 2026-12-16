@@ -105,7 +105,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         var page = await CreateAdminPageAsync();
         await OpenCreateEditorAsync(page);
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("New Text Secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("New Text secret");
         await Assertions.Expect(page.Locator("#SecretType")).ToHaveValueAsync("TextSecret");
         await Assertions.Expect(page.Locator("#Store")).ToHaveValueAsync("Database");
 
@@ -200,7 +200,7 @@ public sealed class SecretsTests : CmsTestBase, IClassFixture<CmsSetupFixture>
         await CreateTextSecretAsync(page, "MoveKey", "move-private-value");
         await SecretEntry(page, "MoveKey").GetByRole(AriaRole.Link, new LocatorGetByRoleOptions { Name = "Move", Exact = true }).ClickAsync();
 
-        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Move 'MoveKey' Secret");
+        await Assertions.Expect(page.Locator("h1")).ToContainTextAsync("Move 'MoveKey' secret");
         await Assertions.Expect(page.Locator("body")).Not.ToContainTextAsync("move-private-value");
         await Assertions.Expect(page.Locator("body")).ToContainTextAsync("There is no other writable store");
     }
