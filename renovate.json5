@@ -113,6 +113,14 @@
             ],
             enabled: false,
         },
+        // StyleCop.Analyzers 1.3 adds rules (SA1314, SA1315, SA1316, SA1413, SA1414, ...) that fail the build with warnings as errors.
+        // Update it manually together with the code changes the new rules require.
+        {
+            matchPackageNames: [
+                'StyleCop.Analyzers',
+            ],
+            enabled: false,
+        },
         // Microsoft.CodeAnalysis packages must stay in sync with the Roslyn compiler in global.json (10.0.4xx),
         // which requires max version 5.9. These are updated manually during .NET SDK upgrades only.
         {
@@ -120,6 +128,8 @@
                 'Microsoft.CodeAnalysis.Analyzers',
                 'Microsoft.CodeAnalysis.CSharp',
                 'Microsoft.CodeAnalysis.CSharp.CodeStyle',
+                'Microsoft.CodeAnalysis.Common',
+                'Microsoft.CodeAnalysis.CSharp.Workspaces',
             ],
             enabled: false,
         },
