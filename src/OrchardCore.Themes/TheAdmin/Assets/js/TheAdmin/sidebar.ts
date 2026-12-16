@@ -346,7 +346,7 @@ const applySelectedNavFromNavigationContext = () => {
     }
 
     // The server marks the item of the current page as 'current'.
-    const serverLink = nav.querySelector<HTMLAnchorElement>('li.current > figure > figcaption > a[data-admin-hash]');
+    const serverLink = nav.querySelector<HTMLAnchorElement>('li.current a[data-admin-hash]');
 
     // Wait until the server-side selection is present (or loading has finished)
     // so we normalize once instead of repeatedly re-applying during incremental render.
