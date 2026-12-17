@@ -53,7 +53,7 @@ public sealed class MediaTusRedisTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        var uploadHold = await MediaHelper.HoldTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath = MediaHelper.GenerateTestFile("tus-redis-pause.jpg", LargeFileSize);
         await MediaHelper.UploadFileAsync(page, filePath);
 
@@ -73,8 +73,8 @@ public sealed class MediaTusRedisTests : IAsyncLifetime
         await fileRow.Locator("button:has(svg[data-icon=\"play\"])").ClickAsync();
         await Assertions.Expect(fileRow.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Release the held uploads and verify a fresh upload completes.
-        await uploadHold.ReleaseAsync();
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var verifyFile = MediaHelper.GenerateTestFile("tus-redis-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, verifyFile);

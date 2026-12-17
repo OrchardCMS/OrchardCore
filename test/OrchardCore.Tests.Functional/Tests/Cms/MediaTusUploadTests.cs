@@ -61,7 +61,7 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        var uploadHold = await MediaHelper.HoldTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath = MediaHelper.GenerateTestFile("pause-resume-test.jpg", LargeFileSize);
         await MediaHelper.UploadFileAsync(page, filePath);
 
@@ -83,8 +83,8 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await fileRow.Locator("button:has(svg[data-icon=\"play\"])").ClickAsync();
         await Assertions.Expect(fileRow.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Release the held uploads and verify a fresh upload completes.
-        await uploadHold.ReleaseAsync();
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var filePath2 = MediaHelper.GenerateTestFile("pause-resume-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, filePath2);
@@ -100,7 +100,7 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        var uploadHold = await MediaHelper.HoldTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath1 = MediaHelper.GenerateTestFile("multi-pause-1.jpg", LargeFileSize);
         var filePath2 = MediaHelper.GenerateTestFile("multi-pause-2.jpg", LargeFileSize);
 
@@ -126,8 +126,8 @@ public sealed class MediaTusUploadTests : IAsyncLifetime
         await Assertions.Expect(row1.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
         await Assertions.Expect(row2.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Release the held uploads and verify a fresh upload completes.
-        await uploadHold.ReleaseAsync();
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var verifyFile = MediaHelper.GenerateTestFile("multi-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, verifyFile);
