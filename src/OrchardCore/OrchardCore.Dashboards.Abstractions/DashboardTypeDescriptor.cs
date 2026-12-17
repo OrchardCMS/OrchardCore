@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OrchardCore.Localization;
 using OrchardCore.Security.Permissions;
 
@@ -33,6 +34,7 @@ public sealed class DashboardTypeDescriptor
     /// <summary>
     /// Gets the name shown to users, as the title of the dashboard.
     /// </summary>
+    [JsonIgnore]
     public LocalizationSource DisplayName { get; }
 
     /// <summary>
