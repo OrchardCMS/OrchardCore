@@ -13,6 +13,7 @@ internal static class DataPipelinesLocalizationSources
     /// <summary>Gets the "Data" text.</summary>
     public static readonly LocalizationSource Data = LocalizationSource.Create("Data", typeof(DataPipelinesLocalizationSources));
 
-    /// <summary>Gets the "Data Pipelines" text.</summary>
-    public static readonly LocalizationSource DataPipelines = LocalizationSource.Create("Data Pipelines", typeof(DataPipelinesLocalizationSources));
+    /// <summary>Gets the "Data pipelines" text.</summary>
+    public static readonly LocalizationSource DataPipelines = LocalizationSource.Create("Data pipelines", typeof(DataPipelinesLocalizationSources));
+
 }

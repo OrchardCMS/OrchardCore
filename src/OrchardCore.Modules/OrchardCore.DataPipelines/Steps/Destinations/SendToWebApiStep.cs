@@ -99,7 +99,7 @@ public sealed partial class SendToWebApiStep : DataPipelineStepType<SendToWebApi
         }
         else if (!Uri.TryCreate(settings.Url.Trim(), UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp))
         {
-            context.AddError(S["The URL of the web API must be an absolute http or https URL."]);
+            context.AddError(S["The URL of the web API must be an absolute HTTP or HTTPS URL."]);
         }
         else if (!string.IsNullOrEmpty(uri.UserInfo))
         {
@@ -107,7 +107,7 @@ public sealed partial class SendToWebApiStep : DataPipelineStepType<SendToWebApi
         }
         else if (uri.Scheme == Uri.UriSchemeHttp && settings.Authentication != DataPipelineHttpAuthentication.None)
         {
-            context.AddWarning(S["The URL isn't https: the credentials and the files travel in clear text."]);
+            context.AddWarning(S["The URL isn't HTTPS: the credentials and the files travel in clear text."]);
         }
 
         if (settings.BodyMode == DataPipelineHttpBodyMode.Multipart && string.IsNullOrWhiteSpace(settings.FormFieldName))

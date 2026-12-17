@@ -2,19 +2,19 @@
 @model EmailAuthenticatorLoginSettings
 
 <div class="ocat-wrapper" asp-validation-class-for="Subject">
-    <label class="ocat-label" asp-for="Subject">@T["Email Subject"]</label>
+    <label class="ocat-label" asp-for="Subject">@T["Email subject"]</label>
     <div class="ocat-end">
         <input type="text" class="form-control" asp-for="Subject" />
         <span asp-validation-for="Subject"></span>
-        <span class="hint">@T["The subject to the email for sending the verification code. Liquid syntax is supported."]</span>
+        <span class="hint">@T["The subject of the email for sending the verification code. Liquid syntax is supported."]</span>
     </div>
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="Body">
-    <label class="ocat-label" asp-for="Body">@T["Email Body"]</label>
+    <label class="ocat-label" asp-for="Body">@T["Email body"]</label>
     <div class="ocat-end">
         <textarea class="form-control" asp-for="Body"></textarea>
         <span asp-validation-for="Body"></span>
-        <span class="hint">@T["The body to the email for sending the verification code. Liquid syntax is supported."]</span>
+        <span class="hint">@T["The body of the email for sending the verification code. Liquid syntax is supported."]</span>
     </div>
 </div>

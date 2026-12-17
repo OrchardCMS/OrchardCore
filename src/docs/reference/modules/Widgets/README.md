@@ -154,3 +154,8 @@ This video adds blocks of content to your pages with widgets.
 
 <!-- video:widgets-overview -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rJ0HfwwpFCg" title="Widgets: Add Content Blocks to Your Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a landing page with flows, widgets and layers.
+
+<!-- video:build-a-landing-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

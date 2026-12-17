@@ -2,20 +2,20 @@
 @model FacebookSettingsViewModel
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="Version">
-    <label asp-for="Version" class="ocat-label">@T["Javascript SDK Version"]</label>
+    <label asp-for="Version" class="ocat-label">@T["JavaScript SDK version"]</label>
     <div class="ocat-limited">
         <input asp-for="Version" class="form-control" value="@Model.Version" />
         <span asp-validation-for="Version"></span>
-        <span class="hint">@T["Determines which versions of the Graph API and any API dialogs or plugins are invoked. Default is v3.2"]</span>
+        <span class="hint">@T["Determines which versions of the Graph API and any API dialogs or plugins are invoked. The default is v3.2."]</span>
     </div>
 </div>
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="SdkJs">
-    <label asp-for="SdkJs" class="ocat-label ocat-label-required">@T["Javascript Sdk js"]</label>
+    <label asp-for="SdkJs" class="ocat-label ocat-label-required">@T["JavaScript SDK js"]</label>
     <div class="ocat-limited">
         <input asp-for="SdkJs" class="form-control" value="@Model.SdkJs" />
         <span asp-validation-for="SdkJs"></span>
-        <span class="hint">@T["Determines which sdk js file to load. Default is sdk.js but you can change it as needed. Eg. to render the chat plugin use sdk/xfbml.customerchat.js and <a target=\"_blank\" href=\"https://developers.facebook.com/docs/messenger-platform/discovery/customer-chat-plugin#steps\">follow instructions</a>"]</span>
+        <span class="hint">@T["Determines which SDK JavaScript file to load. The default is sdk.js, but you can change it as needed, e.g. to render the chat plugin use sdk/xfbml.customerchat.js and <a target=\"_blank\" href=\"https://developers.facebook.com/docs/messenger-platform/discovery/customer-chat-plugin#steps\">follow the instructions</a>."]</span>
     </div>
 </div>
 
@@ -34,6 +34,6 @@
     <div class="ocat-end">
         <textarea asp-for="FBInitParams" class="form-control" rows="5"></textarea>
         <span asp-validation-for="FBInitParams"></span>
-        <span class="hint">@T["AppId and Version are filled automatically. Check the <a target=\"_blank\" href=\"https://developers.facebook.com/docs/javascript/reference/FB.init/v3.2\">reference doc for the <code>FB.init</code></a> function for more info"]</span>
+        <span class="hint">@T["AppId and Version are filled automatically. Check the <a target=\"_blank\" href=\"https://developers.facebook.com/docs/javascript/reference/FB.init/v3.2\">reference doc for the <code>FB.init</code></a> function for more info."]</span>
     </div>
 </div>

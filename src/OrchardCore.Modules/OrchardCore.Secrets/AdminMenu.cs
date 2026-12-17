@@ -37,14 +37,14 @@ public sealed class AdminMenu : AdminNavigationProvider
                 .Permission(SecretsPermissions.ViewSecrets)
                 .LocalNav()
             )
-            .Add(S["Migrate Secrets"], position + ".2", migration => migration
+            .Add(S["Migrate secrets"], position + ".2", migration => migration
                 .AddClass("secretsmigration")
                 .Id("secretsmigration")
                 .Action(nameof(MigrationController.Index), typeof(MigrationController).ControllerName(), "OrchardCore.Secrets")
                 .Permission(SecretsPermissions.ManageSecrets)
                 .LocalNav()
             )
-            .Add(S["Secret Stores"], position + ".3", stores => stores
+            .Add(S["Secret stores"], position + ".3", stores => stores
                 .AddClass("secretstores")
                 .Id("secretstores")
                 .Action(nameof(StoreController.Index), typeof(StoreController).ControllerName(), "OrchardCore.Secrets")

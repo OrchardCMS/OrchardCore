@@ -47,14 +47,14 @@ public abstract class NotifyUserTaskActivityDisplayDriver<TActivity, TEditViewMo
             results.Add(Initialize<TEditViewModel>(EditShapeType, viewModel =>
             {
                 return EditActivityAsync(activity, viewModel);
-            }).Location(l => l.Zone("Content", "1").Card(S["Recipients"], "10")));
+            }).Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Recipients, "10")));
         }
 
         results.Add(Initialize<NotifyUserTaskActivityViewModel, NotifyUserTaskActivity>("NotifyUserTaskActivity_Fields_Edit", PopulateNotification, activity)
-            .Location(l => l.Zone("Content", "1").Card(S["Notification"], "20")));
+            .Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Notification, "20")));
 
         results.Add(Initialize<NotifyUserTaskActivityViewModel, NotifyUserTaskActivity>("NotifyUserTaskActivityBody_Fields_Edit", PopulateNotification, activity)
-            .Location(l => l.Zone("Content", "1").Card(S["Body"], "30")));
+            .Location(l => l.Zone("Content", "1").Card(NotificationsLocalizationSources.Body, "30")));
 
         return Combine(results);
     }
@@ -77,12 +77,12 @@ public abstract class NotifyUserTaskActivityDisplayDriver<TActivity, TEditViewMo
 
         if (!_liquidTemplateManager.Validate(model.TextBody, out var textBodyErrors))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TextBody), S["Text Body field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', textBodyErrors)]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TextBody), S["The 'Text body' field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', textBodyErrors)]);
         }
 
         if (!_liquidTemplateManager.Validate(model.HtmlBody, out var htmlBodyErrors))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.HtmlBody), S["HTML Body field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', htmlBodyErrors)]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.HtmlBody), S["The 'HTML body' field does not contain a valid Liquid expression. Details: {0}", string.Join(' ', htmlBodyErrors)]);
         }
 
         if (!_liquidTemplateManager.Validate(model.Url, out var urlErrors))

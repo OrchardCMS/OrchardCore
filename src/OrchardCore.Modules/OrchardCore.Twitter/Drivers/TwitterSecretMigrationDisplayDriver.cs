@@ -139,7 +139,7 @@ public sealed class TwitterSecretMigrationDisplayDriver : DisplayDriver<SecretMi
                     protector,
                     settings.AccessTokenSecret,
                     model.SecretName,
-                    S["X (Twitter): Access token secret"],
+                    S["X (Twitter): access token secret"],
                     secretName =>
                     {
                         settings.AccessTokenSecretSecretName = secretName;

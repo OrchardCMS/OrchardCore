@@ -1208,6 +1208,38 @@ html:has(.action-bar-bottom) {
   overflow-wrap: anywhere;
 }
 
+/*
+ The 'Group' menu of a list reads like the filters and the sort next to it, rendered with bootstrap-select: a fixed
+ title in the regular weight, the border of a control, and a chevron that turns over while the menu is open.
+*/
+.admin-list-grouping-selector > .dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--ta-font-weight-normal);
+  border-color: var(--ta-control-border);
+}
+
+.admin-list-grouping-selector > .dropdown-toggle::after {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 12px;
+  margin: 0;
+  margin-inline-start: 0.5rem;
+  content: "";
+  border: 0;
+  transition: transform 0.15s ease-in-out;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") center/16px 12px no-repeat;
+}
+
+[dir="ltr"] .admin-list-grouping-selector > .dropdown-toggle[aria-expanded=true]::after {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .admin-list-grouping-selector > .dropdown-toggle[aria-expanded=true]::after {
+  transform: rotate(-180deg);
+}
+
 /* The layouts a user can switch a list to. It ends the toolbar strip, on its own line when the strip wraps. */
 .admin-list-layout-selector {
   flex: 0 0 auto;
@@ -1474,8 +1506,10 @@ html:has(.action-bar-bottom) {
 
 .admin-list > .text-bg-theme .bootstrap-select > .dropdown-toggle,
 .admin-list > .text-bg-theme .bootstrap-select > .dropdown-toggle.bs-placeholder,
+.admin-list > .text-bg-theme .admin-list-grouping-selector > .dropdown-toggle,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle,
-.admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder {
+.admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder,
+.admin-list .admin-list-toolbar .admin-list-grouping-selector > .dropdown-toggle {
   --bs-btn-color: var(--ta-toolbar-fg);
   --bs-btn-hover-color: var(--ta-toolbar-fg);
   --bs-btn-active-color: var(--ta-toolbar-fg);
@@ -1486,12 +1520,18 @@ html:has(.action-bar-bottom) {
 .admin-list > .text-bg-theme .bootstrap-select > .dropdown-toggle.bs-placeholder:hover,
 .admin-list > .text-bg-theme .bootstrap-select > .dropdown-toggle.bs-placeholder:focus-visible,
 .admin-list > .text-bg-theme .bootstrap-select > .dropdown-toggle.bs-placeholder.show,
+.admin-list > .text-bg-theme .admin-list-grouping-selector > .dropdown-toggle:hover,
+.admin-list > .text-bg-theme .admin-list-grouping-selector > .dropdown-toggle:focus-visible,
+.admin-list > .text-bg-theme .admin-list-grouping-selector > .dropdown-toggle.show,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle:hover,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle:focus-visible,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.show,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder:hover,
 .admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder:focus-visible,
-.admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder.show {
+.admin-list .admin-list-toolbar .bootstrap-select > .dropdown-toggle.bs-placeholder.show,
+.admin-list .admin-list-toolbar .admin-list-grouping-selector > .dropdown-toggle:hover,
+.admin-list .admin-list-toolbar .admin-list-grouping-selector > .dropdown-toggle:focus-visible,
+.admin-list .admin-list-toolbar .admin-list-grouping-selector > .dropdown-toggle.show {
   background-color: var(--ta-toolbar-hover-bg);
   color: var(--ta-toolbar-fg);
 }
@@ -1510,12 +1550,8 @@ html:has(.action-bar-bottom) {
 }
 
 .admin-list > .text-bg-theme .admin-list-layout-selector .btn, .admin-list > .text-bg-theme .admin-list-layout-selector .button,
-.admin-list > .text-bg-theme .admin-list-grouping-selector > .btn,
-.admin-list > .text-bg-theme .admin-list-grouping-selector > .button,
 .admin-list .admin-list-toolbar .admin-list-layout-selector .btn,
-.admin-list .admin-list-toolbar .admin-list-layout-selector .button,
-.admin-list .admin-list-toolbar .admin-list-grouping-selector > .btn,
-.admin-list .admin-list-toolbar .admin-list-grouping-selector > .button {
+.admin-list .admin-list-toolbar .admin-list-layout-selector .button {
   --bs-btn-color: var(--ta-toolbar-fg);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: rgba(var(--ta-toolbar-fg-rgb), 0.6);
@@ -12026,6 +12062,22 @@ div.editor-widget.find-widget .button.codicon:active {
 
 .ta-content .table > :not(caption) > * > :last-child {
   padding-inline-end: var(--ta-surface-padding-x);
+}
+
+.ta-content .card > .table > :first-child > tr:first-child > :first-child {
+  border-start-start-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :first-child > tr:first-child > :last-child {
+  border-start-end-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :last-child > tr:last-child > :first-child {
+  border-end-start-radius: var(--bs-card-inner-border-radius);
+}
+
+.ta-content .card > .table > :last-child > tr:last-child > :last-child {
+  border-end-end-radius: var(--bs-card-inner-border-radius);
 }
 
 ul.pager {

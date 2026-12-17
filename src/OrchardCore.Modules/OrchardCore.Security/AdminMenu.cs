@@ -29,7 +29,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["Security Headers"], S["Security Headers"].PrefixPosition(), headers => headers
+                    .Add(S["Security headers"], S["Security headers"].PrefixPosition(), headers => headers
                         .Permission(SecurityPermissions.ManageSecurityHeadersSettings)
                         .Action("Index", "Admin", s_routeValues)
                         .LocalNav()

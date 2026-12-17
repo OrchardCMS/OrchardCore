@@ -15,16 +15,16 @@
 
 <div id="Azure_Provider_Settings" class="collapse@(Model.IsEnabled ? " show" : string.Empty)">
     <div class="ocat-wrapper" asp-validation-class-for="PhoneNumber">
-        <label asp-for="PhoneNumber" class="ocat-label ocat-label-required">@T["Phone Number"]</label>
+        <label asp-for="PhoneNumber" class="ocat-label ocat-label-required">@T["Phone number"]</label>
         <div class="ocat-end">
             <input asp-for="PhoneNumber" class="form-control" />
             <span asp-validation-for="PhoneNumber"></span>
-            <span class="hint">@T["The default phone number to use as a sender. Phone number must include a country code. For example, +1 for United States."]</span>
+            <span class="hint">@T["The default phone number to use as a sender. The phone number must include a country code. For example, +1 for the United States."]</span>
         </div>
     </div>
 
     <div class="ocat-wrapper" asp-validation-class-for="ConnectionString">
-        <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection String"]</label>
+        <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection string"]</label>
         <div class="ocat-end">
             <secret-input asp-for="ConnectionString" secret-name="@AzureSmsConstants.SecretNames.ConnectionString" placeholder="@T["Enter the connection string"].Value" />
             <span asp-validation-for="ConnectionString"></span>

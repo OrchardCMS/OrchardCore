@@ -47,3 +47,9 @@ If the module does not appear in the list, check the following:
 - The module must contain a manifest file (`Manifest.cs`)
 - The CMS web project must reference the module project
 
+## Video
+
+This video creates your first Orchard Core module.
+
+<!-- video:module-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1Rnf38zX_ec" title="Create a Module: Your First Orchard Core Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

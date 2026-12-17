@@ -86,7 +86,7 @@ public sealed class AzureSmsSecretMigrationDisplayDriver : DisplayDriver<SecretM
                 _dataProtectionProvider.CreateProtector(AzureSmsOptionsConfiguration.ProtectorName),
                 settings.ConnectionString,
                 model.SecretName,
-                S["Azure Communication Services SMS: Connection string"],
+                S["Azure Communication Services SMS: connection string"],
                 async secretName =>
                 {
                     settings.ConnectionStringSecretName = secretName;

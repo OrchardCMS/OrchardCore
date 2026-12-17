@@ -87,7 +87,7 @@ public sealed class LocalizationSettingsDisplayDriver : SiteDisplayDriver<Locali
             }
 
             model.FallBackToParentCultures = settings.FallBackToParentCulture;
-        }).Location(l => l.Zone("Content", "2").Card(S["Cultures"], "10"))
+        }).Location(l => l.Zone("Content", "2").Card(LocalizationLocalizationSources.Cultures, "10"))
         .OnGroup(SettingsGroupId);
     }
 
@@ -108,7 +108,7 @@ public sealed class LocalizationSettingsDisplayDriver : SiteDisplayDriver<Locali
         var supportedCulture = JConvert.DeserializeObject<string[]>(model.SupportedCultures);
         if (supportedCulture.Length == 0)
         {
-            context.Updater.ModelState.AddModelError("SupportedCultures", S["A culture is required"]);
+            context.Updater.ModelState.AddModelError("SupportedCultures", S["A culture is required."]);
         }
 
         if (context.Updater.ModelState.IsValid)

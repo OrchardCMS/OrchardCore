@@ -114,7 +114,7 @@ public partial class SettingsDisplayDriverTests
                 .ReturnsAsync(indexes);
 
             // Act
-            var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync(_shapeFactory, contentDefinition, new ContentPickerFieldElasticEditorSettingsDriver(storeMock.Object, new StringLocalizer<ContentPickerFieldElasticEditorSettingsDriver>(new NullStringLocalizerFactory())));
+            var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync(_shapeFactory, contentDefinition, new ContentPickerFieldElasticEditorSettingsDriver(storeMock.Object));
             var shape = (ContentPickerFieldElasticEditorSettings)shapeResult.Shape;
 
             // Assert

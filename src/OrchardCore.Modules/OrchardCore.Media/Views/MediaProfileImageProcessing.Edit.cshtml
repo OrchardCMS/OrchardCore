@@ -23,7 +23,7 @@
 </div>
 
 <div class="ocat-limited-wrapper" asp-validation-class-for="SelectedMode">
-    <label asp-for="SelectedMode" class="ocat-label">@T["Resize Mode"]</label>
+    <label asp-for="SelectedMode" class="ocat-label">@T["Resize mode"]</label>
     <div class="ocat-limited">
         <select asp-for="SelectedMode" asp-items="Model.AvailableResizeModes" class="form-select content-preview-select" asp-validation-class-for="SelectedMode" data-pad-value="@((int)ResizeMode.Pad)" data-box-pad-value="@((int)ResizeMode.BoxPad)"></select>
         <span asp-validation-for="SelectedMode"></span>
@@ -32,7 +32,7 @@
 </div>
 
 <div class="ocat-limited-wrapper media-profile-background-color-wrapper" asp-validation-class-for="BackgroundColor" style="@(Model.SelectedMode == ResizeMode.Pad || Model.SelectedMode == ResizeMode.BoxPad ? "" : "display: none;")">
-    <label asp-for="BackgroundColor" class="ocat-label">@T["Background Color"]</label>
+    <label asp-for="BackgroundColor" class="ocat-label">@T["Background color"]</label>
     <div class="ocat-limited">
         <input type="text" asp-for="BackgroundColor" class="form-control" />
         <span asp-validation-for="BackgroundColor"></span>
@@ -62,7 +62,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="AutoOrient" class="form-check-input" />
-            <label asp-for="AutoOrient" class="form-check-label">@T["Auto Orient"]</label>
+            <label asp-for="AutoOrient" class="form-check-label">@T["Auto orient"]</label>
         </div>
         <span class="hint">@T["Automatically orient the image based on EXIF metadata. Enabled by default."]</span>
     </div>

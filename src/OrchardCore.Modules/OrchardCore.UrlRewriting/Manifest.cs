@@ -6,5 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Enables URL rewriting for incoming requests.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/url-rewriting/",
     Category = "Infrastructure"
 )]

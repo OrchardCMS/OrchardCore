@@ -20,12 +20,12 @@ msgstr ""
 
 #: GraphQL/UserType.cs
 msgctxt "OrchardCore.Users.GraphQL.UserType"
-msgid "The email of the user."
+msgid "The ID of the user."
 msgstr ""
 
 #: GraphQL/UserType.cs
 msgctxt "OrchardCore.Users.GraphQL.UserType"
-msgid "The id of the user."
+msgid "The email of the user."
 msgstr ""
 
 #: GraphQL/UserType.cs
@@ -108,7 +108,7 @@ msgstr ""
 
 #: Services/UserService.cs
 msgctxt "OrchardCore.Users.Services.UserService"
-msgid "Passwords must have at least one non letter or digit character."
+msgid "Passwords must have at least one non-letter or digit character."
 msgstr ""
 
 #: Services/UserService.cs
@@ -133,7 +133,7 @@ msgstr ""
 
 #: Services/UserService.cs
 msgctxt "OrchardCore.Users.Services.UserService"
-msgid "The specified username/password couple is invalid."
+msgid "The specified username/password combination is invalid."
 msgstr ""
 
 #: Services/UserService.cs
@@ -159,7 +159,7 @@ msgstr ""
 #: Services/UserService.cs
 #, csharp-format
 msgctxt "OrchardCore.Users.Services.UserService"
-msgid "User name '{0}' is invalid, can only contain letters or digits."
+msgid "User name '{0}' is invalid and can only contain letters or digits."
 msgstr ""
 
 #: UsersPermissions.cs

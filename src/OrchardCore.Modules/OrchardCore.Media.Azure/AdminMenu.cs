@@ -21,7 +21,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Media"], S["Media"].PrefixPosition(), media => media
-                    .Add(S["Azure Blob Options"], S["Azure Blob Options"].PrefixPosition(), options => options
+                    .Add(S["Azure Blob options"], S["Azure Blob options"].PrefixPosition(), options => options
                         .Action("Options", "Admin", "OrchardCore.Media.Azure")
                         .Permission(Permissions.ViewAzureMediaOptions)
                         .LocalNav()

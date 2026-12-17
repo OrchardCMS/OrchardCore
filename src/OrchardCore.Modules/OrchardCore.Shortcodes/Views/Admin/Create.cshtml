@@ -1,4 +1,5 @@
 @model ShortcodeTemplateViewModel
+@using OrchardCore
 @using OrchardCore.DisplayManagement.Zones
 @inject IDisplayManager<ShortcodeDescriptor> ShortcodeDescriptorDisplayManager
 @{
@@ -29,7 +30,7 @@
 <script asp-src="~/OrchardCore.Shortcodes/Scripts/shortcode-templates.min.js" debug-src="~/OrchardCore.Shortcodes/Scripts/shortcode-templates.js" at="Foot"></script>
 
 <zone Name="Title">
-    <breadcrumb name="ShortcodesCreate" title="@T["Create Shortcode"]">
+    <breadcrumb name="ShortcodesCreate" title="@T["Create shortcode"]">
         <breadcrumb-item id="Shortcodes" action="Index" controller="Admin" area="OrchardCore.Shortcodes" permission="@ShortcodesPermissions.ManageShortcodeTemplates.Name">@T["Shortcodes"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -42,7 +43,7 @@
         <div id="shortcodePreview" style="display: none;">
             @{
                 var descriptor = new ShortcodeDescriptor();
-                var shape = await ShortcodeDescriptorDisplayManager.BuildDisplayAsync(descriptor, null, "SummaryAdmin");
+                var shape = await ShortcodeDescriptorDisplayManager.BuildDisplayAsync(descriptor, null, OrchardCoreConstants.DisplayType.SummaryAdmin);
                 shape.Properties["Actions"] = null;
                 @await DisplayAsync(shape)
             }

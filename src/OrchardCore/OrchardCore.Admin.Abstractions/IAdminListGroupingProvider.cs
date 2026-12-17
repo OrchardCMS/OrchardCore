@@ -16,7 +16,7 @@ public interface IAdminListGroupingProvider
     string Name { get; }
 
     /// <summary>
-    /// The localized label in the Group by menu.
+    /// The localized label of the provider in the menu of the Group button.
     /// </summary>
     LocalizedString DisplayName { get; }
 

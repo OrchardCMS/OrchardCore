@@ -388,7 +388,7 @@ You can access the `TagNames` property directly with the following accessor:
 
 ## Editing terms
 
-A term is not a content item of its own: it is stored in the content of its taxonomy. Its editor saves it in the taxonomy with a **Save Term** button, and the taxonomy is published from the taxonomy editor, with its **Publish** button. Saving a term of a draftable taxonomy saves a draft of the taxonomy, so the change isn't visible on the site until the taxonomy is published. When the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
+A term is not a content item of its own: it is stored in the content of its taxonomy. Its editor saves it in the taxonomy with a **Save term** button, and the taxonomy is published from the taxonomy editor, with its **Publish** button. Saving a term of a draftable taxonomy saves a draft of the taxonomy, so the change isn't visible on the site until the taxonomy is published. When the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
 
 The actions of the editor of a term are rendered by the `TermEditorActions` shape, which replaces the actions of a content item, such as **Publish** or **Delete**. Override `TermEditorActions.cshtml` to change them.
 
@@ -464,3 +464,13 @@ This video finds the content items of a term in Liquid templates and queries.
 
 <!-- video:taxonomies-query-content -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hwRD0KJ3e4o" title="Taxonomies in Code: Query Content Items by Term" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a blog with posts, categories, tags and a menu.
+
+<!-- video:build-a-blog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

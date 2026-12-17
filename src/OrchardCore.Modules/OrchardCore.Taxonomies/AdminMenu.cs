@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Taxonomy Filters"], S["Taxonomy Filters"].PrefixPosition(), filters => filters
+                .Add(S["Taxonomy filters"], S["Taxonomy filters"].PrefixPosition(), filters => filters
                     .AddClass("taxonomyfilters")
                     .Id("taxonomyfilters")
                     .Permission(Permissions.ManageTaxonomies)
