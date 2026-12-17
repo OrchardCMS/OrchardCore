@@ -21,7 +21,7 @@ public sealed class ValidationAdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["OpenID Connect"], S["OpenID Connect"].PrefixPosition(), openId => openId
-                    .Add(S["Token Validation"], S["Token Validation"].PrefixPosition(), validation => validation
+                    .Add(S["Token validation"], S["Token validation"].PrefixPosition(), validation => validation
                         .Action("Index", "ValidationConfiguration", "OrchardCore.OpenId")
                         .Permission(OpenIdPermissions.ManageValidationSettings)
                         .LocalNav()

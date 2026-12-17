@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Elasticsearch.ViewModels;
 
 namespace OrchardCore.Elasticsearch.Drivers;
@@ -10,13 +10,6 @@ namespace OrchardCore.Elasticsearch.Drivers;
 /// </summary>
 internal sealed class ElasticsearchQueryRunnerDisplayDriver : DisplayDriver<AdminQueryViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public ElasticsearchQueryRunnerDisplayDriver(IStringLocalizer<ElasticsearchQueryRunnerDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(AdminQueryViewModel model, BuildEditorContext context)
     {
         return Initialize<AdminQueryViewModel>("ElasticsearchQueryRunner_Edit", m =>
@@ -26,7 +19,7 @@ internal sealed class ElasticsearchQueryRunnerDisplayDriver : DisplayDriver<Admi
             m.Parameters = model.Parameters;
             m.Indexes = model.Indexes;
             m.MatchAllQuery = model.MatchAllQuery;
-        }).Location(l => l.Zone("Content", "1").Card(S["Query"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(ElasticsearchLocalizationSources.Query, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AdminQueryViewModel model, UpdateEditorContext context)

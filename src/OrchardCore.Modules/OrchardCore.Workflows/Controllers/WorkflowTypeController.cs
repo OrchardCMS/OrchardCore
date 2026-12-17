@@ -500,7 +500,7 @@ public sealed class WorkflowTypeController : Controller
 
         var packageName = itemIds.Length == 1
             ? workflowTypes.FirstOrDefault().Name
-            : S["Workflow Types"];
+            : S["Workflow types"];
 
         return new PhysicalFileResult(archiveFileName, MediaTypeNames.Application.Zip)
         {

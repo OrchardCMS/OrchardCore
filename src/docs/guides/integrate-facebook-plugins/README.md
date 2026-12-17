@@ -22,9 +22,9 @@ Create a new application at <https://developers.facebook.com/apps/> and copy the
 
 ## Add the Facebook Quote widget to Footer Layer
 
-Navigate to <https://localhost:5001/OrchardCore.Layers/Admin/Index>. At the Footer Zone Press Add Widget and Select `Facebook Quote` from the list.
+Navigate to <https://localhost:5001/OrchardCore.Layers/Admin/Index>. At the Footer Zone Press Add widget and Select `Facebook Quote` from the list.
 
-![The Widgets and Layers page, with the Add Widget menu of the Footer zone open.](images/add-meta-widget.webp)
+![The Widgets and Layers page, with the Add widget menu of the Footer zone open.](images/add-meta-widget.webp)
 
 Give a title and publish the widget.
 

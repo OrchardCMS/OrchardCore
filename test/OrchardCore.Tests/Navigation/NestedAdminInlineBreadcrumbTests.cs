@@ -54,20 +54,20 @@ public class NestedAdminInlineBreadcrumbTests
         });
 
         var menuLink = $"Admin/AdminMenu/Node/List?id={menu.Id}";
-        var nodesTitle = $"Edit Nodes for '{EscapedName}'";
+        var nodesTitle = $"Edit nodes for '{EscapedName}'";
 
         await AssertPageAsync(context, $"Admin/AdminMenu/Edit/{menu.Id}", showBreadcrumb,
-            "breadcrumb-admin-menus-edit", $"Edit Admin Menu: {EscapedName}",
-            ("Admin Menus", "Admin/AdminMenu/List"));
+            "breadcrumb-admin-menus-edit", $"Edit admin menu: {EscapedName}",
+            ("Admin menus", "Admin/AdminMenu/List"));
         await AssertPageAsync(context, menuLink, showBreadcrumb,
             "breadcrumb-admin-menus-nodes", nodesTitle,
-            ("Admin Menus", "Admin/AdminMenu/List"));
+            ("Admin menus", "Admin/AdminMenu/List"));
         await AssertPageAsync(context, $"Admin/AdminMenu/Node/Create?id={menu.Id}&type=LinkAdminNode", showBreadcrumb,
-            "breadcrumb-admin-menus-node-create", "Create Node",
-            ("Admin Menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
+            "breadcrumb-admin-menus-node-create", "Create node",
+            ("Admin menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
         await AssertPageAsync(context, $"Admin/AdminMenu/Node/Edit?id={menu.Id}&treeNodeId={node.UniqueId}", showBreadcrumb,
-            "breadcrumb-admin-menus-node-edit", "Edit Node",
-            ("Admin Menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
+            "breadcrumb-admin-menus-node-edit", "Edit node",
+            ("Admin menus", "Admin/AdminMenu/List"), (nodesTitle, menuLink));
     }
 
     [Theory]
@@ -109,7 +109,7 @@ public class NestedAdminInlineBreadcrumbTests
         };
 
         // The parameterless constructor sets the untranslated title. The step pages translate it with the step type as the context.
-        Assert.Equal("Custom File", step.Title.Value);
+        Assert.Equal("Custom file", step.Title.Value);
 
         var plan = new DeploymentPlan { Name = EscapedName, DeploymentSteps = [step] };
         await context.UsingTenantScopeAsync(async scope =>
@@ -121,11 +121,11 @@ public class NestedAdminInlineBreadcrumbTests
         var planLink = canExport ? $"Admin/DeploymentPlan/Display/{plan.Id}" : null;
 
         await AssertPageAsync(context, $"Admin/DeploymentPlan/{plan.Id}/Step/Create?type=CustomFileDeploymentStep", showBreadcrumb,
-            "breadcrumb-deployment-steps-create", "Custom File",
-            ("Deployment Plans", listLink), (EscapedName, planLink));
+            "breadcrumb-deployment-steps-create", "Custom file",
+            ("Deployment plans", listLink), (EscapedName, planLink));
         await AssertPageAsync(context, $"Admin/DeploymentPlan/{plan.Id}/Step/{step.Id}/Edit", showBreadcrumb,
-            "breadcrumb-deployment-steps-edit", "Custom File",
-            ("Deployment Plans", listLink), (EscapedName, planLink));
+            "breadcrumb-deployment-steps-edit", "Custom file",
+            ("Deployment plans", listLink), (EscapedName, planLink));
     }
 
     [Theory]
@@ -198,16 +198,16 @@ public class NestedAdminInlineBreadcrumbTests
         var sitemapLink = $"Admin/Sitemaps/Display/{sitemap.SitemapId}";
 
         await AssertPageAsync(context, $"Admin/SitemapSource/Create/{sitemap.SitemapId}/CustomPathSitemapSource", showBreadcrumb,
-            "breadcrumb-sitemaps-source-create", "Create Sitemap Source",
+            "breadcrumb-sitemaps-source-create", "Create sitemap source",
             ("Sitemaps", "Admin/Sitemaps/List"), (EscapedName, sitemapLink));
         await AssertPageAsync(context, $"Admin/SitemapSource/Edit/{sitemap.SitemapId}/{source.Id}", showBreadcrumb,
-            "breadcrumb-sitemaps-source-edit", "Edit Sitemap Source",
+            "breadcrumb-sitemaps-source-edit", "Edit sitemap source",
             ("Sitemaps", "Admin/Sitemaps/List"), (EscapedName, sitemapLink));
         await AssertPageAsync(context, "Admin/SitemapIndexes/Create", showBreadcrumb,
-            "breadcrumb-sitemap-indexes-create", "Create Sitemap Index",
-            ("Sitemap Indexes", "Admin/SitemapIndexes/List"));
+            "breadcrumb-sitemap-indexes-create", "Create sitemap index",
+            ("Sitemap indexes", "Admin/SitemapIndexes/List"));
         await AssertPageAsync(context, "Admin/SitemapsCache/List", showBreadcrumb,
-            "breadcrumb-sitemap-cache", "Sitemaps Cache");
+            "breadcrumb-sitemap-cache", "Sitemaps cache");
     }
 
     [Theory]
@@ -244,17 +244,17 @@ public class NestedAdminInlineBreadcrumbTests
             "Admin/Layers/Rules/Create?type=BooleanCondition&conditionGroupId=breadcrumb-rule", "name", EscapedName);
         var editLink = QueryHelpers.AddQueryString(
             "Admin/Layers/Rules/Edit?conditionId=breadcrumb-condition", "name", EscapedName);
-        var layerTitle = $"Edit Layer - {EscapedName}";
+        var layerTitle = $"Edit layer - {EscapedName}";
 
         await AssertPageAsync(context, layerLink, showBreadcrumb,
             "breadcrumb-layers-edit", layerTitle,
-            ("Widgets and Layers", "Admin/Layers"));
+            ("Widgets and layers", "Admin/Layers"));
         await AssertPageAsync(context, createLink, showBreadcrumb,
-            "breadcrumb-layers-rule-create", "Create Rule",
-            ("Widgets and Layers", "Admin/Layers"), (layerTitle, layerLink));
+            "breadcrumb-layers-rule-create", "Create rule",
+            ("Widgets and layers", "Admin/Layers"), (layerTitle, layerLink));
         await AssertPageAsync(context, editLink, showBreadcrumb,
-            "breadcrumb-layers-rule-edit", "Edit Rule",
-            ("Widgets and Layers", "Admin/Layers"), (layerTitle, layerLink));
+            "breadcrumb-layers-rule-edit", "Edit rule",
+            ("Widgets and layers", "Admin/Layers"), (layerTitle, layerLink));
     }
 
     [Theory]
@@ -284,11 +284,11 @@ public class NestedAdminInlineBreadcrumbTests
         var policyLink = $"Admin/RateLimits/Edit/{policy.PolicyId}";
 
         await AssertPageAsync(context, $"Admin/RateLimits/Limiter/Create/{policy.PolicyId}?id=FixedWindow", showBreadcrumb,
-            "breadcrumb-rate-limits-limiter-create", "Add 'Fixed window' Limiter",
-            ("Rate Limit Policies", "Admin/RateLimits"), (EscapedName, policyLink));
+            "breadcrumb-rate-limits-limiter-create", "Add 'Fixed window' limiter",
+            ("Rate limit policies", "Admin/RateLimits"), (EscapedName, policyLink));
         await AssertPageAsync(context, $"Admin/RateLimits/Limiter/Edit/{policy.PolicyId}/{limiter.Id}", showBreadcrumb,
-            "breadcrumb-rate-limits-limiter-edit", "Edit 'Fixed window' Limiter",
-            ("Rate Limit Policies", "Admin/RateLimits"), (EscapedName, policyLink));
+            "breadcrumb-rate-limits-limiter-edit", "Edit 'Fixed window' limiter",
+            ("Rate limit policies", "Admin/RateLimits"), (EscapedName, policyLink));
     }
 
     [Theory]
@@ -302,12 +302,12 @@ public class NestedAdminInlineBreadcrumbTests
         await SetShowBreadcrumbAsync(context, showBreadcrumb);
 
         await AssertPageAsync(context, "Admin/Deployment/RemoteInstance/Create", showBreadcrumb,
-            "breadcrumb-remote-instances-create", "Create Remote Instance",
-            ("Remote Instances", "Admin/Deployment/RemoteInstance/Index"));
+            "breadcrumb-remote-instances-create", "Create remote instance",
+            ("Remote instances", "Admin/Deployment/RemoteInstance/Index"));
         await AssertPageAsync(context, "Admin/Deployment/RemoteClient/Index", showBreadcrumb,
-            "breadcrumb-remote-clients", "Remote Clients");
+            "breadcrumb-remote-clients", "Remote clients");
         await AssertPageAsync(context, "Admin/Deployment/RemoteInstance/Index", showBreadcrumb,
-            "breadcrumb-remote-instances", "Remote Instances");
+            "breadcrumb-remote-instances", "Remote instances");
     }
 
     private static async Task EnableFeaturesAsync(SiteContext context, params string[] featureIds)

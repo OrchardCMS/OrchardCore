@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.Admin.Models;
 using OrchardCore.Admin.ViewModels;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Options;
 using OrchardCore.Settings;
@@ -19,18 +19,14 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
     private readonly IAuthorizationService _authorizationService;
     private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
 
-    internal readonly IStringLocalizer S;
-
     public AdminSiteSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IOptionsUpdateNotifier optionsUpdateNotifier,
-        IStringLocalizer<AdminSiteSettingsDisplayDriver> stringLocalizer)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _optionsUpdateNotifier = optionsUpdateNotifier;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -47,13 +43,13 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
 
         return Combine(
             Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit", PopulateViewModel, settings)
-                .Location(l => l.Zone("Content", "3").Card(S["Appearance"], "10"))
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Appearance, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit__Navigation", PopulateViewModel, settings)
-                .Location(l => l.Zone("Content", "3").Card(S["Navigation"], "20"))
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Navigation, "20"))
                 .OnGroup(SettingsGroupId),
             Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit__Lists", PopulateViewModel, settings)
-                .Location(l => l.Zone("Content", "3").Card(S["Lists"], "30"))
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Lists, "30"))
                 .OnGroup(SettingsGroupId));
     }
 
@@ -98,6 +94,14 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         settings.ActionsLayout = actionsLayout;
         settings.AllowUserListLayoutSelection = model.AllowUserListLayoutSelection;
 
+        if (settings.SuccessNotificationDismissalSeconds != model.SuccessNotificationDismissalSeconds)
+        {
+            // Refreshes IOptionsMonitor<NotifierOptions> once this shell scope commits.
+            _optionsUpdateNotifier.RequestUpdate<NotifierOptions>();
+        }
+
+        settings.SuccessNotificationDismissalSeconds = model.SuccessNotificationDismissalSeconds;
+
         return await EditAsync(site, settings, context);
     }
 
@@ -113,5 +117,6 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         model.ListLayout = settings.ListLayout;
         model.ActionsLayout = settings.ActionsLayout;
         model.AllowUserListLayoutSelection = settings.AllowUserListLayoutSelection;
+        model.SuccessNotificationDismissalSeconds = settings.SuccessNotificationDismissalSeconds;
     }
 }

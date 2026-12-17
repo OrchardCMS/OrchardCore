@@ -73,7 +73,7 @@ public static class MoveMediaEndpoint
 
         if (await mediaFileStore.GetFileInfoAsync(newPath) != null)
         {
-            return httpContext.ApiValidationProblem(detail: localizer["Cannot move media because a file already exists with the same name"]);
+            return httpContext.ApiValidationProblem(detail: localizer["Cannot move media because a file already exists with the same name."]);
         }
 
         await mediaFileStore.MoveFileAsync(oldPath, newPath);

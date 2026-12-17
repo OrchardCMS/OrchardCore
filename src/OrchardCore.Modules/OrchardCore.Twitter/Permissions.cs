@@ -7,7 +7,7 @@ public sealed class Permissions : IPermissionProvider
 {
     public static readonly Permission ManageTwitter = new("ManageTwitter", LocalizationSource.Create<Permissions>("Manage X (Twitter) settings"));
 
-    public static readonly Permission ManageTwitterSignin = new("ManageTwitterSignin", LocalizationSource.Create<Permissions>("Manage Sign in with X (Twitter) settings"));
+    public static readonly Permission ManageTwitterSignin = new("ManageTwitterSignin", LocalizationSource.Create<Permissions>("Manage sign in with X (Twitter) settings"));
 
     private readonly IEnumerable<Permission> _allPermissions =
     [

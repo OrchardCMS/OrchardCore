@@ -8,12 +8,12 @@ msgstr ""
 
 #: ViewModels/TwitterSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "API key is required"
+msgid "API key is required."
 msgstr ""
 
 #: ViewModels/TwitterSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Access token is required"
+msgid "Access token is required."
 msgstr ""
 
 #: Signin/ViewModels/TwitterSigninSettingsViewModel.cs
@@ -43,7 +43,7 @@ msgstr ""
 
 #: AdminMenuSignin.cs
 msgctxt "OrchardCore.Twitter.AdminMenuSignIn"
-msgid "Sign In with X (Twitter)"
+msgid "Sign in with X (Twitter)"
 msgstr ""
 
 #: Drivers/TwitterSecretMigrationDisplayDriver.cs
@@ -68,17 +68,7 @@ msgstr ""
 
 #: Drivers/TwitterSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Twitter.Drivers.TwitterSecretMigrationDisplayDriver"
-msgid "X (Twitter): Access token secret"
-msgstr ""
-
-#: Drivers/TwitterSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Twitter.Drivers.TwitterSettingsDisplayDriver"
-msgid "API credentials"
-msgstr ""
-
-#: Permissions.cs
-msgctxt "OrchardCore.Twitter.Permissions"
-msgid "Manage Sign in with X (Twitter) settings"
+msgid "X (Twitter): access token secret"
 msgstr ""
 
 #: Permissions.cs
@@ -86,28 +76,40 @@ msgctxt "OrchardCore.Twitter.Permissions"
 msgid "Manage X (Twitter) settings"
 msgstr ""
 
-#: Services/TwitterSettingsService.cs
-msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "Access Token Secret is required"
+#: Permissions.cs
+msgctxt "OrchardCore.Twitter.Permissions"
+msgid "Manage sign in with X (Twitter) settings"
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "Access Token is required"
+msgid "Access Token is required."
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "ConsumerKey is required"
+msgid "ConsumerKey is required."
 msgstr ""
 
 #: Services/TwitterSettingsService.cs
 msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
-msgid "ConsumerSecret is required"
+msgid "ConsumerSecret is required."
 msgstr ""
 
-#: Signin/Drivers/TwitterSigninSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Twitter.Signin.Drivers.TwitterSigninSettingsDisplayDriver"
+#: Services/TwitterSettingsService.cs
+msgctxt "OrchardCore.Twitter.Services.TwitterSettingsService"
+msgid "The access token secret is required."
+msgstr ""
+
+#. Card name.
+#: TwitterLocalizationSources.cs
+msgctxt "OrchardCore.Twitter.TwitterLocalizationSources"
+msgid "API credentials"
+msgstr ""
+
+#. Card name.
+#: TwitterLocalizationSources.cs
+msgctxt "OrchardCore.Twitter.TwitterLocalizationSources"
 msgid "Sign in"
 msgstr ""
 
@@ -153,32 +155,32 @@ msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "Access Token"
+msgid "Access token"
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "Access Token Secret"
+msgid "Access token secret"
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The API key defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The API key defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The API secret defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The API secret defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The Access Token Secret in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The access token defined in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
 msgctxt "OrchardCore.Twitter.Views.TwitterSettings.Edit"
-msgid "The Access Token defined in the Keys and tokens tab of X (Twitter) app dashboard."
+msgid "The access token secret in the 'Keys and tokens' tab of the X (Twitter) app dashboard."
 msgstr ""
 
 #: Views/TwitterSettings.Edit.cshtml
