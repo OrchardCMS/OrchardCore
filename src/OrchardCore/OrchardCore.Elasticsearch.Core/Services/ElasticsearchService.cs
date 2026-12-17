@@ -104,13 +104,7 @@ public class ElasticsearchService : ISearchService
 
             if (searchType == ElasticsearchConstants.CustomSearchType)
             {
-                var tokenizedContent = string.IsNullOrWhiteSpace(queryMetadata.DefaultQuery)
-                    ? "{}"
-                    : await _liquidTemplateManager.RenderStringAsync(queryMetadata.DefaultQuery, _javaScriptEncoder,
-                    new Dictionary<string, FluidValue>()
-                    {
-                        ["term"] = StringValue.Create(term),
-                    });
+                var tokenizedContent = string.IsNullOrWhiteSpace(queryMetadata.DefaultQuery) ? "{}" : await _liquidTemplateManager.RenderStringAsync(queryMetadata.DefaultQuery, _javaScriptEncoder, new Dictionary<string, FluidValue>() { ["term"] = StringValue.Create(term), });
 
                 try
                 {

@@ -18,18 +18,18 @@ public class ShapePagerTag
         "PreviousClass",
         "NextClass",
         "TagName",
-        "ItemTagName"
+        "ItemTagName",
     ];
 
-    public static async ValueTask<Completion> WriteToAsync(ValueTuple<Expression, IReadOnlyList<FilterArgument>> arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync((Expression First, IReadOnlyList<FilterArgument> Second) arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
-        var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context) as dynamic;
+        var objectValue = (await arguments.First.EvaluateAsync(context)).ToObjectValue(context) as dynamic;
 
         if (objectValue is Shape shape)
         {
             if (shape.Metadata.Type == "PagerSlim")
             {
-                foreach (var argument in arguments.Item2)
+                foreach (var argument in arguments.Second)
                 {
                     var propertyName = argument.Name.ToPascalCaseUnderscore();
 
@@ -40,7 +40,7 @@ public class ShapePagerTag
                 }
             }
 
-            var expressions = new NamedExpressionList(arguments.Item2);
+            var expressions = new NamedExpressionList(arguments.Second);
 
             if (shape.Metadata.Type == "PagerSlim" || shape.Metadata.Type == "Pager")
             {

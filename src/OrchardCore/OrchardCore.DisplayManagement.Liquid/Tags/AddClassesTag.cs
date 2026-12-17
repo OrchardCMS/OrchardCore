@@ -7,13 +7,13 @@ namespace OrchardCore.DisplayManagement.Liquid.Tags;
 
 public class AddClassesTag
 {
-    public static async ValueTask<Completion> WriteToAsync(ValueTuple<Expression, Expression> arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync((Expression First, Expression Second) arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
-        var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
+        var objectValue = (await arguments.First.EvaluateAsync(context)).ToObjectValue(context);
 
         if (objectValue is IShape shape)
         {
-            var classes = await arguments.Item2.EvaluateAsync(context);
+            var classes = await arguments.Second.EvaluateAsync(context);
 
             if (classes.Type == FluidValues.String)
             {

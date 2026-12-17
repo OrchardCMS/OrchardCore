@@ -19,9 +19,7 @@ internal static class BclCalendars
             CalendarName.Hijri => CalendarSystem.IslamicBcl,
             CalendarName.Gregorian => CalendarSystem.Iso,
             CalendarName.Julian => CalendarSystem.Julian,
-            CalendarName.Persian => CultureInfo.CurrentUICulture.Calendar.IsLeapYear(1)
-            ? CalendarSystem.PersianSimple
-            : CalendarSystem.PersianAstronomical,
+            CalendarName.Persian => CultureInfo.CurrentUICulture.Calendar.IsLeapYear(1) ? CalendarSystem.PersianSimple : CalendarSystem.PersianAstronomical,
             CalendarName.UmAlQura => CalendarSystem.UmAlQura,
             _ => throw new NotSupportedException($"The calendar is not supported."),
         };

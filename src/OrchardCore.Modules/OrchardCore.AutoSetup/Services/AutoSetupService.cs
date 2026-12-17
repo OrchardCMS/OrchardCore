@@ -27,7 +27,7 @@ public class AutoSetupService : IAutoSetupService
         _logger = logger;
     }
 
-    public async Task<(SetupContext, bool)> SetupTenantAsync(TenantSetupOptions setupOptions, ShellSettings shellSettings)
+    public async Task<(SetupContext Context, bool Success)> SetupTenantAsync(TenantSetupOptions setupOptions, ShellSettings shellSettings)
     {
         var setupContext = await GetSetupContextAsync(setupOptions, shellSettings);
 

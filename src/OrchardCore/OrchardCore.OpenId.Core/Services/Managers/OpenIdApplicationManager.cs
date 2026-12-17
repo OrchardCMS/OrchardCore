@@ -39,9 +39,7 @@ public class OpenIdApplicationManager<TApplication> : OpenIddictApplicationManag
             throw new ArgumentException("The identifier cannot be null or empty.", nameof(identifier));
         }
 
-        return Store is IOpenIdApplicationStore<TApplication> store ?
-            store.FindByPhysicalIdAsync(identifier, cancellationToken) :
-            Store.FindByIdAsync(identifier, cancellationToken);
+        return Store is IOpenIdApplicationStore<TApplication> store ? store.FindByPhysicalIdAsync(identifier, cancellationToken) : Store.FindByIdAsync(identifier, cancellationToken);
     }
 
     /// <summary>
@@ -57,9 +55,7 @@ public class OpenIdApplicationManager<TApplication> : OpenIddictApplicationManag
     {
         ArgumentNullException.ThrowIfNull(application);
 
-        return Store is IOpenIdApplicationStore<TApplication> store ?
-            store.GetPhysicalIdAsync(application, cancellationToken) :
-            Store.GetIdAsync(application, cancellationToken);
+        return Store is IOpenIdApplicationStore<TApplication> store ? store.GetPhysicalIdAsync(application, cancellationToken) : Store.GetIdAsync(application, cancellationToken);
     }
 
     public virtual async ValueTask<ImmutableArray<string>> GetRolesAsync(

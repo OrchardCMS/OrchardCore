@@ -24,9 +24,7 @@ public sealed class DateEditorDriver : ContentPartDisplayDriver<CommonPart>
         {
             return Initialize<DateEditorViewModel>("CommonPart_Edit__Date", async model =>
             {
-                model.LocalDateTime = part.ContentItem.CreatedUtc.HasValue
-                ? (await _localClock.ConvertToLocalAsync(part.ContentItem.CreatedUtc.Value)).DateTime
-                : null;
+                model.LocalDateTime = part.ContentItem.CreatedUtc.HasValue ? (await _localClock.ConvertToLocalAsync(part.ContentItem.CreatedUtc.Value)).DateTime : null;
             });
         }
 

@@ -61,11 +61,6 @@ public sealed class ActivityProvidedValuesTests
             => Outcome("Done");
 
         public IEnumerable<ActivityProvidedValue> GetProvidedValues()
-            => _declare
-                ? [
-                    new ActivityProvidedValue { Source = WorkflowValueSource.Input, Name = "Owner", TypeName = "contentItem", Description = new LocalizationSource("From the activity.") },
-                    new ActivityProvidedValue { Source = WorkflowValueSource.Output, Name = "Result" },
-                ]
-                : [];
+            => _declare ? [ new ActivityProvidedValue { Source = WorkflowValueSource.Input, Name = "Owner", TypeName = "contentItem", Description = new LocalizationSource("From the activity.") }, new ActivityProvidedValue { Source = WorkflowValueSource.Output, Name = "Result" }, ] : [];
     }
 }

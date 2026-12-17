@@ -73,9 +73,7 @@ public static class SendCode
         ILiquidTemplateManager liquidTemplateManager,
         HtmlEncoder htmlEncoder)
     {
-        var message = string.IsNullOrWhiteSpace(settings.Subject)
-        ? EmailAuthenticatorLoginSettings.DefaultSubject
-        : settings.Subject;
+        var message = string.IsNullOrWhiteSpace(settings.Subject) ? EmailAuthenticatorLoginSettings.DefaultSubject : settings.Subject;
 
         return GetContentAsync(message, user, code, liquidTemplateManager, htmlEncoder);
     }
@@ -87,9 +85,7 @@ public static class SendCode
         ILiquidTemplateManager liquidTemplateManager,
         HtmlEncoder htmlEncoder)
     {
-        var message = string.IsNullOrWhiteSpace(settings.Body)
-        ? EmailAuthenticatorLoginSettings.DefaultBody
-        : settings.Body;
+        var message = string.IsNullOrWhiteSpace(settings.Body) ? EmailAuthenticatorLoginSettings.DefaultBody : settings.Body;
 
         return GetContentAsync(message, user, code, liquidTemplateManager, htmlEncoder);
     }

@@ -393,9 +393,7 @@ public sealed class AzureAISearchIndexManager : IIndexManager
         {
             return new SearchableField(indexMap.AzureFieldKey, collection: indexMap.IsCollection)
             {
-                AnalyzerName = !string.IsNullOrEmpty(analyzerName)
-                ? analyzerName
-                : AzureAISearchDefaultOptions.DefaultAnalyzer,
+                AnalyzerName = !string.IsNullOrEmpty(analyzerName) ? analyzerName : AzureAISearchDefaultOptions.DefaultAnalyzer,
                 IsKey = indexMap.IsKey,
                 IsFilterable = indexMap.IsFilterable,
                 IsSortable = indexMap.IsSortable,
@@ -457,6 +455,6 @@ public sealed class AzureAISearchIndexManager : IIndexManager
             Types.Text => SearchFieldDataType.String,
             Types.Complex => SearchFieldDataType.Complex,
             Types.Vector => SearchFieldDataType.Single,
-            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search")
+            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search"),
         };
 }

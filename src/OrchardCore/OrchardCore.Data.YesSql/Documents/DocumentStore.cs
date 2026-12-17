@@ -42,7 +42,7 @@ public class DocumentStore : IDocumentStore
     }
 
     /// <inheritdoc />
-    public async Task<(bool, T)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new()
+    public async Task<(bool Cacheable, T Document)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new()
     {
         if (_loaded.TryGetValue(typeof(T), out var loaded))
         {

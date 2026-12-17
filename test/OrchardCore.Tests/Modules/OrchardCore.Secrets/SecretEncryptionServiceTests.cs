@@ -25,7 +25,7 @@ public class SecretEncryptionServiceTests
         manager.Setup(m => m.GetSecretAsync("key")).ReturnsAsync(key);
         _service = new SecretEncryptionService(manager.Object,
             [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
-                new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>())]);
+                new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),]);
     }
 
     [Fact]

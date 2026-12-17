@@ -36,7 +36,7 @@ public class AzureKeyVaultSecretStoreTests
         new(_client.Object, tenant, prefix,
             [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
                 new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
-                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>())],
+                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),],
             NullLogger<AzureKeyVaultSecretStore>.Instance);
 
     [Fact]

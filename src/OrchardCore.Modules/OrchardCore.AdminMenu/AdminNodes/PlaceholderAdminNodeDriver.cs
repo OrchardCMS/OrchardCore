@@ -66,9 +66,7 @@ public sealed class PlaceholderAdminNodeDriver : DisplayDriver<MenuItem, Placeho
         treeNode.IconClass = model.IconClass;
 
         var selectedPermissions =
-            model.SelectedPermissionNames == null
-            ? []
-            : model.SelectedPermissionNames.Split(',', StringSplitOptions.RemoveEmptyEntries);
+            model.SelectedPermissionNames == null ? [] : model.SelectedPermissionNames.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
         var permissions = await _permissionService.FindByNamesAsync(selectedPermissions);
         treeNode.PermissionNames = permissions.Select(p => p.Name).ToArray();

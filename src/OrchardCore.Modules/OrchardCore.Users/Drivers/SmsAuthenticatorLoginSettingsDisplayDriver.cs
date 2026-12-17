@@ -34,9 +34,7 @@ public sealed class SmsAuthenticatorLoginSettingsDisplayDriver : SiteDisplayDriv
     {
         return Initialize<SmsAuthenticatorLoginSettings>("SmsAuthenticatorLoginSettings_Edit", model =>
         {
-            model.Body = string.IsNullOrWhiteSpace(settings.Body)
-            ? EmailAuthenticatorLoginSettings.DefaultBody
-            : settings.Body;
+            model.Body = string.IsNullOrWhiteSpace(settings.Body) ? EmailAuthenticatorLoginSettings.DefaultBody : settings.Body;
         }).Location(l => l.Zone("Content", "15").Tab(UsersLocalizationSources.TwoFactorAuthentication).Card(UsersLocalizationSources.SmsAuthenticator, "50"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
         .OnGroup(SettingsGroupId);

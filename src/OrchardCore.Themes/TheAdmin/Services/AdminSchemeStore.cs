@@ -44,7 +44,7 @@ public sealed partial class AdminSchemeStore
     public async Task<IReadOnlyList<AdminScheme>> ListAsync()
         => [.. (await GetAsync()).Schemes.Values
             .OrderBy(scheme => scheme.Position)
-            .ThenBy(scheme => scheme.Name, StringComparer.CurrentCultureIgnoreCase)];
+            .ThenBy(scheme => scheme.Name, StringComparer.CurrentCultureIgnoreCase),];
 
     /// <summary>
     /// The scheme with the given id, or <see langword="null"/>.

@@ -988,7 +988,7 @@ public class ShapeFactoryGenerator : IIncrementalGenerator
                 sb.AppendLine($"        public static global::System.Threading.Tasks.ValueTask<global::OrchardCore.DisplayManagement.IShape> InterceptCreateAsync(this global::OrchardCore.DisplayManagement.IShapeFactory factory, string shapeType, global::System.Func<{modelTypeName}, {funcStateType}, global::System.Threading.Tasks.ValueTask> initializeAsync, {funcStateType} state)");
                 sb.AppendLine("            => factory.CreateAsync(");
                 sb.AppendLine("                shapeType,");
-                sb.AppendLine("                static state => ShapeFactory(state.initializeAsync, state.state),");
+                sb.AppendLine("                static state => ShapeFactory(state.InitializeAsync, state.state),");
                 sb.AppendLine("                (initializeAsync, state));");
                 sb.AppendLine();
                 sb.AppendLine($"        private static global::System.Threading.Tasks.ValueTask<global::OrchardCore.DisplayManagement.IShape> ShapeFactory(global::System.Func<{modelTypeName}, {funcStateType}, global::System.Threading.Tasks.ValueTask> initializeAsync, {funcStateType} state)");

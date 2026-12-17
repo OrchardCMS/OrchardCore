@@ -98,9 +98,7 @@ public sealed class AzureAIClientFactory : IDisposable
         => _optionsChangeRegistration.Dispose();
 
     private static ManagedIdentityCredential GetManagedIdentityCredential(AzureAISearchDefaultOptions defaultOptions)
-        => !string.IsNullOrEmpty(defaultOptions.IdentityClientId)
-        ? new(ManagedIdentityId.FromUserAssignedClientId(defaultOptions.IdentityClientId))
-        : new(ManagedIdentityId.SystemAssigned);
+        => !string.IsNullOrEmpty(defaultOptions.IdentityClientId) ? new(ManagedIdentityId.FromUserAssignedClientId(defaultOptions.IdentityClientId)) : new(ManagedIdentityId.SystemAssigned);
 
     private void ResetClients()
     {

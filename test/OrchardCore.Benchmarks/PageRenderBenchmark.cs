@@ -73,9 +73,7 @@ public class PageRenderBenchmark
             {
                 var type = activity.GetTagItem("orchardcore.shape.type")?.ToString() ?? "?";
                 var binding = activity.GetTagItem("orchardcore.shape.binding")?.ToString() ?? "(no binding: cached or wrapper only)";
-                var engine = binding.EndsWith(".cshtml", StringComparison.OrdinalIgnoreCase) ? "razor"
-                    : binding.EndsWith(".liquid", StringComparison.OrdinalIgnoreCase) ? "liquid"
-                    : binding.Contains("::") ? "code" : binding;
+                var engine = binding.EndsWith(".cshtml", StringComparison.OrdinalIgnoreCase) ? "razor" : binding.EndsWith(".liquid", StringComparison.OrdinalIgnoreCase) ? "liquid" : binding.Contains("::") ? "code" : binding;
 
                 lock (bindings)
                 {

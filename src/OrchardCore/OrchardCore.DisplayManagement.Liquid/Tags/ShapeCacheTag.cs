@@ -8,13 +8,13 @@ public class ShapeCacheTag
 {
     private static readonly char[] s_separators = [',', ' '];
 
-    public static async ValueTask<Completion> WriteToAsync(ValueTuple<Expression, IReadOnlyList<FilterArgument>> arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync((Expression First, IReadOnlyList<FilterArgument> Second) arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
-        var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
+        var objectValue = (await arguments.First.EvaluateAsync(context)).ToObjectValue(context);
 
         if (objectValue is IShape shape)
         {
-            var expressions = new NamedExpressionList(arguments.Item2);
+            var expressions = new NamedExpressionList(arguments.Second);
 
             var metadata = shape.Metadata;
 

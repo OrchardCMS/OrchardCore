@@ -62,9 +62,7 @@ public sealed class QueryApiController : ControllerBase
             parameters = await reader.ReadToEndAsync();
         }
 
-        var queryParameters = !string.IsNullOrEmpty(parameters) ?
-            JConvert.DeserializeObject<Dictionary<string, object>>(parameters)
-            : [];
+        var queryParameters = !string.IsNullOrEmpty(parameters) ? JConvert.DeserializeObject<Dictionary<string, object>>(parameters) : [];
 
         var result = await _queryManager.ExecuteQueryAsync(query, queryParameters);
 

@@ -204,17 +204,7 @@ public sealed class TemplateSourceController : Controller
             .ToList();
 
         // The templates of a scope not in use, e.g. a theme that is not active, can't be cloned or reset.
-        options.BulkActions = currentScope?.IsInUse != false
-            ?
-            [
-                new SelectListItem(S["Clone"], nameof(SourceTemplatesBulkAction.Clone)),
-                new SelectListItem(S["Reset"], nameof(SourceTemplatesBulkAction.Reset)),
-                new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SourceTemplatesBulkAction.Remove)),
-            ]
-            :
-            [
-                new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SourceTemplatesBulkAction.Remove)),
-            ];
+        options.BulkActions = currentScope?.IsInUse != false ? [ new SelectListItem(S["Clone"], nameof(SourceTemplatesBulkAction.Clone)), new SelectListItem(S["Reset"], nameof(SourceTemplatesBulkAction.Reset)), new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SourceTemplatesBulkAction.Remove)), ] : [ new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SourceTemplatesBulkAction.Remove)), ];
 
         var search = await _shapeFactory.CreateAsync(AdminListConstants.SearchShapeType, Arguments.From(new
         {

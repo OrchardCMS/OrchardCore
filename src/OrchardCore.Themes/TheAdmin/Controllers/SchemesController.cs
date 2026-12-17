@@ -66,7 +66,7 @@ public sealed class SchemesController : Controller
                 {
                     Scheme = scheme,
                     IsDefault = string.Equals(scheme.Id, defaultId, StringComparison.Ordinal),
-                })],
+                }),],
             },
         });
     }

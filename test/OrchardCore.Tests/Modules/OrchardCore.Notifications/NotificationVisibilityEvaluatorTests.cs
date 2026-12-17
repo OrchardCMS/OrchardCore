@@ -69,7 +69,7 @@ public class NotificationVisibilityEvaluatorTests
                 {
                     c.Restrict();
                 }
-            })],
+            }),],
             NullLogger<NotificationVisibilityEvaluator>.Instance);
 
         var visible = await evaluator.FilterAsync(

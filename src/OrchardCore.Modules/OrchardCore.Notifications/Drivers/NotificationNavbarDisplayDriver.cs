@@ -73,9 +73,7 @@ public sealed class NotificationNavbarDisplayDriver : DisplayDriver<Navbar>
                     .ListAsync()).ToList();
 
                 model.Notifications = notifications;
-                model.TotalUnread = notifications.Count < _notificationOptions.TotalUnreadNotifications
-                ? notifications.Count
-                : await _session.QueryIndex<NotificationIndex>(x => x.UserId == userId && !x.IsRead, collection: NotificationConstants.NotificationCollection).CountAsync();
+                model.TotalUnread = notifications.Count < _notificationOptions.TotalUnreadNotifications ? notifications.Count : await _session.QueryIndex<NotificationIndex>(x => x.UserId == userId && !x.IsRead, collection: NotificationConstants.NotificationCollection).CountAsync();
 
             }).Location(OrchardCoreConstants.DisplayType.Detail, "Content:9")
             .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:9");

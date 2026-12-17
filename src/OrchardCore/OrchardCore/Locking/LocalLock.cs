@@ -36,7 +36,7 @@ public sealed class LocalLock : IDistributedLock, ILocalLock, IDisposable
     /// Tries to acquire a named lock in a given timeout with a given expiration for the current tenant.
     /// After 'expiration' the lock is auto released, a null value is equivalent to 'TimeSpan.MaxValue'.
     /// </summary>
-    public async Task<(ILocker locker, bool locked)> TryAcquireLockAsync(string key, TimeSpan timeout, TimeSpan? expiration = null)
+    public async Task<(ILocker Locker, bool Locked)> TryAcquireLockAsync(string key, TimeSpan timeout, TimeSpan? expiration = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         ObjectDisposedException.ThrowIf(_disposed, this);

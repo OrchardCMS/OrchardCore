@@ -61,8 +61,7 @@ public static class SendCode
         return TypedResults.Ok(new
         {
             success = result.Succeeded,
-            message = result.Succeeded ? S["A verification code has been sent to your phone number. Please check your device for the code."].Value
-            : errorMessage.Value,
+            message = result.Succeeded ? S["A verification code has been sent to your phone number. Please check your device for the code."].Value : errorMessage.Value,
         });
     }
 
@@ -73,9 +72,7 @@ public static class SendCode
         ILiquidTemplateManager liquidTemplateManager,
         HtmlEncoder htmlEncoder)
     {
-        var message = string.IsNullOrWhiteSpace(settings.Body)
-        ? EmailAuthenticatorLoginSettings.DefaultBody
-        : settings.Body;
+        var message = string.IsNullOrWhiteSpace(settings.Body) ? EmailAuthenticatorLoginSettings.DefaultBody : settings.Body;
 
         return GetContentAsync(message, user, code, liquidTemplateManager, htmlEncoder);
     }

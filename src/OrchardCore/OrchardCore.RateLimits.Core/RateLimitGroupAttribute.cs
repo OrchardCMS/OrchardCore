@@ -26,7 +26,7 @@ public sealed class RateLimitGroupAttribute : Attribute, IRateLimitGroupMetadata
         GroupNames = [.. groupNames
             .Select(static groupName => groupName?.Trim())
             .Where(static groupName => !string.IsNullOrWhiteSpace(groupName))
-            .Distinct(StringComparer.OrdinalIgnoreCase)];
+            .Distinct(StringComparer.OrdinalIgnoreCase),];
 
         if (GroupNames.Count == 0)
         {

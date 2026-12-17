@@ -34,9 +34,7 @@ public class OpenIdTokenManager<TToken> : OpenIddictTokenManager<TToken>, IOpenI
             throw new ArgumentException("The identifier cannot be null or empty.", nameof(identifier));
         }
 
-        return Store is IOpenIdTokenStore<TToken> store ?
-            store.FindByPhysicalIdAsync(identifier, cancellationToken) :
-            Store.FindByIdAsync(identifier, cancellationToken);
+        return Store is IOpenIdTokenStore<TToken> store ? store.FindByPhysicalIdAsync(identifier, cancellationToken) : Store.FindByIdAsync(identifier, cancellationToken);
     }
 
     /// <summary>
@@ -52,9 +50,7 @@ public class OpenIdTokenManager<TToken> : OpenIddictTokenManager<TToken>, IOpenI
     {
         ArgumentNullException.ThrowIfNull(token);
 
-        return Store is IOpenIdTokenStore<TToken> store ?
-            store.GetPhysicalIdAsync(token, cancellationToken) :
-            Store.GetIdAsync(token, cancellationToken);
+        return Store is IOpenIdTokenStore<TToken> store ? store.GetPhysicalIdAsync(token, cancellationToken) : Store.GetIdAsync(token, cancellationToken);
     }
 
     async ValueTask<object> IOpenIdTokenManager.FindByPhysicalIdAsync(string identifier, CancellationToken cancellationToken)

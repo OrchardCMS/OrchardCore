@@ -10,7 +10,7 @@ public static class ShellContextExtensions
     /// <summary>
     /// Tries to acquire a lock for shell activation, a local lock if it is initializing, otherwise a distributed lock.
     /// </summary>
-    public static Task<(ILocker locker, bool locked)> TryAcquireShellActivateLockAsync(this ShellContext shellContext)
+    public static Task<(ILocker Locker, bool Locked)> TryAcquireShellActivateLockAsync(this ShellContext shellContext)
     {
         // If the shell is initializing, force the usage of a local lock.
         var lockService = shellContext.Settings.IsInitializing()
@@ -37,7 +37,7 @@ public static class ShellContextExtensions
     /// <summary>
     /// Tries to acquire a lock for shell removing.
     /// </summary>
-    public static Task<(ILocker locker, bool locked)> TryAcquireShellRemovingLockAsync(this ShellContext shellContext)
+    public static Task<(ILocker Locker, bool Locked)> TryAcquireShellRemovingLockAsync(this ShellContext shellContext)
     {
         TimeSpan timeout, expiration;
 

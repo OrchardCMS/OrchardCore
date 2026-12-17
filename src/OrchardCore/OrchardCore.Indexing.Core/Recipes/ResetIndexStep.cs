@@ -34,9 +34,7 @@ public sealed class ResetIndexStep : NamedRecipeStepHandler
         {
             var indexProfileManager = scope.ServiceProvider.GetService<IIndexProfileManager>();
 
-            var indexes = model.IncludeAll
-            ? await indexProfileManager.GetAllAsync()
-            : (await indexProfileManager.GetAllAsync()).Where(x => model.IndexNames.Contains(x.Name, StringComparer.OrdinalIgnoreCase));
+            var indexes = model.IncludeAll ? await indexProfileManager.GetAllAsync() : (await indexProfileManager.GetAllAsync()).Where(x => model.IndexNames.Contains(x.Name, StringComparer.OrdinalIgnoreCase));
 
             foreach (var index in indexes)
             {

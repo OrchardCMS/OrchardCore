@@ -191,7 +191,7 @@ public class DbConnectionValidator : IDbConnectionValidator
         return sqlBuilder.ToSqlString();
     }
 
-    private static (IConnectionFactory connectionFactory, ISqlDialect sqlDialect) GetFactoryAndSqlDialect(
+    private static (IConnectionFactory ConnectionFactory, ISqlDialect SqlDialect) GetFactoryAndSqlDialect(
         string databaseProvider,
         string connectionString) => databaseProvider switch
         {

@@ -30,9 +30,7 @@ public sealed class ElasticsearchIndexResetStep : NamedRecipeStepHandler
 
         if (model != null && (model.IncludeAll || model.Indices.Length > 0))
         {
-            var indexes = model.IncludeAll
-            ? (await _indexProfileManager.GetByProviderAsync(ElasticsearchConstants.ProviderName))
-            : (await _indexProfileManager.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Where(x => model.Indices.Contains(x.IndexName));
+            var indexes = model.IncludeAll ? (await _indexProfileManager.GetByProviderAsync(ElasticsearchConstants.ProviderName)) : (await _indexProfileManager.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Where(x => model.Indices.Contains(x.IndexName));
 
             var indexManagers = new Dictionary<string, IIndexManager>();
 

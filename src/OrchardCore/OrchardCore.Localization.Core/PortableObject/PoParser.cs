@@ -157,7 +157,7 @@ public static class PoParser
         return str;
     }
 
-    private static (PoContext context, string content) ParseLine(string line)
+    private static (PoContext Context, string Content) ParseLine(string line)
     {
         if (line.StartsWith('\"'))
         {

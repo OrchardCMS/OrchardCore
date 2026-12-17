@@ -25,8 +25,7 @@ public sealed class BooleanFieldDisplayDriver : ContentFieldDisplayDriver<Boolea
     {
         return Initialize<EditBooleanFieldViewModel>(GetEditorShapeType(context), model =>
         {
-            model.Value = (context.IsNew == false) ?
-                field.Value : context.PartFieldDefinition.GetSettings<BooleanFieldSettings>().DefaultValue;
+            model.Value = (context.IsNew == false) ? field.Value : context.PartFieldDefinition.GetSettings<BooleanFieldSettings>().DefaultValue;
 
             model.Field = field;
             model.Part = context.ContentPart;

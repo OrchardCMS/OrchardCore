@@ -191,9 +191,7 @@ public sealed class SmsAuthenticatorController : TwoFactorAuthenticationBaseCont
 
     private Task<string> GetBodyAsync(SmsAuthenticatorLoginSettings settings, IUser user, string code)
     {
-        var message = string.IsNullOrWhiteSpace(settings.Body)
-        ? EmailAuthenticatorLoginSettings.DefaultBody
-        : settings.Body;
+        var message = string.IsNullOrWhiteSpace(settings.Body) ? EmailAuthenticatorLoginSettings.DefaultBody : settings.Body;
 
         return GetContentAsync(message, user, code);
     }

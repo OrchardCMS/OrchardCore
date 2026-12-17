@@ -102,11 +102,7 @@ public static class NavigationHelper
         var fragmentIndex = hrefSpan.IndexOf('#');
 
         // Use the earliest terminator (query string or fragment) to isolate the path.
-        var pathEndIndex = queryIndex >= 0 && fragmentIndex >= 0
-            ? Math.Min(queryIndex, fragmentIndex)
-            : queryIndex >= 0 ? queryIndex
-            : fragmentIndex >= 0 ? fragmentIndex
-            : -1;
+        var pathEndIndex = queryIndex >= 0 && fragmentIndex >= 0 ? Math.Min(queryIndex, fragmentIndex) : queryIndex >= 0 ? queryIndex : fragmentIndex >= 0 ? fragmentIndex : -1;
 
         var hrefPath = RemovePathBase(
             (pathEndIndex >= 0 ? hrefSpan[..pathEndIndex] : hrefSpan).ToString(),

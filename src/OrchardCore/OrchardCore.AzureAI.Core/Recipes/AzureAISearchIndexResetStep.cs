@@ -33,10 +33,7 @@ public sealed class AzureAISearchIndexResetStep : NamedRecipeStepHandler
         {
             var indexProfileManager = scope.ServiceProvider.GetRequiredService<IIndexProfileManager>();
 
-            var indexes = model.IncludeAll
-            ? await indexProfileManager.GetByProviderAsync(AzureAISearchConstants.ProviderName)
-            : (await indexProfileManager.GetByProviderAsync(AzureAISearchConstants.ProviderName))
-                .Where(x => model.Indices.Contains(x.IndexName, StringComparer.OrdinalIgnoreCase));
+            var indexes = model.IncludeAll ? await indexProfileManager.GetByProviderAsync(AzureAISearchConstants.ProviderName) : (await indexProfileManager.GetByProviderAsync(AzureAISearchConstants.ProviderName)) .Where(x => model.Indices.Contains(x.IndexName, StringComparer.OrdinalIgnoreCase));
 
             foreach (var index in indexes)
             {

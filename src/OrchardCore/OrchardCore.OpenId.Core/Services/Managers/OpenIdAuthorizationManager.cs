@@ -35,9 +35,7 @@ public class OpenIdAuthorizationManager<TAuthorization> : OpenIddictAuthorizatio
             throw new ArgumentException("The identifier cannot be null or empty.", nameof(identifier));
         }
 
-        return Store is IOpenIdAuthorizationStore<TAuthorization> store ?
-            store.FindByPhysicalIdAsync(identifier, cancellationToken) :
-            Store.FindByIdAsync(identifier, cancellationToken);
+        return Store is IOpenIdAuthorizationStore<TAuthorization> store ? store.FindByPhysicalIdAsync(identifier, cancellationToken) : Store.FindByIdAsync(identifier, cancellationToken);
     }
 
     /// <summary>
@@ -53,9 +51,7 @@ public class OpenIdAuthorizationManager<TAuthorization> : OpenIddictAuthorizatio
     {
         ArgumentNullException.ThrowIfNull(authorization);
 
-        return Store is IOpenIdAuthorizationStore<TAuthorization> store ?
-            store.GetPhysicalIdAsync(authorization, cancellationToken) :
-            Store.GetIdAsync(authorization, cancellationToken);
+        return Store is IOpenIdAuthorizationStore<TAuthorization> store ? store.GetPhysicalIdAsync(authorization, cancellationToken) : Store.GetIdAsync(authorization, cancellationToken);
     }
 
     async ValueTask<object> IOpenIdAuthorizationManager.FindByPhysicalIdAsync(string identifier, CancellationToken cancellationToken)

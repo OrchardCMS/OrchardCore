@@ -285,6 +285,7 @@ dotnet_diagnostic.SA1311.severity = none            # Static readonly fields sho
 dotnet_diagnostic.SA1312.severity = none            # Variable '_' should begin with lower-case letter.
 dotnet_diagnostic.SA1313.severity = none            # Parameter '_' should begin with lower-case letter.
 dotnet_diagnostic.SA1314.severity = none            # Type parameter names should begin with T.
+dotnet_diagnostic.SA1315.severity = none            # Parameter should match inherited parameter name.
 
 # StyleCop: Maintainability Rules
 dotnet_diagnostic.SA1400.severity = none            # Access modifier should be declared.

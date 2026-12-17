@@ -622,7 +622,7 @@ public class ModularBackgroundServiceTests
         public Task<bool> IsLockAcquiredAsync(string key)
             => Task.FromResult(HeldCount > 0);
 
-        public Task<(ILocker locker, bool locked)> TryAcquireLockAsync(string key, TimeSpan timeout, TimeSpan? expiration = null)
+        public Task<(ILocker Locker, bool Locked)> TryAcquireLockAsync(string key, TimeSpan timeout, TimeSpan? expiration = null)
         {
             Interlocked.Increment(ref _attemptCount);
 

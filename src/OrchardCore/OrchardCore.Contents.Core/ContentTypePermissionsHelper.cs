@@ -43,7 +43,7 @@ public static class ContentTypePermissionsHelper
         { CommonPermissions.EditContentOwner.Name, s_editContentOwner },
     };
 
-    private static Dictionary<ValueTuple<string, string>, Permission> s_permissionsByType = [];
+    private static Dictionary<(string, string), Permission> s_permissionsByType = [];
 
     /// <summary>
     /// Returns a dynamic permission for a content type, based on a global content permission template.
@@ -80,7 +80,7 @@ public static class ContentTypePermissionsHelper
     {
         ArgumentNullException.ThrowIfNull(template);
 
-        var key = new ValueTuple<string, string>(template.Name, contentType);
+        var key = (template.Name, contentType);
 
         if (s_permissionsByType.TryGetValue(key, out var permission))
         {
@@ -93,7 +93,7 @@ public static class ContentTypePermissionsHelper
             (template.ImpliedBy ?? []).Select(t => CreateDynamicPermission(t, contentType))
         );
 
-        var localPermissions = new Dictionary<ValueTuple<string, string>, Permission>(s_permissionsByType)
+        var localPermissions = new Dictionary<(string, string), Permission>(s_permissionsByType)
         {
             [key] = permission,
         };

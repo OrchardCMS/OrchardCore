@@ -72,9 +72,7 @@ public abstract class SectionDisplayDriverBase<TModel, TSection> : DisplayDriver
         => EditAsync(model, section, context);
 
     private TSection GetSection(TModel model)
-        => model.Properties.TryGetPropertyValue(PropertyName, out var section)
-        ? section.ToObject<TSection>()
-        : new TSection();
+        => model.Properties.TryGetPropertyValue(PropertyName, out var section) ? section.ToObject<TSection>() : new TSection();
 
     protected override void BuildPrefix(TModel model, string htmlFieldPrefix)
     {

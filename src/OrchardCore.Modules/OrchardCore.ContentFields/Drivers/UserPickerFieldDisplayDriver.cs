@@ -74,8 +74,7 @@ public sealed class UserPickerFieldDisplayDriver : ContentFieldDisplayDriver<Use
         var viewModel = new EditUserPickerFieldViewModel();
 
         await context.Updater.TryUpdateModelAsync(viewModel, Prefix, f => f.UserIds);
-        field.UserIds = viewModel.UserIds == null
-            ? [] : viewModel.UserIds.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        field.UserIds = viewModel.UserIds == null ? [] : viewModel.UserIds.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
         var settings = context.PartFieldDefinition.GetSettings<UserPickerFieldSettings>();
 

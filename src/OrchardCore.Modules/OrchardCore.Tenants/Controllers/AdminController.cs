@@ -217,13 +217,13 @@ public sealed class AdminController : Controller
             new SelectListItem() { Text = S["All states"], Value = nameof(TenantsState.All) },
             new SelectListItem() { Text = S["Running"], Value = nameof(TenantsState.Running) },
             new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.DisabledState), Value = nameof(TenantsState.Disabled) },
-            new SelectListItem() { Text = S["Uninitialized"], Value = nameof(TenantsState.Uninitialized) }
+            new SelectListItem() { Text = S["Uninitialized"], Value = nameof(TenantsState.Uninitialized) },
         ];
 
         model.Options.TenantsSorts =
         [
             new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.Name), Value = nameof(TenantsOrder.Name) },
-            new SelectListItem() { Text = S["State"], Value = nameof(TenantsOrder.State) }
+            new SelectListItem() { Text = S["State"], Value = nameof(TenantsOrder.State) },
         ];
 
         model.Options.TenantsBulkAction =

@@ -125,14 +125,7 @@ public sealed class AdminListShapeTableProvider : ShapeTableProvider
                 shape.TryGetProperty<string>(AdminListConstants.ListNameProperty, out var listName);
 
                 // Rendered once per row, so the alternates of a list and a layout are built once.
-                var alternates = _actionsAlternates.GetOrAdd((listName ?? string.Empty, layout), static key => string.IsNullOrEmpty(key.ListName)
-                    ? [$"{AdminListConstants.ActionsShapeType}__{key.Layout}"]
-                    :
-                    [
-                        $"{AdminListConstants.ActionsShapeType}__{key.Layout}",
-                        $"{AdminListConstants.ActionsShapeType}__{key.ListName.ToSafeName()}",
-                        $"{AdminListConstants.ActionsShapeType}__{key.ListName.ToSafeName()}__{key.Layout}",
-                    ]);
+                var alternates = _actionsAlternates.GetOrAdd((listName ?? string.Empty, layout), static key => string.IsNullOrEmpty(key.ListName) ? [$"{AdminListConstants.ActionsShapeType}__{key.Layout}"] : [ $"{AdminListConstants.ActionsShapeType}__{key.Layout}", $"{AdminListConstants.ActionsShapeType}__{key.ListName.ToSafeName()}", $"{AdminListConstants.ActionsShapeType}__{key.ListName.ToSafeName()}__{key.Layout}", ]);
 
                 AddAlternates(shape, alternates);
             });
@@ -154,13 +147,7 @@ public sealed class AdminListShapeTableProvider : ShapeTableProvider
                 shape.TryGetProperty<string>(AdminListConstants.ListNameProperty, out var listName);
 
                 // Rendered once per row and column, so the alternates of a list and a column are built once.
-                var alternates = _cellAlternates.GetOrAdd((listName ?? string.Empty, column.Name), static key => string.IsNullOrEmpty(key.ListName)
-                    ? [$"{AdminListConstants.CellShapeType}__{key.Column}"]
-                    :
-                    [
-                        $"{AdminListConstants.CellShapeType}__{key.Column}",
-                        $"{AdminListConstants.CellShapeType}__{key.ListName.ToSafeName()}__{key.Column}",
-                    ]);
+                var alternates = _cellAlternates.GetOrAdd((listName ?? string.Empty, column.Name), static key => string.IsNullOrEmpty(key.ListName) ? [$"{AdminListConstants.CellShapeType}__{key.Column}"] : [ $"{AdminListConstants.CellShapeType}__{key.Column}", $"{AdminListConstants.CellShapeType}__{key.ListName.ToSafeName()}__{key.Column}", ]);
 
                 AddAlternates(shape, alternates);
             });

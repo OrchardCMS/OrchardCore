@@ -314,9 +314,7 @@ public sealed class AdminController : Controller, IUpdateModel
     }
 
     private IActionResult RedirectTo(string returnUrl)
-        => !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
-        ? (IActionResult)this.LocalRedirect(returnUrl, true)
-        : RedirectToAction(nameof(List));
+        => !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? (IActionResult)this.LocalRedirect(returnUrl, true) : RedirectToAction(nameof(List));
 
     private string CurrentUserId()
         => User.FindFirstValue(ClaimTypes.NameIdentifier);

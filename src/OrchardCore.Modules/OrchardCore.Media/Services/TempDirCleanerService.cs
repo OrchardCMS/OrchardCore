@@ -37,9 +37,7 @@ public sealed class TempDirCleanerService : ModularTenantEvents
 
                 await foreach (var c in _fileStore.GetDirectoryContentAsync(tempDir))
                 {
-                    var result = c.IsDirectory ?
-                        await _fileStore.TryDeleteDirectoryAsync(c.Path)
-                        : await _fileStore.TryDeleteFileAsync(c.Path);
+                    var result = c.IsDirectory ? await _fileStore.TryDeleteDirectoryAsync(c.Path) : await _fileStore.TryDeleteFileAsync(c.Path);
 
                     if (!result)
                     {

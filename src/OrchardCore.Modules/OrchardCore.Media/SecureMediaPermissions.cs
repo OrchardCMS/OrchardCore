@@ -15,7 +15,7 @@ public sealed class SecureMediaPermissions : IPermissionProvider
         LocalizationSource.Create<SecureMediaPermissions>("View media content in folder '{0}'"),
         MediaPermissions.ViewMedia);
 
-    private static Dictionary<ValueTuple<string, string>, Permission> s_permissionsByFolder = new();
+    private static Dictionary<(string, string), Permission> s_permissionsByFolder = new();
     private static readonly char[] s_trimSecurePathChars = ['/', '\\', ' '];
     private static readonly ReadOnlyDictionary<string, PermissionTemplate> s_permissionTemplates = new Dictionary<string, PermissionTemplate>
     {
@@ -96,7 +96,7 @@ public sealed class SecureMediaPermissions : IPermissionProvider
         }
 
         secureFolder = secureFolder?.Trim(s_trimSecurePathChars);
-        var key = new ValueTuple<string, string>(template.Name, secureFolder);
+        var key = (template.Name, secureFolder);
 
         if (s_permissionsByFolder.TryGetValue(key, out var permissionByFolder))
         {
@@ -104,7 +104,7 @@ public sealed class SecureMediaPermissions : IPermissionProvider
         }
 
         var permission = template.CreateDynamicPermission(secureFolder);
-        var localPermissions = new Dictionary<ValueTuple<string, string>, Permission>(s_permissionsByFolder)
+        var localPermissions = new Dictionary<(string, string), Permission>(s_permissionsByFolder)
         {
             [key] = permission,
         };

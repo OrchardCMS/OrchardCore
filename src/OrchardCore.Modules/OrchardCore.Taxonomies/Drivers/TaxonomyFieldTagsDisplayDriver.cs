@@ -95,8 +95,7 @@ public sealed class TaxonomyFieldTagsDisplayDriver : ContentFieldDisplayDriver<T
 
         field.TaxonomyContentItemId = settings.TaxonomyContentItemId;
 
-        field.TermContentItemIds = model.TermContentItemIds == null
-            ? [] : model.TermContentItemIds.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        field.TermContentItemIds = model.TermContentItemIds == null ? [] : model.TermContentItemIds.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
         if (settings.Required && field.TermContentItemIds.Length == 0)
         {

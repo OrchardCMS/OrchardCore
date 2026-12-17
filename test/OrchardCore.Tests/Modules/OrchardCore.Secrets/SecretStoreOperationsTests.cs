@@ -33,7 +33,7 @@ public class SecretStoreOperationsTests
         new(manager,
             [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
              new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
-             new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>())],
+             new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),],
             locking, _logger.Object);
 
     [Theory]
@@ -290,8 +290,7 @@ public class SecretStoreOperationsTests
                 BeforeSave = null;
             }
 
-            var copy = CorruptValue ? new TextSecret { Text = "wrong" }
-                : Secret.FromValue(JsonSerializer.Deserialize(JsonSerializer.Serialize(secret), secret.Value.GetType()));
+            var copy = CorruptValue ? new TextSecret { Text = "wrong" } : Secret.FromValue(JsonSerializer.Deserialize(JsonSerializer.Serialize(secret), secret.Value.GetType()));
             _pending[name] = (copy, new SecretInfo
             {
                 Name = name,

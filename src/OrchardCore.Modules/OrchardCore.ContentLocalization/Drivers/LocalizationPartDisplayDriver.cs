@@ -121,7 +121,5 @@ public sealed class LocalizationPartDisplayDriver : ContentPartDisplayDriver<Loc
     }
 
     private static string GetCulture(ContentItem contentItem)
-        => contentItem.TryGet<LocalizationPart>(out var localizationPart)
-        ? localizationPart.Culture
-        : null;
+        => contentItem.TryGet<LocalizationPart>(out var localizationPart) ? localizationPart.Culture : null;
 }

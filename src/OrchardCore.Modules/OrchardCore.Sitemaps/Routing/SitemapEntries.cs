@@ -13,7 +13,7 @@ public class SitemapEntries
         _sitemapManager = sitemapManager;
     }
 
-    public async Task<(bool, string)> TryGetSitemapIdByPathAsync(string path)
+    public async Task<(bool Found, string Value)> TryGetSitemapIdByPathAsync(string path)
     {
         var identifier = await _sitemapManager.GetIdentifierAsync();
         if (_document == null || _document.Identifier != identifier)
@@ -29,7 +29,7 @@ public class SitemapEntries
         return (false, sitemapId);
     }
 
-    public async Task<(bool, string)> TryGetPathBySitemapIdAsync(string sitemapId)
+    public async Task<(bool Found, string Value)> TryGetPathBySitemapIdAsync(string sitemapId)
     {
         var identifier = await _sitemapManager.GetIdentifierAsync();
         if (_document == null || _document.Identifier != identifier)

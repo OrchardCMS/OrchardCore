@@ -188,12 +188,7 @@ public class ContentDefinitionManager : IContentDefinitionManager
         => (await _contentDefinitionStore.GetContentDefinitionAsync()).Identifier;
 
     private ContentTypeDefinition LoadTypeDefinition(ContentDefinitionRecord document, string name) =>
-        _scopedTypeDefinitions.TryGetValue(name, out var typeDefinition)
-        ? typeDefinition
-        : _scopedTypeDefinitions[name] = Build(
-            name,
-            document.ContentTypeDefinitionRecords.FirstOrDefault(type => type.Name.EqualsOrdinalIgnoreCase(name)),
-            document.ContentPartDefinitionRecords);
+        _scopedTypeDefinitions.TryGetValue(name, out var typeDefinition) ? typeDefinition : _scopedTypeDefinitions[name] = Build( name, document.ContentTypeDefinitionRecords.FirstOrDefault(type => type.Name.EqualsOrdinalIgnoreCase(name)), document.ContentPartDefinitionRecords);
 
     // The factories don't capture the document, so that a closure is not allocated when the definition is already built.
     private ContentTypeDefinition GetTypeDefinition(ContentDefinitionRecord document, string name) =>
@@ -203,11 +198,7 @@ public class ContentDefinitionManager : IContentDefinitionManager
             state.Document.ContentPartDefinitionRecords), (Manager: this, Document: document));
 
     private ContentPartDefinition LoadPartDefinition(ContentDefinitionRecord document, string name) =>
-        !_scopedPartDefinitions.TryGetValue(name, out var partDefinition)
-        ? _scopedPartDefinitions[name] = Build(
-            name,
-            document.ContentPartDefinitionRecords.FirstOrDefault(part => part.Name.EqualsOrdinalIgnoreCase(name)))
-        : partDefinition;
+        !_scopedPartDefinitions.TryGetValue(name, out var partDefinition) ? _scopedPartDefinitions[name] = Build( name, document.ContentPartDefinitionRecords.FirstOrDefault(part => part.Name.EqualsOrdinalIgnoreCase(name))) : partDefinition;
 
     private ContentPartDefinition GetPartDefinition(ContentDefinitionRecord document, string name) =>
         _cachedPartDefinitions.GetOrAdd(name, static (name, state) => state.Manager.Build(

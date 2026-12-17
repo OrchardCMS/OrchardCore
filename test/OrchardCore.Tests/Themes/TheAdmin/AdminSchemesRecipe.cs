@@ -37,7 +37,7 @@ public static class AdminSchemesRecipe
             copy.Remove("ItemId");
 
             return JsonSerializer.Deserialize<AdminScheme>(copy);
-        })];
+        }),];
 
     /// <summary>
     /// A document holding the schemes of the recipe and its default scheme, as the migration leaves it.

@@ -68,8 +68,6 @@ public sealed class PublishLaterPartDisplayDriver : ContentPartDisplayDriver<Pub
     {
         viewModel.ContentItem = part.ContentItem;
         viewModel.ScheduledPublishUtc = part.ScheduledPublishUtc;
-        viewModel.ScheduledPublishLocalDateTime = part.ScheduledPublishUtc.HasValue ?
-            (await _localClock.ConvertToLocalAsync(part.ScheduledPublishUtc.Value)).DateTime :
-            null;
+        viewModel.ScheduledPublishLocalDateTime = part.ScheduledPublishUtc.HasValue ? (await _localClock.ConvertToLocalAsync(part.ScheduledPublishUtc.Value)).DateTime : null;
     }
 }

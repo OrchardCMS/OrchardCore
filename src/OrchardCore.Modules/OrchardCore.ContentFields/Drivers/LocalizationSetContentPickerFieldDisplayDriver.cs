@@ -85,8 +85,7 @@ public sealed class LocalizationSetContentPickerFieldDisplayDriver : ContentFiel
             return Edit(field, context);
         }
 
-        field.LocalizationSets = viewModel.LocalizationSets == null
-            ? [] : viewModel.LocalizationSets.Split(',', StringSplitOptions.RemoveEmptyEntries);
+        field.LocalizationSets = viewModel.LocalizationSets == null ? [] : viewModel.LocalizationSets.Split(',', StringSplitOptions.RemoveEmptyEntries);
 
         var settings = context.PartFieldDefinition.GetSettings<LocalizationSetContentPickerFieldSettings>();
 

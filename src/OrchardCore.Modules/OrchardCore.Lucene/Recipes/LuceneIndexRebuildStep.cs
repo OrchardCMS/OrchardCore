@@ -29,9 +29,7 @@ public sealed class LuceneIndexRebuildStep : NamedRecipeStepHandler
 
         if (model.IncludeAll || model.Indices.Length > 0)
         {
-            var indexes = model.IncludeAll
-            ? (await _indexProfileManager.GetByProviderAsync(LuceneConstants.ProviderName))
-            : (await _indexProfileManager.GetByProviderAsync(LuceneConstants.ProviderName)).Where(x => model.Indices.Contains(x.IndexName));
+            var indexes = model.IncludeAll ? (await _indexProfileManager.GetByProviderAsync(LuceneConstants.ProviderName)) : (await _indexProfileManager.GetByProviderAsync(LuceneConstants.ProviderName)).Where(x => model.Indices.Contains(x.IndexName));
 
             var indexManagers = new Dictionary<string, IIndexManager>();
 

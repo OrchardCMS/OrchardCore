@@ -9,7 +9,7 @@ public interface IShellFeaturesManager
     Task<IEnumerable<IFeatureInfo>> GetEnabledFeaturesAsync();
     Task<IEnumerable<IFeatureInfo>> GetAlwaysEnabledFeaturesAsync();
     Task<IEnumerable<IFeatureInfo>> GetDisabledFeaturesAsync();
-    Task<(IEnumerable<IFeatureInfo>, IEnumerable<IFeatureInfo>)> UpdateFeaturesAsync(
+    Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(
         IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force);
     Task<IEnumerable<IExtensionInfo>> GetEnabledExtensionsAsync();
 }

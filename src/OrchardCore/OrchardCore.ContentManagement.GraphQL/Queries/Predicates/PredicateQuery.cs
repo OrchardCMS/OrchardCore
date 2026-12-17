@@ -11,7 +11,7 @@ public class PredicateQuery : IPredicateQuery
     private readonly IEnumerable<IIndexPropertyProvider> _propertyProviders;
 
     private readonly HashSet<string> _usedAliases = [];
-    private readonly Dictionary<string, (string alias, bool isPartial)> _aliases = [];
+    private readonly Dictionary<string, (string Alias, bool IsPartial)> _aliases = [];
     private readonly Dictionary<string, string> _tableAliases = [];
 
     public PredicateQuery(
@@ -65,7 +65,7 @@ public class PredicateQuery : IPredicateQuery
         // aliasPart.Alias -> AliasFieldIndex.Alias
         if (_aliases.TryGetValue(propertyPath, out var alias))
         {
-            _usedAliases.Add(alias.alias);
+            _usedAliases.Add(alias.Alias);
             return;
         }
 
@@ -78,18 +78,18 @@ public class PredicateQuery : IPredicateQuery
         if (_aliases.TryGetValue(aliasPath, out alias))
         {
             // get the index property provider fore the alias
-            var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.alias, StringComparison.OrdinalIgnoreCase));
+            var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.Alias, StringComparison.OrdinalIgnoreCase));
 
             if (propertyProvider != null)
             {
                 if (propertyProvider.TryGetValue(propertyPath[(index + 1)..], out var columnName))
                 {
-                    _usedAliases.Add(alias.alias);
+                    _usedAliases.Add(alias.Alias);
                 }
             }
             else
             {
-                _usedAliases.Add(alias.alias);
+                _usedAliases.Add(alias.Alias);
             }
         }
         // else: No aliases registered for this path, return the formatted path.
@@ -103,11 +103,11 @@ public class PredicateQuery : IPredicateQuery
         // aliasPart.Alias -> AliasFieldIndex.Alias
         if (_aliases.TryGetValue(propertyPath, out var alias))
         {
-            if (alias.isPartial)
+            if (alias.IsPartial)
             {
-                var tableAlias = _tableAliases[alias.alias];
+                var tableAlias = _tableAliases[alias.Alias];
 
-                var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.alias, StringComparison.OrdinalIgnoreCase)) ??
+                var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.Alias, StringComparison.OrdinalIgnoreCase)) ??
                                        _propertyProviders.FirstOrDefault(x => string.IsNullOrEmpty(x.IndexName));
 
                 if (propertyProvider != null)
@@ -118,10 +118,10 @@ public class PredicateQuery : IPredicateQuery
                     }
                 }
 
-                return EnsureQuotes(tableAlias, alias.alias);
+                return EnsureQuotes(tableAlias, alias.Alias);
             }
 
-            return EnsureQuotes(alias.alias);
+            return EnsureQuotes(alias.Alias);
         }
 
         var index = IndexOfUnquoted(propertyPath, '.');
@@ -132,20 +132,20 @@ public class PredicateQuery : IPredicateQuery
         // get the actual index from the alias
         if (_aliases.TryGetValue(aliasPath, out alias))
         {
-            if (!_tableAliases.TryGetValue(alias.alias, out var tableAlias))
+            if (!_tableAliases.TryGetValue(alias.Alias, out var tableAlias))
             {
-                throw new InvalidOperationException($"Missing table alias for path {alias.alias}.");
+                throw new InvalidOperationException($"Missing table alias for path {alias.Alias}.");
             }
 
             // get the index property provider fore the alias
-            var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.alias, StringComparison.OrdinalIgnoreCase));
+            var propertyProvider = _propertyProviders.FirstOrDefault(x => x.IndexName.Equals(alias.Alias, StringComparison.OrdinalIgnoreCase));
 
             if (propertyProvider != null)
             {
                 if (propertyProvider.TryGetValue(propertyPath[(index + 1)..], out var columnName))
                 {
                     // Switch the given alias in the path with the mapped alias.
-                    // aliasPart.alias -> AliasPartIndex.Alias
+                    // aliasPart.Alias -> AliasPartIndex.Alias
                     return EnsureQuotes(tableAlias, columnName);
                 }
             }
@@ -153,7 +153,7 @@ public class PredicateQuery : IPredicateQuery
             {
                 // no property provider exists; hope sql is case-insensitive (will break postgres; property providers must be supplied for postgres)
                 // Switch the given alias in the path with the mapped alias.
-                // aliasPart.Alias -> AliasPartIndex.alias
+                // aliasPart.Alias -> AliasPartIndex.Alias
                 return EnsureQuotes(tableAlias, propertyPath[(index + 1)..]);
             }
         }
@@ -232,17 +232,17 @@ public class PredicateQuery : IPredicateQuery
         }
     }
 
-    private static (char startQuote, char endQuote) GetQuoteChars(ISqlDialect dialect)
+    private static (char StartQuote, char EndQuote) GetQuoteChars(ISqlDialect dialect)
         => dialect switch
         {
             MySqlDialect => ('`', '`'),
             PostgreSqlDialect => ('"', '"'),
             SqliteDialect or
             SqlServerDialect => ('[', ']'),
-            _ => ExtractQuoteChars(dialect)
+            _ => ExtractQuoteChars(dialect),
         };
 
-    private static (char startQuote, char endQuote) ExtractQuoteChars(ISqlDialect dialect)
+    private static (char StartQuote, char EndQuote) ExtractQuoteChars(ISqlDialect dialect)
     {
         var quoted = dialect.QuoteForColumnName("alias");
         return (quoted[0], quoted[^1]);

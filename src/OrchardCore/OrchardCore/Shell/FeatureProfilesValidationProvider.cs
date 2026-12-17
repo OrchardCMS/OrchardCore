@@ -97,9 +97,9 @@ public class FeatureProfilesValidationProvider : IFeatureValidationProvider
                 {
                     // Does rule match?
                     var result = ruleSet(rule.Expression, id);
-                    if (result.isMatch)
+                    if (result.IsMatch)
                     {
-                        isAllowed = result.isAllowed;
+                        isAllowed = result.IsAllowed;
                     }
                 }
             }

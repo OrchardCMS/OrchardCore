@@ -15,14 +15,10 @@ public static class MailMessageExtensions
     }
 
     public static IEnumerable<string> GetSender(this MailMessage message)
-        => string.IsNullOrWhiteSpace(message.From)
-        ? []
-        : GetRecipients(message.From);
+        => string.IsNullOrWhiteSpace(message.From) ? [] : GetRecipients(message.From);
 
     public static IEnumerable<string> GetReplyTo(this MailMessage message)
-        => string.IsNullOrWhiteSpace(message.ReplyTo)
-        ? message.GetSender()
-        : GetRecipients(message.ReplyTo);
+        => string.IsNullOrWhiteSpace(message.ReplyTo) ? message.GetSender() : GetRecipients(message.ReplyTo);
 
     private static string[] GetRecipients(string recipients)
         => recipients?.Split(s_emailsSeparator, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
