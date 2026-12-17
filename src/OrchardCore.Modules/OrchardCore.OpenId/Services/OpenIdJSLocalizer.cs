@@ -13,12 +13,12 @@ public sealed class OpenIdJSLocalizer(IStringLocalizer<OpenIdJSLocalizer> S, ISt
         {
             return new Dictionary<string, string>
             {
-                { "ParameterNameColumn", S["Parameter Name"].Value },
+                { "ParameterNameColumn", S["Parameter name"].Value },
                 { "EnterAParameter", S["Enter a parameter"].Value },
                 { "ValueColumn", S["Value"].Value },
                 { "EnterAValue", S["Enter a value"].Value },
                 { "AddAParameter", S["Add a parameter"].Value },
-                { "EditData", S["Edit Data"].Value },
+                { "EditData", S["Edit data"].Value },
                 { "Ok", S["OK"].Value },
                 { "Cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
                 { "RemoveParameterFromList", S["Remove parameter from list"].Value },

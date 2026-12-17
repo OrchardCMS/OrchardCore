@@ -29,7 +29,7 @@ public sealed class AdminMenuSignIn : AdminNavigationProvider
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
                     .Add(S["Authentication"], S["Authentication"].PrefixPosition(), authentication => authentication
-                        .Add(S["Sign In with X (Twitter)"], S["Sign In with X (Twitter)"].PrefixPosition(), twitter => twitter
+                        .Add(S["Sign in with X (Twitter)"], S["Sign in with X (Twitter)"].PrefixPosition(), twitter => twitter
                             .AddClass("twitter")
                             .Id("twitter")
                             .Action("Index", "Admin", s_routeValues)

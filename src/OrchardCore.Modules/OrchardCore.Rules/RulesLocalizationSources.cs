@@ -42,15 +42,15 @@ internal static class RulesLocalizationSources
     public static readonly LocalizationSource IsAuthenticated = LocalizationSource.Create("Is authenticated", typeof(RulesLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Javascript" card name.</summary>
-    public static readonly LocalizationSource Javascript = LocalizationSource.Create("Javascript", typeof(RulesLocalizationSources),
+    /// <summary>The "JavaScript" card name.</summary>
+    public static readonly LocalizationSource Javascript = LocalizationSource.Create("JavaScript", typeof(RulesLocalizationSources),
         note: "Card name.");
 
     /// <summary>The "Role" card name.</summary>
     public static readonly LocalizationSource Role = LocalizationSource.Create("Role", typeof(RulesLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Url" card name.</summary>
-    public static readonly LocalizationSource Url = LocalizationSource.Create("Url", typeof(RulesLocalizationSources),
+    /// <summary>The "URL" card name.</summary>
+    public static readonly LocalizationSource Url = LocalizationSource.Create("URL", typeof(RulesLocalizationSources),
         note: "Card name.");
 }

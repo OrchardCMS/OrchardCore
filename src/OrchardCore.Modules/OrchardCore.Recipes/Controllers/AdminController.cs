@@ -163,7 +163,7 @@ public sealed class AdminController : Controller
         {
             _logger.LogError(e, "Unable to import a recipe file.");
 
-            await _notifier.ErrorAsync(H["Unexpected error occurred while running the '{0}' recipe.", recipe.DisplayName]);
+            await _notifier.ErrorAsync(H["An unexpected error occurred while running the '{0}' recipe.", recipe.DisplayName]);
         }
 
         return RedirectToAction(nameof(Index));

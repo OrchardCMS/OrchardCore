@@ -64,7 +64,7 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
         {
             currentSettings = _securitySettings;
 
-            await _notifier.InformationAsync(H["The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."]);
+            await _notifier.InformationAsync(H["The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."]);
         }
 
         void PopulateContentSecurityPolicy(SecuritySettingsViewModel model)

@@ -1,7 +1,7 @@
 @model ImportPackageViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DeploymentImport" title="@T["Import Deployment Package"]" />
+    <breadcrumb name="DeploymentImport" title="@T["Import deployment package"]" />
 </zone>
 <form asp-action="Import" enctype="multipart/form-data" class="no-multisubmit">
     @await DisplayAsync(Model.Editor)

@@ -1,7 +1,7 @@
 @model DataPipelineIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DataPipelines" title="@T["Data Pipelines"]" />
+    <breadcrumb name="DataPipelines" title="@T["Data pipelines"]" />
 </zone>
 
 <form asp-action="Index" method="get" data-list-management>
@@ -20,7 +20,7 @@
                 @if (Model.CanManage)
                 {
                     <div class="col-auto">
-                        <a asp-action="Create" class="btn btn-secondary create" role="button">@T["Add Pipeline"]</a>
+                        <a asp-action="Create" class="btn btn-secondary create" role="button">@T["Add pipeline"]</a>
                     </div>
                 }
             </div>

@@ -3,6 +3,9 @@ import { getTenantName, getAdminPrefix } from '@orchardcore/bloom/helpers/global
 
 let menuInitialized = false;
 
+// The menu item selected by the navigation that opened the page, once it is known.
+let resolvedNavHash: string | null | undefined;
+
 // Below this width the menu is rendered as an off canvas drawer instead of a sidebar.
 const mobileQuery = '(max-width: 767.98px)';
 const sidebarOpenClass = 'ta-sidebar-open';
@@ -17,18 +20,152 @@ const isCompact = () => document.body.classList.contains(compactClass) && !isMob
 // the others at the same level. Chosen in the admin settings.
 const isFocused = () => document.getElementById('left-nav')?.dataset.menuBehavior === 'focused';
 
-const getSelectedNavHashStorageKey = () => `${getTenantName()}-selectedNavHash`;
+// The menu item to select on the page being opened, recorded when the user follows a link or
+// submits a form, and read once by the next page.
+interface NavigationContext {
+    hash: string;
+    // The URL being opened, its path and query string, lower cased.
+    destination: string;
+    // A form can add a query string (GET) or render its result at a URL of its own, so only
+    // its path is compared.
+    pathOnly: boolean;
+    createdAt: number;
+}
 
-const persistSelectedNavHash = (hash: string | null) => {
+// Only cleans up a record left by a navigation that never happened, e.g. a download link: the
+// record is read once by the next page, and only applies to the page it was recorded for.
+const navigationContextLifetime = 2 * 60 * 1000;
+
+// The menu item selected on a page is kept in its history entry, for Back, Forward and Reload.
+const historyStateKey = 'adminNavHash';
+
+const getNavigationContextStorageKey = () => `${getTenantName()}-navigationContext`;
+
+const normalizePath = (path: string) => path.replace(/\/+$/, '').toLowerCase();
+
+const getDestination = (url: URL, pathOnly: boolean) =>
+    normalizePath(url.pathname) + (pathOnly ? '' : url.search.toLowerCase());
+
+const isAdminUrl = (url: URL) => {
+    if (url.origin !== window.location.origin) {
+        return false;
+    }
+
+    const adminPrefix = normalizePath(getAdminPrefix());
+    const path = normalizePath(url.pathname);
+
+    return path === adminPrefix || path.startsWith(adminPrefix + '/');
+};
+
+const isAdminRoot = () =>
+    normalizePath(window.location.pathname) === normalizePath(getAdminPrefix());
+
+const storeNavigationContext = (context: NavigationContext | null) => {
     try {
-        if (hash === null) {
-            sessionStorage.removeItem(getSelectedNavHashStorageKey());
+        if (context === null) {
+            sessionStorage.removeItem(getNavigationContextStorageKey());
         } else {
-            sessionStorage.setItem(getSelectedNavHashStorageKey(), hash);
+            sessionStorage.setItem(getNavigationContextStorageKey(), JSON.stringify(context));
         }
     } catch (error) {
-        console.error('Error storing selected navigation hash', error);
+        console.error('Error storing the navigation context', error);
     }
+};
+
+// Reads the record and removes it, so that it never applies to more than one page.
+const takeNavigationContext = (): NavigationContext | null => {
+    try {
+        const value = sessionStorage.getItem(getNavigationContextStorageKey());
+        sessionStorage.removeItem(getNavigationContextStorageKey());
+
+        return value ? JSON.parse(value) as NavigationContext : null;
+    } catch (error) {
+        console.error('Error reading the navigation context', error);
+        return null;
+    }
+};
+
+const getNavigationTiming = () =>
+    performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined;
+
+// The record applies to the page it was recorded for. A page reached through a redirect, e.g.
+// after a form is saved, can't be compared to it, it is the end of the navigation that was just
+// recorded.
+const matchesCurrentPage = (context: NavigationContext) => {
+    if (typeof context.hash !== 'string' || typeof context.destination !== 'string') {
+        return false;
+    }
+
+    const age = Date.now() - context.createdAt;
+
+    if (!(age >= 0 && age <= navigationContextLifetime)) {
+        return false;
+    }
+
+    if (context.destination === getDestination(new URL(window.location.href), context.pathOnly)) {
+        return true;
+    }
+
+    return (getNavigationTiming()?.redirectCount ?? 0) > 0;
+};
+
+const getHistoryNavHash = (): string | null => {
+    const state = history.state as Record<string, unknown> | null;
+    const hash = state && typeof state === 'object' ? state[historyStateKey] : null;
+
+    return typeof hash === 'string' ? hash : null;
+};
+
+const setHistoryNavHash = (hash: string | null) => {
+    const state = history.state as Record<string, unknown> | null;
+
+    // A page that keeps a value of its own in its history entry is left alone.
+    if (state !== null && typeof state !== 'object') {
+        return;
+    }
+
+    try {
+        history.replaceState({ ...(state ?? {}), [historyStateKey]: hash }, '');
+    } catch (error) {
+        console.error('Error storing the selected navigation hash', error);
+    }
+};
+
+// The menu item whose URL is the return URL of the page, e.g. the list an editor was opened from.
+// Used when nothing tells how the page was opened, before falling back to the server selection.
+const getReturnUrlNavHash = (navLinks: HTMLAnchorElement[]) => {
+    const returnUrl = new URLSearchParams(window.location.search).get('returnUrl');
+
+    if (!returnUrl) {
+        return null;
+    }
+
+    const url = new URL(returnUrl, window.location.href);
+
+    if (!isAdminUrl(url)) {
+        return null;
+    }
+
+    const destination = getDestination(url, false);
+
+    return navLinks.find(link =>
+        getDestination(new URL(link.getAttribute('href') ?? '', window.location.href), false) === destination)
+        ?.dataset.adminHash ?? null;
+};
+
+// The menu item to select instead of the one the server selected, if any. When the page is
+// opened again from the history, it gets the item it had. When it is opened by following a link
+// or submitting a form of the admin, it gets the item recorded then. Otherwise, e.g. a typed
+// URL, a bookmark or a link opened in another tab, see getReturnUrlNavHash.
+const resolveSelectedNavHash = () => {
+    const context = takeNavigationContext();
+    const navigationType = getNavigationTiming()?.type;
+
+    if (navigationType === 'back_forward' || navigationType === 'reload') {
+        return getHistoryNavHash();
+    }
+
+    return context && matchesCurrentPage(context) ? context.hash : null;
 };
 
 const getSelectedNavHashFromDom = (nav: HTMLElement): string | null => {
@@ -84,28 +221,115 @@ const applySelectedNavLink = (nav: HTMLElement, selectedLink: HTMLElement) => {
     }
 };
 
-const applySelectedNavFromSessionStorage = () => {
-    // Don't apply stored selection if we're at the admin root path.
-    // This handles both single-tenant (/admin) and multi-tenant (/tenant-prefix/admin) scenarios.
-    const adminPrefix = getAdminPrefix().toLowerCase();
-    const currentPath = window.location.pathname.toLowerCase();
+const getPathSegments = (path: string) => path
+    .split('/')
+    .filter(segment => segment.length > 0)
+    .map(segment => segment.toLowerCase());
 
-    if (currentPath === adminPrefix || currentPath === adminPrefix + '/') {
-        persistSelectedNavHash(null);
-        return true;
+const getLinkPathSegments = (link: HTMLElement) =>
+    getPathSegments(new URL(link.getAttribute('href') ?? '', window.location.href).pathname);
+
+const countLeadingMatchingSegments = (left: string[], right: string[]) => {
+    let count = 0;
+
+    while (count < left.length && count < right.length && left[count] === right[count]) {
+        count++;
     }
 
-    let selectedNavHash: string | null;
+    return count;
+};
 
-    try {
-        selectedNavHash = sessionStorage.getItem(getSelectedNavHashStorageKey());
-    } catch (error) {
-        console.error('Error reading selected navigation hash', error);
-        return true;
+// Whether a URL belongs to the same part of the admin as a menu item: it shares more than the
+// admin prefix with the item's URL, the tenant prefix included.
+const isInSectionOf = (url: URL, link: HTMLElement) => {
+    const adminPrefixLength = getPathSegments(getAdminPrefix()).length;
+
+    return countLeadingMatchingSegments(getPathSegments(url.pathname), getLinkPathSegments(link)) > adminPrefixLength;
+};
+
+const getNavLinks = (nav: HTMLElement) =>
+    Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[data-admin-hash]'));
+
+// The menu item a link of the page leads to. It keeps the item of the current page, so that
+// the pages reached from it, e.g. the editor of an item of a list, stay under it. A link to the
+// exact URL of another menu item, in another part of the admin, selects that item instead.
+const getNavHashForPageLink = (nav: HTMLElement, url: URL) => {
+    const currentHash = getSelectedNavHashFromDom(nav);
+    const navLinks = getNavLinks(nav);
+    const currentLink = navLinks.find(link => link.dataset.adminHash === currentHash);
+    const destination = getDestination(url, false);
+    const matchingLink = navLinks.find(link =>
+        getDestination(new URL(link.getAttribute('href') ?? '', window.location.href), false) === destination);
+
+    if (matchingLink?.dataset.adminHash && (!currentLink || !isInSectionOf(url, currentLink))) {
+        return matchingLink.dataset.adminHash;
     }
 
-    // No persisted selection yet: keep the server-selected menu state.
-    if (!selectedNavHash) {
+    return currentHash;
+};
+
+const recordLinkNavigation = (event: MouseEvent) => {
+    // A link opened in another tab or window keeps the selection the server gives it.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+    }
+
+    const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+    const nav = document.getElementById('left-nav');
+
+    if (!anchor || !nav || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) {
+        return;
+    }
+
+    const url = new URL(anchor.href, window.location.href);
+
+    // A link to an anchor of the same page doesn't open another page.
+    if (!isAdminUrl(url) || (url.hash && getDestination(url, false) === getDestination(new URL(window.location.href), false))) {
+        return;
+    }
+
+    // A menu item selects itself.
+    const hash = nav.contains(anchor) && anchor.dataset.adminHash
+        ? anchor.dataset.adminHash
+        : getNavHashForPageLink(nav, url);
+
+    storeNavigationContext(hash
+        ? { hash, destination: getDestination(url, false), pathOnly: false, createdAt: Date.now() }
+        : null);
+};
+
+// A form keeps the item of the current page, whether it is rendered again, e.g. to show
+// validation errors, or redirects to another page, e.g. back to the list it was opened from.
+const recordFormNavigation = (event: SubmitEvent) => {
+    const form = event.target as HTMLFormElement | null;
+    const nav = document.getElementById('left-nav');
+
+    if (!(form instanceof HTMLFormElement) || !nav) {
+        return;
+    }
+
+    const submitter = event.submitter as HTMLButtonElement | HTMLInputElement | null;
+    const target = submitter?.getAttribute('formtarget') ?? form.getAttribute('target');
+
+    if (target && target !== '_self') {
+        return;
+    }
+
+    const action = submitter?.hasAttribute('formaction') ? submitter.formAction : form.action;
+    const url = new URL(action || window.location.href, window.location.href);
+    const hash = getSelectedNavHashFromDom(nav);
+
+    storeNavigationContext(hash && isAdminUrl(url)
+        ? { hash, destination: getDestination(url, true), pathOnly: true, createdAt: Date.now() }
+        : null);
+};
+
+// Selects the menu item of the navigation the user made to open the page, and remembers it in
+// the page's history entry. Returns false while the menu isn't rendered yet.
+const applySelectedNavFromNavigationContext = () => {
+    // The admin root has no menu item, the record is just dropped.
+    if (isAdminRoot()) {
+        takeNavigationContext();
         return true;
     }
 
@@ -115,28 +339,42 @@ const applySelectedNavFromSessionStorage = () => {
         return document.readyState === 'complete';
     }
 
-    const navLinks = nav.querySelectorAll<HTMLAnchorElement>('a[data-admin-hash]');
+    const navLinks = getNavLinks(nav);
 
     if (navLinks.length === 0) {
         return document.readyState === 'complete';
     }
 
-    const hasServerSelection = nav.querySelector('li.active a[data-admin-hash]') !== null;
+    // The server marks the item of the current page as 'current'.
+    const serverLink = nav.querySelector<HTMLAnchorElement>('li.current a[data-admin-hash]');
 
-    // Wait until the server-side active state is present (or loading has finished)
+    // Wait until the server-side selection is present (or loading has finished)
     // so we normalize once instead of repeatedly re-applying during incremental render.
-    if (!hasServerSelection && document.readyState !== 'complete') {
+    if (!serverLink && document.readyState !== 'complete') {
         return false;
     }
 
-    const selectedLink = Array.from(navLinks)
-        .find(link => link.dataset.adminHash === selectedNavHash);
-
-    if (!selectedLink) {
-        return document.readyState === 'complete';
+    // The record is read once, the menu can still be rendering.
+    if (resolvedNavHash === undefined) {
+        resolvedNavHash = resolveSelectedNavHash();
     }
 
-    applySelectedNavLink(nav, selectedLink);
+    const selectedNavHash = resolvedNavHash ?? getReturnUrlNavHash(navLinks);
+    const selectedLink = selectedNavHash
+        ? navLinks.find(link => link.dataset.adminHash === selectedNavHash)
+        : undefined;
+
+    // The item may be further down the menu than what is rendered so far.
+    if (!selectedLink && document.readyState !== 'complete'
+        && (selectedNavHash || new URLSearchParams(window.location.search).has('returnUrl'))) {
+        return false;
+    }
+
+    if (selectedLink && selectedLink !== serverLink) {
+        applySelectedNavLink(nav, selectedLink);
+    }
+
+    setHistoryNavHash(getSelectedNavHashFromDom(nav));
 
     return true;
 };
@@ -380,25 +618,18 @@ const initializeMenu = () => {
 
     const leftNav = document.getElementById('left-nav');
 
-    // When navigating via a real nav link, persist the selected item hash inside the
-    // existing admin preferences cookie so the server can restore the correct selection,
-    // and inside session storage so the hash survives an in-page (Turbo-style) navigation.
     leftNav?.addEventListener('click', (event) => {
         const link = (event.target as Element)?.closest<HTMLElement>('a[data-admin-hash][href^="/"]');
-        if (!link) {
-            return;
-        }
-
-        const preferences = getAdminPreferences() as Record<string, unknown>;
-        preferences.selectedNavHash = String(link.dataset.adminHash);
-        setAdminPreferences(preferences);
-        persistSelectedNavHash(String(link.dataset.adminHash));
 
         // On small screens the drawer covers the page, it has to make way for the page being opened.
-        if (isMobile()) {
+        if (link && isMobile()) {
             setSidebarOpen(false);
         }
     });
+
+    // Records the menu item of the page the user opens from this one, see resolveSelectedNavHash.
+    document.addEventListener('click', recordLinkNavigation);
+    document.addEventListener('submit', recordFormNavigation);
 
     applyFocusedAccordion();
 
@@ -407,25 +638,6 @@ const initializeMenu = () => {
 
     adminMenu?.addEventListener('show.bs.collapse', persistNavState);
     adminMenu?.addEventListener('hide.bs.collapse', persistNavState);
-
-    if (leftNav != null) {
-        // If no selected nav hash is stored, try to get it from the DOM and persist it.
-        let selectedNavHash: string | null = null;
-
-        try {
-            selectedNavHash = sessionStorage.getItem(getSelectedNavHashStorageKey());
-        } catch (error) {
-            console.error('Error reading selected navigation hash', error);
-        }
-
-        if (!selectedNavHash) {
-            selectedNavHash = getSelectedNavHashFromDom(leftNav);
-
-            if (selectedNavHash) {
-                persistSelectedNavHash(selectedNavHash);
-            }
-        }
-    }
 };
 
 const setCompactStatus = (explicit: boolean) => {
@@ -449,7 +661,7 @@ const unSetCompactStatus = () => {
 
 export {
     applyNavStateFromPreferences,
-    applySelectedNavFromSessionStorage,
+    applySelectedNavFromNavigationContext,
     initializeMenu,
     setCompactStatus,
     setSidebarOpen,

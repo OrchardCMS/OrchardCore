@@ -188,7 +188,7 @@ public sealed class AccountController : AccountBaseController
 
                 if (result.IsLockedOut)
                 {
-                    ModelState.AddModelError(string.Empty, S["The account is locked out"]);
+                    ModelState.AddModelError(string.Empty, S["The account is locked out."]);
                     await _loginFormEvents.InvokeAsync((e, user) => e.IsLockedOutAsync(user), user, _logger);
 
                     return View();

@@ -99,11 +99,11 @@ public sealed class AzureEmailSettingsDisplayDriver : SiteDisplayDriver<AzureEma
 
             if (string.IsNullOrEmpty(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is a required field."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is a required field."]);
             }
             else if (!_emailValidator.Validate(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is invalid."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is invalid."]);
             }
 
             settings.DefaultSender = model.DefaultSender;

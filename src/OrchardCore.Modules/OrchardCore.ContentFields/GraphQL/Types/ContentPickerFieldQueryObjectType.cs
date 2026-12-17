@@ -17,7 +17,7 @@ public class ContentPickerFieldQueryObjectType : ObjectGraphType<ContentPickerFi
         Name = nameof(ContentPickerField);
 
         Field<ListGraphType<StringGraphType>, IEnumerable<string>>("contentItemIds")
-            .Description(S["content item ids"])
+            .Description(S["content item IDs"])
             .PagingArguments()
             .Resolve(x =>
             {

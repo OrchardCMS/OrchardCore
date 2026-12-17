@@ -6,13 +6,13 @@
 <script asp-name="bootstrap-select" at="Foot"></script>
 
 <zone Name="Title">
-    <breadcrumb name="UsersAuditTrail" title="@T["Audit Trail User Event Settings"]" />
+    <breadcrumb name="UsersAuditTrail" title="@T["Audit trail user event settings"]" />
 </zone>
 
 <form asp-action="Index" method="post" class="no-multisubmit">
     @if (Model.UserSnapshotProperties.Length > 0)
     {
-        <h6>@T["User Properties to Store"]</h6>
+        <h6>@T["User properties to store"]</h6>
         <div class="mb-3">
             @for (var i = 0; i < Model.UserSnapshotProperties.Length; i++)
             {

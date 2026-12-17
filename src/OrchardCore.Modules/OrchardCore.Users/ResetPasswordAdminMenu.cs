@@ -29,7 +29,7 @@ public sealed class ResetPasswordAdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["Reset Password"], S["Reset Password"].PrefixPosition(), password => password
+                    .Add(S["Reset password"], S["Reset password"].PrefixPosition(), password => password
                         .Permission(UsersPermissions.ManageUsers)
                         .Action("Index", "Admin", s_routeValues)
                         .LocalNav()

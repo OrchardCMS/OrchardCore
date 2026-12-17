@@ -13,7 +13,7 @@ public class EmailTestViewModel
     [Required(AllowEmptyStrings = false)]
     public string To { get; set; }
 
-    [EmailAddress(ErrorMessage = "Invalid Email.")]
+    [EmailAddress(ErrorMessage = "Invalid email.")]
     public string From { get; set; }
 
     public string Bcc { get; set; }
