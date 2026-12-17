@@ -33,17 +33,17 @@ A content item can be in these states:
 | Published | **Published** | The item. |
 | Published, with a draft | **Published** and **Draft** | The published version. Your changes in the draft stay hidden until you publish them. |
 
-When you edit a published item and click **Save Draft**, the published version stays on the site and your changes are kept in a new draft. Click **Publish** to replace the published version with your changes.
+When you edit a published item and click **Save draft**, the published version stays on the site and your changes are kept in a new draft. Click **Publish** to replace the published version with your changes.
 
 Content types can be set up differently (see [Content types](content-types.md)):
 
-- When a type is not **Draftable**, there is no **Save Draft** button: you can only publish.
-- When a type is **Versionable** (the usual case), each publish keeps the previous version. You don't see old versions in the list, but the **Audit Trail** feature lets you compare and restore them, see [Audit trail](audit-trail.md).
+- When a type is not **Draftable**, there is no **Save draft** button: you can only publish.
+- When a type is **Versionable** (the usual case), each publish keeps the previous version. You don't see old versions in the list, but the **Audit trail** feature lets you compare and restore them, see [Audit trail](audit-trail.md).
 - When a type is not **Versionable**, the item has only one version. Saving a draft of a published item then takes it off the site until you publish it again.
 
 ## Find content
 
-Open **Content → Content Items**. The page is called **Manage Content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
+Open **Content → Content Items**. The page is called **Manage content** and lists the content items of every type you may see, most recently changed first. To see one content type only, click it under **Content** in the menu, for example **Content → Article**, or choose it in the content type menu above the list.
 
 Each row shows the title, the content type, the status badges, when it was last changed (hover for the exact date and time) and who changed it last. Click the title or **Edit** to open the item. Click the content type badge to list only items of that type.
 
@@ -63,7 +63,7 @@ To narrow the list:
 
 ### Type filters in the search box
 
-The search box also accepts filter words. Click the funnel button, then **Filter syntax**, to see the **Available Filters** box with every filter and the filter you are using now.
+The search box also accepts filter words. Click the funnel button, then **Filter syntax**, to see the **Available filters** box with every filter and the filter you are using now.
 
 | Filter | What it does | Example |
 | --- | --- | --- |
@@ -84,11 +84,11 @@ The menus and the search box stay in step: choosing **Sort → Title** adds `sor
 
 1. Open **Content → Content Items** and click **New** at the top right, then choose a content type. On a single type's list, the button reads **New Article** (or the name of the type).
 2. Fill in the form. Required boxes are marked, and the boxes depend on the content type: see [Editing text](editing-text.md), [Fields](fields.md) and [URLs and the home page](urls-and-homepage.md).
-3. Click **Save Draft** to keep it hidden, or **Publish** to put it on the site.
+3. Click **Save draft** to keep it hidden, or **Publish** to put it on the site.
 
 The message *Your Article draft has been saved.* or *Your Article has been published.* appears. Only content types marked **Creatable** are offered under **New**.
 
-When an administrator turns on **Display New menu** in **Settings → Admin**, a **New** section in the admin menu lets you start an item of any type from anywhere.
+When an administrator turns on **Display new menu** in **Settings → Admin**, a **New** section in the admin menu lets you start an item of any type from anywhere.
 
 ## Edit a content item
 
@@ -99,15 +99,15 @@ When an administrator turns on **Display New menu** in **Settings → Admin**, a
 | Button | What it does |
 | --- | --- |
 | **Publish** | Saves your changes and puts this version on the site. |
-| **Save Draft** | Saves your changes without changing what visitors see. |
+| **Save draft** | Saves your changes without changing what visitors see. |
 | **Unpublish** | Takes the item off the site. Shown only when the version you are editing is published. |
 | **Delete** | Deletes the item after you confirm. Shown once the item has been saved. |
 | **Preview** | Opens a live preview in a new tab, with the **Content Preview** feature. See [Preview](preview.md). |
 | **Cancel** | Goes back to the list without saving. Shown when you came from a list. |
 
-After you click **Publish**, **Save Draft** or **Unpublish**, you go back to the list you came from. To stay on the item instead, click the arrow next to the button and choose **and continue** (**Publish and continue**, **Save Draft and continue**, **Unpublish and continue**). The admin remembers this choice for the next time.
+After you click **Publish**, **Save draft** or **Unpublish**, you go back to the list you came from. To stay on the item instead, click the arrow next to the button and choose **and continue** (**Publish and continue**, **Save draft and continue**, **Unpublish and continue**). The admin remembers this choice for the next time.
 
-Depending on the content type, the buttons area can also hold **Publish Later** and **Archive Later**, see [Scheduling](scheduling.md). When an administrator chooses the **Menu** actions layout, or on a small screen, the less common buttons are grouped in a **More actions** menu.
+Depending on the content type, the buttons area can also hold **Publish Later** and **Archive later**, see [Scheduling](scheduling.md). When an administrator chooses the **Menu** actions layout, or on a small screen, the less common buttons are grouped in a **More actions** menu.
 
 If a box is wrong or missing, nothing is saved and the form shows what to fix. See [Read the messages after you save](../getting-started/finding-your-way.md#read-the-messages-after-you-save).
 
@@ -119,26 +119,26 @@ You can also act on an item from the list, without opening it. The row buttons a
 | --- | --- | --- |
 | **Edit** | You may edit the item. | Opens the editor. |
 | **View** | The item is published. | Opens the published page on the site, in a new tab. |
-| **Preview Draft** | The item has a draft and you may preview it. | Shows the draft as visitors would see it, in a new tab. |
+| **Preview draft** | The item has a draft and you may preview it. | Shows the draft as visitors would see it, in a new tab. |
 
 The **Actions** menu at the end of the row holds:
 
 | Action | Shown when | What it does |
 | --- | --- | --- |
-| **Publish Draft** | The item has a draft and you may publish. | Publishes the draft. |
-| **Discard Draft** | The item has a draft. | Throws the draft away after you confirm. A published version stays on the site. If the item was never published, this removes it. |
+| **Publish draft** | The item has a draft and you may publish. | Publishes the draft. |
+| **Discard draft** | The item has a draft. | Throws the draft away after you confirm. A published version stays on the site. If the item was never published, this removes it. |
 | **Unpublish** | The item is published and you may publish. | Takes it off the site after you confirm. Your content is kept as a draft. |
 | **Delete** | You may delete the item. | Deletes it after you confirm. |
 | **Clone** | You may clone the item. | Makes a copy, saved as a draft. |
-| **Audit Trail** | The **Audit Trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
+| **Audit trail** | The **Audit trail** feature is on. | Shows the item's history, see [Audit trail](audit-trail.md). |
 | **View as JSON**, **Download as JSON** | The **View Or Download Content As JSON** feature is on and you have *Export Data*. | Shows or downloads the item in a technical format. With a draft, the menu offers the draft and the published version separately. |
-| **Add to Deployment Plan** | The **Add Content To Deployment Plan** feature is on. | Adds the item to a deployment plan, to copy it to another site. |
-| **Export to Deployment Target** | The **Export Content To Deployment Target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment Targets**. |
+| **Add to deployment plan** | The **Add Content To Deployment Plan** feature is on. | Adds the item to a deployment plan, to copy it to another site. |
+| **Export to deployment target** | The **Export content to deployment target** feature is on. | Sends the item straight to the deployment target set in **Settings → Deployment targets**. |
 
 The last three are for moving content between sites, see [Import and export](../administration/import-and-export.md).
 
 !!! note
-    **Discard Draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
+    **Discard draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
 
 ## Clone a content item
 
@@ -151,12 +151,12 @@ The message *Successfully cloned. The clone was saved as a draft.* appears, and 
 1. In the list, open the row's **Actions** menu and click **Delete**, or click **Delete** at the bottom of the editor.
 2. Click **Ok** to confirm.
 
-The item disappears from the site and from the admin lists, with all its versions. With the **Audit Trail** feature, an administrator can find and restore deleted items, but only for the content types the audit trail is set to record (none by default), see [Audit trail](audit-trail.md).
+The item disappears from the site and from the admin lists, with all its versions. With the **Audit trail** feature, an administrator can find and restore deleted items, but only for the content types the audit trail is set to record (none by default), see [Audit trail](audit-trail.md).
 
 ## Act on several items at once
 
 1. Tick the boxes of the items, or the box above the rows to select every item on the page.
-2. Click **Actions** above the rows and choose **Publish Now**, **Unpublish** or **Delete**. With the deployment features, **Add to deployment plan** and **Export to deployment target** are also listed.
+2. Click **Actions** above the rows and choose **Publish now**, **Unpublish** or **Delete**. With the deployment features, **Add to deployment plan** and **Export to deployment target** are also listed.
 3. Click **Ok** to confirm.
 
 The **Actions** menu appears once two or more items are selected. If one item can't be changed, nothing is changed and a message such as *Couldn't publish selected content.* appears. If you aren't allowed to change one of the items, the admin refuses the whole action. See [Work with admin lists](../getting-started/finding-your-way.md#work-with-admin-lists).
@@ -170,19 +170,19 @@ Every content item records who created it (its owner), who changed it last, and 
 | **Display date editor** | Adds a **Created** box to the editor, to change the date the item was created or first published. |
 | **Display owner editor** | Adds a required **Owner** box, where you type the user name of the new owner. The box is shown only to people with *Edit the owner of a content item*. |
 
-If you type a user name that doesn't exist, the form says *Invalid username provided for Owner.* The owner matters for the "own content" permissions: an **Author** can edit only items they own.
+If you type a user name that doesn't exist, the form says *Invalid username provided for the owner.* The owner matters for the "own content" permissions: an **Author** can edit only items they own.
 
 ## Clean up old versions
 
-Each publish of a versionable content type keeps the previous version. Over time a site can hold many old versions. **Content Version Pruning** deletes old versions once a day.
+Each publish of a versionable content type keeps the previous version. Over time a site can hold many old versions. **Content version pruning** deletes old versions once a day.
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Content Version Pruning** |
+| **Menu** | **Settings → Content version pruning** |
 | **Permission** | *Manage Content Version Pruning settings* (given to the **Administrator** role by default) |
 | **Feature** | **Content Version Pruning** (`OrchardCore.Contents.VersionPruning`) |
 
-1. Open **Settings → Content Version Pruning**.
+1. Open **Settings → Content version pruning**.
 2. Fill in the form (see the table).
 3. Click **Save**.
 
@@ -193,7 +193,7 @@ Each publish of a versionable content type keeps the previous version. Over time
 | **Archived versions to keep per item** | How many of the most recent old versions to keep for each item, whatever their age. The default is 1. Set 0 to keep none. |
 | **Content types to prune** | The content types to clean up. When none is ticked, nothing is deleted. |
 
-The latest version and the published version of an item are never deleted. The cleanup runs as the **Content Version Pruning Background Task**, which you can see in **Tools → Background Tasks**, see [Background tasks](../settings/background-tasks.md).
+The latest version and the published version of an item are never deleted. The cleanup runs as the **Content version pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
 
 !!! warning
     Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.

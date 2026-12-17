@@ -50,11 +50,11 @@ public sealed class MenuItemEditorTests : CmsTestBase<MenuItemEditorTestsFixture
 
         // The menu is published: the menu item is saved, not published, and there is nothing to warn about.
         var actionBar = page.Locator(".action-bar-bottom");
-        await Assertions.Expect(actionBar.GetByRole(AriaRole.Button, new() { Name = "Save Menu Item" })).ToBeVisibleAsync();
+        await Assertions.Expect(actionBar.GetByRole(AriaRole.Button, new() { Name = "Save menu item" })).ToBeVisibleAsync();
         await Assertions.Expect(actionBar.Locator("button.publish, button.draft")).ToHaveCountAsync(0);
         await Assertions.Expect(page.GetByText(DraftWarning)).ToHaveCountAsync(0);
 
-        await actionBar.GetByRole(AriaRole.Button, new() { Name = "Save Menu Item" }).ClickAsync();
+        await actionBar.GetByRole(AriaRole.Button, new() { Name = "Save menu item" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await page.Locator("#menu").WaitForAsync();
 
@@ -75,7 +75,7 @@ public sealed class MenuItemEditorTests : CmsTestBase<MenuItemEditorTestsFixture
 
         await page.GotoAndAssertOkAsync("/Admin/AdminMenu/List");
         await GotoLinkAsync(page, page.Locator("li.list-group-item").Filter(new LocatorFilterOptions { HasText = "Admin menus" })
-            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit Nodes" }).First);
+            .Locator("a").Filter(new LocatorFilterOptions { HasText = "Edit nodes" }).First);
         await page.Locator("#menu").WaitForAsync();
 
         var nodes = page.Locator("#menu li.menu-item");

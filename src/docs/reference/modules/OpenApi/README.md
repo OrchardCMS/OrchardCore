@@ -39,7 +39,7 @@ If the silent request can't complete because interaction is required — the adm
 
 Run the **OpenAPI Documentation — Bearer/PKCE** recipe (Tools → Recipes). It:
 
-- enables the **OpenApi**, **OpenID Authorization Server**, **OpenID Token Validation**, and **OpenID Management** features;
+- enables the **OpenApi**, **OpenID Authorization server**, **OpenID Token validation**, and **OpenID Management** features;
 - turns on the authorization-code flow with **PKCE required** and enables local (same-tenant) token validation for the `"Api"` scheme;
 - registers a **public** (secret-less) OpenID application with client ID `openapi`, whose redirect URI points at the module's silent-renew page (`/OrchardCore.OpenApi/openapi-oidc-silent.html`).
 
@@ -363,7 +363,7 @@ The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines fo
 
 ### `401 Unauthorized` on "Try it out" Requests
 
-- **Run the OpenApiPkce recipe**: The most common cause is that the silent-auth client is not provisioned, or the **OpenID Token Validation** feature is disabled — without it the API cannot validate Bearer tokens. The recipe sets up both; see [API Authentication](#api-authentication).
+- **Run the OpenApiPkce recipe**: The most common cause is that the silent-auth client is not provisioned, or the **OpenID Token validation** feature is disabled — without it the API cannot validate Bearer tokens. The recipe sets up both; see [API Authentication](#api-authentication).
 - **Redirect URI mismatch**: The registered redirect URI must exactly match your tenant's origin plus `/OrchardCore.OpenApi/openapi-oidc-silent.html` (including any tenant URL prefix). A mismatch makes the silent sign-in fail — check the browser console for `[openapi-ui]` errors.
 - **Missing roles**: A token is acquired but the endpoint returns `401`/`403` — verify the signed-in user has roles granting the API permissions being exercised; the `roles` scope carries them into the token.
 - **Stale token after re-setup**: If the site was set up again while a documentation tab stayed open, the first rejected request triggers one automatic silent re-sign-in and retry; at worst, reload the page.

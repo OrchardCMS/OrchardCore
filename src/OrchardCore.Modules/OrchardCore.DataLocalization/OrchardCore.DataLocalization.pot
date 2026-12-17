@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.DataLocalization.AdminMenu"
-msgid "Dynamic Translations"
+msgid "Dynamic translations"
 msgstr ""
 
 #: AdminMenu.cs
@@ -94,7 +94,7 @@ msgstr ""
 
 #: UILocalizationAdminMenu.cs
 msgctxt "OrchardCore.DataLocalization.UILocalizationAdminMenu"
-msgid "UI Translations"
+msgid "UI translations"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -104,12 +104,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "All Categories"
+msgid "All assemblies"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "All assemblies"
+msgid "All categories"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -154,7 +154,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Dynamic Translations"
+msgid "Dynamic translations"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -319,7 +319,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "UI Translations"
+msgid "UI translations"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -383,12 +383,7 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Dynamic Translations"
-msgstr ""
-
-#: Views/Admin/Statistics.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Edit Translations"
+msgid "Dynamic translations"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
@@ -403,7 +398,7 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Overall Progress"
+msgid "Overall progress"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
@@ -413,12 +408,12 @@ msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Progress by Category"
+msgid "Progress by category"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Statistics"
-msgid "Progress by Culture"
+msgid "Progress by culture"
 msgstr ""
 
 #: Views/Admin/Statistics.cshtml
@@ -443,12 +438,12 @@ msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.AllDataTranslationsDeploymentStep.Summary"
-msgid "Dynamic Data Translations"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Items.AllDataTranslationsDeploymentStep.Thumbnail"
-msgid "Dynamic Data Translations"
+msgid "Dynamic data translations"
 msgstr ""
 
 #: Views/Items/AllDataTranslationsDeploymentStep.Thumbnail.cshtml

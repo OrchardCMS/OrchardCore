@@ -27,11 +27,11 @@
 <zone Name="Title">
     @if (Model.IsUILocalization)
     {
-        <breadcrumb name="UITranslations" title="@T["UI Translations"]" />
+        <breadcrumb name="UITranslations" title="@T["UI translations"]" />
     }
     else
     {
-        <breadcrumb name="DynamicTranslations" title="@T["Dynamic Translations"]" />
+        <breadcrumb name="DynamicTranslations" title="@T["Dynamic translations"]" />
     }
 </zone>
 
@@ -138,7 +138,7 @@
                     <div class="input-group input-group-sm">
                         <label class="input-group-text" for="filter-select">@(Model.IsUILocalization ? T["Assembly"] : T["Category"])</label>
                         <select id="filter-select" class="form-select" v-model="categoryFilter">
-                            <option value="">@(Model.IsUILocalization ? T["All assemblies"] : T["All Categories"])</option>
+                            <option value="">@(Model.IsUILocalization ? T["All assemblies"] : T["All categories"])</option>
                             <option v-for="provider in providers" :key="provider.name" :value="provider.name">
                                 {{ provider.name }}
                             </option>

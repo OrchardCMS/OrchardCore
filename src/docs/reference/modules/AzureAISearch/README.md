@@ -365,7 +365,7 @@ To rebuild all indices:
 
 When the Search module is enabled along with Azure AI Search, you'll be able to use run the frontend site search against your Azure AI Search indices.
 
-To configure the frontend site search settings, navigate to **Settings → Search → Site Search**. Select the default index to use.
+To configure the frontend site search settings, navigate to **Settings → Search → Site search**. Select the default index to use.
 
 ### Using the Search Feature to Perform Full-Text Search
 ![image](images/frontend-search.gif)

@@ -3,7 +3,7 @@
 @inject ISitemapManager SitemapManager
 
 <zone Name="Title">
-    <breadcrumb name="SitemapsSourceCreate" title="@T["Create Sitemap Source"]">
+    <breadcrumb name="SitemapsSourceCreate" title="@T["Create sitemap source"]">
         <breadcrumb-item id="Sitemaps" action="List" controller="Admin" area="OrchardCore.Sitemaps" permission="@SitemapsPermissions.ManageSitemaps.Name">@T["Sitemaps"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(Model.SitemapId))
         {

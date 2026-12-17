@@ -161,7 +161,7 @@ public sealed class UILocalizationTests
         var resources = UILocalizationCatalog.Discover([typeof(UITranslationsManager).Assembly]);
 
         Assert.Contains(resources, resource => resource.AssemblyName == "OrchardCore.DataLocalization" &&
-            resource.Key == "UI Translations" && resource.Context.Contains("Views.Admin.Index", StringComparison.Ordinal));
+            resource.Key == "UI translations" && resource.Context.Contains("Views.Admin.Index", StringComparison.Ordinal));
         Assert.Contains(resources, resource => resource.Key == "Select a PO file no larger than 2 MB." &&
             resource.Context == "OrchardCore.DataLocalization.Controllers.UITranslationsController");
     }

@@ -47,7 +47,7 @@ public sealed class UILocalizationIntegrationTests
         await context.InitializeAsync();
         await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.DataLocalization.UI");
         await TenantLocalizationTestHelper.WritePoFileAsync(context, "fr",
-            ("OrchardCore.DataLocalization.UILocalizationAdminMenu", "UI Translations", "PO translation"));
+            ("OrchardCore.DataLocalization.UILocalizationAdminMenu", "UI translations", "PO translation"));
 
         await AssertTranslationAsync("PO translation");
         await SaveAsync(["Database translation"]);
@@ -71,7 +71,7 @@ public sealed class UILocalizationIntegrationTests
             {
                 using var culture = CultureScope.Create("fr");
                 var localizer = scope.ServiceProvider.GetRequiredService<IStringLocalizer<UILocalizationAdminMenu>>();
-                Assert.Equal(expected, localizer["UI Translations"].Value);
+                Assert.Equal(expected, localizer["UI translations"].Value);
                 return Task.CompletedTask;
             });
 
@@ -79,7 +79,7 @@ public sealed class UILocalizationIntegrationTests
             => context.UsingTenantScopeAsync(async scope =>
             {
                 await scope.ServiceProvider.GetRequiredService<IUITranslationsManager>().UpdateAsync("fr", [
-                    new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI Translations", Values = values },
+                    new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = values },
                 ]);
             });
     }
@@ -104,7 +104,7 @@ public sealed class UILocalizationIntegrationTests
         Assert.NotNull(editor.QuerySelector("#missing-only-toggle"));
         Assert.NotNull(editor.QuerySelector("button.save"));
         var token = editor.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value");
-        var translation = new UITranslation { Context = sourceContext, Key = "UI Translations", Values = [untrusted] };
+        var translation = new UITranslation { Context = sourceContext, Key = "UI translations", Values = [untrusted] };
         Assert.Contains(GetEntries(editor), entry => entry.Context == sourceContext && entry.Key == translation.Key);
 
         using (var rejected = await SaveAsync(context, "fr", [translation]))
@@ -135,7 +135,7 @@ public sealed class UILocalizationIntegrationTests
         }
 
         page = await GetPageAsync(context, "Admin/Localization/UI/Index?search=UI%20Translations", "fr");
-        Assert.Equal("UI Translations", page.QuerySelector("h1").TextContent);
+        Assert.Equal("UI translations", page.QuerySelector("h1").TextContent);
         using var upload = new MultipartFormDataContent();
         upload.Add(new StringContent("fr"), "culture");
         upload.Add(new StringContent(page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value")), "__RequestVerificationToken");
@@ -160,7 +160,7 @@ public sealed class UILocalizationIntegrationTests
         Assert.Equal("true", page.QuerySelector("#translation-editor").GetAttribute("data-is-read-only"));
         var token = page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value");
         using var response = await SaveAsync(context, "fr", [
-            new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI Translations", Values = ["Unauthorized"] },
+            new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = ["Unauthorized"] },
         ], token);
         AssertAccessDenied(response);
         using var export = await context.Client.GetAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
@@ -200,7 +200,7 @@ public sealed class UILocalizationIntegrationTests
         using var otherStrings = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?culture=ru", TestContext.Current.CancellationToken);
         AssertAccessDenied(otherStrings);
         using var saved = await SaveAsync(context, "FR", [
-            new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI Translations", Values = ["Authorized French override"] },
+            new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = ["Authorized French override"] },
         ], page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value"));
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
         var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
@@ -218,13 +218,13 @@ public sealed class UILocalizationIntegrationTests
         Assert.Contains(GetEntries(editor), entry => entry.Metadata.Length > 0);
         var token = editor.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value");
         const string menuContext = "OrchardCore.DataLocalization.UILocalizationAdminMenu";
-        var first = new UITranslation { Context = menuContext, Key = "UI Translations", Values = ["Keep this"] };
+        var first = new UITranslation { Context = menuContext, Key = "UI translations", Values = ["Keep this"] };
         using (var saved = await SaveAsync(context, "fr", [first], token))
         {
             saved.EnsureSuccessStatusCode();
         }
 
-        var second = new UITranslation { Context = "OrchardCore.DataLocalization.Views.Admin.Index", Key = "UI Translations", Values = ["Independent context"] };
+        var second = new UITranslation { Context = "OrchardCore.DataLocalization.Views.Admin.Index", Key = "UI translations", Values = ["Independent context"] };
         using (var saved = await SaveAsync(context, "fr", [second], token))
         {
             saved.EnsureSuccessStatusCode();

@@ -17,7 +17,7 @@ This module provides a database-backed localization system for translating dynam
 ## Getting Started
 
 1. Enable the **Data Localization** feature in the admin under **Tools → Features**
-2. Navigate to **Settings → Localization → Dynamic Translations** in the admin menu
+2. Navigate to **Settings → Localization → Dynamic translations** in the admin menu
 3. Select a culture from the dropdown
 4. Edit translations for each category (Permissions, Content Types, etc.)
 5. Use the **Statistics** page to track translation progress
@@ -25,7 +25,7 @@ This module provides a database-backed localization system for translating dynam
 ## UI Localization Overrides
 
 Enable **UI Localization Overrides** in addition to Data Localization, and open
-**Settings → Localization → UI Translations**. Application and module assemblies must
+**Settings → Localization → UI translations**. Application and module assemblies must
 be built with localization extraction enabled. The editor discovers
 `{AssemblyName}.Localization.pot` resources in these assemblies and their references;
 external PO files do not define the editable catalog.
@@ -35,7 +35,7 @@ without database translations, and filter by assembly, identifier,
 context, override text, or extracted comments, flags and source references. Identifiers and contexts
 are case-sensitive. Entries with the same identifier in different contexts remain independent.
 
-The UI uses the same Vue translation editor as **Dynamic Translations** (see [Translation Editor](#translation-editor)).
+The UI uses the same Vue translation editor as **Dynamic translations** (see [Translation Editor](#translation-editor)).
 Assemblies form the collapsible sections and exact gettext contexts form the row groups of
 their tables; source identifiers, plural identifiers, available placeholders and expandable
 metadata appear beside the inputs, with one input per plural form labeled by an example count.
@@ -141,7 +141,7 @@ expands every section with matches. The section's table lists, per row:
 
 The statistics dashboard shows translation completion progress:
 
-- **Overall Progress**: Total translation progress across all cultures
+- **Overall progress**: Total translation progress across all cultures
 - **By Culture**: Progress bar and completion count for each supported culture
 - **By Category**: Detailed breakdown per category for a selected culture
 
@@ -178,7 +178,7 @@ ManageTranslations                    (Full edit access - implies ViewTranslatio
 
 To allow a user to only edit translations for a specific culture:
 
-1. Go to **Access Control → Roles**
+1. Go to **Access control → Roles**
 2. Edit the desired role
 3. Under **Data Localization**, check the culture-specific permission (e.g., "Manage fr-FR translations")
 

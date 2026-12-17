@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Queries.AdminMenu"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: AdminMenu.cs
@@ -48,12 +48,12 @@ msgstr ""
 
 #: Deployment/QueryBasedContentDeploymentStepDriver.cs
 msgctxt "OrchardCore.Queries.Deployment.QueryBasedContentDeploymentStepDriver"
-msgid "Your Query is not returning content items."
+msgid "Your query is not returning content items."
 msgstr ""
 
 #: Drivers/QueryDisplayDriver.cs
 msgctxt "OrchardCore.Queries.Drivers.QueryDisplayDriver"
-msgid "A query with the same name already exists"
+msgid "A query with the same name already exists."
 msgstr ""
 
 #: Drivers/QueryDisplayDriver.cs
@@ -79,7 +79,7 @@ msgstr ""
 
 #: QueriesLocalizationSources.cs
 msgctxt "OrchardCore.Queries.QueriesLocalizationSources"
-msgid "Queried Content Items"
+msgid "Queried content items"
 msgstr ""
 
 #. Card name.
@@ -114,7 +114,7 @@ msgstr ""
 
 #: Sql/AdminMenu.cs
 msgctxt "OrchardCore.Queries.Sql.AdminMenu"
-msgid "Run SQL Query"
+msgid "Run SQL query"
 msgstr ""
 
 #. Format arguments: {0}: e.Message
@@ -131,14 +131,14 @@ msgstr ""
 
 #: Sql/Drivers/SqlQueryDisplayDriver.cs
 msgctxt "OrchardCore.Queries.Sql.Drivers.SqlQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name
 #: Sql/GraphQL/SqlQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Queries.Sql.GraphQL.Queries.SqlQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""
 
 #. Format arguments: {0}: Model.SourceName
@@ -172,17 +172,17 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Add Query"
+msgid "Add query"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Available Query Types"
+msgid "Available query types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Go to Features"
+msgid "Go to features"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -212,7 +212,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "Final SQL Query"
+msgid "Final SQL query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -234,7 +234,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "SQL Query"
+msgid "SQL query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -244,7 +244,7 @@ msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Edit"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
@@ -254,12 +254,12 @@ msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Summary"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Thumbnail"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
@@ -274,12 +274,12 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
+msgid "Check if the data should be exported as a setup recipe."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Export As Setup recipe"
+msgid "Export as setup recipe"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -289,7 +289,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Note: The Query must be configured to return Documents."
+msgid "Note: The query must be configured to return documents."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -304,22 +304,22 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "The name of the Query which will be used to fetch content items."
+msgid "The name of the query which will be used to fetch content items."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Summary"
-msgid "Content Items fetched by a Query"
+msgid "Content items fetched by a query"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Thumbnail"
-msgid "Exports all content items fetched by a Query."
+msgid "Exports all content items fetched by a query."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Thumbnail"
-msgid "Queried Content Items"
+msgid "Queried content items"
 msgstr ""
 
 #: Views/Query-Sql.Link.cshtml
@@ -381,7 +381,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "Return Documents"
+msgid "Return documents"
 msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
@@ -396,7 +396,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "When checked, the result has to be a list of document ids."
+msgid "When checked, the result has to be a list of document IDs."
 msgstr ""
 
 #: Views/SqlQuery.SummaryAdmin.cshtml
@@ -411,7 +411,7 @@ msgstr ""
 
 #: Views/SqlQueryRunner.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
-msgid "An optional Json object containing the parameter values for this query."
+msgid "An optional JSON object containing the parameter values for this query."
 msgstr ""
 
 #: Views/SqlQueryRunner.Edit.cshtml

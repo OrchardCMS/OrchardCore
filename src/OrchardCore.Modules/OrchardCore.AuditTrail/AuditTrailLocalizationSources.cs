@@ -10,8 +10,8 @@ namespace OrchardCore.AuditTrail;
 /// </remarks>
 internal static class AuditTrailLocalizationSources
 {
-    /// <summary>The "Event Info" card name.</summary>
-    public static readonly LocalizationSource EventInfo = LocalizationSource.Create("Event Info", typeof(AuditTrailLocalizationSources),
+    /// <summary>The "Event info" card name.</summary>
+    public static readonly LocalizationSource EventInfo = LocalizationSource.Create("Event info", typeof(AuditTrailLocalizationSources),
         note: "Card name.");
 
     /// <summary>The "Events" tab and card name.</summary>

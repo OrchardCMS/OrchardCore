@@ -22,7 +22,7 @@ internal static class SeoLocalizationSources
     public static readonly LocalizationSource Twitter = LocalizationSource.Create("Twitter", typeof(SeoLocalizationSources),
         note: "Card name, of the Twitter card meta tags.");
 
-    /// <summary>The "Google Schema" card name.</summary>
-    public static readonly LocalizationSource GoogleSchema = LocalizationSource.Create("Google Schema", typeof(SeoLocalizationSources),
+    /// <summary>The "Google schema" card name.</summary>
+    public static readonly LocalizationSource GoogleSchema = LocalizationSource.Create("Google schema", typeof(SeoLocalizationSources),
         note: "Card name, of the structured data for Google.");
 }

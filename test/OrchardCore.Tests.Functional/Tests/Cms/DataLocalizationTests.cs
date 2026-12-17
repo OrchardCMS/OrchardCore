@@ -170,7 +170,7 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         await Assertions.Expect(editor).ToHaveAttributeAsync("data-ui-localization", "true");
         await Assertions.Expect(editor.Locator("#auto-save-toggle")).ToBeCheckedAsync();
         await Assertions.Expect(editor.Locator(".translations-list")).Not.ToHaveCountAsync(0);
-        var row = UIRow(page, "OrchardCore.DataLocalization.Views.Admin.Index", "UI Translations");
+        var row = UIRow(page, "OrchardCore.DataLocalization.Views.Admin.Index", "UI translations");
         await Assertions.Expect(row).ToHaveCountAsync(1);
         const string text = "<img src=x onerror=alert(1)>";
         var responseTask = page.WaitForResponseAsync(response => response.Url.Contains("/Localization/UI/Save") && response.Request.Method == "POST");
@@ -184,7 +184,7 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         await editor.Locator("#missing-only-toggle").CheckAsync();
         await Assertions.Expect(editor.Locator("tr.translation-row")).ToHaveCountAsync(0);
         await editor.Locator("#missing-only-toggle").UncheckAsync();
-        await editor.Locator("#search-box").FillAsync("UI Translations");
+        await editor.Locator("#search-box").FillAsync("UI translations");
         await Assertions.Expect(page.Locator("img[onerror]")).ToHaveCountAsync(0);
         await page.ReloadAsync();
         await Assertions.Expect(row.Locator("textarea")).ToHaveValueAsync(text);

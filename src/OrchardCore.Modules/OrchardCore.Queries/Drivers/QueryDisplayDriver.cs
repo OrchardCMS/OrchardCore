@@ -106,7 +106,7 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
 
             if (existing != null && existing != model)
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["A query with the same name already exists"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["A query with the same name already exists."]);
             }
         }
 

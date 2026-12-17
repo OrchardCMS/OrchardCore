@@ -11,7 +11,7 @@ public sealed class X509SecretTypeProvider : SecretTypeProvider<X509Secret>
         S = stringLocalizer;
     }
 
-    public override string DisplayName => S["X.509 Certificate"];
+    public override string DisplayName => S["X.509 certificate"];
 
     public override string Description => S["An X.509 certificate, referenced from the operating system's certificate store or stored as PEM-encoded certificate material."];
 }

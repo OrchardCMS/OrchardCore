@@ -27,7 +27,7 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 2. Type part of the feature's name, its technical name or a word of its description in the **Search** box. The list narrows as you type, and **Showing ... of ... features** tells you how many match.
 3. Use the **Status** menu to show **Any status**, **Enabled only** or **Disabled only**.
 
-Features are grouped by category, such as **Content Management**, **Security** or **Search**, each under a header with the category's name. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
+Features are grouped by category, such as **Content management**, **Security** or **Search**, each under a header with the category's name. Each row shows the feature's name, a short description, and a switch that is on while the feature is enabled.
 
 The **Visibility** menu hides two kinds of features by default:
 
@@ -69,7 +69,7 @@ Until you apply them, the switches show the result of your changes:
 
 The switch of a feature turned on or off with another one is locked: turn the switch of that other feature back to change it.
 
-Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access Control → Roles**. See [Roles](../users/roles.md).
+Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access control → Roles**. See [Roles](../users/roles.md).
 
 !!! warning
     Some features change how the whole site works, such as **HTTPS** (which sends visitors to the secure address of the site) or the sign-in features. Turn them on or off only when you know what they do, and preferably on a test site first.
@@ -144,7 +144,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Contents** (`OrchardCore.Contents`) | Lets people create, edit, publish, unpublish and delete content items in **Content → Content Items**; most content features need it. | [Content items](../content/content-items.md) |
 | **Export Content To Deployment Target** (`OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget`) | Adds an Export to Deployment Target action to the content items list, to send chosen items as a download or to another site. | [Import and export](../administration/import-and-export.md) |
 | **File Content Definition** (`OrchardCore.Contents.FileContentDefinition`) | Keeps the content type definitions in a file on the server instead of the database. No screen; your IT team sets it up. | [Content types](../content/content-types.md) |
-| **Html** (`OrchardCore.Html`) | Adds the HTML body part, a rich text editor for the main text of a content item. | [Edit text](../content/editing-text.md) |
+| **HTML** (`OrchardCore.Html`) | Adds the HTML body part, a rich text editor for the main text of a content item. | [Edit text](../content/editing-text.md) |
 | **Liquid** (`OrchardCore.Liquid`) | Adds the Liquid part and field, where trusted people write Liquid template code that is shown on a content item's page. | [Templates and placements](../design/templates-and-placements.md) |
 | **Liquid Core Services** (`OrchardCore.Liquid.Core`) | Always on, and turned on automatically. Runs the Liquid template language used by templates, permalinks and many settings; no screen of its own. | [Templates and placements](../design/templates-and-placements.md) |
 | **Lists** (`OrchardCore.Lists`) | Adds the List part, which turns a content item into a container of other items, such as a blog holding its posts. | [Lists and blogs](../content/lists-and-blogs.md) |
@@ -272,7 +272,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Content Culture Picker** (`OrchardCore.ContentLocalization.ContentCulturePicker`) | Adds a language menu to the public site, so visitors can switch to the translation of the page they are on. | [Translate content](../content/localization.md) |
 | **Content Language Header** (`OrchardCore.Localization.ContentLanguageHeader`) | Tells browsers and search engines the language of every page the site sends. No screen of its own. | [Translate content](../content/localization.md) |
 | **Content Localization** (`OrchardCore.ContentLocalization`) | Lets editors translate content items into the site's other languages and link the translations together. | [Translate content](../content/localization.md) |
-| **Data Localization** (`OrchardCore.DataLocalization`) | Lets you translate names people typed into the site, such as content type and field names, in **Settings → Localization → Dynamic Translations**. | [Translate content](../content/localization.md) |
+| **Data Localization** (`OrchardCore.DataLocalization`) | Lets you translate names people typed into the site, such as content type and field names, in **Settings → Localization → Dynamic translations**. | [Translate content](../content/localization.md) |
 | **Localization** (`OrchardCore.Localization`) | Lets you choose the languages (cultures) of the site in **Settings → Localization → Cultures**, and shows the admin translated into them. | [Translate content](../content/localization.md) |
 | **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) | Makes sitemaps link each page to its translations, so search engines know they are the same page in other languages. | [Sitemaps](../search/sitemaps.md) |
 

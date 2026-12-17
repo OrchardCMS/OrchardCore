@@ -85,7 +85,7 @@ public sealed class SmtpSecretMigrationDisplayDriver : DisplayDriver<SecretMigra
                 _dataProtectionProvider.CreateProtector(SmtpOptionsConfiguration.ProtectorName),
                 settings.Password,
                 model.SecretName,
-                S["SMTP: Password"],
+                S["SMTP: password"],
                 async secretName =>
                 {
                     settings.PasswordSecretName = secretName;

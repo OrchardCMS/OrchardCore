@@ -487,6 +487,7 @@ nav:
           - Opening and managing issues: contributing/managing-issues.md
           - Contributing code: contributing/contributing-code.md
           - Contributing documentation: contributing/contributing-documentation.md
+          - Writing UI text: contributing/writing-ui-text.md
           - Reviewing pull requests: contributing/reviewing-pull-requests.md
           - Using agent skills: contributing/using-skills.md
           - Benchmarking: contributing/benchmarking.md

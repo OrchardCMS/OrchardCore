@@ -62,7 +62,7 @@ internal sealed class UILocalizationAdminMenu : AdminNavigationProvider
 
         builder.Add(S["Settings"], settings => settings
             .Add(S["Localization"], S["Localization"].PrefixPosition(), localization => localization
-                .Add(S["UI Translations"], S["UI Translations"].PrefixPosition(), translations => translations
+                .Add(S["UI translations"], S["UI translations"].PrefixPosition(), translations => translations
                     .Action("Index", "UITranslations", new { area = "OrchardCore.DataLocalization" })
                     .LocalNav())));
     }

@@ -296,7 +296,7 @@ public sealed class RemoteClientController : Controller
 
         if (string.IsNullOrWhiteSpace(model.ApiKey))
         {
-            ModelState.AddModelError(nameof(EditRemoteClientViewModel.ApiKey), S["The api key is mandatory."]);
+            ModelState.AddModelError(nameof(EditRemoteClientViewModel.ApiKey), S["The API key is mandatory."]);
         }
     }
 }
