@@ -121,8 +121,8 @@ public class DisplayDriverBase
             shapeType,
             static (context, shapeType) => context.ShapeFactory.CreateAsync<TModel>(shapeType),
             shapeType,
-            static (shape, state) => state.InitializeAsync?.Invoke((TModel)shape, state.InitializeState) ?? ValueTask.CompletedTask,
-            (InitializeAsync: initializeAsync, InitializeState: state));
+            static (shape, state) => state.initializeAsync?.Invoke((TModel)shape, state.initializeState) ?? ValueTask.CompletedTask,
+            (initializeAsync, initializeState: state));
 
     /// <summary>
     /// Creates a new strongly typed shape and initializes it using the provided state to avoid closures.

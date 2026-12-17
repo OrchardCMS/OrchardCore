@@ -46,7 +46,7 @@ public class FileDocumentStore : IFileDocumentStore
     }
 
     /// <inheritdoc />
-    public async Task<(bool Cacheable, T Document)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new()
+    public async Task<(bool cacheable, T document)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new()
     {
         var loaded = ShellScope.Get<T>(typeof(T));
         if (loaded != null)

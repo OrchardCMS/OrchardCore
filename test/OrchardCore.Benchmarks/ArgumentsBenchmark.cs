@@ -60,7 +60,7 @@ public partial class ArgumentsBenchmark
 
     [Benchmark(Description = "Generated - Access By Name (all 3 properties)")]
 #pragma warning disable CA1822
-    public (object First, object Second, object Third) GeneratedAccessAllByName()
+    public (object first, object second, object third) GeneratedAccessAllByName()
 #pragma warning restore CA1822
     {
         var generatedArgs = new TestGeneratedArguments
@@ -128,7 +128,7 @@ public partial class ArgumentsBenchmark
 
     [Benchmark(Description = "Reflection - Access By Name (all 3 properties)")]
 #pragma warning disable CA1822
-    public (object First, object Second, object Third) ReflectionAccessAllByName()
+    public (object first, object second, object third) ReflectionAccessAllByName()
 #pragma warning restore CA1822
     {
         var reflectionArgs = new TestReflectionArguments
@@ -196,7 +196,7 @@ public partial class ArgumentsBenchmark
 
     [Benchmark(Description = "Anonymous - Access By Name (all 3 properties)")]
 #pragma warning disable CA1822
-    public (object First, object Second, object Third) AnonymousAccessAllByName()
+    public (object first, object second, object third) AnonymousAccessAllByName()
 #pragma warning restore CA1822
     {
         var anonymousArgs = new
@@ -213,7 +213,7 @@ public partial class ArgumentsBenchmark
     // Test with 10 properties
     [Benchmark(Description = "Generated (10 props) - Create and Access 2")]
 #pragma warning disable CA1822
-    public (object First, object Second) Generated10PropsAccessTwo()
+    public (object first, object second) Generated10PropsAccessTwo()
 #pragma warning restore CA1822
     {
         var args = new TestGenerated10Properties
@@ -235,7 +235,7 @@ public partial class ArgumentsBenchmark
 
     [Benchmark(Description = "Reflection (10 props) - Create and Access 2")]
 #pragma warning disable CA1822
-    public (object First, object Second) Reflection10PropsAccessTwo()
+    public (object first, object second) Reflection10PropsAccessTwo()
 #pragma warning restore CA1822
     {
         var args = new TestReflection10Properties

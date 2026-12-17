@@ -11,7 +11,7 @@ public static class DistributedLockExtensions
     /// Tries to acquire a lock before resuming this workflow instance, but only
     /// if it is an atomic workflow, otherwise returns true with a null locker.
     /// </summary>
-    public static Task<(ILocker Locker, bool Locked)> TryAcquireWorkflowLockAsync(
+    public static Task<(ILocker locker, bool locked)> TryAcquireWorkflowLockAsync(
         this IDistributedLock distributedLock,
         Workflow workflow)
     {
@@ -30,7 +30,7 @@ public static class DistributedLockExtensions
     /// Tries to acquire the lock of this workflow instance, even if it isn't an atomic workflow, before a change that
     /// mustn't happen at the same time as another one, such as retrying or canceling the instance.
     /// </summary>
-    public static Task<(ILocker Locker, bool Locked)> TryAcquireWorkflowExclusiveLockAsync(
+    public static Task<(ILocker locker, bool locked)> TryAcquireWorkflowExclusiveLockAsync(
         this IDistributedLock distributedLock,
         Workflow workflow)
         => distributedLock.TryAcquireLockAsync(
@@ -44,7 +44,7 @@ public static class DistributedLockExtensions
     /// per correlation id (<see cref="WorkflowType.IsSingletonPerCorrelation"/>), otherwise returns
     /// true with a null locker.
     /// </summary>
-    public static Task<(ILocker Locker, bool Locked)> TryAcquireWorkflowTypeLockAsync(
+    public static Task<(ILocker locker, bool locked)> TryAcquireWorkflowTypeLockAsync(
         this IDistributedLock distributedLock,
         WorkflowType workflowType,
         bool isExclusiveEvent = false,

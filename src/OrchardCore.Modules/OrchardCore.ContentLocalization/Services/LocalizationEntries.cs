@@ -28,7 +28,7 @@ public class LocalizationEntries : ILocalizationEntries
         _localizationStateManager = localizationStateManager;
     }
 
-    public async Task<(bool Found, LocalizationEntry Entry)> TryGetLocalizationAsync(string contentItemId)
+    public async Task<(bool found, LocalizationEntry entry)> TryGetLocalizationAsync(string contentItemId)
     {
         await EnsureInitializedAsync();
 

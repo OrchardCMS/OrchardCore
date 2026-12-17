@@ -29,5 +29,5 @@ public interface IAutoSetupService
     /// <returns>
     /// Returns <see langword="true" /> if successfully setup.
     /// </returns>
-    Task<(SetupContext Context, bool Success)> SetupTenantAsync(TenantSetupOptions setupOptions, ShellSettings shellSettings);
+    Task<(SetupContext context, bool success)> SetupTenantAsync(TenantSetupOptions setupOptions, ShellSettings shellSettings);
 }

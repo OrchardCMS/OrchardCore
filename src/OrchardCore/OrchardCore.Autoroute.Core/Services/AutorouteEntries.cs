@@ -27,7 +27,7 @@ public class AutorouteEntries : IAutorouteEntries
         _contentItemIds = _contentItemIds.WithComparers(StringComparer.OrdinalIgnoreCase);
     }
 
-    public async Task<(bool Found, AutorouteEntry Entry)> TryGetEntryByPathAsync(string path)
+    public async Task<(bool found, AutorouteEntry entry)> TryGetEntryByPathAsync(string path)
     {
         ArgumentException.ThrowIfNullOrEmpty(path);
 
@@ -41,7 +41,7 @@ public class AutorouteEntries : IAutorouteEntries
         return (false, entry);
     }
 
-    public async Task<(bool Found, AutorouteEntry Entry)> TryGetEntryByContentItemIdAsync(string contentItemId)
+    public async Task<(bool found, AutorouteEntry entry)> TryGetEntryByContentItemIdAsync(string contentItemId)
     {
         ArgumentException.ThrowIfNullOrEmpty(contentItemId);
 

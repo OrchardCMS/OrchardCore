@@ -7,13 +7,13 @@ namespace OrchardCore.DisplayManagement.Liquid.Tags;
 
 public class AddAlternatesTag
 {
-    public static async ValueTask<Completion> WriteToAsync((Expression First, Expression Second) arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync((Expression first, Expression second) arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
-        var objectValue = (await arguments.First.EvaluateAsync(context)).ToObjectValue(context);
+        var objectValue = (await arguments.first.EvaluateAsync(context)).ToObjectValue(context);
 
         if (objectValue is IShape shape)
         {
-            var alternates = await arguments.Second.EvaluateAsync(context);
+            var alternates = await arguments.second.EvaluateAsync(context);
 
             if (alternates.Type == FluidValues.String)
             {

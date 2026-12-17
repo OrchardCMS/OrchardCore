@@ -64,7 +64,7 @@ public class ShellFeaturesManager : IShellFeaturesManager
         return Task.FromResult(_extensionManager.GetFeatures().Where(f => _shellDescriptor.Features.All(sf => sf.Id != f.Id)));
     }
 
-    public Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force)
+    public Task<(IEnumerable<IFeatureInfo> disabled, IEnumerable<IFeatureInfo> enabled)> UpdateFeaturesAsync(IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force)
     {
         return _shellDescriptorFeaturesManager.UpdateFeaturesAsync(_shellDescriptor, featuresToDisable, featuresToEnable, force);
     }

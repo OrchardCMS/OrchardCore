@@ -65,7 +65,7 @@ public class DefaultShapeTableManagerBindingsTests : IDisposable
         public Task<IEnumerable<IFeatureInfo>> GetEnabledFeaturesAsync() => Task.FromResult(_extensionManager.GetFeatures());
         public Task<IEnumerable<IFeatureInfo>> GetAlwaysEnabledFeaturesAsync() => throw new NotImplementedException();
         public Task<IEnumerable<IFeatureInfo>> GetDisabledFeaturesAsync() => throw new NotImplementedException();
-        public Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force) => throw new NotImplementedException();
+        public Task<(IEnumerable<IFeatureInfo> disabled, IEnumerable<IFeatureInfo> enabled)> UpdateFeaturesAsync(IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force) => throw new NotImplementedException();
         public Task<IEnumerable<IExtensionInfo>> GetEnabledExtensionsAsync() => Task.FromResult(_extensionManager.GetExtensions());
         public Task<IEnumerable<IFeatureInfo>> GetAvailableFeaturesAsync() => Task.FromResult(_extensionManager.GetFeatures());
         public Task<IEnumerable<IExtensionInfo>> GetAvailableExtensionsAsync() => Task.FromResult(_extensionManager.GetExtensions());

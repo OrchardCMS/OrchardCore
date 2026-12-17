@@ -401,9 +401,9 @@ public class StyleTagTests : IDisposable
         return new LiquidTemplateContext(services, TemplateOptions.Default);
     }
 
-    private static List<FilterArgument> CreateArguments(params (string Name, string Value)[] args)
+    private static List<FilterArgument> CreateArguments(params (string name, string value)[] args)
     {
-        return args.Select(a => new FilterArgument(a.Name, new LiteralExpression(StringValue.Create(a.Value)))).ToList();
+        return args.Select(a => new FilterArgument(a.name, new LiteralExpression(StringValue.Create(a.value)))).ToList();
     }
 
     private async Task<IDocument> ParseHtmlAsync(HtmlContentBuilder content)

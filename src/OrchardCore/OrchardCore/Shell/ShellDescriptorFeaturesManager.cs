@@ -28,7 +28,7 @@ public class ShellDescriptorFeaturesManager : IShellDescriptorFeaturesManager
         _logger = logger;
     }
 
-    public async Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(ShellDescriptor shellDescriptor,
+    public async Task<(IEnumerable<IFeatureInfo> disabled, IEnumerable<IFeatureInfo> enabled)> UpdateFeaturesAsync(ShellDescriptor shellDescriptor,
         IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force)
     {
         var featureEventHandlers = ShellScope.Services.GetServices<IFeatureEventHandler>();

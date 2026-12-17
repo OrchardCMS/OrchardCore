@@ -70,7 +70,7 @@ public sealed class TermPartContentDriver : ContentDisplayDriver
         }).Location(OrchardCoreConstants.DisplayType.Detail, "Content:5");
     }
 
-    private async Task<(int Count, IEnumerable<ContentItem> Items)> QueryTermItemsAsync(TermPart termPart, Pager pager)
+    private async Task<(int count, IEnumerable<ContentItem> items)> QueryTermItemsAsync(TermPart termPart, Pager pager)
     {
         // Resolved on demand as the driver is built for every displayed content item, while only terms are queried.
         _contentsTaxonomyListQueryService ??= _serviceProvider.GetRequiredService<IContentsTaxonomyListQueryService>();

@@ -88,7 +88,7 @@ public sealed class X509SecretDisplayDriver : DisplayDriver<X509Secret>
         return Edit(secret, context);
     }
 
-    private static List<(X509Certificate2 Certificate, StoreLocation Location, StoreName Name)> GetAvailableCertificates()
+    private static List<(X509Certificate2 certificate, StoreLocation location, StoreName name)> GetAvailableCertificates()
     {
         var certificates = new List<(X509Certificate2, StoreLocation, StoreName)>();
 

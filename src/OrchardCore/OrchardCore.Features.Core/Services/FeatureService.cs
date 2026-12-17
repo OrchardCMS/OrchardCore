@@ -77,7 +77,7 @@ public class FeatureService
     /// <param name="featuresToDisable">The features to disable, with the enabled features depending on them.</param>
     /// <param name="featuresToEnable">The features to enable, with the features they depend on.</param>
     /// <returns>The features that were disabled and the features that were enabled.</returns>
-    public Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(
+    public Task<(IEnumerable<IFeatureInfo> disabled, IEnumerable<IFeatureInfo> enabled)> UpdateFeaturesAsync(
         IEnumerable<IFeatureInfo> featuresToDisable,
         IEnumerable<IFeatureInfo> featuresToEnable)
     {

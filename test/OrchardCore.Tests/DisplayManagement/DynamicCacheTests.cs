@@ -752,7 +752,7 @@ public class DynamicCacheTests
         AddShapeDescriptor(finalDescriptor);
 
         // Helper method to create and execute shape
-        async Task<(string Result, IShape Shape)> CreateAndExecuteShapeAsync()
+        async Task<(string result, IShape shape)> CreateAndExecuteShapeAsync()
         {
             var shapeResult = new ShapeResult(
                 "InvalidationTestShape",

@@ -13,5 +13,5 @@ public interface IPluralStringLocalizer : IStringLocalizer
     /// <param name="name">The resource name.</param>
     /// <param name="arguments">Optional parameters that can be used inside the resource key.</param>
     /// <returns>A list of localized strings including the plural forms.</returns>
-    (LocalizedString Value, object[] Arguments) GetTranslation(string name, params object[] arguments);
+    (LocalizedString value, object[] arguments) GetTranslation(string name, params object[] arguments);
 }

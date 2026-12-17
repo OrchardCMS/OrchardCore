@@ -7,6 +7,6 @@ public delegate void FeatureDependencyNotificationHandler(string messageFormat, 
 
 public interface IShellDescriptorFeaturesManager
 {
-    Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(ShellDescriptor shellDescriptor,
+    Task<(IEnumerable<IFeatureInfo> disabled, IEnumerable<IFeatureInfo> enabled)> UpdateFeaturesAsync(ShellDescriptor shellDescriptor,
         IEnumerable<IFeatureInfo> featuresToDisable, IEnumerable<IFeatureInfo> featuresToEnable, bool force);
 }

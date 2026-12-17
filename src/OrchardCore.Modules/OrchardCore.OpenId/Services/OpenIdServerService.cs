@@ -248,7 +248,7 @@ public class OpenIdServerService : IOpenIdServerService
         return Task.FromResult(results.ToImmutable());
     }
 
-    public Task<ImmutableArray<(X509Certificate2 Certificate, StoreLocation Location, StoreName Name)>> GetAvailableCertificatesAsync()
+    public Task<ImmutableArray<(X509Certificate2 certificate, StoreLocation location, StoreName name)>> GetAvailableCertificatesAsync()
     {
         var certificates = ImmutableArray.CreateBuilder<(X509Certificate2, StoreLocation, StoreName)>();
 
@@ -310,7 +310,7 @@ public class OpenIdServerService : IOpenIdServerService
         {
             var directory = GetEncryptionCertificateDirectory(_shellOptions.CurrentValue, _shellSettings);
 
-            var certificates = (await GetCertificatesAsync(directory)).Select(tuple => tuple.Certificate).ToList();
+            var certificates = (await GetCertificatesAsync(directory)).Select(tuple => tuple.certificate).ToList();
             if (certificates.Any(certificate => certificate.NotAfter.AddDays(-7) > DateTime.Now))
             {
                 return ImmutableArray.CreateRange<SecurityKey>(
@@ -382,7 +382,7 @@ public class OpenIdServerService : IOpenIdServerService
         {
             var directory = GetSigningCertificateDirectory(_shellOptions.CurrentValue, _shellSettings);
 
-            var certificates = (await GetCertificatesAsync(directory)).Select(tuple => tuple.Certificate).ToList();
+            var certificates = (await GetCertificatesAsync(directory)).Select(tuple => tuple.certificate).ToList();
             if (certificates.Any(certificate => certificate.NotAfter.AddDays(-7) > DateTime.Now))
             {
                 return ImmutableArray.CreateRange<SecurityKey>(
@@ -429,7 +429,7 @@ public class OpenIdServerService : IOpenIdServerService
     {
         List<Exception> exceptions = null;
 
-        var certificates = new List<(string Path, X509Certificate2 Certificate)>();
+        var certificates = new List<(string path, X509Certificate2 certificate)>();
         certificates.AddRange(await GetCertificatesAsync(GetEncryptionCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
         certificates.AddRange(await GetCertificatesAsync(GetSigningCertificateDirectory(_shellOptions.CurrentValue, _shellSettings)));
 
@@ -486,7 +486,7 @@ public class OpenIdServerService : IOpenIdServerService
             options.ShellsContainerName,
             settings.Name, "IdentityModel-Signing-Certificates"));
 
-    private async Task<ImmutableArray<(string Path, X509Certificate2 Certificate)>> GetCertificatesAsync(DirectoryInfo directory)
+    private async Task<ImmutableArray<(string path, X509Certificate2 certificate)>> GetCertificatesAsync(DirectoryInfo directory)
     {
         if (!directory.Exists)
         {

@@ -21,7 +21,7 @@ public static class DistributedLockExtensions
     /// <returns>
     /// The <see cref="ILocker"/> and <c>true</c> if successfully acquired.
     /// </returns>
-    public static Task<(ILocker Locker, bool Locked)> TryAcquireAutoSetupLockAsync(this IDistributedLock distributedLock, LockOptions lockOptions)
+    public static Task<(ILocker locker, bool locked)> TryAcquireAutoSetupLockAsync(this IDistributedLock distributedLock, LockOptions lockOptions)
     {
         TimeSpan timeout, expiration;
         if (distributedLock is ILocalLock)

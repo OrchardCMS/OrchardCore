@@ -17,7 +17,7 @@ public interface IDocumentStore
     /// and a bool indicating if it can be cached, not if it has been already loaded for update.
     /// For a full isolation, it needs to be used in pair with <see cref="GetOrCreateMutableAsync{T}"/>.
     /// </summary>
-    Task<(bool Cacheable, T Document)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new();
+    Task<(bool cacheable, T document)> GetOrCreateImmutableAsync<T>(Func<Task<T>> factoryAsync = null) where T : class, new();
 
     /// <summary>
     /// Updates the store with the provided document and then uses the delegate to update the cache.

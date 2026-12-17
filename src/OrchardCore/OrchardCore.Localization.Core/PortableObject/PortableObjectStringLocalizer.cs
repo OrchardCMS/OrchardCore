@@ -74,7 +74,7 @@ public class PortableObjectStringLocalizer : IPluralStringLocalizer
     }
 
     /// <inheritdocs />
-    public virtual (LocalizedString Value, object[] Arguments) GetTranslation(string name, params object[] arguments)
+    public virtual (LocalizedString value, object[] arguments) GetTranslation(string name, params object[] arguments)
     {
         ArgumentNullException.ThrowIfNull(name);
 

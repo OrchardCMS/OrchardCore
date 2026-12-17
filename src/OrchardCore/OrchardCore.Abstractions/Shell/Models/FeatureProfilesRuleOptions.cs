@@ -5,5 +5,5 @@ namespace OrchardCore.Environment.Shell.Models;
 /// </summary>
 public class FeatureProfilesRuleOptions
 {
-    public Dictionary<string, Func<string, string, (bool IsMatch, bool IsAllowed)>> Rules = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, Func<string, string, (bool isMatch, bool isAllowed)>> Rules = new(StringComparer.OrdinalIgnoreCase);
 }

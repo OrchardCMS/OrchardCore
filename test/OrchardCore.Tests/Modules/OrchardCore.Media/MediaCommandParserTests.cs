@@ -34,11 +34,11 @@ public sealed class MediaCommandParserTests
         return new MediaCommandParser(tokenServiceMock.Object, mediaOptions);
     }
 
-    private static DefaultHttpContext CreateContext(params (string Key, string Value)[] queryParams)
+    private static DefaultHttpContext CreateContext(params (string key, string value)[] queryParams)
     {
         var context = new DefaultHttpContext();
         context.Request.Query = new QueryCollection(
-            queryParams.ToDictionary(p => p.Key, p => new StringValues(p.Value)));
+            queryParams.ToDictionary(p => p.key, p => new StringValues(p.value)));
         return context;
     }
 
