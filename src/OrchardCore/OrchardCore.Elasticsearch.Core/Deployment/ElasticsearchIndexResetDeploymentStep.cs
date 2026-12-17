@@ -6,7 +6,7 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// <summary>
 /// Adds reset Elasticsearch index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexResetDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class ElasticsearchIndexResetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "ElasticIndexReset";
 

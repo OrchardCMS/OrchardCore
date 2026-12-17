@@ -70,12 +70,12 @@ public class DeploymentStepSerializationTests
         Assert.DoesNotContain("Title", json, StringComparison.Ordinal);
     }
 
-    private static string GetName<TStep>() where TStep : DeploymentStep, IDeploymentStep
+    private static string GetName<TStep>() where TStep : DeploymentStep, IDeploymentStepDescriptor
     {
         return TStep.Name;
     }
 
-    private sealed class StubDeploymentStep : DeploymentStep, IDeploymentStep
+    private sealed class StubDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
     {
         public static LocalizationSource Category => CommonLocalizationSources.Content;
 

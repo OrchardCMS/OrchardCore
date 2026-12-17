@@ -6,7 +6,7 @@ namespace OrchardCore.Settings.Deployment;
 /// <summary>
 /// Adds the current site settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SiteSettingsDeploymentStep : DeploymentStep, IDeploymentStep
+public class SiteSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => nameof(SiteSettings);
 

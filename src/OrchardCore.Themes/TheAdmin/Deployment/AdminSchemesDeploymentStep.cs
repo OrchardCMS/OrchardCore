@@ -7,7 +7,7 @@ namespace OrchardCore.Themes.TheAdmin.Deployment;
 /// Adds every scheme of TheAdmin, the theme's own ones included, and the site's default scheme to a
 /// <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class AdminSchemesDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class AdminSchemesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     /// <summary>
     /// The name of the deployment step, and of the recipe step that imports what it exports.

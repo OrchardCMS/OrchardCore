@@ -3,22 +3,18 @@ using OrchardCore.Localization;
 namespace OrchardCore.Deployment;
 
 /// <summary>
-/// Describes a <see cref="DeploymentStep"/>. Every step derives from <see cref="DeploymentStep"/> and implements it:
-/// the static members are declared by the class of the step, so the steps can be listed and grouped without creating them,
-/// and <c>services.AddDeployment&lt;TSource, TStep&gt;()</c> reads them when it registers the step.
+/// Describes a <see cref="DeploymentStep"/> with the static members of its class, so the steps can be listed and grouped
+/// without creating them. Every step derives from <see cref="DeploymentStep"/> and implements it, and
+/// <c>services.AddDeployment&lt;TSource, TStep&gt;()</c> reads them when it registers the step. It is separate from
+/// <see cref="DeploymentStep"/>, because an interface with static abstract members can't be used as a type argument.
 /// </summary>
 /// <remarks>
 /// The static members are never persisted: they are read from the type of the step, and <see cref="Category"/> and
 /// <see cref="Title"/> are translated at display time with <c>IStringLocalizerFactory.Localize</c>, using the type of
 /// their source as the context.
 /// </remarks>
-public interface IDeploymentStep
+public interface IDeploymentStepDescriptor
 {
-    /// <summary>
-    /// Gets or sets the identifier of the step in its deployment plan. <see cref="DeploymentStep"/> implements it.
-    /// </summary>
-    string Id { get; set; }
-
     /// <summary>
     /// Gets the name of the step, such as the name of the recipe step it exports.
     /// </summary>

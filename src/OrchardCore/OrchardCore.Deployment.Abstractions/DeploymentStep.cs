@@ -5,11 +5,13 @@ namespace OrchardCore.Deployment;
 /// <see cref="DeploymentPlan"/>, their display drivers and their polymorphic serialization.
 /// </summary>
 /// <remarks>
-/// An interface with static abstract members can't be used as a type argument, so <see cref="IDeploymentStep"/>
-/// can't replace this class. It only provides the persisted <see cref="Id"/>; every step also implements
-/// <see cref="IDeploymentStep"/>, which declares the metadata of the step.
+/// It holds the persisted <see cref="Id"/> of the step. Every step also implements <see cref="IDeploymentStepDescriptor"/>,
+/// which declares the metadata of the step as static members, never persisted.
 /// </remarks>
 public abstract class DeploymentStep
 {
+    /// <summary>
+    /// Gets or sets the identifier of the step in its deployment plan.
+    /// </summary>
     public string Id { get; set; }
 }

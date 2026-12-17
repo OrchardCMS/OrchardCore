@@ -6,7 +6,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Email.Azure.Services;
 
-public class DefaultAzureEmailProvider : AzureEmailProviderBase<DefaultAzureEmailOptions>, IEmailProviderDescription
+public class DefaultAzureEmailProvider : AzureEmailProviderBase<DefaultAzureEmailOptions>, IEmailProviderDescriptor
 {
     public const string TechnicalName = "DefaultAzure";
 

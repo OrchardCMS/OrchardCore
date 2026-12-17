@@ -6,7 +6,7 @@ namespace OrchardCore.Facebook.Deployment;
 /// <summary>
 /// Adds Facebook Login settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class FacebookLoginDeploymentStep : DeploymentStep, IDeploymentStep
+public class FacebookLoginDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "Facebook Login";
 

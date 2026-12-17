@@ -6,7 +6,7 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a custom file to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class CustomFileDeploymentStep : DeploymentStep, IDeploymentStep
+public class CustomFileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => nameof(CustomFileDeploymentStep);
 

@@ -6,7 +6,7 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a JSON recipe to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class JsonRecipeDeploymentStep : DeploymentStep, IDeploymentStep
+public class JsonRecipeDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "JsonRecipe";
 

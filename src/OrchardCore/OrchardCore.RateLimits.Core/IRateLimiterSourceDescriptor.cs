@@ -8,7 +8,7 @@ namespace OrchardCore.RateLimits.Core;
 /// registered with <c>services.AddRateLimiterSource&lt;TSource&gt;(name)</c> implements it. It is separate from
 /// <see cref="IRateLimiterSource"/>, because an interface with static abstract members can't be used as a type argument.
 /// </summary>
-public interface IRateLimiterSourceDescription
+public interface IRateLimiterSourceDescriptor
 {
     /// <summary>
     /// Gets the display name shown in the admin UI, to localize with <c>IStringLocalizerFactory.Localize</c>.

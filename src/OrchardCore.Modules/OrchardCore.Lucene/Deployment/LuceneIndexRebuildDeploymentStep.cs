@@ -6,7 +6,7 @@ namespace OrchardCore.Lucene.Deployment;
 /// <summary>
 /// Adds rebuild Lucene index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStep
+public class LuceneIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "LuceneIndexRebuild";
 

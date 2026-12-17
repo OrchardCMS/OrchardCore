@@ -11,7 +11,7 @@ namespace OrchardCore.RateLimits.Services;
 /// <summary>
 /// Creates fixed-window rate-limit partitions for policy limiters.
 /// </summary>
-public sealed class FixedWindowRateLimiterSource : RateLimiterSourceBase<FixedWindowRateLimiterData>, IRateLimiterSourceDescription
+public sealed class FixedWindowRateLimiterSource : RateLimiterSourceBase<FixedWindowRateLimiterData>, IRateLimiterSourceDescriptor
 {
     /// <summary>
     /// The persisted source name for fixed-window limiters.
@@ -30,10 +30,10 @@ public sealed class FixedWindowRateLimiterSource : RateLimiterSourceBase<FixedWi
     /// <inheritdoc />
     public override string Name => SourceName;
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.DisplayName" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.DisplayName" />
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<FixedWindowRateLimiterSource>("Fixed window");
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.Description" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.Description" />
     public static LocalizationSource Description { get; } = LocalizationSource.Create<FixedWindowRateLimiterSource>("Allows a set number of requests during each time period, then resets the count all at once.");
 
     protected override RateLimitPartition<string> CreatePartition(string policyName, HttpContext context, FixedWindowRateLimiterData model)

@@ -5,7 +5,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Email.Smtp.Services;
 
-public class SmtpEmailProvider : SmtpEmailProviderBase<SmtpOptions>, IEmailProviderDescription
+public class SmtpEmailProvider : SmtpEmailProviderBase<SmtpOptions>, IEmailProviderDescriptor
 {
     public const string TechnicalName = "SMTP";
 

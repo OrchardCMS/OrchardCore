@@ -18,7 +18,7 @@ public static class ServiceCollectionExtensions
     }
 
     public static IServiceCollection AddEmailProvider<T>(this IServiceCollection services, string name)
-        where T : class, IEmailProvider, IEmailProviderDescription
+        where T : class, IEmailProvider, IEmailProviderDescriptor
     {
         services.Configure<EmailProviderOptions>(options =>
         {

@@ -8,7 +8,7 @@ namespace OrchardCore.Email;
 /// It is separate from <see cref="IEmailProvider"/>, because an interface with static abstract members can't be used
 /// as a type argument.
 /// </summary>
-public interface IEmailProviderDescription
+public interface IEmailProviderDescriptor
 {
     /// <summary>
     /// Gets the display name of the provider, to localize with <c>IStringLocalizerFactory.Localize</c>.

@@ -6,7 +6,7 @@ namespace OrchardCore.Media.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class MediaDeploymentStep : DeploymentStep, IDeploymentStep
+public class MediaDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "Media";
 

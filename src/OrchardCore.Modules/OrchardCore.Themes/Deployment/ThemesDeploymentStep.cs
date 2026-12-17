@@ -6,7 +6,7 @@ namespace OrchardCore.Themes.Deployment;
 /// <summary>
 /// Adds the currently selected admin theme and site theme to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ThemesDeploymentStep : DeploymentStep, IDeploymentStep
+public class ThemesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "Themes";
 

@@ -6,7 +6,7 @@ namespace OrchardCore.Secrets.Deployment;
 /// <summary>
 /// Adds all secrets to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SecretsDeploymentStep : DeploymentStep, IDeploymentStep
+public class SecretsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static LocalizationSource Category => CommonLocalizationSources.Security;
 

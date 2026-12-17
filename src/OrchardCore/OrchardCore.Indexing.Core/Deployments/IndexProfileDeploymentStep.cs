@@ -4,7 +4,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Indexing.Core.Deployments;
 
-public sealed class IndexProfileDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class IndexProfileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => CreateOrUpdateIndexProfileStep.StepKey;
 

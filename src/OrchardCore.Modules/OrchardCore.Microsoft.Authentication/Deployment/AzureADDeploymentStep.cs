@@ -6,7 +6,7 @@ namespace OrchardCore.Microsoft.Authentication.Deployment;
 /// <summary>
 /// Adds Microsoft Entra ID settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AzureADDeploymentStep : DeploymentStep, IDeploymentStep
+public class AzureADDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "Microsoft Entra ID";
 

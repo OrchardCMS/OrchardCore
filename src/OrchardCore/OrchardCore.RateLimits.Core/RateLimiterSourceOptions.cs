@@ -24,7 +24,7 @@ public class RateLimiterSourceOptions
     /// <param name="sourceName">The technical name of the limiter source.</param>
     /// <returns>The options.</returns>
     public RateLimiterSourceOptions TryAddSource<TSource>(string sourceName)
-        where TSource : class, IRateLimiterSource, IRateLimiterSourceDescription
+        where TSource : class, IRateLimiterSource, IRateLimiterSourceDescriptor
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 
@@ -80,7 +80,7 @@ public static class RateLimiterSourceServiceCollectionExtensions
     /// <param name="sourceName">The technical name of the limiter source.</param>
     /// <returns>The service collection.</returns>
     public static IServiceCollection AddRateLimiterSource<TSource>(this IServiceCollection services, string sourceName)
-        where TSource : class, IRateLimiterSource, IRateLimiterSourceDescription
+        where TSource : class, IRateLimiterSource, IRateLimiterSourceDescriptor
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 

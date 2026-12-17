@@ -6,7 +6,7 @@ namespace OrchardCore.Contents.Deployment.AddToDeploymentPlan;
 /// <summary>
 /// Adds a content item to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ContentItemDeploymentStep : DeploymentStep, IDeploymentStep
+public class ContentItemDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => nameof(ContentItemDeploymentStep);
 

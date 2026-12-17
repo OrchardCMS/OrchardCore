@@ -6,7 +6,7 @@ namespace OrchardCore.Features.Deployment;
 /// <summary>
 /// Adds enabled and disabled features to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllFeaturesDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllFeaturesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllFeatures";
 

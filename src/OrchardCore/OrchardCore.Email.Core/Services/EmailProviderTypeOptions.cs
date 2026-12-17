@@ -32,7 +32,7 @@ public class EmailProviderTypeOptions
     /// <typeparam name="TProvider">The class of the email provider.</typeparam>
     /// <returns>The type options of the provider.</returns>
     public static EmailProviderTypeOptions Create<TProvider>()
-        where TProvider : class, IEmailProvider, IEmailProviderDescription
+        where TProvider : class, IEmailProvider, IEmailProviderDescriptor
     {
         return new EmailProviderTypeOptions(typeof(TProvider), TProvider.DisplayName);
     }

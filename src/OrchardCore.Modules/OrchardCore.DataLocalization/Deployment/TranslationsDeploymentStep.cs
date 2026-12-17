@@ -6,7 +6,7 @@ namespace OrchardCore.DataLocalization.Deployment;
 /// <summary>
 /// Adds translations to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class TranslationsDeploymentStep : DeploymentStep, IDeploymentStep
+public class TranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "Translations";
 

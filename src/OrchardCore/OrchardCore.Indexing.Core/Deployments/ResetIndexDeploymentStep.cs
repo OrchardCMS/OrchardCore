@@ -4,7 +4,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Indexing.Core.Deployments;
 
-public sealed class ResetIndexDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class ResetIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => ResetIndexStep.Key;
 

@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Deployment;
 
-public class ReplaceContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStep
+public class ReplaceContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "ReplaceContentDefinition";
 

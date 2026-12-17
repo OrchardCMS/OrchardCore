@@ -7,7 +7,7 @@ namespace OrchardCore.DataPipelines.Deployment;
 /// Exports data pipelines, every one or the selected ones, with their published definition, or their draft when they
 /// were never published, and without the secrets of their steps.
 /// </summary>
-public class DataPipelinesDeploymentStep : DeploymentStep, IDeploymentStep
+public class DataPipelinesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "DataPipelines";
 

@@ -6,7 +6,7 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// <summary>
 /// Adds rebuild Elasticsearch index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class ElasticsearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "ElasticIndexRebuild";
 

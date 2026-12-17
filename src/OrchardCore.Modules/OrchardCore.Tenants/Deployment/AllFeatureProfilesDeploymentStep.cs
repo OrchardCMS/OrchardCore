@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Tenants.Deployment;
 
-public class AllFeatureProfilesDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllFeatureProfilesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllFeatureProfiles";
 

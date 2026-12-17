@@ -6,7 +6,7 @@ namespace OrchardCore.Templates.Deployment;
 /// <summary>
 /// Adds templates to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllAdminTemplatesDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllAdminTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllAdminTemplates";
 

@@ -11,7 +11,7 @@ namespace OrchardCore.RateLimits.Services;
 /// <summary>
 /// Creates concurrency rate-limit partitions for policy limiters.
 /// </summary>
-public sealed class ConcurrencyRateLimiterSource : RateLimiterSourceBase<ConcurrencyRateLimiterData>, IRateLimiterSourceDescription
+public sealed class ConcurrencyRateLimiterSource : RateLimiterSourceBase<ConcurrencyRateLimiterData>, IRateLimiterSourceDescriptor
 {
     /// <summary>
     /// The persisted source name for concurrency limiters.
@@ -30,10 +30,10 @@ public sealed class ConcurrencyRateLimiterSource : RateLimiterSourceBase<Concurr
     /// <inheritdoc />
     public override string Name => SourceName;
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.DisplayName" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.DisplayName" />
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<ConcurrencyRateLimiterSource>("Concurrency");
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.Description" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.Description" />
     public static LocalizationSource Description { get; } = LocalizationSource.Create<ConcurrencyRateLimiterSource>("Limits how many matching requests can run at the same time, which is useful for expensive operations.");
 
     protected override RateLimitPartition<string> CreatePartition(string policyName, HttpContext context, ConcurrencyRateLimiterData model)

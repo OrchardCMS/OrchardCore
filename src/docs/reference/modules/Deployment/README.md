@@ -86,13 +86,13 @@ Administrators receive these permissions by default.
 
 ## Extending deployment
 
-A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep` and implementing `IDeploymentStep`, and optionally adding a display driver for its editor. Register the components together:
+A module can provide a custom deployment step by implementing an `IDeploymentSource`, deriving its step model from `DeploymentStep` and implementing `IDeploymentStepDescriptor`, and optionally adding a display driver for its editor. Register the components together:
 
 ```csharp
 services.AddDeployment<MyDeploymentSource, MyDeploymentStep, MyDeploymentStepDisplayDriver>();
 ```
 
-The step model declares the static `Name`, `Category` and `Title` members of `IDeploymentStep`, and inherits its `Id` from `DeploymentStep`. The name identifies the step, for example as the name of the recipe step it exports. The category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
+The step model declares the static `Name`, `Category` and `Title` members of `IDeploymentStepDescriptor`, and inherits its `Id` from `DeploymentStep`. The name identifies the step, for example as the name of the recipe step it exports. The category and the title are `LocalizationSource` instances that are translated when they are shown. The title is optional and is `null` by default:
 
 - The category groups the step in the list of steps that can be added to a plan. Use a category of `CommonLocalizationSources` when the steps of several modules share it, such as `CommonLocalizationSources.ContentManagement`, `Security`, or `Search`, so that the step is listed with the other steps of the same category and the category is translated once. A category used only by the steps of one module, such as "Workflows", is declared in the module's class.
 - The title is the display name of the step. It is shown as the heading of the step's add and edit screens, and in their breadcrumb, so the screens do not need an `<h5>` of their own. Declare it in the class of the module's localization sources.
@@ -114,7 +114,7 @@ using OrchardCore.Localization;
 
 namespace MyModule.Deployment;
 
-public sealed class MyDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class MyDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "MyStep";
 

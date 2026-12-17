@@ -5,7 +5,7 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a Recipe file to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class RecipeFileDeploymentStep : DeploymentStep, IDeploymentStep
+public class RecipeFileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => nameof(RecipeFileDeploymentStep);
 

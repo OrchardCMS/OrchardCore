@@ -6,7 +6,7 @@ namespace OrchardCore.ContentTypes.Deployment;
 /// <summary>
 /// Deletes selected content definitions to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeleteContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStep
+public class DeleteContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "DeleteContentDefinition";
 

@@ -6,7 +6,7 @@ namespace OrchardCore.RateLimits.Core;
 
 /// <summary>
 /// Defines a reusable source that can create and describe a concrete rate limiter configuration. Implement
-/// <see cref="IRateLimiterSourceDescription"/> too, to register the source with
+/// <see cref="IRateLimiterSourceDescriptor"/> too, to register the source with
 /// <c>services.AddRateLimiterSource&lt;TSource&gt;(name)</c> and describe it to users.
 /// </summary>
 public interface IRateLimiterSource

@@ -6,7 +6,7 @@ namespace OrchardCore.Search.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SearchSettingsDeploymentStep : DeploymentStep, IDeploymentStep
+public class SearchSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "SearchSettings";
 

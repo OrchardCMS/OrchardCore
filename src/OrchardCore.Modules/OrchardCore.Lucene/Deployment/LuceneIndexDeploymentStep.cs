@@ -6,7 +6,7 @@ namespace OrchardCore.Lucene.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexDeploymentStep : DeploymentStep, IDeploymentStep
+public class LuceneIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "LuceneIndex";
 

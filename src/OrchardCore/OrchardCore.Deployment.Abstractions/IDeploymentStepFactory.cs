@@ -27,7 +27,7 @@ public interface IDeploymentStepFactory
     DeploymentStep Create();
 }
 
-public class DeploymentStepFactory<TStep> : IDeploymentStepFactory where TStep : DeploymentStep, IDeploymentStep
+public class DeploymentStepFactory<TStep> : IDeploymentStepFactory where TStep : DeploymentStep, IDeploymentStepDescriptor
 {
     private readonly IServiceProvider _serviceProvider;
     private static readonly string s_typeName = typeof(TStep).Name;

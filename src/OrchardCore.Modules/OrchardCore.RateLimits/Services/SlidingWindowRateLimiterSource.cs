@@ -11,7 +11,7 @@ namespace OrchardCore.RateLimits.Services;
 /// <summary>
 /// Creates sliding-window rate-limit partitions for policy limiters.
 /// </summary>
-public sealed class SlidingWindowRateLimiterSource : RateLimiterSourceBase<SlidingWindowRateLimiterData>, IRateLimiterSourceDescription
+public sealed class SlidingWindowRateLimiterSource : RateLimiterSourceBase<SlidingWindowRateLimiterData>, IRateLimiterSourceDescriptor
 {
     /// <summary>
     /// The persisted source name for sliding-window limiters.
@@ -30,10 +30,10 @@ public sealed class SlidingWindowRateLimiterSource : RateLimiterSourceBase<Slidi
     /// <inheritdoc />
     public override string Name => SourceName;
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.DisplayName" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.DisplayName" />
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<SlidingWindowRateLimiterSource>("Sliding window");
 
-    /// <inheritdoc cref="IRateLimiterSourceDescription.Description" />
+    /// <inheritdoc cref="IRateLimiterSourceDescriptor.Description" />
     public static LocalizationSource Description { get; } = LocalizationSource.Create<SlidingWindowRateLimiterSource>("Spreads a request limit across a rolling time period so traffic is smoothed instead of resetting all at once.");
 
     protected override RateLimitPartition<string> CreatePartition(string policyName, HttpContext context, SlidingWindowRateLimiterData model)

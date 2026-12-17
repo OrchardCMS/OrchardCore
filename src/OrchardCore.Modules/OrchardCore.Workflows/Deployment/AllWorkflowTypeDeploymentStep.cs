@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Workflows.Deployment;
 
-public class AllWorkflowTypeDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllWorkflowTypeDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllWorkflowType";
 

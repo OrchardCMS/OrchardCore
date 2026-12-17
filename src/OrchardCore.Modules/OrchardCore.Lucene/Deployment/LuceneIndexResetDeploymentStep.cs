@@ -6,7 +6,7 @@ namespace OrchardCore.Lucene.Deployment;
 /// <summary>
 /// Adds reset Lucene index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexResetDeploymentStep : DeploymentStep, IDeploymentStep
+public class LuceneIndexResetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "LuceneIndexReset";
 

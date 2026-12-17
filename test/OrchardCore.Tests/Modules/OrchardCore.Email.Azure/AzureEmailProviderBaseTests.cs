@@ -47,7 +47,7 @@ public class AzureEmailProviderBaseTests
         return new TestAzureEmailProvider(optionsMonitor, localizer);
     }
 
-    private sealed class TestAzureEmailProvider : AzureEmailProviderBase<AzureEmailOptions>, IEmailProviderDescription
+    private sealed class TestAzureEmailProvider : AzureEmailProviderBase<AzureEmailOptions>, IEmailProviderDescriptor
     {
         public TestAzureEmailProvider(IOptionsMonitor<AzureEmailOptions> optionsMonitor, IStringLocalizer stringLocalizer)
             : base(optionsMonitor, NullLogger.Instance, stringLocalizer)

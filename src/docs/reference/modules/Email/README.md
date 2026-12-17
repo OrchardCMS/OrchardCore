@@ -18,7 +18,7 @@ Enabling the `Email` feature will add a new settings page under **Settings → C
 
 ## Adding Custom Providers
 
-The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface, which also implements `IEmailProviderDescription` to declare the static `DisplayName` of the provider, and then proceed to register it using one of the following approaches:
+The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface, which also implements `IEmailProviderDescriptor` to declare the static `DisplayName` of the provider, and then proceed to register it using one of the following approaches:
 
 If your provider does not require any settings, you may register it using the `AddEmailProvider<>` extension. For instance:
 
@@ -29,7 +29,7 @@ services.AddEmailProvider<YourCustomImplementation>("A technical name for your i
 The display name is a `LocalizationSource` declared as a static member of the provider, so the providers can be listed in the admin without creating them:
 
 ```csharp
-public class YourCustomImplementation : IEmailProvider, IEmailProviderDescription
+public class YourCustomImplementation : IEmailProvider, IEmailProviderDescriptor
 {
     public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<YourCustomImplementation>("Your custom provider");
 

@@ -6,7 +6,7 @@ namespace OrchardCore.Layers.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllLayersDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllLayersDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllLayers";
 

@@ -5,7 +5,7 @@ namespace OrchardCore.Deployment.Deployment;
 /// <summary>
 /// Adds deployment plans to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeploymentPlanDeploymentStep : DeploymentStep, IDeploymentStep
+public class DeploymentPlanDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "DeploymentPlan";
 

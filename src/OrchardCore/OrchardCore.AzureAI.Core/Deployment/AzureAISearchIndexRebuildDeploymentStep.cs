@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.AzureAI.Deployment;
 
-public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStep
+public class AzureAISearchIndexRebuildDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AzureAISearchIndexRebuild";
 

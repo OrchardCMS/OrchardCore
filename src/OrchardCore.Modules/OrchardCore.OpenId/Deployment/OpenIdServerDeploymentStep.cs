@@ -6,7 +6,7 @@ namespace OrchardCore.OpenId.Deployment;
 /// <summary>
 /// Adds Open ID settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class OpenIdServerDeploymentStep : DeploymentStep, IDeploymentStep
+public class OpenIdServerDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "OpenID Server";
 

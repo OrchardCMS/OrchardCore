@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Microsoft.Authentication.Deployment;
 
-public sealed class MicrosoftAccountDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class MicrosoftAccountDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "MicrosoftAccount";
 

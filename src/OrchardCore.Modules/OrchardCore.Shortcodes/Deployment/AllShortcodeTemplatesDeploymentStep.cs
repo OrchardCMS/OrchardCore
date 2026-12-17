@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Shortcodes.Deployment;
 
-public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllShortcodeTemplates";
 

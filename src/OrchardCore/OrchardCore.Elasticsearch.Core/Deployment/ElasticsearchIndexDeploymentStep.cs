@@ -6,7 +6,7 @@ namespace OrchardCore.Elasticsearch.Core.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "ElasticIndexSettings";
 

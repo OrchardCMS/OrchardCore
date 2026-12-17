@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.DataLocalization.Deployment;
 
-public class AllDataTranslationsDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllDataTranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllDataTranslations";
 

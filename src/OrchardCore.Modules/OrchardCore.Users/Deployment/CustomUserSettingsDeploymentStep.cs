@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Users.Deployment;
 
-public class CustomUserSettingsDeploymentStep : DeploymentStep, IDeploymentStep
+public class CustomUserSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "CustomUserSettings";
 

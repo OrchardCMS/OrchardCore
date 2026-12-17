@@ -3,7 +3,7 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Sitemaps.Deployment;
 
-public sealed class AllSitemapsDeploymentStep : DeploymentStep, IDeploymentStep
+public sealed class AllSitemapsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllSitemaps";
 

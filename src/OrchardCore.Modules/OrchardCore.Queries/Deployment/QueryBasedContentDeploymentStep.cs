@@ -7,7 +7,7 @@ namespace OrchardCore.Queries.Deployment;
 /// <summary>
 /// Adds all content items from the result of a Query to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class QueryBasedContentDeploymentStep : DeploymentStep, IDeploymentStep
+public class QueryBasedContentDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "QueryBasedContentDeploymentStep";
 

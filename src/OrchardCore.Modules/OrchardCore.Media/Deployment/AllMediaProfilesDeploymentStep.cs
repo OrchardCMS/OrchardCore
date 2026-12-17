@@ -6,7 +6,7 @@ namespace OrchardCore.Media.Deployment;
 /// <summary>
 /// Adds media profiles to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllMediaProfilesDeploymentStep : DeploymentStep, IDeploymentStep
+public class AllMediaProfilesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
     public static string Name => "AllMediaProfiles";
 
