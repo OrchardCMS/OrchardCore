@@ -124,8 +124,6 @@ In **Tools → Deployments → Plans**, each row has **Manage steps**, **Edit** 
 
 ## Import
 
-![The Import screen](images/import.webp)
-
 1. Open **Tools → Deployments → Import** on the site that receives the data.
 2. Under **Import source**, choose one of the options:
    - **JSON recipe** (selected by default): paste the recipe JSON into **JSON**. It is required.
