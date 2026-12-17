@@ -138,7 +138,7 @@ public sealed class ImportController : Controller
         if (!importedPackage.FileName.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) &&
             !importedPackage.FileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["Only zip or json files are supported."]);
+            ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["Only zip or JSON files are supported."]);
         }
     }
 
@@ -215,7 +215,7 @@ public sealed class ImportController : Controller
         {
             _logger.LogError(e, "Unable to import a recipe or deployment package.");
 
-            ModelState.AddModelError(string.Empty, S["Unexpected error occurred while importing the recipe."]);
+            ModelState.AddModelError(string.Empty, S["An unexpected error occurred while importing the recipe."]);
         }
         finally
         {

@@ -18,7 +18,7 @@ public sealed class UserType : ObjectGraphType<User>
         Description = S["Represents a user."];
 
         Field(u => u.UserId)
-            .Description(S["The id of the user."]);
+            .Description(S["The ID of the user."]);
 
         Field(u => u.UserName)
             .Description(S["The name of the user."]);

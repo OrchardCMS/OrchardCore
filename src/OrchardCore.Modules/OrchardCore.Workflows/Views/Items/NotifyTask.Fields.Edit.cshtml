@@ -3,7 +3,7 @@
 @model NotifyTaskViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="NotificationType">
-    <label asp-for="NotificationType" class="ocat-label">@T["Notification Type"]</label>
+    <label asp-for="NotificationType" class="ocat-label">@T["Notification type"]</label>
     <div class="ocat-end">
         <select asp-for="NotificationType" class="form-select" asp-items="Html.GetEnumSelectList<NotifyType>()"></select>
         <span asp-validation-for="NotificationType"></span>

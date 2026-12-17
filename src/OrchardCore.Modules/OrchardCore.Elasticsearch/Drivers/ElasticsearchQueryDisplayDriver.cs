@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Elasticsearch.Core;
 using OrchardCore.Entities;
 using OrchardCore.Indexing;
 using OrchardCore.Mvc.ModelBinding;
@@ -69,7 +70,7 @@ public sealed class ElasticsearchQueryDisplayDriver : DisplayDriver<Query>
             model.Index = viewModel.Index;
             model.Indexes = (await _store.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Select(x => new SelectListItem(x.Name, x.Name)).ToArray();
             model.ReturnContentItems = query.ReturnContentItems;
-        }).Location(l => l.Zone("Content", "5").Card(S["Query"], "20"));
+        }).Location(l => l.Zone("Content", "5").Card(ElasticsearchLocalizationSources.Query, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(Query query, UpdateEditorContext context)
@@ -87,7 +88,7 @@ public sealed class ElasticsearchQueryDisplayDriver : DisplayDriver<Query>
 
         if (string.IsNullOrWhiteSpace(viewModel.Query))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Index))

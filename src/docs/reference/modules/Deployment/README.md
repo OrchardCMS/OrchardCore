@@ -11,10 +11,10 @@ A deployment plan is an ordered list of deployment steps. Each step contributes 
 To create and execute a plan:
 
 1. In the admin, go to **Tools → Deployments → Plans**.
-2. Select **Add Deployment Plan**, enter a name, and save the plan.
-3. Open the plan and select **Add Step**.
+2. Select **Add deployment plan**, enter a name, and save the plan.
+3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
-5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
+5. Select **Execute**, then select **File download** to generate and download a `.zip` package.
 
 The Deployment module provides these general-purpose steps:
 
@@ -38,7 +38,7 @@ In the admin, go to **Tools → Deployments → Import** and choose an **Import 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
 !!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import Data** permission is security-critical and should be granted only to trusted roles.
+    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
 
 ## Create deployment plans from a recipe
 
@@ -156,3 +156,8 @@ This video imports a package or JSON into a site.
 
 <!-- video:deployment-import -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a deployment step.
+
+<!-- video:deployment-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gVsqRULJGHc" title="Write a Deployment Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

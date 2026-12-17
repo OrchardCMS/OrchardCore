@@ -126,7 +126,7 @@ public sealed class ImportControllerTests : IDisposable
         Assert.Equal(nameof(ImportController.Index), redirectResult.ActionName);
         Assert.True(recipeExistsDuringImport);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Once);
-        _notifier.Verify(n => n.AddAsync(NotifyType.Success, It.IsAny<LocalizedHtmlString>(), It.IsAny<NotifyContext>()), Times.Once);
+        _notifier.Verify(n => n.AddAsync(NotifyType.Success, It.IsAny<LocalizedHtmlString>()), Times.Once);
     }
 
     [Fact]

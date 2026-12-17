@@ -43,6 +43,45 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
 
     public AdminListLayoutTests(AdminListLayoutTestsFixture fixture) : base(fixture) { }
 
+    [Theory]
+    [InlineData("List")]
+    [InlineData("Grid")]
+    public async Task ActionsLayout_SplitButton_OpensEditDirectlyAndKeepsOtherActionsInMenu(string layout)
+    {
+        var page = await Fixture.CreatePageAsync();
+        await page.SetViewportSizeAsync(1280, 800);
+        await page.LoginAsync();
+        await page.SetAdminListSettingsAsync(layout, allowUserSelection: false, actionsLayout: "SplitButton");
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentTypes/Article/Create");
+        var title = $"Split button {layout} article";
+        await page.Locator("#TitlePart_Title").FillAsync(title);
+        await page.ClickPublishAsync();
+
+        await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
+        var row = page.Locator(".admin-list-grid-row, ul.admin-list-list > li.list-group-item").Filter(new() { HasText = title });
+        var splitButton = row.Locator(".admin-list-actions-split-button");
+        var edit = splitButton.GetByRole(AriaRole.Link, new() { Name = "Edit", Exact = true });
+        var toggle = splitButton.GetByRole(AriaRole.Button, new() { Name = "Actions", Exact = true });
+        var view = splitButton.Locator(".dropdown-menu a.view");
+
+        await Assertions.Expect(edit).ToBeVisibleAsync();
+        await Assertions.Expect(view).ToBeHiddenAsync();
+        await toggle.ClickAsync();
+        await Assertions.Expect(view).ToBeVisibleAsync();
+        await Assertions.Expect(splitButton.Locator(".dropdown-menu a.edit")).ToHaveCountAsync(0);
+        await edit.ClickAsync();
+        await Assertions.Expect(page.Locator("#TitlePart_Title")).ToHaveValueAsync(title);
+
+        var footer = page.Locator(".action-bar-bottom");
+        var moreActions = footer.GetByRole(AriaRole.Button, new() { Name = "More actions", Exact = true });
+        var delete = footer.Locator(".action-bar-menu-items .btn-danger").Filter(new() { HasText = "Delete" });
+
+        await Assertions.Expect(footer.Locator(".btn.publish")).ToBeVisibleAsync();
+        await Assertions.Expect(delete).ToBeHiddenAsync();
+        await moreActions.ClickAsync();
+        await Assertions.Expect(delete).ToBeVisibleAsync();
+    }
+
     [Fact]
     public async Task ActionsLayout_Menu_LocalizationsSubmenuCreatesAndEditsTranslations()
     {
@@ -236,7 +275,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems?layout=List");
         await Assertions.Expect(page.Locator("ul.admin-list-list li.list-group-item", new() { HasText = titleText }).First).ToBeVisibleAsync();
 
-        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost Items", Exact = true }).First.ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost items", Exact = true }).First.ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         await Assertions.Expect(page.Locator("#ci-sortable .admin-list")).ToHaveCountAsync(1);
         await Assertions.Expect(page.Locator("#ci-sortable input[type='checkbox']")).ToHaveCountAsync(0);
@@ -246,7 +285,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.GotoAndAssertOkAsync("/Admin/Features?layout=Grid");
         await Assertions.Expect(page.Locator(".admin-list-layout-selector")).ToHaveCountAsync(1);
         Assert.True(await page.Locator(".admin-list").CountAsync() > 1, "Expected the features to render one list per category.");
-        Assert.Equal(["", "Name", "Dependencies", "Status", "Actions"], await HeadersAsync(page));
+        // A feature is turned with the switch of its Enabled column, and its details open beside the list: it has no
+        // select box and no actions.
+        Assert.Equal(["Feature", "Enabled"], await HeadersAsync(page));
         await Assertions.Expect(page.Locator(".admin-list-grid-row .admin-list-column-name").First).ToBeVisibleAsync();
         await Assertions.Expect(page.Locator("admin-list, admin-list-grid, admin-list-list, admin-list-column")).ToHaveCountAsync(0);
         await VerifyFeatureSearchAsync(page);
@@ -292,7 +333,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             // than seen: a list in a narrow column, e.g. the layers beside their zones, stacks its rows and hides them.
             var headers = await HeadersAsync(page);
 
-            Assert.True(headers.Contains("Actions"), $"Expected {url} to render its list as a grid, but its headers are [{string.Join(", ", headers)}].");
+            // The features have a switch in their Enabled column instead of actions.
+            var lastColumn = url == "/Admin/Features" ? "Enabled" : "Actions";
+            Assert.True(headers.Contains(lastColumn), $"Expected {url} to render its list as a grid, but its headers are [{string.Join(", ", headers)}].");
 
             // A column renders the zone named after it, which the display drivers of the rows fill with their
             // SummaryAdminGrid locations, so a column no driver places a shape in stays empty on every row.
@@ -341,6 +384,9 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         var page = await Fixture.CreatePageAsync();
         await page.LoginAsync();
         var consoleErrors = page.CollectConsoleErrors();
+
+        // The features are enabled with the row actions in a dropdown, as another test of the shared site may leave them.
+        await page.SetAdminListSettingsAsync("Grid", allowUserSelection: false, actionsLayout: "Menu");
         string[] features =
         [
             "OrchardCore.BackgroundTasks",
@@ -410,12 +456,12 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await page.SetAdminListSettingsAsync("Grid", allowUserSelection: true);
 
         await page.GotoAndAssertOkAsync("/Admin/ContentTypes/Blog/ContentParts/ListPart/Edit");
-        await page.GetByLabel("Enable Ordering", new() { Exact = true }).CheckAsync();
+        await page.GetByLabel("Enable ordering", new() { Exact = true }).CheckAsync();
         await page.ClickSaveAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         await page.GotoAndAssertOkAsync("/Admin/Contents/ContentItems");
-        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost Items", Exact = true }).First.ClickAsync();
+        await page.GetByRole(AriaRole.Link, new() { Name = "List BlogPost items", Exact = true }).First.ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         var listUrl = QueryHelpers.AddQueryString(page.Url, "layout", "Grid");
 

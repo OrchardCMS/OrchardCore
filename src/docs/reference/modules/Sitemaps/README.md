@@ -16,7 +16,7 @@ Sitemap Indexes are configured by creating a Sitemap Index and selecting which S
 
 - Ensure the Sitemaps feature is enabled.
 
-- Go to **Tools → Search Engine Optimization → Sitemaps**
+- Go to **Tools → Search engine optimization → Sitemaps**
 
 - Create a new Sitemap.
 
@@ -118,11 +118,11 @@ Sitemaps are cached on a tenant by tenant basic in the `wwwroot/sm-cache` folder
 
 The cache is automatically cleared when content items are published.
 
-To clear the cache manually use the **Tools → Search Engine Optimization → Sitemaps Cache** feature.
+To clear the cache manually use the **Tools → Search engine optimization → Sitemaps cache** feature.
 
 ## `robots.txt` File
 
-When both `SEO` and `Sitemaps` features are enabled and no `robots.txt` file is found on the filesystem, the sitemap indexes and sitemaps are added to the `robots.txt` file by default. This can be changed by navigating to **Settings → Search → Search Engine Optimization → Robots**.
+When both `SEO` and `Sitemaps` features are enabled and no `robots.txt` file is found on the filesystem, the sitemap indexes and sitemaps are added to the `robots.txt` file by default. This can be changed by navigating to **Settings → Search → Search engine optimization → Robots**.
 
 ## Recipe Configuration
 

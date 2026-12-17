@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -10,20 +9,13 @@ namespace OrchardCore.Deployment.Drivers;
 /// </summary>
 internal sealed class ImportDisplayDriver : DisplayDriver<ImportViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public ImportDisplayDriver(IStringLocalizer<ImportDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ImportViewModel model, BuildEditorContext context)
     {
         return Initialize<ImportViewModel>("ImportForm_Edit", m =>
         {
             m.Source = model.Source;
             m.Json = model.Json;
-        }).Location(l => l.Zone("Content", "1").Card(S["Recipe"], "10"));
+        }).Location(l => l.Zone("Content", "1").Card(DeploymentLocalizationSources.Recipe, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ImportViewModel model, UpdateEditorContext context)

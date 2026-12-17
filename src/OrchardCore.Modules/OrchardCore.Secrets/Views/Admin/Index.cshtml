@@ -34,7 +34,7 @@
                 @if (canManage)
                 {
                     <div class="col-auto">
-                        <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalSecretTypes">@T["Add Secret"]</button>
+                        <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalSecretTypes">@T["Add secret"]</button>
                     </div>
                 }
             </div>
@@ -46,7 +46,7 @@
     <admin-list name="Secrets" context="Model.List"
                 empty-message="@(Model.Options.HasFilters
                     ? T["No results found."]
-                    : T["<strong>Nothing here!</strong> There are no secrets stored. Click 'Add Secret' to create one."])">
+                    : T["<strong>Nothing here!</strong> There are no secrets stored. Click 'Add secret' to create one."])">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             @if (canManage)
@@ -73,7 +73,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="available-secret-types-title">@T["Select Secret Type"]</h5>
+                    <h5 class="modal-title" id="available-secret-types-title">@T["Select secret type"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
                 </div>
                 <div class="modal-body">
