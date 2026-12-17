@@ -40,7 +40,7 @@ Enable the [Reverse Proxy](../ReverseProxy/README.md) feature with the `X-Forwar
 
 ## Tenant policies
 
-The module adds **Tools → Rate Limits**, where administrators can manage tenant policies.
+The module adds **Tools → Rate limits**, where administrators can manage tenant policies.
 
 Each policy has:
 
@@ -107,7 +107,7 @@ An endpoint can belong to one or more groups. A group policy does nothing when n
 
 Each policy can contain one or more limiter sources. When an enabled policy matches a request, every limiter on that policy is applied.
 
-In the admin UI, **Available Limiter Types** shows a short description for each limiter and links directly to the matching section of this document.
+In the admin UI, **Available limiter types** shows a short description for each limiter and links directly to the matching section of this document.
 
 ## Choosing a limiter source
 
@@ -398,7 +398,7 @@ Rate limit policies can also be moved between tenants with recipes and deploymen
 
 - The recipe step name is `CreateOrUpdateRateLimitPolicies`.
 - Recipe payloads use a `policies` array.
-- The deployment UI exposes **All Rate Limit Policies**, which exports every stored policy.
+- The deployment UI exposes **All rate limit policies**, which exports every stored policy.
 - Setup-style recipe exports stamp policy owner and author values with the tenant admin parameters.
 
 The initial default global policy is seeded through a migration recipe stored under the module's `Migrations` folder.

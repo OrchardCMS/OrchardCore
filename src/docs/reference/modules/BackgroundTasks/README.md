@@ -4,7 +4,7 @@ This module provides tools to manage background tasks. This includes an admin UI
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xgHO128P1bU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-After enabling the feature, you'll be able to manage background tasks under Tools → Background Tasks. This includes the following:
+After enabling the feature, you'll be able to manage background tasks under Tools → Background tasks. This includes the following:
 
 - Enable or disable a task.
 - Change the schedule of the task, i.e. how frequently it runs, with [cron expressions](https://en.wikipedia.org/wiki/Cron#Cron_expression). A schedule that is not a valid cron expression is rejected.

@@ -21,7 +21,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["Cross-Origin Resource Sharing"], S["Cross-Origin Resource Sharing"].PrefixPosition(), entry => entry
+                    .Add(S["Cross-origin resource sharing"], S["Cross-origin resource sharing"].PrefixPosition(), entry => entry
                         .AddClass("cors")
                         .Id("cors")
                         .Action("Index", "Admin", "OrchardCore.Cors")

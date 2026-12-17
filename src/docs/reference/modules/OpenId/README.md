@@ -5,9 +5,9 @@
 `OrchardCore.OpenId` provides robust OpenID Connect functionality, enabling Orchard Core to act as an OpenID Connect server and client. The following features are available:
 
 - **OpenID Connect Core Services**
-- **OpenID Connect Authorization Server**
+- **OpenID Connect Authorization server**
 - **OpenID Connect Management UI**
-- **OpenID Connect Authorization Server**
+- **OpenID Connect Authorization server**
 - **OpenID Connect Client Integration**
 - **OpenID Connect Secrets**
 

@@ -12,7 +12,7 @@ public class BagPartQueryObjectType : ObjectGraphType<BagPart>
     public BagPartQueryObjectType(IStringLocalizer<BagPartQueryObjectType> S)
     {
         Name = "BagPart";
-        Description = S["A BagPart allows to add content items directly within another content item"];
+        Description = S["A BagPart allows adding content items directly within another content item."];
 
         Field<ListGraphType<ContentItemInterface>, IEnumerable<ContentItem>>("contentItems")
             .Description(S["the content items"])

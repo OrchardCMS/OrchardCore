@@ -31,7 +31,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["User Audit Trail"], S["User Audit Trail"].PrefixPosition(), login => login
+                    .Add(S["User audit trail"], S["User audit trail"].PrefixPosition(), login => login
                         .Permission(Permissions.ManageUserAuditTrailSettings)
                         .Action(
                             nameof(AuditTrailAdminController.Index),

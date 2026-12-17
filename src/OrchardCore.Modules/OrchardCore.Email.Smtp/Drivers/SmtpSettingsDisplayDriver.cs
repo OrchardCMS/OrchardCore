@@ -85,7 +85,7 @@ public sealed class SmtpSettingsDisplayDriver : SiteDisplayDriver<SmtpSettings>
             model.UserName = settings.UserName;
             model.Password = SecretInputViewModel.Create(settings.Password, settings.PasswordSecretName);
             model.IgnoreInvalidSslCertificate = settings.IgnoreInvalidSslCertificate;
-        }).Location(l => l.Zone("Content", "5").Tab(S["SMTP"]).Card(S["SMTP provider"], "10"))
+        }).Location(l => l.Zone("Content", "5").Tab(EmailSmtpLocalizationSources.Smtp).Card(EmailSmtpLocalizationSources.SmtpProvider, "10"))
         .OnGroup(SettingsGroupId);
     }
 
@@ -119,11 +119,11 @@ public sealed class SmtpSettingsDisplayDriver : SiteDisplayDriver<SmtpSettings>
         {
             if (string.IsNullOrEmpty(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is a required field."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is a required field."]);
             }
             else if (!_emailValidator.Validate(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is invalid."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is invalid."]);
             }
 
             if (model.DeliveryMethod == SmtpDeliveryMethod.Network

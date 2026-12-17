@@ -69,7 +69,7 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
             model.Index = viewModel.Index;
             model.Indexes = (await _indexStore.GetByProviderAsync(LuceneConstants.ProviderName)).Select(x => new SelectListItem(x.Name, x.Name)).ToArray();
             model.ReturnContentItems = query.ReturnContentItems;
-        }).Location(l => l.Zone("Content", "5").Card(S["Query"], "20"));
+        }).Location(l => l.Zone("Content", "5").Card(LuceneLocalizationSources.Query, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(Query query, UpdateEditorContext context)
@@ -87,7 +87,7 @@ public sealed class LuceneQueryDisplayDriver : DisplayDriver<Query>
 
         if (string.IsNullOrWhiteSpace(viewModel.Query))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Query), S["The query field is required."]);
         }
 
         if (string.IsNullOrWhiteSpace(viewModel.Index))

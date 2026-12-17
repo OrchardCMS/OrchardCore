@@ -15,8 +15,8 @@ The words you meet in the admin and in this manual, in plain language. Each term
 
 - **Activity**: one box in a workflow. An activity is either an **event**, which starts or resumes the workflow when something happens (a form is posted, content is published), or a **task**, which does something (send an email, publish an item). See [Workflows](forms-and-automation/workflows.md).
 - **Admin**: the back office of the site, under `/Admin`, where you manage content, design and settings. Visitors never see it. See [Finding your way](getting-started/finding-your-way.md).
-- **Admin menu**: the menu on the left of the admin. Its entries depend on the features that are on and on your permissions. Administrators can also add custom admin menus in **Tools → Admin Menus**. See [Admin menu](design/admin-menu.md).
-- **Admin template**: a template that changes how a piece of the admin looks, written in Liquid in **Design → Admin Templates**. See [Templates and placements](design/templates-and-placements.md).
+- **Admin menu**: the menu on the left of the admin. Its entries depend on the features that are on and on your permissions. Administrators can also add custom admin menus in **Tools → Admin menus**. See [Admin menu](design/admin-menu.md).
+- **Admin template**: a template that changes how a piece of the admin looks, written in Liquid in **Design → Admin templates**. See [Templates and placements](design/templates-and-placements.md).
 - **Alias**: a short, fixed name for a content item, such as `main-menu`, that templates and themes use to find it. It isn't an address. See [URLs and the home page](content/urls-and-homepage.md).
 - **Anonymous**: the built-in role that stands for visitors who aren't signed in. Its permissions decide what the public can see and do. See [Roles](users/roles.md).
 - **Audit trail**: a history of who changed what, and when, with the option to compare and restore versions. See [Audit trail](content/audit-trail.md).
@@ -38,7 +38,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Content type**: the blueprint of a kind of content item, such as **Page** or **Blog Post**: which parts and fields it has and how it behaves. See [Content types](content/content-types.md).
 - **Culture**: a language, often with a country, written like `en-US` or `fr-FR`. A multilingual site supports several cultures, one of them the default. See [Localization](content/localization.md).
 - **Culture picker**: the menu that lets visitors switch the site's language. See [Localization](content/localization.md).
-- **Custom settings**: site settings that you design yourself, from a content type with the **Custom Settings** stereotype. See [Custom settings](settings/custom-settings.md).
+- **Custom settings**: site settings that you design yourself, from a content type with the **Custom settings** stereotype. See [Custom settings](settings/custom-settings.md).
 
 ## D
 
@@ -48,8 +48,8 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Deployment plan**: a saved list of things to export from a site (content, media, settings), which you run to get a file or to send them to another site. See [Import and export](administration/import-and-export.md).
 - **Display text**: the name the admin shows for a content item, usually its title.
 - **Draft**: a saved version of a content item that visitors don't see yet. A published item can have a draft with changes waiting to be published. See [Content items](content/content-items.md).
-- **Draftable**: a content type setting. Only draftable types have a **Save Draft** button. See [Content types](content/content-types.md).
-- **Dynamic translations**: translations of texts typed in the admin, such as content type names, made in **Settings → Localization → Dynamic Translations**. See [Localization](content/localization.md).
+- **Draftable**: a content type setting. Only draftable types have a **Save draft** button. See [Content types](content/content-types.md).
+- **Dynamic translations**: translations of texts typed in the admin, such as content type names, made in **Settings → Localization → Dynamic translations**. See [Localization](content/localization.md).
 
 ## E
 
@@ -91,7 +91,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 
 ## N
 
-- **Notification**: a message to a user, shown in the bell icon of the admin's top bar and the **Notification Center**, and optionally sent by email or SMS. See [Notifications](forms-and-automation/notifications.md).
+- **Notification**: a message to a user, shown in the bell icon of the admin's top bar and the **Notification center**, and optionally sent by email or SMS. See [Notifications](forms-and-automation/notifications.md).
 
 ## O
 
@@ -128,7 +128,7 @@ The words you meet in the admin and in this manual, in plain language. Each term
 - **Shortcode**: a short code in square brackets, such as `[image]photo.jpg[/image]`, that you type in text and that the site replaces with something richer. See [Shortcodes](design/shortcodes.md).
 - **Site**: the public website that visitors see, as opposed to the admin.
 - **Sitemap**: a file that lists your pages for search engines. See [Sitemaps](search/sitemaps.md).
-- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu Item** or **Custom Settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
+- **Stereotype**: a label on a content type that says what it's used for, such as **Widget**, **Menu item** or **Custom settings**, so the admin offers it in the right places. See [Content types](content/content-types.md).
 
 ## T
 

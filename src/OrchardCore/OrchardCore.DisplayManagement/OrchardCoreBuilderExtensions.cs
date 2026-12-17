@@ -95,6 +95,7 @@ public static class OrchardCoreBuilderExtensions
                 services.AddScoped<IShapeHtmlRenderer, ShapeHtmlRenderer>();
 
                 services.AddScoped<INotifier, Notifier>();
+                services.ConfigureOptions<NotifierOptionsSetup>();
 
                 services.AddShapeAttributes<DateTimeShapes>();
                 services.AddShapeAttributes<PageTitleShapes>();

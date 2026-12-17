@@ -59,18 +59,18 @@ The action is only offered for about 10 minutes after the successful password ch
 
 The **User Security** feature provides the **Security** page (`/Security`), linked from the **Security** item of the user menu, where users manage their security settings. Each feature adds its own section to the page:
 
-- **Two-Factor Authentication**, when the **Two-Factor Authentication Services** are enabled by one of the two-factor methods: whether two-factor authentication is enabled, the preferred method, the methods, and the recovery codes.
+- **Two-factor authentication**, when the **Two-Factor Authentication Services** are enabled by one of the two-factor methods: whether two-factor authentication is enabled, the preferred method, the methods, and the recovery codes.
 - **Passkeys**, when the **Passkeys** feature is enabled: the passkeys of the user.
 
 The page is the `UserSecurity` shape, built by the display drivers of the `UserSecurity` model, so a module can add its own section with a `DisplayDriver<UserSecurity>`.
 
 The `/TwoFactor` path, and its custom value set in `TwoFactorAuthenticationPath`, redirects to the Two-Factor Authentication section.
 
-By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User Login**, on the **Security Page** tab.
+By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User login**, on the **Security Page** tab.
 
 ## Two-factor Authentication
 
-Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from **Settings → Security → User Login** on the "Two-Factor Authentication" tab.
+Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from **Settings → Security → User login** on the "Two-Factor Authentication" tab.
 
 ## Passkeys
 
@@ -149,7 +149,7 @@ When the [Rate Limits](../RateLimits/README.md) feature is enabled, the `Passkey
 
 ### Storage
 
-The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All Users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
+The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
 
 ## User Localization
 
@@ -185,9 +185,9 @@ If you want to specify custom paths to access the authentication related urls, y
 
 ## Audit Trail Integration
 
-By enabling the "Users Audit Trail" feature within this module, user events such as user creation, updating, or deletion are logged in **Tools → Audit Trail**. By default, the event stores the user's name and ID beyond the common Audit Trail data.
+By enabling the "Users Audit Trail" feature within this module, user events such as user creation, updating, or deletion are logged in **Tools → Audit trail**. By default, the event stores the user's name and ID beyond the common Audit Trail data.
 
-It's also possible to include a partial JSON snapshot of the `User` object. To prevent storing particularly sensitive data, this functionality is limited out of the box. You have to go to **Settings → Security → User Audit Trail** and select which properties or custom user settings should be stored. The following options are available:
+It's also possible to include a partial JSON snapshot of the `User` object. To prevent storing particularly sensitive data, this functionality is limited out of the box. You have to go to **Settings → Security → User audit trail** and select which properties or custom user settings should be stored. The following options are available:
 
 - Store: Stores the value of the property as a string.
 - ErasingRedactor: Stores an empty string instead of the value. This is to indicate that the property exists for the `User` object in question.
@@ -200,7 +200,7 @@ Note that when a user is deleted, all `User` snapshots are cleared out from exis
 
 ## Documenting Filters in the Admin UI
 
-The users admin list (**Security → Users**) has a **Filters** dropdown next to the search box. Its **Filter syntax** entry opens the **Available Filters** dialog, which lists every filter a user can type into the search box (`name:`, `email:`, `status:`, `role:`, `sort:`, …) as a compact grid of cards. Each card shows the filter title, its capability icons, the syntax token, and a short description.
+The users admin list (**Security → Users**) has a **Filters** dropdown next to the search box. Its **Filter syntax** entry opens the **Available filters** dialog, which lists every filter a user can type into the search box (`name:`, `email:`, `status:`, `role:`, `sort:`, …) as a compact grid of cards. Each card shows the filter title, its capability icons, the syntax token, and a short description.
 
 The list works exactly like the [content items admin list filters](../Contents/README.md#documenting-filters-in-the-admin-ui); only the model type differs. There are two independent extension points: the filter *logic* and the filter *card* that documents it in the dialog.
 

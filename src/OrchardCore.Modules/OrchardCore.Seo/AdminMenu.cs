@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(_localizerFactory.Localize(CommonLocalizationSources.Search), _localizerFactory.Localize(CommonLocalizationSources.Search).PrefixPosition(), search => search
-                    .Add(S["Search Engine Optimization"], S["Search Engine Optimization"].PrefixPosition(), seo => seo
+                    .Add(S["Search engine optimization"], S["Search engine optimization"].PrefixPosition(), seo => seo
                         .AddClass("seo")
                         .Id("seo")
                         .Add(S["Robots"], S["Robots"].PrefixPosition(), robots => robots

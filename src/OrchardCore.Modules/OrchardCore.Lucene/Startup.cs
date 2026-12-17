@@ -100,7 +100,7 @@ public sealed class ContentsStartup : StartupBase
             .AddLuceneIndexingSource(IndexingConstants.ContentsIndexSource, o =>
             {
                 o.DisplayName = S["Content in Lucene"];
-                o.Description = S["Create an Lucene index based on site contents."];
+                o.Description = S["Create a Lucene index based on site contents."];
             });
     }
 }

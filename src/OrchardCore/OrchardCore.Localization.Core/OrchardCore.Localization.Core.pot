@@ -44,7 +44,7 @@ msgstr ""
 #: DataAnnotations/DataAnnotationsDefaultErrorMessages.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Cannot retrieve property '{0}' because localization failed.  Type '{1}' is not public or does not contain a public static string property with the name '{2}'."
+msgid "Cannot retrieve property '{0}' because localization failed. Type '{1}' is not public or does not contain a public static string property with the name '{2}'."
 msgstr ""
 
 #. Format arguments: {0}; {1}; {2}; {3}
@@ -322,7 +322,7 @@ msgstr ""
 #: DataAnnotations/DataAnnotationsDefaultErrorMessages.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "The {0} field is not a valid fully-qualified http, https, or ftp URL."
+msgid "The {0} field is not a valid fully-qualified HTTP, HTTPS, or FTP URL."
 msgstr ""
 
 #. Format arguments: {0}
@@ -350,7 +350,7 @@ msgstr ""
 #: DataAnnotations/DataAnnotationsDefaultErrorMessages.cs
 #, csharp-format
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "The {0} property has not been set.  Use the {1} method to get the value."
+msgid "The {0} property has not been set. Use the {1} method to get the value."
 msgstr ""
 
 #. Format arguments: {0}
