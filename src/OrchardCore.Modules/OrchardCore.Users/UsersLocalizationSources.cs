@@ -10,23 +10,20 @@ namespace OrchardCore.Users;
 /// </remarks>
 internal static class UsersLocalizationSources
 {
-    /// <summary>Gets the "Custom User Settings" text.</summary>
-    public static readonly LocalizationSource CustomUserSettings = LocalizationSource.Create("Custom User Settings", typeof(UsersLocalizationSources));
+    /// <summary>Gets the "Custom user settings" text.</summary>
+    public static readonly LocalizationSource CustomUserSettings = LocalizationSource.Create("Custom user settings", typeof(UsersLocalizationSources));
 
     /// <summary>The "Name" sort option shown next to "Email" in the users list. Sorts by account username.</summary>
     public static readonly LocalizationSource UserNameSort = LocalizationSource.Create("Name", typeof(UsersLocalizationSources),
         note: "Sort option for the user's account username, not a personal name or a technical field identifier.");
 
-    /// <summary>The "User Info" card name.</summary>
-    public static readonly LocalizationSource UserInfo = LocalizationSource.Create("User Info", typeof(UsersLocalizationSources),
+    /// <summary>The "User info" card name.</summary>
+    public static readonly LocalizationSource UserInfo = LocalizationSource.Create("User info", typeof(UsersLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Custom user settings" card name.</summary>
-    public static readonly LocalizationSource CustomUserSettingsCard = LocalizationSource.Create("Custom user settings", typeof(UsersLocalizationSources),
-        note: "Card name.");
 
-    /// <summary>The "Two-Factor Authentication" tab name.</summary>
-    public static readonly LocalizationSource TwoFactorAuthentication = LocalizationSource.Create("Two-Factor Authentication", typeof(UsersLocalizationSources),
+    /// <summary>The "Two-factor authentication" tab name.</summary>
+    public static readonly LocalizationSource TwoFactorAuthentication = LocalizationSource.Create("Two-factor authentication", typeof(UsersLocalizationSources),
         note: "Tab name.");
 
     /// <summary>The "Authenticator app" card name.</summary>
@@ -45,8 +42,8 @@ internal static class UsersLocalizationSources
     public static readonly LocalizationSource EmailAuthenticator = LocalizationSource.Create("Email authenticator", typeof(UsersLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "External Login" tab name.</summary>
-    public static readonly LocalizationSource ExternalLogin = LocalizationSource.Create("External Login", typeof(UsersLocalizationSources),
+    /// <summary>The "External login" tab name.</summary>
+    public static readonly LocalizationSource ExternalLogin = LocalizationSource.Create("External login", typeof(UsersLocalizationSources),
         note: "Tab name.");
 
     /// <summary>The "Login" card name.</summary>
@@ -57,8 +54,8 @@ internal static class UsersLocalizationSources
     public static readonly LocalizationSource UserSynchronization = LocalizationSource.Create("User synchronization", typeof(UsersLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "External Authentication" tab name.</summary>
-    public static readonly LocalizationSource ExternalAuthentication = LocalizationSource.Create("External Authentication", typeof(UsersLocalizationSources),
+    /// <summary>The "External authentication" tab name.</summary>
+    public static readonly LocalizationSource ExternalAuthentication = LocalizationSource.Create("External authentication", typeof(UsersLocalizationSources),
         note: "Tab name.");
 
     /// <summary>The "Registration" card name.</summary>
@@ -89,8 +86,8 @@ internal static class UsersLocalizationSources
     public static readonly LocalizationSource Account = LocalizationSource.Create("Account", typeof(UsersLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Security Page" tab name.</summary>
-    public static readonly LocalizationSource SecurityPage = LocalizationSource.Create("Security Page", typeof(UsersLocalizationSources),
+    /// <summary>The "Security page" tab name.</summary>
+    public static readonly LocalizationSource SecurityPage = LocalizationSource.Create("Security page", typeof(UsersLocalizationSources),
         note: "Tab name.");
 
     /// <summary>The "Theme" card name.</summary>

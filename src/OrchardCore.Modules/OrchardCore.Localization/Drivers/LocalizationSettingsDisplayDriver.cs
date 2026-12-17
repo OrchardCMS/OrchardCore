@@ -108,7 +108,7 @@ public sealed class LocalizationSettingsDisplayDriver : SiteDisplayDriver<Locali
         var supportedCulture = JConvert.DeserializeObject<string[]>(model.SupportedCultures);
         if (supportedCulture.Length == 0)
         {
-            context.Updater.ModelState.AddModelError("SupportedCultures", S["A culture is required"]);
+            context.Updater.ModelState.AddModelError("SupportedCultures", S["A culture is required."]);
         }
 
         if (context.Updater.ModelState.IsValid)

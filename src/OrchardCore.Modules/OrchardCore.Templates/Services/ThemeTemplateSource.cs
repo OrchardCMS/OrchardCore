@@ -39,7 +39,7 @@ public sealed class ThemeTemplateSource : ITemplateSource
 
     public string Name => SourceName;
 
-    public LocalizedString DisplayName => S["Theme Templates"];
+    public LocalizedString DisplayName => S["Theme templates"];
 
     public LocalizedString GetDescription(bool adminTemplates) => adminTemplates
         ? S["The templates of the admin themes. Clone a Liquid template of the active theme to customize it as an admin template, without changing the theme. Razor templates can be viewed as a reference."]

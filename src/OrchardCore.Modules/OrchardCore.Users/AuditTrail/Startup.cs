@@ -58,6 +58,6 @@ public sealed class DeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services) =>
         services.AddSiteSettingsPropertyDeploymentStep<AuditTrailUserEventSettings, DeploymentStartup>(
-            S => S["User Audit Trail settings"],
+            S => S["User audit trail settings"],
             S => S["Exports the user audit trail settings."]);
 }

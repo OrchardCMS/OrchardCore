@@ -296,18 +296,18 @@ public sealed class RemoteInstanceController : Controller
 
         if (string.IsNullOrWhiteSpace(model.ApiKey))
         {
-            ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.ApiKey), S["The api key is mandatory."]);
+            ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.ApiKey), S["The API key is mandatory."]);
         }
 
         if (string.IsNullOrWhiteSpace(model.Url))
         {
-            ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.Url), S["The url is mandatory."]);
+            ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.Url), S["The URL is mandatory."]);
         }
         else
         {
             if (!Uri.TryCreate(model.Url, UriKind.Absolute, out _))
             {
-                ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.Url), S["The url is invalid."]);
+                ModelState.AddModelError(nameof(EditRemoteInstanceViewModel.Url), S["The URL is invalid."]);
             }
         }
     }
