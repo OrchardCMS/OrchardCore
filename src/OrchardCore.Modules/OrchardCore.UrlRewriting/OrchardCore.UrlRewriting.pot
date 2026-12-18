@@ -13,12 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.UrlRewriting.AdminMenu"
-msgid "URL Rewriting"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.UrlRewriting.Controllers.AdminController"
-msgid "Delete"
+msgid "URL rewriting"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -53,32 +48,27 @@ msgstr ""
 
 #: Drivers/RewriteRulesDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.RewriteRulesDisplayDriver"
-msgid "General"
-msgstr ""
-
-#: Drivers/RewriteRulesDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.RewriteRulesDisplayDriver"
 msgid "Name is required"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Append Query String from Original Request"
+msgid "Append query string from original request"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Exclude Query String from Original Request"
+msgid "Exclude query string from original request"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -88,67 +78,57 @@ msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Moved Permanently (301)"
+msgid "Moved permanently (301)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Permanent Redirect (308)"
+msgid "Permanent redirect (308)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Redirect"
+msgid "Temporary redirect (307)"
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "Temporary Redirect (307)"
+msgid "The match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The Match URL Pattern is required."
-msgstr ""
-
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid Match URL Pattern is required."
+msgid "A valid match URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid Substitution URL Pattern is required."
+msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Append Query String from Original Request"
+msgid "Append query string from original request"
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Exclude Query String from Original Request"
+msgid "Exclude query string from original request"
 msgstr ""
 
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "Rewrite"
-msgstr ""
-
-#: Drivers/UrlRewriteRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "The Substitution URL Pattern is required."
+msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Recipes/UrlRewritingStep.cs
 msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
-msgid "Could not find rule source value. The rule will not be imported"
+msgid "Could not find rule source value. The rule will not be imported."
 msgstr ""
 
 #: Recipes/UrlRewritingStep.cs
@@ -156,9 +136,16 @@ msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
 msgid "Unable to find a rule-source that can handle the source '{Source}'."
 msgstr ""
 
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "Cancel"
+#. Card name.
+#: UrlRewritingLocalizationSources.cs
+msgctxt "OrchardCore.UrlRewriting.UrlRewritingLocalizationSources"
+msgid "Redirect"
+msgstr ""
+
+#. Card name.
+#: UrlRewritingLocalizationSources.cs
+msgctxt "OrchardCore.UrlRewriting.UrlRewritingLocalizationSources"
+msgid "Rewrite"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
@@ -170,17 +157,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Create"
-msgid "URL Rewriting Rules"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "Cancel"
+msgid "URL rewriting rules"
 msgstr ""
 
 #. Format arguments: {0}: Model.DisplayName
@@ -192,12 +169,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Edit"
-msgid "URL Rewriting Rules"
+msgid "URL rewriting rules"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -207,22 +179,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Actions"
+msgid "Add rule"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Add Rule"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Available Rule Types"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Cancel"
+msgid "Available rule types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -232,27 +194,17 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Search"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
 msgid "Source"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "URL Rewriting Rules"
+msgid "URL rewriting rules"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
-msgid "Unable to sort the list. Try refreshing your page and try again."
+msgid "Unable to sort the list. Try refreshing your page and then try again."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -268,16 +220,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
 msgid "selected"
-msgstr ""
-
-#: Views/RewriteRule.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/RewriteRule.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Buttons.SummaryAdmin"
-msgid "Edit"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -297,11 +239,6 @@ msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.DefaultTags.SummaryAdmin"
 msgid "Source"
 msgstr ""
 
-#: Views/RewriteRule.Edit.cshtml
-msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Edit"
-msgid "General"
-msgstr ""
-
 #: Views/RewriteRule.Fields.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Fields.Edit"
 msgid "A display name for the rule."
@@ -309,7 +246,7 @@ msgstr ""
 
 #: Views/RewriteRule.Fields.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Fields.Edit"
-msgid "Display Name"
+msgid "Display name"
 msgstr ""
 
 #: Views/RewriteRule.Handle.SummaryAdmin.cshtml
@@ -324,7 +261,7 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Case Insensitive"
+msgid "Case insensitive"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
@@ -334,17 +271,17 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Match URL Pattern"
+msgid "Match URL pattern"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Query String Policy"
+msgid "Query string policy"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "Redirect Type"
+msgid "Redirect type"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
@@ -354,17 +291,17 @@ msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "The Substitution URL Pattern"
+msgid "The substitution URL pattern"
 msgstr ""
 
 #: Views/UrlRedirectRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRedirectRule.Edit"
-msgid "When checked, the pattern will be case insensitive."
+msgid "When checked, the pattern will be case-insensitive."
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Case Insensitive"
+msgid "Case insensitive"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
@@ -374,12 +311,12 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Match URL Pattern"
+msgid "Match URL pattern"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Query String Policy"
+msgid "Query string policy"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
@@ -389,17 +326,17 @@ msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "Stop Evaluation of Subsequent Rules"
+msgid "Stop evaluation of subsequent rules"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "The Substitution URL Pattern"
+msgid "The substitution URL pattern"
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml
 msgctxt "OrchardCore.UrlRewriting.Views.UrlRewriteRule.Edit"
-msgid "When checked, the pattern will be case insensitive."
+msgid "When checked, the pattern will be case-insensitive."
 msgstr ""
 
 #: Views/UrlRewriteRule.Edit.cshtml

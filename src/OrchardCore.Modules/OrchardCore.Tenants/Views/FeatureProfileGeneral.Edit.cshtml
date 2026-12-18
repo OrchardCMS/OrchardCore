@@ -6,7 +6,7 @@
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="Name">
-    <label asp-for="Name" class="ocat-label ocat-label-required">@T["Name"]</label>
+    <label asp-for="Name" class="ocat-label ocat-label-required">@Localize(CommonLocalizationSources.Name)</label>
     <div class="ocat-end">
         <input asp-for="Name" class="form-control" autofocus />
         <span asp-validation-for="Name"></span>
@@ -23,7 +23,7 @@
         <textarea asp-for="FeatureRules" hidden class="monaco-json-model-editor-value"></textarea>
         <span asp-validation-for="FeatureRules"></span>
         <span class="hint">
-            @T["The feature rules. Here is an example if a rule that would exclude '{0}' feature.", "OrchardCore.Flows"]
+            @T["The feature rules. Here is an example of a rule that would exclude '{0}' feature.", "OrchardCore.Flows"]
 
 <pre>
 [

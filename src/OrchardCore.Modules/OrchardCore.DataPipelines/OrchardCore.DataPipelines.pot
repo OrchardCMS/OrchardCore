@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.AdminMenu"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: AdminMenu.cs
@@ -18,7 +18,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.AdminMenu"
-msgid "Run History"
+msgid "Run history"
 msgstr ""
 
 #: AdminMenu.cs
@@ -139,11 +139,6 @@ msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Data Pipelines"
-msgstr ""
-
-#: Deployment/DataPipelinesDeploymentStepDriver.cs
-msgctxt "OrchardCore.DataPipelines.Deployment.DataPipelinesDeploymentStepDriver"
 msgid "Data pipelines"
 msgstr ""
 
@@ -155,11 +150,6 @@ msgstr ""
 #: Drivers/SourceAndFileStepDisplayDrivers.cs
 msgctxt "OrchardCore.DataPipelines.Drivers.CreateFileStepDisplayDriver"
 msgid "Choose the format of the file."
-msgstr ""
-
-#: Drivers/DataPipelineCreateDisplayDriver.cs
-msgctxt "OrchardCore.DataPipelines.Drivers.DataPipelineCreateDisplayDriver"
-msgid "General"
 msgstr ""
 
 #: Drivers/SourceAndFileStepDisplayDrivers.cs
@@ -203,7 +193,7 @@ msgstr ""
 
 #: Drivers/DestinationStepDisplayDrivers.cs
 msgctxt "OrchardCore.DataPipelines.Drivers.SendToWebApiStepDisplayDriver"
-msgid "Enter an absolute http or https URL, such as https://api.example.com/files."
+msgid "Enter an absolute HTTP or HTTPS URL, such as https://api.example.com/files."
 msgstr ""
 
 #: Drivers/DestinationStepDisplayDrivers.cs
@@ -278,7 +268,7 @@ msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "A link is shared with one user of the site at least."
+msgid "A link is shared with at least one user of the site."
 msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
@@ -288,12 +278,12 @@ msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "Enable the Email feature to email the shared links."
+msgid "Enable the 'Email' feature to email the shared links."
 msgstr ""
 
 #: SharedLinks/SharedLinkManager.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinkManager"
-msgid "Enable the Users feature to share links with users."
+msgid "Enable the 'Users' feature to share links with users."
 msgstr ""
 
 #. Format arguments: {0}: title
@@ -340,7 +330,7 @@ msgstr ""
 
 #: SharedLinks/SharedLinksAdminMenu.cs
 msgctxt "OrchardCore.DataPipelines.SharedLinks.SharedLinksAdminMenu"
-msgid "Shared Links"
+msgid "Shared links"
 msgstr ""
 
 #: SharedLinks/SharedLinksAdminMenu.cs
@@ -518,7 +508,7 @@ msgstr ""
 
 #: Steps/Destinations/SendByEmailStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendByEmailStep"
-msgid "Emails can't be sent: enable the Email feature."
+msgid "Emails can't be sent: enable the 'Email' feature."
 msgstr ""
 
 #: Steps/Destinations/SendByEmailStep.cs
@@ -658,12 +648,12 @@ msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendToWebApiStep"
-msgid "The URL isn't https: the credentials and the files travel in clear text."
+msgid "The URL isn't HTTPS: the credentials and the files travel in clear text."
 msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
 msgctxt "OrchardCore.DataPipelines.Steps.SendToWebApiStep"
-msgid "The URL of the web API must be an absolute http or https URL."
+msgid "The URL of the web API must be an absolute HTTP or HTTPS URL."
 msgstr ""
 
 #: Steps/Destinations/SendToWebApiStep.cs
@@ -740,12 +730,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Create"
-msgid "Add Pipeline"
-msgstr ""
-
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Create"
-msgid "Cancel"
+msgid "Add pipeline"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -755,7 +740,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Create"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -770,17 +755,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Actions"
+msgid "Add pipeline"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Add Pipeline"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -795,27 +775,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Search"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
 msgid "Search the pipelines"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Index"
-msgid "Status"
-msgstr ""
-
-#: Views/Admin/Run.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Cancel"
 msgstr ""
 
 #: Views/Admin/Run.cshtml
@@ -825,7 +785,7 @@ msgstr ""
 
 #: Views/Admin/Run.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Run.cshtml
@@ -875,7 +835,7 @@ msgstr ""
 
 #: Views/Admin/Run.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Run History"
+msgid "Run history"
 msgstr ""
 
 #. Format arguments: {0}: run.PipelineName
@@ -888,11 +848,6 @@ msgstr ""
 #: Views/Admin/Run.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
 msgid "Started"
-msgstr ""
-
-#: Views/Admin/Run.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Run"
-msgid "Status"
 msgstr ""
 
 #: Views/Admin/Run.cshtml
@@ -929,12 +884,7 @@ msgstr ""
 
 #: Views/Admin/Runs.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Runs.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Admin/Runs.cshtml
@@ -959,19 +909,14 @@ msgstr ""
 
 #: Views/Admin/Runs.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Run History"
+msgid "Run history"
 msgstr ""
 
 #. Format arguments: {0}: Model.Pipeline.Name
 #: Views/Admin/Runs.cshtml
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Run History of {0}"
-msgstr ""
-
-#: Views/Admin/Runs.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Search"
+msgid "Run history of {0}"
 msgstr ""
 
 #: Views/Admin/Runs.cshtml
@@ -987,11 +932,6 @@ msgstr ""
 #: Views/Admin/Runs.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
 msgid "Started by"
-msgstr ""
-
-#: Views/Admin/Runs.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Admin.Runs"
-msgid "Status"
 msgstr ""
 
 #. Format arguments: {0}: Model.Pipeline.Name
@@ -1159,11 +1099,6 @@ msgstr ""
 
 #: Views/ConvertTimeZone.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.ConvertTimeZone.Fields.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/ConvertTimeZone.Fields.Edit.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.ConvertTimeZone.Fields.Edit"
 msgid "Orchard Core stores dates in UTC: convert them from UTC to show local dates and times, and convert local dates and times, such as the ones of a file, to UTC to save them."
 msgstr ""
 
@@ -1251,11 +1186,6 @@ msgstr ""
 
 #: Views/DataPipelineCreateGeneral.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineCreateGeneral.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/DataPipelineCreateGeneral.Edit.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineCreateGeneral.Edit"
 msgid "You design the pipeline next: add a source to read data from, then the steps that transform and deliver it."
 msgstr ""
 
@@ -1271,16 +1201,6 @@ msgstr ""
 
 #: Views/DataPipelineDesigner/DataPipelineDesignerSettings.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineDesigner.DataPipelineDesignerSettings"
-msgid "Enabled"
-msgstr ""
-
-#: Views/DataPipelineDesigner/DataPipelineDesignerSettings.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineDesigner.DataPipelineDesignerSettings"
-msgid "Name"
-msgstr ""
-
-#: Views/DataPipelineDesigner/DataPipelineDesignerSettings.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineDesigner.DataPipelineDesignerSettings"
 msgid "What the pipeline does, shown in the list of pipelines."
 msgstr ""
 
@@ -1291,26 +1211,11 @@ msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.ActionsMenuItems.Summ
 msgid "Are you sure you want to delete the pipeline '{0}', its versions and its run history?"
 msgstr ""
 
-#: Views/DataPipelineEntry.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Cancel"
-msgstr ""
-
-#: Views/DataPipelineEntry.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
 #. Format arguments: {0}: pipeline.Name
 #: Views/DataPipelineEntry.ActionsMenuItems.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Forget what the runs of the pipeline '{0}' kept, such as how far its sources read new rows? Its next run starts over, and may deliver data again."
-msgstr ""
-
-#: Views/DataPipelineEntry.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Ok"
 msgstr ""
 
 #: Views/DataPipelineEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -1342,11 +1247,6 @@ msgstr ""
 
 #: Views/DataPipelineEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.Buttons.SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
-#: Views/DataPipelineEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.Buttons.SummaryAdmin"
 msgid "View"
 msgstr ""
 
@@ -1358,11 +1258,6 @@ msgstr ""
 #: Views/DataPipelineEntry.Modified.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.Modified.SummaryAdmin"
 msgid "Modified"
-msgstr ""
-
-#: Views/DataPipelineEntry.Status.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineEntry.Status.SummaryAdmin"
-msgid "Disabled"
 msgstr ""
 
 #: Views/DataPipelineEntry.Status.SummaryAdmin.cshtml
@@ -1404,22 +1299,12 @@ msgstr ""
 
 #: Views/DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Open the pipeline"
 msgstr ""
 
 #: Views/DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Run history of the pipeline"
-msgstr ""
-
-#: Views/DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Yes"
 msgstr ""
 
 #: Views/DataPipelineRunEntry.Buttons.SummaryAdmin.cshtml
@@ -1442,11 +1327,6 @@ msgstr ""
 #: Views/DataPipelineRunEntry.Queued.SummaryAdmin.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.Queued.SummaryAdmin"
 msgid "Queued"
-msgstr ""
-
-#: Views/DataPipelineRunEntry.Status.SummaryAdmin.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunEntry.Status.SummaryAdmin"
-msgid "Status"
 msgstr ""
 
 #: Views/DataPipelineRunEntry.Trigger.SummaryAdmin.cshtml
@@ -1474,11 +1354,6 @@ msgstr ""
 #: Views/DataPipelineRunsFilters.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunsFilters"
 msgid "Filter by status"
-msgstr ""
-
-#: Views/DataPipelineRunsFilters.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.DataPipelineRunsFilters"
-msgid "Status"
 msgstr ""
 
 #: Views/DataPipelineStepTitle.Edit.cshtml
@@ -1677,7 +1552,7 @@ msgstr ""
 
 #: Views/Filter.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Filter.Fields.Edit"
-msgid "The rows for which the condition is true go to the Matched output; the others to the Unmatched output."
+msgid "The rows for which the condition is true go to the 'Matched' output; the others to the 'Unmatched' output."
 msgstr ""
 
 #: Views/Items/DataPipelineRunCompletedEvent.Fields.Design.cshtml
@@ -1788,12 +1663,12 @@ msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.DataPipelinesDeploymentStep.Fields.Summary"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.DataPipelinesDeploymentStep.Fields.Thumbnail"
-msgid "Data Pipelines"
+msgid "Data pipelines"
 msgstr ""
 
 #: Views/Items/DataPipelinesDeploymentStep.Fields.Thumbnail.cshtml
@@ -1843,12 +1718,12 @@ msgstr ""
 
 #: Views/Items/RunDataPipelineTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.RunDataPipelineTask.Fields.Edit"
-msgid "The workflow then continues with the Skipped outcome instead of queuing another run, such as when a timer starts it more often than a run lasts."
+msgid "The workflow then continues with the 'Skipped' outcome instead of queuing another run, such as when a timer starts it more often than a run lasts."
 msgstr ""
 
 #: Views/Items/RunDataPipelineTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Items.RunDataPipelineTask.Fields.Edit"
-msgid "The workflow then continues with the Succeeded or Failed outcome, and the run as its last result and its DataPipelineRun output. Otherwise it continues at once with the Queued outcome."
+msgid "The workflow then continues with the 'Succeeded' or 'Failed' outcome, and the run as its last result and its DataPipelineRun output. Otherwise it continues at once with the 'Queued' outcome."
 msgstr ""
 
 #. Format arguments: {0}: "{Parameter:name}"
@@ -2068,7 +1943,7 @@ msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SaveContentItems.Fields.Edit"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
@@ -2118,7 +1993,7 @@ msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SaveContentItems.Fields.Edit"
-msgid "The parts and fields of the items, and the fields of the rows that set them. Lists such as content pickers take ids separated by commas."
+msgid "The parts and fields of the items, and the fields of the rows that set them. Lists such as content pickers take IDs separated by commas."
 msgstr ""
 
 #: Views/SaveContentItems.Fields.Edit.cshtml
@@ -2485,16 +2360,6 @@ msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineCalculatedFieldRow"
 msgid "Move up"
 msgstr ""
 
-#: Views/Shared/DataPipelineCalculatedFieldRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineCalculatedFieldRow"
-msgid "Name"
-msgstr ""
-
-#: Views/Shared/DataPipelineCalculatedFieldRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineCalculatedFieldRow"
-msgid "Remove"
-msgstr ""
-
 #: Views/Shared/DataPipelineContentMappingRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineContentMappingRow"
 msgid "Choose a part or field"
@@ -2510,11 +2375,6 @@ msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineContentMappingRow"
 msgid "Part or field"
 msgstr ""
 
-#: Views/Shared/DataPipelineContentMappingRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineContentMappingRow"
-msgid "Remove"
-msgstr ""
-
 #: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
 msgid "Choose a value"
@@ -2528,16 +2388,6 @@ msgstr ""
 #: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
 msgid "Field"
-msgstr ""
-
-#: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
-msgid "No"
-msgstr ""
-
-#: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
-msgid "Remove"
 msgstr ""
 
 #: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
@@ -2565,11 +2415,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
 msgid "Write the value as text, such as {0}"
-msgstr ""
-
-#: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineDataSourceFilterRow"
-msgid "Yes"
 msgstr ""
 
 #: Views/Shared/DataPipelineDataSourceFilterRow.cshtml
@@ -2724,16 +2569,6 @@ msgstr ""
 
 #: Views/Shared/DataPipelineHttpHeaderRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineHttpHeaderRow"
-msgid "Name"
-msgstr ""
-
-#: Views/Shared/DataPipelineHttpHeaderRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineHttpHeaderRow"
-msgid "Remove"
-msgstr ""
-
-#: Views/Shared/DataPipelineHttpHeaderRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineHttpHeaderRow"
 msgid "Value"
 msgstr ""
 
@@ -2745,11 +2580,6 @@ msgstr ""
 #: Views/Shared/DataPipelineJoinKeyRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineJoinKeyRow"
 msgid "Left field"
-msgstr ""
-
-#: Views/Shared/DataPipelineJoinKeyRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineJoinKeyRow"
-msgid "Remove"
 msgstr ""
 
 #: Views/Shared/DataPipelineJoinKeyRow.cshtml
@@ -2809,16 +2639,6 @@ msgstr ""
 
 #: Views/Shared/DataPipelineMeasureRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineMeasureRow"
-msgid "Name"
-msgstr ""
-
-#: Views/Shared/DataPipelineMeasureRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineMeasureRow"
-msgid "Remove"
-msgstr ""
-
-#: Views/Shared/DataPipelineMeasureRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineMeasureRow"
 msgid "Sum"
 msgstr ""
 
@@ -2864,11 +2684,6 @@ msgstr ""
 
 #: Views/Shared/DataPipelineSelectedFieldRow.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineSelectedFieldRow"
-msgid "Remove"
-msgstr ""
-
-#: Views/Shared/DataPipelineSelectedFieldRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineSelectedFieldRow"
 msgid "Same type"
 msgstr ""
 
@@ -2908,11 +2723,6 @@ msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineSortRow"
 msgid "Order"
 msgstr ""
 
-#: Views/Shared/DataPipelineSortRow.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.Shared.DataPipelineSortRow"
-msgid "Remove"
-msgstr ""
-
 #. Format arguments: {0}: count
 #: Views/SharedLinksAdmin/Index.cshtml
 #, csharp-format
@@ -2948,22 +2758,7 @@ msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
 msgid "Active"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Cancel"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Delete"
 msgstr ""
 
 #. Format arguments: {0}: link.Title
@@ -2981,16 +2776,6 @@ msgstr ""
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
 msgid "Kind"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "No"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Ok"
 msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
@@ -3025,12 +2810,12 @@ msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Shared Links"
+msgid "Shared by"
 msgstr ""
 
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Shared by"
+msgid "Shared links"
 msgstr ""
 
 #. Format arguments: {0}: link.Title
@@ -3060,11 +2845,6 @@ msgstr ""
 #: Views/SharedLinksAdmin/Index.cshtml
 msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
 msgid "View the source"
-msgstr ""
-
-#: Views/SharedLinksAdmin/Index.cshtml
-msgctxt "OrchardCore.DataPipelines.Views.SharedLinksAdmin.Index"
-msgid "Yes"
 msgstr ""
 
 #. Format arguments: {0}: count
@@ -3130,11 +2910,6 @@ msgctxt "OrchardCore.DataPipelines.Workflows.DataPipelineRunCompletedEvent"
 msgid "Data Pipeline Run Completed Event"
 msgstr ""
 
-#: Workflows/DataPipelineRunCompletedEvent.cs
-msgctxt "OrchardCore.DataPipelines.Workflows.DataPipelineRunCompletedEvent"
-msgid "Done"
-msgstr ""
-
 #. Format arguments: {0}: pipeline.Name
 #: Workflows/RunDataPipelineTask.cs
 #, csharp-format
@@ -3186,12 +2961,7 @@ msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
 msgctxt "OrchardCore.DataSources.Contents.ContentDataColumns"
-msgid "Content item"
-msgstr ""
-
-#: DataSources/Contents/ContentDataColumns.cs
-msgctxt "OrchardCore.DataSources.Contents.ContentDataColumns"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
@@ -3236,7 +3006,7 @@ msgstr ""
 
 #: DataSources/Contents/ContentDataColumns.cs
 msgctxt "OrchardCore.DataSources.Contents.ContentDataColumns"
-msgid "Version id"
+msgid "Version ID"
 msgstr ""
 
 #: DataSources/Contents/ContentItemsDataSource.cs
@@ -3275,7 +3045,7 @@ msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
 msgctxt "OrchardCore.DataSources.Queries.QueriesDataSource"
-msgid "Content item id"
+msgid "Content item ID"
 msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
@@ -3330,7 +3100,7 @@ msgstr ""
 
 #: DataSources/Queries/QueriesDataSource.cs
 msgctxt "OrchardCore.DataSources.Queries.QueriesDataSource"
-msgid "Version id"
+msgid "Version ID"
 msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs
@@ -3341,11 +3111,6 @@ msgstr ""
 #: DataSources/Users/UsersDataSource.cs
 msgctxt "OrchardCore.DataSources.Users.UsersDataSource"
 msgid "Email confirmed"
-msgstr ""
-
-#: DataSources/Users/UsersDataSource.cs
-msgctxt "OrchardCore.DataSources.Users.UsersDataSource"
-msgid "Enabled"
 msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs
@@ -3405,7 +3170,7 @@ msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs
 msgctxt "OrchardCore.DataSources.Users.UsersDataSource"
-msgid "User id"
+msgid "User ID"
 msgstr ""
 
 #: DataSources/Users/UsersDataSource.cs

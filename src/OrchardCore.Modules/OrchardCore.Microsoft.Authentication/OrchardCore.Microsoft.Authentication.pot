@@ -9,7 +9,7 @@ msgstr ""
 #: ViewModels/AzureADSettingsViewModel.cs
 #: ViewModels/MicrosoftAccountSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Application Id is required"
+msgid "Application ID is required."
 msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
@@ -20,7 +20,7 @@ msgstr ""
 
 #: ViewModels/AzureADSettingsViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Tenant Id is required"
+msgid "Tenant ID is required."
 msgstr ""
 
 #: AdminMenuAAD.cs
@@ -38,11 +38,6 @@ msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuAAD"
 msgid "Security"
 msgstr ""
 
-#: AdminMenuAAD.cs
-msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuAAD"
-msgid "Settings"
-msgstr ""
-
 #: AdminMenuMicrosoftAccount.cs
 msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuMicrosoftAccount"
 msgid "Authentication"
@@ -58,16 +53,6 @@ msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuMicrosoftAccount"
 msgid "Security"
 msgstr ""
 
-#: AdminMenuMicrosoftAccount.cs
-msgctxt "OrchardCore.Microsoft.Authentication.AdminMenuMicrosoftAccount"
-msgid "Settings"
-msgstr ""
-
-#: Drivers/AzureADSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Microsoft.Authentication.Drivers.AzureADSettingsDisplayDriver"
-msgid "Application"
-msgstr ""
-
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
 msgid "App secret"
@@ -75,57 +60,58 @@ msgstr ""
 
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
-msgid "Microsoft Account Authentication"
+msgid "Microsoft Account authentication"
 msgstr ""
 
 #: Drivers/MicrosoftAccountSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSecretMigrationDisplayDriver"
-msgid "Microsoft Account Authentication: App secret"
+msgid "Microsoft Account authentication: app secret"
 msgstr ""
 
-#: Drivers/MicrosoftAccountSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Microsoft.Authentication.Drivers.MicrosoftAccountSettingsDisplayDriver"
+#. Card name.
+#: MicrosoftAuthenticationLocalizationSources.cs
+msgctxt "OrchardCore.Microsoft.Authentication.MicrosoftAuthenticationLocalizationSources"
 msgid "Application"
 msgstr ""
 
 #: MicrosoftAuthenticationLocalizationSources.cs
 msgctxt "OrchardCore.Microsoft.Authentication.MicrosoftAuthenticationLocalizationSources"
-msgid "Microsoft Authentication"
+msgid "Microsoft authentication"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Permissions"
-msgid "Manage Microsoft Authentication settings"
+msgid "Manage Microsoft authentication settings"
 msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "AppId is required"
+msgid "AppId is required."
 msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "DisplayName is required"
+msgid "DisplayName is required."
 msgstr ""
 
 #: Services/AzureADService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.AzureADService"
-msgid "TenantId is required"
+msgid "TenantId is required."
 msgstr ""
 
 #: Services/MicrosoftAccountService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.MicrosoftAccountService"
-msgid "AppId is required"
+msgid "AppId is required."
 msgstr ""
 
 #: Services/MicrosoftAccountService.cs
 msgctxt "OrchardCore.Microsoft.Authentication.Services.MicrosoftAccountService"
-msgid "AppSecret is required"
+msgid "AppSecret is required."
 msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.AzureADDeploymentStep.Edit"
-msgid "Microsoft Entra ID Settings"
+msgid "Microsoft Entra ID settings"
 msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Summary.cshtml
@@ -135,7 +121,7 @@ msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.AzureADDeploymentStep.Summary"
-msgid "Microsoft Entra ID Settings"
+msgid "Microsoft Entra ID settings"
 msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Thumbnail.cshtml
@@ -145,12 +131,12 @@ msgstr ""
 
 #: Views/Items/AzureADDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.AzureADDeploymentStep.Thumbnail"
-msgid "Microsoft Entra ID Settings"
+msgid "Microsoft Entra ID settings"
 msgstr ""
 
 #: Views/Items/MicrosoftAccountDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.MicrosoftAccountDeploymentStep.Edit"
-msgid "Microsoft Account Settings"
+msgid "Microsoft Account settings"
 msgstr ""
 
 #: Views/Items/MicrosoftAccountDeploymentStep.Summary.cshtml
@@ -160,7 +146,7 @@ msgstr ""
 
 #: Views/Items/MicrosoftAccountDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.MicrosoftAccountDeploymentStep.Summary"
-msgid "Microsoft Account Settings"
+msgid "Microsoft Account settings"
 msgstr ""
 
 #: Views/Items/MicrosoftAccountDeploymentStep.Thumbnail.cshtml
@@ -170,7 +156,7 @@ msgstr ""
 
 #: Views/Items/MicrosoftAccountDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.Items.MicrosoftAccountDeploymentStep.Thumbnail"
-msgid "Microsoft Account Settings"
+msgid "Microsoft Account settings"
 msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
@@ -185,12 +171,7 @@ msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftAccountSettings.Edit"
-msgid "Secret Key"
-msgstr ""
-
-#: Views/MicrosoftAccountSettings.Edit.cshtml
-msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftAccountSettings.Edit"
-msgid "See documentation"
+msgid "Secret key"
 msgstr ""
 
 #: Views/MicrosoftAccountSettings.Edit.cshtml
@@ -235,12 +216,7 @@ msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml
 msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftEntraIDSettings.Edit"
-msgid "Display Name"
-msgstr ""
-
-#: Views/MicrosoftEntraIDSettings.Edit.cshtml
-msgctxt "OrchardCore.Microsoft.Authentication.Views.MicrosoftEntraIDSettings.Edit"
-msgid "See documentation"
+msgid "Display name"
 msgstr ""
 
 #: Views/MicrosoftEntraIDSettings.Edit.cshtml

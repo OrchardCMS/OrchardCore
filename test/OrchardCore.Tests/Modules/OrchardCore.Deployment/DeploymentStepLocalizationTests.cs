@@ -22,11 +22,11 @@ public class DeploymentStepLocalizationTests
     {
         // Arrange
         using var tenantA = await CreateTenantAsync(
-            ("fr", [(StepContext, "Custom File", "Fichier personnalisé A"), (StepContext, "Deployment", "Déploiement A")]),
-            ("de", [(StepContext, "Custom File", "Benutzerdefinierte Datei A"), (StepContext, "Deployment", "Bereitstellung A")]));
+            ("fr", [(StepContext, "Custom file", "Fichier personnalisé A"), (StepContext, "Deployment", "Déploiement A")]),
+            ("de", [(StepContext, "Custom file", "Benutzerdefinierte Datei A"), (StepContext, "Deployment", "Bereitstellung A")]));
 
         using var tenantB = await CreateTenantAsync(
-            ("fr", [(StepContext, "Custom File", "Fichier personnalisé B"), (StepContext, "Deployment", "Déploiement B")]));
+            ("fr", [(StepContext, "Custom file", "Fichier personnalisé B"), (StepContext, "Deployment", "Déploiement B")]));
 
         var planA = await CreatePlanAsync(tenantA);
         var planB = await CreatePlanAsync(tenantB);
@@ -37,8 +37,8 @@ public class DeploymentStepLocalizationTests
         await AssertStepAsync(tenantA, planA, "fr", "Fichier personnalisé A", "Déploiement A");
         await AssertStepAsync(tenantB, planB, "fr", "Fichier personnalisé B", "Déploiement B");
         await AssertStepAsync(tenantA, planA, "de", "Benutzerdefinierte Datei A", "Bereitstellung A");
-        await AssertStepAsync(tenantA, planA, "en", "Custom File", "Deployment");
-        await AssertStepAsync(tenantB, planB, "de", "Custom File", "Deployment");
+        await AssertStepAsync(tenantA, planA, "en", "Custom file", "Deployment");
+        await AssertStepAsync(tenantB, planB, "de", "Custom file", "Deployment");
         await AssertStepAsync(tenantA, planA, "fr", "Fichier personnalisé A", "Déploiement A");
     }
 

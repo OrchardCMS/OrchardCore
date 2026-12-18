@@ -13,16 +13,16 @@ Data sources are what lets a [data pipeline](data-pipelines.md) read the data of
 
 | | |
 | --- | --- |
-| **Menu** | None of its own: you meet data sources in **Tools → Data Pipelines → Pipelines**, in the designer |
+| **Menu** | None of its own: you meet data sources in **Tools → Data pipelines → Pipelines**, in the designer |
 | **Permission** | *Manage data pipelines* to add them to a pipeline, plus the permissions to see the data itself (see each data source below) |
 | **Feature** | **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`), turned on automatically with **Data Pipelines** (`OrchardCore.DataPipelines`) |
 
 !!! note "No screen of its own"
-    You don't turn **Data Pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data Pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared Links**, described in [Shared links](shared-links.md).
+    You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
 
 ## Where you choose a data source
 
-1. Open a pipeline in the designer (**Tools → Data Pipelines → Pipelines**, then **Edit**).
+1. Open a pipeline in the designer (**Tools → Data pipelines → Pipelines**, then **Edit**).
 2. Click **Add a data source** in the toolbar. On an empty pipeline you can also click **Read a data source** under **Start with a source**, or drag **Read a data source** from the **Sources** of the toolbox.
 3. The **Add a data source** dialog lists every data set you may read, as cards with their name, their data source and their group. On the left, pick **All** or one data source (**Content items**, **Users**, **Queries**), each with its number of data sets. Type in **Filter** to search by name or description.
 4. Click **Add** on a data set.
@@ -51,11 +51,11 @@ Every content type has these fields:
 
 | Field | Type | What it holds |
 | --- | --- | --- |
-| **Content item id** | Text | The id of the item. |
-| **Version id** | Text | The id of the version read. |
+| **Content item ID** | Text | The id of the item. |
+| **Version ID** | Text | The id of the version read. |
 | **Content type** | Text | The content type. |
 | **Display text** | Text | The title shown in lists. |
-| **Owner** | Text | The id of the user who owns the item (it matches **User id** in the users data set). |
+| **Owner** | Text | The id of the user who owns the item (it matches **User ID** in the users data set). |
 | **Author** | Text | The name of the user who last changed it. |
 | **Published** | Boolean | Whether the version is published. |
 | **Latest** | Boolean | Whether it is the latest version. |
@@ -73,10 +73,10 @@ Data source **Users**, available when **Users** (`OrchardCore.Users`) is on. You
 
 | Data set | Rows | Fields |
 | --- | --- | --- |
-| **Users** | One row per user. | **User id**, **User name**, **Email**, **Email confirmed**, **Phone number**, **Phone number confirmed**, **Enabled**, **Two-factor authentication**, **Lockout enabled**, **Locked out until**, **Failed sign-ins**, **Roles** (the role names separated by commas). |
-| **User roles** | One row per role of each user. | **User id**, **User name**, **Role**. |
+| **Users** | One row per user. | **User ID**, **User name**, **Email**, **Email confirmed**, **Phone number**, **Phone number confirmed**, **Enabled**, **Two-factor authentication**, **Lockout enabled**, **Locked out until**, **Failed sign-ins**, **Roles** (the role names separated by commas). |
+| **User roles** | One row per role of each user. | **User ID**, **User name**, **Role**. |
 
-To show the user names of content items, add a **Join** step with **Owner** on the left and **User id** on the right.
+To show the user names of content items, add a **Join** step with **Owner** on the left and **User ID** on the right.
 
 ## Queries
 
@@ -124,10 +124,10 @@ The same feature provides the file formats that the **Create a file** step write
 
 | Format | Notes |
 | --- | --- |
-| **CSV (comma separated values) (.csv)** | Opens in any spreadsheet. The delimiter is a comma unless you change it (type `tab` for tabs). Every column read from a CSV file is text. |
+| **CSV (comma-separated values) (.csv)** | Opens in any spreadsheet. The delimiter is a comma unless you change it (type `tab` for tabs). Every column read from a CSV file is text. |
 | **Excel workbook (.xlsx)** | Keeps numbers, dates and yes/no values as such. A workbook can hold several worksheets. A worksheet holds at most 1,048,576 rows, the limit of Excel; for more, use CSV or several worksheets. |
 | **JSON (.json)** | A list of objects, one per row. |
-| **JSON Lines (.jsonl)** | One object per line, suited to very large exports. |
+| **JSON lines (.jsonl)** | One object per line, suited to very large exports. |
 
 ## Write formulas
 

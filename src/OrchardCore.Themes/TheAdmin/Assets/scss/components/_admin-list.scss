@@ -95,6 +95,21 @@ $oc-admin-list-stack-width: 48rem;
 }
 
 /*
+ The spacing between the filters of a list is set here, once, for every list: a gap of 0.5rem, the one of the toolbar
+ that holds the filters and the other actions. The views don't space their selectors with a margin of their own (me-2),
+ which left a filter touching its neighbor whenever one was forgotten. The selectors are the wrappers the select picker
+ puts around each select, a button group would otherwise pull them over each other's border.
+*/
+.btn-group.filter {
+    gap: 0.5rem;
+
+    > .bootstrap-select,
+    > .bootstrap-select:not(:first-child) {
+        margin-inline-start: 0;
+    }
+}
+
+/*
  The filters of a list (selectors of content type, status, sort, ...). A button group doesn't wrap by default, so on a
  narrow screen the last filters ran off the screen: they flow onto a new line instead. In the toolbar, the count and
  the filters share a row that wraps, so the filters drop under the count when they don't fit beside it. A wider screen

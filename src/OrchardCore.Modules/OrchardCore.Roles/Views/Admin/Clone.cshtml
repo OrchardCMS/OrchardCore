@@ -2,7 +2,7 @@
 @using OrchardCore.Roles.ViewModels
 
 <zone Name="Title">
-    <breadcrumb name="RolesClone" title="@T["Clone '{0}' Role", Model.Role.RoleName]">
+    <breadcrumb name="RolesClone" title="@T["Clone '{0}' role", Model.Role.RoleName]">
         <breadcrumb-item id="Roles" action="Index" controller="Admin" area="OrchardCore.Roles" permission="@RolesPermissions.ViewRoles.Name">@T["Roles"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -15,8 +15,8 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@T["Cancel"]</a>
-        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>
 

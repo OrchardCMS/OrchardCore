@@ -10,6 +10,7 @@ namespace OrchardCore.CustomSettings;
 /// </remarks>
 internal static class CustomSettingsLocalizationSources
 {
-    /// <summary>Gets the "Custom Settings" text.</summary>
-    public static readonly LocalizationSource CustomSettings = LocalizationSource.Create("Custom Settings", typeof(CustomSettingsLocalizationSources));
+    /// <summary>Gets the "Custom settings" text.</summary>
+    public static readonly LocalizationSource CustomSettings = LocalizationSource.Create("Custom settings", typeof(CustomSettingsLocalizationSources));
+
 }

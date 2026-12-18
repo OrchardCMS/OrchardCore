@@ -50,7 +50,7 @@ public sealed class JsonRecipeDeploymentStepDriver : DisplayDriver<DeploymentSte
         {
             model.Json = step.Json;
             model.Schema = Schema;
-        }).Location(l => l.Zone("Content").Card(S["Recipe"], "10"));
+        }).Location(l => l.Zone("Content").Card(DeploymentLocalizationSources.Recipe, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(JsonRecipeDeploymentStep step, UpdateEditorContext context)
@@ -65,13 +65,13 @@ public sealed class JsonRecipeDeploymentStepDriver : DisplayDriver<DeploymentSte
             if (!jObject.ContainsKey("name"))
             {
 
-                context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["The recipe must have a name property"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["The recipe must have a name property."]);
             }
 
         }
         catch (Exception)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["Invalid JSON supplied"]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(JsonRecipeDeploymentStepViewModel.Json), S["Invalid JSON supplied."]);
 
         }
 

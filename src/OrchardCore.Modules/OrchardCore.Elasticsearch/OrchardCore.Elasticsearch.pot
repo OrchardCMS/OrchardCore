@@ -20,12 +20,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Run Elasticsearch Query"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Search"
+msgid "Run Elasticsearch query"
 msgstr ""
 
 #: Startup.cs
@@ -38,59 +33,19 @@ msgctxt "OrchardCore.Elasticsearch.ContentsStartup"
 msgid "Create an Elasticsearch index based on site contents."
 msgstr ""
 
-#: Drivers/ElasticIndexDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ElasticIndexRebuildDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexRebuildDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ElasticIndexResetDeploymentStepDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Core.Deployment.ElasticIndexResetDeploymentStepDriver"
-msgid "Indexes"
-msgstr ""
-
-#: Drivers/ContentPartFieldIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentPartFieldIndexSettingsDisplayDriver"
-msgid "Indexing"
-msgstr ""
-
-#: Drivers/ContentPickerFieldElasticEditorSettingsDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentPickerFieldElasticEditorSettingsDriver"
-msgid "Editor"
-msgstr ""
-
-#: Drivers/ContentTypePartIndexSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ContentTypePartIndexSettingsDisplayDriver"
-msgid "Indexing"
+#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
+msgid "Custom query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Custom Query"
+msgid "Multi-match query (default)"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Default query"
-msgstr ""
-
-#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Index settings"
-msgstr ""
-
-#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Multi-Match Query (Default)"
-msgstr ""
-
-#: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Query String Query"
+msgid "Query string query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
@@ -105,29 +60,19 @@ msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
-msgid "Query"
-msgstr ""
-
-#: Drivers/ElasticsearchQueryDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
 msgid "The index field is required"
 msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
-msgid "The query field is required"
-msgstr ""
-
-#: Drivers/ElasticsearchQueryRunnerDisplayDriver.cs
-msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryRunnerDisplayDriver"
-msgid "Query"
+msgid "The query field is required."
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name
 #: GraphQL/ElasticsearchQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Elasticsearch.GraphQL.Queries.ElasticsearchQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""
 
 #: Views/Admin/IndexInfo.cshtml
@@ -149,7 +94,7 @@ msgstr ""
 
 #: Views/Admin/NotConfigured.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.NotConfigured"
-msgid "Elasticsearch is not configured"
+msgid "Elasticsearch is not configured."
 msgstr ""
 
 #. Format arguments: {0}: documentationUrl
@@ -161,7 +106,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Elasticsearch Query"
+msgid "Elasticsearch query"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()
@@ -178,12 +123,12 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Run Query"
+msgid "Run query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Save Query"
+msgid "Save query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -243,7 +188,7 @@ msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticQuery.Edit"
-msgid "Return Content Items"
+msgid "Return content items"
 msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
@@ -273,12 +218,12 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Index Info"
+msgid "Index info"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Query Index"
+msgid "Query index"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
@@ -293,12 +238,12 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.Edit"
-msgid "Store Source Data"
+msgid "Store source data"
 msgstr ""
 
 #: Views/ElasticsearchQueryRunner.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
-msgid "An optional Json object containing the parameter values for this query."
+msgid "An optional JSON object containing the parameter values for this query."
 msgstr ""
 
 #: Views/ElasticsearchQueryRunner.Edit.cshtml
@@ -387,7 +332,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Summary"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
@@ -397,7 +342,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Thumbnail"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
@@ -427,12 +372,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -447,7 +392,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Edit"
-msgid "The Elasticsearch Indices to reset as part of the plan."
+msgid "The Elasticsearch indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml
@@ -462,12 +407,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml

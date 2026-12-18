@@ -10,6 +10,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Media.Core.Processing;
 using OrchardCore.Media.Models;
 using OrchardCore.Media.Services;
@@ -22,6 +23,8 @@ namespace OrchardCore.Media.Controllers;
 [Admin("MediaProfiles/{action}", "MediaProfiles.{action}")]
 public sealed class MediaProfilesController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -47,8 +50,10 @@ public sealed class MediaProfilesController : Controller
         IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<MediaProfilesController> stringLocalizer,
         IHtmlLocalizer<MediaProfilesController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _mediaProfilesManager = mediaProfilesManager;
         _mediaOptions = mediaOptions.Value;
@@ -107,7 +112,7 @@ public sealed class MediaProfilesController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the profiles with the configured layout (List, Grid, ...).
@@ -369,11 +374,11 @@ public sealed class MediaProfilesController : Controller
         model.AvailableHeights.AddRange(_mediaOptions.SupportedSizes.Select(x => new SelectListItem() { Text = x.ToString(), Value = x.ToString() }));
         if (_mediaOptions.UseTokenizedQueryString)
         {
-            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
-            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
+            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
+            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
         }
 
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (Max)"], Value = ((int)ResizeMode.Undefined).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (max)"], Value = ((int)ResizeMode.Undefined).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, keeping its aspect ratio.")["Max"], Value = ((int)ResizeMode.Max).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Crop"], Value = ((int)ResizeMode.Crop).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, padding the remaining area.")["Pad"], Value = ((int)ResizeMode.Pad).ToString() });

@@ -126,6 +126,8 @@ The data sets are listed only for users who have the `ViewUsers` permission. Pas
 | `Users` | One row per user. | `UserId`, `UserName`, `Email`, `EmailConfirmed`, `PhoneNumber`, `PhoneNumberConfirmed`, `IsEnabled`, `TwoFactorEnabled`, `IsLockoutEnabled`, `LockoutEndUtc`, `AccessFailedCount`, and `Roles`, the role names separated by commas. |
 | `UserRoles` | One row per role of each user. | `UserId`, `UserName`, `RoleName`. |
 
+Other modules can add fields to the `Users` data set, such as a display name, with an `IDataSetFieldProvider`; see [Adding fields to a data set](#adding-fields-to-a-data-set).
+
 ### Queries
 
 Name: `Queries`. Requires the `OrchardCore.Queries` feature.
@@ -163,7 +165,7 @@ The feature provides file formats that rows can be written to and read from. The
 
 | Name | Format | Extension | Notes |
 |------|--------|-----------|-------|
-| `csv` | CSV (comma separated values) | `.csv` | Values that hold the delimiter, a quote or a line break are quoted, and quotes are doubled (RFC 4180). Files are written in UTF-8 with a byte order mark, so spreadsheet applications detect the encoding. The delimiter is a comma by default; `tab` or `\t` stands for a tab. Every column read from a CSV file is text. |
+| `csv` | CSV (comma-separated values) | `.csv` | Values that hold the delimiter, a quote or a line break are quoted, and quotes are doubled (RFC 4180). Files are written in UTF-8 with a byte order mark, so spreadsheet applications detect the encoding. The delimiter is a comma by default; `tab` or `\t` stands for a tab. Every column read from a CSV file is text. |
 | `xlsx` | Excel workbook | `.xlsx` | Rows are written and read one at a time, so a large workbook never needs to fit in memory: each worksheet is streamed into the file as its rows arrive, and writing uses about 16 MB of memory whatever the number of rows. A workbook can hold several data sets, each in its own worksheet. A worksheet holds at most 1,048,576 rows, the row of column names included, which is the limit of Excel: writing more fails, with a message that suggests a CSV file or several worksheets. Numbers, booleans, dates and date-times keep their types. When reading, the type of each column is inferred from the values of the first batch. A worksheet is named `Sheet1` unless another name is given, and when reading, the first worksheet is read unless another one is named. |
 | `json` | JSON | `.json` | An array with one object per row. When reading, the fields and their types are inferred from the objects of the first batch; properties that first appear later are ignored, and nested objects and arrays are read as JSON text. |
 | `jsonl` | JSON Lines | `.jsonl` | One JSON object per line, which suits large exports. Fields are inferred as for JSON. |
@@ -866,3 +868,73 @@ services.Configure<ContentDataSourceOptions>(options =>
 ```
 
 `ContentDataValueDiscovery.Describe(type)` describes the values of a class as the data source reads them, which other modules can use to list the values of a part or a field type.
+
+### Adding fields to a data set
+
+A module can add fields to a data set that another module's data source reads, such as a display name or a loyalty tier on each user, by registering an `IDataSetFieldProvider`. The data source still decides who may read the data set: the provider only fills its fields for the records the source has already read for the caller. The `Users` data source accepts providers.
+
+```csharp
+using OrchardCore.DataSources;
+using OrchardCore.Users;
+
+public sealed class UserDisplayNameFieldProvider : IDataSetFieldProvider
+{
+    public ValueTask<IReadOnlyList<DataField>> GetFieldsAsync(string source, string dataSet, DataSourceContext context, CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<DataField> fields = source == "Users" && dataSet == "Users"
+            ? [new DataField("DisplayName", "Display name", DataFieldType.Text)]
+            : [];
+
+        return ValueTask.FromResult(fields);
+    }
+
+    public async ValueTask FillAsync(DataSetFieldBatch batch, CancellationToken cancellationToken = default)
+    {
+        // The records are the source's own: users for the Users data set.
+        for (var index = 0; index < batch.Records.Count; index++)
+        {
+            batch.SetValue(index, "DisplayName", await GetDisplayNameAsync((IUser)batch.Records[index], cancellationToken));
+        }
+    }
+}
+
+services.AddScoped<IDataSetFieldProvider, UserDisplayNameFieldProvider>();
+```
+
+The provided fields follow the source's own fields in the schema. A field whose name the source or an earlier provider already uses is ignored. `FillAsync` is called once per batch of records the source reads, and only when the consumer uses one of the provider's fields (`DataSourceQuery.Fields`), so a provider that computes its values costs nothing to reads that don't need them.
+
+A data source of your own accepts providers with `DataSetProvidedFields`: `LoadAsync` lists the providers' fields for a data set, after the source's own field names, and `ReadAsync` fills them for a batch of records:
+
+```csharp
+var provided = await DataSetProvidedFields.LoadAsync(fieldProviders, Name, dataSet, ownFields.Select(field => field.Name), query.Context, cancellationToken);
+
+// For each batch of records read:
+var values = await provided.ReadAsync(records, query.Fields, query.Context, cancellationToken);
+```
+
+## Videos
+
+This video moves and transforms your site's data with a data pipeline.
+
+<!-- video:data-pipelines-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SfQpvuozDJw" title="Data Pipelines: Move and Transform Your Site's Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content items to a CSV file.
+
+<!-- video:data-pipelines-export-csv -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mOWHyGh3LYg" title="Data Pipelines: Export Content Items to a CSV File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video schedules pipeline runs and reads their history.
+
+<!-- video:data-pipelines-schedule-history -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_guef8lw1v4" title="Data Pipelines: Schedule Runs and Read the History" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video delivers pipeline files by link, email, FTP and SFTP.
+
+<!-- video:data-pipelines-destinations -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YRxPmuRFrR8" title="Data Pipelines: Deliver Files by Link, Email, FTP and SFTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exposes your module's data to data pipelines.
+
+<!-- video:data-sources-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YEozKEzJfz0" title="Data Sources: Expose Your Module's Data to Pipelines" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

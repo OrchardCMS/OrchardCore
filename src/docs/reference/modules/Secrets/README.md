@@ -156,7 +156,8 @@ Register the named client in the host as shown in [Azure Key Vault Store](#azure
 
 1. Navigate to **Admin → Tools → Features**
 2. Search for "Secrets"
-3. Click **Enable** on the "Secrets" feature
+3. Turn on the switch of the "Secrets" feature
+4. Click **Apply**, then **Apply and Restart**
 
 ![Enabling the Secrets feature](images/features-secrets.webp)
 
@@ -166,7 +167,7 @@ Once enabled, the Secrets admin is available under the **Tools → Security** me
 
 1. In the admin sidebar, click **Tools** to expand the menu
 2. Click **Security**
-3. Click **Secrets** to manage the secrets, **Secret Stores** to move secrets between stores, or **Migrate Secrets** to move the credentials kept in the settings of other features to secrets
+3. Click **Secrets** to manage the secrets, **Secret stores** to move secrets between stores, or **Migrate secrets** to move the credentials kept in the settings of other features to secrets
 
 ![Secrets menu location](images/admin-menu.webp)
 
@@ -174,14 +175,14 @@ Once enabled, the Secrets admin is available under the **Tools → Security** me
 
 #### Viewing Secrets
 
-The Secrets index page lists the stored secrets like the other admin lists. Each entry shows its name and description, with badges for its type, its store, its expiration, and when it was last updated. Use the search box to find secrets by name, description, type, or store, and the filters of the list header to show the secrets that have expired, expire within 30 days, or never expire, or the secrets of a type, such as **Text Secret**. Clicking the type badge of a secret also shows the secrets of that type. The list is paged, and the page size can be changed when the site settings allow it. Select several secrets to delete them at once with the **Actions** menu.
+The Secrets index page lists the stored secrets like the other admin lists. Each entry shows its name and description, with badges for its type, its store, its expiration, and when it was last updated. Use the search box to find secrets by name, description, type, or store, and the filters of the list header to show the secrets that have expired, expire within 30 days, or never expire, or the secrets of a type, such as **Text secret**. Clicking the type badge of a secret also shows the secrets of that type. The list is paged, and the page size can be changed when the site settings allow it. Select several secrets to delete them at once with the **Actions** menu.
 
 ![Secrets list](images/secrets-list.webp)
 
 #### Creating a Secret
 
-1. Click **Add Secret** on the Secrets index page
-2. Select the type of secret (e.g., **Text Secret**)
+1. Click **Add secret** on the Secrets index page
+2. Select the type of secret (e.g., **Text secret**)
 3. Fill in the fields:
    - **Name**: A unique name for the secret (e.g., `Smtp.Password`, `ApiKey`). Settings reference secrets by this name, so it cannot be changed later.
    - **Store**: The store that keeps the secret, when several writable stores are enabled
@@ -207,11 +208,11 @@ The Secrets index page lists the stored secrets like the other admin lists. Each
 
 #### Moving Secrets and Retiring a Store
 
-Use **Move** on an individual entry, or **Tools → Security → Secret Stores** to transfer every active entry of a store: select the **Source store**, which shows the total number of active secrets it keeps, then the destination store under **Move all active secrets from this store to**. The move section is only shown when the source store keeps active secrets, and when another writable store is enabled. Select a different writable destination and confirm. The operation retains logical names, types, descriptions, and expiration dates, verifies the committed destination value and metadata, and then removes only the selected source copy. Values never pass through the management form, response, or an export file. X.509 entries move references only.
+Use **Move** on an individual entry, or **Tools → Security → Secret stores** to transfer every active entry of a store: select the **Source store**, which shows the total number of active secrets it keeps, then the destination store under **Move all active secrets from this store to**. The move section is only shown when the source store keeps active secrets, and when another writable store is enabled. Select a different writable destination and confirm. The operation retains logical names, types, descriptions, and expiration dates, verifies the committed destination value and metadata, and then removes only the selected source copy. Values never pass through the management form, response, or an export file. X.509 entries move references only.
 
 Destination collisions are rejected, not overwritten. Bulk transfers are not atomic: review each result, especially failures with a saved destination copy, before retrying or deleting a remaining source. Verification failures retain the source. Normal secret-manager writes and store operations share a tenant lock; configure a distributed lock provider for multiple instances and pause direct store writes, rotation, and provider changes while transferring.
 
-**Secret Stores** displays the total number of active secrets in the selected store of the current tenant. Successful moves remove the source using the provider's existing `RemoveSecretAsync` operation. The existing **Delete** action also removes only the selected secret/store and can break consumers if no destination copy exists. No new purge interface or purge action is provided.
+**Secret stores** displays the total number of active secrets in the selected store of the current tenant. Successful moves remove the source using the provider's existing `RemoveSecretAsync` operation. The existing **Delete** action also removes only the selected secret/store and can break consumers if no destination copy exists. No new purge interface or purge action is provided.
 
 Inspect every affected tenant, ensure the active-secret count is zero, and verify destination consumers after restart before disabling an optional provider. If inspection fails, cleanup status is unknown, not empty. The database store cannot be disabled independently of the base Secrets feature. Transfers do not change the default writable store: select the destination explicitly when creating or saving later secrets and recheck the source before retirement.
 
@@ -233,9 +234,9 @@ Store `SaveSecretAsync` and `RemoveSecretAsync` implementations must complete on
 
 Features that use a credential, such as the SMTP password or an external login client secret, can keep it encrypted in their own settings, which works without the Secrets module. To move these credentials to secrets on demand:
 
-1. Go to **Tools → Security → Migrate Secrets**.
+1. Go to **Tools → Security → Migrate secrets**.
 2. The page lists every credential that is kept in the settings of an enabled feature and that does not already reference a secret. Select the ones to move, and adjust the name of each new secret if needed.
-3. Select the **Destination store** when several writable stores are enabled, then click **Move to Secrets**.
+3. Select the **Destination store** when several writable stores are enabled, then click **Move to secrets**.
 
 Each selected value is decrypted with its original Data Protection purpose, saved as a `TextSecret`, and the settings then reference the new secret and no longer keep the value. A secret with the same name is never overwritten, and a credential that cannot be decrypted or saved is reported and left unchanged in its settings. Only users who can manage both the secrets and the settings of a feature see its credentials.
 
@@ -912,7 +913,7 @@ A module that stores a password, an API key, a connection string, or any other c
 | `<secret-input>` tag helper | Renders the editor of the credential. |
 | `SecretInputViewModel.Create()` and `UpdateAsync()` | Read the stored values into the editor, and validate and apply the posted ones. |
 | `IServiceProvider.GetSecretValueAsync()` | Reads the clear value at runtime. |
-| `DisplayDriver<SecretMigration>` (optional) | Lists the credential on the **Migrate Secrets** screen. |
+| `DisplayDriver<SecretMigration>` (optional) | Lists the credential on the **Migrate secrets** screen. |
 
 ### What the user sees
 
@@ -921,7 +922,7 @@ A module that stores a password, an API key, a connection string, or any other c
     - **User-specified value**, the default, keeps the value entered in the settings, as above.
     - **Use a secret** selects a `TextSecret` of the Secrets module. **New secret** opens the secret editor in a new tab, with a suggested name filled in. Once the secret is saved, the reload button refreshes the list without reloading the page, and selects the suggested secret. The value kept in the settings is removed when the settings are saved with a secret.
 
-A value already kept in the settings can be moved to a secret without being entered again, from the **Migrate Secrets** screen.
+A value already kept in the settings can be moved to a secret without being entered again, from the **Migrate secrets** screen.
 
 ### Step 1: Reference the abstractions
 
@@ -1268,7 +1269,7 @@ var signingKey = await _serviceProvider.GetSecretValueAsync(
 
 A credential stored in a custom document, for instance one managed by an `IDocumentManager<TDocument>`, follows the same pattern: load the document for update, apply the values returned by `UpdateAsync()` to it, and save it with the document manager.
 
-Credentials stored per item can be numerous, so think twice before listing them on the **Migrate Secrets** screen. Users can select a secret in each item instead. If you do contribute them, list a bounded number of items in the `SecretMigration` driver, save each moved item with its own service, such as `IContentManager.UpdateAsync()`, and give each item its own secret name.
+Credentials stored per item can be numerous, so think twice before listing them on the **Migrate secrets** screen. Users can select a secret in each item instead. If you do contribute them, list a bounded number of items in the `SecretMigration` driver, save each moved item with its own service, such as `IContentManager.UpdateAsync()`, and give each item its own secret name.
 
 ## Using the SelectSecret ViewComponent
 
@@ -1350,7 +1351,7 @@ The secret manager, encryption service, stores, and type providers are registere
 
 ### How Secrets Are Encrypted
 
-The Secrets module uses **ASP.NET Core Data Protection** to encrypt all secrets before storing them in the database. Here's how it works:
+The Secrets module uses **ASP.NET core data protection** to encrypt all secrets before storing them in the database. Here's how it works:
 
 1. **Encryption Process**: When you save a secret, it's serialized to JSON and then encrypted using the Data Protection API
 2. **Key Management**: Data Protection automatically generates and manages encryption keys
@@ -1483,7 +1484,7 @@ This module addresses several long-standing issues in Orchard Core:
 
 ## Migration Guide
 
-Credentials kept in the settings of a feature keep working after an upgrade, with or without the Secrets feature. Move them to secrets on demand from the **Migrate Secrets** screen, or select a secret in each settings screen. A credential is only replaced after a successful Data Protection decryption and secret persistence; failures are reported and leave the settings unchanged, and encrypted payloads are never treated as plaintext. Preserve the original Data Protection key ring during upgrades.
+Credentials kept in the settings of a feature keep working after an upgrade, with or without the Secrets feature. Move them to secrets on demand from the **Migrate secrets** screen, or select a secret in each settings screen. A credential is only replaced after a successful Data Protection decryption and secret persistence; failures are reported and leave the settings unchanged, and encrypted payloads are never treated as plaintext. Preserve the original Data Protection key ring during upgrades.
 
 Credentials supplied directly through configuration produce a `LegacySecretConfiguration` warning (event ID `8100`) when their options are initialized. The warning identifies the tenant, integration, and current configuration key, but never includes the value. After moving credentials to secrets and removing the old configuration values, restart the application, activate each tenant, exercise its configured integrations, and check the logs again. Also audit configuration sources directly: options initialize lazily and overridden or unused configuration values may not produce warnings. See the [4.0 upgrade instructions](../../../releases/4.0.0.md#checking-for-remaining-configuration-credentials) for the affected keys, legacy aliases, and verification procedure.
 
@@ -1522,7 +1523,7 @@ Built-in features can keep their credentials in the Secrets module, and an optio
 
 ### Credentials of Built-in Features
 
-The following settings render their credential with the [secret input](#adding-secret-support-to-your-own-credentials), and contribute it to the **Migrate Secrets** screen. They don't depend on the Secrets feature.
+The following settings render their credential with the [secret input](#adding-secret-support-to-your-own-credentials), and contribute it to the **Migrate secrets** screen. They don't depend on the Secrets feature.
 
 | Feature | Credential | Suggested secret name |
 |---------|------------|-----------------------|

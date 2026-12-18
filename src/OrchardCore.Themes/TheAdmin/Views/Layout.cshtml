@@ -5,6 +5,7 @@
 @inject ThemeTogglerService ThemeTogglerService
 @inject AdminSchemeService AdminSchemes
 @inject IOptions<AdminOptions> AdminOptions
+@inject IOptions<OrchardCore.Themes.ThemesCookieOptions> ThemesCookieOptions
 @inject IOptionsMonitor<AdminListOptions> AdminListOptions
 @inject IDisplayManager<Navbar> DisplayManager
 @inject IUpdateModelAccessor UpdateModelAccessor
@@ -18,7 +19,7 @@
 
 @{
     var adminSettings = Site.GetOrCreate<AdminSettings>();
-    var actionsLayout = AdminListOptions.CurrentValue.DefaultActionsLayout == AdminListActionsLayout.Menu ? "menu" : "buttons";
+    var actionsLayout = AdminListOptions.CurrentValue.DefaultActionsLayout is AdminListActionsLayout.Menu or AdminListActionsLayout.SplitButton ? "menu" : "buttons";
 
     // Branding and Navbar are pre-rendered to allow resource injection. The branding is shown twice, in the menu and
     // in the top bar for the drawer layout, from the one rendering, so that what it injects is injected once. A
@@ -33,7 +34,7 @@
     var schemesUrl = await AdminSchemes.GetStylesheetUrlAsync(Url);
 }
 <!DOCTYPE html>
-<html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()" data-bs-theme="@await ThemeTogglerService.CurrentTheme()" data-tenant="@ThemeTogglerService.CurrentTenant" data-ta-scheme="@(await AdminSchemes.GetSchemeAttributeAsync())" data-admin-prefix="@Url.Content("~/" + AdminOptions.Value.AdminUrlPrefix)">
+<html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()" data-bs-theme="@await ThemeTogglerService.CurrentTheme()" data-tenant="@ThemeTogglerService.CurrentTenant" data-ta-scheme="@(await AdminSchemes.GetSchemeAttributeAsync())" data-admin-preferences-cookie="@ThemesCookieOptions.Value.AdminPreferences" data-admin-prefix="@Url.Content("~/" + AdminOptions.Value.AdminUrlPrefix)">
 <head>
     <title>@RenderTitleSegments(Site.SiteName, "before")</title>
     <meta charset="utf-8">
@@ -123,7 +124,7 @@
         @await RenderSectionAsync("Footer", required: false)
 
     </div>
-    <div id="confirmRemoveModalMetadata" data-title="@T["Delete"]" data-message="@T["Are you sure you want to remove this element?"]" data-ok-text="@T["Ok"]" data-cancel-text="@T["Cancel"]" data-ok-class="btn-danger" data-cancel-class="btn-secondary"></div>
+    <div id="confirmRemoveModalMetadata" data-title="@Localize(CommonLocalizationSources.Delete)" data-message="@T["Are you sure you want to remove this element?"]" data-ok-text="@Localize(CommonLocalizationSources.Ok)" data-cancel-text="@Localize(CommonLocalizationSources.Cancel)" data-ok-class="btn-danger" data-cancel-class="btn-secondary"></div>
     <resources type="Footer" />
 </body>
 </html>

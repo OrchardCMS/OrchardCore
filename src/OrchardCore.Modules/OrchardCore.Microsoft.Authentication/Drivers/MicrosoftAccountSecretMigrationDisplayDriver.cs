@@ -58,7 +58,7 @@ public sealed class MicrosoftAccountSecretMigrationDisplayDriver : DisplayDriver
 
         return Initialize<SecretMigrationItemViewModel>("SecretMigrationItem_Edit", model =>
         {
-            model.Group = S["Microsoft Account Authentication"];
+            model.Group = S["Microsoft Account authentication"];
             model.DisplayName = S["App secret"];
             model.SecretName = MicrosoftAuthenticationConstants.SecretNames.AppSecret;
         }).Location("Content");
@@ -85,7 +85,7 @@ public sealed class MicrosoftAccountSecretMigrationDisplayDriver : DisplayDriver
                 _dataProtectionProvider.CreateProtector(MicrosoftAuthenticationConstants.Features.MicrosoftAccount),
                 settings.AppSecret,
                 model.SecretName,
-                S["Microsoft Account Authentication: App secret"],
+                S["Microsoft Account authentication: app secret"],
                 async secretName =>
                 {
                     settings.AppSecretSecretName = secretName;

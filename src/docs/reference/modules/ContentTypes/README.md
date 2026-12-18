@@ -390,7 +390,7 @@ Content types can be configured with a category and thumbnail for use in block p
 
 Content types can be organized into categories. To set a category:
 
-1. Navigate to **Design → Content Definition → Content Types**
+1. Navigate to **Design → Content definition → Content types**
 2. Edit the content type
 3. In the **Content Type Settings** section, set the **Category** field
 
@@ -408,7 +408,7 @@ Content types with the same category are grouped together in the picker's sideba
 
 Content types can display a thumbnail image in block pickers. To set a thumbnail:
 
-1. Navigate to **Design → Content Definition → Content Types**
+1. Navigate to **Design → Content definition → Content types**
 2. Edit the content type
 3. In the **Content Type Settings** section, set the **Thumbnail Path** field to an image path (e.g., `/media/thumbnails/my-widget.png`)
 
@@ -467,3 +467,8 @@ This video defines content types in code, with migrations and recipes.
 
 <!-- video:content-definitions-in-code -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NvF7c7HLinc" title="Content Definitions in Code: Migrations and Recipes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

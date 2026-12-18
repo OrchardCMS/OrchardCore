@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -18,21 +17,17 @@ public sealed class DebugSettingsDisplayDriver : SiteDisplayDriver<DebugSettings
     private readonly IAuthorizationService _authorizationService;
     private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
 
-    internal readonly IStringLocalizer S;
-
     protected override string SettingsGroupId
         => GroupId;
 
     public DebugSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IOptionsUpdateNotifier optionsUpdateNotifier,
-        IStringLocalizer<DebugSettingsDisplayDriver> stringLocalizer)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _optionsUpdateNotifier = optionsUpdateNotifier;
-        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, DebugSettings settings, BuildEditorContext context)
@@ -47,7 +42,7 @@ public sealed class DebugSettingsDisplayDriver : SiteDisplayDriver<DebugSettings
         return Initialize<DebugSettingsViewModel>("DebugSettings_Edit", model =>
         {
             model.WriteShapeDebugInformation = settings.WriteShapeDebugInformation;
-        }).Location(l => l.Zone("Content", "5").Card(S["Shapes"], "10"))
+        }).Location(l => l.Zone("Content", "5").Card(SettingsLocalizationSources.Shapes, "10"))
         .OnGroup(SettingsGroupId);
     }
 

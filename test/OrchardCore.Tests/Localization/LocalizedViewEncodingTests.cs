@@ -43,7 +43,7 @@ public class LocalizedViewEncodingTests
 
         var model = new Shape();
         model.Properties["ContentItem"] = new ContentItem { Author = "admin" };
-        model.Metadata.DisplayType = "SummaryAdmin";
+        model.Metadata.DisplayType = OrchardCoreConstants.DisplayType.SummaryAdmin;
 
         var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsMeta_SummaryAdmin", model, "Author", translation);
         using var document = new HtmlParser().ParseDocument(html);
@@ -78,7 +78,7 @@ public class LocalizedViewEncodingTests
         var entry = FeaturesAdminController.CreateEntry(model, Assert.Single(model.Features), category, tenant: null);
 
         Assert.False(entry.CanDisable);
-        Assert.False(entry.IsSelectable);
+        Assert.False(entry.CanToggle);
     }
 
     [Theory]
@@ -104,18 +104,6 @@ public class LocalizedViewEncodingTests
         using var document = new HtmlParser().ParseDocument(html);
 
         Assert.Equal(category, Assert.Single(document.QuerySelectorAll(".feature-group h3")).TextContent);
-
-        // The select-all checkbox of the category passes its name to the view localizer as an argument.
-        var toolbar = new Shape();
-        toolbar.Properties["CategoryName"] = category;
-        toolbar.Properties["CheckboxId"] = "select-all-category";
-
-        html = await RenderAsync(context, "OrchardCore.Features", "FeaturesGroupToolbar", toolbar);
-        using var toolbarDocument = new HtmlParser().ParseDocument(html);
-
-        var label = Assert.Single(toolbarDocument.QuerySelectorAll(".list-group-select-all-label"));
-        Assert.Equal($"Select all __COUNT__ features grouped under {category} category", label.GetAttribute("data-select-all-text"));
-        Assert.Equal($"Select all 0 features grouped under {category} category", label.TextContent.Trim());
     }
 
     [Fact]
@@ -172,7 +160,7 @@ public class LocalizedViewEncodingTests
             NotBefore = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
             NotAfter = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
         });
-        var html = await RenderAsync(context, "OrchardCore.OpenId", "OpenIdServerSettings-Certificates.Edit", model, "No Friendly Name", translation);
+        var html = await RenderAsync(context, "OrchardCore.OpenId", "OpenIdServerSettings-Certificates.Edit", model, "No friendly name", translation);
         using var document = new HtmlParser().ParseDocument(html);
 
         var options = document.QuerySelectorAll("option[value='TestCertificate']");

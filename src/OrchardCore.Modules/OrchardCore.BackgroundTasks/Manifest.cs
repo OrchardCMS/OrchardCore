@@ -6,5 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "This module provides tools to manage background tasks.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/background-tasks/",
     Category = "Tasks"
 )]

@@ -37,11 +37,9 @@ public sealed class OpenIdClientSettingsTests : CmsTestBase<BlogFixture>, IClass
     private static async Task EnsureFeatureEnabledAsync(IPage page)
     {
         await page.GotoAsync("/Admin/Features");
-        var enableButton = page.Locator("#btn-enable-OrchardCore_OpenId_Client");
-        if (await enableButton.CountAsync() > 0)
+        if (!await page.FeatureToggle("OrchardCore.OpenId.Client").IsCheckedAsync())
         {
-            await enableButton.ClickAsync();
-            await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+            await page.EnableFeatureAsync(string.Empty, "OrchardCore.OpenId.Client");
 
             // Enabling the feature with no configuration yet triggers a background
             // "OpenID client settings are invalid" warning as soon as any request resolves

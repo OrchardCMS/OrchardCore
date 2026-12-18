@@ -29,9 +29,9 @@
     </ul>
     <input asp-for="OriginalSearchText" type="hidden" />
 
-    <label asp-for="SearchText" class="visually-hidden">@T["Search"]</label>
-    <input asp-for="SearchText" class="form-control" placeholder="@T["Search"]" inputmode="search" type="search" autofocus />
-    <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    <label asp-for="SearchText" class="visually-hidden">@Localize(CommonLocalizationSources.Commands.Search)</label>
+    <input asp-for="SearchText" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" inputmode="search" type="search" autofocus />
+    <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
 </div>
 
 
@@ -41,7 +41,7 @@
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="audittrail-filters-syntax-title">@T["Available Filters"]</h5>
+                    <h5 class="modal-title" id="audittrail-filters-syntax-title">@T["Available filters"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -60,7 +60,7 @@
                                 <li class="mb-1">
                                     <span class="fa-li"><i class="fa-solid fa-sm fa-minus text-primary" aria-hidden="true"></i></span>
                                     <strong>@T["Single"]</strong>
-                                    <span class="hint dashed">@T["A single value can be entered"]</span>
+                                    <span class="hint dashed">@T["A single value can be entered."]</span>
                                 </li>
                                 <li>
                                     <span class="fa-li"><i class="fa-solid fa-sm fa-bars text-primary" aria-hidden="true"></i></span>
@@ -95,7 +95,7 @@
                             <p>
                                 <small class="d-block">@T["You can search for dates that are greater or less than another date, or fall within a date range."]</small>
                                 <small class="d-block">@T["Dates should use the {0} operator or ISO 8601 date time format.", "@now"]</small>
-                                <small class="d-block">@T["Dates without a ISO 8601 UTC or time component will be parsed to the users timezone"]</small>
+                                <small class="d-block">@T["Dates without an ISO 8601 UTC or time component will be parsed to the user's time zone."]</small>
                             </p>
                             <div class="row">
                                 <div class="col-12 col-md-6">
@@ -108,7 +108,7 @@
                                     <span class="hint">>@@now-1</span>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <span class="hint">@T["Matches dates greater than the current date minus one. {0} is also suported", "@today"]</span>
+                                    <span class="hint">@T["Matches dates greater than the current date minus one. {0} is also supported.", "@today"]</span>
                                 </div>
                                 <div class="col-12 col-md-6">
                                     <span class="hint">@@now-20..@@now</span>

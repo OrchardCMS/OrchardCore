@@ -46,11 +46,11 @@ The **Default culture** button's tooltip says *Set as default*. With **Fall back
 
 Only content types with the **Localization** part can be translated. Add it to each type you translate, such as **Page**, **Article** and **Blog Post**.
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Click **Edit** on **Page**.
-3. Click **Add Parts**.
+3. Click **Add parts**.
 4. Tick **Localization**.
-5. Click **Add Selected Parts**.
+5. Click **Add selected parts**.
 
 The part is added right away; there is nothing else to save. See [Content types](../content/content-types.md).
 
@@ -73,7 +73,7 @@ New items are marked as written in the default culture. Items that existed befor
 
 ### The culture picker
 
-With **Content Culture Picker** on and more than one culture, **The Default Theme** shows a picker in its top bar, named after the current language. It lists the other cultures; choosing one takes the visitor to:
+With **Content culture picker** on and more than one culture, **The Default Theme** shows a picker in its top bar, named after the current language. It lists the other cultures; choosing one takes the visitor to:
 
 1. the translation of the page they're on, if there is one;
 2. otherwise, if **Homepage redirect** is ticked, the translation of the home page in that culture;
@@ -85,9 +85,9 @@ With **Content Culture Picker** on and more than one culture, **The Default Them
 
 | Screen | Setting | What it does |
 | --- | --- | --- |
-| **Settings → Localization → Content Culture Picker** | **Set Cookie** | Remembers the visitor's choice in a cookie. |
+| **Settings → Localization → Content culture picker** | **Set cookie** | Remembers the visitor's choice in a cookie. |
 | | **Homepage redirect** | When the page has no translation in the chosen culture, goes to the home page's translation instead of staying on the page. |
-| **Settings → Localization → Content Culture** | **Set Cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
+| **Settings → Localization → Content culture** | **Set cookie** | Remembers the culture of the last page the visitor opened, so the rest of the site follows it. |
 
 Whatever the cookie says, a translated page always shows in its own culture: the site takes the culture from the page being viewed.
 
@@ -95,7 +95,7 @@ Whatever the cookie says, a translated page always shows in its own culture: the
 
 Orchard Core has no screen that translates the items of a menu. The built-in themes show one menu, the one with the alias **main-menu**, whatever the visitor's language. You have these options:
 
-- **Link to translated pages.** A **Content Menu Item** links to the page you choose. When a visitor on the French site uses the culture picker on that page, they're taken to the French translation, but the menu label itself stays the same in every language.
+- **Link to translated pages.** A **Content menu item** links to the page you choose. When a visitor on the French site uses the culture picker on that page, they're taken to the French translation, but the menu label itself stays the same in every language.
 - **One menu per language.** Create a second menu (for example *Menu principal*) under **Content → Menus**, and ask your developer to change the theme so it shows the menu of the visitor's culture.
 
 See [Menus](../design/menus.md).
@@ -120,9 +120,9 @@ Make an *English* layer the same way for the English version. See [Widgets and l
 
 ## Translate the admin's own words (optional)
 
-**Settings → Localization → Dynamic Translations** (feature **Data Localization**, `OrchardCore.DataLocalization`) translates texts that people typed in the admin rather than texts built into Orchard Core, such as the names of content types and fields and of custom admin menus.
+**Settings → Localization → Dynamic translations** (feature **Data Localization**, `OrchardCore.DataLocalization`) translates texts that people typed in the admin rather than texts built into Orchard Core, such as the names of content types and fields and of custom admin menus.
 
-1. Open **Settings → Localization → Dynamic Translations**.
+1. Open **Settings → Localization → Dynamic translations**.
 2. Choose a **Culture**.
 3. Type each **Translation**.
 4. Click **Save**.
@@ -144,3 +144,10 @@ The screens of the admin itself come in a language once IT installs its translat
 - Translate the home page first: the culture picker and **Homepage redirect** depend on it.
 - Choose addresses that show the language, such as `/fr/...`, so visitors and search engines can tell the versions apart.
 - Translations are separate content items: publishing, unpublishing or deleting one doesn't change the others.
+
+## Video
+
+This video builds a multilingual site with cultures, translations and a culture picker.
+
+<!-- video:build-a-multilingual-site -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

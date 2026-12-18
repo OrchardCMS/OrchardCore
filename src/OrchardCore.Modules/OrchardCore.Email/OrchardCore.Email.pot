@@ -18,12 +18,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Email Test"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Email.AdminMenu"
-msgid "Settings"
+msgid "Email test"
 msgstr ""
 
 #: AdminMenu.cs
@@ -51,29 +46,34 @@ msgctxt "OrchardCore.Email.Controllers.AdminController"
 msgid "Unable to send the message using the selected provider."
 msgstr ""
 
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Default provider"
-msgstr ""
-
-#: Drivers/EmailSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailSettingsDisplayDriver"
-msgid "Providers"
-msgstr ""
-
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Addresses"
 msgstr ""
 
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Default provider"
+msgstr ""
+
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Message"
 msgstr ""
 
-#: Drivers/EmailTestDisplayDriver.cs
-msgctxt "OrchardCore.Email.Drivers.EmailTestDisplayDriver"
+#. Card name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
 msgid "Provider"
+msgstr ""
+
+#. Tab name.
+#: EmailLocalizationSources.cs
+msgctxt "OrchardCore.Email.EmailLocalizationSources"
+msgid "Providers"
 msgstr ""
 
 #: Views/Admin/Test.cshtml
@@ -113,7 +113,7 @@ msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
-msgid "Reply To"
+msgid "Reply to"
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
@@ -123,7 +123,7 @@ msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.EmailTestAddresses.Edit"
-msgid "The sender is optional, it is useful when the email author is different than the email submitter."
+msgid "The sender is optional. It is useful when the email author is different from the email submitter."
 msgstr ""
 
 #: Views/EmailTestAddresses.Edit.cshtml
@@ -188,7 +188,7 @@ msgstr ""
 
 #: Views/Items/EmailTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
-msgid "The \"reply to\" email address. Required if you want email replies be sent to a different address than the \"From\" address. With Liquid support."
+msgid "The \"reply to\" email address. Required if you want email replies to be sent to a different address than the \"From\" address. With Liquid support."
 msgstr ""
 
 #: Views/Items/EmailTask.Fields.Edit.cshtml
@@ -213,7 +213,7 @@ msgstr ""
 
 #: Views/Items/EmailTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTask.Fields.Edit"
-msgid "The sender's email address. Required if not the same than the \"From\" email address. With Liquid support."
+msgid "The sender's email address. Required if not the same as the \"From\" email address. With Liquid support."
 msgstr ""
 
 #: Views/Items/EmailTask.Fields.Thumbnail.cshtml
@@ -238,12 +238,12 @@ msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "Html"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
@@ -258,7 +258,7 @@ msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
 msgctxt "OrchardCore.Email.Views.Items.EmailTaskMessage.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/EmailTaskMessage.Fields.Edit.cshtml
@@ -283,11 +283,6 @@ msgstr ""
 
 #: Workflows/Activities/EmailTask.cs
 msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
-msgid "Done"
-msgstr ""
-
-#: Workflows/Activities/EmailTask.cs
-msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
 msgid "Email Task"
 msgstr ""
 
@@ -301,17 +296,7 @@ msgctxt "OrchardCore.Email.Workflows.Activities.EmailTask"
 msgid "The result of sending the email."
 msgstr ""
 
-#: Workflows/Drivers/EmailTaskDisplayDriver.cs
-msgctxt "OrchardCore.Email.Workflows.Drivers.EmailTaskDisplayDriver"
-msgid "Addresses"
-msgstr ""
-
-#: Workflows/Drivers/EmailTaskDisplayDriver.cs
-msgctxt "OrchardCore.Email.Workflows.Drivers.EmailTaskDisplayDriver"
-msgid "Message"
-msgstr ""
-
 #: ViewModels/EmailTestViewModel.cs
 msgctxt "OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages"
-msgid "Invalid Email."
+msgid "Invalid email."
 msgstr ""

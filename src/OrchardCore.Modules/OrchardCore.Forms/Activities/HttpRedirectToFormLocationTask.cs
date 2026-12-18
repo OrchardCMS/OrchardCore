@@ -25,7 +25,7 @@ public class HttpRedirectToFormLocationTask : TaskActivity<HttpRedirectToFormLoc
         S = stringLocalizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectToFormLocationTask>("Http Redirect To Form Location Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectToFormLocationTask>("HTTP Redirect to Form Location Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 
@@ -34,7 +34,7 @@ public class HttpRedirectToFormLocationTask : TaskActivity<HttpRedirectToFormLoc
     public override LocalizedString Category => _localizerFactory.Localize(CategoryName);
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Done"], S["Failed"]);
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done), S["Failed"]);
 
     public string FormLocationKey
     {

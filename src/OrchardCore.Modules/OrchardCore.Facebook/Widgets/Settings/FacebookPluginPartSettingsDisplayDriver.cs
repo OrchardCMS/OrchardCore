@@ -5,6 +5,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Facebook.Widgets.Models;
 using OrchardCore.Liquid;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Facebook.Widgets.Settings;
 
@@ -26,7 +27,7 @@ public sealed class FacebookPluginPartSettingsDisplayDriver : ContentTypePartDef
         {
             model.FacebookPluginPartSettings = contentTypePartDefinition.GetSettings<FacebookPluginPartSettings>();
             model.Liquid = model.FacebookPluginPartSettings.Liquid;
-        }).Location(l => l.Zone("Content").Card(S["Settings"], "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)
@@ -38,7 +39,7 @@ public sealed class FacebookPluginPartSettingsDisplayDriver : ContentTypePartDef
 
         if (!string.IsNullOrEmpty(model.Liquid) && !_templateManager.Validate(model.Liquid, out var errors))
         {
-            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The Body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
+            context.Updater.ModelState.AddModelError(nameof(model.Liquid), S["The body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
         }
         else
         {

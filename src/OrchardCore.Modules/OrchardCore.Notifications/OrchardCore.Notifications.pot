@@ -23,11 +23,6 @@ msgstr ""
 
 #: Activities/NotifyUserTaskActivity.cs
 msgctxt "OrchardCore.Notifications.Activities.NotifyUserTaskActivity"
-msgid "Done"
-msgstr ""
-
-#: Activities/NotifyUserTaskActivity.cs
-msgctxt "OrchardCore.Notifications.Activities.NotifyUserTaskActivity"
 msgid "Failed"
 msgstr ""
 
@@ -68,11 +63,6 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Notifications.Controllers.AdminController"
-msgid "Remove"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Notifications.Controllers.AdminController"
 msgid "Unread"
 msgstr ""
 
@@ -104,28 +94,6 @@ msgctxt "OrchardCore.Notifications.Controllers.AdminController"
 msgid "{0} {1} unread successfully."
 msgstr ""
 
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Body"
-msgstr ""
-
-#. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-#, csharp-format
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "HTML Body field does not contain a valid Liquid expression. Details: {0}"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Notification"
-msgstr ""
-
-#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Recipients"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(' ', subjectErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
@@ -140,11 +108,18 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
 msgid "Summary field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
+#. Format arguments: {0}: string.Join(' ', htmlBodyErrors)
+#: Drivers/NotifyUserTaskActivityDisplayDriver.cs
+#, csharp-format
+msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
+msgid "The 'HTML body' field does not contain a valid Liquid expression. Details: {0}"
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', textBodyErrors)
 #: Drivers/NotifyUserTaskActivityDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskActivityDisplayDriver"
-msgid "Text Body field does not contain a valid Liquid expression. Details: {0}"
+msgid "The 'Text body' field does not contain a valid Liquid expression. Details: {0}"
 msgstr ""
 
 #. Format arguments: {0}: NotificationConstants.NotificationTypeLength
@@ -166,14 +141,27 @@ msgctxt "OrchardCore.Notifications.Drivers.NotifyUserTaskDisplayDriver"
 msgid "Please provide at least one username to notify."
 msgstr ""
 
-#: Drivers/UserNotificationPreferencesPartDisplayDriver.cs
-msgctxt "OrchardCore.Notifications.Drivers.UserNotificationPreferencesPartDisplayDriver"
-msgid "Notifications"
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Body"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Notification"
 msgstr ""
 
 #: NotificationsLocalizationSources.cs
 msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
 msgid "Notifications"
+msgstr ""
+
+#. Card name.
+#: NotificationsLocalizationSources.cs
+msgctxt "OrchardCore.Notifications.NotificationsLocalizationSources"
+msgid "Recipients"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -183,12 +171,12 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Notifications.Views.Admin.Display"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Notifications.Views.Admin.List"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Design.cshtml
@@ -198,7 +186,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -223,7 +211,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -233,7 +221,7 @@ msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyContentOwnerTask.Fields.Edit"
-msgid "Use HTML Body when possible"
+msgid "Use HTML body when possible"
 msgstr ""
 
 #: Views/Items/NotifyContentOwnerTask.Fields.Edit.cshtml
@@ -263,7 +251,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTask.Fields.Edit"
-msgid "Please provide a comma separated list of user names. You may use Liquid syntax."
+msgid "Please provide a comma-separated list of user names. You may use Liquid syntax."
 msgstr ""
 
 #: Views/Items/NotifyUserTask.Fields.Edit.cshtml
@@ -318,12 +306,12 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivity.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivity.Fields.Edit"
-msgid "You may use Liquid syntax. Html is supported."
+msgid "You may use Liquid syntax. HTML is supported."
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "HTML Body"
+msgid "HTML body"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -333,7 +321,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "Text Body"
+msgid "Text body"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -343,7 +331,7 @@ msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.Items.NotifyUserTaskActivityBody.Fields.Edit"
-msgid "Use HTML Body when possible"
+msgid "Use HTML body when possible"
 msgstr ""
 
 #: Views/Items/NotifyUserTaskActivityBody.Fields.Edit.cshtml
@@ -358,11 +346,6 @@ msgstr ""
 
 #: Views/NotificationsActions_DetailAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
 msgid "Delete a notification"
 msgstr ""
 
@@ -373,27 +356,12 @@ msgstr ""
 
 #: Views/NotificationsActions_DetailAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
 msgid "Open"
-msgstr ""
-
-#: Views/NotificationsActions_DetailAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsActions_DetailAdmin"
-msgid "Yes"
 msgstr ""
 
 #: Views/NotificationsActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsActions_SummaryAdmin"
 msgid "Mark as read"
-msgstr ""
-
-#: Views/NotificationsAdminList.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList"
-msgid "Actions"
 msgstr ""
 
 #: Views/NotificationsAdminList.cshtml
@@ -416,34 +384,14 @@ msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList"
 msgid "selected"
 msgstr ""
 
-#: Views/NotificationsAdminList.Fields.BulkActions.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminList.Fields.BulkActions"
-msgid "Actions"
+#: Views/NotificationsAdminListActionBarButtons.cshtml
+msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
+msgid "Are you sure you want to mark all notifications as read?"
 msgstr ""
 
 #: Views/NotificationsAdminListActionBarButtons.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Are you sure you to mark all notifications as read?"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Cancel"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Mark All as Read"
-msgstr ""
-
-#: Views/NotificationsAdminListActionBarButtons.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListActionBarButtons"
-msgid "Ok"
+msgid "Mark all as read"
 msgstr ""
 
 #. Format arguments: {0}: @item.Text.ToLower()
@@ -455,7 +403,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListBulkActions.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListBulkActions"
-msgid "Bulk Action"
+msgid "Bulk action"
 msgstr ""
 
 #: Views/NotificationsAdminListFilters.cshtml
@@ -498,11 +446,6 @@ msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListFilters"
 msgid "Type"
 msgstr ""
 
-#: Views/NotificationsAdminListSearch.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListSearch"
-msgid "Search"
-msgstr ""
-
 #. Format arguments: {0}: count
 #: Views/NotificationsAdminListSummary.cshtml
 #, csharp-format
@@ -521,7 +464,7 @@ msgstr ""
 
 #: Views/NotificationsAdminListSummary.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsAdminListSummary"
-msgid "Select All"
+msgid "Select all"
 msgstr ""
 
 #. Format arguments: {0}: count
@@ -545,11 +488,6 @@ msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "Delete a notification"
 msgstr ""
 
@@ -560,22 +498,12 @@ msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "No"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "Unread a message"
 msgstr ""
 
 #: Views/NotificationsButtonActions_SummaryAdmin.cshtml
 msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
 msgid "View"
-msgstr ""
-
-#: Views/NotificationsButtonActions_SummaryAdmin.cshtml
-msgctxt "OrchardCore.Notifications.Views.NotificationsButtonActions_SummaryAdmin"
-msgid "Yes"
 msgstr ""
 
 #. Format arguments: {0}: Model.Notification.Summary
@@ -592,7 +520,7 @@ msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationNavbar"
-msgid "Notification Center"
+msgid "Notification center"
 msgstr ""
 
 #: Views/UserNotificationNavbar.cshtml
@@ -633,17 +561,17 @@ msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "From the list above, you can sort the notification priority where the most important method is on the top."
+msgid "From the list above, you can sort the notification priority where the most important method is at the top."
 msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "Notification Methods"
+msgid "Notification methods"
 msgstr ""
 
 #: Views/UserNotificationPreferencesPart.Edit.cshtml
 msgctxt "OrchardCore.Notifications.Views.UserNotificationPreferencesPart.Edit"
-msgid "Notification Types"
+msgid "Notification types"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName; {1}: method.Text

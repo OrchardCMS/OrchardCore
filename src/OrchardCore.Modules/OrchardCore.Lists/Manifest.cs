@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Lists",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/lists-and-blogs/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

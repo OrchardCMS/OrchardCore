@@ -16,6 +16,8 @@ namespace OrchardCore.DataSources.Users;
 /// </summary>
 public sealed class UsersDataSource : IDataSource
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     /// <summary>
     /// The technical name of the data source.
     /// </summary>
@@ -33,15 +35,20 @@ public sealed class UsersDataSource : IDataSource
 
     private readonly ISession _session;
     private readonly IAuthorizationService _authorizationService;
+    private readonly IEnumerable<IDataSetFieldProvider> _fieldProviders;
     private readonly IStringLocalizer S;
 
     public UsersDataSource(
         ISession session,
         IAuthorizationService authorizationService,
-        IStringLocalizer<UsersDataSource> localizer)
+        IEnumerable<IDataSetFieldProvider> fieldProviders,
+        IStringLocalizer<UsersDataSource> localizer,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _session = session;
         _authorizationService = authorizationService;
+        _fieldProviders = fieldProviders;
         S = localizer;
     }
 
@@ -72,9 +79,17 @@ public sealed class UsersDataSource : IDataSource
             return null;
         }
 
+        if (dataSet == UsersDataSet)
+        {
+            // The fields other features add, such as a display name, follow the source's own.
+            var columns = UserColumns();
+            var provided = await LoadProvidedFieldsAsync(columns, context, cancellationToken);
+
+            return new DataSetSchema { DataSet = DescribeUsers(), Fields = [.. columns.Select(column => column.Field), .. provided.Fields] };
+        }
+
         return dataSet switch
         {
-            UsersDataSet => new DataSetSchema { DataSet = DescribeUsers(), Fields = UserColumns().Select(column => column.Field).ToList() },
             UserRolesDataSet => new DataSetSchema { DataSet = DescribeUserRoles(), Fields = [.. UserRoleFields()] },
             _ => null,
         };
@@ -91,6 +106,12 @@ public sealed class UsersDataSource : IDataSource
 
         var columns = UserColumns();
         var roleFields = UserRoleFields();
+        var provided = query.DataSet == UsersDataSet
+            ? await LoadProvidedFieldsAsync(columns, query.Context, cancellationToken)
+            : null;
+        DataField[] userFields = provided is null
+            ? [.. columns.Select(column => column.Field)]
+            : [.. columns.Select(column => column.Field), .. provided.Fields];
         var batchSize = Math.Max(1, query.BatchSize);
         var remaining = query.MaxRows > 0 ? query.MaxRows : long.MaxValue;
         var userIds = GetKeys(query, "UserId");
@@ -118,12 +139,19 @@ public sealed class UsersDataSource : IDataSource
             lastDocumentId = users[^1].Id;
 
             var rows = new List<object[]>();
+            var providedValues = provided is { Fields.Count: > 0 }
+                ? await provided.ReadAsync(users, query.Fields, query.Context, cancellationToken)
+                : null;
 
-            foreach (var user in users)
+            for (var index = 0; index < users.Count; index++)
             {
+                var user = users[index];
+
                 if (query.DataSet == UsersDataSet)
                 {
-                    rows.Add(columns.Select(column => column.Read(user)).ToArray());
+                    rows.Add(providedValues is null
+                        ? columns.Select(column => column.Read(user)).ToArray()
+                        : [.. columns.Select(column => column.Read(user)), .. providedValues[index]]);
                 }
                 else
                 {
@@ -141,7 +169,7 @@ public sealed class UsersDataSource : IDataSource
 
             if (rows.Count > 0)
             {
-                yield return new DataBatch(query.DataSet == UsersDataSet ? columns.Select(column => column.Field).ToArray() : roleFields, rows);
+                yield return new DataBatch(query.DataSet == UsersDataSet ? userFields : roleFields, rows);
             }
 
             if (users.Count < batchSize)
@@ -158,6 +186,11 @@ public sealed class UsersDataSource : IDataSource
             .Values?
             .OfType<string>()
             .ToArray();
+    }
+
+    private Task<DataSetProvidedFields> LoadProvidedFieldsAsync(List<UserColumn> columns, DataSourceContext context, CancellationToken cancellationToken)
+    {
+        return DataSetProvidedFields.LoadAsync(_fieldProviders, SourceName, UsersDataSet, columns.Select(column => column.Field.Name), context, cancellationToken);
     }
 
     private async Task<bool> CanReadAsync(DataSourceContext context)
@@ -181,13 +214,13 @@ public sealed class UsersDataSource : IDataSource
     private List<UserColumn> UserColumns()
         =>
         [
-            new(new DataField("UserId", S["User id"], DataFieldType.Text) { IsIdentifier = true, IsKeyFilterable = true }, user => user.UserId),
+            new(new DataField("UserId", S["User ID"], DataFieldType.Text) { IsIdentifier = true, IsKeyFilterable = true }, user => user.UserId),
             new(new DataField("UserName", S["User name"], DataFieldType.Text), user => user.UserName),
             new(new DataField("Email", S["Email"], DataFieldType.Text), user => user.Email),
             new(new DataField("EmailConfirmed", S["Email confirmed"], DataFieldType.Boolean), user => user.EmailConfirmed),
             new(new DataField("PhoneNumber", S["Phone number"], DataFieldType.Text), user => user.PhoneNumber),
             new(new DataField("PhoneNumberConfirmed", S["Phone number confirmed"], DataFieldType.Boolean), user => user.PhoneNumberConfirmed),
-            new(new DataField("IsEnabled", S["Enabled"], DataFieldType.Boolean), user => user.IsEnabled),
+            new(new DataField("IsEnabled", _localizerFactory.Localize(CommonLocalizationSources.BooleanFields.Enabled), DataFieldType.Boolean), user => user.IsEnabled),
             new(new DataField("TwoFactorEnabled", S["Two-factor authentication"], DataFieldType.Boolean), user => user.TwoFactorEnabled),
             new(new DataField("IsLockoutEnabled", S["Lockout enabled"], DataFieldType.Boolean), user => user.IsLockoutEnabled),
             new(new DataField("LockoutEndUtc", S["Locked out until"], DataFieldType.DateTime), user => user.LockoutEndUtc),
@@ -198,7 +231,7 @@ public sealed class UsersDataSource : IDataSource
     private DataField[] UserRoleFields()
         =>
         [
-            new("UserId", S["User id"], DataFieldType.Text) { IsIdentifier = true, References = [new(SourceName, UsersDataSet, "UserId")] },
+            new("UserId", S["User ID"], DataFieldType.Text) { IsIdentifier = true, References = [new(SourceName, UsersDataSet, "UserId")] },
             new("UserName", S["User name"], DataFieldType.Text),
             new("RoleName", S["Role"], DataFieldType.Text),
         ];

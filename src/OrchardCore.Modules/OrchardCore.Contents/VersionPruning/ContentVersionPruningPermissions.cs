@@ -7,5 +7,5 @@ public static class ContentVersionPruningPermissions
 {
     public static readonly Permission ManageContentVersionPruningSettings = new(
         "ManageContentVersionPruningSettings",
-        LocalizationSource.Create("Manage Content Version Pruning settings", typeof(ContentVersionPruningPermissions)));
+        LocalizationSource.Create("Manage content version pruning settings", typeof(ContentVersionPruningPermissions)));
 }

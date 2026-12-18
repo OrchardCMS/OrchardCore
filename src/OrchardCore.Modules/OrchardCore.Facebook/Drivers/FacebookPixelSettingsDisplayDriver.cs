@@ -2,7 +2,6 @@ using System.Security.Cryptography;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -20,21 +19,17 @@ public sealed class FacebookPixelSettingsDisplayDriver : SiteDisplayDriver<Faceb
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ILogger _logger;
 
-    internal readonly IStringLocalizer S;
-
     public FacebookPixelSettingsDisplayDriver(
         IAuthorizationService authorizationService,
         IDataProtectionProvider dataProtectionProvider,
         IHttpContextAccessor httpContextAccessor,
         ILogger<FacebookPixelSettingsDisplayDriver> logger
-        ,
-        IStringLocalizer<FacebookPixelSettingsDisplayDriver> stringLocalizer)
+        )
     {
         _authorizationService = authorizationService;
         _dataProtectionProvider = dataProtectionProvider;
         _httpContextAccessor = httpContextAccessor;
         _logger = logger;
-        S = stringLocalizer;
     }
 
     protected override string SettingsGroupId
@@ -75,10 +70,10 @@ public sealed class FacebookPixelSettingsDisplayDriver : SiteDisplayDriver<Faceb
 
         return Combine(
             Initialize<FacebookPixelSettingsViewModel>("FacebookPixelSettings_Edit", PopulateViewModel)
-                .Location(l => l.Zone("Content", "0").Card(S["Pixel"], "10"))
+                .Location(l => l.Zone("Content", "0").Card(FacebookLocalizationSources.Pixel, "10"))
                 .OnGroup(SettingsGroupId),
             Initialize<FacebookPixelSettingsViewModel>("FacebookPixelSettings_Edit__ConversionsApi", PopulateViewModel)
-                .Location(l => l.Zone("Content", "0.1").Card(S["Conversions API"], "20"))
+                .Location(l => l.Zone("Content", "0.1").Card(FacebookLocalizationSources.ConversionsApi, "20"))
                 .OnGroup(SettingsGroupId)
         );
     }

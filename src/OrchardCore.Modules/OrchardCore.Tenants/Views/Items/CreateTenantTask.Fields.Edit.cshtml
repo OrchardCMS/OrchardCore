@@ -3,7 +3,7 @@
 
 <div data-task-editor="create-tenant">
     <div class="ocat-wrapper" asp-validation-class-for="TenantNameExpression">
-        <label asp-for="TenantNameExpression" class="ocat-label">@T["Name"]</label>
+        <label asp-for="TenantNameExpression" class="ocat-label">@Localize(CommonLocalizationSources.Name)</label>
         <div class="ocat-end">
             <textarea asp-for="TenantNameExpression" rows="1" class="form-control code" autofocus></textarea>
             <span asp-validation-for="TenantNameExpression"></span>
@@ -16,7 +16,7 @@
         <div class="ocat-end">
             <textarea asp-for="DescriptionExpression" rows="1" class="form-control code"></textarea>
             <span asp-validation-for="DescriptionExpression"></span>
-            <span class="hint">@T["(Optional) the description of the tenant to create."]</span>
+            <span class="hint">@T["(Optional) The description of the tenant to create."]</span>
         </div>
     </div>
 </div>
