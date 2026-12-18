@@ -16,18 +16,22 @@ public sealed class RobotsFileService : IRobotsFileService
 {
     private readonly IEnumerable<IStaticFileProvider> _staticFileProviders;
     private readonly IEnumerable<IRobotsHandler> _robotsHandlers;
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
     private readonly IEnumerable<IRobotsProvider> _robotsProviders;
+#pragma warning restore CS0618
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RobotsFileService"/> class.
     /// </summary>
     /// <param name="staticFileProviders">The providers of the static files of the tenant.</param>
     /// <param name="robotsHandlers">The services adding groups, rules and sitemaps to the generated file.</param>
-    /// <param name="robotsProviders">The services adding text to the generated file.</param>
+    /// <param name="robotsProviders">The obsolete services adding text to the generated file.</param>
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
     public RobotsFileService(
         IEnumerable<IStaticFileProvider> staticFileProviders,
         IEnumerable<IRobotsHandler> robotsHandlers,
         IEnumerable<IRobotsProvider> robotsProviders)
+#pragma warning restore CS0618
     {
         _staticFileProviders = staticFileProviders;
         _robotsHandlers = robotsHandlers;
@@ -60,10 +64,12 @@ public sealed class RobotsFileService : IRobotsFileService
             await handler.BuildAsync(builder);
         }
 
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
         foreach (var provider in _robotsProviders.Reverse())
         {
             builder.Parse(await provider.GetContentAsync());
         }
+#pragma warning restore CS0618
 
         return RobotsFile.FromContent(builder.Build());
     }

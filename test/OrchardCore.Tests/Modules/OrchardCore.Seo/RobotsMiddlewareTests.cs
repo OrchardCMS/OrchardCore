@@ -65,7 +65,7 @@ public class RobotsMiddlewareTests
                 {
                     services.AddRouting();
                     services.AddScoped<IRobotsFileService, RobotsFileService>();
-                    services.AddSingleton<IRobotsProvider>(new TestRobotsProvider("User-agent: *\nDisallow: /generated"));
+                    services.AddSingleton<IRobotsHandler>(new TestRobotsHandler(builder => builder.ForAllUserAgents().Disallow("/generated")));
 
                     foreach (var staticFileProvider in staticFileProviders)
                     {

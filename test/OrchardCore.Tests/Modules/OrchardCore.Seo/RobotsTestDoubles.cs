@@ -5,7 +5,9 @@ using OrchardCore.Seo;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Seo;
 
+#pragma warning disable CS0618 // Tests that the obsolete IRobotsProvider is still supported.
 internal sealed class TestRobotsProvider : IRobotsProvider
+#pragma warning restore CS0618
 {
     private readonly string _content;
 

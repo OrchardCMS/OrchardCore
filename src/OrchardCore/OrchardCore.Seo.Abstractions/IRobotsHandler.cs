@@ -4,7 +4,7 @@ namespace OrchardCore.Seo;
 /// Adds groups, rules and sitemaps to the <c>robots.txt</c> file that the site generates.
 /// </summary>
 /// <remarks>
-/// The handlers run in the order of their registration, before the <see cref="IRobotsProvider"/> services. Several
+/// The handlers run in the order of their registration, before the obsolete <see cref="IRobotsProvider"/> services. Several
 /// handlers can add rules to the same group, for instance to the <c>*</c> group with
 /// <see cref="RobotsBuilder.ForAllUserAgents"/>.
 /// </remarks>

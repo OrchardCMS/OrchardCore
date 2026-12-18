@@ -8,6 +8,7 @@ namespace OrchardCore.Seo;
 /// agents, and its rules written before any <c>User-agent</c> line are added to the <c>*</c> group. Implement
 /// <see cref="IRobotsHandler"/> instead to add groups, rules and sitemaps without writing text.
 /// </remarks>
+[Obsolete("Implement IRobotsHandler instead, which adds rules to the groups of a RobotsBuilder. This interface will be removed in a future version.")]
 public interface IRobotsProvider
 {
     /// <summary>
