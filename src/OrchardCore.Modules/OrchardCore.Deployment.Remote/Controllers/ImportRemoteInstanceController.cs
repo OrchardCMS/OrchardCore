@@ -101,6 +101,8 @@ public sealed class ImportRemoteInstanceController : Controller
 
             ZipFile.ExtractToDirectory(tempArchiveName, tempArchiveFolder);
 
+            // The package is imported in the request, also with the Jobs feature: the response tells the source that
+            // the import is done, which callers such as deployment scripts rely on.
             await _deploymentManager.ImportDeploymentPackageAsync(new PhysicalFileProvider(tempArchiveFolder));
         }
         catch (RecipeExecutionException e)

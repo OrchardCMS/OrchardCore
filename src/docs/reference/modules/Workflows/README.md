@@ -1188,7 +1188,7 @@ By default, the **Workflow trimming** [job](../Jobs/README.md) runs once a day, 
 See [Configuration](../Configuration/README.md) for more information on such configuration.
 
 !!! tip
-    If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by lowering the background task's frequency, even to once a minute temporarily with the `* * * * *` cron expression.
+    If you enable the trimming feature on a site that has tens or even hundreds of thousands of workflow instances already, the initial trimming operation may take weeks to complete. You can expedite this by making the schedule of the **Workflow trimming** job more frequent under **Tools → Jobs → Schedules**, even once a minute temporarily with the `* * * * *` cron expression.
 
 ## Videos
 

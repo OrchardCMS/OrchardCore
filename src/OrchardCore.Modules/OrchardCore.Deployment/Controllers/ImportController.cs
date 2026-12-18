@@ -141,19 +141,9 @@ public sealed class ImportController : Controller
                 }
 
                 // With the Jobs feature, the package is imported in the background: a large package doesn't make the
-                // request wait, and its run tells how it went. This server holds its files, so it runs it.
-                if (_jobManagers.LastOrDefault() is { } jobManager && _jobOptions.Find(DeploymentImportJob.Name) is not null)
+                // request wait, and its run tells how it went.
+                if (await QueueImportAsync(tempArchiveFolder, Path.GetFileName(importedPackage.FileName)) is { } run)
                 {
-                    var run = await jobManager.EnqueueAsync<DeploymentImportJob>(new DeploymentImportJobParameters { Folder = tempArchiveFolder }, request =>
-                    {
-                        request.Title = Path.GetFileName(importedPackage.FileName);
-                        request.Trigger = JobTriggers.Manual;
-                        request.RequireCurrentNode = true;
-
-                        // As in the request, the package is imported by the user who uploaded it.
-                        request.RunAsUser = true;
-                    });
-
                     // The run deletes the files of the package when it ends.
                     queued = true;
 
@@ -231,10 +221,22 @@ public sealed class ImportController : Controller
         if (ModelState.IsValid)
         {
             var tempArchiveFolder = _tempDirectoryProvider.CreateTempSubdirectory();
+            var queued = false;
 
             try
             {
                 System.IO.File.WriteAllText(Path.Combine(tempArchiveFolder, "Recipe.json"), model.Json);
+
+                // With the Jobs feature, the recipe is imported in the background, as a package is.
+                if (await QueueImportAsync(tempArchiveFolder, null) is { } run)
+                {
+                    // The run deletes the files of the recipe when it ends.
+                    queued = true;
+
+                    await _notifier.SuccessAsync(H["The recipe is imported in the background. <a href=\"{0}\">View its run</a>.", Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })]);
+
+                    return RedirectToAction(nameof(Json));
+                }
 
                 await _deploymentManager.ImportDeploymentPackageAsync(new PhysicalFileProvider(tempArchiveFolder));
 
@@ -254,7 +256,7 @@ public sealed class ImportController : Controller
             }
             finally
             {
-                if (Directory.Exists(tempArchiveFolder))
+                if (!queued && Directory.Exists(tempArchiveFolder))
                 {
                     Directory.Delete(tempArchiveFolder, true);
                 }
@@ -262,5 +264,25 @@ public sealed class ImportController : Controller
         }
 
         return RedirectToAction(nameof(Json));
+    }
+
+    // Queues the import of a package as a job when the Jobs feature is enabled, executed by this server, which holds
+    // its files, as the user who imports it. Returns the run, or null without the Jobs feature.
+    private async Task<JobRun> QueueImportAsync(string folder, string title)
+    {
+        if (_jobManagers.LastOrDefault() is not { } jobManager || _jobOptions.Find(DeploymentImportJob.Name) is null)
+        {
+            return null;
+        }
+
+        return await jobManager.EnqueueAsync<DeploymentImportJob>(new DeploymentImportJobParameters { Folder = folder }, request =>
+        {
+            request.Title = title;
+            request.Trigger = JobTriggers.Manual;
+            request.RequireCurrentNode = true;
+
+            // As in the request, the package is imported by the user who uploaded it.
+            request.RunAsUser = true;
+        });
     }
 }

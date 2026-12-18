@@ -12,14 +12,10 @@ using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Indexing.Core;
-using OrchardCore.Indexing.Jobs;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Indexing.ViewModels;
 using OrchardCore.Infrastructure.Entities;
-using OrchardCore.Jobs;
-using OrchardCore.Jobs.Models;
 using OrchardCore.Localization;
-using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -38,8 +34,6 @@ public sealed class AdminController : Controller
     private readonly IDisplayManager<IndexProfile> _displayManager;
     private readonly IServiceProvider _serviceProvider;
     private readonly INotifier _notifier;
-    private readonly IJobManager _jobManager;
-    private readonly string _nodeId;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -52,8 +46,6 @@ public sealed class AdminController : Controller
         IOptions<IndexingOptions> indexingOptions,
         IServiceProvider serviceProvider,
         INotifier notifier,
-        IJobManager jobManager,
-        IOptions<NodeOptions> nodeOptions,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizer<AdminController> stringLocalizer,
         IStringLocalizerFactory localizerFactory)
@@ -66,8 +58,6 @@ public sealed class AdminController : Controller
         _serviceProvider = serviceProvider;
         _indexingOptions = indexingOptions.Value;
         _notifier = notifier;
-        _jobManager = jobManager;
-        _nodeId = nodeOptions.Value.Id;
         H = htmlLocalizer;
         S = stringLocalizer;
     }
@@ -267,7 +257,7 @@ public sealed class AdminController : Controller
                 return View(model);
             }
 
-            await QueueSynchronizeAsync(indexProfile);
+            await _indexProfileManager.SynchronizeAsync(indexProfile);
 
             await _notifier.SuccessAsync(H["An index has been created successfully. The synchronizing process was triggered in the background."]);
 
@@ -430,7 +420,7 @@ public sealed class AdminController : Controller
 
         await _indexProfileManager.ResetAsync(indexProfile);
         await _indexProfileManager.UpdateAsync(indexProfile);
-        await QueueSynchronizeAsync(indexProfile);
+        await _indexProfileManager.SynchronizeAsync(indexProfile);
 
         await _notifier.SuccessAsync(H["An index has been reset successfully. The synchronizing process was triggered in the background."]);
 
@@ -453,7 +443,7 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        await QueueSynchronizeAsync(indexProfile);
+        await _indexProfileManager.SynchronizeAsync(indexProfile);
 
         await _notifier.SuccessAsync(H["The synchronizing process was triggered in the background."]);
 
@@ -490,7 +480,7 @@ public sealed class AdminController : Controller
 
         if (await indexManager.RebuildAsync(indexProfile))
         {
-            await QueueSynchronizeAsync(indexProfile);
+            await _indexProfileManager.SynchronizeAsync(indexProfile);
 
             await _notifier.SuccessAsync(H["An index has been rebuilt successfully. The synchronizing process was triggered in the background."]);
         }
@@ -580,7 +570,7 @@ public sealed class AdminController : Controller
 
                         await _indexProfileManager.ResetAsync(indexProfile);
                         await _indexProfileManager.UpdateAsync(indexProfile);
-                        await QueueSynchronizeAsync(indexProfile);
+                        await _indexProfileManager.SynchronizeAsync(indexProfile);
 
                         resetCounter++;
                     }
@@ -607,7 +597,7 @@ public sealed class AdminController : Controller
                             continue;
                         }
 
-                        await QueueSynchronizeAsync(index);
+                        await _indexProfileManager.SynchronizeAsync(index);
 
                         synchronizedCounter++;
                     }
@@ -652,7 +642,7 @@ public sealed class AdminController : Controller
 
                         await _indexProfileManager.ResetAsync(indexProfile);
                         await _indexProfileManager.UpdateAsync(indexProfile);
-                        await QueueSynchronizeAsync(indexProfile);
+                        await _indexProfileManager.SynchronizeAsync(indexProfile);
                     }
 
                     if (rebuildCounter == 0)
@@ -670,27 +660,5 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(Index));
-    }
-
-    // Queues the synchronization of an index as a job, so that it is recorded with its outcome, and two
-    // synchronizations of the same index never run at once. It runs on this server when the index of its provider is
-    // kept by each server.
-    private Task<JobRun> QueueSynchronizeAsync(IndexProfile indexProfile)
-    {
-        var isLocal = _indexingOptions.IsLocalProvider(indexProfile.ProviderName);
-
-        return _jobManager.EnqueueAsync<IndexProfileSynchronizeJob>(new IndexProfileSynchronizeJobParameters { IndexProfileId = indexProfile.Id }, request =>
-        {
-            request.Title = indexProfile.Name;
-            request.Trigger = JobTriggers.Manual;
-            request.CorrelationId = indexProfile.Id;
-            request.RequireCurrentNode = isLocal;
-
-            // The index was just reset, rebuilt or asked to be synchronized: the synchronizations of the index that
-            // didn't end are obsolete, and are replaced by this one, which starts once they ended. Each server
-            // synchronizes its own copy of an index it keeps for itself.
-            request.ConcurrencyKey = isLocal ? $"{IndexProfileSynchronizeJob.Name}:{indexProfile.Id}:{_nodeId}" : $"{IndexProfileSynchronizeJob.Name}:{indexProfile.Id}";
-            request.CancelInProgress = true;
-        });
     }
 }

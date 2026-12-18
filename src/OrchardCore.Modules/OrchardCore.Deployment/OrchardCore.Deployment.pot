@@ -105,6 +105,13 @@ msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The import failed with the following errors: {0}"
 msgstr ""
 
+#. Format arguments: {0}: Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })
+#: Controllers/ImportController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Controllers.ImportController"
+msgid "The recipe is imported in the background. <a href=\"{0}\">View its run</a>."
+msgstr ""
+
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
 msgid "The recipe is written in an incorrect JSON format."

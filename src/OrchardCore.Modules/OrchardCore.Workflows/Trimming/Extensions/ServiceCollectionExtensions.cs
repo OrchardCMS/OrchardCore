@@ -1,10 +1,10 @@
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Navigation;
-
 using OrchardCore.Workflows.Trimming;
 using OrchardCore.Workflows.Trimming.Drivers;
 using OrchardCore.Workflows.Trimming.Services;
+using WorkflowsLocalizationSources = OrchardCore.Workflows.WorkflowsLocalizationSources;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -15,8 +15,8 @@ internal static class ServiceCollectionExtensions
         services.AddScoped<IWorkflowTrimmingService, WorkflowTrimmingService>();
         services.AddJob<WorkflowTrimmingJob>(WorkflowTrimmingJob.Name, job =>
         {
-            job.Title = OrchardCore.Workflows.WorkflowsLocalizationSources.TrimmingJobTitle;
-            job.Description = OrchardCore.Workflows.WorkflowsLocalizationSources.TrimmingJobDescription;
+            job.Title = WorkflowsLocalizationSources.TrimmingJobTitle;
+            job.Description = WorkflowsLocalizationSources.TrimmingJobDescription;
             job.Schedule = "0 0 * * *";
         });
         services.AddSiteDisplayDriver<WorkflowTrimmingDisplayDriver>();

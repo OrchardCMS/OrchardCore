@@ -19,9 +19,7 @@ namespace OrchardCore.Search.Indexing.Core;
 [BackgroundTask(
     Title = "Indexes Content Updater",
     Schedule = "* * * * *",
-    Description = "Periodically synchronizes and updates all modified content items in the search indexes to ensure search results remain current.",
-    LockTimeout = 1000,
-    LockExpiration = 300000)]
+    Description = "Periodically synchronizes and updates all modified content items in the search indexes to ensure search results remain current.")]
 public sealed class ContentIndexingBackgroundTask : IBackgroundTask
 {
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)

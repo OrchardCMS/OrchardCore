@@ -27,34 +27,41 @@ public sealed class JobsMigrations : DataMigration
             .Column<string>(nameof(JobRunIndex.ScheduleId), column => column.Nullable().WithLength(JobRunIndex.MaxKeyLength)),
             collection: JobRun.Collection);
 
+        // The columns a query filters on come first, so the database can seek to the rows it looks for.
+
         // Finds a run by its identifier.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_RunId", "DocumentId", nameof(JobRunIndex.RunId)),
+            .CreateIndex("IDX_JobRunIndex_RunId", nameof(JobRunIndex.RunId)),
             collection: JobRun.Collection);
 
-        // Finds the runs that are due, abandoned or old, and lists the runs by status.
+        // Finds the runs that are due or abandoned, and lists the runs by status.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_Status", "DocumentId", nameof(JobRunIndex.Status), nameof(JobRunIndex.DueUtc), nameof(JobRunIndex.HeartbeatUtc), nameof(JobRunIndex.CompletedUtc)),
+            .CreateIndex("IDX_JobRunIndex_Status", nameof(JobRunIndex.Status), nameof(JobRunIndex.DueUtc), nameof(JobRunIndex.HeartbeatUtc)),
+            collection: JobRun.Collection);
+
+        // Finds the old runs.
+        await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
+            .CreateIndex("IDX_JobRunIndex_CompletedUtc", nameof(JobRunIndex.CompletedUtc)),
             collection: JobRun.Collection);
 
         // Lists the runs of a job, the most recent first.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_JobName", "DocumentId", nameof(JobRunIndex.JobName), nameof(JobRunIndex.CreatedUtc)),
+            .CreateIndex("IDX_JobRunIndex_JobName", nameof(JobRunIndex.JobName), nameof(JobRunIndex.CreatedUtc)),
             collection: JobRun.Collection);
 
-        // Finds the runs that do the same work, to not queue it twice.
+        // Finds the runs that do the same work, to not queue it twice, and the last one.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_DeduplicationKey", "DocumentId", nameof(JobRunIndex.DeduplicationKey)),
+            .CreateIndex("IDX_JobRunIndex_DeduplicationKey", nameof(JobRunIndex.DeduplicationKey), nameof(JobRunIndex.JobName), nameof(JobRunIndex.Status)),
             collection: JobRun.Collection);
 
         // Finds the runs that execute one at a time.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_ConcurrencyKey", "DocumentId", nameof(JobRunIndex.ConcurrencyKey)),
+            .CreateIndex("IDX_JobRunIndex_ConcurrencyKey", nameof(JobRunIndex.ConcurrencyKey), nameof(JobRunIndex.Status)),
             collection: JobRun.Collection);
 
-        // Finds the child runs of a run.
+        // Finds the child runs of a run, and lists the runs that have no parent, the most recent first.
         await SchemaBuilder.AlterIndexTableAsync<JobRunIndex>(table => table
-            .CreateIndex("IDX_JobRunIndex_ParentRunId", "DocumentId", nameof(JobRunIndex.ParentRunId)),
+            .CreateIndex("IDX_JobRunIndex_ParentRunId", nameof(JobRunIndex.ParentRunId), nameof(JobRunIndex.CreatedUtc)),
             collection: JobRun.Collection);
 
         await SchemaBuilder.CreateMapIndexTableAsync<JobScheduleIndex>(table => table
@@ -65,7 +72,12 @@ public sealed class JobsMigrations : DataMigration
             collection: JobRun.Collection);
 
         await SchemaBuilder.AlterIndexTableAsync<JobScheduleIndex>(table => table
-            .CreateIndex("IDX_JobScheduleIndex_DocumentId", "DocumentId", nameof(JobScheduleIndex.IsEnabled), nameof(JobScheduleIndex.NextOccurrenceUtc)),
+            .CreateIndex("IDX_JobScheduleIndex_NextOccurrence", nameof(JobScheduleIndex.IsEnabled), nameof(JobScheduleIndex.NextOccurrenceUtc)),
+            collection: JobRun.Collection);
+
+        // Finds a schedule by its identifier.
+        await SchemaBuilder.AlterIndexTableAsync<JobScheduleIndex>(table => table
+            .CreateIndex("IDX_JobScheduleIndex_ScheduleId", nameof(JobScheduleIndex.ScheduleId)),
             collection: JobRun.Collection);
 
         return 1;

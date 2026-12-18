@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using OrchardCore.Indexing.Core;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Jobs;
 using OrchardCore.Modules;
@@ -26,7 +27,7 @@ public sealed class IndexProfileSynchronizeJob : IJob
     /// <summary>
     /// The name of the job.
     /// </summary>
-    public const string Name = "IndexSynchronize";
+    public const string Name = IndexingConstants.SynchronizeJobName;
 
     private readonly IIndexProfileManager _indexProfileManager;
     private readonly IEnumerable<IIndexProfileHandler> _handlers;

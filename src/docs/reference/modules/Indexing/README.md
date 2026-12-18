@@ -39,7 +39,7 @@ The **Indexing Worker** feature keeps the content indexes up to date with its **
 | Lucene | On the disk of each server, with the position it reached in the task log. | Each server updates its own copy, in the background task. |
 | Elasticsearch, Azure AI Search | In a remote service all the servers share. | A single server at a time, as a run of the **Content indexing** [job](../Jobs/README.md). |
 
-The background task queues a run of the **Content indexing** job when a shared index has changes to index, and nothing while the indexes are up to date. Two runs are never executed at the same time, whatever the number of servers, and without requiring a distributed lock. A run that succeeds is not kept in the list of runs, as there can be one per minute; a run that fails is listed under **Tools** > **Jobs** > **Runs**.
+The background task takes no lock, so every server runs it, even when a distributed lock is enabled. When a server starts, it updates its own indexes in the same way, and leaves the shared ones to the job. The background task queues a run of the **Content indexing** job when a shared index has changes to index, and nothing while the indexes are up to date. Two runs are never executed at the same time, whatever the number of servers, and without requiring a distributed lock. A run that succeeds is not kept in the list of runs, as there can be one per minute; a run that fails is listed under **Tools** > **Jobs** > **Runs**.
 
 A provider tells that each server keeps its own copy of its indexes when it is registered:
 

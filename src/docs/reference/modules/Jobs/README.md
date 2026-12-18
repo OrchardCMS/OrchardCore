@@ -211,7 +211,7 @@ var run = await _jobManager.EnqueueAsync<SendNewsletterJob>(
 | --- | --- |
 | `Title` | What the run is about, shown next to the title of the job. |
 | `DueUtc` | When the run may start. Without it, the run starts as soon as a server is available. |
-| `DeduplicationKey` | Prevents the same work from being queued twice: while a run of the job with this key didn't end, queuing another one returns that run. With `ReplaceQueued`, a run that didn't start gets the parameters and the due date of the request, which reschedules it. |
+| `DeduplicationKey` | Prevents the same work from being queued twice: while a run of the job with this key didn't end, queuing another one returns that run. Two servers that queue it at the same time may each save a run, as they can't see each other's: the one saved last is removed, without executing, when a server takes it, so a single one executes. With `ReplaceQueued`, a run that didn't start gets the parameters and the due date of the request, which reschedules it. |
 | `ConcurrencyKey` | Makes the runs with the same key execute one at a time, on any server. |
 | `CancelInProgress` | Makes the run replace the runs with the same `ConcurrencyKey` that were queued before it and didn't end, see [Replacing the runs in progress](#replacing-the-runs-in-progress). |
 | `CorrelationId` | Links the run to what queues it, such as a content item. |
@@ -264,7 +264,7 @@ The child runs are listed on the page of their parent run. Canceling a run cance
 
 ### Finding the Work That Is Due
 
-When the work to do is found by looking at the data, such as the content items whose publish date passed, keep the search in a background task, which only reads, and queue a run for each item found, with the identifier of the item as its `DeduplicationKey` and its `ConcurrencyKey`. The servers that find an item at the same time then queue a single run, and two runs for the same item never execute at the same time. This is how the scheduled publishing and archiving of content items work.
+When the work to do is found by looking at the data, such as the content items whose publish date passed, keep the search in a background task, which only reads, and queue a run for each item found, with the identifier of the item as its `DeduplicationKey` and its `ConcurrencyKey`. The servers that find an item at the same time then execute a single run, as a run queued twice is removed when a server takes it, and two runs for the same item never execute at the same time. This is how the scheduled publishing and archiving of content items work.
 
 ### Handling the End of a Run
 

@@ -1,11 +1,12 @@
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ArchiveLater.Indexes;
 using OrchardCore.BackgroundTasks;
-using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Records;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Modules;
 using YesSql;
+using YesSql.Services;
 
 namespace OrchardCore.ArchiveLater.Services;
 
@@ -34,8 +35,9 @@ public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
     {
         var now = _clock.UtcNow;
 
-        var itemsToArchive = await serviceProvider
-            .GetRequiredService<ISession>()
+        var session = serviceProvider.GetRequiredService<ISession>();
+
+        var itemsToArchive = await session
             .QueryIndex<ArchiveLaterPartIndex>(index => index.Latest && index.Published && index.ScheduledArchiveDateTimeUtc < now)
             .ListAsync(cancellationToken);
 
@@ -45,7 +47,7 @@ public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
         }
 
         var jobManager = serviceProvider.GetRequiredService<IJobManager>();
-        var contentManager = serviceProvider.GetRequiredService<IContentManager>();
+        var toQueue = new List<string>();
 
         foreach (var item in itemsToArchive)
         {
@@ -56,17 +58,32 @@ public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
                 continue;
             }
 
-            var contentItem = await contentManager.GetAsync(item.ContentItemId);
+            toQueue.Add(item.ContentItemId);
+        }
 
-            // The same key makes the servers that find the content item at the same time queue a single run, and
-            // makes two runs for the same content item execute one after the other.
-            await jobManager.EnqueueAsync<ArchiveLaterJob>(new ArchiveLaterJobParameters { ContentItemId = item.ContentItemId }, request =>
+        // The titles of the runs are read from the index of the content items, in batches, without loading them.
+        var titles = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var batch in toQueue.Chunk(500))
+        {
+            foreach (var index in await session.QueryIndex<ContentItemIndex>(index => index.ContentItemId.IsIn(batch) && index.Latest).ListAsync(cancellationToken))
             {
-                request.Title = contentItem?.DisplayText ?? item.ContentItemId;
+                titles[index.ContentItemId] = index.DisplayText;
+            }
+        }
+
+        foreach (var contentItemId in toQueue)
+        {
+            // The same deduplication key makes the servers that find the content item at the same time execute a single
+            // run: they may each queue one, and the one queued last is removed when a server takes it. The same
+            // concurrency key makes two runs for the same content item execute one after the other.
+            await jobManager.EnqueueAsync<ArchiveLaterJob>(new ArchiveLaterJobParameters { ContentItemId = contentItemId }, request =>
+            {
+                request.Title = titles.TryGetValue(contentItemId, out var title) && !string.IsNullOrEmpty(title) ? title : contentItemId;
                 request.Trigger = JobTriggers.Schedule;
-                request.DeduplicationKey = item.ContentItemId;
-                request.ConcurrencyKey = $"{ArchiveLaterJob.Name}:{item.ContentItemId}";
-                request.CorrelationId = item.ContentItemId;
+                request.DeduplicationKey = contentItemId;
+                request.ConcurrencyKey = $"{ArchiveLaterJob.Name}:{contentItemId}";
+                request.CorrelationId = contentItemId;
             });
         }
     }

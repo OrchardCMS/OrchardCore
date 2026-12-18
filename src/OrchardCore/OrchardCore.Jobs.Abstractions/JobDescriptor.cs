@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using OrchardCore.Localization;
 using OrchardCore.Security.Permissions;
 
@@ -40,11 +41,13 @@ public sealed class JobDescriptor
     /// <summary>
     /// Gets or sets the title of the job shown in the admin. The name of the job is shown when it is not set.
     /// </summary>
+    [JsonIgnore]
     public LocalizationSource Title { get; set; }
 
     /// <summary>
     /// Gets or sets what the job does, shown in the admin.
     /// </summary>
+    [JsonIgnore]
     public LocalizationSource Description { get; set; }
 
     /// <summary>

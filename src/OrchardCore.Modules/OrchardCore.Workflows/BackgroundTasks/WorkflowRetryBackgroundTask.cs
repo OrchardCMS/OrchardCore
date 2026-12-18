@@ -52,8 +52,9 @@ public sealed class WorkflowRetryBackgroundTask : IBackgroundTask
                 continue;
             }
 
-            // The same key makes the servers that find the instance at the same time queue a single run, and makes
-            // two runs for the same instance execute one after the other.
+            // The same deduplication key makes the servers that find the instance at the same time execute a single
+            // run: they may each queue one, and the one queued last is removed when a server takes it. The same
+            // concurrency key makes two runs for the same instance execute one after the other.
             await jobManager.EnqueueAsync<WorkflowRetryJob>(new WorkflowRetryJobParameters { WorkflowId = workflow.WorkflowId }, request =>
             {
                 request.Trigger = JobTriggers.Schedule;
