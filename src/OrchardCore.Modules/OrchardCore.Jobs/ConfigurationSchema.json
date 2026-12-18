@@ -10,7 +10,7 @@
           "properties": {
             "MaxConcurrentRuns": {
               "type": "integer",
-              "description": "The number of runs of a tenant a server executes at the same time. The other runs wait, queued, for one to end, or for another server.",
+              "description": "The number of runs of each job of a tenant a server executes at the same time, so the long runs of a job don't hold up the runs of the others. The other runs of the job wait, queued, for one to end, or for another server.",
               "minimum": 1,
               "default": 4
             },

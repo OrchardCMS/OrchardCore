@@ -6,6 +6,7 @@ using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Jobs.Indexes;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 
@@ -14,8 +15,9 @@ namespace OrchardCore.Jobs.Services;
 /// <summary>
 /// Executes queued runs in the background, each in its own scope, detached from the request or background task that
 /// queued it, so a long run neither delays a response nor blocks the background tasks. At most
-/// <see cref="JobExecutionOptions.MaxConcurrentRuns"/> runs of the tenant execute at once on this server; the others
-/// wait for one to end, or are taken by another server. Registered as a tenant singleton.
+/// <see cref="JobExecutionOptions.MaxConcurrentRuns"/> runs of each job of the tenant execute at once on this server,
+/// so the long runs of a job don't hold up the runs of the others; the others wait for one to end, or are taken by
+/// another server. Registered as a tenant singleton.
 /// </summary>
 public sealed class JobRunDispatcher
 {
@@ -32,7 +34,8 @@ public sealed class JobRunDispatcher
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IClock _clock;
     private readonly ILogger _logger;
-    private readonly SemaphoreSlim _slots;
+    private readonly int _maxConcurrentRuns;
+    private readonly ConcurrentDictionary<string, SemaphoreSlim> _slots = new(StringComparer.OrdinalIgnoreCase);
     private readonly int _maxConcurrentRunsPerServer;
     private readonly ConcurrentDictionary<string, bool> _dispatched = new(StringComparer.Ordinal);
 
@@ -52,8 +55,7 @@ public sealed class JobRunDispatcher
         _clock = clock;
         _logger = logger;
 
-        var slots = Math.Max(1, options.Value.MaxConcurrentRuns);
-        _slots = new SemaphoreSlim(slots, slots);
+        _maxConcurrentRuns = Math.Max(1, options.Value.MaxConcurrentRuns);
         _maxConcurrentRunsPerServer = options.Value.MaxConcurrentRunsPerServer;
     }
 
@@ -65,12 +67,13 @@ public sealed class JobRunDispatcher
 
     /// <summary>
     /// Starts a queued run in the background once it is due and fewer than
-    /// <see cref="JobExecutionOptions.MaxConcurrentRuns"/> runs execute, unless it already executes or waits on
-    /// this server. It does nothing when another server took the run in between.
+    /// <see cref="JobExecutionOptions.MaxConcurrentRuns"/> runs of its job execute, unless it already executes or
+    /// waits on this server. It does nothing when another server took the run in between.
     /// </summary>
     /// <param name="runId">The run.</param>
     /// <param name="dueUtc">When the run is due, or <see langword="null"/> when it is due now.</param>
-    public void Dispatch(string runId, DateTime? dueUtc = null)
+    /// <param name="jobName">The name of the job of the run, whose runs share the same slots.</param>
+    public void Dispatch(string runId, DateTime? dueUtc = null, string jobName = null)
     {
         if (string.IsNullOrEmpty(runId) || _tracker.Stopping.IsCancellationRequested)
         {
@@ -87,12 +90,14 @@ public sealed class JobRunDispatcher
         // Don't let the run inherit the shell scope and the HTTP context of the caller, which end before the run.
         using (ExecutionContext.SuppressFlow())
         {
-            _ = Task.Run(() => ExecuteAsync(runId, delay));
+            _ = Task.Run(() => ExecuteAsync(runId, delay, jobName));
         }
     }
 
-    private async Task ExecuteAsync(string runId, TimeSpan delay)
+    private async Task ExecuteAsync(string runId, TimeSpan delay, string jobName)
     {
+        // The runs of a job wait for the runs of the same job, not for the ones of the others.
+        var jobSlots = _slots.GetOrAdd(JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength) ?? string.Empty, _ => new SemaphoreSlim(_maxConcurrentRuns, _maxConcurrentRuns));
         var acquired = false;
         SemaphoreSlim serverSlots = null;
         DateTime? retryUtc = null;
@@ -104,7 +109,7 @@ public sealed class JobRunDispatcher
                 await Task.Delay(delay, _tracker.Stopping);
             }
 
-            await _slots.WaitAsync(_tracker.Stopping);
+            await jobSlots.WaitAsync(_tracker.Stopping);
             acquired = true;
 
             var slots = GetServerSlots();
@@ -152,7 +157,7 @@ public sealed class JobRunDispatcher
 
             if (acquired)
             {
-                _slots.Release();
+                jobSlots.Release();
             }
 
             _dispatched.TryRemove(runId, out _);
@@ -161,7 +166,7 @@ public sealed class JobRunDispatcher
         if (retryUtc is not null)
         {
             // The next attempt of the run, on this server unless another one takes it first.
-            Dispatch(runId, retryUtc);
+            Dispatch(runId, retryUtc, jobName);
         }
     }
 

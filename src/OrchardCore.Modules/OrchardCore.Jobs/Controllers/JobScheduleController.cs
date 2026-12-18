@@ -112,6 +112,11 @@ public sealed class JobScheduleController : Controller
             ModelState.AddModelError(nameof(JobScheduleEditViewModel.JobName), S["The job can't be scheduled."]);
         }
 
+        if (job is not null && !await _authorizationService.CanRunJobAsync(User, job))
+        {
+            return Forbid();
+        }
+
         var parameters = Validate(model);
 
         if (!ModelState.IsValid)
@@ -186,6 +191,12 @@ public sealed class JobScheduleController : Controller
         model.JobName = schedule.JobName;
         ModelState.Remove(nameof(JobScheduleEditViewModel.JobName));
 
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        {
+            return Forbid();
+        }
+
         if (_displayService.Find(schedule.JobName) is null)
         {
             ModelState.AddModelError(string.Empty, S["The job of this schedule is not available anymore, such as when its feature is disabled."]);
@@ -236,6 +247,12 @@ public sealed class JobScheduleController : Controller
         if (schedule is null)
         {
             return NotFound();
+        }
+
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        {
+            return Forbid();
         }
 
         if (_displayService.Find(schedule.JobName) is null)
@@ -290,6 +307,12 @@ public sealed class JobScheduleController : Controller
         if (schedule is null)
         {
             return NotFound();
+        }
+
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        {
+            return Forbid();
         }
 
         if (_displayService.Find(schedule.JobName) is null)

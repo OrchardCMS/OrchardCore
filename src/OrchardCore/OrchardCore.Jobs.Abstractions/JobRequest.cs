@@ -60,6 +60,14 @@ public sealed class JobRequest
     public string TriggeredBy { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the run executes as the user of the request that queues it, as it
+    /// would in that request: the services the job uses see that user as the current one, such as to set the owner
+    /// of the content items it creates, or to tell who changed the data. The run executes without a user when the
+    /// request has none, or when that user doesn't exist anymore.
+    /// </summary>
+    public bool RunAsUser { get; set; }
+
+    /// <summary>
     /// Gets or sets the number of attempts the run may make. When <see langword="null"/>, the job decides.
     /// </summary>
     public int? MaxAttempts { get; set; }

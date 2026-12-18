@@ -229,6 +229,7 @@ nav:
           - Remote deployment: user-manual/administration/remote-deployment.md
           - Audit trail: user-manual/content/audit-trail.md
           - Background tasks: user-manual/settings/background-tasks.md
+          - Jobs: user-manual/settings/jobs.md
           - URL rewriting: user-manual/settings/url-rewriting.md
           - Secrets: user-manual/settings/secrets.md
           - Admin menus: user-manual/design/admin-menu.md

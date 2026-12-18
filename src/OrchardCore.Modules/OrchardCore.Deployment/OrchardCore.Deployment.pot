@@ -147,12 +147,12 @@ msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Deployment Package Import"
+msgid "Deployment Plans"
 msgstr ""
 
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Deployment Plans"
+msgid "Deployment package import"
 msgstr ""
 
 #: DeploymentLocalizationSources.cs

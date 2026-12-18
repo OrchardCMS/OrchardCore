@@ -18,6 +18,7 @@ using OrchardCore.Indexing.ViewModels;
 using OrchardCore.Infrastructure.Entities;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -35,6 +36,7 @@ public sealed class AdminController : Controller
     private readonly IServiceProvider _serviceProvider;
     private readonly INotifier _notifier;
     private readonly IJobManager _jobManager;
+    private readonly string _nodeId;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -48,6 +50,7 @@ public sealed class AdminController : Controller
         IServiceProvider serviceProvider,
         INotifier notifier,
         IJobManager jobManager,
+        IOptions<NodeOptions> nodeOptions,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizer<AdminController> stringLocalizer)
     {
@@ -59,6 +62,7 @@ public sealed class AdminController : Controller
         _indexingOptions = indexingOptions.Value;
         _notifier = notifier;
         _jobManager = jobManager;
+        _nodeId = nodeOptions.Value.Id;
         H = htmlLocalizer;
         S = stringLocalizer;
     }
@@ -663,17 +667,25 @@ public sealed class AdminController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Queues the synchronization of an index as a job, so that it is recorded with its outcome, and not started
-    // twice while it runs. It runs on this server when the index of its provider is kept by each server.
+    // Queues the synchronization of an index as a job, so that it is recorded with its outcome, and two
+    // synchronizations of the same index never run at once. It runs on this server when the index of its provider is
+    // kept by each server.
     private Task<JobRun> QueueSynchronizeAsync(IndexProfile indexProfile)
     {
+        var isLocal = _indexingOptions.IsLocalProvider(indexProfile.ProviderName);
+
         return _jobManager.EnqueueAsync<IndexProfileSynchronizeJob>(new IndexProfileSynchronizeJobParameters { IndexProfileId = indexProfile.Id }, request =>
         {
             request.Title = indexProfile.Name;
             request.Trigger = JobTriggers.Manual;
-            request.DeduplicationKey = indexProfile.Id;
             request.CorrelationId = indexProfile.Id;
-            request.RequireCurrentNode = _indexingOptions.IsLocalProvider(indexProfile.ProviderName);
+            request.RequireCurrentNode = isLocal;
+
+            // The index was just reset, rebuilt or asked to be synchronized: the synchronizations of the index that
+            // didn't end are obsolete, and are replaced by this one, which starts once they ended. Each server
+            // synchronizes its own copy of an index it keeps for itself.
+            request.ConcurrencyKey = isLocal ? $"{IndexProfileSynchronizeJob.Name}:{indexProfile.Id}:{_nodeId}" : $"{IndexProfileSynchronizeJob.Name}:{indexProfile.Id}";
+            request.CancelInProgress = true;
         });
     }
 }

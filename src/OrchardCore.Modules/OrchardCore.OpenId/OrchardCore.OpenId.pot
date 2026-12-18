@@ -162,7 +162,7 @@ msgstr ""
 
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
-msgid "OpenID Tokens Pruning"
+msgid "OpenID tokens pruning"
 msgstr ""
 
 #: OpenIdLocalizationSources.cs

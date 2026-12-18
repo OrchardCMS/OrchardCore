@@ -11,7 +11,7 @@ namespace OrchardCore.ArchiveLater;
 internal static class ArchiveLaterLocalizationSources
 {
     /// <summary>Gets the title of the job that archives a scheduled content item.</summary>
-    public static readonly LocalizationSource JobTitle = LocalizationSource.Create("Archive Later", typeof(ArchiveLaterLocalizationSources));
+    public static readonly LocalizationSource JobTitle = LocalizationSource.Create("Archive later", typeof(ArchiveLaterLocalizationSources));
 
     /// <summary>Gets the description of the job that archives a scheduled content item.</summary>
     public static readonly LocalizationSource JobDescription = LocalizationSource.Create("Archives a content item whose scheduled archive date and time arrived.", typeof(ArchiveLaterLocalizationSources));

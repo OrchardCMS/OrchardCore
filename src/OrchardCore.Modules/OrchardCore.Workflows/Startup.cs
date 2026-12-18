@@ -117,6 +117,9 @@ public sealed class Startup : StartupBase
             job.Title = WorkflowsLocalizationSources.RunWorkflowJobTitle;
             job.Description = WorkflowsLocalizationSources.RunWorkflowJobDescription;
             job.AllowManualRun = true;
+
+            // Starting any workflow from the admin needs the permission to execute the workflows.
+            job.Permission = WorkflowsPermissions.ExecuteWorkflows;
         });
 
         // Lets a workflow queue a run of any job, wait for it, and follow the runs of the jobs.

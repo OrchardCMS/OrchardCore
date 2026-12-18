@@ -1,4 +1,5 @@
 using OrchardCore.Localization;
+using OrchardCore.Security.Permissions;
 
 namespace OrchardCore.Jobs;
 
@@ -77,6 +78,13 @@ public sealed class JobDescriptor
     /// declares a <see cref="Schedule"/> can always be run from the admin.
     /// </summary>
     public bool AllowManualRun { get; set; }
+
+    /// <summary>
+    /// Gets or sets the permission a user needs, in addition to managing the jobs, to run the job from the admin,
+    /// schedule it or run one of its runs again, such as the permission to execute workflows for a job that starts
+    /// them. It is <see langword="null"/> when managing the jobs is enough.
+    /// </summary>
+    public Permission Permission { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the runs that succeeded are kept. Turn it off for a job that runs

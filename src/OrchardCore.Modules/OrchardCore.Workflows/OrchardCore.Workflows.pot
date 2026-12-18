@@ -5358,7 +5358,7 @@ msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "Run Workflow"
+msgid "Run workflow"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs
@@ -5373,17 +5373,17 @@ msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "Workflow Retry"
+msgid "Workflow retry"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "Workflow Timers"
+msgid "Workflow timers"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "Workflow Trimming"
+msgid "Workflow trimming"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs

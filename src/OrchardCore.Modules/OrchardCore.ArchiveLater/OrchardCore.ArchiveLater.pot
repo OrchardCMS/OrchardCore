@@ -8,7 +8,7 @@ msgstr ""
 
 #: ArchiveLaterLocalizationSources.cs
 msgctxt "OrchardCore.ArchiveLater.ArchiveLaterLocalizationSources"
-msgid "Archive Later"
+msgid "Archive later"
 msgstr ""
 
 #: ArchiveLaterLocalizationSources.cs

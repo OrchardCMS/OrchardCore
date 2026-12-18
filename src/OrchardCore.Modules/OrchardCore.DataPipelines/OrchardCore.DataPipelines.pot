@@ -139,22 +139,22 @@ msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Data Pipeline"
-msgstr ""
-
-#: DataPipelinesLocalizationSources.cs
-msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Data Pipeline Runs Cleanup"
-msgstr ""
-
-#: DataPipelinesLocalizationSources.cs
-msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data Pipelines"
 msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Deletes the old runs of the data pipelines, and queues again the runs that no job executes."
+msgid "Data pipeline"
+msgstr ""
+
+#: DataPipelinesLocalizationSources.cs
+msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
+msgid "Data pipeline runs cleanup"
+msgstr ""
+
+#: DataPipelinesLocalizationSources.cs
+msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
+msgid "Deletes the old runs of the data pipelines, queues again the runs that no job executes, and fails the runs that stopped with their server."
 msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
@@ -169,7 +169,7 @@ msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Shared Links Cleanup"
+msgid "Shared links cleanup"
 msgstr ""
 
 #: Drivers/TransformStepDisplayDrivers.cs

@@ -148,7 +148,7 @@ msgstr ""
 
 #: ContentsLocalizationSources.cs
 msgctxt "OrchardCore.Contents.ContentsLocalizationSources"
-msgid "Content Version Pruning"
+msgid "Content version pruning"
 msgstr ""
 
 #: ContentsLocalizationSources.cs

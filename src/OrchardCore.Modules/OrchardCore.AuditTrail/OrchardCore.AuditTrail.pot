@@ -8,7 +8,7 @@ msgstr ""
 
 #: AuditTrailLocalizationSources.cs
 msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
-msgid "Audit Trail Trimming"
+msgid "Audit trail trimming"
 msgstr ""
 
 #: AuditTrailLocalizationSources.cs

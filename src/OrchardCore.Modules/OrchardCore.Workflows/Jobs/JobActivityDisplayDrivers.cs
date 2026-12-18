@@ -11,7 +11,7 @@ using OrchardCore.Workflows.Models;
 
 namespace OrchardCore.Workflows.Jobs;
 
-public sealed class RunJobTaskDisplayDriver : ActivityDisplayDriver<RunJobTask, RunJobTaskViewModel>
+internal sealed class RunJobTaskDisplayDriver : ActivityDisplayDriver<RunJobTask, RunJobTaskViewModel>
 {
     private readonly JobOptions _jobOptions;
     private readonly IStringLocalizerFactory _localizerFactory;
@@ -75,7 +75,7 @@ public class RunJobTaskViewModel
     public List<(string Name, string Title)> Jobs { get; set; } = [];
 }
 
-public sealed class JobRunCompletedEventDisplayDriver : ActivityDisplayDriver<JobRunCompletedEvent, JobRunCompletedEventViewModel>
+internal sealed class JobRunCompletedEventDisplayDriver : ActivityDisplayDriver<JobRunCompletedEvent, JobRunCompletedEventViewModel>
 {
     private readonly JobOptions _jobOptions;
     private readonly IStringLocalizerFactory _localizerFactory;

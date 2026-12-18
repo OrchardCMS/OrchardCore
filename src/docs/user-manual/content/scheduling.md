@@ -81,7 +81,7 @@ The schedule is stored as an exact moment, so it happens at the right time for e
 
 ## How the schedule runs
 
-The site checks for due items once a minute, with two background tasks: **Scheduled Content Items Publisher** and **Content Items Archiver**. An item is published or unpublished within about a minute after its time, never before. If you choose a time in the past, it happens at the next check.
+The site checks for due items once a minute, with two background tasks: **Scheduled Content Items Publisher** and **Content Items Archiver**. They queue a run of the **Publish later** or **Archive later** job for each due item, which publishes or unpublishes it, see [Jobs](../settings/jobs.md). An item is published or unpublished within about a minute after its time, never before. If you choose a time in the past, it happens at the next check.
 
 The tasks run only while the site is running. If a task is turned off in **Tools > Background Tasks**, or the site is stopped, due items wait until the next check after it runs again. See [Background tasks](../settings/background-tasks.md).
 

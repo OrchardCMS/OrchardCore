@@ -11,7 +11,7 @@ namespace OrchardCore.PublishLater;
 internal static class PublishLaterLocalizationSources
 {
     /// <summary>Gets the title of the job that publishes a scheduled content item.</summary>
-    public static readonly LocalizationSource JobTitle = LocalizationSource.Create("Publish Later", typeof(PublishLaterLocalizationSources));
+    public static readonly LocalizationSource JobTitle = LocalizationSource.Create("Publish later", typeof(PublishLaterLocalizationSources));
 
     /// <summary>Gets the description of the job that publishes a scheduled content item.</summary>
     public static readonly LocalizationSource JobDescription = LocalizationSource.Create("Publishes a content item whose scheduled publish date and time arrived.", typeof(PublishLaterLocalizationSources));

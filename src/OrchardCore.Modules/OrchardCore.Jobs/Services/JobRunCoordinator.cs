@@ -233,7 +233,7 @@ public sealed class JobRunCoordinator
 
         if (next is not null)
         {
-            _dispatcher.Dispatch(next.RunId);
+            _dispatcher.Dispatch(next.RunId, jobName: next.JobName);
         }
     }
 

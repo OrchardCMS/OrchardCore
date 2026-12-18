@@ -217,7 +217,7 @@ Runs execute in the background, so a long run neither delays a response nor hold
 
 - A run reads and writes data with the access of the user who published the pipeline. When this user no longer exists or is disabled, the run fails until the pipeline is published again.
 - One run of a pipeline executes at a time, so two runs don't deliver the same data at once. The other runs of the pipeline wait in the queue.
-- The runs of the pipelines count among the job runs a server executes at the same time for the tenant, 4 by default (the `MaxConcurrentRuns` setting of the [Jobs](../Jobs/README.md#configuration) feature). The other runs wait in the queue until one ends, or another server takes them.
+- A server executes at most 4 runs of the pipelines of the tenant at the same time by default (the `MaxConcurrentRuns` setting of the [Jobs](../Jobs/README.md#configuration) feature, which applies to the runs of each job). The other runs wait in the queue until one ends, or another server takes them.
 - A run records its progress every few seconds. A run whose server stops, such as when the site restarted, is marked as failed within a few minutes.
 - Cancelling a run stops it on whichever server executes it, within a few seconds.
 - A step that fails stops the run.

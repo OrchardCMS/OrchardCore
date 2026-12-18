@@ -9,8 +9,9 @@ using YesSql;
 namespace OrchardCore.DataPipelines.Jobs;
 
 /// <summary>
-/// Deletes the data pipeline runs older than <see cref="DataPipelineOptions.RunRetentionDays"/>, and queues again
-/// the runs that no job executes. It runs every hour, once whatever the number of servers.
+/// Deletes the data pipeline runs older than <see cref="DataPipelineOptions.RunRetentionDays"/>, queues again the
+/// runs that no job executes, and fails the runs that stopped reporting their progress and that no job executes. It
+/// runs every hour, once whatever the number of servers.
 /// </summary>
 public sealed class DataPipelineRunsCleanupJob : IJob
 {
@@ -23,6 +24,7 @@ public sealed class DataPipelineRunsCleanupJob : IJob
     private const int MaxBatches = 50;
 
     private static readonly TimeSpan _queueDelay = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan _staleAfter = TimeSpan.FromMinutes(10);
 
     private readonly ISession _session;
     private readonly IClock _clock;
@@ -65,6 +67,36 @@ public sealed class DataPipelineRunsCleanupJob : IJob
             await DataPipelineRunManager.EnqueueJobAsync(_jobManager, run);
             await _session.SaveAsync(run, cancellationToken: cancellationToken);
             requeued++;
+        }
+
+        // A run that stopped reporting its progress, and that no job executes anymore, stopped with its server, such
+        // as a run that was running before an upgrade.
+        var staleBefore = now - _staleAfter;
+        var runningStatus = nameof(DataPipelineRunStatus.Running);
+        var stale = await _session.Query<DataPipelineRun, DataPipelineRunIndex>(index => index.Status == runningStatus && index.HeartbeatUtc < staleBefore)
+            .Take(BatchSize)
+            .ListAsync(cancellationToken);
+
+        var failed = 0;
+
+        foreach (var run in stale)
+        {
+            if (!string.IsNullOrEmpty(run.JobRunId) && await _jobManager.GetAsync(run.JobRunId) is { IsCompleted: false })
+            {
+                continue;
+            }
+
+            run.Status = DataPipelineRunStatus.Failed;
+            run.CompletedUtc = now;
+            run.Error = "The run stopped unexpectedly, such as when the site restarted.";
+            await _session.SaveAsync(run, cancellationToken: cancellationToken);
+            DataPipelineRunNotifications.NotifyAfterCommit(run);
+            failed++;
+        }
+
+        if (failed > 0)
+        {
+            context.LogWarning($"{failed} runs that stopped reporting their progress were marked as failed.");
         }
 
         if (requeued > 0)

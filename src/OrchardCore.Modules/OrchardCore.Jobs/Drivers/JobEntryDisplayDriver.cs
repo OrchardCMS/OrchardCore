@@ -8,7 +8,7 @@ namespace OrchardCore.Jobs.Drivers;
 /// Builds the row of the jobs admin list. Each shape is placed in a zone of the row for the List layout, and in
 /// the zone of a column of <c>Jobs</c> for the Grid layout.
 /// </summary>
-public sealed class JobEntryDisplayDriver : DisplayDriver<JobEntry>
+internal sealed class JobEntryDisplayDriver : DisplayDriver<JobEntry>
 {
     public override Task<IDisplayResult> DisplayAsync(JobEntry entry, BuildDisplayContext context)
     {

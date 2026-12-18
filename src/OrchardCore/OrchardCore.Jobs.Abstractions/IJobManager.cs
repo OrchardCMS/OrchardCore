@@ -77,11 +77,11 @@ public interface IJobManager
     /// <param name="runId">The identifier of the run to run again.</param>
     /// <param name="triggeredBy">The name of the user who asks for it, if any.</param>
     /// <returns>The new run, or <see langword="null"/> when the run doesn't exist, didn't end, or its job is not
-    /// registered anymore.</returns>
+    /// registered anymore or can't be run from the admin (<see cref="JobDescriptor.CanRunManually"/>).</returns>
     Task<JobRun> RerunAsync(string runId, string triggeredBy = null);
 
     /// <summary>
-    /// Deletes a run that ended, and its child runs.
+    /// Deletes a run that ended, and its child runs. A child run is kept while its parent run didn't end.
     /// </summary>
     /// <param name="runId">The identifier of the run.</param>
     /// <returns><see langword="true"/> when the run exists and was deleted.</returns>

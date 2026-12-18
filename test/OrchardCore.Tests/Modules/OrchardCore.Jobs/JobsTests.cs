@@ -825,7 +825,9 @@ public sealed class JobsTests
         // Arrange
         using var context = await CreateContextAsync();
         var key = NewKey();
-        var runId = await EnqueueAsync(context, new TestJobParameters { Key = key }, request => request.Title = "Again");
+        string runId = null;
+        await context.UsingTenantScopeAsync(async scope => runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>()
+            .EnqueueAsync(TestJob.ManualName, new TestJobParameters { Key = key }, request => request.Title = "Again")).RunId);
         await WaitForRunAsync(context, runId);
 
         // Act
@@ -840,6 +842,24 @@ public sealed class JobsTests
         Assert.Equal(JobTriggers.Manual, rerun.Trigger);
         Assert.Equal("someone", rerun.TriggeredBy);
         Assert.Equal(2, TestJob.GetState(key).Executions);
+    }
+
+    [Fact]
+    public async Task Rerun_RunOfJobThatCantBeRunManually_IsRefused()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = key });
+        await WaitForRunAsync(context, runId);
+
+        // Act
+        JobRun rerun = null;
+        await context.UsingTenantScopeAsync(async scope => rerun = await scope.ServiceProvider.GetRequiredService<IJobManager>().RerunAsync(runId, "someone"));
+
+        // Assert
+        Assert.Null(rerun);
+        Assert.Equal(1, TestJob.GetState(key).Executions);
     }
 
     [Fact]

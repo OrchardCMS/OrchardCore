@@ -11,6 +11,7 @@ using OrchardCore.Deployment.Indexes;
 using OrchardCore.Deployment.Jobs;
 using OrchardCore.Deployment.Recipes;
 using OrchardCore.Deployment.Steps;
+using OrchardCore.Jobs;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.FileStorage;
 using OrchardCore.Modules;
@@ -74,5 +75,8 @@ public sealed class JobsStartup : StartupBase
             job.Title = DeploymentLocalizationSources.ImportJobTitle;
             job.Description = DeploymentLocalizationSources.ImportJobDescription;
         });
+
+        // Deletes the files of a package whose run ended without importing it.
+        services.AddScoped<IJobRunHandler, DeploymentImportJobRunHandler>();
     }
 }

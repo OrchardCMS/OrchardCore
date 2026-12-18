@@ -1,7 +1,7 @@
 @model JobRunIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="JobRuns" title="@T["Job Runs"]" />
+    <breadcrumb name="JobRuns" title="@T["Runs"]" />
 </zone>
 
 <form asp-action="Index" method="post" class="no-multisubmit bulk-select-list" data-checkbox-name="runIds" data-bulk-action-name="Options.BulkAction" data-selected-text="@T["selected"]" data-job-runs-states-url="@Url.Action("States")">

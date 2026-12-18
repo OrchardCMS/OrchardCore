@@ -7,8 +7,9 @@ namespace OrchardCore.Jobs;
 public sealed class JobExecutionOptions
 {
     /// <summary>
-    /// Gets or sets the number of runs of the tenant a server executes at the same time. The other runs wait,
-    /// queued, for one to end, or for another server.
+    /// Gets or sets the number of runs of each job of the tenant a server executes at the same time, so the long runs
+    /// of a job don't hold up the runs of the others. The other runs of the job wait, queued, for one to end, or for
+    /// another server.
     /// </summary>
     public int MaxConcurrentRuns { get; set; } = 4;
 

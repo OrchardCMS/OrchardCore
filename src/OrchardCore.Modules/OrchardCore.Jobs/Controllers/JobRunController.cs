@@ -208,7 +208,7 @@ public sealed class JobRunController : Controller
             var done = options.BulkAction switch
             {
                 JobRunBulkAction.Cancel => await _jobManager.CancelAsync(runId, User.Identity?.Name),
-                JobRunBulkAction.Rerun => await _jobManager.RerunAsync(runId, User.Identity?.Name) is not null,
+                JobRunBulkAction.Rerun => await RerunAsync(runId) is not null,
                 JobRunBulkAction.Delete => await _jobManager.DeleteAsync(runId),
                 _ => false,
             };
@@ -234,7 +234,7 @@ public sealed class JobRunController : Controller
 
         if (count < selected.Count)
         {
-            await _notifier.WarningAsync(H["Some of the selected runs were left as they are: a run that ended can't be canceled, and a run that didn't end can't be run again or deleted."]);
+            await _notifier.WarningAsync(H["Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, and a run that didn't end or whose parent run didn't end can't be deleted."]);
         }
 
         return RedirectToAction(nameof(Index), new RouteValueDictionary
@@ -335,11 +335,11 @@ public sealed class JobRunController : Controller
             return Forbid();
         }
 
-        var run = await _jobManager.RerunAsync(runId, User.Identity?.Name);
+        var run = await RerunAsync(runId);
 
         if (run is null)
         {
-            await _notifier.WarningAsync(H["The run can't be run again: it didn't end yet, or its job is not available anymore."]);
+            await _notifier.WarningAsync(H["The run can't be run again: it didn't end yet, or its job is not available anymore or can't be run from the admin."]);
 
             return RedirectToReturnUrlOrDetails(returnUrl, runId);
         }
@@ -364,7 +364,7 @@ public sealed class JobRunController : Controller
         }
         else
         {
-            await _notifier.WarningAsync(H["The run can't be deleted, as it didn't end yet. Cancel it first."]);
+            await _notifier.WarningAsync(H["The run can't be deleted while it, or its parent run, didn't end. Cancel it first."]);
 
             return RedirectToReturnUrlOrDetails(returnUrl, runId);
         }
@@ -376,6 +376,19 @@ public sealed class JobRunController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    // Runs a run again, when its job can be run from the admin by the user.
+    private async Task<JobRun> RerunAsync(string runId)
+    {
+        var existing = await _jobManager.GetAsync(runId);
+
+        if (existing is null || !await _authorizationService.CanRunJobAsync(User, _displayService.Find(existing.JobName)))
+        {
+            return null;
+        }
+
+        return await _jobManager.RerunAsync(runId, User.Identity?.Name);
     }
 
     private IActionResult ViewOrRefresh(object model)

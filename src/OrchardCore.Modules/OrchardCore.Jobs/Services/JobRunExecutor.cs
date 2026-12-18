@@ -1,3 +1,6 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -5,7 +8,9 @@ using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Modules;
+using OrchardCore.Users;
 using YesSql;
+using ISession = YesSql.ISession;
 
 namespace OrchardCore.Jobs.Services;
 
@@ -303,6 +308,14 @@ public sealed class JobRunExecutor
         {
             context.SetServiceProvider(scope.ServiceProvider);
 
+            // A run queued to execute as a user executes as that user, as it would in the request that queued it.
+            if (!string.IsNullOrEmpty(context.Run.RunAsUserId)
+                && scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext is { } httpContext
+                && await GetPrincipalAsync(scope.ServiceProvider, context.Run.RunAsUserId) is { } principal)
+            {
+                httpContext.User = principal;
+            }
+
             var job = (IJob)ActivatorUtilities.CreateInstance(scope.ServiceProvider, descriptor.JobType);
 
             try
@@ -321,6 +334,20 @@ public sealed class JobRunExecutor
                 }
             }
         });
+    }
+
+    // Builds the principal of a user, or returns null when the Users feature is disabled or the user doesn't exist.
+    private static async Task<ClaimsPrincipal> GetPrincipalAsync(IServiceProvider serviceProvider, string userId)
+    {
+        var userManager = serviceProvider.GetService<UserManager<IUser>>();
+        var claimsPrincipalFactory = serviceProvider.GetService<IUserClaimsPrincipalFactory<IUser>>();
+
+        if (userManager is null || claimsPrincipalFactory is null || await userManager.FindByIdAsync(userId) is not { } user)
+        {
+            return null;
+        }
+
+        return await claimsPrincipalFactory.CreateAsync(user);
     }
 
     // Tells the other servers this run still executes, saves what the job reported, and reads what was asked from
@@ -386,12 +413,8 @@ public sealed class JobRunExecutor
             failedChildren = children.Count(child => child.IsCompleted && child.Status != JobRunStatus.Succeeded);
         }
 
-        if (error is not null && !(canceled && error is OperationCanceledException))
-        {
-            _logger.LogError(error, "The run '{RunId}' of the job '{JobName}' failed on its attempt {Attempt} of {MaxAttempts}.", runId, started.JobName, started.Attempt, started.MaxAttempts);
-        }
-
         DateTime? retryUtc = null;
+        var canceledOnRequest = false;
 
         var (run, outcome) = await JobRunStore.UpdateAsync(runId, run =>
         {
@@ -402,6 +425,7 @@ public sealed class JobRunExecutor
             }
 
             retryUtc = null;
+            canceledOnRequest = false;
             context.Apply(run);
             run.HeartbeatUtc = now;
             run.DurationMilliseconds = durationMilliseconds;
@@ -434,8 +458,11 @@ public sealed class JobRunExecutor
                 return true;
             }
 
-            if (canceled && run.CancellationRequested)
+            // The cancellation was requested, which the job may have seen on its own before this server did, such as
+            // a data pipeline run whose cancellation is requested on the run of the pipeline.
+            if (run.CancellationRequested && (canceled || error is OperationCanceledException))
             {
+                canceledOnRequest = true;
                 run.Status = JobRunStatus.Canceled;
                 run.CompletedUtc = now;
                 run.Error = run.Superseded ? JobRunCoordinator.SupersededError : "The run was canceled.";
@@ -468,6 +495,11 @@ public sealed class JobRunExecutor
 
             return true;
         });
+
+        if (error is not null && !canceledOnRequest && !(canceled && error is OperationCanceledException))
+        {
+            _logger.LogError(error, "The run '{RunId}' of the job '{JobName}' failed on its attempt {Attempt} of {MaxAttempts}.", runId, started.JobName, started.Attempt, started.MaxAttempts);
+        }
 
         if (outcome != JobRunUpdateOutcome.Saved)
         {

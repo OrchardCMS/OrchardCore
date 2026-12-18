@@ -380,6 +380,7 @@ Find the feature by the name shown in **Tools > Features**. The categories are t
 | Feature | What it does | User Manual page |
 | --- | --- | --- |
 | **Background Tasks** (`OrchardCore.BackgroundTasks`) | Lets you see the site's scheduled background jobs, run them, turn them off and change their schedule, in Tools > Background Tasks. | [Background tasks](../settings/background-tasks.md) |
+| **Jobs** (`OrchardCore.Jobs`) | Runs work in the background once, even on several servers, and keeps the history of each run. Lets you follow, cancel and rerun the runs, run jobs, and schedule them, in Tools > Jobs. | [Jobs](../settings/jobs.md) |
 
 ### Theming
 

@@ -13,7 +13,7 @@ namespace OrchardCore.Jobs.Drivers;
 /// Builds the row of the runs admin list. Each shape is placed in a zone of the row for the List layout, and in
 /// the zone of a column of <c>JobRuns</c> for the Grid layout.
 /// </summary>
-public sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
+internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
 {
     private readonly JobDisplayService _displayService;
     private readonly IAuthorizationService _authorizationService;

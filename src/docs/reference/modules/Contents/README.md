@@ -709,7 +709,7 @@ Enable the feature, then configure it under **Configuration** → **Settings** �
 
 ### How it works
 
-The *Content Version Pruning* job has a daily schedule (`0 0 * * *`), and runs on a single server whatever their number. Its schedule is **disabled by default**; enable it under **Tools** → **Jobs** → **Schedules** in addition to enabling the feature and selecting content types. Each run is listed under **Tools** → **Jobs** → **Runs** with the number of versions it deleted. When it runs, it:
+The *Content version pruning* job has a daily schedule (`0 0 * * *`), and runs on a single server whatever their number. Its schedule is **disabled by default**; enable it under **Tools** → **Jobs** → **Schedules** in addition to enabling the feature and selecting content types. Each run is listed under **Tools** → **Jobs** → **Runs** with the number of versions it deleted. When it runs, it:
 
 1. Skips entirely if the **Disable** setting is on, or if no content types are selected.
 2. Computes a retention threshold of `now - RetentionDays`.

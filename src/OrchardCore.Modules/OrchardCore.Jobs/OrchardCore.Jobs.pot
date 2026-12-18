@@ -134,7 +134,7 @@ msgstr ""
 
 #: Controllers/JobRunController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobRunController"
-msgid "Some of the selected runs were left as they are: a run that ended can't be canceled, and a run that didn't end can't be run again or deleted."
+msgid "Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, and a run that didn't end or whose parent run didn't end can't be deleted."
 msgstr ""
 
 #: Controllers/JobRunController.cs
@@ -154,12 +154,12 @@ msgstr ""
 
 #: Controllers/JobRunController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobRunController"
-msgid "The run can't be deleted, as it didn't end yet. Cancel it first."
+msgid "The run can't be deleted while it, or its parent run, didn't end. Cancel it first."
 msgstr ""
 
 #: Controllers/JobRunController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobRunController"
-msgid "The run can't be run again: it didn't end yet, or its job is not available anymore."
+msgid "The run can't be run again: it didn't end yet, or its job is not available anymore or can't be run from the admin."
 msgstr ""
 
 #: Controllers/JobRunController.cs
@@ -315,7 +315,7 @@ msgstr ""
 
 #: Views/Job/RunWith.cshtml
 msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "Run with Parameters"
+msgid "Run with parameters"
 msgstr ""
 
 #: Views/Job/RunWith.cshtml
@@ -480,11 +480,6 @@ msgstr ""
 
 #: Views/JobRun/Details.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Details"
-msgid "Job Runs"
-msgstr ""
-
-#: Views/JobRun/Details.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobRun.Details"
 msgid "Last report"
 msgstr ""
 
@@ -545,6 +540,11 @@ msgstr ""
 #: Views/JobRun/Details.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Details"
 msgid "Run again"
+msgstr ""
+
+#: Views/JobRun/Details.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRun.Details"
+msgid "Runs"
 msgstr ""
 
 #: Views/JobRun/Details.cshtml
@@ -635,7 +635,7 @@ msgstr ""
 
 #: Views/JobRun/Index.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Index"
-msgid "Job Runs"
+msgid "Runs"
 msgstr ""
 
 #: Views/JobRun/Index.cshtml
@@ -791,7 +791,7 @@ msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Add Schedule"
+msgid "Add schedule"
 msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
@@ -801,7 +801,7 @@ msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Edit Schedule"
+msgid "Edit schedule"
 msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
@@ -812,11 +812,6 @@ msgstr ""
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
 msgid "Job"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Job Schedules"
 msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
@@ -837,6 +832,11 @@ msgstr ""
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
 msgid "Schedule"
+msgstr ""
+
+#: Views/JobSchedule/Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
+msgid "Schedules"
 msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
@@ -886,17 +886,12 @@ msgstr ""
 
 #: Views/JobSchedule/Index.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Index"
-msgid "Add Schedule"
+msgid "Add schedule"
 msgstr ""
 
 #: Views/JobSchedule/Index.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Index"
 msgid "Job"
-msgstr ""
-
-#: Views/JobSchedule/Index.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Index"
-msgid "Job Schedules"
 msgstr ""
 
 #: Views/JobSchedule/Index.cshtml
@@ -917,6 +912,11 @@ msgstr ""
 #: Views/JobSchedule/Index.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Index"
 msgid "Schedule"
+msgstr ""
+
+#: Views/JobSchedule/Index.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobSchedule.Index"
+msgid "Schedules"
 msgstr ""
 
 #: Views/JobSchedule.Job.SummaryAdmin.cshtml

@@ -12,7 +12,7 @@ namespace OrchardCore.Jobs.Drivers;
 /// Builds the row of the schedules admin list. Each shape is placed in a zone of the row for the List layout, and
 /// in the zone of a column of <c>JobSchedules</c> for the Grid layout.
 /// </summary>
-public sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
+internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
 {
     private readonly JobDisplayService _displayService;
     private readonly IAuthorizationService _authorizationService;

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
@@ -103,7 +104,7 @@ public sealed class JobManager : IJobManager
                     return true;
                 });
 
-                Dispatch(existing.RunId, dueUtc);
+                Dispatch(existing.RunId, dueUtc, descriptor.Name);
 
                 return replaced ?? existing;
             }
@@ -117,6 +118,7 @@ public sealed class JobManager : IJobManager
             Status = JobRunStatus.Queued,
             Trigger = request.Trigger ?? JobTriggers.Code,
             TriggeredBy = request.TriggeredBy ?? GetCurrentUserName(),
+            RunAsUserId = request.RunAsUser ? GetCurrentUserId() : null,
             CorrelationId = request.CorrelationId,
             DeduplicationKey = request.DeduplicationKey,
             ConcurrencyKey = request.ConcurrencyKey,
@@ -134,7 +136,7 @@ public sealed class JobManager : IJobManager
 
         await _session.SaveAsync(run, collection: JobRun.Collection);
 
-        Dispatch(run.RunId, run.DueUtc);
+        Dispatch(run.RunId, run.DueUtc, descriptor.Name);
 
         return run;
     }
@@ -208,7 +210,9 @@ public sealed class JobManager : IJobManager
     {
         var run = await GetAsync(runId);
 
-        if (run is null || !run.IsCompleted || _jobOptions.Find(run.JobName) is null)
+        // Only the runs of a job that can be run from the admin are run again: the others only make sense with the
+        // parameters their module queues them with, and may need more than managing the jobs.
+        if (run is null || !run.IsCompleted || _jobOptions.Find(run.JobName) is not { CanRunManually: true })
         {
             return null;
         }
@@ -223,6 +227,7 @@ public sealed class JobManager : IJobManager
             request.CancelInProgress = run.CancelInProgress;
             request.MaxAttempts = run.MaxAttempts;
             request.RequireCurrentNode = run.RequiredNodeId is not null;
+            request.RunAsUser = run.RunAsUserId is not null;
         });
     }
 
@@ -232,6 +237,12 @@ public sealed class JobManager : IJobManager
         var run = await GetAsync(runId);
 
         if (run is null || !run.IsCompleted)
+        {
+            return false;
+        }
+
+        // A child run is kept while its parent didn't end, as the parent tells from its child runs how its work went.
+        if (!string.IsNullOrEmpty(run.ParentRunId) && await GetAsync(run.ParentRunId) is { IsCompleted: false })
         {
             return false;
         }
@@ -248,11 +259,11 @@ public sealed class JobManager : IJobManager
     }
 
     // Starts the run on this server once the current scope committed it. Another server starts it otherwise.
-    private static void Dispatch(string runId, DateTime dueUtc)
+    private static void Dispatch(string runId, DateTime dueUtc, string jobName)
     {
         ShellScope.AddDeferredTask(scope =>
         {
-            scope.ServiceProvider.GetRequiredService<JobRunDispatcher>().Dispatch(runId, dueUtc);
+            scope.ServiceProvider.GetRequiredService<JobRunDispatcher>().Dispatch(runId, dueUtc, jobName);
 
             return Task.CompletedTask;
         });
@@ -269,6 +280,18 @@ public sealed class JobManager : IJobManager
         }
 
         return httpContext.User?.Identity?.Name;
+    }
+
+    private string GetCurrentUserId()
+    {
+        var httpContext = _httpContextAccessor.HttpContext;
+
+        if (httpContext is null || httpContext.Items.ContainsKey("IsBackground"))
+        {
+            return null;
+        }
+
+        return httpContext.User?.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
     private static JsonObject ToJsonObject(object parameters)

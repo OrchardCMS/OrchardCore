@@ -8,7 +8,7 @@ msgstr ""
 
 #: PublishLaterLocalizationSources.cs
 msgctxt "OrchardCore.PublishLater.PublishLaterLocalizationSources"
-msgid "Publish Later"
+msgid "Publish later"
 msgstr ""
 
 #: PublishLaterLocalizationSources.cs

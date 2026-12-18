@@ -15,4 +15,10 @@ public sealed class JobsState
     /// they are only checked again when it changes.
     /// </summary>
     public string SiteTimeZoneId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of the waiting runs to skip the next time they are checked, so that each check looks
+    /// at the next batch of them.
+    /// </summary>
+    public int WaitingRunsOffset { get; set; }
 }

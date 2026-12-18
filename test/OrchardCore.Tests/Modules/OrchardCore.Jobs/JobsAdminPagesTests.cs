@@ -141,7 +141,7 @@ public sealed class JobsAdminPagesTests
         using var document = await GetPageAsync(context, $"Admin/Jobs/RunWith/{TestJob.ManualName}");
 
         // Assert
-        Assert.Equal("Run with Parameters", document.QuerySelector("h1.oc-breadcrumb-title").TextContent.Trim());
+        Assert.Equal("Run with parameters", document.QuerySelector("h1.oc-breadcrumb-title").TextContent.Trim());
         Assert.Equal(TestJob.ManualName, document.QuerySelector("input#JobTitle").GetAttribute("value"));
     }
 

@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NCrontab;
+using NodaTime;
 using OrchardCore.Entities;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Jobs.Indexes;
@@ -9,6 +10,7 @@ using OrchardCore.Jobs.Models;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 using YesSql;
+using IClock = OrchardCore.Modules.IClock;
 using IIdGenerator = OrchardCore.Entities.IIdGenerator;
 using ISession = YesSql.ISession;
 
@@ -19,6 +21,9 @@ namespace OrchardCore.Jobs.Services;
 /// </summary>
 public sealed class JobScheduleManager : IJobScheduleManager
 {
+    // The largest change of the clocks of a time zone, such as for daylight saving time, in hours.
+    private const int MaxClockChangeHours = 3;
+
     private readonly ISession _session;
     private readonly IIdGenerator _idGenerator;
     private readonly IClock _clock;
@@ -172,7 +177,23 @@ public sealed class JobScheduleManager : IJobScheduleManager
         return GetNextOccurrence(cron, await GetTimeZoneAsync(timeZoneId), afterUtc);
     }
 
-    private DateTime? GetNextOccurrence(string cron, ITimeZone timeZone, DateTime afterUtc)
+    private static DateTime? GetNextOccurrence(string cron, ITimeZone timeZone, DateTime afterUtc)
+    {
+        return GetNextOccurrence(cron, DateTimeZoneProviders.Tzdb.GetZoneOrNull(timeZone.TimeZoneId) ?? DateTimeZone.Utc, afterUtc);
+    }
+
+    /// <summary>
+    /// Gets the occurrence of a cron expression that follows a date, in UTC, for an expression that applies to the
+    /// local time of a time zone. A local time skipped when the clocks go forward occurs once they did, shifted by
+    /// the length of the gap. A local time that occurs twice when the clocks go back occurs once, the first time,
+    /// unless the expression also occurs an hour earlier, as one that occurs every minute or every hour, which keeps
+    /// occurring while the clocks repeat the hour.
+    /// </summary>
+    /// <param name="cron">The cron expression.</param>
+    /// <param name="zone">The time zone the expression applies to.</param>
+    /// <param name="afterUtc">The date the occurrence follows, in UTC.</param>
+    /// <returns>The occurrence, or <see langword="null"/> when the expression is not valid or never occurs.</returns>
+    internal static DateTime? GetNextOccurrence(string cron, DateTimeZone zone, DateTime afterUtc)
     {
         var schedule = string.IsNullOrWhiteSpace(cron) ? null : CrontabSchedule.TryParse(cron);
 
@@ -181,24 +202,45 @@ public sealed class JobScheduleManager : IJobScheduleManager
             return null;
         }
 
-        var localAfter = _clock.ConvertToTimeZone(afterUtc, timeZone).DateTime;
-        var localNext = schedule.GetNextOccurrence(localAfter);
+        var after = Instant.FromDateTimeUtc(DateTime.SpecifyKind(afterUtc, DateTimeKind.Utc));
 
-        // No occurrence was found before the maximum date, which can't be converted to another time zone.
-        if (localNext == DateTime.MaxValue)
+        // The local times that follow the date can be earlier than its own local time, when the clocks go back: the
+        // search starts a few hours before, which covers any change of the clocks, and keeps the first instant after
+        // the date. The local times are found in order, and so are the first instants they denote.
+        var localStart = after.InZone(zone).LocalDateTime.ToDateTimeUnspecified().AddHours(-MaxClockChangeHours);
+        Instant? next = null;
+
+        foreach (var localOccurrence in schedule.GetNextOccurrences(localStart, DateTime.MaxValue))
         {
-            return null;
+            var local = LocalDateTime.FromDateTime(localOccurrence);
+            var mapping = zone.MapLocal(local);
+
+            // A local time skipped when the clocks go forward is shifted by the length of the gap.
+            var first = mapping.Count == 0 ? local.InZoneLeniently(zone).ToInstant() : mapping.First().ToInstant();
+
+            if (next is not null && first > next)
+            {
+                break;
+            }
+
+            var candidate = first > after || mapping.Count < 2 || !OccursAnHourEarlier(schedule, localOccurrence)
+                ? first
+                : mapping.Last().ToInstant();
+
+            if (candidate > after && (next is null || candidate < next))
+            {
+                next = candidate;
+            }
         }
 
-        // The offset depends on the instant, so it is first approximated with the offset at the local time read as UTC.
-        var offset = _clock.ConvertToTimeZone(DateTime.SpecifyKind(localNext, DateTimeKind.Utc), timeZone).Offset;
-        var next = DateTime.SpecifyKind(localNext - offset, DateTimeKind.Utc);
+        return next?.ToDateTimeUtc();
 
-        offset = _clock.ConvertToTimeZone(next, timeZone).Offset;
-        next = DateTime.SpecifyKind(localNext - offset, DateTimeKind.Utc);
+        static bool OccursAnHourEarlier(CrontabSchedule schedule, DateTime localOccurrence)
+        {
+            var earlier = localOccurrence.AddHours(-1);
 
-        // A time that occurs twice when the clocks go back must not be found again.
-        return next > afterUtc ? next : afterUtc.AddMinutes(1);
+            return schedule.GetNextOccurrence(earlier.AddMinutes(-1)) == earlier;
+        }
     }
 
     private async Task SetNextOccurrenceAsync(JobSchedule schedule, DateTime afterUtc)

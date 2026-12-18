@@ -7,6 +7,7 @@ using OrchardCore.Jobs.Models;
 using OrchardCore.Jobs.Services;
 using OrchardCore.Modules;
 using YesSql;
+using YesSql.Services;
 
 namespace OrchardCore.Jobs.BackgroundTasks;
 
@@ -41,6 +42,7 @@ public sealed class JobsBackgroundTask : IBackgroundTask
         var scheduleManager = serviceProvider.GetRequiredService<JobScheduleManager>();
         var state = serviceProvider.GetRequiredService<JobsState>();
         var options = serviceProvider.GetRequiredService<IOptions<JobExecutionOptions>>().Value;
+        var jobOptions = serviceProvider.GetRequiredService<IOptions<JobOptions>>().Value;
         var nodeId = serviceProvider.GetRequiredService<IOptions<NodeOptions>>().Value.Id;
         var logger = serviceProvider.GetRequiredService<ILogger<JobsBackgroundTask>>();
 
@@ -61,33 +63,62 @@ public sealed class JobsBackgroundTask : IBackgroundTask
         var running = nameof(JobRunStatus.Running);
         var waiting = nameof(JobRunStatus.Waiting);
 
+        // A run misses several heartbeats before it is considered abandoned, whatever their interval: a run can
+        // still execute in the previous context of a tenant that was reloaded, which this context doesn't track.
+        var missedHeartbeats = options.HeartbeatInterval * 3;
+        var staleBefore = now - (options.AbandonedAfter > missedHeartbeats ? options.AbandonedAfter : missedHeartbeats);
+
         // Runs normally start when the request that queued them ends; start the ones that are due since, or soon.
-        var dueBefore = now.AddMinutes(1);
-        var due = await session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore, collection: JobRun.Collection)
+        // Only the runs this server can take are looked at, so the ones it can't don't fill the batch: the runs of
+        // the jobs that are registered, that no server must execute or this one must, and whose concurrency key is
+        // not the one of a running run, which starts the next run of its key when it ends.
+        var jobNames = jobOptions.Jobs.Keys.Select(name => JobRunIndexProvider.Truncate(name, JobRunIndex.MaxJobNameLength)).ToArray();
+
+        if (jobNames.Length > 0)
+        {
+            var runningKeys = (await session.QueryIndex<JobRunIndex>(index => index.Status == running && index.ConcurrencyKey != null, collection: JobRun.Collection)
+                .ListAsync(cancellationToken))
+                .Select(index => index.ConcurrencyKey)
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+
+            var dueBefore = now.AddMinutes(1);
+            var dueQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore && index.JobName.IsIn(jobNames)
+                && (index.RequiredNodeId == null || index.RequiredNodeId == nodeId), collection: JobRun.Collection);
+
+            if (runningKeys.Length > 0)
+            {
+                dueQuery = dueQuery.Where(index => index.ConcurrencyKey == null || index.ConcurrencyKey.IsNotIn(runningKeys));
+            }
+
+            foreach (var run in await dueQuery.OrderBy(index => index.DueUtc).Take(BatchSize).ListAsync(cancellationToken))
+            {
+                dispatcher.Dispatch(run.RunId, run.DueUtc, run.JobName);
+            }
+        }
+
+        // A run that only another server may execute, and that it didn't execute for a long time, fails when that
+        // server shows no sign of life: it stopped. A server that is alive reports on the runs it executes, which
+        // are the ones a run of the same server waits for.
+        var pinnedBefore = now - (options.AbandonedAfter * 3);
+        var pinned = await session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.RequiredNodeId != null && index.RequiredNodeId != nodeId && index.DueUtc < pinnedBefore, collection: JobRun.Collection)
             .OrderBy(index => index.DueUtc)
             .Take(BatchSize)
             .ListAsync(cancellationToken);
 
-        var pinnedBefore = now - (options.AbandonedAfter * 3);
-
-        foreach (var run in due)
+        foreach (var run in pinned)
         {
-            if (run.RequiredNodeId is null || run.RequiredNodeId == nodeId)
+            var requiredNodeId = run.RequiredNodeId;
+            var isAlive = await session.QueryIndex<JobRunIndex>(index => index.Status == running && index.NodeId == requiredNodeId && index.HeartbeatUtc >= staleBefore, collection: JobRun.Collection)
+                .FirstOrDefaultAsync(cancellationToken) is not null;
+
+            if (!isAlive)
             {
-                dispatcher.Dispatch(run.RunId, run.DueUtc);
-            }
-            else if (run.DueUtc < pinnedBefore)
-            {
-                // Only its server may execute it, and it didn't: it stopped.
                 await FailPinnedAsync(run.RunId);
             }
         }
 
         // A run that stopped reporting was abandoned by its server, such as when it restarted.
-        // A run misses several heartbeats before it is considered abandoned, whatever their interval: a run can
-        // still execute in the previous context of a tenant that was reloaded, which this context doesn't track.
-        var missedHeartbeats = options.HeartbeatInterval * 3;
-        var staleBefore = now - (options.AbandonedAfter > missedHeartbeats ? options.AbandonedAfter : missedHeartbeats);
         var orphanedBefore = now - (_orphanedAfter > missedHeartbeats ? _orphanedAfter : missedHeartbeats);
         var stale = await session.QueryIndex<JobRunIndex>(index => index.Status == running && (index.HeartbeatUtc < staleBefore || (index.NodeId == nodeId && index.HeartbeatUtc < orphanedBefore)), collection: JobRun.Collection)
             .Take(BatchSize)
@@ -103,10 +134,15 @@ public sealed class JobsBackgroundTask : IBackgroundTask
             await AbandonAsync(run.RunId);
         }
 
-        // A run completes with its last child run; check the ones whose child runs ended at the same time.
-        var waitingRuns = await session.QueryIndex<JobRunIndex>(index => index.Status == waiting, collection: JobRun.Collection)
+        // A run completes with its last child run; check the ones whose child runs ended at the same time. The
+        // waiting runs are checked a batch at a time, the next batch each time, so that all of them are checked.
+        var waitingRuns = (await session.QueryIndex<JobRunIndex>(index => index.Status == waiting, collection: JobRun.Collection)
+            .OrderBy(index => index.DocumentId)
+            .Skip(state.WaitingRunsOffset)
             .Take(BatchSize)
-            .ListAsync(cancellationToken);
+            .ListAsync(cancellationToken)).ToList();
+
+        state.WaitingRunsOffset = waitingRuns.Count < BatchSize ? 0 : state.WaitingRunsOffset + BatchSize;
 
         foreach (var run in waitingRuns)
         {
@@ -120,8 +156,23 @@ public sealed class JobsBackgroundTask : IBackgroundTask
                 .Take(100)
                 .ListAsync(cancellationToken);
 
+            // A child run is kept while its parent didn't end, as the parent tells from its child runs how its work
+            // went.
+            var parentIds = old.Select(run => run.ParentRunId).Where(parentRunId => !string.IsNullOrEmpty(parentRunId)).Distinct(StringComparer.Ordinal).ToArray();
+            var activeParentIds = parentIds.Length == 0
+                ? []
+                : (await session.QueryIndex<JobRunIndex>(index => index.RunId.IsIn(parentIds) && index.CompletedUtc == null, collection: JobRun.Collection)
+                    .ListAsync(cancellationToken))
+                    .Select(index => index.RunId)
+                    .ToHashSet(StringComparer.Ordinal);
+
             foreach (var run in old)
             {
+                if (run.ParentRunId is not null && activeParentIds.Contains(run.ParentRunId))
+                {
+                    continue;
+                }
+
                 session.Delete(run, collection: JobRun.Collection);
             }
         }
@@ -179,7 +230,7 @@ public sealed class JobsBackgroundTask : IBackgroundTask
 
             if (requeued)
             {
-                dispatcher.Dispatch(runId);
+                dispatcher.Dispatch(runId, jobName: run.JobName);
             }
             else
             {

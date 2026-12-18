@@ -1,8 +1,8 @@
 @model JobScheduleEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="JobSchedulesEdit" title="@(Model.IsNew ? T["Add Schedule"] : T["Edit Schedule"])">
-        <breadcrumb-item id="JobSchedules" action="Index" controller="JobSchedule" area="OrchardCore.Jobs" permission="@JobsPermissions.ViewJobs.Name">@T["Job Schedules"]</breadcrumb-item>
+    <breadcrumb name="JobSchedulesEdit" title="@(Model.IsNew ? T["Add schedule"] : T["Edit schedule"])">
+        <breadcrumb-item id="JobSchedules" action="Index" controller="JobSchedule" area="OrchardCore.Jobs" permission="@JobsPermissions.ViewJobs.Name">@T["Schedules"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -10,7 +10,14 @@
 <form asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-scheduleId="@Model.ScheduleId" method="post" class="no-multisubmit">
 
     <div class="ocat-wrapper" asp-validation-class-for="JobName">
-        <label asp-for="JobName" class="ocat-label @(Model.IsNew ? "ocat-label-required" : null)">@T["Job"]</label>
+        @if (Model.IsNew)
+        {
+            <label asp-for="JobName" class="ocat-label ocat-label-required">@T["Job"]</label>
+        }
+        else
+        {
+            <span class="ocat-label">@T["Job"]</span>
+        }
         <div class="ocat-end">
             @if (Model.IsNew)
             {
@@ -22,7 +29,7 @@
             }
             else
             {
-                <input type="text" class="form-control-plaintext" readonly value="@Model.Jobs.FirstOrDefault()?.Text" />
+                <span class="form-control-plaintext">@Model.Jobs.FirstOrDefault()?.Text</span>
             }
         </div>
     </div>
@@ -73,10 +80,8 @@
         </div>
     </div>
 
-    <div class="ocat-wrapper">
-        <div class="ocat-end-offset">
-            <button class="btn btn-primary save" type="submit">@T["Save"]</button>
-            <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
-        </div>
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
     </div>
 </form>

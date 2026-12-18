@@ -1,7 +1,9 @@
+using System.Text.Json;
 using Microsoft.Extensions.FileProviders;
 using OrchardCore.Deployment.Services;
 using OrchardCore.FileStorage;
 using OrchardCore.Jobs;
+using OrchardCore.Jobs.Models;
 using OrchardCore.Recipes.Models;
 
 namespace OrchardCore.Deployment.Jobs;
@@ -40,15 +42,8 @@ public sealed class DeploymentImportJob : IJob
 
     public async Task ExecuteAsync(JobExecutionContext context, CancellationToken cancellationToken)
     {
-        var parameters = context.GetParameters<DeploymentImportJobParameters>();
-        var folder = string.IsNullOrEmpty(parameters.Folder) ? null : Path.GetFullPath(parameters.Folder);
-        var root = Path.GetFullPath(_tempDirectoryProvider.GetRootDirectory());
-
-        // Only a folder of the temporary files of the tenant is imported, and deleted.
-        if (folder is null || !folder.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.Ordinal))
-        {
-            throw new InvalidOperationException("The folder of the deployment package is not a temporary folder of the tenant.");
-        }
+        var folder = GetFolder(context.GetParameters<DeploymentImportJobParameters>().Folder, _tempDirectoryProvider)
+            ?? throw new InvalidOperationException("The folder of the deployment package is not a temporary folder of the tenant.");
 
         try
         {
@@ -77,10 +72,54 @@ public sealed class DeploymentImportJob : IJob
         }
         finally
         {
-            if (Directory.Exists(folder))
-            {
-                Directory.Delete(folder, recursive: true);
-            }
+            DeleteFolder(folder);
         }
+    }
+
+    /// <summary>
+    /// Gets the full path of the folder of a deployment package, when it is a folder of the temporary files of the
+    /// tenant: only such a folder is imported, and deleted.
+    /// </summary>
+    internal static string GetFolder(string path, ITempDirectoryProvider tempDirectoryProvider)
+    {
+        var folder = string.IsNullOrEmpty(path) ? null : Path.GetFullPath(path);
+        var root = Path.GetFullPath(tempDirectoryProvider.GetRootDirectory());
+
+        return folder is not null && folder.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.Ordinal)
+            ? folder
+            : null;
+    }
+
+    internal static void DeleteFolder(string folder)
+    {
+        if (folder is not null && Directory.Exists(folder))
+        {
+            Directory.Delete(folder, recursive: true);
+        }
+    }
+}
+
+/// <summary>
+/// Deletes the files of a deployment package whose run ended without importing it, such as a run canceled before it
+/// started: the job deletes them when it executes. The files are on the server that received the package, which is
+/// the one that executes the run, and that ends it when it is canceled from it.
+/// </summary>
+internal sealed class DeploymentImportJobRunHandler : IJobRunHandler
+{
+    private readonly ITempDirectoryProvider _tempDirectoryProvider;
+
+    public DeploymentImportJobRunHandler(ITempDirectoryProvider tempDirectoryProvider)
+    {
+        _tempDirectoryProvider = tempDirectoryProvider;
+    }
+
+    public Task CompletedAsync(JobRun run)
+    {
+        if (run.JobName == DeploymentImportJob.Name && run.Parameters?.Deserialize<DeploymentImportJobParameters>(JOptions.Default) is { } parameters)
+        {
+            DeploymentImportJob.DeleteFolder(DeploymentImportJob.GetFolder(parameters.Folder, _tempDirectoryProvider));
+        }
+
+        return Task.CompletedTask;
     }
 }

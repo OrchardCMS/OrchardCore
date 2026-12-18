@@ -1,7 +1,7 @@
 @model JobRunNowViewModel
 
 <zone Name="Title">
-    <breadcrumb name="JobsRunWith" title="@T["Run with Parameters"]">
+    <breadcrumb name="JobsRunWith" title="@T["Run with parameters"]">
         <breadcrumb-item id="Jobs" action="Index" controller="Job" area="OrchardCore.Jobs" permission="@JobsPermissions.ViewJobs.Name">@T["Jobs"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -39,10 +39,8 @@
         </div>
     </div>
 
-    <div class="ocat-wrapper">
-        <div class="ocat-end-offset">
-            <button class="btn btn-primary save" type="submit">@T["Run"]</button>
-            <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
-        </div>
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@T["Cancel"]</a>
+        <button class="btn btn-primary save" type="submit">@T["Run"]</button>
     </div>
 </form>

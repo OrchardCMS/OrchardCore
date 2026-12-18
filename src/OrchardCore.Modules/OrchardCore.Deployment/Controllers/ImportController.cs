@@ -134,6 +134,9 @@ public sealed class ImportController : Controller
                         request.Title = Path.GetFileName(importedPackage.FileName);
                         request.Trigger = JobTriggers.Manual;
                         request.RequireCurrentNode = true;
+
+                        // As in the request, the package is imported by the user who uploaded it.
+                        request.RunAsUser = true;
                     });
 
                     // The run deletes the files of the package when it ends.

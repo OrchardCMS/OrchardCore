@@ -209,12 +209,12 @@ msgstr ""
 
 #: IndexingJobsLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
-msgid "Content Indexing"
+msgid "Content indexing"
 msgstr ""
 
 #: IndexingJobsLocalizationSources.cs
 msgctxt "OrchardCore.Indexing.IndexingJobsLocalizationSources"
-msgid "Index Synchronization"
+msgid "Index synchronization"
 msgstr ""
 
 #: IndexingJobsLocalizationSources.cs

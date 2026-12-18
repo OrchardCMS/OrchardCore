@@ -148,6 +148,11 @@ public sealed class JobController : Controller
             return NotFound();
         }
 
+        if (!await _authorizationService.CanRunJobAsync(User, job))
+        {
+            return Forbid();
+        }
+
         var run = await _jobManager.EnqueueAsync(job.Name, null, request =>
         {
             request.Trigger = JobTriggers.Manual;
@@ -181,6 +186,11 @@ public sealed class JobController : Controller
             return NotFound();
         }
 
+        if (!await _authorizationService.CanRunJobAsync(User, job))
+        {
+            return Forbid();
+        }
+
         return View(new JobRunNowViewModel
         {
             Name = job.Name,
@@ -202,6 +212,11 @@ public sealed class JobController : Controller
         if (job is null || !job.CanRunManually)
         {
             return NotFound();
+        }
+
+        if (!await _authorizationService.CanRunJobAsync(User, job))
+        {
+            return Forbid();
         }
 
         JsonObject parameters = null;

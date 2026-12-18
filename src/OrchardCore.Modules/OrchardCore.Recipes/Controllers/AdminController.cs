@@ -149,6 +149,9 @@ public sealed class AdminController : Controller
                 request.Title = recipe.DisplayName;
                 request.Trigger = JobTriggers.Manual;
                 request.DeduplicationKey = $"{basePath}/{fileName}";
+
+                // As in the request, the recipe is run by the user who asked for it.
+                request.RunAsUser = true;
             });
 
             await _notifier.SuccessAsync(H["The recipe '{0}' runs in the background. <a href=\"{1}\">View its run</a>.", recipe.DisplayName, Url.Action("Details", "JobRun", new { area = "OrchardCore.Jobs", runId = run.RunId })]);

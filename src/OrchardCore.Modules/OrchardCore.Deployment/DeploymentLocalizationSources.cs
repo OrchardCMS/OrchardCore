@@ -26,7 +26,7 @@ internal static class DeploymentLocalizationSources
     public static readonly LocalizationSource RecipeFile = LocalizationSource.Create("Recipe File", typeof(DeploymentLocalizationSources));
 
     /// <summary>Gets the title of the job that imports a deployment package.</summary>
-    public static readonly LocalizationSource ImportJobTitle = LocalizationSource.Create("Deployment Package Import", typeof(DeploymentLocalizationSources));
+    public static readonly LocalizationSource ImportJobTitle = LocalizationSource.Create("Deployment package import", typeof(DeploymentLocalizationSources));
 
     /// <summary>Gets the description of the job that imports a deployment package.</summary>
     public static readonly LocalizationSource ImportJobDescription = LocalizationSource.Create("Imports a deployment package uploaded from the admin.", typeof(DeploymentLocalizationSources));

@@ -76,6 +76,25 @@ public sealed class JobDisplayService
     /// <returns>The signature of the run.</returns>
     public static string GetSignature(JobRun run)
     {
-        return FormattableString.Invariant($"{run.Status}|{run.Attempt}|{run.Progress}|{run.ProgressMessage?.GetHashCode()}|{run.Log.Count}|{run.CancellationRequested}|{run.DueUtc.Ticks}");
+        return FormattableString.Invariant($"{run.Status}|{run.Attempt}|{run.Progress}|{GetStableHash(run.ProgressMessage)}|{run.Log.Count}|{run.CancellationRequested}|{run.DueUtc.Ticks}");
+    }
+
+    // The hash of a string that is the same on every server and in every process, unlike string.GetHashCode().
+    private static uint? GetStableHash(string value)
+    {
+        if (value is null)
+        {
+            return null;
+        }
+
+        // FNV-1a.
+        var hash = 2166136261u;
+
+        foreach (var character in value)
+        {
+            hash = unchecked((hash ^ character) * 16777619u);
+        }
+
+        return hash;
     }
 }

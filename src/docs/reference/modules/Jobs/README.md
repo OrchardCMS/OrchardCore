@@ -36,7 +36,7 @@ After enabling the **Jobs** feature, the admin has three pages under **Tools →
 | Failed | The run failed on its last attempt, its server stopped while executing it, or one of its child runs didn't succeed. |
 | Canceled | The run was canceled before it completed. |
 
-The page of a run shows its timeline, its attempts, its server, its parameters, its result, its log, its error, and its child runs. The details of the exception that failed a run, such as its stack trace, are only shown with the **Manage jobs** permission. From there, a run that didn't end can be **canceled**, and a run that ended can be **run again**, which queues a new run with the same parameters and opens it, or **deleted**. From the list of runs, **Run again** stays on the list, where the new run shows up.
+The page of a run shows its timeline, its attempts, its server, its parameters, its result, its log, its error, and its child runs. The details of the exception that failed a run, such as its stack trace, are only shown with the **Manage jobs** permission. From there, a run that didn't end can be **canceled**, and a run that ended can be **run again** when its job can be run from the admin, which queues a new run with the same parameters and opens it, or **deleted**, unless it is a child run whose parent run didn't end. From the list of runs, **Run again** stays on the list, where the new run shows up.
 
 The list and the page of a run stay up to date while they are visible, without reloading the page. They show the same from any server, as the runs are read from the database.
 
@@ -104,7 +104,7 @@ The following configuration values can be customized, for all tenants or per ten
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| `MaxConcurrentRuns` | `4` | The number of runs of a tenant a server executes at the same time. The other runs wait, queued, for one to end, or for another server. |
+| `MaxConcurrentRuns` | `4` | The number of runs of each job of a tenant a server executes at the same time, so the long runs of a job don't hold up the runs of the others. The other runs of the job wait, queued, for one to end, or for another server. |
 | `MaxConcurrentRunsPerServer` | `0` | The number of runs a server executes at the same time for all its tenants. `0` doesn't limit them. Set it in the application configuration, as the value of the first tenant that executes a run applies. |
 | `HeartbeatSeconds` | `10` | How often a server reports that a run is still executing, and saves its progress and its log. A cancellation requested from another server is seen at that time. |
 | `AbandonedAfterMinutes` | `5` | The time after which a running run that stopped reporting is considered abandoned by its server. |
@@ -189,6 +189,7 @@ The job is not added to the service container, and keeps no state between runs. 
 | `Schedule` | | The cron expression of the schedule the job declares. |
 | `ScheduleEnabled` | `true` | Whether the declared schedule is created enabled. |
 | `AllowManualRun` | `false` | Whether the job can be run and scheduled from the admin, and run by a workflow. A job that declares a schedule always can. |
+| `Permission` | `null` | The permission a user needs, in addition to **Manage jobs**, to run the job from the admin, schedule it, or run one of its runs again, such as **Execute workflows** for the **Run workflow** job. |
 | `KeepSucceededRuns` | `true` | Whether the runs that succeeded are kept. Turn it off for a job that runs very often, to only keep its failures. |
 
 ## Queuing Runs
@@ -216,8 +217,9 @@ var run = await _jobManager.EnqueueAsync<SendNewsletterJob>(
 | `CorrelationId` | Links the run to what queues it, such as a content item. |
 | `MaxAttempts` | Replaces the number of attempts of the job for this run. |
 | `RequireCurrentNode` | Makes the server that queues the run the only one that may execute it, for a run that needs something only this server has, such as a file it just received. Such a run fails when this server stops before executing it. |
+| `RunAsUser` | Executes the run as the user of the request that queues it, as it would in that request: the services the job uses see that user as the current one, such as to set the owner of the content items it creates. The run executes without a user when that user doesn't exist anymore. |
 
-`IJobManager` also finds a run (`GetAsync`, `FindActiveAsync`, `FindLastAsync`), cancels it (`CancelAsync`), queues it again (`RerunAsync`) and deletes it (`DeleteAsync`).
+`IJobManager` also finds a run (`GetAsync`, `FindActiveAsync`, `FindLastAsync`), cancels it (`CancelAsync`), queues it again (`RerunAsync`), for a job that can be run from the admin, and deletes it (`DeleteAsync`).
 
 ### Replacing the Runs in Progress
 
@@ -289,7 +291,7 @@ With the [Workflows](../Workflows/README.md) feature:
 
 - The **Run Job** task queues a run of a job that can be run from the admin, with a title and parameters written with Liquid, and can wait for the run to end. The workflow then continues with the **Succeeded** or **Failed** outcome, and the run as its last result and its `JobRun` output.
 - The **Job Run Completed** event starts or resumes a workflow when a run ends, for one job or for all of them, and for the runs that succeeded or failed. A run that a more recent run replaced is not a failed run for this event.
-- The **Run Workflow** job starts an instance of a workflow. Its parameters are the `WorkflowTypeId` of the workflow, and optionally the `Inputs` of its input variables and a `CorrelationId`. Schedule it to run a workflow at the occurrences of a cron expression on a single server.
+- The **Run workflow** job starts an instance of a workflow. Its parameters are the `WorkflowTypeId` of the workflow, and optionally the `Inputs` of its input variables and a `CorrelationId`. Schedule it to run a workflow at the occurrences of a cron expression on a single server.
 
 ## Jobs of the Built-in Features
 

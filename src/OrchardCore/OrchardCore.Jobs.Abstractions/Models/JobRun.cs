@@ -56,6 +56,12 @@ public sealed class JobRun : Entity
     public string TriggeredBy { get; set; }
 
     /// <summary>
+    /// Gets or sets the identifier of the user the run executes as, when it was queued with
+    /// <see cref="JobRequest.RunAsUser"/>, or <see langword="null"/>.
+    /// </summary>
+    public string RunAsUserId { get; set; }
+
+    /// <summary>
     /// Gets or sets an identifier that links the run to what queued it, such as a workflow instance.
     /// </summary>
     public string CorrelationId { get; set; }
