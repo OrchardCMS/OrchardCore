@@ -27,18 +27,18 @@ When it's done:
 
 | You need | Where or who |
 | --- | --- |
-| The features **Flows** (`OrchardCore.Flows`), **Widgets** (`OrchardCore.Widgets`), **Layers** (`OrchardCore.Layers`), **Autoroute** (`OrchardCore.Autoroute`) and **Home Route** (`OrchardCore.HomeRoute`). The Blog recipe turns them all on. | An administrator, in **Tools > Features** |
+| The features **Flows** (`OrchardCore.Flows`), **Widgets** (`OrchardCore.Widgets`), **Layers** (`OrchardCore.Layers`), **Autoroute** (`OrchardCore.Autoroute`) and **Home Route** (`OrchardCore.HomeRoute`). The Blog recipe turns them all on. | An administrator, in **Tools → Features** |
 | A content type with a **Flow** part, such as **Page** in the Blog recipe, and some widget types (the Blog recipe has **Paragraph**, **Image**, **Blockquote**, **Container** and **Raw Html**) | Already there with the Blog recipe; otherwise see [Content types](../content/content-types.md) |
 | Permission to create and publish pages, the permission *Set homepage.* to change the home page, and *Manage layers* to place site-wide widgets | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
 ## Build the page
 
-1. Open **Content > Content Items**.
+1. Open **Content → Content Items**.
 2. Click **New**.
 3. Choose **Page**.
 4. Type **Welcome** in **Title**.
 5. Leave **Permalink** empty.
-6. In **Flow**, click the **+** (**Add Widget**) button below the flow.
+6. In **Flow**, click the **+** (**Add widget**) button below the flow.
 7. Choose **Paragraph**.
 8. Type your headline and an opening sentence in the paragraph's **Content** editor.
 9. Click **+** again.
@@ -50,7 +50,7 @@ When it's done:
 15. Add a **Blockquote**.
 16. Type a customer's words in **Quote**.
 17. Add a **Raw Html** widget only if someone gave you a ready-made snippet, such as a video embed.
-18. Click **Save Draft**.
+18. Click **Save draft**.
 19. Click **Preview** to see the page in a new tab.
 
 With **Permalink** empty, the address becomes `/welcome`. The image is required, and the hint of **Caption** says it's used as the image's title or alternative text. A **Raw Html** widget shows its HTML as is.
@@ -73,7 +73,7 @@ Drag a widget by its header to move it up or down. See [Flows and bags](../conte
 2. To group several widgets into one column, add a **Container** widget.
 3. In the container's width drop-down, choose **50%**.
 4. Add widgets inside the container with its own **+** button.
-5. Click **Save Draft**.
+5. Click **Save draft**.
 6. Click **Preview** to check the result.
 
 Two widgets at **50%** show side by side on wide screens. A **Container** has its own flow, so the widgets inside it form one column.
@@ -87,11 +87,11 @@ The **Set as homepage** checkbox appears only on content types whose **Autoroute
 
 ## Add a banner on every page
 
-A widget placed through **Design > Widgets** isn't part of one page: it appears in a **zone** of the site's layout on every page where its **layer** applies. The Blog recipe has two layers: **Always** (every page) and **Homepage** (only the home page).
+A widget placed through **Design → Widgets** isn't part of one page: it appears in a **zone** of the site's layout on every page where its **layer** applies. The Blog recipe has two layers: **Always** (every page) and **Homepage** (only the home page).
 
-1. Open **Design > Widgets**.
+1. Open **Design → Widgets**.
 2. Under **Zones**, find the zone where the banner should go, such as **Content**.
-3. Click the zone's **Add Widget** button.
+3. Click the zone's **Add widget** button.
 4. Choose **Paragraph**.
 5. Type a **Title** (required), for example *Shipping banner*.
 6. Leave **Render title** cleared, unless the title should show above the widget.
@@ -102,13 +102,13 @@ A widget placed through **Design > Widgets** isn't part of one page: it appears 
 The banner shows in the **Content** zone of every page. Drag widgets within a zone to order them. To show the banner only on the home page, choose **Homepage** instead. See [Widgets and layers](../design/widgets-and-layers.md).
 
 !!! note "Which zones can I use?"
-    **Design > Widgets** lists the zones named in **Settings > Zones** (**Content** and **Footer** with the Blog recipe). A zone shows on the site only if the theme displays it. The Blog theme also displays **Header** and **Messages**; to use them, add their names in **Settings > Zones**. Ask your developer which zones your theme has.
+    **Design → Widgets** lists the zones named in **Settings → Zones** (**Content** and **Footer** with the Blog recipe). A zone shows on the site only if the theme displays it. The Blog theme also displays **Header** and **Messages**; to use them, add their names in **Settings → Zones**. Ask your developer which zones your theme has.
 
 ## Show a widget on some pages only
 
 A layer decides where its widgets appear through **rules**. To make one, for example for a summer sale section:
 
-1. In **Design > Widgets**, under **Layers**, click **Add**.
+1. In **Design → Widgets**, under **Layers**, click **Add**.
 2. Type a **Name**, such as *Summer sale*.
 3. Click **Create**.
 4. On the layer's page, click **Add** next to **Rules**.
@@ -118,7 +118,7 @@ A layer decides where its widgets appear through **rules**. To make one, for exa
 8. Back on the layer, click **Save**.
 9. Place widgets on the layer as in the previous section, choosing it in **The layer**.
 
-The conditions include **Url condition** (pages whose address matches), **Content type condition**, **Culture condition**, **Role condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage condition**, and more. Several conditions on one layer must all be true; use an **Any condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
+The conditions include **URL condition** (pages whose address matches), **Content type condition**, **Culture condition**, **Role condition**, **Is anonymous condition**, **Is authenticated condition**, **Homepage condition**, and more. Several conditions on one layer must all be true; use an **Any condition** group when one of them is enough. A layer with no rule at all shows its widgets nowhere. See [Widgets and layers](../design/widgets-and-layers.md).
 
 ## Check that it works
 
@@ -132,3 +132,10 @@ The conditions include **Url condition** (pages whose address matches), **Conten
 - Write a real **Caption** for each **Image**: screen readers and search engines read it.
 - A flow belongs to its page; a layer widget belongs to the whole site. Use a layer for anything that repeats across pages, such as banners and footers, so you change it in one place.
 - To remove a layer, first delete or move its widgets: a layer with widgets can't be deleted.
+
+## Video
+
+This video builds a landing page with flows, widgets and layers.
+
+<!-- video:build-a-landing-page -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

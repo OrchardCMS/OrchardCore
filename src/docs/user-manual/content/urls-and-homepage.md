@@ -28,12 +28,12 @@ Type the name of the item in **Title**, at the top of the editor. The title is w
 Depending on the content type, the title can be:
 
 - **Editable**: you type it, and you may leave it empty.
-- **Required**: you must type it. Saving without it shows *A value is required for Title.*
+- **Required**: you must type it. Saving without it shows *A value is required for the title.*
 - **Generated**: the box is greyed out or hidden, and the site builds the title for you from other boxes, for example from a date and a name. The hint *The title will be auto-generated using the pattern.* tells you so.
 
 ## Set the permalink of a content item
 
-The **Permalink** is the address of the item on the site, after the site's address. For example, the permalink `blog/summer-sale` gives `https://www.example.com/blog/summer-sale`. When the site's base address is set in **Settings > General**, it is shown before the box.
+The **Permalink** is the address of the item on the site, after the site's address. For example, the permalink `blog/summer-sale` gives `https://www.example.com/blog/summer-sale`. When the site's base address is set in **Settings → General**, it is shown before the box.
 
 1. Leave **Permalink** empty to let the site build it from the title, for example *Summer Sale* gives `summer-sale`.
 2. Or type the address you want, such as `offers/summer-sale`.
@@ -105,7 +105,7 @@ When the content type has a pattern, leave **Alias** empty to build it again fro
 
 | | |
 | --- | --- |
-| **Menu** | **Design > Content Definition > Content Types**, then **Edit** on the type, then **Edit** next to the part |
+| **Menu** | **Design → Content definition → Content types**, then **Edit** on the type, then **Edit** next to the part |
 | **Permission** | *Edit content types.* |
 
 Open the content type, click **Edit** next to the **Title**, **Autoroute** or **Alias** part, change the settings and click **Save**. To add one of these parts to a type, see [Content types](content-types.md).
@@ -117,7 +117,7 @@ Open the content type, click **Edit** next to the **Title**, **Autoroute** or **
 | **Behavior option** | **Title is editable**, **Title is editable and required**, **Title is generated and input is disabled**, or **Title is generated and input is hidden**. |
 | **Pattern** | Required for the generated options. A Liquid template that builds the title, for example from fields of the item. Ask a developer for help with Liquid. |
 | **Placeholder** | Grey example text in the empty **Title** box. |
-| **Render Title** | Shows the title on the page on the site. |
+| **Render title** | Shows the title on the page on the site. |
 
 ### Autoroute settings
 
@@ -149,3 +149,25 @@ To put every item of the type under a fixed start, add it before the pattern, fo
 
 !!! example "See it in practice"
     [Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+
+## Videos
+
+This video sets the title of content items with the Title part, including titles generated from a pattern.
+
+<!-- video:title-part -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Ah_1UmINVcU" title="Title Part: Titles, Generated Titles and Display Text" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video gives content items a stable name with the Alias part.
+
+<!-- video:alias-part -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JrAnXKPkCxg" title="Alias Part: Give Content Items a Stable Name" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video gives content items friendly URLs with Autoroute.
+
+<!-- video:autoroute-urls -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9mH6pyzOCw8" title="Autoroute: Friendly URLs for Your Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what your site shows first: the home page.
+
+<!-- video:home-route -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Qm1voUuZW8" title="Home Page: Choose What Your Site Shows First" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -27,7 +27,7 @@ public class ContentsBreadcrumbTests
         Assert.Contains("breadcrumb-contents", html);
 
         // The list is the page itself, so the trail renders its text as the breadcrumb title heading.
-        Assert.Contains("oc-breadcrumb-title\">Manage Content</h1>", html);
+        Assert.Contains("oc-breadcrumb-title\">Manage content</h1>", html);
     }
 
     [Fact]
@@ -44,14 +44,14 @@ public class ContentsBreadcrumbTests
         Assert.Contains("breadcrumb-contents-edit", html);
 
         // The list is an ancestor of the page, so its node is a link.
-        Assert.Contains("Manage Content</a>", html);
+        Assert.Contains("Manage content</a>", html);
 
         // The page itself is the current node, and the trail renders its text as the breadcrumb title heading.
         Assert.Contains("oc-breadcrumb-title\">Edit Article</h1>", html);
 
         using var document = new HtmlParser().ParseDocument(html);
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-        AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+        AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
         AssertLink(trail, "Article", "/Admin/Contents/ContentItems/Article");
         Assert.Equal("Edit Article", Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
     }
@@ -68,7 +68,7 @@ public class ContentsBreadcrumbTests
         using var document = await GetAdminDocumentAsync(context, EditPath(contentItemId, returnUrl));
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
 
-        AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+        AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
         AssertLink(trail, "Article", returnUrl);
         Assert.Equal("Edit Article", Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
     }
@@ -105,8 +105,8 @@ public class ContentsBreadcrumbTests
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
         var items = trail.QuerySelectorAll(".breadcrumb-item").Select(item => item.TextContent).ToArray();
 
-        Assert.Equal(["Manage Content", "Edit Blog Post"], items);
-        AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+        Assert.Equal(["Manage content", "Edit Blog Post"], items);
+        AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
         Assert.DoesNotContain(trail.QuerySelectorAll("a"), link => link.GetAttribute("href") == returnUrl);
     }
 

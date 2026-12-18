@@ -185,8 +185,8 @@ Every video of Orchard Core (documentation, pull requests, walkthroughs) follows
 Every screenshot in the docs follows one specification, so they look the same on every page:
 
 - **Taken by the script.** Add the screen to `SHOTS` in `.scripts/docs/screenshots.py` and run it against a local site; never take or edit a screenshot by hand.
-- **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
-- **Site:** set up with the Blog recipe, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. No personal data, real credentials or secrets on screen.
+- **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode with the Gray admin scheme, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
+- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `SHOTS` describe. No personal data, real credentials or secrets on screen.
 - **State:** the admin menu as on a fresh visit (the script clears the menu the admin theme remembers), nothing focused or hovered, no open dropdown unless the page is about it.
 - **File:** WebP at quality 82, under 150 KB, named in lowercase kebab case after the screen (`create-tenant.webp`), in the `images` folder next to the page that shows it.
 - **On the page:** right after the paragraph that introduces the screen, at most one per task, with alt text that says which screen it is and what it shows. No arrows, highlights, crops or annotations.
@@ -261,6 +261,23 @@ For detailed patterns including Content Parts, Content Part Drivers, Content Fie
 - Private fields: `_camelCase`
 - Local variables: `camelCase`
 - Constants: `PascalCase`
+
+### UI Text Casing
+
+Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.Create(...)`, Razor views, Liquid templates) follows one of two casings, chosen by where the text is displayed. The full standard is the docs page `src/docs/contributing/writing-ui-text.md`.
+
+| Casing | Use it for |
+|---|---|
+| **Title Case** (first and last word and every other word capitalized, except *a, an, the, and, but, or, nor, as, at, by, for, from, in, of, on, to, with, vs*) | Names of workflow activities and events, the only strings left in Title Case |
+| **Sentence case** (only the first word, proper nouns, product names and acronyms capitalized) | Admin menu items, breadcrumb items, page titles and headings (including modal and dialog titles), buttons, links and dropdown actions, field, checkbox and radio labels, select options, tab names and card titles, table column headers, tooltips, placeholders, hints, descriptions, messages, validation errors and permission descriptions |
+
+- Keep the casing of acronyms and product names in both casings: `URL`, `API`, `HTML`, `JSON`, `ID`, `SQL`, `OpenID Connect`, `JavaScript`, `Elasticsearch`. Write "API key" and "Client ID", never "Api key" or "Client Id".
+- When a text names another part of the screen (a menu, tab, button, page, card, field, option, outcome or feature), write its exact on-screen text in single quotes, as `Display 'New' menu` or `Enable it on the 'Workflow' tab`, so a word like *New* isn't read as ordinary text. Quote only a name that appears on screen; a generic noun stays lowercase and unquoted (`the admin menu`, `the display name can't be empty`), and capitalizing it mid-sentence is wrong.
+- A whole sentence (hint, description, message) is always in sentence case and ends with a period. Labels, buttons, menu items and titles don't end with a period.
+- A menu item, its breadcrumb and the title of the page it opens use the same words.
+- Write "and", never an ampersand: `Save and configure`, not `Save & Configure` or `Save &amp; configure`. A product or proper name that contains one (`Q&A`) is the only exception.
+- Leave placeholders (`{0}`) and HTML in place.
+- Quote labels in the docs exactly as they appear on screen, e.g. **Add widget**, never "Add Widget". When you change the casing of a string, update the docs, tests and Playwright selectors that quote it, and regenerate the `.pot` files.
 
 ### Configuration Sections
 
@@ -555,13 +572,14 @@ public sealed class AdminMenu : AdminNavigationProvider
 ## Pull Request Guidelines
 
 1. Follow existing code style and conventions
-2. Include unit tests for new functionality
-3. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
-4. Run asset build if modifying CSS/JS: `yarn build`
-5. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
-6. Ensure all tests pass: `dotnet test`
-7. Link related GitHub issues using `Fixes #IssueId`
-8. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
+2. Write UI text in the casing of the place it is displayed (see [UI Text Casing](#ui-text-casing))
+3. Include unit tests for new functionality
+4. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
+5. Run asset build if modifying CSS/JS: `yarn build`
+6. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
+7. Ensure all tests pass: `dotnet test`
+8. Link related GitHub issues using `Fixes #IssueId`
+9. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
 
 ## Useful Commands
 
@@ -610,10 +628,17 @@ This applies to admin-facing Razor edit views such as:
 | Standard admin field row (default for all inputs) | `ocat-wrapper` + `ocat-label` + `ocat-end` |
 | Required field label | `ocat-label ocat-label-required` |
 | Checkbox or toggle with no left-column label | `ocat-wrapper` + `ocat-end-offset` |
-| Standalone alert, notice, or section headline inside an edit form | `ocat-wrapper` + `ocat-end-offset` |
+| Standalone alert or notice inside an edit form | `ocat-wrapper` + `ocat-end-offset` |
+| A group of fields (a section of the form) | A card declared by the placement of the shapes of display drivers, see [Cards](#cards) |
+| Caption of several controls (checkbox or radio list) or of a script-rendered widget | `<span id="..._Label" class="ocat-label">` + `ocat-end` with `role="group"` (`radiogroup`) and `aria-labelledby` |
+| Read-only value without a control | `<span class="ocat-label">` + `ocat-end` |
 | Limited-width row **only** for `type="number"` inputs or when the user explicitly requests compact width | `ocat-limited-wrapper` + `ocat-label` + `ocat-limited` |
 
 > **Default rule:** Always use the standard `ocat-wrapper` + `ocat-label` + `ocat-end` pattern unless the input is a `type="number"` field or the user explicitly asks for limited/compact width.
+
+> **Cards:** Every admin screen with a form, except a content item editor, groups its fields in cards declared by placement, see [Cards](#cards).
+
+> **Test the horizontal layout too:** when you add or change an admin view, check it in the stacked layout and again with **Horizontal form layout** checked on the scheme of the admin (**Design → Themes → Schemes**, or `"HorizontalFormLayout": true` on the scheme in the `AdminSchemes` recipe step). TheAdmin writes its rules into `schemes.css`, overriding the `ocat-*` classes. Every label must sit beside its editor, checkboxes and alerts must line up under the editors, and nothing may overflow. A row that stays stacked, or looks broken, isn't built with the `ocat-*` classes: fix the view, never the stylesheet.
 
 ### Standard field example
 
@@ -678,20 +703,28 @@ If the row also needs Orchard-specific wrapper classes such as `field-wrapper-*`
 </div>
 ```
 
-### Standalone alert or headline row
+### Standalone alert row
 
-Use `ocat-end-offset` for alerts, notices, legends, and headings that belong to the form but do not have a left-column label:
+Use `ocat-end-offset` for alerts and notices that belong to the form but do not have a left-column label. A heading starting a new section of the form is a card instead, see [Cards](#cards):
 
 ```cshtml
 <div class="ocat-wrapper">
     <div class="ocat-end-offset">
-        <h5>@T["Section heading"]</h5>
         <div class="alert alert-warning" role="alert">
             @T["Important guidance for this form section."]
         </div>
     </div>
 </div>
 ```
+
+### Cards
+
+**Always group the fields of a new or changed admin screen in cards: site settings, settings of a feature, create and edit pages, content type, part and field settings, workflow activities, deployment steps, and any other admin page with a form.** The only exception is the editor of a content item, whose parts and fields are never grouped in cards. Cards give the whole admin panel one consistent, continuous look: each card is a logical section of the form with a short title (e.g. "Server", "Authentication", "Sender"), so that a long form is easy to follow. Read the `orchardcore-admin-edit-views` skill in `.agents/skills/` before adding or changing an admin form.
+
+- **Screens built by display drivers** (site settings, users, content definition settings, workflow activities, deployment steps, ...): declare the card in the placement location of each editor shape, with a name localized by the driver, e.g. `.Location(l => l.Zone("Content", "1").Card(S["Server"], "10"))`. Shapes placed in the same card share it. Split a view holding several sections into one shape per card. Their views hold no card markup.
+- **Content item editors** are not grouped in cards: the editor shapes of content parts and content fields don't declare cards.
+- **Admin pages with a form** (a controller editing a view model, e.g. a template or an OpenID application): the page renders an editor built by the display drivers of its view model, `@await DisplayAsync(Model.Editor)`, and the drivers place its shapes in cards. Follow `OrchardCore.Templates` (`TemplateController`, `TemplateDisplayDriver`) and the skill.
+- The admin theme renders cards as fieldsets styled as Bootstrap cards (`card`, a `card-header` legend, `card-body`), and as plain fieldsets titled by their legends in a tab (e.g. the general, email and SMS settings), unless they hold a table, always expanded: never group fields in accordions, collapses or `<details>`.
 
 ### Action bar
 
@@ -707,12 +740,17 @@ Render the submit buttons in a `<div class="action-bar-bottom">` at the end of t
 
 ### Avoid
 
+- A form, or a section of a form, outside of a card, card markup written in a view instead of a placement card, a heading row (`<h5>`, `<legend>`) starting a section, or fields grouped in an accordion or a collapse
+- A hand-written list of content type checkboxes: render `@await Component.InvokeAsync("SelectContentTypes", new { selectedContentTypes, htmlName })`, a searchable picker showing the selection as tags, with select all
 - The main action before **Cancel** or the secondary actions in the action bar or a modal dialog footer
 - `mb-3`, `form-group`, or `form-label` as the row layout pattern
 - Legacy helper methods such as `@Orchard.GetWrapperClasses()` or `@Orchard.GetLimitedWidthWrapperClasses()`
 - Using `ocat-limited-wrapper` for text inputs, selects, paths, IDs, or other non-number fields unless the user explicitly requests compact width
 - Mixing `ocat-end` and `ocat-end-offset` in the same row; choose exactly one based on whether the row has a left-column label
 - A required field without `ocat-label-required` on its label, or an asterisk typed into the label text
+- A `<label>` whose `for` doesn't match the id of a rendered, labelable control, e.g. `asp-for` on a property rendered as a hidden input or by a script, or a label captioning several controls or a read-only value
+- Duplicate ids: when `asp-for` renders the same property twice, keep `asp-for` and give the copy a unique `id`, e.g. `id="@Html.IdFor(m => m.Scope)_Hidden"`
+- An `input`, `select` or `textarea` with neither a `name` nor an `id`, including search boxes and controls generated by scripts
 
 ## Admin Index View Conventions
 

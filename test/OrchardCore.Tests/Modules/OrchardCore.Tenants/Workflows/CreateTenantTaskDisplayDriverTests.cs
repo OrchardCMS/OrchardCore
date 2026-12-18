@@ -8,6 +8,7 @@ using OrchardCore.Tenants.Workflows.Activities;
 using OrchardCore.Tenants.Workflows.Drivers;
 using OrchardCore.Tenants.Workflows.ViewModels;
 using OrchardCore.Workflows.Services;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Modules.Tenants.Workflows.Tests;
 

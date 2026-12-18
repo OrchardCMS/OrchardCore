@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Taxonomies",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/taxonomies/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

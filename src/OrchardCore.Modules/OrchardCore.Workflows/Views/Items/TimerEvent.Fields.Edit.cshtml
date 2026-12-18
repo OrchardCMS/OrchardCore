@@ -2,7 +2,7 @@
 @model TimerEventViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="CronExpression">
-    <label asp-for="CronExpression" class="ocat-label ocat-label-required">@T["CRON Expression"]</label>
+    <label asp-for="CronExpression" class="ocat-label ocat-label-required">@T["CRON expression"]</label>
     <div class="ocat-end">
         <cron-expression-editor asp-for="CronExpression" utc="true" site-time-zone-for="UseLocalTime" autofocus />
         <span asp-validation-for="CronExpression"></span>
@@ -14,8 +14,8 @@
         <div class="form-check">
             <input type="checkbox" asp-for="UseLocalTime" class="form-check-input" />
             <label asp-for="UseLocalTime" class="form-check-label">@T["Use site time zone"]</label>
+            <span class="hint dashed">@T["The CRON expression uses UTC by default. Check this box to use the site's time zone instead."]</span>
         </div>
         <span asp-validation-for="UseLocalTime"></span>
-        <span class="hint dashed">@T["The CRON expression uses UTC by default. Check this box to use the site's time zone instead."]</span>
     </div>
 </div>

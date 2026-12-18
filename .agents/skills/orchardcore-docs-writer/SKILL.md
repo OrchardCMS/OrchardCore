@@ -21,6 +21,8 @@ The site has two manuals. A code change often needs both; update them in the sam
 | Never | Code, JSON, `appsettings.json`, recipes | Admin click-by-click steps (link the User Manual instead) |
 
 **Be honest**: take menu paths from `AdminMenu.cs`, labels from the Razor views (`T["..."]`, exact case), permission descriptions from the permission provider, feature names and ids from `Manifest.cs`, and check behavior in drivers, controllers and settings, or on a running site. Never write from memory or from older docs.
+**Menu paths**: write them as one bold run with → between the labels, like **Tools → Features**. Never `>`, `->`, italics or code formatting.
+
 
 **User Manual page template** (see `src/docs/contributing/contributing-documentation.md`):
 
@@ -38,17 +40,18 @@ Short introduction.
 
 | | |
 | --- | --- |
-| **Menu** | **Access Control > Users** |
+| **Menu** | **Access control > Users** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
 ## Add a user
 
-1. Open **Access Control > Users** and click **Add User**.
+1. Open **Access control > Users** and click **Add user**.
 2. Type the **User name** and the **Email**.
 3. Click **Save**.
 ```
 
+- Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities and events, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
 - `technical_manual` paths are relative to `src/docs/`. The hook `.scripts/docs/manuals.py` turns them into the boxes linking the two manuals; never write those boxes by hand.
 - Add the page to the `User Manual` section of `nav` in `mkdocs.yml`, under the job it belongs to, with the page title as nav title. A new feature also needs its row in `user-manual/getting-started/features.md`.
@@ -156,7 +159,7 @@ Host videos on YouTube, and never commit a video or its assets to the repository
 
 ## Screenshots
 
-Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/contributing/contributing-documentation.md`: 1280x800 window at scale 1, light mode, Blog recipe site with sample data, WebP quality 82 under 150 KB, in the `images` folder next to the page, right after the paragraph that introduces the screen. Add each screen to `SHOTS` in `.scripts/docs/screenshots.py` and run the script; never take or edit a screenshot by hand.
+Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/contributing/contributing-documentation.md`: 1280x800 window at scale 1, light mode with the Gray admin scheme, Blog recipe site with sample data (a guide that sets up its own site in a tenant or on a second site with `--site`), titles in the top bar and the Menu actions layout, WebP quality 82 under 150 KB, in the `images` folder next to the page, right after the paragraph that introduces the screen. Add each screen to `SHOTS` in `.scripts/docs/screenshots.py` and run the script; never take or edit a screenshot by hand.
 
 ## Docs theme
 

@@ -17,7 +17,8 @@ public class AdminSettings
 
     public bool DisplayNewMenu { get; set; }
 
-    public bool DisplayTitlesInTopbar { get; set; }
+    [DefaultValue(true)]
+    public bool DisplayTitlesInTopbar { get; set; } = true;
 
     [DefaultValue(true)]
     public bool ShowBreadcrumb { get; set; } = true;
@@ -35,8 +36,8 @@ public class AdminSettings
     public AdminListLayout? ListLayout { get; set; }
 
     /// <summary>
-    /// The layout of the admin actions, either <see cref="AdminListActionsLayout.Buttons"/> or <see cref="AdminListActionsLayout.Menu"/>.
-    /// It applies to the row actions of admin lists and to the secondary actions of the bottom action bar of edit pages.
+    /// The layout of the row actions of admin lists. Both <see cref="AdminListActionsLayout.Menu"/> and
+    /// <see cref="AdminListActionsLayout.SplitButton"/> put secondary actions in a menu in the bottom action bar of edit pages.
     /// When null, <see cref="AdminListOptions.DefaultActionsLayout"/> is used.
     /// </summary>
     public AdminListActionsLayout? ActionsLayout { get; set; }
@@ -47,4 +48,11 @@ public class AdminSettings
     /// <see cref="ListLayout"/>. It is on by default.
     /// </summary>
     public bool AllowUserListLayoutSelection { get; set; } = true;
+
+    /// <summary>
+    /// The auto-dismiss delay, in seconds, of the success notifications that do not set their own delay.
+    /// <c>0</c> keeps them displayed until the user closes them. When null, the <c>SuccessDismissalSeconds</c>
+    /// value of the <c>Notifier</c> configuration section is used.
+    /// </summary>
+    public int? SuccessNotificationDismissalSeconds { get; set; }
 }

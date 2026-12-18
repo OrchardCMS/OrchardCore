@@ -11,11 +11,11 @@ technical_manual:
 
 # General settings
 
-The **Settings > General** screen holds the basic facts about your site: its name, its time zone, how many items a list shows per page, and how scripts and caches behave. Two related screens sit next to it: **Settings > Admin** changes how the admin looks and behaves for everyone, and **Settings > Debugging** helps a designer find which template drew a part of a page.
+The **Settings → General** screen holds the basic facts about your site: its name, its time zone, how many items a list shows per page, and how scripts and caches behave. Two related screens sit next to it: **Settings → Admin** changes how the admin looks and behaves for everyone, and **Settings → Debugging** helps a designer find which template drew a part of a page.
 
 | | |
 | --- | --- |
-| **Menu** | **Settings > General**, **Settings > Admin**, **Settings > Debugging** |
+| **Menu** | **Settings → General**, **Settings → Admin**, **Settings → Debugging** |
 | **Permission** | *Manage general settings* (General), *Manage Admin Settings* (Admin), *Manage debugging settings* (Debugging). The Administrator role has all three by default. |
 | **Feature** | **Settings** (`OrchardCore.Settings`, always on) and **Admin** (`OrchardCore.Admin`) |
 
@@ -23,7 +23,7 @@ The **Settings > General** screen holds the basic facts about your site: its nam
 
 Every settings screen has a **Save** button at the bottom. After a successful save you see *Site settings updated successfully.*
 
-Some screens show a yellow warning at the top: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* On these screens, saving reloads the site so the new values take effect. The site may answer slowly for a few seconds; nothing is lost. **Settings > General** is one of these screens. Others are listed on their own pages, for example [Security](security.md) and [Analytics and social](analytics-and-social.md).
+Some screens show a yellow warning at the top: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* On these screens, saving reloads the site so the new values take effect. The site may answer slowly for a few seconds; nothing is lost. **Settings → General** is one of these screens. Others are listed on their own pages, for example [Security](security.md) and [Analytics and social](analytics-and-social.md).
 
 !!! note
     Some settings can also be fixed by your developer or IT team in the site configuration. When that is the case, the screen may tell you that the current values come from configuration, and what you save there may not change what the site uses.
@@ -32,7 +32,7 @@ Some screens show a yellow warning at the top: *The website might be restarted u
 
 ![The General settings](images/general.webp)
 
-1. Open **Settings > General**. The screen has three tabs: **Site**, **Resources** and **Cache**.
+1. Open **Settings → General**. The screen has three tabs: **Site**, **Resources** and **Cache**.
 2. On the **Site** tab, change the fields you need.
 3. Click **Save**.
 
@@ -40,8 +40,8 @@ Some screens show a yellow warning at the top: *The website might be restarted u
 | --- | --- |
 | **Site name** | The name of your site. Themes often show it in the header and in the browser tab. |
 | **Page title format** | Optional. A Liquid template that builds the title shown in the browser tab for every page. Leave it empty to use the page's own title as it is. Ask your designer before changing it. |
-| **Base url** | Optional. The full address of the site, such as `https://www.example.com`. It must start with `http://` or `https://` and can't contain a `?` query or a `#` part, otherwise you see *The Base url must be a fully qualified URL.* Features that build links outside a web request, such as emails, use it. |
-| **Default Time Zone** | The time zone used to show and edit dates and times in the admin and on the site. **Local to server** uses the time zone of the computer that runs the site. Daylight saving time is applied automatically. [Background tasks](background-tasks.md) and the schedules of [jobs](jobs.md) also follow this time zone. |
+| **Base URL** | Optional. The full address of the site, such as `https://www.example.com`. It must start with `http://` or `https://` and can't contain a `?` query or a `#` part, otherwise you see *The Base URL must be a fully qualified URL.* Features that build links outside a web request, such as emails, use it. |
+| **Default time zone** | The time zone used to show and edit dates and times in the admin and on the site. **Local to server** uses the time zone of the computer that runs the site. Daylight saving time is applied automatically. [Background tasks](background-tasks.md) and the schedules of [jobs](jobs.md) also follow this time zone. |
 | **Page size** | Required. How many items a list shows per page, for example the content items list. It must be greater than zero, and can't be larger than the maximum page size your IT team set (the hint under **Page size options** shows it, for example *Values cannot exceed the maximum page size of 100.*). |
 | **Page size selection** | Check **Allow users to change the page size on listing pages** to show a selector on lists so each person can pick how many items they see. |
 | **Page size options** | Shown when page size selection is allowed, and then required. The choices of the selector, separated by commas, for example `10, 25, 50, 100`. Each value must be a positive number no larger than the maximum page size. |
@@ -53,7 +53,7 @@ Some screens show a yellow warning at the top: *The website might be restarted u
 
 The **Resources** tab controls how the site loads its scripts and stylesheets (the files that make pages look and behave the way they do). Leave the defaults unless your developer asks you to change them.
 
-1. Open **Settings > General** and click the **Resources** tab.
+1. Open **Settings → General** and click the **Resources** tab.
 2. Change the options.
 3. Click **Save**.
 
@@ -61,15 +61,15 @@ The **Resources** tab controls how the site loads its scripts and stylesheets (t
 | --- | --- |
 | **Use resources cache busting** | On by default. Adds a version to the address of each script and stylesheet, so browsers download a fresh copy when the file changes instead of using an old saved copy. |
 | **Use framework CDN (Content Delivery Network)** | Loads common libraries, such as jQuery, from a public CDN instead of from your own site. |
-| **Site CDN (Content Delivery Network) base url** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource Debug Mode** is on. |
-| **Resource Debug Mode** | **From environment — disabled in Production, enabled otherwise** (default), **Enabled — use debuggable version of resources**, or **Disabled — use minified version of resources**. The debuggable files are larger but easier for a developer to read; the minified files are smaller and load faster. |
+| **Site CDN (Content Delivery Network) base url** | Optional. An address, such as `https://cdn.mysite.com`, placed in front of your site's own scripts and stylesheets so they are served by your CDN. It must be a full address. It is ignored when it is empty or when **Resource debug mode** is on. |
+| **Resource debug mode** | **From environment — disabled in Production, enabled otherwise** (default), **Enabled — use debuggable version of resources**, or **Disabled — use minified version of resources**. The debuggable files are larger but easier for a developer to read; the minified files are smaller and load faster. |
 
 ## Turn the dynamic cache on or off
 
 The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most sites) keeps a ready-made copy of parts of your pages, such as menus and widgets, so the site doesn't rebuild them on every visit. It has no screen of its own: you control it from the **Cache** tab.
 
-1. Open **Settings > General** and click the **Cache** tab.
-2. Pick a **Cache Mode**.
+1. Open **Settings → General** and click the **Cache** tab.
+2. Pick a **Cache mode**.
 3. Click **Save**.
 
 | Option | What it does |
@@ -84,25 +84,26 @@ The **Dynamic Cache** feature (`OrchardCore.DynamicCache`, on by default in most
 
 ## Change how the admin looks and behaves
 
-**Settings > Admin** changes the admin for everyone who uses it.
+**Settings → Admin** changes the admin for everyone who uses it.
 
 ![The Admin settings](images/admin-settings.webp)
 
-1. Open **Settings > Admin**.
+1. Open **Settings → Admin**.
 2. Check or clear the options, and pick the layouts.
 3. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
 | **Enable theme toggler** | On by default. Shows a button in the top bar to switch the admin between light and dark. |
-| **Enable Admin Menu filter** | Shows a filter box above the admin menu, to find a menu item by typing. |
+| **Enable admin menu filter** | Shows a filter box above the admin menu, to find a menu item by typing. |
 | **Enable quick navigation** | On by default. Shows the quick navigation palette, opened with Ctrl+K (Cmd+K on a Mac), to jump to a screen or an item by typing. |
-| **Display New menu** | Shows a **New** menu in the admin menu to create content items. |
-| **Display titles in top bar** | Shows the title of the current screen in the top bar. |
+| **Display new menu** | Shows a **New** menu in the admin menu to create content items. |
+| **Display titles in top bar** | Shows the title of the current screen in the top bar. On by default. |
 | **Show breadcrumb** | On by default. Shows the breadcrumb trail (the path to the current screen) on admin screens. |
 | **Navigation menu behavior** | **Focused** (default): only the section of the current page is open, and opening a section closes the others. **Persistent**: sections stay open until you close them, so several can be open at once. The section that holds the current page is always open. |
 | **List layout** | How admin lists, such as the content items list, are shown: **List** or **Grid**. **Use configuration default** keeps the layout your IT team chose. See [Finding your way](../getting-started/finding-your-way.md). |
-| **Actions layout** | How the actions of each row of a list, and the secondary actions at the bottom of edit screens, are shown: as **Buttons**, or in one compact **Menu**. On small screens the secondary actions are always in a menu. **Use configuration default** keeps the layout your IT team chose. |
+| **Success notifications delay** | Under **Appearance**. How many seconds a success message, such as *Site settings updated successfully.*, stays on screen before it closes by itself. **0** keeps it until the person closes it with its **×** button. Leave it empty to use the delay your IT team chose; unless they chose one, messages stay until they are closed. The new delay applies from the next message. |
+| **Actions layout** | Under **Appearance**. Show row actions as **Buttons**, in one compact **Menu**, or as a **Split button** with a default action and a dropdown for the rest. On edit screens, secondary actions go into a menu when you choose **Menu** or **Split button**, or use a small screen. **Use configuration default** keeps the layout your IT team chose. |
 | **Let users choose the layout of a list** | On by default. Each list shows a selector of the available layouts. A person's choice is remembered in their browser, per list, and applies only to them. The **List layout** above stays the one every list starts from. |
 | **Recent content items in quick navigation** | Shown when the **Content Quick Navigation** feature (`OrchardCore.Contents.QuickNavigation`) is on. How many of the most recently updated content items the quick navigation palette looks at. The default is 50, and the value must be at least 1. Of those items, only the ones the person can edit and that have a title appear. |
 
@@ -110,11 +111,11 @@ The changes apply to everyone at the next page they open.
 
 ## See which template drew a part of a page
 
-**Settings > Debugging** helps a site builder or designer who works on [templates](../design/templates-and-placements.md).
+**Settings → Debugging** helps a site builder or designer who works on [templates](../design/templates-and-placements.md).
 
 ![The Debugging settings](images/debugging.webp)
 
-1. Open **Settings > Debugging**.
+1. Open **Settings → Debugging**.
 2. Check **Write shape debug information**.
 3. Click **Save**.
 

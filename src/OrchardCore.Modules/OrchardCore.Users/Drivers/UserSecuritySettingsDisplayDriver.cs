@@ -29,7 +29,7 @@ internal sealed class UserSecuritySettingsDisplayDriver : SiteDisplayDriver<User
         return Initialize<UserSecuritySettings>("UserSecuritySettings_Edit", model =>
         {
             model.UseSiteTheme = settings.UseSiteTheme;
-        }).Location("Content:10#Security Page")
+        }).Location(l => l.Zone("Content", "10").Tab(UsersLocalizationSources.SecurityPage).Card(UsersLocalizationSources.Theme, "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
         .OnGroup(SettingsGroupId);
     }

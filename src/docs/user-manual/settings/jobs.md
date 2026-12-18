@@ -7,11 +7,11 @@ technical_manual:
 
 # Jobs
 
-Jobs are work the site does in the background, once, even when the site runs on several servers: publishing and archiving content scheduled for later, cleaning up old audit trail events, workflow instances and content versions, updating shared search indexes, running timed workflows, importing a deployment package or running a recipe. The features you turn on add their own jobs. **Tools > Jobs** shows each run of a job with its status, its progress and its log, and lets you run jobs, cancel their runs, and change when they run.
+Jobs are work the site does in the background, once, even when the site runs on several servers: publishing and archiving content scheduled for later, cleaning up old audit trail events, workflow instances and content versions, updating shared search indexes, running timed workflows, importing a deployment package or running a recipe. The features you turn on add their own jobs. **Tools → Jobs** shows each run of a job with its status, its progress and its log, and lets you run jobs, cancel their runs, and change when they run.
 
 | | |
 | --- | --- |
-| **Menu** | **Tools > Jobs > Runs**, **Tools > Jobs > Jobs**, **Tools > Jobs > Schedules** |
+| **Menu** | **Tools → Jobs → Runs**, **Tools → Jobs → Jobs**, **Tools → Jobs → Schedules** |
 | **Permission** | *View jobs, their runs and their schedules* to see them; *Manage jobs: run them, cancel and delete their runs, and change their schedules* to change anything (the Administrator role has both by default) |
 | **Feature** | **Jobs** (`OrchardCore.Jobs`) |
 
@@ -19,7 +19,7 @@ Some jobs also need the permission of what they do. For example, running the **R
 
 ## Follow the runs
 
-Open **Tools > Jobs > Runs**. Each row shows a run of a job: its title, its **Status** (**Queued**, **Running**, **Waiting for child runs**, **Succeeded**, **Failed** or **Canceled**), its **Trigger**, when it **Started**, its **Duration**, and the **Server** that executes it. The list stays up to date while it is open.
+Open **Tools → Jobs → Runs**. Each row shows a run of a job: its title, its **Status** (**Queued**, **Running**, **Waiting for child runs**, **Succeeded**, **Failed** or **Canceled**), its **Trigger**, when it **Started**, its **Duration**, and the **Server** that executes it. The list stays up to date while it is open.
 
 Use **Filter by status** and **Filter by job** to find runs. Click **Details** to see the timeline of a run, its attempts, its parameters, its result, its log, its error and its child runs.
 
@@ -32,14 +32,14 @@ A running run stops within a few seconds. Only the runs of a job that can be run
 
 ## Run a job now
 
-1. Open **Tools > Jobs > Jobs**.
+1. Open **Tools → Jobs → Jobs**.
 2. In the job's row, open the **Actions** menu and click **Run now**, or **Run with parameters** to give the run a title and its parameters.
 
 You see *A run of the job was queued.*, with a link to the run. A job whose runs only its feature can queue says so in its menu: *The runs of this job are queued by its feature.*
 
 ## Schedule a job
 
-1. Open **Tools > Jobs > Schedules** and click **Add schedule**.
+1. Open **Tools → Jobs → Schedules** and click **Add schedule**.
 2. Pick the **Job**, and optionally give the schedule a **Name**.
 3. Type the **Schedule** as a cron expression, or pick one in **Common schedules**. The editor describes it, and shows its next occurrences.
 4. Pick the **Time zone** the schedule follows. The time zone of the site is the default, and the schedule follows it when it changes.

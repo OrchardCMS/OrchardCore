@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Users.Drivers;
 using OrchardCore.Users.Models;
@@ -8,6 +9,8 @@ namespace OrchardCore.Users;
 
 public sealed class AdminMenu : AdminNavigationProvider
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private static readonly RouteValueDictionary s_routeValues = new()
     {
         { "area", "OrchardCore.Settings" },
@@ -16,15 +19,16 @@ public sealed class AdminMenu : AdminNavigationProvider
 
     internal readonly IStringLocalizer S;
 
-    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer)
+    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(S["Access Control"], NavigationConstants.AdminMenuAccessControlPosition, accessControl => accessControl
+            .Add(S["Access control"], NavigationConstants.AdminMenuAccessControlPosition, accessControl => accessControl
                 .AddClass("accessControl")
                 .Id("accessControl")
                 .Add(S["Users"], S["Users"].PrefixPosition(), users => users
@@ -37,9 +41,9 @@ public sealed class AdminMenu : AdminNavigationProvider
                 )
             , priority: 1)
 
-            .Add(S["Settings"], settings => settings
+            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["User Login"], S["User Login"].PrefixPosition(), login => login
+                    .Add(S["User login"], S["User login"].PrefixPosition(), login => login
                         .Permission(UsersPermissions.ManageUsers)
                         .Action("Index", "Admin", s_routeValues)
                         .LocalNav()

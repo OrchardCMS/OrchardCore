@@ -17,7 +17,7 @@ Behind the [media library](media-library.md) are a few settings screens and seve
 
 | | |
 | --- | --- |
-| **Menu** | **Media > Profiles**; **Settings > Media > Options**; **Settings > Media > API**; **Settings > Media > Cache** |
+| **Menu** | **Media → Profiles**; **Settings → Media → Options**; **Settings → Media → API**; **Settings → Media → Cache** |
 | **Permission** | *Manage Media Profiles*; *View Media Options*; *Manage Media API authentication settings*; *Manage Asset Cache Folder* |
 | **Feature** | **Media** (`OrchardCore.Media`); **Media Cache** (`OrchardCore.Media.Cache`) for **Cache** |
 
@@ -31,11 +31,11 @@ Profiles only take effect where a theme or template uses them by name. Creating 
 
 ### See the profiles
 
-Open **Media > Profiles**. Each row shows the profile name and its hint, with **Edit** and **Delete** buttons. Type in **Search** and press Enter to filter by name. To delete several profiles, tick them and choose **Delete** from the **Actions** menu.
+Open **Media → Profiles**. Each row shows the profile name and its hint, with **Edit** and **Delete** buttons. Type in **Search** and press Enter to filter by name. To delete several profiles, tick them and choose **Delete** from the **Actions** menu.
 
 ### Add a media profile
 
-1. Open **Media > Profiles** and click **Add Media Profile**.
+1. Open **Media → Profiles** and click **Add media profile**.
 2. Fill in the fields below.
 3. Click **Save**, or open the arrow next to it and click **and continue** to save and stay on the page.
 
@@ -43,22 +43,22 @@ Open **Media > Profiles**. Each row shows the profile name and its hint, with **
 | --- | --- |
 | **Name** | Required. The name themes and templates use, such as `banner` or `thumbnail`. Must be unique. |
 | **Hint** | A short description shown in the profile list, such as the size and mode. |
-| **Width** | The width of the resized image, picked from the list of supported sizes (16 to 2048 pixels by default). **Default** means the width isn't changed. **Custom Size** shows a box for any number. |
+| **Width** | The width of the resized image, picked from the list of supported sizes (16 to 2048 pixels by default). **Default** means the width isn't changed. **Custom size** shows a box for any number. |
 | **Height** | The same choices for the height. |
-| **Resize Mode** | How the image fits the width and height. **Default (Max)** and **Max** shrink the image to fit inside the size and keep its proportions. **Crop** fills the size and cuts off what sticks out. **Pad** fits the image inside the size and fills the rest with a background color. **BoxPad** pads to the size without enlarging the image. **Min** resizes to the smallest size that covers the box, keeping proportions. **Stretch** forces the exact size, which can distort the image. |
-| **Background Color** | Shown for **Pad** and **BoxPad**. The fill color, such as `white`, `ffff00`, or `128,64,32`. Empty means no color is set. |
+| **Resize mode** | How the image fits the width and height. **Default (max)** and **Max** shrink the image to fit inside the size and keep its proportions. **Crop** fills the size and cuts off what sticks out. **Pad** fits the image inside the size and fills the rest with a background color. **BoxPad** pads to the size without enlarging the image. **Min** resizes to the smallest size that covers the box, keeping proportions. **Stretch** forces the exact size, which can distort the image. |
+| **Background color** | Shown for **Pad** and **BoxPad**. The fill color, such as `white`, `ffff00`, or `128,64,32`. Empty means no color is set. |
 | **Format** | Converts the image to **Gif**, **Jpg**, **Png** or **WebP**. **Default** keeps the original format. |
 | **Quality** | A percentage from 1 to 100, used only for JPG and WebP. 100 means no quality change. |
-| **Auto Orient** | Turns the image the right way up using the orientation the camera recorded. Ticked by default. |
+| **Auto orient** | Turns the image the right way up using the orientation the camera recorded. Ticked by default. |
 
 !!! note
-    **Custom Size** is offered only when the site signs its image addresses, which is the default. Otherwise the width and height must be one of the supported sizes.
+    **Custom size** is offered only when the site signs its image addresses, which is the default. Otherwise the width and height must be one of the supported sizes.
 
 To change a profile, click **Edit** on its row; the form is the same. Changing a profile changes every image that uses it.
 
 ## See the media options
 
-Open **Settings > Media > Options** to see how the media library is configured. The page is read-only: *Media is configured with appsettings.json.* Your IT team changes these values; see the Technical Manual.
+Open **Settings → Media → Options** to see how the media library is configured. The page is read-only: *Media is configured with appsettings.json.* Your IT team changes these values; see the Technical Manual.
 
 ![The media Options screen](images/media-options.webp)
 
@@ -73,7 +73,7 @@ Open **Settings > Media > Options** to see how the media library is configured. 
 | **Max file size** | The largest file that can be uploaded, in bytes. |
 | **Max upload chunk size** | The size of the pieces large uploads are split into, in bytes. |
 | **Temporary file lifetime** | How long unfinished uploads are kept before they are cleaned up. |
-| **Cdn base url** | A content delivery network address put in front of media addresses, when your IT team uses one. |
+| **CDN base URL** | A content delivery network address put in front of media addresses, when your IT team uses one. |
 | **Assets request path** | The start of every media address on the site, `/media` by default. |
 | **Assets path** | The folder where media files are stored on the server. |
 | **Assets users folder** | The folder that holds users' personal folders, `_Users` by default. |
@@ -86,12 +86,12 @@ Open **Settings > Media > Options** to see how the media library is configured. 
 
 ## Choose how the media library signs in
 
-The media library, the media pickers and uploads talk to the server through the Media API. **Settings > Media > API** decides how they prove who you are.
+The media library, the media pickers and uploads talk to the server through the Media API. **Settings → Media → API** decides how they prove who you are.
 
-1. Open **Settings > Media > API**.
+1. Open **Settings → Media → API**.
 2. Choose the **Media API authentication**:
     - **Cookie (default)** uses your admin sign-in. It works without any other setup.
-    - **Bearer — OAuth2 + PKCE (requires OpenID Connect)** uses access tokens from the site's OpenID Connect server. It needs the **OpenID Connect Token Validation** feature and a registered client, which your IT team prepares, usually with a recipe.
+    - **Bearer — OAuth2 + PKCE (requires OpenID Connect)** uses access tokens from the site's OpenID Connect server. It needs the **OpenID Connect Token validation** feature and a registered client, which your IT team prepares, usually with a recipe.
 3. Click **Save**.
 
 !!! warning
@@ -105,8 +105,8 @@ When your files are stored in the cloud (Azure or Amazon S3), the **Media Cache*
 
 To clear these copies, for example after files were changed directly in the cloud storage:
 
-1. Open **Settings > Media > Cache**. The page is titled **Asset Cache**.
-2. Click **Purge All**.
+1. Open **Settings → Media → Cache**. The page is titled **Asset cache**.
+2. Click **Purge all**.
 3. Confirm with *Are you sure you want to purge the entire asset cache?*
 
 The site fetches the files again as visitors ask for them. If no cloud storage is configured, the page says *The asset cache feature is enabled, but a remote media store feature is not enabled, or not configured with appsettings.json.* and there is nothing to purge.
@@ -137,12 +137,34 @@ By default the media files live on the web server's disk. These features keep th
 | **Amazon Media Storage** (`OrchardCore.Media.AmazonS3`) | Stores the media files in Amazon S3. |
 | **Amazon Media Image Cache** (`OrchardCore.Media.AmazonS3.ImageCache`) | Stores the resized copies of images in Amazon S3. |
 
-The features listed as **(Obsolete)** on **Tools > Features** are old names kept for existing sites; they turn on the image cache features above.
+The features listed as **(Obsolete)** on **Tools → Features** are old names kept for existing sites; they turn on the image cache features above.
 
 When a storage feature is on, a read-only page shows its configuration:
 
-- **Settings > Media > Azure Blob Options** (permission *View Azure Media Options*): **Connection String** (only **Configured** or **Not Configured**), **Container Name**, **Base Path**, **Create Container**, **Remove Container** and **Remove Files From Base Path**.
-- **Settings > Media > Amazon S3 Options** (permission *View Amazon S3 Media Options*): **Bucket Name**, **Base Path** and **Create Bucket**.
+- **Settings → Media → Azure Blob options** (permission *View Azure Media Options*): **Connection string** (only **Configured** or **Not configured**), **Container name**, **Base path**, **Create container**, **Remove container** and **Remove files from base path**.
+- **Settings → Media → Amazon S3 options** (permission *View Amazon S3 Media Options*): **Bucket name**, **Base path** and **Create bucket**.
 
 !!! warning
-    Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not Found**.
+    Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not found**.
+
+## Videos
+
+This video resizes and crops images the same way everywhere with media profiles.
+
+<!-- video:media-profiles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kobmZSw_z_w" title="Media Profiles: Resize and Crop Images Consistently" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the media options, the allowed file types and the media API.
+
+<!-- video:media-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8UT6FKmFhSo" title="Media Settings: Options, Allowed Files and the Media API" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video covers web-friendly file names, resumable uploads and live updates of the media library.
+
+<!-- video:media-uploads -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/GPew_nIP47o" title="Media Uploads: Slugified Names, Resumable Uploads and Live Updates" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video purges the local copy of media files that are stored elsewhere.
+
+<!-- video:media-cache -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MTkbtx3ykaE" title="Media Cache: Purge the Local Copy of Remote Media" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

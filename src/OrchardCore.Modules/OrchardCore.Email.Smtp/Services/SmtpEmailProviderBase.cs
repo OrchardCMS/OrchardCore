@@ -1,5 +1,6 @@
 using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
+using MailKit;
 using MailKit.Net.Proxy;
 using MailKit.Net.Smtp;
 using MailKit.Security;
@@ -48,7 +49,7 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
 
         if (!_optionsMonitor.CurrentValue.IsEnabled)
         {
-            return Result.Failed(S["The SMTP Email Provider is disabled."]);
+            return Result.Failed(S["The SMTP email provider is disabled."]);
         }
 
         var senderAddress = string.IsNullOrWhiteSpace(message.From)
@@ -183,11 +184,11 @@ public abstract class SmtpEmailProviderBase<TOptions> : IEmailProvider
             client.ProxyClient = new Socks5Client(_optionsMonitor.CurrentValue.ProxyHost, _optionsMonitor.CurrentValue.ProxyPort);
         }
 
-        var response = await client.SendAsync(message);
+        var response = await client.SendAsync(new SendRequest(message));
 
         await client.DisconnectAsync(true);
 
-        return response;
+        return response.ResponseText;
     }
 
     private static Task SendOfflineMessageAsync(MimeMessage message, string pickupDirectory)

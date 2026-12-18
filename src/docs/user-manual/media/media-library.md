@@ -15,7 +15,7 @@ The media library holds the files your site uses: pictures, PDFs, office documen
 
 | | |
 | --- | --- |
-| **Menu** | **Media > Library** |
+| **Menu** | **Media → Library** |
 | **Permission** | *Manage Media* (see [Who can see and change which folders](#who-can-see-and-change-which-folders)) |
 | **Feature** | **Media** (`OrchardCore.Media`) |
 
@@ -23,10 +23,10 @@ The media library holds the files your site uses: pictures, PDFs, office documen
 
 ![The media library, with its folders on the left and the files on the right](images/media-library.webp)
 
-Open **Media > Library**. The screen has three areas:
+Open **Media → Library**. The screen has three areas:
 
-- **The folder tree**, on the left. The top folder is the root of the library. Click a folder to open it. Each folder has a **⋮** button (**Folder Action**) for creating a subfolder or deleting the folder.
-- **The top bar**, above the files. It shows the path of the open folder (click a part of the path to go back up), a drive icon (**Storage Info**) that shows the **Available Storage** when the storage can report it, and a gear icon (**Settings**).
+- **The folder tree**, on the left. The top folder is the root of the library. Click a folder to open it. Each folder has a **⋮** button (**Folder action**) for creating a subfolder or deleting the folder.
+- **The top bar**, above the files. It shows the path of the open folder (click a part of the path to go back up), a drive icon (**Storage info**) that shows the **Available storage** when the storage can report it, and a gear icon (**Settings**).
 - **The file list**, in the middle, with the action bar above it and the pager below it.
 
 The action bar has, from left to right:
@@ -55,11 +55,11 @@ Click the gear icon to change:
 | **Thumbnail size** | **Normal** or **Large** thumbnails in the grid view. |
 
 !!! note
-    If your IT team has turned thumbnails off, the library always uses the list view, and the grid icon and **Thumbnail size** are hidden. **Settings > Media > Options** shows **Thumbnails disabled** when this is the case.
+    If your IT team has turned thumbnails off, the library always uses the list view, and the grid icon and **Thumbnail size** are hidden. **Settings → Media → Options** shows **Thumbnails disabled** when this is the case.
 
 ### Select files
 
-- In the list view, tick the box at the start of a row. The box in the heading row selects or clears every file on the page (**Select All** / **Select None**).
+- In the list view, tick the box at the start of a row. The box in the heading row selects or clears every file on the page (**Select all** / **Select none**).
 - In the grid view, click a thumbnail. Click it again to clear it. Selected thumbnails are highlighted.
 
 The **Delete** and **Download** buttons work on the selection.
@@ -83,7 +83,7 @@ The new folder appears in the tree, inside its parent.
 3. Confirm with **Ok** when the library asks *Are you sure you want to delete this folder?*
 
 !!! warning
-    Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not Found** in those items.
+    Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not found** in those items.
 
 You can't delete the root folder, the `_Users` folder that holds personal folders, or the `mediafields` folder used by attached uploads.
 
@@ -93,7 +93,7 @@ You can't delete the root folder, the `_Users` folder that holds personal folder
 2. Click **Upload files** and pick one or more files, or drag files from your computer anywhere onto the library. While you drag, the library shows *Drop your file here*.
 3. Watch the **Uploads** box in the corner. It lists each file with its progress.
 
-The files appear in the open folder as soon as each upload finishes. The library uploads up to five files at a time and queues the rest. When some files fail, the **Uploads** box shows **Errors** with a count; point at a file to read why, and click **Clear Errors** to empty the list.
+The files appear in the open folder as soon as each upload finishes. The library uploads up to five files at a time and queues the rest. When some files fail, the **Uploads** box shows **Errors** with a count; point at a file to read why, and click **Clear errors** to empty the list.
 
 Uploads are checked against these rules:
 
@@ -104,7 +104,7 @@ Uploads are checked against these rules:
 | **File size** | Files larger than the maximum (30,000,000 bytes, about 30 MB, by default) are refused with *This file exceeds the maximum upload size*. |
 | **Same name** | If any of the files has the same name as a file already in the folder, nothing is uploaded and the library says *A file with this name already exists in the current folder.* Rename the file on your computer, or delete the old one first. |
 
-Your site may use other values. **Settings > Media > Options** shows the ones in use; see [Media settings](media-settings.md#see-the-media-options).
+Your site may use other values. **Settings → Media → Options** shows the ones in use; see [Media settings](media-settings.md#see-the-media-options).
 
 !!! note
     If the site has **Media Slugify** turned on, new file and folder names are changed to web-friendly names, for example `The team (2020).jpg` becomes `the-team-2020.jpg`. See [Media settings](media-settings.md#make-file-names-web-friendly).
@@ -121,7 +121,7 @@ With the **Media TUS Uploads** (`OrchardCore.Media.Tus`) feature on, uploads are
 4. Click **Ok**.
 
 !!! warning
-    Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not Found** until you pick the file again.
+    Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not found** until you pick the file again.
 
 ## Move files
 
@@ -160,7 +160,7 @@ Content types can have a **Media** field, such as the image of a blog post. How 
 
 ### Standard editor
 
-1. Click **Add media**. The **Select Media** window opens with the media library inside it.
+1. Click **Add media**. The **Select media** window opens with the media library inside it.
 2. Browse to the file. You can upload files here too, with **Upload files** or by dragging them in.
 3. Select one file, or several if the field allows multiple files. The footer shows how many are selected.
 4. Click **OK**.
@@ -171,18 +171,18 @@ The files appear as thumbnails in the field. Click a thumbnail to select it, the
 | --- | --- |
 | **Remove** | Takes the file out of the field. The file stays in the media library. |
 | **Media text** | Opens **Enter media text**, a short text kept with this file in this field. Themes usually use it as the image's alternative text for screen readers. Shown when the field allows media text. |
-| **Anchor** | Opens **Select an anchor** for an image. Click the part of the image that must stay visible when the site crops or pads it, then click **OK**. **Reset Anchor** puts the point back in the center. Shown when the field allows anchors. |
-| Resize icon (**Small Thumbs** / **Large Thumbs**) | Changes the size of the thumbnails in the field. |
+| **Anchor** | Opens **Select an anchor** for an image. Click the part of the image that must stay visible when the site crops or pads it, then click **OK**. **Reset anchor** puts the point back in the center. Shown when the field allows anchors. |
+| Resize icon (**Small thumbs** / **Large thumbs**) | Changes the size of the thumbnails in the field. |
 
 When the field allows several files, drag the thumbnails to change their order. When it allows only one, **Add media** is unavailable until you remove the current file. Save or publish the content item to keep your changes.
 
-A thumbnail marked **Not Found** points to a file that was renamed, moved or deleted in the library. Remove it and pick the file again.
+A thumbnail marked **Not found** points to a file that was renamed, moved or deleted in the library. Remove it and pick the file again.
 
 ### Gallery editor
 
 The gallery editor shows the picked files as cards or as a list, which is easier for many files.
 
-- Click **Add media** to open the same **Select Media** window.
+- Click **Add media** to open the same **Select media** window.
 - Use the icons at the top to switch between **List view** and **Grid view**, and between **Small thumbnails** and **Large thumbnails**.
 - Each card has buttons to **Edit media text**, **Set anchor** (images only, when allowed), **Download** and **Remove**.
 - Drag cards to change their order.
@@ -214,7 +214,7 @@ These permissions control the media library. Each one includes the ones below it
 | *Manage All Media Folders* | Everything in every folder, including other people's personal folders and attached uploads. |
 | *Manage Media For Others* | Work in the shared folders and in every user's personal folder. |
 | *Manage Own Media* | Work in the shared folders and in your own personal folder. |
-| *Manage Media* | Open **Media > Library** and work in the shared folders. |
+| *Manage Media* | Open **Media → Library** and work in the shared folders. |
 | *Manage Attached Media Fields Folder* | Upload with the attached editor of media fields (the `mediafields` folder). Includes *Manage Media*. |
 | *Upload media file extensions requiring additional permission* | Upload restricted file types such as `.svg`, `.js` or `.css`. Marked security critical. |
 
@@ -240,3 +240,20 @@ When someone without permission asks for a protected file, the site answers as i
 
 !!! warning "Turning on Secure Media changes access right away"
     By default only Administrators get *View media content in all folders* and *View others media content*, and the **Authenticated** role gets *View own media content*. Everyone else, including visitors of the public site, can no longer open media files until you give their roles view permissions. Plan the permissions before you turn the feature on, then review your roles in [Roles](../users/roles.md).
+
+## Videos
+
+This video gives an overview of how Orchard Core manages the files of your site.
+
+<!-- video:media-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rZ8-gT1Rcxg" title="Media: Manage the Files of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uploads, organizes and reuses files in the media library.
+
+<!-- video:media-library-basics -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/96HKBh1upho" title="Media Library: Upload, Organize and Reuse Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video controls who can see each media folder with Secure Media.
+
+<!-- video:media-secure-media -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MD0S2Pc9Oo0" title="Secure Media: Control Who Sees Each Media Folder" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

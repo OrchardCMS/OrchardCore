@@ -14,6 +14,7 @@ using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -22,6 +23,8 @@ namespace OrchardCore.BackgroundTasks.Controllers;
 [Admin("BackgroundTasks/{action}/{name?}", "BackgroundTasks{action}")]
 public sealed class BackgroundTaskController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = $"{nameof(BackgroundTaskIndexViewModel.Options)}.{nameof(AdminIndexOptions.Search)}";
     private const string _optionsStatus = $"{nameof(BackgroundTaskIndexViewModel.Options)}.{nameof(AdminIndexOptions.Status)}";
 
@@ -41,6 +44,8 @@ public sealed class BackgroundTaskController : Controller
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<BackgroundTaskViewModel> _backgroundTaskDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -53,10 +58,14 @@ public sealed class BackgroundTaskController : Controller
         ShellSettings shellSettings,
         IOptions<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
+        IDisplayManager<BackgroundTaskViewModel> backgroundTaskDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IHtmlLocalizer<BackgroundTaskController> htmlLocalizer,
         IStringLocalizer<BackgroundTaskController> stringLocalizer,
-        INotifier notifier)
+        INotifier notifier,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _backgroundTasks = backgroundTasks;
         _backgroundTaskManager = backgroundTaskManager;
@@ -67,6 +76,8 @@ public sealed class BackgroundTaskController : Controller
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
+        _backgroundTaskDisplayManager = backgroundTaskDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -132,8 +143,8 @@ public sealed class BackgroundTaskController : Controller
 
         options.Statuses =
         [
-            new SelectListItem(S["Enabled"], "enabled"),
-            new SelectListItem(S["Disabled"], "disabled"),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.EnabledState), "enabled"),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.DisabledState), "disabled"),
         ];
 
         if (_backgroundTaskMonitor is not null)
@@ -379,6 +390,8 @@ public sealed class BackgroundTaskController : Controller
             UsePipeline = settings.UsePipeline,
         };
 
+        model.Editor = await _backgroundTaskDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -397,6 +410,12 @@ public sealed class BackgroundTaskController : Controller
         }
 
         var defaultSettings = task.GetDefaultSettings();
+
+        // The title and the default schedule are those of the task, the editor displays them again when the settings are invalid.
+        model.Title = defaultSettings.Title;
+        model.DefaultSchedule = defaultSettings.Schedule;
+
+        model.Editor = await _backgroundTaskDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         // An empty schedule is bound as null, it would otherwise be stored as the default schedule of the settings.
         var schedule = model.Schedule?.Trim() ?? string.Empty;
@@ -426,9 +445,6 @@ public sealed class BackgroundTaskController : Controller
 
             return RedirectToAction(nameof(Index));
         }
-
-        model.Title = defaultSettings.Title;
-        model.DefaultSchedule = defaultSettings.Schedule;
 
         return View(model);
     }

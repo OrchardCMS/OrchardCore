@@ -3,7 +3,7 @@
 @model TemplateIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="Templates" title="@(Model.Options.AdminTemplates ? T["Admin Templates"] : T["Templates"])" />
+    <breadcrumb name="Templates" title="@(Model.Options.AdminTemplates ? T["Admin templates"] : T["Templates"])" />
 </zone>
 
 @* the form is necessary to generate an antiforgery token for the delete action *@
@@ -21,8 +21,8 @@
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             <admin-list-column type="Select" />
-            <admin-list-column name="Name" position="20" title="@T["Name"]" />
-            <admin-list-column type="Actions" title="@T["Actions"]" />
+            <admin-list-column name="Name" position="20" title="@Localize(CommonLocalizationSources.Name)" />
+            <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
         </admin-list-grid>
     </admin-list>
 </form>

@@ -30,8 +30,7 @@ public class AdminListOptions
     public AdminListLayout DefaultLayout { get; set; } = AdminListLayout.List;
 
     /// <summary>
-    /// The layout used to render the actions of each row, either <see cref="AdminListActionsLayout.Buttons"/>
-    /// or <see cref="AdminListActionsLayout.Menu"/>.
+    /// The layout used to render the actions of each row.
     /// </summary>
     public AdminListActionsLayout DefaultActionsLayout { get; set; } = AdminListActionsLayout.Buttons;
 

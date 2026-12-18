@@ -58,7 +58,7 @@ public sealed class GoogleSecretMigrationDisplayDriver : DisplayDriver<SecretMig
 
         return Initialize<SecretMigrationItemViewModel>("SecretMigrationItem_Edit", model =>
         {
-            model.Group = S["Google Authentication"];
+            model.Group = S["Google authentication"];
             model.DisplayName = S["Client secret"];
             model.SecretName = GoogleConstants.SecretNames.ClientSecret;
         }).Location("Content");
@@ -85,7 +85,7 @@ public sealed class GoogleSecretMigrationDisplayDriver : DisplayDriver<SecretMig
                 _dataProtectionProvider.CreateProtector(GoogleConstants.Features.GoogleAuthentication),
                 settings.ClientSecret,
                 model.SecretName,
-                S["Google Authentication: Client secret"],
+                S["Google authentication: client secret"],
                 async secretName =>
                 {
                     settings.ClientSecretSecretName = secretName;

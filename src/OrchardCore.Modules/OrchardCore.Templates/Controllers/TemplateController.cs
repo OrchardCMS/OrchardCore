@@ -9,6 +9,7 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 using OrchardCore.Templates.Models;
@@ -20,6 +21,8 @@ namespace OrchardCore.Templates.Controllers;
 [Admin("Templates/{action}/{name?}", "Templates.{action}")]
 public sealed class TemplateController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -27,6 +30,8 @@ public sealed class TemplateController : Controller
     private readonly AdminTemplatesManager _adminTemplatesManager;
     private readonly TemplateOverridesManager _templateOverridesManager;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<TemplateViewModel> _templateDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
 
@@ -39,16 +44,22 @@ public sealed class TemplateController : Controller
         AdminTemplatesManager adminTemplatesManager,
         TemplateOverridesManager templateOverridesManager,
         IShapeFactory shapeFactory,
+        IDisplayManager<TemplateViewModel> templateDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<TemplateController> stringLocalizer,
         IHtmlLocalizer<TemplateController> htmlLocalizer,
-        INotifier notifier)
+        INotifier notifier,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _templatesManager = templatesManager;
         _adminTemplatesManager = adminTemplatesManager;
         _templateOverridesManager = templateOverridesManager;
         _shapeFactory = shapeFactory;
+        _templateDisplayManager = templateDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         S = stringLocalizer;
@@ -112,7 +123,7 @@ public sealed class TemplateController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         var search = await _shapeFactory.CreateAsync("AdminListSearch", Arguments.From(new
@@ -176,6 +187,8 @@ public sealed class TemplateController : Controller
             Name = name,
         };
 
+        model.Editor = await _templateDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
     }
@@ -189,6 +202,8 @@ public sealed class TemplateController : Controller
         }
 
         ViewData["ReturnUrl"] = returnUrl;
+
+        model.Editor = await _templateDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -245,6 +260,8 @@ public sealed class TemplateController : Controller
             Description = template.Description,
         };
 
+        model.Editor = await _templateDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
     }
@@ -261,6 +278,8 @@ public sealed class TemplateController : Controller
             ? await _adminTemplatesManager.LoadTemplatesDocumentAsync()
             : await _templatesManager.LoadTemplatesDocumentAsync()
             ;
+
+        model.Editor = await _templateDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

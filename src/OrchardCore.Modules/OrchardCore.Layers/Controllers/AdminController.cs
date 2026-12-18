@@ -37,6 +37,7 @@ public sealed class AdminController : Controller
     private readonly IVolatileDocumentManager<LayerState> _layerStateManager;
     private readonly IDisplayManager<Condition> _conditionDisplayManager;
     private readonly IDisplayManager<Rule> _ruleDisplayManager;
+    private readonly IDisplayManager<LayerEditViewModel> _layerDisplayManager;
     private readonly IConditionIdGenerator _conditionIdGenerator;
     private readonly IEnumerable<IConditionFactory> _conditionFactories;
     private readonly INotifier _notifier;
@@ -58,6 +59,7 @@ public sealed class AdminController : Controller
         IVolatileDocumentManager<LayerState> layerStateManager,
         IDisplayManager<Condition> conditionDisplayManager,
         IDisplayManager<Rule> ruleDisplayManager,
+        IDisplayManager<LayerEditViewModel> layerDisplayManager,
         IConditionIdGenerator conditionIdGenerator,
         IEnumerable<IConditionFactory> conditionFactories,
         IStringLocalizer<AdminController> stringLocalizer,
@@ -77,6 +79,7 @@ public sealed class AdminController : Controller
         _layerStateManager = layerStateManager;
         _conditionDisplayManager = conditionDisplayManager;
         _ruleDisplayManager = ruleDisplayManager;
+        _layerDisplayManager = layerDisplayManager;
         _conditionIdGenerator = conditionIdGenerator;
         _conditionFactories = conditionFactories;
         _notifier = notifier;
@@ -115,12 +118,22 @@ public sealed class AdminController : Controller
 
             if (contentDefinitions.Any(c => c.Name == widget.ContentItem.ContentType))
             {
-                list.Add(await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, "SummaryAdmin"));
+                var widgetSummary = await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin);
+
+                if (widgetSummary.TryGetProperty<IShape>("Type", out var typeZone) &&
+                    typeZone.Items.OfType<IShape>().FirstOrDefault(shape => shape.Metadata.Type == "ContentsType_SummaryAdmin") is { } typeShape)
+                {
+                    typeShape.Metadata.Alternates.Add("ContentsType_SummaryAdmin_NoLink");
+                }
+
+                widgetSummary.Properties["Checkbox"] = null;
+
+                list.Add(widgetSummary);
             }
             else
             {
                 _logger.LogWarning("The Widget content item with id {ContentItemId} has no matching {ContentType} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType);
-                await _notifier.WarningAsync(H["The Widget content item with id {0} has no matching {1} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType]);
+                await _notifier.WarningAsync(H["The Widget content item with ID {0} has no matching {1} content type definition.", widget.ContentItem.ContentItemId, widget.ContentItem.ContentType]);
             }
         }
 
@@ -142,7 +155,11 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        return View();
+        var model = new LayerEditViewModel();
+
+        model.Editor = await _layerDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost, ActionName("Create")]
@@ -154,6 +171,8 @@ public sealed class AdminController : Controller
         }
 
         var layers = await _layerService.LoadLayersAsync();
+
+        model.Editor = await _layerDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         ValidateViewModel(model, layers, isNew: true);
 
@@ -194,14 +213,14 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, "Summary");
+        var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Summary);
         rule.Properties["ConditionId"] = layer.LayerRule.ConditionId;
 
         var thumbnails = new Dictionary<string, dynamic>();
         foreach (var factory in _conditionFactories)
         {
             var condition = factory.Create();
-            var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, "Thumbnail");
+            var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Thumbnail);
             thumbnail.Properties["Condition"] = condition;
             thumbnail.Properties["TargetUrl"] = Url.ActionLink("Create", "LayerRule", new { name, type = factory.Name });
             thumbnails.Add(factory.Name, thumbnail);
@@ -215,6 +234,8 @@ public sealed class AdminController : Controller
             Thumbnails = thumbnails,
         };
 
+        model.Editor = await _layerDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -227,6 +248,8 @@ public sealed class AdminController : Controller
         }
 
         var layers = await _layerService.LoadLayersAsync();
+
+        model.Editor = await _layerDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         ValidateViewModel(model, layers, isNew: false);
 

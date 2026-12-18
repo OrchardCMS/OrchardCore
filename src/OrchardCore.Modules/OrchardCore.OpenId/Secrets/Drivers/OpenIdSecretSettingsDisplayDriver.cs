@@ -48,7 +48,7 @@ public sealed class OpenIdSecretSettingsDisplayDriver : DisplayDriver<OpenIdServ
         {
             model.SigningKeySecretName = settings.SigningKeySecretName;
             model.EncryptionKeySecretName = settings.EncryptionKeySecretName;
-        }).Location("Content:3")
+        }).Location(l => l.Zone("Content", "3").Card(OpenIdLocalizationSources.KeysFromSecrets, "45"))
         .Differentiator("Secrets");
     }
 

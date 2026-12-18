@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.OpenId.ViewModels;
 
@@ -38,7 +39,7 @@ public sealed class OpenIdValidationSettingsDisplayDriver : DisplayDriver<OpenId
             model.Audience = settings.Audience;
             model.DisableTokenTypeValidation = settings.DisableTokenTypeValidation;
             model.Tenant = settings.Tenant;
-        }).Location("Content:2");
+        }).Location(l => l.Zone("Content", "2").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(OpenIdValidationSettings settings, UpdateEditorContext context)

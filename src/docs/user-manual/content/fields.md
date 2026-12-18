@@ -19,7 +19,7 @@ Fields are the boxes of a content item beyond its title and body: a subtitle, a 
 | | |
 | --- | --- |
 | **Menu** | The editor of a content item, see [Content items](content-items.md) |
-| **Where you set them up** | **Design > Content Definition > Content Types**, **Edit** on the type, then **Edit** next to the field |
+| **Where you set them up** | **Design → Content definition → Content types**, **Edit** on the type, then **Edit** next to the field |
 | **Permission** | To fill in: permission to edit the content item. To set up: *Edit content types.* |
 | **Feature** | **Content Fields** (`OrchardCore.ContentFields`), plus the features named for some fields below |
 
@@ -33,8 +33,8 @@ When a field is required, its label is marked as required and you can't save the
 
 ### Set up a field (site builders)
 
-1. Open **Design > Content Definition > Content Types** and click **Edit** on the content type.
-2. Click **Edit** next to the field. To add a field, click **Add Field**, see [Content types](content-types.md).
+1. Open **Design → Content definition → Content types** and click **Edit** on the content type.
+2. Click **Edit** next to the field. To add a field, click **Add field**, see [Content types](content-types.md).
 3. Choose the editor in **What type of editor should be used?** and, when offered, how it is shown on the site in **What type of display mode should be used?**.
 4. Fill in the settings of the field (described for each field below). The options change with the editor you choose.
 5. Click **Save**.
@@ -57,11 +57,11 @@ A single line of text, such as a subtitle or a reference number.
 | **Multi-line** | A larger box for several lines. |
 | **Email** | A box that expects an email address. |
 | **Phone** | A box for a phone number. |
-| **Url** | A box that expects a web address. |
+| **URL** | A box that expects a web address. |
 | **Color** | A color picker, with an **Opacity** slider. |
 | **Icon picker** | A button that opens a list of icons to choose from. |
-| **Predefined List** | A choice from a fixed list, as a **Drop down list** or as **Radio buttons**. |
-| **Code Mirror** | A code editor. |
+| **Predefined list** | A choice from a fixed list, as a **Drop down list** or as **Radio buttons**. |
+| **Code mirror** | A code editor. |
 | **Monaco editor** | An advanced code editor. |
 
 Settings: **Required**, **Hint**, **Placeholder**, and:
@@ -70,16 +70,16 @@ Settings: **Required**, **Hint**, **Placeholder**, and:
 | --- | --- |
 | **Default value** | Text filled in when someone creates an item. |
 | **Minimum length**, **Maximum length** | The fewest and most characters allowed. Leave blank for no limit. |
-| **Type** | **Editable** (the person types the value), **Generated Hidden** or **Generated Disabled**: the site fills the value in from the **Pattern** each time the item is saved, and the box is hidden or greyed out. |
+| **Type** | **Editable** (the person types the value), **Generated hidden** or **Generated disabled**: the site fills the value in from the **Pattern** each time the item is saved, and the box is hidden or greyed out. |
 | **Pattern** | Required for the generated types. A Liquid template that builds the value, for example `{{ ContentItem.DisplayText }}`. Ask a developer for help with Liquid. |
-| **What type of list editor should be used?**, **Options** | For **Predefined List**: the list style and the choices. Each option has an **Option Label** (what people see) and a **Value** (what is saved). Tick **Default?** on the option chosen for new items. |
+| **What type of list editor should be used?**, **Options** | For **Predefined list**: the list style and the choices. Each option has an **Option label** (what people see) and a **Value** (what is saved). Tick **Default?** on the option chosen for new items. |
 | **Enter the editor options.** | For **Monaco editor**: its configuration, for developers. |
 
 On the site, a text field can be shown as plain text (**Standard**) or as a heading (**Header**, with a heading level from **H1** to **H6**).
 
 ## Html field and Markdown field
 
-A block of formatted text, like a second body. The editors and settings are the same as for the body, see [Editing text](editing-text.md). The **Html** field also offers a **Multiline** editor, a plain text box. The **Markdown** field comes with the **Markdown** feature (`OrchardCore.Markdown`).
+A block of formatted text, like a second body. The editors and settings are the same as for the body, see [Editing text](editing-text.md). The **HTML** field also offers a **Multiline** editor, a plain text box. The **Markdown** field comes with the **Markdown** feature (`OrchardCore.Markdown`).
 
 ## Boolean field
 
@@ -129,17 +129,17 @@ Settings: **Required**, **Hint**. The **Time** field also has **Step**, which le
 
 A link: an address, a text to click and where it opens.
 
-You fill in **Url** (a full address such as `https://example.com`, or a page of the site such as `/about`), **Link text** and **Target**. **Target** decides where the link opens; you can pick a value from its list, for example *Opens the linked document in a new window or tab.* An address that isn't valid is refused with *... is an invalid url.*
+You fill in **URL** (a full address such as `https://example.com`, or a page of the site such as `/about`), **Link text** and **Target**. **Target** decides where the link opens; you can pick a value from its list, for example *Opens the linked document in a new window or tab.* An address that isn't valid is refused with *... is an invalid url.*
 
 Settings:
 
 | Setting | What it does |
 | --- | --- |
 | **Required** | The url must be filled in. |
-| **Text** | **Text is optional**, **Text is required**, **Use the default value** (everyone gets **Default value of the text**, and the box is hidden) or **Use the url of the link** (the address is shown as the text, and the box is hidden). |
-| **Hint for the url**, **Hint for the text** | Help texts under each box. |
-| **Watermark for the url**, **Watermark for the text** | Grey example texts in each empty box. |
-| **Default value of the url**, **Default value of the text**, **Default value of the Target** | Values filled in for new items. |
+| **Text** | **Text is optional**, **Text is required**, **Use the default value** (everyone gets **Default value of the text**, and the box is hidden) or **Use the URL of the link** (the address is shown as the text, and the box is hidden). |
+| **Hint for the URL**, **Hint for the text** | Help texts under each box. |
+| **Watermark for the URL**, **Watermark for the text** | Grey example texts in each empty box. |
+| **Default value of the URL**, **Default value of the text**, **Default value of the Target** | Values filled in for new items. |
 
 ## Multi Text field
 
@@ -148,18 +148,18 @@ Several choices from a fixed list, such as the days a shop is open.
 | Editor | How you fill it in |
 | --- | --- |
 | **Standard** | A list where you select several options (hold **Ctrl**, or **Cmd** on a Mac, to select more than one). |
-| **Checkbox List** | A checkbox for each option. |
-| **Picker** | A search box: type to find an option and click it. Chosen options appear as tags in the box; click a tag's **x** to remove it. |
+| **Checkbox list** | A checkbox for each option. |
+| **Picker** | A drop-down list with a search box: click it, type to find an option, and click the options to choose. The chosen options are listed under the list; click one to remove it. |
 
-Settings: **Required**, **Hint**, and **Options**: the list of choices, each with an **Option Label**, a **Value** and **Default?**. Click **Add an option** to add one, drag options to reorder them, and use **Edit Data** to edit the whole list as text.
+Settings: **Required**, **Hint**, and **Options**: the list of choices, each with an **Option label**, a **Value** and **Default?**. Click **Add an option** to add one, drag options to reorder them, and use **Edit data** to edit the whole list as text.
 
 ## Content Picker field
 
 Links to other content items, such as related articles or the author's page.
 
-1. Click in the box and type part of a title. The list shows up to 50 matching items.
+1. Click the list (*Type to search*, or the field's placeholder) and type part of a title in its search box. The list shows up to 50 matching items, without the ones already picked.
 2. Click an item to add it. Items not published yet are marked *Not published*.
-3. Picked items are listed under the box. Click an item's title to open it, or its delete (trash) button to remove it. When several items are allowed, drag them by the handle to change their order.
+3. Picked items are listed above the list. Click an item's title to open it, or its delete (trash) button to remove it. When several items are allowed, drag them by the handle to change their order. When only one is allowed, the list is hidden until you remove the picked item.
 
 | Editor | How it searches |
 | --- | --- |
@@ -173,18 +173,18 @@ Settings:
 | --- | --- |
 | **Required** | At least one item must be picked. |
 | **Allow multiple** | More than one item can be picked. |
-| **Contained Content Types** | Which items can be picked: **Display All Content Types**, chosen **Content Types**, or **Stereotype** (all content types of the stereotypes you type in **Stereotypes**, separated by commas). |
+| **Contained content types** | Which items can be picked: **Display all content types**, chosen **Content types**, or **Stereotype** (all content types of the stereotypes you type in **Stereotypes**, separated by commas). |
 | **Placeholder**, **Hint** | See above. |
-| **Title Pattern** | How each item is named in the picker, as a Liquid template. Leave the default unless a developer suggests otherwise. |
+| **Title pattern** | How each item is named in the picker, as a Liquid template. Leave the default unless a developer suggests otherwise. |
 | **Index** | For **Lucene** and **Elasticsearch**: the search index to use. See [Site search](../search/site-search.md). |
 
 ## User Picker field
 
 Links to user accounts, such as the people responsible for a project. Needs the **Users** feature.
 
-Type part of a user name and click a user to add them. Picked users are listed under the box, with a delete (trash) button to remove one.
+Click the list, type part of a user name in its search box, and click a user to add them. Disabled users are marked *Not enabled*. Picked users are listed above the list, with a delete (trash) button to remove one; when several are allowed, drag them by the handle to change their order.
 
-Settings: **Required**, **Allow multiple**, **Placeholder**, **Hint**, and either **Display All Users** or a list of **Roles**: only users with one of the ticked roles can be picked. On the site the field can show the users (**Standard**) or only their names (**User Names**).
+Settings: **Required**, **Allow multiple**, **Placeholder**, **Hint**, and either **Display all users** or a list of **Roles**: only users with one of the ticked roles can be picked. On the site the field can show the users (**Standard**) or only their names (**User names**).
 
 ## Media field
 
@@ -225,7 +225,7 @@ Like the content picker, but it links to a content item in all its languages at 
 
 A YouTube video, shown on the page in a video box.
 
-Paste the full address of the video, such as `https://www.youtube.com/watch?v=abc123` or `https://youtu.be/abc123`. An address of another form is refused with *The format of the url is invalid*.
+Paste the full address of the video, such as `https://www.youtube.com/watch?v=abc123` or `https://youtu.be/abc123`. An address of another form is refused with *The format of the URL is invalid*.
 
 Settings: **Required**, **Placeholder**, **Hint**, **Width** and **Height** of the video box.
 
@@ -244,7 +244,7 @@ Settings: **Required**, **Hint**.
 
 The **Content Fields Indexing (SQL)** feature (`OrchardCore.ContentFields.Indexing.SQL`) copies the values of text, Boolean, number, date, date and time, time, link, HTML, multi text and content picker fields into database tables. **Content Fields Indexing (SQL) - User Picker** (`OrchardCore.ContentFields.Indexing.SQL.UserPicker`) does the same for user picker fields.
 
-Nothing changes in the editor. These tables let developers and site builders write SQL queries that list or filter content by field values, for example all events after a date, in **Search > Queries**. See [Queries](../search/queries.md). Turn them on when a query needs them; your developer will tell you.
+Nothing changes in the editor. These tables let developers and site builders write SQL queries that list or filter content by field values, for example all events after a date, in **Search → Queries**. See [Queries](../search/queries.md). Turn them on when a query needs them; your developer will tell you.
 
 ## Videos
 
@@ -262,3 +262,18 @@ This video shows how field editors and display modes give one field many faces.
 
 <!-- video:content-fields-editors -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zujP0UIdETM" title="Field Editors and Display Modes: One Field, Many Faces" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video relates content items to each other and to users with the Content Picker and User Picker fields.
+
+<!-- video:content-picker-fields -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6a2SSz2Ky60" title="Content Picker and User Picker Fields: Relate Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds a location to content items with the Geo Point field.
+
+<!-- video:spatial-geo-point-field -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NyJDG0sIVs8" title="Geo Point Field: Add Locations to Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video attaches images and files to content items with the Media field.
+
+<!-- video:media-field -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5wbolSzAOpg" title="Media Field: Attach Images and Files to Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

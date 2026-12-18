@@ -12,29 +12,29 @@ A menu is the list of links visitors use to move around your site, usually shown
 
 | | |
 | --- | --- |
-| **Menu** | **Content > Menus** |
+| **Menu** | **Content → Menus** |
 | **Permission** | *Manage menus* to add, edit and delete menu items; the *List Menu content items* permission to see the menu entry |
 | **Feature** | **Menu** (`OrchardCore.Menu`), which uses **Navigation** (`OrchardCore.Navigation`, always on) |
 
 ## See your menus
 
-Open **Content > Menus**. It is the content items list, filtered to the **Menu** type, with each menu's title, status and actions. Click a menu's title or **Edit** to open it. The **Blog** recipe also adds a shortcut to the **Main Menu** at the top level of the admin menu.
+Open **Content → Menus**. It is the content items list, filtered to the **Menu** type, with each menu's title, status and actions. Click a menu's title or **Edit** to open it. The **Blog** recipe also adds a shortcut to the **Main Menu** at the top level of the admin menu.
 
 ![The editor of the Main Menu, with its menu items](images/menu.webp)
 
 ## Create a menu
 
-1. Open **Content > Menus** and click **New Menu**.
+1. Open **Content → Menus** and click **New Menu**.
 2. Type a **Title**, such as *Footer Menu*.
 3. Leave **Alias** empty to have it made from the title (for example `footer-menu`), or type your own. The theme finds a menu by its alias.
-4. Click **Publish** (or **Save Draft**).
+4. Click **Publish** (or **Save draft**).
 
-**Add Menu Item** is unavailable until the menu has been saved once.
+**Add menu item** is unavailable until the menu has been saved once.
 
 ## Add a menu item
 
-1. Open the menu. Its editor shows **Title**, **Alias**, an **Add Menu Item** button and the current items.
-2. Click **Add Menu Item**. The **Available Menu Items** window lists the item types.
+1. Open the menu. Its editor shows **Title**, **Alias**, an **Add menu item** button and the current items.
+2. Click **Add menu item**. The **Available menu items** window lists the item types.
 3. Click **Add** on the type you want (see below).
 4. Fill in the fields and click **Publish** at the bottom of the item's form. You return to the menu.
 5. On the menu, click **Publish** to show the change on the site.
@@ -46,16 +46,16 @@ Open **Content > Menus**. It is the content items list, filtered to the **Menu**
 
 | Type | Use it for |
 | --- | --- |
-| **Link Menu Item** | *Links to a custom url.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
-| **Content Menu Item** | *Links to a Content url.* A content item that you pick. The link follows the item if its address changes. |
-| **Html Menu Item** | *Links to a custom url with HTML.* Like a link, but the text can contain HTML, such as an icon. |
+| **Link menu item** | *Links to a custom URL.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
+| **Content menu item** | *Links to a Content URL.* A content item that you pick. The link follows the item if its address changes. |
+| **HTML menu item** | *Links to a custom URL with HTML.* Like a link, but the text can contain HTML, such as an icon. |
 
 #### Link Menu Item
 
 | Field | What it does |
 | --- | --- |
 | **Name** | The text of the link in the menu. |
-| **Url** | The address. Start addresses of your own site with `~/`, such as `~/contact`, so they keep working if the site moves to another address. An address the site can't accept is refused with *... is an invalid url.* |
+| **URL** | The address. Start addresses of your own site with `~/`, such as `~/contact`, so they keep working if the site moves to another address. An address the site can't accept is refused with *... is an invalid url.* |
 | **Target** | Where the link opens. *Opens the linked document in the same frame as it was clicked (this is default).* or *Opens the linked document in a new window or tab.* are the usual choices. |
 | **Permissions** | Optional. See [Show a menu item only to some people](#show-a-menu-item-only-to-some-people). |
 
@@ -69,7 +69,7 @@ Open **Content > Menus**. It is the content items list, filtered to the **Menu**
 
 #### Html Menu Item
 
-It has the same **Name**, **Url**, **Target** and **Permissions** fields as a link, plus **Html**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize Html** setting of the **Html Menu Item** part in the content type editor controls this.
+It has the same **Name**, **URL**, **Target** and **Permissions** fields as a link, plus **HTML**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **HTML menu item** part in the content type editor controls this.
 
 ## Nest, reorder and change items
 
@@ -78,10 +78,10 @@ The menu editor shows the items as a list, with sub-items indented under their p
 | Button | What it does |
 | --- | --- |
 | **Edit** | Opens the item's fields. Click **Publish** on the item to go back to the menu (the menu itself still needs publishing). |
-| **Add** | Adds a sub-item under this item, which themes show as a drop-down. Pick the type in **Available Menu Items**. |
+| **Add** | Adds a sub-item under this item, which themes show as a drop-down. Pick the type in **Available menu items**. |
 | **Delete** | Removes the item and its sub-items, after you confirm. |
 
-Drag an item up or down to reorder it. While dragging, move it to the right to nest it under the item above, or to the left to take it out of its parent. Its sub-items move with it. When you leave the page after dragging, the browser warns *You have reordered the navigation.* Click **Publish** (or **Save Draft**) to keep the new order.
+Drag an item up or down to reorder it. While dragging, move it to the right to nest it under the item above, or to the left to take it out of its parent. Its sub-items move with it. When you leave the page after dragging, the browser warns *You have reordered the navigation.* Click **Publish** (or **Save draft**) to keep the new order.
 
 ## Show a menu item only to some people
 
@@ -97,3 +97,15 @@ These themes keep the built menu in a cache, separately for each combination of 
 
 !!! example "See it in practice"
     [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+## Videos
+
+This video builds the navigation of a site with menus.
+
+<!-- video:menus-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cXMmkEd_-SA" title="Menus: Build the Navigation of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the menu item types: links, content items, HTML and items shown only to some people.
+
+<!-- video:menus-item-types -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1JPj2SdNV0c" title="Menu Items: Links, Content Items, HTML and Permissions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

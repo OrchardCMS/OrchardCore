@@ -11,7 +11,7 @@ Although often used to index content items, the system is **not limited to conte
 
 ## Indexing UI
 
-Starting with Orchard Core version 3, the module provides a unified user interface under **Search** > **Indexes** in the admin dashboard. This UI supports the creation, configuration, and lifecycle management of indexes. You can:
+Starting with Orchard Core version 3, the module provides a unified user interface under **Search → Indexes** in the admin dashboard. This UI supports the creation, configuration, and lifecycle management of indexes. You can:
 
 * Create and configure index profiles
 * Reset or rebuild existing indexes. The synchronization that follows runs in the background as a run of the **Index synchronization** [job](../Jobs/README.md), listed with its outcome under **Tools** > **Jobs** > **Runs**. It runs on the server that handled the request when each server keeps its own copy of the index, as with Lucene, and on any server otherwise.
@@ -185,3 +185,20 @@ To reset all indices:
   ]
 }
 ```
+
+## Videos
+
+This video adds site search to your site.
+
+<!-- video:search-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/73AR8SVjZYQ" title="Search: Add Site Search to Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates, rebuilds and resets search indexes.
+
+<!-- video:indexing-indexes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/GAAOSocJXcE" title="Indexes: Create, Rebuild and Reset Search Indexes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video indexes your own data and fields in code.
+
+<!-- video:indexing-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/48Q3ElxZqAA" title="Indexing in Code: Index Your Own Data and Fields" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
