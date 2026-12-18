@@ -25,6 +25,36 @@ These default settings aim to provide a basic configuration that ensures search 
 !!! warning
     If the site's [filesystem](../Tenants/README.md#static-file-provider-feature) contains a `robots.txt`, this file will take precedence and the site settings to generate the files will be ignored.
 
+The **Preview** card of the **Robots** settings shows the file exactly as `/robots.txt` serves it, and says so when the tenant's `IStaticFileProvider` has a `robots.txt` file.
+
+!!! tip
+    A robot follows only the most specific `User-agent` group that matches it. When the **Additional rules** add a group for a robot, such as `User-agent: Googlebot`, that robot ignores the rules of the `User-agent: *` group, including `Disallow: /Admin`, so repeat them in its group when they should still apply.
+
+### Building the File
+
+The `robots.txt` file is built by `IRobotsFileService`, which both the `/robots.txt` endpoint and the preview use:
+
+- When the static files of the tenant (`IStaticFileProvider`) contain a `robots.txt` file, it returns that file (`RobotsFile.IsStaticFile` and `RobotsFile.StaticFile`), and the endpoint leaves the request to the static files.
+- Otherwise it calls every registered `IRobotsProvider`, in the reverse order of their registration, trims the content each one returns, skips the empty ones, and joins them, one per line (`RobotsFile.Content`).
+
+`RobotsFile.ReadContentAsync()` returns the text of the file in both cases. The service is scoped, so the endpoint resolves it, and the providers, on each request.
+
+To add lines to the generated file, register an `IRobotsProvider`. Since the providers registered last come first in the file, make the content of a provider stand on its own, such as a whole `User-agent` group or `Sitemap` lines, instead of rules that belong to the group of another provider:
+
+```csharp
+public sealed class MyRobotsProvider : IRobotsProvider
+{
+    public Task<string> GetContentAsync()
+        => Task.FromResult("User-agent: ExampleBot" + Environment.NewLine + "Disallow: /");
+}
+```
+
+```csharp
+services.AddTransient<IRobotsProvider, MyRobotsProvider>();
+```
+
+The settings of the **Robots** page are written by the `SiteSettingsRobotsProvider` of the SEO module, and the sitemaps by the `SitemapsRobotsProvider` of the [Sitemaps](../Sitemaps/README.md) module.
+
 ## Recipe Configuration
 
 SEO settings can be configured using the `Settings` recipe step:
