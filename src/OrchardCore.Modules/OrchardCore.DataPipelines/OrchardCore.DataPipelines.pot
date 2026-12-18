@@ -139,17 +139,17 @@ msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
-msgid "Data pipelines"
-msgstr ""
-
-#: DataPipelinesLocalizationSources.cs
-msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data pipeline"
 msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
 msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
 msgid "Data pipeline runs cleanup"
+msgstr ""
+
+#: DataPipelinesLocalizationSources.cs
+msgctxt "OrchardCore.DataPipelines.DataPipelinesLocalizationSources"
+msgid "Data pipelines"
 msgstr ""
 
 #: DataPipelinesLocalizationSources.cs
