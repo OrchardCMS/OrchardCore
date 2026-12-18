@@ -24,6 +24,23 @@ internal sealed class TestRobotsProvider : IRobotsProvider
     }
 }
 
+internal sealed class TestRobotsHandler : IRobotsHandler
+{
+    private readonly Action<RobotsBuilder> _build;
+
+    public TestRobotsHandler(Action<RobotsBuilder> build)
+    {
+        _build = build;
+    }
+
+    public Task BuildAsync(RobotsBuilder builder)
+    {
+        _build(builder);
+
+        return Task.CompletedTask;
+    }
+}
+
 /// <summary>
 /// A static file provider holding an optional <c>robots.txt</c> file at its root.
 /// </summary>

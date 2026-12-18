@@ -13,7 +13,7 @@ public class RobotsFileServiceTests
         // Arrange
         var staticContent = "User-agent: *" + NewLine + "Disallow: /static";
         var provider = new TestRobotsProvider("User-agent: *");
-        var service = new RobotsFileService([new TestStaticFileProvider(staticContent)], [provider]);
+        var service = new RobotsFileService([new TestStaticFileProvider(staticContent)], [], [provider]);
 
         // Act
         var robotsFile = await service.GetAsync();
@@ -26,14 +26,15 @@ public class RobotsFileServiceTests
     }
 
     [Fact]
-    public async Task GetAsync_NoStaticFile_JoinsProvidersInReverseOrder()
+    public async Task GetAsync_NoStaticFile_MergesProvidersInReverseOrder()
     {
         // Arrange
         var service = new RobotsFileService(
             [new TestStaticFileProvider(null)],
+            [],
             [
-                new TestRobotsProvider("Sitemap: https://localhost/sitemap.xml"),
-                new TestRobotsProvider("User-agent: *" + NewLine + "Disallow: /Admin"),
+                new TestRobotsProvider("User-agent: BotA" + NewLine + "Disallow: /a"),
+                new TestRobotsProvider("User-agent: BotB" + NewLine + "Disallow: /b"),
             ]);
 
         // Act
@@ -42,12 +43,29 @@ public class RobotsFileServiceTests
         // Assert
         Assert.False(robotsFile.IsStaticFile);
         Assert.Null(robotsFile.StaticFile);
-        Assert.Equal(
-            "User-agent: *" + NewLine +
-            "Disallow: /Admin" + NewLine +
-            "Sitemap: https://localhost/sitemap.xml" + NewLine,
-            robotsFile.Content);
+        Assert.Equal("User-agent: BotB\nDisallow: /b\n\nUser-agent: BotA\nDisallow: /a\n", robotsFile.Content);
         Assert.Equal(robotsFile.Content, await robotsFile.ReadContentAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public async Task GetAsync_Handlers_RunInOrderBeforeProviders()
+    {
+        // Arrange
+        var service = new RobotsFileService(
+            [new TestStaticFileProvider(null)],
+            [
+                new TestRobotsHandler(b => b.ForUserAgent("BotA").Disallow("/a")),
+                new TestRobotsHandler(b => b.ForAllUserAgents().Disallow("/from-handler")),
+            ],
+            [new TestRobotsProvider("Disallow: /from-provider")]);
+
+        // Act
+        var robotsFile = await service.GetAsync();
+
+        // Assert
+        Assert.Equal(
+            "User-agent: BotA\nDisallow: /a\n\nUser-agent: *\nDisallow: /from-handler\nDisallow: /from-provider\n",
+            robotsFile.Content);
     }
 
     [Fact]
@@ -56,6 +74,7 @@ public class RobotsFileServiceTests
         // Arrange
         var service = new RobotsFileService(
             [new TestStaticFileProvider(null)],
+            [],
             [
                 new TestRobotsProvider(null),
                 new TestRobotsProvider("  User-agent: *  " + NewLine),
@@ -67,14 +86,14 @@ public class RobotsFileServiceTests
         var robotsFile = await service.GetAsync();
 
         // Assert
-        Assert.Equal("User-agent: *" + NewLine, robotsFile.Content);
+        Assert.Equal("User-agent: *\n", robotsFile.Content);
     }
 
     [Fact]
     public async Task GetAsync_NoProviders_ReturnsEmptyContent()
     {
         // Arrange
-        var service = new RobotsFileService([new TestStaticFileProvider(null)], []);
+        var service = new RobotsFileService([new TestStaticFileProvider(null)], [], []);
 
         // Act
         var robotsFile = await service.GetAsync();
@@ -94,7 +113,8 @@ public class RobotsFileServiceTests
                 new TestStaticFileProvider("User-agent: *"),
                 new TestStaticFileProvider(null),
             ],
-            [new TestRobotsProvider("Generated")]);
+            [],
+            [new TestRobotsProvider("Disallow: /generated")]);
 
         // Act
         var robotsFile = await service.GetAsync();
@@ -110,13 +130,14 @@ public class RobotsFileServiceTests
         // Arrange
         var service = new RobotsFileService(
             [new TestVirtualPathBaseStaticFileProvider("User-agent: *" + NewLine + "Disallow: /media", "/media")],
-            [new TestRobotsProvider("Generated")]);
+            [],
+            [new TestRobotsProvider("Disallow: /generated")]);
 
         // Act
         var robotsFile = await service.GetAsync();
 
         // Assert
         Assert.False(robotsFile.IsStaticFile);
-        Assert.Equal("Generated" + NewLine, robotsFile.Content);
+        Assert.Equal("User-agent: *\nDisallow: /generated\n", robotsFile.Content);
     }
 }

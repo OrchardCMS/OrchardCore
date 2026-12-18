@@ -7,8 +7,9 @@ public interface IRobotsFileService
 {
     /// <summary>
     /// Gets the <c>robots.txt</c> file that the site serves: the static <c>robots.txt</c> file of the tenant when there
-    /// is one, otherwise the content of every <see cref="IRobotsProvider"/>, trimmed, without the empty ones, in the
-    /// reverse order of their registration.
+    /// is one, otherwise the file built by a <see cref="RobotsBuilder"/> from every <see cref="IRobotsHandler"/>, in
+    /// the order of their registration, then from the content of every <see cref="IRobotsProvider"/>, in the reverse
+    /// order of their registration.
     /// </summary>
     /// <returns>The <c>robots.txt</c> file that the site serves.</returns>
     Task<RobotsFile> GetAsync();
