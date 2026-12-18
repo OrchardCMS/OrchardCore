@@ -122,6 +122,135 @@ public class RecipeExecutorTests
         });
     }
 
+    [Fact]
+    public async Task ExecuteAsync_UnknownStep_LogsWarningAndSucceeds()
+    {
+        var handler = new RecordingStep();
+        var descriptor = new RecipeDescriptor
+        {
+            Name = "FromDescriptor",
+            RecipeFileInfo = new RecipeFile("Recipe.json", """
+                {
+                  "name": "FromFile",
+                  "steps": [
+                    { "name": "content" },
+                    { "name": "NoSuchStep" }
+                  ]
+                }
+                """),
+        };
+
+        var (executionId, warnings) = await ExecuteRecipeAsync(descriptor, handler);
+
+        Assert.False(string.IsNullOrEmpty(executionId));
+        Assert.Equal(1, handler.Executions);
+
+        var warning = Assert.Single(warnings);
+        Assert.Contains("NoSuchStep", warning, StringComparison.Ordinal);
+        Assert.Contains("FromDescriptor", warning, StringComparison.Ordinal);
+        Assert.DoesNotContain("FromFile", warning, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_DescriptorNameMissing_LogsNameFromRecipeFile()
+    {
+        var handler = new RecordingStep();
+        var descriptor = new RecipeDescriptor
+        {
+            RecipeFileInfo = new RecipeFile("Recipe.json", """
+                {
+                  "name": "ImportedRecipe",
+                  "steps": [
+                    { "name": "NoSuchStep" }
+                  ]
+                }
+                """),
+        };
+
+        var (executionId, warnings) = await ExecuteRecipeAsync(descriptor, handler);
+
+        Assert.False(string.IsNullOrEmpty(executionId));
+        Assert.Equal(0, handler.Executions);
+
+        var warning = Assert.Single(warnings);
+        Assert.Contains("NoSuchStep", warning, StringComparison.Ordinal);
+        Assert.Contains("ImportedRecipe", warning, StringComparison.Ordinal);
+        Assert.DoesNotContain("Recipe.json", warning, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_RecipeNameMissing_LogsFileName()
+    {
+        var descriptor = new RecipeDescriptor
+        {
+            RecipeFileInfo = new RecipeFile("imported.recipe.json", """
+                {
+                  "steps": [
+                    { "name": "NoSuchStep" }
+                  ]
+                }
+                """),
+        };
+
+        var (executionId, warnings) = await ExecuteRecipeAsync(descriptor, handler: null);
+
+        Assert.False(string.IsNullOrEmpty(executionId));
+
+        var warning = Assert.Single(warnings);
+        Assert.Contains("NoSuchStep", warning, StringComparison.Ordinal);
+        Assert.Contains("imported.recipe.json", warning, StringComparison.Ordinal);
+    }
+
+    private static async Task<(string ExecutionId, IReadOnlyList<string> Warnings)> ExecuteRecipeAsync(RecipeDescriptor recipeDescriptor, IRecipeStepHandler handler)
+    {
+        var services = new ServiceCollection()
+            .AddScripting()
+            .AddSingleton<IDistributedLock, LocalLock>()
+            .AddLogging();
+
+        if (handler != null)
+        {
+            services.AddSingleton(handler);
+        }
+
+        var shellContext = new ShellContext
+        {
+            Settings = new ShellSettings().AsDefaultShell().AsRunning(),
+            ServiceProvider = services.BuildServiceProvider(),
+        };
+
+        var logger = new Mock<ILogger<RecipeExecutor>>();
+        logger.Setup(log => log.IsEnabled(LogLevel.Warning)).Returns(true);
+
+        var localizer = new Mock<IStringLocalizer<RecipeExecutor>>();
+        localizer.Setup(localizer => localizer[It.IsAny<string>()])
+            .Returns((string name) => new LocalizedString(name, name));
+
+        var shellHost = new Mock<IShellHost>();
+        shellHost.Setup(host => host.GetScopeAsync(It.IsAny<ShellSettings>()))
+            .Returns(GetScopeAsync);
+
+        string executionId = null;
+        await (await shellContext.CreateScopeAsync()).UsingAsync(async scope =>
+        {
+            var recipeExecutor = new RecipeExecutor(
+                shellHost.Object,
+                scope.ShellContext.Settings,
+                [],
+                logger.Object,
+                localizer.Object);
+
+            executionId = await recipeExecutor.ExecuteAsync(Guid.NewGuid().ToString("n"), recipeDescriptor, new Dictionary<string, object>(), CancellationToken.None);
+        });
+
+        var warnings = logger.Invocations
+            .Where(call => call.Method.Name == nameof(ILogger.Log) && (LogLevel)call.Arguments[0] == LogLevel.Warning)
+            .Select(call => call.Arguments[2].ToString())
+            .ToList();
+
+        return (executionId, warnings);
+    }
+
     private static Task<ShellScope> GetScopeAsync() => ShellScope.Context.CreateScopeAsync();
 
     private static ShellContext CreateShellContext() => new()
@@ -142,6 +271,48 @@ public class RecipeExecutorTests
         var path = $"Recipes.RecipeFiles.{recipeName}.json";
 
         return new EmbeddedFileProvider(assembly).GetFileInfo(path);
+    }
+
+    private sealed class RecordingStep : NamedRecipeStepHandler
+    {
+        public RecordingStep()
+            : base("content")
+        {
+        }
+
+        public int Executions { get; private set; }
+
+        protected override Task HandleAsync(RecipeExecutionContext context)
+        {
+            Executions++;
+
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class RecipeFile : IFileInfo
+    {
+        private readonly byte[] _content;
+
+        public RecipeFile(string name, string content)
+        {
+            Name = name;
+            _content = Encoding.UTF8.GetBytes(content);
+        }
+
+        public bool Exists => true;
+
+        public long Length => _content.Length;
+
+        public string PhysicalPath => null;
+
+        public string Name { get; }
+
+        public DateTimeOffset LastModified => DateTimeOffset.MinValue;
+
+        public bool IsDirectory => false;
+
+        public Stream CreateReadStream() => new MemoryStream(_content);
     }
 
     private sealed class TokenRecordingScriptingManager : IScriptingManager
