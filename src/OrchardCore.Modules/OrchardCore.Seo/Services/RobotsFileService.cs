@@ -7,32 +7,46 @@ namespace OrchardCore.Seo.Services;
 /// The default <see cref="IRobotsFileService"/>, which serves the static <c>robots.txt</c> file of the tenant when there
 /// is one, and otherwise joins the content of the <see cref="IRobotsProvider"/> services.
 /// </summary>
+/// <remarks>
+/// The static file is looked up in every <see cref="IStaticFileProvider"/> that serves its files at the root of the
+/// tenant, for instance the one of the 'Static File Provider' feature. The providers having a virtual path base, like
+/// the media, serve their files under that path, so their <c>robots.txt</c> file isn't the one at <c>/robots.txt</c>.
+/// </remarks>
 public sealed class RobotsFileService : IRobotsFileService
 {
-    private readonly IStaticFileProvider _staticFileProvider;
+    private readonly IEnumerable<IStaticFileProvider> _staticFileProviders;
     private readonly IEnumerable<IRobotsProvider> _robotsProviders;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RobotsFileService"/> class.
     /// </summary>
-    /// <param name="staticFileProvider">The provider of the static files of the tenant.</param>
+    /// <param name="staticFileProviders">The providers of the static files of the tenant.</param>
     /// <param name="robotsProviders">The services contributing to the generated content.</param>
     public RobotsFileService(
-        IStaticFileProvider staticFileProvider,
+        IEnumerable<IStaticFileProvider> staticFileProviders,
         IEnumerable<IRobotsProvider> robotsProviders)
     {
-        _staticFileProvider = staticFileProvider;
+        _staticFileProviders = staticFileProviders;
         _robotsProviders = robotsProviders;
     }
 
     /// <inheritdoc/>
     public async Task<RobotsFile> GetAsync()
     {
-        var file = _staticFileProvider.GetFileInfo(SeoConstants.RobotsFileName);
-
-        if (file.Exists)
+        foreach (var staticFileProvider in _staticFileProviders)
         {
-            return RobotsFile.FromStaticFile(file);
+            // A provider with a virtual path base serves its files under that path, e.g. '/media/robots.txt'.
+            if (staticFileProvider is IVirtualPathBaseProvider { VirtualPathBase.HasValue: true })
+            {
+                continue;
+            }
+
+            var file = staticFileProvider.GetFileInfo(SeoConstants.RobotsFileName);
+
+            if (file.Exists && !file.IsDirectory)
+            {
+                return RobotsFile.FromStaticFile(file);
+            }
         }
 
         var content = new StringBuilder();

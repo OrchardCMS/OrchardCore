@@ -1,6 +1,3 @@
-using Microsoft.Extensions.FileProviders;
-using Microsoft.Extensions.Primitives;
-using OrchardCore.Modules.FileProviders;
 using OrchardCore.Seo;
 using OrchardCore.Seo.Services;
 
@@ -16,7 +13,7 @@ public class RobotsFileServiceTests
         // Arrange
         var staticContent = "User-agent: *" + NewLine + "Disallow: /static";
         var provider = new TestRobotsProvider("User-agent: *");
-        var service = new RobotsFileService(new TestStaticFileProvider(staticContent), [provider]);
+        var service = new RobotsFileService([new TestStaticFileProvider(staticContent)], [provider]);
 
         // Act
         var robotsFile = await service.GetAsync();
@@ -33,7 +30,7 @@ public class RobotsFileServiceTests
     {
         // Arrange
         var service = new RobotsFileService(
-            new TestStaticFileProvider(null),
+            [new TestStaticFileProvider(null)],
             [
                 new TestRobotsProvider("Sitemap: https://localhost/sitemap.xml"),
                 new TestRobotsProvider("User-agent: *" + NewLine + "Disallow: /Admin"),
@@ -58,7 +55,7 @@ public class RobotsFileServiceTests
     {
         // Arrange
         var service = new RobotsFileService(
-            new TestStaticFileProvider(null),
+            [new TestStaticFileProvider(null)],
             [
                 new TestRobotsProvider(null),
                 new TestRobotsProvider("  User-agent: *  " + NewLine),
@@ -77,7 +74,7 @@ public class RobotsFileServiceTests
     public async Task GetAsync_NoProviders_ReturnsEmptyContent()
     {
         // Arrange
-        var service = new RobotsFileService(new TestStaticFileProvider(null), []);
+        var service = new RobotsFileService([new TestStaticFileProvider(null)], []);
 
         // Act
         var robotsFile = await service.GetAsync();
@@ -87,66 +84,39 @@ public class RobotsFileServiceTests
         Assert.Equal(string.Empty, robotsFile.Content);
     }
 
-    private sealed class TestRobotsProvider : IRobotsProvider
+    [Fact]
+    public async Task GetAsync_StaticFileInAnyRootProvider_ReturnsStaticFile()
     {
-        private readonly string _content;
+        // Arrange
+        var service = new RobotsFileService(
+            [
+                new TestStaticFileProvider(null),
+                new TestStaticFileProvider("User-agent: *"),
+                new TestStaticFileProvider(null),
+            ],
+            [new TestRobotsProvider("Generated")]);
 
-        public TestRobotsProvider(string content)
-        {
-            _content = content;
-        }
+        // Act
+        var robotsFile = await service.GetAsync();
 
-        public int Calls { get; private set; }
-
-        public Task<string> GetContentAsync()
-        {
-            Calls++;
-
-            return Task.FromResult(_content);
-        }
+        // Assert
+        Assert.True(robotsFile.IsStaticFile);
+        Assert.Equal("User-agent: *", await robotsFile.ReadContentAsync(TestContext.Current.CancellationToken));
     }
 
-    private sealed class TestStaticFileProvider : IStaticFileProvider
+    [Fact]
+    public async Task GetAsync_StaticFileUnderVirtualPathBase_IsIgnored()
     {
-        private readonly string _robotsContent;
+        // Arrange
+        var service = new RobotsFileService(
+            [new TestVirtualPathBaseStaticFileProvider("User-agent: *" + NewLine + "Disallow: /media", "/media")],
+            [new TestRobotsProvider("Generated")]);
 
-        public TestStaticFileProvider(string robotsContent)
-        {
-            _robotsContent = robotsContent;
-        }
+        // Act
+        var robotsFile = await service.GetAsync();
 
-        public IDirectoryContents GetDirectoryContents(string subpath) => NotFoundDirectoryContents.Singleton;
-
-        public IFileInfo GetFileInfo(string subpath)
-            => _robotsContent is not null && subpath == SeoConstants.RobotsFileName
-            ? new TestFileInfo(subpath, _robotsContent)
-            : new NotFoundFileInfo(subpath);
-
-        public IChangeToken Watch(string filter) => NullChangeToken.Singleton;
-    }
-
-    private sealed class TestFileInfo : IFileInfo
-    {
-        private readonly byte[] _content;
-
-        public TestFileInfo(string name, string content)
-        {
-            Name = name;
-            _content = Encoding.UTF8.GetBytes(content);
-        }
-
-        public bool Exists => true;
-
-        public long Length => _content.Length;
-
-        public string PhysicalPath => null;
-
-        public string Name { get; }
-
-        public DateTimeOffset LastModified => DateTimeOffset.UnixEpoch;
-
-        public bool IsDirectory => false;
-
-        public Stream CreateReadStream() => new MemoryStream(_content);
+        // Assert
+        Assert.False(robotsFile.IsStaticFile);
+        Assert.Equal("Generated" + NewLine, robotsFile.Content);
     }
 }
