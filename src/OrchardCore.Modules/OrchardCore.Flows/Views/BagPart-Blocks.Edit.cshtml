@@ -96,8 +96,8 @@
                 data-content-items-name="@Html.NameFor(x => x.ContentItems)"
                 data-parent-content-type="@parentContentType"
                 data-part-name="@partName"
-                data-modal-title="@(string.IsNullOrEmpty(Model.ModalTitleText) ? T["Select Block"].Value : Model.ModalTitleText)">
-            <i class="fa fa-plus" aria-hidden="true"></i> @(string.IsNullOrEmpty(Model.AddButtonText) ? T["Add Block"] : Model.AddButtonText)
+                data-modal-title="@(string.IsNullOrEmpty(Model.ModalTitleText) ? T["Select block"].Value : Model.ModalTitleText)">
+            <i class="fa fa-plus" aria-hidden="true"></i> @(string.IsNullOrEmpty(Model.AddButtonText) ? T["Add block"] : Model.AddButtonText)
         </button>
     }
 </div>
@@ -126,7 +126,7 @@
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="contentTypePickerModalLabel">@T["Select Block"]</h5>
+                        <h5 class="modal-title" id="contentTypePickerModalLabel">@T["Select block"]</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
                     </div>
                     <div class="modal-body">

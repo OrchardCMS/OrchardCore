@@ -13,7 +13,7 @@ public static class LuceneIndexPermissionHelper
 
     private static readonly PermissionTemplate s_indexPermissionTemplate = new(
         "QueryLucene{0}Index",
-        LocalizationSource.Create("Query Lucene {0} Index", typeof(LuceneIndexPermissionHelper)), 
+        LocalizationSource.Create("Query Lucene {0} index", typeof(LuceneIndexPermissionHelper)), 
         LuceneSearchPermissions.ManageLuceneIndexes);
 
     private static readonly ConcurrentDictionary<string, Permission> s_permissions = [];

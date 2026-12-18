@@ -26,6 +26,7 @@ using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Liquid;
+using OrchardCore.Localization.Data;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Navigation;
@@ -496,7 +497,7 @@ public sealed class ChangeEmailDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change Email settings"], S => S["Exports the Change Email settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change email settings"], S => S["Exports the Change Email settings."]);
     }
 }
 
@@ -668,7 +669,7 @@ public sealed class ResetPasswordDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset Password settings"], S => S["Exports the Reset Password settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset password settings"], S => S["Exports the Reset Password settings."]);
     }
 }
 
@@ -692,6 +693,16 @@ public sealed class CustomUserSettingsStartup : StartupBase
                 ShowVersionable = false,
             });
         });
+    }
+}
+
+[Feature("OrchardCore.Users.CustomUserSettings")]
+[RequireFeatures("OrchardCore.DataLocalization")]
+public sealed class CustomUserSettingsDataLocalizationStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<ILocalizationDataProvider, CustomUserSettingsTabLocalizationDataProvider>();
     }
 }
 

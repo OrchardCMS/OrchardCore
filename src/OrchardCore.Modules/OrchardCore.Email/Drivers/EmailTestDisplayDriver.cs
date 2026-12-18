@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Email.ViewModels;
@@ -10,22 +9,15 @@ namespace OrchardCore.Email.Drivers;
 /// </summary>
 internal sealed class EmailTestDisplayDriver : DisplayDriver<EmailTestViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public EmailTestDisplayDriver(IStringLocalizer<EmailTestDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(EmailTestViewModel model, BuildEditorContext context)
     {
         return Combine(
             Initialize<EmailTestViewModel>("EmailTestProvider_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(S["Provider"], "10")),
+                .Location(l => l.Zone("Content", "1").Card(EmailLocalizationSources.Provider, "10")),
             Initialize<EmailTestViewModel>("EmailTestAddresses_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Addresses"], "20")),
+                .Location(l => l.Zone("Content", "2").Card(EmailLocalizationSources.Addresses, "20")),
             Initialize<EmailTestViewModel>("EmailTestMessage_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "3").Card(S["Message"], "30")));
+                .Location(l => l.Zone("Content", "3").Card(EmailLocalizationSources.Message, "30")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(EmailTestViewModel model, UpdateEditorContext context)

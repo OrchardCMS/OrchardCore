@@ -16,16 +16,12 @@ namespace OrchardCore.Https.Drivers;
 
 public sealed class HttpsSettingsDisplayDriver : SiteDisplayDriver<HttpsSettings>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     public const string GroupId = "Https";
 
     private readonly IShellReleaseManager _shellReleaseManager;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
-
-    internal readonly IStringLocalizer S;
 
     internal readonly IHtmlLocalizer H;
 
@@ -34,17 +30,13 @@ public sealed class HttpsSettingsDisplayDriver : SiteDisplayDriver<HttpsSettings
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
         INotifier notifier,
-        IHtmlLocalizer<HttpsSettingsDisplayDriver> htmlLocalizer,
-        IStringLocalizer<HttpsSettingsDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IHtmlLocalizer<HttpsSettingsDisplayDriver> htmlLocalizer)
     {
-        _localizerFactory = localizerFactory;
         _shellReleaseManager = shellReleaseManager;
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _notifier = notifier;
         H = htmlLocalizer;
-        S = stringLocalizer;
     }
     protected override string SettingsGroupId
         => GroupId;
@@ -76,7 +68,7 @@ public sealed class HttpsSettingsDisplayDriver : SiteDisplayDriver<HttpsSettings
                             (isHttpsRequest && !settings.RequireHttps
                                 ? _httpContextAccessor.HttpContext.Request.Host.Port
                                 : null);
-        }).Location(l => l.Zone("Content", "2").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"))
+        }).Location(l => l.Zone("Content", "2").Card(CommonLocalizationSources.General, "10"))
         .OnGroup(GroupId);
     }
 

@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Reverse Proxy"], S["Reverse Proxy"].PrefixPosition(), proxy => proxy
+                .Add(S["Reverse proxy"], S["Reverse proxy"].PrefixPosition(), proxy => proxy
                     .AddClass("reverseproxy")
                     .Id("reverseproxy")
                     .Action("Index", "Admin", s_routeValues)

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,31 +10,21 @@ namespace OrchardCore.RateLimits.Drivers;
 /// </summary>
 internal sealed class RateLimitPolicyEditDisplayDriver : DisplayDriver<RateLimitPolicyEditViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public RateLimitPolicyEditDisplayDriver(IStringLocalizer<RateLimitPolicyEditDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(RateLimitPolicyEditViewModel model, BuildEditorContext context)
     {
         var results = new List<IDisplayResult>
         {
             Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyTarget_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Target"], "20")),
+                .Location(l => l.Zone("Content", "2").Card(RateLimitsLocalizationSources.Target, "20")),
         };
 
         // The limiters are added to a policy once it is created.
         if (!context.IsNew)
         {
             results.Add(Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyLimiters_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "3").Card(S["Limiters"], "30")));
+                .Location(l => l.Zone("Content", "3").Card(RateLimitsLocalizationSources.Limiters, "30")));
         }
 
         return Combine(results);

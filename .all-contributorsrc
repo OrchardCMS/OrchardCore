@@ -3781,6 +3781,24 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "seragAhmed",
+      "name": "SERAG AHMED",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16285658?v=4",
+      "profile": "http://tuwaiq.edu.sa",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "salarvand",
+      "name": "Ali Salarvand",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8214930?v=4",
+      "profile": "http://alisalarvand.com/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "skipCi": true,

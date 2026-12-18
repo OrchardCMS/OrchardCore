@@ -12,7 +12,7 @@
     <div class="ocat-end-offset">
         <div class="form-check">
             <input asp-for="AllowRememberMe" type="checkbox" class="form-check-input">
-            <label class="form-check-label" asp-for="AllowRememberMe">@T["Allow user to be remembered during login"]</label>
+            <label class="form-check-label" asp-for="AllowRememberMe">@T["Allow users to be remembered during login"]</label>
         </div>
     </div>
 </div>
@@ -22,7 +22,7 @@
         <div class="form-check">
             <input asp-for="UsePersistentAuthenticationCookie" type="checkbox" class="form-check-input" />
             <label class="form-check-label" asp-for="UsePersistentAuthenticationCookie">@T["Use persistent authentication cookies by default"]</label>
-            <span class="hint dashed">@T["When Remember me is allowed, this is the default checkbox value. When Remember me is disabled, this controls whether login cookies are persistent."]</span>
+            <span class="hint dashed">@T["When 'Remember me' is allowed, this is the default checkbox value. When 'Remember me' is disabled, this controls whether login cookies are persistent."]</span>
         </div>
     </div>
 </div>
@@ -44,7 +44,7 @@
             <input type="checkbox" class="form-check-input" asp-for="DisableLocalLogin" />
             <span asp-validation-for="DisableLocalLogin"></span>
             <label class="form-check-label" asp-for="DisableLocalLogin">@T["Disable local password login."]</label>
-            <span class="hint dashed">@T["When selected, users are not allowed to login with username/password. Make sure there is at least one admin with linked account"]</span>
+            <span class="hint dashed">@T["When selected, users are not allowed to log in with username/password. Make sure there is at least one admin with a linked account."]</span>
         </div>
     </div>
 </div>

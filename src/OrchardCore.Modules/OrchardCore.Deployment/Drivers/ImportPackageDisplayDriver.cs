@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,16 +10,9 @@ namespace OrchardCore.Deployment.Drivers;
 /// </summary>
 internal sealed class ImportPackageDisplayDriver : DisplayDriver<ImportPackageViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public ImportPackageDisplayDriver(IStringLocalizer<ImportPackageDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ImportPackageViewModel model, BuildEditorContext context)
     {
         return Initialize<ImportPackageViewModel>("ImportPackageFile_Edit", m => { })
-            .Location(l => l.Zone("Content", "1").Card(S["Package"], "10"));
+            .Location(l => l.Zone("Content", "1").Card(DeploymentLocalizationSources.Package, "10"));
     }
 }

@@ -25,14 +25,14 @@ msgstr ""
 #: Drivers/HtmlMenuItemPartDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Menu.Drivers.HtmlMenuItemPartDisplayDriver"
-msgid "{0} is an invalid url."
+msgid "{0} is an invalid URL."
 msgstr ""
 
 #. Format arguments: {0}: part.Url
 #: Drivers/LinkMenuItemPartDisplayDriver.cs
 #, csharp-format
 msgctxt "OrchardCore.Menu.Drivers.LinkMenuItemPartDisplayDriver"
-msgid "{0} is an invalid url."
+msgid "{0} is an invalid URL."
 msgstr ""
 
 #. Format arguments: {0}: count; {1}: string.Join(", ", invalidMenuItemDescriptions)
@@ -56,7 +56,7 @@ msgstr ""
 
 #: Services/MenuItemStereotypesProvider.cs
 msgctxt "OrchardCore.Menu.Services.MenuItemStereotypesProvider"
-msgid "Menu Item"
+msgid "Menu item"
 msgstr ""
 
 #. Format arguments: {0}: menuDisplayText
@@ -68,7 +68,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Menu.Views.Admin.Create"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: localizedTypeDisplayName
@@ -94,7 +94,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.Admin.Edit"
-msgid "Manage Content"
+msgid "Manage content"
 msgstr ""
 
 #. Format arguments: {0}: menuDisplayText
@@ -116,17 +116,17 @@ msgstr ""
 
 #: Views/ContentMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.ContentMenuItemPart.Thumbnail"
-msgid "Content Menu Item"
+msgid "Content menu item"
 msgstr ""
 
 #: Views/ContentMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.ContentMenuItemPart.Thumbnail"
-msgid "Links to a Content url."
+msgid "Links to a content URL."
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
-msgid "Html"
+msgid "HTML"
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Edit.cshtml
@@ -161,27 +161,27 @@ msgstr ""
 
 #: Views/HtmlMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Edit"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Thumbnail"
-msgid "Html Menu Item"
+msgid "HTML menu item"
 msgstr ""
 
 #: Views/HtmlMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPart.Thumbnail"
-msgid "Links to a custom url with HTML."
+msgid "Links to a custom URL with HTML."
 msgstr ""
 
 #: Views/HtmlMenuItemPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPartSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/HtmlMenuItemPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.HtmlMenuItemPartSettings.Edit"
-msgid "Whether the Html is sanitized to prevent custom scripts."
+msgid "Whether the HTML is sanitized to prevent custom scripts."
 msgstr ""
 
 #: Views/LinkMenuItemPart.Edit.cshtml
@@ -216,17 +216,17 @@ msgstr ""
 
 #: Views/LinkMenuItemPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.LinkMenuItemPart.Edit"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/LinkMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.LinkMenuItemPart.Thumbnail"
-msgid "Link Menu Item"
+msgid "Link menu item"
 msgstr ""
 
 #: Views/LinkMenuItemPart.Thumbnail.cshtml
 msgctxt "OrchardCore.Menu.Views.LinkMenuItemPart.Thumbnail"
-msgid "Links to a custom url."
+msgid "Links to a custom URL."
 msgstr ""
 
 #: Views/MenuItem.Admin.cshtml
@@ -241,7 +241,7 @@ msgstr ""
 
 #: Views/MenuItemEditorActions.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuItemEditorActions"
-msgid "Save Menu Item"
+msgid "Save menu item"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -268,12 +268,12 @@ msgstr ""
 
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
-msgid "Add Menu Item"
+msgid "Add menu item"
 msgstr ""
 
 #: Views/MenuPart.Edit.cshtml
 msgctxt "OrchardCore.Menu.Views.MenuPart.Edit"
-msgid "Available Menu Items"
+msgid "Available menu items"
 msgstr ""
 
 #: Views/MenuPart.Edit.cshtml

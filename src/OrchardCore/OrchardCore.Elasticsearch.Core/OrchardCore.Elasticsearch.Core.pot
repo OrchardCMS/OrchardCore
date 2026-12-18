@@ -6,19 +6,55 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Elasticsearch Search Indexes"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Editor"
 msgstr ""
 
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Elasticsearch search indexes"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Indexing"
+msgstr ""
+
+#. Card name.
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Query"
 msgstr ""
 
 #: ElasticsearchLocalizationSources.cs
 msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
-msgid "Reset Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
+msgstr ""
+
+#: ElasticsearchLocalizationSources.cs
+msgctxt "OrchardCore.Elasticsearch.Core.ElasticsearchLocalizationSources"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Handlers/ElasticsearchIndexProfileHandler.cs
@@ -45,22 +81,22 @@ msgstr ""
 
 #: ElasticsearchPermissions.cs
 msgctxt "OrchardCore.Elasticsearch.ElasticsearchPermissions"
-msgid "Manage Elasticsearch Indexes"
+msgid "Manage Elasticsearch indexes"
 msgstr ""
 
 #: ElasticsearchPermissions.cs
 msgctxt "OrchardCore.Elasticsearch.ElasticsearchPermissions"
-msgid "Query Elasticsearch Api"
+msgid "Query Elasticsearch API"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Elasticsearch.Permissions"
-msgid "Manage Elasticsearch Indexes"
+msgid "Manage Elasticsearch indexes"
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Elasticsearch.Permissions"
-msgid "Query Elasticsearch Api"
+msgid "Query Elasticsearch API"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs
