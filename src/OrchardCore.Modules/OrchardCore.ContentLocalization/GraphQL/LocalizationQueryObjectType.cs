@@ -5,6 +5,7 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentLocalization.Models;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
 
 namespace OrchardCore.ContentLocalization.GraphQL;
@@ -34,9 +35,13 @@ public class LocalizationQueryObjectType : ObjectGraphType<LocalizationPart>
         {
             var contentItem = await contentLocalizationManager.GetContentItemAsync(context.Source.LocalizationSet, culture);
 
-            return contentItem != null ? new[] { contentItem } : [];
+            contentItem = await context.GetViewableContentItemAsync(contentItem);
+
+            return contentItem != null ? [contentItem] : [];
         }
 
-        return await contentLocalizationManager.GetItemsForSetAsync(context.Source.LocalizationSet);
+        var contentItems = await contentLocalizationManager.GetItemsForSetAsync(context.Source.LocalizationSet);
+
+        return await context.FilterViewableContentItemsAsync(contentItems);
     }
 }
