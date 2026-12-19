@@ -57,6 +57,22 @@ Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your
     {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
     ```
 
+#### Linking to a content item
+
+Use the `display-for` attribute on an anchor to generate the URL of a content item's display page. If the content item has a preview URL, the tag helper uses that instead.
+
+Add the tag helper to `_ViewImports.cshtml` when it is not already registered:
+
+```razor
+@addTagHelper *, OrchardCore.Contents.TagHelpers
+```
+
+The project must also have a direct package reference to `OrchardCore.Contents.TagHelpers`.
+
+```razor
+<a display-for="@Model.ContentItem">View content</a>
+```
+
 #### Manipulating shape metadata
 
 It's possible to manipulate a shape's metadata by using the `metadata` tag helper as a child of the shape's tag helper. The metadata tag helper allows you to:
