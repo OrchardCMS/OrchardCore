@@ -1,3 +1,4 @@
+using Dapper;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Modules;
 using OrchardCore.Workflows.Indexes;
@@ -12,8 +13,12 @@ public class WorkflowStore : IWorkflowStore
     private readonly ISession _session;
     private readonly IEnumerable<IWorkflowHandler> _handlers;
     private readonly ILogger _logger;
+    private HashSet<string> _blockingActivities;
 
-    public WorkflowStore(ISession session, IEnumerable<IWorkflowHandler> handlers, ILogger<WorkflowStore> logger)
+    public WorkflowStore(
+        ISession session,
+        IEnumerable<IWorkflowHandler> handlers,
+        ILogger<WorkflowStore> logger)
     {
         _handlers = handlers;
         _session = session;
@@ -114,6 +119,43 @@ public class WorkflowStore : IWorkflowStore
 
     public async Task<IEnumerable<Workflow>> ListByActivityNameAsync(string activityName, string correlationId = null, bool isAlwaysCorrelated = false)
     {
+        if (activityName is null)
+        {
+            return [];
+        }
+
+        if (_blockingActivities is null)
+        {
+            await _session.FlushAsync();
+
+            var configuration = _session.Store.Configuration;
+            var sqlBuilder = configuration.SqlDialect.CreateBuilder(configuration.TablePrefix);
+            sqlBuilder.Select();
+            sqlBuilder.Distinct();
+            sqlBuilder.Selector(nameof(WorkflowBlockingActivitiesIndex), nameof(WorkflowBlockingActivitiesIndex.ActivityName), configuration.Schema);
+            sqlBuilder.Table(nameof(WorkflowBlockingActivitiesIndex), alias: null, configuration.Schema);
+
+            // Use existing session connection. Do not use 'using' or dispose the connection.
+            var connection = await _session.CreateConnectionAsync();
+            var names = await connection.QueryAsync<string>(sqlBuilder.ToSqlString(), param: null, _session.CurrentTransaction);
+
+            var blockingActivities = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var name in names)
+            {
+                if (name is not null)
+                {
+                    blockingActivities.Add(name);
+                }
+            }
+
+            _blockingActivities = blockingActivities;
+        }
+
+        if (!_blockingActivities.Contains(activityName))
+        {
+            return [];
+        }
+
         var query = _session.Query<Workflow, WorkflowBlockingActivitiesIndex>();
 
         if (isAlwaysCorrelated)
@@ -133,6 +175,17 @@ public class WorkflowStore : IWorkflowStore
         var isNew = workflow.Id == 0;
         await _session.SaveAsync(workflow);
 
+        if (_blockingActivities is not null)
+        {
+            foreach (var blockingActivity in workflow.BlockingActivities)
+            {
+                if (blockingActivity.Name is not null)
+                {
+                    _blockingActivities.Add(blockingActivity.Name);
+                }
+            }
+        }
+
         if (isNew)
         {
             var context = new WorkflowCreatedContext(workflow);
@@ -148,12 +201,12 @@ public class WorkflowStore : IWorkflowStore
         await _session.FlushAsync();
     }
 
-    public Task DeleteAsync(Workflow workflow)
+    public async Task DeleteAsync(Workflow workflow)
     {
         _session.Delete(workflow);
 
         var context = new WorkflowDeletedContext(workflow);
-        return _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
+        await _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
     }
 
     private static IQuery<Workflow, WorkflowIndex> FilterByWorkflowTypeId(IQuery<Workflow, WorkflowIndex> query, string workflowTypeId)
