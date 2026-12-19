@@ -21,75 +21,75 @@ By Orchard Core Team
 }
 
 .message-primary {
-  --bs-alert-color: rgb(7.8, 66, 151.8);
-  --bs-alert-bg: rgb(206.6, 226, 254.6);
-  --bs-alert-border-color: rgb(182.4, 211.5, 254.4);
+  --bs-alert-color: rgb(3.0588235294%, 25.8823529412%, 59.5294117647%);
+  --bs-alert-bg: rgb(81.0196078431%, 88.6274509804%, 99.8431372549%);
+  --bs-alert-border-color: rgb(71.5294117647%, 82.9411764706%, 99.7647058824%);
 }
 .message-primary .alert-link {
-  color: rgb(6.24, 52.8, 121.44);
+  color: rgb(2.4470588235%, 20.7058823529%, 47.6235294118%);
 }
 
 .message-secondary {
-  --bs-alert-color: rgb(64.8, 70.2, 75);
-  --bs-alert-bg: rgb(225.6, 227.4, 229);
-  --bs-alert-border-color: rgb(210.9, 213.6, 216);
+  --bs-alert-color: rgb(25.4117647059%, 27.5294117647%, 29.4117647059%);
+  --bs-alert-bg: rgb(88.4705882353%, 89.1764705882%, 89.8039215686%);
+  --bs-alert-border-color: rgb(82.7058823529%, 83.7647058824%, 84.7058823529%);
 }
 .message-secondary .alert-link {
-  color: rgb(51.84, 56.16, 60);
+  color: rgb(20.3294117647%, 22.0235294118%, 23.5294117647%);
 }
 
 .message-success {
-  --bs-alert-color: rgb(15, 81, 50.4);
-  --bs-alert-bg: rgb(209, 231, 220.8);
-  --bs-alert-border-color: rgb(186, 219, 203.7);
+  --bs-alert-color: rgb(5.8823529412%, 31.7647058824%, 19.7647058824%);
+  --bs-alert-bg: rgb(81.9607843137%, 90.5882352941%, 86.5882352941%);
+  --bs-alert-border-color: rgb(72.9411764706%, 85.8823529412%, 79.8823529412%);
 }
 .message-success .alert-link {
-  color: rgb(12, 64.8, 40.32);
+  color: rgb(4.7058823529%, 25.4117647059%, 15.8117647059%);
 }
 
 .message-info {
-  --bs-alert-color: rgb(7.8, 121.2, 144);
-  --bs-alert-bg: rgb(206.6, 244.4, 252);
-  --bs-alert-border-color: rgb(182.4, 239.1, 250.5);
+  --bs-alert-color: rgb(3.0588235294%, 47.5294117647%, 56.4705882353%);
+  --bs-alert-bg: rgb(81.0196078431%, 95.8431372549%, 98.8235294118%);
+  --bs-alert-border-color: rgb(71.5294117647%, 93.7647058824%, 98.2352941176%);
 }
 .message-info .alert-link {
-  color: rgb(6.24, 96.96, 115.2);
+  color: rgb(2.4470588235%, 38.0235294118%, 45.1764705882%);
 }
 
 .message-warning {
-  --bs-alert-color: rgb(153, 115.8, 4.2);
-  --bs-alert-bg: rgb(255, 242.6, 205.4);
-  --bs-alert-border-color: rgb(255, 236.4, 180.6);
+  --bs-alert-color: rgb(60%, 45.4117647059%, 1.6470588235%);
+  --bs-alert-bg: rgb(100%, 95.137254902%, 80.5490196078%);
+  --bs-alert-border-color: rgb(100%, 92.7058823529%, 70.8235294118%);
 }
 .message-warning .alert-link {
-  color: rgb(122.4, 92.64, 3.36);
+  color: rgb(48%, 36.3294117647%, 1.3176470588%);
 }
 
 .message-danger {
-  --bs-alert-color: rgb(132, 31.8, 41.4);
-  --bs-alert-bg: rgb(248, 214.6, 217.8);
-  --bs-alert-border-color: rgb(244.5, 194.4, 199.2);
+  --bs-alert-color: rgb(51.7647058824%, 12.4705882353%, 16.2352941176%);
+  --bs-alert-bg: rgb(97.2549019608%, 84.1568627451%, 85.4117647059%);
+  --bs-alert-border-color: rgb(95.8823529412%, 76.2352941176%, 78.1176470588%);
 }
 .message-danger .alert-link {
-  color: rgb(105.6, 25.44, 33.12);
+  color: rgb(41.4117647059%, 9.9764705882%, 12.9882352941%);
 }
 
 .message-light {
-  --bs-alert-color: rgb(148.8, 149.4, 150);
-  --bs-alert-bg: rgb(253.6, 253.8, 254);
-  --bs-alert-border-color: rgb(252.9, 253.2, 253.5);
+  --bs-alert-color: rgb(58.3529411765%, 58.5882352941%, 58.8235294118%);
+  --bs-alert-bg: rgb(99.4509803922%, 99.5294117647%, 99.6078431373%);
+  --bs-alert-border-color: rgb(99.1764705882%, 99.2941176471%, 99.4117647059%);
 }
 .message-light .alert-link {
-  color: rgb(119.04, 119.52, 120);
+  color: rgb(46.6823529412%, 46.8705882353%, 47.0588235294%);
 }
 
 .message-dark {
-  --bs-alert-color: rgb(19.8, 22.2, 24.6);
-  --bs-alert-bg: rgb(210.6, 211.4, 212.2);
-  --bs-alert-border-color: rgb(188.4, 189.6, 190.8);
+  --bs-alert-color: rgb(7.7647058824%, 8.7058823529%, 9.6470588235%);
+  --bs-alert-bg: rgb(82.5882352941%, 82.9019607843%, 83.2156862745%);
+  --bs-alert-border-color: rgb(73.8823529412%, 74.3529411765%, 74.8235294118%);
 }
 .message-dark .alert-link {
-  color: rgb(15.84, 17.76, 19.68);
+  color: rgb(6.2117647059%, 6.9647058824%, 7.7176470588%);
 }
 
 .widget-container {
