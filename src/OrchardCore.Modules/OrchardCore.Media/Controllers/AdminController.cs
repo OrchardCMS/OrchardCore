@@ -396,7 +396,7 @@ public sealed class AdminController : Controller
 
         foreach (var path in paths)
         {
-            if (!await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageAttachedMediaFieldsFolder, (object)path))
+            if (!await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageMediaFolder, (object)path))
             {
                 return Forbid();
             }

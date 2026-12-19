@@ -63,6 +63,37 @@ public class MediaAdminControllerTests
             Times.Once);
     }
 
+    [Fact]
+    public async Task DeleteMediaList_PathOutsideAuthorizedFolders_IsForbidden()
+    {
+        // The user can manage attached media field folders anywhere, but only their own media folder:
+        // deleting another user's file must be checked against the media folder permission.
+        var authorizationService = CreateAuthorizationService("_Users/attacker");
+        var mediaFileStore = new Mock<IMediaFileStore>();
+        var controller = CreateController(authorizationService, mediaFileStore);
+
+        var result = await controller.DeleteMediaList(["_Users/attacker/own.jpg", "_Users/other/x.jpg"]);
+
+        Assert.IsType<ForbidResult>(result);
+        mediaFileStore.Verify(store => store.TryDeleteFileAsync(It.IsAny<string>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task DeleteMediaList_PathsWithinAuthorizedFolders_DeletesFiles()
+    {
+        var authorizationService = CreateAuthorizationService("_Users/owner");
+        var mediaFileStore = new Mock<IMediaFileStore>();
+        mediaFileStore.Setup(store => store.TryDeleteFileAsync(It.IsAny<string>()))
+            .ReturnsAsync(true);
+        var controller = CreateController(authorizationService, mediaFileStore);
+
+        var result = await controller.DeleteMediaList(["_Users/owner/a.jpg", "_Users/owner/sub/b.jpg"]);
+
+        Assert.IsType<OkResult>(result);
+        mediaFileStore.Verify(store => store.TryDeleteFileAsync("_Users/owner/a.jpg"), Times.Once);
+        mediaFileStore.Verify(store => store.TryDeleteFileAsync("_Users/owner/sub/b.jpg"), Times.Once);
+    }
+
     private static AdminController CreateController(IAuthorizationService authorizationService, Mock<IMediaFileStore> mediaFileStore)
     {
         var localizer = new Mock<IStringLocalizer<AdminController>>();
@@ -116,7 +147,10 @@ public class MediaAdminControllerTests
                     return Task.FromResult(AuthorizationResult.Failed());
                 }
 
-                if (permissionRequirement.Permission.Name == MediaPermissions.ManageMedia.Name)
+                // Every user of these tests can manage media and attached media field folders anywhere,
+                // only their access to media folders is restricted.
+                if (permissionRequirement.Permission.Name == MediaPermissions.ManageMedia.Name
+                    || permissionRequirement.Permission.Name == MediaPermissions.ManageAttachedMediaFieldsFolder.Name)
                 {
                     return Task.FromResult(AuthorizationResult.Success());
                 }
