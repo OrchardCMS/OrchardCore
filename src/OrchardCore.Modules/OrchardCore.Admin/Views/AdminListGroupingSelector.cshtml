@@ -1,0 +1,37 @@
+@using OrchardCore.Admin
+@inject IAdminListGroupingService GroupingService
+@{
+    var selection = (AdminListGroupingSelection)Model.Selection;
+    string listName = Model.ListName;
+}
+@* Like the sort and filter pickers, the button keeps its title and the menu ticks the selected grouping. *@
+<div class="dropdown admin-list-grouping-selector">
+    <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        @T["Group"]
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+        <h6 class="dropdown-header">@T["Group by"]</h6>
+        <a class="dropdown-item d-flex align-items-center gap-3 @(selection.Provider == null ? "active" : null)"
+           aria-current="@(selection.Provider == null ? "true" : null)"
+           href="@GroupingService.GetUrl(listName, AdminListGroupingSelection.None)">
+            <span class="flex-grow-1">@T["None"]</span>
+            @if (selection.Provider == null)
+            {
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+            }
+        </a>
+        @foreach (var provider in selection.Providers)
+        {
+            var selected = selection.Provider == provider;
+            <a class="dropdown-item d-flex align-items-center gap-3 @(selected ? "active" : null)"
+               aria-current="@(selected ? "true" : null)"
+               href="@GroupingService.GetUrl(listName, provider.Name)">
+                <span class="flex-grow-1">@provider.DisplayName</span>
+                @if (selected)
+                {
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                }
+            </a>
+        }
+    </div>
+</div>

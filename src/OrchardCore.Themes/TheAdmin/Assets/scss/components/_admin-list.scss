@@ -25,6 +25,13 @@
 
 $oc-admin-list-stack-width: 48rem;
 
+.admin-list .admin-list-group-header {
+    grid-column: 1 / -1;
+    padding: var(--ta-row-padding-y) var(--ta-surface-padding-x);
+    background-color: var(--ta-surface);
+    border-bottom: var(--bs-border-width) solid var(--ta-border);
+}
+
 // Column headers: the secondary size and color, in sentence case.
 @mixin admin-list-header-cell {
     font-size: var(--ta-font-size-sm);
@@ -174,6 +181,34 @@ $oc-admin-list-stack-width: 48rem;
 
     .summary {
         overflow-wrap: anywhere;
+    }
+}
+
+/*
+ The 'Group' menu of a list reads like the filters and the sort next to it, rendered with bootstrap-select: a fixed
+ title in the regular weight, the border of a control, and a chevron that turns over while the menu is open.
+*/
+.admin-list-grouping-selector > .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    font-weight: var(--ta-font-weight-normal);
+    border-color: var(--ta-control-border);
+
+    &::after {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 12px;
+        margin: 0;
+        margin-inline-start: 0.5rem;
+        content: "";
+        border: 0;
+        transition: transform 0.15s ease-in-out;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") center / 16px 12px no-repeat;
+    }
+
+    &[aria-expanded="true"]::after {
+        transform: rotate(180deg);
     }
 }
 
@@ -456,7 +491,8 @@ $oc-admin-list-stack-width: 48rem;
 
     // The button color is also what _bootstrap-select.scss gives a filter with nothing picked.
     .bootstrap-select > .dropdown-toggle,
-    .bootstrap-select > .dropdown-toggle.bs-placeholder {
+    .bootstrap-select > .dropdown-toggle.bs-placeholder,
+    .admin-list-grouping-selector > .dropdown-toggle {
         --bs-btn-color: var(--ta-toolbar-fg);
         --bs-btn-hover-color: var(--ta-toolbar-fg);
         --bs-btn-active-color: var(--ta-toolbar-fg);
