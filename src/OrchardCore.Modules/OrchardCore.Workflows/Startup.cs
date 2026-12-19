@@ -63,6 +63,7 @@ public sealed class Startup : StartupBase
         services.AddScoped(typeof(Resolver<>));
         services.AddSingleton<ISecurityTokenService, SecurityTokenService>();
         services.AddScoped<IActivityLibrary, ActivityLibrary>();
+        services.AddSingleton<IWorkflowActivityCache, WorkflowActivityCache>();
         services.AddScoped<IWorkflowTypeStore, WorkflowTypeStore>();
         services.AddScoped<IWorkflowTypeVersionStore, WorkflowTypeVersionStore>();
         services.Configure<WorkflowVersionOptions>(_shellConfiguration.GetSection("Workflows:Versions"));

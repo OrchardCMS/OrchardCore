@@ -13,10 +13,12 @@ public class WorkflowTypeStore : IWorkflowTypeStore
     private readonly IWorkflowExecutionJournal _journal;
     private readonly IEnumerable<IWorkflowTypeEventHandler> _handlers;
     private readonly ILogger _logger;
+    private readonly IWorkflowActivityCache _activityCache;
 
     // The designer asks for the same workflow types for every task that runs one, and a background task resumes many
     // instances of the same types: they are loaded once per scope. A save or a delete clears them.
     private readonly Dictionary<string, WorkflowType> _byWorkflowTypeId = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IList<WorkflowType>> _byStartActivity = new(StringComparer.Ordinal);
     private IList<WorkflowType> _all;
 
     public WorkflowTypeStore(
@@ -24,13 +26,15 @@ public class WorkflowTypeStore : IWorkflowTypeStore
         IWorkflowTypeVersionStore versionStore,
         IWorkflowExecutionJournal journal,
         IEnumerable<IWorkflowTypeEventHandler> handlers,
-        ILogger<WorkflowTypeStore> logger)
+        ILogger<WorkflowTypeStore> logger,
+        IWorkflowActivityCache activityCache = null)
     {
         _session = session;
         _versionStore = versionStore;
         _journal = journal;
         _handlers = handlers;
         _logger = logger;
+        _activityCache = activityCache;
     }
 
     public Task<WorkflowType> GetAsync(long id)
@@ -71,11 +75,45 @@ public class WorkflowTypeStore : IWorkflowTypeStore
 
     public async Task<IEnumerable<WorkflowType>> GetByStartActivityAsync(string activityName)
     {
-        return await _session
-            .Query<WorkflowType, WorkflowTypeStartActivitiesIndex>(index =>
-                index.StartActivityName == activityName &&
-                index.IsEnabled)
-            .ListAsync();
+        if (activityName is not null && _byStartActivity.TryGetValue(activityName, out var cached))
+        {
+            return cached;
+        }
+
+        if (_activityCache is not null && !await _activityCache.HasStartActivityAsync(_session, activityName))
+        {
+            if (activityName is not null)
+            {
+                _byStartActivity[activityName] = [];
+            }
+
+            return [];
+        }
+
+        IList<WorkflowType> workflowTypes;
+        if (_all is not null)
+        {
+            workflowTypes = _all
+                .Where(workflowType =>
+                    workflowType.IsEnabled &&
+                    workflowType.Activities.Any(activity => activity.IsStart && activity.Name == activityName))
+                .ToList();
+        }
+        else
+        {
+            workflowTypes = (await _session
+                .Query<WorkflowType, WorkflowTypeStartActivitiesIndex>(index =>
+                    index.StartActivityName == activityName &&
+                    index.IsEnabled)
+                .ListAsync()).ToList();
+        }
+
+        if (activityName is not null)
+        {
+            _byStartActivity[activityName] = workflowTypes;
+        }
+
+        return workflowTypes;
     }
 
     public async Task SaveAsync(WorkflowType workflowType)
@@ -86,6 +124,11 @@ public class WorkflowTypeStore : IWorkflowTypeStore
         // Every change to what runs creates a version, so the workflow type is always its latest version.
         await _versionStore.CreateIfChangedAsync(workflowType);
         await _session.SaveAsync(workflowType);
+
+        if (_activityCache is not null)
+        {
+            await _activityCache.InvalidateStartActivitiesAsync();
+        }
 
         if (isNew)
         {
@@ -105,9 +148,11 @@ public class WorkflowTypeStore : IWorkflowTypeStore
 
         // Delete workflows first.
         var workflows = await _session.Query<Workflow, WorkflowIndex>(x => x.WorkflowTypeId == workflowType.WorkflowTypeId).ListAsync();
+        var hasWorkflows = false;
 
         foreach (var workflow in workflows)
         {
+            hasWorkflows = true;
             _session.Delete(workflow);
         }
 
@@ -116,6 +161,17 @@ public class WorkflowTypeStore : IWorkflowTypeStore
         // Then delete the workflow type and its versions.
         await _versionStore.DeleteAsync(workflowType.WorkflowTypeId);
         _session.Delete(workflowType);
+
+        if (_activityCache is not null)
+        {
+            await _activityCache.InvalidateStartActivitiesAsync();
+
+            if (hasWorkflows)
+            {
+                await _activityCache.InvalidateBlockingActivitiesAsync();
+            }
+        }
+
         var context = new WorkflowTypeDeletedContext(workflowType);
         await _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
     }
@@ -123,6 +179,7 @@ public class WorkflowTypeStore : IWorkflowTypeStore
     private void Clear()
     {
         _byWorkflowTypeId.Clear();
+        _byStartActivity.Clear();
         _all = null;
     }
 }

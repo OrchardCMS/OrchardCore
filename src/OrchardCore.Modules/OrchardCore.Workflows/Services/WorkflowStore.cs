@@ -12,12 +12,18 @@ public class WorkflowStore : IWorkflowStore
     private readonly ISession _session;
     private readonly IEnumerable<IWorkflowHandler> _handlers;
     private readonly ILogger _logger;
+    private readonly IWorkflowActivityCache _activityCache;
 
-    public WorkflowStore(ISession session, IEnumerable<IWorkflowHandler> handlers, ILogger<WorkflowStore> logger)
+    public WorkflowStore(
+        ISession session,
+        IEnumerable<IWorkflowHandler> handlers,
+        ILogger<WorkflowStore> logger,
+        IWorkflowActivityCache activityCache = null)
     {
         _handlers = handlers;
         _session = session;
         _logger = logger;
+        _activityCache = activityCache;
     }
 
     public Task<int> CountAsync(string workflowTypeId = null)
@@ -114,6 +120,11 @@ public class WorkflowStore : IWorkflowStore
 
     public async Task<IEnumerable<Workflow>> ListByActivityNameAsync(string activityName, string correlationId = null, bool isAlwaysCorrelated = false)
     {
+        if (_activityCache is not null && !await _activityCache.HasBlockingActivityAsync(_session, activityName))
+        {
+            return [];
+        }
+
         var query = _session.Query<Workflow, WorkflowBlockingActivitiesIndex>();
 
         if (isAlwaysCorrelated)
@@ -133,6 +144,11 @@ public class WorkflowStore : IWorkflowStore
         var isNew = workflow.Id == 0;
         await _session.SaveAsync(workflow);
 
+        if (_activityCache is not null)
+        {
+            await _activityCache.NotifyWorkflowSavedAsync(workflow, isNew);
+        }
+
         if (isNew)
         {
             var context = new WorkflowCreatedContext(workflow);
@@ -148,12 +164,17 @@ public class WorkflowStore : IWorkflowStore
         await _session.FlushAsync();
     }
 
-    public Task DeleteAsync(Workflow workflow)
+    public async Task DeleteAsync(Workflow workflow)
     {
         _session.Delete(workflow);
 
+        if (_activityCache is not null)
+        {
+            await _activityCache.InvalidateBlockingActivitiesAsync();
+        }
+
         var context = new WorkflowDeletedContext(workflow);
-        return _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
+        await _handlers.InvokeAsync((handler, context) => handler.DeletedAsync(context), context, _logger);
     }
 
     private static IQuery<Workflow, WorkflowIndex> FilterByWorkflowTypeId(IQuery<Workflow, WorkflowIndex> query, string workflowTypeId)
