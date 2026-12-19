@@ -177,8 +177,16 @@ public class DefaultContentsAdminListFilterProviderTests
     {
         var builder = new ContentTypeDefinitionBuilder()
             .WithName(name)
-            .WithDisplayName(name)
-            .Listable(listable);
+            .WithDisplayName(name);
+
+        if (listable)
+        {
+            builder.Listable();
+        }
+        else
+        {
+            builder.NotListable();
+        }
 
         if (!string.IsNullOrEmpty(stereotype))
         {

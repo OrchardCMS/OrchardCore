@@ -4,30 +4,35 @@ namespace OrchardCore.ContentManagement.Metadata.Settings;
 
 public static class ContentTypeSettingsExtensions
 {
-    public static ContentTypeDefinitionBuilder Creatable(this ContentTypeDefinitionBuilder builder, bool creatable = true)
-    {
-        return builder.MergeSettings<ContentTypeSettings>(x => x.Creatable = creatable);
-    }
+    public static ContentTypeDefinitionBuilder Creatable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Creatable = true);
 
-    public static ContentTypeDefinitionBuilder Listable(this ContentTypeDefinitionBuilder builder, bool listable = true)
-    {
-        return builder.MergeSettings<ContentTypeSettings>(x => x.Listable = listable);
-    }
+    public static ContentTypeDefinitionBuilder Listable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Listable = true);
 
-    public static ContentTypeDefinitionBuilder Draftable(this ContentTypeDefinitionBuilder builder, bool draftable = true)
-    {
-        return builder.MergeSettings<ContentTypeSettings>(x => x.Draftable = draftable);
-    }
+    public static ContentTypeDefinitionBuilder Draftable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Draftable = true);
 
-    public static ContentTypeDefinitionBuilder Versionable(this ContentTypeDefinitionBuilder builder, bool versionable = true)
-    {
-        return builder.MergeSettings<ContentTypeSettings>(x => x.Versionable = versionable);
-    }
+    public static ContentTypeDefinitionBuilder Versionable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Versionable = true);
 
-    public static ContentTypeDefinitionBuilder Securable(this ContentTypeDefinitionBuilder builder, bool securable = true)
-    {
-        return builder.MergeSettings<ContentTypeSettings>(x => x.Securable = securable);
-    }
+    public static ContentTypeDefinitionBuilder Securable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Securable = true);
+
+    public static ContentTypeDefinitionBuilder NotCreatable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Creatable = false);
+
+    public static ContentTypeDefinitionBuilder NotListable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Listable = false);
+
+    public static ContentTypeDefinitionBuilder NotDraftable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Draftable = false);
+
+    public static ContentTypeDefinitionBuilder NotVersionable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Versionable = false);
+
+    public static ContentTypeDefinitionBuilder NotSecurable(this ContentTypeDefinitionBuilder builder)
+        => builder.MergeSettings<ContentTypeSettings>(s => s.Securable = false);
 
     public static ContentTypeDefinitionBuilder Stereotype(this ContentTypeDefinitionBuilder builder, string stereotype)
     {
