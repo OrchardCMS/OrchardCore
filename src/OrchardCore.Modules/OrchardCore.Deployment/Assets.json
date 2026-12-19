@@ -24,9 +24,9 @@
   },
   {
     "action": "parcel",
-    "name": "import-json",
-    "source": "Assets/ts/import-json.ts",
-    "dest": "wwwroot/Scripts/import-json/",
+    "name": "import",
+    "source": "Assets/ts/import.ts",
+    "dest": "wwwroot/Scripts/import/",
     "tags": ["admin", "dashboard", "js"]
   },
   {

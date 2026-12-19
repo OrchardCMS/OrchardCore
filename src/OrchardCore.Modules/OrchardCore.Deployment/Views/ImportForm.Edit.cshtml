@@ -1,0 +1,39 @@
+@model ImportViewModel
+@{
+    var sourceId = Html.IdFor(m => m.Source);
+    var jsonGroupId = $"{Html.IdFor(m => m.Json)}_group";
+    var fileGroupId = $"{Html.IdFor(m => m.ImportedPackage)}_group";
+}
+
+<div class="ocat-wrapper" asp-validation-class-for="Source">
+    <span id="@(sourceId)_Label" class="ocat-label">@T["Import source"]</span>
+    <div class="ocat-end" id="@sourceId" role="radiogroup" aria-labelledby="@(sourceId)_Label" data-json-value="@nameof(ImportSource.Json)" data-file-value="@nameof(ImportSource.File)" data-json-group-id="@jsonGroupId" data-file-group-id="@fileGroupId">
+        <div class="form-check">
+            <input class="form-check-input" type="radio" asp-for="Source" id="@(sourceId)_Json" value="@nameof(ImportSource.Json)" checked="@(Model.Source == ImportSource.Json)" />
+            <label for="@(sourceId)_Json" class="form-check-label">@T["JSON recipe"]</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="radio" asp-for="Source" id="@(sourceId)_File" value="@nameof(ImportSource.File)" checked="@(Model.Source == ImportSource.File)" />
+            <label for="@(sourceId)_File" class="form-check-label">@T["Recipe file"]</label>
+        </div>
+        <span asp-validation-for="Source"></span>
+    </div>
+</div>
+
+<div id="@jsonGroupId" class="ocat-wrapper @(Model.Source == ImportSource.Json ? null : "d-none")" asp-validation-class-for="Json">
+    <label asp-for="Json" class="ocat-label ocat-label-required">@T["JSON"]</label>
+    <div class="ocat-end">
+        <textarea asp-for="Json" class="form-control" rows="20"></textarea>
+        <span asp-validation-for="Json"></span>
+        <span class="hint">@T["Paste the JSON recipe to import."]</span>
+    </div>
+</div>
+
+<div id="@fileGroupId" class="ocat-wrapper @(Model.Source == ImportSource.File ? null : "d-none")" asp-validation-class-for="ImportedPackage">
+    <label asp-for="ImportedPackage" class="ocat-label ocat-label-required">@T["Select a file"]</label>
+    <div class="ocat-end">
+        <input asp-for="ImportedPackage" type="file" class="form-control" accept=".zip,.json" />
+        <span asp-validation-for="ImportedPackage"></span>
+        <span class="hint">@T["Select a .zip deployment package or .json recipe file."]</span>
+    </div>
+</div>
