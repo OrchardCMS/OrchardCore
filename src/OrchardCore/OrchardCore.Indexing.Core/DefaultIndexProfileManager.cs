@@ -1,10 +1,14 @@
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using OrchardCore.Abstractions.Indexing;
 using OrchardCore.BackgroundJobs;
+using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Infrastructure.Entities;
+using OrchardCore.Jobs;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Indexing.Core;
@@ -13,15 +17,18 @@ public sealed class DefaultIndexProfileManager : IIndexProfileManager
 {
     private readonly IIndexProfileStore _store;
     private readonly IEnumerable<IIndexProfileHandler> _handlers;
+    private readonly IServiceProvider _serviceProvider;
     private readonly ILogger _logger;
 
     public DefaultIndexProfileManager(
         IIndexProfileStore store,
         IEnumerable<IIndexProfileHandler> handlers,
+        IServiceProvider serviceProvider,
         ILogger<DefaultIndexProfileManager> logger)
     {
         _store = store;
         _handlers = handlers;
+        _serviceProvider = serviceProvider;
         _logger = logger;
     }
 
@@ -205,6 +212,30 @@ public sealed class DefaultIndexProfileManager : IIndexProfileManager
     public async ValueTask SynchronizeAsync(IndexProfile index)
     {
         ArgumentNullException.ThrowIfNull(index);
+
+        // With the Jobs feature, the synchronization is a run of a job, recorded with its outcome, which doesn't wait
+        // for the end of a request or of a job run. Two synchronizations of an index never run at once, and the most
+        // recent one replaces the ones that didn't end. An index each server keeps for itself is synchronized by this
+        // server. During the setup of a tenant, whose job runs only start once it runs, it is synchronized after the
+        // request.
+        if (_serviceProvider.GetService<IJobManager>() is { } jobManager
+            && ShellScope.Context?.Settings.IsInitializing() != true
+            && _serviceProvider.GetService<IOptions<JobOptions>>()?.Value.Find(IndexingConstants.SynchronizeJobName) is not null)
+        {
+            var isLocal = _serviceProvider.GetRequiredService<IOptions<IndexingOptions>>().Value.IsLocalProvider(index.ProviderName);
+            var nodeId = _serviceProvider.GetRequiredService<IOptions<NodeOptions>>().Value.Id;
+
+            await jobManager.EnqueueAsync(IndexingConstants.SynchronizeJobName, new { IndexProfileId = index.Id }, request =>
+            {
+                request.Title = index.Name;
+                request.CorrelationId = index.Id;
+                request.RequireCurrentNode = isLocal;
+                request.ConcurrencyKey = isLocal ? $"{IndexingConstants.SynchronizeJobName}:{index.Id}:{nodeId}" : $"{IndexingConstants.SynchronizeJobName}:{index.Id}";
+                request.CancelInProgress = true;
+            });
+
+            return;
+        }
 
         await HttpBackgroundJob.ExecuteAfterEndOfRequestAsync("IndexProfileManager_Synchronize", async scope =>
         {

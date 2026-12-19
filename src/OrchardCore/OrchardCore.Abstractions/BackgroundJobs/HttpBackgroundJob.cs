@@ -48,6 +48,30 @@ public static class HttpBackgroundJob
             return Task.CompletedTask;
         }
 
+        // A background context, such as the one of a background task or of a job run, has no request whose end
+        // to wait for, and is released when its work ends, which can take longer than the timeout below: the job is
+        // executed once the current scope ends, as it would be after a request.
+        if (httpContextAccessor.HttpContext.Items.ContainsKey("IsBackground"))
+        {
+            ShellScope.AddDeferredTask(async scope =>
+            {
+                try
+                {
+                    await job(scope);
+                }
+                catch (Exception ex)
+                {
+                    scope.ServiceProvider.GetRequiredService<ILogger<ShellScope>>().LogError(
+                        ex,
+                        "Error while executing the background job '{JobName}' after the end of the background work on tenant '{TenantName}'.",
+                        jobName,
+                        scope.ShellContext.Settings.Name);
+                }
+            });
+
+            return Task.CompletedTask;
+        }
+
         // Record the current logged in user.
         var userPrincipal = httpContextAccessor.HttpContext.User.Clone();
 
