@@ -457,6 +457,16 @@ For example, to create an administrator during setup from a recipe:
 }
 ```
 
+## Querying Users Without Roles
+
+To retrieve all users that have no roles assigned, call `GetUsersWithoutRolesAsync()` on `IUserService`:
+
+```csharp
+var usersWithoutRoles = await _userService.GetUsersWithoutRolesAsync();
+```
+
+`UserService.GetUsersWithoutRolesAsync()` queries `UserManager<IUser>.GetUsersInRoleAsync(OrchardCoreConstants.Roles.Authenticated)` (which reads the `Authenticated` marker in `UserByRoleNameIndex` for users with no assigned roles) and verifies each returned user's roles are empty via `UserManager<IUser>.GetRolesAsync()`.
+
 ## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/78m04Inmilw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
