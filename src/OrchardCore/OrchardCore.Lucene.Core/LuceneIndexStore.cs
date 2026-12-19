@@ -26,6 +26,7 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
     private readonly System.Threading.Lock _lock = new();
 
     private readonly string _rootPath;
+    private readonly string _normalizedRootPath;
     private readonly IClock _clock;
     private readonly LuceneAnalyzerManager _analyzerManager;
     private readonly ILogger<LuceneIndexStore> _logger;
@@ -47,6 +48,7 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
                 shellOptions.Value.ShellsContainerName,
                 shellSettings.Name, "Lucene");
         Directory.CreateDirectory(_rootPath);
+        _normalizedRootPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(_rootPath));
     }
 
     public Task<bool> ExistsAsync(string indexFullName)
@@ -88,9 +90,18 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
 
             _timestamps.TryRemove(index.Id, out _);
 
-            var indexFolder = GetFullPath(index.IndexFullName);
+            string indexFolder = null;
 
-            if (Directory.Exists(indexFolder))
+            try
+            {
+                indexFolder = GetFullPath(index.IndexFullName);
+            }
+            catch (ArgumentException ex)
+            {
+                _logger.LogWarning(ex, "The folder of the index '{IndexFullName}' was not deleted, as its name is not valid.", index.IndexFullName);
+            }
+
+            if (indexFolder is not null && Directory.Exists(indexFolder))
             {
                 try
                 {
@@ -229,8 +240,36 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
         return pool.Acquire();
     }
 
+    /// <summary>
+    /// Returns <see langword="true"/> if <paramref name="indexFullName"/> can be used as the name of a Lucene index,
+    /// that is, it is not empty and does not only contain dots and white spaces, which would resolve to the root
+    /// folder of the indices or to one of its parents, e.g. "." or "..".
+    /// </summary>
+    public static bool IsValidIndexName(string indexFullName)
+    {
+        if (string.IsNullOrWhiteSpace(indexFullName))
+        {
+            return false;
+        }
+
+        foreach (var character in indexFullName)
+        {
+            if (character != '.' && !char.IsWhiteSpace(character))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private string GetFullPath(string indexFullName)
     {
+        if (!IsValidIndexName(indexFullName))
+        {
+            throw new ArgumentException($"The index name '{indexFullName}' is not a valid Lucene index name.", nameof(indexFullName));
+        }
+
         // Encode illegal filesystem name characters (e.g. "/" becomes "_47"), to prevent unwanted subdirectory creation
         // or path traversal attacks. This way each index is one-to-one mapped to a single directory directly inside the
         // root path.
@@ -239,7 +278,19 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
             .Select(character => charactersToReplace.Contains(character) ? $"_{(int)character}" : character.ToString());
         var safeName = string.Join(string.Empty, safeNameCharacters);
 
-        return PathExtensions.Combine(_rootPath, safeName);
+        var fullPath = Path.GetFullPath(Path.Combine(_normalizedRootPath, safeName));
+
+        // Ensure that the index folder is directly inside the root folder, so that removing an index can never delete
+        // the root folder, one of its parents, or any folder outside of it.
+        var parentPath = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(fullPath));
+
+        if (parentPath is null ||
+            !string.Equals(Path.TrimEndingDirectorySeparator(parentPath), _normalizedRootPath, StringComparison.Ordinal))
+        {
+            throw new ArgumentException($"The index name '{indexFullName}' resolves to a folder outside of the index root folder.", nameof(indexFullName));
+        }
+
+        return fullPath;
     }
 
     private FSDirectory CreateDirectory(string indexFullName)
