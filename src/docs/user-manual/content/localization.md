@@ -125,7 +125,7 @@ Each category shows how many strings it has and how many are translated.
 
 ### See translation progress
 
-Click **Statistics** at the bottom of **Dynamic translations**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
+In **Dynamic translations**, click **Actions → Statistics**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
 
 ### Data Localization permissions
 
