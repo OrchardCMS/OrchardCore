@@ -31,9 +31,11 @@ public class SecretStoreOperationsTests
 
     private SecretStoreOperations CreateOperations(ISecretManager manager, IDistributedLock locking) =>
         new(manager,
-            [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
-             new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
-             new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>())],
+            [
+                new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
+                new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
+                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),
+            ],
             locking, _logger.Object);
 
     [Theory]

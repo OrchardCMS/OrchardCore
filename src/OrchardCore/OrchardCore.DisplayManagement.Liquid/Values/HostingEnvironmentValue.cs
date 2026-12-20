@@ -47,6 +47,6 @@ internal sealed class HostingEnvironmentValue : FluidValue
             "IsStaging" => BooleanValue.Create(_hostEnvironment.IsStaging()),
             "IsProduction" => BooleanValue.Create(_hostEnvironment.IsProduction()),
             "Name" => StringValue.Create(_hostEnvironment.EnvironmentName),
-            _ => NilValue.Instance
+            _ => NilValue.Instance,
         };
 }
