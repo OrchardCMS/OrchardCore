@@ -30,7 +30,7 @@ public abstract class ContentPartFieldDefinitionDisplayDriver : DisplayDriver<Co
 }
 
 /// <summary>
-/// A concrete implementation of <see cref="ContentPartFieldDefinitionDisplayDriver{TField}"/> provides a driver for field definitions
+/// A concrete implementation of <see cref="ContentPartFieldDefinitionDisplayDriver&lt;TField&gt;"/> provides a driver for field definitions
 /// of the type <c>TField</c>.
 /// </summary>
 public abstract class ContentPartFieldDefinitionDisplayDriver<TField> : ContentPartFieldDefinitionDisplayDriver where TField : ContentField

@@ -131,16 +131,16 @@ public sealed class LiquidLocalizationExtractor
             _cancellationToken = cancellationToken;
         }
 
-        protected override Expression VisitFilterExpression(FilterExpression filterExpression)
+        protected override Expression VisitFilterExpression(FilterExpression expression)
         {
             _cancellationToken.ThrowIfCancellationRequested();
-            if (_filters.Contains(filterExpression.Name))
+            if (_filters.Contains(expression.Name))
             {
-                if (filterExpression.Input is LiteralExpression { Value: StringValue value })
+                if (expression.Input is LiteralExpression { Value: StringValue value })
                 {
                     var notes = new List<string>();
                     var formatArguments = new List<string?>();
-                    foreach (var parameter in filterExpression.Parameters)
+                    foreach (var parameter in expression.Parameters)
                     {
                         if (parameter.Name == NoteArgumentName)
                         {
@@ -167,19 +167,19 @@ public sealed class LiquidLocalizationExtractor
                 }
             }
 
-            return base.VisitFilterExpression(filterExpression);
+            return base.VisitFilterExpression(expression);
         }
 
-        protected override Statement VisitParserTagStatement<T>(Fluid.Parser.ParserTagStatement<T> parserTagStatement)
+        protected override Statement VisitParserTagStatement<T>(Fluid.Parser.ParserTagStatement<T> statement)
         {
-            VisitArguments(parserTagStatement.Value);
-            return base.VisitParserTagStatement(parserTagStatement);
+            VisitArguments(statement.Value);
+            return base.VisitParserTagStatement(statement);
         }
 
-        protected override Statement VisitParserBlockStatement<T>(Fluid.Parser.ParserBlockStatement<T> parserBlockStatement)
+        protected override Statement VisitParserBlockStatement<T>(Fluid.Parser.ParserBlockStatement<T> statement)
         {
-            VisitArguments(parserBlockStatement.Value);
-            return base.VisitParserBlockStatement(parserBlockStatement);
+            VisitArguments(statement.Value);
+            return base.VisitParserBlockStatement(statement);
         }
 
         public override Statement VisitOtherStatement(Statement statement)
