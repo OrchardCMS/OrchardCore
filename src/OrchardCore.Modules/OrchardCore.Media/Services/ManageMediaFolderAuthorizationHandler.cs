@@ -68,18 +68,30 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
 
         var permission = MediaPermissions.ManageMedia;
 
+        // The users and attached media fields folders are matched ignoring case, as the view handler does: on a
+        // case-insensitive file system a path that differs from them only by case is stored in these folders. Requiring
+        // the permissions of these folders for such a path is never more permissive than 'ManageMedia', which every one of
+        // them implies, even on a case-sensitive store where the path is another folder.
+        // The own folder of the user is matched with its exact casing: matching it ignoring case would grant
+        // 'ManageOwnMedia' instead of 'ManageOthersMedia' for a folder of another user whose name differs only by case
+        // on a case-sensitive store. A case variant of the own folder is therefore authorized as the folder of another user.
+
         // Handle attached media field folder.
-        if (IsAuthorizedFolder(_mediaFieldsFolder, path) || IsDescendantOfauthorizedFolder(_mediaFieldsFolder, path))
+        if (IsAuthorizedFolder(_mediaFieldsFolder, path, StringComparison.OrdinalIgnoreCase) ||
+            IsDescendantOfauthorizedFolder(_mediaFieldsFolder, path, StringComparison.OrdinalIgnoreCase))
         {
             permission = MediaPermissions.ManageAttachedMediaFieldsFolder;
         }
 
-        if (IsAuthorizedFolder(_usersFolder, path) || IsAuthorizedFolder(userOwnFolder, path) || IsDescendantOfauthorizedFolder(userOwnFolder, path))
+        var isOwnFolder = IsAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal) ||
+            IsDescendantOfauthorizedFolder(userOwnFolder, path, StringComparison.Ordinal);
+
+        if (IsAuthorizedFolder(_usersFolder, path, StringComparison.OrdinalIgnoreCase) || isOwnFolder)
         {
             permission = MediaPermissions.ManageOwnMedia;
         }
 
-        if (IsDescendantOfauthorizedFolder(_usersFolder, path) && !IsAuthorizedFolder(userOwnFolder, path) && !IsDescendantOfauthorizedFolder(userOwnFolder, path))
+        if (IsDescendantOfauthorizedFolder(_usersFolder, path, StringComparison.OrdinalIgnoreCase) && !isOwnFolder)
         {
             permission = MediaPermissions.ManageOthersMedia;
         }
@@ -98,18 +110,18 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
         }
     }
 
-    private bool IsAuthorizedFolder(string authorizedFolder, string childPath)
+    private bool IsAuthorizedFolder(string authorizedFolder, string childPath, StringComparison comparison)
     {
         // Ensure end trailing slash.
         childPath = _fileStore.NormalizePath(childPath)
                     .TrimEnd(_pathSeparator) + _pathSeparator;
 
-        return childPath.Equals(authorizedFolder, StringComparison.Ordinal);
+        return childPath.Equals(authorizedFolder, comparison);
     }
 
-    private bool IsDescendantOfauthorizedFolder(string authorizedFolder, string childPath)
+    private bool IsDescendantOfauthorizedFolder(string authorizedFolder, string childPath, StringComparison comparison)
     {
         childPath = _fileStore.NormalizePath(childPath);
-        return childPath.StartsWith(authorizedFolder, StringComparison.Ordinal);
+        return childPath.StartsWith(authorizedFolder, comparison);
     }
 }
