@@ -233,6 +233,7 @@ dotnet_diagnostic.SA1119.severity = none            # Statement should not use u
 dotnet_diagnostic.SA1120.severity = none            # Comments should contain text.
 dotnet_diagnostic.SA1121.severity = none            # Use built-in type alias
 dotnet_diagnostic.SA1122.severity = none            # Use string.Empty for empty strings.
+dotnet_diagnostic.SA1123.severity = none            # Do not place regions within elements.
 dotnet_diagnostic.SA1124.severity = none            # Do not use regions.
 dotnet_diagnostic.SA1125.severity = none            # Use shorthand for nullable types.
 dotnet_diagnostic.SA1126.severity = none            # Prefix calls correctly.
@@ -249,6 +250,8 @@ dotnet_diagnostic.SA1136.severity = none            # Enum values should be on s
 dotnet_diagnostic.SA1137.severity = none            # Elements should have the same indentation.
 dotnet_diagnostic.SA1138.severity = none            # Indent elements correctly.
 dotnet_diagnostic.SA1139.severity = none            # Use literal suffix notation instead of casting.
+dotnet_diagnostic.SA1141.severity = none            # Use tuple syntax.
+dotnet_diagnostic.SA1142.severity = none            # Refer to tuple fields by name.
 dotnet_diagnostic.SA1143.severity = none            # Conditional expressions should be formatted consistently.
 
 # StyleCop: Ordering Rules
