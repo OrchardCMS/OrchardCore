@@ -43,7 +43,7 @@ public class SecurityHeadersApplicationBuilderExtensionsTests
             [
                 $"{PermissionsPolicyValue.Camera}={PermissionsPolicyOriginValue.Self}",
                 $"{PermissionsPolicyValue.Microphone}={PermissionsPolicyOriginValue.Any}",
-                $"{PermissionsPolicyValue.SpeakerSelection}={PermissionsPolicyOriginValue.Self} https://www.domain1.com https://www.domain2.com"
+                $"{PermissionsPolicyValue.SpeakerSelection}={PermissionsPolicyOriginValue.Self} https://www.domain1.com https://www.domain2.com",
             ],
             ReferrerPolicy = ReferrerPolicyValue.Origin,
         };
