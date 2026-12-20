@@ -39,7 +39,7 @@ public sealed class FileSizeHelper
             3 => S["{0} GB", adjustedSize],
             4 => S["{0} TB", adjustedSize],
             5 => S["{0} PB", adjustedSize],
-            _ => S["{0} EB", adjustedSize]
+            _ => S["{0} EB", adjustedSize],
         };
     }
 }
