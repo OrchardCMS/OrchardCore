@@ -210,7 +210,7 @@ public sealed class AdminController : Controller, IUpdateModel
 
         options.ContentsBulkAction =
         [
-            new SelectListItem(S["Publish Now"], nameof(ContentsBulkAction.PublishNow)),
+            new SelectListItem(S["Publish now"], nameof(ContentsBulkAction.PublishNow)),
             new SelectListItem(S["Unpublish"], nameof(ContentsBulkAction.Unpublish)),
             new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
@@ -499,7 +499,7 @@ public sealed class AdminController : Controller, IUpdateModel
             return Forbid();
         }
 
-        var model = await _contentItemDisplayManager.BuildDisplayAsync(contentItem, this, "DetailAdmin");
+        var model = await _contentItemDisplayManager.BuildDisplayAsync(contentItem, this, OrchardCoreConstants.DisplayType.DetailAdmin);
 
         return View(model);
     }

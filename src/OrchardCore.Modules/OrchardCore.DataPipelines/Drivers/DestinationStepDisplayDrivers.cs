@@ -52,7 +52,7 @@ public sealed class SendToWebApiStepDisplayDriver : DataPipelineStepDisplayDrive
         if (!string.IsNullOrEmpty(url) &&
             (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp)))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Url), S["Enter an absolute http or https URL, such as https://api.example.com/files."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Url), S["Enter an absolute HTTP or HTTPS URL, such as https://api.example.com/files."]);
         }
 
         var headers = (model.Headers ?? [])

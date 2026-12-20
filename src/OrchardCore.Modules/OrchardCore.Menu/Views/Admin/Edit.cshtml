@@ -17,7 +17,7 @@
 
 <zone Name="Title">
     <breadcrumb name="MenuEdit" title="@T["Edit {0}", localizedTypeDisplayName]">
-        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage Content"]</breadcrumb-item>
+        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage content"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(menuContentItemId))
         {
             <breadcrumb-item id="Menu" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@menuContentItemId">@T["Edit {0}", menuDisplayText]</breadcrumb-item>

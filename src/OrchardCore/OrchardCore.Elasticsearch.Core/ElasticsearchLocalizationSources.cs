@@ -10,14 +10,14 @@ namespace OrchardCore.Elasticsearch.Core;
 /// </remarks>
 internal static class ElasticsearchLocalizationSources
 {
-    /// <summary>Gets the "Elasticsearch Search Indexes" text.</summary>
-    public static readonly LocalizationSource ElasticsearchSearchIndexes = LocalizationSource.Create("Elasticsearch Search Indexes", typeof(ElasticsearchLocalizationSources));
+    /// <summary>Gets the "Elasticsearch search indexes" text.</summary>
+    public static readonly LocalizationSource ElasticsearchSearchIndexes = LocalizationSource.Create("Elasticsearch search indexes", typeof(ElasticsearchLocalizationSources));
 
-    /// <summary>Gets the "Rebuild Elasticsearch Indices" text.</summary>
-    public static readonly LocalizationSource RebuildElasticsearchIndices = LocalizationSource.Create("Rebuild Elasticsearch Indices", typeof(ElasticsearchLocalizationSources));
+    /// <summary>Gets the "Rebuild Elasticsearch indices" text.</summary>
+    public static readonly LocalizationSource RebuildElasticsearchIndices = LocalizationSource.Create("Rebuild Elasticsearch indices", typeof(ElasticsearchLocalizationSources));
 
-    /// <summary>Gets the "Reset Elasticsearch Indices" text.</summary>
-    public static readonly LocalizationSource ResetElasticsearchIndices = LocalizationSource.Create("Reset Elasticsearch Indices", typeof(ElasticsearchLocalizationSources));
+    /// <summary>Gets the "Reset Elasticsearch indices" text.</summary>
+    public static readonly LocalizationSource ResetElasticsearchIndices = LocalizationSource.Create("Reset Elasticsearch indices", typeof(ElasticsearchLocalizationSources));
 
     /// <summary>The "Indexing" card name.</summary>
     public static readonly LocalizationSource Indexing = LocalizationSource.Create("Indexing", typeof(ElasticsearchLocalizationSources),

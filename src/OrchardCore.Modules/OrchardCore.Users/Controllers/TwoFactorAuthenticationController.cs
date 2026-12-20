@@ -196,7 +196,7 @@ public sealed class TwoFactorAuthenticationController : TwoFactorAuthenticationB
             {
                 _logger.LogWarning("User account locked out.");
 
-                ModelState.AddModelError(string.Empty, S["The account is locked out"]);
+                ModelState.AddModelError(string.Empty, S["The account is locked out."]);
                 await _loginFormEvents.InvokeAsync((e, user) => e.IsLockedOutAsync(user), user, _logger);
 
                 return RedirectToAccountLogin();
@@ -253,7 +253,7 @@ public sealed class TwoFactorAuthenticationController : TwoFactorAuthenticationB
         }
 
         await SignInManager.ForgetTwoFactorClientAsync();
-        await Notifier.SuccessAsync(H["The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code."]);
+        await Notifier.SuccessAsync(H["The current browser has been forgotten. When you log in again from this browser, you will be prompted for your 2FA code."]);
 
         return RedirectToTwoFactorIndex();
     }
@@ -389,7 +389,7 @@ public sealed class TwoFactorAuthenticationController : TwoFactorAuthenticationB
         var disableResult = await UserManager.SetTwoFactorEnabledAsync(user, false);
         if (!disableResult.Succeeded)
         {
-            await Notifier.ErrorAsync(H["Unexpected error occurred disabling two-factor authentication."]);
+            await Notifier.ErrorAsync(H["An unexpected error occurred while disabling two-factor authentication."]);
         }
         else
         {

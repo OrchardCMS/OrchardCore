@@ -15,50 +15,92 @@ function confirmDialog({ callback, ...options }: { callback: ConfirmDialogCallba
     const defaultOptions = document.getElementById("confirmRemoveModalMetadata")?.dataset ?? {};
     const { title, message, okText, cancelText, okClass, cancelClass } = { ...defaultOptions, ...options };
 
-    const wrapper = document.createElement("div");
-    wrapper.innerHTML = `<div id="confirmRemoveModal" class="modal" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">${title}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p>${message}</p>
-                </div>
-                <div class="modal-footer">
-                    <button id="modalCancelButton" type="button" class="btn ${cancelClass}" data-bs-dismiss="modal">${cancelText}</button>
-                    <button id="modalOkButton" type="button" class="btn ${okClass}">${okText}</button>
-                </div>
-            </div>
-        </div>
-    </div>`;
-    document.body.appendChild(wrapper.firstElementChild as HTMLElement);
+    // The dialog is built with DOM APIs, so that the texts, which can contain user provided values, are never parsed as HTML.
+    const modalElement = createElement("div", "modal");
+    modalElement.id = "confirmRemoveModal";
+    modalElement.tabIndex = -1;
+    modalElement.setAttribute("role", "dialog");
 
-    const modalElement = document.getElementById("confirmRemoveModal");
+    const dialogElement = createElement("div", "modal-dialog modal-dialog-centered");
+    dialogElement.setAttribute("role", "document");
 
-    if (modalElement) {
-        const confirmModal = new bootstrap.Modal(modalElement, {
-            backdrop: "static",
-            keyboard: false,
-        });
+    const contentElement = createElement("div", "modal-content");
 
-        confirmModal.show();
+    const headerElement = createElement("div", "modal-header");
+    const titleElement = createElement("h5", "modal-title", title);
+    const closeButton = createElement("button", "btn-close");
+    closeButton.type = "button";
+    closeButton.dataset.bsDismiss = "modal";
+    closeButton.setAttribute("aria-label", "Close");
+    headerElement.append(titleElement, closeButton);
 
-        document.getElementById("confirmRemoveModal")?.addEventListener("hidden.bs.modal", function () {
-            document.getElementById("confirmRemoveModal")?.remove();
-            confirmModal.dispose();
-        });
+    const bodyElement = createElement("div", "modal-body");
+    const messageElement = createElement("p", undefined, message);
+    // Keeps the line breaks of the message.
+    messageElement.style.whiteSpace = "pre-line";
+    bodyElement.append(messageElement);
 
-        document.getElementById("modalOkButton")?.addEventListener("click", function () {
-            callback(true);
-            confirmModal.hide();
-        });
+    const footerElement = createElement("div", "modal-footer");
+    const cancelButton = createElement("button", "btn", cancelText);
+    cancelButton.id = "modalCancelButton";
+    cancelButton.type = "button";
+    cancelButton.dataset.bsDismiss = "modal";
+    addClasses(cancelButton, cancelClass);
+    const okButton = createElement("button", "btn", okText);
+    okButton.id = "modalOkButton";
+    okButton.type = "button";
+    addClasses(okButton, okClass);
+    footerElement.append(cancelButton, okButton);
 
-        document.getElementById("modalCancelButton")?.addEventListener("click", function () {
-            callback(false);
-            confirmModal.hide();
-        });
+    contentElement.append(headerElement, bodyElement, footerElement);
+    dialogElement.append(contentElement);
+    modalElement.append(dialogElement);
+    document.body.appendChild(modalElement);
+
+    const confirmModal = new bootstrap.Modal(modalElement, {
+        backdrop: "static",
+        keyboard: false,
+    });
+
+    confirmModal.show();
+
+    modalElement.addEventListener("hidden.bs.modal", function () {
+        modalElement.remove();
+        confirmModal.dispose();
+    });
+
+    okButton.addEventListener("click", function () {
+        callback(true);
+        confirmModal.hide();
+    });
+
+    cancelButton.addEventListener("click", function () {
+        callback(false);
+        confirmModal.hide();
+    });
+}
+
+function createElement<K extends keyof HTMLElementTagNameMap>(tagName: K, classNames?: string, text?: unknown): HTMLElementTagNameMap[K] {
+    const element = document.createElement(tagName);
+
+    addClasses(element, classNames);
+
+    if (typeof text === "string") {
+        element.textContent = text;
+    }
+
+    return element;
+}
+
+function addClasses(element: HTMLElement, classNames: unknown) {
+    if (typeof classNames !== "string") {
+        return;
+    }
+
+    const tokens = classNames.split(/\s+/).filter((token) => token.length > 0);
+
+    if (tokens.length > 0) {
+        element.classList.add(...tokens);
     }
 }
 

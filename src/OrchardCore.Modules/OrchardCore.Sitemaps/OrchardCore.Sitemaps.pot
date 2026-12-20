@@ -8,12 +8,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Search Engine Optimization"
+msgid "Search engine optimization"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: AdminMenu.cs
@@ -23,7 +23,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sitemaps.AdminMenu"
-msgid "Sitemaps Cache"
+msgid "Sitemaps cache"
 msgstr ""
 
 #: AdminMenu.cs
@@ -51,6 +51,13 @@ msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
 msgid "Sitemaps successfully removed."
 msgstr ""
 
+#. Format arguments: {0}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Controllers.AdminController"
+msgid "The name can't contain '..' or any of the following characters: {0}."
+msgstr ""
+
 #: Controllers/SitemapCacheController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapCacheController"
 msgid "Error purging sitemap cache item."
@@ -73,7 +80,7 @@ msgstr ""
 
 #: Controllers/SitemapIndexController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
-msgid "Sitemap index created successfully"
+msgid "Sitemap index created successfully."
 msgstr ""
 
 #: Controllers/SitemapIndexController.cs
@@ -88,12 +95,19 @@ msgstr ""
 
 #: Controllers/SitemapIndexController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
-msgid "Sitemap index updated successfully"
+msgid "Sitemap index updated successfully."
 msgstr ""
 
 #: Controllers/SitemapIndexController.cs
 msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
 msgid "Sitemap indices successfully removed."
+msgstr ""
+
+#. Format arguments: {0}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Controllers/SitemapIndexController.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Controllers.SitemapIndexController"
+msgid "The name can't contain '..' or any of the following characters: {0}."
 msgstr ""
 
 #: Controllers/SourceController.cs
@@ -128,6 +142,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Drivers.CustomPathSitemapSourceDriver"
 msgid "Your path is too long. The path can only be up to {0} characters."
+msgstr ""
+
+#. Format arguments: {0}: sitemap.Name; {1}: string.Join(' ', SitemapHelperService.InvalidCharactersForName)
+#: Recipes/SitemapsStep.cs
+#, csharp-format
+msgctxt "OrchardCore.Sitemaps.Recipes.SitemapsStep"
+msgid "The sitemap '{0}' can't be imported, as its name can't contain '..' or any of the following characters: {1}."
 msgstr ""
 
 #. Format arguments: {0}: invalidCharactersForMessage
@@ -180,7 +201,7 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Create"
-msgid "Create Sitemap"
+msgid "Create sitemap"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -200,12 +221,12 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Display"
-msgid "Add Source"
+msgid "Add source"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Display"
-msgid "Available Sources"
+msgid "Available sources"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
@@ -235,7 +256,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.Edit"
-msgid "Edit Sitemap"
+msgid "Edit sitemap"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -255,7 +276,7 @@ msgstr ""
 
 #: Views/Admin/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Admin.List"
-msgid "Add Sitemap"
+msgid "Add sitemap"
 msgstr ""
 
 #: Views/Admin/List.cshtml
@@ -330,7 +351,7 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
-msgid "Change Frequency"
+msgid "Change frequency"
 msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
@@ -355,12 +376,12 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Edit"
-msgid "The path to add to the sitemap. e.g. path/to/something"
+msgid "The path to add to the sitemap, e.g. path/to/something."
 msgstr ""
 
 #: Views/CustomPathSitemapSource.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.SummaryAdmin"
-msgid "Sitemap Custom Path"
+msgid "Sitemap custom path"
 msgstr ""
 
 #: Views/CustomPathSitemapSource.Thumbnail.cshtml
@@ -370,7 +391,7 @@ msgstr ""
 
 #: Views/CustomPathSitemapSource.Thumbnail.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.CustomPathSitemapSource.Thumbnail"
-msgid "Sitemap Custom Path"
+msgid "Sitemap custom path"
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Edit.cshtml
@@ -385,12 +406,12 @@ msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Items.AllSitemapsDeploymentStep.Summary"
-msgid "All Sitemaps"
+msgid "All sitemaps"
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Items.AllSitemapsDeploymentStep.Thumbnail"
-msgid "All Sitemaps"
+msgid "All sitemaps"
 msgstr ""
 
 #: Views/Items/AllSitemapsDeploymentStep.Thumbnail.cshtml
@@ -415,12 +436,12 @@ msgstr ""
 
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Purge All"
+msgid "Purge all"
 msgstr ""
 
 #: Views/SitemapCache/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCache.List"
-msgid "Sitemaps Cache"
+msgid "Sitemaps cache"
 msgstr ""
 
 #: Views/SitemapCache/List.cshtml
@@ -445,7 +466,7 @@ msgstr ""
 
 #: Views/SitemapCreateGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapCreateGeneral.Edit"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgid "The URL of the sitemap. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/SitemapCreateGeneral.Edit.cshtml
@@ -460,7 +481,7 @@ msgstr ""
 
 #: Views/SitemapEditGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapEditGeneral.Edit"
-msgid "The url of the sitemap. Leave empty to auto-generate it."
+msgid "The URL of the sitemap. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/SitemapEditGeneral.Edit.cshtml
@@ -470,12 +491,12 @@ msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Create Sitemap Index"
+msgid "Create sitemap index"
 msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Create"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Create.cshtml
@@ -485,12 +506,12 @@ msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Edit Sitemap Index"
+msgid "Edit sitemap index"
 msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.Edit"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/Edit.cshtml
@@ -505,12 +526,12 @@ msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Add Sitemap Index"
+msgid "Add sitemap index"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndex.List"
-msgid "Sitemap Indexes"
+msgid "Sitemap indexes"
 msgstr ""
 
 #: Views/SitemapIndex/List.cshtml
@@ -530,7 +551,7 @@ msgstr ""
 
 #: Views/SitemapIndexGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexGeneral.Edit"
-msgid "The url of the sitemap index."
+msgid "The URL of the sitemap index."
 msgstr ""
 
 #: Views/SitemapIndexGeneral.Edit.cshtml
@@ -562,7 +583,7 @@ msgstr ""
 
 #: Views/SitemapIndexSitemaps.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexSitemaps.Edit"
-msgid "Contained Sitemaps"
+msgid "Contained sitemaps"
 msgstr ""
 
 #: Views/SitemapIndexSitemaps.Edit.cshtml
@@ -582,7 +603,7 @@ msgstr ""
 
 #: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
-msgid "Manage Sources"
+msgid "Manage sources"
 msgstr ""
 
 #: Views/SitemapListEntry.Buttons.SummaryAdmin.cshtml
@@ -654,7 +675,7 @@ msgstr ""
 
 #: Views/SitemapPart.Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.SitemapPart.Edit"
-msgid "Change Frequency"
+msgid "Change frequency"
 msgstr ""
 
 #: Views/SitemapPart.Edit.cshtml
@@ -714,7 +735,7 @@ msgstr ""
 
 #: Views/Source/Create.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Source.Create"
-msgid "Create Sitemap Source"
+msgid "Create sitemap source"
 msgstr ""
 
 #: Views/Source/Create.cshtml
@@ -729,7 +750,7 @@ msgstr ""
 
 #: Views/Source/Edit.cshtml
 msgctxt "OrchardCore.Sitemaps.Views.Source.Edit"
-msgid "Edit Sitemap Source"
+msgid "Edit sitemap source"
 msgstr ""
 
 #: Views/Source/Edit.cshtml

@@ -86,7 +86,7 @@ public sealed class AzureSettingsDisplayDriver : SiteDisplayDriver<AzureSmsSetti
         {
             if (hasChanges && smsSettings.DefaultProviderName == AzureSmsProvider.TechnicalName)
             {
-                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."]);
+                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disabled and will remain disabled until you designate a new default provider."]);
 
                 smsSettings.DefaultProviderName = null;
 
@@ -103,7 +103,7 @@ public sealed class AzureSettingsDisplayDriver : SiteDisplayDriver<AzureSmsSetti
 
             if (string.IsNullOrEmpty(model.PhoneNumber))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.PhoneNumber), S["The phone number is a required."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.PhoneNumber), S["The phone number is required."]);
             }
             else if (!_phoneFormatValidator.IsValid(model.PhoneNumber))
             {

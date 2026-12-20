@@ -405,7 +405,7 @@ public sealed class LiquidStartup : StartupBase
                         return name switch
                         {
                             nameof(ClaimsPrincipal.Identity) => ObjectValue.Create(user.Identity),
-                            _ => NilValue.Instance
+                            _ => NilValue.Instance,
                         };
                     }
 
@@ -425,7 +425,7 @@ public sealed class LiquidStartup : StartupBase
                         nameof(User.IsEnabled) => user.IsEnabled ? BooleanValue.True : BooleanValue.False,
                         nameof(User.RoleNames) => ArrayValue.Create(user.RoleNames.Select(x => StringValue.Create(x)).ToArray()),
                         nameof(User.Properties) => ObjectValue.Create(user.Properties),
-                        _ => NilValue.Instance
+                        _ => NilValue.Instance,
                     };
                 });
             });
@@ -497,7 +497,7 @@ public sealed class ChangeEmailDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change Email settings"], S => S["Exports the Change Email settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change email settings"], S => S["Exports the Change Email settings."]);
     }
 }
 
@@ -669,7 +669,7 @@ public sealed class ResetPasswordDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset Password settings"], S => S["Exports the Reset Password settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset password settings"], S => S["Exports the Reset Password settings."]);
     }
 }
 

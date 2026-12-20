@@ -69,14 +69,14 @@ public sealed class SharedLinkManager : ISharedLinkManager
         }
 
         var emailService = request.NotifyByEmail
-            ? _services.GetService<IEmailService>() ?? throw new InvalidOperationException(S["Enable the Email feature to email the shared links."])
+            ? _services.GetService<IEmailService>() ?? throw new InvalidOperationException(S["Enable the 'Email' feature to email the shared links."])
             : null;
 
         var recipients = await ResolveRecipientsAsync(request.Recipients);
 
         if (recipients.Count == 0)
         {
-            throw new InvalidOperationException(S["A link is shared with one user of the site at least."]);
+            throw new InvalidOperationException(S["A link is shared with at least one user of the site."]);
         }
 
         var token = SharedLinkAccess.CreateToken();
@@ -271,7 +271,7 @@ public sealed class SharedLinkManager : ISharedLinkManager
     private async Task<List<Recipient>> ResolveRecipientsAsync(IReadOnlyList<string> names)
     {
         var userManager = _services.GetService<UserManager<IUser>>()
-            ?? throw new InvalidOperationException(S["Enable the Users feature to share links with users."]);
+            ?? throw new InvalidOperationException(S["Enable the 'Users' feature to share links with users."]);
 
         var recipients = new List<Recipient>();
 

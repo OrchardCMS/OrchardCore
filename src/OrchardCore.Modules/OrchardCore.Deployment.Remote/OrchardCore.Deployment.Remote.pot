@@ -13,12 +13,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: AdminMenu.cs
@@ -38,16 +38,16 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceControlle
 msgid "Deployment executed successfully."
 msgstr ""
 
+#: Controllers/ImportRemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
+msgid "An unexpected error occurred while executing a deployment plan."
+msgstr ""
+
 #. Format arguments: {0}: string.Join(' ', e.StepResult.Errors)
 #: Controllers/ImportRemoteInstanceController.cs
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
 msgid "The deployment plan failed with the following errors: {0}"
-msgstr ""
-
-#: Controllers/ImportRemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
-msgid "Unexpected error occurred while executing a deployment plan."
 msgstr ""
 
 #: Controllers/RemoteClientController.cs
@@ -72,7 +72,7 @@ msgstr ""
 
 #: Controllers/RemoteClientController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
-msgid "The api key is mandatory."
+msgid "The API key is mandatory."
 msgstr ""
 
 #: Controllers/RemoteClientController.cs
@@ -102,7 +102,17 @@ msgstr ""
 
 #: Controllers/RemoteInstanceController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The api key is mandatory."
+msgid "The API key is mandatory."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The URL is invalid."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The URL is mandatory."
 msgstr ""
 
 #: Controllers/RemoteInstanceController.cs
@@ -113,16 +123,6 @@ msgstr ""
 #: Controllers/RemoteInstanceController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
 msgid "The name is mandatory."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The url is invalid."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The url is mandatory."
 msgstr ""
 
 #. Card name.
@@ -145,12 +145,12 @@ msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Edit Remote Client"
+msgid "Edit remote client"
 msgstr ""
 
 #: Views/RemoteClient/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -160,7 +160,7 @@ msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Add Remote Client"
+msgid "Add remote client"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -170,7 +170,7 @@ msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
-msgid "Remote Clients"
+msgid "Remote clients"
 msgstr ""
 
 #: Views/RemoteClient/Index.cshtml
@@ -180,12 +180,12 @@ msgstr ""
 
 #: Views/RemoteClientCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
-msgid "Api Key"
+msgid "API key"
 msgstr ""
 
 #: Views/RemoteClientCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
-msgid "Client Name"
+msgid "Client name"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.Name
@@ -202,22 +202,22 @@ msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Create Remote Instance"
+msgid "Create remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Create.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Edit Remote Instance"
+msgid "Edit remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -227,12 +227,12 @@ msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Add Remote Instance"
+msgid "Add remote instance"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
-msgid "Remote Instances"
+msgid "Remote instances"
 msgstr ""
 
 #: Views/RemoteInstance/Index.cshtml
@@ -242,17 +242,17 @@ msgstr ""
 
 #: Views/RemoteInstanceCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
-msgid "Api Key"
+msgid "API key"
 msgstr ""
 
 #: Views/RemoteInstanceCredentials.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
-msgid "Client Name"
+msgid "Client name"
 msgstr ""
 
 #: Views/RemoteInstanceGeneral.Edit.cshtml
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceGeneral.Edit"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Services/RemoteInstanceDeploymentTargetProvider.cs

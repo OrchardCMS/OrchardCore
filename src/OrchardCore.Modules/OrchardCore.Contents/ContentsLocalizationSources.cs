@@ -10,21 +10,16 @@ namespace OrchardCore.Contents;
 /// </remarks>
 internal static class ContentsLocalizationSources
 {
-    /// <summary>Gets the "All Content" text.</summary>
-    public static readonly LocalizationSource AllContent = LocalizationSource.Create("All Content", typeof(ContentsLocalizationSources));
+    /// <summary>Gets the "All content" text.</summary>
+    public static readonly LocalizationSource AllContent = LocalizationSource.Create("All content", typeof(ContentsLocalizationSources));
 
-    /// <summary>The title-case "Content Item" heading for a deployment step's summary or thumbnail.</summary>
-    public static readonly LocalizationSource ContentItemTitle = LocalizationSource.Create("Content Item", typeof(ContentsLocalizationSources),
-        note: "Title-case heading identifying an Orchard content item in a deployment step summary or thumbnail.");
 
-    /// <summary>Gets the "Content Types" text.</summary>
-    public static readonly LocalizationSource ContentTypes = CommonLocalizationSources.ContentTypesTitle;
 
-    /// <summary>Gets the "Export Content To Deployment Target" text.</summary>
-    public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export Content To Deployment Target", typeof(ContentsLocalizationSources));
+    /// <summary>Gets the "Export content to deployment target" text.</summary>
+    public static readonly LocalizationSource ExportContentToDeploymentTarget = LocalizationSource.Create("Export content to deployment target", typeof(ContentsLocalizationSources));
 
-    /// <summary>The "Content Item Info" card name.</summary>
-    public static readonly LocalizationSource ContentItemInfo = LocalizationSource.Create("Content Item Info", typeof(ContentsLocalizationSources),
+    /// <summary>The "Content item info" card name.</summary>
+    public static readonly LocalizationSource ContentItemInfo = LocalizationSource.Create("Content item info", typeof(ContentsLocalizationSources),
         note: "Card name.");
 
     /// <summary>The "Content" tab name.</summary>

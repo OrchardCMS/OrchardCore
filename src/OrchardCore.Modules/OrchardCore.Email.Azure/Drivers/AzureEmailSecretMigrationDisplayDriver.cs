@@ -60,7 +60,7 @@ public sealed class AzureEmailSecretMigrationDisplayDriver : DisplayDriver<Secre
 
         return Initialize<SecretMigrationItemViewModel>("SecretMigrationItem_Edit", model =>
         {
-            model.Group = S["Azure Communication Services Email"];
+            model.Group = S["Azure Communication Services email"];
             model.DisplayName = S["Connection string"];
             model.SecretName = AzureEmailConstants.SecretNames.ConnectionString;
         }).Location("Content");
@@ -87,7 +87,7 @@ public sealed class AzureEmailSecretMigrationDisplayDriver : DisplayDriver<Secre
                 _dataProtectionProvider.CreateProtector(AzureEmailOptionsConfiguration.ProtectorName),
                 settings.ConnectionString,
                 model.SecretName,
-                S["Azure Communication Services Email: Connection string"],
+                S["Azure Communication Services email: connection string"],
                 async secretName =>
                 {
                     settings.ConnectionStringSecretName = secretName;

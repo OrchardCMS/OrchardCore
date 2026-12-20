@@ -43,7 +43,7 @@ Each per-type permission comes in two forms: one for the person's own items (*Ed
 
 The Blog recipe already marks **Page** (and **Blog** and its widgets) as securable. For another type, such as **Article**:
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Click **Edit** on the type.
 3. Tick **Securable** (*Determines if this content type can have custom permissions.*).
 4. Click **Save**.
@@ -52,11 +52,11 @@ A group for the type appears in the role editor. See [Content types](../content/
 
 ## Create the role
 
-1. Open **Access Control → Roles**.
-2. Click **Add Role**.
+1. Open **Access control → Roles**.
+2. Click **Add role**.
 3. Type **Page Editor** in **Name**.
 4. Type a **Description**, such as *Edits and publishes pages only*.
-5. Click **Save & Configure** to open the role's permission editor.
+5. Click **Save and configure** to open the role's permission editor.
 6. Tick these permissions in the **Allow** column:
 
     | Group | Permission | Why |
@@ -78,10 +78,10 @@ The **Effective** column shows what the role really gets, including permissions 
 
 ## Create the user
 
-1. Open **Access Control → Users**.
-2. Click **Add User**.
+1. Open **Access control → Users**.
+2. Click **Add user**.
 3. Type the **User name** and **Email**.
-4. Type the **Password** and **Password Confirmation**.
+4. Type the **Password** and **Password confirmation**.
 5. Under **Roles**, tick **Page Editor** only.
 6. Click **Save**.
 
@@ -98,7 +98,7 @@ Instead of typing a password, you can click **Generate password**, then **Copy p
 7. Sign out.
 8. Close the private window.
 
-The admin menu shows **Content → Content Items** (with **New** offering **Page**) and **Media**. **Design**, **Access Control**, **Settings** and **Tools** aren't there. On a Blog recipe site, the **Blog** and **Main Menu** links at the top still show: that custom admin menu sets no permission on them.
+The admin menu shows **Content → Content Items** (with **New** offering **Page**) and **Media**. **Design**, **Access control**, **Settings** and **Tools** aren't there. On a Blog recipe site, the **Blog** and **Main Menu** links at the top still show: that custom admin menu sets no permission on them.
 
 Other content types may still be listed in the content items list, because every signed-in user also has the **Authenticated** role, which can view all content by default. They show no **Edit** button, and opening their editor by address gives *You do not have access to this resource.*
 

@@ -217,13 +217,13 @@ public sealed class AdminController : Controller
             new SelectListItem() { Text = S["All states"], Value = nameof(TenantsState.All) },
             new SelectListItem() { Text = S["Running"], Value = nameof(TenantsState.Running) },
             new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.DisabledState), Value = nameof(TenantsState.Disabled) },
-            new SelectListItem() { Text = S["Uninitialized"], Value = nameof(TenantsState.Uninitialized) }
+            new SelectListItem() { Text = S["Uninitialized"], Value = nameof(TenantsState.Uninitialized) },
         ];
 
         model.Options.TenantsSorts =
         [
             new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.Name), Value = nameof(TenantsOrder.Name) },
-            new SelectListItem() { Text = S["State"], Value = nameof(TenantsOrder.State) }
+            new SelectListItem() { Text = S["State"], Value = nameof(TenantsOrder.State) },
         ];
 
         model.Options.TenantsBulkAction =
@@ -663,7 +663,7 @@ public sealed class AdminController : Controller
 
         if (!shellSettings.IsRunning())
         {
-            await _notifier.ErrorAsync(H["You can only disable a Running tenant."]);
+            await _notifier.ErrorAsync(H["You can only disable a running tenant."]);
             return RedirectToAction(nameof(Index));
         }
 
@@ -692,7 +692,7 @@ public sealed class AdminController : Controller
 
         if (!shellSettings.IsDisabled())
         {
-            await _notifier.ErrorAsync(H["You can only enable a Disabled tenant."]);
+            await _notifier.ErrorAsync(H["You can only enable a disabled tenant."]);
             return RedirectToAction(nameof(Index));
         }
 
@@ -766,7 +766,7 @@ public sealed class AdminController : Controller
                 _logger.LogWarning("The tenant '{TenantName}' was removed.", shellSettings.Name);
             }
 
-            await _notifier.SuccessAsync(H["The tenant '{0}' was removed, see the log file for more info.", shellSettings.Name]);
+            await _notifier.SuccessAsync(H["The tenant '{0}' was removed. See the log file for more info.", shellSettings.Name]);
         }
 
         return RedirectToAction(nameof(Index));

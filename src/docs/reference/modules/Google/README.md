@@ -43,7 +43,7 @@ The next step is to parameterize the consent screen that will appear to the user
 
 Now you can download your credentials.
 
-Configuration can be set through the **Google → Google Authentication** settings menu in the admin dashboard.
+Configuration can be set through the **Google → Google authentication** settings menu in the admin dashboard.
 
 Available settings are:
 

@@ -176,7 +176,7 @@ public class ArgumentsProviderGenerator : IIncrementalGenerator
             {
                 Accessibility.Public => "public",
                 Accessibility.Internal => "internal",
-                _ => "internal" // Default to internal for top-level types
+                _ => "internal", // Default to internal for top-level types
             };
         }
 
@@ -189,7 +189,7 @@ public class ArgumentsProviderGenerator : IIncrementalGenerator
             Accessibility.Public => "public",
             Accessibility.ProtectedOrInternal => "protected internal",
             Accessibility.ProtectedAndInternal => "private protected",
-            _ => "public"
+            _ => "public",
         };
     }
 }

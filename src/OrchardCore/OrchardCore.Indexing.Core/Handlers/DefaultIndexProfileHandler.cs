@@ -112,7 +112,7 @@ internal sealed class DefaultIndexProfileHandler : IndexProfileHandlerBase
 
                 if (nameProvider is null)
                 {
-                    context.Result.Fail(new ValidationResult(S["The index full name is required. Unable to find a index name provider that with the provider name '{0}'.", context.Model.ProviderName, context.Model.Type], [nameof(IndexProfile.Type)]));
+                    context.Result.Fail(new ValidationResult(S["The index full name is required. Unable to find an index name provider with the provider name '{0}'.", context.Model.ProviderName, context.Model.Type], [nameof(IndexProfile.Type)]));
                 }
                 else
                 {

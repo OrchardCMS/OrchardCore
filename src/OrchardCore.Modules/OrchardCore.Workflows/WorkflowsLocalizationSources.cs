@@ -10,8 +10,8 @@ namespace OrchardCore.Workflows;
 /// </remarks>
 internal static class WorkflowsLocalizationSources
 {
-    /// <summary>Gets the "All Workflow Types" text.</summary>
-    public static readonly LocalizationSource AllWorkflowTypes = LocalizationSource.Create("All Workflow Types", typeof(WorkflowsLocalizationSources));
+    /// <summary>Gets the "All workflow types" text.</summary>
+    public static readonly LocalizationSource AllWorkflowTypes = LocalizationSource.Create("All workflow types", typeof(WorkflowsLocalizationSources));
 
     /// <summary>The "Actions" label for the names of the actions defined by a workflow user task, not an item-action menu.</summary>
     public static readonly LocalizationSource UserTaskActions = LocalizationSource.Create("Actions", typeof(WorkflowsLocalizationSources),

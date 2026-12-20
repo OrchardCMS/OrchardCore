@@ -16,7 +16,7 @@ This module provides a database-backed localization system for translating dynam
 ## Getting Started
 
 1. Enable the **Data Localization** feature in the admin under **Tools → Features**
-2. Navigate to **Settings → Localization → Dynamic Translations** in the admin menu
+2. Navigate to **Settings → Localization → Dynamic translations** in the admin menu
 3. Select a culture from the dropdown
 4. Edit translations for each category (Permissions, Content Types, etc.)
 5. Use the **Statistics** page to track translation progress
@@ -85,7 +85,7 @@ Each category is displayed as an accordion section showing:
 
 The statistics dashboard shows translation completion progress:
 
-- **Overall Progress**: Total translation progress across all cultures
+- **Overall progress**: Total translation progress across all cultures
 - **By Culture**: Progress bar and completion count for each supported culture
 - **By Category**: Detailed breakdown per category for a selected culture
 
@@ -122,7 +122,7 @@ ManageTranslations                    (Full edit access - implies ViewTranslatio
 
 To allow a user to only edit translations for a specific culture:
 
-1. Go to **Access Control → Roles**
+1. Go to **Access control → Roles**
 2. Edit the desired role
 3. Under **Data Localization**, check the culture-specific permission (e.g., "Manage fr-FR translations")
 
@@ -137,7 +137,7 @@ Provides admin menu display names for translation.
 Admin menu providers, including content-type admin menu nodes, require both `OrchardCore.DataLocalization` and `OrchardCore.AdminMenu`. Content type and content field display names remain available for translation when `OrchardCore.Contents` and `OrchardCore.DataLocalization` are enabled, even if `OrchardCore.AdminMenu` is disabled.
 
 - **Context**: `Admin Menus` or `Admin Menus:{menuName}`
-- **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show All Content Types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content Localization](../ContentLocalization/README.md)
+- **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show all content types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content Localization](../ContentLocalization/README.md)
 - **Renaming a menu**: The `MenuName` of the items of a menu is set to the name of the menu each time it is saved, by the admin or by the `AdminMenu` recipe step. When the name changes, the translations of the site move from the context of the previous name to the one of the new name, or are copied when another menu still has the previous name. A translation that the new context already has is kept. The name of the menu itself is a new string to translate, in the `Admin Menus` context. The default translations of PO files don't follow a renamed menu, as their context holds the name that the recipe gives to it
 
 ### Content Type Provider

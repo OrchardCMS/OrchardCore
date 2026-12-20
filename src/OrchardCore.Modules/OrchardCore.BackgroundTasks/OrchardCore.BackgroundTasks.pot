@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.BackgroundTasks.AdminMenu"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: AdminMenu.cs
@@ -174,7 +174,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Details.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Details.cshtml
@@ -326,12 +326,12 @@ msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Edit Task Settings"
+msgid "Edit task settings"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
@@ -341,7 +341,7 @@ msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
@@ -504,17 +504,17 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Invalid lock expiration value in the advanced tab"
+msgid "Invalid lock expiration value in the advanced tab."
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Invalid lock timeout value in the advanced tab"
+msgid "Invalid lock timeout value in the advanced tab."
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Reset Schedule"
+msgid "Reset schedule"
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
@@ -534,12 +534,12 @@ msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Use Tenant Pipeline"
+msgid "Use tenant pipeline"
 msgstr ""
 
 #: Views/BackgroundTaskGeneral.Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
-msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route urls generation in the background."
+msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route URL generation in the background."
 msgstr ""
 
 #: Views/BackgroundTaskLocking.Edit.cshtml

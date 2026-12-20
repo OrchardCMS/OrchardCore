@@ -48,7 +48,7 @@ public class LocalizedViewEncodingTests
 
         var model = new Shape();
         model.Properties["ContentItem"] = new ContentItem { Author = "admin" };
-        model.Metadata.DisplayType = "SummaryAdmin";
+        model.Metadata.DisplayType = OrchardCoreConstants.DisplayType.SummaryAdmin;
 
         var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsMeta_SummaryAdmin", model, "Author", translation);
         using var document = new HtmlParser().ParseDocument(html);
@@ -165,7 +165,7 @@ public class LocalizedViewEncodingTests
             NotBefore = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
             NotAfter = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
         });
-        var html = await RenderAsync(context, "OrchardCore.OpenId", "OpenIdServerSettings-Certificates.Edit", model, "No Friendly Name", translation);
+        var html = await RenderAsync(context, "OrchardCore.OpenId", "OpenIdServerSettings-Certificates.Edit", model, "No friendly name", translation);
         using var document = new HtmlParser().ParseDocument(html);
 
         var options = document.QuerySelectorAll("option[value='TestCertificate']");
