@@ -269,7 +269,7 @@ public class LocalizedViewEncodingTests
         var html = await RenderAsync(context, "OrchardCore.Lists", "ListPartSummaryAdmin", model, dataLocalizer: CreateDataLocalizer("Content Types", "Blog Post", "Billet de blog"));
         using var document = new HtmlParser().ParseDocument(html);
 
-        Assert.Equal("List Billet de blog Items", Assert.Single(document.QuerySelectorAll("a.btn")).TextContent);
+        Assert.Equal("List Billet de blog items", Assert.Single(document.QuerySelectorAll("a.btn")).TextContent);
     }
 
     [Fact]
