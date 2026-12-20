@@ -3,6 +3,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
+using OrchardCore.Modules.FileProviders;
 
 namespace OrchardCore.Sitemaps.Cache;
 
@@ -14,6 +15,7 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
     public const string SitemapCachePath = "sm-cache";
 
     private readonly PhysicalFileProvider _fileProvider;
+    private readonly string _cacheRoot;
     private readonly ILogger _logger;
 
     public DefaultSitemapCacheProvider(
@@ -30,12 +32,18 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
         }
 
         _fileProvider = new PhysicalFileProvider(path);
+        _cacheRoot = PhysicalPathResolver.NormalizeRoot(path);
 
         _logger = logger;
     }
 
     public Task<ISitemapCacheFileResolver> GetCachedSitemapAsync(string cacheFileName)
     {
+        if (!TryGetCacheFilePath(cacheFileName, out _))
+        {
+            return Task.FromResult<ISitemapCacheFileResolver>(null);
+        }
+
         var fileInfo = _fileProvider.GetFileInfo(cacheFileName);
         if (fileInfo.Exists)
         {
@@ -47,7 +55,10 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
 
     public async Task SetSitemapCacheAsync(Stream stream, string cacheFileName, CancellationToken cancellationToken)
     {
-        var cachePath = Path.Combine(_fileProvider.Root, cacheFileName);
+        if (!TryGetCacheFilePath(cacheFileName, out var cachePath))
+        {
+            return;
+        }
 
         using var fileStream = File.Create(cachePath);
         stream.Position = 0;
@@ -72,6 +83,11 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
                     continue;
                 }
 
+                if (!IsDirectlyInCacheRoot(fileInfo.PhysicalPath))
+                {
+                    continue;
+                }
+
                 try
                 {
                     File.Delete(fileInfo.PhysicalPath);
@@ -88,16 +104,20 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
 
     public Task ClearSitemapCacheAsync(string cacheFileName)
     {
-        var fileInfo = _fileProvider.GetFileInfo(cacheFileName);
-        if (fileInfo.Exists)
+        if (!TryGetCacheFilePath(cacheFileName, out var cachePath))
+        {
+            return Task.CompletedTask;
+        }
+
+        if (File.Exists(cachePath))
         {
             try
             {
-                File.Delete(fileInfo.PhysicalPath);
+                File.Delete(cachePath);
             }
             catch (IOException ex)
             {
-                _logger.LogError(ex, "Error deleting cache file {Path}", fileInfo.PhysicalPath);
+                _logger.LogError(ex, "Error deleting cache file {Path}", cachePath);
             }
         }
 
@@ -117,6 +137,11 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
             }
             else
             {
+                if (!IsDirectlyInCacheRoot(fileInfo.PhysicalPath))
+                {
+                    continue;
+                }
+
                 try
                 {
                     File.Delete(fileInfo.PhysicalPath);
@@ -134,17 +159,21 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
 
     public Task<bool> PurgeAsync(string cacheFileName)
     {
+        if (!TryGetCacheFilePath(cacheFileName, out var cachePath))
+        {
+            return Task.FromResult(true);
+        }
+
         var failed = false;
-        var fileInfo = _fileProvider.GetFileInfo(cacheFileName);
-        if (fileInfo.Exists)
+        if (File.Exists(cachePath))
         {
             try
             {
-                File.Delete(fileInfo.PhysicalPath);
+                File.Delete(cachePath);
             }
             catch (IOException ex)
             {
-                _logger.LogError(ex, "Error deleting cache file {Path}", fileInfo.PhysicalPath);
+                _logger.LogError(ex, "Error deleting cache file {Path}", cachePath);
                 failed = true;
             }
         }
@@ -175,6 +204,46 @@ public class DefaultSitemapCacheProvider : ISitemapCacheProvider
         }
 
         return Task.FromResult<IEnumerable<string>>(results);
+    }
+
+    /// <summary>
+    /// Resolves the physical path of a cache file, only if it is a file name that is directly inside the cache root
+    /// folder. The cache file name is built from the sitemap name, which can't be trusted.
+    /// </summary>
+    private bool TryGetCacheFilePath(string cacheFileName, out string cachePath)
+    {
+        cachePath = null;
+
+        if (string.IsNullOrWhiteSpace(cacheFileName) ||
+            cacheFileName.IndexOfAny(PathExtensions.PathSeparators) >= 0 ||
+            cacheFileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+            !PhysicalPathResolver.TryResolve(_cacheRoot, cacheFileName, out var resolvedPath) ||
+            !IsDirectlyInCacheRoot(resolvedPath))
+        {
+            if (_logger.IsEnabled(LogLevel.Warning))
+            {
+                _logger.LogWarning("The sitemap cache file name '{CacheFileName}' is not valid, the sitemap cache file is ignored.", cacheFileName);
+            }
+
+            return false;
+        }
+
+        cachePath = resolvedPath;
+
+        return true;
+    }
+
+    private bool IsDirectlyInCacheRoot(string physicalPath)
+    {
+        if (string.IsNullOrEmpty(physicalPath))
+        {
+            return false;
+        }
+
+        var directory = Path.GetDirectoryName(Path.GetFullPath(physicalPath));
+
+        return directory is not null &&
+            string.Equals(Path.TrimEndingDirectorySeparator(directory) + Path.DirectorySeparatorChar, _cacheRoot, StringComparison.Ordinal);
     }
 
     private static string GetSitemapCachePath(IWebHostEnvironment webHostEnvironment, ShellSettings shellSettings, string cachePath)
