@@ -20,9 +20,30 @@ public class ManageMediaFolderAuthorizationHandlerTests
     [Theory]
     [InlineData("_users/user-folder/../other-user-folder/victim-private.svg", false)]
     [InlineData("_users/user-folder/../user-folder/own-private.svg", true)]
-    [InlineData("_users/user-folder/%2e%2e/other-user-folder/victim-private.svg", false)]
-    [InlineData("_users/user-folder/%2e%2e/user-folder/own-private.svg", true)]
     public async Task OwnMediaPermissionFollowsResolvedPath(string resource, bool shouldSucceed)
+    {
+        // Arrange
+        var handler = CreateHandler();
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ManageMediaFolder,
+            [MediaPermissions.ManageOwnMedia.Name],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.Equal(shouldSucceed, context.HasSucceeded);
+    }
+
+    [Theory]
+    // A path decoded once by ASP.NET Core from a double-encoded value (%252e%252e), which a file store writes to literally.
+    [InlineData("_users/other-user-folder/%2e%2e/user-folder", false)]
+    [InlineData("_users/other-user-folder/%2e%2e/user-folder/new-file.svg", false)]
+    [InlineData("mediafields/%2e%2e/_users/user-folder/new-file.svg", false)]
+    [InlineData("_users/user-folder/%2e%2e/other-user-folder/new-file.svg", true)]
+    public async Task HandleAsync_OwnMediaOnlyWithEncodedDotSegments_AuthorizesLiteralPath(string resource, bool shouldSucceed)
     {
         // Arrange
         var handler = CreateHandler();

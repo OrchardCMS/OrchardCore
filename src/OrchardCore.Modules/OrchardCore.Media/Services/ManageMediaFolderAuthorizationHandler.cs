@@ -87,7 +87,8 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
 
         if (await authorizationService.AuthorizeAsync(context.User, permission))
         {
-            // Check if viewing is allowed for this folder, if secure media is also enabled.
+            // Check if viewing is allowed for this folder, if secure media is also enabled. The resolved path is passed, so that
+            // the view handler authorizes the same path, and a canonical path isn't resolved against the file store again.
             if (!_serviceProvider.IsSecureMediaEnabled() ||
                 await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)path))
             {

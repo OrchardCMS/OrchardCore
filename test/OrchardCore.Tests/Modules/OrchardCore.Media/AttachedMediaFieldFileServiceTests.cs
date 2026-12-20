@@ -75,6 +75,50 @@ public class AttachedMediaFieldFileServiceTests
     }
 
     [Fact]
+    public async Task HandleFilesOnFieldUpdateAsync_PercentNamedFileInOwnTempFolder_MovesFileToContentItemFolder()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "owner" };
+        var service = testContext.CreateService();
+
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "100%25off.jpg");
+
+        var items = new List<EditMediaFieldItemInfo>
+        {
+            new() { Path = tempPath, IsNew = true, IsRemoved = false },
+        };
+
+        await service.HandleFilesOnFieldUpdateAsync(items, contentItem);
+
+        // The percent sequence is part of the file name, it must not be unescaped when the path is resolved.
+        var item = Assert.Single(items);
+        Assert.StartsWith(service.GetContentItemFolder(contentItem) + "/", item.Path, StringComparison.Ordinal);
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(tempPath));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(item.Path));
+    }
+
+    [Fact]
+    public async Task HandleFilesOnFieldUpdateAsync_RemovedPercentNamedFileInOwnTempFolder_DeletesFile()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "owner" };
+
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "100%25off.jpg");
+
+        var items = new List<EditMediaFieldItemInfo>
+        {
+            new() { Path = tempPath, IsNew = true, IsRemoved = true },
+        };
+
+        await service.HandleFilesOnFieldUpdateAsync(items, contentItem);
+
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(tempPath));
+    }
+
+    [Fact]
     public async Task HandleFilesOnFieldUpdateAsync_RemovedPathOutsideOwnTempFolder_DoesNotDeleteFile()
     {
         using var testContext = await AttachedMediaFixture.CreateAsync();
@@ -193,7 +237,6 @@ public class AttachedMediaFieldFileServiceTests
     [Theory]
     [InlineData("mediafields/Page/victim/secret.pdf")]
     [InlineData("mediafields/Page/source/../victim/secret.pdf")]
-    [InlineData("mediafields/Page/source/%2e%2e/victim/secret.pdf")]
     [InlineData("mediafields/Page/source-other/secret.pdf")]
     [InlineData("mediafields/temp/someone/secret.pdf")]
     [InlineData("_users/someone/secret.pdf")]
@@ -217,6 +260,25 @@ public class AttachedMediaFieldFileServiceTests
 
         var path = Assert.Single(paths);
         Assert.Equal(testContext.FileStore.Combine(service.GetContentItemFolder(cloneContentItem), "own.pdf"), path);
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(testContext.FileStore.Combine(service.GetContentItemFolder(cloneContentItem), "secret.pdf")));
+    }
+
+    [Fact]
+    public async Task CopyFilesAsync_PercentEncodedDotSegments_DoesNotCopyFileOutsideSourceFolder()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var sourceContentItem = new ContentItem { ContentType = "Page", ContentItemId = "source" };
+        var cloneContentItem = new ContentItem { ContentType = "Page", ContentItemId = "clone" };
+
+        var service = testContext.CreateService();
+        await testContext.CreateAttachedFileAsync(service.GetContentItemFolder(new ContentItem { ContentType = "Page", ContentItemId = "victim" }), "secret.pdf");
+
+        // '%2e%2e' is a literal folder name in the source folder, which doesn't exist, not a parent folder.
+        var encodedPath = "mediafields/Page/source/%2e%2e/victim/secret.pdf";
+        var paths = await service.CopyFilesAsync([encodedPath], sourceContentItem, cloneContentItem);
+
+        Assert.Equal(new[] { encodedPath }, paths);
         Assert.Null(await testContext.FileStore.GetFileInfoAsync(testContext.FileStore.Combine(service.GetContentItemFolder(cloneContentItem), "secret.pdf")));
     }
 
