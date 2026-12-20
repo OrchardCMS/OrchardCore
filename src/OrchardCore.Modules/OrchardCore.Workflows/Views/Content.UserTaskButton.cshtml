@@ -1,4 +1,7 @@
+@using OrchardCore.Localization.Data
+@using OrchardCore.Workflows.UserTasks.Activities
 @using OrchardCore.Workflows.UserTasks.ViewModels
+@inject IDataLocalizer D
 @model UserTaskEventContentViewModel
 @{
     var actions = Model.Actions;
@@ -7,13 +10,14 @@
 {
     @foreach (var action in actions)
     {
+        var displayText = UserTaskEvent.GetActionDisplayText(D, action);
         <div class="btn-group" role="group">
-            <button class="btn btn-warning" type="submit" name="submit.Save" value="user-task.@action">@T[Html.Encode(action)] @T["and Save"]</button>
+            <button class="btn btn-warning" type="submit" name="submit.Save" value="user-task.@action">@T["{0} and Save", displayText]</button>
             <button type="button" class="btn btn-warning dropdown-toggle dropdown-toggle-split" data-reference="parent" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="visually-hidden">@T["Toggle Dropdown"]</span>
             </button>
             <div class="dropdown-menu" aria-labelledby="userActionsButtonGroup">
-                <button type="submit" name="submit.Publish" class="dropdown-item" value="user-task.@action">@T[Html.Encode(action)] @T["and Publish"]</button>
+                <button type="submit" name="submit.Publish" class="dropdown-item" value="user-task.@action">@T["{0} and Publish", displayText]</button>
             </div>
         </div>
     }
@@ -27,8 +31,9 @@ else
         <div class="dropdown-menu" aria-labelledby="userActionsButtonGroup">
             @foreach (var action in actions)
             {
-                <button type="submit" name="submit.Save" class="dropdown-item" value="user-task.@action">@T[Html.Encode(action)] @T["and Save"]</button>
-                <button type="submit" name="submit.Publish" class="dropdown-item" value="user-task.@action">@T[Html.Encode(action)] @T["and Publish"]</button>
+                var displayText = UserTaskEvent.GetActionDisplayText(D, action);
+                <button type="submit" name="submit.Save" class="dropdown-item" value="user-task.@action">@T["{0} and Save", displayText]</button>
+                <button type="submit" name="submit.Publish" class="dropdown-item" value="user-task.@action">@T["{0} and Publish", displayText]</button>
             }
         </div>
     </div>
