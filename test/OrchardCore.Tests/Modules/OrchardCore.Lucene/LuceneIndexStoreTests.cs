@@ -1,10 +1,14 @@
 using Lucene.Net.Analysis.Standard;
+using Lucene.Net.Documents;
+using Lucene.Net.Index;
+using Lucene.Net.Store;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Lucene;
 using OrchardCore.Lucene.Core;
 using OrchardCore.Lucene.Services;
 using OrchardCore.Modules;
+using Directory = System.IO.Directory;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Lucene;
 
@@ -78,6 +82,8 @@ public sealed class LuceneIndexStoreTests
     [Theory]
     [InlineData("../x")]
     [InlineData("..\\x")]
+    [InlineData("Lucene/../x")]
+    [InlineData("a/../../x")]
     public async Task RemoveAsync_RelativeTraversalName_DoesNotDeleteSiblingFolder(string indexFullName)
     {
         var rootPath = CreateRootPath();
@@ -145,6 +151,8 @@ public sealed class LuceneIndexStoreTests
     [Theory]
     [InlineData("../x")]
     [InlineData("..\\x")]
+    [InlineData("Lucene/../x")]
+    [InlineData("a/../../x")]
     public async Task ExistsAsync_RelativeTraversalName_DoesNotResolveSiblingFolder(string indexFullName)
     {
         var rootPath = CreateRootPath();
@@ -252,6 +260,101 @@ public sealed class LuceneIndexStoreTests
         }
     }
 
+    [Fact]
+    public async Task SearchAsync_NameWithSeparatorInLegacyFolder_ReadsExistingIndex()
+    {
+        var rootPath = CreateRootPath();
+
+        try
+        {
+            var luceneRoot = Path.Combine(rootPath, "Sites", "Default", "Lucene");
+            var legacyPath = Path.Combine(luceneRoot, "blog", "en");
+            CreateIndexWithOneDocument(legacyPath);
+
+            using var store = CreateStore(rootPath);
+
+            var index = new IndexProfile
+            {
+                Id = "profile",
+                IndexFullName = "blog/en",
+            };
+
+            Assert.True(await store.ExistsAsync(index.IndexFullName));
+
+            var numDocs = -1;
+
+            await store.SearchAsync(index, searcher =>
+            {
+                numDocs = searcher.IndexReader.NumDocs;
+                return Task.CompletedTask;
+            });
+
+            Assert.Equal(1, numDocs);
+
+            await store.WriteAndClose(index);
+
+            Assert.False(Directory.Exists(Path.Combine(luceneRoot, "blog_47en")));
+
+            await store.RemoveAsync(index);
+
+            Assert.False(Directory.Exists(legacyPath));
+            Assert.True(Directory.Exists(luceneRoot));
+        }
+        finally
+        {
+            DeleteRootPath(rootPath);
+        }
+    }
+
+    [Fact]
+    public async Task WriteAsync_NameWithSeparatorWithoutLegacyFolder_CreatesEncodedFolderInsideRoot()
+    {
+        var rootPath = CreateRootPath();
+
+        try
+        {
+            using var store = CreateStore(rootPath);
+
+            var index = new IndexProfile
+            {
+                Id = "profile",
+                IndexFullName = "blog/en",
+            };
+
+            await store.WriteAndClose(index);
+
+            var luceneRoot = Path.Combine(rootPath, "Sites", "Default", "Lucene");
+            Assert.True(Directory.Exists(Path.Combine(luceneRoot, "blog_47en")));
+            Assert.False(Directory.Exists(Path.Combine(luceneRoot, "blog")));
+            Assert.True(await store.ExistsAsync(index.IndexFullName));
+        }
+        finally
+        {
+            DeleteRootPath(rootPath);
+        }
+    }
+
+    [Fact]
+    public async Task ExistsAsync_NameWithSeparatorResolvingToRoot_DoesNotUseLegacyFolder()
+    {
+        var rootPath = CreateRootPath();
+
+        try
+        {
+            using var store = CreateStore(rootPath);
+
+            // "a/.." resolves to the root folder, which exists, but is not the folder of an index.
+            Directory.CreateDirectory(Path.Combine(rootPath, "Sites", "Default", "Lucene", "a"));
+
+            Assert.False(await store.ExistsAsync("a/.."));
+            Assert.False(await store.ExistsAsync("a/."));
+        }
+        finally
+        {
+            DeleteRootPath(rootPath);
+        }
+    }
+
     [Theory]
     [InlineData("index", true)]
     [InlineData("my.index", true)]
@@ -265,6 +368,16 @@ public sealed class LuceneIndexStoreTests
     public void IsValidIndexName_Name_ReturnsExpected(string indexFullName, bool expected)
     {
         Assert.Equal(expected, LuceneIndexStore.IsValidIndexName(indexFullName));
+    }
+
+    private static void CreateIndexWithOneDocument(string path)
+    {
+        using var directory = FSDirectory.Open(path);
+        using var analyzer = new StandardAnalyzer(LuceneConstants.DefaultVersion);
+        using var writer = new IndexWriter(directory, new IndexWriterConfig(LuceneConstants.DefaultVersion, analyzer));
+
+        writer.AddDocument([new StringField("id", "1", Field.Store.YES)]);
+        writer.Commit();
     }
 
     private static string CreateRootPath()
