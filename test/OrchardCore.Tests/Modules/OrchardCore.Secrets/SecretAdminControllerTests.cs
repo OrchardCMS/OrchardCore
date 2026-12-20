@@ -38,8 +38,10 @@ public class SecretAdminControllerTests
             [new SecretInfo { Name = "secret", Store = "AzureKeyVault", Type = nameof(TextSecret), Description = "description" }]);
         _manager.Setup(m => m.GetSecretAsync("secret", "AzureKeyVault")).ReturnsAsync(new TextSecret { Text = "old" });
         _controller = new AdminController(_manager.Object,
-            [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
-                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>())],
+            [
+                new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
+                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),
+            ],
             authorization.Object, Mock.Of<INotifier>(), Mock.Of<IShapeFactory>(), Options.Create(new PagerOptions()),
             _localizer.Object, Mock.Of<IHtmlLocalizer<AdminController>>(),
             Mock.Of<IDisplayManager<SecretEditViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
