@@ -148,7 +148,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Transitive Packages -->
-    <PackageVersion Include="MessagePack" Version="3.1.12" />
+    <PackageVersion Include="MessagePack" Version="4.0.0" />
     <!-- Pinned to versions that are not affected by known vulnerabilities (NU1902, NU1903). -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
