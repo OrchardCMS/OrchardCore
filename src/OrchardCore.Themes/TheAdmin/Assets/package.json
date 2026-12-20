@@ -9,7 +9,7 @@
     "@popperjs/core": "2.11.8",
     "@types/js-cookie": "^3.0.6",
     "bootstrap": "5.3.8",
-    "js-cookie": "^3.0.5",
+    "js-cookie": "^3.0.8",
     "nouislider": "15.7.0"
   }
 }
