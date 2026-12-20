@@ -26,6 +26,8 @@ public sealed class RobotsBuilder
 
     private const char ByteOrderMark = '\uFEFF';
 
+    private static readonly string[] LineSeparators = ["\r\n", "\r", "\n"];
+
     private readonly List<RobotsGroup> _groups = [];
     private readonly List<string> _sitemaps = [];
     private readonly List<string> _comments = [];
@@ -138,7 +140,8 @@ public sealed class RobotsBuilder
         var inGroup = false;
         var readingUserAgents = false;
 
-        foreach (var rawLine in content.Split('\n'))
+        // A line ends with a line feed, a carriage return, or both (RFC 9309, section 2.2).
+        foreach (var rawLine in content.Split(LineSeparators, StringSplitOptions.None))
         {
             // A byte order mark isn't removed by Trim(), and would hide the name of the first line.
             var line = rawLine.Trim().TrimStart(ByteOrderMark).Trim();

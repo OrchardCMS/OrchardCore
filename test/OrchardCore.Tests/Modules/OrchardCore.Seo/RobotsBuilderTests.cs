@@ -240,6 +240,21 @@ public class RobotsBuilderTests
         Assert.Equal("User-agent: BadBot\nDisallow: /\n", builder.Build());
     }
 
+    [Theory]
+    [InlineData("User-agent: BadBot\r\nDisallow: /\r\n")]
+    [InlineData("User-agent: BadBot\rDisallow: /\r")]
+    public void Parse_CarriageReturnLineEndings_SplitsLines(string content)
+    {
+        // Arrange
+        var builder = new RobotsBuilder();
+
+        // Act
+        builder.Parse(content);
+
+        // Assert
+        Assert.Equal("User-agent: BadBot\nDisallow: /\n", builder.Build());
+    }
+
     [Fact]
     public void Parse_SitemapBetweenUserAgents_KeepsThemInOneGroup()
     {
