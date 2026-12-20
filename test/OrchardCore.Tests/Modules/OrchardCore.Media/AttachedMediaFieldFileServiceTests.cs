@@ -66,6 +66,50 @@ public class AttachedMediaFieldFileServiceTests
     }
 
     [Fact]
+    public async Task HandleFilesOnFieldUpdateAsync_PercentNamedFileInOwnTempFolder_MovesFileToContentItemFolder()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "owner" };
+        var service = testContext.CreateService();
+
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "100%25off.jpg");
+
+        var items = new List<EditMediaFieldItemInfo>
+        {
+            new() { Path = tempPath, IsNew = true, IsRemoved = false },
+        };
+
+        await service.HandleFilesOnFieldUpdateAsync(items, contentItem);
+
+        // The percent sequence is part of the file name, it must not be unescaped when the path is resolved.
+        var item = Assert.Single(items);
+        Assert.StartsWith(service.GetContentItemFolder(contentItem) + "/", item.Path, StringComparison.Ordinal);
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(tempPath));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(item.Path));
+    }
+
+    [Fact]
+    public async Task HandleFilesOnFieldUpdateAsync_RemovedPercentNamedFileInOwnTempFolder_DeletesFile()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "owner" };
+
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "100%25off.jpg");
+
+        var items = new List<EditMediaFieldItemInfo>
+        {
+            new() { Path = tempPath, IsNew = true, IsRemoved = true },
+        };
+
+        await service.HandleFilesOnFieldUpdateAsync(items, contentItem);
+
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(tempPath));
+    }
+
+    [Fact]
     public async Task HandleFilesOnFieldUpdateAsync_RemovedPathOutsideOwnTempFolder_DoesNotDeleteFile()
     {
         using var testContext = await AttachedMediaFixture.CreateAsync();
