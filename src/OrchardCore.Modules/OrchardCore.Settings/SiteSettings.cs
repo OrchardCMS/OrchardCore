@@ -11,9 +11,6 @@ public class SiteSettings : DocumentEntity, ISite
     private static readonly object _missing = new();
     private readonly ConcurrentDictionary<string, object> _cache = new();
 
-    private Uri _baseUri;
-    private Uri _cdnBaseUri;
-
     public string Calendar { get; set; }
     public int MaxPagedCount { get; set; }
     public int MaxPageSize { get; set; }
@@ -29,17 +26,10 @@ public class SiteSettings : DocumentEntity, ISite
     public bool AppendVersion { get; set; } = true;
     public CacheMode CacheMode { get; set; }
 
-    public string BaseUrl
-    {
-        get => _baseUri?.AbsoluteUri;
-        set => _baseUri = string.IsNullOrWhiteSpace(value) ? null : new Uri(value, UriKind.Absolute);
-    }
-
-    public string CdnBaseUrl
-    {
-        get => _cdnBaseUri?.AbsoluteUri;
-        set => _cdnBaseUri = string.IsNullOrWhiteSpace(value) ? null : new Uri(value, UriKind.Absolute);
-    }
+    // The base URLs are stored as they are, never parsed, so that values set by recipes, deployments or older
+    // versions keep loading. The editor validates them, and an invalid CDN base URL is ignored when rendering resources.
+    public string BaseUrl { get; set; }
+    public string CdnBaseUrl { get; set; }
 
     public T As<T>() where T : new()
         => GetOrCreate<T>();

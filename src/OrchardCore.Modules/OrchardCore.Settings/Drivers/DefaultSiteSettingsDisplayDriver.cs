@@ -67,24 +67,19 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         site.AppendVersion = model.AppendVersion;
         site.CacheMode = model.CacheMode;
 
-        if (ValidateUri(model.BaseUrl, restrictScheme: true))
-        {
-            site.BaseUrl = model.BaseUrl;
-        }
-        else if (!string.IsNullOrEmpty(model.BaseUrl))
-        {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The Base url must be a fully qualified URL."]);
-        }
+        site.BaseUrl = UpdateBaseUrl(
+            context,
+            model.BaseUrl,
+            site.BaseUrl,
+            nameof(model.BaseUrl),
+            S["The Base url must be a fully qualified URL."]);
 
-        // The site base URL is always HTTP or HTTPS, while the CDN base URL could be something else (like FTP) as well.
-        if (ValidateUri(model.CdnBaseUrl, restrictScheme: false))
-        {
-            site.CdnBaseUrl = model.CdnBaseUrl;
-        }
-        else if (!string.IsNullOrEmpty(model.CdnBaseUrl))
-        {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base url must be a fully qualified URL."]);
-        }
+        site.CdnBaseUrl = UpdateBaseUrl(
+            context,
+            model.CdnBaseUrl,
+            site.CdnBaseUrl,
+            nameof(model.CdnBaseUrl),
+            S["The CDN base url must be a fully qualified URL."]);
 
         if (model.PageSize.Value < 1)
         {
@@ -119,14 +114,26 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         => context.GroupId.Equals(GroupId, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Checks if the provided <paramref name="url"/> is a valid <see cref="Uri"/> and a suitable base URL. The latter
-    /// means that it should end with the path and not contain any query or hash parameters.   
+    /// Returns the base URL to store: <see langword="null"/> when <paramref name="value"/> is empty, so that it can be
+    /// cleared, the trimmed value when it is a valid base URL, otherwise <paramref name="currentValue"/>, after adding a
+    /// model error.
     /// </summary>
-    /// <param name="url">Raw value to validate</param>
-    /// <param name="restrictScheme">If <see langword="true"/>, only HTTP and HTTPS URLs are allowed.</param>
-    private static bool ValidateUri(string url, bool restrictScheme) =>
-        Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
-        (!restrictScheme || uri.Scheme is "http" or "https") &&
-        string.IsNullOrEmpty(uri.Query) &&
-        string.IsNullOrEmpty(uri.Fragment);
+    private string UpdateBaseUrl(UpdateEditorContext context, string value, string currentValue, string propertyName, LocalizedString errorMessage)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        value = value.Trim();
+
+        if (SiteUrlValidator.IsValidBaseUrl(value))
+        {
+            return value;
+        }
+
+        context.Updater.ModelState.AddModelError(Prefix, propertyName, errorMessage);
+
+        return currentValue;
+    }
 }
