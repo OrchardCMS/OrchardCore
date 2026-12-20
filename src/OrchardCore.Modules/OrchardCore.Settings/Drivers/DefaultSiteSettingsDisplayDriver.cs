@@ -72,14 +72,14 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
             model.BaseUrl,
             site.BaseUrl,
             nameof(model.BaseUrl),
-            S["The Base url must be a fully qualified URL."]);
+            S["The base URL must be a fully qualified URL."]);
 
         site.CdnBaseUrl = UpdateBaseUrl(
             context,
             model.CdnBaseUrl,
             site.CdnBaseUrl,
             nameof(model.CdnBaseUrl),
-            S["The CDN base url must be a fully qualified URL."]);
+            S["The CDN base URL must be a fully qualified URL."]);
 
         if (model.PageSize.Value < 1)
         {
