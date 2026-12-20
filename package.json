@@ -38,5 +38,13 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.24.0",
     "vue-tsc": "^3.3.7"
+  },
+  "resolutions": {
+    "editorconfig/minimatch": "^11.0.8",
+    "js-beautify/glob": "^14.0.6",
+    "markdown-it@npm:^12.2.0": "^14.3.3",
+    "minimatch@npm:9.0.3": "^11.0.8",
+    "sockjs/uuid": "^11.1.1",
+    "websocket-driver": "^0.8.3"
   }
 }

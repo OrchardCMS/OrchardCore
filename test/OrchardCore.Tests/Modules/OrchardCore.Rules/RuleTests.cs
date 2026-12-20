@@ -39,7 +39,7 @@ public class RuleTests
                 new HomepageCondition
                 {
                     Value = isHomepage,
-                }
+                },
             ],
         };
 
@@ -69,7 +69,7 @@ public class RuleTests
         {
             Conditions =
             [
-                new BooleanCondition { Value = boolean }
+                new BooleanCondition { Value = boolean },
             ],
         };
 
@@ -98,9 +98,9 @@ public class RuleTests
                     Conditions =
                     [
                         new BooleanCondition { Value = first },
-                        new BooleanCondition { Value = second }
+                        new BooleanCondition { Value = second },
                     ],
-                }
+                },
             ],
         };
 
@@ -128,7 +128,7 @@ public class RuleTests
                 {
                     Value = path,
                     Operation = new StringEqualsOperator(),
-                }
+                },
             ],
         };
 
@@ -161,7 +161,7 @@ public class RuleTests
                 new JavascriptCondition
                 {
                     Script = script,
-                }
+                },
             ],
         };
 
@@ -195,7 +195,7 @@ public class RuleTests
                 new JavascriptCondition
                 {
                     Script = "isAsyncAllowedAsync()",
-                }
+                },
             ],
         };
 
@@ -270,7 +270,7 @@ public class RuleTests
                 new JavascriptCondition
                 {
                     Script = "reached(); true",
-                }
+                },
             ],
         };
 
@@ -310,7 +310,7 @@ public class RuleTests
                 new JavascriptCondition
                 {
                     Script = script,
-                }
+                },
             ],
         };
 

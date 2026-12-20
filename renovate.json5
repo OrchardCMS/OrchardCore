@@ -118,8 +118,10 @@
         {
             matchPackageNames: [
                 'Microsoft.CodeAnalysis.Analyzers',
+                'Microsoft.CodeAnalysis.Common',
                 'Microsoft.CodeAnalysis.CSharp',
                 'Microsoft.CodeAnalysis.CSharp.CodeStyle',
+                'Microsoft.CodeAnalysis.CSharp.Workspaces',
             ],
             enabled: false,
         },

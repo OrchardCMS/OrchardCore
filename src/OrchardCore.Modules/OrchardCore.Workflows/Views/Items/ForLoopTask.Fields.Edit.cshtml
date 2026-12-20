@@ -19,7 +19,7 @@
     var toEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.To, editor =>
     {
         editor.Label = T["To"].Value;
-        editor.Hint = T["The end value, which isn't included."].Value;
+        editor.Hint = T["The end value."].Value;
         editor.Required = true;
         editor.Multiline = false;
         editor.Examples[WorkflowExpressionSyntaxes.Literal] = "10";
@@ -28,6 +28,16 @@
     });
 }
 @await DisplayAsync(toEditor)
+
+<div class="ocat-wrapper" asp-validation-class-for="UpperBoundInclusive">
+    <div class="ocat-end-offset">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" asp-for="UpperBoundInclusive" />
+            <label asp-for="UpperBoundInclusive" class="form-check-label">@T["Include end value"]</label>
+            <span class="hint dashed">@T["Check to include the end value in the loop (inclusive upper bound). Leave unchecked to stop before the end value."]</span>
+        </div>
+    </div>
+</div>
 
 @{
     var stepEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Step, editor =>

@@ -405,7 +405,7 @@ public sealed class LiquidStartup : StartupBase
                         return name switch
                         {
                             nameof(ClaimsPrincipal.Identity) => ObjectValue.Create(user.Identity),
-                            _ => NilValue.Instance
+                            _ => NilValue.Instance,
                         };
                     }
 
@@ -425,7 +425,7 @@ public sealed class LiquidStartup : StartupBase
                         nameof(User.IsEnabled) => user.IsEnabled ? BooleanValue.True : BooleanValue.False,
                         nameof(User.RoleNames) => ArrayValue.Create(user.RoleNames.Select(x => StringValue.Create(x)).ToArray()),
                         nameof(User.Properties) => ObjectValue.Create(user.Properties),
-                        _ => NilValue.Instance
+                        _ => NilValue.Instance,
                     };
                 });
             });
