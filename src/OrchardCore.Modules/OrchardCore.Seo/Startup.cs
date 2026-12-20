@@ -42,6 +42,7 @@ public sealed class Startup : StartupBase
         services.AddSiteDisplayDriver<RobotsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
         services.AddTransient<IRobotsProvider, SiteSettingsRobotsProvider>();
+        services.AddScoped<IRobotsFileService, RobotsFileService>();
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

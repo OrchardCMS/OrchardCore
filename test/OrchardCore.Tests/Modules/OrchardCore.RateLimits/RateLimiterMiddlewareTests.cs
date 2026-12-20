@@ -410,6 +410,7 @@ public class RateLimiterMiddlewareTests
                     services.AddKeyedSingleton<IRateLimiterSource>(TokenBucketRateLimiterSource.SourceName, static (sp, _) => sp.GetRequiredService<TokenBucketRateLimiterSource>());
                     services.AddSingleton<IStaticFileProvider>(new TestStaticFileProvider());
                     services.AddSingleton<IRobotsProvider>(new TestRobotsProvider());
+                    services.AddScoped<IRobotsFileService, RobotsFileService>();
                 });
 
                 webBuilder.Configure(app =>
