@@ -129,7 +129,7 @@
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Owin" Version="11.0.1" />
     <!-- Swashbuckle is built on Microsoft.OpenApi 2, which Microsoft.AspNetCore.OpenApi 11 replaces with Microsoft.OpenApi 3. Keep Microsoft.AspNetCore.OpenApi on version 10 until Swashbuckle supports Microsoft.OpenApi 3. -->
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.1" />
     <!-- dotnet/extensions repository -->
