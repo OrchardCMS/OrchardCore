@@ -9,9 +9,9 @@ internal static class SiteUrlValidator
 {
     // Characters that aren't allowed unescaped in a URL, or that could end an HTML attribute or start a character
     // reference in it, as the CDN base URL is written unencoded in the tags of scripts and stylesheets.
-    private static readonly SearchValues<char> _unsafeCharacters = SearchValues.Create("\"&<>\\^`{|}");
+    private static readonly SearchValues<char> s_unsafeCharacters = SearchValues.Create("\"&<>\\^`{|}");
 
-    private static readonly SearchValues<char> _schemeDelimiters = SearchValues.Create(":/?#");
+    private static readonly SearchValues<char> s_schemeDelimiters = SearchValues.Create(":/?#");
 
     /// <summary>
     /// Checks if the provided <paramref name="url"/> is a suitable base URL: an absolute HTTP or HTTPS URL without a
@@ -41,7 +41,7 @@ internal static class SiteUrlValidator
             return false;
         }
 
-        var schemeEnd = url.AsSpan().IndexOfAny(_schemeDelimiters);
+        var schemeEnd = url.AsSpan().IndexOfAny(s_schemeDelimiters);
 
         // A value without a scheme, like '/cdn' or '//cdn.example.com', is relative to the page.
         if (schemeEnd <= 0 || url[schemeEnd] != ':')
@@ -54,7 +54,7 @@ internal static class SiteUrlValidator
 
     private static bool HasOnlySafeCharacters(string url)
     {
-        if (string.IsNullOrEmpty(url) || url.AsSpan().ContainsAny(_unsafeCharacters))
+        if (string.IsNullOrEmpty(url) || url.AsSpan().ContainsAny(s_unsafeCharacters))
         {
             return false;
         }
