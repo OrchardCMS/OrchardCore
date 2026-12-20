@@ -20,6 +20,8 @@ namespace OrchardCore.Lucene.Core;
 
 public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
 {
+    private static readonly char[] _directorySeparators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
+
     private readonly ConcurrentDictionary<string, IndexReaderPool> _indexPools = new();
     private readonly ConcurrentDictionary<string, IndexWriterWrapper> _writers = new();
     private readonly ConcurrentDictionary<string, DateTime> _timestamps = new();
@@ -240,7 +242,72 @@ public sealed class LuceneIndexStore : ILuceneIndexStore, IDisposable
             .Select(character => charactersToReplace.Contains(character) ? $"_{(int)character}" : character.ToString());
         var safeName = string.Join(string.Empty, safeNameCharacters);
 
+        // An index whose name contains a path separator, e.g. "blog/en", used to be stored in nested folders, e.g.
+        // "Lucene/blog/en". Keep using that folder while it exists, so that the index doesn't have to be rebuilt. Once
+        // it's removed, e.g. when the index is rebuilt, the index is stored in the encoded folder.
+        if (!string.Equals(safeName, indexFullName, StringComparison.Ordinal) &&
+            TryGetLegacyFullPath(indexFullName, out var legacyFullPath))
+        {
+            return legacyFullPath;
+        }
+
         return PathExtensions.Combine(_rootPath, safeName);
+    }
+
+    /// <summary>
+    /// Gets the existing folder of an index whose name contains path separators, as it was stored before index names
+    /// were encoded, e.g. "Lucene/blog/en" for "blog/en". The folder must be inside the index root, and each segment of
+    /// the name must be a valid folder name, so that it can't resolve to the root folder, one of its parents, or
+    /// another location.
+    /// </summary>
+    private bool TryGetLegacyFullPath(string indexFullName, out string legacyFullPath)
+    {
+        legacyFullPath = null;
+
+        if (Path.IsPathRooted(indexFullName))
+        {
+            return false;
+        }
+
+        var invalidCharacters = Path.GetInvalidFileNameChars();
+
+        foreach (var segment in indexFullName.Split(_directorySeparators))
+        {
+            if (!IsValidFolderName(segment) || segment.IndexOfAny(invalidCharacters) >= 0)
+            {
+                return false;
+            }
+        }
+
+        var rootPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(_rootPath));
+        var fullPath = Path.GetFullPath(Path.Combine(rootPath, indexFullName));
+
+        if (!fullPath.StartsWith(rootPath + Path.DirectorySeparatorChar, StringComparison.Ordinal) ||
+            !Directory.Exists(fullPath))
+        {
+            return false;
+        }
+
+        legacyFullPath = fullPath;
+
+        return true;
+    }
+
+    /// <summary>
+    /// Returns <see langword="false"/> if <paramref name="name"/> is empty or only contains dots and white spaces, which
+    /// would resolve to the current folder or to one of its parents, e.g. "." or "..".
+    /// </summary>
+    private static bool IsValidFolderName(string name)
+    {
+        foreach (var character in name)
+        {
+            if (character != '.' && !char.IsWhiteSpace(character))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private FSDirectory CreateDirectory(string indexFullName)
