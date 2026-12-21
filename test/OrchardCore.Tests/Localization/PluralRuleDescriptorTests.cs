@@ -208,6 +208,7 @@ public class PluralRuleDescriptorTests
             Assert.Equal("Multiple of 1,000,000, except 0", french.Forms[2].Description);
         }
     }
+
     [Fact]
     public void Docs_PluralRules_MatchDescriptors()
     {
@@ -232,8 +233,6 @@ public class PluralRuleDescriptorTests
         Assert.True(actual == expected, $"The plural rules of '{path}' are outdated. Run this test with the ORCHARDCORE_UPDATE_DOCS=1 environment variable to update them.");
     }
 
-    // Every count below 120,000, covering all the endings of up to five digits, the multiples of 1,000 below 10,000,000,
-    // the multiples of 1,000,000, the extreme values, and the negation of all of them.
     private static CultureDictionaryRecord Translation(string key, string translation)
         => new(key, "OrchardCore.Localization.PluralLocalizationSources", [translation]);
 
@@ -253,6 +252,8 @@ public class PluralRuleDescriptorTests
             NullLogger<PortableObjectStringLocalizerFactory>.Instance);
     }
 
+    // Every count below 120,000, covering all the endings of up to five digits, the multiples of 1,000 below 10,000,000,
+    // the multiples of 1,000,000, the extreme values, and the negation of all of them.
     private static IEnumerable<int> GetValidationCounts()
     {
         var counts = new List<int>();
