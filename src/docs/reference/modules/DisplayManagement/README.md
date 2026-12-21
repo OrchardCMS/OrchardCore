@@ -59,19 +59,29 @@ Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your
 
 #### Linking to a content item
 
-Use the `display-for` attribute on an anchor to generate the URL of a content item's display page. If the content item has a preview URL, the tag helper uses that instead.
+Use the `display-for` attribute on an anchor to link to the display page of a content item. If the content item has a preview URL, for example from `PreviewPart`, the link uses that URL instead.
 
-Add the tag helper to `_ViewImports.cshtml` when it is not already registered:
+In Razor, add the tag helpers to your `_ViewImports.cshtml` file:
 
 ```razor
 @addTagHelper *, OrchardCore.Contents.TagHelpers
 ```
 
-The project must also have a direct package reference to `OrchardCore.Contents.TagHelpers`.
+The project file must also have a direct reference to `OrchardCore.Contents.TagHelpers`.
 
-```razor
-<a display-for="@Model.ContentItem">View content</a>
-```
+=== "Razor"
+
+    ``` html
+    <a display-for="@Model.ContentItem">View content</a>
+    ```
+
+=== "Liquid"
+
+    ``` liquid
+    {% a display_for: Model.ContentItem %}View content{% enda %}
+    ```
+
+The `edit-for`, `admin-for`, `remove-for` and `create-for` attributes (`edit_for`, `admin_for`, `remove_for` and `create_for` in Liquid) link to the matching admin pages of the content item.
 
 #### Manipulating shape metadata
 
