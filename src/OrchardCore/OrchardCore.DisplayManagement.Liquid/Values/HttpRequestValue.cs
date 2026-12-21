@@ -68,7 +68,7 @@ internal sealed class HttpRequestValue : FluidValue
             "UriPath" => StringValue.Create(request.Path.ToUriComponent(), encode: false),
             "UriPathBase" => StringValue.Create(request.PathBase.ToUriComponent(), encode: false),
             "UriQueryString" => StringValue.Create(request.QueryString.ToUriComponent(), encode: false),
-            _ => ValueTask.FromResult<FluidValue>(NilValue.Instance)
+            _ => ValueTask.FromResult<FluidValue>(NilValue.Instance),
         };
     }
 

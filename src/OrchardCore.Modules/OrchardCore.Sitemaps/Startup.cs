@@ -142,7 +142,7 @@ public sealed class SeoStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddTransient<IRobotsProvider, SitemapsRobotsProvider>();
+        services.AddTransient<IRobotsHandler, SitemapsRobotsHandler>();
         services.AddSiteDisplayDriver<SitemapsRobotsSettingsDisplayDriver>();
     }
 }
