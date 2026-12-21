@@ -3,6 +3,7 @@ using OrchardCore.Autoroute.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Lists.Models;
+using OrchardCore.Security.Permissions;
 using OrchardCore.Taxonomies.Fields;
 using OrchardCore.Tests.Apis.Context;
 using ISession = YesSql.ISession;
@@ -309,6 +310,124 @@ public class BlogPostApiControllerTests
             // The Autoroute part was not welded on, so ContentManager.NewAsync should add it
             // with an empty path and then generate a unique path from the liquid pattern.
             Assert.Equal("blog/some-other-blog-post", publishedContentItem.GetOrCreate<AutoroutePart>().Path);
+        });
+    }
+
+    [Fact]
+    public async Task Create_PublishExistingContentItemWithoutPublishPermission_IsForbidden()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext());
+
+        await context.InitializeAsync();
+
+        context.BlogPost.DisplayText = "Published without permission";
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content", context.BlogPost);
+
+        // Test
+        AssertUnauthorized(response);
+        await AssertSinglePublishedBlogPostAsync(context, context.BlogPost.ContentItemVersionId);
+    }
+
+    [Fact]
+    public async Task Create_DraftOfExistingContentItemWithoutPublishPermission_Succeeds()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext());
+
+        await context.InitializeAsync();
+
+        context.BlogPost.DisplayText = "Draft without publish permission";
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+        var draftContentItem = await response.Content.ReadAsAsync<ContentItem>();
+
+        // Test
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(draftContentItem.Latest);
+        Assert.False(draftContentItem.Published);
+    }
+
+    [Fact]
+    public async Task Create_ChangeOwnerOfExistingContentItemWithoutEditOwnerPermission_IsForbidden()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext(global::OrchardCore.Contents.CommonPermissions.PublishContent));
+
+        await context.InitializeAsync();
+
+        var owner = context.BlogPost.Owner;
+        context.BlogPost.Owner = "another-user-id";
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+
+        // Test
+        AssertUnauthorized(response);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+            var blogPosts = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentType == "BlogPost").ListAsync();
+
+            Assert.All(blogPosts, blogPost => Assert.Equal(owner, blogPost.Owner));
+        });
+    }
+
+    [Fact]
+    public async Task Create_ChangeOwnerOfExistingContentItemWithEditOwnerPermission_Succeeds()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext(global::OrchardCore.Contents.CommonPermissions.EditContentOwner));
+
+        await context.InitializeAsync();
+
+        context.BlogPost.Owner = "another-user-id";
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", context.BlogPost);
+        var draftContentItem = await response.Content.ReadAsAsync<ContentItem>();
+
+        // Test
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("another-user-id", draftContentItem.Owner);
+    }
+
+    private static PermissionsContext CreatePermissionsContext(params Permission[] permissions)
+    {
+        return new PermissionsContext
+        {
+            UsePermissionsContext = true,
+            AuthorizedPermissions =
+            [
+                global::OrchardCore.Apis.GraphQL.GraphQLPermissions.ExecuteGraphQL,
+                global::OrchardCore.Contents.CommonPermissions.AccessContentApi,
+                global::OrchardCore.Contents.CommonPermissions.ViewContent,
+                global::OrchardCore.Contents.CommonPermissions.EditContent,
+                .. permissions,
+            ],
+        };
+    }
+
+    private static void AssertUnauthorized(HttpResponseMessage response)
+    {
+        Assert.Contains(response.StatusCode, new[] { HttpStatusCode.Unauthorized, HttpStatusCode.Forbidden });
+    }
+
+    private static Task AssertSinglePublishedBlogPostAsync(SiteContext context, string contentItemVersionId)
+    {
+        return context.UsingTenantScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+            var blogPosts = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentType == "BlogPost").ListAsync();
+
+            // The request is rejected before a new version is saved.
+            var blogPost = Assert.Single(blogPosts);
+            Assert.True(blogPost.Published);
+            Assert.Equal(contentItemVersionId, blogPost.ContentItemVersionId);
         });
     }
 }

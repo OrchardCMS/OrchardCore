@@ -110,12 +110,32 @@ public static class CreateEndpoint
         {
             if (!await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContent, contentItem))
             {
+                // Getting the item with 'DraftRequired' may have created a new draft version.
+                await session.CancelAsync();
+
                 return httpContext.ChallengeOrForbid(OrchardCoreConstants.AuthenticationSchemes.Api);
             }
 
+            var owner = contentItem.Owner;
+
             contentItem.Merge(model, s_updateJsonMergeSettings);
 
+            if (!string.Equals(owner, contentItem.Owner, StringComparison.Ordinal) &&
+                !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContentOwner, contentItem))
+            {
+                await session.CancelAsync();
+
+                return httpContext.ChallengeOrForbid(OrchardCoreConstants.AuthenticationSchemes.Api);
+            }
+
             if (!await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContent, contentItem))
+            {
+                await session.CancelAsync();
+
+                return httpContext.ChallengeOrForbid(OrchardCoreConstants.AuthenticationSchemes.Api);
+            }
+
+            if (!draft && !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.PublishContent, contentItem))
             {
                 await session.CancelAsync();
 

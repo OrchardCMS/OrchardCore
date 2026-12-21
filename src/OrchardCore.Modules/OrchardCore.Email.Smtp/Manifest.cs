@@ -9,7 +9,7 @@ using OrchardCore.Modules.Manifest;
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/email/",
     Dependencies =
     [
-        "OrchardCore.Email"
+        "OrchardCore.Email",
     ],
     Category = "Communication"
 )]

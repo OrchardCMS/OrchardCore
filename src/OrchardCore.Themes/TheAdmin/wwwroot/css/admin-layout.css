@@ -297,12 +297,13 @@ body:has(.ta-content-column > #media-gallery) {
   padding-bottom: 1rem;
   overflow-x: hidden;
   overflow-y: auto;
-  scrollbar-color: var(--oc-scrollbar-color) transparent;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
 }
 
 #left-nav:hover, #left-nav:focus-within {
-  scrollbar-width: thin;
+  scrollbar-color: var(--oc-scrollbar-color) transparent;
 }
 
 .nav-item-row {
@@ -584,6 +585,10 @@ body:has(.ta-content-column > #media-gallery) {
   .left-sidebar-compact .leftbar-compactor {
     padding: 0;
     text-align: center;
+  }
+
+  .left-sidebar-compact #left-nav {
+    scrollbar-gutter: stable both-edges;
   }
 
   .left-sidebar-compact #left-nav > ul > li > figure > figcaption {

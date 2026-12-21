@@ -27,7 +27,7 @@ internal static class WidgetWrapperAlternatesFactory
             $"Widget_Wrapper__{key.ContentType}",
 
             // Widget_Wrapper__Zone__[Zone] e.g. Widget_Wrapper__Zone__Sidebar
-            $"Widget_Wrapper__Zone__{key.Zone}"
+            $"Widget_Wrapper__Zone__{key.Zone}",
         ];
     }
 
