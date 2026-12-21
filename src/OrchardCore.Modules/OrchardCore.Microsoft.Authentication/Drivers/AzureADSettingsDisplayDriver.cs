@@ -47,7 +47,7 @@ public class AzureADSettingsDisplayDriver : SiteDisplayDriver<AzureADSettings>
             {
                 model.CallbackPath = settings.CallbackPath.Value;
             }
-        }).Location("Content:0")
+        }).Location(l => l.Zone("Content", "0").Card(MicrosoftAuthenticationLocalizationSources.Application, "10"))
         .OnGroup(SettingsGroupId);
     }
 

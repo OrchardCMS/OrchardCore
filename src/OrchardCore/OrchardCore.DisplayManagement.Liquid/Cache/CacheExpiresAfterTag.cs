@@ -10,7 +10,7 @@ namespace OrchardCore.DynamicCache.Liquid;
 
 public class CacheExpiresAfterTag
 {
-    public static async ValueTask<Completion> WriteToAsync(Expression argument, TextWriter _1, TextEncoder _2, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync(Expression argument, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
         var services = ((LiquidTemplateContext)context).Services;
 
@@ -26,15 +26,15 @@ public class CacheExpiresAfterTag
 
         if (input.Type == FluidValues.String)
         {
-            var stringValue = input.ToStringValue();
-            if (TimeSpan.TryParse(stringValue, out value))
+            var stringValue = input.ToStringValue(context);
+            if (!TimeSpan.TryParse(stringValue, out value))
             {
                 return Completion.Normal;
             }
         }
         else
         {
-            var objectValue = input.ToObjectValue() as TimeSpan?;
+            var objectValue = input.ToObjectValue(context) as TimeSpan?;
 
             if (!objectValue.HasValue)
             {

@@ -13,8 +13,8 @@
 <style asp-src="~/OrchardCore.AdminMenu/Styles/admin-menu.min.css" debug-src="~/OrchardCore.AdminMenu/Styles/admin-menu.css"></style>
 
 <zone Name="Title">
-    <breadcrumb name="AdminMenusNodes" title="@T["Edit Nodes for '{0}'", localizedAdminMenuName]">
-        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin Menus"]</breadcrumb-item>
+    <breadcrumb name="AdminMenusNodes" title="@T["Edit nodes for '{0}'", localizedAdminMenuName]">
+        <breadcrumb-item id="AdminMenus" action="List" controller="Menu" area="OrchardCore.AdminMenu" permission="@AdminMenuPermissions.ManageAdminMenu.Name">@T["Admin menus"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -24,7 +24,7 @@
             <div class="dropdown float-end order-md-1">
                 <!-- Button trigger modal -->
                 <a asp-route-action="Create" class="btn btn-secondary" role="button" data-bs-toggle="modal" data-bs-target="#modalTreeNodes">
-                    @T["Add Node"]
+                    @T["Add node"]
                 </a>
             </div>
         </div>
@@ -70,7 +70,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="admin-tree-nodes-title">@T["Available Admin Nodes"]</h5>
+                <h5 class="modal-title" id="admin-tree-nodes-title">@T["Available admin nodes"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -84,7 +84,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
             </div>
         </div>
     </div>

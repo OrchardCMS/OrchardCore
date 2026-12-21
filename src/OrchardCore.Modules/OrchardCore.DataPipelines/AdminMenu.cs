@@ -16,13 +16,13 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(S["Tools"], tools => tools
-                .Add(S["Data Pipelines"], S["Data Pipelines"].PrefixPosition(), dataPipelines => dataPipelines
+                .Add(S["Data pipelines"], S["Data pipelines"].PrefixPosition(), dataPipelines => dataPipelines
                     .Add(S["Pipelines"], S["Pipelines"].PrefixPosition("1"), pipelines => pipelines
                         .Action("Index", "Admin", "OrchardCore.DataPipelines")
                         .Permission(DataPipelinePermissions.ViewDataPipelines)
                         .LocalNav()
                     )
-                    .Add(S["Run History"], S["Run History"].PrefixPosition("2"), history => history
+                    .Add(S["Run history"], S["Run history"].PrefixPosition("2"), history => history
                         .Action("Runs", "Admin", "OrchardCore.DataPipelines")
                         .Permission(DataPipelinePermissions.ViewDataPipelines)
                         .LocalNav()

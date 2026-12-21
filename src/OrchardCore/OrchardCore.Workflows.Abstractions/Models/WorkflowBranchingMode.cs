@@ -15,7 +15,7 @@ public enum WorkflowBranchingMode
 
     /// <summary>
     /// Every transition of an outcome is followed, in the order they were added, which runs several branches
-    /// without a Fork activity.
+    /// without a 'Fork' activity.
     /// </summary>
     All,
 }

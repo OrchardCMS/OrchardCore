@@ -11,7 +11,7 @@ public sealed class TextSecretTypeProvider : SecretTypeProvider<TextSecret>
         S = stringLocalizer;
     }
 
-    public override string DisplayName => S["Text Secret"];
+    public override string DisplayName => S["Text secret"];
 
     public override string Description => S["Stores a text value such as passwords, API keys, or connection strings."];
 }

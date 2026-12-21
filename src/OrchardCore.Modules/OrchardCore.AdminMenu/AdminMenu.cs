@@ -23,7 +23,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         // Configuration and settings menus for the AdminMenu module.
         builder
             .Add(S["Tools"], tools => tools
-                .Add(S["Admin Menus"], S["Admin Menus"].PrefixPosition(), adminMenu => adminMenu
+                .Add(S["Admin menus"], S["Admin menus"].PrefixPosition(), adminMenu => adminMenu
                     .Permission(AdminMenuPermissions.ManageAdminMenu)
                     .Action("List", "Menu", "OrchardCore.AdminMenu")
                     .LocalNav()

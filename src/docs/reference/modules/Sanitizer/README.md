@@ -50,3 +50,10 @@ services
 ```
 
 Refer <https://github.com/mganss/HtmlSanitizer> for options.
+
+## Video
+
+This video keeps unsafe markup out of content with the HTML sanitizer.
+
+<!-- video:html-sanitizer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6bJC0Vtr94s" title="HTML Sanitizer: Keep Unsafe Markup Out of Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

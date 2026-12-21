@@ -6,14 +6,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: LuceneSearchPermissions.cs
-msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
-msgid "Manage Lucene Indexes"
+#: Handlers/LuceneIndexProfileHandler.cs
+msgctxt "OrchardCore.Lucene.Core.Handlers.LuceneIndexProfileHandler"
+msgid "The index full name can't only contain dots and spaces, such as '.' or '..'."
+msgstr ""
+
+#: Handlers/LuceneIndexProfileHandler.cs
+msgctxt "OrchardCore.Lucene.Core.Handlers.LuceneIndexProfileHandler"
+msgid "The index name can't only contain dots and spaces, such as '.' or '..'."
 msgstr ""
 
 #: LuceneSearchPermissions.cs
 msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
-msgid "Query Lucene Api"
+msgid "Manage Lucene indexes"
+msgstr ""
+
+#: LuceneSearchPermissions.cs
+msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
+msgid "Query Lucene API"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs

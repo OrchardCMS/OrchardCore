@@ -10,12 +10,12 @@ namespace OrchardCore.AzureAI;
 /// </remarks>
 internal static class AzureAILocalizationSources
 {
-    /// <summary>Gets the "Azure AI Search Indexes" text.</summary>
-    public static readonly LocalizationSource AzureAISearchIndexes = LocalizationSource.Create("Azure AI Search Indexes", typeof(AzureAILocalizationSources));
+    /// <summary>Gets the "Azure AI Search indexes" text.</summary>
+    public static readonly LocalizationSource AzureAISearchIndexes = LocalizationSource.Create("Azure AI Search indexes", typeof(AzureAILocalizationSources));
 
-    /// <summary>Gets the "Rebuild Azure AI Search Indices" text.</summary>
-    public static readonly LocalizationSource RebuildAzureAISearchIndices = LocalizationSource.Create("Rebuild Azure AI Search Indices", typeof(AzureAILocalizationSources));
+    /// <summary>Gets the "Rebuild Azure AI Search indices" text.</summary>
+    public static readonly LocalizationSource RebuildAzureAISearchIndices = LocalizationSource.Create("Rebuild Azure AI Search indices", typeof(AzureAILocalizationSources));
 
-    /// <summary>Gets the "Reset Azure AI Search Indices" text.</summary>
-    public static readonly LocalizationSource ResetAzureAISearchIndices = LocalizationSource.Create("Reset Azure AI Search Indices", typeof(AzureAILocalizationSources));
+    /// <summary>Gets the "Reset Azure AI Search indices" text.</summary>
+    public static readonly LocalizationSource ResetAzureAISearchIndices = LocalizationSource.Create("Reset Azure AI Search indices", typeof(AzureAILocalizationSources));
 }

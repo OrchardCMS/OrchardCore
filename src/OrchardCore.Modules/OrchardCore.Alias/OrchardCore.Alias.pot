@@ -49,17 +49,12 @@ msgstr ""
 
 #: Views/AliasPart.Edit.cshtml
 msgctxt "OrchardCore.Alias.Views.AliasPart.Edit"
-msgid "Leave empty to re-generate it."
+msgid "Leave empty to regenerate it."
 msgstr ""
 
 #: Views/AliasPart.Edit.cshtml
 msgctxt "OrchardCore.Alias.Views.AliasPart.Edit"
 msgid "The alias of the content item."
-msgstr ""
-
-#: Views/AliasPart.Option.cshtml
-msgctxt "OrchardCore.Alias.Views.AliasPart.Option"
-msgid "Standard"
 msgstr ""
 
 #: Views/AliasPartSettings.Edit.cshtml

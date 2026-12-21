@@ -201,6 +201,7 @@ public class AdminListShapeTableProviderTests
     [Theory]
     [InlineData(AdminListActionsLayout.Buttons)]
     [InlineData(AdminListActionsLayout.Menu)]
+    [InlineData(AdminListActionsLayout.SplitButton)]
     public async Task AdminListActions_ExplicitLayout_OverridesConfiguration(AdminListActionsLayout layout)
     {
         var shape = new Shape();
@@ -299,6 +300,7 @@ public class AdminListShapeTableProviderTests
             .AddSingleton(Mock.Of<IOptionsMonitor<AdminListOptions>>(monitor => monitor.CurrentValue ==
                 new AdminListOptions { AllowUserSelection = true }))
             .AddSingleton<IHttpContextAccessor>(new HttpContextAccessor { HttpContext = httpContext })
+            .AddSingleton(Options.Create(new AdminCookieOptions { ListLayout = AdminCookieOptions.DefaultListLayout }))
             .AddSingleton<AdminListLayoutPreference>()
             .AddSingleton<AdminListLayoutResolver>()
             .AddSingleton<IShapeFactory, TestShapeFactory>()

@@ -14,7 +14,9 @@ public sealed class AuditTrailTrimmingSettingsDisplayDriver : SiteDisplayDriver<
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    public AuditTrailTrimmingSettingsDisplayDriver(IHttpContextAccessor httpContextAccessor, IAuthorizationService authorizationService)
+    public AuditTrailTrimmingSettingsDisplayDriver(
+        IHttpContextAccessor httpContextAccessor,
+        IAuthorizationService authorizationService)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
@@ -36,7 +38,7 @@ public sealed class AuditTrailTrimmingSettingsDisplayDriver : SiteDisplayDriver<
             model.RetentionDays = section.RetentionDays;
             model.LastRunUtc = section.LastRunUtc;
             model.Disabled = section.Disabled;
-        }).Location("Content:10#Trimming;0")
+        }).Location(l => l.Zone("Content", "10").Tab(AuditTrailLocalizationSources.Trimming, "0").Card(AuditTrailLocalizationSources.TrimmingTask, "10"))
         .OnGroup(SettingsGroupId);
     }
 

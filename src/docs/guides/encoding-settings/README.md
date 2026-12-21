@@ -36,3 +36,10 @@ public class MyService
 ```
 
 This will ensure that the settings you have set for the Unicode ranges will also apply to your own code.
+
+## Video
+
+This video renders non-ASCII text without encoding it.
+
+<!-- video:encoding-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/He1i1TEmgkw" title="Encoding Settings: Render Non-ASCII Text Without Encoding" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

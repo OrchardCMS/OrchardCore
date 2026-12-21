@@ -8,14 +8,16 @@ msgstr ""
 
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
+#. CSS class of the pager link to the older posts, not displayed.
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
 msgid "next"
 msgstr ""
 
+#. CSS class of the pager link to the newer posts, not displayed.
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
 msgid "previous"
@@ -23,19 +25,21 @@ msgstr ""
 
 #: Views/Blog-ListPart.liquid
 msgctxt "TheBlogTheme.Views.Blog-ListPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""
 
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
+#. CSS class of the pager link to the older posts, not displayed.
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
 msgid "next"
 msgstr ""
 
+#. CSS class of the pager link to the newer posts, not displayed.
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
 msgid "previous"
@@ -43,7 +47,7 @@ msgstr ""
 
 #: Views/Category-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Category-TermPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""
 
 #: Views/Content-BlogPost.liquid
@@ -82,7 +86,7 @@ msgstr ""
 
 #: Views/HttpError-NotFound.liquid
 msgctxt "TheBlogTheme.Views.HttpError-NotFound"
-msgid "Page Not Found"
+msgid "Page not found"
 msgstr ""
 
 #: Views/Layout.liquid
@@ -117,14 +121,16 @@ msgstr ""
 
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
-msgid "Older Posts →"
+msgid "Older posts →"
 msgstr ""
 
+#. CSS class of the pager link to the older posts, not displayed.
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
 msgid "next"
 msgstr ""
 
+#. CSS class of the pager link to the newer posts, not displayed.
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
 msgid "previous"
@@ -132,5 +138,5 @@ msgstr ""
 
 #: Views/Tag-TermPart.liquid
 msgctxt "TheBlogTheme.Views.Tag-TermPart"
-msgid "← Newer Posts"
+msgid "← Newer posts"
 msgstr ""

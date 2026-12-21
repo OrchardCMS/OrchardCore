@@ -1,14 +1,14 @@
 @model LinkMenuItemPartEditViewModel
 
 <div class="ocat-wrapper">
-    <label asp-for="Name" class="ocat-label">@T["Name"]</label>
+    <label asp-for="Name" class="ocat-label">@Localize(CommonLocalizationSources.Name)</label>
     <div class="ocat-end">
         <input asp-for="Name" class="form-control" autofocus />
     </div>
 </div>
 
 <div class="ocat-wrapper">
-    <label asp-for="Url" class="ocat-label">@T["Url"]</label>
+    <label asp-for="Url" class="ocat-label">@T["URL"]</label>
     <div class="ocat-end">
         <input asp-for="Url" class="form-control" />
     </div>

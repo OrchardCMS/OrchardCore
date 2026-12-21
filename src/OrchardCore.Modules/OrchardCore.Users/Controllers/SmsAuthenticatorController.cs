@@ -123,7 +123,7 @@ public sealed class SmsAuthenticatorController : TwoFactorAuthenticationBaseCont
             return RedirectToAction(nameof(Index));
         }
 
-        await Notifier.SuccessAsync(H["We have successfully sent an verification code to your phone number. Please retrieve the code from your device."]);
+        await Notifier.SuccessAsync(H["We have successfully sent a verification code to your phone number. Please retrieve the code from your device."]);
 
         await SetPendingPhoneNumberAsync(phoneNumber, user.UserName);
 
@@ -203,8 +203,8 @@ public sealed class SmsAuthenticatorController : TwoFactorAuthenticationBaseCont
         var result = await _liquidTemplateManager.RenderHtmlContentAsync(message, _htmlEncoder, null,
             new Dictionary<string, FluidValue>()
             {
-                ["User"] = new ObjectValue(user),
-                ["Code"] = new StringValue(code),
+                ["User"] = ObjectValue.Create(user),
+                ["Code"] = StringValue.Create(code),
             });
 
         using var writer = new StringWriter();

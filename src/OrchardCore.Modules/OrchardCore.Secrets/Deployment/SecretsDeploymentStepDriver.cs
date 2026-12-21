@@ -37,7 +37,7 @@ public sealed class SecretsDeploymentStepDriver : DisplayDriver<DeploymentStep, 
         {
             model.EncryptionKeyName = step.EncryptionKeyName;
             model.AvailableEncryptionKeys = encryptionKeys;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(SecretsLocalizationSources.Encryption, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(SecretsDeploymentStep step, UpdateEditorContext context)
