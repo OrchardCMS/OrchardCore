@@ -38,7 +38,7 @@ public sealed class Startup : StartupBase
                     Sc.Context c => ObjectValue.Create(c),
                     // Prevent Arguments from being converted to an ArrayValue as it implements IEnumerable
                     Sc.Arguments a => ObjectValue.Create(a),
-                    _ => null
+                    _ => null,
                 };
             });
 

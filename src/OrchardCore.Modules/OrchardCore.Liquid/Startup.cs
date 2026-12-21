@@ -67,7 +67,7 @@ public sealed class Startup : StartupBase
                     JsonValue o => o.GetObjectValue(),
                     JsonDynamicValue o => ((JsonValue)(o.Node)).GetObjectValue(),
                     DateTime d => ObjectValue.Create(d),
-                    _ => null
+                    _ => null,
 
                 };
             });

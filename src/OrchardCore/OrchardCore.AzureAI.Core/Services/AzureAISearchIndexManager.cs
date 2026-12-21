@@ -457,6 +457,6 @@ public sealed class AzureAISearchIndexManager : IIndexManager
             Types.Text => SearchFieldDataType.String,
             Types.Complex => SearchFieldDataType.Complex,
             Types.Vector => SearchFieldDataType.Single,
-            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search")
+            _ => throw new ArgumentOutOfRangeException(nameof(type), $"The type '{type}' is not support by Azure AI Search"),
         };
 }

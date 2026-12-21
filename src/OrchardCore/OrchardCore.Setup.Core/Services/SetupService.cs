@@ -123,7 +123,7 @@ public class SetupService : ISetupService
             _applicationName,
             "OrchardCore.Features",
             "OrchardCore.Scripting",
-            "OrchardCore.Recipes"
+            "OrchardCore.Recipes",
         ];
 
         context.EnabledFeatures = coreFeatures.Union(context.EnabledFeatures ?? []).Distinct().ToList();
