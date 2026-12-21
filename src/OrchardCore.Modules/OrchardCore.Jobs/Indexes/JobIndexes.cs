@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using OrchardCore.Jobs.Models;
 using YesSql.Indexes;
 
@@ -89,8 +91,8 @@ public sealed class JobRunIndexProvider : IndexProvider<JobRun>
                 NodeId = Truncate(run.NodeId, JobRunIndex.MaxKeyLength),
                 RequiredNodeId = Truncate(run.RequiredNodeId, JobRunIndex.MaxKeyLength),
                 CorrelationId = Truncate(run.CorrelationId, JobRunIndex.MaxKeyLength),
-                DeduplicationKey = Truncate(run.DeduplicationKey, JobRunIndex.MaxKeyLength),
-                ConcurrencyKey = Truncate(run.ConcurrencyKey, JobRunIndex.MaxKeyLength),
+                DeduplicationKey = ToKey(run.DeduplicationKey),
+                ConcurrencyKey = ToKey(run.ConcurrencyKey),
                 CancelInProgress = run.CancelInProgress,
                 ParentRunId = run.ParentRunId,
                 ScheduleId = Truncate(run.ScheduleId, JobRunIndex.MaxKeyLength),
@@ -100,6 +102,23 @@ public sealed class JobRunIndexProvider : IndexProvider<JobRun>
     internal static string Truncate(string value, int length)
     {
         return value?.Length > length ? value[..length] : value;
+    }
+
+    /// <summary>
+    /// Gets the value a deduplication or concurrency key is indexed and searched with. The end of a key that is too
+    /// long for its column is replaced with the hash of the key, so that two long keys that only differ by their end
+    /// don't match.
+    /// </summary>
+    internal static string ToKey(string value)
+    {
+        if (value is null || value.Length <= JobRunIndex.MaxKeyLength)
+        {
+            return value;
+        }
+
+        var hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
+
+        return $"{value[..(JobRunIndex.MaxKeyLength - hash.Length - 1)]}:{hash}";
     }
 }
 

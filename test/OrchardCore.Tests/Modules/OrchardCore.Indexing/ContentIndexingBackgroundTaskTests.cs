@@ -101,6 +101,25 @@ public sealed class ContentIndexingBackgroundTaskTests
     }
 
     [Fact]
+    public async Task ProcessRecords_CanceledWhileProcessingABatch_StopsBeforeTheNextOne()
+    {
+        // Arrange
+        var site = new TestSite(SharedIndex());
+        using var cancellation = new CancellationTokenSource();
+        site.Tasks
+            .Setup(manager => manager.GetIndexingTasksAsync(It.IsAny<long>(), It.Is<int>(count => count > 1), IndexingConstants.ContentsIndexSource))
+            .Callback(cancellation.Cancel)
+            .ReturnsAsync([new RecordIndexingTask { Id = 1 }]);
+
+        // Act
+        var process = () => site.Services.GetRequiredService<ContentIndexingService>().ProcessRecordsAsync(["shared"], cancellation.Token);
+
+        // Assert
+        await Assert.ThrowsAsync<OperationCanceledException>(process);
+        site.Tasks.Verify(manager => manager.GetIndexingTasksAsync(It.IsAny<long>(), It.Is<int>(count => count > 1), It.IsAny<string>()), Times.Once);
+    }
+
+    [Fact]
     public void IsLocalProvider_ProviderRegisteredAgain_KeepsWhatItDeclared()
     {
         // Arrange

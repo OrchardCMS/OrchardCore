@@ -42,6 +42,11 @@ public class SiteStartup
                 collection.AddJob<TestJob>(TestJob.DeclaredScheduleName, job => job.Schedule = "0 0 1 1 *");
                 collection.AddJob<TestJob>(TestJob.TransientName, job => job.KeepSucceededRuns = false);
                 collection.AddJob<TestJob>(TestJob.ManualName, job => job.AllowManualRun = true);
+                collection.AddJob<TestJob>(TestJob.RestrictedName, job =>
+                {
+                    job.AllowManualRun = true;
+                    job.Permission = TestJob.RestrictedPermission;
+                });
 
                 collection.AddScoped<IAuthorizationHandler, PermissionContextAuthorizationHandler>(sp =>
                 {

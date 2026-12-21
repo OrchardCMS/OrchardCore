@@ -79,6 +79,22 @@ public sealed class JobDisplayService
         return FormattableString.Invariant($"{run.Status}|{run.Attempt}|{run.Progress}|{GetStableHash(run.ProgressMessage)}|{run.Log.Count}|{run.CancellationRequested}|{run.DueUtc.Ticks}");
     }
 
+    /// <summary>
+    /// Gets a value that changes when what the page of a run shows changes, its child runs included.
+    /// </summary>
+    /// <param name="run">The run.</param>
+    /// <param name="childStatuses">The status of each of its child runs.</param>
+    /// <returns>The signature of the run and its child runs.</returns>
+    public static string GetSignature(JobRun run, IEnumerable<string> childStatuses)
+    {
+        var children = childStatuses
+            .CountBy(status => status, StringComparer.Ordinal)
+            .OrderBy(count => count.Key, StringComparer.Ordinal)
+            .Select(count => FormattableString.Invariant($"{count.Key}:{count.Value}"));
+
+        return $"{GetSignature(run)}|{string.Join(',', children)}";
+    }
+
     // The hash of a string that is the same on every server and in every process, unlike string.GetHashCode().
     private static uint? GetStableHash(string value)
     {

@@ -34,6 +34,9 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
         _canManage ??= await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext?.User, JobsPermissions.ManageJobs);
 
         var job = _displayService.Find(schedule.JobName);
+
+        // The job of the schedule may ask for a permission of its own.
+        var canManage = _canManage.Value && await _authorizationService.CanManageJobAsync(_httpContextAccessor.HttpContext?.User, job);
         var inGrid = context.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 
         void Populate(JobScheduleRowViewModel model)
@@ -41,7 +44,7 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
             model.Schedule = schedule;
             model.JobTitle = _displayService.GetTitle(schedule.JobName);
             model.IsJobRegistered = job is not null;
-            model.CanManage = _canManage.Value;
+            model.CanManage = canManage;
 
             // The schedule a registered job declares would be created again.
             model.CanDelete = !(schedule.IsDeclared && job?.Schedule is not null);
@@ -67,7 +70,7 @@ internal sealed class JobScheduleDisplayDriver : DisplayDriver<JobSchedule>
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "LastRun:5"),
         };
 
-        if (_canManage.Value)
+        if (canManage)
         {
             results.Add(Initialize<JobScheduleRowViewModel>("JobSchedule_Buttons_SummaryAdmin", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:5")

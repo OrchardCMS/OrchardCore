@@ -54,5 +54,9 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<JobRun, JobRunDisplayDriver>();
         services.AddDisplayDriver<JobEntry, JobEntryDisplayDriver>();
         services.AddDisplayDriver<JobSchedule, JobScheduleDisplayDriver>();
+
+        // Build the editors of the pages with a form.
+        services.AddDisplayDriver<JobRunNowViewModel, JobRunNowDisplayDriver>();
+        services.AddDisplayDriver<JobScheduleEditViewModel, JobScheduleEditDisplayDriver>();
     }
 }

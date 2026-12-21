@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Jobs.Models;
 
 namespace OrchardCore.Jobs.ViewModels;
@@ -55,6 +56,12 @@ public class JobRunNowViewModel
     public string Title { get; set; }
 
     public string Parameters { get; set; }
+
+    /// <summary>
+    /// The editor of the run, built by the display drivers of <see cref="JobRunNowViewModel"/>.
+    /// </summary>
+    [BindNever]
+    public IShape Editor { get; set; }
 }
 
 public class JobScheduleIndexViewModel
@@ -107,6 +114,12 @@ public class JobScheduleEditViewModel
 
     [BindNever]
     public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> Jobs { get; set; } = [];
+
+    /// <summary>
+    /// The editor of the schedule, built by the display drivers of <see cref="JobScheduleEditViewModel"/>.
+    /// </summary>
+    [BindNever]
+    public IShape Editor { get; set; }
 }
 
 /// <summary>

@@ -22,6 +22,37 @@ public static class ShellContextExtensions
         return context;
     }
 
+    /// <summary>
+    /// Makes the context of a background task or job use the base URL of the site, if it has one, so the links that
+    /// are created in the background, such as the links of an email, point to the site as when they come from a request.
+    /// </summary>
+    /// <param name="context">The context created with <see cref="CreateHttpContext(ShellContext)"/>.</param>
+    /// <param name="baseUrl">The base URL of the site. It is ignored when it is empty or not absolute.</param>
+    public static void SetBaseUrl(this HttpContext context, string baseUrl)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+
+        if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri))
+        {
+            return;
+        }
+
+        context.Request.Scheme = uri.Scheme;
+        context.Request.Host = new HostString(uri.Host, uri.Port);
+
+        // Set the PathBase only if it's not just "/". Otherwise, the original path base is kept, which may
+        // contain the RequestUrlPrefix if any.
+        if (uri.AbsolutePath != "/")
+        {
+            context.Request.PathBase = uri.AbsolutePath.TrimEnd('/');
+        }
+
+        if (!string.IsNullOrWhiteSpace(uri.Query))
+        {
+            context.Request.QueryString = new QueryString(uri.Query);
+        }
+    }
+
     private static HttpContext CreateHttpContext(ShellSettings settings)
     {
         var context = new DefaultHttpContext().UseShellScopeServices();

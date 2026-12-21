@@ -23,5 +23,7 @@ public sealed class WorkflowTimerJob : IJob
     }
 
     public Task ExecuteAsync(JobExecutionContext context, CancellationToken cancellationToken)
-        => _workflowManager.TriggerEventAsync(TimerEvent.EventName, null, null, isExclusive: true, isAlwaysCorrelated: true);
+    {
+        return _workflowManager.TriggerEventAsync(TimerEvent.EventName, null, null, isExclusive: true, isAlwaysCorrelated: true);
+    }
 }

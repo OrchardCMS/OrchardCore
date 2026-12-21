@@ -125,6 +125,15 @@ public sealed class MyService
 
 The name of a task is the full name of its type, as returned by the `GetTaskName()` extension method of `IBackgroundTask`.
 
+## Requiring a Task
+
+When a feature doesn't work without its background task, set `IsRequired` in the `[BackgroundTask]` attribute of the task. The task then always runs with the settings of its attribute: it can't be disabled in the admin, nor its settings changed, and the settings that were saved before are ignored. It can still be run on demand.
+
+```csharp
+[BackgroundTask(Title = "Jobs", Schedule = "* * * * *", IsRequired = true)]
+public sealed class JobsBackgroundTask : IBackgroundTask
+```
+
 ## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Rx11bdawew0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

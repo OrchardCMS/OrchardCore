@@ -16,7 +16,9 @@ public sealed class JobsPermissions : IPermissionProvider
     ];
 
     public Task<IEnumerable<Permission>> GetPermissionsAsync()
-        => Task.FromResult(_allPermissions);
+    {
+        return Task.FromResult(_allPermissions);
+    }
 
     public IEnumerable<PermissionStereotype> GetDefaultStereotypes() =>
     [

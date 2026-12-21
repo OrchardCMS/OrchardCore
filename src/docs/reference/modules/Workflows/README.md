@@ -813,10 +813,12 @@ The following activities are available with any default Orchard installation:
 | Fork                          | Task  | Fork workflow execution into separate paths of execution.                           |
 | For Loop                      | Task  | Iterate between numeric start and end values (inclusive when **Include end value** is checked, which is the default, or exclusive when unchecked) with a positive or negative step. |
 | If / Else                     | Task  | Evaluate a JavaScript or Liquid boolean condition and continue execution based on the outcome. |
+| Job Run Completed             | Event | Executes when a run of a [job](../Jobs/README.md#workflows) ends, for one job or for all of them. |
 | Join                          | Task  | Join a forked workflow execution back into a single path of execution.              |
 | Liquid                        | Task  | Evaluate a Liquid expression and store the result as the workflow's last result.    |
 | Log                           | Task  | Write a log entry.                                                                  |
 | Notify                        | Task  | Display a notification.                                                             |
+| Run Job                       | Task  | Queue a run of a [job](../Jobs/README.md#workflows), and optionally wait for it to end. |
 | Script                        | Task  | Execute script and continue execution based on the returned outcome.                |
 | Set Output                    | Task  | Evaluate a JavaScript or Liquid expression and store the result into the workflow's output. |
 | Set Property                  | Task  | Evaluate a JavaScript or Liquid expression and store the result into workflow properties. |
@@ -830,7 +832,7 @@ The following activities are available with any default Orchard installation:
 | **Email**                     | *     | *                                                                                   | * |
 | Send Email                    | Task  | Send an email.                                                                      |
 | **Timer Workflow Activities** | *     | *                                                                                   | * |
-| Timer                         | Event | Executes repeatedly according to a specified CRON expression. The timers are evaluated every minute by the **Workflow timers** [job](../Jobs/README.md), on a single server whatever their number. |
+| Timer                         | Event | Executes repeatedly according to a specified cron expression. The timers are evaluated every minute by the **Workflow timers** [job](../Jobs/README.md), on a single server whatever their number. |
 | **Contents**                  | *     | *                                                                                   | * |
 | Content Created               | Event | Executes when content is created.                                                   |
 | Content Deleted               | Event | Executes when content is deleted.                                                   |

@@ -12,16 +12,18 @@ Jobs are work the site does in the background, once, even when the site runs on 
 | | |
 | --- | --- |
 | **Menu** | **Tools → Jobs → Runs**, **Tools → Jobs → Jobs**, **Tools → Jobs → Schedules** |
-| **Permission** | *View jobs, their runs and their schedules* to see them; *Manage jobs: run them, cancel and delete their runs, and change their schedules* to change anything (the Administrator role has both by default) |
+| **Permission** | *View jobs, their runs and their schedules* to see them, without the parameters, the result and the log of the runs; *Manage jobs: run them, cancel and delete their runs, and change their schedules* to change anything (the Administrator role has both by default) |
 | **Feature** | **Jobs** (`OrchardCore.Jobs`) |
 
-Some jobs also need the permission of what they do. For example, running the **Run workflow** job needs the permission to execute workflows.
+Some jobs also need the permission of what they do, to run them, to change their schedules and to manage their runs. For example, the **Run workflow** job needs the permission to execute workflows.
+
+Without these permissions, you can still open the page of a run that does something you asked for, such as an import or a recipe, from the link you get when you start it, to see how it went.
 
 ## Follow the runs
 
 Open **Tools → Jobs → Runs**. Each row shows a run of a job: its title, its **Status** (**Queued**, **Running**, **Waiting for child runs**, **Succeeded**, **Failed** or **Canceled**), its **Trigger**, when it **Started**, its **Duration**, and the **Server** that executes it. The list stays up to date while it is open.
 
-Use **Filter by status** and **Filter by job** to find runs. Click **Details** to see the timeline of a run, its attempts, its parameters, its result, its log, its error and its child runs.
+Use **Filter by status** and **Filter by job** to find runs. Click **Details** to see the timeline of a run, its attempts, its error and its child runs, and, with the permission to manage jobs, its parameters, its result and its log.
 
 ## Cancel, rerun or delete a run
 
@@ -33,7 +35,7 @@ A running run stops within a few seconds. Only the runs of a job that can be run
 ## Run a job now
 
 1. Open **Tools → Jobs → Jobs**.
-2. In the job's row, open the **Actions** menu and click **Run now**, or **Run with parameters** to give the run a title and its parameters.
+2. In the job's row, open the **Actions** menu and click **Run now**, or **Run with parameters** to give the run a title and its parameters. **Add schedule** schedules the job, see below.
 
 You see *A run of the job was queued.*, with a link to the run. A job whose runs only its feature can queue says so in its menu: *The runs of this job are queued by its feature.*
 
@@ -54,4 +56,4 @@ The schedules that features declare, such as the daily trimming of the audit tra
 
 1. In the schedule's row, click **Disable** (or **Enable** for a disabled schedule).
 
-A disabled schedule doesn't queue runs. To queue one run at once, open the **Actions** menu of the schedule and click **Run now**.
+A disabled schedule doesn't queue runs. The schedule of a job that is not available, such as when its feature is off, can be disabled but not enabled. To queue one run at once, open the **Actions** menu of the schedule and click **Run now**.

@@ -4,6 +4,7 @@ using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Modules.OrchardCore.Jobs;
+using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Events;
 using OrchardCore.Workflows.Jobs;
 using OrchardCore.Workflows.Models;
@@ -111,6 +112,186 @@ public sealed class JobWorkflowTests
         await context.UsingTenantScopeAsync(async scope => started = await scope.ServiceProvider.GetRequiredService<IWorkflowStore>().CountAsync(workflowTypeId));
 
         Assert.Equal(1, started);
+    }
+
+    [Fact]
+    public async Task JobRunCompletedEvent_CorrelatedInstanceThatWaits_ResumesIt()
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, new ActivityRecord
+        {
+            ActivityId = "start",
+            Name = nameof(StartedByWorkflowEvent),
+            IsStart = true,
+            Properties = [],
+        }, new ActivityRecord
+        {
+            ActivityId = "completed",
+            Name = nameof(JobRunCompletedEvent),
+            Properties = new JsonObject { ["JobName"] = TestJob.ManualName },
+        });
+
+        await RunWorkflowAsync(context, workflowTypeId, "correlated");
+        Assert.Equal(WorkflowStatus.Halted, Assert.Single(await ListInstancesAsync(context, workflowTypeId)).Status);
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobManager>()
+            .EnqueueAsync(TestJob.ManualName, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }));
+
+        // Assert
+        var instance = await WaitForInstanceAsync(context, workflowTypeId, workflow => workflow.Status == WorkflowStatus.Finished);
+        Assert.Equal("correlated", instance.CorrelationId);
+    }
+
+    [Fact]
+    public async Task JobRunCompletedEvent_RunQueuedByTheWorkflowItself_DoesNotStartItAgain()
+    {
+        // Arrange: the workflow starts on the runs of any job, and queues one.
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var key = Guid.NewGuid().ToString("n");
+        var run = RunActivity(TestJob.ManualName, key);
+        run.IsStart = false;
+
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, new ActivityRecord
+        {
+            ActivityId = "completed",
+            Name = nameof(JobRunCompletedEvent),
+            IsStart = true,
+            Properties = [],
+        }, run);
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobManager>()
+            .EnqueueAsync(TestJob.Name, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }));
+        await WaitForInstanceAsync(context, workflowTypeId, workflow => workflow.Status == WorkflowStatus.Finished);
+
+        // The handler of the run the workflow queued had the time to run as well.
+        await Task.Delay(1000, TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.Single(await ListInstancesAsync(context, workflowTypeId));
+        Assert.Equal(1, TestJob.GetState(key).Executions);
+    }
+
+    [Fact]
+    public async Task RunJobTask_ParallelBranches_ResumesTheWorkflowForEachRun()
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var key = Guid.NewGuid().ToString("n");
+        var first = RunActivity(TestJob.ManualName, key);
+        var second = RunActivity(TestJob.ManualName, key);
+        first.ActivityId = "first";
+        second.ActivityId = "second";
+        first.IsStart = second.IsStart = false;
+
+        var workflowTypeId = await CreateWorkflowTypeAsync(
+            context,
+            [
+                new ActivityRecord { ActivityId = "fork", Name = nameof(ForkTask), IsStart = true, Properties = new JsonObject { ["Forks"] = new JsonArray("A", "B") } },
+                first,
+                second,
+                new ActivityRecord { ActivityId = "join", Name = nameof(JoinTask), Properties = [] },
+            ],
+            [
+                new Transition { SourceActivityId = "fork", SourceOutcomeName = "A", DestinationActivityId = "first" },
+                new Transition { SourceActivityId = "fork", SourceOutcomeName = "B", DestinationActivityId = "second" },
+                new Transition { SourceActivityId = "first", SourceOutcomeName = "Succeeded", DestinationActivityId = "join" },
+                new Transition { SourceActivityId = "second", SourceOutcomeName = "Succeeded", DestinationActivityId = "join" },
+            ]);
+
+        // Act
+        await StartWorkflowAsync(context, workflowTypeId, WorkflowStatus.Halted);
+
+        // Assert: the join only completes when no branch overwrote the other.
+        await WaitForInstanceAsync(context, workflowTypeId, workflow => workflow.Status == WorkflowStatus.Finished);
+        Assert.Equal(2, TestJob.GetState(key).Executions);
+    }
+
+    [Fact]
+    public async Task RunWorkflowJob_InstanceThatFaults_FailsAndKeepsTheInstance()
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, new ActivityRecord
+        {
+            ActivityId = "start",
+            Name = nameof(StartedByWorkflowEvent),
+            IsStart = true,
+            Properties = [],
+        }, new ActivityRecord
+        {
+            ActivityId = "fault",
+            Name = nameof(ExecuteWorkflowTask),
+            Properties = new JsonObject { ["WorkflowTypeId"] = "unknown" },
+        });
+
+        // Act
+        var run = await RunWorkflowAsync(context, workflowTypeId, null);
+
+        // Assert
+        Assert.Equal(JobRunStatus.Failed, run.Status);
+        Assert.Equal(WorkflowStatus.Faulted, Assert.Single(await ListInstancesAsync(context, workflowTypeId)).Status);
+    }
+
+    [Fact]
+    public async Task RunWorkflowJob_OneInstancePerCorrelationThatWaits_DoesNotStartAnother()
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, new ActivityRecord
+        {
+            ActivityId = "start",
+            Name = nameof(StartedByWorkflowEvent),
+            IsStart = true,
+            Properties = [],
+        }, new ActivityRecord
+        {
+            ActivityId = "completed",
+            Name = nameof(JobRunCompletedEvent),
+            Properties = new JsonObject { ["JobName"] = "NoSuchJob" },
+        });
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var store = scope.ServiceProvider.GetRequiredService<IWorkflowTypeStore>();
+            var workflowType = await store.GetAsync(workflowTypeId);
+            workflowType.IsSingletonPerCorrelation = true;
+            await store.SaveAsync(workflowType);
+        });
+
+        // Act
+        await RunWorkflowAsync(context, workflowTypeId, "a");
+        var second = await RunWorkflowAsync(context, workflowTypeId, "a");
+        await RunWorkflowAsync(context, workflowTypeId, "b");
+
+        // Assert
+        Assert.True(second.Status == JobRunStatus.Succeeded, second.Error);
+        Assert.Contains(second.Log, entry => entry.Message.Contains("no instance was started", StringComparison.Ordinal));
+        Assert.Equal(["a", "b"], (await ListInstancesAsync(context, workflowTypeId)).Select(workflow => workflow.CorrelationId).Order());
+    }
+
+    [Fact]
+    public async Task RunWorkflowJob_StartEventThatRefuses_Fails()
+    {
+        // Arrange: the event needs a run, which the job doesn't have.
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, new ActivityRecord
+        {
+            ActivityId = "completed",
+            Name = nameof(JobRunCompletedEvent),
+            IsStart = true,
+            Properties = new JsonObject { ["JobName"] = "NoSuchJob" },
+        });
+
+        // Act
+        var run = await RunWorkflowAsync(context, workflowTypeId, null);
+
+        // Assert
+        Assert.Equal(JobRunStatus.Failed, run.Status);
+        Assert.Contains("didn't start", run.Error, StringComparison.Ordinal);
+        Assert.Empty(await ListInstancesAsync(context, workflowTypeId));
     }
 
     [Fact]
@@ -252,14 +433,67 @@ public sealed class JobWorkflowTests
         throw new TimeoutException($"The workflow didn't resume; its status is {workflow?.Status}.");
     }
 
-    private static async Task<string> CreateWorkflowTypeAsync(SiteContext context, ActivityRecord activity)
+    private static async Task<JobRun> RunWorkflowAsync(SiteContext context, string workflowTypeId, string correlationId)
+    {
+        string runId = null;
+
+        await context.UsingTenantScopeAsync(async scope => runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>()
+            .EnqueueAsync<RunWorkflowJob>(new RunWorkflowJobParameters { WorkflowTypeId = workflowTypeId, CorrelationId = correlationId })).RunId);
+
+        return await JobsTestSite.WaitForRunAsync(context, runId);
+    }
+
+    private static async Task<List<Workflow>> ListInstancesAsync(SiteContext context, string workflowTypeId)
+    {
+        List<Workflow> workflows = [];
+
+        await context.UsingTenantScopeAsync(async scope => workflows = (await scope.ServiceProvider.GetRequiredService<IWorkflowStore>().ListAsync(workflowTypeId)).ToList());
+
+        return workflows;
+    }
+
+    private static async Task<Workflow> WaitForInstanceAsync(SiteContext context, string workflowTypeId, Func<Workflow, bool> until)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        List<Workflow> workflows = [];
+
+        while (stopwatch.Elapsed < TimeSpan.FromSeconds(60))
+        {
+            workflows = await ListInstancesAsync(context, workflowTypeId);
+
+            if (workflows.FirstOrDefault(until) is { } workflow)
+            {
+                return workflow;
+            }
+
+            await Task.Delay(250, TestContext.Current.CancellationToken);
+        }
+
+        throw new TimeoutException($"No instance reached the expected state: {string.Join(", ", workflows.Select(workflow => $"{workflow.Status} {workflow.FaultMessage}"))}.");
+    }
+
+    // Each activity follows the Done outcome of the previous one.
+    private static Task<string> CreateWorkflowTypeAsync(SiteContext context, params ActivityRecord[] activities)
+    {
+        var transitions = activities.Zip(activities.Skip(1), (source, destination) => new Transition
+        {
+            SourceActivityId = source.ActivityId,
+            SourceOutcomeName = "Done",
+            DestinationActivityId = destination.ActivityId,
+        });
+
+        return CreateWorkflowTypeAsync(context, activities, transitions);
+    }
+
+    private static async Task<string> CreateWorkflowTypeAsync(SiteContext context, IEnumerable<ActivityRecord> activities, IEnumerable<Transition> transitions)
     {
         var workflowType = new WorkflowType
         {
             WorkflowTypeId = Guid.NewGuid().ToString("n"),
             Name = "Job workflow",
             IsEnabled = true,
-            Activities = [activity],
+            Activities = activities.ToList(),
+            Transitions = transitions.ToList(),
         };
 
         await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IWorkflowTypeStore>().SaveAsync(workflowType));

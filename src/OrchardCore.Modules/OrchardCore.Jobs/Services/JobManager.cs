@@ -88,25 +88,14 @@ public sealed class JobManager : IJobManager
                     return existing;
                 }
 
-                // Changed in a scope of its own, with a concurrency check, so a run that a server takes at the same
-                // time isn't queued again by this change.
-                var (replaced, _) = await JobRunStore.UpdateAsync(existing.RunId, run =>
-                {
-                    if (run.Status != JobRunStatus.Queued)
-                    {
-                        return false;
-                    }
+                ReplaceAfterScope(existing.RunId, descriptor.Name, runParameters, request.Title, dueUtc);
 
-                    run.Parameters = runParameters;
-                    run.Title = request.Title;
-                    run.DueUtc = dueUtc;
+                // The caller gets the run as it will be. It is not saved with the current session.
+                existing.Parameters = runParameters;
+                existing.Title = request.Title;
+                existing.DueUtc = dueUtc;
 
-                    return true;
-                });
-
-                Dispatch(existing.RunId, dueUtc, descriptor.Name);
-
-                return replaced ?? existing;
+                return existing;
             }
         }
 
@@ -124,6 +113,7 @@ public sealed class JobManager : IJobManager
             ConcurrencyKey = request.ConcurrencyKey,
             CancelInProgress = request.CancelInProgress,
             ParentRunId = request.ParentRunId,
+            ParentAttempt = request.ParentAttempt,
             ScheduleId = request.ScheduleId,
             RequiredNodeId = request.RequireCurrentNode ? _nodeId : null,
             Parameters = runParameters,
@@ -161,7 +151,7 @@ public sealed class JobManager : IJobManager
         }
 
         var name = JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength);
-        var key = JobRunIndexProvider.Truncate(deduplicationKey, JobRunIndex.MaxKeyLength);
+        var key = JobRunIndexProvider.ToKey(deduplicationKey);
         var queued = nameof(JobRunStatus.Queued);
         var running = nameof(JobRunStatus.Running);
         var waiting = nameof(JobRunStatus.Waiting);
@@ -180,7 +170,7 @@ public sealed class JobManager : IJobManager
         }
 
         var name = JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength);
-        var key = JobRunIndexProvider.Truncate(deduplicationKey, JobRunIndex.MaxKeyLength);
+        var key = JobRunIndexProvider.ToKey(deduplicationKey);
 
         return await _session
             .Query<JobRun, JobRunIndex>(index => index.DeduplicationKey == key && index.JobName == name, collection: JobRun.Collection)
@@ -269,6 +259,53 @@ public sealed class JobManager : IJobManager
         });
     }
 
+    // Changes a queued run once the current scope completes, and not at all when it fails. It is changed in a scope of
+    // its own, with a concurrency check, so a run that a server takes at the same time isn't queued again by this change,
+    // and the changes of the current scope are not lost with it.
+    private static void ReplaceAfterScope(string runId, string jobName, JsonObject parameters, string title, DateTime dueUtc)
+    {
+        var failed = false;
+
+        ShellScope.AddExceptionHandler((_, _) =>
+        {
+            failed = true;
+
+            return Task.CompletedTask;
+        });
+
+        ShellScope.AddDeferredTask(async scope =>
+        {
+            if (failed)
+            {
+                return;
+            }
+
+            var (_, outcome) = await JobRunStore.UpdateAsync(runId, run =>
+            {
+                if (run.Status != JobRunStatus.Queued)
+                {
+                    return false;
+                }
+
+                run.Parameters = parameters?.DeepClone().AsObject();
+                run.Title = title;
+                run.DueUtc = dueUtc;
+
+                return true;
+            });
+
+            if (outcome != JobRunUpdateOutcome.Saved)
+            {
+                scope.ServiceProvider.GetRequiredService<ILogger<JobManager>>()
+                    .LogWarning("The job run '{RunId}' of the job '{JobName}' started before its parameters were replaced: it keeps the ones it was queued with.", runId, jobName);
+
+                return;
+            }
+
+            scope.ServiceProvider.GetRequiredService<JobRunDispatcher>().Dispatch(runId, dueUtc, jobName);
+        });
+    }
+
     private string GetCurrentUserName()
     {
         var httpContext = _httpContextAccessor.HttpContext;
@@ -284,14 +321,8 @@ public sealed class JobManager : IJobManager
 
     private string GetCurrentUserId()
     {
-        var httpContext = _httpContextAccessor.HttpContext;
-
-        if (httpContext is null || httpContext.Items.ContainsKey("IsBackground"))
-        {
-            return null;
-        }
-
-        return httpContext.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        // In the background, only a run that executes as a user has one, which the runs it queues can execute as too.
+        return _httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
     private static JsonObject ToJsonObject(object parameters)

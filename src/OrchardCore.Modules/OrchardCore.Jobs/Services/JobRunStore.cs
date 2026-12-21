@@ -97,6 +97,15 @@ internal static class JobRunStore
     }
 
     /// <summary>
+    /// Tells whether a child run belongs to an attempt of its parent run. The one that doesn't tell which attempt queued
+    /// it belongs to any.
+    /// </summary>
+    public static bool IsOfAttempt(JobRun child, int attempt)
+    {
+        return child.ParentAttempt == 0 || child.ParentAttempt == attempt;
+    }
+
+    /// <summary>
     /// Lists the runs a run queued, and the ones they queued in turn, with a session. Each level is read in batches.
     /// </summary>
     public static async Task<IReadOnlyList<JobRun>> QueryDescendantsAsync(ISession session, string runId)
@@ -131,13 +140,25 @@ internal static class JobRunStore
     /// <param name="runId">The run.</param>
     /// <param name="change">Changes the run, and returns <see langword="false"/> when the change doesn't apply.</param>
     /// <returns>The run as it was saved, or <see langword="null"/>, and what happened.</returns>
-    public static async Task<(JobRun Run, JobRunUpdateOutcome Outcome)> UpdateAsync(string runId, Func<JobRun, bool> change)
+    public static Task<(JobRun Run, JobRunUpdateOutcome Outcome)> UpdateAsync(string runId, Func<JobRun, bool> change)
+    {
+        return UpdateAsync(runId, (session, run) => Task.FromResult(change(run)));
+    }
+
+    /// <summary>
+    /// Changes a run in a scope of its own, and tries again when another scope changed it at the same time.
+    /// </summary>
+    /// <param name="runId">The run.</param>
+    /// <param name="change">Changes the run, and returns <see langword="false"/> when the change doesn't apply. It
+    /// gets the session the run was read with, to check other runs first.</param>
+    /// <returns>The run as it was saved, or <see langword="null"/>, and what happened.</returns>
+    public static async Task<(JobRun Run, JobRunUpdateOutcome Outcome)> UpdateAsync(string runId, Func<ISession, JobRun, Task<bool>> change)
     {
         var result = (Run: (JobRun)null, Outcome: JobRunUpdateOutcome.Conflict);
 
         for (var attempt = 0; attempt < MaxAttempts && result.Outcome == JobRunUpdateOutcome.Conflict; attempt++)
         {
-            result = await TryUpdateAsync(runId, (session, run) => Task.FromResult(change(run)));
+            result = await TryUpdateAsync(runId, change);
         }
 
         return result;

@@ -59,7 +59,9 @@ public abstract class JobExecutionContext
 
     /// <summary>
     /// Queues a run that is a child of this run, such as one batch of its work. Child runs are executed by any
-    /// server, and this run only completes once they all completed: it succeeds when they all succeeded.
+    /// server, and this run only completes once they all completed: it succeeds when they all succeeded. The child runs
+    /// that didn't end are canceled when the attempt that queued them fails, as the next attempt queues its own. A child
+    /// run executes as the user of this run, if any.
     /// </summary>
     /// <param name="jobName">The name of the job of the child run.</param>
     /// <param name="parameters">The parameters of the child run, serialized to JSON, or <see langword="null"/>.</param>
@@ -79,7 +81,9 @@ public static class JobExecutionContextExtensions
     /// <param name="context">The context of the run.</param>
     /// <param name="message">The message.</param>
     public static void LogInformation(this JobExecutionContext context, string message)
-        => context.Log(LogLevel.Information, message);
+    {
+        context.Log(LogLevel.Information, message);
+    }
 
     /// <summary>
     /// Adds a warning to the log of the run.
@@ -87,7 +91,9 @@ public static class JobExecutionContextExtensions
     /// <param name="context">The context of the run.</param>
     /// <param name="message">The message.</param>
     public static void LogWarning(this JobExecutionContext context, string message)
-        => context.Log(LogLevel.Warning, message);
+    {
+        context.Log(LogLevel.Warning, message);
+    }
 
     /// <summary>
     /// Adds an error to the log of the run. It doesn't fail the run; throw an exception for that.
@@ -95,5 +101,7 @@ public static class JobExecutionContextExtensions
     /// <param name="context">The context of the run.</param>
     /// <param name="message">The message.</param>
     public static void LogError(this JobExecutionContext context, string message)
-        => context.Log(LogLevel.Error, message);
+    {
+        context.Log(LogLevel.Error, message);
+    }
 }

@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Jobs.Services;
@@ -27,6 +29,8 @@ public sealed class JobScheduleController : Controller
     private readonly ITimeZoneSelectListProvider _timeZoneSelectListProvider;
     private readonly ISiteService _siteService;
     private readonly IClock _clock;
+    private readonly IDisplayManager<JobScheduleEditViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
 
     internal readonly IStringLocalizer S;
@@ -40,6 +44,8 @@ public sealed class JobScheduleController : Controller
         ITimeZoneSelectListProvider timeZoneSelectListProvider,
         ISiteService siteService,
         IClock clock,
+        IDisplayManager<JobScheduleEditViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         IStringLocalizer<JobScheduleController> stringLocalizer,
         IHtmlLocalizer<JobScheduleController> htmlLocalizer)
@@ -51,6 +57,8 @@ public sealed class JobScheduleController : Controller
         _timeZoneSelectListProvider = timeZoneSelectListProvider;
         _siteService = siteService;
         _clock = clock;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -68,7 +76,7 @@ public sealed class JobScheduleController : Controller
 
         var model = new JobScheduleIndexViewModel
         {
-            CanCreate = canManage && GetSchedulableJobs().Count > 0,
+            CanCreate = canManage && (await GetSchedulableJobsAsync()).Count > 0,
 
             // The AdminList shape renders the schedules with the configured layout (List, Grid, ...).
             List = new AdminListContext<JobSchedule>
@@ -88,9 +96,16 @@ public sealed class JobScheduleController : Controller
             return Forbid();
         }
 
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (!await _authorizationService.CanManageJobAsync(User, _displayService.Find(jobName)))
+        {
+            return Forbid();
+        }
+
         var model = new JobScheduleEditViewModel { IsNew = true, JobName = jobName, Cron = "0 0 * * *" };
 
         await PopulateAsync(model, null);
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         return View(nameof(Edit), model);
     }
@@ -104,6 +119,9 @@ public sealed class JobScheduleController : Controller
         }
 
         model.IsNew = true;
+
+        await PopulateAsync(model, null);
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         var job = _displayService.Find(model.JobName);
 
@@ -121,8 +139,6 @@ public sealed class JobScheduleController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PopulateAsync(model, null);
-
             return View(nameof(Edit), model);
         }
 
@@ -155,6 +171,12 @@ public sealed class JobScheduleController : Controller
             return NotFound();
         }
 
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (!await _authorizationService.CanManageJobAsync(User, _displayService.Find(schedule.JobName)))
+        {
+            return Forbid();
+        }
+
         var model = new JobScheduleEditViewModel
         {
             ScheduleId = schedule.ScheduleId,
@@ -167,6 +189,7 @@ public sealed class JobScheduleController : Controller
         };
 
         await PopulateAsync(model, schedule);
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         return View(model);
     }
@@ -186,16 +209,19 @@ public sealed class JobScheduleController : Controller
             return NotFound();
         }
 
-        // The job of a schedule doesn't change.
-        model.ScheduleId = schedule.ScheduleId;
-        model.JobName = schedule.JobName;
-        ModelState.Remove(nameof(JobScheduleEditViewModel.JobName));
-
         // The job may ask for a permission of its own to be run or scheduled.
-        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        if (!await _authorizationService.CanManageJobAsync(User, _displayService.Find(schedule.JobName)))
         {
             return Forbid();
         }
+
+        // The job of a schedule doesn't change.
+        model.ScheduleId = schedule.ScheduleId;
+        model.JobName = schedule.JobName;
+
+        await PopulateAsync(model, schedule);
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+        ModelState.Remove(nameof(JobScheduleEditViewModel.JobName));
 
         if (_displayService.Find(schedule.JobName) is null)
         {
@@ -206,8 +232,6 @@ public sealed class JobScheduleController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PopulateAsync(model, schedule);
-
             return View(model);
         }
 
@@ -225,11 +249,15 @@ public sealed class JobScheduleController : Controller
 
     [HttpPost]
     public async Task<IActionResult> Enable(string scheduleId)
-        => await SetEnabledAsync(scheduleId, true);
+    {
+        return await SetEnabledAsync(scheduleId, true);
+    }
 
     [HttpPost]
     public async Task<IActionResult> Disable(string scheduleId)
-        => await SetEnabledAsync(scheduleId, false);
+    {
+        return await SetEnabledAsync(scheduleId, false);
+    }
 
     /// <summary>
     /// Queues a run of the job of a schedule, with its parameters, without changing its next occurrence.
@@ -250,7 +278,7 @@ public sealed class JobScheduleController : Controller
         }
 
         // The job may ask for a permission of its own to be run or scheduled.
-        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        if (!await _authorizationService.CanManageJobAsync(User, _displayService.Find(schedule.JobName)))
         {
             return Forbid();
         }
@@ -283,13 +311,19 @@ public sealed class JobScheduleController : Controller
             return Forbid();
         }
 
+        // The job may ask for a permission of its own to be run or scheduled.
+        if (await _scheduleManager.GetAsync(scheduleId) is { } schedule && !await _authorizationService.CanManageJobAsync(User, _displayService.Find(schedule.JobName)))
+        {
+            return Forbid();
+        }
+
         if (await _scheduleManager.DeleteAsync(scheduleId))
         {
             await _notifier.SuccessAsync(H["The schedule was deleted."]);
         }
         else
         {
-            await _notifier.WarningAsync(H["The schedule can't be deleted, as its job declares it. Disable it instead."]);
+            await _notifier.WarningAsync(H["The schedule can't be deleted, as its job declares it. Use 'Disable' instead."]);
         }
 
         return RedirectToAction(nameof(Index));
@@ -310,12 +344,13 @@ public sealed class JobScheduleController : Controller
         }
 
         // The job may ask for a permission of its own to be run or scheduled.
-        if (_displayService.Find(schedule.JobName) is { } scheduledJob && !await _authorizationService.CanRunJobAsync(User, scheduledJob))
+        if (!await _authorizationService.CanManageJobAsync(User, _displayService.Find(schedule.JobName)))
         {
             return Forbid();
         }
 
-        if (_displayService.Find(schedule.JobName) is null)
+        // The schedule of a job that is not available can still be disabled.
+        if (enabled && _displayService.Find(schedule.JobName) is null)
         {
             await _notifier.WarningAsync(H["The job of this schedule is not available anymore, such as when its feature is disabled."]);
 
@@ -367,14 +402,22 @@ public sealed class JobScheduleController : Controller
 
         model.Jobs = schedule is not null
             ? [new SelectListItem(_displayService.GetTitle(schedule.JobName), schedule.JobName)]
-            : GetSchedulableJobs();
+            : await GetSchedulableJobsAsync();
     }
 
-    private List<SelectListItem> GetSchedulableJobs()
+    // The jobs that can be run from the admin, and that the user may run.
+    private async Task<List<SelectListItem>> GetSchedulableJobsAsync()
     {
-        return _displayService.GetJobs()
-            .Where(job => job.CanRunManually)
-            .Select(job => new SelectListItem(_displayService.GetTitle(job), job.Name))
-            .ToList();
+        var jobs = new List<SelectListItem>();
+
+        foreach (var job in _displayService.GetJobs())
+        {
+            if (job.CanRunManually && await _authorizationService.CanRunJobAsync(User, job))
+            {
+                jobs.Add(new SelectListItem(_displayService.GetTitle(job), job.Name));
+            }
+        }
+
+        return jobs;
     }
 }

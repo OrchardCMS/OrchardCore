@@ -49,6 +49,8 @@ You see *The task has been disabled.* (or *enabled*). A disabled task doesn't ru
 !!! warning
     Many features depend on their task. For example, while **Content Items Archiver** is disabled, content items scheduled to be archived stay online. Turn a task off only when you know what it does.
 
+A task that its feature can't work without, such as **Jobs**, is always enabled and keeps its schedule: its row has **Details** in place of **Edit** and **Disable**.
+
 ## See the details of a task
 
 1. In the task's row, open the **Actions** menu and click **Details**.

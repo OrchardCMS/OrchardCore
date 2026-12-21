@@ -7,6 +7,7 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
@@ -29,6 +30,8 @@ public sealed class JobController : Controller
     private readonly JobDisplayService _displayService;
     private readonly PagerOptions _pagerOptions;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<JobRunNowViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
 
     internal readonly IStringLocalizer S;
@@ -42,6 +45,8 @@ public sealed class JobController : Controller
         JobDisplayService displayService,
         IOptions<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
+        IDisplayManager<JobRunNowViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         IStringLocalizer<JobController> stringLocalizer,
         IHtmlLocalizer<JobController> htmlLocalizer)
@@ -53,6 +58,8 @@ public sealed class JobController : Controller
         _displayService = displayService;
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -69,13 +76,25 @@ public sealed class JobController : Controller
         var canManage = await _authorizationService.AuthorizeAsync(User, JobsPermissions.ManageJobs);
         var schedules = await _scheduleManager.ListAsync();
 
-        var entries = _displayService.GetJobs().Select(job => new JobEntry
+        var jobs = _displayService.GetJobs();
+        var manageableJobs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var job in jobs)
+        {
+            // The job may ask for a permission of its own to be run or scheduled.
+            if (canManage && await _authorizationService.CanRunJobAsync(User, job))
+            {
+                manageableJobs.Add(job.Name);
+            }
+        }
+
+        var entries = jobs.Select(job => new JobEntry
         {
             Name = job.Name,
             Title = _displayService.GetTitle(job),
             Description = _displayService.GetDescription(job),
             CanRunManually = job.CanRunManually,
-            CanManage = canManage,
+            CanManage = manageableJobs.Contains(job.Name),
             Schedules = schedules.Where(schedule => string.Equals(schedule.JobName, job.Name, StringComparison.OrdinalIgnoreCase)).ToList(),
         });
 
@@ -125,10 +144,12 @@ public sealed class JobController : Controller
     [HttpPost, ActionName(nameof(Index))]
     [FormValueRequired("submit.Filter")]
     public ActionResult IndexFilterPOST(JobIndexViewModel model)
-        => RedirectToAction(nameof(Index), new RouteValueDictionary
+    {
+        return RedirectToAction(nameof(Index), new RouteValueDictionary
         {
             { nameof(JobIndexViewModel.Search), model.Search },
         });
+    }
 
     /// <summary>
     /// Queues a run of a job without parameters.
@@ -191,12 +212,16 @@ public sealed class JobController : Controller
             return Forbid();
         }
 
-        return View(new JobRunNowViewModel
+        var model = new JobRunNowViewModel
         {
             Name = job.Name,
             JobTitle = _displayService.GetTitle(job),
             JobDescription = _displayService.GetDescription(job),
-        });
+        };
+
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost, ActionName(nameof(RunWith))]
@@ -219,6 +244,10 @@ public sealed class JobController : Controller
             return Forbid();
         }
 
+        model.JobTitle = _displayService.GetTitle(job);
+        model.JobDescription = _displayService.GetDescription(job);
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         JsonObject parameters = null;
 
         if (!string.IsNullOrWhiteSpace(model.Parameters) && !TryParseParameters(model.Parameters, out parameters))
@@ -228,9 +257,6 @@ public sealed class JobController : Controller
 
         if (!ModelState.IsValid)
         {
-            model.JobTitle = _displayService.GetTitle(job);
-            model.JobDescription = _displayService.GetDescription(job);
-
             return View(model);
         }
 

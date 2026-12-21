@@ -221,7 +221,7 @@ public sealed class JobRunExecutor
         // that already started, or the first one that was saved. Whichever server asks, the answer is the same.
         async Task<bool> IsDuplicateAsync(ISession session, JobRun candidate)
         {
-            var key = JobRunIndexProvider.Truncate(candidate.DeduplicationKey, JobRunIndex.MaxKeyLength);
+            var key = JobRunIndexProvider.ToKey(candidate.DeduplicationKey);
             var jobName = JobRunIndexProvider.Truncate(candidate.JobName, JobRunIndex.MaxJobNameLength);
             var candidateId = candidate.RunId;
             var documentId = candidate.Id;
@@ -235,7 +235,7 @@ public sealed class JobRunExecutor
         // after a run. There are few such runs, as each of them cancels the previous ones.
         async Task<JobRun> FindSupersedingAsync(ISession session, JobRun candidate)
         {
-            var key = JobRunIndexProvider.Truncate(candidate.ConcurrencyKey, JobRunIndex.MaxKeyLength);
+            var key = JobRunIndexProvider.ToKey(candidate.ConcurrencyKey);
             var candidateId = candidate.RunId;
 
             var others = await session.Query<JobRun, JobRunIndex>(index => index.ConcurrencyKey == key && index.CancelInProgress && index.RunId != candidateId
@@ -250,7 +250,7 @@ public sealed class JobRunExecutor
         {
             const int maxReplacedRuns = 100;
 
-            var key = JobRunIndexProvider.Truncate(candidate.ConcurrencyKey, JobRunIndex.MaxKeyLength);
+            var key = JobRunIndexProvider.ToKey(candidate.ConcurrencyKey);
             var candidateId = candidate.RunId;
 
             var others = await session.QueryIndex<JobRunIndex>(index => index.ConcurrencyKey == key && index.RunId != candidateId
@@ -263,7 +263,7 @@ public sealed class JobRunExecutor
 
         async Task<bool> IsKeyRunningAsync(ISession session, JobRun candidate)
         {
-            var key = JobRunIndexProvider.Truncate(candidate.ConcurrencyKey, JobRunIndex.MaxKeyLength);
+            var key = JobRunIndexProvider.ToKey(candidate.ConcurrencyKey);
             var candidateId = candidate.RunId;
 
             return await session.QueryIndex<JobRunIndex>(index => index.ConcurrencyKey == key && index.Status == running && index.RunId != candidateId, collection: JobRun.Collection)
@@ -407,7 +407,9 @@ public sealed class JobRunExecutor
 
         if (error is null && context.HasChildren)
         {
-            var children = await JobRunStore.LoadChildrenAsync(runId);
+            var children = (await JobRunStore.LoadChildrenAsync(runId))
+                .Where(child => JobRunStore.IsOfAttempt(child, started.Attempt))
+                .ToList();
             childrenCount = children.Count;
             waitsForChildren = children.Any(child => !child.IsCompleted);
             failedChildren = children.Count(child => child.IsCompleted && child.Status != JobRunStatus.Succeeded);
@@ -506,6 +508,12 @@ public sealed class JobRunExecutor
             _logger.LogWarning("The end of the job run '{RunId}' couldn't be recorded by this server: {Outcome}.", runId, outcome);
 
             return null;
+        }
+
+        if (error is not null)
+        {
+            // The child runs this attempt already queued don't outlive it.
+            await _coordinator.CancelChildrenAsync(runId, started.Attempt);
         }
 
         if (run.IsCompleted)

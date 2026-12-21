@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
@@ -177,11 +178,13 @@ public sealed class JobRunController : Controller
     [HttpPost, ActionName(nameof(Index))]
     [FormValueRequired("submit.Filter")]
     public ActionResult IndexFilterPOST(JobRunIndexViewModel model)
-        => RedirectToAction(nameof(Index), new RouteValueDictionary
+    {
+        return RedirectToAction(nameof(Index), new RouteValueDictionary
         {
             { _optionsStatus, model.Options.Status },
             { _optionsJobName, model.Options.JobName },
         });
+    }
 
     [HttpPost, ActionName(nameof(Index))]
     [FormValueRequired("submit.BulkAction")]
@@ -205,7 +208,8 @@ public sealed class JobRunController : Controller
 
         foreach (var runId in selected)
         {
-            var done = options.BulkAction switch
+            // The job of a run may ask for a permission of its own.
+            var done = await CanManageRunAsync(runId) && options.BulkAction switch
             {
                 JobRunBulkAction.Cancel => await _jobManager.CancelAsync(runId, User.Identity?.Name),
                 JobRunBulkAction.Rerun => await RerunAsync(runId) is not null,
@@ -234,7 +238,7 @@ public sealed class JobRunController : Controller
 
         if (count < selected.Count)
         {
-            await _notifier.WarningAsync(H["Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, and a run that didn't end or whose parent run didn't end can't be deleted."]);
+            await _notifier.WarningAsync(H["Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, a run that didn't end or whose parent run didn't end can't be deleted, and the runs of some jobs need another permission."]);
         }
 
         return RedirectToAction(nameof(Index), new RouteValueDictionary
@@ -246,27 +250,35 @@ public sealed class JobRunController : Controller
 
     public async Task<IActionResult> Details(string runId)
     {
-        if (!await _authorizationService.AuthorizeAsync(User, JobsPermissions.ViewJobs))
+        var canView = await _authorizationService.AuthorizeAsync(User, JobsPermissions.ViewJobs);
+        var run = await _jobManager.GetAsync(runId);
+
+        // The user a run executes as, such as the one who imports a package, can tell how it went.
+        if (!canView && !IsRunOfUser(run))
         {
             return Forbid();
         }
-
-        var run = await _jobManager.GetAsync(runId);
 
         if (run is null)
         {
             return NotFound();
         }
 
+        var job = _displayService.Find(run.JobName);
+        var canManage = await _authorizationService.AuthorizeAsync(User, JobsPermissions.ManageJobs)
+            && await _authorizationService.CanManageJobAsync(User, job);
+
         var model = new JobRunDetailsViewModel
         {
             Run = run,
             JobTitle = _displayService.GetTitle(run.JobName),
-            IsJobRegistered = _displayService.Find(run.JobName) is not null,
+            IsJobRegistered = job is not null,
             Parent = string.IsNullOrEmpty(run.ParentRunId) ? null : await _jobManager.GetAsync(run.ParentRunId),
             Schedule = string.IsNullOrEmpty(run.ScheduleId) ? null : await _scheduleManager.GetAsync(run.ScheduleId),
             Children = await _jobManager.ListChildrenAsync(run.RunId),
-            CanManage = await _authorizationService.AuthorizeAsync(User, JobsPermissions.ManageJobs),
+            CanView = canView,
+            CanManage = canManage,
+            CanRerun = canManage && job is { CanRunManually: true },
         };
 
         return ViewOrRefresh(model);
@@ -276,13 +288,12 @@ public sealed class JobRunController : Controller
     /// Returns what tells whether the displayed runs changed, polled by the admin pages. Whichever server answers,
     /// the answer is the same, as the runs are read from the database.
     /// </summary>
+    /// <param name="runIds">The displayed runs.</param>
+    /// <param name="withChildren">Whether the child runs of these runs are displayed as well, as on the page of a run.</param>
     [HttpGet]
-    public async Task<IActionResult> States([FromQuery] string[] runIds)
+    public async Task<IActionResult> States([FromQuery] string[] runIds, bool withChildren = false)
     {
-        if (!await _authorizationService.AuthorizeAsync(User, JobsPermissions.ViewJobs))
-        {
-            return Forbid();
-        }
+        var canView = await _authorizationService.AuthorizeAsync(User, JobsPermissions.ViewJobs);
 
         var ids = (runIds ?? []).Where(runId => !string.IsNullOrEmpty(runId)).Distinct().Take(MaxPolledRuns).ToArray();
 
@@ -290,20 +301,43 @@ public sealed class JobRunController : Controller
             ? []
             : await _session.Query<JobRun, JobRunIndex>(index => index.RunId.IsIn(ids), collection: JobRun.Collection).ListAsync();
 
+        if (!canView)
+        {
+            // The page of a run the user executes only follows the runs that user can see.
+            runs = runs.Where(IsRunOfUser).ToList();
+        }
+
         // A run that was queued since the page was rendered may have to be added to it.
-        var latest = await _session.QueryIndex<JobRunIndex>(index => index.ParentRunId == null, collection: JobRun.Collection)
+        var latest = !canView ? null : await _session.QueryIndex<JobRunIndex>(index => index.ParentRunId == null, collection: JobRun.Collection)
             .OrderByDescending(index => index.CreatedUtc)
             .FirstOrDefaultAsync();
+
+        var states = new List<object>();
+
+        foreach (var run in runs)
+        {
+            var signature = JobDisplayService.GetSignature(run);
+
+            if (withChildren)
+            {
+                var parentRunId = run.RunId;
+                var children = await _session.QueryIndex<JobRunIndex>(index => index.ParentRunId == parentRunId, collection: JobRun.Collection).ListAsync();
+
+                signature = JobDisplayService.GetSignature(run, children.Select(child => child.Status));
+            }
+
+            states.Add(new
+            {
+                run.RunId,
+                Signature = signature,
+                IsActive = !run.IsCompleted,
+            });
+        }
 
         return Json(new
         {
             Latest = latest?.RunId,
-            Runs = runs.Select(run => new
-            {
-                run.RunId,
-                Signature = JobDisplayService.GetSignature(run),
-                IsActive = !run.IsCompleted,
-            }),
+            Runs = states,
         });
     }
 
@@ -311,6 +345,12 @@ public sealed class JobRunController : Controller
     public async Task<IActionResult> Cancel(string runId, string returnUrl)
     {
         if (!await _authorizationService.AuthorizeAsync(User, JobsPermissions.ManageJobs))
+        {
+            return Forbid();
+        }
+
+        // The job of a run may ask for a permission of its own.
+        if (!await CanManageRunAsync(runId))
         {
             return Forbid();
         }
@@ -358,13 +398,19 @@ public sealed class JobRunController : Controller
             return Forbid();
         }
 
+        // The job of a run may ask for a permission of its own.
+        if (!await CanManageRunAsync(runId))
+        {
+            return Forbid();
+        }
+
         if (await _jobManager.DeleteAsync(runId))
         {
             await _notifier.SuccessAsync(H["The run was deleted."]);
         }
         else
         {
-            await _notifier.WarningAsync(H["The run can't be deleted while it, or its parent run, didn't end. Cancel it first."]);
+            await _notifier.WarningAsync(H["The run can't be deleted while it, or its parent run, didn't end. Use 'Cancel' first."]);
 
             return RedirectToReturnUrlOrDetails(returnUrl, runId);
         }
@@ -376,6 +422,21 @@ public sealed class JobRunController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    // Tells whether a user who manages the jobs may manage a run, whose job may ask for a permission of its own. A run
+    // that doesn't exist is left to the action, which tells so.
+    private async Task<bool> CanManageRunAsync(string runId)
+    {
+        return await _jobManager.GetAsync(runId) is not { } run
+            || await _authorizationService.CanManageJobAsync(User, _displayService.Find(run.JobName));
+    }
+
+    // Tells whether a run executes as the current user, who queued it.
+    private bool IsRunOfUser(JobRun run)
+    {
+        return !string.IsNullOrEmpty(run?.RunAsUserId)
+            && run.RunAsUserId == User.FindFirstValue(ClaimTypes.NameIdentifier);
     }
 
     // Runs a run again, when its job can be run from the admin by the user.
@@ -392,7 +453,9 @@ public sealed class JobRunController : Controller
     }
 
     private IActionResult ViewOrRefresh(object model)
-        => Request.Headers.ContainsKey(_refreshHeader) ? PartialView(model) : View(model);
+    {
+        return Request.Headers.ContainsKey(_refreshHeader) ? PartialView(model) : View(model);
+    }
 
     private IActionResult RedirectToReturnUrlOrDetails(string returnUrl, string runId)
     {

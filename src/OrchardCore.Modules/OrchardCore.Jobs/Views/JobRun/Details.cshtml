@@ -16,8 +16,8 @@
     </breadcrumb>
 </zone>
 
-<div data-job-runs-states-url="@Url.Action("States")">
-    <div data-job-run-id="@run.RunId" data-job-run-signature="@JobDisplayService.GetSignature(run)" data-job-run-active="@(run.IsCompleted ? "false" : "true")" class="job-run-details">
+<div data-job-runs-states-url="@Url.Action("States", new { withChildren = true })">
+    <div data-job-run-id="@run.RunId" data-job-run-signature="@JobDisplayService.GetSignature(run, Model.Children.Select(child => child.Status.ToString()))" data-job-run-active="@(run.IsCompleted ? "false" : "true")" class="job-run-details">
 
         @* The actions are posted with the antiforgery token of the page. *@
         @Html.AntiForgeryToken()
@@ -39,7 +39,7 @@
                     }
                     else
                     {
-                        if (Model.IsJobRegistered)
+                        if (Model.CanRerun)
                         {
                             <a asp-action="Rerun" asp-route-runId="@run.RunId" class="btn btn-primary btn-sm" data-url-af="UnsafeUrl">@T["Run again"]</a>
                         }
@@ -86,7 +86,14 @@
                         <dl class="row mb-0">
                             <dt class="col-sm-5">@T["Job"]</dt>
                             <dd class="col-sm-7">
-                                <a asp-action="Index" asp-route-Options.JobName="@run.JobName">@Model.JobTitle</a>
+                                @if (Model.CanView)
+                                {
+                                    <a asp-action="Index" asp-route-Options.JobName="@run.JobName">@Model.JobTitle</a>
+                                }
+                                else
+                                {
+                                    @Model.JobTitle
+                                }
                             </dd>
 
                             <dt class="col-sm-5">@T["Trigger"]</dt>
@@ -98,7 +105,7 @@
                                 }
                             </dd>
 
-                            @if (Model.Schedule is not null)
+                            @if (Model.CanView && Model.Schedule is not null)
                             {
                                 <dt class="col-sm-5">@T["Schedule"]</dt>
                                 <dd class="col-sm-7">
@@ -242,75 +249,79 @@
             </div>
         }
 
-        <div class="card mb-3">
-            <div class="card-header">@T["Log"]</div>
-            @if (run.Log.Count == 0)
-            {
-                <div class="card-body text-muted">@T["The run didn't log anything."]</div>
-            }
-            else
-            {
-                <div class="table-responsive">
-                    <table class="table table-sm mb-0 font-monospace small">
-                        <tbody>
-                            @foreach (var entry in run.Log)
-                            {
-                                var rowClass = entry.Level switch
-                                {
-                                    >= LogLevel.Error => "table-danger",
-                                    LogLevel.Warning => "table-warning",
-                                    _ => null,
-                                };
-
-                                <tr class="@rowClass">
-                                    <td class="text-nowrap text-muted">@await DisplayAsync(await New.DateTime(Utc: entry.Utc, Format: "T"))</td>
-                                    <td class="text-nowrap">@entry.Level</td>
-                                    <td class="w-100 text-break">@entry.Message</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-
-                @if (run.Log.Count >= JobRun.MaxLogEntries)
+        @* They can hold what only those who manage the job of the run may read, such as the inputs of a workflow. *@
+        @if (Model.CanManage)
+        {
+            <div class="card mb-3">
+                <div class="card-header">@T["Log"]</div>
+                @if (run.Log.Count == 0)
                 {
-                    <div class="card-footer text-muted small">@T["Only the first {0} messages of a run are kept.", JobRun.MaxLogEntries]</div>
+                    <div class="card-body text-muted">@T["The run didn't log anything."]</div>
                 }
-            }
-        </div>
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0 font-monospace small">
+                            <tbody>
+                                @foreach (var entry in run.Log)
+                                {
+                                    var rowClass = entry.Level switch
+                                    {
+                                        >= LogLevel.Error => "table-danger",
+                                        LogLevel.Warning => "table-warning",
+                                        _ => null,
+                                    };
 
-        <div class="row g-3">
-            <div class="col-12 col-lg-6">
-                <div class="card h-100">
-                    <div class="card-header">@T["Parameters"]</div>
-                    <div class="card-body">
-                        @if (run.Parameters is null)
-                        {
-                            <span class="text-muted">@T["None"]</span>
-                        }
-                        else
-                        {
-                            <pre class="mb-0 small">@run.Parameters.ToJsonString(indented)</pre>
-                        }
+                                    <tr class="@rowClass">
+                                        <td class="text-nowrap text-muted">@await DisplayAsync(await New.DateTime(Utc: entry.Utc, Format: "T"))</td>
+                                        <td class="text-nowrap">@entry.Level</td>
+                                        <td class="w-100 text-break">@entry.Message</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (run.Log.Count >= JobRun.MaxLogEntries)
+                    {
+                        <div class="card-footer text-muted small">@T["Only the first {0} messages of a run are kept.", JobRun.MaxLogEntries]</div>
+                    }
+                }
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header">@T["Parameters"]</div>
+                        <div class="card-body">
+                            @if (run.Parameters is null)
+                            {
+                                <span class="text-muted">@T["None"]</span>
+                            }
+                            else
+                            {
+                                <pre class="mb-0 small">@run.Parameters.ToJsonString(indented)</pre>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-header">@T["Result"]</div>
+                        <div class="card-body">
+                            @if (run.Result is null)
+                            {
+                                <span class="text-muted">@T["None"]</span>
+                            }
+                            else
+                            {
+                                <pre class="mb-0 small">@run.Result.ToJsonString(indented)</pre>
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-lg-6">
-                <div class="card h-100">
-                    <div class="card-header">@T["Result"]</div>
-                    <div class="card-body">
-                        @if (run.Result is null)
-                        {
-                            <span class="text-muted">@T["None"]</span>
-                        }
-                        else
-                        {
-                            <pre class="mb-0 small">@run.Result.ToJsonString(indented)</pre>
-                        }
-                    </div>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </div>
 

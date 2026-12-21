@@ -62,11 +62,13 @@ public sealed class IndexProfileSynchronizeJob : IJob
         // Each handler synchronizes the indexes it knows. Their failures are counted, to fail the run.
         foreach (var handler in _handlers)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+
             try
             {
-                await handler.SynchronizedAsync(new IndexProfileSynchronizedContext(indexProfile));
+                await handler.SynchronizedAsync(new IndexProfileSynchronizedContext(indexProfile, cancellationToken));
             }
-            catch (Exception ex) when (!ex.IsFatal())
+            catch (Exception ex) when (!ex.IsFatal() && !(ex is OperationCanceledException && cancellationToken.IsCancellationRequested))
             {
                 failures++;
                 _logger.LogError(ex, "Error synchronizing the index '{IndexName}'.", indexProfile.Name);

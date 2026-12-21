@@ -44,10 +44,16 @@ public abstract class NamedIndexingService
     {
         var indexProfiles = await _indexProfileStore.GetByTypeAsync(Name);
 
-        await ProcessRecordsAsync(indexProfiles);
+        await ProcessRecordsAsync(indexProfiles, CancellationToken.None);
     }
 
-    public async Task ProcessRecordsAsync(IEnumerable<string> indexIds)
+    /// <summary>
+    /// Updates the given indexes with the indexing tasks they didn't process yet.
+    /// </summary>
+    /// <param name="indexIds">The identifiers of the indexes to update.</param>
+    /// <param name="cancellationToken">A token that stops the update between two batches. The batches that were processed
+    /// are kept, and the next update starts after them.</param>
+    public async Task ProcessRecordsAsync(IEnumerable<string> indexIds, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(indexIds);
 
@@ -58,7 +64,7 @@ public abstract class NamedIndexingService
 
         var indexProfiles = await _indexProfileStore.GetByTypeAsync(Name);
 
-        await ProcessRecordsAsync(indexProfiles.Where(x => indexIds.Contains(x.Id)));
+        await ProcessRecordsAsync(indexProfiles.Where(x => indexIds.Contains(x.Id)), cancellationToken);
     }
 
     /// <summary>
@@ -100,7 +106,7 @@ public abstract class NamedIndexingService
         return (await _indexingTaskManager.GetIndexingTasksAsync(lastTaskId, 1, Name)).Any();
     }
 
-    private async Task ProcessRecordsAsync(IEnumerable<IndexProfile> indexProfiles)
+    private async Task ProcessRecordsAsync(IEnumerable<IndexProfile> indexProfiles, CancellationToken cancellationToken)
     {
         if (!indexProfiles.Any())
         {
@@ -190,6 +196,8 @@ public abstract class NamedIndexingService
 
             while (true)
             {
+                cancellationToken.ThrowIfCancellationRequested();
+
                 List<RecordIndexingTask> currentBatch = null;
                 var batchProcessedSuccessfully = false;
 

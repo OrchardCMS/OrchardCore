@@ -63,6 +63,14 @@ public sealed class JobRunCompletedEvent : EventActivity, IActivityDescription
             return Task.FromResult(false);
         }
 
+        // A workflow isn't started by the runs it queues itself, which would start it again and again.
+        if (workflowContext.Status == WorkflowStatus.Starting &&
+            run.TryGetValue(JobWorkflowKeys.WorkflowTypeId, out var workflowTypeId) &&
+            workflowTypeId?.ToString() == workflowContext.WorkflowType.WorkflowTypeId)
+        {
+            return Task.FromResult(false);
+        }
+
         var jobName = run.TryGetValue("JobName", out var name) ? name?.ToString() : null;
         var status = run.TryGetValue("Status", out var runStatus) ? runStatus?.ToString() : null;
 

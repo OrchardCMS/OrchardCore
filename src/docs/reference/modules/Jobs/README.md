@@ -16,11 +16,11 @@ A run is queued at once, at a later date, or by a schedule. Modules provide the 
 | Admin pages | Show the server that renders them, and need session affinity | The same from any server |
 | Started by | Its schedule, or by hand on one server | A request, a schedule, a workflow, the code of a module, another run |
 
-The Jobs feature itself uses a background task: every minute, each server offers to execute the runs that are due.
+The Jobs feature itself uses a background task: every minute, each server offers to execute the runs that are due. This task is [required](../BackgroundTasks/README.md#requiring-a-task), so it can't be disabled or rescheduled.
 
 ## Managing Jobs
 
-After enabling the **Jobs** feature, the admin has three pages under **Tools → Jobs**. Viewing them requires the **View jobs** permission, and changing anything the **Manage jobs** permission.
+After enabling the **Jobs** feature, the admin has three pages under **Tools → Jobs**. Viewing them requires the **View jobs** permission, and changing anything the **Manage jobs** permission. A job can ask for a permission of its own as well, to run it, and to manage its schedules and its runs, see [Writing a Job](#writing-a-job). The user a run executes as, such as the one who imports a package, can open the page of that run without any of them.
 
 ### Runs
 
@@ -36,7 +36,7 @@ After enabling the **Jobs** feature, the admin has three pages under **Tools →
 | Failed | The run failed on its last attempt, its server stopped while executing it, or one of its child runs didn't succeed. |
 | Canceled | The run was canceled before it completed. |
 
-The page of a run shows its timeline, its attempts, its server, its parameters, its result, its log, its error, and its child runs. The details of the exception that failed a run, such as its stack trace, are only shown with the **Manage jobs** permission. From there, a run that didn't end can be **canceled**, and a run that ended can be **run again** when its job can be run from the admin, which queues a new run with the same parameters and opens it, or **deleted**, unless it is a child run whose parent run didn't end. From the list of runs, **Run again** stays on the list, where the new run shows up.
+The page of a run shows its timeline, its attempts, its server, its parameters, its result, its log, its error, and its child runs. The parameters, the result and the log of a run, and the details of the exception that failed it, such as its stack trace, are only shown to those who can manage it: they can hold what the others may not read, such as the inputs of a workflow. From there, a run that didn't end can be **canceled**, and a run that ended can be **run again** when its job can be run from the admin, which queues a new run with the same parameters and opens it, or **deleted**, unless it is a child run whose parent run didn't end. From the list of runs, **Run again** stays on the list, where the new run shows up.
 
 The list and the page of a run stay up to date while they are visible, without reloading the page. They show the same from any server, as the runs are read from the database.
 
@@ -46,7 +46,7 @@ The list and the page of a run stay up to date while they are visible, without r
 
 - **Run now** queues a run without parameters.
 - **Run with parameters** asks for the title of the run and its parameters, as a JSON object.
-- **Add a schedule** creates a schedule for the job.
+- **Add schedule** creates a schedule for the job.
 
 The other jobs only make sense with the parameters their feature queues them with, such as the content item to publish, so they can't be run from the admin.
 
@@ -61,7 +61,7 @@ The other jobs only make sense with the parameters their feature queues them wit
 
 A schedule is shown with a description of when it occurs, such as "At 03:00 AM". Its editor shows the description and the next occurrences of the expression as it is typed, offers common schedules and the schedule the job declares, and links to [crontab.guru](https://crontab.guru/).
 
-A job can declare a schedule, shown as **Built-in**. Such a schedule can be changed and disabled, but not deleted.
+A job can declare a schedule, shown as **Built-in**. Such a schedule can be changed and disabled, but not deleted. The schedule of a job that is not available, such as when its feature is disabled, can only be disabled or deleted.
 
 #### Time Zone of a Schedule
 
@@ -189,7 +189,7 @@ The job is not added to the service container, and keeps no state between runs. 
 | `Schedule` | | The cron expression of the schedule the job declares. |
 | `ScheduleEnabled` | `true` | Whether the declared schedule is created enabled. |
 | `AllowManualRun` | `false` | Whether the job can be run and scheduled from the admin, and run by a workflow. A job that declares a schedule always can. |
-| `Permission` | `null` | The permission a user needs, in addition to **Manage jobs**, to run the job from the admin, schedule it, or run one of its runs again, such as **Execute workflows** for the **Run workflow** job. |
+| `Permission` | `null` | The permission a user needs, in addition to **Manage jobs**, to run the job from the admin, manage its schedules and its runs, and read the parameters, the result and the log of its runs, such as **Execute workflows** for the **Run workflow** job. |
 | `KeepSucceededRuns` | `true` | Whether the runs that succeeded are kept. Turn it off for a job that runs very often, to only keep its failures. |
 
 ## Queuing Runs
@@ -211,13 +211,13 @@ var run = await _jobManager.EnqueueAsync<SendNewsletterJob>(
 | --- | --- |
 | `Title` | What the run is about, shown next to the title of the job. |
 | `DueUtc` | When the run may start. Without it, the run starts as soon as a server is available. |
-| `DeduplicationKey` | Prevents the same work from being queued twice: while a run of the job with this key didn't end, queuing another one returns that run. Two servers that queue it at the same time may each save a run, as they can't see each other's: the one saved last is removed, without executing, when a server takes it, so a single one executes. With `ReplaceQueued`, a run that didn't start gets the parameters and the due date of the request, which reschedules it. |
+| `DeduplicationKey` | Prevents the same work from being queued twice: while a run of the job with this key didn't end, queuing another one returns that run. Two servers that queue it at the same time may each save a run, as they can't see each other's: the one saved last is removed, without executing, when a server takes it, so a single one executes. With `ReplaceQueued`, a run that didn't start gets the parameters, the title and the due date of the request once the request completes, which reschedules it. A run that already started keeps its own: check the `Status` of the returned run. |
 | `ConcurrencyKey` | Makes the runs with the same key execute one at a time, on any server. |
 | `CancelInProgress` | Makes the run replace the runs with the same `ConcurrencyKey` that were queued before it and didn't end, see [Replacing the runs in progress](#replacing-the-runs-in-progress). |
 | `CorrelationId` | Links the run to what queues it, such as a content item. |
 | `MaxAttempts` | Replaces the number of attempts of the job for this run. |
 | `RequireCurrentNode` | Makes the server that queues the run the only one that may execute it, for a run that needs something only this server has, such as a file it just received. Such a run fails when this server stops before executing it. |
-| `RunAsUser` | Executes the run as the user of the request that queues it, as it would in that request: the services the job uses see that user as the current one, such as to set the owner of the content items it creates. The run executes without a user when that user doesn't exist anymore. |
+| `RunAsUser` | Executes the run as the user of the request that queues it, as it would in that request: the services the job uses see that user as the current one, such as to set the owner of the content items it creates. The run executes without a user when that user doesn't exist anymore. Its child runs execute as the same user. |
 
 `IJobManager` also finds a run (`GetAsync`, `FindActiveAsync`, `FindLastAsync`), cancels it (`CancelAsync`), queues it again (`RerunAsync`), for a job that can be run from the admin, and deletes it (`DeleteAsync`).
 
@@ -260,7 +260,7 @@ public async Task ExecuteAsync(JobExecutionContext context, CancellationToken ca
 }
 ```
 
-The child runs are listed on the page of their parent run. Canceling a run cancels its child runs.
+The child runs are listed on the page of their parent run. Canceling a run cancels its child runs. When an attempt of a run fails, or its server stops, the child runs it already queued are canceled, and the next attempt queues its own: only the child runs of the last attempt tell whether the run succeeded.
 
 ### Finding the Work That Is Due
 
@@ -290,26 +290,28 @@ services.AddScoped<IJobRunHandler, NewsletterJobRunHandler>();
 With the [Workflows](../Workflows/README.md) feature:
 
 - The **Run Job** task queues a run of a job that can be run from the admin, with a title and parameters written with Liquid, and can wait for the run to end. The workflow then continues with the **Succeeded** or **Failed** outcome, and the run as its last result and its `JobRun` output.
-- The **Job Run Completed** event starts or resumes a workflow when a run ends, for one job or for all of them, and for the runs that succeeded or failed. A run that a more recent run replaced is not a failed run for this event.
-- The **Run workflow** job starts an instance of a workflow. Its parameters are the `WorkflowTypeId` of the workflow, and optionally the `Inputs` of its input variables and a `CorrelationId`. Schedule it to run a workflow at the occurrences of a cron expression on a single server.
+- The **Job Run Completed** event starts or resumes a workflow when a run ends, for one job or for all of them, and for the runs that succeeded or failed. A run that a more recent run replaced is not a failed run for this event. It resumes the instances that wait for it whatever their correlation identifier, and a workflow isn't started by the runs it queues itself.
+- The **Run workflow** job starts an instance of a workflow. Its parameters are the `WorkflowTypeId` of the workflow, and optionally the `Inputs` of its input variables and a `CorrelationId`. Schedule it to run a workflow at the occurrences of a cron expression on a single server. A workflow that runs one instance at a time, or one per correlation identifier, isn't started while its instance waits, which the log of the run tells.
 
 ## Jobs of the Built-in Features
 
 | Job | Feature | Queued by |
 | --- | --- | --- |
-| Audit Trail Trimming | Audit Trail | Its schedule, every day |
-| Content Version Pruning | Content Version Pruning | Its schedule, every day, disabled by default |
-| Workflow Trimming | Workflows | Its schedule, every day |
-| Workflow Retry | Workflows | The retry of a task that faulted, when it is due |
-| Run Workflow | Workflows | The admin, a schedule or a workflow |
-| OpenID Tokens Pruning | OpenID Connect Authorization Server | Its schedule, every 30 minutes |
-| Publish Later | Publish Later | The scheduled publish date of a content item |
-| Archive Later | Archive Later | The scheduled archive date of a content item |
-| Index Synchronization | Indexing | Resetting, rebuilding or synchronizing an index from the admin |
+| Audit trail trimming | Audit Trail | Its schedule, every day |
+| Content version pruning | Content Version Pruning | Its schedule, every day, disabled by default |
+| Workflow trimming | Workflows | Its schedule, every day |
+| Workflow timers | Timer Workflow Activities | Its schedule, every minute |
+| Workflow retry | Workflows | The retry of a task that faulted, when it is due |
+| Run workflow | Workflows | The admin, a schedule or a workflow |
+| OpenID tokens pruning | OpenID Connect Authorization Server | Its schedule, every 30 minutes |
+| Publish later | Publish Later | The scheduled publish date of a content item |
+| Archive later | Archive Later | The scheduled archive date of a content item |
+| Index synchronization | Indexing | Resetting, rebuilding or synchronizing an index |
+| Content indexing | Indexing | The indexing background task, when an index the servers share has changes to index |
 | Recipe | Recipes | Running a recipe from the admin |
-| Deployment Package Import | Deployment | Importing a package from the admin |
-| Data Pipeline | Data Pipelines | A run of a data pipeline |
-| Data Pipeline Runs Cleanup | Data Pipelines | Its schedule, every hour |
-| Shared Links Cleanup | Data Pipelines Core | Its schedule, every 15 minutes |
+| Deployment package import | Deployment | Importing a package from the admin |
+| Data pipeline | Data Pipelines | A run of a data pipeline |
+| Data pipeline runs cleanup | Data Pipelines | Its schedule, every hour |
+| Shared links cleanup | Data Pipelines Core | Its schedule, every 15 minutes |
 
 The Recipes and Deployment features use their job when the Jobs feature is enabled, and run in the request otherwise.

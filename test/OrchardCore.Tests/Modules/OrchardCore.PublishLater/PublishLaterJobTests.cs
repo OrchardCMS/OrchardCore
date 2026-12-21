@@ -47,6 +47,7 @@ public sealed class PublishLaterJobTests
         // Assert
         Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
         Assert.Equal("Published later", run.Title);
+        Assert.Equal(3, run.MaxAttempts);
 
         await context.UsingTenantScopeAsync(async scope =>
         {

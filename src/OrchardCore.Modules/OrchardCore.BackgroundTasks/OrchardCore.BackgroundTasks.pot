@@ -74,6 +74,11 @@ msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "The schedule must be a valid cron expression."
 msgstr ""
 
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The settings of the task can't be changed, as its feature requires it."
+msgstr ""
+
 #. Format arguments: {0}: titles[0]
 #: Controllers/BackgroundTaskController.cs
 #, csharp-format
@@ -125,6 +130,11 @@ msgstr ""
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "The tasks have been enabled."
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The tasks that their feature requires were left as they are."
 msgstr ""
 
 #. Format arguments: {0}: titles.Count
@@ -431,6 +441,11 @@ msgstr ""
 #: Views/BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin"
 msgid "Run now"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
+msgid "Details"
 msgstr ""
 
 #: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml

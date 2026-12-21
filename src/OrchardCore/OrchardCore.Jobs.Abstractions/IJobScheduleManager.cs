@@ -25,7 +25,8 @@ public interface IJobScheduleManager
     /// </summary>
     /// <param name="schedule">The schedule.</param>
     /// <returns>A task that completes when the schedule is saved with the current database session.</returns>
-    /// <exception cref="ArgumentException">The cron expression is not valid, or the job is not registered.</exception>
+    /// <exception cref="ArgumentException">The cron expression is not valid, or the job of an enabled
+    /// schedule is not registered.</exception>
     Task SaveAsync(JobSchedule schedule);
 
     /// <summary>

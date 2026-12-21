@@ -7,7 +7,7 @@
 }
 else
 {
-    if (Model.IsJobRegistered)
+    if (Model.CanRerun)
     {
         <a asp-action="Rerun" asp-controller="JobRun" asp-route-area="OrchardCore.Jobs" asp-route-runId="@Model.Run.RunId" asp-route-returnUrl="@FullRequestPath" class="dropdown-item" data-url-af="UnsafeUrl">@T["Run again"]</a>
     }

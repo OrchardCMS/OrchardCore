@@ -24,6 +24,7 @@ namespace OrchardCore.Jobs.BackgroundTasks;
 [BackgroundTask(
     Title = "Jobs",
     Schedule = "* * * * *",
+    IsRequired = true,
     Description = "Queues the runs of the job schedules that are due, starts the queued job runs, and cleans up the old ones.")]
 public sealed class JobsBackgroundTask : IBackgroundTask
 {
@@ -71,8 +72,13 @@ public sealed class JobsBackgroundTask : IBackgroundTask
         // Runs normally start when the request that queued them ends; start the ones that are due since, or soon.
         // Only the runs this server can take are looked at, so the ones it can't don't fill the batch: the runs of
         // the jobs that are registered, that no server must execute or this one must, and whose concurrency key is
-        // not the one of a running run, which starts the next run of its key when it ends.
-        var jobNames = jobOptions.Jobs.Keys.Select(name => JobRunIndexProvider.Truncate(name, JobRunIndex.MaxJobNameLength)).ToArray();
+        // not the one of a running run, which starts the next run of its key when it ends. A job of which this server
+        // already holds many runs is left out as well, so a long queue of its runs doesn't hide the runs of the others.
+        var pendingCounts = dispatcher.GetPendingCounts();
+        var jobNames = jobOptions.Jobs.Keys
+            .Select(name => JobRunIndexProvider.Truncate(name, JobRunIndex.MaxJobNameLength))
+            .Where(name => pendingCounts.GetValueOrDefault(name) < BatchSize)
+            .ToArray();
 
         if (jobNames.Length > 0)
         {
@@ -83,18 +89,34 @@ public sealed class JobsBackgroundTask : IBackgroundTask
                 .ToArray();
 
             var dueBefore = now.AddMinutes(1);
-            var dueQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore && index.JobName.IsIn(jobNames)
-                && (index.RequiredNodeId == null || index.RequiredNodeId == nodeId), collection: JobRun.Collection);
+            var dispatched = 0;
+            var offset = 0;
+            int count;
 
-            if (runningKeys.Length > 0)
+            // The runs this server already holds, which are still queued while they wait for a slot, don't count: the
+            // ones behind them are looked at too.
+            do
             {
-                dueQuery = dueQuery.Where(index => index.ConcurrencyKey == null || index.ConcurrencyKey.IsNotIn(runningKeys));
-            }
+                var dueQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore && index.JobName.IsIn(jobNames)
+                    && (index.RequiredNodeId == null || index.RequiredNodeId == nodeId), collection: JobRun.Collection);
 
-            foreach (var run in await dueQuery.OrderBy(index => index.DueUtc).Take(BatchSize).ListAsync(cancellationToken))
-            {
-                dispatcher.Dispatch(run.RunId, run.DueUtc, run.JobName);
+                if (runningKeys.Length > 0)
+                {
+                    dueQuery = dueQuery.Where(index => index.ConcurrencyKey == null || index.ConcurrencyKey.IsNotIn(runningKeys));
+                }
+
+                var due = (await dueQuery
+                    .OrderBy(index => index.DueUtc)
+                    .ThenBy(index => index.DocumentId)
+                    .Skip(offset)
+                    .Take(BatchSize)
+                    .ListAsync(cancellationToken)).ToList();
+
+                dispatched += due.Count(run => dispatcher.Dispatch(run.RunId, run.DueUtc, run.JobName));
+                count = due.Count;
+                offset += count;
             }
+            while (count == BatchSize && dispatched < BatchSize);
         }
 
         // A run that only another server may execute, and that it didn't execute for a long time, fails when that
@@ -227,6 +249,9 @@ public sealed class JobsBackgroundTask : IBackgroundTask
             }
 
             logger.LogWarning("The job run '{RunId}' stopped reporting and was {Outcome}.", runId, requeued ? "queued again" : run.Status == JobRunStatus.Canceled ? "canceled" : "marked as failed");
+
+            // The child runs its attempt already queued don't outlive it.
+            await coordinator.CancelChildrenAsync(runId, run.Attempt);
 
             if (requeued)
             {

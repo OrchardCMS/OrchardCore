@@ -24,7 +24,9 @@ This page lists every activity of the workflow designer. The **Activities** list
 | Activity | What it does |
 | --- | --- |
 | **Catch Workflow Fault Event** | Starts when another workflow faults, to notify someone or log it. |
-| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
+| **Job Run Completed Event** | Starts (or resumes) when a run of a [job](../settings/jobs.md) ends. **Job** limits it to a job, and **Runs** to the ones that succeeded or that failed. A workflow isn't started by the runs it queues itself. |
+| **Run Job Task** | Queues a run of a [job](../settings/jobs.md) that can be run from the admin, with a **Title** and **Parameters**. While **Wait for the run to end** is checked, the workflow waits, then follows **Succeeded** or **Failed**; otherwise it follows **Queued** at once. |
+| **Timer Event** | Starts (or resumes) on a schedule written as a **Cron expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
 
 ## Content
 

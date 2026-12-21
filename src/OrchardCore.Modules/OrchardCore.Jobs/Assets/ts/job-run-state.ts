@@ -20,6 +20,9 @@ const activeDelayPolls = 15;
 const maxActiveDelay = 10000;
 const idleDelay = 15000;
 
+// After an error, such as when the server restarts or the session expired, the delay doubles each time up to this one.
+const maxFailedDelay = 120000;
+
 const container = document.querySelector<HTMLElement>("[data-job-runs-states-url]");
 const statesUrl = container?.dataset.jobRunsStatesUrl;
 
@@ -111,15 +114,18 @@ if (container && statesUrl) {
     const isList = container.matches("form");
     let delay = activeDelay;
     let activePolls = 0;
+    let failures = 0;
     let timeout: number | undefined;
     let polling = false;
     let latest: string | null | undefined;
+
+    const backOff = (milliseconds: number) => (failures === 0 ? milliseconds : Math.min(milliseconds * 2 ** failures, maxFailedDelay));
 
     const schedule = () => {
         window.clearTimeout(timeout);
 
         if (hasActiveRun(container)) {
-            timeout = window.setTimeout(poll, delay);
+            timeout = window.setTimeout(poll, backOff(delay));
             activePolls++;
 
             if (activePolls >= activeDelayPolls) {
@@ -131,7 +137,7 @@ if (container && statesUrl) {
 
             // A run that ended only changes when it is deleted; a list may get new runs.
             if (isList) {
-                timeout = window.setTimeout(poll, idleDelay);
+                timeout = window.setTimeout(poll, backOff(idleDelay));
             }
         }
     };
@@ -156,7 +162,11 @@ if (container && statesUrl) {
                 cache: "no-store",
             });
 
-            if (response.ok && response.headers.get("Content-Type")?.includes("json")) {
+            if (!response.ok || !response.headers.get("Content-Type")?.includes("json")) {
+                failures++;
+            } else {
+                failures = 0;
+
                 const states = (await response.json()) as JobRunStates;
                 const known = new Map(states.runs.map((state) => [state.runId, state]));
                 const changed: string[] = [];
@@ -189,7 +199,8 @@ if (container && statesUrl) {
                 }
             }
         } catch {
-            // The next polling tries again.
+            // The next polling tries again, a little later.
+            failures++;
         } finally {
             polling = false;
             schedule();

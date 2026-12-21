@@ -80,7 +80,8 @@ public sealed class JobScheduleManager : IJobScheduleManager
     {
         ArgumentNullException.ThrowIfNull(schedule);
 
-        if (_jobOptions.Find(schedule.JobName) is null)
+        // The schedule of a job that is not available anymore can be disabled.
+        if (schedule.IsEnabled && _jobOptions.Find(schedule.JobName) is null)
         {
             throw new ArgumentException($"No job is registered with the name '{schedule.JobName}'.", nameof(schedule));
         }

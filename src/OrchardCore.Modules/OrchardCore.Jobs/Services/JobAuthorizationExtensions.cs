@@ -11,6 +11,16 @@ internal static class JobAuthorizationExtensions
     /// </summary>
     public static async Task<bool> CanRunJobAsync(this IAuthorizationService authorizationService, ClaimsPrincipal user, JobDescriptor job)
     {
-        return job is not null && (job.Permission is null || await authorizationService.AuthorizeAsync(user, job.Permission));
+        return job is not null && await authorizationService.CanManageJobAsync(user, job);
+    }
+
+    /// <summary>
+    /// Tells whether a user who manages the jobs may also manage the schedules and the runs of a job, and read the
+    /// parameters, the result and the log of its runs. Those of a job that is not available anymore, whose permission
+    /// is not known, only need the permission to manage the jobs.
+    /// </summary>
+    public static async Task<bool> CanManageJobAsync(this IAuthorizationService authorizationService, ClaimsPrincipal user, JobDescriptor job)
+    {
+        return job?.Permission is null || await authorizationService.AuthorizeAsync(user, job.Permission);
     }
 }

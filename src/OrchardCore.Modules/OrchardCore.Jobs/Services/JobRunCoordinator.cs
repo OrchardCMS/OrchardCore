@@ -168,28 +168,51 @@ public sealed class JobRunCoordinator
     }
 
     /// <summary>
-    /// Completes a run that waits for its child runs, once they all ended: it succeeds when they all succeeded.
+    /// Cancels the child runs that an attempt of a run queued, or an earlier one, and that didn't end. Call it once that
+    /// attempt failed: nothing waits for them anymore, and the next attempt, if any, queues its own.
+    /// </summary>
+    /// <param name="parentRunId">The run whose attempt failed.</param>
+    /// <param name="attempt">The attempt that failed.</param>
+    /// <returns>A task that completes when the child runs were canceled, or asked to stop.</returns>
+    public async Task CancelChildrenAsync(string parentRunId, int attempt)
+    {
+        foreach (var child in await JobRunStore.LoadChildrenAsync(parentRunId))
+        {
+            if (!child.IsCompleted && child.ParentAttempt <= attempt)
+            {
+                await CancelAsync(child.RunId);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Completes a run that waits for its child runs, once they all ended: it succeeds when they all succeeded. The child
+    /// runs of its previous attempts don't count.
     /// </summary>
     /// <param name="parentRunId">The run that waits for its child runs.</param>
     /// <returns>A task that completes when the run was checked.</returns>
     public async Task TryCompleteParentAsync(string parentRunId)
     {
-        var children = await JobRunStore.LoadChildrenAsync(parentRunId);
-
-        if (children.Any(child => !child.IsCompleted))
-        {
-            return;
-        }
-
-        var failed = children.Count(child => child.Status != JobRunStatus.Succeeded);
         var now = _clock.UtcNow;
 
-        var (parent, outcome) = await JobRunStore.UpdateAsync(parentRunId, run =>
+        var (parent, outcome) = await JobRunStore.UpdateAsync(parentRunId, async (session, run) =>
         {
             if (run.Status != JobRunStatus.Waiting)
             {
                 return false;
             }
+
+            // Read once the run is known to wait: all the child runs of its last attempt are saved by then.
+            var children = (await JobRunStore.QueryChildrenAsync(session, parentRunId))
+                .Where(child => JobRunStore.IsOfAttempt(child, run.Attempt))
+                .ToList();
+
+            if (children.Any(child => !child.IsCompleted))
+            {
+                return false;
+            }
+
+            var failed = children.Count(child => child.Status != JobRunStatus.Succeeded);
 
             run.CompletedUtc = now;
             run.HeartbeatUtc = now;
@@ -218,7 +241,7 @@ public sealed class JobRunCoordinator
     // Starts the oldest run that waited for a run with the same concurrency key to end.
     private async Task DispatchNextAsync(string concurrencyKey)
     {
-        var key = JobRunIndexProvider.Truncate(concurrencyKey, JobRunIndex.MaxKeyLength);
+        var key = JobRunIndexProvider.ToKey(concurrencyKey);
         var queued = nameof(JobRunStatus.Queued);
         var now = _clock.UtcNow;
         JobRunIndex next = null;

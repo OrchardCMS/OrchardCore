@@ -6,6 +6,7 @@ using OrchardCore.Workflows.Events;
 using OrchardCore.Workflows.Helpers;
 using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
+using YesSql;
 
 namespace OrchardCore.Workflows.Jobs;
 
@@ -47,17 +48,20 @@ public sealed class RunWorkflowJob : IJob
     private readonly IWorkflowStore _workflowStore;
     private readonly IWorkflowManager _workflowManager;
     private readonly IDistributedLock _distributedLock;
+    private readonly ISession _session;
 
     public RunWorkflowJob(
         IWorkflowTypeStore workflowTypeStore,
         IWorkflowStore workflowStore,
         IWorkflowManager workflowManager,
-        IDistributedLock distributedLock)
+        IDistributedLock distributedLock,
+        ISession session)
     {
         _workflowTypeStore = workflowTypeStore;
         _workflowStore = workflowStore;
         _workflowManager = workflowManager;
         _distributedLock = distributedLock;
+        _session = session;
     }
 
     public async Task ExecuteAsync(JobExecutionContext context, CancellationToken cancellationToken)
@@ -80,17 +84,25 @@ public sealed class RunWorkflowJob : IJob
             ?? workflowType.Activities.FirstOrDefault(activity => activity.IsStart)
             ?? throw new InvalidOperationException($"The workflow '{workflowType.Name}' has no start event.");
 
-        // As the other ways to start an instance do, a singleton is checked and started under the lock of its type.
-        var (locker, locked) = await _distributedLock.TryAcquireWorkflowTypeLockAsync(workflowType);
+        // As the other ways to start an instance do, a singleton is checked and started under the lock of its type, or
+        // of its correlation identifier when it runs one instance for each of them.
+        var (locker, locked) = await _distributedLock.TryAcquireWorkflowTypeLockAsync(workflowType, correlationId: parameters.CorrelationId);
 
         if (!locked)
         {
-            throw new InvalidOperationException($"The workflow '{workflowType.Name}' runs one instance at a time, and one is starting.");
+            context.LogWarning($"The workflow '{workflowType.Name}' runs one instance at a time, and one is starting: no instance was started.");
+
+            return;
         }
 
-        await using var acquiredLock = locker;
+        // Held until the instance is committed, so that another server sees it when it checks for a singleton.
+        locker.ReleaseAfterCommit();
 
-        if (workflowType.IsSingleton && await _workflowStore.HasHaltedInstanceAsync(workflowType.WorkflowTypeId))
+        if ((workflowType.IsSingleton && await _workflowStore.HasHaltedInstanceAsync(workflowType.WorkflowTypeId)) ||
+            (!workflowType.IsSingleton &&
+                workflowType.IsSingletonPerCorrelation &&
+                !string.IsNullOrEmpty(parameters.CorrelationId) &&
+                await _workflowStore.HasHaltedInstanceAsync(workflowType.WorkflowTypeId, parameters.CorrelationId)))
         {
             context.LogWarning($"The workflow '{workflowType.Name}' runs one instance at a time, and one is running: no instance was started.");
 
@@ -106,6 +118,11 @@ public sealed class RunWorkflowJob : IJob
 
         var workflowContext = await _workflowManager.StartWorkflowAsync(workflowType, start, input, parameters.CorrelationId);
 
+        if (workflowContext.Status == WorkflowStatus.Idle)
+        {
+            throw new InvalidOperationException($"The workflow '{workflowType.Name}' didn't start: its start event '{start.Name}' refused to. Start it with a '{nameof(StartedByWorkflowEvent)}' event to run it from a job.");
+        }
+
         context.LogInformation($"An instance of the workflow '{workflowType.Name}' was started, and is now {workflowContext.Status}.");
         context.SetResult(new
         {
@@ -116,6 +133,9 @@ public sealed class RunWorkflowJob : IJob
 
         if (workflowContext.Status == WorkflowStatus.Faulted && workflowContext.Workflow.PendingRetry is null)
         {
+            // The failure of the run cancels what its scope didn't commit: keep the instance, which tells what went wrong.
+            await _session.SaveChangesAsync(CancellationToken.None);
+
             throw new InvalidOperationException($"The instance of the workflow '{workflowType.Name}' faulted: {workflowContext.Workflow.FaultMessage}");
         }
     }

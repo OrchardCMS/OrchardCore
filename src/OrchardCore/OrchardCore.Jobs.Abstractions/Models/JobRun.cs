@@ -84,6 +84,12 @@ public sealed class JobRun : Entity
     public string ParentRunId { get; set; }
 
     /// <summary>
+    /// Gets or sets the attempt of the parent run that queued this run, or 0 when it is not known. Each attempt of a
+    /// run queues its own child runs, and only the ones of its last attempt tell how its work went.
+    /// </summary>
+    public int ParentAttempt { get; set; }
+
+    /// <summary>
     /// Gets or sets the identifier of the schedule that created the run, if any.
     /// </summary>
     public string ScheduleId { get; set; }

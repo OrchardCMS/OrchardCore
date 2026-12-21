@@ -7,7 +7,7 @@
 {
     <a asp-action="Run" asp-controller="Job" asp-route-area="OrchardCore.Jobs" asp-route-name="@Model.Value.Name" asp-route-returnUrl="@FullRequestPath" class="dropdown-item" data-url-af="UnsafeUrl">@T["Run now"]</a>
     <a asp-action="RunWith" asp-controller="Job" asp-route-area="OrchardCore.Jobs" asp-route-name="@Model.Value.Name" class="dropdown-item">@T["Run with parameters"]</a>
-    <a asp-action="Create" asp-controller="JobSchedule" asp-route-area="OrchardCore.Jobs" asp-route-jobName="@Model.Value.Name" class="dropdown-item">@T["Add a schedule"]</a>
+    <a asp-action="Create" asp-controller="JobSchedule" asp-route-area="OrchardCore.Jobs" asp-route-jobName="@Model.Value.Name" class="dropdown-item">@T["Add schedule"]</a>
 }
 else
 {

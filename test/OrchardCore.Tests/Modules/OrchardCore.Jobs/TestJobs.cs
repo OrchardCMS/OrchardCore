@@ -1,4 +1,6 @@
 using OrchardCore.Jobs;
+using OrchardCore.Security.Permissions;
+using ISession = YesSql.ISession;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Jobs;
 
@@ -21,6 +23,11 @@ public sealed class TestJobParameters
     public int Children { get; set; }
 
     public int FailingChildren { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of executions that fail once their child runs, which then wait to be canceled, are saved.
+    /// </summary>
+    public int FailAfterChildrenCount { get; set; }
 }
 
 public sealed class TestJobState
@@ -44,6 +51,10 @@ public sealed class TestJob : IJob
     public const string TransientName = "TestTransientJob";
 
     public const string ManualName = "TestManualJob";
+
+    public const string RestrictedName = "TestRestrictedJob";
+
+    public static readonly Permission RestrictedPermission = new("RunTestRestrictedJob");
 
     public static readonly ConcurrentDictionary<string, TestJobState> States = new(StringComparer.Ordinal);
 
@@ -82,13 +93,23 @@ public sealed class TestJob : IJob
                 throw new InvalidOperationException($"Test failure {executions}");
             }
 
+            var failsAfterChildren = executions <= parameters.FailAfterChildrenCount;
+
             for (var i = 0; i < parameters.Children; i++)
             {
                 await context.EnqueueChildAsync(Name, new TestJobParameters
                 {
                     Key = $"{parameters.Key}/{i}",
                     FailCount = i < parameters.FailingChildren ? 1 : 0,
+                    WaitForCancellation = failsAfterChildren,
                 });
+            }
+
+            if (failsAfterChildren)
+            {
+                await context.ServiceProvider.GetRequiredService<ISession>().SaveChangesAsync(cancellationToken);
+
+                throw new InvalidOperationException($"Test failure {executions}, after its child runs were queued");
             }
 
             context.SetResult(new TestJobResult { Executions = executions });

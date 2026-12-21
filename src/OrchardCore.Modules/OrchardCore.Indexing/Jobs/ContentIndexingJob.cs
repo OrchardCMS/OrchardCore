@@ -44,7 +44,7 @@ public sealed class ContentIndexingJob : IJob
 
         context.ReportProgress(null, $"Updating {indexProfiles.Count} content index(es).");
 
-        await _indexingService.ProcessRecordsAsync(indexProfiles.Select(indexProfile => indexProfile.Id).ToArray());
+        await _indexingService.ProcessRecordsAsync(indexProfiles.Select(indexProfile => indexProfile.Id).ToArray(), cancellationToken);
 
         context.LogInformation($"The content index(es) {string.Join(", ", indexProfiles.Select(indexProfile => indexProfile.Name))} were updated.");
     }

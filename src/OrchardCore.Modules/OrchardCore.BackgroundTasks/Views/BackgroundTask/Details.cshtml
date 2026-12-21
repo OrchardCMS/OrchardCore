@@ -24,7 +24,10 @@
         <div class="d-flex flex-wrap align-items-start gap-2 mb-3">
             <p class="text-muted mb-0 me-auto">@Model.Description</p>
             <div class="d-flex gap-1 ms-auto">
-                <a asp-action="Edit" asp-route-name="@Model.Name" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
+                @if (!Model.IsRequired)
+                {
+                    <a asp-action="Edit" asp-route-name="@Model.Name" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
+                }
                 <partial name="_BackgroundTaskActions" model="Model" />
             </div>
         </div>

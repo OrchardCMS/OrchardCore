@@ -134,7 +134,7 @@ msgstr ""
 
 #: Controllers/JobRunController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobRunController"
-msgid "Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, and a run that didn't end or whose parent run didn't end can't be deleted."
+msgid "Some of the selected runs were left as they are: a run that ended can't be canceled, a run that didn't end or whose job can't be run from the admin can't be run again, a run that didn't end or whose parent run didn't end can't be deleted, and the runs of some jobs need another permission."
 msgstr ""
 
 #: Controllers/JobRunController.cs
@@ -154,7 +154,7 @@ msgstr ""
 
 #: Controllers/JobRunController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobRunController"
-msgid "The run can't be deleted while it, or its parent run, didn't end. Cancel it first."
+msgid "The run can't be deleted while it, or its parent run, didn't end. Use 'Cancel' first."
 msgstr ""
 
 #: Controllers/JobRunController.cs
@@ -198,7 +198,7 @@ msgstr ""
 
 #: Controllers/JobScheduleController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobScheduleController"
-msgid "The schedule can't be deleted, as its job declares it. Disable it instead."
+msgid "The schedule can't be deleted, as its job declares it. Use 'Disable' instead."
 msgstr ""
 
 #: Controllers/JobScheduleController.cs
@@ -241,6 +241,21 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Jobs.Controllers.JobScheduleController"
 msgid "Time zone of the site, currently {0}"
+msgstr ""
+
+#: JobsLocalizationSources.cs
+msgctxt "OrchardCore.Jobs.JobsLocalizationSources"
+msgid "Job"
+msgstr ""
+
+#: JobsLocalizationSources.cs
+msgctxt "OrchardCore.Jobs.JobsLocalizationSources"
+msgid "Run"
+msgstr ""
+
+#: JobsLocalizationSources.cs
+msgctxt "OrchardCore.Jobs.JobsLocalizationSources"
+msgid "Schedule"
 msgstr ""
 
 #: JobsPermissions.cs
@@ -295,17 +310,7 @@ msgstr ""
 
 #: Views/Job/RunWith.cshtml
 msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "Job"
-msgstr ""
-
-#: Views/Job/RunWith.cshtml
-msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
 msgid "Jobs"
-msgstr ""
-
-#: Views/Job/RunWith.cshtml
-msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "Parameters"
 msgstr ""
 
 #: Views/Job/RunWith.cshtml
@@ -318,24 +323,9 @@ msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
 msgid "Run with parameters"
 msgstr ""
 
-#: Views/Job/RunWith.cshtml
-msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "The parameters of the run, as a JSON object. Leave empty for a job that takes none."
-msgstr ""
-
-#: Views/Job/RunWith.cshtml
-msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "Title"
-msgstr ""
-
-#: Views/Job/RunWith.cshtml
-msgctxt "OrchardCore.Jobs.Views.Job.RunWith"
-msgid "What this run is about, shown next to the title of the job in the list of runs. It is optional."
-msgstr ""
-
 #: Views/JobEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Add a schedule"
+msgid "Add schedule"
 msgstr ""
 
 #: Views/JobEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -365,7 +355,7 @@ msgstr ""
 
 #: Views/JobEntry.LastRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobEntry.LastRun.SummaryAdmin"
-msgid "never"
+msgid "Never"
 msgstr ""
 
 #: Views/JobEntry.Schedule.SummaryAdmin.cshtml
@@ -707,6 +697,31 @@ msgctxt "OrchardCore.Jobs.Views.JobRun.Trigger.SummaryAdmin"
 msgid "What started the run"
 msgstr ""
 
+#: Views/JobRunNowGeneral.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRunNowGeneral.Edit"
+msgid "Job"
+msgstr ""
+
+#: Views/JobRunNowGeneral.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRunNowGeneral.Edit"
+msgid "Parameters"
+msgstr ""
+
+#: Views/JobRunNowGeneral.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRunNowGeneral.Edit"
+msgid "The parameters of the run, as a JSON object. Leave empty for a job that takes none."
+msgstr ""
+
+#: Views/JobRunNowGeneral.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRunNowGeneral.Edit"
+msgid "Title"
+msgstr ""
+
+#: Views/JobRunNowGeneral.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobRunNowGeneral.Edit"
+msgid "What this run is about, shown next to the title of the job in the list of runs. It is optional."
+msgstr ""
+
 #: Views/JobRunsFilters.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRunsFilters"
 msgid "Filter by job"
@@ -782,13 +797,6 @@ msgctxt "OrchardCore.Jobs.Views.JobSchedule.Cron.SummaryAdmin"
 msgid "The job declares this schedule: it can be changed and disabled, but not deleted."
 msgstr ""
 
-#. Format arguments: {0}: "0 3 * * *"
-#: Views/JobSchedule/Edit.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "A cron expression with five fields (minute, hour, day of the month, month, day of the week), in the time zone of the schedule. For example, {0} runs the job every day at 3:00."
-msgstr ""
-
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
 msgid "Add schedule"
@@ -806,72 +814,12 @@ msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Enabled"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Job"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Parameters"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
 msgid "Save"
 msgstr ""
 
 #: Views/JobSchedule/Edit.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Schedule"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
 msgid "Schedules"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Select a job"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "The job the schedule runs. Only the jobs that can be run from the admin are listed."
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "The name of the schedule, also shown next to the title of the job on its runs. It is optional."
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "The parameters of the runs, as a JSON object. Leave empty for a job that takes none."
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "The time zone the schedule applies to. With the time zone of the site, the schedule follows it when it changes. Select a time zone, which can be the same one, to keep the schedule in it."
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Time zone"
-msgstr ""
-
-#: Views/JobSchedule/Edit.cshtml
-msgctxt "OrchardCore.Jobs.Views.JobSchedule.Edit"
-msgid "Whether the schedule queues runs. While the run of an occurrence didn't end, the following occurrences don't queue another one."
 msgstr ""
 
 #: Views/JobSchedule/Index.cshtml
@@ -941,7 +889,7 @@ msgstr ""
 
 #: Views/JobSchedule.LastRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.LastRun.SummaryAdmin"
-msgid "never"
+msgid "Never"
 msgstr ""
 
 #: Views/JobSchedule.NextRun.SummaryAdmin.cshtml
@@ -952,6 +900,73 @@ msgstr ""
 #: Views/JobSchedule.NextRun.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobSchedule.NextRun.SummaryAdmin"
 msgid "When the schedule queues its next run"
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "Job"
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "Name"
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "Parameters"
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "Select a job"
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "The job the schedule runs. Only the jobs that can be run from the admin are listed."
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "The name of the schedule, also shown next to the title of the job on its runs. It is optional."
+msgstr ""
+
+#: Views/JobScheduleJob.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleJob.Edit"
+msgid "The parameters of the runs, as a JSON object. Leave empty for a job that takes none."
+msgstr ""
+
+#. Format arguments: {0}: "0 3 * * *"
+#: Views/JobScheduleOccurrences.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "A cron expression with five fields (minute, hour, day of the month, month, day of the week), in the time zone of the schedule. For example, {0} runs the job every day at 3:00."
+msgstr ""
+
+#: Views/JobScheduleOccurrences.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "Enabled"
+msgstr ""
+
+#: Views/JobScheduleOccurrences.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "Schedule"
+msgstr ""
+
+#: Views/JobScheduleOccurrences.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "The time zone the schedule applies to. With the time zone of the site, the schedule follows it when it changes. Select a time zone, which can be the same one, to keep the schedule in it."
+msgstr ""
+
+#: Views/JobScheduleOccurrences.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "Time zone"
+msgstr ""
+
+#: Views/JobScheduleOccurrences.Edit.cshtml
+msgctxt "OrchardCore.Jobs.Views.JobScheduleOccurrences.Edit"
+msgid "Whether the schedule queues runs. While the run of an occurrence didn't end, the following occurrences don't queue another one."
 msgstr ""
 
 #. Format arguments: {0}: Model.TotalMilliseconds

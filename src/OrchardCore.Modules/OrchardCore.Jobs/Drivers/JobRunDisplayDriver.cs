@@ -43,14 +43,19 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
 
         _canManage ??= await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext?.User, JobsPermissions.ManageJobs);
 
+        var job = _displayService.Find(run.JobName);
+
+        // The job of the run may ask for a permission of its own.
+        var canManage = _canManage.Value && await _authorizationService.CanManageJobAsync(_httpContextAccessor.HttpContext?.User, job);
         var inGrid = context.DisplayType == OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 
         void Populate(JobRunRowViewModel model)
         {
             model.Run = run;
             model.JobTitle = _displayService.GetTitle(run.JobName);
-            model.IsJobRegistered = _displayService.Find(run.JobName) is not null;
-            model.CanManage = _canManage.Value;
+            model.IsJobRegistered = job is not null;
+            model.CanManage = canManage;
+            model.CanRerun = canManage && job is { CanRunManually: true };
             model.InGrid = inGrid;
         }
 
@@ -82,7 +87,7 @@ internal sealed class JobRunDisplayDriver : DisplayDriver<JobRun>
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:5"),
         };
 
-        if (_canManage.Value)
+        if (canManage)
         {
             results.Add(Initialize<JobRunRowViewModel>("JobRun_Checkbox_SummaryAdmin", Populate)
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Checkbox:1")

@@ -92,8 +92,21 @@ internal sealed class DefaultJobExecutionContext : JobExecutionContext
         {
             request.Trigger = JobTriggers.Parent;
             request.TriggeredBy = Run.TriggeredBy;
+            request.RunAsUser = Run.RunAsUserId is not null;
             configure?.Invoke(request);
             request.ParentRunId = Run.RunId;
+            request.ParentAttempt = Run.Attempt;
+
+            if (request.RunAsUser && Run.RunAsUserId is not null)
+            {
+                // The user of this run, whichever user its job changed the current one to.
+                var alter = request.Alter;
+                request.Alter = run =>
+                {
+                    run.RunAsUserId = Run.RunAsUserId;
+                    alter?.Invoke(run);
+                };
+            }
         });
     }
 

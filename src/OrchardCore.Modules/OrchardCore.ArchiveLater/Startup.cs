@@ -35,6 +35,10 @@ public sealed class Startup : StartupBase
         {
             job.Title = ArchiveLaterLocalizationSources.JobTitle;
             job.Description = ArchiveLaterLocalizationSources.JobDescription;
+
+            // A restart or a database that is not available for a moment doesn't hold up the content item. The job checks
+            // again that it is due each time.
+            job.MaxAttempts = 3;
         });
     }
 }

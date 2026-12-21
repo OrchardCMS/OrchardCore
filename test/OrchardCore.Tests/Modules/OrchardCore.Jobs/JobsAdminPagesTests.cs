@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using AngleSharp.Dom;
 using AngleSharp.Html.Parser;
+using OrchardCore.Admin;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Security.Permissions;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Modules.OrchardCore.DataPipelines;
 
@@ -274,13 +276,142 @@ public sealed class JobsAdminPagesTests
         Assert.Contains(nameof(InvalidOperationException), document.QuerySelector(".job-run-details details pre").TextContent, StringComparison.Ordinal);
     }
 
-    private static async Task<JobRun> RunAsync(SiteContext context, TestJobParameters parameters, string title)
+    [Fact]
+    public async Task DetailsPage_UserWhoOnlyViewsTheJobs_HidesWhatTheRunHolds()
+    {
+        // Arrange
+        using var context = await CreateContextAsync([AdminPermissions.AccessAdminPanel, JobsPermissions.ViewJobs]);
+        var run = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Viewed");
+
+        // Act
+        using var document = await GetPageAsync(context, $"Admin/Jobs/Runs/Details/{run.RunId}");
+
+        // Assert
+        Assert.NotNull(document.QuerySelector("[data-job-run-status='Succeeded']"));
+        Assert.DoesNotContain("Execution 1", document.Body.TextContent, StringComparison.Ordinal);
+        Assert.Empty(document.QuerySelectorAll(".job-run-details pre"));
+        Assert.Null(document.QuerySelector("a[href*='/Jobs/Runs/Delete/']"));
+    }
+
+    [Fact]
+    public async Task DetailsPage_UserWithoutPermissionToView_IsForbidden()
+    {
+        // Arrange
+        using var context = await CreateContextAsync([AdminPermissions.AccessAdminPanel]);
+        var run = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Hidden");
+
+        // Act
+        using var response = await context.Client.GetAsync($"Admin/Jobs/Runs/Details/{run.RunId}", TestContext.Current.CancellationToken);
+
+        // Assert
+        Assert.False(response.IsSuccessStatusCode);
+    }
+
+    [Fact]
+    public async Task AdminPages_JobWithItsOwnPermission_NeedIt()
+    {
+        // Arrange
+        using var context = await CreateContextAsync([AdminPermissions.AccessAdminPanel, JobsPermissions.ManageJobs]);
+        var schedule = new JobSchedule { Name = "Restricted", JobName = TestJob.RestrictedName, Cron = "0 3 * * *" };
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().SaveAsync(schedule));
+
+        var run = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Restricted run", TestJob.RestrictedName);
+        var other = await RunAsync(context, new TestJobParameters { Key = Guid.NewGuid().ToString("n") }, "Other run", TestJob.ManualName);
+
+        // Act
+        using var create = await context.Client.GetAsync($"Admin/Jobs/Schedules/Create?jobName={TestJob.RestrictedName}", TestContext.Current.CancellationToken);
+        using var edit = await context.Client.GetAsync($"Admin/Jobs/Schedules/Edit/{schedule.ScheduleId}", TestContext.Current.CancellationToken);
+        using var createOther = await GetPageAsync(context, "Admin/Jobs/Schedules/Create");
+        using var schedules = await GetPageAsync(context, "Admin/Jobs/Schedules");
+        using var runs = await GetPageAsync(context, "Admin/Jobs/Runs");
+        using var details = await GetPageAsync(context, $"Admin/Jobs/Runs/Details/{run.RunId}");
+
+        // Assert
+        Assert.False(create.IsSuccessStatusCode);
+        Assert.False(edit.IsSuccessStatusCode);
+
+        var jobs = createOther.QuerySelectorAll("select#JobName option").Select(option => option.GetAttribute("value")).ToArray();
+        Assert.Contains(TestJob.ManualName, jobs);
+        Assert.DoesNotContain(TestJob.RestrictedName, jobs);
+
+        Assert.Null(schedules.QuerySelector($"a[href*='/Jobs/Schedules/Edit/{schedule.ScheduleId}']"));
+        Assert.Null(runs.QuerySelector($"a[href*='/Jobs/Runs/Delete/{run.RunId}']"));
+        Assert.NotNull(runs.QuerySelector($"a[href*='/Jobs/Runs/Delete/{other.RunId}']"));
+        Assert.Empty(details.QuerySelectorAll(".job-run-details pre"));
+    }
+
+    [Fact]
+    public async Task EditorPages_Fields_AreInCards()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+
+        // Act
+        using var schedule = await GetPageAsync(context, "Admin/Jobs/Schedules/Create");
+        using var run = await GetPageAsync(context, $"Admin/Jobs/RunWith/{TestJob.ManualName}");
+
+        // Assert
+        Assert.Equal(["Job", "Schedule"], schedule.QuerySelectorAll(".ocat-card-title").Select(title => title.TextContent.Trim()));
+        Assert.NotNull(schedule.QuerySelector(".ocat-card select[name='TimeZoneId']"));
+        Assert.Equal("Run", Assert.Single(run.QuerySelectorAll(".ocat-card-title")).TextContent.Trim());
+        Assert.NotNull(run.QuerySelector(".ocat-card textarea[name='Parameters']"));
+    }
+
+    [Fact]
+    public async Task CreateSchedule_PostedForm_ValidatesAndSavesIt()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+
+        // Act
+        using var invalid = await PostAsync("not a cron");
+        using var invalidPage = new HtmlParser().ParseDocument(await invalid.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        using var valid = await PostAsync("15 4 * * *");
+
+        // Assert
+        Assert.Contains("not a valid cron expression", invalidPage.Body.TextContent, StringComparison.Ordinal);
+        Assert.Equal("not a cron", invalidPage.QuerySelector("input#Cron").GetAttribute("value"));
+        Assert.Equal("Posted", invalidPage.QuerySelector("input#Name").GetAttribute("value"));
+
+        IReadOnlyList<JobSchedule> schedules = [];
+        await context.UsingTenantScopeAsync(async scope => schedules = await scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().ListAsync());
+
+        var saved = Assert.Single(schedules, schedule => schedule.Name == "Posted");
+        Assert.Equal("15 4 * * *", saved.Cron);
+        Assert.Equal("Europe/Paris", saved.TimeZoneId);
+        Assert.Equal(TestJob.ManualName, saved.JobName);
+        Assert.False(saved.IsEnabled);
+        Assert.Equal("a", saved.Parameters["Key"]?.GetValue<string>());
+
+        async Task<HttpResponseMessage> PostAsync(string cron)
+        {
+            using var response = await context.Client.GetAsync("Admin/Jobs/Schedules/Create", TestContext.Current.CancellationToken);
+            using var page = new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+            using var request = new HttpRequestMessage(HttpMethod.Post, "Admin/Jobs/Schedules/Create");
+
+            request.Headers.Add("Cookie", string.Join("; ", response.Headers.GetValues("Set-Cookie").Select(cookie => cookie.Split(';')[0])));
+            request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = page.QuerySelector("input[name='__RequestVerificationToken']").GetAttribute("value"),
+                ["JobName"] = TestJob.ManualName,
+                ["Name"] = "Posted",
+                ["Cron"] = cron,
+                ["TimeZoneId"] = "Europe/Paris",
+                ["IsEnabled"] = "false",
+                ["Parameters"] = """{ "Key": "a" }""",
+            });
+
+            return await context.Client.SendAsync(request, TestContext.Current.CancellationToken);
+        }
+    }
+
+    private static async Task<JobRun> RunAsync(SiteContext context, TestJobParameters parameters, string title, string jobName = TestJob.Name)
     {
         string runId = null;
 
         await context.UsingTenantScopeAsync(async scope =>
         {
-            runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync<TestJob>(parameters, request => request.Title = title)).RunId;
+            runId = (await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync(jobName, parameters, request => request.Title = title)).RunId;
         });
 
         var stopwatch = Stopwatch.StartNew();
@@ -310,9 +441,15 @@ public sealed class JobsAdminPagesTests
         return new HtmlParser().ParseDocument(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
     }
 
-    private static async Task<SiteContext> CreateContextAsync()
+    private static async Task<SiteContext> CreateContextAsync(Permission[] permissions = null)
     {
         var context = new SiteContext();
+
+        if (permissions is not null)
+        {
+            context.PermissionsContext = new PermissionsContext { UsePermissionsContext = true, AuthorizedPermissions = permissions };
+        }
+
         await context.InitializeAsync();
 
         await context.UsingTenantScopeAsync(async scope =>

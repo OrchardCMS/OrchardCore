@@ -26,7 +26,9 @@ public sealed class JobRequest
 
     /// <summary>
     /// Gets or sets a value indicating whether a run with the same <see cref="DeduplicationKey"/> that didn't start
-    /// yet gets the parameters, the title and the due date of this request. Use it to reschedule a run.
+    /// yet gets the parameters, the title and the due date of this request. Use it to reschedule a run. They are
+    /// changed once the current request or scope completes. A run that already started keeps its own, which the
+    /// <see cref="JobRun.Status"/> of the returned run tells: queue another run once it ended, if needed.
     /// </summary>
     public bool ReplaceQueued { get; set; }
 
@@ -63,7 +65,8 @@ public sealed class JobRequest
     /// Gets or sets a value indicating whether the run executes as the user of the request that queues it, as it
     /// would in that request: the services the job uses see that user as the current one, such as to set the owner
     /// of the content items it creates, or to tell who changed the data. The run executes without a user when the
-    /// request has none, or when that user doesn't exist anymore.
+    /// request has none, or when that user doesn't exist anymore. A child run executes as the user of its parent run,
+    /// unless this is set to <see langword="false"/>.
     /// </summary>
     public bool RunAsUser { get; set; }
 
@@ -84,6 +87,12 @@ public sealed class JobRequest
     /// <see cref="JobExecutionContext.EnqueueChildAsync"/> sets it.
     /// </summary>
     public string ParentRunId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the attempt of the parent run that queues this run, or 0 when it is not known.
+    /// <see cref="JobExecutionContext.EnqueueChildAsync"/> sets it.
+    /// </summary>
+    public int ParentAttempt { get; set; }
 
     /// <summary>
     /// Gets or sets the identifier of the schedule that creates the run.

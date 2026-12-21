@@ -521,6 +521,203 @@ public sealed class JobsTests
     }
 
     [Fact]
+    public async Task Execute_AttemptThatFailsAfterQueuingChildren_CancelsThemAndIgnoresThem()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+
+        // Act: the child runs of the first attempt never end on their own.
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey(), Children = 2, FailAfterChildrenCount = 1 }, request => request.MaxAttempts = 2);
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+        Assert.Equal(2, run.Attempt);
+
+        var children = await ListChildrenAsync(context, runId);
+
+        Assert.Equal(4, children.Count);
+        Assert.Equal(2, children.Count(child => child.ParentAttempt == 1));
+
+        foreach (var child in children)
+        {
+            var ended = await WaitForRunAsync(context, child.RunId);
+
+            Assert.Equal(child.ParentAttempt == 1 ? JobRunStatus.Canceled : JobRunStatus.Succeeded, ended.Status);
+        }
+    }
+
+    [Fact]
+    public async Task Execute_LastAttemptThatFailsAfterQueuingChildren_CancelsThem()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+
+        // Act
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey(), Children = 2, FailAfterChildrenCount = 1 });
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.Equal(JobRunStatus.Failed, run.Status);
+
+        var children = await ListChildrenAsync(context, runId);
+
+        Assert.Equal(2, children.Count);
+
+        foreach (var child in children)
+        {
+            Assert.Equal(JobRunStatus.Canceled, (await WaitForRunAsync(context, child.RunId)).Status);
+        }
+    }
+
+    [Fact]
+    public async Task EnqueueChild_RunThatExecutesAsAUser_ExecutesAsTheSameUser()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        const string userId = "the-user";
+
+        // Act
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey(), Children = 1 }, request => request.Alter = run => run.RunAsUserId = userId);
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+        Assert.Equal(userId, Assert.Single(await ListChildrenAsync(context, runId)).RunAsUserId);
+    }
+
+    [Fact]
+    public async Task Enqueue_LongKeysThatDifferByTheirEnd_QueuesARunForEach()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var prefix = NewKey() + new string('k', JobRunIndex.MaxKeyLength);
+        var due = DateTime.UtcNow.AddHours(1);
+
+        // Act
+        var first = await EnqueueAsync(context, new TestJobParameters { Key = NewKey() }, request => Configure(request, prefix + "1"));
+        var second = await EnqueueAsync(context, new TestJobParameters { Key = NewKey() }, request => Configure(request, prefix + "2"));
+        var again = await EnqueueAsync(context, new TestJobParameters { Key = NewKey() }, request => Configure(request, prefix + "1"));
+
+        // Assert
+        Assert.NotEqual(first, second);
+        Assert.Equal(first, again);
+
+        void Configure(JobRequest request, string key)
+        {
+            request.DeduplicationKey = key;
+            request.DueUtc = due;
+        }
+    }
+
+    [Fact]
+    public async Task Enqueue_ReplaceQueuedInAScopeThatFails_LeavesTheRunAsItIs()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = key }, request =>
+        {
+            request.Title = "First";
+            request.DeduplicationKey = key;
+            request.DueUtc = DateTime.UtcNow.AddHours(1);
+        });
+
+        // Act
+        await Assert.ThrowsAsync<InvalidOperationException>(() => context.UsingTenantScopeAsync(async scope =>
+        {
+            await scope.ServiceProvider.GetRequiredService<IJobManager>().EnqueueAsync<TestJob>(new TestJobParameters { Key = key }, request =>
+            {
+                request.Title = "Second";
+                request.DeduplicationKey = key;
+                request.ReplaceQueued = true;
+            });
+
+            throw new InvalidOperationException("The request failed.");
+        }));
+
+        await Task.Delay(500, TestContext.Current.CancellationToken);
+        var run = await GetRunAsync(context, runId);
+
+        // Assert
+        Assert.Equal(JobRunStatus.Queued, run.Status);
+        Assert.Equal("First", run.Title);
+        Assert.Equal(0, TestJob.GetState(key).Executions);
+    }
+
+    [Fact]
+    public async Task BackgroundTask_ManyRunsOfAJobWaitForASlot_StartsTheRunsOfTheOtherJobs()
+    {
+        // Arrange: more runs of a job than the background task looks at, which hold all the slots of the job.
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+        var due = DateTime.UtcNow.AddMinutes(-10);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+
+            for (var i = 0; i < 60; i++)
+            {
+                await session.SaveAsync(NewRun(TestJob.Name, new TestJobParameters { Key = key, WaitForCancellation = true }, due), collection: JobRun.Collection);
+            }
+        });
+
+        await RunBackgroundTaskAsync();
+
+        var other = NewRun(TestJob.ManualName, new TestJobParameters { Key = NewKey() }, due.AddMinutes(5));
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<ISession>().SaveAsync(other, collection: JobRun.Collection));
+
+        // Act
+        await RunBackgroundTaskAsync();
+        var run = await WaitForRunAsync(context, other.RunId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+
+        // Don't leave the runs executing after the test.
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var jobName = TestJob.Name;
+            var jobManager = scope.ServiceProvider.GetRequiredService<IJobManager>();
+
+            foreach (var index in await scope.ServiceProvider.GetRequiredService<ISession>().QueryIndex<JobRunIndex>(index => index.JobName == jobName, collection: JobRun.Collection).ListAsync())
+            {
+                await jobManager.CancelAsync(index.RunId);
+            }
+        });
+
+        Task RunBackgroundTaskAsync()
+            => context.UsingTenantScopeAsync(scope => new JobsBackgroundTask().DoWorkAsync(scope.ServiceProvider, CancellationToken.None));
+
+        static JobRun NewRun(string jobName, TestJobParameters parameters, DateTime dueUtc) => new()
+        {
+            RunId = Guid.NewGuid().ToString("n")[..26],
+            JobName = jobName,
+            Status = JobRunStatus.Queued,
+            Trigger = JobTriggers.Code,
+            Parameters = JObject.FromObject(parameters),
+            CreatedUtc = dueUtc,
+            DueUtc = dueUtc,
+        };
+    }
+
+    [Fact]
+    public async Task Save_DisabledScheduleOfAnUnavailableJob_SavesIt()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var schedule = new JobSchedule { JobName = "UnavailableJob", Cron = "0 0 * * *", IsEnabled = false };
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().SaveAsync(schedule));
+
+        // Assert
+        await context.UsingTenantScopeAsync(async scope => Assert.NotNull(await scope.ServiceProvider.GetRequiredService<IJobScheduleManager>().GetAsync(schedule.ScheduleId)));
+    }
+
+    [Fact]
     public async Task QueueDue_SeveralServersAtOnce_QueuesOneRun()
     {
         // Arrange
@@ -923,6 +1120,15 @@ public sealed class JobsTests
         await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<ISession>().SaveAsync(run, collection: JobRun.Collection));
 
         return run.RunId;
+    }
+
+    private static async Task<IReadOnlyList<JobRun>> ListChildrenAsync(SiteContext context, string runId)
+    {
+        IReadOnlyList<JobRun> children = [];
+
+        await context.UsingTenantScopeAsync(async scope => children = await scope.ServiceProvider.GetRequiredService<IJobManager>().ListChildrenAsync(runId));
+
+        return children;
     }
 
     private static async Task<JobRun> GetRunAsync(SiteContext context, string runId)

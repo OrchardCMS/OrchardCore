@@ -84,8 +84,9 @@ public sealed class JobDescriptor
 
     /// <summary>
     /// Gets or sets the permission a user needs, in addition to managing the jobs, to run the job from the admin,
-    /// schedule it or run one of its runs again, such as the permission to execute workflows for a job that starts
-    /// them. It is <see langword="null"/> when managing the jobs is enough.
+    /// manage its schedules and its runs, and read the parameters, the result and the log of its runs, such as the
+    /// permission to execute workflows for a job that starts them. It is <see langword="null"/> when managing the jobs
+    /// is enough.
     /// </summary>
     public Permission Permission { get; set; }
 

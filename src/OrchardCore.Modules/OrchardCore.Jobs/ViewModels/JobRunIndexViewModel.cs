@@ -56,7 +56,17 @@ public class JobRunDetailsViewModel
 
     public IReadOnlyList<JobRun> Children { get; set; } = [];
 
+    /// <summary>
+    /// Whether the user can view the jobs, and not only this run, which executes as that user.
+    /// </summary>
+    public bool CanView { get; set; }
+
+    /// <summary>
+    /// Whether the user can manage the run, and read its parameters, its result and its log.
+    /// </summary>
     public bool CanManage { get; set; }
+
+    public bool CanRerun { get; set; }
 }
 
 /// <summary>
@@ -71,6 +81,8 @@ public class JobRunRowViewModel
     public bool IsJobRegistered { get; set; }
 
     public bool CanManage { get; set; }
+
+    public bool CanRerun { get; set; }
 
     /// <summary>
     /// Whether the value is shown in a column of its own, whose header already names it.

@@ -37,7 +37,9 @@ public sealed class JobRunDispatcher
     private readonly int _maxConcurrentRuns;
     private readonly ConcurrentDictionary<string, SemaphoreSlim> _slots = new(StringComparer.OrdinalIgnoreCase);
     private readonly int _maxConcurrentRunsPerServer;
-    private readonly ConcurrentDictionary<string, bool> _dispatched = new(StringComparer.Ordinal);
+
+    // The runs this server holds, with the name of their job.
+    private readonly ConcurrentDictionary<string, string> _dispatched = new(StringComparer.Ordinal);
 
     public JobRunDispatcher(
         IShellHost shellHost,
@@ -66,6 +68,17 @@ public sealed class JobRunDispatcher
     public int PendingCount => _dispatched.Count;
 
     /// <summary>
+    /// Gets the number of runs of each job that this server holds, by the name of the job as the runs are indexed.
+    /// </summary>
+    /// <returns>The number of runs by job name. A job without any run on this server is not included.</returns>
+    public IReadOnlyDictionary<string, int> GetPendingCounts()
+    {
+        return _dispatched.Values
+            .CountBy(jobName => jobName, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Starts a queued run in the background once it is due and fewer than
     /// <see cref="JobExecutionOptions.MaxConcurrentRuns"/> runs of its job execute, unless it already executes or
     /// waits on this server. It does nothing when another server took the run in between.
@@ -73,18 +86,23 @@ public sealed class JobRunDispatcher
     /// <param name="runId">The run.</param>
     /// <param name="dueUtc">When the run is due, or <see langword="null"/> when it is due now.</param>
     /// <param name="jobName">The name of the job of the run, whose runs share the same slots.</param>
-    public void Dispatch(string runId, DateTime? dueUtc = null, string jobName = null)
+    /// <returns><see langword="true"/> when this server holds the run from now on, or <see langword="false"/> when it
+    /// already did, or leaves it to the background task.</returns>
+    public bool Dispatch(string runId, DateTime? dueUtc = null, string jobName = null)
     {
         if (string.IsNullOrEmpty(runId) || _tracker.Stopping.IsCancellationRequested)
         {
-            return;
+            return false;
         }
 
         var delay = dueUtc is null ? TimeSpan.Zero : dueUtc.Value - _clock.UtcNow;
 
-        if (delay > _maxDelay || _tracker.IsRunning(runId) || !_dispatched.TryAdd(runId, true))
+        // The runs of a job wait for the runs of the same job, not for the ones of the others.
+        jobName = JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength) ?? string.Empty;
+
+        if (delay > _maxDelay || _tracker.IsRunning(runId) || !_dispatched.TryAdd(runId, jobName))
         {
-            return;
+            return false;
         }
 
         // Don't let the run inherit the shell scope and the HTTP context of the caller, which end before the run.
@@ -92,12 +110,13 @@ public sealed class JobRunDispatcher
         {
             _ = Task.Run(() => ExecuteAsync(runId, delay, jobName));
         }
+
+        return true;
     }
 
     private async Task ExecuteAsync(string runId, TimeSpan delay, string jobName)
     {
-        // The runs of a job wait for the runs of the same job, not for the ones of the others.
-        var jobSlots = _slots.GetOrAdd(JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength) ?? string.Empty, _ => new SemaphoreSlim(_maxConcurrentRuns, _maxConcurrentRuns));
+        var jobSlots = _slots.GetOrAdd(jobName, _ => new SemaphoreSlim(_maxConcurrentRuns, _maxConcurrentRuns));
         var acquired = false;
         SemaphoreSlim serverSlots = null;
         DateTime? retryUtc = null;
@@ -188,23 +207,21 @@ public sealed class JobRunDispatcher
         return _serverSlots;
     }
 
-    private static async Task SetBaseUrlAsync(ShellScope scope, HttpContext httpContext)
+    private async Task SetBaseUrlAsync(ShellScope scope, HttpContext httpContext)
     {
         // Links a run creates, such as the links of an email, must point to the site, as when they come from a request.
-        var siteService = scope.ServiceProvider.GetService<ISiteService>();
-        var baseUrl = siteService is null ? null : (await siteService.GetSiteSettingsAsync()).BaseUrl;
-
-        if (string.IsNullOrEmpty(baseUrl) || !Uri.TryCreate(baseUrl, UriKind.Absolute, out var uri))
+        if (scope.ServiceProvider.GetService<ISiteService>() is not { } siteService)
         {
             return;
         }
 
-        httpContext.Request.Scheme = uri.Scheme;
-        httpContext.Request.Host = new HostString(uri.Host, uri.Port);
-
-        if (uri.AbsolutePath.Length > 1)
+        try
         {
-            httpContext.Request.PathBase = uri.AbsolutePath.TrimEnd('/');
+            httpContext.SetBaseUrl((await siteService.GetSiteSettingsAsync()).BaseUrl);
+        }
+        catch (Exception ex) when (!ex.IsFatal())
+        {
+            _logger.LogError(ex, "Error while getting the base url from the site settings of the tenant '{TenantName}'.", _shellSettings.Name);
         }
     }
 }

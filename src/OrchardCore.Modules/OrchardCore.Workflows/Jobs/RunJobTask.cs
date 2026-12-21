@@ -145,6 +145,7 @@ public sealed class RunJobTask : TaskActivity<RunJobTask>, IActivityDescription
             request.Alter = run =>
             {
                 run.Properties[JobWorkflowKeys.WorkflowId] = workflowContext.WorkflowId;
+                run.Properties[JobWorkflowKeys.WorkflowTypeId] = workflowContext.WorkflowType.WorkflowTypeId;
                 run.Properties[JobWorkflowKeys.ActivityId] = activityId;
                 run.Properties[JobWorkflowKeys.WaitForCompletion] = wait;
             };
