@@ -35,25 +35,55 @@ The **Preview** card of the **Robots** settings shows the file exactly as `/robo
 The `robots.txt` file is built by `IRobotsFileService`, which both the `/robots.txt` endpoint and the preview use:
 
 - When an `IStaticFileProvider` serving files at the root of the tenant has a `robots.txt` file, for instance the one of the [Static File Provider](../Tenants/README.md#static-file-provider-feature) feature, it returns that file (`RobotsFile.IsStaticFile` and `RobotsFile.StaticFile`), and the endpoint serves it. Providers with a virtual path base (`IVirtualPathBaseProvider`), like the media, are skipped, since they serve their files under that path.
-- Otherwise it calls every registered `IRobotsProvider`, in the reverse order of their registration, trims the content each one returns, skips the empty ones, and joins them, one per line (`RobotsFile.Content`).
+- Otherwise it builds the file with a `RobotsBuilder`: every `IRobotsHandler` adds groups, rules and sitemaps, in the order of their registration, then the text of every obsolete `IRobotsProvider`, in the reverse order of their registration, is merged in (`RobotsFile.Content`).
 
-`RobotsFile.ReadContentAsync()` returns the text of the file in both cases. The service is scoped, so the endpoint resolves it, and the providers, on each request.
+`RobotsFile.ReadContentAsync()` returns the text of the file in both cases. The service is scoped, so the endpoint resolves it, and the handlers and providers, on each request.
 
-To add lines to the generated file, register an `IRobotsProvider`. Since the providers registered last come first in the file, make the content of a provider stand on its own, such as a whole `User-agent` group or `Sitemap` lines, instead of rules that belong to the group of another provider:
+#### The Builder
+
+A `RobotsBuilder` holds one `RobotsGroup` per user agent, the sitemap addresses and comments, so that several features can add rules to the same group:
+
+- `ForUserAgent("Googlebot")` returns the group of a user agent, and creates it the first time. `ForAllUserAgents()` returns the `*` group, which applies to every robot without a group of its own.
+- `Allow(path)`, `Disallow(path)` and `AddRule(name, value)` add rules to a group, and `AddComment(text)` a comment. A rule that the group already has is not added twice.
+- `AddSitemap(url)` adds the absolute address of a sitemap, once.
+- `Parse(text)` merges text written in the `robots.txt` format: the rules following `User-agent` lines go to the groups of these user agents, the rules written before any `User-agent` line go to the `*` group, `Sitemap` lines go to the sitemaps. Like the parser of Google, a line without a `:` separator is read as a rule when it has a name and a value separated by spaces, such as `Disallow /private`, and is skipped otherwise. Rules following a `User-agent` line without a value apply to no robot, and are skipped. The **Additional rules** of the settings are read this way. Robots combine the groups of the same user agent, so merging them keeps the meaning of the rules.
+- `Build()` writes the comments, then the groups in the order they were created, separated by an empty line, then the sitemaps. Lines end with a line feed.
+
+The settings of the **Robots** page are added by the `SiteSettingsRobotsHandler` of the SEO module, and the sitemaps by the `SitemapsRobotsHandler` of the [Sitemaps](../Sitemaps/README.md) module. With the default settings and a sitemap, the file is:
+
+```text
+User-agent: *
+Disallow: /Admin
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+#### Adding Rules
+
+To add rules to the generated file, register an `IRobotsHandler`:
 
 ```csharp
-public sealed class MyRobotsProvider : IRobotsProvider
+public sealed class MyRobotsHandler : IRobotsHandler
 {
-    public Task<string> GetContentAsync()
-        => Task.FromResult("User-agent: ExampleBot" + Environment.NewLine + "Disallow: /");
+    public Task BuildAsync(RobotsBuilder builder)
+    {
+        // Adds a rule to the group that applies to every robot.
+        builder.ForAllUserAgents().Disallow("/private/");
+
+        // Keeps a robot out of the whole site.
+        builder.ForUserAgent("ExampleBot").Disallow("/");
+
+        return Task.CompletedTask;
+    }
 }
 ```
 
 ```csharp
-services.AddTransient<IRobotsProvider, MyRobotsProvider>();
+services.AddTransient<IRobotsHandler, MyRobotsHandler>();
 ```
 
-The settings of the **Robots** page are written by the `SiteSettingsRobotsProvider` of the SEO module, and the sitemaps by the `SitemapsRobotsProvider` of the [Sitemaps](../Sitemaps/README.md) module.
+!!! warning
+    `IRobotsProvider`, which returns text written in the `robots.txt` format, is obsolete and will be removed in a future version. The text of the registered providers is still merged into the groups with `RobotsBuilder.Parse()`, after the handlers. Implement `IRobotsHandler` instead: a provider returning `Disallow: /private/` becomes a handler calling `builder.ForAllUserAgents().Disallow("/private/")`.
 
 ## Recipe Configuration
 

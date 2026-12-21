@@ -105,9 +105,9 @@ Search engine robots read `https://your-site/robots.txt` to learn what they may 
 
 | Setting | What it does |
 | --- | --- |
-| **Add a rule to allow all web robots.** | Adds `User-agent: *`, so the rules apply to every robot. |
+| **Add a rule to allow all web robots.** | Adds the `User-agent: *` group, which applies to every robot. The admin rule below, and the **Additional rules** typed before any `User-agent` line, are written in this group even when this box is unchecked. |
 | **Add a rule to disallow web robots to the admin routes.** | Adds `Disallow: /Admin` (or your admin address), so robots don't visit the admin. |
-| **Additional rules** | Any other lines to add, typed exactly as they should appear in the file. |
+| **Additional rules** | Any other rules, written as they appear in a `robots.txt` file. Rules typed before any `User-agent` line apply to every robot, and are added under `User-agent: *`. A `User-agent` line starts the rules of that robot, and `Sitemap` lines are listed at the end of the file. A rule that the file already has isn't repeated. |
 | **Include all sitemaps.** | Shown when the **Sitemaps** feature is on. Adds the address of each sitemap, so robots find them. See [Sitemaps](../search/sitemaps.md). |
 
 The **Preview** card, below the settings, shows the file built from these settings, with what other features add to it, such as the sitemaps. Click **Open robots.txt** to open the file in a new tab. The preview shows the saved settings: click **Save** to see a change in it.

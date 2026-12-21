@@ -1,11 +1,11 @@
-using System.Text;
 using OrchardCore.Modules.FileProviders;
 
 namespace OrchardCore.Seo.Services;
 
 /// <summary>
 /// The default <see cref="IRobotsFileService"/>, which serves the static <c>robots.txt</c> file of the tenant when there
-/// is one, and otherwise joins the content of the <see cref="IRobotsProvider"/> services.
+/// is one, and otherwise builds the file from the <see cref="IRobotsHandler"/> and <see cref="IRobotsProvider"/>
+/// services.
 /// </summary>
 /// <remarks>
 /// The static file is looked up in every <see cref="IStaticFileProvider"/> that serves its files at the root of the
@@ -15,18 +15,26 @@ namespace OrchardCore.Seo.Services;
 public sealed class RobotsFileService : IRobotsFileService
 {
     private readonly IEnumerable<IStaticFileProvider> _staticFileProviders;
+    private readonly IEnumerable<IRobotsHandler> _robotsHandlers;
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
     private readonly IEnumerable<IRobotsProvider> _robotsProviders;
+#pragma warning restore CS0618
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RobotsFileService"/> class.
     /// </summary>
     /// <param name="staticFileProviders">The providers of the static files of the tenant.</param>
-    /// <param name="robotsProviders">The services contributing to the generated content.</param>
+    /// <param name="robotsHandlers">The services adding groups, rules and sitemaps to the generated file.</param>
+    /// <param name="robotsProviders">The obsolete services adding text to the generated file.</param>
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
     public RobotsFileService(
         IEnumerable<IStaticFileProvider> staticFileProviders,
+        IEnumerable<IRobotsHandler> robotsHandlers,
         IEnumerable<IRobotsProvider> robotsProviders)
+#pragma warning restore CS0618
     {
         _staticFileProviders = staticFileProviders;
+        _robotsHandlers = robotsHandlers;
         _robotsProviders = robotsProviders;
     }
 
@@ -49,20 +57,20 @@ public sealed class RobotsFileService : IRobotsFileService
             }
         }
 
-        var content = new StringBuilder();
+        var builder = new RobotsBuilder();
 
-        foreach (var provider in _robotsProviders.Reverse())
+        foreach (var handler in _robotsHandlers)
         {
-            var item = (await provider.GetContentAsync())?.Trim();
-
-            if (string.IsNullOrEmpty(item))
-            {
-                continue;
-            }
-
-            content.AppendLine(item);
+            await handler.BuildAsync(builder);
         }
 
-        return RobotsFile.FromContent(content.ToString());
+#pragma warning disable CS0618 // IRobotsProvider is obsolete, and still supported.
+        foreach (var provider in _robotsProviders.Reverse())
+        {
+            builder.Parse(await provider.GetContentAsync());
+        }
+#pragma warning restore CS0618
+
+        return RobotsFile.FromContent(builder.Build());
     }
 }

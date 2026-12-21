@@ -41,7 +41,7 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<SeoPermissionProvider>();
         services.AddSiteDisplayDriver<RobotsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
-        services.AddTransient<IRobotsProvider, SiteSettingsRobotsProvider>();
+        services.AddTransient<IRobotsHandler, SiteSettingsRobotsHandler>();
         services.AddScoped<IRobotsFileService, RobotsFileService>();
     }
 
