@@ -5,6 +5,7 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Security;
 using System.Text;
+using System.Text.Json;
 using System.Xml.Linq;
 using Xunit;
 
@@ -29,6 +30,41 @@ public sealed class BuildIntegrationTests
         Assert.DoesNotContain("Localization catalog", output);
         Assert.False(File.Exists(Path.Combine(workspace.DirectoryPath, "RazorModule.pot")));
         Assert.False(HasResource(Path.Combine(workspace.DirectoryPath, "bin/Debug/net11.0/RazorModule.dll"), "RazorModule.Localization.pot"));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Build_ExistingModuleCatalog_EmbedsItOnce(bool customPath)
+    {
+        using var workspace = new TestWorkspace();
+        var project = CopyFixture(workspace);
+        var catalog = customPath ? "Catalogs/Custom.pot" : "RazorModule.pot";
+        workspace.Write(catalog, "Catalog content");
+        workspace.Write("Other.pot", "Other content");
+        var arguments = customPath ? new[] { "-p:LocalizationCatalogPath=Catalogs/Custom.pot" } : [];
+
+        await BuildAsync(project, arguments);
+        var assembly = Path.Combine(workspace.DirectoryPath, "bin/Debug/net11.0/RazorModule.dll");
+        using var stream = File.OpenRead(assembly);
+        using var pe = new PEReader(stream);
+        var metadata = pe.GetMetadataReader();
+        var names = metadata.ManifestResources.Select(metadata.GetManifestResource)
+            .Select(resource => metadata.GetString(resource.Name))
+            .Where(name => name.EndsWith(".pot", StringComparison.Ordinal))
+            .Order(StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(["RazorModule.Localization.pot", "module.asset.Other.pot"], names);
+        Assert.Equal("Catalog content", ReadResource(assembly, "RazorModule.Localization.pot"));
+        Assert.Equal("Other content", ReadResource(assembly, "module.asset.Other.pot"));
+
+        var items = await RequireSuccessAsync(["msbuild", project, "-t:Build", "-getItem:ModuleAssetFiles", "--nologo", .. arguments]);
+        using var document = JsonDocument.Parse(items);
+        var assets = document.RootElement.GetProperty("Items").GetProperty("ModuleAssetFiles")
+            .EnumerateArray().Select(item => item.GetProperty("FullPath").GetString()).ToArray();
+        Assert.DoesNotContain(Path.Combine(workspace.DirectoryPath, catalog.Replace('/', Path.DirectorySeparatorChar)), assets);
+        Assert.Contains(Path.Combine(workspace.DirectoryPath, "Other.pot"), assets);
     }
 
     [Fact]

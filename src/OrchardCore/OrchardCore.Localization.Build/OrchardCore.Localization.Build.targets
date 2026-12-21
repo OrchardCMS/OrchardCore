@@ -120,13 +120,27 @@
     <CallTarget Targets="_OrchardCoreUpdateLocalizationCatalogCore" Condition="'$(_LocalizationPrimaryTargetFramework)' == 'true'" />
   </Target>
 
+  <!-- Do not advertise the catalog as a module asset: it is embedded under a different manifest resource name. -->
+  <Target Name="_OrchardCoreRemoveLocalizationCatalogFromModuleAssets"
+          BeforeTargets="OrchardCoreEmbedModuleAssets"
+          DependsOnTargets="_OrchardCoreLocalizationCatalogProperties"
+          Condition="'$(GenerateLocalizationCatalog)' == 'true' and '$(TargetFramework)' != ''">
+    <ItemGroup>
+      <_LocalizationModuleCatalogResource Include="$(LocalizationCatalogPath)" />
+      <EmbeddedResource Remove="@(_LocalizationModuleCatalogResource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
+  </Target>
+
   <!-- Embeds the checked-in template, when the project has one, as the <AssemblyName>.Localization.pot manifest resource. -->
   <Target Name="OrchardCoreEmbedLocalizationCatalog"
           BeforeTargets="AssignTargetPaths"
           DependsOnTargets="_OrchardCoreLocalizationCatalogProperties;_OrchardCoreUpdateLocalizationCatalogOnBuild"
           Condition="'$(GenerateLocalizationCatalog)' == 'true' and '$(TargetFramework)' != ''">
+    <ItemGroup>
+      <_LocalizationCatalogResource Include="$(LocalizationCatalogPath)" />
+      <EmbeddedResource Remove="@(_LocalizationCatalogResource)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
     <ItemGroup Condition="Exists('$(LocalizationCatalogPath)')">
-      <EmbeddedResource Remove="$(LocalizationCatalogPath)" />
       <EmbeddedResource Include="$(LocalizationCatalogPath)" LogicalName="$(AssemblyName).Localization.pot" WithCulture="false" />
       <LocalizationCatalog Include="$(LocalizationCatalogPath)" AssemblyName="$(AssemblyName)" LogicalName="$(AssemblyName).Localization.pot" TargetFramework="$(TargetFramework)" />
     </ItemGroup>
