@@ -11,7 +11,6 @@ public class SiteSettings : DocumentEntity, ISite
     private static readonly object _missing = new();
     private readonly ConcurrentDictionary<string, object> _cache = new();
 
-    public string BaseUrl { get; set; }
     public string Calendar { get; set; }
     public int MaxPagedCount { get; set; }
     public int MaxPageSize { get; set; }
@@ -23,10 +22,14 @@ public class SiteSettings : DocumentEntity, ISite
     public string PageTitleFormat { get; set; }
     public string SuperUser { get; set; }
     public bool UseCdn { get; set; }
-    public string CdnBaseUrl { get; set; }
     public RouteValueDictionary HomeRoute { get; set; } = [];
     public bool AppendVersion { get; set; } = true;
     public CacheMode CacheMode { get; set; }
+
+    // The base URLs are stored as they are, never parsed, so that values set by recipes, deployments or older
+    // versions keep loading. The editor validates them, and an invalid CDN base URL is ignored when rendering resources.
+    public string BaseUrl { get; set; }
+    public string CdnBaseUrl { get; set; }
 
     public T As<T>() where T : new()
         => GetOrCreate<T>();
