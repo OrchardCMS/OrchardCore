@@ -19,7 +19,7 @@ public class TitlePartViewModelTests
     [InlineData(null, null, null)]
     [InlineData("", "", null)]
     [InlineData("   ", "\t", null)]
-    // The default name, which the content type stores when the settings of the part are saved, isn't a rename.
+    // The default name, which a content type can store, isn't a rename.
     [InlineData("Title", null, null)]
     [InlineData(null, "Title", null)]
     [InlineData("Title", "Title", null)]

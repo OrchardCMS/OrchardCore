@@ -22,7 +22,7 @@ public class TitlePartEditorTests
         using var context = new SiteContext();
         await context.InitializeAsync();
 
-        // Saving the settings of the part in the content type editor stores its current display name.
+        // A content type can store a copy of the default name of the part.
         await AlterArticleTitlePartAsync(context, typePartDisplayName: "Title", partDisplayName: null);
 
         Assert.Equal("Title", await GetTitleLabelAsync(context));
@@ -60,6 +60,49 @@ public class TitlePartEditorTests
         await AlterArticleTitlePartAsync(context, typePartDisplayName: "   ", partDisplayName: " ");
 
         Assert.Equal("Title", await GetTitleLabelAsync(context));
+    }
+
+    [Fact]
+    public async Task Edit_RenamedAfterSavingTheContentTypeSettings_LabelsTheInputWithTheLastDisplayName()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        await RenameTitlePartAsync(context, "Subject");
+        await SaveArticleTitlePartSettingsAsync(context);
+        await RenameTitlePartAsync(context, "Headline");
+
+        Assert.Equal("Headline", await GetTitleLabelAsync(context));
+    }
+
+    private static Task RenameTitlePartAsync(SiteContext context, string displayName)
+        => context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>()
+            .AlterPartDefinitionAsync("TitlePart", part => part.WithDisplayName(displayName)));
+
+    // Saves the settings of the part in the content type editor, with the antiforgery token of its page.
+    private static async Task SaveArticleTitlePartSettingsAsync(SiteContext context)
+    {
+        const string url = "Admin/ContentTypes/Article/ContentParts/TitlePart/Edit";
+
+        using var page = await context.Client.GetAsync(url, TestContext.Current.CancellationToken);
+        page.EnsureSuccessStatusCode();
+
+        using var document = new HtmlParser().ParseDocument(await page.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+
+        using var request = new HttpRequestMessage(HttpMethod.Post, url)
+        {
+            Content = new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["__RequestVerificationToken"] = document.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value"),
+                ["submit.Save"] = "Save",
+            }),
+        };
+        request.Headers.Add("Cookie", string.Join("; ", page.Headers.GetValues("Set-Cookie").Select(cookie => cookie.Split(';')[0])));
+
+        using var response = await context.Client.SendAsync(request, TestContext.Current.CancellationToken);
+
+        // The editor redirects to the content type once the settings are saved.
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
     }
 
     private static Task AlterArticleTitlePartAsync(SiteContext context, string typePartDisplayName, string partDisplayName)

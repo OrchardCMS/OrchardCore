@@ -28,8 +28,8 @@ public class TitlePartViewModel
     /// or <see langword="null"/> when neither renames it.
     /// </summary>
     /// <remarks>
-    /// A name that is blank or equal to the default one, which is stored on the content type when the settings
-    /// of the part are saved, doesn't rename the part.
+    /// A name that is blank or equal to the default one, which a content type may store, doesn't rename
+    /// the part.
     /// </remarks>
     public string GetCustomDisplayName()
     {
@@ -40,7 +40,7 @@ public class TitlePartViewModel
 
         // "Title" for every TitlePart: a named part changes the name of the type part definition, not
         // PartDefinition.Name, which stays "TitlePart". It is the name ContentPartDefinition.DisplayName() falls back to,
-        // and so the one that saving the part's settings on a content type stores there while the part isn't renamed.
+        // and content types can store a copy of it, made when the settings of the part were saved on the type.
         var defaultDisplayName = TypePartDefinition.PartDefinition.Name.TrimEndString("Part");
 
         var displayName = TypePartDefinition.GetSettings<ContentTypePartSettings>().DisplayName;
@@ -50,8 +50,8 @@ public class TitlePartViewModel
             return displayName;
         }
 
-        // The content type doesn't rename the part, but it may still store "Title" from a save made before the part was
-        // renamed under Content Parts, so the part's own display name decides.
+        // The content type doesn't rename the part, but it may store "Title" from before the part was renamed,
+        // so the part's own display name decides.
         displayName = TypePartDefinition.PartDefinition.GetSettings<ContentPartSettings>().DisplayName;
 
         return IsCustom(displayName) ? displayName : null;
