@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentLocalization.Indexes;
+using OrchardCore.Data.Migration;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
-using OrchardCore.Environment.Shell.Scope;
 using YesSql;
 
 namespace OrchardCore.ContentLocalization.Handlers;
@@ -12,14 +12,21 @@ namespace OrchardCore.ContentLocalization.Handlers;
 /// <see cref="LocalizationSetIndex"/> record for every content item.
 /// </summary>
 /// <remarks>
-/// When the feature is installed, its index table is only created by the migrations that run after this event, and
-/// the migration indexes the existing content items instead.
+/// When the feature is installed, or was disabled while the site was upgraded, its index table is only created by the
+/// migrations that run after this event, and the migration indexes the existing content items instead.
 /// </remarks>
 internal sealed class LocalizationSetIndexFeatureEventHandler : FeatureEventHandler
 {
     private const string FeatureId = "OrchardCore.ContentLocalization";
 
+    private readonly IServiceProvider _serviceProvider;
+
     private bool _installed;
+
+    public LocalizationSetIndexFeatureEventHandler(IServiceProvider serviceProvider)
+    {
+        _serviceProvider = serviceProvider;
+    }
 
     public override Task InstalledAsync(IFeatureInfo feature)
     {
@@ -31,13 +38,20 @@ internal sealed class LocalizationSetIndexFeatureEventHandler : FeatureEventHand
         return Task.CompletedTask;
     }
 
-    public override Task EnabledAsync(IFeatureInfo feature)
+    public override async Task EnabledAsync(IFeatureInfo feature)
     {
         if (feature.Id != FeatureId || _installed)
         {
-            return Task.CompletedTask;
+            return;
         }
 
-        return LocalizationSetIndexBackfill.RunAsync(ShellScope.Services.GetRequiredService<ISession>());
+        // The services are resolved lazily, as the handler is also created for the events of the other features.
+        var featuresToUpdate = await _serviceProvider.GetRequiredService<IDataMigrationManager>().GetFeaturesThatNeedUpdateAsync();
+        if (featuresToUpdate.Contains(FeatureId))
+        {
+            return;
+        }
+
+        await LocalizationSetIndexBackfill.RunAsync(_serviceProvider.GetRequiredService<ISession>());
     }
 }

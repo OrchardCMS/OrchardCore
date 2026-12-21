@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
@@ -233,6 +232,9 @@ public sealed class AdminController : Controller, IUpdateModel
         var grouping = groupingService.GetSelection(ContentsAdminList.Name);
         if (grouping.Provider is IContentsAdminListGroupingProvider groupingProvider)
         {
+            // The sort of the filter is otherwise only mapped to the options when their editor is built.
+            options.FilterResult.MapTo(options);
+
             query = groupingProvider.OrderByGroup(query).ThenByContentsOrder(options.OrderBy);
         }
 
@@ -242,7 +244,6 @@ public sealed class AdminController : Controller, IUpdateModel
 
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
-
         options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
 
         var pager = new Pager(pagerParameters, pagerOptions.Value);
@@ -257,6 +258,7 @@ public sealed class AdminController : Controller, IUpdateModel
         var pageOfContentItems = await query.Skip(pager.GetStartIndex())
             .Take(pager.PageSize)
             .ListAsync(_contentManager);
+
         var contentItemsCount = pageOfContentItems.Count();
 
         // The items aren't counted when a maximum is set, but no item comes after a page that isn't full,
@@ -328,10 +330,11 @@ public sealed class AdminController : Controller, IUpdateModel
     [HttpPost]
     [ActionName(nameof(List))]
     [FormValueRequired("submit.Filter")]
-    public async Task<ActionResult> ListFilterPOST(ContentOptionsViewModel options)
+    public async Task<ActionResult> ListFilterPOST(ContentOptionsViewModel options, [FromServices] IAdminListGroupingService groupingService)
     {
-        var grouping = HttpContext.RequestServices.GetRequiredService<IAdminListGroupingService>().GetSelection(ContentsAdminList.Name);
+        var grouping = groupingService.GetSelection(ContentsAdminList.Name);
         options.RouteValues[AdminListGroupingSelection.QueryKey] = grouping.Name;
+
         // When the user has typed something into the search input no further evaluation of the form post is required.
         if (!string.Equals(options.SearchText, options.OriginalSearchText, StringComparison.OrdinalIgnoreCase))
         {

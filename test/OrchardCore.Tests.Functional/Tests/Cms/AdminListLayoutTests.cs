@@ -75,6 +75,10 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
         await Assertions.Expect(rows).ToHaveCountAsync(5);
         await Assertions.Expect(headers).ToHaveCountAsync(2);
         Assert.Equal(0, await headers.Locator("input[type='checkbox']").CountAsync());
+
+        // The items keep the selected sort within their group.
+        string[] titles = [$"{prefix} Article 0", $"{prefix} Article 1", $"{prefix} Article 2", $"{prefix} Page 0", $"{prefix} Page 1"];
+        await Assertions.Expect(rows).ToContainTextAsync(titles);
         var continuedKey = await headers.Last.GetAttributeAsync("data-admin-list-group-header");
 
         await page.Locator("a[href*='pagenum=2']").Last.ClickAsync();

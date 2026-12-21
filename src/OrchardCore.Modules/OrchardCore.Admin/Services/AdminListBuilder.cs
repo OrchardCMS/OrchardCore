@@ -129,7 +129,7 @@ internal sealed class AdminListBuilder
                     row.Properties["AdminListGroupKey"] = group.Key;
                     if (i == 0)
                     {
-                        row.Properties["AdminListGroupHeader"] = await _shapeFactory.CreateAsync("AdminListGroupHeader", Arguments.From(new
+                        row.Properties["AdminListGroupHeader"] = await _shapeFactory.CreateAsync(AdminListConstants.GroupHeaderShapeType, Arguments.From(new
                         {
                             ListName = name,
                             ListLayout = layout.ToString(),
@@ -154,7 +154,7 @@ internal sealed class AdminListBuilder
         properties["ShowLayoutSelector"] = showLayoutSelector && hasColumns;
         if (selection?.Providers.Count > 0)
         {
-            properties["GroupingSelector"] = await _shapeFactory.CreateAsync("AdminListGroupingSelector", Arguments.From(new
+            properties["GroupingSelector"] = await _shapeFactory.CreateAsync(AdminListConstants.GroupingSelectorShapeType, Arguments.From(new
             {
                 ListName = name,
                 Selection = selection,

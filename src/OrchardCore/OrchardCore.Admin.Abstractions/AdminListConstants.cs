@@ -36,6 +36,16 @@ public static class AdminListConstants
     public const string LayoutSelectorShapeType = "AdminListLayoutSelector";
 
     /// <summary>
+    /// The shape type rendering the groupings a user can apply to a list.
+    /// </summary>
+    public const string GroupingSelectorShapeType = "AdminListGroupingSelector";
+
+    /// <summary>
+    /// The shape type rendering the heading of a group of rows.
+    /// </summary>
+    public const string GroupHeaderShapeType = "AdminListGroupHeader";
+
+    /// <summary>
     /// The name of the property every part of a list carries, so a template can be overridden for one list.
     /// </summary>
     public const string ListNameProperty = "ListName";

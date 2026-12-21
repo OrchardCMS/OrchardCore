@@ -20,12 +20,12 @@ internal sealed class CategoryGroupingProvider : IAdminListGroupingProvider
 
     public Task<IReadOnlyList<AdminListGroup>> GroupAsync(IEnumerable source, CancellationToken cancellationToken = default)
         => Task.FromResult<IReadOnlyList<AdminListGroup>>(source.Cast<ContentTypeEntry>()
-            .GroupBy(item => item.TypeDefinition.GetSettings<ContentTypeSettings>().Category ?? string.Empty, StringComparer.Ordinal)
+            .GroupBy(item => item.TypeDefinition.GetSettings<ContentTypeSettings>().Category?.Trim() ?? string.Empty, StringComparer.Ordinal)
             .OrderBy(group => group.Key, StringComparer.CurrentCultureIgnoreCase)
             .Select(group => new AdminListGroup
             {
                 Key = group.Key,
-                Title = string.IsNullOrWhiteSpace(group.Key) ? S["Uncategorized"].Value : group.Key,
+                Title = string.IsNullOrEmpty(group.Key) ? S["Uncategorized"].Value : group.Key,
                 Source = group.ToArray(),
             }).ToArray());
 }

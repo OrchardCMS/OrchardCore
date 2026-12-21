@@ -12,6 +12,7 @@ using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents;
 using OrchardCore.Contents.Services;
 using OrchardCore.Contents.ViewModels;
+using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.ModelBinding;
 using YesSql;
 using YesSql.Filters.Query;
@@ -146,12 +147,31 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     public async Task FeatureEventHandler_FeatureInstalled_LeavesIndexingToMigration()
     {
         var feature = Mock.Of<global::OrchardCore.Environment.Extensions.Features.IFeatureInfo>(info => info.Id == "OrchardCore.ContentLocalization");
-        var handler = new global::OrchardCore.ContentLocalization.Handlers.LocalizationSetIndexFeatureEventHandler();
+        using var services = new ServiceCollection().BuildServiceProvider();
+        var handler = new global::OrchardCore.ContentLocalization.Handlers.LocalizationSetIndexFeatureEventHandler(services);
 
         await handler.InstalledAsync(feature);
 
-        // Indexing would resolve the session of the current shell scope, which doesn't exist here.
+        // Indexing would resolve the session, which isn't registered here.
         await handler.EnabledAsync(feature);
+    }
+
+    [Fact]
+    public async Task FeatureEventHandler_MigrationPending_LeavesIndexingToMigration()
+    {
+        var feature = Mock.Of<global::OrchardCore.Environment.Extensions.Features.IFeatureInfo>(info => info.Id == "OrchardCore.ContentLocalization");
+        var migrationManager = new Mock<IDataMigrationManager>();
+        migrationManager
+            .Setup(manager => manager.GetFeaturesThatNeedUpdateAsync())
+            .Returns(Task.FromResult<IEnumerable<string>>(["OrchardCore.ContentLocalization"]));
+        using var services = new ServiceCollection().AddSingleton(migrationManager.Object).BuildServiceProvider();
+        var handler = new global::OrchardCore.ContentLocalization.Handlers.LocalizationSetIndexFeatureEventHandler(services);
+
+        // The feature is enabled again after an upgrade, so it isn't installed. Indexing would resolve the session, which
+        // isn't registered here.
+        await handler.EnabledAsync(feature);
+
+        migrationManager.Verify(manager => manager.GetFeaturesThatNeedUpdateAsync(), Times.Once());
     }
 
     private async Task SaveAsync(params (string Name, string Set, string Culture)[] items)
@@ -174,6 +194,7 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     private static IContentsAdminListGroupingProvider GetProvider(IServiceProvider services)
         => Assert.IsAssignableFrom<IContentsAdminListGroupingProvider>(
             Assert.Single(services.GetKeyedServices<IAdminListGroupingProvider>(new AdminListGroupingProviderKey("Contents"))));
+
     private static ServiceProvider CreateServices(YesSql.ISession session)
     {
         var services = new ServiceCollection().AddLogging().AddLocalization().AddSingleton(session);

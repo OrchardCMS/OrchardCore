@@ -84,7 +84,7 @@ Use grouping to keep related content rows together under a shared heading.
 
 ![The Content Items list grouped by content type](images/group-content-items.webp)
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. Click **Group** above the rows.
 3. Choose **Content type** to put items of the same type together, or **Localization set** to put translations together when **Content Localization** is enabled.
 

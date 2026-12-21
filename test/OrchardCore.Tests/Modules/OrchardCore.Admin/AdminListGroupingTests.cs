@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.Admin.Services;
 
@@ -15,12 +16,12 @@ public sealed class AdminListGroupingTests
     {
         using var services = new ServiceCollection().AddAdminListGroupingProvider<TestProvider>("Contents").BuildServiceProvider();
         var http = new DefaultHttpContext();
-        http.Request.Headers.Cookie = $"{AdminListGroupingService.CookieName}=Contents:Category";
+        http.Request.Headers.Cookie = $"{AdminCookieOptions.DefaultListGrouping}=Contents:Category";
         var accessor = new HttpContextAccessor { HttpContext = http };
-        Assert.Equal("Category", new AdminListGroupingService(services, accessor).GetSelection("Contents").Name);
+        Assert.Equal("Category", CreateService(services, accessor).GetSelection("Contents").Name);
 
         http.Request.QueryString = new QueryString("?groupBy=None");
-        Assert.Null(new AdminListGroupingService(services, accessor).GetSelection("Contents").Provider);
+        Assert.Null(CreateService(services, accessor).GetSelection("Contents").Provider);
         Assert.Contains("Contents%3ANone", http.Response.Headers.SetCookie.ToString(), StringComparison.Ordinal);
     }
 
@@ -33,7 +34,7 @@ public sealed class AdminListGroupingTests
         using var services = new ServiceCollection().AddAdminListGroupingProvider<TestProvider>("Contents").BuildServiceProvider();
         var http = new DefaultHttpContext();
         http.Request.QueryString = new QueryString(query);
-        var resolver = new AdminListGroupingService(services, new HttpContextAccessor { HttpContext = http });
+        var resolver = CreateService(services, new HttpContextAccessor { HttpContext = http });
         Assert.Null(resolver.GetSelection("Contents").Provider);
         Assert.Empty(resolver.GetSelection("Other").Providers);
     }
@@ -49,7 +50,7 @@ public sealed class AdminListGroupingTests
         http.Request.PathBase = "/tenant";
         http.Request.Path = "/Admin/Contents/ContentItems";
         http.Request.QueryString = new QueryString($"?q=type%3AArticle&layout=Grid&{pageKey}=4&pageSize=5");
-        var resolver = new AdminListGroupingService(services, new HttpContextAccessor { HttpContext = http });
+        var resolver = CreateService(services, new HttpContextAccessor { HttpContext = http });
         var url = resolver.GetUrl("Contents", "Category");
         var query = QueryHelpers.ParseQuery(url[url.IndexOf('?')..]);
         Assert.StartsWith("/tenant/Admin/Contents/ContentItems?", url, StringComparison.Ordinal);
@@ -61,13 +62,27 @@ public sealed class AdminListGroupingTests
     }
 
     [Fact]
+    public void Selection_ConfiguredCookieName_ReadsAndWritesConfiguredCookie()
+    {
+        using var services = new ServiceCollection().AddAdminListGroupingProvider<TestProvider>("Contents").BuildServiceProvider();
+        var http = new DefaultHttpContext();
+        http.Request.Headers.Cookie = "custom_grouping=Contents:Category";
+        var accessor = new HttpContextAccessor { HttpContext = http };
+        Assert.Equal("Category", CreateService(services, accessor, "custom_grouping").GetSelection("Contents").Name);
+
+        http.Request.QueryString = new QueryString("?groupBy=None");
+        CreateService(services, accessor, "custom_grouping").GetSelection("Contents");
+        Assert.StartsWith("custom_grouping=", http.Response.Headers.SetCookie.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Selection_DuplicateIdentifiers_Throws()
     {
         using var services = new ServiceCollection()
             .AddAdminListGroupingProvider<TestProvider>("Contents")
             .AddAdminListGroupingProvider<DuplicateProvider>("Contents")
             .BuildServiceProvider();
-        var resolver = new AdminListGroupingService(services, new HttpContextAccessor());
+        var resolver = CreateService(services, new HttpContextAccessor());
         Assert.Throws<InvalidOperationException>(() => resolver.GetSelection("Contents"));
     }
 
@@ -80,7 +95,7 @@ public sealed class AdminListGroupingTests
             .BuildServiceProvider();
         var http = new DefaultHttpContext();
         http.Request.QueryString = new("?groupBy=Category");
-        var resolver = new AdminListGroupingService(services, new HttpContextAccessor { HttpContext = http });
+        var resolver = CreateService(services, new HttpContextAccessor { HttpContext = http });
         resolver.GetSelection("First");
         resolver.GetSelection("Second");
 
@@ -88,6 +103,10 @@ public sealed class AdminListGroupingTests
         Assert.Contains("First%3ACategory", cookie, StringComparison.Ordinal);
         Assert.Contains("Second%3ACategory", cookie, StringComparison.Ordinal);
     }
+
+    private static AdminListGroupingService CreateService(
+        IServiceProvider services, IHttpContextAccessor accessor, string cookieName = AdminCookieOptions.DefaultListGrouping)
+        => new(services, accessor, Options.Create(new AdminCookieOptions { ListGrouping = cookieName }));
 
     private sealed class TestProvider : IAdminListGroupingProvider
     {

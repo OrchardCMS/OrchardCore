@@ -1,21 +1,23 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
 namespace OrchardCore.Admin.Services;
 
 internal sealed class AdminListGroupingService : IAdminListGroupingService
 {
-    internal const string CookieName = "orchardcore_admin_list_grouping";
     private readonly IServiceProvider _services;
     private readonly IHttpContextAccessor _accessor;
+    private readonly string _cookieName;
     private readonly Dictionary<string, AdminListGroupingSelection> _selections = new(StringComparer.Ordinal);
     private Dictionary<string, string> _preferences;
 
-    public AdminListGroupingService(IServiceProvider services, IHttpContextAccessor accessor)
+    public AdminListGroupingService(IServiceProvider services, IHttpContextAccessor accessor, IOptions<AdminCookieOptions> cookieOptions)
     {
         _services = services;
         _accessor = accessor;
+        _cookieName = cookieOptions.Value.ListGrouping;
     }
 
     public AdminListGroupingSelection GetSelection(string listName)
@@ -37,7 +39,7 @@ internal sealed class AdminListGroupingService : IAdminListGroupingService
         }
 
         var context = _accessor.HttpContext;
-        var entries = _preferences ??= ReadPreferences(context?.Request.Cookies[CookieName]);
+        var entries = _preferences ??= ReadPreferences(context?.Request.Cookies[_cookieName]);
         var hasQuery = context?.Request.Query.ContainsKey(AdminListGroupingSelection.QueryKey) == true;
         var requested = hasQuery
             ? context.Request.Query[AdminListGroupingSelection.QueryKey].ToString()
@@ -55,7 +57,7 @@ internal sealed class AdminListGroupingService : IAdminListGroupingService
             }
 
             entries[listName] = selection.Name;
-            context.Response.Cookies.Append(CookieName, string.Join('|', entries.Select(entry => $"{entry.Key}:{entry.Value}")), new CookieOptions
+            context.Response.Cookies.Append(_cookieName, string.Join('|', entries.Select(entry => $"{entry.Key}:{entry.Value}")), new CookieOptions
             {
                 HttpOnly = true,
                 IsEssential = true,

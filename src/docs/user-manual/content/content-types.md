@@ -36,7 +36,7 @@ Each row has these buttons:
 
 ## Group content types by category
 
-1. Open **Design → Content Definition → Content Types**.
+1. Open **Design → Content definition → Content types**.
 2. Click **Group** above the rows.
 3. Choose **Category**.
 

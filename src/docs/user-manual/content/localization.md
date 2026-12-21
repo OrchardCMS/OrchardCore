@@ -73,7 +73,7 @@ In **Content → Content Items**, use the **Culture** drop-down to show the item
 
 ## See translations together
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. Click **Group** above the rows.
 3. Choose **Localization set**.
 

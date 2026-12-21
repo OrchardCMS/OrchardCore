@@ -113,6 +113,7 @@ public sealed class Migrations : DataMigration
 
         return 5;
     }
+
     private async Task CreateLocalizationSetIndexAsync()
     {
         await SchemaBuilder.CreateMapIndexTableAsync<LocalizationSetIndex>(table => table

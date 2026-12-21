@@ -15,8 +15,19 @@ public sealed class AdminCookieOptions
     public const string DefaultListLayout = "orchardcore_admin_list_layout";
 
     /// <summary>
+    /// The default name of the cookie holding the groupings a user picked for the admin lists.
+    /// </summary>
+    public const string DefaultListGrouping = "orchardcore_admin_list_grouping";
+
+    /// <summary>
     /// Gets or sets the name of the cookie holding the layouts a user picked for the admin lists.
     /// Defaults to <c>orchardcore_admin_list_layout</c>.
     /// </summary>
     public string ListLayout { get; set; }
+
+    /// <summary>
+    /// Gets or sets the name of the cookie holding the groupings a user picked for the admin lists.
+    /// Defaults to <c>orchardcore_admin_list_grouping</c>.
+    /// </summary>
+    public string ListGrouping { get; set; }
 }
