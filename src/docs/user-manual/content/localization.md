@@ -113,7 +113,7 @@ With the **Localized Content Item Sitemaps** feature on, content item sitemaps l
 
 ## Translate names shown in the admin
 
-**Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
+**Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types and of their parts, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
 
 1. Open **Settings → Localization → Dynamic translations**.
 2. Pick the **Culture** to translate into.

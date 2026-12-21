@@ -2,7 +2,7 @@
 
 This module provides a database-backed localization system for translating dynamic content that cannot be handled by static PO files, such as:
 
-- Content Type and Content Field display names
+- Content Type, Content Part and Content Field display names
 - Permission descriptions that are not translated with PO files, and permission categories
 - Any custom dynamic strings via `ILocalizationDataProvider`
 
@@ -99,10 +99,10 @@ Admin menu providers, including content-type admin menu nodes, require both `Orc
 
 ### Content Type Provider
 
-Provides content type display names for translation.
+Provides the display names of content types and of their parts for translation.
 
 - **Context**: `Content Types`
-- **Strings**: Display names of all content types
+- **Strings**: Display names of all content types, and of the parts attached to them
 
 ### Content Field Provider
 
