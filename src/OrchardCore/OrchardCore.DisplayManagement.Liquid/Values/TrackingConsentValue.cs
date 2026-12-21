@@ -55,7 +55,7 @@ internal sealed class TrackingConsentValue : FluidValue
             nameof(ITrackingConsentFeature.IsConsentNeeded) => BooleanValue.Create(feature.IsConsentNeeded),
             "CookieName" => StringValue.Create(GetCookiePolicyOptions(context)?.ConsentCookie?.Name ?? string.Empty),
             "CookieValue" => StringValue.Create(GetCookiePolicyOptions(context)?.ConsentCookieValue ?? string.Empty),
-            _ => NilValue.Instance
+            _ => NilValue.Instance,
         };
     }
 

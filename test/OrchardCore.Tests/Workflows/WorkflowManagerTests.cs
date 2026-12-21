@@ -64,12 +64,12 @@ public class WorkflowManagerTests
                     }),
                 },
                 new() { ActivityId = "2", Name = writeLineTask.Name, Properties = JObject.FromObject(new { Text = new WorkflowExpression<string>("lastResult().toString()") }) },
-                new() { ActivityId = "3", Name = setOutputTask.Name, Properties = JObject.FromObject(new { Value = new WorkflowExpression<string>("lastResult()"), OutputName = "Sum" }) }
+                new() { ActivityId = "3", Name = setOutputTask.Name, Properties = JObject.FromObject(new { Value = new WorkflowExpression<string>("lastResult()"), OutputName = "Sum" }) },
             ],
             Transitions =
             [
                 new() { SourceActivityId = "1", SourceOutcomeName = "Done", DestinationActivityId = "2" },
-                new() { SourceActivityId = "2", SourceOutcomeName = "Done", DestinationActivityId = "3" }
+                new() { SourceActivityId = "2", SourceOutcomeName = "Done", DestinationActivityId = "3" },
             ],
         };
 

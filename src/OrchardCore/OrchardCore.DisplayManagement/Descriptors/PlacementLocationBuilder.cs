@@ -1,3 +1,7 @@
+using System.ComponentModel;
+using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
+
 namespace OrchardCore.DisplayManagement.Descriptors;
 
 /// <summary>
@@ -15,6 +19,10 @@ namespace OrchardCore.DisplayManagement.Descriptors;
 /// <see cref="PlacementLocationBuilder.Zone(string, string)"/> and determines where
 /// the shape appears relative to other shapes in the same zone.
 /// </para>
+/// <para>
+/// A tab or card named by a <see cref="LocalizationSource"/> is shown with its translation, and keeps the untranslated
+/// name as its identifier.
+/// </para>
 /// <example>
 /// <code>
 /// // Place in "Content" zone at position 5.
@@ -22,6 +30,9 @@ namespace OrchardCore.DisplayManagement.Descriptors;
 ///
 /// // Place in "Parameters" zone at position 5, inside the "Settings" tab (tab ordered first).
 /// .Location(l => l.Zone("Parameters", "5").Tab("Settings", "1"))
+///
+/// // The same tab, shown with the translation of its name.
+/// .Location(l => l.Zone("Parameters", "5").Tab(CommonLocalizationSources.Settings, "1"))
 ///
 /// // Full nesting: zone → tab → card → column.
 /// .Location(l => l
@@ -34,17 +45,23 @@ namespace OrchardCore.DisplayManagement.Descriptors;
 /// </remarks>
 public sealed class PlacementLocationBuilder
 {
+    private const string LocalizedNameMessage = "Name tabs and cards with a LocalizationSource instead of a LocalizedString, " +
+        "so that their identifiers stay the same in every culture and their captions are translated when they are rendered.";
+
     private string _zone;
     private string _position;
     private string _tabName;
     private string _tabPosition;
+    private LocalizationSource _tabDisplayName;
     private string _group;
     private string _cardName;
     private string _cardPosition;
+    private LocalizationSource _cardDisplayName;
     private string _columnName;
     private string _columnPosition;
     private string _columnWidth;
     private bool _isLayoutZone;
+    private bool _isDataOwned;
     private PlacementInfo _cachedPlacementInfo;
 
     /// <summary>
@@ -100,6 +117,10 @@ public sealed class PlacementLocationBuilder
     /// <summary>
     /// Groups the shape into a tab. Tabs are the outermost grouping level.
     /// </summary>
+    /// <remarks>
+    /// The tab is shown with its name, untranslated. To translate it, name the tab with a
+    /// <see cref="LocalizationSource"/>, with <see cref="Tab(LocalizationSource, string)"/>.
+    /// </remarks>
     /// <param name="name">The tab name (e.g., <c>"Settings"</c>, <c>"Content"</c>).</param>
     /// <param name="position">
     /// Optional. The position of this tab relative to other tabs.
@@ -110,13 +131,60 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name);
         _tabName = name;
         _tabPosition = position;
+        _tabDisplayName = null;
         _cachedPlacementInfo = null;
         return this;
     }
 
     /// <summary>
+    /// Groups the shape into a tab named by an untranslated source, such as <see cref="CommonLocalizationSources.Settings"/>.
+    /// </summary>
+    /// <remarks>
+    /// The value of the source is the name of the tab, which identifies it in placement rules and in its element id, in
+    /// every culture. The tab is shown with the translation of the source in the current culture, when it is rendered.
+    /// </remarks>
+    /// <param name="name">The source of the tab name.</param>
+    /// <param name="position">
+    /// Optional. The position of this tab relative to other tabs.
+    /// All shapes in the same tab should use the same tab position value.
+    /// </param>
+    public PlacementLocationBuilder Tab(LocalizationSource name, string position = null)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentException.ThrowIfNullOrEmpty(name.Value, nameof(name));
+        _tabName = name.Value;
+        _tabPosition = position;
+        _tabDisplayName = name;
+        _cachedPlacementInfo = null;
+        return this;
+    }
+
+    /// <summary>
+    /// Not supported: name the tab with a <see cref="LocalizationSource"/>, with
+    /// <see cref="Tab(LocalizationSource, string)"/>.
+    /// </summary>
+    /// <remarks>
+    /// A <see cref="LocalizedString"/> converts to its translation implicitly, so without this overload a call such as
+    /// <c>.Tab(S["Settings"])</c> would name the tab with the translation, and its element id and the placement rules
+    /// that name it would change with the culture.
+    /// </remarks>
+    // DO NOT REMOVE.
+    //
+    // This overload is intentionally marked Obsolete(error: true) to block
+    // LocalizedString from binding to Tab(string) via its implicit conversion.
+    // It is a compile-time safeguard, not a deprecated API.
+    [Obsolete(LocalizedNameMessage, error: true)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public PlacementLocationBuilder Tab(LocalizedString name, string position = null)
+        => throw new NotSupportedException(LocalizedNameMessage);
+
+    /// <summary>
     /// Groups the shape into a card.
     /// </summary>
+    /// <remarks>
+    /// The card is shown with its name, untranslated. To translate it, name the card with a
+    /// <see cref="LocalizationSource"/>, with <see cref="Card(LocalizationSource, string)"/>.
+    /// </remarks>
     /// <param name="name">The card name (e.g., <c>"Details"</c>).</param>
     /// <param name="position">
     /// Optional. The position of this card relative to other cards.
@@ -127,6 +195,67 @@ public sealed class PlacementLocationBuilder
         ArgumentException.ThrowIfNullOrEmpty(name);
         _cardName = name;
         _cardPosition = position;
+        _cardDisplayName = null;
+        _cachedPlacementInfo = null;
+        return this;
+    }
+
+    /// <summary>
+    /// Groups the shape into a card named by an untranslated source, such as <see cref="CommonLocalizationSources.General"/>.
+    /// </summary>
+    /// <remarks>
+    /// The value of the source is the name of the card, which identifies it in placement rules and in its element ids,
+    /// in every culture. The card is shown with the translation of the source in the current culture, when it is
+    /// rendered.
+    /// </remarks>
+    /// <param name="name">The source of the card name.</param>
+    /// <param name="position">
+    /// Optional. The position of this card relative to other cards.
+    /// All shapes in the same card should use the same card position value.
+    /// </param>
+    public PlacementLocationBuilder Card(LocalizationSource name, string position = null)
+    {
+        ArgumentNullException.ThrowIfNull(name);
+        ArgumentException.ThrowIfNullOrEmpty(name.Value, nameof(name));
+        _cardName = name.Value;
+        _cardPosition = position;
+        _cardDisplayName = name;
+        _cachedPlacementInfo = null;
+        return this;
+    }
+
+    /// <summary>
+    /// Not supported: name the card with a <see cref="LocalizationSource"/>, with
+    /// <see cref="Card(LocalizationSource, string)"/>.
+    /// </summary>
+    /// <remarks>
+    /// A <see cref="LocalizedString"/> converts to its translation implicitly, so without this overload a call such as
+    /// <c>.Card(S["Details"])</c> would name the card with the translation, and its element ids and the placement rules
+    /// that name it would change with the culture.
+    /// </remarks>
+    // DO NOT REMOVE.
+    //
+    // This overload is intentionally marked Obsolete(error: true) to block
+    // LocalizedString from binding to Card(string) via its implicit conversion.
+    // It is a compile-time safeguard, not a deprecated API.
+    [Obsolete(LocalizedNameMessage, error: true)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public PlacementLocationBuilder Card(LocalizedString name, string position = null)
+        => throw new NotSupportedException(LocalizedNameMessage);
+
+    /// <summary>
+    /// Marks the tab and card names of this location as supplied by data, such as the name of a content type, rather
+    /// than declared by the code.
+    /// </summary>
+    /// <remarks>
+    /// The captions of these names are translated with data localization, under the
+    /// <see cref="TabAndCardNames.DataLocalizationContext"/> context, and a data localization provider should list them.
+    /// A data translation takes precedence over the translation of a <see cref="LocalizationSource"/> that names the same
+    /// group.
+    /// </remarks>
+    public PlacementLocationBuilder AsDataOwned()
+    {
+        _isDataOwned = true;
         _cachedPlacementInfo = null;
         return this;
     }
@@ -172,11 +301,11 @@ public sealed class PlacementLocationBuilder
 
         // Create GroupingMetadata directly without string allocation.
         var tabGrouping = !string.IsNullOrEmpty(_tabName)
-            ? new GroupingMetadata(_tabName, _tabPosition)
+            ? new GroupingMetadata(_tabName, _tabPosition, width: null, _tabDisplayName, _isDataOwned)
             : GroupingMetadata.Empty;
 
         var cardGrouping = !string.IsNullOrEmpty(_cardName)
-            ? new GroupingMetadata(_cardName, _cardPosition)
+            ? new GroupingMetadata(_cardName, _cardPosition, width: null, _cardDisplayName, _isDataOwned)
             : GroupingMetadata.Empty;
 
         var columnGrouping = !string.IsNullOrEmpty(_columnName)

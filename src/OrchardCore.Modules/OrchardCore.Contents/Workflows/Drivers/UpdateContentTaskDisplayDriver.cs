@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Contents.Workflows.Activities;
@@ -13,26 +12,18 @@ namespace OrchardCore.Contents.Workflows.Drivers;
 
 public sealed class UpdateContentTaskDisplayDriver : ContentTaskDisplayDriver<UpdateContentTask, UpdateContentTaskViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     private readonly IContentDefinitionManager _contentDefinitionManager;
 
-    internal readonly IStringLocalizer S;
-
     public UpdateContentTaskDisplayDriver(
-        IContentDefinitionManager contentDefinitionManager,
-        IStringLocalizer<UpdateContentTaskDisplayDriver> stringLocalizer,
-        IStringLocalizerFactory localizerFactory)
+        IContentDefinitionManager contentDefinitionManager)
     {
-        _localizerFactory = localizerFactory;
         _contentDefinitionManager = contentDefinitionManager;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(UpdateContentTask activity, BuildEditorContext context)
     {
         return Initialize<UpdateContentTaskViewModel>("UpdateContentTask_Fields_Edit", model => EditActivityAsync(activity, model))
-            .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.ContentItem), "10"));
+            .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.ContentItem, "10"));
     }
 
     protected override async ValueTask EditActivityAsync(UpdateContentTask activity, UpdateContentTaskViewModel model)

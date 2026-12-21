@@ -24,7 +24,7 @@ type OpenMediaPickerFn = (
     maxFileSize?: number,
 ) => Promise<{ mediaPath?: string; name?: string; url?: string }[]>;
 
-/** A file uploaded to the Media library by {@link uploadMediaFile}. */
+/** A file uploaded to the media library by {@link uploadMediaFile}. */
 export type UploadedMediaFile = {
     filePath: string;
     url: string;
@@ -58,7 +58,7 @@ export function isMediaUploadAvailable(): boolean {
 }
 
 /**
- * Uploads one file to a folder of the Media library through the media-picker module, which shows its progress in the
+ * Uploads one file to a folder of the media library through the media-picker module, which shows its progress in the
  * upload toast of the page. Rejects when the module isn't loaded, or when the upload fails.
  */
 export async function uploadMediaFile(
@@ -69,7 +69,7 @@ export async function uploadMediaFile(
     const el = findUploadConfigElement();
 
     if (!el?.__uploadMediaFile) {
-        throw new Error('The Media library is not available.');
+        throw new Error('The media library is not available.');
     }
 
     return el.__uploadMediaFile(file, folder, options);

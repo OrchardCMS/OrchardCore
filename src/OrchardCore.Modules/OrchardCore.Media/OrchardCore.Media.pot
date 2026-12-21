@@ -69,7 +69,7 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
-msgid "Custom Size"
+msgid "Custom size"
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -79,7 +79,7 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
-msgid "Default (Max)"
+msgid "Default (max)"
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -140,21 +140,6 @@ msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
 msgid "WebP"
 msgstr ""
 
-#: Deployment/AllMediaProfilesDeploymentStepDriver.cs
-msgctxt "OrchardCore.Media.Deployment.AllMediaProfilesDeploymentStepDriver"
-msgid "Media profiles"
-msgstr ""
-
-#: Deployment/MediaDeploymentStepDriver.cs
-msgctxt "OrchardCore.Media.Deployment.MediaDeploymentStepDriver"
-msgid "Media"
-msgstr ""
-
-#: Drivers/MediaApiSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
-msgid "Authentication"
-msgstr ""
-
 #: Drivers/MediaApiSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
 msgid "Bearer — OAuth2 + PKCE (requires OpenID Connect)"
@@ -200,31 +185,6 @@ msgctxt "OrchardCore.Media.Drivers.MediaFieldDisplayDriver"
 msgid "{0}: There was an error handling the files."
 msgstr ""
 
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Assets"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Caching"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Storage"
-msgstr ""
-
-#: Drivers/MediaOptionsDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaOptionsDisplayDriver"
-msgid "Uploads"
-msgstr ""
-
-#: Drivers/MediaProfileDisplayDriver.cs
-msgctxt "OrchardCore.Media.Drivers.MediaProfileDisplayDriver"
-msgid "Image processing"
-msgstr ""
-
 #: Endpoints/Api/UploadMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
 msgid "A file with this name already exists in the current folder."
@@ -232,54 +192,54 @@ msgstr ""
 
 #: Endpoints/Api/CopyMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot copy media because a file already exists with the same name"
+msgid "Cannot copy media because a file already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because a file already exists with the same name"
+msgid "Cannot create folder because a file already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because a folder already exists with the same name"
+msgid "Cannot create folder because a folder already exists with the same name."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder because the folder name contains invalid characters"
+msgid "Cannot create folder because the folder name contains invalid characters."
 msgstr ""
 
 #: Endpoints/Api/CreateFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot create folder inside a system folder"
+msgid "Cannot create folder inside a system folder."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete a system folder"
+msgid "Cannot delete a system folder."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete path because it is not a directory"
+msgid "Cannot delete path because it is not a directory."
 msgstr ""
 
 #: Endpoints/Api/DeleteFolderEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot delete root media folder"
+msgid "Cannot delete root media folder."
 msgstr ""
 
 #: Endpoints/Api/MoveMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Cannot move media because a file already exists with the same name"
+msgid "Cannot move media because a file already exists with the same name."
 msgstr ""
 
 #. Format arguments: {0}: string.Join(",", filesOnError)
 #: Endpoints/Api/MoveMediaListEndpoint.cs
 #, csharp-format
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
-msgid "Error when moving files. Maybe they already exist on the target folder? Files on error: {0}"
+msgid "Error when moving files. Maybe they already exist in the target folder? Files on error: {0}"
 msgstr ""
 
 #. Format arguments: {0}: extension, newExtension
@@ -305,6 +265,11 @@ msgstr ""
 
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
+msgid "The URL to the asset."
+msgstr ""
+
+#: GraphQL/MediaAssetObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The date and time in UTC when the asset was last modified."
 msgstr ""
 
@@ -316,11 +281,6 @@ msgstr ""
 #: GraphQL/MediaAssetObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
 msgid "The name of the asset."
-msgstr ""
-
-#: GraphQL/MediaAssetObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaAssetObjectType"
-msgid "The url to the asset."
 msgstr ""
 
 #: GraphQL/MediaAssetQuery.cs
@@ -340,7 +300,7 @@ msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFieldQueryObjectType"
-msgid "the absolute urls of the media items"
+msgid "the absolute URLs of the media items"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -366,6 +326,16 @@ msgstr ""
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "auto-orient the image based on EXIF data (defaults to true)"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL name of the media file item"
+msgstr ""
+
+#: GraphQL/MediaFieldQueryObjectType.cs
+msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
+msgid "the URL of the media file item with image processing parameters"
 msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
@@ -415,16 +385,6 @@ msgstr ""
 
 #: GraphQL/MediaFieldQueryObjectType.cs
 msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url name of the media file item"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
-msgid "the url of the media file item with image processing parameters"
-msgstr ""
-
-#: GraphQL/MediaFieldQueryObjectType.cs
-msgctxt "OrchardCore.Media.GraphQL.MediaFileItemType"
 msgid "the width of the image"
 msgstr ""
 
@@ -438,9 +398,57 @@ msgctxt "OrchardCore.Media.MediaCacheAdminMenu"
 msgid "Media"
 msgstr ""
 
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Assets"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Authentication"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Caching"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Image processing"
+msgstr ""
+
 #: MediaLocalizationSources.cs
 msgctxt "OrchardCore.Media.MediaLocalizationSources"
 msgid "Media"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Media profiles"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Media types"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Storage"
+msgstr ""
+
+#. Card name.
+#: MediaLocalizationSources.cs
+msgctxt "OrchardCore.Media.MediaLocalizationSources"
+msgid "Uploads"
 msgstr ""
 
 #. Format arguments: {0}: file.TargetPath
@@ -471,7 +479,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "A folder must be selected"
+msgid "A folder must be selected."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -506,17 +514,17 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Available Storage"
+msgid "Available storage"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Cannot delete the root folder"
+msgid "Cannot delete the root folder."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Clear Errors"
+msgid "Clear errors"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -623,7 +631,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "File name is required"
+msgid "File name is required."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -643,7 +651,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Folder Action"
+msgid "Folder action"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -653,7 +661,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Large Thumbs"
+msgid "Large thumbs"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -698,12 +706,12 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "No Files"
+msgid "No files"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -743,7 +751,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Reset Anchor"
+msgid "Reset anchor"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -763,21 +771,6 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select All"
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select Media"
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Select None"
-msgstr ""
-
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Select a file"
 msgstr ""
 
@@ -788,7 +781,22 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select all"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "Select an anchor"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select media"
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "Select none"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -798,12 +806,12 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Small Thumbs"
+msgid "Small thumbs"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Storage Info"
+msgid "Storage info"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -818,12 +826,12 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "The Media library is not available, so the pasted image can't be uploaded."
+msgid "The file is already in this folder"
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "The file is already in this folder"
+msgid "The media library is not available, so the pasted image can't be uploaded."
 msgstr ""
 
 #. Format arguments: {0}
@@ -842,7 +850,7 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "The pasted image was uploaded to the Media library."
+msgid "The pasted image was uploaded to the media library."
 msgstr ""
 
 #. Format arguments: {0}
@@ -857,16 +865,16 @@ msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
 msgid "The pasted images linking to files of this device were removed, as the site can't show them."
 msgstr ""
 
-#: Services/MediaJSLocalizer.cs
-msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "This file exceeds the maximum upload size"
-msgstr ""
-
 #. Format arguments: {0}
 #: Services/MediaJSLocalizer.cs
 #, csharp-format
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "This file exceeds the maximum upload size of {0}"
+msgid "This file exceeds the maximum upload size of {0}."
+msgstr ""
+
+#: Services/MediaJSLocalizer.cs
+msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
+msgid "This file exceeds the maximum upload size."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
@@ -923,27 +931,22 @@ msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on these files"
+msgid "You are not authorized to perform this action on these files."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on this file"
+msgid "You are not authorized to perform this action on this file."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "You are not authorized to perform this action on this folder"
+msgid "You are not authorized to perform this action on this folder."
 msgstr ""
 
 #: Services/MediaJSLocalizer.cs
 msgctxt "OrchardCore.Media.Services.MediaJSLocalizer"
-msgid "Your files will be uploaded to the current folder when you drop them here"
-msgstr ""
-
-#: Settings/MediaFieldSettingsDriver.cs
-msgctxt "OrchardCore.Media.Settings.MediaFieldSettingsDriver"
-msgid "Media types"
+msgid "Your files will be uploaded to the current folder when you drop them here."
 msgstr ""
 
 #: Settings/MediaFieldSettingsDriver.cs
@@ -978,12 +981,12 @@ msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Media.Views.Items.AllMediaProfilesDeploymentStep.Summary"
-msgid "All Media Profiles"
+msgid "All media profiles"
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Media.Views.Items.AllMediaProfilesDeploymentStep.Thumbnail"
-msgid "All Media Profiles"
+msgid "All media profiles"
 msgstr ""
 
 #: Views/Items/AllMediaProfilesDeploymentStep.Thumbnail.cshtml
@@ -1043,7 +1046,7 @@ msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Asset Cache"
+msgid "Asset cache"
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
@@ -1053,12 +1056,12 @@ msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Purge All"
+msgid "Purge all"
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaCache.Index"
-msgid "Purge all the assets from the cache"
+msgid "Purge all the assets from the cache."
 msgstr ""
 
 #: Views/MediaCache/Index.cshtml
@@ -1108,7 +1111,7 @@ msgstr ""
 
 #: Views/MediaFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaFieldSettings.Edit"
-msgid "Whether a media is required."
+msgid "Whether a media item is required."
 msgstr ""
 
 #: Views/MediaFieldSettings.Edit.cshtml
@@ -1172,7 +1175,7 @@ msgstr ""
 
 #: Views/MediaOptionsAssets.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsAssets.DetailAdmin"
-msgid "The folder under AssetsPath used to store users own media assets."
+msgid "The folder under AssetsPath used to store users' own media assets."
 msgstr ""
 
 #: Views/MediaOptionsAssets.DetailAdmin.cshtml
@@ -1192,12 +1195,12 @@ msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "A CDN base url that will be prefixed to the request path when serving images."
+msgid "A CDN base URL that will be prefixed to the request path when serving images."
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
 msgctxt "OrchardCore.Media.Views.MediaOptionsCache.DetailAdmin"
-msgid "Cdn base url"
+msgid "CDN base URL"
 msgstr ""
 
 #: Views/MediaOptionsCache.DetailAdmin.cshtml
@@ -1357,7 +1360,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Auto Orient"
+msgid "Auto orient"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1367,7 +1370,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Background Color"
+msgid "Background color"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1387,7 +1390,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Resize Mode"
+msgid "Resize mode"
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1449,7 +1452,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Auto Orient"
+msgid "Auto orient"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1459,7 +1462,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Background Color"
+msgid "Background color"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1479,7 +1482,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Resize Mode"
+msgid "Resize mode"
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
@@ -1519,12 +1522,12 @@ msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Create"
-msgid "Create Media Profile"
+msgid "Create media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Create"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Create.cshtml
@@ -1534,12 +1537,12 @@ msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Edit"
-msgid "Edit Media Profile"
+msgid "Edit media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Edit"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Edit.cshtml
@@ -1554,12 +1557,12 @@ msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Index"
-msgid "Add Media Profile"
+msgid "Add media profile"
 msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfiles.Index"
-msgid "Media Profiles"
+msgid "Media profiles"
 msgstr ""
 
 #: Views/MediaProfiles/Index.cshtml
@@ -1574,7 +1577,7 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditAnchorModal.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditAnchorModal"
-msgid "Reset Anchor"
+msgid "Reset anchor"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditAnchorModal.cshtml
@@ -1589,12 +1592,12 @@ msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditLocalization"
-msgid "No Files"
+msgid "No files"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml
 msgctxt "OrchardCore.Media.Views.Shared.MediaFieldEditLocalization"
-msgid "Not Found"
+msgid "Not found"
 msgstr ""
 
 #: Views/Shared/MediaFieldEditLocalization.cshtml

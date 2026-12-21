@@ -42,7 +42,7 @@ public static class CommonPermissions
 
     public static readonly Permission EditContentOwner = new("EditContentOwner", LocalizationSource.Create("Edit the owner of a content item", typeof(CommonPermissions)));
 
-    public static readonly Permission AccessContentApi = new("AccessContentApi", LocalizationSource.Create("Access content via the api", typeof(CommonPermissions)));
+    public static readonly Permission AccessContentApi = new("AccessContentApi", LocalizationSource.Create("Access content via the API", typeof(CommonPermissions)));
 
     public static readonly Dictionary<string, Permission> OwnerPermissionsByName = [];
 

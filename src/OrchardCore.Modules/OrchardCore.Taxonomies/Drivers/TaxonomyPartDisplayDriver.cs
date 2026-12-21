@@ -47,7 +47,7 @@ public sealed class TaxonomyPartDisplayDriver : ContentPartDisplayDriver<Taxonom
 
         if (string.IsNullOrWhiteSpace(model.TermContentType))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TermContentType), S["The Term Content Type field is required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.TermContentType), S["The 'Term content type' field is required."]);
         }
 
         if (!string.IsNullOrWhiteSpace(model.Hierarchy))

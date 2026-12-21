@@ -36,7 +36,7 @@ public sealed class AdminMenu : AdminNavigationProvider
                 .AddClass("search")
                 .Id("search")
                 .Add(S["Queries"], S["Queries"].PrefixPosition(), import => import
-                    .Add(S["Run Elasticsearch Query"], S["Run Elasticsearch Query"].PrefixPosition(), queries => queries
+                    .Add(S["Run Elasticsearch query"], S["Run Elasticsearch query"].PrefixPosition(), queries => queries
                         .Action("Query", "Admin", "OrchardCore.Elasticsearch")
                         .AddClass("elasticsearchquery")
                         .Id("elasticsearchquery")

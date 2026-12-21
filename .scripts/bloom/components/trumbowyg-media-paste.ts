@@ -1,5 +1,5 @@
 // Uploads the images pasted in the Trumbowyg editors (the "Trumbowyg" and "Wysiwyg" editors of the HTML part and field)
-// to the Media library, or ignores them, as configured for each editor.
+// to the media library, or ignores them, as configured for each editor.
 //
 // The mode of an editor comes from the nearest [data-paste-image-mode] ancestor of its textarea, rendered by the Media
 // wrapper of the editor. Without it the mode is "Default", and the editor keeps Trumbowyg's own behavior: the pasteImage
@@ -26,7 +26,7 @@ export interface PasteImageConfig {
     insert: PasteImageInsert;
 }
 
-/** A file uploaded to the Media library. */
+/** A file uploaded to the media library. */
 export interface UploadedMediaFile {
     filePath: string;
     url: string;
@@ -35,9 +35,9 @@ export interface UploadedMediaFile {
 
 /** Uploads the pasted images, usually through the picker-api of the Media module. */
 export interface MediaPasteUploader {
-    /** Whether the Media library can upload files, checked on every paste. */
+    /** Whether the media library can upload files, checked on every paste. */
     isAvailable(): boolean;
-    /** Uploads one file to a folder of the Media library, reporting its progress to the onProgress option. */
+    /** Uploads one file to a folder of the media library, reporting its progress to the onProgress option. */
     upload(
         file: File,
         folder: string,
@@ -97,13 +97,13 @@ const extensionsByType: Record<string, string> = {
 
 const defaultStrings: Record<string, string> = {
     PasteUploading: "Uploading the pasted image...",
-    PasteUploaded: "The pasted image was uploaded to the Media library.",
+    PasteUploaded: "The pasted image was uploaded to the media library.",
     PasteUploadFailed: "The pasted image could not be uploaded: {0}",
     PasteNotInserted: "The pasted image was uploaded to {0} but could not be inserted.",
     PasteIgnored: "Pasted images are ignored in this editor.",
     PasteUnsupportedType: "This type of image can't be pasted: {0}",
     PasteTooLarge: "The pasted image exceeds the maximum upload size of {0}.",
-    PasteUnavailable: "The Media library is not available, so the pasted image can't be uploaded.",
+    PasteUnavailable: "The media library is not available, so the pasted image can't be uploaded.",
     PasteInProgress: "Wait for the pasted images to be uploaded before saving.",
     PasteLocalRemoved: "The pasted images linking to files of this device were removed, as the site can't show them.",
 };

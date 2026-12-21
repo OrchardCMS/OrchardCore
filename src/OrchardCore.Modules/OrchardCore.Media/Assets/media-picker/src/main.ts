@@ -248,7 +248,7 @@ export function openMediaPicker(
 
 /** A file uploaded by {@link uploadMediaFile}. */
 export interface IUploadedMediaFile {
-  /** The path of the file in the Media library, e.g. "upload/pasted/image.png". */
+  /** The path of the file in the media library, e.g. "upload/pasted/image.png". */
   filePath: string;
   /** The public URL of the file. */
   url: string;
@@ -308,7 +308,7 @@ function postForm(
 }
 
 /**
- * Uploads one file to a folder of the Media library, with the plain upload endpoint, and resolves with the
+ * Uploads one file to a folder of the media library, with the plain upload endpoint, and resolves with the
  * uploaded file. Used by the editors that upload the images pasted from the clipboard.
  *
  * Rejects when the request fails, when the server reports an error for the file (e.g. a duplicate name or an

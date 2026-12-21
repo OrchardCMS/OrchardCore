@@ -36,39 +36,31 @@ msgctxt "OrchardCore.Markdown.GraphQL.MarkdownFieldQueryObjectType"
 msgid "the markdown value"
 msgstr ""
 
-#: Media/MarkdownBodyPartPasteImageSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Media.MarkdownBodyPartPasteImageSettingsDriver"
-msgid "Pasted images"
-msgstr ""
-
-#: Media/MarkdownBodyPartPasteImageSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Media.MarkdownBodyPartPasteImageSettingsDriver"
-msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
-msgstr ""
-
-#: Media/MarkdownFieldPasteImageSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Media.MarkdownFieldPasteImageSettingsDriver"
-msgid "Pasted images"
-msgstr ""
-
-#: Media/MarkdownFieldPasteImageSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Media.MarkdownFieldPasteImageSettingsDriver"
-msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
-msgstr ""
-
-#: Settings/MarkdownBodyPartWysiwygEditorSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownBodyPartWysiwygEditorSettingsDriver"
+#. Card name.
+#: MarkdownLocalizationSources.cs
+msgctxt "OrchardCore.Markdown.MarkdownLocalizationSources"
 msgid "Editor"
+msgstr ""
+
+#. Card name.
+#: MarkdownLocalizationSources.cs
+msgctxt "OrchardCore.Markdown.MarkdownLocalizationSources"
+msgid "Pasted images"
+msgstr ""
+
+#: Media/MarkdownBodyPartPasteImageSettingsDriver.cs
+msgctxt "OrchardCore.Markdown.Media.MarkdownBodyPartPasteImageSettingsDriver"
+msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
+msgstr ""
+
+#: Media/MarkdownFieldPasteImageSettingsDriver.cs
+msgctxt "OrchardCore.Markdown.Media.MarkdownFieldPasteImageSettingsDriver"
+msgid "The folder is required, and can't contain '.' or '..' segments, a drive or invalid characters."
 msgstr ""
 
 #: Settings/MarkdownBodyPartWysiwygEditorSettingsDriver.cs
 msgctxt "OrchardCore.Markdown.Settings.MarkdownBodyPartWysiwygEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
-msgstr ""
-
-#: Settings/MarkdownFieldWysiwygEditorSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownFieldWysiwygEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/MarkdownFieldWysiwygEditorSettingsDriver.cs
@@ -78,12 +70,12 @@ msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Edit"
-msgid "The markdown text of the content item."
+msgid "The Markdown text of the content item."
 msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownBodyPart.Edit.cshtml
@@ -108,17 +100,17 @@ msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
-msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
+msgid "The folder of the media library the pasted images are uploaded to, when they are uploaded to the media library. The users need the permission to manage the media of this folder."
 msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
-msgid "Upload to the Media library"
+msgid "Upload to the media library"
 msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartPasteImageSettings.Edit"
-msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved."
+msgid "What the WYSIWYG editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the media library, even when the content isn't saved."
 msgstr ""
 
 #: Views/MarkdownBodyPartPasteImageSettings.Edit.cshtml
@@ -128,12 +120,12 @@ msgstr ""
 
 #: Views/MarkdownBodyPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/MarkdownBodyPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownBodyPartWysiwygEditorSettings.Edit.cshtml
@@ -148,7 +140,7 @@ msgstr ""
 
 #: Views/MarkdownField-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownField-Wysiwyg.Option"
-msgid "Wysiwyg editor"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
@@ -168,17 +160,17 @@ msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
-msgid "The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."
+msgid "The folder of the media library the pasted images are uploaded to, when they are uploaded to the media library. The users need the permission to manage the media of this folder."
 msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
-msgid "Upload to the Media library"
+msgid "Upload to the media library"
 msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldPasteImageSettings.Edit"
-msgid "What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved."
+msgid "What the WYSIWYG editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the media library, even when the content isn't saved."
 msgstr ""
 
 #: Views/MarkdownFieldPasteImageSettings.Edit.cshtml
@@ -193,7 +185,7 @@ msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "Sanitize Html"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
@@ -203,7 +195,7 @@ msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownFieldWysiwygEditorSettings.Edit.cshtml

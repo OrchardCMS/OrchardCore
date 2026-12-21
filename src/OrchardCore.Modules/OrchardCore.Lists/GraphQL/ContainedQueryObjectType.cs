@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
 using OrchardCore.Lists.Models;
 
@@ -24,7 +25,9 @@ public class ContainedQueryObjectType : ObjectGraphType<ContainedPart>
                var contentItemId = x.Source.ListContentItemId;
                var contentManager = x.RequestServices.GetService<IContentManager>();
 
-               return await contentManager.GetAsync(contentItemId);
+               var contentItem = await contentManager.GetAsync(contentItemId);
+
+               return await x.GetViewableContentItemAsync(contentItem);
            });
 
         Field(x => x.ListContentType)

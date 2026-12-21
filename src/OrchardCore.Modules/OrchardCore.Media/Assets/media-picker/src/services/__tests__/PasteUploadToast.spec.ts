@@ -116,6 +116,6 @@ describe("PasteUploadToast", () => {
     void trackUpload(pngFile(), upload.upload, "not json");
     await nextTick();
 
-    expect(mockStore).toMatchObject({ uploads: "Envois", errors: "Errors", clearErrors: "Clear Errors" });
+    expect(mockStore).toMatchObject({ uploads: "Envois", errors: "Errors", clearErrors: "Clear errors" });
   });
 });

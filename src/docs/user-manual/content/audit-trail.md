@@ -11,7 +11,7 @@ The **audit trail** is the history of what happens in the admin: who created, sa
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Audit Trail**, **Settings → Audit Trail** |
+| **Menu** | **Tools → Audit trail**, **Settings → Audit trail** |
 | **Permission** | *View audit trail*, *Manage audit trail settings* |
 | **Feature** | **Audit Trail** (`OrchardCore.AuditTrail`) |
 
@@ -22,7 +22,7 @@ The **audit trail** is the history of what happens in the admin: who created, sa
 !!! warning "Content events are recorded only for the types you pick"
     Out of the box, no content type is selected, so no content event is recorded. Pick the content types on the **Content** tab of the settings before you rely on the audit trail.
 
-1. Open **Settings → Audit Trail**.
+1. Open **Settings → Audit trail**.
 2. On the **Events** tab, under **Events to record**, tick the events to keep. Each category (**Content**, **User**) has a **Select all** box. All content events are ticked by default. An event that must always be recorded has a grayed-out box.
 3. Tick **Allow client IP address** to record the IP address of the person who triggered each event.
 4. On the **Content** tab, under **Allowed content types**, tick the types whose events are recorded, or **Select all**.
@@ -45,7 +45,7 @@ Deleted events, and the versions saved with them, can't be recovered.
 
 ## Browse the audit trail
 
-Open **Tools → Audit Trail**. Each row shows the event (for example **Published**), its category, the details, who triggered it, when, and the IP address if it is recorded.
+Open **Tools → Audit trail**. Each row shows the event (for example **Published**), its category, the details, who triggered it, when, and the IP address if it is recorded.
 
 ![The Audit Trail list of events](images/audit-trail.webp)
 
@@ -62,13 +62,13 @@ The search box understands terms such as `username:alice`, `category:Content`, `
 ## See the history of one content item
 
 1. Open **Content → Content Items**.
-2. On the item's row, open **Actions** and click **Audit Trail**.
+2. On the item's row, open **Actions** and click **Audit trail**.
 
-The audit trail opens with only that item's events, and an extra drop-down to filter by event (for example only **Published**). The **Audit Trail** action is shown only to people with *View audit trail*.
+The audit trail opens with only that item's events, and an extra drop-down to filter by event (for example only **Published**). The **Audit trail** action is shown only to people with *View audit trail*.
 
 ## View an event
 
-Click **Details** on the event's row. The page shows the **Event Info** (category, event name, the user name and user id of who triggered it, the time, and the client IP address), and for a content event, the **Content Item Info** (its id, type, display text, version, and the **Comment** typed by the editor, if any).
+Click **Details** on the event's row. The page shows the **Event info** (category, event name, the user name and user id of who triggered it, the time, and the client IP address), and for a content event, the **Content item info** (its id, type, display text, version, and the **Comment** typed by the editor, if any).
 
 ### View a past version
 
@@ -99,7 +99,7 @@ Restoring needs the permission to publish the item: *Publish or unpublish conten
 
 ## Ask editors for a comment
 
-Add the **AuditTrail** part to a content type (**Design → Content Definition → Content Types**, **Edit**, **Add Parts**) to give its editor a **Comment** box. What the editor types there is saved with the event and shown in its details. The part's setting **Show comment** (ticked by default) shows or hides the box.
+Add the **AuditTrail** part to a content type (**Design → Content definition → Content types**, **Edit**, **Add Parts**) to give its editor a **Comment** box. What the editor types there is saved with the event and shown in its details. The part's setting **Show comment** (ticked by default) shows or hides the box.
 
 ## Videos
 

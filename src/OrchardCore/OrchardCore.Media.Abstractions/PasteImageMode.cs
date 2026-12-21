@@ -11,7 +11,7 @@ public enum PasteImageMode
     Default = 0,
 
     /// <summary>
-    /// The pasted images are uploaded to the Media library, in <see cref="PasteImageSettings.Folder"/>, and inserted
+    /// The pasted images are uploaded to the media library, in <see cref="PasteImageSettings.Folder"/>, and inserted
     /// from there. A paste that also holds text is pasted as text only.
     /// </summary>
     Media = 1,

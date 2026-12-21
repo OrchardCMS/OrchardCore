@@ -338,7 +338,7 @@ The following configuration values are used by default and can be customized:
       // The maximum size of an uploaded file in bytes. 
       // NB: You might still need to configure the limit in IIS (https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/)
       "MaxFileSize": 30000000,
-      // A CDN base url that will be prefixed to the request path when serving images.
+      // A CDN base URL that will be prefixed to the request path when serving images.
       "CdnBaseUrl": "https://your-cdn.com",
       // The path used when serving media assets.
       "AssetsRequestPath": "/media",
@@ -535,7 +535,7 @@ the media picker:
   `media-picker` script the first time an image is uploaded.
 - The folder is created by the first upload. Azure Blob Storage and Amazon S3 have no folders: the path of the file holds
   the folder.
-- The files are named `pasted-{guid}.{extension}`, and stay in the Media library when the content item isn't saved.
+- The files are named `pasted-{guid}.{extension}`, and stay in the media library when the content item isn't saved.
 
 The media picker configuration of these editors is rendered by the `MediaPickerConfig` shape of this module.
 
@@ -874,6 +874,11 @@ This video makes PDF, Office and text documents of the media library searchable.
 
 <!-- video:media-indexing -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3XJtNZbw-xw" title="Search Media Files: Index PDF, Office and Text Documents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Media Indexing
 

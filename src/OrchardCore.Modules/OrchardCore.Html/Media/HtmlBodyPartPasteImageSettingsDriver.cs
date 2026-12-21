@@ -26,7 +26,7 @@ internal sealed class HtmlBodyPartPasteImageSettingsDriver : ContentTypePartDefi
 
             model.Mode = settings.Mode;
             model.Folder = settings.Folder;
-        }).Location(l => l.Zone("Editor").Card(S["Pasted images"], "40"));
+        }).Location(l => l.Zone("Editor").Card(HtmlLocalizationSources.PastedImages, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

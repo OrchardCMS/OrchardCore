@@ -27,7 +27,7 @@ function setToastTranslations(galleryTranslations: string | undefined) {
   setTranslations({
     uploads: gallery.Uploads || current.uploads || "Uploads",
     errors: gallery.Errors || current.errors || "Errors",
-    clearErrors: gallery.ClearErrors || current.clearErrors || "Clear Errors",
+    clearErrors: gallery.ClearErrors || current.clearErrors || "Clear errors",
   });
 }
 
@@ -95,4 +95,3 @@ export async function trackUpload<T>(
     throw error;
   }
 }
-

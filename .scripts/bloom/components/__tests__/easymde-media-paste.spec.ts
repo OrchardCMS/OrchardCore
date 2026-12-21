@@ -115,7 +115,7 @@ describe("initEasyMdeMediaPaste", () => {
         expect(file.name).toMatch(/^pasted-.+\.png$/);
         expect(cm.getValue()).toBe(`Hello [image]upload/pasted/${file.name}[/image]`);
         expect(textarea.value).toBe(cm.getValue());
-        expect(statusText(host)).toBe("The pasted image was uploaded to the Media library.");
+        expect(statusText(host)).toBe("The pasted image was uploaded to the media library.");
     });
 
     it("keeps the order of the images and the text typed while they upload", async () => {
@@ -262,7 +262,7 @@ describe("initEasyMdeMediaPaste", () => {
         expect(statusText(host)).toBe(message);
     });
 
-    it("reports that the Media library isn't available", async () => {
+    it("reports that the media library isn't available", async () => {
         const { upload, uploader } = createUploader({ available: false });
         const { cm, host } = createEditor(mediaAttributes, uploader);
 
@@ -270,7 +270,7 @@ describe("initEasyMdeMediaPaste", () => {
         await flush();
 
         expect(upload).not.toHaveBeenCalled();
-        expect(statusText(host)).toBe("The Media library is not available, so the pasted image can't be uploaded.");
+        expect(statusText(host)).toBe("The media library is not available, so the pasted image can't be uploaded.");
     });
 });
 

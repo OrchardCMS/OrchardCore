@@ -53,7 +53,7 @@ public class RuleBenchmark
                 new HomepageCondition
                 {
                     Value = true,
-                }
+                },
             ],
         };
     }

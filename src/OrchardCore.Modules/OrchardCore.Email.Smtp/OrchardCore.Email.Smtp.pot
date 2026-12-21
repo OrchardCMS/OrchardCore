@@ -18,27 +18,17 @@ msgstr ""
 
 #: Drivers/SmtpSecretMigrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSecretMigrationDisplayDriver"
-msgid "SMTP: Password"
+msgid "SMTP: password"
 msgstr ""
 
 #: Drivers/SmtpSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP"
+msgid "The default sender is a required field."
 msgstr ""
 
 #: Drivers/SmtpSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "SMTP provider"
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "The Default Sender is a required field."
-msgstr ""
-
-#: Drivers/SmtpSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
-msgid "The Default Sender is invalid."
+msgid "The default sender is invalid."
 msgstr ""
 
 #: Drivers/SmtpSettingsDisplayDriver.cs
@@ -53,14 +43,26 @@ msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpSettingsDisplayDriver"
 msgid "The {0} field is required."
 msgstr ""
 
+#. Tab name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "SMTP"
+msgstr ""
+
+#. Card name.
+#: EmailSmtpLocalizationSources.cs
+msgctxt "OrchardCore.Email.Smtp.EmailSmtpLocalizationSources"
+msgid "SMTP provider"
+msgstr ""
+
 #: Services/DefaultSmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.DefaultSmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (Default SMTP)"
+msgid "Simple mail transfer protocol (default SMTP)"
 msgstr ""
 
 #: Services/SmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (SMTP)"
+msgid "Simple mail transfer protocol (SMTP)"
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -79,12 +81,12 @@ msgstr ""
 
 #: Services/SmtpEmailProviderBase.cs
 msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProviderBase"
-msgid "The SMTP Email Provider is disabled."
+msgid "The SMTP email provider is disabled."
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Auto Select Encryption method"
+msgid "Auto select encryption method"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -94,7 +96,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Connect to server using SSL/TSL secure connection"
+msgid "Connect to server using SSL/TLS secure connection"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -114,7 +116,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Enable SMTP Provider"
+msgid "Enable SMTP provider"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -129,7 +131,7 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "Ignore Invalid SSL Certificate"
+msgid "Ignore invalid SSL certificate"
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
@@ -224,12 +226,12 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The delivery method used when sending email. Use Network in production. The other options can be useful when developing and testing."
+msgid "The delivery method used when sending email. Use 'Network' in production. The other options can be useful when developing and testing."
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The encryption method used when connecting to mail server."
+msgid "The encryption method used when connecting to the mail server."
 msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml

@@ -35,7 +35,7 @@ describe("picker-api uploadMediaFile", () => {
   it("rejects when the media-picker module isn't loaded", async () => {
     createConfigEl();
 
-    await expect(uploadMediaFile(pngFile(), "upload/pasted")).rejects.toThrow("The Media library is not available.");
+    await expect(uploadMediaFile(pngFile(), "upload/pasted")).rejects.toThrow("The media library is not available.");
   });
 
   it("uses the first config element that registered the upload", async () => {

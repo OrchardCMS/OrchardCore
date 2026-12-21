@@ -81,7 +81,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "The tenant '{0}' was removed, see the log file for more info."
+msgid "The tenant '{0}' was removed. See the log file for more info."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -91,12 +91,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "You can only disable a Running tenant."
+msgid "You can only disable a running tenant."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Tenants.Controllers.AdminController"
-msgid "You can only enable a Disabled tenant."
+msgid "You can only enable a disabled tenant."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -126,7 +126,7 @@ msgstr ""
 
 #: Controllers/FeatureProfilesController.cs
 msgctxt "OrchardCore.Tenants.Controllers.FeatureProfilesController"
-msgid "Invalid json supplied."
+msgid "Invalid JSON supplied."
 msgstr ""
 
 #. Format arguments: {0}: tenantName
@@ -187,24 +187,24 @@ msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "The tenant can't be setup."
+msgid "The tenant can't be set up."
 msgstr ""
 
 #. Format arguments: {0}: model.UserName
 #: Controllers/TenantApiController.cs
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "User name '{0}' is invalid, can only contain letters or digits."
+msgid "User name '{0}' is invalid and can only contain letters or digits."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "You can only disable a Running tenant."
+msgid "You can only disable a running tenant."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
 msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
-msgid "You can only enable a Disabled tenant."
+msgid "You can only enable a disabled tenant."
 msgstr ""
 
 #: Controllers/TenantApiController.cs
@@ -212,24 +212,9 @@ msgctxt "OrchardCore.Tenants.Controllers.TenantApiController"
 msgid "You can only remove a 'Disabled' or an 'Uninitialized' tenant."
 msgstr ""
 
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "Features"
-msgstr ""
-
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "Setup presets"
-msgstr ""
-
-#: Drivers/EditTenantDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Drivers.EditTenantDisplayDriver"
-msgid "URL"
-msgstr ""
-
 #: FeatureProfilesAdminMenu.cs
 msgctxt "OrchardCore.Tenants.FeatureProfilesAdminMenu"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: FeatureProfilesAdminMenu.cs
@@ -290,6 +275,11 @@ msgstr ""
 
 #: Services/TenantValidator.cs
 msgctxt "OrchardCore.Tenants.Services.TenantValidator"
+msgid "The URL prefix cannot contain more than one segment."
+msgstr ""
+
+#: Services/TenantValidator.cs
+msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The existing tenant to be validated was not found."
 msgstr ""
 
@@ -345,9 +335,16 @@ msgctxt "OrchardCore.Tenants.Services.TenantValidator"
 msgid "The tenant name is mandatory."
 msgstr ""
 
-#: Services/TenantValidator.cs
-msgctxt "OrchardCore.Tenants.Services.TenantValidator"
-msgid "The url prefix can not contain more than one segment."
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Administrator"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Database"
 msgstr ""
 
 #. Workflow outcome indicating that the activity disabled a tenant; not a current-state badge.
@@ -362,9 +359,27 @@ msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
 msgid "Enabled"
 msgstr ""
 
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Features"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "Setup presets"
+msgstr ""
+
 #: TenantsLocalizationSources.cs
 msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
 msgid "Tenant"
+msgstr ""
+
+#. Card name.
+#: TenantsLocalizationSources.cs
+msgctxt "OrchardCore.Tenants.TenantsLocalizationSources"
+msgid "URL"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -374,12 +389,12 @@ msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create &amp; Setup"
+msgid "Create and set up"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Create"
-msgid "Create Tenant"
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -389,7 +404,7 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Edit"
-msgid "Edit Tenant"
+msgid "Edit tenant"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -404,7 +419,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.Admin.Index"
-msgid "Add Tenant"
+msgid "Add tenant"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -458,7 +473,7 @@ msgstr ""
 #: Views/FeatureProfileGeneral.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Views.FeatureProfileGeneral.Edit"
-msgid "The feature rules. Here is an example if a rule that would exclude '{0}' feature."
+msgid "The feature rules. Here is an example of a rule that would exclude '{0}' feature."
 msgstr ""
 
 #: Views/FeatureProfileGeneral.Edit.cshtml
@@ -468,12 +483,12 @@ msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Create"
-msgid "Create Feature Profile"
+msgid "Create feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Create"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Create.cshtml
@@ -483,12 +498,12 @@ msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Edit"
-msgid "Edit Feature Profile"
+msgid "Edit feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Edit"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Edit.cshtml
@@ -503,12 +518,12 @@ msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Index"
-msgid "Add Feature Profile"
+msgid "Add feature profile"
 msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
 msgctxt "OrchardCore.Tenants.Views.FeatureProfiles.Index"
-msgid "Feature Profiles"
+msgid "Feature profiles"
 msgstr ""
 
 #: Views/FeatureProfiles/Index.cshtml
@@ -518,7 +533,7 @@ msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Edit"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Summary.cshtml
@@ -528,12 +543,12 @@ msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Summary"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.AllFeatureProfilesDeploymentStep.Thumbnail"
-msgid "All Feature Profiles"
+msgid "All feature profiles"
 msgstr ""
 
 #: Views/Items/AllFeatureProfilesDeploymentStep.Thumbnail.cshtml
@@ -543,12 +558,12 @@ msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Design.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Design"
-msgid "Create Tenant"
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Edit"
-msgid "(Optional) the description of the tenant to create."
+msgid "(Optional) The description of the tenant to create."
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Edit.cshtml
@@ -563,17 +578,17 @@ msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Thumbnail"
-msgid "Create Tenant"
+msgid "Create a tenant."
 msgstr ""
 
 #: Views/Items/CreateTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTask.Fields.Thumbnail"
-msgid "Create a tenant."
+msgid "Create tenant"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskFeatures.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskFeatures.Fields.Edit"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -600,7 +615,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskSetup.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/CreateTenantTaskSetup.Fields.Edit.cshtml
@@ -630,7 +645,7 @@ msgstr ""
 
 #: Views/Items/CreateTenantTaskUrl.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.CreateTenantTaskUrl.Fields.Edit"
-msgid "Url Prefix"
+msgid "URL prefix"
 msgstr ""
 
 #: Views/Items/DisableTenantTask.Fields.Design.cshtml
@@ -695,7 +710,7 @@ msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Edit"
-msgid "Select the name of tenant to setup."
+msgid "Select the name of the tenant to set up."
 msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Edit.cshtml
@@ -710,12 +725,12 @@ msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Thumbnail"
-msgid "Setup Tenant"
+msgid "Set up a tenant."
 msgstr ""
 
 #: Views/Items/SetupTenantTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTask.Fields.Thumbnail"
-msgid "Setup a tenant."
+msgid "Setup Tenant"
 msgstr ""
 
 #: Views/Items/SetupTenantTaskAdministrator.Fields.Edit.cshtml
@@ -752,7 +767,7 @@ msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.Items.SetupTenantTaskDatabase.Fields.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/Items/SetupTenantTaskDatabase.Fields.Edit.cshtml
@@ -807,7 +822,7 @@ msgstr ""
 
 #: Views/ProfileFeatureTags.cshtml
 msgctxt "OrchardCore.Tenants.Views.ProfileFeatureTags"
-msgid "Feature Profile"
+msgid "Feature profile"
 msgstr ""
 
 #: Views/ShellSettingsEntry.Category.SummaryAdmin.cshtml
@@ -829,7 +844,7 @@ msgstr ""
 
 #: Views/ShellSettingsEntry.Description.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Tenants.Views.ShellSettingsEntry.Description.SummaryAdmin"
-msgid "Url host"
+msgid "URL host"
 msgstr ""
 
 #: Views/ShellSettingsEntry.Recipe.SummaryAdmin.cshtml
@@ -936,7 +951,7 @@ msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Optionally specify which presets should be used for the Setup experience."
+msgid "Optionally specify which presets should be used for the setup experience."
 msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
@@ -951,12 +966,12 @@ msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Prefix"
+msgid "Table prefix"
 msgstr ""
 
 #: Views/TenantSetup.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantSetup.Edit"
-msgid "Table Schema"
+msgid "Table schema"
 msgstr ""
 
 #. Format arguments: {0}: provider.SampleConnectionString, selectedProvider?.SampleConnectionString
@@ -1003,7 +1018,7 @@ msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml
 msgctxt "OrchardCore.Tenants.Views.TenantUrl.Edit"
-msgid "Url Prefix"
+msgid "URL prefix"
 msgstr ""
 
 #: Views/TenantUrl.Edit.cshtml
@@ -1084,39 +1099,4 @@ msgstr ""
 #: Workflows/Activities/SetupTenantTask.cs
 msgctxt "OrchardCore.Tenants.Workflows.Activities.SetupTenantTask"
 msgid "Setup Tenant Task"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "Features"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "Setup presets"
-msgstr ""
-
-#: Workflows/Drivers/CreateTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.CreateTenantTaskDisplayDriver"
-msgid "URL"
-msgstr ""
-
-#: Workflows/Drivers/DisableTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.DisableTenantTaskDisplayDriver"
-msgid "Tenant"
-msgstr ""
-
-#: Workflows/Drivers/EnableTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.EnableTenantTaskDisplayDriver"
-msgid "Tenant"
-msgstr ""
-
-#: Workflows/Drivers/SetupTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.SetupTenantTaskDisplayDriver"
-msgid "Administrator"
-msgstr ""
-
-#: Workflows/Drivers/SetupTenantTaskDisplayDriver.cs
-msgctxt "OrchardCore.Tenants.Workflows.Drivers.SetupTenantTaskDisplayDriver"
-msgid "Database"
 msgstr ""

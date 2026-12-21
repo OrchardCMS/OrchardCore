@@ -12,13 +12,10 @@ namespace OrchardCore.ContentFields.Settings;
 
 public sealed class MultiTextFieldSettingsDriver : ContentPartFieldDefinitionDisplayDriver<MultiTextField>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
     internal readonly IStringLocalizer S;
 
-    public MultiTextFieldSettingsDriver(IStringLocalizer<MultiTextFieldSettingsDriver> localizer, IStringLocalizerFactory localizerFactory)
+    public MultiTextFieldSettingsDriver(IStringLocalizer<MultiTextFieldSettingsDriver> localizer)
     {
-        _localizerFactory = localizerFactory;
         S = localizer;
     }
 
@@ -31,7 +28,7 @@ public sealed class MultiTextFieldSettingsDriver : ContentPartFieldDefinitionDis
             model.Required = settings.Required;
             model.Hint = settings.Hint;
             model.Options = JConvert.SerializeObject(settings.Options, JOptions.Indented);
-        }).Location(l => l.Zone("Content").Card(_localizerFactory.Localize(CommonLocalizationSources.Settings), "20"));
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

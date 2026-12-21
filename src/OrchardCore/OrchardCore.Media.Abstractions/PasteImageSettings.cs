@@ -16,7 +16,7 @@ public class PasteImageSettings
     public PasteImageMode Mode { get; set; }
 
     /// <summary>
-    /// Gets or sets the Media folder the pasted images are uploaded to, relative to the root of the Media library,
+    /// Gets or sets the Media folder the pasted images are uploaded to, relative to the root of the media library,
     /// when <see cref="Mode"/> is <see cref="PasteImageMode.Media"/>.
     /// </summary>
     public string Folder { get; set; } = DefaultFolder;

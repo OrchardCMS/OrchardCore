@@ -11,7 +11,7 @@ public class SecurityHeadersOptions
             new ContentSecurityPolicyHeaderPolicyProvider { Options = this },
             new ContentTypeOptionsHeaderPolicyProvider { Options = this },
             new PermissionsHeaderPolicyProvider { Options = this },
-            new ReferrerHeaderPolicyProvider { Options = this }
+            new ReferrerHeaderPolicyProvider { Options = this },
         ];
     }
 

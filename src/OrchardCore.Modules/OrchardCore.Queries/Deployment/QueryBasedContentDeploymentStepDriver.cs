@@ -39,7 +39,7 @@ public sealed class QueryBasedContentDeploymentStepDriver : DisplayDriver<Deploy
             model.QueryParameters = step.QueryParameters;
             model.ExportAsSetupRecipe = step.ExportAsSetupRecipe;
             model.Queries = await _queryManager.ListQueriesAsync(true);
-        }).Location(l => l.Zone("Content").Card(S["Query"], "10"));
+        }).Location(l => l.Zone("Content").Card(QueriesLocalizationSources.Query, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(QueryBasedContentDeploymentStep step, UpdateEditorContext context)
@@ -54,7 +54,7 @@ public sealed class QueryBasedContentDeploymentStepDriver : DisplayDriver<Deploy
 
         if (!query.ReturnContentItems)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(step.QueryName), S["Your Query is not returning content items."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(step.QueryName), S["Your query is not returning content items."]);
         }
 
         if (queryBasedContentViewModel.QueryParameters != null)

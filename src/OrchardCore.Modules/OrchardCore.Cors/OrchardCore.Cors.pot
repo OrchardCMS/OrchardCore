@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Cors.AdminMenu"
-msgid "Cross-Origin Resource Sharing"
+msgid "Cross-origin resource sharing"
 msgstr ""
 
 #: AdminMenu.cs
@@ -25,22 +25,22 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Cors.Controllers.AdminController"
-msgid "The CORS settings have updated successfully."
+msgid "The CORS settings have been updated successfully."
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Cors settings"
+msgid "CORS settings"
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Exports the Cors settings."
+msgid "Exports the CORS settings."
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Cors.Permissions"
-msgid "Managing Cors Settings"
+msgid "Managing CORS settings"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -95,7 +95,7 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with Allow Any Origin."
+msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with 'Allow any origin'."
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -140,7 +140,7 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Default Policy"
+msgid "Default policy"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -220,7 +220,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Cors.Views.Admin.Index"
-msgid "CORS Settings"
+msgid "CORS settings"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

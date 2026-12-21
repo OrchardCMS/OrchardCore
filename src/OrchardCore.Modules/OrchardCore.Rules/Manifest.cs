@@ -14,7 +14,7 @@ using OrchardCore.Modules.Manifest;
     Description = "The Rules module adds rule building capabilities.",
     Dependencies =
     [
-        "OrchardCore.Scripting"
+        "OrchardCore.Scripting",
     ],
     Category = "Infrastructure"
 )]

@@ -381,7 +381,7 @@ describe("pasting images", () => {
         expect(statusText(host)).toBe("Ignorées");
     });
 
-    it("reports an unavailable Media library and inserts nothing", async () => {
+    it("reports an unavailable media library and inserts nothing", async () => {
         const { uploader, upload } = createUploader({ available: false });
         const $ = loadTrumbowyg({ uploader });
         const { editable, host } = createEditor($, mediaAttributes());
@@ -392,7 +392,7 @@ describe("pasting images", () => {
         expect(event.defaultPrevented).toBe(true);
         expect(upload).not.toHaveBeenCalled();
         expect(editable.querySelectorAll("[data-oc-paste]")).toHaveLength(0);
-        expect(statusText(host)).toBe("The Media library is not available, so the pasted image can't be uploaded.");
+        expect(statusText(host)).toBe("The media library is not available, so the pasted image can't be uploaded.");
     });
 
     it("blocks the submit of the form while uploading, and keeps the markers out of the textarea", async () => {
@@ -531,7 +531,7 @@ describe("pasting HTML with images", () => {
         expect(editable.innerHTML).toContain(`[image]upload/pasted/${file.name}[/image]`);
         expect(editable.querySelector("img")).toBeNull();
         expect(textarea.value).not.toContain("data:image");
-        expect(statusText(host)).toBe("The pasted image was uploaded to the Media library.");
+        expect(statusText(host)).toBe("The pasted image was uploaded to the media library.");
     });
 
     it("leaves the data: images that were in the editor before the paste", async () => {
@@ -562,7 +562,7 @@ describe("pasting HTML with images", () => {
         expect(statusText(host)).toBe("Pasted images are ignored in this editor.");
     });
 
-    it("removes the data: images and reports an unavailable Media library", async () => {
+    it("removes the data: images and reports an unavailable media library", async () => {
         const { uploader, upload } = createUploader({ available: false });
         const $ = loadTrumbowyg({ uploader });
         const { editable, host } = createEditor($, mediaAttributes());
@@ -572,7 +572,7 @@ describe("pasting HTML with images", () => {
 
         expect(upload).not.toHaveBeenCalled();
         expect(editable.querySelector("img")).toBeNull();
-        expect(statusText(host)).toBe("The Media library is not available, so the pasted image can't be uploaded.");
+        expect(statusText(host)).toBe("The media library is not available, so the pasted image can't be uploaded.");
     });
 
     it("leaves a paste holding text and linked images to the editor", async () => {

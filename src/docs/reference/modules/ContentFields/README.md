@@ -437,13 +437,13 @@ This template will need to render an `<option>` tag. Here is an example for a Wy
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 Then you can create the editor shape by adding a file named `{FIELDTYPE}_Edit__{EDITORNAME}` which is
 represented by a template file named `{FIELDTYPE}-{EDITORNAME}.Edit.cshtml`.
 
-For instance the filename for the Wysiwyg editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
+For instance the filename for the WYSIWYG editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
 
 ### Customising Display Driver Registration
 

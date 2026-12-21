@@ -74,7 +74,7 @@ Sample content:
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 #### HTML Editor
@@ -97,12 +97,12 @@ Sample content:
 ### Overriding the predefined editors
 
 You can override the HTML editor for the `Default` editor by creating a shape file named  
-`HtmlBodyPart.Edit.cshtml`. The Wysiwyg editor is defined by using the file named  
+`HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
 
 ## Pasted images
 
-The `Wysiwyg` and `Trumbowyg` editors can upload the images pasted from the clipboard to the Media library. The
+The `Wysiwyg` and `Trumbowyg` editors can upload the images pasted from the clipboard to the media library. The
 setting is part of each editor, in the **Pasted images** card of the `HtmlBodyPart` settings of a content type, and of
 the `HtmlField` settings (see [Content Fields](../ContentFields/README.md#htmlfield)). It is available when the
 `OrchardCore.Media` feature is enabled, and stored in the `PasteImageSettings` of the part or the field.
@@ -110,10 +110,10 @@ the `HtmlField` settings (see [Content Fields](../ContentFields/README.md#htmlfi
 | `Mode` | Label | Behavior |
 |---|---|---|
 | `0` (`Default`) | **Insert inline (default)** | The editor keeps Trumbowyg's own behavior: the `pasteImage` plugin inserts the images as Base64 `data:` URLs. They are saved with the HTML, and the [HTML Sanitizer](../Sanitizer/README.md) removes them from the rendered HTML. |
-| `1` (`Media`) | **Upload to the Media library** | The images are uploaded to `Folder` and inserted from there. |
+| `1` (`Media`) | **Upload to the media library** | The images are uploaded to `Folder` and inserted from there. |
 | `2` (`Disabled`) | **Ignore** | The images are not inserted, and the editor shows a notice. |
 
-`Folder` is a folder of the Media library, relative to its root, `upload/pasted` by default. It is required in `Media`
+`Folder` is a folder of the media library, relative to its root, `upload/pasted` by default. It is required in `Media`
 mode, and can't contain `.` or `..` segments, a drive or invalid characters. Its slashes are normalized when it is
 saved, and it is kept when the mode is changed. Saving the settings of an editor that has none and is left in
 `Default` mode doesn't add `PasteImageSettings` to the definition.
@@ -141,9 +141,9 @@ In `Media` mode:
   the code view shows and the form posts, has the content the paste replaced in its place, if any. The form can't be
   submitted while an upload is running; a script calling `form.submit()` directly isn't blocked.
 - The image is inserted as an `[image]` shortcode with its path, or as an `img` element with its URL when
-  **Insert Media with url** (`InsertMediaWithUrl`) is checked for the `Trumbowyg` editor. The `Wysiwyg` editor always
+  **Insert media with URL** (`InsertMediaWithUrl`) is checked for the `Trumbowyg` editor. The `Wysiwyg` editor always
   inserts shortcodes, like its **Insert Media** button.
-- The uploaded files stay in the Media library when the content item isn't saved.
+- The uploaded files stay in the media library when the content item isn't saved.
 
 ```json
 {

@@ -62,7 +62,7 @@ public class CultureDictionaryTests
         dictionary.MergeTranslations(
         [
             new("Hello", "مرحبا"),
-            new("Bye", "مع السلامة")
+            new("Bye", "مع السلامة"),
         ]);
 
         // Act & Assert

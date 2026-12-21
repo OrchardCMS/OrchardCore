@@ -14,7 +14,7 @@
         <div class="ocat-end">
             <select asp-for="Mode" class="form-select">
                 <option value="@PasteImageMode.Default">@T["Not inserted (default)"]</option>
-                <option value="@PasteImageMode.Media">@T["Upload to the Media library"]</option>
+                <option value="@PasteImageMode.Media">@T["Upload to the media library"]</option>
                 @* Markdown can't hold pasted images, so ignoring them only adds a message: the option is only kept for the
                    editors set to ignore them, e.g. by a recipe, so that saving the settings doesn't change their mode. *@
                 @if (Model.Mode == PasteImageMode.Disabled)
@@ -22,7 +22,7 @@
                     <option value="@PasteImageMode.Disabled">@T["Ignore"]</option>
                 }
             </select>
-            <span class="hint">@T["What the Wysiwyg editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the Media library, even when the content isn't saved."]</span>
+            <span class="hint">@T["What the WYSIWYG editor does with the images pasted from the clipboard. By default, the pasted images aren't inserted, as Markdown can't hold them. Uploaded images are inserted as image shortcodes, and are kept in the media library, even when the content isn't saved."]</span>
         </div>
     </div>
     <div class="ocat-wrapper" asp-validation-class-for="Folder">
@@ -30,7 +30,7 @@
         <div class="ocat-end">
             <input asp-for="Folder" class="form-control" />
             <span asp-validation-for="Folder"></span>
-            <span class="hint">@T["The folder of the Media library the pasted images are uploaded to, when they are uploaded to the Media library. The users need the permission to manage the media of this folder."]</span>
+            <span class="hint">@T["The folder of the media library the pasted images are uploaded to, when they are uploaded to the media library. The users need the permission to manage the media of this folder."]</span>
         </div>
     </div>
 </div>

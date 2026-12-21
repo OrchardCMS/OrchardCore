@@ -66,7 +66,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
 
         var editor = EditorOf(page, "HtmlBodyPart.Html");
         await Assertions.Expect(editor).ToContainTextAsync(new Regex(@"\[image\]upload/pasted/pasted-[0-9a-f-]+\.png\[/image\]"));
-        await Assertions.Expect(StatusOf(page, "HtmlBodyPart.Html")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
+        await Assertions.Expect(StatusOf(page, "HtmlBodyPart.Html")).ToHaveTextAsync("The pasted image was uploaded to the media library.");
         await Assertions.Expect(editor.Locator("img")).ToHaveCountAsync(0);
 
         // The upload is listed in the upload toast, as completed. The toasts of the page are stacked in one container.
@@ -80,7 +80,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
         var filePath = Regex.Match(value, @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
         Assert.DoesNotContain("data-oc-paste", value);
 
-        // The image is in the Media library.
+        // The image is in the media library.
         var media = await page.APIRequest.GetAsync($"/media/{filePath}");
         Assert.Equal(200, media.Status);
 
@@ -180,7 +180,7 @@ public sealed class PasteImageTests : CmsTestBase<PasteImageTestsFixture>, IClas
 
         var textarea = page.Locator("textarea[name='MarkdownBodyPart.Markdown']");
         await Assertions.Expect(textarea).ToHaveValueAsync(new Regex(@"^ \[image\]upload/pasted-markdown/pasted-[0-9a-f-]+\.png\[/image\]$"));
-        await Assertions.Expect(page.Locator(".easymde-paste-status")).ToHaveTextAsync("The pasted image was uploaded to the Media library.");
+        await Assertions.Expect(page.Locator(".easymde-paste-status")).ToHaveTextAsync("The pasted image was uploaded to the media library.");
 
         var filePath = Regex.Match(await textarea.InputValueAsync(), @"\[image\](?<path>[^\[]+)\[/image\]").Groups["path"].Value;
         var media = await page.APIRequest.GetAsync($"/media/{filePath}");

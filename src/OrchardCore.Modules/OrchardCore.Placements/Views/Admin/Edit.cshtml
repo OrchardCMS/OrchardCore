@@ -10,7 +10,7 @@
 <script asp-name="codemirror-mode-javascript" at="Foot"></script>
 
 <zone Name="Title">
-    <breadcrumb name="PlacementsEdit" title="@(Model.Creating ? T["Create Placement"] : T["Edit Placement"])">
+    <breadcrumb name="PlacementsEdit" title="@(Model.Creating ? T["Create placement"] : T["Edit placement"])">
         <breadcrumb-item id="Placements" action="Index" controller="Admin" area="OrchardCore.Placements" permission="@Permissions.ManagePlacements.Name">@T["Placements"]</breadcrumb-item>
     </breadcrumb>
 </zone>

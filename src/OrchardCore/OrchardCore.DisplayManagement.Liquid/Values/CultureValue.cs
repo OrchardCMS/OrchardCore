@@ -71,7 +71,7 @@ internal sealed class CultureValue : FluidValue
             "Dir" => ValueTask.FromResult<FluidValue>(StringValue.Create(Culture.GetLanguageDirection())),
             "SupportedCultures" => _culture is null ? GetSupportedCulturesAsync(context) : ValueTask.FromResult<FluidValue>(NilValue.Instance),
             "DefaultCulture" => _culture is null ? GetDefaultCultureAsync(context) : ValueTask.FromResult<FluidValue>(NilValue.Instance),
-            _ => ValueTask.FromResult<FluidValue>(NilValue.Instance)
+            _ => ValueTask.FromResult<FluidValue>(NilValue.Instance),
         };
     }
 

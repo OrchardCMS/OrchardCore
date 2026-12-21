@@ -26,7 +26,7 @@ internal sealed class HtmlFieldPasteImageSettingsDriver : ContentPartFieldDefini
 
             model.Mode = settings.Mode;
             model.Folder = settings.Folder;
-        }).Location(l => l.Zone("Editor").Card(S["Pasted images"], "40"));
+        }).Location(l => l.Zone("Editor").Card(ContentFieldsLocalizationSources.PastedImages, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition partFieldDefinition, UpdatePartFieldEditorContext context)

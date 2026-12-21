@@ -27,7 +27,7 @@ public class CacheExpiresAfterTag
         if (input.Type == FluidValues.String)
         {
             var stringValue = input.ToStringValue(context);
-            if (TimeSpan.TryParse(stringValue, out value))
+            if (!TimeSpan.TryParse(stringValue, out value))
             {
                 return Completion.Normal;
             }
