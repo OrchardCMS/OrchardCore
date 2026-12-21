@@ -10,7 +10,7 @@ _The Layer needs to be saved first to reveal the Rule option._
 
 When you add a widget into a zone, you must also select a Layer to associate the widget with. The widget is displayed if the Layer's corresponding display rule evaluates to true.
 
-![The Widgets and Layers page, with the Add Widget menu of the Content zone open.](images/add-widget.webp)
+![The Widgets and Layers page, with the Add widget menu of the Content zone open.](images/add-widget.webp)
 
 You can select the checkbox next to each Layer in order to highlight the associated Widgets on the left.
 
@@ -36,7 +36,7 @@ Here are some available conditions:
 | `Is anonymous`     | Whether the current user is anonymous, i.e. not authenticated.                               |
 | `Is authenticated` | Whether the current user is authenticated.                                                   |
 | `Role`             | A role condition evaluates the current users roles against a value.                          |
-| `Url`              | A url condition evaluates the current url against a value.                                   |
+| `Url`              | A URL condition evaluates the current URL against a value.                                   |
 | `Culture`          | A culture condition evaluates the current ui culture against a value.                        |
 | `Content Type`     | A content type condition evaluates the currently displayed content types against a value.    |
 | `Javascript`       | A script condition written in JavaScript.                                                    |

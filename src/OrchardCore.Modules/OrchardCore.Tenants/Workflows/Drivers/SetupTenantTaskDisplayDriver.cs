@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -10,25 +9,15 @@ namespace OrchardCore.Tenants.Workflows.Drivers;
 
 public sealed class SetupTenantTaskDisplayDriver : TenantTaskDisplayDriver<SetupTenantTask, SetupTenantTaskViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public SetupTenantTaskDisplayDriver(IStringLocalizer<SetupTenantTaskDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(SetupTenantTask activity, BuildEditorContext context)
     {
         return Combine(
             Initialize<SetupTenantTaskViewModel>("SetupTenantTask_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<SetupTenantTaskViewModel>("SetupTenantTaskAdministrator_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["Administrator"], "20")),
+                .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.Administrator, "20")),
             Initialize<SetupTenantTaskViewModel>("SetupTenantTaskDatabase_Fields_Edit", model => EditActivityAsync(activity, model))
-                .Location(l => l.Zone("Content", "1").Card(S["Database"], "30")));
+                .Location(l => l.Zone("Content", "1").Card(TenantsLocalizationSources.Database, "30")));
     }
 
     protected override void EditActivity(SetupTenantTask activity, SetupTenantTaskViewModel model)

@@ -34,9 +34,11 @@ public class AzureKeyVaultSecretStoreTests
 
     private AzureKeyVaultSecretStore CreateStore(string tenant, string prefix = "oc") =>
         new(_client.Object, tenant, prefix,
-            [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
+            [
+                new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>()),
                 new RsaKeySecretTypeProvider(Mock.Of<IStringLocalizer<RsaKeySecretTypeProvider>>()),
-                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>())],
+                new X509SecretTypeProvider(Mock.Of<IStringLocalizer<X509SecretTypeProvider>>()),
+            ],
             NullLogger<AzureKeyVaultSecretStore>.Instance);
 
     [Fact]

@@ -8,12 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Search.AdminMenu"
-msgid "Site Search"
-msgstr ""
-
-#: Drivers/SearchSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Search.Drivers.SearchSettingsDisplayDriver"
-msgid "Search page"
+msgid "Site search"
 msgstr ""
 
 #: Controllers/SearchController.cs
@@ -28,9 +23,15 @@ msgctxt "OrchardCore.Search.SearchController"
 msgid "No search service provider found for {0} provider."
 msgstr ""
 
+#. Card name.
 #: SearchLocalizationSources.cs
 msgctxt "OrchardCore.Search.SearchLocalizationSources"
-msgid "Search Settings"
+msgid "Search page"
+msgstr ""
+
+#: SearchLocalizationSources.cs
+msgctxt "OrchardCore.Search.SearchLocalizationSources"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Summary.cshtml
@@ -40,7 +41,7 @@ msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Search.Views.Items.SearchSettingsDeploymentStep.Fields.Summary"
-msgid "Search Settings"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Thumbnail.cshtml
@@ -50,7 +51,7 @@ msgstr ""
 
 #: Views/Items/SearchSettingsDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Search.Views.Items.SearchSettingsDeploymentStep.Fields.Thumbnail"
-msgid "Search Settings"
+msgid "Search settings"
 msgstr ""
 
 #: Views/Search-Form.cshtml
@@ -65,7 +66,7 @@ msgstr ""
 
 #: Views/SearchFormPart.Edit.cshtml
 msgctxt "OrchardCore.Search.Views.SearchFormPart.Edit"
-msgid "Index Name"
+msgid "Index name"
 msgstr ""
 
 #: Views/SearchFormPart.Edit.cshtml

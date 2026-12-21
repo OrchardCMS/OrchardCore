@@ -63,7 +63,7 @@ public sealed class AzureEmailSettingsDisplayDriver : SiteDisplayDriver<AzureEma
             model.IsEnabled = settings.IsEnabled;
             model.DefaultSender = settings.DefaultSender;
             model.ConnectionString = SecretInputViewModel.Create(settings.ConnectionString, settings.ConnectionStringSecretName);
-        }).Location(l => l.Zone("Content", "5").Tab(S["Azure Communication Services"]).Card(S["Azure provider"], "10"))
+        }).Location(l => l.Zone("Content", "5").Tab(EmailAzureLocalizationSources.AzureCommunicationServices).Card(EmailAzureLocalizationSources.AzureProvider, "10"))
         .OnGroup(SettingsGroupId);
     }
 
@@ -99,11 +99,11 @@ public sealed class AzureEmailSettingsDisplayDriver : SiteDisplayDriver<AzureEma
 
             if (string.IsNullOrEmpty(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is a required field."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is a required field."]);
             }
             else if (!_emailValidator.Validate(model.DefaultSender))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The Default Sender is invalid."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultSender), S["The default sender is invalid."]);
             }
 
             settings.DefaultSender = model.DefaultSender;

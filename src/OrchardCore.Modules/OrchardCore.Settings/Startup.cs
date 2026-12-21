@@ -111,7 +111,7 @@ public sealed class LiquidStartup : StartupBase
                     nameof(ISite.AppendVersion) => BooleanValue.Create(site.AppendVersion),
                     nameof(ISite.CacheMode) => StringValue.Create(site.CacheMode.ToString()),
                     nameof(ISite.Properties) => await services.GetRequiredService<ISitePropertiesLiquidMapper>().MapAsync(site),
-                    _ => NilValue.Instance
+                    _ => NilValue.Instance,
                 };
 
                 return result;

@@ -277,7 +277,7 @@ With the default, **Follow the first transition only**, the other transitions of
 Approvals and other lifecycles can be modeled as a state machine with a variable and a loop:
 
 1. Declare a `state` [variable](#variables) of type Text, and set it to the first state, for example `Draft`, with a **Set Variable** activity.
-2. Add a **Script** task whose **Available Outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
+2. Add a **Script** task whose **Available outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
 3. From each state's outcome, wait for the events that leave the state: a **Signal**, a content or user event, or a timer. When several events can fire, use a **Fork** into the events and a **Join** whose mode is `WaitAny`. Then set `state` to the next state, and connect back to the Script task.
 4. Leave the final state's outcome unconnected, so the workflow finishes.
 
@@ -289,7 +289,7 @@ A workflow can run another workflow as one of its activities, pass it values, an
 
 1. In the settings of the workflow to run, check **Usable as an activity**.
 2. In its **Variables** tab, mark the variables it takes as **Input**, and those it returns as **Output**.
-3. Make its start activity a **Started By Workflow** event. A workflow without one starts on its first start activity.
+3. Make its start activity a **Started by Workflow** event. A workflow without one starts on its first start activity.
 
 The workflows usable as an activity are listed in the **Workflows** category of the activities pane. Each one adds an **Execute Workflow** task that runs it. The task can also be added from the **Primitives** category, and its workflow selected in its editor. The task has these settings:
 
@@ -811,7 +811,7 @@ The following activities are available with any default Orchard installation:
 | Correlate                     | Task  | Correlate the current workflow instance with a value.                               |
 | For Each                      | Task  | Iterate over a JavaScript list or a Liquid-rendered JSON or comma-separated list.  |
 | Fork                          | Task  | Fork workflow execution into separate paths of execution.                           |
-| For Loop                      | Task  | Iterate between JavaScript or Liquid numeric start and end values.                  |
+| For Loop                      | Task  | Iterate between numeric start and end values (inclusive when **Include end value** is checked, which is the default, or exclusive when unchecked) with a positive or negative step. |
 | If / Else                     | Task  | Evaluate a JavaScript or Liquid boolean condition and continue execution based on the outcome. |
 | Join                          | Task  | Join a forked workflow execution back into a single path of execution.              |
 | Liquid                        | Task  | Evaluate a Liquid expression and store the result as the workflow's last result.    |
@@ -1169,7 +1169,7 @@ Workflow trimming settings can be configured using the `Settings` recipe step:
 
 ## Trimming
 
-Old workflow instances can be automatically deleted with the Trimming feature. This is enabled by default and you can configure it (including disabling it) in Settings → Workflow Trimming. Without trimming, workflow instances remain in the database indefinitely.
+Old workflow instances can be automatically deleted with the Trimming feature. This is enabled by default and you can configure it (including disabling it) in Settings → Workflow trimming. Without trimming, workflow instances remain in the database indefinitely.
 
 By default, the trimming background task runs once a day and removes at most 5000 workflow instances. You can change the frequency of the background task via [the `OrchardCore.BackgroundTasks` configuration](../BackgroundTasks/README.md), and the batch size via the `OrchardCore:Workflows` configuration from e.g. an `appsettings` file:
 

@@ -292,7 +292,7 @@ public sealed class PasskeyController : TwoFactorAuthenticationBaseController
         {
             await _loginFormEvents.InvokeAsync((e, user) => e.IsLockedOutAsync(user), user, _logger);
 
-            return LoginError(S["The account is locked out"], returnUrl);
+            return LoginError(S["The account is locked out."], returnUrl);
         }
 
         if (!await SignInManager.CanSignInAsync(user))

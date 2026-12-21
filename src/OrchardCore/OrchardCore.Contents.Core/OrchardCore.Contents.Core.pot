@@ -8,7 +8,7 @@ msgstr ""
 
 #: CommonPermissions.cs
 msgctxt "OrchardCore.Contents.CommonPermissions"
-msgid "Access content via the api"
+msgid "Access content via the API"
 msgstr ""
 
 #: CommonPermissions.cs

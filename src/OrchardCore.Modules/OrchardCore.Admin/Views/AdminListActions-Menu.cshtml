@@ -1,16 +1,17 @@
 @*
-    The 'Menu' layout of the row actions of an admin list: a single dropdown, opened by an ellipsis button, holding the
+    The 'Menu' and 'SplitButton' layouts start with a single dropdown, opened by an ellipsis button, holding the
     shapes of the 'Actions' zone (restyled as menu items by _admin-list.scss) followed by the shapes of the 'ActionsMenu' zone.
 
     Properties:
         Row       The row shape (a SummaryAdmin shape with 'Actions' and 'ActionsMenu' zones).
-        Layout    The AdminListActionsLayout value, Menu here.
+        Layout    The AdminListActionsLayout value, Menu or SplitButton here.
         ListName  Optional name of the list, used for the AdminListActions__{ListName}__{Layout} alternates.
 *@
 @using OrchardCore.DisplayManagement.Shapes
 @using OrchardCore.DisplayManagement.Zones
 @{
     var row = Model.Row as IZoneHolding;
+    var splitButton = Model.Layout is AdminListActionsLayout.SplitButton;
 }
 @if (row != null)
 {
@@ -20,7 +21,12 @@
 
     if (hasActions || hasMenu)
     {
-        <div class="actions admin-list-actions admin-list-actions-menu" title="@Localize(CommonLocalizationSources.Actions)">
+        if (splitButton && hasActions)
+        {
+            <script asp-name="admin-list-split-button" at="Foot"></script>
+        }
+
+        <div class="actions admin-list-actions admin-list-actions-menu" data-admin-list-split-button="@(splitButton && hasActions ? "true" : null)" title="@Localize(CommonLocalizationSources.Actions)">
             <button type="button" class="btn btn-sm btn-outline-secondary actions" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="@Localize(CommonLocalizationSources.Actions)">
                 <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
             </button>

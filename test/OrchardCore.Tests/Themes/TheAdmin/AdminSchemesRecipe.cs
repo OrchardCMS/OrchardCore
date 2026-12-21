@@ -30,14 +30,17 @@ public static class AdminSchemesRecipe
     /// The schemes of the recipe, as the step stores them.
     /// </summary>
     public static IReadOnlyList<AdminScheme> ReadSchemes()
-        => [.. ReadStep()["Schemes"].AsArray().Select(entry =>
-        {
-            var copy = entry.DeepClone().AsObject();
-            copy["Id"] = copy["ItemId"]?.DeepClone();
-            copy.Remove("ItemId");
+        =>
+        [
+            .. ReadStep()["Schemes"].AsArray().Select(entry =>
+            {
+                var copy = entry.DeepClone().AsObject();
+                copy["Id"] = copy["ItemId"]?.DeepClone();
+                copy.Remove("ItemId");
 
-            return JsonSerializer.Deserialize<AdminScheme>(copy);
-        })];
+                return JsonSerializer.Deserialize<AdminScheme>(copy);
+            }),
+        ];
 
     /// <summary>
     /// A document holding the schemes of the recipe and its default scheme, as the migration leaves it.
