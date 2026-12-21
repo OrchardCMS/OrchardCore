@@ -138,7 +138,7 @@ In manage mode, the **Add widget** button lists the widget types, for example th
 | `DashboardScope.Site` (default) | One set, shared. | The users with the `ViewPermission`, or the `ManagePermission` when no `ViewPermission` is set. A user who only views the dashboard also needs the `ViewContent` permission on a widget to see it. | The users with the `ManagePermission`. |
 | `DashboardScope.User` | One set per user. | Each user sees only their own widgets. | Each user with the `ManagePermission` arranges their own. |
 
-On a `User` dashboard, users don't need content permissions on the widget types: they can create widgets, and view, edit, publish and delete the widgets they own. Other users, even administrators, don't see them on their own dashboards.
+On every dashboard, users need the content permissions on a widget type to add, edit, publish and delete its widgets. On a `User` dashboard, the permissions on their own content are enough, for example `EditOwnContent` and `PublishOwnContent`, or their variations for a widget type. Other users, even administrators, don't see these widgets on their own dashboards.
 
 ## Linking the dashboards from the admin menu
 

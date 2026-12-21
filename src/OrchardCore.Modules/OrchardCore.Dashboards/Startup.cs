@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
@@ -7,7 +6,6 @@ using OrchardCore.Dashboards.Drivers;
 using OrchardCore.Dashboards.Handlers;
 using OrchardCore.Dashboards.Indexes;
 using OrchardCore.Dashboards.Models;
-using OrchardCore.Dashboards.Security;
 using OrchardCore.Dashboards.Services;
 using OrchardCore.Data;
 using OrchardCore.Data.Migration;
@@ -29,7 +27,6 @@ public sealed class Startup : StartupBase
             .AddHandler<DashboardPartHandler>();
 
         services.AddScoped<IContentDisplayDriver, DashboardContentDisplayDriver>();
-        services.AddScoped<IAuthorizationHandler, UserDashboardWidgetAuthorizationHandler>();
 
         services.AddDataMigration<Migrations>();
         services.AddScoped<IContentDefinitionHandler, DashboardPartContentTypeDefinitionHandler>();

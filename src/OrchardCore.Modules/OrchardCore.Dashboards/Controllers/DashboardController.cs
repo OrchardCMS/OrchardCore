@@ -77,8 +77,9 @@ public sealed class DashboardController : Controller
             var wrappers = new List<DashboardWrapper>();
             var widgetContentTypes = await GetWidgetContentTypesAsync();
 
-            // The widgets of a dashboard of their own are shown to their owner, who manages them.
-            var checkViewPermission = !model.CanManageDashboard && dashboardType.Scope == DashboardScope.Site;
+            // The users who manage a shared dashboard see all its widgets. Managing a dashboard of their own
+            // doesn't grant users any permission on the widget types.
+            var checkViewPermission = !model.CanManageDashboard || dashboardType.Scope == DashboardScope.User;
 
             foreach (var widget in await _dashboardManager.GetWidgetsAsync(User, dashboardType, latest: false))
             {

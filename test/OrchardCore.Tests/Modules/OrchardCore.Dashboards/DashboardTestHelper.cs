@@ -100,6 +100,7 @@ internal static class DashboardTestHelper
         manager.Setup(m => m.GetTypeDefinitionAsync(WidgetType)).ReturnsAsync(widgetDefinition);
         manager.Setup(m => m.GetTypeDefinitionAsync("Article")).ReturnsAsync(articleDefinition);
         manager.Setup(m => m.GetTypeDefinitionAsync(TitledWidgetType)).ReturnsAsync(titledWidgetDefinition);
+        manager.Setup(m => m.ListTypeDefinitionsAsync()).ReturnsAsync([widgetDefinition, articleDefinition, titledWidgetDefinition]);
 
         return manager.Object;
     }

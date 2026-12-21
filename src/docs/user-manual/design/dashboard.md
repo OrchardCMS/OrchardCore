@@ -93,7 +93,7 @@ With the **My Dashboard** feature (`OrchardCore.Dashboards.User`) on, every pers
 2. Click **Manage dashboard**, then add, arrange and remove widgets as on the [admin dashboard](#build-a-dashboard-of-widgets).
 3. Click **Close editor**.
 
-Your widgets appear only on your own dashboard, and the dashboards of other people don't change when you edit yours. You can add every widget type and manage the widgets you added, even when your roles don't let you edit that type elsewhere.
+Your widgets appear only on your own dashboard, and the dashboards of other people don't change when you edit yours. **Add widget** lists the widget types your roles let you edit, at least for your own content. To show a widget on your dashboard, your roles must also let you publish it; until then it stays a draft that you see only in **Manage dashboard**. See [Roles](../users/roles.md).
 
 ## Create your own widget types
 

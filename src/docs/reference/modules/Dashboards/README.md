@@ -32,7 +32,9 @@ Every dashboard type is served at `/Admin/dashboards/{name}`, and arranged at `/
 | `Site` | The dashboard has one set of widgets, shared by everyone who can view it. The users with the `ManagePermission` arrange it for everyone. A user who manages the dashboard sees every widget; a user who only views it also needs the `ViewContent` permission (or the view permission of the widget type) on a widget to see it. |
 | `User` | Every user has their own set of widgets, which only they see and arrange. A user needs the `ManagePermission` to have one. |
 
-On a `User` dashboard, users manage their widgets without content permissions on the widget types: owning a widget of a dashboard they can manage grants them the permissions to view, edit, publish and delete it, and being able to manage a `User` dashboard grants them the permission to create widgets. The widget editor only adds a widget to a dashboard the user can manage. Other users, even with content permissions on the widget type, don't see these widgets on their own dashboards.
+The `ManagePermission` doesn't grant any content permission: users also need the content permissions on a widget type to add, edit, publish and delete its widgets. As users own the widgets of their `User` dashboard, the permissions on their own content are enough: `EditOwnContent` to add and edit widgets, `PublishOwnContent` to show them on the dashboard, `DeleteOwnContent` to delete them and `ViewOwnContent` to see them, or their variations for a securable widget type. A user who can't publish a widget only sees it, as a draft, in manage mode.
+
+The widget editor only adds a widget to a dashboard the user can manage. Other users, even with content permissions on the widget type, don't see the widgets of a `User` dashboard on their own dashboards.
 
 ### Registering a dashboard type
 
