@@ -16,7 +16,7 @@ This page covers every localization screen. For a step-by-step walkthrough, see 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Localization → Cultures**, **Settings → Localization → Content Culture**, **Settings → Localization → Content Culture Picker**, **Settings → Localization → Dynamic Translations** |
+| **Menu** | **Settings → Localization → Cultures**, **Settings → Localization → Content culture**, **Settings → Localization → Content culture picker**, **Settings → Localization → Dynamic translations** |
 | **Permission** | *Manage supported culture*; *Localize content for others*, *Localize own content*; *Manage ContentCulturePicker settings*; *View dynamic translations and statistics*, *Manage all dynamic translations*, *Manage ... translations* (one per culture) |
 | **Feature** | **Localization** (`OrchardCore.Localization`), **Content Localization** (`OrchardCore.ContentLocalization`), **Content Culture Picker** (`OrchardCore.ContentLocalization.ContentCulturePicker`), **Admin Culture Picker** (`OrchardCore.Localization.AdminCulturePicker`), **Content Language Header** (`OrchardCore.Localization.ContentLanguageHeader`), **Data Localization** (`OrchardCore.DataLocalization`), **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) |
 
@@ -43,8 +43,8 @@ The **Localization** feature also translates the admin screens and the theme's b
 
 ## Make a content type translatable
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type.
-2. Click **Add Parts**, tick **Localization** and click **Add Selected Parts**. The part is added right away; there is nothing else to save.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type.
+2. Click **Add parts**, tick **Localization** and click **Add selected parts**. The part is added right away; there is nothing else to save.
 
 Every content item of that type now has a culture, the default culture for new items. The content items list shows the culture of each item as a badge with a globe icon.
 
@@ -54,7 +54,7 @@ Every content item of that type now has a culture, the default culture for new i
 2. Click **Current Culture: ...** at the top of the editor to open the localization panel.
 3. Click a culture with a **+** icon to create that translation (cultures with a pencil icon already have one).
 4. The site copies the item into a new content item in that culture and opens its editor, with the message *Localized version of the content created successfully.*
-5. Translate the texts and click **Publish** or **Save Draft**.
+5. Translate the texts and click **Publish** or **Save draft**.
 
 You can also translate from **Content → Content Items**: open the **Localizations** menu on the item's row and click the culture to create (**+**) or edit (pencil).
 
@@ -73,26 +73,26 @@ In **Content → Content Items**, use the **Culture** drop-down to show the item
 
 ## Let visitors switch language
 
-Turn on the **Content Culture Picker** feature. When the site has more than one culture, a language menu appears in the top navigation of the site (in themes that show the navigation bar). It lists the other cultures by their native names.
+Turn on the **Content culture picker** feature. When the site has more than one culture, a language menu appears in the top navigation of the site (in themes that show the navigation bar). It lists the other cultures by their native names.
 
 When a visitor picks a culture, the site opens the translation of the page they are on. The picker settings decide what happens when there is no translation.
 
 ### Content Culture Picker settings
 
-1. Open **Settings → Localization → Content Culture Picker**.
+1. Open **Settings → Localization → Content culture picker**.
 2. Set the options and click **Save**.
 
 | Setting | What it does |
 | --- | --- |
-| **Set Cookie** | Remembers the visitor's chosen culture in a cookie. |
+| **Set cookie** | Remembers the visitor's chosen culture in a cookie. |
 | **Homepage redirect** | When the page has no translation in the chosen culture, go to the homepage of that culture instead. |
 
 ### Content Culture settings
 
-The **Content Culture Picker** feature also makes the site use the culture of the content item a visitor opens: opening the French translation of a page shows the whole page (menus, theme texts, dates) in French.
+The **Content culture picker** feature also makes the site use the culture of the content item a visitor opens: opening the French translation of a page shows the whole page (menus, theme texts, dates) in French.
 
-1. Open **Settings → Localization → Content Culture**.
-2. Tick **Set Cookie** to remember that culture in the visitor's cookie, so the next pages they open stay in it.
+1. Open **Settings → Localization → Content culture**.
+2. Tick **Set cookie** to remember that culture in the visitor's cookie, so the next pages they open stay in it.
 3. Click **Save**.
 
 Both settings screens need the *Manage ContentCulturePicker settings* permission (**Administrator** and **Editor** by default).
@@ -115,7 +115,7 @@ With the **Localized Content Item Sitemaps** feature on, content item sitemaps l
 
 **Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
 
-1. Open **Settings → Localization → Dynamic Translations**.
+1. Open **Settings → Localization → Dynamic translations**.
 2. Pick the **Culture** to translate into.
 3. Optionally pick a **Category** (such as the content types or the fields), type in **Search translations**, or tick **Missing only** to show only texts without a translation.
 4. Type the translation in the **Translation** column, next to the **Original** text.
@@ -125,7 +125,7 @@ Each category shows how many strings it has and how many are translated.
 
 ### See translation progress
 
-Click **Statistics** at the bottom of **Dynamic Translations**. The page shows the **Overall Progress**, the **Progress by Culture** (with a button to edit each culture's translations), and the **Progress by Category** for a culture you pick. Click **Edit Translations** to go back.
+Click **Statistics** at the bottom of **Dynamic translations**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
 
 ### Data Localization permissions
 
@@ -138,3 +138,30 @@ Click **Statistics** at the bottom of **Dynamic Translations**. The page shows t
 
 !!! example "See it in practice"
     [Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+
+## Videos
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates your content items.
+
+<!-- video:content-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/PwSZisXmZ18" title="Content Localization: Translate Your Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video lets visitors switch languages with the content culture picker.
+
+<!-- video:content-culture-picker -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYACOGIK6Dc" title="Content Culture Picker: Let Visitors Switch Languages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates content type names and other site data.
+
+<!-- video:data-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3XMB-lN80Q" title="Dynamic Translations: Translate Type Names and Other Site Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

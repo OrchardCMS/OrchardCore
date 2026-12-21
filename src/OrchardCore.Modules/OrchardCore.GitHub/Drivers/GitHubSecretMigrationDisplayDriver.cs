@@ -58,7 +58,7 @@ public sealed class GitHubSecretMigrationDisplayDriver : DisplayDriver<SecretMig
 
         return Initialize<SecretMigrationItemViewModel>("SecretMigrationItem_Edit", model =>
         {
-            model.Group = S["GitHub Authentication"];
+            model.Group = S["GitHub authentication"];
             model.DisplayName = S["Client secret"];
             model.SecretName = GitHubConstants.SecretNames.ClientSecret;
         }).Location("Content");
@@ -85,7 +85,7 @@ public sealed class GitHubSecretMigrationDisplayDriver : DisplayDriver<SecretMig
                 _dataProtectionProvider.CreateProtector(GitHubConstants.Features.GitHubAuthentication),
                 settings.ClientSecret,
                 model.SecretName,
-                S["GitHub Authentication: Client secret"],
+                S["GitHub authentication: client secret"],
                 async secretName =>
                 {
                     settings.ClientSecretSecretName = secretName;

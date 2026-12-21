@@ -2,7 +2,7 @@
 
 The URL Rewriting feature allows you to configure URL rewrites and redirects for incoming HTTP requests, significantly improving your site's SEO and user experience. This feature enables you to control how URLs are presented to both users and search engines.
 
-Once enabled, you can manage your rewrite rules by navigating to **Tools → URL Rewriting**. The order of these rules is crucial, as they are processed sequentially based on their position. The first listed rule is evaluated first for matches. To facilitate this, the UI provides a drag-and-drop feature for easy sorting of the rules.
+Once enabled, you can manage your rewrite rules by navigating to **Tools → URL rewriting**. The order of these rules is crucial, as they are processed sequentially based on their position. The first listed rule is evaluated first for matches. To facilitate this, the UI provides a drag-and-drop feature for easy sorting of the rules.
 
 ## Available Rule Sources
 
@@ -72,7 +72,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Redirect Rule Properties
 
-- **Id**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
+- **ID**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
 - **Name**: A descriptive name for the rule (e.g., "Redirect about-us to about").
 - **Pattern**: The URL pattern to match (e.g., `^/about-us$` for an exact match).
 - **SubstitutionPattern**: The target URL to which the redirect will occur (e.g., `/about`).
@@ -88,7 +88,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Rewrite Rule Properties
 
-- **Id**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
+- **ID**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
 - **Name**: A descriptive name for the rule (e.g., "Serve media URLs from img").
 - **Pattern**: The URL pattern to match (e.g., `^/img/(.*)$` matches any URL starting with `/img/`).
 - **SubstitutionPattern**: The target URL for the rewrite (e.g., `/media/$1`, where `$1` captures the matched portion of the original URL).
@@ -98,9 +98,14 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
   - **Drop**: Ignores the query string during the rewrite.
 - **SkipFurtherRules**: When set to `true`, any subsequent rules will not be processed if this rule matches.
 
-## Video
+## Videos
 
 This video redirects and rewrites requests with URL rewriting rules.
 
 <!-- video:url-rewriting -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qS6sm_CT4i0" title="URL Rewriting: Redirect and Rewrite Requests" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up and updates sites from a recipe file.
+
+<!-- video:recipes-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nBSha86Fk8c" title="Recipes: Set Up and Update Sites From a File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

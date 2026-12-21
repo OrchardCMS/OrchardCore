@@ -4,6 +4,7 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Settings.ViewModels;
 
@@ -48,19 +49,19 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         var result = Combine(
             Initialize<SiteSettingsViewModel>("Settings_Edit__Site", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Site"], "10").Card(S["General"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Site, "10").Card(CommonLocalizationSources.General, "10"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__TimeZone", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "2").Tab(S["Site"], "10").Card(S["Regional settings"], "20"))
+                .Location(l => l.Zone("Content", "2").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.RegionalSettings, "20"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Pagination", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "3").Tab(S["Site"], "10").Card(S["Pagination"], "30"))
+                .Location(l => l.Zone("Content", "3").Tab(SettingsLocalizationSources.Site, "10").Card(SettingsLocalizationSources.Pagination, "30"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Resources", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Resources"], "20").Card(S["Scripts and stylesheets"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Resources, "20").Card(SettingsLocalizationSources.ScriptsAndStylesheets, "10"))
                 .OnGroup(GroupId),
             Initialize<SiteSettingsViewModel>("Settings_Edit__Cache", model => PopulateProperties(site, model))
-                .Location(l => l.Zone("Content", "1").Tab(S["Cache"], "30").Card(S["Dynamic cache"], "10"))
+                .Location(l => l.Zone("Content", "1").Tab(SettingsLocalizationSources.Cache, "30").Card(SettingsLocalizationSources.DynamicCache, "10"))
                 .OnGroup(GroupId)
         );
 
@@ -101,7 +102,7 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         }
         else if (!string.IsNullOrEmpty(model.BaseUrl))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The Base url must be a fully qualified URL."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The base URL must be a fully qualified URL."]);
         }
 
         // The site base URL is always HTTP or HTTPS, while the CDN base URL could be something else (like FTP) as well.
@@ -111,7 +112,7 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         }
         else if (!string.IsNullOrEmpty(model.CdnBaseUrl))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base url must be a fully qualified URL."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.CdnBaseUrl), S["The CDN base URL must be a fully qualified URL."]);
         }
 
         if (model.PageSize.Value < 1)

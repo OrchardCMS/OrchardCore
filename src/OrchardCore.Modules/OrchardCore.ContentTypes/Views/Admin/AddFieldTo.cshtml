@@ -16,16 +16,16 @@
 
 <script asp-src="~/OrchardCore.ContentTypes/Scripts/autocomplete/autocomplete.js" at="Foot"></script>
 <zone Name="Title">
-    <breadcrumb name="ContentTypesAddField" title="@T["Add New Field To \"{0}\"", localizedPartName]">
+    <breadcrumb name="ContentTypesAddField" title="@T["Add new field to \"{0}\"", localizedPartName]">
         @if (typeDefinition is not null)
         {
-            <breadcrumb-item id="ContentTypes" action="List" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content Types"]</breadcrumb-item>
-            <breadcrumb-item id="ContentType" action="Edit" controller="Admin" area="OrchardCore.ContentTypes" route-id="@typeDefinition.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit Content Type - {0}", D[typeDefinition.DisplayName, "Content Types"]]</breadcrumb-item>
+            <breadcrumb-item id="ContentTypes" action="List" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@Localize(CommonLocalizationSources.ContentTypes)</breadcrumb-item>
+            <breadcrumb-item id="ContentType" action="Edit" controller="Admin" area="OrchardCore.ContentTypes" route-id="@typeDefinition.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit content type - {0}", D[typeDefinition.DisplayName, "Content Types"]]</breadcrumb-item>
         }
         else
         {
-            <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content Parts"]</breadcrumb-item>
-            <breadcrumb-item id="ContentPart" action="EditPart" controller="Admin" area="OrchardCore.ContentTypes" route-id="@Model.Part.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit Content Part - {0}", localizedPartName]</breadcrumb-item>
+            <breadcrumb-item id="ContentParts" action="ListParts" controller="Admin" area="OrchardCore.ContentTypes" permission="@ContentTypesPermissions.ViewContentTypes.Name">@T["Content parts"]</breadcrumb-item>
+            <breadcrumb-item id="ContentPart" action="EditPart" controller="Admin" area="OrchardCore.ContentTypes" route-id="@Model.Part.Name" permission="@ContentTypesPermissions.EditContentTypes.Name">@T["Edit content part - {0}", localizedPartName]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>
@@ -38,9 +38,9 @@
     <div class="action-bar-bottom">
         @if (Url.IsLocalUrl(returnUrl))
         {
-            <a class="btn btn-secondary cancel" role="button" href="@returnUrl">@T["Cancel"]</a>
+            <a class="btn btn-secondary cancel" role="button" href="@returnUrl">@Localize(CommonLocalizationSources.Cancel)</a>
         }
-        <button class="btn btn-secondary action-bar-secondary" type="submit" name="submit.Save" value="SaveAndConfigure">@T["Save &amp; Configure"]</button>
-        <button class="btn btn-primary save" type="submit" name="submit.Save" value="Save">@T["Save"]</button>
+        <button class="btn btn-secondary action-bar-secondary" type="submit" name="submit.Save" value="SaveAndConfigure">@T["Save and configure"]</button>
+        <button class="btn btn-primary save" type="submit" name="submit.Save" value="Save">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>

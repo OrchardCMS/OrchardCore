@@ -65,8 +65,6 @@ public class RecipeExecutor : IRecipeExecutor
                     throw new FormatException($"Top-level JSON element must be an object. Instead, '{doc.RootElement.ValueKind}' was found.");
                 }
 
-                var recipeName = ResolveRecipeName(recipeDescriptor, doc.RootElement);
-
                 foreach (var property in doc.RootElement.EnumerateObject())
                 {
                     if (property.Name == "variables")
@@ -103,7 +101,7 @@ public class RecipeExecutor : IRecipeExecutor
                             ExceptionDispatchInfo capturedException = null;
                             try
                             {
-                                await ExecuteStepAsync(recipeStep, recipeName, cancellationToken);
+                                await ExecuteStepAsync(recipeStep, cancellationToken);
 
                                 if (recipeStep.Errors.Count > 0)
                                 {
@@ -118,7 +116,7 @@ public class RecipeExecutor : IRecipeExecutor
                             catch (Exception e)
                             {
                                 stepResult.IsSuccessful = false;
-                                stepResult.Errors = [S["Unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
+                                stepResult.Errors = [S["An unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
 
                                 // Because we can't do some async processing the in catch or finally
                                 // blocks, we store the exception to throw it later.
@@ -167,7 +165,7 @@ public class RecipeExecutor : IRecipeExecutor
         }
     }
 
-    private async Task ExecuteStepAsync(RecipeExecutionContext recipeStep, string recipeName, CancellationToken cancellationToken)
+    private async Task ExecuteStepAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
     {
         using var activity = OrchardCoreTelemetry.ActivitySource.StartActivity(GetActivityName("Execute recipe step", recipeStep.Name));
         activity?.SetTag(OrchardCoreTelemetryConstants.Attributes.TenantName, _shellSettings.Name);
@@ -176,7 +174,7 @@ public class RecipeExecutor : IRecipeExecutor
 
         try
         {
-            await ExecuteStepInternalAsync(recipeStep, recipeName, cancellationToken);
+            await ExecuteStepInternalAsync(recipeStep, cancellationToken);
         }
         catch (Exception ex)
         {
@@ -193,7 +191,7 @@ public class RecipeExecutor : IRecipeExecutor
         }
     }
 
-    private async Task ExecuteStepInternalAsync(RecipeExecutionContext recipeStep, string recipeName, CancellationToken cancellationToken)
+    private async Task ExecuteStepInternalAsync(RecipeExecutionContext recipeStep, CancellationToken cancellationToken)
     {
         var shellScope = recipeStep.RecipeDescriptor.RequireNewScope
             ? await _shellHost.GetScopeAsync(_shellSettings)
@@ -223,6 +221,11 @@ public class RecipeExecutor : IRecipeExecutor
             // and the recipe still succeeds; the warning is the signal that nothing processed it.
             if (!recipeStep.IsHandled && _logger.IsEnabled(LogLevel.Warning))
             {
+                // A deployment import builds the descriptor without a name, so the warning uses the recipe file name.
+                var recipeName = string.IsNullOrWhiteSpace(recipeStep.RecipeDescriptor.Name)
+                    ? recipeStep.RecipeDescriptor.RecipeFileInfo?.Name
+                    : recipeStep.RecipeDescriptor.Name;
+
                 _logger.LogWarning("No recipe step handler processed the '{StepName}' step of recipe '{RecipeName}'. The step was skipped.", recipeStep.Name, recipeName);
             }
 
@@ -238,35 +241,6 @@ public class RecipeExecutor : IRecipeExecutor
     private static string GetActivityName(string operation, string name)
     {
         return string.IsNullOrEmpty(name) ? operation : $"{operation} {name}";
-    }
-
-    /// <summary>
-    /// Resolves the recipe name written in the unhandled-step warning.
-    /// </summary>
-    /// <remarks>
-    /// A recipe run from the admin has its name on the descriptor. A deployment import builds the descriptor
-    /// without one, and the name is the <c>name</c> property of the recipe file. The file name is the last resort.
-    /// </remarks>
-    private static string ResolveRecipeName(RecipeDescriptor recipeDescriptor, JsonElement root)
-    {
-        if (!string.IsNullOrWhiteSpace(recipeDescriptor.Name))
-        {
-            return recipeDescriptor.Name;
-        }
-
-        if (root.TryGetProperty("name", out var nameProperty)
-            && nameProperty.ValueKind == JsonValueKind.String
-            && !string.IsNullOrWhiteSpace(nameProperty.GetString()))
-        {
-            return nameProperty.GetString();
-        }
-
-        if (!string.IsNullOrWhiteSpace(recipeDescriptor.RecipeFileInfo?.Name))
-        {
-            return recipeDescriptor.RecipeFileInfo.Name;
-        }
-
-        return string.Empty;
     }
 
     /// <summary>

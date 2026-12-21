@@ -226,6 +226,10 @@ services.AddElasticsearchIndexingSource("CustomSource", o =>
 
 ## Web APIs
 
+The Web APIs require the **Query Elasticsearch API** permission, and the permission to query the index: **Query any index**, or **Query '{index}' index** for this index only. A request for an index that doesn't exist returns a `404 Not Found` response.
+
+The `content` endpoint only returns the content items that the user is allowed to view, and, for versions that aren't published, to preview.
+
 ### `api/elasticsearch/content`
 
 Executes a query with the specified name and returns the corresponding content items.

@@ -15,7 +15,7 @@
         @if (Model.UserEvent.Snapshot is { } userJson)
         {
             <tr>
-                <th>@T["User Snapshot"]</th>
+                <th>@T["User snapshot"]</th>
                 <td><pre><code>@userJson.ToJsonString(JOptions.Indented)</code></pre></td>
             </tr>
         }

@@ -1,8 +1,8 @@
 @model OrchardCore.RateLimits.ViewModels.RateLimitPolicyEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="RateLimitsEdit" title="@T["Edit Rate Limit Policy"]">
-        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate Limit Policies"]</breadcrumb-item>
+    <breadcrumb name="RateLimitsEdit" title="@T["Edit rate limit policy"]">
+        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate limit policies"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -21,8 +21,8 @@
     }
 
     <div class="action-bar-bottom">
-        <a asp-action="Index" class="btn btn-secondary">@T["Cancel"]</a>
-        <button class="btn btn-primary" type="submit">@T["Save"]</button>
+        <a asp-action="Index" class="btn btn-secondary">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary" type="submit">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>
 
@@ -30,7 +30,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="available-limiter-types-title">@T["Available Limiter Types"]</h5>
+                <h5 class="modal-title" id="available-limiter-types-title">@T["Available limiter types"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
             </div>
         </div>
     </div>

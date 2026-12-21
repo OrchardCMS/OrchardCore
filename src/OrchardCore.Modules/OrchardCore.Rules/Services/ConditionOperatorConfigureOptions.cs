@@ -56,7 +56,7 @@ public sealed class ConditionOperatorConfigureOptions : IConfigureOptions<Condit
                 new StringNotContainsOperatorComparer(),
                 typeof(StringNotContainsOperator),
                 new ConditionOperatorFactory<StringNotContainsOperator>()
-            )
+            ),
         ]);
     }
 }

@@ -3,7 +3,7 @@
 @model EditTenantViewModel
 
 <zone Name="Title">
-    <breadcrumb name="TenantsCreate" title="@T["Create Tenant"]">
+    <breadcrumb name="TenantsCreate" title="@T["Create tenant"]">
         <breadcrumb-item id="Tenants" action="Index" controller="Admin" area="OrchardCore.Tenants" permission="@Permissions.ManageTenants.Name">@T["Tenants"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -14,8 +14,8 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@T["Cancel"]</a>
-        <button class="btn btn-secondary action-bar-secondary" type="submit" name="action" value="@AdminController.CreateAndSetupValue">@T["Create &amp; Setup"]</button>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-secondary action-bar-secondary" type="submit" name="action" value="@AdminController.CreateAndSetupValue">@T["Create and set up"]</button>
         <button class="btn btn-primary create" type="submit" name="action" value="create">@T["Create"]</button>
     </div>
 </form>

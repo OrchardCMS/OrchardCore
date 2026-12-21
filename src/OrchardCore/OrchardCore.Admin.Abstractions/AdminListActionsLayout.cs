@@ -14,4 +14,9 @@ public enum AdminListActionsLayout
     /// Renders all actions in a single dropdown opened by an ellipsis button.
     /// </summary>
     Menu,
+
+    /// <summary>
+    /// Renders a default action as a button and the remaining actions in an adjacent dropdown.
+    /// </summary>
+    SplitButton,
 }

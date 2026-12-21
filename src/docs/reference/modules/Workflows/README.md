@@ -277,7 +277,7 @@ With the default, **Follow the first transition only**, the other transitions of
 Approvals and other lifecycles can be modeled as a state machine with a variable and a loop:
 
 1. Declare a `state` [variable](#variables) of type Text, and set it to the first state, for example `Draft`, with a **Set Variable** activity.
-2. Add a **Script** task whose **Available Outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
+2. Add a **Script** task whose **Available outcomes** are the states (`Draft, Review, Published`...), with the script `setOutcome(variable('state'));`.
 3. From each state's outcome, wait for the events that leave the state: a **Signal**, a content or user event, or a timer. When several events can fire, use a **Fork** into the events and a **Join** whose mode is `WaitAny`. Then set `state` to the next state, and connect back to the Script task.
 4. Leave the final state's outcome unconnected, so the workflow finishes.
 
@@ -289,7 +289,7 @@ A workflow can run another workflow as one of its activities, pass it values, an
 
 1. In the settings of the workflow to run, check **Usable as an activity**.
 2. In its **Variables** tab, mark the variables it takes as **Input**, and those it returns as **Output**.
-3. Make its start activity a **Started By Workflow** event. A workflow without one starts on its first start activity.
+3. Make its start activity a **Started by Workflow** event. A workflow without one starts on its first start activity.
 
 The workflows usable as an activity are listed in the **Workflows** category of the activities pane. Each one adds an **Execute Workflow** task that runs it. The task can also be added from the **Primitives** category, and its workflow selected in its editor. The task has these settings:
 
@@ -811,7 +811,7 @@ The following activities are available with any default Orchard installation:
 | Correlate                     | Task  | Correlate the current workflow instance with a value.                               |
 | For Each                      | Task  | Iterate over a JavaScript list or a Liquid-rendered JSON or comma-separated list.  |
 | Fork                          | Task  | Fork workflow execution into separate paths of execution.                           |
-| For Loop                      | Task  | Iterate between JavaScript or Liquid numeric start and end values.                  |
+| For Loop                      | Task  | Iterate between numeric start and end values (inclusive when **Include end value** is checked, which is the default, or exclusive when unchecked) with a positive or negative step. |
 | If / Else                     | Task  | Evaluate a JavaScript or Liquid boolean condition and continue execution based on the outcome. |
 | Join                          | Task  | Join a forked workflow execution back into a single path of execution.              |
 | Liquid                        | Task  | Evaluate a Liquid expression and store the result as the workflow's last result.    |
@@ -1009,7 +1009,7 @@ public sealed class ApproveOrderTask : TaskActivity<ApproveOrderTask>, IActivity
 
 The categories of the built-in activities that several modules share, such as `Content`, `User`, `HTTP`, `Messaging`, `Validation`, `Primitives` or `Control Flow`, are declared once in `ActivityCategoryLocalizationSources`, so an activity of another module listed in one of them returns it, for example `public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Content;`. A base class can declare `CategoryName` for the activities that derive from it, as `ContentActivity`, `UserActivity` and `TenantActivity` do: a static member of the base class implements the interface for the derived classes.
 
-The outcomes of an activity remain `LocalizedString`s, translated by `GetPossibleOutcomes()`: many of them depend on the activity's properties, such as the branches of a fork, and they are listed for the current culture each time.
+The outcomes of an activity remain `LocalizedString`s, translated by `GetPossibleOutcomes()`: many of them depend on the activity's properties, such as the branches of a fork, and they are listed for the current culture each time. Use `ActivityOutcomeLocalizationSources.Done` for a generic completion outcome. Localize it when declaring the available outcome, and return the untranslated key from execution so that existing transitions still match.
 
 The following is an example of a simple task activity implementation that displays a notification:
 
@@ -1063,7 +1063,7 @@ public class NotifyTask : TaskActivity, IActivityDescription
     // Returns the possible outcomes of this activity.
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Outcomes(S["Done"]);
+        return Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
     }
 
     // This is the heart of the activity and actually performs the work to be done.
@@ -1071,7 +1071,7 @@ public class NotifyTask : TaskActivity, IActivityDescription
     {
         var message = await workflowContext.EvaluateExpressionAsync(Message);
         _notifier.Add(NotificationType, H[message]);
-        return Outcomes("Done");
+        return Outcome(ActivityOutcomeLocalizationSources.Done.Value);
     }
 }
 ```
@@ -1169,7 +1169,7 @@ Workflow trimming settings can be configured using the `Settings` recipe step:
 
 ## Trimming
 
-Old workflow instances can be automatically deleted with the Trimming feature. This is enabled by default and you can configure it (including disabling it) in Settings → Workflow Trimming. Without trimming, workflow instances remain in the database indefinitely.
+Old workflow instances can be automatically deleted with the Trimming feature. This is enabled by default and you can configure it (including disabling it) in Settings → Workflow trimming. Without trimming, workflow instances remain in the database indefinitely.
 
 By default, the trimming background task runs once a day and removes at most 5000 workflow instances. You can change the frequency of the background task via [the `OrchardCore.BackgroundTasks` configuration](../BackgroundTasks/README.md), and the batch size via the `OrchardCore:Workflows` configuration from e.g. an `appsettings` file:
 
@@ -1249,3 +1249,18 @@ This video commits, forks and joins the database session in a workflow.
 
 <!-- video:workflows-session-activities -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qGmjXRYENVI" title="Workflows and the Database Session: Commit, Fork and Join" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates and sets up tenants automatically with workflows.
+
+<!-- video:tenants-workflow-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/TkNsVJq5Hh8" title="Workflows for Tenants: Create and Set Up Tenants Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video processes each form submission with a workflow.
+
+<!-- video:forms-workflows -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BC-geQqktG8" title="Forms and Workflows: Process Each Submission" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a workflow activity.
+
+<!-- video:workflow-activity-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f3JLgx_ru8E" title="Write a Workflow Activity" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

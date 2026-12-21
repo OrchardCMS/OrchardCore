@@ -8,12 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ReverseProxy.AdminMenu"
-msgid "Reverse Proxy"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReverseProxy.AdminMenu"
-msgid "Settings"
+msgid "Reverse proxy"
 msgstr ""
 
 #: Startup.cs
@@ -23,22 +18,23 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.ReverseProxy.DeploymentStartup"
-msgid "Reverse Proxy settings"
+msgid "Reverse proxy settings"
 msgstr ""
 
 #: Drivers/ReverseProxySettingsDisplayDriver.cs
 msgctxt "OrchardCore.ReverseProxy.Drivers.ReverseProxySettingsDisplayDriver"
-msgid "Forwarded headers"
-msgstr ""
-
-#: Drivers/ReverseProxySettingsDisplayDriver.cs
-msgctxt "OrchardCore.ReverseProxy.Drivers.ReverseProxySettingsDisplayDriver"
-msgid "The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."
+msgid "The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.ReverseProxy.Permissions"
-msgid "Manage Reverse Proxy Settings"
+msgid "Manage reverse proxy settings"
+msgstr ""
+
+#. Card name.
+#: ReverseProxyLocalizationSources.cs
+msgctxt "OrchardCore.ReverseProxy.ReverseProxyLocalizationSources"
+msgid "Forwarded headers"
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
@@ -55,15 +51,15 @@ msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-For"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-For."
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-Host"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-Host."
 msgstr ""
 
 #: Views/ReverseProxySettings.Edit.cshtml
 msgctxt "OrchardCore.ReverseProxy.Views.ReverseProxySettings.Edit"
-msgid "Enables the forwarding of the HTTP header X-Forwarded-Proto"
+msgid "Enables the forwarding of the HTTP header X-Forwarded-Proto."
 msgstr ""

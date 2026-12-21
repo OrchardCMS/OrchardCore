@@ -26,7 +26,6 @@
 
         "OrchardCore.Contents",
         "OrchardCore.ContentTypes",
-        "OrchardCore.CustomSettings",
         "OrchardCore.Flows",
         "OrchardCore.Seo",
         "OrchardCore.Title",

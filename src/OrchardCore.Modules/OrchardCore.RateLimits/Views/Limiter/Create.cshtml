@@ -8,12 +8,12 @@
 }
 
 <zone Name="Title">
-    <breadcrumb name="RateLimitsLimiterCreate" title="@T["Add '{0}' Limiter", Model.DisplayName]">
-        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate Limit Policies"]</breadcrumb-item>
+    <breadcrumb name="RateLimitsLimiterCreate" title="@T["Add '{0}' limiter", Model.DisplayName]">
+        <breadcrumb-item id="RateLimits" action="Index" controller="Admin" area="OrchardCore.RateLimits" permission="@RateLimitsPermissions.ManageRateLimits.Name">@T["Rate limit policies"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(policyId))
         {
             var policy = await PolicyStore.FindByIdAsync(policyId, PolicyVersion.Current);
-            <breadcrumb-item id="Policy" action="Edit" controller="Admin" area="OrchardCore.RateLimits" route-policyId="@policyId" permission="@RateLimitsPermissions.ManageRateLimits.Name">@(policy?.Name ?? (object)T["Rate Limit Policy"])</breadcrumb-item>
+            <breadcrumb-item id="Policy" action="Edit" controller="Admin" area="OrchardCore.RateLimits" route-policyId="@policyId" permission="@RateLimitsPermissions.ManageRateLimits.Name">@(policy?.Name ?? (object)T["Rate limit policy"])</breadcrumb-item>
         }
     </breadcrumb>
 </zone>
@@ -28,7 +28,7 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a asp-action="Edit" asp-controller="Admin" asp-route-policyId="@ViewContext.RouteData.Values["policyId"]" class="btn btn-secondary">@T["Cancel"]</a>
-        <button class="btn btn-primary" type="submit">@T["Add Limiter"]</button>
+        <a asp-action="Edit" asp-controller="Admin" asp-route-policyId="@ViewContext.RouteData.Values["policyId"]" class="btn btn-secondary">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary" type="submit">@T["Add limiter"]</button>
     </div>
 </form>

@@ -21,7 +21,7 @@
 
     <div class="card-header">
         <div class="d-flex justify-content-between">
-            <div class="d-flex align-items-center">@T["Two-Factor Authentication"]</div>
+            <div class="d-flex align-items-center">@T["Two-factor authentication"]</div>
 
             @if (Model.IsTwoFaEnabled && Model.CanDisableTwoFactor)
             {
@@ -29,7 +29,7 @@
             }
             else if (Model.IsTwoFaEnabled)
             {
-                <div class="btn btn-sm btn-success disabled">@T["Enabled"]</div>
+                <div class="btn btn-sm btn-success disabled">@Localize(CommonLocalizationSources.EnabledState)</div>
             }
             else if (!Model.IsTwoFaEnabled && Model.ValidTwoFactorProviders.Count > 0)
             {
@@ -84,7 +84,7 @@
         @if (Model.ValidTwoFactorProviders.Count > 1)
         {
             <form method="post" asp-action="Index" asp-controller="TwoFactorAuthentication">
-                <label asp-for="PreferredProvider" class="form-label">@T["Preferred Two-Factor Method"]</label>
+                <label asp-for="PreferredProvider" class="form-label">@T["Preferred two-factor method"]</label>
                 <div class="d-flex gap-2">
                     <select asp-for="PreferredProvider" asp-items="Model.ValidTwoFactorProviders" class="form-select" required>
                         @if (string.IsNullOrEmpty(Model.PreferredProvider))

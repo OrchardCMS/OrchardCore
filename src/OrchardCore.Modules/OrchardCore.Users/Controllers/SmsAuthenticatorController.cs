@@ -123,7 +123,7 @@ public sealed class SmsAuthenticatorController : TwoFactorAuthenticationBaseCont
             return RedirectToAction(nameof(Index));
         }
 
-        await Notifier.SuccessAsync(H["We have successfully sent an verification code to your phone number. Please retrieve the code from your device."]);
+        await Notifier.SuccessAsync(H["We have successfully sent a verification code to your phone number. Please retrieve the code from your device."]);
 
         await SetPendingPhoneNumberAsync(phoneNumber, user.UserName);
 

@@ -58,7 +58,7 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
         {
             model.IsNewRequest = context.IsNew;
         })
-        .Location(l => l.Zone("Content", "1.5").Card(S["Password"], "20"));
+        .Location(l => l.Zone("Content", "1.5").Card(UsersLocalizationSources.Password, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(User user, UpdateEditorContext context)
@@ -78,7 +78,7 @@ public sealed class UserDisplayDriver : DisplayDriver<User>
         {
             if (string.IsNullOrWhiteSpace(model.Password))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Password), S["A password is required."]);
             }
 
             if (model.Password != model.PasswordConfirmation)

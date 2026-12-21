@@ -85,7 +85,7 @@ public sealed class UserService : IUserService
             // username enumeration via timing analysis.
             _timingNormalization.NormalizeResponseTime();
 
-            reportError(string.Empty, S["The specified username/password couple is invalid."]);
+            reportError(string.Empty, S["The specified username/password combination is invalid."]);
             return null;
         }
 
@@ -108,7 +108,7 @@ public sealed class UserService : IUserService
         }
         else if (!result.Succeeded)
         {
-            reportError(string.Empty, S["The specified username/password couple is invalid."]);
+            reportError(string.Empty, S["The specified username/password combination is invalid."]);
             return null;
         }
 
@@ -313,7 +313,7 @@ public sealed class UserService : IUserService
                     reportError("Password", S["Passwords must have at least one uppercase character ('A'-'Z')."]);
                     break;
                 case "PasswordRequiresNonAlphanumeric":
-                    reportError("Password", S["Passwords must have at least one non letter or digit character."]);
+                    reportError("Password", S["Passwords must have at least one non-letter or digit character."]);
                     break;
                 case "PasswordTooShort":
                     reportError("Password", S["Passwords must be at least {0} characters.", _identityOptions.Password.RequiredLength]);
@@ -329,7 +329,7 @@ public sealed class UserService : IUserService
 
                 // User name.
                 case "InvalidUserName":
-                    reportError("UserName", S["User name '{0}' is invalid, can only contain letters or digits.", user.UserName]);
+                    reportError("UserName", S["User name '{0}' is invalid and can only contain letters or digits.", user.UserName]);
                     break;
                 case "DuplicateUserName":
                     reportError("UserName", S["User name '{0}' is already used.", user.UserName]);
@@ -356,7 +356,19 @@ public sealed class UserService : IUserService
     {
         var registrationOptions = _registrationOptions.CurrentValue;
 
-        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) => report(key, message)), reportError, _logger);
+        var hasValidationErrors = false;
+
+        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) =>
+        {
+            hasValidationErrors = true;
+            report(key, message);
+        }), reportError, _logger);
+
+        // A registration rejected by a validation handler must not create the user.
+        if (hasValidationErrors)
+        {
+            return null;
+        }
 
         var user = await CreateUserAsync(new User
         {

@@ -1,3 +1,4 @@
+@using OrchardCore.Admin.Models
 @model OrchardCore.Admin.ViewModels.AdminSettingsViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="DisplayThemeToggler">
@@ -17,5 +18,31 @@
             <label asp-for="DisplayTitlesInTopbar" class="form-check-label">@T["Display titles in top bar"]</label>
         </div>
         <span class="hint">@T["Whether the titles are displayed in the top bar."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="SuccessNotificationDismissalSeconds">
+    <label asp-for="SuccessNotificationDismissalSeconds" class="ocat-label">@T["Success notifications delay"]</label>
+    <div class="ocat-end">
+        <div class="input-group">
+            <input asp-for="SuccessNotificationDismissalSeconds" class="form-control" type="number" min="0" step="1" />
+            <span class="input-group-text">@T["s"]</span>
+        </div>
+        <span asp-validation-for="SuccessNotificationDismissalSeconds"></span>
+        <span class="hint">@T["How long a success notification stays displayed before it closes by itself. Use 0 to keep it displayed until the user closes it, so that everyone has the time to read it. Leave empty to inherit from appsettings.json."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="ActionsLayout">
+    <label asp-for="ActionsLayout" class="ocat-label">@T["Actions layout"]</label>
+    <div class="ocat-end">
+        <select asp-for="ActionsLayout" class="form-select">
+            <option value="">@T["Use configuration default"]</option>
+            <option value="@AdminListActionsLayout.Buttons">@T["Buttons"]</option>
+            <option value="@AdminListActionsLayout.Menu">@T["Menu"]</option>
+            <option value="@AdminListActionsLayout.SplitButton">@T["Split button"]</option>
+        </select>
+        <span asp-validation-for="ActionsLayout"></span>
+        <span class="hint">@T["List rows can show buttons, a compact menu, or a split button with a default action. On edit pages, secondary actions go into a menu when Menu or Split button is selected, or on small screens. Use the configuration default to inherit from appsettings.json."]</span>
     </div>
 </div>

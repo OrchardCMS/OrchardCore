@@ -36,29 +36,15 @@ msgctxt "OrchardCore.Markdown.GraphQL.MarkdownFieldQueryObjectType"
 msgid "the markdown value"
 msgstr ""
 
-#: Settings/MarkdownBodyPartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownBodyPartSettingsDisplayDriver"
-msgid "Settings"
-msgstr ""
-
-#: Settings/MarkdownBodyPartWysiwygEditorSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownBodyPartWysiwygEditorSettingsDriver"
+#. Card name.
+#: MarkdownLocalizationSources.cs
+msgctxt "OrchardCore.Markdown.MarkdownLocalizationSources"
 msgid "Editor"
 msgstr ""
 
 #: Settings/MarkdownBodyPartWysiwygEditorSettingsDriver.cs
 msgctxt "OrchardCore.Markdown.Settings.MarkdownBodyPartWysiwygEditorSettingsDriver"
 msgid "The options are written in an incorrect format."
-msgstr ""
-
-#: Settings/MarkdownFieldSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownFieldSettingsDriver"
-msgid "Settings"
-msgstr ""
-
-#: Settings/MarkdownFieldWysiwygEditorSettingsDriver.cs
-msgctxt "OrchardCore.Markdown.Settings.MarkdownFieldWysiwygEditorSettingsDriver"
-msgid "Editor"
 msgstr ""
 
 #: Settings/MarkdownFieldWysiwygEditorSettingsDriver.cs
@@ -68,17 +54,12 @@ msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Edit"
-msgid "The markdown text of the content item."
+msgid "The Markdown text of the content item."
 msgstr ""
 
 #: Views/MarkdownBodyPart-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart-Wysiwyg.Option"
-msgid "Wysiwyg editor"
-msgstr ""
-
-#: Views/MarkdownBodyPart.DisplayOption.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart.DisplayOption"
-msgid "Standard"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownBodyPart.Edit.cshtml
@@ -86,24 +67,14 @@ msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart.Edit"
 msgid "The body of the content item, in Markdown format."
 msgstr ""
 
-#: Views/MarkdownBodyPart.Option.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPart.Option"
-msgid "Standard"
+#: Views/MarkdownBodyPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/MarkdownBodyPartSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "Sanitize Html"
-msgstr ""
-
-#: Views/MarkdownBodyPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "See documentation"
-msgstr ""
-
-#: Views/MarkdownBodyPartSettings.Edit.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownBodyPartSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownBodyPartWysiwygEditorSettings.Edit.cshtml
@@ -118,17 +89,7 @@ msgstr ""
 
 #: Views/MarkdownField-Wysiwyg.Option.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownField-Wysiwyg.Option"
-msgid "Wysiwyg editor"
-msgstr ""
-
-#: Views/MarkdownField.DisplayOption.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownField.DisplayOption"
-msgid "Standard"
-msgstr ""
-
-#: Views/MarkdownField.Option.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownField.Option"
-msgid "Standard"
+msgid "WYSIWYG editor"
 msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
@@ -138,12 +99,7 @@ msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "Sanitize Html"
-msgstr ""
-
-#: Views/MarkdownFieldSettings.Edit.cshtml
-msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "See documentation"
+msgid "Sanitize HTML"
 msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
@@ -153,7 +109,7 @@ msgstr ""
 
 #: Views/MarkdownFieldSettings.Edit.cshtml
 msgctxt "OrchardCore.Markdown.Views.MarkdownFieldSettings.Edit"
-msgid "Whether the Html output from Markdown is sanitized, e.g. by removing script tags (and more)."
+msgid "Whether the HTML output from Markdown is sanitized, e.g. by removing script tags (and more)."
 msgstr ""
 
 #: Views/MarkdownFieldWysiwygEditorSettings.Edit.cshtml

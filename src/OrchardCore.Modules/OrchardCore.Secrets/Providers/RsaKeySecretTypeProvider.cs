@@ -11,7 +11,7 @@ public sealed class RsaKeySecretTypeProvider : SecretTypeProvider<RsaKeySecret>
         S = stringLocalizer;
     }
 
-    public override string DisplayName => S["RSA Key"];
+    public override string DisplayName => S["RSA key"];
 
     public override string Description => S["Stores RSA cryptographic keys for signing, encryption, or verification."];
 }

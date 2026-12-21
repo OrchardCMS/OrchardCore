@@ -57,7 +57,7 @@ Instead, the telemetry of every tenant is tagged with its name, so that it can b
 
 ### Trying it locally
 
-The `OrchardCore.AspireHost` project of the repository runs `OrchardCore.Cms.Web` with the [Aspire dashboard](https://learn.microsoft.com/dotnet/aspire/fundamentals/dashboard/overview), which shows its traces, metrics and structured logs. Set it as the startup project and run it, or run `dotnet run --project src/OrchardCore.AspireHost`, then open the dashboard from the link the host prints. The host configures the OTLP endpoint of the application, so nothing else is needed. It also starts a ClamAV container for the antivirus feature, which requires Docker or another container runtime.
+The `OrchardCore.AspireHost` project of the repository runs `OrchardCore.Cms.Web` with the [Aspire dashboard](https://learn.microsoft.com/dotnet/aspire/fundamentals/dashboard/overview), which shows its traces, metrics and structured logs. [Install the Aspire CLI](https://aspire.dev/get-started/install-cli/), then set the host as the startup project and run it, or run `dotnet run --project src/OrchardCore.AspireHost`. Open the dashboard from the link the host prints. The host configures the OTLP endpoint of the application, so nothing else is needed. It also starts a ClamAV container for the antivirus feature, which requires Docker or another container runtime.
 
 ### Sending it to Grafana
 
@@ -335,3 +335,10 @@ catch (Exception ex)
 A module can also use its own `ActivitySource` or `Meter`, and add its name to the `Tracing:Sources` or `Metrics:Meters` settings.
 
 As these sources only depend on `System.Diagnostics`, the Orchard Core telemetry can also be watched without OpenTelemetry, e.g. with `dotnet-counters monitor --counters OrchardCore,System.Runtime`. The `orchardcore.tenants` and `orchardcore.tenants.loaded` gauges are the exception, as they are only observed once `AddOrchardCoreInstrumentation()` or `AddOpenTelemetry()` has configured the metrics.
+
+## Video
+
+This video collects traces, metrics and logs for each tenant with OpenTelemetry.
+
+<!-- video:opentelemetry -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ITonRQ3gOR0" title="OpenTelemetry: Traces, Metrics and Logs for Each Tenant" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

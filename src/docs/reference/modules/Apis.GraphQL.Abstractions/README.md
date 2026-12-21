@@ -391,3 +391,35 @@ For more information on GraphQL you can visit the following links:
 
 - <https://graphql.org/learn/>
 - <https://graphql-dotnet.github.io/docs/getting-started/introduction>
+
+## Videos
+
+This video queries your content with one GraphQL request.
+
+<!-- video:graphql-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/EIKK4pd2PnM" title="GraphQL: Query Your Content With One Request" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video explores and tests GraphQL queries in GraphiQL.
+
+<!-- video:graphql-graphiql -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hPLW6nseZLc" title="GraphiQL: Explore and Test GraphQL Queries" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video filters, sorts and pages content items in GraphQL.
+
+<!-- video:graphql-filters-paging -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-IqgPEILc3s" title="GraphQL: Filter, Sort and Page Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets the GraphQL settings, permissions and hidden fields.
+
+<!-- video:graphql-settings-permissions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ZCLYzA6TOPk" title="GraphQL: Settings, Permissions and Hidden Fields" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds your own types and queries to GraphQL.
+
+<!-- video:graphql-extend -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/X6EIicxQO1Q" title="Extend GraphQL: Add Your Own Types and Queries" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video serves content to any front end with a headless site.
+
+<!-- video:headless-front-end -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Kv9_JD4QIj8" title="Headless: Serve Content to Any Front End" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

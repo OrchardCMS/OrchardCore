@@ -8,7 +8,7 @@ namespace OrchardCore.Media.Services;
 /// <summary>
 /// Necessary because of IStringLocalizer of T
 /// </summary>
-public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocalizer
+public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S, IStringLocalizerFactory localizerFactory) : IJSLocalizer
 {
     /// <summary>
     /// This dictionary needs to be affected either here or
@@ -23,18 +23,18 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
             {
                 // App layout
                 { "DropHere", S["Drop your file here"].Value },
-                { "DropTitle", S["Your files will be uploaded to the current folder when you drop them here"].Value },
+                { "DropTitle", S["Your files will be uploaded to the current folder when you drop them here."].Value },
                 { "UploadFiles", S["Upload files"].Value },
-                { "DeleteAll", S["Delete"].Value },
+                { "DeleteAll", localizerFactory.Localize(CommonLocalizationSources.Delete).Value },
                 { "DownloadAll", S["Download"].Value },
                 { "Filter", S["Search and filter..."].Value },
                 { "FileLibrary", S["Files"].Value },
                 { "FolderEmpty", S["This folder is empty"].Value },
                 { "FolderFilterEmpty", S["Nothing to show with this filter"].Value },
                 // File items table
-                { "SelectAll", S["Select All"].Value },
-                { "SelectNone", S["Select None"].Value },
-                { "NameHeader", S["Name"].Value },
+                { "SelectAll", S["Select all"].Value },
+                { "SelectNone", S["Select none"].Value },
+                { "NameHeader", localizerFactory.Localize(CommonLocalizationSources.Name).Value },
                 { "LastModifyHeader", S["Last modified"].Value },
                 { "SizeHeader", S["Size"].Value },
                 // File context menu
@@ -46,7 +46,7 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
                 { "CopySingleFileTitle", S["Copy file"].Value },
                 { "View", S["View"].Value },
                 { "Download", S["Download"].Value },
-                { "Delete", S["Delete"].Value },
+                { "Delete", localizerFactory.Localize(CommonLocalizationSources.Delete).Value },
                 { "DeleteFileTitle", S["Delete file"].Value },
                 { "DeleteSingleFileMessage", S["Are you sure you want to delete this file?"].Value },
                 { "DeleteMultipleFilesMessage", S["Are you sure you want to delete these files?"].Value },
@@ -59,20 +59,20 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
                 { "MoveFileMessage", S["Are you sure you want to move the selected file(s) to this folder?"].Value },
                 { "SameFolderMessage", S["The file is already in this folder"].Value },
                 // Folder action modal
-                { "ActionFolderTitle", S["Folder Action"].Value },
+                { "ActionFolderTitle", S["Folder action"].Value },
                 { "ActionFolderMessage", S["What do you want to do with this folder?"].Value },
                 { "CreateSubFolder", S["Create a subfolder"].Value },
                 { "CreateFolderTitle", S["Create folder"].Value },
                 { "DeleteFolderTitle", S["Delete folder"].Value },
                 { "DeleteFolderMessage", S["Are you sure you want to delete this folder?"].Value },
                 // Common modal buttons
-                { "Ok", S["Ok"].Value },
-                { "Cancel", S["Cancel"].Value },
+                { "Ok", localizerFactory.Localize(CommonLocalizationSources.Ok).Value },
+                { "Cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
                 // Upload component
                 { "SizeError", S["Error:"].Value },
                 { "Uploads", S["Uploads"].Value },
                 { "Errors", S["Errors"].Value },
-                { "ClearErrors", S["Clear Errors"].Value },
+                { "ClearErrors", S["Clear errors"].Value },
                 { "UploadResumed", S["Resumed"].Value },
                 { "PauseUpload", S["Pause upload"].Value },
                 { "ResumeUpload", S["Resume upload"].Value },
@@ -84,17 +84,17 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
                 { "PagerNextButton", S["Next"].Value },
                 { "PagerLastButton", S["Last"].Value },
                 // Error messages
-                { "Error", S["This file exceeds the maximum upload size"].Value },
+                { "Error", S["This file exceeds the maximum upload size."].Value },
                 { "ErrorMovingFile", S["Error moving file"].Value },
                 { "ErrorGetFolders", S["Error getting folders"].Value },
-                { "ErrorDeleteRootFolder", S["Cannot delete the root folder"].Value },
+                { "ErrorDeleteRootFolder", S["Cannot delete the root folder."].Value },
                 { "FailedDownload", S["Failed to download file"].Value },
                 // Authorization messages
                 { "MediaAuthFailed", S["Could not sign in to the Media API. The sign-in service at {0} could not be reached — check that OpenID Connect is enabled and the Media API bearer client is configured, or switch the Media API to Cookie authentication in the Media settings."].Value },
                 { "Unauthorized", S["Unauthorized"].Value },
-                { "UnauthorizedFile", S["You are not authorized to perform this action on this file"].Value },
-                { "UnauthorizedFiles", S["You are not authorized to perform this action on these files"].Value },
-                { "UnauthorizedFolder", S["You are not authorized to perform this action on this folder"].Value },
+                { "UnauthorizedFile", S["You are not authorized to perform this action on this file."].Value },
+                { "UnauthorizedFiles", S["You are not authorized to perform this action on these files."].Value },
+                { "UnauthorizedFolder", S["You are not authorized to perform this action on this folder."].Value },
                 // Success messages
                 { "Success", S["Success"].Value },
                 { "FilesMoved", S["File(s) moved successfully."].Value },
@@ -103,11 +103,11 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
                 { "ValidationError", S["Validation error"].Value },
                 { "ValidationErrorUploadFileExist", S["A file with this name already exists in the current folder."].Value },
                 { "ValidationFileExtensionRequired", S["Invalid file extension"].Value },
-                { "ValidationFilenameRequired", S["File name is required"].Value },
-                { "ValidationFolderRequired", S["A folder must be selected"].Value },
+                { "ValidationFilenameRequired", S["File name is required."].Value },
+                { "ValidationFolderRequired", S["A folder must be selected."].Value },
                 // Storage info popover
-                { "StorageInfo", S["Storage Info"].Value },
-                { "AvailableStorage", S["Available Storage"].Value },
+                { "StorageInfo", S["Storage info"].Value },
+                { "AvailableStorage", S["Available storage"].Value },
             };
         }
 
@@ -115,27 +115,27 @@ public class MediaJSLocalizer(IStringLocalizer<MediaJSLocalizer> S) : IJSLocaliz
         {
             return new Dictionary<string, string>
             {
-                { "noImages", S["No Files"].Value },
+                { "noImages", S["No files"].Value },
                 { "addMedia", S["Add media"].Value },
-                { "removeMedia", S["Remove"].Value },
+                { "removeMedia", localizerFactory.Localize(CommonLocalizationSources.Remove).Value },
                 { "downloadMedia", S["Download"].Value },
                 { "mediaText", S["Media text"].Value },
                 { "editMediaText", S["Enter media text"].Value },
                 { "anchor", S["Anchor"].Value },
                 { "editAnchor", S["Select an anchor"].Value },
-                { "resetAnchor", S["Reset Anchor"].Value },
+                { "resetAnchor", S["Reset anchor"].Value },
                 { "ok", S["OK"].Value },
-                { "cancel", S["Cancel"].Value },
-                { "mediaNotFound", S["Not Found"].Value },
+                { "cancel", localizerFactory.Localize(CommonLocalizationSources.Cancel).Value },
+                { "mediaNotFound", S["Not found"].Value },
                 { "mediaTemporarilyUnavailable", S["Temporarily unavailable"].Value },
-                { "smallThumbsTitle", S["Small Thumbs"].Value },
-                { "largeThumbsTitle", S["Large Thumbs"].Value },
+                { "smallThumbsTitle", S["Small thumbs"].Value },
+                { "largeThumbsTitle", S["Large thumbs"].Value },
                 { "dropFiles", S["Drop files here"].Value },
                 { "uploads", S["Uploads"].Value },
                 { "errors", S["Errors"].Value },
-                { "clearErrors", S["Clear Errors"].Value },
-                { "fileTooLarge", S["This file exceeds the maximum upload size of {0}"].Value },
-                { "selectMedia", S["Select Media"].Value },
+                { "clearErrors", S["Clear errors"].Value },
+                { "fileTooLarge", S["This file exceeds the maximum upload size of {0}."].Value },
+                { "selectMedia", S["Select media"].Value },
                 { "loadingMediaBrowser", S["Loading media browser..."].Value },
             };
         }

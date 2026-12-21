@@ -409,7 +409,8 @@ public class RateLimiterMiddlewareTests
                     services.AddKeyedSingleton<IRateLimiterSource>(ConcurrencyRateLimiterSource.SourceName, static (sp, _) => sp.GetRequiredService<ConcurrencyRateLimiterSource>());
                     services.AddKeyedSingleton<IRateLimiterSource>(TokenBucketRateLimiterSource.SourceName, static (sp, _) => sp.GetRequiredService<TokenBucketRateLimiterSource>());
                     services.AddSingleton<IStaticFileProvider>(new TestStaticFileProvider());
-                    services.AddSingleton<IRobotsProvider>(new TestRobotsProvider());
+                    services.AddSingleton<IRobotsHandler>(new TestRobotsHandler());
+                    services.AddScoped<IRobotsFileService, RobotsFileService>();
                 });
 
                 webBuilder.Configure(app =>
@@ -629,8 +630,13 @@ public class RateLimiterMiddlewareTests
         public IChangeToken Watch(string filter) => NullChangeToken.Singleton;
     }
 
-    private sealed class TestRobotsProvider : IRobotsProvider
+    private sealed class TestRobotsHandler : IRobotsHandler
     {
-        public Task<string> GetContentAsync() => Task.FromResult("User-agent: *\nDisallow:");
+        public Task BuildAsync(RobotsBuilder builder)
+        {
+            builder.ForAllUserAgents().Disallow(string.Empty);
+
+            return Task.CompletedTask;
+        }
     }
 }

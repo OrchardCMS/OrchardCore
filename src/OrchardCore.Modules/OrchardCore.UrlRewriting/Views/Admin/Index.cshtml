@@ -6,7 +6,7 @@
 @model ListRewriteRuleViewModel
 
 <zone Name="Title">
-    <breadcrumb name="UrlRewriting" title="@T["URL Rewriting Rules"]" />
+    <breadcrumb name="UrlRewriting" title="@T["URL rewriting rules"]" />
 </zone>
 
 @* the form is necessary to generate an antiforgery token for the delete and toggle actions *@
@@ -20,12 +20,12 @@
             <div class="row gx-2">
                 <div class="col">
                     <div class="input-group">
-                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@T["Search"]" type="search" autofocus autocomplete="off" />
-                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@T["Search"]" aria-label="@T["Search"]"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+                        <input id="search-box" asp-for="Options.Search" class="form-control" placeholder="@Localize(CommonLocalizationSources.Commands.Search)" type="search" autofocus autocomplete="off" />
+                        <button type="submit" name="submit.Filter" value="submit.Filter" class="btn btn-outline-secondary" title="@Localize(CommonLocalizationSources.Commands.Search)" aria-label="@Localize(CommonLocalizationSources.Commands.Search)"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
                     </div>
                 </div>
                 <div class="col-auto">
-                    <button type="button" class="btn btn-secondary create" role="button" data-bs-toggle="modal" data-bs-target="#modalAddRule">@T["Add Rule"]</button>
+                    <button type="button" class="btn btn-secondary create" role="button" data-bs-toggle="modal" data-bs-target="#modalAddRule">@T["Add rule"]</button>
                 </div>
             </div>
         </div>
@@ -38,17 +38,17 @@
                 rows-data-checkbox-name="ruleIds"
                 rows-data-selected-text="@T["selected"].Value"
                 rows-data-sort-url="@Url.RouteUrl(SortRulesEndpoint.RouteName, new { area = "OrchardCore.UrlRewriting" })"
-                rows-data-sort-error-message="@T["Unable to sort the list. Try refreshing your page and try again."].Value"
+                rows-data-sort-error-message="@T["Unable to sort the list. Try refreshing your page and then try again."].Value"
                 bulk-actions="Model.Options.BulkActions"
                 empty-message="@T["<strong>Nothing here!</strong> There are no rewrite rules at the moment."]">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             <admin-list-column name="Handle" position="5" width="auto" />
             <admin-list-column type="Select" />
-            <admin-list-column name="Name" position="20" title="@T["Name"]" />
+            <admin-list-column name="Name" position="20" title="@Localize(CommonLocalizationSources.Name)" />
             <admin-list-column name="Source" position="30" title="@T["Source"]" width="auto" />
             <admin-list-column name="Modified" position="40" title="@T["Last modified"]" width="auto" />
-            <admin-list-column type="Actions" title="@T["Actions"]" />
+            <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
         </admin-list-grid>
     </admin-list>
 
@@ -61,13 +61,13 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="available-rule-types-title">@T["Available Rule Types"]</h5>
+                    <h5 class="modal-title" id="available-rule-types-title">@T["Available rule types"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     @if (!Model.SourceNames.Any())
                     {
-                        <p class="p-3 mb-2 bg-warning text-white">@T["You need to enable a feature which provides a rewrite rule source."]</p>
+                        <div class="alert alert-warning mb-0" role="alert">@T["You need to enable a feature which provides a rewrite rule source."]</div>
                     }
                     else
                     {
@@ -84,7 +84,7 @@
                     }
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
                 </div>
             </div>
         </div>

@@ -1,8 +1,8 @@
 @model EditRemoteClientViewModel
 
 <zone Name="Title">
-    <breadcrumb name="RemoteClientsEdit" title="@T["Edit Remote Client"]">
-        <breadcrumb-item id="RemoteClients" action="Index" controller="RemoteClient" area="OrchardCore.Deployment.Remote" permission="@DeploymentPermissions.ManageRemoteClients.Name">@T["Remote Clients"]</breadcrumb-item>
+    <breadcrumb name="RemoteClientsEdit" title="@T["Edit remote client"]">
+        <breadcrumb-item id="RemoteClients" action="Index" controller="RemoteClient" area="OrchardCore.Deployment.Remote" permission="@DeploymentPermissions.ManageRemoteClients.Name">@T["Remote clients"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
@@ -13,7 +13,7 @@
     @await DisplayAsync(Model.Editor)
 
     <div class="action-bar-bottom">
-        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@T["Cancel"]</a>
-        <button class="btn btn-primary save" type="submit">@T["Save"]</button>
+        <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@Localize(CommonLocalizationSources.Save)</button>
     </div>
 </form>

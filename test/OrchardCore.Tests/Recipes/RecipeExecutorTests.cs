@@ -152,34 +152,7 @@ public class RecipeExecutorTests
     }
 
     [Fact]
-    public async Task ExecuteAsync_DescriptorNameMissing_LogsNameFromRecipeFile()
-    {
-        var handler = new RecordingStep();
-        var descriptor = new RecipeDescriptor
-        {
-            RecipeFileInfo = new RecipeFile("Recipe.json", """
-                {
-                  "name": "ImportedRecipe",
-                  "steps": [
-                    { "name": "NoSuchStep" }
-                  ]
-                }
-                """),
-        };
-
-        var (executionId, warnings) = await ExecuteRecipeAsync(descriptor, handler);
-
-        Assert.False(string.IsNullOrEmpty(executionId));
-        Assert.Equal(0, handler.Executions);
-
-        var warning = Assert.Single(warnings);
-        Assert.Contains("NoSuchStep", warning, StringComparison.Ordinal);
-        Assert.Contains("ImportedRecipe", warning, StringComparison.Ordinal);
-        Assert.DoesNotContain("Recipe.json", warning, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public async Task ExecuteAsync_RecipeNameMissing_LogsFileName()
+    public async Task ExecuteAsync_DescriptorNameMissing_LogsFileName()
     {
         var descriptor = new RecipeDescriptor
         {

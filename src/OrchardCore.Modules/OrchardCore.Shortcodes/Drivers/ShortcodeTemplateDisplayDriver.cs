@@ -1,6 +1,6 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Shortcodes.ViewModels;
 
 namespace OrchardCore.Shortcodes.Drivers;
@@ -11,21 +11,14 @@ namespace OrchardCore.Shortcodes.Drivers;
 /// </summary>
 internal sealed class ShortcodeTemplateDisplayDriver : DisplayDriver<ShortcodeTemplateViewModel>
 {
-    internal readonly IStringLocalizer S;
-
-    public ShortcodeTemplateDisplayDriver(IStringLocalizer<ShortcodeTemplateDisplayDriver> stringLocalizer)
-    {
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(ShortcodeTemplateViewModel model, BuildEditorContext context)
     {
         return Combine(
             Initialize<ShortcodeTemplateViewModel>("ShortcodeTemplateGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             // The page creating a template describes its content differently.
             Initialize<ShortcodeTemplateViewModel>(context.IsNew ? "ShortcodeTemplateCreateContent_Edit" : "ShortcodeTemplateContent_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Footer", "1").Card(S["Template"], "20")));
+                .Location(l => l.Zone("Footer", "1").Card(ShortcodesLocalizationSources.Template, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ShortcodeTemplateViewModel model, UpdateEditorContext context)

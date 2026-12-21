@@ -27,7 +27,7 @@ public class HttpRequestEvent : EventActivity, IActivityProvidedValues, IActivit
     }
 
     public override string Name => EventName;
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestEvent>("Http Request Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestEvent>("HTTP Request Event");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 
@@ -94,7 +94,7 @@ public class HttpRequestEvent : EventActivity, IActivityProvidedValues, IActivit
     }
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Done"]);
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override ActivityExecutionResult Resume(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
         => Outcome("Done");
