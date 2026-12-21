@@ -32,7 +32,6 @@ public sealed class AdminController : Controller
     private readonly IShellReleaseManager _shellReleaseManager;
     private readonly IRewriteRulesManager _rewriteRulesManager;
     private readonly UrlRewriteRuleSourceOptions _ruleSourceOptions;
-    private readonly IStringLocalizerFactory _stringLocalizerFactory;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -46,7 +45,6 @@ public sealed class AdminController : Controller
         IUpdateModelAccessor updateModelAccessor,
         IServiceProvider serviceProvider,
         IOptions<UrlRewriteRuleSourceOptions> ruleSourceOptions,
-        IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer
         ,
@@ -61,7 +59,6 @@ public sealed class AdminController : Controller
         _updateModelAccessor = updateModelAccessor;
         _serviceProvider = serviceProvider;
         _ruleSourceOptions = ruleSourceOptions.Value;
-        _stringLocalizerFactory = stringLocalizerFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -124,7 +121,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
+            DisplayName = _localizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
             Editor = await _rewriteRuleDisplayManager.BuildEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
@@ -160,7 +157,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
+            DisplayName = _localizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
             Editor = await _rewriteRuleDisplayManager.UpdateEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 

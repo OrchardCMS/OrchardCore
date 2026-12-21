@@ -49,7 +49,6 @@ public sealed class AdminController : Controller
     private readonly IShellReleaseManager _shellReleaseManager;
     private readonly RateLimitsOptions _rateLimitsOptions;
     private readonly RateLimiterSourceOptions _limiterSourceOptions;
-    private readonly IStringLocalizerFactory _stringLocalizerFactory;
     private readonly EndpointDataSource _endpointDataSource;
     private readonly IDisplayManager<RateLimitLimiter> _displayManager;
     private readonly IDisplayManager<RateLimitPolicyEditViewModel> _policyDisplayManager;
@@ -69,7 +68,6 @@ public sealed class AdminController : Controller
         EndpointDataSource endpointDataSource,
         IOptions<RateLimitsOptions> rateLimitsOptions,
         IOptions<RateLimiterSourceOptions> limiterSourceOptions,
-        IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizerFactory localizerFactory)
@@ -85,7 +83,6 @@ public sealed class AdminController : Controller
         _endpointDataSource = endpointDataSource;
         _rateLimitsOptions = rateLimitsOptions.Value;
         _limiterSourceOptions = limiterSourceOptions.Value;
-        _stringLocalizerFactory = stringLocalizerFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -678,8 +675,8 @@ public sealed class AdminController : Controller
                 .Select(sourceName => new RateLimiterSourceViewModel
                 {
                     Name = sourceName,
-                    DisplayName = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].DisplayName).Value,
-                    Description = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].Description).Value,
+                    DisplayName = _localizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].DisplayName).Value,
+                    Description = _localizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].Description).Value,
                     DocumentationUrl = GetLimiterDocumentationUrl(sourceName),
                 })
                 .OrderBy(x => x.DisplayName, StringComparer.OrdinalIgnoreCase),

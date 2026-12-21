@@ -204,7 +204,6 @@ public class AdminControllerTests
             new EmptyEndpointDataSource(),
             Options.Create(new RateLimitsOptions()),
             Options.Create(new RateLimiterSourceOptions()),
-            Mock.Of<IStringLocalizerFactory>(),
             Mock.Of<IStringLocalizer<AdminController>>(),
             Mock.Of<IHtmlLocalizer<AdminController>>(),
             new NullStringLocalizerFactory())
