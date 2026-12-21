@@ -22,6 +22,18 @@ public class DashboardPartHandlerTests
     }
 
     [Fact]
+    public async Task ImportingAsync_DashboardTypeInAnotherCasing_UsesRegisteredName()
+    {
+        var handler = CreateHandler();
+        var widget = CreateWidget(SiteType.ToLowerInvariant(), ownerId: null);
+        var part = widget.GetOrCreate<DashboardPart>();
+
+        await handler.ImportingAsync(new ImportContentContext(widget), part);
+
+        Assert.Equal(SiteType, widget.GetOrCreate<DashboardPart>().DashboardType);
+    }
+
+    [Fact]
     public async Task CreatingAsync_WidgetWithDashboard_KeepsItsType()
     {
         var handler = CreateHandler();

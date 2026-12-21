@@ -7,7 +7,7 @@ The [Dashboards](../../reference/modules/Dashboards/README.md) module turns page
 You will build a module that registers two dashboards:
 
 - **Sales**: a dashboard shared by the sales team. Everyone with a `ViewSalesDashboard` permission sees it, and the users with a `ManageSalesDashboard` permission arrange it for everyone.
-- **My Work**: a dashboard of their own for every user with a `ManageOwnWorkDashboard` permission, made of the widgets they choose.
+- **My work**: a dashboard of their own for every user with a `ManageOwnWorkDashboard` permission, made of the widgets they choose.
 
 You will also add a widget type of your own, link the dashboards from the admin menu, provision their default widgets with a recipe and customize their templates.
 
@@ -105,14 +105,14 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<SalesPermissions>();
 
         // One set of widgets, shared by the sales team.
-        services.AddDashboardType("Sales", LocalizationSource.Create<Startup>("Sales Dashboard"), type =>
+        services.AddDashboardType("Sales", LocalizationSource.Create<Startup>("Sales dashboard"), type =>
         {
             type.ViewPermission = SalesPermissions.ViewSalesDashboard;
             type.ManagePermission = SalesPermissions.ManageSalesDashboard;
         });
 
         // A set of widgets of their own for every user.
-        services.AddDashboardType("MyWork", LocalizationSource.Create<Startup>("My Work"), type =>
+        services.AddDashboardType("MyWork", LocalizationSource.Create<Startup>("My work"), type =>
         {
             type.Scope = DashboardScope.User;
             type.ManagePermission = SalesPermissions.ManageOwnWorkDashboard;
@@ -126,7 +126,7 @@ That's all a dashboard needs. Run the site, enable your module and navigate to:
 - `/Admin/dashboards/Sales` to view the sales dashboard, and `/Admin/dashboards/Sales/manage` to arrange it.
 - `/Admin/dashboards/MyWork` to view your own work dashboard, and `/Admin/dashboards/MyWork/manage` to arrange it.
 
-In manage mode, the **Add widget** button lists the widget types, for example the built-in **Html Dashboard Widget**. A widget added from a dashboard belongs to that dashboard, and on the **My Work** dashboard to the user who added it.
+In manage mode, the **Add widget** button lists the widget types, for example the built-in **Html Dashboard Widget**. A widget added from a dashboard belongs to that dashboard, and on the **My work** dashboard to the user who added it.
 
 !!! note
     A dashboard type has no dependencies and keeps no state: it is stored in the `DashboardOptions` and shared by every request of the tenant. Registering a type with the name of another type replaces it.
@@ -175,11 +175,11 @@ public sealed class AdminMenu : AdminNavigationProvider
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(S["Sales Dashboard"], sales => sales
+            .Add(S["Sales dashboard"], sales => sales
                 .Action("Index", "Dashboard", s_salesRouteValues)
                 .Permission(SalesPermissions.ViewSalesDashboard)
                 .LocalNav())
-            .Add(S["My Work"], myWork => myWork
+            .Add(S["My work"], myWork => myWork
                 .Action("Index", "Dashboard", s_myWorkRouteValues)
                 .Permission(SalesPermissions.ManageOwnWorkDashboard)
                 .LocalNav());
@@ -197,7 +197,7 @@ services.AddNavigationProvider<AdminMenu>();
 
 ## Adding a widget type
 
-Any content type whose stereotype is `DashboardWidget` can be added to the dashboards: create one from **Content Definition > Content Types**, or from a migration of your module. The `DashboardPart`, which stores the dashboard, title, position and size of a widget, is attached to the type automatically. Its **Title** is required, and rendered as the header of the card of the widget unless **Show the title** is unchecked, so a widget type doesn't need a `TitlePart`.
+Any content type whose stereotype is `DashboardWidget` can be added to the dashboards: create one from **Design > Content definition > Content types**, or from a migration of your module. The `DashboardPart`, which stores the dashboard, title, position and size of a widget, is attached to the type automatically. Its **Title** is required, and rendered as the header of the card of the widget unless **Show the title** is unchecked, so a widget type doesn't need a `TitlePart`.
 
 ```csharp
 using OrchardCore.ContentManagement.Metadata;
@@ -301,7 +301,7 @@ While a dashboard is rendered, the `DashboardFeature` request feature gives the 
 
 ## Reading the dashboards from code
 
-The `IDashboardManager` service of the `OrchardCore.Dashboards` module, from the `OrchardCore.Dashboards` package, returns the registered types, checks the access of a user to a dashboard, and returns the widgets a user sees on it:
+The `IDashboardManager` service, from the `OrchardCore.Dashboards.Abstractions` package, returns the registered types, checks the access of a user to a dashboard, and returns the widgets a user sees on it:
 
 ```csharp
 var type = _dashboardManager.GetType("Sales");

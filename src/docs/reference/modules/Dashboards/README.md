@@ -48,7 +48,7 @@ public sealed class Startup : StartupBase
     {
         services.AddPermissionProvider<SalesPermissions>();
 
-        services.AddDashboardType("Sales", LocalizationSource.Create<Startup>("Sales Dashboard"), type =>
+        services.AddDashboardType("Sales", LocalizationSource.Create<Startup>("Sales dashboard"), type =>
         {
             type.ViewPermission = SalesPermissions.ViewSalesDashboard;
             type.ManagePermission = SalesPermissions.ManageSalesDashboard;
@@ -60,7 +60,7 @@ public sealed class Startup : StartupBase
 A dashboard of its own for every user only needs the `User` scope and the permission to have one:
 
 ```csharp
-services.AddDashboardType("MyWork", LocalizationSource.Create<Startup>("My Work"), type =>
+services.AddDashboardType("MyWork", LocalizationSource.Create<Startup>("My work"), type =>
 {
     type.Scope = DashboardScope.User;
     type.ManagePermission = MyWorkPermissions.ManageOwnWorkDashboard;
@@ -72,7 +72,7 @@ The types are stored in the `DashboardOptions`, so a dashboard type has no depen
 To link to the dashboard, add an item to the admin menu pointing to the `Index` action of the `Dashboard` controller of the `OrchardCore.Dashboards` area, with the name of the type as the `type` route value:
 
 ```csharp
-builder.Add(S["Sales Dashboard"], dashboard => dashboard
+builder.Add(S["Sales dashboard"], dashboard => dashboard
     .Action("Index", "Dashboard", new RouteValueDictionary
     {
         { "area", "OrchardCore.Dashboards" },
@@ -88,7 +88,7 @@ builder.Add(S["Sales Dashboard"], dashboard => dashboard
 
 ### Using the dashboards from code
 
-The `IDashboardManager` service, from the `OrchardCore.Dashboards` package, returns the registered types (`GetType()`, `GetTypes()`), checks the access of a user to a dashboard (`CanViewAsync()`, `CanManageAsync()`), and returns the widgets a user sees on a dashboard, ordered by position (`GetWidgetsAsync()`).
+The `IDashboardManager` service, from the `OrchardCore.Dashboards.Abstractions` package, returns the registered types (`GetType()`, `GetTypes()`), checks the access of a user to a dashboard (`CanViewAsync()`, `CanManageAsync()`), and returns the widgets a user sees on a dashboard, ordered by position (`GetWidgetsAsync()`).
 
 ## Widgets
 

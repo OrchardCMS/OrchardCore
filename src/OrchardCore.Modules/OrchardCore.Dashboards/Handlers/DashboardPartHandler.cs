@@ -41,6 +41,12 @@ internal sealed class DashboardPartHandler : ContentPartHandler<DashboardPart>
             part.DashboardType = _options.DefaultType;
         }
 
+        // The widgets are queried by the exact name of their type, which a recipe can write in another casing.
+        if (!string.IsNullOrEmpty(part.DashboardType) && _options.Types.TryGetValue(part.DashboardType, out var type))
+        {
+            part.DashboardType = type.Name;
+        }
+
         // A widget saved without a title, for example by a recipe written before widgets had one, takes its display text.
         if (string.IsNullOrWhiteSpace(part.Title) && !string.IsNullOrWhiteSpace(part.ContentItem.DisplayText))
         {

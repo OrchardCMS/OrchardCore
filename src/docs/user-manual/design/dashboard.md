@@ -3,6 +3,7 @@ title: Admin dashboard
 description: Understand the welcome page of the admin, and build your own dashboard of widgets that you add, arrange, resize and remove.
 technical_manual:
   - reference/modules/AdminDashboard/README.md
+  - reference/modules/Dashboards/README.md
   - reference/modules/Admin/README.md
 ---
 
@@ -83,6 +84,16 @@ Only published widgets appear on the dashboard. **Manage dashboard** shows the l
 
 - People with *Access the Admin Dashboard* see the published widgets that their roles are allowed to view. Use the view permissions of each widget type in [Roles](../users/roles.md) to show a widget to some roles only.
 - People with *Manage the Admin Dashboard* see every widget, and the widget types they are allowed to edit in **Add widget**.
+
+## My dashboard
+
+With the **My Dashboard** feature (`OrchardCore.Dashboards.User`) on, every person with the *Manage their own dashboard* permission has a dashboard of their own, next to the shared one. Administrators, Editors, Moderators, Authors and Contributors have this permission by default.
+
+1. Click **My dashboard** in the admin menu.
+2. Click **Manage dashboard**, then add, arrange and remove widgets as on the [admin dashboard](#build-a-dashboard-of-widgets).
+3. Click **Close editor**.
+
+Your widgets appear only on your own dashboard, and the dashboards of other people don't change when you edit yours. You can add every widget type and manage the widgets you added, even when your roles don't let you edit that type elsewhere.
 
 ## Create your own widget types
 
