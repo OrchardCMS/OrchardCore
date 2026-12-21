@@ -25,7 +25,7 @@ public sealed class DiskTusTempStore : ITusTempStore
         _logger = logger;
 
         // The directory is created on demand by EnsureTempDirectory.
-        _tempDirectory = Path.Combine(tempDirectoryProvider.GetRootDirectory(), s_tusTempSubdirectory);
+        _tempDirectory = Path.GetFullPath(Path.Combine(tempDirectoryProvider.GetRootDirectory(), s_tusTempSubdirectory));
     }
 
     public Task CreateFileAsync(string fileId, CancellationToken cancellationToken)
@@ -171,8 +171,20 @@ public sealed class DiskTusTempStore : ITusTempStore
         }
     }
 
-    private string GetDataPath(string fileId) =>
-        Path.Combine(_tempDirectory, fileId);
+    private string GetDataPath(string fileId)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(fileId);
+
+        // The file id comes from the request URL: never let it resolve to a path outside of the temp directory.
+        var dataPath = Path.GetFullPath(Path.Combine(_tempDirectory, fileId));
+
+        if (!MediaFileStorePathHelper.IsWithinDirectory(_tempDirectory, dataPath))
+        {
+            throw new ArgumentException("The file id resolves to a path outside of the TUS temp directory.", nameof(fileId));
+        }
+
+        return dataPath;
+    }
 
     private void TryDelete(string path)
     {

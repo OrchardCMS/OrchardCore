@@ -86,7 +86,7 @@ public class TermShapes : ShapeTableProvider
 
                     termItems =
                     [
-                        termContentItem
+                        termContentItem,
                     ];
                 }
                 else

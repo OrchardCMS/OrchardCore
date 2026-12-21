@@ -78,7 +78,7 @@ public sealed class AuditTrailContentEventDisplayDriver : AuditTrailEventSection
                     m.Previous = previous.ToString();
                     m.Current = current.ToString();
                 }
-            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:5"),
+            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "5").Card(ContentsLocalizationSources.ContentItemInfo, "5")),
             Initialize<AuditTrailContentEventDetailViewModel>("AuditTrailContentEventDiff_DetailAdmin", async m =>
             {
                 BuildSummaryViewModel(m, auditTrailEvent, contentEvent, descriptor, latestVersionId);
@@ -105,7 +105,7 @@ public sealed class AuditTrailContentEventDisplayDriver : AuditTrailEventSection
                     m.Previous = previous.ToString();
                     m.Current = current.ToString();
                 }
-            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:5#Diff")
+            }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, l => l.Zone("Content", "5").Tab(ContentsLocalizationSources.Diff))
         );
     }
 

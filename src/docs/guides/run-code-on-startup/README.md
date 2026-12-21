@@ -52,3 +52,10 @@ When ran from the terminal, you should see output like the following after the f
 info: MyStartupTaskService[0]
       A tenant has been activated.
 ```
+
+## Video
+
+This video runs code when a tenant starts.
+
+<!-- video:run-code-on-startup -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ApdrXTwNc5s" title="Run Code When a Tenant Starts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

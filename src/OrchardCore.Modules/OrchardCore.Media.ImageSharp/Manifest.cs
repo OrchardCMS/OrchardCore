@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Media ImageSharp",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "reference/modules/Media/#image-processing-engines",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

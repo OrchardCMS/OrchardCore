@@ -75,9 +75,11 @@ When a plural count is certainly bounded, name it with the `Arg(name, value, min
 
 Strings declared before a localizer is available, such as deployment step categories and titles, are `LocalizationSource` instances translated at display time with `IStringLocalizerFactory.Localize()`. Don't declare them in the class that uses them:
 
-- Use `CommonLocalizationSources` (`OrchardCore.Abstractions`, namespace `OrchardCore.Localization`) for text that several projects use with the same meaning, such as `CommonLocalizationSources.ContentManagement`, or that is general to every module, such as `CommonLocalizationSources.Settings`. Look for an existing member before adding one. Add a member only when another project uses the text too; a module name or a category used by one project goes in that project's class.
+- Use `CommonLocalizationSources` (`OrchardCore.Abstractions`, namespace `OrchardCore.Localization`) for general-purpose text several modules can use with the same meaning, such as `CommonLocalizationSources.Settings`. Look for an existing member before adding one. Include representative uses in the XML summary and translator note to explain the shared meaning.
+- Keep feature-specific vocabulary in the project that owns the feature, even when other modules extend it. For example, workflow activities in different modules use `ActivityOutcomeLocalizationSources.Done` from `OrchardCore.Workflows.Abstractions`.
 - Declare the other strings in an `internal static class {Area}LocalizationSources` at the root of the module, for example `LuceneLocalizationSources`, with `LocalizationSource.Create("...", typeof({Area}LocalizationSources))`, which extraction tools can find.
 - Keep permission descriptions in their `*Permissions` class, and strings specific to a view in the view, with `T`.
+- Mark every instance property of type `LocalizationSource` with `[JsonIgnore]`, including overrides: a source is a static declaration, never serialized or deserialized. Static properties don't need it. The document, `JOptions`, MVC and SignalR serializers also remove these properties from their contract (`LocalizationSourceJsonModifier`, `options.IgnoreLocalizationSources()` for custom options). `LocalizationSourceSerializationTests` fails when one is missing.
 
 ```csharp
 [JsonIgnore] // Not inherited from the base property; LocalizationSource can't be serialized.

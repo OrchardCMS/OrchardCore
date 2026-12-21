@@ -5,7 +5,7 @@ using OrchardCore.Tests.Apis.Context;
 
 namespace OrchardCore.Tests.Apis.Media;
 
-// End-to-end tests that exercise the real media image processing middleware, the NetVips engine,
+// End-to-end tests that exercise the real media image processing middleware, the default ImageSharp engine,
 // the token service and the resized-image cache through an in-memory tenant over TestServer.
 public class MediaImageProcessingTests
 {

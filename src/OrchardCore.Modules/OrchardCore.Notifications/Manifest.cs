@@ -3,6 +3,7 @@ using OrchardCore.Modules.Manifest;
 [assembly: Module(
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/forms-and-automation/notifications/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -13,7 +14,7 @@ using OrchardCore.Modules.Manifest;
     Category = "Notifications",
     Dependencies =
     [
-        "OrchardCore.Liquid"
+        "OrchardCore.Liquid",
     ]
 )]
 

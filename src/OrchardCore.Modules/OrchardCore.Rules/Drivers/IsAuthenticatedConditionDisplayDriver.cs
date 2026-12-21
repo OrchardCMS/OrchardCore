@@ -17,6 +17,6 @@ public sealed class IsAuthenticatedConditionDisplayDriver : DisplayDriver<Condit
 
     public override IDisplayResult Edit(IsAuthenticatedCondition condition, BuildEditorContext context)
     {
-        return View("IsAuthenticatedCondition_Fields_Edit", condition).Location("Content");
+        return View("IsAuthenticatedCondition_Fields_Edit", condition).Location(l => l.Zone("Content").Card(RulesLocalizationSources.IsAuthenticated, "10"));
     }
 }

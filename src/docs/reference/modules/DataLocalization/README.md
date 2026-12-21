@@ -16,7 +16,7 @@ This module provides a database-backed localization system for translating dynam
 ## Getting Started
 
 1. Enable the **Data Localization** feature in the admin under **Tools → Features**
-2. Navigate to **Settings → Localization → Dynamic Translations** in the admin menu
+2. Navigate to **Settings → Localization → Dynamic translations** in the admin menu
 3. Select a culture from the dropdown
 4. Edit translations for each category (Permissions, Content Types, etc.)
 5. Use the **Statistics** page to track translation progress
@@ -43,7 +43,7 @@ Each category is displayed as an accordion section showing:
 
 The statistics dashboard shows translation completion progress:
 
-- **Overall Progress**: Total translation progress across all cultures
+- **Overall progress**: Total translation progress across all cultures
 - **By Culture**: Progress bar and completion count for each supported culture
 - **By Category**: Detailed breakdown per category for a selected culture
 
@@ -80,7 +80,7 @@ ManageTranslations                    (Full edit access - implies ViewTranslatio
 
 To allow a user to only edit translations for a specific culture:
 
-1. Go to **Access Control → Roles**
+1. Go to **Access control → Roles**
 2. Edit the desired role
 3. Under **Data Localization**, check the culture-specific permission (e.g., "Manage fr-FR translations")
 
@@ -124,6 +124,15 @@ Provides search-related strings for translation.
 
 - **Context**: `Search`
 - **Strings**: Display names of all search-related items
+
+### Tabs and Cards Providers
+
+Provide the tab and card names that placement groups editor shapes into and that are supplied by data, whose captions are displayed translated. See [Translating tab and card names](../Placement/README.md#translating-tab-and-card-names).
+
+- **Context**: `Tabs and Cards`
+- **Strings**: The tab and card names of the `placement.json` files of the enabled modules and themes. The Placements module adds the names of the stored placement rules, and the Users module the tabs of the custom user settings. The tabs and cards that drivers name with a `LocalizationSource`, such as `.Card(CommonLocalizationSources.General)`, are translated with PO files and aren't listed.
+
+A data translation of a name takes precedence over the PO translation of a driver that names the same group. A string that several providers list, such as a tab name set both by a placement file and by a stored placement rule, is shown once in the translation editor and counted once in the statistics.
 
 ## Creating Custom Providers
 
@@ -311,3 +320,10 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 ## Liquid filters
 
 For more information on using data locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+
+## Video
+
+This video translates content type names and other site data.
+
+<!-- video:data-localization -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3XMB-lN80Q" title="Dynamic Translations: Translate Type Names and Other Site Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

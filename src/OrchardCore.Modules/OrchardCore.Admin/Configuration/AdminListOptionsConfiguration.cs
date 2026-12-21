@@ -48,7 +48,7 @@ public sealed class AdminListOptionsConfiguration : IConfigureOptions<AdminListO
         if (!Enum.IsDefined(options.DefaultActionsLayout))
         {
             throw new OptionsValidationException(nameof(AdminListOptions), typeof(AdminListOptions),
-                ["DefaultActionsLayout must be Buttons or Menu."]);
+                [$"DefaultActionsLayout must be a defined {nameof(AdminListActionsLayout)} value."]);
         }
     }
 }

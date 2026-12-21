@@ -2,7 +2,7 @@
 @model HttpRequestFilterEventViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="HttpMethod">
-    <label asp-for="HttpMethod" class="ocat-label">@T["HTTP Method"]</label>
+    <label asp-for="HttpMethod" class="ocat-label">@T["HTTP method"]</label>
     <div class="ocat-end">
         <select asp-for="HttpMethod" class="form-select" asp-items="Model.AvailableHttpMethods"></select>
         <span asp-validation-for="HttpMethod"></span>

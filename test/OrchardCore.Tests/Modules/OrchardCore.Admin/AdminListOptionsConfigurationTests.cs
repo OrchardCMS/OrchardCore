@@ -35,6 +35,17 @@ public class AdminListOptionsConfigurationTests
 
         Assert.Equal(AdminListLayout.Grid, options.DefaultLayout);
         Assert.Equal(AdminListActionsLayout.Menu, options.DefaultActionsLayout);
+        Assert.True(options.AllowUserSelection);
+    }
+
+    [Fact]
+    public void Configure_UserSelectionTurnedOff_DisablesIt()
+    {
+        var site = new SiteSettings();
+        site.Put(new AdminSettings { AllowUserListLayoutSelection = false });
+
+        var options = Configure(new AdminListOptions(), site);
+
         Assert.False(options.AllowUserSelection);
     }
 
@@ -81,12 +92,13 @@ public class AdminListOptionsConfigurationTests
 
         var error = Assert.Throws<OptionsValidationException>(() => Configure(options, site));
 
-        Assert.Contains("DefaultActionsLayout must be Buttons or Menu.", error.Failures);
+        Assert.Contains("DefaultActionsLayout must be a defined AdminListActionsLayout value.", error.Failures);
     }
 
     [Theory]
     [InlineData("Buttons", AdminListActionsLayout.Buttons)]
     [InlineData("menu", AdminListActionsLayout.Menu)]
+    [InlineData("SplitButton", AdminListActionsLayout.SplitButton)]
     public void Bind_ActionsLayoutName_UsesEnum(string value, AdminListActionsLayout expected)
     {
         var configuration = new ConfigurationBuilder()

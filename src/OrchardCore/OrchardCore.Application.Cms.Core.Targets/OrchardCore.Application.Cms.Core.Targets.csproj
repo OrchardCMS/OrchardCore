@@ -6,7 +6,7 @@
     <Description>
       $(OCCMSDescription)
 
-      Converts the application into a modular OrchardCore CMS application with TheAdmin theme but without any front-end Themes.
+      Converts the application into a modular OrchardCore CMS application with TheAdmin theme, and TheOldAdmin theme (the previous look of TheAdmin), but without any front-end Themes.
     </Description>
     <PackageTags>$(PackageTags) OrchardCoreCMS CMS</PackageTags>
   </PropertyGroup>
@@ -20,6 +20,17 @@
     <None Include="OrchardCore.Application.Cms.Core.Targets.targets" Pack="true">
       <PackagePath>build\OrchardCore.Application.Cms.Core.Targets.targets</PackagePath>
     </None>
+  </ItemGroup>
+
+  <!--
+    Transitive pinning would add the Six Labors packages to the dependencies of this bundle package,
+    without excluding their build assets because of PrivateAssets="none", and ImageSharp would then
+    require a license from the applications referencing the bundle. Without their central versions they
+    aren't pinned here, and only come through the OrchardCore.Media.ImageSharp package.
+  -->
+
+  <ItemGroup>
+    <PackageVersion Remove="SixLabors.*" />
   </ItemGroup>
 
   <!--
@@ -142,6 +153,7 @@
     <ProjectReference Include="..\..\OrchardCore.Modules\OrchardCore.Workflows\OrchardCore.Workflows.csproj" PrivateAssets="none" />
     <ProjectReference Include="..\..\OrchardCore.Modules\OrchardCore.XmlRpc\OrchardCore.XmlRpc.csproj" PrivateAssets="none" />
     <ProjectReference Include="..\..\OrchardCore.Themes\TheAdmin\TheAdmin.csproj" PrivateAssets="none" />
+    <ProjectReference Include="..\..\OrchardCore.Themes\TheOldAdmin\TheOldAdmin.csproj" PrivateAssets="none" />
   </ItemGroup>
 
 </Project>

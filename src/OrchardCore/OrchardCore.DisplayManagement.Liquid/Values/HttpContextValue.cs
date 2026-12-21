@@ -48,7 +48,7 @@ internal sealed class HttpContextValue : FluidValue
         return name switch
         {
             nameof(HttpContext.Items) => ObjectValue.Create(new HttpContextItemsWrapper(httpContext.Items)),
-            _ => NilValue.Instance
+            _ => NilValue.Instance,
         };
     }
 

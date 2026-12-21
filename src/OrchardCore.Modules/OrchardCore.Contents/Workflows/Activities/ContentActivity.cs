@@ -57,7 +57,7 @@ public abstract class ContentActivity : Activity
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Outcome(S["Done"]);
+        return Outcome(LocalizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
     }
 
     public override Task OnInputReceivedAsync(WorkflowExecutionContext workflowContext, IDictionary<string, object> input)
@@ -68,7 +68,7 @@ public abstract class ContentActivity : Activity
             {
                 ContentEventContext contentEvent => contentEvent,
                 IDictionary<string, object> contentEventDict => JObject.FromObject(contentEventDict).ToObject<ContentEventContext>(),
-                _ => throw new InvalidCastException($"Cannot convert {contentEventObj} to ContentEventContext")
+                _ => throw new InvalidCastException($"Cannot convert {contentEventObj} to ContentEventContext"),
             };
 
             InlineEvent.IsStart = workflowContext.Status == WorkflowStatus.Starting;

@@ -9,6 +9,7 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 using OrchardCore.Sitemaps.Models;
@@ -20,11 +21,15 @@ namespace OrchardCore.Sitemaps.Controllers;
 [Admin("Sitemaps/{action}/{sitemapId?}", "Sitemaps{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly ISitemapHelperService _sitemapService;
     private readonly IAuthorizationService _authorizationService;
     private readonly IDisplayManager<SitemapSource> _displayManager;
+    private readonly IDisplayManager<CreateSitemapViewModel> _createSitemapDisplayManager;
+    private readonly IDisplayManager<EditSitemapViewModel> _editSitemapDisplayManager;
     private readonly IEnumerable<ISitemapSourceFactory> _sourceFactories;
     private readonly ISitemapManager _sitemapManager;
     private readonly ISitemapIdGenerator _sitemapIdGenerator;
@@ -40,6 +45,8 @@ public sealed class AdminController : Controller
         ISitemapHelperService sitemapService,
         IAuthorizationService authorizationService,
         IDisplayManager<SitemapSource> displayManager,
+        IDisplayManager<CreateSitemapViewModel> createSitemapDisplayManager,
+        IDisplayManager<EditSitemapViewModel> editSitemapDisplayManager,
         IEnumerable<ISitemapSourceFactory> sourceFactories,
         ISitemapManager sitemapManager,
         ISitemapIdGenerator sitemapIdGenerator,
@@ -48,10 +55,14 @@ public sealed class AdminController : Controller
         INotifier notifier,
         IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
-        IHtmlLocalizer<AdminController> htmlLocalizer)
+        IHtmlLocalizer<AdminController> htmlLocalizer,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _sitemapService = sitemapService;
         _displayManager = displayManager;
+        _createSitemapDisplayManager = createSitemapDisplayManager;
+        _editSitemapDisplayManager = editSitemapDisplayManager;
         _sourceFactories = sourceFactories;
         _authorizationService = authorizationService;
         _sitemapManager = sitemapManager;
@@ -107,7 +118,7 @@ public sealed class AdminController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the rows with the configured layout (List, Grid, ...).
@@ -182,6 +193,8 @@ public sealed class AdminController : Controller
 
         var model = new CreateSitemapViewModel();
 
+        model.Editor = await _createSitemapDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -192,6 +205,10 @@ public sealed class AdminController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _createSitemapDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        ValidateName(model.Name);
 
         if (ModelState.IsValid)
         {
@@ -244,6 +261,8 @@ public sealed class AdminController : Controller
             Path = sitemap.Path,
         };
 
+        model.Editor = await _editSitemapDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -261,6 +280,10 @@ public sealed class AdminController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _editSitemapDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
+        ValidateName(model.Name);
 
         if (ModelState.IsValid)
         {
@@ -365,5 +388,13 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(List));
+    }
+
+    private void ValidateName(string name)
+    {
+        if (!SitemapHelperService.IsValidName(name))
+        {
+            ModelState.AddModelError(nameof(SitemapType.Name), S["The name can't contain '..' or any of the following characters: {0}.", string.Join(' ', SitemapHelperService.InvalidCharactersForName)]);
+        }
     }
 }

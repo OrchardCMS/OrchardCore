@@ -21,7 +21,7 @@ public sealed class AllAdminTemplatesDeploymentStepDriver : DisplayDriver<Deploy
         return Initialize<AllAdminTemplatesDeploymentStepViewModel>("AllAdminTemplatesDeploymentStep_Fields_Edit", model =>
         {
             model.ExportAsFiles = step.ExportAsFiles;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(TemplatesLocalizationSources.AdminTemplates, "10"));
     }
     public override async Task<IDisplayResult> UpdateAsync(AllAdminTemplatesDeploymentStep step, UpdateEditorContext context)
     {

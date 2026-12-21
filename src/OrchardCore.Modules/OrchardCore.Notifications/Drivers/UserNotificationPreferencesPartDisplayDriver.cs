@@ -68,7 +68,7 @@ public sealed class UserNotificationPreferencesPartDisplayDriver : SectionDispla
                 .OrderBy(type => type.DisplayName)
                 .ToList();
 
-        }).Location("Content:11")
+        }).Location(l => l.Zone("Content", "11").Card(NotificationsLocalizationSources.Notifications, "60"))
         .RenderWhen(static (notificationMethodProviders) => Task.FromResult(notificationMethodProviders.Any()), _notificationMethodProviders);
 
         return Task.FromResult<IDisplayResult>(result);

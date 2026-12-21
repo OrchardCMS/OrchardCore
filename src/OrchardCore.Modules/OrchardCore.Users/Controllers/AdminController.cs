@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -28,6 +29,8 @@ namespace OrchardCore.Users.Controllers;
 [Admin("Users/{action}/{id?}", "Users{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private readonly UserManager<IUser> _userManager;
     private readonly IDisplayManager<UserIndexOptions> _userOptionsDisplayManager;
     private readonly SignInManager<IUser> _signInManager;
@@ -35,6 +38,7 @@ public sealed class AdminController : Controller
     private readonly IAuthorizationService _authorizationService;
     private readonly PagerOptions _pagerOptions;
     private readonly IDisplayManager<User> _userDisplayManager;
+    private readonly IDisplayManager<EditPasswordViewModel> _editPasswordDisplayManager;
     private readonly INotifier _notifier;
     private readonly IUserService _userService;
     private readonly IRoleService _roleService;
@@ -62,9 +66,13 @@ public sealed class AdminController : Controller
         ILogger<AdminController> logger,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizer<AdminController> stringLocalizer,
-        IUpdateModelAccessor updateModelAccessor)
+        IUpdateModelAccessor updateModelAccessor,
+        IDisplayManager<EditPasswordViewModel> editPasswordDisplayManager,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _userDisplayManager = userDisplayManager;
+        _editPasswordDisplayManager = editPasswordDisplayManager;
         _userOptionsDisplayManager = userOptionsDisplayManager;
         _signInManager = signInManager;
         _authorizationService = authorizationService;
@@ -122,14 +130,14 @@ public sealed class AdminController : Controller
 
         options.UserFilters =
         [
-            new SelectListItem() { Text = S["All Users"], Value = nameof(UsersFilter.All), Selected = options.Filter == UsersFilter.All },
-            new SelectListItem() { Text = S["Enabled Users"], Value = nameof(UsersFilter.Enabled), Selected = options.Filter == UsersFilter.Enabled },
-            new SelectListItem() { Text = S["Disabled Users"], Value = nameof(UsersFilter.Disabled), Selected = options.Filter == UsersFilter.Disabled },
+            new SelectListItem() { Text = S["All users"], Value = nameof(UsersFilter.All), Selected = options.Filter == UsersFilter.All },
+            new SelectListItem() { Text = S["Enabled users"], Value = nameof(UsersFilter.Enabled), Selected = options.Filter == UsersFilter.Enabled },
+            new SelectListItem() { Text = S["Disabled users"], Value = nameof(UsersFilter.Disabled), Selected = options.Filter == UsersFilter.Disabled },
         ];
 
         options.UserSorts =
         [
-            new SelectListItem() { Text = S["Name"], Value = nameof(UsersOrder.Name), Selected = options.Order == UsersOrder.Name },
+            new SelectListItem() { Text = _localizerFactory.Localize(UsersLocalizationSources.UserNameSort), Value = nameof(UsersOrder.Name), Selected = options.Order == UsersOrder.Name },
             new SelectListItem() { Text = S["Email"], Value = nameof(UsersOrder.Email), Selected = options.Order == UsersOrder.Email },
         ];
 
@@ -138,7 +146,7 @@ public sealed class AdminController : Controller
             new SelectListItem() { Text = S["Confirm email"], Value = nameof(UsersBulkAction.ConfirmEmail) },
             new SelectListItem() { Text = S["Enable"], Value = nameof(UsersBulkAction.Enable) },
             new SelectListItem() { Text = S["Disable"], Value = nameof(UsersBulkAction.Disable) },
-            new SelectListItem() { Text = S["Delete"], Value = nameof(UsersBulkAction.Delete) },
+            new SelectListItem() { Text = _localizerFactory.Localize(CommonLocalizationSources.Delete), Value = nameof(UsersBulkAction.Delete) },
         ];
 
         var roleNames = new List<string>();
@@ -430,7 +438,7 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var model = await _userDisplayManager.BuildDisplayAsync(user, _updateModelAccessor.ModelUpdater, "DetailAdmin");
+        var model = await _userDisplayManager.BuildDisplayAsync(user, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.DetailAdmin);
 
         return View(model);
     }
@@ -514,6 +522,8 @@ public sealed class AdminController : Controller
             UsernameOrEmail = user.UserName,
         };
 
+        model.Editor = await _editPasswordDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ViewData["ReturnUrl"] = returnUrl;
 
         return View(model);
@@ -531,6 +541,8 @@ public sealed class AdminController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _editPasswordDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         var sameUser = user.UserName == User.Identity.Name;
         if (!sameUser)
