@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.ContentTypes.ViewModels;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
@@ -11,16 +10,6 @@ namespace OrchardCore.ContentTypes.Drivers;
 /// </summary>
 internal sealed class AddReusablePartDisplayDriver : DisplayDriver<AddReusablePartViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public AddReusablePartDisplayDriver(IStringLocalizer<AddReusablePartDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(AddReusablePartViewModel model, BuildEditorContext context)
     {
         // The page shows a notice instead when there is no named part to add.
@@ -30,7 +19,7 @@ internal sealed class AddReusablePartDisplayDriver : DisplayDriver<AddReusablePa
         }
 
         return Initialize<AddReusablePartViewModel>("AddReusablePartGeneral_Edit", m => Populate(model, m))
-            .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10"));
+            .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AddReusablePartViewModel model, UpdateEditorContext context)

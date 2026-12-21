@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
+#. Card name.
+#: AutorouteLocalizationSources.cs
+msgctxt "OrchardCore.Autoroute.AutorouteLocalizationSources"
+msgid "Contained items"
+msgstr ""
+
 #: Drivers/AutoroutePartDisplayDriver.cs
 msgctxt "OrchardCore.Autoroute.Drivers.AutoroutePartDisplayDriver"
 msgid "Your permalink is already in use."
@@ -55,11 +61,6 @@ msgctxt "OrchardCore.Autoroute.Models.AutoroutePartExtensions"
 msgid "Your permalink is too long. The permalink can only be up to {0} characters."
 msgstr ""
 
-#: Settings/AutoroutePartSettingsDisplayDriver.cs
-msgctxt "OrchardCore.Autoroute.Settings.AutoroutePartSettingsDisplayDriver"
-msgid "Contained items"
-msgstr ""
-
 #. Format arguments: {0}: string.Join(" ", errors)
 #: Settings/AutoroutePartSettingsDisplayDriver.cs
 #, csharp-format
@@ -79,7 +80,7 @@ msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
-msgid "Check to enabling the routing of child content items."
+msgid "Check to enable the routing of child content items."
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
@@ -125,12 +126,12 @@ msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
-msgid "The url of the content item. It will be automatically generated."
+msgid "The URL of the content item. It will be automatically generated."
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePart.Edit"
-msgid "The url of the content item. Leave empty to auto-generate it."
+msgid "The URL of the content item. Leave empty to auto-generate it."
 msgstr ""
 
 #: Views/AutoroutePart.Edit.cshtml
@@ -190,7 +191,7 @@ msgstr ""
 
 #: Views/AutoroutePartSettings.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePartSettings.Edit"
-msgid "The pattern used to render the custom url of this content type. With Liquid support."
+msgid "The pattern used to render the custom URL of this content type. With Liquid support."
 msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml
@@ -210,7 +211,7 @@ msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePartSettingsContainer.Edit"
-msgid "Check to allow users to enable absolute paths for child content items. When disabled the path is relative to the parents path."
+msgid "Check to allow users to enable absolute paths for child content items. When disabled, the path is relative to the parent's path."
 msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml
@@ -230,10 +231,10 @@ msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePartSettingsContainer.Edit"
-msgid "When absolute : https://mysite.com/my-child-item."
+msgid "When absolute: https://mysite.com/my-child-item."
 msgstr ""
 
 #: Views/AutoroutePartSettingsContainer.Edit.cshtml
 msgctxt "OrchardCore.Autoroute.Views.AutoroutePartSettingsContainer.Edit"
-msgid "When relative : https://mysite.com/my-parent/my-child-item."
+msgid "When relative: https://mysite.com/my-parent/my-child-item."
 msgstr ""

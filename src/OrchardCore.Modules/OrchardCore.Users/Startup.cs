@@ -1,5 +1,4 @@
 using System.Security.Claims;
-using System.Web;
 using Fluid;
 using Fluid.Values;
 using Microsoft.AspNetCore.Authorization;
@@ -27,6 +26,7 @@ using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Liquid;
+using OrchardCore.Localization.Data;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Navigation;
@@ -63,14 +63,7 @@ public sealed class Startup : StartupBase
     // Long enough to read the confirmation notice and request a new email again once the resend cooldown is over.
     private static readonly TimeSpan s_emailConfirmationCookieLifetime = TimeSpan.FromMinutes(10);
 
-    private readonly string _tenantName;
-
     private UserOptions _userOptions;
-
-    public Startup(ShellSettings shellSettings)
-    {
-        _tenantName = shellSettings.Name;
-    }
 
     public override void ConfigureServices(IServiceCollection services)
     {
@@ -93,6 +86,12 @@ public sealed class Startup : StartupBase
         services.AddIdentity<IUser, IRole>()
             .AddTokenProvider<DataProtectorTokenProvider<IUser>>(TokenOptions.DefaultProvider);
 
+        services.ConfigureOptions<UsersCookieOptionsSetup>();
+        services.ConfigureCookieName(IdentityConstants.ApplicationScheme, cookieNames => cookieNames.Authentication);
+        services.ConfigureCookieName(IdentityConstants.ExternalScheme, cookieNames => cookieNames.ExternalAuthentication);
+        services.ConfigureCookieName(IdentityConstants.TwoFactorUserIdScheme, cookieNames => cookieNames.TwoFactorUserId);
+        services.ConfigureCookieName(IdentityConstants.TwoFactorRememberMeScheme, cookieNames => cookieNames.TwoFactorRememberMe);
+
         // Configure token provider for email confirmation.
         services.AddTransient<IConfigureOptions<IdentityOptions>, EmailConfirmationIdentityOptionsConfigurations>()
             .AddTransient<EmailConfirmationTokenProvider>()
@@ -108,19 +107,18 @@ public sealed class Startup : StartupBase
         services.AddAuthentication()
             .AddCookie(UserConstants.EmailConfirmationAuthenticationScheme, options =>
             {
-                options.Cookie.Name = "orchemail_" + HttpUtility.UrlEncode(_tenantName);
                 options.Cookie.SameSite = SameSiteMode.Strict;
                 options.ExpireTimeSpan = s_emailConfirmationCookieLifetime;
                 options.SlidingExpiration = false;
             });
+
+        services.ConfigureCookieName(UserConstants.EmailConfirmationAuthenticationScheme, cookieNames => cookieNames.EmailConfirmation);
 
         services.AddUsers();
 
         services.ConfigureApplicationCookie(options =>
         {
             var userOptions = ShellScope.Services.GetRequiredService<IOptions<UserOptions>>();
-
-            options.Cookie.Name = "orchauth_" + HttpUtility.UrlEncode(_tenantName);
 
             // Don't set the cookie builder 'Path' so that it uses the 'IAuthenticationFeature' value
             // set by the pipeline and coming from the request 'PathBase' which already ends with the
@@ -407,7 +405,7 @@ public sealed class LiquidStartup : StartupBase
                         return name switch
                         {
                             nameof(ClaimsPrincipal.Identity) => ObjectValue.Create(user.Identity),
-                            _ => NilValue.Instance
+                            _ => NilValue.Instance,
                         };
                     }
 
@@ -427,7 +425,7 @@ public sealed class LiquidStartup : StartupBase
                         nameof(User.IsEnabled) => user.IsEnabled ? BooleanValue.True : BooleanValue.False,
                         nameof(User.RoleNames) => ArrayValue.Create(user.RoleNames.Select(x => StringValue.Create(x)).ToArray()),
                         nameof(User.Properties) => ObjectValue.Create(user.Properties),
-                        _ => NilValue.Instance
+                        _ => NilValue.Instance,
                     };
                 });
             });
@@ -499,7 +497,7 @@ public sealed class ChangeEmailDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change Email settings"], S => S["Exports the Change Email settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ChangeEmailSettings, ChangeEmailDeploymentStartup>(S => S["Change email settings"], S => S["Exports the Change Email settings."]);
     }
 }
 
@@ -671,7 +669,7 @@ public sealed class ResetPasswordDeploymentStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset Password settings"], S => S["Exports the Reset Password settings."]);
+        services.AddSiteSettingsPropertyDeploymentStep<ResetPasswordSettings, ResetPasswordDeploymentStartup>(S => S["Reset password settings"], S => S["Exports the Reset Password settings."]);
     }
 }
 
@@ -695,6 +693,16 @@ public sealed class CustomUserSettingsStartup : StartupBase
                 ShowVersionable = false,
             });
         });
+    }
+}
+
+[Feature("OrchardCore.Users.CustomUserSettings")]
+[RequireFeatures("OrchardCore.DataLocalization")]
+public sealed class CustomUserSettingsDataLocalizationStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<ILocalizationDataProvider, CustomUserSettingsTabLocalizationDataProvider>();
     }
 }
 

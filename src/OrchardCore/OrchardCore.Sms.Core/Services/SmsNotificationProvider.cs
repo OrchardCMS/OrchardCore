@@ -20,7 +20,7 @@ public class SmsNotificationProvider : INotificationMethodProvider
 
     public string Method { get; } = "SMS";
 
-    public LocalizedString Name => S["SMS Notifications"];
+    public LocalizedString Name => S["SMS notifications"];
 
     /// <summary>
     /// Attempts to send the specified notification message to the recipient through SMS.

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Localization;
@@ -11,23 +10,13 @@ namespace OrchardCore.Templates.Drivers;
 /// </summary>
 internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public TemplateDisplayDriver(IStringLocalizer<TemplateDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(TemplateViewModel model, BuildEditorContext context)
     {
         return Combine(
             Initialize<TemplateViewModel>("TemplateGeneral_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             Initialize<TemplateViewModel>("TemplateContent_Edit", m => Populate(model, m))
-                .Location(l => l.Zone("Content", "2").Card(S["Template"], "20")));
+                .Location(l => l.Zone("Content", "2").Card(TemplatesLocalizationSources.Template, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(TemplateViewModel model, UpdateEditorContext context)

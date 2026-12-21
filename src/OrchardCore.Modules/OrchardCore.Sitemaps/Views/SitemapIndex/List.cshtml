@@ -3,7 +3,7 @@
 @model ListSitemapIndexViewModel
 
 <zone Name="Title">
-    <breadcrumb name="SitemapIndexes" title="@T["Sitemap Indexes"]" />
+    <breadcrumb name="SitemapIndexes" title="@T["Sitemap indexes"]" />
 </zone>
 
 @if (string.IsNullOrEmpty(Site.BaseUrl))
@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="col-auto">
-                    <a asp-route-action="Create" class="btn btn-secondary create" role="button">@T["Add Sitemap Index"]</a>
+                    <a asp-route-action="Create" class="btn btn-secondary create" role="button">@T["Add sitemap index"]</a>
                 </div>
             </div>
         </div>

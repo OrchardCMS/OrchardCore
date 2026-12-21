@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Content Version Pruning"], S["Content Version Pruning"].PrefixPosition(), pruning => pruning
+                .Add(S["Content version pruning"], S["Content version pruning"].PrefixPosition(), pruning => pruning
                     .Action("Index", "Admin", s_routeValues)
                     .Permission(ContentVersionPruningPermissions.ManageContentVersionPruningSettings)
                     .LocalNav()

@@ -147,7 +147,7 @@ Each condition has a `ConditionId` used by editors to locate, move, update, and 
 
 ## Recipes and deployment
 
-Rules do not define a standalone recipe step. Layers serializes its rules as part of the `Layers` step, and the **All Layers** deployment step produces the same structure.
+Rules do not define a standalone recipe step. Layers serializes its rules as part of the `Layers` step, and the **All layers** deployment step produces the same structure.
 
 The following valid recipe fragment creates an always-active layer:
 

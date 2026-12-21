@@ -48,7 +48,7 @@ public class LiquidPartHandler : ContentPartHandler<LiquidPart>
             !_liquidTemplateManager.Validate(part.Liquid, out var errors))
         {
             context.Fail(
-                S["The Liquid Body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)],
+                S["The Liquid body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)],
                 nameof(part.Liquid));
         }
     }

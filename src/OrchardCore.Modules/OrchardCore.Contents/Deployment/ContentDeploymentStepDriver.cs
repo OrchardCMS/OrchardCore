@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Contents.ViewModels;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
@@ -9,16 +8,6 @@ namespace OrchardCore.Contents.Deployment;
 
 public sealed class ContentDeploymentStepDriver : DisplayDriver<DeploymentStep, ContentDeploymentStep>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public ContentDeploymentStepDriver(IStringLocalizer<ContentDeploymentStepDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override Task<IDisplayResult> DisplayAsync(ContentDeploymentStep step, BuildDisplayContext context)
     {
         return
@@ -32,9 +21,9 @@ public sealed class ContentDeploymentStepDriver : DisplayDriver<DeploymentStep, 
     {
         return Combine(
             Initialize<ContentDeploymentStepViewModel>("ContentDeploymentStep_Fields_Edit", model => PopulateViewModel(step, model))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.ContentTypes), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.ContentTypes, "10")),
             Initialize<ContentDeploymentStepViewModel>("ContentDeploymentStepExport_Fields_Edit", model => PopulateViewModel(step, model))
-                .Location(l => l.Zone("Content", "2").Card(S["Export"], "20")));
+                .Location(l => l.Zone("Content", "2").Card(ContentsLocalizationSources.Export, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentDeploymentStep step, UpdateEditorContext context)

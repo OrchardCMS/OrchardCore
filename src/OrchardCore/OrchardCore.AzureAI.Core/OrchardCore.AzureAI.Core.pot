@@ -8,22 +8,22 @@ msgstr ""
 
 #: AzureAILocalizationSources.cs
 msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
-msgid "Azure AI Search Indexes"
+msgid "Azure AI Search indexes"
 msgstr ""
 
 #: AzureAILocalizationSources.cs
 msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
-msgid "Rebuild Azure AI Search Indices"
+msgid "Rebuild Azure AI Search indices"
 msgstr ""
 
 #: AzureAILocalizationSources.cs
 msgctxt "OrchardCore.AzureAI.AzureAILocalizationSources"
-msgid "Reset Azure AI Search Indices"
+msgid "Reset Azure AI Search indices"
 msgstr ""
 
 #: AzureAISearchPermissions.cs
 msgctxt "OrchardCore.AzureAI.AzureAISearchPermissions"
-msgid "Manage Azure AI Search Settings"
+msgid "Manage Azure AI Search settings"
 msgstr ""
 
 #: ServiceCollectionExtensions.cs

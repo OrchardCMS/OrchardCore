@@ -53,7 +53,7 @@ public sealed class MediaTusAzureTests : IAsyncLifetime
         await AuthHelper.LoginAsync(page, $"/{_tenant.Prefix}");
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
 
-        await ThrottleTusUploadsAsync(page);
+        var uploadGate = await TusUploadGate.HoldAsync(page);
         var filePath = MediaHelper.GenerateTestFile("tus-azure-pause.jpg", LargeFileSize);
         await MediaHelper.UploadFileAsync(page, filePath);
 
@@ -73,29 +73,13 @@ public sealed class MediaTusAzureTests : IAsyncLifetime
         await fileRow.Locator("button:has(svg[data-icon=\"play\"])").ClickAsync();
         await Assertions.Expect(fileRow.Locator("svg[data-icon=\"pause\"]")).ToBeVisibleAsync();
 
-        // Remove throttle and verify a fresh upload completes.
-        await page.UnrouteAsync("**/*api/media/tus*");
+        // Release the held requests and verify a fresh upload completes.
+        await uploadGate.ReleaseAsync();
         await MediaHelper.NavigateToMediaAsync(page, $"/{_tenant.Prefix}");
         var verifyFile = MediaHelper.GenerateTestFile("tus-azure-verify.jpg", SmallFileSize);
         await MediaHelper.UploadFileAsync(page, verifyFile);
         await MediaHelper.ExpectFileInLibraryAsync(page, "tus-azure-verify.jpg");
 
         await page.CloseAsync();
-    }
-
-    private static async Task ThrottleTusUploadsAsync(IPage page, int delayMs = 3000)
-    {
-        await page.RouteAsync("**/*api/media/tus*", async route =>
-        {
-            if (route.Request.Method == "PATCH")
-            {
-                await Task.Delay(delayMs);
-                await route.ContinueAsync();
-            }
-            else
-            {
-                await route.ContinueAsync();
-            }
-        });
     }
 }

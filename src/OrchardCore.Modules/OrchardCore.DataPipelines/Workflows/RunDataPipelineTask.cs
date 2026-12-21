@@ -69,7 +69,7 @@ public sealed class RunDataPipelineTask : TaskActivity<RunDataPipelineTask>, IAc
 
     /// <summary>
     /// Gets or sets a value indicating whether the task doesn't queue a run while one of the pipeline is queued or
-    /// running, and continues with the Skipped outcome instead.
+    /// running, and continues with the 'Skipped' outcome instead.
     /// </summary>
     public bool SkipWhenActive
     {

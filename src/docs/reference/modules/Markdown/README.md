@@ -98,7 +98,7 @@ Sample content:
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 #### HTML Editor

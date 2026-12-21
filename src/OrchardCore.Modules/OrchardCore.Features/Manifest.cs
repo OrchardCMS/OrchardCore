@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Features",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/getting-started/features/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

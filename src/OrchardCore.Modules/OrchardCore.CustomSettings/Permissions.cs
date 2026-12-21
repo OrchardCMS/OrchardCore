@@ -9,7 +9,7 @@ public sealed class Permissions : IPermissionProvider
 {
     private static readonly PermissionTemplate s_manageCustomSettings = new(
         "ManageCustomSettings_{0}",
-        LocalizationSource.Create<Permissions>("Manage Custom Settings - {0}"), 
+        LocalizationSource.Create<Permissions>("Manage custom settings - {0}"), 
         new Permission("ManageResourceSettings"));
 
     private readonly CustomSettingsService _customSettingsService;

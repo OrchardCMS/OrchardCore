@@ -7,7 +7,7 @@
 
 <zone Name="Title">
     <breadcrumb name="NotificationsDisplay" title="@(restricted ? T["Notification"] : new HtmlContentBuilder().Append(notification?.Subject ?? string.Empty))">
-        <breadcrumb-item id="Notifications" action="List" controller="Admin" area="OrchardCore.Notifications" permission="@NotificationPermissions.ManageNotifications.Name">@T["Notification Center"]</breadcrumb-item>
+        <breadcrumb-item id="Notifications" action="List" controller="Admin" area="OrchardCore.Notifications" permission="@NotificationPermissions.ManageNotifications.Name">@T["Notification center"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 

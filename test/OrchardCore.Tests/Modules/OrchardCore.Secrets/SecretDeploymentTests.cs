@@ -110,14 +110,16 @@ public class SecretDeploymentTests
             IncludesPrivateKey = true,
         });
         manager.Setup(m => m.GetSecretInfosAsync()).ReturnsAsync(
-            [new SecretInfo
-            {
-                Name = "custom",
-                Store = "AzureKeyVault",
-                Type = typeof(TextSecret).FullName,
-                Description = "description",
-                ExpiresUtc = Expiration,
-            }]);
+            [
+                new SecretInfo
+                {
+                    Name = "custom",
+                    Store = "AzureKeyVault",
+                    Type = typeof(TextSecret).FullName,
+                    Description = "description",
+                    ExpiresUtc = Expiration,
+                },
+            ]);
         manager.Setup(m => m.GetSecretAsync("custom", "AzureKeyVault")).ReturnsAsync(new TextSecret { Text = "custom value" });
         var encryption = new SecretEncryptionService(manager.Object, [new TextSecretTypeProvider(Mock.Of<IStringLocalizer<TextSecretTypeProvider>>())]);
         var source = new SecretsDeploymentSource(manager.Object, encryption, NullLogger<SecretsDeploymentSource>.Instance);

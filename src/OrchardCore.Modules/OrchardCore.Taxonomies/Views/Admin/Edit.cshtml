@@ -17,7 +17,7 @@
 
 <zone Name="Title">
     <breadcrumb name="TaxonomiesEdit" title="@T["Edit {0}", localizedTypeDisplayName]">
-        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage Content"]</breadcrumb-item>
+        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage content"]</breadcrumb-item>
         @if (!string.IsNullOrEmpty(taxonomyContentItemId))
         {
             <breadcrumb-item id="Taxonomy" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@taxonomyContentItemId">@T["Edit {0}", taxonomyDisplayText]</breadcrumb-item>

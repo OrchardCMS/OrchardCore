@@ -1,60 +1,43 @@
 using System.Net;
 using System.Net.Mime;
-using System.Text;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
-using OrchardCore.Modules.FileProviders;
 
 namespace OrchardCore.Seo.Services;
 
 public sealed class RobotsMiddleware
 {
     private readonly RequestDelegate _next;
-    private readonly IStaticFileProvider _staticFileProvider;
-    private readonly IEnumerable<IRobotsProvider> _robotsProviders;
 
-    public RobotsMiddleware(
-        RequestDelegate next,
-        IStaticFileProvider staticFileProvider,
-        IEnumerable<IRobotsProvider> robotsProviders)
+    public RobotsMiddleware(RequestDelegate next)
     {
         _next = next;
-        _staticFileProvider = staticFileProvider;
-        _robotsProviders = robotsProviders;
     }
 
-    public async Task Invoke(HttpContext httpContext)
+    public async Task Invoke(HttpContext httpContext, IRobotsFileService robotsFileService)
     {
         if (httpContext.Request.Path.StartsWithSegments("/" + SeoConstants.RobotsFileName))
         {
-            var file = _staticFileProvider.GetFileInfo(SeoConstants.RobotsFileName);
+            var robotsFile = await robotsFileService.GetAsync();
 
-            if (file.Exists)
+            ClearResponse(httpContext.Response);
+            httpContext.Response.ContentType = MediaTypeNames.Text.Plain;
+
+            if (robotsFile.IsStaticFile)
             {
-                // At this point we know that a robots.txt file exists as a static file.
-                // Let the static file provider handle it.
-                await _next(httpContext);
+                // The static files middleware doesn't serve a request that is routed to an endpoint, so the endpoint
+                // serves the static file itself.
+                if (robotsFile.StaticFile.Length >= 0)
+                {
+                    httpContext.Response.ContentLength = robotsFile.StaticFile.Length;
+                }
+
+                await httpContext.Response.SendFileAsync(robotsFile.StaticFile, httpContext.RequestAborted);
 
                 return;
             }
 
-            var content = new StringBuilder();
-
-            foreach (var provider in _robotsProviders.Reverse())
-            {
-                var item = (await provider.GetContentAsync())?.Trim();
-
-                if (string.IsNullOrEmpty(item))
-                {
-                    continue;
-                }
-
-                content.AppendLine(item);
-            }
-
-            ClearResponse(httpContext.Response);
-            httpContext.Response.ContentType = MediaTypeNames.Text.Plain;
-            await httpContext.Response.WriteAsync(content.ToString(), httpContext.RequestAborted);
+            await httpContext.Response.WriteAsync(robotsFile.Content, httpContext.RequestAborted);
 
             return;
         }

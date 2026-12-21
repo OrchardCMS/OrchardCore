@@ -21,7 +21,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Search), NavigationConstants.AdminMenuSearchPosition, search => search
                 .Add(S["Queries"], S["Queries"].PrefixPosition(), import => import
-                    .Add(S["Run Lucene Query"], S["Run Lucene Query"].PrefixPosition(), queries => queries
+                    .Add(S["Run Lucene query"], S["Run Lucene query"].PrefixPosition(), queries => queries
                         .Action("Query", "Admin", "OrchardCore.Lucene")
                         .AddClass("lucenequery")
                         .Id("lucenequery")
