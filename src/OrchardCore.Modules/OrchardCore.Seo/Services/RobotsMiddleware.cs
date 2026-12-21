@@ -20,17 +20,23 @@ public sealed class RobotsMiddleware
         {
             var robotsFile = await robotsFileService.GetAsync();
 
+            ClearResponse(httpContext.Response);
+            httpContext.Response.ContentType = MediaTypeNames.Text.Plain;
+
             if (robotsFile.IsStaticFile)
             {
-                // At this point we know that a robots.txt file exists as a static file.
-                // Let the static file provider handle it.
-                await _next(httpContext);
+                // The static files middleware doesn't serve a request that is routed to an endpoint, so the endpoint
+                // serves the static file itself.
+                if (robotsFile.StaticFile.Length >= 0)
+                {
+                    httpContext.Response.ContentLength = robotsFile.StaticFile.Length;
+                }
+
+                await httpContext.Response.SendFileAsync(robotsFile.StaticFile, httpContext.RequestAborted);
 
                 return;
             }
 
-            ClearResponse(httpContext.Response);
-            httpContext.Response.ContentType = MediaTypeNames.Text.Plain;
             await httpContext.Response.WriteAsync(robotsFile.Content, httpContext.RequestAborted);
 
             return;
