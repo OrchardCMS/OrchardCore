@@ -42,7 +42,7 @@ public class WorkflowTrimmingService : IWorkflowTrimmingService
             WorkflowStatus.Halted,
             WorkflowStatus.Finished,
             WorkflowStatus.Faulted,
-            WorkflowStatus.Aborted
+            WorkflowStatus.Aborted,
         ];
 
         if (settings.Statuses.Length <= 0)

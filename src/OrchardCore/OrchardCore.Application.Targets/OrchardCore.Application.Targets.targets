@@ -5,14 +5,21 @@
     Application that references it will embed in its assembly a list of the referenced modules.
   -->
 
-  <Target Name="ResolveModuleProjectReferences" AfterTargets="AfterResolveReferences">
+  <!--
+    Runs before GetAssemblyAttributes rather than after AfterResolveReferences. A solution build asks another
+    project's reference to build this one too, and a request finding AfterResolveReferences done wouldn't wait for
+    an AfterTargets hook still running in the other request, which would generate an assembly without its modules.
+  -->
+  <Target Name="ResolveModuleProjectReferences" BeforeTargets="GetAssemblyAttributes" DependsOnTargets="ResolveProjectReferences">
     <MSBuild
       Targets="GetModuleProjectName"
       BuildInParallel="$(BuildInParallel)"
       Projects="@(_MSBuildProjectReferenceExistent)"
+      Properties="%(_MSBuildProjectReferenceExistent.SetConfiguration); %(_MSBuildProjectReferenceExistent.SetPlatform); %(_MSBuildProjectReferenceExistent.SetTargetFramework)"
       Condition="'@(_MSBuildProjectReferenceExistent)' != ''"
       SkipNonexistentTargets="true"
-      ContinueOnError="true">
+      ContinueOnError="true"
+      RemoveProperties="%(_MSBuildProjectReferenceExistent.GlobalPropertiesToRemove)$(_GlobalPropertiesToRemoveFromProjectReferences)">
 
       <Output ItemName="ModuleProjectNames" TaskParameter="TargetOutputs" />
     </MSBuild>
