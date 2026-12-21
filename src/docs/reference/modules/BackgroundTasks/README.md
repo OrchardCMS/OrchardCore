@@ -18,7 +18,7 @@ Each task of the list shows badges next to its title telling whether it is runni
 
 The next run of a task is shown as **due** when its scheduled time passed and the background service didn't start it yet, and as **never** when its schedule never occurs, like `0 0 31 2 *` on February 31, or is not a valid cron expression. Such a schedule only prevents this task from running on schedule, it can still be run on demand and the other tasks are not affected.
 
-The title of a task is the `Title` of its `[BackgroundTask]` attribute. Build-time localization extraction adds each constant `[BackgroundTask(Title = "...")]` value to the project's `.pot` translation template using the task class's full name as its `msgctxt`, and the admin UI localizes it at display time with `IStringLocalizerFactory.Localize()`. A task that doesn't define a `Title` is shown with a title built from the name of its type, for instance **Chunk File Upload** for `ChunkFileUploadBackgroundTask`.
+The title of a task is the static `Title` its class declares, translated in the culture of the user, see [Declaring the Title of a Task](#declaring-the-title-of-a-task).
 
 Clicking the title of a task, or the **Details** item of its **Actions** menu, opens a page with:
 
@@ -32,6 +32,28 @@ The list and the details page stay up to date while they are visible: they check
 
 !!! note
     The execution state is kept in memory by the background service of each server, it is not stored in the database. It reflects the runs of the server handling the request since the application started, so it is reset when the application restarts, and in a web farm each server shows the runs it executed itself, so these pages [require session affinity](#running-in-a-web-farm).
+
+## Declaring the Title of a Task
+
+Declare the title shown in the admin as the static `Title` member of `IBackgroundTask`, a `LocalizationSource` whose context is the class of the task:
+
+```csharp
+[BackgroundTask(Schedule = "0 0 * * *", Description = "Deletes the expired reports.")]
+public sealed class ReportCleanupBackgroundTask : IBackgroundTask
+{
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ReportCleanupBackgroundTask>("Report cleanup");
+
+    public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
+    {
+        // ...
+        return Task.CompletedTask;
+    }
+}
+```
+
+The title is extracted to the [translation template](../Localize/README.md) of the project, and translated each time it is displayed.
+
+The member is optional. A task that doesn't declare it is shown with the `Title` of its `[BackgroundTask]` attribute, which is not translated, or else with a title built from the name of its type, for instance **Report Cleanup** for `ReportCleanupBackgroundTask`.
 
 ## Running a Task on Demand
 

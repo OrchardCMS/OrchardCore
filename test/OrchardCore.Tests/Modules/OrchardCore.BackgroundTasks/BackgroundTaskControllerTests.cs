@@ -1,7 +1,6 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Routing;
 using OrchardCore.BackgroundTasks;
-using OrchardCore.Localization;
 using OrchardCore.BackgroundTasks.Controllers;
 using OrchardCore.BackgroundTasks.Models;
 using OrchardCore.BackgroundTasks.Services;
@@ -10,6 +9,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Documents;
 using OrchardCore.Environment.Cache;
@@ -527,15 +527,19 @@ public class BackgroundTaskControllerTests
         };
     }
 
-    [BackgroundTask(Title = "First test task", Schedule = "* * * * *")]
+    [BackgroundTask(Schedule = "* * * * *")]
     private sealed class FirstTestBackgroundTask : IBackgroundTask
     {
+        public static LocalizationSource Title { get; } = LocalizationSource.Create<FirstTestBackgroundTask>("First test task");
+
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
-    [BackgroundTask(Title = "Second test task", Schedule = "0 0 * * *")]
+    [BackgroundTask(Schedule = "0 0 * * *")]
     private sealed class SecondTestBackgroundTask : IBackgroundTask
     {
+        public static LocalizationSource Title { get; } = LocalizationSource.Create<SecondTestBackgroundTask>("Second test task");
+
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
