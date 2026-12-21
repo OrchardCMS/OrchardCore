@@ -210,11 +210,16 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 
 #### POST /api/content
 
+Creates a content item, or updates the content item with the same `contentItemId`, and publishes it unless `draft` is `true`.
+
+Creating a content item requires the permissions to edit and to publish it. Updating a content item requires the permission to edit it, the permission to publish it unless `draft` is `true`, and the permission to edit its owner when the payload changes the `owner`.
+
 ##### Parameters
 
-| Name | Located in | Description                          | Required | Schema |
-|------|------------|--------------------------------------|----------|--------|
-|      | payload    | The content item model to be updated | Yes      | Json   |
+| Name  | Located in | Description                                                         | Required | Schema  |
+|-------|------------|---------------------------------------------------------------------|----------|---------|
+|       | payload    | The content item model to be updated                                | Yes      | Json    |
+| draft | query      | Saves a draft instead of publishing the content item (`false` by default). | No       | boolean |
 
 ##### Body payload example
 

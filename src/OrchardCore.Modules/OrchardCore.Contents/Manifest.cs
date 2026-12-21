@@ -15,7 +15,7 @@ using OrchardCore.Modules.Manifest;
     Dependencies =
     [
         "OrchardCore.Settings",
-        "OrchardCore.Liquid"
+        "OrchardCore.Liquid",
     ],
     Category = "Content Management"
 )]

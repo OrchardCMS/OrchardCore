@@ -30,7 +30,7 @@ internal static class AutorouteAlternatesFactory
             $"Content__Slug__{encodedSlug}",
 
             // Content_[DisplayType]__Slug__[Slug] e.g. Content-Slug-example.Summary, Content-Slug-blog-my-post.Summary
-            $"Content_{key.DisplayType}__Slug__{encodedSlug}"
+            $"Content_{key.DisplayType}__Slug__{encodedSlug}",
         ];
     }
 

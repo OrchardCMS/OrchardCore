@@ -120,6 +120,7 @@ public sealed class ServerStartup : StartupBase
                 options.UseAspNetCore();
                 options.UseDataProtection();
                 options.AddEventHandler(PersistStoresHandler.Descriptor);
+                options.AddEventHandler(PersistStoresHandler.RevocationDescriptor);
             });
 
         services.TryAddSingleton<IOpenIdServerService, OpenIdServerService>();

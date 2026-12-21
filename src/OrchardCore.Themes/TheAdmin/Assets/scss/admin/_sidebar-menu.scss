@@ -186,14 +186,16 @@ $menu-label-size: 0.90625rem;
     padding-bottom: 1rem;
     overflow-x: hidden;
     overflow-y: auto;
-    scrollbar-color: var(--oc-scrollbar-color) transparent;
-    // Windows draws a classic scrollbar, arrows included, once 'scrollbar-color' is set. It is hidden until the menu
-    // is pointed at or focused.
-    scrollbar-width: none;
+    // The scrollbar is hidden until the menu is pointed at or focused, as Windows draws a classic scrollbar, arrows
+    // included, once 'scrollbar-color' is set. It is hidden by its colors rather than by its width, and its gutter is
+    // always reserved: showing it never narrows the rows, which would move every chevron under the pointer.
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    scrollbar-gutter: stable;
 
     &:hover,
     &:focus-within {
-        scrollbar-width: thin;
+        scrollbar-color: var(--oc-scrollbar-color) transparent;
     }
 }
 
@@ -502,6 +504,11 @@ $menu-label-size: 0.90625rem;
         .leftbar-compactor {
             padding: 0;
             text-align: center;
+        }
+
+        // The gutter of the scrollbar is reserved on both sides, so that the icons stay centered in the rail.
+        #left-nav {
+            scrollbar-gutter: stable both-edges;
         }
 
         // Only the first level is rendered in the rail, as an icon.
