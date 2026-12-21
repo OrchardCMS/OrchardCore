@@ -156,11 +156,12 @@
     }
 
     // One track per column: "auto" hugs the widest cell of the column, a width is used as is, and the columns
-    // without a width share the remaining space.
+    // without a width share the remaining space, down to a floor that keeps a word of a title whole when the columns
+    // hugging their content take most of the row.
     static string GridTrack(AdminListColumn column)
         => column.HasAutoWidth
             ? "max-content"
-            : string.IsNullOrEmpty(column.Width) ? "minmax(0, 1fr)" : column.Width;
+            : string.IsNullOrEmpty(column.Width) ? "minmax(8rem, 1fr)" : column.Width;
 }
 
 @{
@@ -198,8 +199,9 @@
     @if (toolbar != null || header != null || layoutSelector != null)
     {
         <div class="admin-list-toolbar text-bg-theme">
-            @* Wrapping: a narrow list sends the selector to a line of its own instead of over the filters. *@
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            @* Wrapping: a narrow list sends the selector to a line of its own instead of over the filters, and puts the
+               count under them, see _admin-list.scss. *@
+            <div class="admin-list-toolbar-strip d-flex flex-wrap align-items-center gap-2">
                 <div class="admin-list-toolbar-content">
                     @if (toolbar != null)
                     {

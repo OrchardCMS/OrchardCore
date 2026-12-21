@@ -30,7 +30,7 @@
     <label asp-for="TaxonomyContentItemId" class="ocat-label">@T["Taxonomy"]</label>
     <div class="ocat-end w-sm-75 w-lg-75 w-xl-50">
         <select asp-for="TaxonomyContentItemId" class="form-select">
-            <option value="">@T["Select a Taxonomy"]</option>
+            <option value="">@T["Select a taxonomy"]</option>
             @foreach (var taxonomy in taxonomies)
             {
                 <option value="@taxonomy.ContentItemId">@taxonomy</option>

@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Localization",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/localization/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -11,7 +12,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.Localization",
     Name = "Localization",
     Description = "Provides support for UI localization.",
-    Dependencies = ["OrchardCore.Settings", "OrchardCore.Navigation"],
+    Dependencies = ["OrchardCore.Settings"],
     Category = "Internationalization"
 )]
 

@@ -8,12 +8,35 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.BackgroundTasks.AdminMenu"
-msgid "Background Tasks"
+msgid "Background tasks"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.BackgroundTasks.AdminMenu"
 msgid "Tools"
+msgstr ""
+
+#. Tab name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Advanced"
+msgstr ""
+
+#. Card name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Locking"
+msgstr ""
+
+#. Tab name.
+#: BackgroundTasksLocalizationSources.cs
+msgctxt "OrchardCore.BackgroundTasks.BackgroundTasksLocalizationSources"
+msgid "Properties"
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "Background tasks can't be run on demand because the background service is not registered."
 msgstr ""
 
 #: Controllers/BackgroundTaskController.cs
@@ -23,22 +46,60 @@ msgstr ""
 
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
-msgid "Disabled"
-msgstr ""
-
-#: Controllers/BackgroundTaskController.cs
-msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "Enable"
 msgstr ""
 
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
-msgid "Enabled"
+msgid "Last run failed"
 msgstr ""
 
 #: Controllers/BackgroundTaskController.cs
 msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "Please select one or more tasks."
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "Run now"
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "Running or queued"
+msgstr ""
+
+#: Controllers/BackgroundTaskController.cs
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The schedule must be a valid cron expression."
+msgstr ""
+
+#. Format arguments: {0}: titles[0]
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The task '{0}' can't run yet because the background service didn't load it. Please try again in a moment."
+msgstr ""
+
+#. Format arguments: {0}: titles[0]
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The task '{0}' has been queued and will run shortly."
+msgstr ""
+
+#. Format arguments: {0}: titles[0]
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The task '{0}' is already queued to run."
+msgstr ""
+
+#. Format arguments: {0}: titles[0]
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "The task '{0}' is already running."
 msgstr ""
 
 #: Controllers/BackgroundTaskController.cs
@@ -66,109 +127,211 @@ msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
 msgid "The tasks have been enabled."
 msgstr ""
 
+#. Format arguments: {0}: titles.Count
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "{0} tasks are already queued to run."
+msgstr ""
+
+#. Format arguments: {0}: titles.Count
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "{0} tasks are already running."
+msgstr ""
+
+#. Format arguments: {0}: titles.Count
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "{0} tasks can't run yet because the background service didn't load them. Please try again in a moment."
+msgstr ""
+
+#. Format arguments: {0}: titles.Count
+#: Controllers/BackgroundTaskController.cs
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Controllers.BackgroundTaskController"
+msgid "{0} tasks have been queued and will run shortly."
+msgstr ""
+
 #: Permissions.cs
 msgctxt "OrchardCore.BackgroundTasks.Permissions"
 msgid "Manage background tasks"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Advanced"
+#. Format arguments: {0}: Model.DefaultSchedule
+#: Views/BackgroundTask/Details.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "(default: {0})"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Background Tasks"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Atomic"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Cancel"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Background tasks"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Description"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Completed runs"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Edit Task Settings"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Details"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Ignored if there is no distributed lock feature enabled."
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Duration"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Invalid lock expiration value in the advanced tab"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Error"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Invalid lock timeout value in the advanced tab"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Execution"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Lock expiration (ms)"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Failed runs"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Lock timeout (ms)"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Idle"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Properties"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Last error"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Reset Schedule"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Last run"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Save"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Last run duration"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Last run triggered by"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Never"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Never, the schedule is not a valid cron expression or never occurs."
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Next run"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Not scheduled, the task is disabled."
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Recent runs"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Result"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Run now"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
 msgid "Schedule"
 msgstr ""
 
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "The expiration in milliseconds of the lock acquired before executing the task atomically. Leave it to zero to not use any locking."
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Started"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Technical name"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "The execution state is tracked in memory by the server handling this request, since the application started."
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "The execution state of the task is not available because the background service is not registered."
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "The task has not completed any run yet."
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Triggered by"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Use tenant pipeline"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Waiting for the background service to load this task."
+msgstr ""
+
+#. Format arguments: {0}: Model.LockTimeout; {1}: Model.LockExpiration
+#: Views/BackgroundTask/Details.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "Yes, lock timeout {0} ms, lock expiration {1} ms"
+msgstr ""
+
+#: Views/BackgroundTask/Details.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "due, waiting for the background service"
 msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "The task schedule as a cron expression."
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "The timeout in milliseconds to acquire a lock before executing the task atomically. Leave it to zero to not use any locking."
-msgstr ""
-
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Title"
-msgstr ""
-
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Use Tenant Pipeline"
-msgstr ""
-
-#: Views/BackgroundTask/Edit.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
-msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route urls generation in the background."
+msgid "Edit task settings"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
@@ -178,22 +341,22 @@ msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Actions"
+msgid "Background tasks"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Background Tasks"
+msgid "Last run"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Search"
+msgid "Next run"
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
-msgid "Status"
+msgid "The execution state of the tasks is not available because the background service is not registered."
 msgstr ""
 
 #: Views/BackgroundTask/Index.cshtml
@@ -206,6 +369,70 @@ msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Index"
 msgid "selected"
 msgstr ""
 
+#: Views/BackgroundTask/_BackgroundTaskActions.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskActions"
+msgid "Disable"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskActions.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskActions"
+msgid "Enable"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskActions.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskActions"
+msgid "Run now"
+msgstr ""
+
+#. Format arguments: {0}: Model.TotalMilliseconds
+#: Views/BackgroundTask/_BackgroundTaskDuration.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskDuration"
+msgid "{0} ms"
+msgstr ""
+
+#. Format arguments: {0}: Math.Round(Model.TotalSeconds, 1)
+#: Views/BackgroundTask/_BackgroundTaskDuration.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskDuration"
+msgid "{0} s"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskRunResult.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskRunResult"
+msgid "Canceled"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskRunResult.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskRunResult"
+msgid "Failed"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskRunResult.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskRunResult"
+msgid "Succeeded"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskStatus.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskStatus"
+msgid "Queued"
+msgstr ""
+
+#: Views/BackgroundTask/_BackgroundTaskStatus.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask._BackgroundTaskStatus"
+msgid "Running"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Details"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.ActionsMenuItems.SummaryAdmin"
+msgid "Run now"
+msgstr ""
+
 #: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
 msgid "Disable"
@@ -213,35 +440,134 @@ msgstr ""
 
 #: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
-#: Views/BackgroundTaskEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAdmin"
 msgid "Enable"
 msgstr ""
 
-#: Views/BackgroundTaskEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.DefaultTags.SummaryAdmin"
-msgid "Disabled"
+#. Format arguments: {0}: Model.Value.Name
+#: Views/BackgroundTaskEntry.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
-#: Views/BackgroundTaskEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.DefaultTags.SummaryAdmin"
-msgid "Enabled"
+#: Views/BackgroundTaskEntry.LastRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.LastRun.SummaryAdmin"
+msgid "Last run"
 msgstr ""
 
-#: Views/BackgroundTaskEntry.DefaultTags.SummaryAdmin.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.DefaultTags.SummaryAdmin"
-msgid "Status"
+#: Views/BackgroundTaskEntry.LastRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.LastRun.SummaryAdmin"
+msgid "never"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
+msgid "Next run"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
+msgid "due"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
+msgid "never"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.NextRun.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.NextRun.SummaryAdmin"
+msgid "not scheduled"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Status.SummaryAdmin"
+msgid "Failed runs"
+msgstr ""
+
+#: Views/BackgroundTaskEntry.Status.SummaryAdmin.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Status.SummaryAdmin"
+msgid "Waiting for the background service to load this task"
+msgstr ""
+
+#. Format arguments: {0}: state.FailureCount; {1}: state.RunCount
+#: Views/BackgroundTaskEntry.Status.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Status.SummaryAdmin"
+msgid "{0} of {1}"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Description"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Invalid lock expiration value in the advanced tab."
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Invalid lock timeout value in the advanced tab."
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Reset schedule"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Schedule"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "The task schedule as a cron expression."
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Title"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Use tenant pipeline"
+msgstr ""
+
+#: Views/BackgroundTaskGeneral.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskGeneral.Edit"
+msgid "Whether or not the tenant pipeline should be built to configure endpoints and then executed to allow route URL generation in the background."
+msgstr ""
+
+#: Views/BackgroundTaskLocking.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskLocking.Edit"
+msgid "Ignored if there is no distributed lock feature enabled."
+msgstr ""
+
+#: Views/BackgroundTaskLocking.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskLocking.Edit"
+msgid "Lock expiration (ms)"
+msgstr ""
+
+#: Views/BackgroundTaskLocking.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskLocking.Edit"
+msgid "Lock timeout (ms)"
+msgstr ""
+
+#: Views/BackgroundTaskLocking.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskLocking.Edit"
+msgid "The expiration in milliseconds of the lock acquired before executing the task atomically. Leave it to zero to not use any locking."
+msgstr ""
+
+#: Views/BackgroundTaskLocking.Edit.cshtml
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskLocking.Edit"
+msgid "The timeout in milliseconds to acquire a lock before executing the task atomically. Leave it to zero to not use any locking."
 msgstr ""
 
 #: Views/BackgroundTasksFilters.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTasksFilters"
 msgid "Filter by status"
-msgstr ""
-
-#: Views/BackgroundTasksFilters.cshtml
-msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTasksFilters"
-msgid "Status"
 msgstr ""

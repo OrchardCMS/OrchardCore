@@ -58,7 +58,7 @@ public class TitlePartHandler : ContentPartHandler<TitlePart>
 
         if (settings.Options == TitlePartOptions.EditableRequired && string.IsNullOrEmpty(part.Title))
         {
-            context.Fail(S["A value is required for Title."], nameof(part.Title));
+            context.Fail(S["A value is required for the title."], nameof(part.Title));
         }
 
         return Task.CompletedTask;
@@ -100,7 +100,7 @@ public class TitlePartHandler : ContentPartHandler<TitlePart>
             var title = await _liquidTemplateManager.RenderStringAsync(settings.Pattern, NullEncoder.Default, model,
                 new Dictionary<string, FluidValue>()
                 {
-                    ["ContentItem"] = new ObjectValue(model.ContentItem),
+                    ["ContentItem"] = ObjectValue.Create(model.ContentItem),
                 });
 
             title = title.ReplaceLineEndings(string.Empty);

@@ -6,5 +6,5 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Enables configuration of CORS settings.",
-    Dependencies = ["OrchardCore.Navigation"],
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/security/",
     Category = "Security")]

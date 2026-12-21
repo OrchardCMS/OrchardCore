@@ -1,5 +1,12 @@
+const EscapeKey = "Escape";
+const LargeScreenQuery = window.matchMedia("(min-width: 992px)");
+
 const isVisible = (element: HTMLElement) =>
     !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length);
+
+// ---------------------------------------------------------------------------------------------------------------
+// Search
+// ---------------------------------------------------------------------------------------------------------------
 
 const searchBox = document.querySelector<HTMLInputElement>("#search-box");
 
@@ -8,7 +15,7 @@ if (searchBox) {
         const search = searchBox.value.toLowerCase();
         const elementsToFilter = document.querySelectorAll<HTMLElement>("[data-filter-value]");
 
-        if (event.key === "Escape" || search === "") {
+        if (event.key === EscapeKey || search === "") {
             searchBox.value = "";
             elementsToFilter.forEach((element) => {
                 element.style.display = "";
@@ -34,3 +41,155 @@ if (searchBox) {
         }
     });
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Details
+// ---------------------------------------------------------------------------------------------------------------
+
+const filterBar = document.getElementById("recipes-filter");
+const layout = document.querySelector<HTMLElement>(".recipes-layout");
+const detailsColumn = document.querySelector<HTMLElement>(".recipes-details-column");
+const detailsPanel = document.getElementById("recipe-details");
+const detailsTitle = document.getElementById("recipe-details-title");
+const detailsBody = document.getElementById("recipe-details-body");
+let selectedKey: string | null = null;
+
+// The details of every recipe are rendered with the page, in a template per recipe.
+function detailsTemplateOf(key: string) {
+    return Array.from(document.querySelectorAll<HTMLTemplateElement>("template.recipe-details-template")).find(
+        (template) => template.dataset.recipeKey === key,
+    );
+}
+
+function detailsButtonOf(key: string) {
+    return Array.from(document.querySelectorAll<HTMLButtonElement>(".recipe-details-button")).find(
+        (button) => button.dataset.recipeKey === key,
+    );
+}
+
+// The row of the list holding an element: the rows are the elements carrying the key of their recipe.
+function rowOf(element: Element | null | undefined) {
+    return element?.closest<HTMLElement>(".recipe-group [data-filter-value][data-recipe-key]") ?? null;
+}
+
+function offcanvas() {
+    return detailsPanel ? bootstrap.Offcanvas.getOrCreateInstance(detailsPanel) : null;
+}
+
+function updateStickyOffset() {
+    // The card stays under the search bar, which sticks under the top bar.
+    layout?.style.setProperty("--recipes-sticky-offset", `${filterBar?.offsetHeight ?? 0}px`);
+}
+
+function openDetails(key: string) {
+    const button = detailsButtonOf(key);
+    const template = detailsTemplateOf(key);
+
+    if (!button || !template || !detailsBody || !detailsTitle) {
+        return;
+    }
+
+    if (selectedKey) {
+        const previous = detailsButtonOf(selectedKey);
+        previous?.setAttribute("aria-expanded", "false");
+        rowOf(previous)?.classList.remove("recipe-row-selected");
+    }
+
+    selectedKey = key;
+    button.setAttribute("aria-expanded", "true");
+    rowOf(button)?.classList.add("recipe-row-selected");
+
+    detailsTitle.textContent = button.textContent ?? "";
+    detailsColumn?.classList.remove("d-lg-none");
+
+    if (!LargeScreenQuery.matches) {
+        offcanvas()?.show();
+    }
+
+    detailsBody.replaceChildren(template.content.cloneNode(true));
+    detailsBody.scrollTop = 0;
+}
+
+function closeDetails() {
+    if (!selectedKey) {
+        return;
+    }
+
+    const button = detailsButtonOf(selectedKey);
+    button?.setAttribute("aria-expanded", "false");
+    rowOf(button)?.classList.remove("recipe-row-selected");
+
+    selectedKey = null;
+    detailsColumn?.classList.add("d-lg-none");
+    offcanvas()?.hide();
+    button?.focus();
+}
+
+document.addEventListener("click", (e) => {
+    const target = e.target as HTMLElement | null;
+
+    if (!target) {
+        return;
+    }
+
+    const detailsButton = target.closest<HTMLElement>(".recipe-details-button");
+
+    if (detailsButton) {
+        const key = detailsButton.dataset.recipeKey ?? "";
+
+        if (key === selectedKey && LargeScreenQuery.matches) {
+            closeDetails();
+        } else {
+            openDetails(key);
+        }
+
+        return;
+    }
+
+    if (target.closest(".recipe-details-close")) {
+        closeDetails();
+
+        return;
+    }
+
+    const copyButton = target.closest<HTMLButtonElement>(".recipe-details-copy");
+
+    if (copyButton) {
+        navigator.clipboard?.writeText(copyButton.dataset.copyText ?? "").then(() => {
+            const icon = copyButton.querySelector("i");
+            icon?.classList.replace("fa-copy", "fa-check");
+            copyButton.title = copyButton.dataset.copiedText ?? "";
+
+            window.setTimeout(() => icon?.classList.replace("fa-check", "fa-copy"), 1500);
+        });
+
+        return;
+    }
+
+    // A click anywhere else on a row, but on its links, its buttons and its menus, opens its details too.
+    const row = target.closest<HTMLElement>(".recipe-group [data-recipe-key]");
+
+    if (row && !target.closest("a, button, input, label, .dropdown-menu")) {
+        const key = row.dataset.recipeKey ?? "";
+
+        if (key !== selectedKey) {
+            openDetails(key);
+        }
+    }
+});
+
+detailsPanel?.addEventListener("keydown", (e) => {
+    if (e.key === EscapeKey) {
+        closeDetails();
+    }
+});
+
+// The panel over the list on small screens can also be closed by its backdrop.
+detailsPanel?.addEventListener("hidden.bs.offcanvas", () => {
+    if (!LargeScreenQuery.matches && selectedKey) {
+        closeDetails();
+    }
+});
+
+window.addEventListener("resize", updateStickyOffset);
+updateStickyOffset();

@@ -93,6 +93,48 @@ describe("ServerFormHost", () => {
         expect(submit).not.toHaveBeenCalled();
     });
 
+    it("submit_Applied_ShowsSavedThenApplyAgain", async () => {
+        const { wrapper, submit } = mountHost();
+        await flushPromises();
+        const button = () => wrapper.get("[data-cy=panel-apply]");
+
+        await wrapper.get("input").trigger("input");
+        await wrapper.get("form").trigger("submit");
+        await flushPromises();
+
+        expect(submit).toHaveBeenCalledTimes(1);
+        expect(button().text()).toBe("Saved!");
+        expect(button().classes()).toContain("btn-success");
+
+        vi.advanceTimersByTime(1800);
+        await flushPromises();
+
+        expect(button().text()).toBe("Apply");
+        expect(button().classes()).toContain("btn-primary");
+    });
+
+    it("submit_NothingChanged_StillShowsSaved", async () => {
+        const { wrapper, submit } = mountHost();
+        await flushPromises();
+
+        await wrapper.get("form").trigger("submit");
+        await flushPromises();
+
+        expect(submit).not.toHaveBeenCalled();
+        expect(wrapper.get("[data-cy=panel-apply]").text()).toBe("Saved!");
+    });
+
+    it("submit_Invalid_DoesNotShowSaved", async () => {
+        const { wrapper } = mountHost({ submit: () => Promise.resolve({ ...fragment("<input name='x' />"), valid: false }) });
+        await flushPromises();
+
+        await wrapper.get("input").trigger("input");
+        await wrapper.get("form").trigger("submit");
+        await flushPromises();
+
+        expect(wrapper.get("[data-cy=panel-apply]").text()).toBe("Apply");
+    });
+
     it("apply_RichEditors_DispatchesSubmitBeforeCollectingTheForm", async () => {
         const order: string[] = [];
         const { wrapper } = mountHost({
@@ -164,6 +206,58 @@ describe("ServerFormHost", () => {
 
         expect(wrapper.get("[role=alert]").text()).toBe("The form could not be loaded.");
         expect(wrapper.emitted("error")).toHaveLength(1);
+    });
+
+    it("apply_ValidAfterInvalid_LoadsTheFormAgainWithoutTheErrors", async () => {
+        const submit = vi
+            .fn<(form: FormData) => Promise<FormApplyResult>>()
+            .mockResolvedValueOnce({ valid: false, content: '<input name="Activity.Message" value="" /><span class="field-validation-error">Required</span>', scripts: "", styles: "" })
+            .mockResolvedValueOnce({ valid: true });
+        const { wrapper, load } = mountHost({ submit });
+        await flushPromises();
+        const host = wrapper.vm as unknown as { apply: () => Promise<boolean> };
+
+        await wrapper.get("input").trigger("input");
+        await host.apply();
+        await flushPromises();
+        expect(wrapper.find(".field-validation-error").exists()).toBe(true);
+
+        await wrapper.get("input").trigger("input");
+        await host.apply();
+        await flushPromises();
+
+        expect(load).toHaveBeenCalledTimes(2);
+        expect(wrapper.find(".field-validation-error").exists()).toBe(false);
+    });
+
+    it("apply_ValidAfterInvalidWithEditsWhilePosting_KeepsTheEdits", async () => {
+        let resolveValid: (result: FormApplyResult) => void = () => {};
+        const submit = vi
+            .fn<(form: FormData) => Promise<FormApplyResult>>()
+            .mockResolvedValueOnce({ valid: false, content: '<input name="Activity.Message" value="" /><span class="field-validation-error">Required</span>', scripts: "", styles: "" })
+            .mockImplementationOnce(() => new Promise((resolve) => (resolveValid = resolve)));
+        const { wrapper, load } = mountHost({ submit });
+        await flushPromises();
+        const host = wrapper.vm as unknown as { apply: () => Promise<boolean> };
+
+        await wrapper.get("input").trigger("input");
+        await host.apply();
+        await flushPromises();
+
+        await wrapper.get("input").trigger("input");
+        const applying = host.apply();
+        await flushPromises();
+
+        // The user keeps typing while the valid apply is posted.
+        const input = wrapper.get("input").element as HTMLInputElement;
+        input.value = "Typed meanwhile";
+        await wrapper.get("input").trigger("input");
+        resolveValid({ valid: true });
+        await applying;
+        await flushPromises();
+
+        expect(load).toHaveBeenCalledTimes(1);
+        expect((wrapper.get("input").element as HTMLInputElement).value).toBe("Typed meanwhile");
     });
 
     it("apply_ServerAsksToReloadTheEditor_LoadsTheFormAgain", async () => {

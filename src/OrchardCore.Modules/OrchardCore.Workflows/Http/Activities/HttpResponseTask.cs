@@ -36,7 +36,7 @@ public class HttpResponseTask : TaskActivity<HttpResponseTask>, IActivityDescrip
         _urlEncoder = urlEncoder;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpResponseTask>("Http Response Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpResponseTask>("HTTP Response Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 
@@ -69,7 +69,7 @@ public class HttpResponseTask : TaskActivity<HttpResponseTask>, IActivityDescrip
     }
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Done"]);
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override async Task<ActivityExecutionResult> ExecuteAsync(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {

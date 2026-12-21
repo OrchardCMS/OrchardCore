@@ -877,7 +877,14 @@ public class DefaultContentManager : IContentManager
             await _session.SaveAsync(latestVersion);
         }
 
-        await CreateAsync(contentItem, VersionOptions.Draft);
+        if (!await CreateAsync(contentItem, VersionOptions.Draft))
+        {
+            await _session.CancelAsync();
+
+            validationResult.Succeeded = false;
+
+            return validationResult;
+        }
 
         await ReversedHandlers.InvokeAsync((handler, context) => handler.RestoredAsync(context), context, _logger);
 
@@ -909,7 +916,7 @@ public class DefaultContentManager : IContentManager
                 x.ContentItemId == contentItem.ContentItemId &&
                 (x.Published || x.Latest)).ListAsync();
 
-        if (!activeVersions.Any())
+        if (activeVersions.Count == 0)
         {
             return true;
         }

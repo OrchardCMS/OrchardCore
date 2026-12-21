@@ -4,6 +4,7 @@ using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.Contents.AdminNodes;
@@ -32,7 +33,7 @@ public sealed class ContentTypesAdminNodeDriver : DisplayDriver<MenuItem, Conten
         );
     }
 
-    public async override Task<IDisplayResult> EditAsync(ContentTypesAdminNode treeNode, BuildEditorContext context)
+    public override async Task<IDisplayResult> EditAsync(ContentTypesAdminNode treeNode, BuildEditorContext context)
     {
         var contentTypeDefinitions = await GetListableContentTypeDefinitionsAsync();
 
@@ -47,7 +48,7 @@ public sealed class ContentTypesAdminNodeDriver : DisplayDriver<MenuItem, Conten
                 IsChecked = treeNode.ContentTypes.Any(selected => string.Equals(selected.ContentTypeName, x.Name, StringComparison.OrdinalIgnoreCase)),
                 IconClass = treeNode.ContentTypes.FirstOrDefault(selected => selected.ContentTypeName == x.Name)?.IconClass ?? string.Empty,
             }).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.ContentTypes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypesAdminNode treeNode, UpdateEditorContext context)

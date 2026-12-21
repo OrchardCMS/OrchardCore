@@ -4,7 +4,7 @@ This module provides SMS settings configuration.
 
 ## SMS Settings
 
-Enabling the `SMS` feature will add a new settings page under `Settings` → `Communication` → `SMS`. You can utilize these settings to set up the default SMS provider configuration. The following are the providers that are readily accessible.
+Enabling the `SMS` feature will add a new settings page under **Settings → Communication → SMS**. You can utilize these settings to set up the default SMS provider configuration. The following are the providers that are readily accessible.
 
 | Provider | Description                                                                                                                                                                  |
 |----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -16,7 +16,7 @@ Enabling the `SMS` feature will add a new settings page under `Settings` → `Co
 
 ## Configuring the Twilio Providers
 
-To enable the [Twilio](https://www.twilio.com) provider, navigate to `Settings` → `Communication` → `SMS`. Click on the `Twilio` tab, click the Enable checkbox and provider your Twilio account info. Then in the `Providers` tab, select Twilio as your default provider.
+To enable the [Twilio](https://www.twilio.com) provider, navigate to **Settings → Communication → SMS**. Click on the `Twilio` tab, click the Enable checkbox and provider your Twilio account info. Then in the `Providers` tab, select Twilio as your default provider.
 
 ## Additional Available Providers
 
@@ -29,13 +29,13 @@ The `OrchardCore.Sms` module provides you with the capability to integrate addit
 If your provider does not require any settings like the `LogProvider`, you may register it like this.
 
 ```csharp
-services.AddSmsProvider<YourCustomImplemenation>("A technical name for your implementation")
+services.AddSmsProvider<YourCustomImplementation>("A technical name for your implementation")
 ```
 
 However, if you have a complex provider like the Twilio provider, you may implement `IConfigureOptions<SmsProviderOptions>` and register it using the following extensions
 
 ```csharp
-services.AddSmsProviderOptionsConfiguration<YourCustomImplemenation>()
+services.AddSmsProviderOptionsConfiguration<YourCustomImplementation>()
 ```
 
 Here is and example of how we register Twilio complex provider:
@@ -155,3 +155,20 @@ This module provides a health check to report the status for the Twilio SMS serv
 ### Google's libphonenumber library
 
 <https://github.com/twcclegg/libphonenumber-csharp>
+
+## Videos
+
+This video sets up an SMS provider and sends a test message.
+
+<!-- video:sms-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/f_C50Hp40A8" title="SMS: Configure a Provider and Send a Test Message" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps users informed in the admin, by email and by SMS.
+
+<!-- video:notifications -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NQt6iotuW8Y" title="Notifications: Keep Users Informed in the Admin, by Email and SMS" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends email, SMS and notifications from your own module.
+
+<!-- video:email-sms-in-code -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WFYZg9GzPcE" title="Send Email, SMS and Notifications From Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -14,7 +14,7 @@ public class UserLoggedInEvent : UserEvent, IActivityDescription
 
     public override string Name => nameof(UserLoggedInEvent);
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UserLoggedInEvent>("User Loggedin Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UserLoggedInEvent>("User Logged In Event");
 
     public override LocalizedString DisplayText => LocalizerFactory.Localize(DisplayName);
 

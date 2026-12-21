@@ -21,7 +21,7 @@ public sealed class AllFeaturesDeploymentStepDriver : DisplayDriver<DeploymentSt
         return Initialize<AllFeaturesDeploymentStepViewModel>("AllFeaturesDeploymentStep_Fields_Edit", model =>
         {
             model.IgnoreDisabledFeatures = step.IgnoreDisabledFeatures;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content", "1").Card(FeaturesLocalizationSources.Features, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(AllFeaturesDeploymentStep step, UpdateEditorContext context)

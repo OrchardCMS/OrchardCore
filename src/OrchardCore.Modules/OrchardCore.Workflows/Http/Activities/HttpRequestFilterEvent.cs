@@ -24,7 +24,7 @@ public class HttpRequestFilterEvent : EventActivity, IActivityDescription
     }
 
     public override string Name => EventName;
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestFilterEvent>("Http Request Filter Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRequestFilterEvent>("HTTP Request Filter Event");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

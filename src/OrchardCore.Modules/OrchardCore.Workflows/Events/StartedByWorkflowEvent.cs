@@ -7,7 +7,7 @@ using OrchardCore.Workflows.Models;
 namespace OrchardCore.Workflows.Events;
 
 /// <summary>
-/// The start activity of a workflow that other workflows run with the Execute Workflow task (see
+/// The start activity of a workflow that other workflows run with the 'Execute Workflow' task (see
 /// <see cref="WorkflowType.IsActivity"/>). Its input variables are set from the task's inputs.
 /// </summary>
 public class StartedByWorkflowEvent : EventActivity, IActivityDescription
@@ -24,7 +24,7 @@ public class StartedByWorkflowEvent : EventActivity, IActivityDescription
         S = localizer;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<StartedByWorkflowEvent>("Started By Workflow Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<StartedByWorkflowEvent>("Started by Workflow Event");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Primitives;
 
@@ -37,7 +37,7 @@ public class StartedByWorkflowEvent : EventActivity, IActivityDescription
     public override bool HasEditor => false;
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Done"]);
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override ActivityExecutionResult Resume(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
         => Outcome("Done");

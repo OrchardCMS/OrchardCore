@@ -17,7 +17,7 @@ public class ContentPickerFieldQueryObjectType : ObjectGraphType<ContentPickerFi
         Name = nameof(ContentPickerField);
 
         Field<ListGraphType<StringGraphType>, IEnumerable<string>>("contentItemIds")
-            .Description(S["content item ids"])
+            .Description(S["content item IDs"])
             .PagingArguments()
             .Resolve(x =>
             {
@@ -38,7 +38,8 @@ public class ContentPickerFieldQueryObjectType : ObjectGraphType<ContentPickerFi
 
                 return contentItemLoader.LoadAsync(x.Page(x.Source.ContentItemIds)).Then(itemResultSet =>
                 {
-                    return itemResultSet.SelectMany(x => x);
+                    // Filter after loading, since the cache of the data loader is shared by all the users.
+                    return x.FilterViewableContentItemsAsync(itemResultSet.SelectMany(x => x));
                 });
             });
     }

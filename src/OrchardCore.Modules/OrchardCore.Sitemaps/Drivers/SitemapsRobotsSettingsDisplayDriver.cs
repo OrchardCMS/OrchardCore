@@ -37,7 +37,7 @@ public sealed class SitemapsRobotsSettingsDisplayDriver : SiteDisplayDriver<Site
         return Initialize<SitemapsRobotsSettings>("SitemapsRobotsSettings_Edit", model =>
         {
             model.IncludeSitemaps = settings.IncludeSitemaps;
-        }).Location("Content:4")
+        }).Location(l => l.Zone("Content", "4").Card(SitemapsLocalizationSources.Sitemaps, "20"))
         .OnGroup(SettingsGroupId);
     }
 

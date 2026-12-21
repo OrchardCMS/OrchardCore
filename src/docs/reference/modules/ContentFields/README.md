@@ -65,6 +65,25 @@ From a `Content` template, you can reference a field's value like this
 
 From a field shape (see Shape Type in the table listing all the fields) you can also access properties specific to each view model.
 
+### Default field templates
+
+The default template of each field renders the display name of the field next to its value, localized with the `Content Fields:{PartName}` context of the data localizer:
+
+- On the front end, the `{FieldType}.cshtml` template, e.g. `TextField.cshtml`, renders the name in a `<span class="name">` element and the value in a `value` element:
+
+    ``` html
+    <div class="field field-type-textfield field-name-lead-rating">
+        <span class="name">Rating</span>
+        <span class="value">Hot</span>
+    </div>
+    ```
+
+- In the admin, the `{FieldType}.DetailAdmin.cshtml` template, e.g. `TextField.DetailAdmin.cshtml`, renders the field as a row of the admin theme, with the name in an `ocat-label` element and the value in an `ocat-end` element. A field is rendered in the `DetailAdmin` display type when a placement places it there. The display modes have their own `DetailAdmin` template, named after their alternate, e.g. `TextField-Header.Display.DetailAdmin.cshtml`, which renders the value in the same row.
+
+On the front end, the `TaxonomyField-Tags` and `UserPickerField-UserNames` display modes render the name too, and the `TextField-Header` display mode renders the value alone, as a heading.
+
+To render a value without its name, override the template of the field in your theme, for a single field with an alternate such as `{PartType}-{FieldName}.cshtml`, e.g. `RawHtml-Content.liquid` in **TheBlogTheme**.
+
 ### Common field properties
 
 The convention for a field view model is to also expose these properties:
@@ -399,13 +418,13 @@ This template will need to render an `<option>` tag. Here is an example for a Wy
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 Then you can create the editor shape by adding a file named `{FIELDTYPE}_Edit__{EDITORNAME}` which is
 represented by a template file named `{FIELDTYPE}-{EDITORNAME}.Edit.cshtml`.
 
-For instance the filename for the Wysiwyg editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
+For instance the filename for the WYSIWYG editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
 
 ### Customising Display Driver Registration
 
@@ -413,16 +432,40 @@ For both Display Modes and Editors you can customise the Display Driver that wil
 
 This allows you to create custom display drivers that might return a different ViewModel to the standard Display Driver.
 
-Alter the registration for an existing Field Type or Driver Type in your modules `Startup.cs`
+The resolver runs every driver whose predicate matches the selected display mode; it does not select only the most
+specific match. Re-registering an existing driver with `ForDisplayMode` replaces that driver's display-mode predicate.
+
+When adding a custom display-mode driver, you must restrict the original driver to the default display mode with
+`string.IsNullOrEmpty(d)` and register each custom driver for its own named mode. Do not use an exclusion list such as
+`d => d != "MyCustomDisplayMode"` for the original driver: it would also match modes added by other modules, causing
+multiple drivers to run. Default-only registration lets independent modules add modes without knowing about each other.
+
+Alter the registration for an existing Field Type or Driver Type in your module's `Startup.cs`:
 
 ```csharp
 services.AddContentField<TextField>()
-    .ForDisplayMode<TextFieldDisplayDriver>(d => String.IsNullOrEmpty(d))
-    .ForDisplayMode<MyCustomTextFieldDisplayDriver>(d => d == "MyCustomDisplayMode");
+    .ForDisplayMode<TextFieldDisplayDriver>(d => string.IsNullOrEmpty(d))
+    .ForDisplayMode<MyCustomTextFieldDisplayDriver>(
+        d => string.Equals(d, "MyCustomDisplayMode", StringComparison.OrdinalIgnoreCase));
 ```
 
-This example will alter the registration for the `TextFieldDisplayDriver` to resolve for only the Standard (null)
+This example will alter the registration for the `TextFieldDisplayDriver` to resolve for only the Standard (null or empty)
 display mode, and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom display mode.
+
+For example, the built-in `TaxonomyFieldDisplayDriver` matches every mode except `Tags`. A module adding a `Links`
+display-mode driver must narrow that registration to the default mode:
+
+```csharp
+services.AddContentField<TaxonomyField>()
+    .ForDisplayMode<TaxonomyFieldDisplayDriver>(d => string.IsNullOrEmpty(d))
+    .ForDisplayMode<LinksTaxonomyFieldDisplayDriver>(
+        d => string.Equals(d, "Links", StringComparison.OrdinalIgnoreCase));
+```
+
+The existing `TaxonomyFieldTagsDisplayDriver` registration still handles `Tags`. Other modules can register drivers for
+their own named modes without changing this predicate or maintaining a shared exclusion list.
+
+Editor registration is separate from display-mode registration:
 
 ```csharp
 services.AddContentField<TextField>()
@@ -434,9 +477,10 @@ This example will alter the registration for the `TextFieldDisplayDriver` to res
 and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom editor.
 
 !!! note
-    When registering a custom display mode or editor driver you must alter the registrations for existing drivers.
-    You should also take a dependency in your modules `Manifest.cs` on the module that the fields reside in.
-    This will make your modules `Startup.cs` run later, and allow your registrations to override the original modules.
+    When an existing driver also matches your custom display mode or editor, you must alter its registration.
+    Your module must declare a dependency in `Manifest.cs` on the feature that provides the field
+    (`OrchardCore.Taxonomies` in the Taxonomy example). This makes your module's `Startup.cs` run after the provider's
+    startup and allows your registration to override the original predicate.
 
 ## Recipes
 
@@ -819,3 +863,28 @@ Example recipe snippet for creating fields:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+This video covers the text, number, date and yes-or-no fields.
+
+<!-- video:content-fields-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mC1uIlK9bQs" title="Content Fields: Text, Numbers, Dates and Yes or No" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video covers the link, rich text, Markdown and YouTube fields.
+
+<!-- video:content-fields-links-html-youtube -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/t495H9BAZVA" title="Content Fields: Links, Rich Text, Markdown and YouTube Videos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows how field editors and display modes give one field many faces.
+
+<!-- video:content-fields-editors -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zujP0UIdETM" title="Field Editors and Display Modes: One Field, Many Faces" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video relates content items to each other and to users with the Content Picker and User Picker fields.
+
+<!-- video:content-picker-fields -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6a2SSz2Ky60" title="Content Picker and User Picker Fields: Relate Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a content field with its editor and settings.
+
+<!-- video:content-field-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iC5NxHSDZdE" title="Write a Content Field With Its Editor and Settings" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

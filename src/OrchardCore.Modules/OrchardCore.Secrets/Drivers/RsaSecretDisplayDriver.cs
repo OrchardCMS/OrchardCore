@@ -8,7 +8,7 @@ using OrchardCore.Secrets.ViewModels;
 
 namespace OrchardCore.Secrets.Drivers;
 
-public sealed class RsaSecretDisplayDriver : DisplayDriver<ISecret, RsaKeySecret>
+public sealed class RsaSecretDisplayDriver : DisplayDriver<RsaKeySecret>
 {
     internal readonly IStringLocalizer S;
 
@@ -69,13 +69,13 @@ public sealed class RsaSecretDisplayDriver : DisplayDriver<ISecret, RsaKeySecret
             [
                 new SelectListItem
                 {
-                    Text = S["Public Key Only"],
+                    Text = S["Public key only"],
                     Value = "false",
                     Selected = !model.IncludesPrivateKey,
                 },
                 new SelectListItem
                 {
-                    Text = S["Public / Private Key Pair"],
+                    Text = S["Public / private key pair"],
                     Value = "true",
                     Selected = model.IncludesPrivateKey,
                 },

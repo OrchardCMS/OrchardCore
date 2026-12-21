@@ -74,7 +74,7 @@ Sample content:
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 #### HTML Editor
@@ -97,5 +97,12 @@ Sample content:
 ### Overriding the predefined editors
 
 You can override the HTML editor for the `Default` editor by creating a shape file named  
-`HtmlBodyPart.Edit.cshtml`. The Wysiwyg editor is defined by using the file named  
+`HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
+
+## Video
+
+This video writes the body of a content item with the Html and Markdown editors.
+
+<!-- video:html-and-markdown-editors -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3clJc4yscS0" title="Html and Markdown: Write the Body of Your Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

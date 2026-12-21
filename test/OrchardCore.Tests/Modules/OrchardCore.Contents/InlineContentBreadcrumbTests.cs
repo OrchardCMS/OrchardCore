@@ -39,20 +39,20 @@ public class InlineContentBreadcrumbTests
 
         using var document = await GetAdminPageAsync(context, "Admin/ContentTypes/AddPartsTo/Article");
 
-        AssertTitle(document, "Add Parts");
+        AssertTitle(document, "Add parts");
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Content Types");
+        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Content types");
 
         if (canViewTypes)
         {
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
         }
         else
         {
             Assert.Empty(list.QuerySelectorAll("a"));
         }
 
-        AssertLink(trail, "Edit Content Type - Article", "/Admin/ContentTypes/Edit/Article");
+        AssertLink(trail, "Edit content type - Article", "/Admin/ContentTypes/Edit/Article");
     }
 
     [Theory]
@@ -85,11 +85,11 @@ public class InlineContentBreadcrumbTests
 
         AssertTitle(document, "New Article");
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Manage Content");
+        var list = Assert.Single(trail.QuerySelectorAll(".breadcrumb-item"), item => item.TextContent == "Manage content");
 
         if (canList)
         {
-            AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+            AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
         }
         else
         {
@@ -127,7 +127,7 @@ public class InlineContentBreadcrumbTests
         if (showBreadcrumb)
         {
             var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-            AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+            AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
             var current = Assert.Single(trail.QuerySelectorAll("[aria-current='page']"));
             Assert.Equal(title, current.TextContent);
             Assert.Empty(current.Children);
@@ -159,7 +159,7 @@ public class InlineContentBreadcrumbTests
         {
             ("Admin/Contents/ContentTypes/Article/Create", $"New {displayName}"),
             ("Admin/Contents/ContentItems/Article", displayName),
-            ("Admin/ContentTypes/Edit/Article", $"Edit Content Type - {displayName}"),
+            ("Admin/ContentTypes/Edit/Article", $"Edit content type - {displayName}"),
         })
         {
             using var document = await GetAdminPageAsync(context, path);
@@ -191,14 +191,14 @@ public class InlineContentBreadcrumbTests
 
         using var document = await GetAdminPageAsync(context, "Admin/ContentTypes/AddPartsTo/Article");
 
-        AssertTitle(document, "Add Parts");
+        AssertTitle(document, "Add parts");
 
         if (showBreadcrumb)
         {
             var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
-            AssertLink(trail, "Edit Content Type - Article", "/Admin/ContentTypes/Edit/Article");
-            Assert.Equal("Add Parts", Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Edit content type - Article", "/Admin/ContentTypes/Edit/Article");
+            Assert.Equal("Add parts", Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
         }
         else
         {
@@ -217,13 +217,13 @@ public class InlineContentBreadcrumbTests
 
         using var document = await GetAdminPageAsync(context, "Admin/ContentTypes/AddFieldsTo/Article");
 
-        AssertTitle(document, "Add New Field To \"Article\"");
+        AssertTitle(document, "Add new field to \"Article\"");
 
         if (showBreadcrumb)
         {
             var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-            AssertLink(trail, "Content Types", "/Admin/ContentTypes/List");
-            AssertLink(trail, "Edit Content Type - Article", "/Admin/ContentTypes/Edit/Article");
+            AssertLink(trail, "Content types", "/Admin/ContentTypes/List");
+            AssertLink(trail, "Edit content type - Article", "/Admin/ContentTypes/Edit/Article");
         }
         else
         {
@@ -288,7 +288,7 @@ public class InlineContentBreadcrumbTests
             if (showBreadcrumb)
             {
                 var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-                AssertLink(trail, "Manage Content", "/Admin/Contents/ContentItems");
+                AssertLink(trail, "Manage content", "/Admin/Contents/ContentItems");
                 AssertLink(trail, $"Edit {parentDisplayText}", $"/Admin/Contents/ContentItems/{parentId}/Edit");
                 Assert.Equal(title, Assert.Single(trail.QuerySelectorAll("[aria-current='page']")).TextContent);
             }

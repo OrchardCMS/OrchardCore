@@ -45,16 +45,24 @@ public sealed class FacebookSettingsDisplayDriver : SiteDisplayDriver<FacebookSe
             return null;
         }
 
-        return Initialize<FacebookSettingsViewModel>("FacebookSettings_Edit", model =>
-        {
-            model.AppId = settings.AppId;
-            model.AppSecret = SecretInputViewModel.Create(settings.AppSecret, settings.AppSecretSecretName);
-            model.FBInit = settings.FBInit;
-            model.FBInitParams = settings.FBInitParams;
-            model.Version = settings.Version;
-            model.SdkJs = settings.SdkJs;
-        }).Location("Content:0")
-        .OnGroup(SettingsGroupId);
+        return Combine(
+            Initialize<FacebookSettingsViewModel>("FacebookSettings_Edit", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "0").Card(FacebookLocalizationSources.Application, "10"))
+                .OnGroup(SettingsGroupId),
+            Initialize<FacebookSettingsViewModel>("FacebookSettings_Edit__Sdk", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "0.1").Card(FacebookLocalizationSources.JavaScriptSdk, "20"))
+                .OnGroup(SettingsGroupId)
+        );
+    }
+
+    private static void PopulateViewModel(FacebookSettings settings, FacebookSettingsViewModel model)
+    {
+        model.AppId = settings.AppId;
+        model.AppSecret = SecretInputViewModel.Create(settings.AppSecret, settings.AppSecretSecretName);
+        model.FBInit = settings.FBInit;
+        model.FBInitParams = settings.FBInitParams;
+        model.Version = settings.Version;
+        model.SdkJs = settings.SdkJs;
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, FacebookSettings settings, UpdateEditorContext context)
