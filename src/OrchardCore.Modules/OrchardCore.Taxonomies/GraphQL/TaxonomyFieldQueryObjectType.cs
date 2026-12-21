@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
 using OrchardCore.Taxonomies.Fields;
 
@@ -40,6 +41,9 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
 
                 var taxonomy = await contentManager.GetAsync(x.Source.TaxonomyContentItemId);
 
+                // The terms are stored in the taxonomy, so they are only returned when the taxonomy can be viewed.
+                taxonomy = await x.GetViewableContentItemAsync(taxonomy);
+
                 if (taxonomy == null)
                 {
                     return null;
@@ -65,7 +69,9 @@ public class TaxonomyFieldQueryObjectType : ObjectGraphType<TaxonomyField>
             {
                 var contentManager = context.RequestServices.GetService<IContentManager>();
 
-                return await contentManager.GetAsync(context.Source.TaxonomyContentItemId);
+                var taxonomy = await contentManager.GetAsync(context.Source.TaxonomyContentItemId);
+
+                return await context.GetViewableContentItemAsync(taxonomy);
             });
     }
 }

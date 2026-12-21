@@ -99,7 +99,7 @@ SHOTS = [
     {"file": "content/images/audit-trail.webp", "path": "/Admin/AuditTrail"},
     {"file": "content/images/audit-trail-settings.webp", "path": "/Admin/Settings/AuditTrail"},
     {"file": "content/images/social-meta-settings.webp", "path": "/Admin/Settings/SocialMetaSettings"},
-    {"file": "content/images/robots.webp", "path": "/Admin/Settings/robotsSettings"},
+    {"file": "content/images/robots.webp", "path": "/Admin/Settings/robotsSettings", "full_page": True},
     # Media
     {"file": "media/images/media-library.webp", "path": "/Admin/Media", "steps": [("wait", 1500)]},
     {"file": "media/images/media-profiles.webp", "path": "/Admin/MediaProfiles"},

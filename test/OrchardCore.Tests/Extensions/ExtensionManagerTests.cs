@@ -65,7 +65,7 @@ public class ExtensionManagerTests
                 "BaseThemeSample2",
                 "DerivedThemeSample",
                 "DerivedThemeSample2",
-                "ModuleSample"
+                "ModuleSample",
             ];
         }
 

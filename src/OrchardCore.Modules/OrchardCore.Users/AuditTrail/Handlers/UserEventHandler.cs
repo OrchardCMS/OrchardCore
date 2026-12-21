@@ -31,7 +31,7 @@ public class UserEventHandler : UserEventHandlerBase, ILoginFormEvent
             nameof(User.PasswordHash),
             nameof(User.ResetToken),
             nameof(User.UserTokens),
-            nameof(User.Passkeys)
+            nameof(User.Passkeys),
         ],
         StringComparer.OrdinalIgnoreCase);
 

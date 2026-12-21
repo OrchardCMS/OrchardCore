@@ -62,11 +62,14 @@ public sealed class SchemesController : Controller
         {
             List = new AdminListContext<AdminSchemeEntry>
             {
-                Source = [.. schemes.Select(scheme => new AdminSchemeEntry
-                {
-                    Scheme = scheme,
-                    IsDefault = string.Equals(scheme.Id, defaultId, StringComparison.Ordinal),
-                })],
+                Source =
+                [
+                    .. schemes.Select(scheme => new AdminSchemeEntry
+                    {
+                        Scheme = scheme,
+                        IsDefault = string.Equals(scheme.Id, defaultId, StringComparison.Ordinal),
+                    }),
+                ],
             },
         });
     }
