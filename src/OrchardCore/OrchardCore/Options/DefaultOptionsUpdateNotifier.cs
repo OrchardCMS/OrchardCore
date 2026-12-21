@@ -1,8 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using OrchardCore.Data.Documents;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Shell.Distributed;
 using OrchardCore.Environment.Shell.Scope;
+using OrchardCore.Modules;
 
 namespace OrchardCore.Environment.Options;
 
@@ -73,7 +75,17 @@ public sealed class DefaultOptionsUpdateNotifier : IOptionsUpdateNotifier
 
                 foreach (var update in _pendingUpdates)
                 {
-                    await signal.SignalTokenAsync(OptionsUpdateSignal.GetKey(update.OptionsType, update.Name));
+                    try
+                    {
+                        await signal.SignalTokenAsync(OptionsUpdateSignal.GetKey(update.OptionsType, update.Name));
+                    }
+                    catch (Exception ex) when (!ex.IsFatal())
+                    {
+                        // Options that can't be rebuilt should not prevent the other ones from being updated,
+                        // nor the other instances from being notified.
+                        scope.ServiceProvider.GetService<ILogger<DefaultOptionsUpdateNotifier>>()?.LogError(
+                            ex, "Unable to update the options '{OptionsType}' named '{OptionsName}'.", update.OptionsType, update.Name);
+                    }
                 }
 
                 // Let the other instances of this tenant know that its options have been updated.

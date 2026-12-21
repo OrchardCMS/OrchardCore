@@ -295,7 +295,7 @@ internal sealed class DistributedShellHostedService : BackgroundService
                                 // rebuilt from the updated documents.
                                 if (!rebuilt)
                                 {
-                                    _pendingOptionsRefreshes[settings.Name] = DateTime.UtcNow + GetSynchronizationLatency(settings) + s_optionsRefreshMargin;
+                                    ScheduleOptionsRefresh(settings);
                                 }
                             }
                         }
@@ -659,6 +659,15 @@ internal sealed class DistributedShellHostedService : BackgroundService
         {
             // Update this tenant in the local collection with a new options identifier.
             var identifier = _identifiers.GetOrAdd(name, name => new ShellIdentifier());
+
+            // The identifier of an update made by another instance and not yet synced would be overwritten and never
+            // seen by this instance, which only invalidated the options that it updated, so sync this update now.
+            var optionsId = await distributedCache.GetStringAsync(OptionsIdKey(name));
+            if (optionsId is not null && identifier.OptionsId != optionsId && _shellHost.TryGetSettings(name, out var settings))
+            {
+                ScheduleOptionsRefresh(settings);
+            }
+
             identifier.OptionsId = IdGenerator.GenerateId();
 
             // Update the options identifier of this tenant in the distributed cache.
@@ -676,6 +685,12 @@ internal sealed class DistributedShellHostedService : BackgroundService
             semaphore.Release();
         }
     }
+
+    /// <summary>
+    /// Schedules the refresh of the options of a tenant once the document identifiers cached locally have expired.
+    /// </summary>
+    private void ScheduleOptionsRefresh(ShellSettings settings)
+        => _pendingOptionsRefreshes[settings.Name] = DateTime.UtcNow + GetSynchronizationLatency(settings) + s_optionsRefreshMargin;
 
     /// <summary>
     /// Refreshes the options of the tenants updated by other instances once they are due.
@@ -733,9 +748,23 @@ internal sealed class DistributedShellHostedService : BackgroundService
             // Only invalidate the local options, the other instances keep in sync on their own.
             if (signal is Signal localSignal)
             {
+                AggregateException exception = null;
                 for (var i = 0; i < OptionsUpdateSignal.AllKeySignalCount; i++)
                 {
-                    localSignal.SignalToken(OptionsUpdateSignal.AllKey);
+                    try
+                    {
+                        localSignal.SignalToken(OptionsUpdateSignal.AllKey);
+                    }
+                    catch (AggregateException ex)
+                    {
+                        // Options that can't be rebuilt should not prevent the other ones from being up to date.
+                        exception = ex;
+                    }
+                }
+
+                if (exception is not null)
+                {
+                    _logger.LogError(exception, "Some options of the tenant '{TenantName}' can't be refreshed.", name);
                 }
 
                 return Task.CompletedTask;

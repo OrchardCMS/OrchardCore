@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Options;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Options;
+using OrchardCore.Modules;
 
 namespace OrchardCore.Tests.OptionsMonitoring;
 
@@ -183,6 +184,68 @@ public class SignalOptionsChangeTokenSourceTests
         Assert.Equal("Signaling", rebuiltInFlow);
     }
 
+    [Fact]
+    public async Task SignalAllAsync_OptionsThatCannotBeRebuilt_RebuildsOtherOptionsFromUpdatedOptions()
+    {
+        var store = new SourceStore { Value = 1 };
+        var failing = false;
+
+        var services = new ServiceCollection()
+            .AddSingleton<ISignal, Signal>()
+            .AddSingleton(store)
+            .AddOptions()
+            .Configure<TestOptions>(_ =>
+            {
+                if (failing)
+                {
+                    throw new InvalidOperationException();
+                }
+            })
+            .AddSignalOptionsChangeTokenSource<TestOptions>()
+            .AddSignalOptionsChangeTokenSource<SourceOptions>()
+            .AddSignalOptionsChangeTokenSource<DerivedOptions>()
+            .AddSignalOptionsChangeTokenSource<TopOptions>();
+
+        services.AddTransient<IConfigureOptions<SourceOptions>, ConfigureSourceOptions>();
+        services.AddTransient<IConfigureOptions<DerivedOptions>, ConfigureDerivedOptions>();
+        services.AddTransient<IConfigureOptions<TopOptions>, ConfigureTopOptions>();
+
+        using var provider = services.BuildServiceProvider();
+
+        // The callbacks of a signal are invoked from the last one registered to the first one,
+        // so resolve the source options first for the derived ones to be rebuilt before them.
+        _ = provider.GetRequiredService<IOptionsMonitor<SourceOptions>>().CurrentValue;
+        _ = provider.GetRequiredService<IOptionsMonitor<TestOptions>>().CurrentValue;
+
+        var monitor = provider.GetRequiredService<IOptionsMonitor<TopOptions>>();
+        Assert.Equal(1, monitor.CurrentValue.Value);
+
+        store.Value = 2;
+        failing = true;
+
+        await Assert.ThrowsAsync<AggregateException>(() => OptionsUpdateSignal.SignalAllAsync(provider.GetRequiredService<ISignal>()));
+
+        Assert.Equal(2, monitor.CurrentValue.Value);
+    }
+
+    [Fact]
+    public async Task SignalTokenAsync_SeveralTimes_KeepsOneRegistrationPerToken()
+    {
+        var signal = new RegistrationCountingSignal();
+
+        using var registration = ChangeToken.OnChange(
+            new SignalOptionsChangeTokenSource<TestOptions>(signal).GetChangeToken,
+            () => { });
+
+        for (var i = 0; i < 5; i++)
+        {
+            await signal.SignalTokenAsync(OptionsUpdateSignal.GetKey(typeof(TestOptions), string.Empty));
+        }
+
+        // One on the token of the options, and one on the token of all the options that has never been signaled.
+        Assert.Equal(2, signal.ActiveRegistrations);
+    }
+
     private static ServiceProvider CreateServiceProvider(Action<IServiceCollection> configure)
     {
         var services = new ServiceCollection();
@@ -206,6 +269,57 @@ public class SignalOptionsChangeTokenSourceTests
     private sealed class OtherOptions
     {
         public int Version { get; set; }
+    }
+
+    private sealed class RegistrationCountingSignal : ModularTenantEvents, ISignal
+    {
+        private readonly Signal _signal = new();
+
+        public int ActiveRegistrations { get; private set; }
+
+        public IChangeToken GetToken(string key) => new CountingChangeToken(this, _signal.GetToken(key));
+
+        public Task SignalTokenAsync(string key) => _signal.SignalTokenAsync(key);
+
+        private sealed class CountingChangeToken : IChangeToken
+        {
+            private readonly RegistrationCountingSignal _signal;
+            private readonly IChangeToken _token;
+
+            public CountingChangeToken(RegistrationCountingSignal signal, IChangeToken token)
+            {
+                _signal = signal;
+                _token = token;
+            }
+
+            public bool HasChanged => _token.HasChanged;
+
+            public bool ActiveChangeCallbacks => _token.ActiveChangeCallbacks;
+
+            public IDisposable RegisterChangeCallback(Action<object> callback, object state)
+            {
+                _signal.ActiveRegistrations++;
+                return new CountingRegistration(_signal, _token.RegisterChangeCallback(callback, state));
+            }
+        }
+
+        private sealed class CountingRegistration : IDisposable
+        {
+            private readonly RegistrationCountingSignal _signal;
+            private readonly IDisposable _registration;
+
+            public CountingRegistration(RegistrationCountingSignal signal, IDisposable registration)
+            {
+                _signal = signal;
+                _registration = registration;
+            }
+
+            public void Dispose()
+            {
+                _signal.ActiveRegistrations--;
+                _registration.Dispose();
+            }
+        }
     }
 
     private sealed class SourceStore

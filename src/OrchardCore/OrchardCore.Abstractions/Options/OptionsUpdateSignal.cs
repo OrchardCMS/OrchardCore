@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using OrchardCore.Environment.Cache;
 
 namespace OrchardCore.Environment.Options;
@@ -36,9 +37,24 @@ public static class OptionsUpdateSignal
     {
         ArgumentNullException.ThrowIfNull(signal);
 
+        Exception exception = null;
+
         for (var i = 0; i < AllKeySignalCount; i++)
         {
-            await signal.SignalTokenAsync(AllKey);
+            try
+            {
+                await signal.SignalTokenAsync(AllKey);
+            }
+            catch (AggregateException ex)
+            {
+                // Options that can't be rebuilt should not prevent the other ones from being up to date.
+                exception = ex;
+            }
+        }
+
+        if (exception is not null)
+        {
+            ExceptionDispatchInfo.Throw(exception);
         }
     }
 

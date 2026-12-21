@@ -100,6 +100,7 @@ public sealed class SignalOptionsChangeTokenSource<TOptions> : IOptionsChangeTok
             private readonly List<IDisposable> _registrations = [];
 
             private int _invoked;
+            private bool _disposed;
 
             public Registration(Action<object> callback, object state)
             {
@@ -114,6 +115,10 @@ public sealed class SignalOptionsChangeTokenSource<TOptions> : IOptionsChangeTok
                 // Both tokens may be triggered, but the callback is only invoked once.
                 if (Interlocked.Exchange(ref registration._invoked, 1) == 0)
                 {
+                    // The other token may be alive for a long time, so don't let it hold a registration that is
+                    // no longer used, as a new one is made on both tokens each time the options are updated.
+                    registration.Dispose();
+
                     registration._callback(registration._state);
                 }
             }
@@ -122,20 +127,32 @@ public sealed class SignalOptionsChangeTokenSource<TOptions> : IOptionsChangeTok
             {
                 lock (_registrations)
                 {
-                    _registrations.Add(registration);
+                    if (!_disposed)
+                    {
+                        _registrations.Add(registration);
+                        return;
+                    }
                 }
+
+                registration.Dispose();
             }
 
             public void Dispose()
             {
                 lock (_registrations)
                 {
-                    foreach (var registration in _registrations)
+                    if (_disposed)
                     {
-                        registration.Dispose();
+                        return;
                     }
 
-                    _registrations.Clear();
+                    _disposed = true;
+                }
+
+                // Not in the lock, as disposing a registration waits for its callback if it is running on another thread.
+                foreach (var registration in _registrations)
+                {
+                    registration.Dispose();
                 }
             }
         }
