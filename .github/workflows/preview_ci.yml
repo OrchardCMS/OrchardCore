@@ -74,6 +74,14 @@ jobs:
       if: steps.check-publish.outputs.should-publish == 'true'
       run: |
         pwsh test/OrchardCore.Tests.Functional/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+    # Logged in before the functional tests, whose Redis and Azurite containers are pulled from Docker Hub:
+    # anonymous pulls from shared runners are rate limited (429 Too Many Requests).
+    - name: Login to DockerHub
+      if: steps.check-publish.outputs.should-publish == 'true'
+      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_PASSWORD }}
     - name: Functional Tests - CMS
       if: steps.check-publish.outputs.should-publish == 'true'
       run: |
@@ -132,12 +140,6 @@ jobs:
     - name: Set up Docker Buildx
       if: steps.check-publish.outputs.should-publish == 'true'
       uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-    - name: Login to DockerHub
-      if: steps.check-publish.outputs.should-publish == 'true'
-      uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-      with:
-        username: ${{ secrets.DOCKERHUB_USERNAME }}
-        password: ${{ secrets.DOCKERHUB_PASSWORD }}
     - name: Deploy preview Docker images
       if: steps.check-publish.outputs.should-publish == 'true'
       shell: pwsh

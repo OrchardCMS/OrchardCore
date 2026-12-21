@@ -64,7 +64,7 @@ public sealed class LiquidPartDisplayDriver : ContentPartDisplayDriver<LiquidPar
 
         if (!string.IsNullOrEmpty(viewModel.Liquid) && !_liquidTemplateManager.Validate(viewModel.Liquid, out var errors))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Liquid), S["The Liquid Body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(viewModel.Liquid), S["The Liquid body doesn't contain a valid Liquid expression. Details: {0}", string.Join(" ", errors)]);
         }
         else
         {

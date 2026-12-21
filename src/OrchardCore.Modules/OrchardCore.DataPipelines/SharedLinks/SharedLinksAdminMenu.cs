@@ -16,7 +16,7 @@ public sealed class SharedLinksAdminMenu : AdminNavigationProvider
     {
         builder
             .Add(S["Tools"], tools => tools
-                .Add(S["Shared Links"], S["Shared Links"].PrefixPosition(), sharedLinks => sharedLinks
+                .Add(S["Shared links"], S["Shared links"].PrefixPosition(), sharedLinks => sharedLinks
                     .Action("Index", "SharedLinksAdmin", "OrchardCore.DataPipelines")
                     .Permission(SharedLinkPermissions.ManageSharedLinks)
                     .LocalNav()

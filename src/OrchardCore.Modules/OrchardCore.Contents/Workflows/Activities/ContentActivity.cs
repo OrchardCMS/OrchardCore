@@ -68,7 +68,7 @@ public abstract class ContentActivity : Activity
             {
                 ContentEventContext contentEvent => contentEvent,
                 IDictionary<string, object> contentEventDict => JObject.FromObject(contentEventDict).ToObject<ContentEventContext>(),
-                _ => throw new InvalidCastException($"Cannot convert {contentEventObj} to ContentEventContext")
+                _ => throw new InvalidCastException($"Cannot convert {contentEventObj} to ContentEventContext"),
             };
 
             InlineEvent.IsStart = workflowContext.Status == WorkflowStatus.Starting;

@@ -17,7 +17,7 @@ public sealed class UrlRewriteRuleSource : IUrlRewriteRuleSource
     {
         S = stringLocalizer;
         DisplayName = S["Rewrite"];
-        Description = S["URL Rewrite Rule"];
+        Description = S["URL rewrite rule"];
     }
 
     public string TechnicalName

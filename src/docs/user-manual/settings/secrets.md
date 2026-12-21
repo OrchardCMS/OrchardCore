@@ -14,8 +14,8 @@ Secret values are encrypted, and once saved they are never shown again, not even
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Security → Secrets**, **Tools → Security → Migrate Secrets**, **Tools → Security → Secret Stores** |
-| **Permission** | *View secrets* (to see the list) and *Manage secrets* (to add, change, move and delete). The Administrator role has both by default. **Migrate Secrets** and **Secret Stores** need *Manage secrets*. |
+| **Menu** | **Tools → Security → Secrets**, **Tools → Security → Migrate secrets**, **Tools → Security → Secret stores** |
+| **Permission** | *View secrets* (to see the list) and *Manage secrets* (to add, change, move and delete). The Administrator role has both by default. **Migrate secrets** and **Secret stores** need *Manage secrets*. |
 | **Feature** | **Secrets** (`OrchardCore.Secrets`); optionally **Secrets - Azure Key Vault** (`OrchardCore.Secrets.AzureKeyVault`) |
 
 ## Where secrets are kept
@@ -27,8 +27,8 @@ Secrets live in a **store**:
 
 ## Add a secret
 
-1. Open **Tools → Security → Secrets** and click **Add Secret**.
-2. In **Select Secret Type**, click **Create** next to the type you need (see the table below).
+1. Open **Tools → Security → Secrets** and click **Add secret**.
+2. In **Select secret type**, click **Create** next to the type you need (see the table below).
 3. Type a **Name**. Pick a clear name, such as `Smtp.Password` or `Payment.ApiKey`. It can't be changed later.
 4. If more than one store is available, pick the **Store**.
 5. Fill in the fields of the type.
@@ -39,9 +39,9 @@ You see *Secret created successfully.* If the name is taken, you see *A secret w
 
 | Type | Use it for | Fields |
 | --- | --- | --- |
-| **Text Secret** | A password, an API key, a token or a connection string. | **Value** (required). |
-| **RSA Key** | A key pair to sign or encrypt data, for example for the OpenID Connect server. | **Key size**: **2048 bits**, **3072 bits** or **4096 bits**. The site generates a new key pair for you. |
-| **X.509 Certificate** | A certificate, for example to sign tokens. | **Source**: **Certificate store** (a certificate installed on the server: pick the **Store location**, **Current user** or **Local machine**, the **Store name**, and type its **Thumbprint**), or **PEM-encoded certificate** (paste the **Certificate**, and optionally its **Private key**). |
+| **Text secret** | A password, an API key, a token or a connection string. | **Value** (required). |
+| **RSA key** | A key pair to sign or encrypt data, for example for the OpenID Connect server. | **Key size**: **2048 bits**, **3072 bits** or **4096 bits**. The site generates a new key pair for you. |
+| **X.509 certificate** | A certificate, for example to sign tokens. | **Source**: **Certificate store** (a certificate installed on the server: pick the **Store location**, **Current user** or **Local machine**, the **Store name**, and type its **Thumbprint**), or **PEM-encoded certificate** (paste the **Certificate**, and optionally its **Private key**). |
 
 | Common field | What it does |
 | --- | --- |
@@ -65,11 +65,11 @@ These settings can use secrets:
 
 | Settings | Credential |
 | --- | --- |
-| [Email](email.md): SMTP and Azure Communication Services | **Password**, **Connection String** |
-| [SMS](sms.md): Twilio and Azure Communication Services | **Auth Token**, **Connection String** |
+| [Email](email.md): SMTP and Azure Communication Services | **Password**, **Connection string** |
+| [SMS](sms.md): Twilio and Azure Communication Services | **Auth token**, **Connection string** |
 | [External sign-in](../users/external-sign-in.md): GitHub, Google, Microsoft, OpenID Connect client | The app or client secret |
-| [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret Key**, **API secret key**, **Access Token Secret** |
-| [Site search](../search/site-search.md): Azure AI Search | **Api Key** |
+| [Analytics and social](analytics-and-social.md): Meta App, X (Twitter) | **Secret key**, **API secret key**, **Access token secret** |
+| [Site search](../search/site-search.md): Azure AI Search | **API key** |
 
 With the **OpenID Connect Secrets** feature on, the OpenID Connect server can also take its signing and encryption keys from secrets. See [OpenID Connect server](../users/openid-server.md).
 
@@ -77,13 +77,13 @@ If a setting points to a secret while the **Secrets** feature is off, the settin
 
 ## Move credentials from settings into secrets
 
-If you set up email, SMS or sign-in providers before using secrets, their credentials are stored with their settings. **Migrate Secrets** moves them into secrets in one step.
+If you set up email, SMS or sign-in providers before using secrets, their credentials are stored with their settings. **Migrate secrets** moves them into secrets in one step.
 
-1. Open **Tools → Security → Migrate Secrets**. The screen lists every credential kept in settings, with the feature it belongs to.
+1. Open **Tools → Security → Migrate secrets**. The screen lists every credential kept in settings, with the feature it belongs to.
 2. Check the credentials to move.
 3. Next to each one, check or change the **Secret name**.
 4. Pick the **Destination store**.
-5. Click **Move to Secrets**.
+5. Click **Move to secrets**.
 
 The settings then point to the new secrets and no longer keep the values. If a secret with the same name already exists, or a value can't be read, that credential is left unchanged and the screen tells you why. When nothing is left to move, the screen says *Nothing to migrate!*
 
@@ -106,11 +106,11 @@ When a secret has an **Expiration date**, the admin dashboard shows a warning to
 
 ## Move secrets to another store
 
-Use **Tools → Security → Secret Stores** to move secrets between stores, for example from the database to Azure Key Vault before you stop using the database store.
+Use **Tools → Security → Secret stores** to move secrets between stores, for example from the database to Azure Key Vault before you stop using the database store.
 
 ![The Secret Stores screen](images/secret-stores.webp)
 
-1. Open **Tools → Security → Secret Stores**.
+1. Open **Tools → Security → Secret stores**.
 2. Pick the **Source store**. The screen shows how many active secrets it holds.
 3. Under **Move all active secrets from this store to**, pick the **Destination store**.
 4. Check *I confirm this move, and the deletion from the source store once the destination is verified.*

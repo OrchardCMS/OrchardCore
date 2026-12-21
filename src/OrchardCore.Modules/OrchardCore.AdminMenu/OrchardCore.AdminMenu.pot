@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.AdminMenu.AdminMenu"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: AdminMenu.cs
@@ -18,17 +18,25 @@ msgstr ""
 
 #: AdminMenuLocalizationSources.cs
 msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
-#: AdminNodes/LinkAdminNodeDriver.cs
-msgctxt "OrchardCore.AdminMenu.AdminNodes.LinkAdminNodeDriver"
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Link"
 msgstr ""
 
-#: AdminNodes/PlaceholderAdminNodeDriver.cs
-msgctxt "OrchardCore.AdminMenu.AdminNodes.PlaceholderAdminNodeDriver"
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
 msgid "Placeholder"
+msgstr ""
+
+#. Card name.
+#: AdminMenuLocalizationSources.cs
+msgctxt "OrchardCore.AdminMenu.AdminMenuLocalizationSources"
+msgid "Position"
 msgstr ""
 
 #: Controllers/MenuController.cs
@@ -91,21 +99,11 @@ msgctxt "OrchardCore.AdminMenu.Controllers.NodeController"
 msgid "The admin node has validation errors."
 msgstr ""
 
-#: Deployment/AdminMenuDeploymentStepDriver.cs
-msgctxt "OrchardCore.AdminMenu.Deployment.AdminMenuDeploymentStepDriver"
-msgid "Admin menus"
-msgstr ""
-
-#: Drivers/AdminNodePositionDisplayDriver.cs
-msgctxt "OrchardCore.AdminMenu.Drivers.AdminNodePositionDisplayDriver"
-msgid "Position"
-msgstr ""
-
 #. Format arguments: {0}
 #: Permissions.cs
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Permissions"
-msgid "View Admin Menu - {0}"
+msgid "View admin menu - {0}"
 msgstr ""
 
 #: Views/AdminMenuEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -120,7 +118,7 @@ msgstr ""
 
 #: Views/AdminMenuEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Buttons.SummaryAdmin"
-msgid "Edit Nodes"
+msgid "Edit nodes"
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.AdminMenu.Name
@@ -132,12 +130,12 @@ msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
-msgid "Position Order"
+msgid "Position order"
 msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
-msgid "Selection Priority"
+msgid "Selection priority"
 msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
@@ -147,7 +145,7 @@ msgstr ""
 
 #: Views/AdminNodePosition.Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.AdminNodePosition.Edit"
-msgid "The priority of this link to be displayed as active instead of another one when both are pointing to the same url. The link with the highest value has the active status in the navigation."
+msgid "The priority of this link to be displayed as active instead of another one when both are pointing to the same URL. The link with the highest value has the active status in the navigation."
 msgstr ""
 
 #: Views/Items/AdminMenuDeploymentStep.Fields.Edit.cshtml
@@ -162,17 +160,17 @@ msgstr ""
 
 #: Views/Items/AdminMenuDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Summary"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Items/AdminMenuDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Thumbnail"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Items/AdminMenuDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.AdminMenuDeploymentStep.Fields.Thumbnail"
-msgid "Exports all the admin Menus."
+msgid "Exports all the admin menus."
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
@@ -182,12 +180,12 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "Link Text"
+msgid "Link URL"
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "Link Url"
+msgid "Link text"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -249,17 +247,17 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
+msgid "The URL of the link. A link will be shown only if it or one of its children has a URL. The URL will be relative to the root of the admin site."
+msgstr ""
+
+#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
+msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
 msgid "The permissions required to display this menu item (optional)."
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
 msgid "The target attribute of the A tag, see more:"
-msgstr ""
-
-#: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
-msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeEdit"
-msgid "The url of the link. A link will be shown only if it or one of their children have a url. The url will be relative to the root of the admin site"
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeEdit.cshtml
@@ -274,12 +272,12 @@ msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeThumbnail.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeThumbnail"
-msgid "Adds a link with a text and a url."
+msgid "Adds a link with a text and a URL."
 msgstr ""
 
 #: Views/Items/LinkAdminNode.Fields.TreeThumbnail.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.LinkAdminNode.Fields.TreeThumbnail"
-msgid "Link Admin Node"
+msgid "Link admin node"
 msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
@@ -289,7 +287,7 @@ msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeEdit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeEdit"
-msgid "Link Text"
+msgid "Link text"
 msgstr ""
 
 #. Format arguments: {0}: "{0}"
@@ -346,12 +344,12 @@ msgstr ""
 
 #: Views/Items/PlaceholderAdminNode.Fields.TreeThumbnail.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Items.PlaceholderAdminNode.Fields.TreeThumbnail"
-msgid "Placeholder Admin Node"
+msgid "Placeholder admin node"
 msgstr ""
 
 #: Views/Menu/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Menu/Create.cshtml
@@ -361,24 +359,24 @@ msgstr ""
 
 #: Views/Menu/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Create"
-msgid "Create Admin Menu"
+msgid "Create admin menu"
 msgstr ""
 
 #: Views/Menu/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #. Format arguments: {0}: localizedAdminMenuName
 #: Views/Menu/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
-msgid "Edit Admin Menu: {0}"
+msgid "Edit admin menu: {0}"
 msgstr ""
 
 #: Views/Menu/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.Edit"
-msgid "Edit Admin Nodes"
+msgid "Edit admin nodes"
 msgstr ""
 
 #: Views/Menu/List.cshtml
@@ -388,12 +386,12 @@ msgstr ""
 
 #: Views/Menu/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
-msgid "Add Admin Menu"
+msgid "Add admin menu"
 msgstr ""
 
 #: Views/Menu/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Menu.List"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Menu/List.cshtml
@@ -430,7 +428,7 @@ msgstr ""
 
 #: Views/Node/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/Create.cshtml
@@ -440,31 +438,31 @@ msgstr ""
 
 #: Views/Node/Create.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
-msgid "Create Node"
+msgid "Create node"
 msgstr ""
 
 #. Format arguments: {0}: adminMenu?.Name
 #: Views/Node/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Views.Node.Create"
-msgid "Edit Nodes for '{0}'"
+msgid "Edit nodes for '{0}'"
 msgstr ""
 
 #: Views/Node/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/Edit.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
-msgid "Edit Node"
+msgid "Edit node"
 msgstr ""
 
 #. Format arguments: {0}: adminMenu?.Name
 #: Views/Node/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Views.Node.Edit"
-msgid "Edit Nodes for '{0}'"
+msgid "Edit nodes for '{0}'"
 msgstr ""
 
 #: Views/Node/Edit.cshtml
@@ -479,17 +477,17 @@ msgstr ""
 
 #: Views/Node/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Add Node"
+msgid "Add node"
 msgstr ""
 
 #: Views/Node/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Admin Menus"
+msgid "Admin menus"
 msgstr ""
 
 #: Views/Node/List.cshtml
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Available Admin Nodes"
+msgid "Available admin nodes"
 msgstr ""
 
 #: Views/Node/List.cshtml
@@ -501,7 +499,7 @@ msgstr ""
 #: Views/Node/List.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Views.Node.List"
-msgid "Edit Nodes for '{0}'"
+msgid "Edit nodes for '{0}'"
 msgstr ""
 
 #: Views/Node/List.cshtml

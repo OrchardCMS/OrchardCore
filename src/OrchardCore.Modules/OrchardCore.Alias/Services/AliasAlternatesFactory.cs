@@ -30,7 +30,7 @@ internal static class AliasAlternatesFactory
             $"Content__Alias__{encodedAlias}",
 
             // Content_[DisplayType]__Alias__[Alias] e.g. Content-Alias-example.Summary, Content-Alias-my-page.Summary
-            $"Content_{key.DisplayType}__Alias__{encodedAlias}"
+            $"Content_{key.DisplayType}__Alias__{encodedAlias}",
         ];
     }
 

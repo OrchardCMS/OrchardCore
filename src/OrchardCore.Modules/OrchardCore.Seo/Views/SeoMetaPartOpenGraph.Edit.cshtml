@@ -1,7 +1,7 @@
 @model OrchardCore.Seo.ViewModels.SeoMetaPartOpenGraphViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="OpenGraphType">
-    <label asp-for="OpenGraphType" class="ocat-label">@T["Open Graph Type"]</label>
+    <label asp-for="OpenGraphType" class="ocat-label">@T["Open Graph type"]</label>
     <div class="ocat-end">
         <input asp-for="OpenGraphType" class="form-control content-preview-text shortcode-modal-input" />
         <span class="hint">@T["The Social Meta Open Graph Type is used by default, or can be overridden here."]</span>
@@ -9,17 +9,17 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="OpenGraphTitle">
-    <label asp-for="OpenGraphTitle" class="ocat-label">@T["Open Graph Title"]</label>
+    <label asp-for="OpenGraphTitle" class="ocat-label">@T["Open Graph title"]</label>
     <div class="ocat-end">
         <input asp-for="OpenGraphTitle" class="form-control content-preview-text shortcode-modal-input" />
-        <span class="hint">@T["The Title is used by default, then the Page Title, or can be overridden here."]</span>
+        <span class="hint">@T["The title is used by default, then the page title, or can be overridden here."]</span>
     </div>
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="OpenGraphDescription">
-    <label asp-for="OpenGraphDescription" class="ocat-label">@T["Open Graph Description"]</label>
+    <label asp-for="OpenGraphDescription" class="ocat-label">@T["Open Graph description"]</label>
     <div class="ocat-end">
         <textarea asp-for="OpenGraphDescription" class="form-control content-preview-text shortcode-modal-input"></textarea>
-        <span class="hint">@T["The Meta Description is used by default, or can be overridden here."]</span>
+        <span class="hint">@T["The meta description is used by default, or can be overridden here."]</span>
     </div>
 </div>

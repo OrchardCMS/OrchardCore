@@ -21,7 +21,7 @@ public sealed class JsonLinesDataFileFormat : IDataFileFormat
 
     public static string Name => FormatName;
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<JsonLinesDataFileFormat>("JSON Lines");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<JsonLinesDataFileFormat>("JSON lines");
 
     public static string Extension => ".jsonl";
 

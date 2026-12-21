@@ -45,10 +45,12 @@ public sealed class Startup : StartupBase
         services.AddOptions<RequestLocalizationOptions>()
             .PostConfigure<IOptions<LocalizationCookieOptions>>((options, cookieOptions) =>
             {
-                // Only the provider reading the visitor culture, derived providers use their own cookie.
+                // Only the provider reading the visitor culture, derived providers use their own cookie,
+                // e.g. the 'AdminCookieCultureProvider' added by the admin culture picker.
                 foreach (var provider in options.RequestCultureProviders)
                 {
-                    if (provider is CookieRequestCultureProvider cultureProvider)
+                    if (provider is CookieRequestCultureProvider cultureProvider &&
+                        provider.GetType() == typeof(CookieRequestCultureProvider))
                     {
                         cultureProvider.CookieName = cookieOptions.Value.Culture;
                     }

@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     {
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Workflow Trimming"], S["Workflow Trimming"].PrefixPosition(), trimming => trimming
+                .Add(S["Workflow trimming"], S["Workflow trimming"].PrefixPosition(), trimming => trimming
                     .Action("Index", "Admin", s_routeValues)
                     .Permission(WorkflowsPermissions.ManageWorkflowSettings)
                     .LocalNav()

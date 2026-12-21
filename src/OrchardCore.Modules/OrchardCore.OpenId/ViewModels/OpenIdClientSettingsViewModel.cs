@@ -10,10 +10,10 @@ public class OpenIdClientSettingsViewModel
 
     public bool TestingModeEnabled { get; set; }
 
-    [Required(ErrorMessage = "Authority is required")]
+    [Required(ErrorMessage = "Authority is required.")]
     public string Authority { get; set; }
 
-    [Required(ErrorMessage = "ClientId is required")]
+    [Required(ErrorMessage = "ClientId is required.")]
     public string ClientId { get; set; }
 
     public SecretInputViewModel ClientSecret { get; set; } = new();
@@ -21,7 +21,7 @@ public class OpenIdClientSettingsViewModel
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]
     public string CallbackPath { get; set; }
 
-    [Url(ErrorMessage = "Invalid SignedOut redirect url")]
+    [Url(ErrorMessage = "Invalid SignedOut redirect URL")]
     public string SignedOutRedirectUri { get; set; }
 
     [RegularExpression(@"\/[-A-Za-z0-9+&@#\/%?=~_|!:,.;]+[-A-Za-z0-9+&@#\/%=~_|]", ErrorMessage = "Invalid path")]

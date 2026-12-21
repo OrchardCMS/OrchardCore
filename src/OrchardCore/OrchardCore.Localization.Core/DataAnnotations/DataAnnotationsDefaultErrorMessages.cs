@@ -35,7 +35,7 @@ internal sealed class DataAnnotationsDefaultErrorMessages
 
     public static LocalizationSource DataTypeAttributeEmptyDataTypeString => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The custom DataType string cannot be null or empty.");
 
-    public static LocalizationSource DisplayAttributePropertyNotSet => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} property has not been set.  Use the {1} method to get the value.");
+    public static LocalizationSource DisplayAttributePropertyNotSet => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} property has not been set. Use the {1} method to get the value.");
 
     public static LocalizationSource EmailAddressAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field is not a valid e-mail address.");
 
@@ -45,7 +45,7 @@ internal sealed class DataAnnotationsDefaultErrorMessages
 
     public static LocalizationSource FileExtensionsAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field only accepts files with the following extensions: {1}.");
 
-    public static LocalizationSource LocalizableStringLocalizationFailed => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("Cannot retrieve property '{0}' because localization failed.  Type '{1}' is not public or does not contain a public static string property with the name '{2}'.");
+    public static LocalizationSource LocalizableStringLocalizationFailed => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("Cannot retrieve property '{0}' because localization failed. Type '{1}' is not public or does not contain a public static string property with the name '{2}'.");
 
     public static LocalizationSource MaxLengthAttributeInvalidMaxLength => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("MaxLengthAttribute must have a Length value that is greater than zero. Use MaxLength() without parameters to indicate that the string or array can have the maximum allowable length.");
 
@@ -91,7 +91,7 @@ internal sealed class DataAnnotationsDefaultErrorMessages
 
     public static LocalizationSource UIHintImplementationNeedEvenNumberOfControlParameters => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The number of control parameters must be even.");
 
-    public static LocalizationSource UrlAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field is not a valid fully-qualified http, https, or ftp URL.");
+    public static LocalizationSource UrlAttributeInvalid => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("The {0} field is not a valid fully-qualified HTTP, HTTPS, or FTP URL.");
 
     public static LocalizationSource ValidationAttributeCannotSetErrorMessageAndResource => LocalizationSource.Create<DataAnnotationsDefaultErrorMessages>("Either ErrorMessageString or ErrorMessageResourceName must be set, but not both.");
 

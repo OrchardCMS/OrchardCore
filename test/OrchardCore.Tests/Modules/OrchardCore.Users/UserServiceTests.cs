@@ -8,7 +8,7 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Users;
 public class UserServiceTests
 {
     [Fact]
-    public async Task GetUsersWithoutRolesAsync_FiltersUsingGetRolesAsync()
+    public async Task GetUsersWithoutRolesAsync_ExplicitAuthenticatedRole_ExcludesUser()
     {
         var userWithoutRoles = new User { UserId = "u1", UserName = "noroles" };
         var userWithExplicitAuthenticatedRole = new User
@@ -41,7 +41,7 @@ public class UserServiceTests
     }
 
     [Fact]
-    public async Task GetUsersWithoutRolesAsync_WhenNoMatchingUsers_ReturnsEmpty()
+    public async Task GetUsersWithoutRolesAsync_NoMatchingUsers_ReturnsEmpty()
     {
         var userManager = UsersMockHelper.MockUserManager<IUser>();
         userManager

@@ -116,7 +116,7 @@ Site settings can be set from a recipe using the `settings` step. Recognized key
 
 ## Deployment
 
-Use the **Site Settings** deployment step to export and import the site settings between environments as part of a deployment plan.
+Use the **Site settings** deployment step to export and import the site settings between environments as part of a deployment plan.
 
 ## Time zone select list customization
 

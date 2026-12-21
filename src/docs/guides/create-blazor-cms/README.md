@@ -31,7 +31,7 @@ dotnet sln add ./BlazorCms
 
 ![The setup screen, with BlazorCMS as the site name and the Headless site recipe.](images/setup.webp)
 
-- Once the setup is complete, log in to the admin and create a new content type as following. (By navigating to **Design → Content Definition → Content Types**) 
+- Once the setup is complete, log in to the admin and create a new content type as following. (By navigating to **Design → Content definition → Content types**) 
     - Create a 'MarkdownPage' content type.
     - Add Parts 
         - TitlePart
@@ -39,7 +39,7 @@ dotnet sln add ./BlazorCms
         - MarkdownBodyPart.
 - Create a new content item and publish it.
 - Alternatively, you can import the following recipe to create the content definition and content item that we are using for this guide.
-- To import the recipe, log in to administration, and go to **Tools → Deployments → JSON Import**
+- To import the recipe, log in to administration, and go to **Tools → Deployments → JSON import**
 
 ```json
 {
@@ -878,7 +878,7 @@ Now make sure the tenant 01 also imports the content type and content item, so w
 
 Import the following:
 
-Log in to administration, and go to **Tools → Deployments → JSON Import**
+Log in to administration, and go to **Tools → Deployments → JSON import**
 
 ```json
 {

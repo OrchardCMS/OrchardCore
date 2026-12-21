@@ -35,12 +35,12 @@ public sealed class RewriteRuleHandler : RewriteRuleHandlerBase
     {
         if (string.IsNullOrWhiteSpace(context.Rule.Name))
         {
-            context.Result.Fail(new ValidationResult(S["Rule name is required"], [nameof(RewriteRule.Name)]));
+            context.Result.Fail(new ValidationResult(S["Rule name is required."], [nameof(RewriteRule.Name)]));
         }
 
         if (string.IsNullOrWhiteSpace(context.Rule.Source))
         {
-            context.Result.Fail(new ValidationResult(S["Source name is required"], [nameof(RewriteRule.Source)]));
+            context.Result.Fail(new ValidationResult(S["Source name is required."], [nameof(RewriteRule.Source)]));
         }
 
         return Task.CompletedTask;
