@@ -1,9 +1,9 @@
-using OrchardCore.Tests.Stubs;
 using System.Net.Mime;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
 using OrchardCore.ResourceManagement;
+using OrchardCore.Tests.Stubs;
 using ResourceLocation = OrchardCore.ResourceManagement.ResourceLocation;
 
 namespace OrchardCore.Tests.ResourceManagement;

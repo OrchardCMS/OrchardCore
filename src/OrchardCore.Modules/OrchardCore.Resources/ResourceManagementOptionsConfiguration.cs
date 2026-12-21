@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using OrchardCore.Environment.Shell;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Settings;
 
@@ -12,8 +13,9 @@ public sealed class ResourceManagementOptionsConfiguration
     private readonly IOptionsMonitor<ResourceOptions> _resourceOptions;
     private readonly IHostEnvironment _env;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly ShellSettings _shellSettings;
 
-    private PathString _pathBase;
+    private PathString? _pathBase;
 
     // Versions
     private const string CodeMirrorVersion = "5.65.7";
@@ -26,12 +28,14 @@ public sealed class ResourceManagementOptionsConfiguration
     public ResourceManagementOptionsConfiguration(
         IOptionsMonitor<ResourceOptions> resourceOptions,
         IHostEnvironment env,
-        IHttpContextAccessor httpContextAccessor
+        IHttpContextAccessor httpContextAccessor,
+        ShellSettings shellSettings
     )
     {
         _resourceOptions = resourceOptions;
         _env = env;
         _httpContextAccessor = httpContextAccessor;
+        _shellSettings = shellSettings;
     }
 
     private static ResourceManifest BuildManifest()
@@ -1250,14 +1254,6 @@ public sealed class ResourceManagementOptionsConfiguration
 
     public void Configure(ResourceManagementOptions options)
     {
-        // The options may be rebuilt outside of a request when the site settings are updated,
-        // in that case keep using the path base of the request they were first built from.
-        var httpContext = _httpContextAccessor.HttpContext;
-        if (httpContext is not null)
-        {
-            _pathBase = httpContext.Request.PathBase;
-        }
-
         var resourceOptions = _resourceOptions.CurrentValue;
 
         options.ResourceManifests.Add(BuildManifest());
@@ -1280,6 +1276,27 @@ public sealed class ResourceManagementOptionsConfiguration
         options.UseCdn = resourceOptions.UseCdn;
         options.CdnBaseUrl = resourceOptions.CdnBaseUrl;
         options.AppendVersion = resourceOptions.AppendVersion;
-        options.ContentBasePath = _pathBase.Value;
+        options.ContentBasePath = GetPathBase().Value;
+    }
+
+    private PathString GetPathBase()
+    {
+        // The options may be rebuilt outside of a request of this tenant, e.g. when another node updated them,
+        // so the path base, which may include a virtual path, is only read from the first actual request.
+        if (_pathBase is null &&
+            _httpContextAccessor.HttpContext is { } httpContext &&
+            !httpContext.Items.ContainsKey("IsBackground"))
+        {
+            _pathBase = httpContext.Request.PathBase;
+        }
+
+        if (_pathBase is not null)
+        {
+            return _pathBase.Value;
+        }
+
+        return string.IsNullOrWhiteSpace(_shellSettings.RequestUrlPrefix)
+            ? PathString.Empty
+            : new PathString("/" + _shellSettings.RequestUrlPrefix);
     }
 }

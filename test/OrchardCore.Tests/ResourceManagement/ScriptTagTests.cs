@@ -1,4 +1,3 @@
-using OrchardCore.Tests.Stubs;
 using AngleSharp;
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
@@ -8,6 +7,7 @@ using Fluid.Values;
 using OrchardCore.Liquid;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Resources.Liquid;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.ResourceManagement;
 
