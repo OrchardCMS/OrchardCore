@@ -37,7 +37,7 @@ public sealed class Startup : StartupBase
         "zh-CN",
         "zh-TW",
         "zh-Hans-CN",
-        "zh-Hant-TW"
+        "zh-Hant-TW",
     ];
 
     public Startup(IShellConfiguration shellConfiguration)
