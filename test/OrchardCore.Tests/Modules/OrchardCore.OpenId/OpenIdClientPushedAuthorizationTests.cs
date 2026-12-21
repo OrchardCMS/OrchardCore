@@ -12,17 +12,17 @@ namespace OrchardCore.Tests.Modules.OrchardCore.OpenId;
 public class OpenIdClientPushedAuthorizationTests
 {
     [Theory]
-    [InlineData(null, PushedAuthorizationBehavior.UseIfAvailable)]
-    [InlineData("UseIfAvailable", PushedAuthorizationBehavior.UseIfAvailable)]
-    [InlineData("Disable", PushedAuthorizationBehavior.Disable)]
-    [InlineData("Require", PushedAuthorizationBehavior.Require)]
-    public async Task OpenIdClientSettingsStep_SetsPushedAuthorizationBehavior(string stepValue, PushedAuthorizationBehavior expected)
+    [InlineData(null, OpenIdPushedAuthorizationBehavior.UseIfAvailable)]
+    [InlineData("UseIfAvailable", OpenIdPushedAuthorizationBehavior.UseIfAvailable)]
+    [InlineData("Disable", OpenIdPushedAuthorizationBehavior.Disable)]
+    [InlineData("Require", OpenIdPushedAuthorizationBehavior.Require)]
+    public async Task OpenIdClientSettingsStep_SetsPushedAuthorizationBehavior(string stepValue, OpenIdPushedAuthorizationBehavior expected)
     {
         // Arrange
         var settings = new OpenIdClientSettings
         {
             // Start from a value the step must overwrite, or reset to the default when the property is omitted.
-            PushedAuthorizationBehavior = PushedAuthorizationBehavior.Require,
+            PushedAuthorizationBehavior = OpenIdPushedAuthorizationBehavior.Require,
         };
 
         OpenIdClientSettings updatedSettings = null;
@@ -64,23 +64,23 @@ public class OpenIdClientPushedAuthorizationTests
     }
 
     [Theory]
-    [InlineData(PushedAuthorizationBehavior.UseIfAvailable)]
-    [InlineData(PushedAuthorizationBehavior.Disable)]
-    [InlineData(PushedAuthorizationBehavior.Require)]
-    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(PushedAuthorizationBehavior behavior)
+    [InlineData(OpenIdPushedAuthorizationBehavior.UseIfAvailable, PushedAuthorizationBehavior.UseIfAvailable)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Disable, PushedAuthorizationBehavior.Disable)]
+    [InlineData(OpenIdPushedAuthorizationBehavior.Require, PushedAuthorizationBehavior.Require)]
+    public void OpenIdClientConfiguration_BindsPushedAuthorizationBehavior(OpenIdPushedAuthorizationBehavior behavior, PushedAuthorizationBehavior expected)
     {
         var options = ConfigureOptions(behavior);
 
-        Assert.Equal(behavior, options.PushedAuthorizationBehavior);
+        Assert.Equal(expected, options.PushedAuthorizationBehavior);
     }
 
     [Fact]
     public void OpenIdClientSettings_DefaultsToUseIfAvailable()
     {
-        Assert.Equal(PushedAuthorizationBehavior.UseIfAvailable, new OpenIdClientSettings().PushedAuthorizationBehavior);
+        Assert.Equal(OpenIdPushedAuthorizationBehavior.UseIfAvailable, new OpenIdClientSettings().PushedAuthorizationBehavior);
     }
 
-    private static OpenIdConnectOptions ConfigureOptions(PushedAuthorizationBehavior behavior)
+    private static OpenIdConnectOptions ConfigureOptions(OpenIdPushedAuthorizationBehavior behavior)
     {
         var settings = new OpenIdClientSettings
         {

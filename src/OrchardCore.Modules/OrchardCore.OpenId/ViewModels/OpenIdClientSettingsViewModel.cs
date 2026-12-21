@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using OrchardCore.OpenId.Settings;
 using OrchardCore.Secrets;
 
 namespace OrchardCore.OpenId.ViewModels;
@@ -31,7 +31,7 @@ public class OpenIdClientSettingsViewModel
     public string Scopes { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
-    public PushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; }
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; }
     public bool UseCodeFlow { get; set; }
     public bool UseCodeIdTokenTokenFlow { get; set; }
     public bool UseCodeIdTokenFlow { get; set; }

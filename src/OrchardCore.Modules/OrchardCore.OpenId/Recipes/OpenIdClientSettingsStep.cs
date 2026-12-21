@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using OrchardCore.OpenId.Services;
 using OrchardCore.OpenId.Settings;
 using OrchardCore.Recipes.Models;
@@ -59,6 +58,6 @@ public sealed class OpenIdClientSettingsStepModel
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
-    public PushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = PushedAuthorizationBehavior.UseIfAvailable;
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = OpenIdPushedAuthorizationBehavior.UseIfAvailable;
     public ParameterSetting[] Parameters { get; set; }
 }

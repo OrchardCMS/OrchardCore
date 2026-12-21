@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-
 namespace OrchardCore.OpenId.Settings;
 
 public class OpenIdClientSettings
@@ -29,9 +27,9 @@ public class OpenIdClientSettings
 
     /// <summary>
     /// Gets or sets whether a pushed authorization request (PAR) is sent to the identity provider.
-    /// Defaults to <see cref="PushedAuthorizationBehavior.UseIfAvailable"/>.
+    /// Defaults to <see cref="OpenIdPushedAuthorizationBehavior.UseIfAvailable"/>.
     /// </summary>
-    public PushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = PushedAuthorizationBehavior.UseIfAvailable;
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = OpenIdPushedAuthorizationBehavior.UseIfAvailable;
 
     public ParameterSetting[] Parameters { get; set; } = [];
 }
