@@ -16,7 +16,7 @@ using OrchardCore.Modules.Manifest;
     [
         "OrchardCore.Widgets",
         "OrchardCore.Scripting",
-        "OrchardCore.Rules"
+        "OrchardCore.Rules",
     ],
     Category = "Content"
 )]

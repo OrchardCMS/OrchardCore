@@ -59,17 +59,19 @@ public class NotificationVisibilityEvaluatorTests
     public async Task FilterAsync_HiddenNotifications_AreRemovedInOrder()
     {
         var evaluator = new NotificationVisibilityEvaluator(
-            [new DelegateHandler(c =>
-            {
-                if (c.Notification.Type == "Mention" && c.Notification.ReferenceId == "secret")
+            [
+                new DelegateHandler(c =>
                 {
-                    c.Hide();
-                }
-                else if (c.Notification.ReferenceId == "limited")
-                {
-                    c.Restrict();
-                }
-            })],
+                    if (c.Notification.Type == "Mention" && c.Notification.ReferenceId == "secret")
+                    {
+                        c.Hide();
+                    }
+                    else if (c.Notification.ReferenceId == "limited")
+                    {
+                        c.Restrict();
+                    }
+                }),
+            ],
             NullLogger<NotificationVisibilityEvaluator>.Instance);
 
         var visible = await evaluator.FilterAsync(

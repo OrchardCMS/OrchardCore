@@ -25,6 +25,6 @@ public sealed class Permissions : IPermissionProvider
         {
             Name = OrchardCoreConstants.Roles.Editor,
             Permissions = [WorkflowsPermissions.ExecuteWorkflows],
-        }
+        },
     ];
 }
