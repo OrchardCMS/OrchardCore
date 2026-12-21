@@ -1,6 +1,8 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement.Workflows;
 using OrchardCore.Workflows.Abstractions.Models;
+using OrchardCore.Localization.Data;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Models;
 
@@ -8,11 +10,25 @@ namespace OrchardCore.Workflows.UserTasks.Activities;
 
 public class UserTaskEvent : EventActivity
 {
+    /// <summary>
+    /// The data localization context of the action names, which are entered by the user who designs the workflow.
+    /// </summary>
+    public const string ActionsDataLocalizationContext = "User Task Actions";
+
+    private readonly IDataLocalizer _dataLocalizer;
     protected readonly IStringLocalizer S;
 
+    [Obsolete("Use the constructor that accepts an IDataLocalizer, so that the actions are translated with Data Localization.")]
     public UserTaskEvent(IStringLocalizer<UserTaskEvent> localizer)
     {
         S = localizer;
+    }
+
+    [ActivatorUtilitiesConstructor]
+    public UserTaskEvent(IStringLocalizer<UserTaskEvent> localizer, IDataLocalizer dataLocalizer)
+    {
+        S = localizer;
+        _dataLocalizer = dataLocalizer;
     }
 
     public override string Name => nameof(UserTaskEvent);
@@ -39,7 +55,24 @@ public class UserTaskEvent : EventActivity
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {
-        return Actions.Select(x => Outcome(S[x]));
+        return Actions.Select(action => Outcome(new LocalizedString(action, _dataLocalizer is null ? action : GetActionDisplayText(_dataLocalizer, action))));
+    }
+
+    /// <summary>
+    /// Returns the display text of an action, translated with Data Localization.
+    /// </summary>
+    /// <param name="dataLocalizer">The data localizer.</param>
+    /// <param name="action">The name of the action, as entered by the user who designs the workflow.</param>
+    public static string GetActionDisplayText(IDataLocalizer dataLocalizer, string action)
+    {
+        ArgumentNullException.ThrowIfNull(dataLocalizer);
+
+        if (string.IsNullOrEmpty(action))
+        {
+            return action;
+        }
+
+        return dataLocalizer[action, ActionsDataLocalizationContext].Value;
     }
 
     public override ActivityExecutionResult Resume(WorkflowExecutionContext workflowContext, ActivityContext activityContext)

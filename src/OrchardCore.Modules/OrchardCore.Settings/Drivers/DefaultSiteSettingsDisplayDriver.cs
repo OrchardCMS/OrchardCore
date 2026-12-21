@@ -60,14 +60,26 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
         site.SiteName = model.SiteName;
         site.PageTitleFormat = model.PageTitleFormat;
-        site.BaseUrl = model.BaseUrl;
         site.TimeZoneId = model.TimeZone;
         site.PageSize = model.PageSize.Value;
         site.UseCdn = model.UseCdn;
-        site.CdnBaseUrl = model.CdnBaseUrl;
         site.ResourceDebugMode = model.ResourceDebugMode;
         site.AppendVersion = model.AppendVersion;
         site.CacheMode = model.CacheMode;
+
+        site.BaseUrl = UpdateBaseUrl(
+            context,
+            model.BaseUrl,
+            site.BaseUrl,
+            nameof(model.BaseUrl),
+            S["The base URL must be a fully qualified URL."]);
+
+        site.CdnBaseUrl = UpdateBaseUrl(
+            context,
+            model.CdnBaseUrl,
+            site.CdnBaseUrl,
+            nameof(model.CdnBaseUrl),
+            S["The CDN base URL must be a fully qualified URL."]);
 
         if (model.PageSize.Value < 1)
         {
@@ -77,11 +89,6 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         if (site.MaxPageSize > 0 && model.PageSize.Value > site.MaxPageSize)
         {
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.PageSize), S["The page size must be less than or equal to {0}.", site.MaxPageSize]);
-        }
-
-        if (!string.IsNullOrEmpty(site.BaseUrl) && !Uri.TryCreate(site.BaseUrl, UriKind.Absolute, out _))
-        {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.BaseUrl), S["The Base url must be a fully qualified URL."]);
         }
 
         _shellReleaseManager.RequestRelease();
@@ -105,4 +112,28 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
 
     private static bool IsGeneralGroup(BuildEditorContext context)
         => context.GroupId.Equals(GroupId, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Returns the base URL to store: <see langword="null"/> when <paramref name="value"/> is empty, so that it can be
+    /// cleared, the trimmed value when it is a valid base URL, otherwise <paramref name="currentValue"/>, after adding a
+    /// model error.
+    /// </summary>
+    private string UpdateBaseUrl(UpdateEditorContext context, string value, string currentValue, string propertyName, LocalizedString errorMessage)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        value = value.Trim();
+
+        if (SiteUrlValidator.IsValidBaseUrl(value))
+        {
+            return value;
+        }
+
+        context.Updater.ModelState.AddModelError(Prefix, propertyName, errorMessage);
+
+        return currentValue;
+    }
 }
