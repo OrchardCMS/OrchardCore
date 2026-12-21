@@ -15,8 +15,8 @@
     ImageSharp validates a Six Labors license at build time, in the projects referencing it directly.
     The sixlabors.lic file next to this project is an assembly-scoped community license issued for
     the OrchardCore.Media.ImageSharp assembly only, which is why this project must keep its name and
-    stay the only one referencing the Six Labors packages, and the only one using their APIs. The
-    projects referencing this one get ImageSharp transitively and don't need a license.
+    stay the only one referencing the Six Labors packages, and the only one, besides tests, using
+    their APIs. The projects referencing this one get ImageSharp transitively and don't need a license.
   -->
 
   <ItemGroup>
