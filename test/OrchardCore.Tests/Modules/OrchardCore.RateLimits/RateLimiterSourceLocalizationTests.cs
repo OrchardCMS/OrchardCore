@@ -21,7 +21,7 @@ public class RateLimiterSourceLocalizationTests
         await TenantLocalizationTestHelper.WritePoFileAsync(
             context,
             "fr",
-            ("OrchardCore.RateLimits.Services.FixedWindowRateLimiterSource", "Fixed window", "Fenêtre fixe"),
+            ("OrchardCore.RateLimits.Services.FixedWindowRateLimiterSource", "Fixed window", "FenÃªtre fixe"),
             ("OrchardCore.RateLimits.Services.TokenBucketRateLimiterSource", "Token bucket", "Seau de jetons"));
 
         await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.RateLimits");
@@ -41,10 +41,10 @@ public class RateLimiterSourceLocalizationTests
         var frenchAgain = await TenantLocalizationTestHelper.GetPageAsync(context, $"Admin/RateLimits/Edit/{policy.PolicyId}", "fr");
 
         // Assert. The same singleton sources render in both cultures, so a translation frozen by the first request fails.
-        Assert.Contains("Fenêtre fixe", french.Body.TextContent);
+        Assert.Contains("FenÃªtre fixe", french.Body.TextContent);
         Assert.Contains("Seau de jetons", french.Body.TextContent);
         Assert.Contains("Fixed window", english.Body.TextContent);
-        Assert.DoesNotContain("Fenêtre fixe", english.Body.TextContent);
-        Assert.Contains("Fenêtre fixe", frenchAgain.Body.TextContent);
+        Assert.DoesNotContain("FenÃªtre fixe", english.Body.TextContent);
+        Assert.Contains("FenÃªtre fixe", frenchAgain.Body.TextContent);
     }
 }
