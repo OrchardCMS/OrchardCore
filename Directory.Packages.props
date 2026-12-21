@@ -68,7 +68,7 @@
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
-    <PackageVersion Include="OrchardCore.Translations.All" Version="[4.0.0-preview-20145]" />
+    <PackageVersion Include="OrchardCore.Translations.All" Version="[4.0.0-preview-20146]" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
     <PackageVersion Include="Scalar.AspNetCore" Version="3.5.2" />
     <PackageVersion Include="Shortcodes" Version="1.4.0" />
