@@ -11,6 +11,8 @@ namespace OrchardCore.ContentLocalization.Services;
 
 internal sealed class LocalizationSetGroupingProvider : IContentsAdminListGroupingProvider
 {
+    private const string NotLocalizedKey = "none";
+
     private readonly IStringLocalizer S;
 
     public LocalizationSetGroupingProvider(IStringLocalizer<LocalizationSetGroupingProvider> localizer)
@@ -28,21 +30,28 @@ internal sealed class LocalizationSetGroupingProvider : IContentsAdminListGroupi
     public Task<IReadOnlyList<AdminListGroup>> GroupAsync(IEnumerable source, CancellationToken cancellationToken = default)
         => Task.FromResult<IReadOnlyList<AdminListGroup>>(source.Cast<ContentItem>()
             .GroupBy(GetKey, StringComparer.Ordinal)
-            .Select(group =>
+            .Select(group => new AdminListGroup
             {
-                var title = group.First().DisplayText;
-
-                return new AdminListGroup
-                {
-                    Key = group.Key,
-                    Title = string.IsNullOrEmpty(title) ? S["Untitled"].Value : title,
-                    Source = group.ToArray(),
-                };
+                Key = group.Key,
+                Title = GetTitle(group),
+                Source = group.ToArray(),
             }).ToArray());
 
-    // An item that isn't localized is a group of its own.
+    private string GetTitle(IGrouping<string, ContentItem> group)
+    {
+        if (group.Key == NotLocalizedKey)
+        {
+            return S["Not localized"].Value;
+        }
+
+        var title = group.First().DisplayText;
+
+        return string.IsNullOrEmpty(title) ? S["Untitled"].Value : title;
+    }
+
+    // The items that aren't localized share a group, and are contiguous as their index records have no localization set.
     private static string GetKey(ContentItem item)
         => item.TryGet<LocalizationPart>(out var part) && !string.IsNullOrEmpty(part.LocalizationSet)
             ? $"set:{part.LocalizationSet}"
-            : $"item:{item.ContentItemVersionId ?? item.ContentItemId}";
+            : NotLocalizedKey;
 }

@@ -8,9 +8,9 @@ Attach this part to a content type to manage multiple localized versions of a co
 
 ## Admin list grouping
 
-This feature registers **Localization set** (`groupBy=LocalizationSet`) for the `Contents` [admin list](../Admin/README.md#grouping-admin-list-rows). Only rows matching the current content filters are grouped; related translations outside those filters are not added. Items without a localization set remain separate singleton groups.
+This feature registers **Localization set** (`groupBy=LocalizationSet`) for the `Contents` [admin list](../Admin/README.md#grouping-admin-list-rows). Only rows matching the current content filters are grouped; related translations outside those filters are not added. Items without a localization set share one **Not localized** group.
 
-Groups are ordered by localization set, and the items of a set by the selected sort. A heading shows the display text of the first item of the group on the page, or **Untitled**. `LocalizationSetIndex` has a record for every content item version, with a null `LocalizationSet` when the item isn't localized, independently of the active-version `LocalizedContentItemIndex`. The migration creates this index, and the records of existing content items are added when the feature is enabled or the migration runs.
+Groups are ordered by localization set, with the **Not localized** group first or last depending on the database, and the items of a set by the selected sort. The heading of a set shows the display text of the first item of the group on the page, or **Untitled**. `LocalizationSetIndex` has a record for every content item version, with a null `LocalizationSet` when the item isn't localized, independently of the active-version `LocalizedContentItemIndex`. The migration creates this index, and the records of existing content items are added when the feature is enabled or the migration runs.
 
 The grouping provider joins this index to the filtered content query and orders it by localization set, so translations are contiguous across pages and only the items of the requested page are loaded.
 

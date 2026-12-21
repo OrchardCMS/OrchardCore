@@ -73,7 +73,7 @@ public sealed class ContentGroupingTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task GroupAsync_LocalizationSets_GroupsTranslationsAndKeepsOtherItemsApart()
+    public async Task GroupAsync_LocalizationSets_GroupsTranslationsAndOtherItemsTogether()
     {
         await SaveAsync(("english", "shared", "en"), ("french", "shared", "fr"), ("plain", null, null), ("other-plain", null, null));
 
@@ -85,9 +85,9 @@ public sealed class ContentGroupingTests : IAsyncLifetime
             .ListAsync(TestContext.Current.CancellationToken);
         var groups = await provider.GroupAsync(items, TestContext.Current.CancellationToken);
 
-        Assert.Equal(["other-plain", "plain", "english"], groups.Select(group => group.Title));
-        Assert.Equal([1, 1, 2], groups.Select(group => group.Source.Cast<ContentItem>().Count()));
-        Assert.Equal(3, groups.Select(group => group.Key).Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(["Not localized", "english"], groups.Select(group => group.Title));
+        Assert.Equal([2, 2], groups.Select(group => group.Source.Cast<ContentItem>().Count()));
+        Assert.Equal(2, groups.Select(group => group.Key).Distinct(StringComparer.Ordinal).Count());
     }
 
     [Theory]

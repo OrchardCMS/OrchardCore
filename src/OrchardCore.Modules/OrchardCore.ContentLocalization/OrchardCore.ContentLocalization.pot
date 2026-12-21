@@ -85,6 +85,11 @@ msgstr ""
 
 #: Services/LocalizationSetGroupingProvider.cs
 msgctxt "OrchardCore.ContentLocalization.Services.LocalizationSetGroupingProvider"
+msgid "Not localized"
+msgstr ""
+
+#: Services/LocalizationSetGroupingProvider.cs
+msgctxt "OrchardCore.ContentLocalization.Services.LocalizationSetGroupingProvider"
 msgid "Untitled"
 msgstr ""
 

@@ -77,7 +77,7 @@ In **Content → Content Items**, use the **Culture** drop-down to show the item
 2. Click **Group** above the rows.
 3. Choose **Localization set**.
 
-Translations of the same item appear together under the title of one of them. Items without a localization set appear in their own groups. Existing filters still apply: choose **All cultures** to see translations in every culture rather than only the selected culture.
+Translations of the same item appear together under the title of one of them. Items that aren't localized appear together under **Not localized**. Existing filters still apply: choose **All cultures** to see translations in every culture rather than only the selected culture.
 
 A group can span pages, with its heading repeated. Choose **None** to return to the ordinary list.
 
