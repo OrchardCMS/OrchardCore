@@ -155,12 +155,6 @@ msgstr ""
 #. Card name.
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
-msgid "Package"
-msgstr ""
-
-#. Card name.
-#: DeploymentLocalizationSources.cs
-msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Recipe"
 msgstr ""
 

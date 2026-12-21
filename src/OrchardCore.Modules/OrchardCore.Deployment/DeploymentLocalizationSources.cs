@@ -30,10 +30,6 @@ internal static class DeploymentLocalizationSources
     public static readonly LocalizationSource Recipe = LocalizationSource.Create("Recipe", typeof(DeploymentLocalizationSources),
         note: "Card name.");
 
-    /// <summary>The "Package" card name.</summary>
-    public static readonly LocalizationSource Package = LocalizationSource.Create("Package", typeof(DeploymentLocalizationSources),
-        note: "Card name.");
-
     /// <summary>The "File" card name.</summary>
     public static readonly LocalizationSource File = LocalizationSource.Create("File", typeof(DeploymentLocalizationSources),
         note: "Card name.");

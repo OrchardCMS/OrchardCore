@@ -174,6 +174,15 @@ public sealed class ImportController : Controller
             }
             else
             {
+                var json = await System.IO.File.ReadAllTextAsync(tempArchiveName, HttpContext.RequestAborted);
+
+                if (!json.IsJson(JOptions.Document))
+                {
+                    ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["The recipe is written in an incorrect JSON format."]);
+
+                    return false;
+                }
+
                 System.IO.File.Move(tempArchiveName, Path.Combine(tempArchiveFolder, "Recipe.json"));
             }
 

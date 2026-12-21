@@ -208,6 +208,26 @@ public sealed class ImportControllerTests : IDisposable
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Once);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData("{invalid-json")]
+    public async Task Index_Post_File_InvalidJsonFile_ReturnsViewWithModelError(string json)
+    {
+        await using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var model = new ImportViewModel
+        {
+            Source = ImportSource.File,
+            ImportedPackage = CreateFormFile(stream, "custom.json", "application/json"),
+        };
+
+        var result = await _controller.Index(model);
+
+        Assert.IsType<ViewResult>(result);
+        Assert.False(_controller.ModelState.IsValid);
+        Assert.Contains(nameof(ImportViewModel.ImportedPackage), _controller.ModelState.Keys);
+        _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
+    }
+
     [Fact]
     public async Task Index_Post_File_ValidZipFile_ExtractsAndImportsPackage()
     {
