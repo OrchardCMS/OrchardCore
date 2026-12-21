@@ -54,6 +54,30 @@ public class DefaultOptionsUpdateNotifierTests
     }
 
     [Fact]
+    public async Task RequestUpdate_OptionsThatCannotBeRebuilt_StillUpdatesOthersAndNotifiesOtherInstances()
+    {
+        var harness = new NotifierHarness
+        {
+            FailingKey = OptionsUpdateSignal.GetKey(typeof(FirstOptions), string.Empty),
+        };
+
+        await harness.RunAsync(notifier =>
+        {
+            notifier
+                .RequestUpdate<FirstOptions>()
+                .RequestUpdate<SecondOptions>();
+        });
+
+        Assert.Equal(
+        [
+            OptionsUpdateSignal.GetKey(typeof(FirstOptions), string.Empty),
+            OptionsUpdateSignal.GetKey(typeof(SecondOptions), string.Empty),
+        ], harness.SignaledKeys);
+
+        Assert.Equal([ShellSettings.DefaultShellName], harness.UpdatedTenants);
+    }
+
+    [Fact]
     public async Task RequestUpdate_CommitNotSucceeded_DoesNotSignal()
     {
         var harness = new NotifierHarness { CommitSucceeds = false };
@@ -83,6 +107,8 @@ public class DefaultOptionsUpdateNotifierTests
     {
         public bool CommitSucceeds { get; set; } = true;
 
+        public string FailingKey { get; set; }
+
         public List<string> SignaledKeys { get; } = [];
 
         public List<string> UpdatedTenants { get; } = [];
@@ -100,7 +126,9 @@ public class DefaultOptionsUpdateNotifierTests
             signal
                 .Setup(signal => signal.SignalTokenAsync(It.IsAny<string>()))
                 .Callback<string>(SignaledKeys.Add)
-                .Returns(Task.CompletedTask);
+                .Returns<string>(key => key == FailingKey
+                    ? Task.FromException(new AggregateException())
+                    : Task.CompletedTask);
 
             var shellHost = new Mock<IShellHost>();
             shellHost

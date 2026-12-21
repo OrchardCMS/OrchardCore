@@ -56,6 +56,40 @@ public class DistributedOptionsSyncTests
         }
     }
 
+    [Fact]
+    public async Task OptionsUpdated_OnAnotherInstanceBeforeLocalUpdate_RefreshesOptionsOfBothInstances()
+    {
+        var distributedCache = new SharedDistributedCache();
+
+        var origin = new Instance(distributedCache, TimeSpan.Zero);
+        var other = new Instance(distributedCache, TimeSpan.Zero);
+
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+
+        var originVersion = origin.Monitor.CurrentValue.Version;
+        var otherVersion = other.Monitor.CurrentValue.Version;
+
+        // The other instance updates its own options before it could sync the update of the first instance.
+        await origin.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
+        await other.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
+
+        await origin.HostedService.StartAsync(cts.Token);
+        await other.HostedService.StartAsync(cts.Token);
+
+        try
+        {
+            while (origin.Monitor.CurrentValue.Version == originVersion || other.Monitor.CurrentValue.Version == otherVersion)
+            {
+                await Task.Delay(100, cts.Token);
+            }
+        }
+        finally
+        {
+            await origin.HostedService.StopAsync(CancellationToken.None);
+            await other.HostedService.StopAsync(CancellationToken.None);
+        }
+    }
+
     private sealed class Instance
     {
         public Instance(IDistributedCache distributedCache, TimeSpan synchronizationLatency)
@@ -101,8 +135,7 @@ public class DistributedOptionsSyncTests
 
             var distributedServices = new ServiceCollection()
                 .AddSingleton<DistributedShellMarkerService>()
-                .AddSingleton(distributedCache)
-                .BuildServiceProvider();
+                .AddSingleton(distributedCache);
 
             var shellContextFactory = new Mock<IShellContextFactory>();
             shellContextFactory
@@ -110,7 +143,8 @@ public class DistributedOptionsSyncTests
                 .ReturnsAsync(() => new ShellContext
                 {
                     Settings = defaultContext.Settings,
-                    ServiceProvider = distributedServices,
+                    // Each context disposes its own service provider.
+                    ServiceProvider = distributedServices.BuildServiceProvider(),
                 });
 
             ShellOptionsEvents = new ShellOptionsEvents();
