@@ -13,7 +13,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Deployment.AdminMenu"
-msgid "Import"
+msgid "JSON import"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Deployment.AdminMenu"
+msgid "Package import"
 msgstr ""
 
 #: AdminMenu.cs
@@ -63,7 +68,7 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Invalid import source."
+msgid "Deployment package imported."
 msgstr ""
 
 #: Controllers/ImportController.cs
@@ -78,7 +83,7 @@ msgstr ""
 
 #: Controllers/ImportController.cs
 msgctxt "OrchardCore.Deployment.Controllers.ImportController"
-msgid "Recipe imported successfully."
+msgid "Recipe imported successfully!"
 msgstr ""
 
 #. Format arguments: {0}: string.Join(' ', e.StepResult?.Errors ?? [])
@@ -150,6 +155,12 @@ msgstr ""
 #: DeploymentLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
 msgid "Metadata"
+msgstr ""
+
+#. Card name.
+#: DeploymentLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.DeploymentLocalizationSources"
+msgid "Package"
 msgstr ""
 
 #. Card name.
@@ -322,38 +333,28 @@ msgctxt "OrchardCore.Deployment.Views.Import.Index"
 msgid "Import"
 msgstr ""
 
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
-msgid "Import source"
+#: Views/Import/Index.cshtml
+msgctxt "OrchardCore.Deployment.Views.Import.Index"
+msgid "Import deployment package"
 msgstr ""
 
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
+#: Views/Import/Json.cshtml
+msgctxt "OrchardCore.Deployment.Views.Import.Json"
+msgid "Import"
+msgstr ""
+
+#: Views/Import/Json.cshtml
+msgctxt "OrchardCore.Deployment.Views.Import.Json"
+msgid "JSON import"
+msgstr ""
+
+#: Views/ImportJsonRecipe.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Views.ImportJsonRecipe.Edit"
 msgid "JSON"
 msgstr ""
 
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
-msgid "JSON recipe"
-msgstr ""
-
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
-msgid "Paste the JSON recipe to import."
-msgstr ""
-
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
-msgid "Recipe file"
-msgstr ""
-
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
-msgid "Select a .zip deployment package or .json recipe file."
-msgstr ""
-
-#: Views/ImportForm.Edit.cshtml
-msgctxt "OrchardCore.Deployment.Views.ImportForm.Edit"
+#: Views/ImportPackageFile.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Views.ImportPackageFile.Edit"
 msgid "Select a file"
 msgstr ""
 

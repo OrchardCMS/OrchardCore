@@ -14,7 +14,7 @@ Import and export moves content and configuration from one site to another: from
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Deployments → Plans** and **Import**; **Settings → Deployment targets** |
+| **Menu** | **Tools → Deployments → Plans**, **Package import** and **JSON import**; **Settings → Deployment targets** |
 | **Permission** | *Manage deployment plans* and *Export Data*, both, to open **Plans**, create and change plans and run them. *Import Data* to import. Administrators have them by default. |
 | **Feature** | **Deployment** (`OrchardCore.Deployment`) |
 
@@ -122,15 +122,27 @@ Your browser downloads a `.zip` file named after the plan. It contains `Recipe.j
 
 In **Tools → Deployments → Plans**, each row has **Manage steps**, **Edit** (to rename the plan) and **Delete**. Type in **Search** to filter the list. To delete several plans, tick them and choose **Delete** in the **Actions** menu above the list.
 
-## Import
+## Import a package
 
-1. Open **Tools → Deployments → Import** on the site that receives the data.
-2. Under **Import source**, choose one of the options:
-   - **JSON recipe** (selected by default): paste the recipe JSON into **JSON**. It is required.
-   - **Recipe file**: under **Select a file**, choose a `.zip` deployment package or a single `.json` recipe file. It is required.
+![The Package Import screen](images/package-import.webp)
+
+1. Open **Tools → Deployments → Package import** on the site that receives the data.
+2. Click **Select a file** and choose the `.zip` package, or a single `.json` recipe file.
 3. Click **Import**.
 
-You see *Recipe imported successfully.* when it worked. If the JSON isn't valid, you see *The recipe is written in an incorrect JSON format.* and nothing is imported. If a step fails, you see *The import failed with the following errors: ...*. A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All features** step.
+You see *Deployment package imported.* when it worked. If a `.json` file isn't valid JSON, you see *The recipe is written in an incorrect JSON format.* and nothing is imported. If a step fails, you see *The import failed with the following errors: ...*. A step that needs a feature that isn't turned on in this site is skipped without a message, so turn on the same features as the source site first, or include the **All features** step.
+
+## Import JSON
+
+![The JSON Import screen](images/json-import.webp)
+
+To import a recipe without a file, for example steps a developer sent you:
+
+1. Open **Tools → Deployments → JSON import**.
+2. Paste the recipe into **JSON**. It is required.
+3. Click **Import**.
+
+You see *Recipe imported successfully!*. If the text isn't valid JSON, you see *The recipe is written in an incorrect JSON format.* and nothing is imported. If a step fails, you see *The import failed with the following errors: ...*. The page keeps the text you pasted, so you can correct it and import again.
 
 ## Export content items from the content list
 

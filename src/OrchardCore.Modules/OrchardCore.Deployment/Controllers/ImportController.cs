@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
@@ -29,7 +28,8 @@ public sealed class ImportController : Controller
     private readonly ILogger _logger;
     private readonly FileCreationService _fileCreationService;
     private readonly ITempDirectoryProvider _tempDirectoryProvider;
-    private readonly IDisplayManager<ImportViewModel> _displayManager;
+    private readonly IDisplayManager<ImportPackageViewModel> _packageDisplayManager;
+    private readonly IDisplayManager<ImportJsonViewModel> _jsonDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
@@ -40,18 +40,21 @@ public sealed class ImportController : Controller
         IAuthorizationService authorizationService,
         FileCreationService fileCreationService,
         ITempDirectoryProvider tempDirectoryProvider,
-        IDisplayManager<ImportViewModel> displayManager,
+        IDisplayManager<ImportPackageViewModel> packageDisplayManager,
+        IDisplayManager<ImportJsonViewModel> jsonDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         ILogger<ImportController> logger,
         IHtmlLocalizer<ImportController> htmlLocalizer,
-        IStringLocalizer<ImportController> stringLocalizer)
+        IStringLocalizer<ImportController> stringLocalizer
+    )
     {
         _deploymentManager = deploymentManager;
         _authorizationService = authorizationService;
         _fileCreationService = fileCreationService;
         _tempDirectoryProvider = tempDirectoryProvider;
-        _displayManager = displayManager;
+        _packageDisplayManager = packageDisplayManager;
+        _jsonDisplayManager = jsonDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _logger = logger;
@@ -66,79 +69,95 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
-        var model = new ImportViewModel();
+        var model = new ImportPackageViewModel();
 
-        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+        model.Editor = await _packageDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         return View(model);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Index(ImportViewModel model)
+    public async Task<IActionResult> Index(ImportPackageViewModel model)
     {
         if (!await _authorizationService.AuthorizeAsync(User, DeploymentPermissions.Import))
         {
             return Forbid();
         }
 
-        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+        model.Editor = await _packageDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
-        if (ModelState.GetFieldValidationState(nameof(model.Source)) != ModelValidationState.Invalid)
+        ValidateUploadedFile(model.ImportedPackage);
+
+        if (ModelState.IsValid && await ExecuteImportAsync(
+            folder => PrepareFilePackageAsync(model.ImportedPackage, folder),
+            nameof(model.ImportedPackage)))
         {
-            if (model.Source == ImportSource.File)
-            {
-                ValidateUploadedFile(model.ImportedPackage);
+            await _notifier.SuccessAsync(H["Deployment package imported."]);
 
-                if (ModelState.IsValid && await ExecuteImportAsync(
-                    folder => PrepareFilePackageAsync(model.ImportedPackage, folder),
-                    nameof(model.ImportedPackage)))
-                {
-                    return RedirectToAction(nameof(Index));
-                }
-            }
-            else if (model.Source == ImportSource.Json)
-            {
-                if (string.IsNullOrWhiteSpace(model.Json) || !model.Json.IsJson(JOptions.Document))
-                {
-                    ModelState.AddModelError(nameof(model.Json), S["The recipe is written in an incorrect JSON format."]);
-                }
-
-                if (ModelState.IsValid && await ExecuteImportAsync(
-                    async folder =>
-                    {
-                        await System.IO.File.WriteAllTextAsync(Path.Combine(folder, "Recipe.json"), model.Json, HttpContext.RequestAborted);
-                        return true;
-                    },
-                    nameof(model.Json)))
-                {
-                    return RedirectToAction(nameof(Index));
-                }
-            }
-            else
-            {
-                ModelState.AddModelError(nameof(model.Source), S["Invalid import source."]);
-            }
+            return RedirectToAction(nameof(Index));
         }
 
         return View(model);
     }
 
-    [HttpGet]
-    public IActionResult Json()
-        => RedirectToAction(nameof(Index));
+    public async Task<IActionResult> Json()
+    {
+        if (!await _authorizationService.AuthorizeAsync(User, DeploymentPermissions.Import))
+        {
+            return Forbid();
+        }
+
+        var model = new ImportJsonViewModel();
+
+        model.Editor = await _jsonDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Json(ImportJsonViewModel model)
+    {
+        if (!await _authorizationService.AuthorizeAsync(User, DeploymentPermissions.Import))
+        {
+            return Forbid();
+        }
+
+        model.Editor = await _jsonDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        if (!model.Json.IsJson(JOptions.Document))
+        {
+            ModelState.AddModelError(nameof(model.Json), S["The recipe is written in an incorrect JSON format."]);
+        }
+
+        if (ModelState.IsValid && await ExecuteImportAsync(
+            async folder =>
+            {
+                await System.IO.File.WriteAllTextAsync(Path.Combine(folder, "Recipe.json"), model.Json, HttpContext.RequestAborted);
+
+                return true;
+            },
+            nameof(model.Json)))
+        {
+            await _notifier.SuccessAsync(H["Recipe imported successfully!"]);
+
+            return RedirectToAction(nameof(Json));
+        }
+
+        return View(model);
+    }
 
     private void ValidateUploadedFile(IFormFile importedPackage)
     {
         if (importedPackage is null)
         {
-            ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["Please add a file to import."]);
+            ModelState.AddModelError(nameof(ImportPackageViewModel.ImportedPackage), S["Please add a file to import."]);
             return;
         }
 
         if (!importedPackage.FileName.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) &&
             !importedPackage.FileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
         {
-            ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["Only zip or JSON files are supported."]);
+            ModelState.AddModelError(nameof(ImportPackageViewModel.ImportedPackage), S["Only zip or JSON files are supported."]);
         }
     }
 
@@ -157,7 +176,7 @@ public sealed class ImportController : Controller
             if (!fileCreatingResult.Succeeded)
             {
                 ModelState.AddModelError(
-                    nameof(ImportViewModel.ImportedPackage),
+                    nameof(ImportPackageViewModel.ImportedPackage),
                     fileCreatingResult.ErrorMessage ?? S["The uploaded file '{0}' was rejected.", importedPackage.FileName]);
 
                 return false;
@@ -178,7 +197,7 @@ public sealed class ImportController : Controller
 
                 if (!json.IsJson(JOptions.Document))
                 {
-                    ModelState.AddModelError(nameof(ImportViewModel.ImportedPackage), S["The recipe is written in an incorrect JSON format."]);
+                    ModelState.AddModelError(nameof(ImportPackageViewModel.ImportedPackage), S["The recipe is written in an incorrect JSON format."]);
 
                     return false;
                 }
@@ -210,7 +229,6 @@ public sealed class ImportController : Controller
 
             using var fileProvider = new PhysicalFileProvider(tempArchiveFolder);
             await _deploymentManager.ImportDeploymentPackageAsync(fileProvider);
-            await _notifier.SuccessAsync(H["Recipe imported successfully."]);
 
             return true;
         }

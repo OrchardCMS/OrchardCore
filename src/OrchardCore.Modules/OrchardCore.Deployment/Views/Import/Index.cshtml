@@ -1,10 +1,8 @@
-@model ImportViewModel
+@model ImportPackageViewModel
 
 <zone Name="Title">
-    <breadcrumb name="DeploymentImport" title="@T["Import"]" />
+    <breadcrumb name="DeploymentImport" title="@T["Import deployment package"]" />
 </zone>
-
-<style asp-name="codemirror"></style>
 
 @Html.ValidationSummary()
 
@@ -15,5 +13,3 @@
         <button class="btn btn-primary import" type="submit">@T["Import"]</button>
     </div>
 </form>
-
-<script asp-name="deployment-import" at="Foot"></script>

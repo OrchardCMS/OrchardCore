@@ -24,7 +24,8 @@ public sealed class ImportControllerTests : IDisposable
 {
     private readonly Mock<IDeploymentManager> _deploymentManager = new();
     private readonly Mock<IAuthorizationService> _authorization = new();
-    private readonly Mock<IDisplayManager<ImportViewModel>> _displayManager = new();
+    private readonly Mock<IDisplayManager<ImportPackageViewModel>> _packageDisplayManager = new();
+    private readonly Mock<IDisplayManager<ImportJsonViewModel>> _jsonDisplayManager = new();
     private readonly Mock<INotifier> _notifier = new();
     private readonly TestTempDirectoryProvider _tempDirectoryProvider = new();
     private readonly ImportController _controller;
@@ -35,12 +36,20 @@ public sealed class ImportControllerTests : IDisposable
             .Setup(a => a.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync(AuthorizationResult.Success());
 
-        _displayManager
-            .Setup(d => d.BuildEditorAsync(It.IsAny<ImportViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
+        _packageDisplayManager
+            .Setup(d => d.BuildEditorAsync(It.IsAny<ImportPackageViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
             .ReturnsAsync(Mock.Of<IShape>());
 
-        _displayManager
-            .Setup(d => d.UpdateEditorAsync(It.IsAny<ImportViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
+        _packageDisplayManager
+            .Setup(d => d.UpdateEditorAsync(It.IsAny<ImportPackageViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(Mock.Of<IShape>());
+
+        _jsonDisplayManager
+            .Setup(d => d.BuildEditorAsync(It.IsAny<ImportJsonViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
+            .ReturnsAsync(Mock.Of<IShape>());
+
+        _jsonDisplayManager
+            .Setup(d => d.UpdateEditorAsync(It.IsAny<ImportJsonViewModel>(), It.IsAny<IUpdateModel>(), It.IsAny<bool>(), It.IsAny<string>(), It.IsAny<string>()))
             .ReturnsAsync(Mock.Of<IShape>());
 
         _controller = CreateController();
@@ -64,23 +73,23 @@ public sealed class ImportControllerTests : IDisposable
     }
 
     [Fact]
-    public async Task Index_Get_DefaultsToJsonSource()
+    public async Task Json_Get_ReturnsViewWithEditor()
     {
-        var result = await _controller.Index();
+        var result = await _controller.Json();
 
         var viewResult = Assert.IsType<ViewResult>(result);
-        var model = Assert.IsType<ImportViewModel>(viewResult.Model);
-        Assert.Equal(ImportSource.Json, model.Source);
+        var model = Assert.IsType<ImportJsonViewModel>(viewResult.Model);
         Assert.NotNull(model.Editor);
     }
 
     [Fact]
-    public void Json_Get_RedirectsToIndex()
+    public async Task Index_Get_ReturnsViewWithEditor()
     {
-        var result = _controller.Json();
+        var result = await _controller.Index();
 
-        var redirectResult = Assert.IsType<RedirectToActionResult>(result);
-        Assert.Equal(nameof(ImportController.Index), redirectResult.ActionName);
+        var viewResult = Assert.IsType<ViewResult>(result);
+        var model = Assert.IsType<ImportPackageViewModel>(viewResult.Model);
+        Assert.NotNull(model.Editor);
     }
 
     [Theory]
@@ -88,25 +97,24 @@ public sealed class ImportControllerTests : IDisposable
     [InlineData("")]
     [InlineData("   ")]
     [InlineData("{invalid-json")]
-    public async Task Index_Post_InvalidJson_ReturnsViewWithModelError(string json)
+    public async Task Json_Post_InvalidJson_ReturnsViewWithModelError(string json)
     {
-        var model = new ImportViewModel
+        var model = new ImportJsonViewModel
         {
-            Source = ImportSource.Json,
             Json = json,
         };
 
-        var result = await _controller.Index(model);
+        var result = await _controller.Json(model);
 
         var viewResult = Assert.IsType<ViewResult>(result);
         Assert.Same(model, viewResult.Model);
         Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.Json), _controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportJsonViewModel.Json), _controller.ModelState.Keys);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
     }
 
     [Fact]
-    public async Task Index_Post_ValidJson_ImportsRecipeAndRedirects()
+    public async Task Json_Post_ValidJson_ImportsRecipeAndRedirects()
     {
         var recipeExistsDuringImport = false;
         _deploymentManager
@@ -114,47 +122,44 @@ public sealed class ImportControllerTests : IDisposable
             .Callback<IFileProvider>(fp => recipeExistsDuringImport = fp.GetFileInfo("Recipe.json").Exists)
             .Returns(Task.CompletedTask);
 
-        var model = new ImportViewModel
+        var model = new ImportJsonViewModel
         {
-            Source = ImportSource.Json,
             Json = """{"steps":[]}""",
         };
 
-        var result = await _controller.Index(model);
+        var result = await _controller.Json(model);
 
         var redirectResult = Assert.IsType<RedirectToActionResult>(result);
-        Assert.Equal(nameof(ImportController.Index), redirectResult.ActionName);
+        Assert.Equal(nameof(ImportController.Json), redirectResult.ActionName);
         Assert.True(recipeExistsDuringImport);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Once);
         _notifier.Verify(n => n.AddAsync(NotifyType.Success, It.IsAny<LocalizedHtmlString>()), Times.Once);
     }
 
     [Fact]
-    public async Task Index_Post_Json_RecipeExecutionException_ReturnsViewWithModelError()
+    public async Task Json_Post_RecipeExecutionException_ReturnsViewWithModelError()
     {
         _deploymentManager
             .Setup(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()))
             .ThrowsAsync(new RecipeExecutionException(new RecipeStepResult { StepName = "test", IsSuccessful = false, Errors = ["Step failed"] }));
 
-        var model = new ImportViewModel
+        var model = new ImportJsonViewModel
         {
-            Source = ImportSource.Json,
             Json = """{"steps":[]}""",
         };
 
-        var result = await _controller.Index(model);
+        var result = await _controller.Json(model);
 
         Assert.IsType<ViewResult>(result);
         Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.Json), _controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportJsonViewModel.Json), _controller.ModelState.Keys);
     }
 
     [Fact]
-    public async Task Index_Post_File_MissingFile_ReturnsViewWithModelError()
+    public async Task Index_Post_MissingFile_ReturnsViewWithModelError()
     {
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = null,
         };
 
@@ -162,17 +167,16 @@ public sealed class ImportControllerTests : IDisposable
 
         Assert.IsType<ViewResult>(result);
         Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.ImportedPackage), _controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportPackageViewModel.ImportedPackage), _controller.ModelState.Keys);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
     }
 
     [Fact]
-    public async Task Index_Post_File_UnsupportedExtension_ReturnsViewWithModelError()
+    public async Task Index_Post_UnsupportedExtension_ReturnsViewWithModelError()
     {
         await using var stream = new MemoryStream(Encoding.UTF8.GetBytes("test"));
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = CreateFormFile(stream, "recipe.txt", "text/plain"),
         };
 
@@ -180,12 +184,12 @@ public sealed class ImportControllerTests : IDisposable
 
         Assert.IsType<ViewResult>(result);
         Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.ImportedPackage), _controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportPackageViewModel.ImportedPackage), _controller.ModelState.Keys);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
     }
 
     [Fact]
-    public async Task Index_Post_File_ValidJsonFile_ImportsRecipeAndRedirects()
+    public async Task Index_Post_ValidJsonFile_ImportsRecipeAndRedirects()
     {
         var recipeExistsDuringImport = false;
         _deploymentManager
@@ -194,9 +198,8 @@ public sealed class ImportControllerTests : IDisposable
             .Returns(Task.CompletedTask);
 
         await using var stream = new MemoryStream(Encoding.UTF8.GetBytes("""{"steps":[]}"""));
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = CreateFormFile(stream, "custom.json", "application/json"),
         };
 
@@ -211,12 +214,11 @@ public sealed class ImportControllerTests : IDisposable
     [Theory]
     [InlineData("")]
     [InlineData("{invalid-json")]
-    public async Task Index_Post_File_InvalidJsonFile_ReturnsViewWithModelError(string json)
+    public async Task Index_Post_InvalidJsonFile_ReturnsViewWithModelError(string json)
     {
         await using var stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = CreateFormFile(stream, "custom.json", "application/json"),
         };
 
@@ -224,12 +226,12 @@ public sealed class ImportControllerTests : IDisposable
 
         Assert.IsType<ViewResult>(result);
         Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.ImportedPackage), _controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportPackageViewModel.ImportedPackage), _controller.ModelState.Keys);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
     }
 
     [Fact]
-    public async Task Index_Post_File_ValidZipFile_ExtractsAndImportsPackage()
+    public async Task Index_Post_ValidZipFile_ExtractsAndImportsPackage()
     {
         var recipeExistsDuringImport = false;
         _deploymentManager
@@ -247,9 +249,8 @@ public sealed class ImportControllerTests : IDisposable
 
         zipStream.Position = 0;
 
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = CreateFormFile(zipStream, "package.zip", "application/zip"),
         };
 
@@ -262,7 +263,7 @@ public sealed class ImportControllerTests : IDisposable
     }
 
     [Fact]
-    public async Task Index_Post_File_RejectedByFileCreationService_ReturnsViewWithModelError()
+    public async Task Index_Post_RejectedByFileCreationService_ReturnsViewWithModelError()
     {
         var handler = new Mock<IFileEventHandler>();
         handler
@@ -273,9 +274,8 @@ public sealed class ImportControllerTests : IDisposable
         var controller = CreateController(new FileCreationService([handler.Object]));
 
         await using var stream = new MemoryStream(Encoding.UTF8.GetBytes("""{"steps":[]}"""));
-        var model = new ImportViewModel
+        var model = new ImportPackageViewModel
         {
-            Source = ImportSource.File,
             ImportedPackage = CreateFormFile(stream, "custom.json", "application/json"),
         };
 
@@ -283,69 +283,32 @@ public sealed class ImportControllerTests : IDisposable
 
         Assert.IsType<ViewResult>(result);
         Assert.False(controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.ImportedPackage), controller.ModelState.Keys);
+        Assert.Contains(nameof(ImportPackageViewModel.ImportedPackage), controller.ModelState.Keys);
         _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
     }
 
     [Fact]
-    public async Task Index_Post_InvalidSourceEnum_ReturnsViewWithModelError()
-    {
-        var model = new ImportViewModel
-        {
-            Source = (ImportSource)99,
-        };
-
-        var result = await _controller.Index(model);
-
-        Assert.IsType<ViewResult>(result);
-        Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.Source), _controller.ModelState.Keys);
-        _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
-    }
-
-    [Fact]
-    public async Task Index_Post_InvalidSourceBinding_SkipsJsonValidation()
-    {
-        _controller.ModelState.AddModelError(nameof(ImportViewModel.Source), "The value is invalid.");
-
-        var model = new ImportViewModel
-        {
-            Source = ImportSource.Json,
-            Json = null,
-        };
-
-        var result = await _controller.Index(model);
-
-        Assert.IsType<ViewResult>(result);
-        Assert.False(_controller.ModelState.IsValid);
-        Assert.Contains(nameof(ImportViewModel.Source), _controller.ModelState.Keys);
-        Assert.DoesNotContain(nameof(ImportViewModel.Json), _controller.ModelState.Keys);
-        _deploymentManager.Verify(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()), Times.Never);
-    }
-
-    [Fact]
-    public async Task Index_Post_UnexpectedException_ReturnsViewWithSummaryError()
+    public async Task Json_Post_UnexpectedException_ReturnsViewWithSummaryError()
     {
         _deploymentManager
             .Setup(d => d.ImportDeploymentPackageAsync(It.IsAny<IFileProvider>()))
             .ThrowsAsync(new InvalidOperationException("Unexpected failure."));
 
-        var model = new ImportViewModel
+        var model = new ImportJsonViewModel
         {
-            Source = ImportSource.Json,
             Json = """{"steps":[]}""",
         };
 
-        var result = await _controller.Index(model);
+        var result = await _controller.Json(model);
 
         Assert.IsType<ViewResult>(result);
         Assert.False(_controller.ModelState.IsValid);
         Assert.Contains(string.Empty, _controller.ModelState.Keys);
-        Assert.DoesNotContain(nameof(ImportViewModel.Json), _controller.ModelState.Keys);
+        Assert.DoesNotContain(nameof(ImportJsonViewModel.Json), _controller.ModelState.Keys);
     }
 
     private static FormFile CreateFormFile(MemoryStream stream, string fileName, string contentType)
-        => new(stream, 0, stream.Length, nameof(ImportViewModel.ImportedPackage), fileName)
+        => new(stream, 0, stream.Length, nameof(ImportPackageViewModel.ImportedPackage), fileName)
         {
             Headers = new HeaderDictionary(),
             ContentType = contentType,
@@ -365,7 +328,8 @@ public sealed class ImportControllerTests : IDisposable
             _authorization.Object,
             fileCreationService ?? new FileCreationService([]),
             _tempDirectoryProvider,
-            _displayManager.Object,
+            _packageDisplayManager.Object,
+            _jsonDisplayManager.Object,
             Mock.Of<IUpdateModelAccessor>(),
             _notifier.Object,
             NullLogger<ImportController>.Instance,
