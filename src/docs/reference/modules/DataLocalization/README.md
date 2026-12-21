@@ -48,16 +48,18 @@ msgid "Subtitle"
 msgstr "Sous-titre"
 ```
 
-The entries can be in any PO file that the Localization feature loads, see [PO files locations](../Localize/README.md#po-files-locations), so a module or a theme can provide the default translations of the data strings that its recipes or migrations create, in its own PO files.
+The entries can be in any PO file that the Localization feature loads, see [PO files locations](../Localize/README.md#po-files-locations), so a module or a theme provides the default translations of the data strings that its own recipes and migrations create, in its own PO files. The entries of all the files are merged: when several files translate the same string in the same context, the last one loaded is used.
 
-### The data translations template
+### The data translations templates
 
-The default translations of Orchard Core are translated from the `OrchardCore.DataTranslations.pot` template, in the `OrchardCore.DataLocalization` module, like the templates of the projects. The template lists the strings that the Data Localization editor lists on a site set up with each setup recipe, except the permission descriptions and categories, which are templates filled with data, such as "Edit Blog Post" or "Manage French (France) translations". Each entry notes the setup recipes whose sites have the string.
+Each module or theme of Orchard Core that creates data strings has a `<Project>.DataTranslations.pot` template next to its project file, from which its default translations are translated. It is separate from the `<Project>.pot` template of its static strings, which is generated from the source code. For instance, `TheBlogTheme.DataTranslations.pot` lists the content types, content fields and admin menu items of the Blog recipe, and `OrchardCore.Menu.DataTranslations.pot` lists the content types that the migrations of the Menu module create. A string that several projects create, such as the "Page" content type of the Blog and Agency recipes, is in the template of each of them. Follow the same principle in your own modules and themes.
 
-The `DataTranslationsTemplateTests` test sets up a site with each setup recipe and fails when the template is out of date, for instance when a recipe adds or renames a content type. Update the template with the same test, with the `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS` environment variable set to `true`, and commit it:
+Together, the templates list the strings that the Data Localization editor lists on a site set up with each setup recipe, except the permission descriptions and categories, which are templates filled with data, such as "Edit Blog Post" or "Manage French (France) translations".
+
+The `DataTranslationsTemplateTests` test sets up a site with each setup recipe and fails when a template is out of date, for instance when a recipe adds or renames a content type. Update the templates with the same test, with the `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS` environment variable set to `true`, and commit them. When the migrations of a module create a new string, first add the string to the `s_moduleStrings` field of the test, with the name of the module:
 
 ```bash
-ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Template_SetupRecipes_ListsTheirDataStrings"
+ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Templates_SetupRecipes_ListTheirDataStrings"
 ```
 
 ## Admin UI

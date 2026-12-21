@@ -1,71 +1,143 @@
 using System.Text;
+using System.Text.Json.Nodes;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Localization.Data;
+using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
 using OrchardCore.Tests.Apis.Context;
+using AdminMenuDataLocalizationContext = OrchardCore.AdminMenu.DataLocalizationContext;
+using ContentFieldsDataLocalizationContext = OrchardCore.ContentFields.DataLocalizationContext;
+using ContentTypesDataLocalizationContext = OrchardCore.ContentTypes.DataLocalizationContext;
 using DataLocalizationConstants = OrchardCore.Localization.Data.Constants;
 using PermissionsDataLocalizationContext = OrchardCore.Roles.DataLocalizationContext;
 
 namespace OrchardCore.DataLocalization.Tests;
 
 /// <summary>
-/// Checks the <c>OrchardCore.DataTranslations.pot</c> template, from which the translation packages provide the default
-/// translations of data strings: it lists the data strings of a site set up with each setup recipe, the strings that
-/// the Data Localization editor lists, except the permissions.
+/// Checks the <c>{Project}.DataTranslations.pot</c> templates, from which the translation packages provide the default
+/// translations of data strings. Together they list the data strings of a site set up with each setup recipe, the
+/// strings that the Data Localization editor lists, except the permissions. Each string is in the template of the module
+/// or theme that creates it: the one of the setup recipe, or the one whose migrations create the string.
 /// </summary>
 public sealed class DataTranslationsTemplateTests
 {
-    private const string TemplateFileName = "OrchardCore.DataTranslations.pot";
+    private const string TemplateFileSuffix = ".DataTranslations.pot";
     private const string UpdateVariable = "ORCHARDCORE_UPDATE_DATA_TRANSLATIONS";
 
-    private static readonly string s_templatePath = Path.Combine("src", "OrchardCore.Modules", "OrchardCore.DataLocalization", TemplateFileName);
+    private static readonly string[] s_projectsPaths =
+    [
+        Path.Combine("src", "OrchardCore.Modules"),
+        Path.Combine("src", "OrchardCore.Themes"),
+    ];
+
+    /// <summary>
+    /// The modules whose migrations create data strings, as the setup recipes using these modules don't hold them.
+    /// </summary>
+    private static readonly Dictionary<(string Context, string Name), string> s_moduleStrings = new()
+    {
+        [(ContentTypesDataLocalizationContext.ContentType, "Button")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Form")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Input")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Label")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Select")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Text Area")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Validation")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "Validation Summary")] = "OrchardCore.Forms",
+        [(ContentFieldsDataLocalizationContext.ContentField("ContentMenuItemPart"), "Selected Content Item")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "Content Menu Item")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "Html Menu Item")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "Link Menu Item")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "Menu")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "Re Captcha")] = "OrchardCore.ReCaptcha",
+        [(ContentTypesDataLocalizationContext.ContentType, "Taxonomy")] = "OrchardCore.Taxonomies",
+    };
 
     [Fact]
-    public async Task Template_SetupRecipes_ListsTheirDataStrings()
+    public async Task Templates_SetupRecipes_ListTheirDataStrings()
     {
-        var recipeNames = await GetSetupRecipeNamesAsync();
-        Assert.NotEmpty(recipeNames);
+        var setupRecipes = await GetSetupRecipesAsync();
+        Assert.NotEmpty(setupRecipes);
 
-        var strings = new SortedDictionary<(string Context, string Name), SortedSet<string>>(StringTupleComparer.Instance);
-        foreach (var (recipeName, descriptors) in await Task.WhenAll(recipeNames.Select(GetDataStringsAsync)))
+        var projects = new SortedDictionary<string, SortedSet<(string Context, string Name)>>(StringComparer.Ordinal);
+        var unknownStrings = new SortedSet<string>(StringComparer.Ordinal);
+
+        foreach (var (recipe, descriptors) in await Task.WhenAll(setupRecipes.Select(GetDataStringsAsync)))
         {
             foreach (var descriptor in descriptors)
             {
-                var key = (descriptor.Context, descriptor.Name);
-                if (!strings.TryGetValue(key, out var recipes))
+                var project = GetProject(recipe, descriptor);
+
+                if (project is null)
                 {
-                    strings[key] = recipes = new SortedSet<string>(StringComparer.Ordinal);
+                    unknownStrings.Add($"'{descriptor.Name}' ({descriptor.Context}), with the '{recipe.Name}' recipe");
+
+                    continue;
                 }
 
-                recipes.Add(recipeName);
+                if (!projects.TryGetValue(project, out var strings))
+                {
+                    projects[project] = strings = new SortedSet<(string Context, string Name)>(StringTupleComparer.Instance);
+                }
+
+                strings.Add((descriptor.Context, descriptor.Name));
             }
         }
 
-        var template = WriteTemplate(strings);
-        var path = Path.Combine(FindRepositoryRoot(), s_templatePath);
+        Assert.True(
+            unknownStrings.Count == 0,
+            $"The setup recipes don't hold these data strings: {string.Join(", ", unknownStrings)}. " +
+            $"Add them to '{nameof(s_moduleStrings)}' in '{nameof(DataTranslationsTemplateTests)}', with the module whose migrations create them.");
+
+        var root = FindRepositoryRoot();
+        var templates = projects.ToDictionary(project => GetTemplatePath(root, project.Key), project => WriteTemplate(project.Key, project.Value));
+
+        // A template is also out of date when its project has no data string left.
+        var existingPaths = s_projectsPaths
+            .SelectMany(path => Directory.EnumerateDirectories(Path.Combine(root, path)))
+            .SelectMany(path => Directory.EnumerateFiles(path, "*" + TemplateFileSuffix))
+            .ToArray();
 
         if (string.Equals(System.Environment.GetEnvironmentVariable(UpdateVariable), "true", StringComparison.OrdinalIgnoreCase))
         {
-            await File.WriteAllTextAsync(path, template, new UTF8Encoding(false), TestContext.Current.CancellationToken);
+            foreach (var path in existingPaths.Except(templates.Keys))
+            {
+                File.Delete(path);
+            }
+
+            foreach (var (path, template) in templates)
+            {
+                await File.WriteAllTextAsync(path, template, new UTF8Encoding(false), TestContext.Current.CancellationToken);
+            }
 
             return;
         }
 
-        var current = File.Exists(path)
-            ? (await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken)).ReplaceLineEndings("\n")
-            : string.Empty;
+        var outdatedPaths = new List<string>(existingPaths.Except(templates.Keys));
+
+        foreach (var (path, template) in templates)
+        {
+            var current = File.Exists(path)
+                ? (await File.ReadAllTextAsync(path, TestContext.Current.CancellationToken)).ReplaceLineEndings("\n")
+                : string.Empty;
+
+            if (!string.Equals(template, current, StringComparison.Ordinal))
+            {
+                outdatedPaths.Add(path);
+            }
+        }
 
         Assert.True(
-            string.Equals(template, current, StringComparison.Ordinal),
-            $"The data strings of the setup recipes changed, so '{s_templatePath.Replace('\\', '/')}' is out of date. " +
-            $"Run 'dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method \"*.{nameof(Template_SetupRecipes_ListsTheirDataStrings)}\"' " +
-            $"with the {UpdateVariable} environment variable set to 'true', and commit the template.");
+            outdatedPaths.Count == 0,
+            $"The data strings of the setup recipes changed, so these templates are out of date: " +
+            $"{string.Join(", ", outdatedPaths.Select(path => Path.GetRelativePath(root, path).Replace('\\', '/')).Order(StringComparer.Ordinal))}. " +
+            $"Run 'dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method \"*.{nameof(Templates_SetupRecipes_ListTheirDataStrings)}\"' " +
+            $"with the {UpdateVariable} environment variable set to 'true', and commit the templates.");
     }
 
-    private static async Task<string[]> GetSetupRecipeNamesAsync()
+    private static async Task<SetupRecipe[]> GetSetupRecipesAsync()
     {
-        string[] names = [];
+        SetupRecipe[] setupRecipes = [];
 
         // The shells are initialized by the first request otherwise.
         await SiteContext.ShellHost.InitializeAsync();
@@ -79,23 +151,80 @@ public sealed class DataTranslationsTemplateTests
             var harvesters = scope.ServiceProvider.GetServices<IRecipeHarvester>().Where(harvester => harvester is not TestRecipeHarvester);
             var recipes = await Task.WhenAll(harvesters.Select(harvester => harvester.HarvestRecipesAsync()));
 
-            names = recipes
+            setupRecipes = await Task.WhenAll(recipes
                 .SelectMany(recipe => recipe)
                 .Where(recipe => recipe.IsSetupRecipe)
-                .Select(recipe => recipe.Name)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .Order(StringComparer.Ordinal)
-                .ToArray();
+                .DistinctBy(recipe => recipe.Name, StringComparer.OrdinalIgnoreCase)
+                .OrderBy(recipe => recipe.Name, StringComparer.Ordinal)
+                .Select(CreateSetupRecipeAsync));
         });
 
         SiteContext.HttpContextAccessor.HttpContext = null;
 
-        return names;
+        return setupRecipes;
     }
 
-    private static async Task<(string RecipeName, IEnumerable<DataLocalizedString> Descriptors)> GetDataStringsAsync(string recipeName)
+    private static async Task<SetupRecipe> CreateSetupRecipeAsync(RecipeDescriptor descriptor)
     {
-        using var context = new SiteContext { RecipeName = recipeName };
+        await using var stream = descriptor.RecipeFileInfo.CreateReadStream();
+        var recipe = await JObject.LoadAsync(stream);
+
+        return new SetupRecipe
+        {
+            Name = descriptor.Name,
+
+            // The path of the recipes of a module or theme is 'Areas/{Project}/Recipes'.
+            Project = Path.GetFileName(Path.GetDirectoryName(descriptor.BasePath)),
+            Strings = GetRecipeStrings(recipe).ToHashSet(),
+            AdminMenuContexts = GetSteps(recipe, "AdminMenu", "data")
+                .Select(menu => AdminMenuDataLocalizationContext.AdminMenu((string)menu["Name"]))
+                .ToHashSet(StringComparer.Ordinal),
+        };
+    }
+
+    /// <summary>
+    /// Lists the data strings that a recipe holds, except the texts of the items of its admin menus.
+    /// </summary>
+    private static IEnumerable<(string Context, string Name)> GetRecipeStrings(JsonObject recipe)
+    {
+        foreach (var contentType in GetSteps(recipe, "ContentDefinition", "ContentTypes"))
+        {
+            yield return (ContentTypesDataLocalizationContext.ContentType, (string)contentType["DisplayName"] ?? (string)contentType["Name"]);
+        }
+
+        foreach (var contentPart in GetSteps(recipe, "ContentDefinition", "ContentParts"))
+        {
+            var context = ContentFieldsDataLocalizationContext.ContentField((string)contentPart["Name"]);
+
+            foreach (var field in contentPart["ContentPartFieldDefinitionRecords"]?.AsArray() ?? [])
+            {
+                yield return (context, (string)field["Settings"]?["ContentPartFieldSettings"]?["DisplayName"] ?? (string)field["Name"]);
+            }
+        }
+
+        foreach (var adminMenu in GetSteps(recipe, "AdminMenu", "data"))
+        {
+            yield return (AdminMenuDataLocalizationContext.AdminMenu(), (string)adminMenu["Name"]);
+        }
+    }
+
+    private static IEnumerable<JsonNode> GetSteps(JsonObject recipe, string stepName, string propertyName)
+        => (recipe["steps"]?.AsArray() ?? [])
+            .Where(step => string.Equals((string)step["name"], stepName, StringComparison.OrdinalIgnoreCase))
+            .SelectMany(step => step[propertyName]?.AsArray() ?? []);
+
+    /// <summary>
+    /// Gets the module or theme that creates a data string of a site set up with a recipe, or <c>null</c> when neither
+    /// the recipe nor <see cref="s_moduleStrings"/> has the string.
+    /// </summary>
+    private static string GetProject(SetupRecipe recipe, DataLocalizedString descriptor)
+        => recipe.Strings.Contains((descriptor.Context, descriptor.Name)) || recipe.AdminMenuContexts.Contains(descriptor.Context)
+            ? recipe.Project
+            : s_moduleStrings.GetValueOrDefault((descriptor.Context, descriptor.Name));
+
+    private static async Task<(SetupRecipe Recipe, IEnumerable<DataLocalizedString> Descriptors)> GetDataStringsAsync(SetupRecipe recipe)
+    {
+        using var context = new SiteContext { RecipeName = recipe.Name };
         await context.InitializeAsync();
 
         // The data strings are listed by providers that Data Localization enables.
@@ -122,7 +251,7 @@ public sealed class DataTranslationsTemplateTests
             }
         });
 
-        return (recipeName, descriptors);
+        return (recipe, descriptors);
     }
 
     /// <summary>
@@ -138,20 +267,19 @@ public sealed class DataTranslationsTemplateTests
             descriptor.Context.StartsWith(context + DataLocalizationConstants.ContextSeparator, StringComparison.Ordinal);
     }
 
-    private static string WriteTemplate(SortedDictionary<(string Context, string Name), SortedSet<string>> strings)
+    private static string WriteTemplate(string project, SortedSet<(string Context, string Name)> strings)
     {
         var output = new StringBuilder();
         output.Append("msgid \"\"\nmsgstr \"\"\n");
-        output.Append("\"Project-Id-Version: OrchardCore.DataTranslations\\n\"\n");
+        output.Append("\"Project-Id-Version: ").Append(project).Append(".DataTranslations\\n\"\n");
         output.Append("\"MIME-Version: 1.0\\n\"\n");
         output.Append("\"Content-Type: text/plain; charset=UTF-8\\n\"\n");
         output.Append("\"Content-Transfer-Encoding: 8bit\\n\"\n");
         output.Append("\"X-OrchardCore-Catalog-Schema: 1\\n\"\n");
 
-        foreach (var ((context, name), recipes) in strings)
+        foreach (var (context, name) in strings)
         {
             output.Append('\n');
-            output.Append("#. Setup recipes: ").AppendJoin(", ", recipes).Append('\n');
             output.Append("msgctxt \"").Append(Escape(DataLocalizationConstants.PortableObjectContextPrefix + context)).Append("\"\n");
             output.Append("msgid \"").Append(Escape(name)).Append("\"\n");
             output.Append("msgstr \"\"\n");
@@ -167,6 +295,17 @@ public sealed class DataTranslationsTemplateTests
             .Replace("\n", "\\n", StringComparison.Ordinal)
             .Replace("\t", "\\t", StringComparison.Ordinal);
 
+    private static string GetTemplatePath(string root, string project)
+    {
+        var projectPath = s_projectsPaths
+            .Select(path => Path.Combine(root, path, project))
+            .FirstOrDefault(Directory.Exists);
+
+        return projectPath is not null
+            ? Path.Combine(projectPath, project + TemplateFileSuffix)
+            : throw new InvalidOperationException($"The directory of the '{project}' project was not found.");
+    }
+
     private static string FindRepositoryRoot()
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
@@ -178,6 +317,26 @@ public sealed class DataTranslationsTemplateTests
         }
 
         throw new InvalidOperationException("The repository root, holding OrchardCore.slnx, was not found.");
+    }
+
+    private sealed class SetupRecipe
+    {
+        public string Name { get; init; }
+
+        /// <summary>
+        /// The module or theme that provides the recipe.
+        /// </summary>
+        public string Project { get; init; }
+
+        /// <summary>
+        /// The data strings that the recipe holds, except the texts of the items of its admin menus.
+        /// </summary>
+        public HashSet<(string Context, string Name)> Strings { get; init; }
+
+        /// <summary>
+        /// The contexts of the texts of the items of the admin menus that the recipe creates.
+        /// </summary>
+        public HashSet<string> AdminMenuContexts { get; init; }
     }
 
     private sealed class StringTupleComparer : IComparer<(string Context, string Name)>
