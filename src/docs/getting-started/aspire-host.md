@@ -9,7 +9,6 @@ The Orchard Core repository includes `OrchardCore.AspireHost`, an [Aspire](https
 
 - The .NET SDK selected by the `global.json` file of the repository.
 - The [Aspire CLI](https://aspire.dev/get-started/install-cli/), which provides the dashboard and the orchestrator the host uses.
-- A running container runtime, such as Docker Desktop or Podman, for the services that run in containers.
 - A trusted ASP.NET Core development certificate for the default `https` launch profile. Run `dotnet dev-certs https --trust` to create and trust one.
 
 ## Start the host
@@ -26,26 +25,17 @@ To run the dashboard over HTTP, use the `http` launch profile:
 dotnet run --project src/OrchardCore.AspireHost --launch-profile http
 ```
 
-Open the dashboard from the login link the host prints, wait for the `OrchardCoreCms` resource to run, and open its endpoint to set up or browse the site. The site is the same as when you run `OrchardCore.Cms.Web` directly: its data is in `src/OrchardCore.Cms.Web/App_Data`.
+Open the dashboard from the login link the host prints, wait for the `OrchardCoreCms` resource to run, and open its endpoint to set up or browse the site. The site is the same as when you run `OrchardCore.Cms.Web` directly: its data is in `src/OrchardCore.Cms.Web/App_Data`. The host configures it to send its telemetry to the dashboard, see [OpenTelemetry](../reference/modules/OpenTelemetry/README.md).
 
 Press `Ctrl+C` in the terminal to stop the host and the resources it started.
 
-## Resources
-
-The resources are declared in `src/OrchardCore.AspireHost/Program.cs`:
-
-| Resource | Description |
-| --- | --- |
-| `OrchardCoreCms` | The `OrchardCore.Cms.Web` project. The host configures it to send its telemetry to the dashboard, see [OpenTelemetry](../reference/modules/OpenTelemetry/README.md). |
-| `antivirus` | A ClamAV container, used only by the tenants that enable the [ClamAV feature](../reference/modules/Antivirus/README.md). The first start takes longer, while its image is downloaded. |
-
 ## Example: add Redis
 
-This example isn't part of the host. It shows how to add a service to it, here a Redis container for the [Redis features](../reference/modules/Redis/README.md). Other services follow the same steps.
+This example isn't part of the host. It shows how to add a service to it, here a Redis container for the [Redis features](../reference/modules/Redis/README.md). Other services follow the same steps. It requires a running container runtime, such as Docker Desktop or Podman.
 
 1. Add the `Aspire.Hosting.Redis` package to `OrchardCore.AspireHost.csproj`, and its version to `Directory.Packages.props`. Use the same version as `Aspire.Hosting.AppHost`.
 
-2. In `Program.cs`, declare the Redis resource before the `OrchardCoreCms` one:
+2. In `src/OrchardCore.AspireHost/Program.cs`, declare the Redis resource before the `OrchardCoreCms` one:
 
     ```csharp
     var redis = builder.AddRedis("redis");
