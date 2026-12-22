@@ -185,9 +185,9 @@ Every video of Orchard Core (documentation, pull requests, walkthroughs) follows
 
 Every screenshot in the docs follows one specification, so they look the same on every page:
 
-- **Taken by the script.** Add the screen to `SHOTS` in `.scripts/docs/screenshots.py` and run it against a local site; never take or edit a screenshot by hand.
+- **Taken by the script.** Add the screen to `shots` in `.scripts/docs/screenshots.cs` and run it against a local site with `dotnet run .scripts/docs/screenshots.cs -- --url <site address> --password <admin password>`; never take or edit a screenshot by hand.
 - **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode with the Gray admin scheme, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
-- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `SHOTS` describe. No personal data, real credentials or secrets on screen.
+- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `shots` describe. No personal data, real credentials or secrets on screen.
 - **State:** the admin menu as on a fresh visit (the script clears the menu the admin theme remembers), nothing focused or hovered, no open dropdown unless the page is about it.
 - **File:** WebP at quality 82, under 150 KB, named in lowercase kebab case after the screen (`create-tenant.webp`), in the `images` folder next to the page that shows it.
 - **On the page:** right after the paragraph that introduces the screen, at most one per task, with alt text that says which screen it is and what it shows. No arrows, highlights, crops or annotations.
@@ -333,7 +333,7 @@ The documentation site has two manuals, and both must stay accurate as the code 
 - **Don't move or rename existing pages.** Their URLs are public; add an entry in `src/docs-site/redirects.json` when a move can't be avoided.
 - Describe the current behavior, without "new", "now" or version wording; changes between versions go in the release notes.
 - **Changing the docs theme** (`src/docs-site/src/`)? Take colors and radii from the tokens in `src/docs-site/src/css/custom.css`, and follow the design rules in the `orchardcore-docs-writer` skill: no thick colored borders for emphasis, no emoji, icons or ALL-CAPS labels on every item, no hover effects that move the layout.
-- **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.py`, never by hand.
+- **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.cs`, never by hand.
 - The docs site is built with **Docusaurus**: the pages are in `src/docs`, and the site (configuration, navigation, theme, older versions) in `src/docs-site`. Write notes as `:::note` blocks and tabs as `::::tabs` with `:::tab[Label]` blocks, see `src/docs/contributing/contributing-documentation.md`. Never change `src/docs-site/versioned_docs` along with the current pages: it holds the docs of released versions.
 - Build the docs before pushing (in `src/docs-site`: `npm ci`, then `npm run build` with `DOCS_VERSIONS=current`) and fix every error and warning: broken links and anchors, and pages missing from the navigation, are reported there.
 
