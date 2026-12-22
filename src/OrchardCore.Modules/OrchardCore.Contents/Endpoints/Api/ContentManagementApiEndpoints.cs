@@ -111,7 +111,8 @@ internal static partial class ContentManagementApiEndpoints
             .Produces<ContentItem>(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesETag();
 
         contentApi.MapPost(string.Empty, SaveAsync)
             .WithName("ApiCreateContentItem")
@@ -124,7 +125,8 @@ internal static partial class ContentManagementApiEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesETag();
 
         collection.MapPost("api/content:create-draft", CreateDraftAsync)
             .WithName("ApiCreateDraftContentItem")
@@ -136,7 +138,8 @@ internal static partial class ContentManagementApiEndpoints
             .WithOpenApiExample(CreateRequestExample, CreateDraftResponseExample)
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status403Forbidden);
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesETag();
 
         group.MapPut("/{contentItemId}", UpdateAsync)
             .WithName("ApiUpdateContentItem")
@@ -148,7 +151,8 @@ internal static partial class ContentManagementApiEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .AcceptsIfMatch();
 
         group.MapPut("/{contentItemId}/draft", UpdateDraftAsync)
             .WithName("ApiUpdateDraftContentItem")
@@ -160,7 +164,8 @@ internal static partial class ContentManagementApiEndpoints
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden)
-            .ProducesProblem(StatusCodes.Status404NotFound);
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .AcceptsIfMatch();
 
         group.MapPost("/{contentItemId}:draft", CreateDraftVersionAsync)
             .WithName("ApiSaveDraftContentItem")
@@ -322,9 +327,14 @@ internal static partial class ContentManagementApiEndpoints
         }
 
         var permission = contentItem.Published ? CommonPermissions.ViewContent : CommonPermissions.PreviewContent;
-        return !await httpContext.RequestServices.GetRequiredService<IAuthorizationService>().AuthorizeAsync(httpContext.User, permission, contentItem)
-            ? Deny(httpContext)
-            : Results.Json(contentItem, service.SerializerOptions);
+        if (!await httpContext.RequestServices.GetRequiredService<IAuthorizationService>().AuthorizeAsync(httpContext.User, permission, contentItem))
+        {
+            return Deny(httpContext);
+        }
+
+        httpContext.SetApiETag(service.GetVersionedState(contentItem));
+
+        return Results.Json(contentItem, service.SerializerOptions);
     }
 
     [Authorize(AuthenticationSchemes = OrchardCoreConstants.AuthenticationSchemes.Api)]
@@ -555,6 +565,15 @@ internal static partial class ContentManagementApiEndpoints
             return ValidationProblem(updater.ModelState);
         }
 
+        // A missing item, or one the user can't edit, is reported by the save.
+        if (contentItemId is not null &&
+            httpContext.Request.Headers.IfMatch.Count > 0 &&
+            await service.GetEditableAsync(httpContext.User, contentItemId) is { } current &&
+            httpContext.ApiIfMatchProblem(service.GetVersionedState(current)) is { } preconditionFailed)
+        {
+            return preconditionFailed;
+        }
+
         var contentItem = await service.SaveAsync(httpContext.User, payload, publish, allowCreate, allowUpdate, contentItemId, model);
         if (ContentApiService.IsForbidden(contentItem))
         {
@@ -571,6 +590,8 @@ internal static partial class ContentManagementApiEndpoints
         {
             return ValidationProblem(modelState);
         }
+
+        httpContext.SetApiETag(service.GetVersionedState(contentItem));
 
         if (createdOnSuccess)
         {

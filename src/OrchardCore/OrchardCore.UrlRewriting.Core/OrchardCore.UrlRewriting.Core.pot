@@ -16,44 +16,44 @@ msgctxt "OrchardCore.UrlRewriting.Handlers.RewriteRuleHandler"
 msgid "Source name is required."
 msgstr ""
 
-#: Handlers/UrlRedirectRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
 msgid "A valid match URL pattern is required."
 msgstr ""
 
-#: Handlers/UrlRedirectRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
 msgid "A valid substitution URL pattern is required."
 msgstr ""
 
-#: Handlers/UrlRedirectRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
+msgid "Select a valid query string policy."
+msgstr ""
+
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
+msgid "Select a valid redirect status."
+msgstr ""
+
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
 msgid "The match URL pattern is required."
 msgstr ""
 
-#: Handlers/UrlRedirectRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRedirectRuleHandler"
+#: RewriteRuleValidation.cs
+msgctxt "OrchardCore.UrlRewriting.RewriteRuleValidation"
 msgid "The substitution URL pattern is required."
 msgstr ""
 
-#: Handlers/UrlRewriteRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "A valid match URL pattern is required."
+#: Services/RewriteRulesManager.cs
+msgctxt "OrchardCore.UrlRewriting.Services.RewriteRulesManager"
+msgid "The rule cannot be parsed by its runtime source."
 msgstr ""
 
-#: Handlers/UrlRewriteRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "A valid substitution URL pattern is required."
-msgstr ""
-
-#: Handlers/UrlRewriteRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "The match URL pattern is required."
-msgstr ""
-
-#: Handlers/UrlRewriteRuleHandler.cs
-msgctxt "OrchardCore.UrlRewriting.Handlers.UrlRewriteRuleHandler"
-msgid "The substitution URL pattern is required."
+#: Services/RewriteRulesManager.cs
+msgctxt "OrchardCore.UrlRewriting.Services.RewriteRulesManager"
+msgid "The rule source is not available."
 msgstr ""
 
 #: Services/UrlRedirectRuleSource.cs

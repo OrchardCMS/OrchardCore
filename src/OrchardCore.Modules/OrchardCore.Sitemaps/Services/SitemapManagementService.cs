@@ -1,4 +1,3 @@
-using System.Buffers;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.DisplayManagement.ModelBinding;
@@ -8,7 +7,6 @@ namespace OrchardCore.Sitemaps.Services;
 
 internal sealed class SitemapManagementService
 {
-    private static readonly SearchValues<char> s_invalidNameCharacters = SearchValues.Create("/\\<>:\"|?*");
     private readonly ISitemapManager _manager;
     private readonly ISitemapHelperService _helper;
     private readonly ISitemapIdGenerator _ids;
@@ -23,9 +21,9 @@ internal sealed class SitemapManagementService
     public async Task<SitemapMutationResult> SaveAsync(SitemapDefinition input, string id = null)
     {
         var errors = new Dictionary<string, string[]>();
-        if (input is null || string.IsNullOrWhiteSpace(input.Name) || input.Name.Length > 128 || input.Name.Any(char.IsControl) || input.Name.AsSpan().ContainsAny(s_invalidNameCharacters))
+        if (input is null || string.IsNullOrWhiteSpace(input.Name) || input.Name.Length > 128 || !SitemapHelperService.IsValidName(input.Name))
         {
-            return new() { Errors = new() { ["name"] = ["A name of at most 128 characters without directory separators is required."] } };
+            return new() { Errors = new() { ["name"] = ["A name of at most 128 characters that is valid in a file name is required."] } };
         }
         if (input.Kind is not ("Sitemap" or "SitemapIndex")) { errors["kind"] = ["Select Sitemap or SitemapIndex."]; }
         var existing = id is null ? null : await _manager.LoadSitemapAsync(id);

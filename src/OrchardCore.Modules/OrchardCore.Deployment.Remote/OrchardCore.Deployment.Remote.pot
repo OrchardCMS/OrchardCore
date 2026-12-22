@@ -26,7 +26,7 @@ msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
 msgid "Tools"
 msgstr ""
 
-#. Format arguments: {0}: response.ReasonPhrase; {1}: response.StatusCode
+#. Format arguments: {0}: status.ToString(); {1}: status
 #: Controllers/ExportRemoteInstanceController.cs
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceController"
@@ -36,6 +36,11 @@ msgstr ""
 #: Controllers/ExportRemoteInstanceController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceController"
 msgid "Deployment executed successfully."
+msgstr ""
+
+#: Controllers/ExportRemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceController"
+msgid "The remote instance must use an HTTPS URL, as its API key is sent with the deployment. Edit the remote instance to change its URL."
 msgstr ""
 
 #: Controllers/ImportRemoteInstanceController.cs
@@ -70,16 +75,6 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
 msgid "Remote clients successfully removed."
 msgstr ""
 
-#: Controllers/RemoteClientController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
-msgid "The API key is mandatory."
-msgstr ""
-
-#: Controllers/RemoteClientController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
-msgid "The client name is mandatory."
-msgstr ""
-
 #: Controllers/RemoteInstanceController.cs
 msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
 msgid "Remote instance created successfully."
@@ -100,35 +95,30 @@ msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
 msgid "Remote instances successfully removed."
 msgstr ""
 
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The API key is mandatory."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The URL is invalid."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The URL is mandatory."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The client name is mandatory."
-msgstr ""
-
-#: Controllers/RemoteInstanceController.cs
-msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
-msgid "The name is mandatory."
-msgstr ""
-
 #. Card name.
 #: DeploymentRemoteLocalizationSources.cs
 msgctxt "OrchardCore.Deployment.Remote.DeploymentRemoteLocalizationSources"
 msgid "Credentials"
+msgstr ""
+
+#: Services/RemoteDeploymentValidation.cs
+msgctxt "OrchardCore.Deployment.Remote.Services.RemoteDeploymentValidation"
+msgid "Provide a client name of at most 256 characters."
+msgstr ""
+
+#: Services/RemoteDeploymentValidation.cs
+msgctxt "OrchardCore.Deployment.Remote.Services.RemoteDeploymentValidation"
+msgid "Provide a name of at most 256 characters."
+msgstr ""
+
+#: Services/RemoteDeploymentValidation.cs
+msgctxt "OrchardCore.Deployment.Remote.Services.RemoteDeploymentValidation"
+msgid "Provide an API key of at most 4096 characters."
+msgstr ""
+
+#: Services/RemoteDeploymentValidation.cs
+msgctxt "OrchardCore.Deployment.Remote.Services.RemoteDeploymentValidation"
+msgid "Provide an HTTPS URL without user information or a fragment; HTTP is allowed only for loopback development."
 msgstr ""
 
 #. Format arguments: {0}: Model.Value.ClientName

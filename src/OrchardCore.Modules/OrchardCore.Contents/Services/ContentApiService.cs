@@ -57,6 +57,18 @@ internal sealed class ContentApiService
         nameof(ContentItem.Author),
     ];
 
+    private static readonly string[] s_contentManagerProperties =
+    [
+        nameof(ContentItem.Id),
+        nameof(ContentItem.ContentItemVersionId),
+        nameof(ContentItem.Latest),
+        nameof(ContentItem.Published),
+        nameof(ContentItem.ModifiedUtc),
+        nameof(ContentItem.PublishedUtc),
+        nameof(ContentItem.CreatedUtc),
+        nameof(ContentItem.Author),
+    ];
+
     private readonly IContentManager _contentManager;
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IAuthorizationService _authorizationService;
@@ -259,6 +271,33 @@ internal sealed class ContentApiService
     {
         var options = GetVersionOptions(version, defaultToPublished: true);
         return await _contentManager.GetAsync(contentItemId, options);
+    }
+
+    /// <summary>
+    /// Gets the latest version of a content item, which an update replaces, when the user can edit it.
+    /// </summary>
+    public async Task<ContentItem> GetEditableAsync(ClaimsPrincipal user, string contentItemId)
+    {
+        var contentItem = await _contentManager.GetAsync(contentItemId, VersionOptions.Latest);
+
+        return contentItem is not null && await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, contentItem)
+            ? contentItem
+            : null;
+    }
+
+    /// <summary>
+    /// Gets the state of a content item that an update replaces, from which its entity tag is computed. The properties
+    /// set by the content manager are left out, so a draft has the version of the content it was created from.
+    /// </summary>
+    public JsonObject GetVersionedState(ContentItem contentItem)
+    {
+        var state = JsonSerializer.SerializeToNode(contentItem, SerializerOptions).AsObject();
+        foreach (var propertyName in s_contentManagerProperties)
+        {
+            state.Remove(propertyName);
+        }
+
+        return state;
     }
 
     public async Task<ContentItem> SaveAsync(ClaimsPrincipal user, ContentItem model, bool publish, bool allowCreate, bool allowUpdate, string contentItemId = null, JsonObject payload = null)
@@ -1031,7 +1070,7 @@ public static class ContentItemSchemaBuilder
     }
 
     private static string GetJsonPropertyName(string name, JsonSerializerOptions serializerOptions)
-        => serializerOptions.GetTypeInfo(typeof(ContentItemSchema)).Properties
+        => serializerOptions.GetTypeInfo<ContentItemSchema>().Properties
             .First(property => property.AttributeProvider is MemberInfo member && member.Name == name)
             .Name;
 

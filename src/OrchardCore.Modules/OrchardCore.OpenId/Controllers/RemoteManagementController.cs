@@ -3,10 +3,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
-using OrchardCore.RemoteManagement;
 using OrchardCore.Modules;
+using OrchardCore.OpenId.ViewModels;
+using OrchardCore.RemoteManagement;
 
 namespace OrchardCore.OpenId.Controllers;
 
@@ -18,6 +21,9 @@ public sealed class RemoteManagementController : Controller
     private readonly RemoteManagementConfigurationService _configurationService;
     private readonly IShellHost _shellHost;
     private readonly ShellSettings _shellSettings;
+    private readonly IShellFeaturesManager _shellFeaturesManager;
+    private readonly IDisplayManager<RemoteManagementViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
 
@@ -27,6 +33,9 @@ public sealed class RemoteManagementController : Controller
         RemoteManagementConfigurationService configurationService,
         IShellHost shellHost,
         ShellSettings shellSettings,
+        IShellFeaturesManager shellFeaturesManager,
+        IDisplayManager<RemoteManagementViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IHtmlLocalizer<RemoteManagementController> htmlLocalizer)
     {
         _authorizationService = authorizationService;
@@ -34,6 +43,9 @@ public sealed class RemoteManagementController : Controller
         _configurationService = configurationService;
         _shellHost = shellHost;
         _shellSettings = shellSettings;
+        _shellFeaturesManager = shellFeaturesManager;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         H = htmlLocalizer;
     }
 
@@ -45,7 +57,16 @@ public sealed class RemoteManagementController : Controller
             return Forbid();
         }
 
-        return View(await _configurationService.GetStatusAsync());
+        var model = new RemoteManagementViewModel
+        {
+            Status = await _configurationService.GetStatusAsync(),
+            IsCliEnabled = await _shellFeaturesManager.IsFeatureEnabledAsync("OrchardCore.OpenId.RemoteManagement.Cli"),
+            IsMcpEnabled = await _shellFeaturesManager.IsFeatureEnabledAsync("OrchardCore.OpenId.RemoteManagement.Mcp"),
+        };
+
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -64,11 +85,11 @@ public sealed class RemoteManagementController : Controller
         }
         catch (ValidationException exception)
         {
-            await _notifier.ErrorAsync(H["Remote Management could not be configured: {0}", exception.Message]);
+            await _notifier.ErrorAsync(H["Remote management could not be configured: {0}", exception.Message]);
             return RedirectToAction(nameof(Index));
         }
 
-        await _notifier.SuccessAsync(H["Remote Management authentication was configured successfully."]);
+        await _notifier.SuccessAsync(H["Remote management authentication was configured successfully."]);
         await _shellHost.ReleaseShellContextAsync(_shellSettings);
 
         return RedirectToAction(nameof(Index));

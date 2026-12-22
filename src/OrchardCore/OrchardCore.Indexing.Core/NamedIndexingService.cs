@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Net;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Indexing.Models;
@@ -12,6 +13,8 @@ public abstract class NamedIndexingService
     protected readonly string Name;
     protected readonly ILogger Logger;
 
+    private const int MaxRejectionsWithoutSuccess = 10;
+
     private readonly IIndexProfileStore _indexProfileStore;
     private readonly IIndexingTaskManager _indexingTaskManager;
     private readonly IEnumerable<IDocumentIndexHandler> _documentIndexHandlers;
@@ -23,8 +26,8 @@ public abstract class NamedIndexingService
     protected virtual int BatchSize => 100;
 
     /// <summary>
-    /// Gets how many times a document may fail to build before its task is skipped. A skipped document
-    /// stays out of the index until it changes again or the index is rebuilt.
+    /// Gets how many times a document may fail to build, or be rejected by the provider while it accepts others,
+    /// before its task is skipped. A skipped document stays out of the index until it changes again or the index is rebuilt.
     /// </summary>
     protected virtual int MaxDocumentAttempts => 5;
 
@@ -224,7 +227,7 @@ public abstract class NamedIndexingService
                     }
 
                     // Group all DocumentIndex by index to batch update them.
-                    var updatedDocumentsByIndex = tracker.Values.ToDictionary(x => x.IndexProfile.Id, b => new List<DocumentIndex>());
+                    var updatedDocumentsByIndex = tracker.Values.ToDictionary(x => x.IndexProfile.Id, b => new List<(RecordIndexingTask Task, DocumentIndex Document)>());
 
                     var failedIndexes = new HashSet<string>();
                     await BeforeProcessingTasksAsync(currentBatch, tracker.Values);
@@ -256,7 +259,7 @@ public abstract class NamedIndexingService
 
                                 if (await ShouldTrackDocumentAsync(buildIndexContext, entry, task))
                                 {
-                                    updatedDocumentsByIndex[entry.IndexProfile.Id].Add(buildIndexContext.DocumentIndex);
+                                    updatedDocumentsByIndex[entry.IndexProfile.Id].Add((task, buildIndexContext.DocumentIndex));
                                 }
                             }
                             catch (Exception ex)
@@ -270,7 +273,13 @@ public abstract class NamedIndexingService
                                 // Keep this index at its previous cursor so the failed batch can be retried.
                                 Logger.LogError(ex, "Error processing indexing task {TaskId} for index {IndexName}. Stopping this index until the next run.", task.Id, entry.IndexProfile.Name);
                                 failedIndexes.Add(entry.IndexProfile.Id);
-                                break;
+
+                                if (!IsDocumentFailure(ex))
+                                {
+                                    break;
+                                }
+
+                                // Go on, so that every failing document of the batch is counted in this run.
                             }
                         }
                     }
@@ -291,7 +300,7 @@ public abstract class NamedIndexingService
                             leases[indexEntry.Key].EnsureActive();
                             // AddOrUpdateDocumentsAsync is an upsert operation that handles both adding new documents
                             // and updating existing ones. Implementations should handle any necessary deletions internally.
-                            if (indexEntry.Value.Count == 0 || await trackerEntry.DocumentIndexManager.AddOrUpdateDocumentsAsync(trackerEntry.IndexProfile, indexEntry.Value))
+                            if (indexEntry.Value.Count == 0 || await AddOrUpdateDocumentsAsync(trackerEntry, indexEntry.Value, leases[indexEntry.Key], results[indexEntry.Key]))
                             {
                                 leases[indexEntry.Key].EnsureActive();
                                 // Successfully filtered records also count as processed, without regressing ahead indexes.
@@ -348,12 +357,86 @@ public abstract class NamedIndexingService
         }
     }
 
+    // Returns whether the cursor of the index can move past the documents: they are all in the index, or skipped.
+    private async Task<bool> AddOrUpdateDocumentsAsync(IndexProfileEntryContext entry, List<(RecordIndexingTask Task, DocumentIndex Document)> documents,
+        IndexingLease lease, IndexProcessingResult result)
+    {
+        try
+        {
+            if (await entry.DocumentIndexManager.AddOrUpdateDocumentsAsync(entry.IndexProfile, documents.Select(item => item.Document).ToArray()))
+            {
+                return true;
+            }
+        }
+        catch (Exception ex) when (IsDocumentFailure(ex) && documents.Count > 1)
+        {
+            Logger.LogError(ex, "Error updating {Count} documents for index {IndexName}.", documents.Count, entry.IndexProfile.Name);
+        }
+
+        if (documents.Count == 1)
+        {
+            return false;
+        }
+
+        // Send the documents one at a time, so that the ones the provider accepts are searchable, and the others are known.
+        Logger.LogWarning("The provider rejected a batch of {Count} documents for index {IndexName}. Sending them one at a time.", documents.Count, entry.IndexProfile.Name);
+
+        var accepted = 0;
+        var rejected = new List<(RecordIndexingTask Task, Exception Exception)>();
+
+        foreach (var (task, document) in documents)
+        {
+            lease.EnsureActive();
+
+            try
+            {
+                if (await entry.DocumentIndexManager.AddOrUpdateDocumentsAsync(entry.IndexProfile, [document]))
+                {
+                    accepted++;
+                    continue;
+                }
+
+                rejected.Add((task, null));
+            }
+            catch (Exception ex) when (IsDocumentFailure(ex))
+            {
+                rejected.Add((task, ex));
+            }
+
+            // A provider that accepts nothing says nothing about the documents: it may be read-only, full or down.
+            if (accepted == 0 && rejected.Count == MaxRejectionsWithoutSuccess)
+            {
+                return false;
+            }
+        }
+
+        if (accepted == 0)
+        {
+            return false;
+        }
+
+        var completed = true;
+
+        foreach (var (task, exception) in rejected)
+        {
+            if (await ShouldSkipFailedTaskAsync(entry, task, exception))
+            {
+                result.SkippedTasks++;
+            }
+            else
+            {
+                completed = false;
+            }
+        }
+
+        return completed;
+    }
+
     private async Task<bool> ShouldSkipFailedTaskAsync(IndexProfileEntryContext entry, RecordIndexingTask task, Exception exception)
     {
-        // Only a failure to build a document can be skipped: it's caused by the document, while the
-        // failures of the provider and of the batch stop the index, as they apply to any document.
-        // Exceptions from a dependency being down say nothing about the document either.
-        if (exception is IndexingLeaseExpiredException || IsOutage(exception))
+        // Only a failure caused by the document can be skipped, while the failures of the provider and of
+        // the batch stop the index, as they apply to any document.
+        if (!IsDocumentFailure(exception))
         {
             return false;
         }
@@ -381,10 +464,20 @@ public abstract class NamedIndexingService
     private Task ClearFailuresAsync(string indexId)
         => _serviceProvider.GetService<IIndexingFailureStore>()?.ClearAsync(indexId) ?? Task.CompletedTask;
 
+    // Exceptions from a dependency being down say nothing about the document.
+    private static bool IsDocumentFailure(Exception exception)
+        => exception is not IndexingLeaseExpiredException && !IsOutage(exception);
+
     private static bool IsOutage(Exception exception)
     {
         for (var current = exception; current is not null; current = current.InnerException)
         {
+            // The service answered, and refused what the document made the handler send.
+            if (current is HttpRequestException { StatusCode: HttpStatusCode.BadRequest or HttpStatusCode.RequestEntityTooLarge or HttpStatusCode.UnprocessableEntity })
+            {
+                return false;
+            }
+
             if (current is DbException or HttpRequestException or TimeoutException or OperationCanceledException)
             {
                 return true;

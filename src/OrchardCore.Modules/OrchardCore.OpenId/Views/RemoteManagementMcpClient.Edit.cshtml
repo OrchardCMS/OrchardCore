@@ -1,0 +1,29 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementMcpViewModel
+
+<div class="ocat-wrapper">
+    <div class="ocat-end-offset">
+        @if (Model.IsConfigured)
+        {
+            <div class="alert alert-success" role="status">@T["The OAuth application of this MCP client is configured."]</div>
+        }
+        <p>@T["This configures the shared remote management authentication and creates a public application using the authorization code flow, PKCE, explicit consent, and the remote management scope. The signed-in user still needs the permissions of each operation."]</p>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="ClientId">
+    <label asp-for="ClientId" class="ocat-label ocat-label-required">@T["Client identifier"]</label>
+    <div class="ocat-end">
+        <input asp-for="ClientId" class="form-control" />
+        <span asp-validation-for="ClientId"></span>
+        <span class="hint">@T["Use this identifier when configuring OAuth in your MCP client. Choose a separate identifier for each client application."]</span>
+    </div>
+</div>
+
+<div class="ocat-wrapper" asp-validation-class-for="RedirectUris">
+    <label asp-for="RedirectUris" class="ocat-label ocat-label-required">@T["Callback URLs"]</label>
+    <div class="ocat-end">
+        <textarea asp-for="RedirectUris" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="RedirectUris"></span>
+        <span class="hint">@T["One exact URL per line, as supplied by your MCP client. HTTPS is required except for local loopback HTTP callbacks. Saving replaces the callback URLs registered for this application."]</span>
+    </div>
+</div>

@@ -62,6 +62,40 @@ public class McpClientRegistrationTests
     }
 
     [Fact]
+    public async Task Registration_AtCapacity_RemovesTheOldestClientsAndMakesRoomForSeveral()
+    {
+        var fixture = new Fixture();
+        fixture.Options.Value.MaximumApplications = 20;
+        fixture.AddRegisteredClients(1, DateTimeOffset.UtcNow.AddHours(-1));
+        fixture.AddRegisteredClients(18, DateTimeOffset.UtcNow.AddMinutes(-20));
+        fixture.AddRegisteredClients(1, DateTimeOffset.UtcNow.AddHours(-2));
+        fixture.Authorizations.Setup(manager => manager.FindByApplicationIdAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
+            .Returns(() => AsyncEnumerable.Empty<object>());
+        var removed = new List<object>();
+        fixture.Applications.Setup(manager => manager.DeleteAsync(It.IsAny<object>(), It.IsAny<CancellationToken>()))
+            .Callback((object application, CancellationToken _) => removed.Add(application));
+
+        await fixture.Service.RegisterAsync(ValidRequest(), TestContext.Current.CancellationToken);
+
+        Assert.Equal([fixture.Registered[19], fixture.Registered[0]], removed);
+    }
+
+    [Theory]
+    [InlineData("orchardcore-mcp-0123456789abcdef", true)]
+    [InlineData("deleted-client", false)]
+    public async Task TokenRequest_ApplicationDeleted_KeepsTheRestrictionsOfADynamicClient(string clientId, bool rejected)
+    {
+        var fixture = new Fixture();
+        var transaction = Transaction();
+        transaction.Request.ClientId = clientId;
+        var context = new ValidateTokenRequestContext(transaction);
+
+        await new McpTokenRequestHandler(fixture.Applications.Object, new McpServerOptionsCache(fixture.OptionsFactory.Object)).HandleAsync(context);
+
+        Assert.Equal(rejected, context.IsRejected);
+    }
+
+    [Fact]
     public void Options_ShellConfiguration_DisablesRegistration()
     {
         var configuration = new ConfigurationBuilder()
@@ -392,6 +426,7 @@ public class McpClientRegistrationTests
         public Mock<ISession> Session { get; } = new();
         public IOptions<RemoteManagementMcpOptions> Options { get; } = Microsoft.Extensions.Options.Options.Create(new RemoteManagementMcpOptions());
         public McpClientRegistrationService Service { get; }
+        public List<object> Registered => _registered;
         private readonly List<object> _registered = [];
 
         public Fixture()

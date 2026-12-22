@@ -3,9 +3,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
+using OrchardCore.OpenId.ViewModels;
 using OrchardCore.RemoteManagement;
 
 namespace OrchardCore.OpenId.Controllers;
@@ -19,12 +22,15 @@ public sealed class RemoteManagementCliController : Controller
     private readonly IShellHost _shellHost;
     private readonly ShellSettings _shellSettings;
     private readonly INotifier _notifier;
+    private readonly IDisplayManager<RemoteManagementCliViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     internal readonly IHtmlLocalizer H;
 
     public RemoteManagementCliController(IAuthorizationService authorizationService,
         IRemoteManagementCliConfigurationService cliConfiguration,
         IRemoteManagementTenantConfigurationService tenantConfiguration,
         IShellHost shellHost, ShellSettings shellSettings, INotifier notifier,
+        IDisplayManager<RemoteManagementCliViewModel> displayManager, IUpdateModelAccessor updateModelAccessor,
         IHtmlLocalizer<RemoteManagementCliController> localizer)
     {
         _authorizationService = authorizationService;
@@ -33,6 +39,8 @@ public sealed class RemoteManagementCliController : Controller
         _shellHost = shellHost;
         _shellSettings = shellSettings;
         _notifier = notifier;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         H = localizer;
     }
 
@@ -44,7 +52,10 @@ public sealed class RemoteManagementCliController : Controller
             return Forbid();
         }
 
-        return View(await _cliConfiguration.IsConfiguredAsync());
+        var model = new RemoteManagementCliViewModel { IsConfigured = await _cliConfiguration.IsConfiguredAsync() };
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
+        return View(model);
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -63,7 +74,7 @@ public sealed class RemoteManagementCliController : Controller
         }
         catch (ValidationException exception)
         {
-            await _notifier.ErrorAsync(H["Remote Management could not be configured: {0}", exception.Message]);
+            await _notifier.ErrorAsync(H["Remote management could not be configured: {0}", exception.Message]);
             return RedirectToAction(nameof(Index));
         }
 

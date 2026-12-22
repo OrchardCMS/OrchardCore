@@ -148,6 +148,12 @@ internal sealed class CustomSettingsManagementService
             return CustomSettingsManagementResult<JsonObject>.ValidationFailure(errors);
         }
 
+        // The item can hold content that requires more than the permission of its type, such as a widget with a Liquid template.
+        if (!await _authorizationService.AuthorizeAsync(user, Permissions.CreatePermissionForType(definition), contentItem))
+        {
+            return CustomSettingsManagementResult<JsonObject>.Forbidden();
+        }
+
         ContentValidateResult validationResult;
         try
         {

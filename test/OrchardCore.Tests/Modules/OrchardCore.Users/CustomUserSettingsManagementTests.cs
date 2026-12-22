@@ -67,6 +67,15 @@ public class CustomUserSettingsManagementTests
                         ? AuthorizationResult.Success() : AuthorizationResult.Failed());
             var restricted = ActivatorUtilities.CreateInstance<CustomUserSettingsManagementService>(scope.ServiceProvider, authorization.Object);
             Assert.Equal(StatusCodes.Status403Forbidden, ((IStatusCodeHttpResult)await restricted.UpdateAsync(denied, userId, typeName, [])).StatusCode);
+
+            // The merged item can hold content that the permission of the type doesn't cover.
+            var contentAuthorization = new Mock<IAuthorizationService>();
+            contentAuthorization.Setup(auth => auth.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
+                .ReturnsAsync((ClaimsPrincipal _, object resource, IEnumerable<IAuthorizationRequirement> _) =>
+                    resource is ContentItem ? AuthorizationResult.Failed() : AuthorizationResult.Success());
+            var withoutContent = ActivatorUtilities.CreateInstance<CustomUserSettingsManagementService>(scope.ServiceProvider, contentAuthorization.Object);
+            var refused = await withoutContent.UpdateAsync(principal, userId, typeName, new JsonObject { [typeName] = new JsonObject { ["Value"] = "refused" } });
+            Assert.Equal(StatusCodes.Status403Forbidden, ((IStatusCodeHttpResult)refused).StatusCode);
             var invalid = await service.UpdateAsync(principal, userId, typeName, new JsonObject { ["PasswordHash"] = "tampered" });
             Assert.Equal(StatusCodes.Status400BadRequest, ((IStatusCodeHttpResult)invalid).StatusCode);
             var valid = await service.UpdateAsync(principal, userId, typeName, new JsonObject { [typeName] = new JsonObject { ["Value"] = "updated" } });

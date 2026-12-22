@@ -19,7 +19,7 @@ public sealed class DeploymentArchiveService : IDeploymentArchiveService
     }
 
     /// <inheritdoc />
-    public async Task<Stream> CreateAsync(DeploymentPlan plan, RecipeDescriptor recipe)
+    public async Task<Stream> CreateAsync(DeploymentPlan plan, RecipeDescriptor recipe, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(plan);
         ArgumentNullException.ThrowIfNull(recipe);
@@ -30,7 +30,7 @@ public sealed class DeploymentArchiveService : IDeploymentArchiveService
             using (builder)
             {
                 await _manager.ExecuteDeploymentPlanAsync(plan, new DeploymentPlanResult(builder, recipe));
-                ZipFile.CreateFromDirectory(builder.Folder, archive);
+                await ZipFile.CreateFromDirectoryAsync(builder.Folder, archive, cancellationToken);
             }
             return new FileStream(archive, FileMode.Open, FileAccess.Read, FileShare.Read,
                 4096, FileOptions.Asynchronous | FileOptions.SequentialScan | FileOptions.DeleteOnClose);

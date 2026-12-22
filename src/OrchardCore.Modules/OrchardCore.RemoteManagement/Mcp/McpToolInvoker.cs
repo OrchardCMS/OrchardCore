@@ -11,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using ModelContextProtocol.Protocol;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Shell.Scope;
 
 namespace OrchardCore.RemoteManagement.Mcp;
 
@@ -208,6 +209,14 @@ internal sealed class McpToolInvoker
         catch (Exception exception)
         {
             logger.LogError(exception, "MCP tool {ToolName} failed.", tool.Tool.Name);
+
+            // The exception stops here, so the scope of the request has to be told about it, or it would
+            // commit what the operation wrote before failing.
+            if (ShellScope.Current is { } scope)
+            {
+                await scope.HandleExceptionAsync(exception);
+            }
+
             return Error("The management operation failed. See the tenant logs for details.");
         }
     }

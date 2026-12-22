@@ -34,11 +34,7 @@ public sealed class LuceneIndexValidationHandler : IndexProfileHandlerBase
             return Task.CompletedTask;
         }
 
-        if (!LuceneIndexStore.IsValidIndexName(profile.IndexName) || !LuceneIndexStore.IsValidIndexName(profile.IndexFullName))
-        {
-            context.Result.Fail(new ValidationResult(S["The Lucene index name can't be made of only dots and spaces."], [nameof(IndexProfile.IndexName)]));
-        }
-
+        // The index name is validated by LuceneIndexProfileHandler.
         var metadata = profile.GetOrCreate<LuceneIndexMetadata>();
         var query = profile.GetOrCreate<LuceneIndexDefaultQueryMetadata>();
         ValidateAnalyzer(metadata.AnalyzerName, nameof(metadata.AnalyzerName), context);

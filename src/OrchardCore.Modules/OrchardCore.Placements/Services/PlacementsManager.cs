@@ -61,7 +61,7 @@ public sealed class PlacementsManager
         var errors = new Dictionary<string, string[]>();
         if (string.IsNullOrWhiteSpace(shapeType))
         {
-            errors["shapeType"] = [S["The Shape type can't be empty."]];
+            errors["shapeType"] = [S["The shape type can't be empty."]];
         }
         else if (shapeType.Length > 256 || shapeType != shapeType.Trim() || shapeType.Any(char.IsControl))
         {

@@ -43,22 +43,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.UrlRewriting.Controllers.AdminController"
+msgid "The rule is invalid."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.UrlRewriting.Controllers.AdminController"
 msgid "Unable to find a rule-source that can handle the source '{Source}'."
-msgstr ""
-
-#: Drivers/RewriteRulesDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.RewriteRulesDisplayDriver"
-msgid "Name is required"
-msgstr ""
-
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid match URL pattern is required."
-msgstr ""
-
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "A valid substitution URL pattern is required."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -91,26 +81,6 @@ msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
 msgid "Temporary redirect (307)"
 msgstr ""
 
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The match URL pattern is required."
-msgstr ""
-
-#: Drivers/UrlRedirectRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRedirectRuleDisplayDriver"
-msgid "The substitution URL pattern is required."
-msgstr ""
-
-#: Drivers/UrlRewriteRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid match URL pattern is required."
-msgstr ""
-
-#: Drivers/UrlRewriteRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "A valid substitution URL pattern is required."
-msgstr ""
-
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
 msgid "Append query string from original request"
@@ -119,11 +89,6 @@ msgstr ""
 #: Drivers/UrlRewriteRuleDisplayDriver.cs
 msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
 msgid "Exclude query string from original request"
-msgstr ""
-
-#: Drivers/UrlRewriteRuleDisplayDriver.cs
-msgctxt "OrchardCore.UrlRewriting.Drivers.UrlRewriteRuleDisplayDriver"
-msgid "The substitution URL pattern is required."
 msgstr ""
 
 #: Recipes/UrlRewritingStep.cs

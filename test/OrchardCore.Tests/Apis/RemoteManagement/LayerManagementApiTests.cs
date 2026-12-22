@@ -27,10 +27,14 @@ public class LayerManagementApiTests
         var definition = new LayerDefinitionDto
         {
             Name = name,
-            Conditions = [new RuleConditionDefinition
-            {
-                Name = "UrlCondition", Properties = new JsonObject { ["value"] = "/news", ["operation"] = "StringStartsWithOperator" },
-            }],
+            Conditions =
+            [
+                new RuleConditionDefinition
+                {
+                    Name = "UrlCondition",
+                    Properties = new JsonObject { ["value"] = "/news", ["operation"] = "StringStartsWithOperator" },
+                },
+            ],
         };
         string conditionId = null;
         for (var retry = 0; retry < 2; retry++)

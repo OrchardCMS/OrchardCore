@@ -132,7 +132,42 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The background color must be a hexadecimal color of 3 or 6 digits."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The format is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The height is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
 msgid "The media profile setting is invalid."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The name is mandatory, and can't be longer than 128 characters."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The quality must be between 0 and 100."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The resize mode is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The width is not supported."
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -152,7 +187,7 @@ msgstr ""
 
 #: Drivers/MediaApiSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
-msgid "Select Cookie or Bearer authentication."
+msgid "Select 'Cookie' or 'Bearer' as the authentication scheme."
 msgstr ""
 
 #. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
@@ -1434,7 +1469,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Examples of valid values: 'white', 'ffff00', 'ffff0080', '128,64,32' and '128,64,32,80'."
+msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Enter a hexadecimal color of 3 or 6 digits, for example 'ff0' or 'ffff00'."
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1526,7 +1561,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Examples of valid values: 'white', 'ffff00', 'ffff0080', '128,64,32' and '128,64,32,16'."
+msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Enter a hexadecimal color of 3 or 6 digits, for example 'ff0' or 'ffff00'."
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml

@@ -56,14 +56,18 @@ public class DeploymentPlanServiceTests
             {
                 Name = "Disabled", TypeDiscriminator = "DisabledStep",
             };
-            unknown.RawData = JsonDocument.Parse("""
+            unknown.RawData = JsonElement.Parse("""
                 {"$type":"DisabledStep","Name":"Disabled","Nested":{"Values":[1,2,3]},"Enabled":false}
-                """).RootElement.Clone();
+                """);
             await scope.ServiceProvider.GetRequiredService<global::YesSql.ISession>().SaveAsync(new DeploymentPlan
             {
                 Name = "Legacy",
-                DeploymentSteps = [new RecipeFileDeploymentStep { Id = "stable" },
-                    new CustomFileDeploymentStep { Id = "STABLE", FileName = "readme.txt", FileContent = "preserve" }, unknown],
+                DeploymentSteps =
+                [
+                    new RecipeFileDeploymentStep { Id = "stable" },
+                    new CustomFileDeploymentStep { Id = "STABLE", FileName = "readme.txt", FileContent = "preserve" },
+                    unknown,
+                ],
             });
         });
         string[] ids = null;
@@ -183,10 +187,10 @@ public class DeploymentPlanServiceTests
         await context.UsingTenantScopeAsync(async scope =>
         {
             var service = scope.ServiceProvider.GetRequiredService<IDeploymentPlanService>();
-            await service.CreateOrUpdateDeploymentPlansAsync([new DeploymentPlan
-            {
-                Name = "Keep", DeploymentSteps = [new RecipeFileDeploymentStep { Id = "original" }],
-            }]);
+            await service.CreateOrUpdateDeploymentPlansAsync(
+            [
+                new DeploymentPlan { Name = "Keep", DeploymentSteps = [new RecipeFileDeploymentStep { Id = "original" }] },
+            ]);
             var existing = Assert.Single(await service.GetDeploymentPlansAsync("Keep"));
             await Assert.ThrowsAsync<ArgumentException>(() => service.CreateOrUpdateDeploymentPlansAsync(
             [
@@ -218,11 +222,10 @@ public class DeploymentPlanServiceTests
         using var context = await CreateContextAsync();
         await context.UsingTenantScopeAsync(scope =>
             scope.ServiceProvider.GetRequiredService<IDeploymentPlanService>()
-                .CreateOrUpdateDeploymentPlansAsync([new DeploymentPlan
-                {
-                    Name = "Existing export",
-                    DeploymentSteps = [new RecipeFileDeploymentStep { Id = "recipe-file" }],
-                }]));
+                .CreateOrUpdateDeploymentPlansAsync(
+                [
+                    new DeploymentPlan { Name = "Existing export", DeploymentSteps = [new RecipeFileDeploymentStep { Id = "recipe-file" }] },
+                ]));
 
         await context.UsingTenantScopeAsync(async scope =>
         {

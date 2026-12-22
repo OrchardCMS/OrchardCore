@@ -6,6 +6,7 @@ using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.CustomSettings;
 using OrchardCore.CustomSettings.Services;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Security.Permissions;
 using OrchardCore.Settings;
 using OrchardCore.Tests.Apis.Context;
 using YesSql;
@@ -68,6 +69,67 @@ public class CustomSettingsManagementIntegrationTests
                 .ListAsync();
             Assert.DoesNotContain(contentItems, item => item.ContentType == typeName);
         });
+    }
+
+    [Fact]
+    public async Task Update_WidgetWithALiquidTemplate_RequiresTheLiquidPermission()
+    {
+        var permissions = new PermissionsContext();
+        using var context = new SiteContext().WithPermissionsContext(permissions);
+        await context.InitializeAsync();
+        await EnableFeatureAsync(context, "OrchardCore.CustomSettings");
+        await context.WaitForDeferredTasksAsync(TestContext.Current.CancellationToken);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentDefinitionManager = scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
+            await contentDefinitionManager.AlterPartDefinitionAsync("BannerPart", part => { });
+            await contentDefinitionManager.AlterTypeDefinitionAsync("Banner", type => type
+                .Stereotype(CustomSettingsConstants.Stereotype)
+                .WithPart("BannerPart"));
+            await contentDefinitionManager.AlterTypeDefinitionAsync("TemplateWidget", type => type
+                .Stereotype("Widget")
+                .WithPart("LiquidPart"));
+        });
+
+        permissions.UsePermissionsContext = true;
+        permissions.AuthorizedPermissions = [new Permission("ManageCustomSettings_Banner")];
+
+        var text = new JsonObject { ["BannerPart"] = new JsonObject { ["Text"] = "Hello" } };
+        var widget = new JsonObject
+        {
+            ["BannerPart"] = new JsonObject
+            {
+                ["Widgets"] = new JsonArray(new JsonObject
+                {
+                    ["ContentType"] = "TemplateWidget",
+                    ["LiquidPart"] = new JsonObject { ["Liquid"] = "{{ Site.SiteName }}" },
+                }),
+            },
+        };
+
+        Assert.Equal(CustomSettingsManagementStatus.Success, await UpdateAsync(text));
+        Assert.Equal(CustomSettingsManagementStatus.Forbidden, await UpdateAsync(widget));
+
+        permissions.AuthorizedPermissions = [.. permissions.AuthorizedPermissions, global::OrchardCore.Liquid.Permissions.ManageLiquidTemplates];
+
+        Assert.Equal(CustomSettingsManagementStatus.Success, await UpdateAsync(widget));
+
+        async Task<CustomSettingsManagementStatus> UpdateAsync(JsonObject input)
+        {
+            CustomSettingsManagementStatus status = default;
+            await context.UsingTenantScopeAsync(async scope =>
+            {
+                // The authorization handler of the test site reads the permissions that the request refers to.
+                SiteContext.HttpContextAccessor.HttpContext.Request.Headers["PermissionsContext"] =
+                    context.Client.DefaultRequestHeaders.GetValues("PermissionsContext").Single();
+                var service = scope.ServiceProvider.GetRequiredService<CustomSettingsManagementService>();
+                var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Name, "Editor")], "Test"));
+                status = (await service.UpdateAsync(user, "Banner", input)).Status;
+            });
+
+            return status;
+        }
     }
 
     private static async Task EnableFeatureAsync(SiteContext context, string featureId)

@@ -123,8 +123,13 @@ internal sealed class DeploymentOperationStore
             var operation = await ReadAsync(id, cancellationToken);
             if (operation?.State == DeploymentOperationState.Running)
             {
-                await WriteAsync(operation with { State = DeploymentOperationState.Uncertain, Identity = null,
-                    ErrorCode = "execution_interrupted", UpdatedUtc = _clock.UtcNow }, cancellationToken);
+                await WriteAsync(operation with
+                {
+                    State = DeploymentOperationState.Uncertain,
+                    Identity = null,
+                    ErrorCode = "execution_interrupted",
+                    UpdatedUtc = _clock.UtcNow,
+                }, cancellationToken);
                 RemoveActiveMarker(id);
                 return null;
             }
@@ -271,8 +276,14 @@ internal sealed class DeploymentOperationStore
                 throw new InvalidOperationException("Invalid deployment completion.");
             }
             // The identity has no further use, and retries don't need it either.
-            await _store.WriteAsync(Operation with { State = state, ArtifactId = artifactId, ErrorCode = errorCode,
-                Identity = null, UpdatedUtc = _store._clock.UtcNow }, cancellationToken);
+            await _store.WriteAsync(Operation with
+            {
+                State = state,
+                ArtifactId = artifactId,
+                ErrorCode = errorCode,
+                Identity = null,
+                UpdatedUtc = _store._clock.UtcNow,
+            }, cancellationToken);
             _store.RemoveActiveMarker(Operation.Id);
             _completed = true;
         }

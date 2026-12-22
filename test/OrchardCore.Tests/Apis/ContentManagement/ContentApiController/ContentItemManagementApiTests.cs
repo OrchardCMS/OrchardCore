@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
@@ -89,6 +90,92 @@ public class ContentItemManagementApiTests
             ContentType = "BlogPost",
         });
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Update_StaleVersion_ReturnsPreconditionFailedAndKeepsTheItem()
+    {
+        using var context = new BlogPostApiControllerContext();
+        await context.InitializeAsync();
+        var url = $"api/content/{context.BlogPost.ContentItemId}";
+        var read = await context.Client.GetAsync($"{url}?version=latest", TestContext.Current.CancellationToken);
+        var first = read.Headers.ETag;
+        Assert.NotNull(first);
+
+        // Another client changes the item.
+        var other = await PutAsync(context, url, "Changed by another client", ifMatch: null);
+        Assert.Equal(HttpStatusCode.OK, other.StatusCode);
+        Assert.NotEqual(first, other.Headers.ETag);
+
+        var stale = await PutAsync(context, url, "Changed by the first client", first);
+
+        Assert.Equal(HttpStatusCode.PreconditionFailed, stale.StatusCode);
+        Assert.Equal(other.Headers.ETag, stale.Headers.ETag);
+        var current = await context.Client.GetAsync($"{url}?version=latest", TestContext.Current.CancellationToken);
+        Assert.Equal("Changed by another client", (await current.Content.ReadAsAsync<ContentItem>()).DisplayText);
+        Assert.Equal(HttpStatusCode.OK, (await PutAsync(context, url, "Changed again", current.Headers.ETag)).StatusCode);
+    }
+
+    [Fact]
+    public async Task UpdateDraft_VersionOfThePublishedItem_IsAcceptedUntilTheDraftChanges()
+    {
+        using var context = new BlogPostApiControllerContext();
+        await context.InitializeAsync();
+        var url = $"api/content/{context.BlogPost.ContentItemId}";
+        var published = (await context.Client.GetAsync(url, TestContext.Current.CancellationToken)).Headers.ETag;
+
+        // A draft without changes has the content of the published version.
+        var draft = await context.Client.PostAsync($"{url}:draft", null, TestContext.Current.CancellationToken);
+        draft.EnsureSuccessStatusCode();
+
+        var updated = await PutAsync(context, url + "/draft", "Draft", published);
+        Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
+        Assert.Equal(published, (await context.Client.GetAsync(url, TestContext.Current.CancellationToken)).Headers.ETag);
+        Assert.Equal(HttpStatusCode.PreconditionFailed, (await PutAsync(context, url + "/draft", "Second draft", published)).StatusCode);
+    }
+
+    private static Task<HttpResponseMessage> PutAsync(BlogPostApiControllerContext context, string url, string displayText, System.Net.Http.Headers.EntityTagHeaderValue ifMatch)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Put, url)
+        {
+            Content = new StringContent(
+                new JsonObject { ["DisplayText"] = displayText, ["TitlePart"] = new JsonObject { ["Title"] = displayText } }.ToJsonString(),
+                Encoding.UTF8,
+                "application/json"),
+        };
+        if (ifMatch is not null)
+        {
+            request.Headers.IfMatch.Add(ifMatch);
+        }
+
+        return context.Client.SendAsync(request, TestContext.Current.CancellationToken);
+    }
+
+    [Theory]
+    [InlineData(false, HttpStatusCode.OK)]
+    [InlineData(true, HttpStatusCode.Unauthorized)]
+    public async Task Save_WithoutPublishPermission_OnlySavesDrafts(bool publish, HttpStatusCode expected)
+    {
+        var permissions = new PermissionsContext();
+        using var context = new BlogPostApiControllerContext().WithPermissionsContext(permissions);
+        await context.InitializeAsync();
+        var id = context.BlogPost.ContentItemId;
+        permissions.UsePermissionsContext = true;
+        permissions.AuthorizedPermissions = [CommonPermissions.AccessContentApi, CommonPermissions.EditContent];
+
+        var response = await context.Client.PostAsJsonAsync($"api/content?draft={!publish}", new JsonObject
+        {
+            ["ContentItemId"] = id,
+            ["DisplayText"] = "Changed",
+        });
+
+        Assert.Equal(expected, response.StatusCode);
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var manager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+            Assert.NotEqual("Changed", (await manager.GetAsync(id, VersionOptions.Published)).DisplayText);
+            Assert.Equal(!publish, (await manager.GetAsync(id, VersionOptions.Latest)).DisplayText == "Changed");
+        });
     }
 
     [Fact]

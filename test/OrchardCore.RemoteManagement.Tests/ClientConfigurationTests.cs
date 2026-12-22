@@ -65,7 +65,8 @@ public class ClientConfigurationTests
         context.Request.Host = new HostString("cms.example.com");
         var manifest = await service.CreateAuthenticatedAsync(context.Request);
         Assert.Equal(clientId, manifest.Authentication.ClientId);
-        Assert.Equal(enabled ? "1.0.0" : null, manifest.MinimumCliVersion);
+        Assert.Equal(enabled ? RemoteManagementConstants.MinimumCliVersion : null, manifest.MinimumCliVersion);
+        Assert.Equal(enabled ? typeof(RemoteManagementManifestService).Assembly.GetName().Version.ToString(3) : null, manifest.RecommendedCliVersion);
     }
 
     [Fact]

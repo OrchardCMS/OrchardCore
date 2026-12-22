@@ -1,0 +1,33 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementMcpAuthenticationViewModel
+@{
+    var request = Context.Request;
+}
+
+@if (!Model.AllowDynamicClientRegistration)
+{
+    <div class="alert alert-info" role="status">@T["Automatic client registration is disabled by the host. Register each client with 'Register a client manually'."]</div>
+}
+else if (Model.IsReady)
+{
+    <div class="alert alert-success" role="status">@T["MCP authentication is ready. Compatible clients register automatically and open the sign-in and consent flow."]</div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">@T["Configure the authentication once, then connect using only the MCP endpoint."]</div>
+}
+
+<div class="ocat-wrapper">
+    <span class="ocat-label">@T["MCP endpoint"]</span>
+    <div class="ocat-end">
+        <code>@($"{request.Scheme}://{request.Host}{request.PathBase}/mcp")</code>
+        <span class="hint">@T["Start the connection from your MCP client to sign in. The endpoint is not a page to open in a browser."]</span>
+    </div>
+</div>
+
+@if (Model.AllowDynamicClientRegistration)
+{
+    <p>@T["Clients that support OAuth dynamic client registration need no callback URL here: each one creates its own public OpenID application. Registration does not grant access: users must sign in, allow access, and have the required permissions."]</p>
+    <p>@T["The names of the applications registered automatically are supplied by the clients and are not verified identities. Review the application and the requested permissions before allowing access."]</p>
+}
+
+<p><a asp-controller="Application" asp-action="Index" asp-area="OrchardCore.OpenId">@T["Manage OpenID applications"]</a></p>

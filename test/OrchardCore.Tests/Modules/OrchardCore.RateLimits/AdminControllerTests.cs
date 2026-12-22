@@ -13,7 +13,6 @@ using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.ViewModels;
 using OrchardCore.RateLimits;
-using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.RateLimits;
 

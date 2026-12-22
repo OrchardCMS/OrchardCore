@@ -16,6 +16,18 @@ msgctxt "OrchardCore.Lucene.Core.Handlers.LuceneIndexProfileHandler"
 msgid "The index name can't only contain dots and spaces, such as '.' or '..'."
 msgstr ""
 
+#. Format arguments: {0}: effectiveName
+#: Handlers/LuceneIndexValidationHandler.cs
+#, csharp-format
+msgctxt "OrchardCore.Lucene.Core.Handlers.LuceneIndexValidationHandler"
+msgid "The Lucene analyzer '{0}' is not registered."
+msgstr ""
+
+#: Handlers/LuceneIndexValidationHandler.cs
+msgctxt "OrchardCore.Lucene.Core.Handlers.LuceneIndexValidationHandler"
+msgid "The Lucene version is not supported."
+msgstr ""
+
 #: LuceneSearchPermissions.cs
 msgctxt "OrchardCore.Lucene.LuceneSearchPermissions"
 msgid "Manage Lucene indexes"

@@ -55,7 +55,7 @@ public sealed class TwoFactorLoginSettingsDisplayDriver : SiteDisplayDriver<TwoF
         await context.Updater.TryUpdateModelAsync(model, Prefix);
         if (model.NumberOfRecoveryCodesToGenerate < 1)
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.NumberOfRecoveryCodesToGenerate), S["Number of Recovery Codes to Generate should be greater than 0."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.NumberOfRecoveryCodesToGenerate), S["The number of recovery codes to generate must be greater than 0."]);
         }
         if (context.Updater.ModelState.IsValid)
         {

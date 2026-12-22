@@ -41,7 +41,7 @@ internal static class RemoteDeploymentTargetEndpoints
         if (!RemoteDeploymentValidation.IsSafeUrl(destination.Url)) { return TypedResults.Problem("Update the destination to a supported HTTPS import URL.", statusCode: 400); }
         try
         {
-            await using var archive = await archives.CreateAsync(plan, new RecipeDescriptor());
+            await using var archive = await archives.CreateAsync(plan, new RecipeDescriptor(), context.RequestAborted);
             var status = await sender.SendAsync(destination, archive, plan.Name.ToSafeName() + ".zip", context.RequestAborted);
             return status == HttpStatusCode.OK ? TypedResults.Ok(new RemoteDeploymentSendResponse { Succeeded = true }) : UnconfirmedProblem();
         }

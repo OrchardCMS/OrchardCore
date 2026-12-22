@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Security.Services;
 using OrchardCore.DisplayManagement.Entities;

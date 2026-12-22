@@ -95,6 +95,63 @@ public class TenantManagementEndpointsTests
     }
 
     [Fact]
+    public void CreateTenantResponse_McpToolCall_OmitsTheSetupUrl()
+    {
+        var httpContext = CreateHttpContext();
+        httpContext.MarkAsMcpToolCall();
+        var shellSettings = new ShellSettings { Name = "TenantA", RequestUrlPrefix = "tenant-a", State = TenantState.Uninitialized };
+
+        var response = TenantManagementEndpoints.CreateTenantResponse(httpContext, shellSettings, new EphemeralDataProtectionProvider(), Mock.Of<IClock>());
+
+        Assert.Null(response.SetupUrl);
+        Assert.NotNull(response.PrimaryUrl);
+    }
+
+    [Theory]
+    [InlineData("Server=other", StatusCodes.Status400BadRequest)]
+    [InlineData("Server=current", StatusCodes.Status200OK)]
+    public async Task UpdateAsync_McpToolCallWithAConnectionString_OnlyAcceptsTheCurrentOne(string connectionString, int expected)
+    {
+        var tenantSettings = new ShellSettings { Name = "TenantA", State = TenantState.Uninitialized };
+        tenantSettings["ConnectionString"] = "Server=current";
+        var httpContext = CreateHttpContext();
+        httpContext.MarkAsMcpToolCall();
+
+        var result = await UpdateAsync(httpContext, tenantSettings, new TenantManagementEndpoints.TenantUpdateRequest { ConnectionString = connectionString });
+
+        Assert.Equal(expected, Assert.IsAssignableFrom<IStatusCodeHttpResult>(result).StatusCode);
+        Assert.Equal("Server=current", tenantSettings["ConnectionString"]);
+    }
+
+    [Fact]
+    public async Task CreateAsync_McpToolCallWithAConnectionString_ReturnsBadRequest()
+    {
+        var httpContext = CreateHttpContext();
+        httpContext.MarkAsMcpToolCall();
+        var distributedLock = new Mock<IDistributedLock>();
+        distributedLock.Setup(value => value.TryAcquireLockAsync(It.IsAny<string>(), It.IsAny<TimeSpan>(), It.IsAny<TimeSpan?>()))
+            .ReturnsAsync((Mock.Of<ILocker>(), true));
+
+        var result = await TenantManagementEndpoints.CreateAsync(
+            httpContext,
+            new TenantManagementEndpoints.TenantCreateRequest { Name = "TenantA", ConnectionString = "Server=db;Password=secret" },
+            Mock.Of<IShellHost>(),
+            new ShellSettings { Name = ShellSettings.DefaultShellName },
+            Mock.Of<IShellSettingsManager>(),
+            CreateAuthorizationService(),
+            Mock.Of<IDataProtectionProvider>(),
+            Mock.Of<IClock>(),
+            [],
+            Mock.Of<ITenantValidator>(),
+            null,
+            CreateLocalizer(),
+            Mock.Of<ILogger<TenantApiController>>(),
+            distributedLock.Object);
+
+        Assert.Equal(StatusCodes.Status400BadRequest, Assert.IsAssignableFrom<IStatusCodeHttpResult>(result).StatusCode);
+    }
+
+    [Fact]
     public async Task DeleteAsync_MissingTenant_ReturnsNotFound()
     {
         var authorization = new Mock<IAuthorizationService>();
@@ -304,6 +361,15 @@ public class TenantManagementEndpointsTests
     {
         var tenantSettings = new ShellSettings { Name = "TenantA", State = TenantState.Running };
         tenantSettings["FeatureProfile"] = "ProfileA,ProfileB";
+
+        var result = await UpdateAsync(CreateHttpContext(), tenantSettings, new TenantManagementEndpoints.TenantUpdateRequest { FeatureProfiles = requested });
+
+        Assert.Equal(StatusCodes.Status200OK, Assert.IsAssignableFrom<IStatusCodeHttpResult>(result).StatusCode);
+        Assert.Equal(expected, tenantSettings["FeatureProfile"]);
+    }
+
+    private static Task<IResult> UpdateAsync(HttpContext httpContext, ShellSettings tenantSettings, TenantManagementEndpoints.TenantUpdateRequest request)
+    {
         var shellHost = new Mock<IShellHost>();
         shellHost.Setup(host => host.TryGetSettings("TenantA", out tenantSettings)).Returns(true);
         var shellSettingsManager = new Mock<IShellSettingsManager>();
@@ -311,10 +377,10 @@ public class TenantManagementEndpointsTests
         var tenantValidator = new Mock<ITenantValidator>();
         tenantValidator.Setup(validator => validator.ValidateAsync(It.IsAny<TenantModelBase>())).ReturnsAsync([]);
 
-        var result = await TenantManagementEndpoints.UpdateAsync(
-            CreateHttpContext(),
+        return TenantManagementEndpoints.UpdateAsync(
+            httpContext,
             "TenantA",
-            new TenantManagementEndpoints.TenantUpdateRequest { FeatureProfiles = requested },
+            request,
             shellHost.Object,
             new ShellSettings { Name = ShellSettings.DefaultShellName },
             shellSettingsManager.Object,
@@ -329,9 +395,6 @@ public class TenantManagementEndpointsTests
                 Mock.Of<IStringLocalizer<TenantDatabasePatternResolver>>()),
             CreateLocalizer(),
             Mock.Of<ILogger<TenantApiController>>());
-
-        Assert.Equal(StatusCodes.Status200OK, Assert.IsAssignableFrom<IStatusCodeHttpResult>(result).StatusCode);
-        Assert.Equal(expected, tenantSettings["FeatureProfile"]);
     }
 
     [Fact]

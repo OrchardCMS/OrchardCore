@@ -66,8 +66,15 @@ public sealed class ExportRemoteInstanceController : Controller
             return NotFound();
         }
 
+        if (!RemoteDeploymentValidation.IsSafeUrl(remoteInstance.Url))
+        {
+            await _notifier.ErrorAsync(H["The remote instance must use an HTTPS URL, as its API key is sent with the deployment. Edit the remote instance to change its URL."]);
+
+            return RedirectToPlan(id, returnUrl);
+        }
+
         var filename = deploymentPlan.Name.ToSafeName() + ".zip";
-        await using var archive = await _archives.CreateAsync(deploymentPlan, new RecipeDescriptor());
+        await using var archive = await _archives.CreateAsync(deploymentPlan, new RecipeDescriptor(), HttpContext.RequestAborted);
 
         var status = await new RemoteDeploymentSender(_httpClientFactory).SendAsync(remoteInstance, archive, filename, HttpContext.RequestAborted);
 
@@ -80,11 +87,11 @@ public sealed class ExportRemoteInstanceController : Controller
             await _notifier.ErrorAsync(H["An error occurred while sending the deployment to the remote instance: \"{0} ({1})\"", status.ToString(), (int)status]);
         }
 
-        if (!string.IsNullOrEmpty(returnUrl))
-        {
-            return this.LocalRedirect(returnUrl, true);
-        }
-
-        return RedirectToAction("Display", "DeploymentPlan", new { area = "OrchardCore.Deployment", id });
+        return RedirectToPlan(id, returnUrl);
     }
+
+    private IActionResult RedirectToPlan(long id, string returnUrl)
+        => string.IsNullOrEmpty(returnUrl)
+            ? RedirectToAction("Display", "DeploymentPlan", new { area = "OrchardCore.Deployment", id })
+            : this.LocalRedirect(returnUrl, true);
 }

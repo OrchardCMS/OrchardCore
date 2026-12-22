@@ -148,6 +148,24 @@ public class RobotsSitemapManagementTests
         fixture.Store.Verify(value => value.UpdateAsync(fixture.Document, null), Times.Never);
     }
 
+    [Theory]
+    [InlineData("Blog: posts", false)]
+    [InlineData("Blog/posts", false)]
+    [InlineData("Blog\tposts", false)]
+    [InlineData("Blog posts (2026)", true)]
+    public async Task SaveAsync_Name_FollowsTheRulesOfTheAdmin(string name, bool valid)
+    {
+        var fixture = Create();
+        var ids = new Mock<ISitemapIdGenerator>();
+        ids.Setup(value => value.GenerateUniqueId()).Returns("first");
+
+        var result = await Management(fixture.Manager, ids.Object).SaveAsync(new SitemapDefinition { Name = name, Path = "first.xml" });
+
+        Assert.Equal(valid, SitemapHelperService.IsValidName(name));
+        Assert.Equal(valid, result.Changed);
+        Assert.Equal(!valid, result.Errors.ContainsKey("name"));
+    }
+
     [Fact]
     public async Task SaveAsync_RepeatedCreate_ReturnsStoredSitemapOrConflict()
     {

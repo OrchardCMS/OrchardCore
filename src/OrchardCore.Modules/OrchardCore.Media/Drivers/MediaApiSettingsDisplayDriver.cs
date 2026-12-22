@@ -64,7 +64,7 @@ public sealed class MediaApiSettingsDisplayDriver : SiteDisplayDriver<MediaApiSe
 
         if (!MediaApiSettingsEditor.IsValid(model.AuthenticationScheme))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthenticationScheme), S["Select Cookie or Bearer authentication."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthenticationScheme), S["Select 'Cookie' or 'Bearer' as the authentication scheme."]);
             return Edit(site, settings, context);
         }
 

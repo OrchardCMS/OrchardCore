@@ -41,7 +41,7 @@
             <div class="alert alert-info">
                 <p class="mb-2">@T["Check that this code matches the one in your application:"]</p>
                 <p class="h4 font-monospace text-break mb-2">@Model.UserCode</p>
-                <p class="mb-0">@T["If the codes do not match or you did not start this request, select Cancel."]</p>
+                <p class="mb-0">@T["If the codes do not match or you did not start this request, select 'Cancel'."]</p>
             </div>
 
             @await DisplayAsync(await New.OpenIdConsentScopes(Scope: Model.Scope))

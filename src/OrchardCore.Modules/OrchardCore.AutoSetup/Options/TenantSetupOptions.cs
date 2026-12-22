@@ -26,7 +26,6 @@ public partial class TenantSetupOptions
     /// </summary>
     public string RemoteManagementClientSecret { get; set; }
 
-
     /// <summary>
     /// The Shell Name.
     /// </summary>

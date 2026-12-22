@@ -142,6 +142,13 @@ internal sealed class OpenIdSettingsSectionProvider<T> : ISiteSettingsSectionPro
             }
         }
 
+        // The stored secret must not follow a new authority: require the caller to know it.
+        if (!values.ContainsKey("clientSecret") && HasClientSecret(current) &&
+            !string.Equals(current["authority"]?.GetValue<string>(), candidate["authority"]?.GetValue<string>(), StringComparison.OrdinalIgnoreCase))
+        {
+            return new() { Errors = new() { ["clientSecret"] = ["Provide the client secret again or clear it when changing the authority."] } };
+        }
+
         T settings;
         try
         {
@@ -181,14 +188,17 @@ internal sealed class OpenIdSettingsSectionProvider<T> : ISiteSettingsSectionPro
         }
         if (_protection is not null)
         {
-            values["hasClientSecret"] = !string.IsNullOrEmpty(settings["clientSecret"]?.GetValue<string>())
-                || !string.IsNullOrEmpty(settings["clientSecretSecretName"]?.GetValue<string>());
+            values["hasClientSecret"] = HasClientSecret(settings);
             values["hasParameters"] = settings["parameters"] is JsonArray { Count: > 0 };
         }
         return new() { Name = Descriptor.Name, Source = "tenant", Values = values,
             RedactedProperties = _fields.Where(field => field.Secret).Select(field => field.Name).ToArray(),
             ReadOnlyProperties = _protection is null ? [] : ["hasClientSecret", "hasParameters"], };
     }
+
+    private static bool HasClientSecret(JsonObject settings)
+        => !string.IsNullOrEmpty(settings["clientSecret"]?.GetValue<string>())
+            || !string.IsNullOrEmpty(settings["clientSecretSecretName"]?.GetValue<string>());
 
     private static JsonObject Serialize(T settings) => JsonSerializer.SerializeToNode(settings, JOptions.CamelCase).AsObject();
 }

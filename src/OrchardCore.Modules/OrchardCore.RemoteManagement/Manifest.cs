@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/administration/remote-management/",
     Description = "Provides secure remote management discovery for Orchard Core tenants.",
     Category = "Api"
 )]

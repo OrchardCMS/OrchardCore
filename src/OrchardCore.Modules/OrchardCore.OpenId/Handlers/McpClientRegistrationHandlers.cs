@@ -147,7 +147,8 @@ internal static class McpClientRequestValidation
         var application = await applications.FindByClientIdAsync(clientId, cancellationToken);
         if (application is null)
         {
-            return false;
+            // The tokens of a deleted client stay valid until they expire: they keep the restrictions of a dynamic client.
+            return clientId.StartsWith(McpClientRegistrationService.ClientIdPrefix, StringComparison.Ordinal);
         }
 
         var properties = await applications.GetPropertiesAsync(application, cancellationToken);

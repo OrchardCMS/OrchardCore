@@ -4,6 +4,7 @@ using OrchardCore.Entities;
 using OrchardCore.Indexing;
 using OrchardCore.Indexing.Models;
 using OrchardCore.Infrastructure.Entities;
+using OrchardCore.Localization;
 using OrchardCore.Lucene;
 using OrchardCore.Lucene.Core.Handlers;
 using OrchardCore.Lucene.Models;
@@ -14,23 +15,15 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Indexing;
 
 public class LuceneIndexValidationTests
 {
-    [Theory]
-    [InlineData("../other")]
-    [InlineData("..\\other")]
-    [InlineData("/absolute")]
-    [InlineData("C:drive")]
-    [InlineData("..")]
-    [InlineData("index.")]
-    [InlineData(" trailing ")]
-    public async Task UnsafeProviderNames_AreRejected(string name)
+    [Fact]
+    public async Task UnsafeIndexName_WithEveryLuceneHandler_IsReportedOnce()
     {
-        var profile = Profile(name);
-        var context = new ValidatingContext<IndexProfile>(profile);
+        var context = new ValidatingContext<IndexProfile>(Profile(".."));
 
         await Handler().ValidatingAsync(context);
+        await new LuceneIndexProfileHandler(new StringLocalizer<LuceneIndexProfileHandler>(new NullStringLocalizerFactory())).ValidatingAsync(context);
 
-        Assert.False(context.Result.Succeeded);
-        Assert.Contains(context.Result.Errors, error => error.MemberNames.Contains(nameof(IndexProfile.IndexName)));
+        Assert.Contains(nameof(IndexProfile.IndexName), Assert.Single(context.Result.Errors).MemberNames);
     }
 
     [Fact]

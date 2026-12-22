@@ -9,6 +9,7 @@ namespace OrchardCore.RemoteManagement;
 
 internal sealed class RemoteManagementManifestService
 {
+    private static readonly string s_recommendedCliVersion = typeof(RemoteManagementManifestService).Assembly.GetName().Version.ToString(3);
     private static readonly Uri s_jsonSchemaDialect = new("https://json-schema.org/draft/2020-12/schema");
     private readonly IEnumerable<IRemoteManagementCapabilityProvider> _capabilityProviders;
     private readonly OpenIddictServerOptions _serverOptions;
@@ -50,7 +51,9 @@ internal sealed class RemoteManagementManifestService
         if (_cliEnabled)
         {
             manifest.MinimumCliVersion = RemoteManagementConstants.MinimumCliVersion;
-            manifest.RecommendedCliVersion = RemoteManagementConstants.RecommendedCliVersion;
+
+            // The CLI is released with Orchard Core, and a matching version knows every option of its operations.
+            manifest.RecommendedCliVersion = s_recommendedCliVersion;
         }
         manifest.DocumentationIndexUrl = new Uri("https://docs.orchardcore.net/en/latest/search/search_index.json");
 

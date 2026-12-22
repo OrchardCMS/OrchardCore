@@ -72,6 +72,18 @@ public class CustomSettingsManagementTests
     }
 
     [Fact]
+    public async Task UpdateAsync_MergedContentNotAuthorized_IsForbiddenAndNothingIsSaved()
+    {
+        var fixture = CreateFixture([CreateDefinition("Banner", "Banner", partNames: ["FlowPart"])], denyContent: true);
+
+        var result = await fixture.Service.UpdateAsync(_user, "Banner", new JsonObject { ["FlowPart"] = new JsonObject { ["Widgets"] = new JsonArray() } });
+
+        Assert.Equal(CustomSettingsManagementStatus.Forbidden, result.Status);
+        fixture.ContentManager.Verify(manager => manager.UpdateAsync(It.IsAny<ContentItem>()), Times.Never);
+        fixture.SiteService.Verify(service => service.UpdateSiteSettingsAsync(It.IsAny<ISite>()), Times.Never);
+    }
+
+    [Fact]
     public async Task UpdateAsync_ContentHandlerJsonException_ReturnsValidationFailure()
     {
         var fixture = CreateFixture(
@@ -346,7 +358,8 @@ public class CustomSettingsManagementTests
         ContentTypeDefinition[] definitions,
         string[] deniedNames = null,
         Mock<ISite> site = null,
-        ContentValidateResult validationResult = null)
+        ContentValidateResult validationResult = null,
+        bool denyContent = false)
     {
         deniedNames ??= [];
         site ??= CreateSite();
@@ -362,13 +375,18 @@ public class CustomSettingsManagementTests
         authorizationService
             .Setup(service => service.AuthorizeAsync(
                 _user,
-                null,
+                It.IsAny<object>(),
                 It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync((
                 ClaimsPrincipal _,
-                object _,
+                object resource,
                 IEnumerable<IAuthorizationRequirement> requirements) =>
             {
+                if (denyContent && resource is ContentItem)
+                {
+                    return AuthorizationResult.Failed();
+                }
+
                 var permission = Assert.Single(requirements.OfType<PermissionRequirement>()).Permission;
                 var name = permission.Name["ManageCustomSettings_".Length..];
                 return deniedNames.Contains(name, StringComparer.Ordinal)

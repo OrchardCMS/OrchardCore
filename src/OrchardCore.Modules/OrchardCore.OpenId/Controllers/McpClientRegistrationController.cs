@@ -47,7 +47,7 @@ public sealed class McpClientRegistrationController : Controller
 
         if (!(await _configuration.GetStatusAsync()).IsReady)
         {
-            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "temporarily_unavailable", error_description = "An administrator must configure Remote Management authentication first." });
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { error = "temporarily_unavailable", error_description = "An administrator must configure the remote management authentication first." });
         }
 
         if (!ModelState.IsValid || request is null)

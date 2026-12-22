@@ -411,6 +411,7 @@ public sealed class RemoteManagementStartup : StartupBase
         services.AddScoped<RemoteManagementConfigurationService>();
         services.AddScoped<IRemoteManagementTenantConfigurationService, TenantRemoteManagementConfigurationService>();
         services.AddRecipeExecutionStep<RemoteManagementConfigurationStep>();
+        services.AddDisplayDriver<RemoteManagementViewModel, RemoteManagementDisplayDriver>();
     }
 }
 
@@ -456,6 +457,7 @@ public sealed class RemoteManagementCliStartup : StartupBase
         services.AddScoped<IRemoteManagementCliConfigurationService, RemoteManagementCliConfigurationService>();
         services.AddScoped<IRemoteManagementClientProvisioningService, RemoteManagementClientProvisioningService>();
         services.AddRecipeExecutionStep<RemoteManagementCliConfigurationStep>();
+        services.AddDisplayDriver<RemoteManagementCliViewModel, RemoteManagementCliDisplayDriver>();
     }
 }
 
@@ -483,5 +485,7 @@ public sealed class RemoteManagementMcpStartup : StartupBase
                 builder.UseScopedHandler<McpTokenResourceHandler>().SetOrder(OpenIddictServerHandlers.PrepareAccessTokenPrincipal.Descriptor.Order - 1_000));
         });
         services.AddRecipeExecutionStep<RemoteManagementMcpConfigurationStep>();
+        services.AddDisplayDriver<RemoteManagementMcpAuthenticationViewModel, RemoteManagementMcpAuthenticationDisplayDriver>();
+        services.AddDisplayDriver<RemoteManagementMcpViewModel, RemoteManagementMcpClientDisplayDriver>();
     }
 }

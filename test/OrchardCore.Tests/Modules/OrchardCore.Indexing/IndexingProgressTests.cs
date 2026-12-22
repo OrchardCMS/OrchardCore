@@ -252,6 +252,74 @@ public class IndexingProgressTests
         documents.Verify(manager => manager.SetLastTaskIdAsync(profile, 3), Times.Once);
     }
 
+    [Fact]
+    public async Task ProcessRecords_TwoDocumentsKeepFailing_CountsBothInEachRun()
+    {
+        var failures = new FakeFailureStore();
+        var (indexing, _, profile) = CreatePoisonScenario(failures, new InvalidOperationException("Document build failed"), "record0", "record2");
+
+        await indexing.ProcessRecordsAsync([profile.Id]);
+
+        Assert.Equal(new Dictionary<long, int> { [1] = 1, [3] = 1 }, failures.Attempts);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.BadRequest)]
+    [InlineData(HttpStatusCode.RequestEntityTooLarge)]
+    [InlineData(HttpStatusCode.UnprocessableEntity)]
+    public async Task ProcessRecords_ServiceRefusesTheRequestOfADocument_SkipsItAfterMaxAttempts(HttpStatusCode statusCode)
+    {
+        var failures = new FakeFailureStore();
+        var (indexing, documents, profile) = CreatePoisonScenario(failures, new HttpRequestException("Refused", null, statusCode), "record1");
+
+        IndexProcessingResult result = null;
+        for (var run = 0; run < PoisonIndexingService.Attempts; run++)
+        {
+            result = Assert.Single(await indexing.ProcessRecordsWithResultsAsync([profile.Id]));
+        }
+
+        Assert.Equal(IndexProcessingStatus.Completed, result.Status);
+        Assert.Equal(1, result.SkippedTasks);
+        documents.Verify(manager => manager.SetLastTaskIdAsync(profile, 3), Times.Once);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ProcessRecords_ProviderRejectsOneDocument_IndexesTheOthersAndSkipsItAfterMaxAttempts(bool throws)
+    {
+        var failures = new FakeFailureStore();
+        var (indexing, documents, profile) = CreatePoisonScenario(failures, new InvalidOperationException("Unused"));
+        var indexed = new HashSet<string>();
+        documents.Setup(manager => manager.AddOrUpdateDocumentsAsync(profile, It.IsAny<IEnumerable<DocumentIndex>>()))
+            .Returns((IndexProfile _, IEnumerable<DocumentIndex> batch) =>
+            {
+                if (batch.Any(document => document.Id == "record1"))
+                {
+                    return throws ? Task.FromException<bool>(new InvalidOperationException("Invalid field")) : Task.FromResult(false);
+                }
+
+                indexed.UnionWith(batch.Select(document => document.Id));
+
+                return Task.FromResult(true);
+            });
+
+        Assert.Equal(IndexProcessingStatus.Failed, Assert.Single(await indexing.ProcessRecordsWithResultsAsync([profile.Id])).Status);
+        Assert.Equal(["record0", "record2"], indexed.Order());
+        Assert.Equal(new Dictionary<long, int> { [2] = 1 }, failures.Attempts);
+        documents.Verify(manager => manager.SetLastTaskIdAsync(profile, It.IsAny<long>()), Times.Never);
+
+        IndexProcessingResult result = null;
+        for (var run = 1; run < PoisonIndexingService.Attempts; run++)
+        {
+            result = Assert.Single(await indexing.ProcessRecordsWithResultsAsync([profile.Id]));
+        }
+
+        Assert.Equal(IndexProcessingStatus.Completed, result.Status);
+        Assert.Equal(1, result.SkippedTasks);
+        documents.Verify(manager => manager.SetLastTaskIdAsync(profile, 3), Times.Once);
+    }
+
     public static TheoryData<Exception> OutageExceptions =>
     [
         new HttpRequestException("The service is down."),

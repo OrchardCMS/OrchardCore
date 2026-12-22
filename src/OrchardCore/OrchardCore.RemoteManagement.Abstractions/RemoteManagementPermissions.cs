@@ -11,6 +11,6 @@ public static class RemoteManagementPermissions
 
     public static readonly Permission ManageRemoteManagementConfiguration = new(
         "ManageRemoteManagementConfiguration",
-        LocalizationSource.Create("Manage remote management configuration", typeof(RemoteManagementPermissions)));
-
+        LocalizationSource.Create("Manage remote management configuration", typeof(RemoteManagementPermissions)),
+        isSecurityCritical: true);
 }

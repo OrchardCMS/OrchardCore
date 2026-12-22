@@ -51,7 +51,7 @@ internal sealed class MediaApiSettingsSectionProvider : ISiteSettingsSectionProv
             {
                 proposed = scheme;
             }
-            else { errors[entry.Key] = ["Select Cookie or Bearer by name."]; }
+            else { errors[entry.Key] = ["Select 'Cookie' or 'Bearer' by name."]; }
         }
         if (errors.Count > 0) { return new() { Errors = errors }; }
         var changed = MediaApiSettingsEditor.Apply(current, proposed);

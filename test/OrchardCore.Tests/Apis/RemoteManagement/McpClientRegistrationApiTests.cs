@@ -136,7 +136,11 @@ public class McpClientRegistrationApiTests
         Assert.Equal(HttpStatusCode.OK, configurationPage.StatusCode);
         var configurationHtml = await configurationPage.Content.ReadAsStringAsync(cancellationToken);
         Assert.Contains("MCP authentication is ready", configurationHtml);
-        Assert.Contains("Advanced: register a client manually", configurationHtml);
+        Assert.Contains("Register a client manually", configurationHtml);
+
+        using var clientPage = await client.GetAsync("Admin/RemoteManagement/Mcp/Client", cancellationToken);
+        Assert.Equal(HttpStatusCode.OK, clientPage.StatusCode);
+        Assert.Contains("name=\"RedirectUris\"", await clientPage.Content.ReadAsStringAsync(cancellationToken));
 
         parameters["code_challenge_method"] = "S256";
         using var consentPage = await GetTenantPageAsync(client, new Uri(QueryHelpers.AddQueryString(authorize, parameters)), cancellationToken);

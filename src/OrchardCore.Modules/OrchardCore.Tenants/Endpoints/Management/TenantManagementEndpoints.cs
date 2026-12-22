@@ -656,6 +656,11 @@ internal static partial class TenantManagementEndpoints
         IStringLocalizer<TenantApiController> localizer,
         ILogger<TenantApiController> logger)
     {
+        if (RefuseMcpConnectionString(httpContext, current: null, request.ConnectionString, localizer) is { } connectionStringProblem)
+        {
+            return connectionStringProblem;
+        }
+
         var apiModel = request.ToApiModel();
         ApplyConfiguredDatabasePatterns(apiModel, tenantDatabasePatternResolver);
         ApplyPresetDatabaseConfiguration(apiModel, shellSettingsManager, databaseProviders);
@@ -775,6 +780,11 @@ internal static partial class TenantManagementEndpoints
 
         var apiModel = request.ToApiModel(shellSettings.Name);
         apiModel.ConnectionString = TenantConnectionStringRedactor.RestoreIfRedacted(shellSettings["ConnectionString"], apiModel.ConnectionString);
+
+        if (RefuseMcpConnectionString(httpContext, shellSettings["ConnectionString"], apiModel.ConnectionString, localizer) is { } connectionStringProblem)
+        {
+            return connectionStringProblem;
+        }
 
         // Omitting the profiles must not silently lift the restrictions on the tenant.
         apiModel.FeatureProfiles ??= ReadFeatureProfiles(shellSettings);
@@ -1214,7 +1224,9 @@ internal static partial class TenantManagementEndpoints
     internal static TenantResponse CreateTenantResponse(HttpContext httpContext, ShellSettings shellSettings, IDataProtectionProvider dataProtectionProvider, IClock clock)
     {
         var urls = GetTenantUrls(httpContext, shellSettings);
-        var setupUrl = shellSettings.IsUninitialized()
+
+        // The setup URL lets its holder create the administrator of the tenant, so it stays out of the transcripts of MCP clients.
+        var setupUrl = shellSettings.IsUninitialized() && !httpContext.IsMcpToolCall()
             ? BuildSetupUrl(httpContext, shellSettings, dataProtectionProvider, clock)
             : null;
 
@@ -1241,6 +1253,12 @@ internal static partial class TenantManagementEndpoints
             CanDelete = shellSettings.IsRemovable(),
         };
     }
+
+    // The arguments of a tool reach the transcript of the client, so a connection string can only be sent back unchanged.
+    private static IResult RefuseMcpConnectionString(HttpContext httpContext, string current, string connectionString, IStringLocalizer<TenantApiController> localizer)
+        => httpContext.IsMcpToolCall() && !string.IsNullOrEmpty(connectionString) && !string.Equals(current, connectionString, StringComparison.Ordinal)
+            ? httpContext.ApiBadRequestProblem(detail: localizer["A connection string can't be sent through MCP. Use Pomi, the HTTP API or the admin."])
+            : null;
 
     private static async Task<IResult> AuthorizeManageTenantsAsync(HttpContext httpContext, IAuthorizationService authorizationService, ShellSettings currentShellSettings, IStringLocalizer<TenantApiController> localizer)
     {

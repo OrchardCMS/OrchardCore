@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.OpenId;
@@ -24,7 +26,9 @@ public class ConfigurationAuthorizationTests
         var tenant = new Mock<IRemoteManagementTenantConfigurationService>(MockBehavior.Strict);
         var controller = new RemoteManagementMcpController(authorization.Object,
             new RemoteManagementMcpConfigurationService(manager.Object, tenant.Object),
-            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<RemoteManagementMcpController>>())
+            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<RemoteManagementMcpAuthenticationViewModel>>(), Mock.Of<IDisplayManager<RemoteManagementMcpViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
+            Mock.Of<IHtmlLocalizer<RemoteManagementMcpController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };
@@ -42,7 +46,8 @@ public class ConfigurationAuthorizationTests
         var cli = new Mock<IRemoteManagementCliConfigurationService>(MockBehavior.Strict);
         var tenant = new Mock<IRemoteManagementTenantConfigurationService>(MockBehavior.Strict);
         var controller = new RemoteManagementCliController(authorization.Object, cli.Object, tenant.Object,
-            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<RemoteManagementCliController>>())
+            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<RemoteManagementCliViewModel>>(), Mock.Of<IUpdateModelAccessor>(), Mock.Of<IHtmlLocalizer<RemoteManagementCliController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };
@@ -59,7 +64,8 @@ public class ConfigurationAuthorizationTests
         var server = new Mock<IOpenIdServerService>(MockBehavior.Strict);
         var controller = new RemoteManagementController(authorization.Object, Mock.Of<INotifier>(),
             new RemoteManagementConfigurationService(Mock.Of<IOpenIdScopeManager>(), server.Object, Mock.Of<IOpenIdValidationService>(), new ShellSettings()),
-            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<IHtmlLocalizer<RemoteManagementController>>())
+            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<IShellFeaturesManager>(),
+            Mock.Of<IDisplayManager<RemoteManagementViewModel>>(), Mock.Of<IUpdateModelAccessor>(), Mock.Of<IHtmlLocalizer<RemoteManagementController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };
@@ -76,13 +82,16 @@ public class ConfigurationAuthorizationTests
         var tenant = new Mock<IRemoteManagementTenantConfigurationService>(MockBehavior.Strict);
         var manager = new Mock<IOpenIdApplicationManager>(MockBehavior.Strict);
         var cliController = new RemoteManagementCliController(authorization.Object, cli.Object, tenant.Object,
-            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<RemoteManagementCliController>>())
+            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<RemoteManagementCliViewModel>>(), Mock.Of<IUpdateModelAccessor>(), Mock.Of<IHtmlLocalizer<RemoteManagementCliController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };
         var mcpController = new RemoteManagementMcpController(authorization.Object,
             new RemoteManagementMcpConfigurationService(manager.Object, tenant.Object),
-            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<RemoteManagementMcpController>>())
+            Mock.Of<IShellHost>(), new ShellSettings(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<RemoteManagementMcpAuthenticationViewModel>>(), Mock.Of<IDisplayManager<RemoteManagementMcpViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
+            Mock.Of<IHtmlLocalizer<RemoteManagementMcpController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };

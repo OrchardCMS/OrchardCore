@@ -66,10 +66,14 @@ public class RuleManagementServiceTests
     [Fact]
     public void JavascriptValidation_ParsesWithoutExecuting()
     {
-        var result = CreateService().CreateRule([new RuleConditionDefinition
-        {
-            Name = nameof(JavascriptCondition), Properties = new JsonObject { ["script"] = "throw new Error('must not execute');" },
-        }]);
+        var result = CreateService().CreateRule(
+        [
+            new RuleConditionDefinition
+            {
+                Name = nameof(JavascriptCondition),
+                Properties = new JsonObject { ["script"] = "throw new Error('must not execute');" },
+            },
+        ]);
         Assert.True(result.IsValid);
     }
 

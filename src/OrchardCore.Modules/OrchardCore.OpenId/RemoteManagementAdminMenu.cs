@@ -17,7 +17,7 @@ public sealed class RemoteManagementAdminMenu : AdminNavigationProvider
     {
         builder
             .Add(S["Settings"], settings => settings
-                .Add(S["Remote Management"], S["Remote Management"].PrefixPosition(), remoteManagement => remoteManagement
+                .Add(S["Remote management"], S["Remote management"].PrefixPosition(), remoteManagement => remoteManagement
                     .Action("Index", "RemoteManagement", "OrchardCore.OpenId")
                     .Permission(RemoteManagementPermissions.ManageRemoteManagementConfiguration)
                     .LocalNav()

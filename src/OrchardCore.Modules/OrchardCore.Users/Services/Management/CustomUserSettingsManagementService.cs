@@ -120,6 +120,12 @@ internal sealed class CustomUserSettingsManagementService
                 return Results.Json(previous, _serializerOptions);
             }
 
+            // The item can hold content that requires more than the permission of its type, such as a widget with a Liquid template.
+            if (!await _authorization.AuthorizeAsync(principal, CustomUserSettingsPermissions.CreatePermissionForType(type), item))
+            {
+                return Results.StatusCode(StatusCodes.Status403Forbidden);
+            }
+
             await _content.UpdateAsync(item);
             var validation = await _content.ValidateAsync(item);
             if (!validation.Succeeded)

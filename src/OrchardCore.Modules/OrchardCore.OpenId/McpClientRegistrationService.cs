@@ -17,9 +17,13 @@ namespace OrchardCore.OpenId;
 /// <summary>Registers bounded, unprivileged MCP clients without changing server settings.</summary>
 public sealed class McpClientRegistrationService
 {
-    private readonly IHttpContextAccessor _httpContextAccessor;
-    private static readonly TimeSpan s_unusedClientLifetime = TimeSpan.FromDays(1);
+    internal const string ClientIdPrefix = "orchardcore-mcp-";
 
+    // Long enough for a user to log in and consent. An address can register 10 clients per minute, so it can't
+    // fill the registry with clients younger than this.
+    private static readonly TimeSpan s_consentPeriod = TimeSpan.FromMinutes(10);
+
+    private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IOpenIdApplicationManager _applicationManager;
     private readonly IOpenIdAuthorizationManager _authorizationManager;
     private readonly IDistributedLock _distributedLock;
@@ -85,7 +89,7 @@ public sealed class McpClientRegistrationService
 
         var descriptor = new OpenIdApplicationDescriptor
         {
-            ClientId = "orchardcore-mcp-" + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16)),
+            ClientId = ClientIdPrefix + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16)),
             DisplayName = string.IsNullOrWhiteSpace(request.ClientName) ? "MCP client (automatically registered)" : request.ClientName,
             ApplicationType = redirects.Any(uri => uri.IsLoopback) ? OpenIddictConstants.ApplicationTypes.Native : OpenIddictConstants.ApplicationTypes.Web,
             ClientType = OpenIddictConstants.ClientTypes.Public,
@@ -129,13 +133,13 @@ public sealed class McpClientRegistrationService
         return descriptor;
     }
 
-    // Registration is anonymous, so a full registry must not lock out clients for good:
-    // make room by removing the registrations that were never authorized by a user.
+    // Registration is anonymous, so a full registry must not lock out clients: make room by removing
+    // the oldest registrations that were never authorized by a user.
     private async Task<bool> HasCapacityAsync(CancellationToken cancellationToken)
     {
         var registered = 0;
-        var removable = new List<object>();
-        var oldest = DateTimeOffset.UtcNow.Subtract(s_unusedClientLifetime).ToUnixTimeSeconds();
+        var removable = new List<(object Application, long RegisteredAt)>();
+        var latest = DateTimeOffset.UtcNow.Subtract(s_consentPeriod).ToUnixTimeSeconds();
         await foreach (var application in _applicationManager.ListAsync(null, null, cancellationToken))
         {
             var properties = await _applicationManager.GetPropertiesAsync(application, cancellationToken);
@@ -145,19 +149,28 @@ public sealed class McpClientRegistrationService
             }
 
             registered++;
-            if (!properties.TryGetValue(RegisteredAtProperty, out var registeredAt) || registeredAt.GetInt64() < oldest)
+            var registeredAt = properties.TryGetValue(RegisteredAtProperty, out var value) ? value.GetInt64() : 0;
+            if (registeredAt < latest)
             {
-                removable.Add(application);
+                removable.Add((application, registeredAt));
             }
         }
 
-        if (registered < _options.Value.MaximumApplications)
+        var maximum = _options.Value.MaximumApplications;
+        if (registered < maximum)
         {
             return true;
         }
 
-        foreach (var application in removable)
+        // Make room for several clients at once, so that the next registrations don't have to.
+        var target = maximum - Math.Max(1, maximum / 10);
+        foreach (var (application, _) in removable.OrderBy(entry => entry.RegisteredAt))
         {
+            if (registered <= target)
+            {
+                break;
+            }
+
             var id = await _applicationManager.GetIdAsync(application, cancellationToken);
             if (!await _authorizationManager.FindByApplicationIdAsync(id, cancellationToken).AnyAsync(cancellationToken))
             {
@@ -166,7 +179,7 @@ public sealed class McpClientRegistrationService
             }
         }
 
-        return registered < _options.Value.MaximumApplications;
+        return registered < maximum;
     }
 }
 

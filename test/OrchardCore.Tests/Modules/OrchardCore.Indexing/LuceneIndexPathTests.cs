@@ -11,7 +11,7 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Indexing;
 public class LuceneIndexPathTests
 {
     [Fact]
-    public async Task Remove_UnsafeStoredIndexPath_CannotDeleteSiblingDirectory()
+    public async Task RemoveAsync_UnsafeStoredIndexName_KeepsTheSiblingDirectory()
     {
         var root = Path.Combine(Path.GetTempPath(), "pomi-lucene-path-" + Guid.NewGuid().ToString("N"));
         try
@@ -25,7 +25,8 @@ public class LuceneIndexPathTests
                 new LuceneAnalyzerManager(Options.Create(new LuceneOptions())), NullLogger<LuceneIndexStore>.Instance);
             var profile = new IndexProfile { Id = "id", IndexFullName = "../outside" };
 
-            await Assert.ThrowsAsync<ArgumentException>(() => store.RemoveAsync(profile));
+            // The name is encoded into a folder of the tenant's Lucene folder, instead of being resolved as a path.
+            await store.RemoveAsync(profile);
 
             Assert.Equal("keep", await File.ReadAllTextAsync(marker, TestContext.Current.CancellationToken));
             Assert.False(await store.ExistsAsync("../outside"));

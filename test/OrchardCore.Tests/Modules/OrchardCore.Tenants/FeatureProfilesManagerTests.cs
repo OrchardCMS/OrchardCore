@@ -91,8 +91,11 @@ public class FeatureProfilesManagerTests
     private static FeatureProfile Definition() => new()
     {
         Id = "profile", Name = "Profile",
-        FeatureRules = [new() { Rule = "Exclude", Expression = "Custom.*" },
-            new() { Rule = "Include", Expression = "Custom.Allowed" }],
+        FeatureRules =
+        [
+            new() { Rule = "Exclude", Expression = "Custom.*" },
+            new() { Rule = "Include", Expression = "Custom.Allowed" },
+        ],
     };
 
     internal static FeatureProfilesManager CreateManager(FeatureProfilesDocument document,

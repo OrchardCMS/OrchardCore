@@ -46,6 +46,6 @@ public sealed class RemoteManagementFeatureEventHandler : FeatureEventHandler
             .Add(new PathString('/' + adminOptions.AdminUrlPrefix))
             .Add(new PathString("/RemoteManagement"));
 
-        await notifier.WarningAsync(H["Remote Management is enabled. <a href=\"{0}\">Review and configure authentication</a> before connecting remote clients.", configurationUrl]);
+        await notifier.WarningAsync(H["The 'Remote Management' feature is enabled. <a href=\"{0}\">Review and configure authentication</a> before connecting remote clients.", configurationUrl]);
     }
 }

@@ -113,8 +113,11 @@ public class DeploymentArchiveTests
             var plan = new DeploymentPlan
             {
                 Name = "Controller export",
-                DeploymentSteps = [new RecipeFileDeploymentStep { RecipeName = "Admin recipe", Author = "Author", Tags = "one,two" },
-                    new CustomFileDeploymentStep { FileName = "nested/admin.txt", FileContent = "admin bytes" }],
+                DeploymentSteps =
+                [
+                    new RecipeFileDeploymentStep { RecipeName = "Admin recipe", Author = "Author", Tags = "one,two" },
+                    new CustomFileDeploymentStep { FileName = "nested/admin.txt", FileContent = "admin bytes" },
+                ],
             };
             await scope.ServiceProvider.GetRequiredService<global::YesSql.ISession>().SaveAsync(plan);
             id = plan.Id;
@@ -187,8 +190,8 @@ public class DeploymentArchiveTests
             var manager = new DeploymentManager([source.Object], [], []);
             var service = new DeploymentArchiveService(manager, temporary.Object);
             var plan = new DeploymentPlan { Name = "Same name", DeploymentSteps = [new UnknownDeploymentStep()] };
-            var first = await service.CreateAsync(plan, new RecipeDescriptor { Name = "First", Tags = ["test"] });
-            var second = await service.CreateAsync(plan, new RecipeDescriptor { Name = "Second" });
+            var first = await service.CreateAsync(plan, new RecipeDescriptor { Name = "First", Tags = ["test"] }, TestContext.Current.CancellationToken);
+            var second = await service.CreateAsync(plan, new RecipeDescriptor { Name = "Second" }, TestContext.Current.CancellationToken);
             await using (first)
             await using (second)
             {
@@ -228,7 +231,7 @@ public class DeploymentArchiveTests
                     throw new InvalidOperationException("Source failed");
                 });
             var service = new DeploymentArchiveService(manager.Object, temporary.Object);
-            await Assert.ThrowsAsync<InvalidOperationException>(() => service.CreateAsync(new DeploymentPlan(), new RecipeDescriptor()));
+            await Assert.ThrowsAsync<InvalidOperationException>(() => service.CreateAsync(new DeploymentPlan(), new RecipeDescriptor(), TestContext.Current.CancellationToken));
             Assert.Empty(Directory.GetFileSystemEntries(root));
         }
         finally

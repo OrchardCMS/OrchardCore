@@ -103,7 +103,7 @@ public sealed class RemoteManagementConfigurationService
             (!string.IsNullOrEmpty(validation.Tenant) && !string.Equals(validation.Tenant, _shellSettings.Name, StringComparison.Ordinal)))
         {
             // Replacing these would break the clients using tokens of that issuer.
-            throw new ValidationException("This tenant validates tokens from another issuer. Remote Management requires it to validate its own tokens, so change the OpenID validation settings first.");
+            throw new ValidationException("This tenant validates tokens from another issuer. Remote management requires it to validate its own tokens, so change the OpenID validation settings first.");
         }
 
         validation.Tenant = _shellSettings.Name;

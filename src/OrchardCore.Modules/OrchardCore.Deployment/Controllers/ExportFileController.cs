@@ -59,7 +59,7 @@ public sealed class ExportFileController : Controller
         try
         {
             var recipeDescriptor = DeploymentRecipeMetadata.Create(deploymentPlan);
-            var archive = await _archives.CreateAsync(deploymentPlan, recipeDescriptor);
+            var archive = await _archives.CreateAsync(deploymentPlan, recipeDescriptor, HttpContext.RequestAborted);
 
             return new FileStreamResult(archive, MediaTypeNames.Application.Zip) { FileDownloadName = filename };
         }

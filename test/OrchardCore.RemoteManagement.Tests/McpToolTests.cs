@@ -11,6 +11,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using ModelContextProtocol.Protocol;
 using Moq;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Shell.Builders;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.RemoteManagement;
 using OrchardCore.RemoteManagement.Mcp;
 
@@ -183,6 +185,35 @@ public class McpToolTests
         Assert.True(result.IsError);
         Assert.Same(parent, accessor.HttpContext);
         Assert.DoesNotContain("secret", Assert.IsType<TextContentBlock>(Assert.Single(result.Content)).Text);
+    }
+
+    [Fact]
+    public async Task InvokeEndpointAsync_HandlerFailure_NotifiesTheShellScope()
+    {
+        var shellContext = new ShellContext
+        {
+            Settings = new ShellSettings().AsDefaultShell().AsRunning(),
+            ServiceProvider = CreateServices(),
+            IsActivated = true,
+        };
+        var failure = new InvalidOperationException("Failed after a write.");
+        Exception handled = null;
+
+        await new ShellScope(shellContext).UsingAsync(async scope =>
+        {
+            ShellScope.AddExceptionHandler((_, exception) =>
+            {
+                handled = exception;
+                return Task.CompletedTask;
+            });
+            var parent = CreateContext(scope.ServiceProvider);
+            var endpoint = CreateEndpoint(handler: _ => throw failure);
+            var tool = Assert.Single(McpToolCatalog.CreateTools([endpoint], Document()));
+
+            Assert.True((await InvokeAsync(tool, parent, """{"path":{"id":"a"},"body":{}}""")).IsError);
+        });
+
+        Assert.Same(failure, handled);
     }
 
     [Fact]
