@@ -137,8 +137,11 @@ The **Actions** menu at the end of the row holds:
 
 The last three are for moving content between sites, see [Import and export](../administration/import-and-export.md).
 
-!!! note
-    **Discard draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
+:::note
+
+**Discard draft** also needs the right to delete the item. If you can edit but not delete, the action is listed but the admin refuses it.
+
+:::
 
 ## Clone a content item
 
@@ -195,8 +198,11 @@ Each publish of a versionable content type keeps the previous version. Over time
 
 The latest version and the published version of an item are never deleted. The cleanup runs as the **Content version pruning Background Task**, which you can see in **Tools → Background tasks**, see [Background tasks](../settings/background-tasks.md).
 
-!!! warning
-    Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.
+:::warning
+
+Pruned versions are deleted for good. Keep enough days and versions to be able to go back to an older text when you need to.
+
+:::
 
 ## Videos
 

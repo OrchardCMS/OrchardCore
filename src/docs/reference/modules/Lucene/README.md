@@ -29,8 +29,11 @@ Here is a sample step:
 }
 ```
 
-!!! note
-    It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `lucene-index` step is obsolete. 
+:::note
+
+It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `lucene-index` step is obsolete. 
+
+:::
 
 ### Queries recipe step
 
@@ -137,8 +140,11 @@ Here is a sample step:
 }
 ```
 
-!!! note
-    It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `LuceneIndexSettings` step is obsolete. 
+:::note
+
+It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `LuceneIndexSettings` step is obsolete. 
+
+:::
 
 Here is an example of how to create `Lucene` index profile using the `IndexProfile` for Content items.
 
@@ -204,8 +210,11 @@ To reset all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `ResetIndex` recipe step instead as the `lucene-index-reset` step is obsolete. 
+:::note
+
+It's recommended to use the `ResetIndex` recipe step instead as the `lucene-index-reset` step is obsolete. 
+
+:::
 
 ### Rebuild Lucene Index Step
 
@@ -239,8 +248,11 @@ To rebuild all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `RebuildIndex` recipe step instead as the `lucene-index-rebuild` step is obsolete. 
+:::note
+
+It's recommended to use the `RebuildIndex` recipe step instead as the `lucene-index-rebuild` step is obsolete. 
+
+:::
 
 ### Query Filters
 

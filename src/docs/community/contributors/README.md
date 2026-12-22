@@ -6,11 +6,17 @@
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key))!
 
-!!! info
-    Do you want to become an Orchard Core contributor too? Awesome! Check out [our contribution guide](../../contributing/README.md).
+:::info
 
-!!! tip
-    You can add new contributors by [using the All Contributors bot](https://allcontributors.org/docs/en/bot/usage).
+Do you want to become an Orchard Core contributor too? Awesome! Check out [our contribution guide](../../contributing/README.md).
+
+:::
+
+:::tip
+
+You can add new contributors by [using the All Contributors bot](https://allcontributors.org/docs/en/bot/usage).
+
+:::
 
 <!-- This is for the auto-generated All Contributors badge to point somewhere. -->
 <a id="contributors-"></a>

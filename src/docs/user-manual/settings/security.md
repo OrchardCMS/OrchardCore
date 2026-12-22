@@ -28,8 +28,11 @@ These screens protect your site and its visitors: they tell browsers what a page
 
 The Administrator role has all these permissions by default.
 
-!!! warning "Saving reloads the site"
-    The security headers, CORS, reverse proxy and HTTPS screens reload the site when you save. Rate limits reload it when you enable or disable a policy, or delete an enabled one. The site may answer slowly for a few seconds. See [How settings changes apply](general.md#how-settings-changes-apply).
+:::warning[Saving reloads the site]
+
+The security headers, CORS, reverse proxy and HTTPS screens reload the site when you save. Rate limits reload it when you enable or disable a policy, or delete an enabled one. The site may answer slowly for a few seconds. See [How settings changes apply](general.md#how-settings-changes-apply).
+
+:::
 
 ## Set the security headers
 
@@ -53,8 +56,11 @@ This tab controls where a page may load content from.
 | **Upgrade insecure requests** | Tells the browser to load every `http://` resource of the page over `https://` instead. |
 | **Base URI**, **Child source**, **Connect source**, **Default source**, **Font source**, **Form action**, **Frame ancestors**, **Frame source**, **Image source**, **Manifest source**, **Media source**, **Object source**, **Script source**, **Style source**, **Sandbox** | Each box lists where that kind of content may come from, separated by spaces, for example `'self' https://cdn.example.com`. Leave a box empty to send no rule for it. **Default source** applies to every kind you leave empty. **Frame ancestors** decides which sites may show your pages in a frame. |
 
-!!! warning
-    A Content Security Policy that is too strict blocks scripts, styles, fonts or embedded videos, and pages look broken or stop working, including the admin. Test the site after every change.
+:::warning
+
+A Content Security Policy that is too strict blocks scripts, styles, fonts or embedded videos, and pages look broken or stop working, including the admin. Test the site after every change.
+
+:::
 
 ### Permissions Policy tab
 
@@ -101,8 +107,11 @@ The policy is saved right away, the site reloads, and you see *The CORS settings
 | **Allow any method** / **Allowed methods** | Accepts any method, or only the listed ones, such as `GET` or `POST`. |
 | **Exposed headers** | The response headers the other website may read. |
 
-!!! warning
-    If a policy has both **Allow any origin** and **Allow credentials**, the screen warns you and lists the policy. Browsers reject this combination, and it would let any website act on behalf of your signed-in visitors. Fix the policy.
+:::warning
+
+If a policy has both **Allow any origin** and **Allow credentials**, the screen warns you and lists the policy. Browsers reject this combination, and it would let any website act on behalf of your signed-in visitors. Fix the policy.
+
+:::
 
 ### Edit or delete a CORS policy
 
@@ -185,8 +194,11 @@ While a policy is enabled, you can still change its **Policy name** and **Descri
 
 To act on several policies, check them (or **Select all**), then pick **Enable**, **Disable** or **Delete** in the **Actions** menu above the list. Type in **Search policies** to filter the list.
 
-!!! warning
-    A limit that is too low blocks real visitors and editors, including you. Start with a generous limit.
+:::warning
+
+A limit that is too low blocks real visitors and editors, including you. Start with a generous limit.
+
+:::
 
 ## Set up the reverse proxy options
 
@@ -222,8 +234,11 @@ The **HTTPS** feature makes sure visitors use a secure connection (`https://`). 
 | **Require HTTPS permanently** | Uses a permanent redirect (308) instead of a temporary one (307) when sending visitors to `https://`. |
 | **SSL port** | The port of the secure address. Leave it empty to let the site find it. |
 
-!!! warning "Use HSTS with care"
-    After a browser receives the HSTS instruction, it refuses to connect over `http://` for a long time. If your HTTPS certificate later stops working, visitors can't reach the site. Turn HSTS on only when HTTPS is set up for good.
+:::warning[Use HSTS with care]
+
+After a browser receives the HSTS instruction, it refuses to connect over `http://` for a long time. If your HTTPS certificate later stops working, visitors can't reach the site. Turn HSTS on only when HTTPS is set up for good.
+
+:::
 
 ## Response compression
 

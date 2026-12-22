@@ -6,9 +6,11 @@ Did you know that Orchard Core's official website, [orchardcore.net](https://orc
 
 To start, just clone the [Orchard Core Website repository](https://github.com/OrchardCMS/OrchardCore.Website). Instructions on working with the app are available in its README. Happy coding!
 
+:::tip
 
-!!! tip
-    Contributing to orchardcore.net is a great way to get familiar with Orchard Core development on a real-life application, which is online and accessible to everyone already. If you're new to Orchard Core, consider starting here before diving into the main Orchard Core repository.
+Contributing to orchardcore.net is a great way to get familiar with Orchard Core development on a real-life application, which is online and accessible to everyone already. If you're new to Orchard Core, consider starting here before diving into the main Orchard Core repository.
+
+:::
 
 ## What can you contribute?
 

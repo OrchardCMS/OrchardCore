@@ -55,24 +55,32 @@ When the blocks editor is enabled for a BagPart, additional settings become avai
 
 When templating in a decoupled manner the content items are accessed directly through the name of the BagPart.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% for service in Model.ContentItem.Content.Services.ContentItems %}
-        <h4 class="service-heading">{{ service.DisplayText }}</h4>
-        <p class="text-muted">{{ service.HtmlBodyPart.Html | raw }}</p>
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% for service in Model.ContentItem.Content.Services.ContentItems %}
+    <h4 class="service-heading">{{ service.DisplayText }}</h4>
+    <p class="text-muted">{{ service.HtmlBodyPart.Html | raw }}</p>
+{% endfor %}
+```
 
-    ``` html
-    @foreach (var item in Model.ContentItem.Content.Services.ContentItems)
-    {
-        <h4 class="service-heading">@item.DisplayText</h4>
-        <p class="text-muted">@Html.Raw(item.Content.HtmlBodyPart.Html)</p>
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@foreach (var item in Model.ContentItem.Content.Services.ContentItems)
+{
+    <h4 class="service-heading">@item.DisplayText</h4>
+    <p class="text-muted">@Html.Raw(item.Content.HtmlBodyPart.Html)</p>
+}
+```
+
+:::
+
+::::
 
 In this example Services is a Named BagPart.
 
@@ -84,33 +92,41 @@ the display shapes for the content items, then the `shape_render` filter is used
 When templating with Razor the `IContentItemDisplayManager` is used on the contained items to call `BuildDisplayAsync`
 to build the display shapes for the content items, then `DisplayAsync` is used to render these shapes.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <section class="flow">
-        {% for item in Model.ContentItems %}
-            {{ item | shape_build_display: "Detail" | shape_render }}
-        {% endfor %}
-    </section>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<section class="flow">
+    {% for item in Model.ContentItems %}
+        {{ item | shape_build_display: "Detail" | shape_render }}
+    {% endfor %}
+</section>
+```
 
-    ``` html
-    @using OrchardCore.Flows.ViewModels
+:::
 
-    @model BagPartViewModel
-    @inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
+:::tab[Razor]
 
-    <section class="flow">
-        @foreach (var item in Model.BagPart.ContentItems)
-        {
-            var itemContent = await ContentItemDisplayManager.BuildDisplayAsync(item, Model.BuildPartDisplayContext.Updater, Model.Settings.DisplayType ?? "Detail", Model.BuildPartDisplayContext.GroupId);
+```html
+@using OrchardCore.Flows.ViewModels
 
-            @await DisplayAsync(itemContent)
-        }
-    </section>
-    ```
+@model BagPartViewModel
+@inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
+
+<section class="flow">
+    @foreach (var item in Model.BagPart.ContentItems)
+    {
+        var itemContent = await ContentItemDisplayManager.BuildDisplayAsync(item, Model.BuildPartDisplayContext.Updater, Model.Settings.DisplayType ?? "Detail", Model.BuildPartDisplayContext.GroupId);
+
+        @await DisplayAsync(itemContent)
+    }
+</section>
+```
+
+:::
+
+::::
 
 ## Template Alternates
 
@@ -126,8 +142,11 @@ In the second example we have an alternate for the Content Type `MyBag`, and the
 
 The templates and alternate names for the Content Items contained in a BagPart are the same as standard Content Items.
 
-!!! note
+:::note
+
 More alternates are available. You can examine these using the `ConsoleLog` Razor Helper or `console_log` liquid filter.
+
+:::
 
 ## Placement Differentiator
 

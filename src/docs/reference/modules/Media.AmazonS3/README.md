@@ -2,8 +2,11 @@
 
 The Amazon S3 Media module enables support for storing assets in Amazon S3 Buckets.
 
-!!! tip
-    For a scalable Orchard Core setup that is fully deployed on the AWS stack with ECS, you can refer to [the quickstart CloudFormation template](https://github.com/gcl-team/Experiment.OrchardCore.Main/blob/main/Infrastructure.yml).
+:::tip
+
+For a scalable Orchard Core setup that is fully deployed on the AWS stack with ECS, you can refer to [the quickstart CloudFormation template](https://github.com/gcl-team/Experiment.OrchardCore.Main/blob/main/Infrastructure.yml).
+
+:::
 
 ## Amazon S3 Media Storage (`OrchardCore.Media.AmazonS3`)
 
@@ -75,9 +78,12 @@ You can find region endpoints in the [Official AWS S3 Documentation](https://doc
 7. Environment variables. When the Access Key ID and Secret Access Key environment variables are set.
 8. ECS Task Credentials or EC2 Instance Credentials. When using IAM roles with ECS tasks and ECS instances.
 
-!!! note
-    The AWS team wants to encourage using profiles instead of embedding credentials directly into `appsettings.X.json` files where they would accidentally get checked into source control.
-    If you have an option to use profiles or environment variables - you should use it instead of direct credentials.
+:::note
+
+The AWS team wants to encourage using profiles instead of embedding credentials directly into `appsettings.X.json` files where they would accidentally get checked into source control.
+If you have an option to use profiles or environment variables - you should use it instead of direct credentials.
+
+:::
 
 ### AWS S3 Bucket Configuration
 
@@ -120,8 +126,11 @@ or a single bucket with a base path per tenant.
 The `ShellSettings` property is made available to the Liquid template.
 The `BucketName` property and the `BasePath` property are the only templatable properties.
 
-!!! note
-    When templating the `BucketName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `BucketName` conforms to other Amazon S3 naming conventions as set out in Amazon's documentation.
+:::note
+
+When templating the `BucketName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `BucketName` conforms to other Amazon S3 naming conventions as set out in Amazon's documentation.
+
+:::
 
 #### Configuring a bucket per tenant
 
@@ -229,9 +238,12 @@ However please bear in mind that your CDN provider will likely have multiple Poi
 
 CDN providers also clear their caches at pre-determined times of their own devising, so while CDNs are a valuable caching and performance asset, it is important that they are always be able to re-fetch the source file, as and when required, which the Media Cache Module will automatically handle.
 
-!!! note
-    The Media Feature is designed to support one storage provider at a time, whether that is
-    local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+:::note
+
+The Media Feature is designed to support one storage provider at a time, whether that is
+local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+
+:::
 
 ## Amazon Media Image Cache (`OrchardCore.Media.AmazonS3.ImageCache`)
 
@@ -240,8 +252,11 @@ The feature replaces the default local filesystem cache that stores resized imag
 - Persistent image cache so you don't have to repeatedly resize images, even if the local file system of the web server is ephemeral. This helps if you use containers to host the app, or do clean deployments to the web server that remove all previously existing files.
 - Better performance if disk IO is a bottleneck: The local storage of the web server may be slow or access to it deliberately throttled. Using S3 can alleviate pressure on the local disk, leaving more resources available to serve other requests, as well as offer a higher request per second limit for image requests.
 
-!!! note
-    Cache files are only removed for a tenant when removing the tenant itself if you use a separate bucket for each tenant.
+:::note
+
+Cache files are only removed for a tenant when removing the tenant itself if you use a separate bucket for each tenant.
+
+:::
 
 ### Configuration
 
@@ -273,8 +288,11 @@ The following configuration values are used by default and can be customized:
 
 The AWS settings such as `Region` are read from the `Media:AmazonS3` section, as well as `Credentials` when the `ImageCache` section doesn't define them. The image cache can be active without the media store, which only becomes active once its own `BucketName` is set.
 
-!!! note
-    Templating the configuration and configuring a bucket per tenant, as well as using a local emulator work the same way as for Amazon S3 Media Storage; follow its documentation above.
+:::note
+
+Templating the configuration and configuring a bucket per tenant, as well as using a local emulator work the same way as for Amazon S3 Media Storage; follow its documentation above.
+
+:::
 
 ## Video
 

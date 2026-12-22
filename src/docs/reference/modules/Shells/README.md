@@ -29,8 +29,11 @@ For example, you may prefer to provide different Azure Blob Storage keys, for ea
 
 The Azure Shells Configuration supports a root `appsettings.json` and `appsettings.Environment.json` file.
 
-!!! note
-    Individual tenants do not support a `appsettings.Environment.json` file.
+:::note
+
+Individual tenants do not support a `appsettings.Environment.json` file.
+
+:::
 
 ### Enable Azure Shells Configuration
 
@@ -38,7 +41,7 @@ The Azure Shells Configuration is provided by a separate NuGet package: `Orchard
 
 The Azure Shells Configuration is configured via the `appsettings.json` section in the web host project.
 
-``` json
+```json
 {
   "OrchardCore": {
     "Shells": {
@@ -56,7 +59,7 @@ The Azure Shells Configuration is configured via the `appsettings.json` section 
 
 In the web host `Startup.cs` it is enabled via an extension method on the Orchard Core Builder.
 
-``` csharp
+```csharp
 namespace OrchardCore.Cms.Web
 {
     public sealed class Startup
@@ -70,11 +73,14 @@ namespace OrchardCore.Cms.Web
 }
 ```
 
-!!! note
-    The container must be created before using the Azure Shells Configuration provider.
-    Make sure this container is secure and access to keys is limited.
-    Hierarchical Namespace is detected automatically. Set `UseHierarchicalNamespace` explicitly when
-    account-level detection is unavailable, such as when connecting with a container-scoped SAS token.
+:::note
+
+The container must be created before using the Azure Shells Configuration provider.
+Make sure this container is secure and access to keys is limited.
+Hierarchical Namespace is detected automatically. Set `UseHierarchicalNamespace` explicitly when
+account-level detection is unavailable, such as when connecting with a container-scoped SAS token.
+
+:::
 
 ## Database Shells Configuration Provider
 
@@ -87,7 +93,7 @@ The Database Shells Configuration provider does not support a site `appsettings.
 
 The Database Shells Configuration is configured via the `appsettings.json` section in the web host project.
 
-``` json
+```json
 {
   "OrchardCore": {
     "Shells": {
@@ -104,7 +110,7 @@ The Database Shells Configuration is configured via the `appsettings.json` secti
 
 In the web host `Startup.cs` it is enabled via an extension method on the Orchard Core Builder.
 
-``` csharp
+```csharp
 namespace OrchardCore.Cms.Web
 {
     public sealed class Startup
@@ -118,9 +124,12 @@ namespace OrchardCore.Cms.Web
 }
 ```
 
-!!! note
-    The database must be created before using the Database Configuration provider.
-    Make sure this database is secure and access to it is limited.
+:::note
+
+The database must be created before using the Database Configuration provider.
+Make sure this database is secure and access to it is limited.
+
+:::
 
 ## Migrate From Files
 
@@ -137,7 +146,7 @@ and migrate it to the storage platform of choice.
 
 To disable a provider in Development, or different environments, inject the `IHostEnvironment`
 
-``` csharp
+```csharp
 namespace OrchardCore.Cms.Web
 {
     public sealed class Startup

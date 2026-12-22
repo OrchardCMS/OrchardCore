@@ -4,8 +4,11 @@ A Widget is a reusable content type which can be used by multiple features, such
 
 A Liquid Widget allows the editor to use the liquid templating language to write content, consisting of html, css, and javascript.
 
-!!! warning
-    Do not create this content type if, for security reasons, you do not want your editors to be able to craft javascript.
+:::warning
+
+Do not create this content type if, for security reasons, you do not want your editors to be able to craft javascript.
+
+:::
 
 ## What you will build
 
@@ -41,7 +44,7 @@ By default this widget will use the standard Widget template.
 
 The standard template contains wrapper divs and you may wish to customize how this widget is rendered with your own html or css classes.
 
-``` html
+```html
 <div class="widget widget-liquid-widget widget-align-justify widget-size-100">
     <div class="widget-body">
         <!-- The content of your widget is rendered here. -->
@@ -57,7 +60,7 @@ To customize this template
 
 - Create a template with the following content
 
-``` liquid
+```liquid
 {{ Model.Content.LiquidPart | shape_render }}
 ```
 
@@ -65,7 +68,7 @@ This template will only render the `LiquidPart`, and will override the default w
 
 You could also choose to render the widget sizing classes.
 
-``` liquid
+```liquid
 <article class="{{ Model.Classes | join: " " }}">
     {{ Model.Content.LiquidPart | shape_render }}
 </article>
@@ -73,7 +76,7 @@ You could also choose to render the widget sizing classes.
 
 A Razor template would be named `Widget-LiquidWidget.cshtml`
 
-``` html
+```html
 <article class="@String.Join(" ", Model.Classes.ToArray())">
     @await DisplayAsync(Model.Content.LiquidPart)
 </article>

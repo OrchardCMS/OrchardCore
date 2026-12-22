@@ -25,23 +25,29 @@ Parcel is the easiest way to build assets so far as it doesn't require any confi
 
     Options 3-4 will automatically install the chosen version manager (if not already present), install the required Node.js version, enable corepack, and restart the build.
 
-    !!! warning "Windows - Terminal Restart Required"
-        On Windows, when installing **fnm** or **Volta** for the first time, their executable shims may not be immediately available on the PATH in your current terminal session. If you encounter this issue, you will see one of these messages:
-        
-        - `fnm was just installed but its shims are not yet on PATH in this terminal session.`
-        - `Volta was just installed but its shims are not yet on PATH in this terminal session.`
-        
-        **If you see this message, please restart your terminal** (close and reopen it), then run your command again (e.g., `yarn build`). This is a Windows-specific limitation and necessary only when first installing a version manager.
+    :::warning[Windows - Terminal Restart Required]
+
+    On Windows, when installing **fnm** or **Volta** for the first time, their executable shims may not be immediately available on the PATH in your current terminal session. If you encounter this issue, you will see one of these messages:
+
+    - `fnm was just installed but its shims are not yet on PATH in this terminal session.`
+    - `Volta was just installed but its shims are not yet on PATH in this terminal session.`
+
+    **If you see this message, please restart your terminal** (close and reopen it), then run your command again (e.g., `yarn build`). This is a Windows-specific limitation and necessary only when first installing a version manager.
+
+    :::
 
 2. From the root of the repository, run the following commands. Be sure to indeed run **exactly** these, and verify that the Yarn version matches the `packageManager` value in the root `package.json` (currently v4.13.x).
-    ```cmd
+    ```batch
     REM On Windows may require to run command shell with administrator privileges.
     corepack enable 
     yarn
     ```
 
-!!! danger
-    Some third-party distributors may not include Corepack by default, in particular if you install Node.js from your system package manager. If that happens, running `npm install -g corepack` before `corepack enable` should do the trick.
+:::danger
+
+Some third-party distributors may not include Corepack by default, in particular if you install Node.js from your system package manager. If that happens, running `npm install -g corepack` before `corepack enable` should do the trick.
+
+:::
 
 ## Building assets if you change an SCSS, JS, or TS/TSX file
 
@@ -94,7 +100,6 @@ Runs the Parcel bundler.
 ]
 ```
 
-
 The `source` property must be the entry point passed to the parcel bundler.
 
 The `dest` property must be a folder. This is because parcel will usually output multiple files.
@@ -133,7 +138,7 @@ Parcel bundleEntrypoint parameter:
 
 For javascript files Parcel will create a .min.js file for you along with a .map file. The .min.js is created for use in production as it doesn't reference the .map file. Using the ResourceManagementOptionsConfiguration you will want to set it this way:
 
-```C#
+```csharp
     _manifest
         .DefineScript("admin")
         .SetDependencies("bootstrap", "admin-main", "theme-manager", "jQuery", "Sortable")
@@ -165,14 +170,14 @@ The source property must be the root folder of your Vite app where your vite.con
 Create a new module or theme in Orchard Core. This module or theme needs to have a /Assets folder.
 In this /Assets folder we will create a boilerplate Vue app using this command:
 
-```cmd
+```batch
 cd src/OrchardCore.Modules/path-to-your-module/Assets
 yarn create vite
 ```
 
 Here is an example of a Vue app using Typescript:
 
-```cmd
+```batch
 ➤ YN0000: · Yarn 4.13.0
 ➤ YN0000: · Yarn 4.13.0
 ➤ YN0000: ┌ Resolution step
@@ -252,13 +257,13 @@ yarn host -n my-vue-app
 
 Alternatively, execute Vite watcher:
 
-```cmd
+```batch
 yarn watch -n my-vue-app
 ```
 
 Or simply build that Vite app:
 
-```cmd
+```batch
 yarn build -n my-vue-app
 ```
 

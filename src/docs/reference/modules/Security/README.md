@@ -13,8 +13,11 @@ Enabling the `OrchardCore.Security` module will allow the user to set the follow
 | `PermissionsPolicy`     | Gets or sets the `Permissions-Policy` HTTP header.      |
 | `ReferrerPolicy`        | Gets or sets the `Referrer-Policy` HTTP header.         |
 
-!!! note
-    The `Content-Security-Policy` HTTP header contains the `frame-ancestors` directive which obsoleted the `X-Frame-Options` HTTP header.
+:::note
+
+The `Content-Security-Policy` HTTP header contains the `frame-ancestors` directive which obsoleted the `X-Frame-Options` HTTP header.
+
+:::
 
 ## Recipe Configuration
 

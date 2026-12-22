@@ -120,8 +120,11 @@ Removing a tenant deletes it for good: its settings, its database tables, and it
 
 You see *The tenant '...' was removed, see the log file for more info.* If something can't be deleted, the message names the problem.
 
-!!! warning
-    There is no undo. Export the content you want to keep first, see [Import and export](import-and-export.md).
+:::warning
+
+There is no undo. Export the content you want to keep first, see [Import and export](import-and-export.md).
+
+:::
 
 ## Limit the features of a tenant
 

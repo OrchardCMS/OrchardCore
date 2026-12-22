@@ -43,7 +43,7 @@ By default the available rules are `Exclude` and `Include`
 
 Consider the following
 
-``` json
+```json
 [
   {
     "Rule": "Exclude",
@@ -60,7 +60,7 @@ In this rule we exclude the `OrchardCore.AdminTemplates` and `TheAgencyTheme` fe
 
 or we can use wild card matching
 
-``` json
+```json
 [
   {
     "Rule": "Exclude",

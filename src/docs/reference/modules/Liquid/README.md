@@ -95,7 +95,6 @@ Output
 Ellinika
 ```
 
-
 ### `slugify`
 
 Convert a text into a string that can be used in a URL.
@@ -548,8 +547,11 @@ Checks if the user has a claim of the specified type
 {{ User | has_claim: "email_verified", "true" }}
 ```
 
-!!! warning
-    To avoid false negatives for Administrator users, ensure you use the `has_permission` filter instead of `has_claim` when checking if a user has a permission. This ensures accurate permission evaluation, especially for administrators who may not have explicit claims but still possess full access rights.
+:::warning
+
+To avoid false negatives for Administrator users, ensure you use the `has_permission` filter instead of `has_claim` when checking if a user has a permission. This ensures accurate permission evaluation, especially for administrators who may not have explicit claims but still possess full access rights.
+
+:::
 
 ### Site
 
@@ -1278,16 +1280,19 @@ A type needing services to configure the options implements `IConfigureOptions<T
 
 Templates can read the public properties and fields of any object reachable from their model, without registering its type. Member names are matched without considering their case, and the accessor of a custom registration takes precedence over them.
 
-!!! warning
-    A template can read everything that is reachable from its model, so don't expose a service or a secret in the model of a shape. To restrict what templates read from a type, register an accessor for all its members, like `User` and `Site` do:
+:::warning
 
-    ```csharp
-    options.ConfigureMemberAccess(strategy => strategy.Register<Account, FluidValue>((account, name, context) => name switch
-    {
-        nameof(Account.DisplayName) => StringValue.Create(account.DisplayName),
-        _ => NilValue.Instance,
-    }));
-    ```
+A template can read everything that is reachable from its model, so don't expose a service or a secret in the model of a shape. To restrict what templates read from a type, register an accessor for all its members, like `User` and `Site` do:
+
+```csharp
+options.ConfigureMemberAccess(strategy => strategy.Register<Account, FluidValue>((account, name, context) => name switch
+{
+    nameof(Account.DisplayName) => StringValue.Create(account.DisplayName),
+    _ => NilValue.Instance,
+}));
+```
+
+:::
 
 Custom tags and blocks are registered on the `LiquidViewParser`, with `LiquidViewOptions.LiquidViewParserConfiguration`, and write to an `IFluidOutput`.
 

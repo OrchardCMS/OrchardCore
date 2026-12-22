@@ -137,8 +137,11 @@ When added to a part, fields can also have custom settings which for instance wi
 
 It's possible to get strongly typed versions of Content Parts and Fields from the above type definitions.
 
-!!! warning
+:::warning
+
 These types may be modified in the CMS. It's important to make sure these types will not be modified outside of the development cycle when consuming them in code.
+
+:::
 
 First, create a part that matches the type definition:
 
@@ -236,8 +239,11 @@ public sealed class ProductController : Controller
 
 The `IContentDefinitionHandler` interface allows you to intercept and modify content definitions as they are being built by the `IContentDefinitionManager`, before they are cached. This provides fine-grained control over the shape of content types, parts, and fields, and enables scenarios such as injecting parts into a content type programmatically.
 
-!!! note
-    `IContentDefinitionHandler` is invoked while the definition is being *built* (read) from its stored records. It is different from `IContentDefinitionEventHandler`, which is invoked when definitions are *altered* (created, updated, removed, imported).
+:::note
+
+`IContentDefinitionHandler` is invoked while the definition is being *built* (read) from its stored records. It is different from `IContentDefinitionEventHandler`, which is invoked when definitions are *altered* (created, updated, removed, imported).
+
+:::
 
 The following methods are available:
 

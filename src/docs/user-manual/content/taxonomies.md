@@ -39,8 +39,11 @@ To give each term a page, open the **Autoroute** part settings on the term type 
 
 The taxonomy also has an **Alias** and a **Permalink**, both generated from the title when you leave them empty.
 
-!!! note
-    You can add terms only after the taxonomy is saved once. Until then the **Add ...** button doesn't show.
+:::note
+
+You can add terms only after the taxonomy is saved once. Until then the **Add ...** button doesn't show.
+
+:::
 
 ## Add terms
 
@@ -53,8 +56,11 @@ The taxonomy also has an **Alias** and a **Permalink**, both generated from the 
 
 To add a child term, click **Add** on the row of the parent term instead.
 
-!!! warning "Publish the taxonomy after changing terms"
-    The **Taxonomy** type is draftable: adding, editing or deleting a term changes a draft of the taxonomy. The Taxonomy fields in editors already offer the draft terms, but the site keeps showing the published taxonomy until you click **Publish** on it. While the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
+:::warning[Publish the taxonomy after changing terms]
+
+The **Taxonomy** type is draftable: adding, editing or deleting a term changes a draft of the taxonomy. The Taxonomy fields in editors already offer the draft terms, but the site keeps showing the published taxonomy until you click **Publish** on it. While the taxonomy has unpublished changes, the editor of a term shows a warning saying so.
+
+:::
 
 ## Edit, move and delete terms
 
@@ -109,8 +115,11 @@ With the **Taxonomies Contents List Filters** feature on, you can filter **Conte
 
 The content items list now has one drop-down per taxonomy. Pick a term to show the items classified with it, **Show all** to show every item that has any term of that taxonomy, or **Clear filter** to remove the filter. When you filter the list by a content type, only the taxonomies used by a field of that type are offered.
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Videos
 

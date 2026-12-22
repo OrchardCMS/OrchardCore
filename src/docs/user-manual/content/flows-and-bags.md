@@ -36,8 +36,11 @@ To add a widget between two others, click the **+** button (**Insert Widget**) i
 
 When the flow uses the **Blocks** editor, the **+** button opens a **Select widget** window instead of a list: search by name, browse the categories on the left, and click **Add** on a widget's card.
 
-!!! note
-    The list offers only content types with the **Widget** stereotype, limited to the ones chosen in the part settings. When a widget type is **Securable**, the site saves your additions, changes and removals of those widgets only if your role has the matching permissions for that type.
+:::note
+
+The list offers only content types with the **Widget** stereotype, limited to the ones chosen in the part settings. When a widget type is **Securable**, the site saves your additions, changes and removals of those widgets only if your role has the matching permissions for that type.
+
+:::
 
 ## Arrange widgets in a flow
 
@@ -102,8 +105,11 @@ Unlike a flow, a bag can hold any content type, not only widgets. A good habit i
 
 If a widget's content type no longer exists (or is no longer allowed in the flow), the editor leaves the widget out and shows a warning that it has no matching content type definition and that publishing may erase it. Fix the content type first, or ask your site builder, before you save or publish the item.
 
-!!! example "See it in practice"
-    [Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+
+:::
 
 ## Videos
 

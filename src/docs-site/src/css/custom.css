@@ -1,0 +1,527 @@
+/*
+ * The Orchard Core docs theme.
+ * The tokens below hold its colors and radii, for the light and dark modes: the rules and components use them, never
+ * one-off values.
+ */
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/roboto-mono';
+
+:root {
+  --oc-teal: #00897b;
+  --oc-teal-strong: #00695c;
+  --oc-teal-text: #00695c;
+  --oc-teal-soft: #e0f2f1;
+  --oc-teal-softer: #f2faf9;
+  --oc-table-border: #cfe7e4;
+  --oc-indigo: #3f51b5;
+  --oc-indigo-text: #3949ab;
+  --oc-header-start: #00695c;
+  --oc-header-middle: #00897b;
+  --oc-header-end: #009688;
+  --oc-header-shadow: rgba(0, 0, 0, 0.16);
+  --oc-header-overlay: rgba(0, 0, 0, 0.2);
+  --oc-header-overlay-strong: rgba(0, 0, 0, 0.3);
+  --oc-on-accent: #fff;
+  --oc-radius: 0.5rem;
+  --oc-radius-small: 0.3rem;
+
+  --ifm-color-primary: #00796b;
+  --ifm-color-primary-dark: #006d60;
+  --ifm-color-primary-darker: #00675b;
+  --ifm-color-primary-darkest: #00554b;
+  --ifm-color-primary-light: #008576;
+  --ifm-color-primary-lighter: #008b7b;
+  --ifm-color-primary-lightest: #009d8b;
+
+  --ifm-font-family-base: 'Roboto Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'Roboto Mono Variable', SFMono-Regular, Menlo, Consolas, monospace;
+  --ifm-code-font-size: 88%;
+  --ifm-code-border-radius: var(--oc-radius-small);
+  --ifm-pre-border-radius: var(--oc-radius);
+  --ifm-global-radius: var(--oc-radius);
+  --ifm-container-width-xl: 1520px;
+  --ifm-navbar-height: 4.5rem;
+  /* Transparent by default, which would show the page through the header and the drawer. */
+  --ifm-background-color: #fff;
+  --ifm-navbar-background-color: var(--ifm-background-color);
+  --ifm-navbar-shadow: none;
+  --ifm-heading-font-weight: 600;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-h2-font-size: 1.6rem;
+  --ifm-h3-font-size: 1.25rem;
+  --ifm-table-border-color: var(--oc-table-border);
+  --ifm-table-stripe-background: var(--oc-teal-softer);
+  --ifm-footer-background-color: var(--oc-teal-strong);
+  --ifm-footer-color: var(--oc-on-accent);
+  --ifm-footer-link-color: var(--oc-on-accent);
+  --ifm-footer-link-hover-color: var(--oc-on-accent);
+  --ifm-footer-title-color: var(--oc-on-accent);
+  --ifm-menu-color-active: var(--oc-teal-text);
+  --ifm-menu-color-background-active: var(--oc-teal-soft);
+  --ifm-alert-border-left-width: 1px;
+  --ifm-alert-border-width: 1px;
+  --ifm-alert-shadow: none;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 137, 123, 0.14);
+}
+
+[data-theme='dark'] {
+  --oc-teal: #26a69a;
+  --oc-teal-strong: #00594d;
+  --oc-teal-text: #4db6ac;
+  --oc-teal-soft: rgba(38, 166, 154, 0.16);
+  --oc-teal-softer: rgba(38, 166, 154, 0.06);
+  --oc-table-border: rgba(77, 182, 172, 0.28);
+  --oc-indigo: #5c6bc0;
+  --oc-indigo-text: #9fa8da;
+  --oc-header-start: #004d40;
+  --oc-header-middle: #00695c;
+  --oc-header-end: #00796b;
+  --oc-header-shadow: rgba(0, 0, 0, 0.45);
+
+  --ifm-color-primary: #4db6ac;
+  --ifm-color-primary-dark: #42a79d;
+  --ifm-color-primary-darker: #3e9e94;
+  --ifm-color-primary-darkest: #33827a;
+  --ifm-color-primary-light: #62bfb6;
+  --ifm-color-primary-lighter: #6cc3bb;
+  --ifm-color-primary-lightest: #8cd0ca;
+
+  --ifm-background-color: #1a1d23;
+  --ifm-background-surface-color: #22262e;
+  --ifm-navbar-background-color: var(--ifm-background-color);
+  --docusaurus-highlighted-code-line-bg: rgba(77, 182, 172, 0.2);
+}
+
+/* ---------- Header: one rounded bar ---------- */
+
+.navbar {
+  padding: 0.6rem 0.75rem;
+}
+
+.navbar__inner {
+  position: relative;
+  padding: 0 0.9rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(100deg, var(--oc-header-start) 0%, var(--oc-header-middle) 45%, var(--oc-header-end) 100%);
+  box-shadow: 0 0.25rem 1rem var(--oc-header-shadow);
+  color: var(--oc-on-accent);
+}
+
+/* Abstract shapes behind the logo, fading out to the right. */
+.navbar__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(32rem, 100%);
+  border-radius: 0.75rem 0 0 0.75rem;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 64' preserveAspectRatio='xMinYMid slice'%3E%3Ccircle cx='18' cy='-6' r='58' fill='%23fff' fill-opacity='.12'/%3E%3Ccircle cx='96' cy='78' r='46' fill='%23fff' fill-opacity='.08'/%3E%3Ccircle cx='188' cy='-18' r='40' fill='%23fff' fill-opacity='.06'/%3E%3Cpath d='M0 46C70 22 132 70 214 40S372 8 520 30' fill='none' stroke='%23fff' stroke-opacity='.18' stroke-width='1.5'/%3E%3Cpath d='M0 56C88 36 150 78 236 52S398 26 520 44' fill='none' stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E") left center / cover no-repeat;
+  mask-image: linear-gradient(to right, #000 35%, transparent);
+}
+
+.navbar__inner > * {
+  position: relative;
+}
+
+.navbar__brand,
+.navbar__brand:hover,
+.navbar__toggle,
+.navbar__inner .navbar__link,
+.navbar__inner .navbar__link:hover {
+  color: var(--oc-on-accent);
+}
+
+.navbar__title {
+  font-weight: 700;
+}
+
+.navbar__inner .navbar__link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.88;
+}
+
+.navbar__inner .navbar__link:hover,
+.navbar__inner .navbar__link--active {
+  opacity: 1;
+}
+
+.navbar__inner .navbar__item.navbar__link--active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45rem;
+}
+
+.navbar__inner button[class*='toggleButton'] {
+  color: var(--oc-on-accent);
+}
+
+.navbar__inner button[class*='toggleButton']:hover {
+  background: var(--oc-header-overlay);
+}
+
+.navbar__inner .navbar__search-input {
+  background-color: var(--oc-header-overlay);
+  color: var(--oc-on-accent);
+}
+
+.navbar__inner .navbar__search button[class*='searchClearButton'],
+.navbar__inner .navbar__search svg[class*='searchIcon'] {
+  color: var(--oc-on-accent);
+}
+
+.navbar__inner .navbar__search-input:hover,
+.navbar__inner .navbar__search-input:focus {
+  background-color: var(--oc-header-overlay-strong);
+}
+
+.navbar__inner .navbar__search-input::placeholder {
+  color: var(--oc-on-accent);
+  opacity: 0.85;
+}
+
+.navbar__inner .navbar__search kbd {
+  border-color: transparent;
+  background: var(--oc-header-overlay);
+  box-shadow: none;
+  color: var(--oc-on-accent);
+}
+
+/* The search results open under the choice of the manuals to search. */
+.navbar__inner .navbar__search:has(+ [class*='scopes']) [class*='dropdownMenu'] {
+  margin-top: 3.1rem;
+}
+
+/* Small screens have the link in the footer only, as there is no room for it next to the search. */
+@media (min-width: 997px) {
+  .oc-navbar-github {
+    display: flex;
+  }
+}
+
+.oc-navbar-github > svg {
+  display: none;
+}
+
+.oc-navbar-github::before {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The drawer of small screens holds the navigation: its links are on the page's background, not on the bar. */
+.navbar-sidebar {
+  --ifm-navbar-link-color: var(--ifm-font-color-base);
+}
+
+.navbar-sidebar .navbar__brand {
+  color: var(--ifm-font-color-base);
+}
+
+.navbar-sidebar__brand {
+  background: linear-gradient(100deg, var(--oc-header-start), var(--oc-header-end));
+}
+
+.navbar-sidebar__brand .navbar__brand,
+.navbar-sidebar__brand .navbar-sidebar__close,
+.navbar-sidebar__brand button {
+  color: var(--oc-on-accent);
+}
+
+/* Make room for the tabs on laptop screens: the logo stands alone. */
+@media (min-width: 997px) and (max-width: 1240px) {
+  .navbar__inner .navbar__title {
+    display: none;
+  }
+}
+
+/* On small screens the search is a round button placed over the end of the bar. */
+@media (max-width: 996px) {
+  .navbar__inner .navbar__items:first-child {
+    min-width: 0;
+    padding-right: 3rem;
+  }
+
+  /* Open, it covers the title. */
+  .navbar__inner .navbar__search-input:focus,
+  .navbar__inner .navbar__search-input:not(:placeholder-shown) {
+    background-color: var(--oc-header-start);
+  }
+
+  .navbar__inner .navbar__search {
+    --search-local-modal-width-sm: calc(100vw - 3.75rem);
+  }
+
+  .navbar-sidebar--show .navbar__search {
+    isolation: isolate;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__inner .navbar__title {
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Content ---------- */
+
+.markdown h1:first-child,
+.markdown > header > h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.markdown > h2 {
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid var(--oc-teal-soft);
+  color: var(--oc-teal-text);
+}
+
+.markdown li::marker {
+  color: var(--oc-teal);
+}
+
+.markdown ol > li::marker {
+  font-weight: 700;
+}
+
+.markdown table {
+  width: fit-content;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: var(--oc-radius);
+}
+
+.markdown table tr {
+  border: 0;
+}
+
+.markdown table th,
+.markdown table td {
+  border-width: 1px 0 0;
+  font-size: 0.925rem;
+}
+
+.markdown table tr:first-child th {
+  border-top: 0;
+}
+
+.markdown table thead tr,
+.markdown table th {
+  background-color: var(--oc-teal);
+  color: var(--oc-on-accent);
+}
+
+[data-theme='dark'] .markdown table thead tr,
+[data-theme='dark'] .markdown table th {
+  background-color: #00796b;
+}
+
+/* A column written without an alignment starts on the left, like its cells. */
+.markdown table th:not([align], [style*='text-align']) {
+  text-align: start;
+}
+
+.markdown table th a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Tables of a label and a value, such as Menu / Permission / Feature, have an empty header row. */
+.markdown table:not(:has(thead th:not(:empty))) thead {
+  display: none;
+}
+
+.markdown table:not(:has(thead th:not(:empty))) tbody tr {
+  background-color: transparent;
+}
+
+.markdown table:not(:has(thead th:not(:empty))) tbody tr:first-child td {
+  border-top: 0;
+}
+
+.markdown table:has(thead):not(:has(thead th:not(:empty))) td:first-child {
+  background-color: var(--oc-teal-soft);
+  color: var(--oc-teal-text);
+  white-space: nowrap;
+}
+
+/* The table of the contributors. */
+.markdown table:not(:has(thead)) td {
+  background: none;
+  white-space: normal;
+}
+
+.markdown code {
+  border: 0;
+}
+
+/* Screenshots (see .scripts/docs/screenshots.py): a plain border separates their white background from the page. */
+.markdown img[src*='.webp'] {
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: var(--oc-radius-small);
+}
+
+/* Notes: a light tint and a plain border. */
+.theme-admonition {
+  border-color: color-mix(in srgb, var(--ifm-alert-border-color) 45%, transparent);
+}
+
+.theme-admonition-info {
+  --ifm-alert-background-color: var(--oc-teal-softer);
+  --ifm-alert-background-color-highlight: var(--oc-teal-soft);
+  --ifm-alert-foreground-color: var(--ifm-font-color-base);
+  --ifm-alert-border-color: var(--oc-teal);
+}
+
+.theme-admonition [class*='admonitionHeading'] {
+  font-size: 0.95rem;
+  text-transform: none;
+}
+
+.oc-access-note {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.oc-crosslink {
+  font-size: 0.9rem;
+}
+
+.tabs {
+  border-bottom: 1px solid var(--ifm-table-border-color);
+}
+
+.tabs__item {
+  padding: 0.6rem 1rem;
+  border-radius: 0;
+}
+
+/* ---------- The manuals on the home page ---------- */
+
+.oc-manuals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.oc-manual {
+  --oc-accent: var(--oc-teal);
+  --oc-accent-text: var(--oc-teal-text);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--oc-accent) 30%, transparent);
+  border-radius: var(--oc-radius);
+  background: color-mix(in srgb, var(--oc-accent) 7%, var(--ifm-background-color));
+  transition: border-color 0.25s;
+}
+
+.oc-manual:hover,
+.oc-manual:focus-within {
+  border-color: var(--oc-accent);
+}
+
+.oc-manual--tech {
+  --oc-accent: var(--oc-indigo);
+  --oc-accent-text: var(--oc-indigo-text);
+}
+
+.oc-manual__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.oc-manual__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--oc-radius);
+  background: var(--oc-accent);
+  color: var(--oc-on-accent);
+}
+
+.oc-manual__icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+  fill: currentColor;
+}
+
+.oc-manual p.oc-manual__eyebrow {
+  margin: 0;
+  color: var(--oc-accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.oc-manual p.oc-manual__title {
+  margin: 0;
+  color: var(--ifm-heading-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.oc-manual > ul li::marker {
+  color: var(--oc-accent);
+}
+
+/* Links as buttons, pinned to the bottom so both cards line up. */
+.oc-manual__actions {
+  margin-top: auto;
+}
+
+.oc-manual__actions p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 0;
+}
+
+.oc-manual__actions a,
+.oc-manual__actions a:hover {
+  padding: 0.5em 1.2em;
+  border: 1px solid var(--oc-accent);
+  border-radius: var(--oc-radius-small);
+  color: var(--oc-accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.oc-manual__actions a:first-child,
+.oc-manual__actions a:hover {
+  background: var(--oc-accent);
+  color: var(--oc-on-accent);
+}
+
+/* ---------- Sidebar and table of contents ---------- */
+
+.theme-doc-sidebar-menu {
+  font-size: 0.9rem;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist),
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* The version is shown by the version menu. */
+.theme-doc-version-badge {
+  display: none;
+}

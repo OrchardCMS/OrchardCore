@@ -18,8 +18,11 @@ The admin is the part of the site where you manage it: you write content, upload
 | **Permission** | *Access admin panel* to open the admin at all. It is given by default to the **Administrator**, **Editor**, **Moderator**, **Author** and **Contributor** roles. |
 | **Feature** | **Admin** (`OrchardCore.Admin`) |
 
-!!! tip "Your screens may look different"
-    You see only the menus, buttons and lists that your role allows, and only for the features that are turned on. If something on this page is missing for you, see [Roles and permissions](roles-and-permissions.md).
+:::tip[Your screens may look different]
+
+You see only the menus, buttons and lists that your role allows, and only for the features that are turned on. If something on this page is missing for you, see [Roles and permissions](roles-and-permissions.md).
+
+:::
 
 To open the admin, sign in (see [Signing in](signing-in.md)) and go to `/Admin` on your site, for example `https://www.example.com/Admin`. Your site may use a different address for the admin; ask your administrator.
 
@@ -146,8 +149,11 @@ The bar with the search box stays at the top of the screen while you scroll.
 
 **Actions** appears once two or more items are selected, in place of the list's filter menus. The label above the rows shows how many items are on the page and how many there are in total, for example *10 items / 42 items in total*. While items are selected, it shows how many you selected instead.
 
-!!! note
-    Bulk actions work on two or more items. To act on a single item, use the buttons or the **Actions** menu of its row.
+:::note
+
+Bulk actions work on two or more items. To act on a single item, use the buttons or the **Actions** menu of its row.
+
+:::
 
 ### Use the actions of a row
 

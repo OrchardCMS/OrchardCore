@@ -53,8 +53,11 @@ From the root of the folder containing both projects, run this command:
 
 `dotnet run --project .\MySite\MySite.csproj`
 
-!!! note
+:::note
+
 If you are using the development branch of the templates, run `dotnet restore .\MySite\MySite.csproj --source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json` before running the application
+
+:::
 
 Your application should now be running and contain the open ports:
 

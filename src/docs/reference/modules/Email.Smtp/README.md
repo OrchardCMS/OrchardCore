@@ -25,8 +25,11 @@ Here are the available SMTP settings
 | `ProxyHost`               | The proxy server.                                                                                                                   |
 | `ProxyPort`               | The proxy port number.                                                                                                              |
 
-!!! note
-    You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a proxy server.
+:::note
+
+You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a proxy server.
+
+:::
 
 ## Default Simple Mail Transfer Protocol (SMTP) Configuration
 
@@ -92,15 +95,23 @@ To move the pickup directory outside the default tenant folder, set `PickupDirec
 
 For more information about configurations, please refer to [Configuration](../../modules/Configuration/README.md).
 
-!!! note
-    Configuration of the Default SMTP provider is not possible through Admin Settings. Utilize the configuration provider for the necessary setup. The provider will appear only if the configuration exists.
+:::note
 
-!!! tip
-    By default, `PickupDirectoryLocationBase` resolves from `{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails`. `{{ AppData }}` expands to the configured application data folder and `{{ ShellSettings.Name }}` expands to the current tenant name.
+Configuration of the Default SMTP provider is not possible through Admin Settings. Utilize the configuration provider for the necessary setup. The provider will appear only if the configuration exists.
 
-!!! warning
-    `PickupDirectoryLocation` is now restricted to `/` or subpaths under `PickupDirectoryLocationBase`. Invalid path characters, absolute paths, and navigation segments are not supported. If you previously used `PickupDirectoryLocation: "C:\\Emails"`, move that value to `PickupDirectoryLocationBase` and use `PickupDirectoryLocation: "/"` or a subfolder such as `"/Outbound"`.
+:::
 
+:::tip
+
+By default, `PickupDirectoryLocationBase` resolves from `{{ AppData }}\Sites\{{ ShellSettings.Name }}\Emails`. `{{ AppData }}` expands to the configured application data folder and `{{ ShellSettings.Name }}` expands to the current tenant name.
+
+:::
+
+:::warning
+
+`PickupDirectoryLocation` is now restricted to `/` or subpaths under `PickupDirectoryLocationBase`. Invalid path characters, absolute paths, and navigation segments are not supported. If you previously used `PickupDirectoryLocation: "C:\\Emails"`, move that value to `PickupDirectoryLocationBase` and use `PickupDirectoryLocation: "/"` or a subfolder such as `"/Outbound"`.
+
+:::
 
 ## Recipe Configuration
 

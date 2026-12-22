@@ -736,8 +736,11 @@ This template is called when displaying a Layout zone.
 
 Which zones are available depends on the current theme.
 
-!!! note
-    The `Zone__Content` alternate is for the Layout zone called "Content", which (depending on the theme) is usually the main content area of the page. It has nothing to do with content item shapes.
+:::note
+
+The `Zone__Content` alternate is for the Layout zone called "Content", which (depending on the theme) is usually the main content area of the page. It has nothing to do with content item shapes.
+
+:::
 
 #### Zone Available properties
 
@@ -747,22 +750,30 @@ Which zones are available depends on the current theme.
 | `Model.Parent`   | A zone shape that's the parent of the current zone. For root-level zones this will be the Layout shape.                                                                                                                                   |
 | `Model.ZoneName` | The `string` name of the zone, e.g. "Footer" and "Content".                                                                                                                                                                               |
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% for shape in Model.Items %}
-        {{ shape | shape_render }}
-    {% endfor %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% for shape in Model.Items %}
+    {{ shape | shape_render }}
+{% endfor %}
+```
 
-    ``` csharp
-    @foreach (var shape in Model)
-    {
-        @await DisplayAsync(shape);
-    }
-    ```
+:::
+
+:::tab[Razor]
+
+```csharp
+@foreach (var shape in Model)
+{
+    @await DisplayAsync(shape);
+}
+```
+
+:::
+
+::::
 
 ## User templates
 
@@ -783,32 +794,40 @@ The `UserDisplayName` shape provides a flexible way to display user information 
 
 #### Creating a UserDisplayName Shape
 
-=== "Razor"
+::::tabs
 
-    Use the `<user-display-name>` tag helper to render user information:
+:::tab[Razor]
 
-    ```html
-    <user-display-name 
-        user-name="@(contentItem.Author)" 
-        display-type="SummaryAdmin"
-        cache-id="user-display-name-author" 
-        title="@T["Author"].Value" />
-    ```
+Use the `<user-display-name>` tag helper to render user information:
 
-=== "Liquid"
+```html
+<user-display-name 
+    user-name="@(contentItem.Author)" 
+    display-type="SummaryAdmin"
+    cache-id="user-display-name-author" 
+    title="@T["Author"].Value" />
+```
 
-    Use the `shape_new` filter to create a UserDisplayName shape:
+:::
 
-    ```liquid
-    {% assign user_display_name = "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin", cache_id: "user-display-name-author", title: "Author" %}
-    {{ user_display_name | shape_render }}
-    ```
+:::tab[Liquid]
 
-    Or create and render in a single line:
+Use the `shape_new` filter to create a UserDisplayName shape:
 
-    ```liquid
-    {{ "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin" | shape_render }}
-    ```
+```liquid
+{% assign user_display_name = "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin", cache_id: "user-display-name-author", title: "Author" %}
+{{ user_display_name | shape_render }}
+```
+
+Or create and render in a single line:
+
+```liquid
+{{ "UserDisplayName" | shape_new: user_name: contentItem.Author, display_type: "SummaryAdmin" | shape_render }}
+```
+
+:::
+
+::::
 
 ##### Tag Helper Parameters
 
@@ -836,67 +855,99 @@ This morphing behavior allows you to customize the icon and text independently b
 
 ##### `UserDisplayName.SummaryAdmin.cshtml` / `UserDisplayName.SummaryAdmin.liquid`
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
-        @await DisplayAsAsync(Model, "UserDisplayNameIcon")
-        @await DisplayAsAsync(Model, "UserDisplayNameText")
-    </span>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
+    @await DisplayAsAsync(Model, "UserDisplayNameIcon")
+    @await DisplayAsAsync(Model, "UserDisplayNameText")
+</span>
+```
 
-    ```liquid
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
-        {{ "UserDisplayNameIcon" | shape_new | shape_render }}
-        {{ "UserDisplayNameText" | shape_new | shape_render }}
-    </span>
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="{{ Model.Title }}">
+    {{ "UserDisplayNameIcon" | shape_new | shape_render }}
+    {{ "UserDisplayNameText" | shape_new | shape_render }}
+</span>
+```
+
+:::
+
+::::
 
 ##### `UserDisplayNameIcon.cshtml` / `UserDisplayNameIcon.liquid`
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
+```
 
-    ```liquid
-    <i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+<i class="fa-solid fa-user text-secondary" aria-hidden="true"></i>
+```
+
+:::
+
+::::
 
 ##### `UserDisplayNameText.cshtml` / `UserDisplayNameText.liquid`
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    @Model.UserName
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+@Model.UserName
+```
 
-    ```liquid
-    {{ Model.UserName }}
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+{{ Model.UserName }}
+```
+
+:::
+
+::::
 
 ##### `UserDisplayName.cshtml` / `UserDisplayName.liquid` (Base template)
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    @await DisplayAsAsync(Model, "UserDisplayNameIcon")
-    @await DisplayAsAsync(Model, "UserDisplayNameText")
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+@await DisplayAsAsync(Model, "UserDisplayNameIcon")
+@await DisplayAsAsync(Model, "UserDisplayNameText")
+```
 
-    ```liquid
-    {{ "UserDisplayNameIcon" | shape_new | shape_render }}
-    {{ "UserDisplayNameText" | shape_new | shape_render }}
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+{{ "UserDisplayNameIcon" | shape_new | shape_render }}
+{{ "UserDisplayNameText" | shape_new | shape_render }}
+```
+
+:::
+
+::::
 
 #### Available Shape Properties
 
@@ -907,8 +958,11 @@ The `UserDisplayName` shape exposes the following properties:
 | `Model.UserName` | `string` | The username of the user to display                                   |
 | `Model.Title`    | `string` | The title/tooltip text (typically used in the HTML `title` attribute) |
 
-!!! note
-    The shape uses a dynamic `IShape` type, not a strongly-typed model. Additional properties can be accessed dynamically.
+:::note
+
+The shape uses a dynamic `IShape` type, not a strongly-typed model. Additional properties can be accessed dynamically.
+
+:::
 
 #### Customization Examples
 
@@ -916,150 +970,182 @@ The `UserDisplayName` shape exposes the following properties:
 
 Create `UserDisplayNameIcon.cshtml` or `UserDisplayNameIcon.liquid` in your theme to customize the icon:
 
-=== "Razor"
+::::tabs
 
-    ```cshtml
-    <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
-    ```
+:::tab[Razor]
 
-=== "Liquid"
+```cshtml
+<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
+```
 
-    ```liquid
-    <i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
-    ```
+:::
+
+:::tab[Liquid]
+
+```liquid
+<i class="fa-solid fa-user-circle text-primary" aria-hidden="true"></i>
+```
+
+:::
+
+::::
 
 ##### Loading User Object to Access Custom Properties
 
 To access the full user object with custom properties and content parts:
 
-=== "Razor"
+::::tabs
 
-    Inject `UserManager<IUser>`:
+:::tab[Razor]
 
-    ```cshtml
-    @using Microsoft.AspNetCore.Identity
-    @using OrchardCore.Users
-    @using OrchardCore.Users.Models
+Inject `UserManager<IUser>`:
 
-    @inject UserManager<IUser> UserManager
+```cshtml
+@using Microsoft.AspNetCore.Identity
+@using OrchardCore.Users
+@using OrchardCore.Users.Models
 
-    @{
-        var user = await UserManager.FindByNameAsync((string)Model.UserName);
-        if (user != null)
-        {
-            // Access standard user properties
-            var email = user.Email;
-            var userId = user.UserId;
-            
-            // Access custom content parts if the user is a content item
-            if (user is User userContent)
-            {
-                // Example: Access a custom ProfilePart with FirstName and LastName fields
-                // Replace ProfilePart with your actual custom part name
-                var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
-                var lastName = userContent.Content.ProfilePart?.LastName?.Text;
-            }
-        }
-    }
-    ```
+@inject UserManager<IUser> UserManager
 
-=== "Liquid"
+@{
+    var user = await UserManager.FindByNameAsync((string)Model.UserName);
+    if (user != null)
+    {
+        // Access standard user properties
+        var email = user.Email;
+        var userId = user.UserId;
 
-    Use the `users_by_name` filter to load the user:
-
-    ```liquid
-    {% assign user = Model.UserName | users_by_name %}
-    {% if user %}
-        {# Access standard user properties #}
-        {{ user.Email }}
-        {{ user.UserId }}
-        
-        {# Access custom content parts if available #}
-        {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
-        {# Replace ProfilePart with your actual custom part name #}
-        {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
-        {% assign last_name = user.Content.ProfilePart.LastName.Text %}
-    {% endif %}
-    ```
-
-##### Displaying Full Name Instead of Username
-
-Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a full name:
-
-=== "Razor"
-
-    ```cshtml
-    @using Microsoft.AspNetCore.Identity
-    @using OrchardCore.Users
-    @using OrchardCore.Users.Models
-
-    @inject UserManager<IUser> UserManager
-
-    @{
-        var user = await UserManager.FindByNameAsync((string)Model.UserName);
-        var displayName = Model.UserName;
-        
+        // Access custom content parts if the user is a content item
         if (user is User userContent)
         {
             // Example: Access a custom ProfilePart with FirstName and LastName fields
             // Replace ProfilePart with your actual custom part name
             var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
             var lastName = userContent.Content.ProfilePart?.LastName?.Text;
-            
-            if (!string.IsNullOrEmpty(firstName) || !string.IsNullOrEmpty(lastName))
-            {
-                displayName = $"{firstName} {lastName}".Trim();
-            }
         }
     }
-    @displayName
-    ```
+}
+```
 
-=== "Liquid"
+:::
 
-    ```liquid
-    {% assign user = Model.UserName | users_by_name %}
-    {% assign display_name = Model.UserName %}
+:::tab[Liquid]
 
-    {% if user %}
-        {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
-        {# Replace ProfilePart with your actual custom part name #}
-        {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
-        {% assign last_name = user.Content.ProfilePart.LastName.Text %}
-        
-        {% if first_name != blank or last_name != blank %}
-            {% assign display_name = first_name | append: " " | append: last_name | strip %}
-        {% endif %}
+Use the `users_by_name` filter to load the user:
+
+```liquid
+{% assign user = Model.UserName | users_by_name %}
+{% if user %}
+    {# Access standard user properties #}
+    {{ user.Email }}
+    {{ user.UserId }}
+
+    {# Access custom content parts if available #}
+    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
+    {# Replace ProfilePart with your actual custom part name #}
+    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
+    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
+{% endif %}
+```
+
+:::
+
+::::
+
+##### Displaying Full Name Instead of Username
+
+Create `UserDisplayNameText.cshtml` or `UserDisplayNameText.liquid` to display a full name:
+
+::::tabs
+
+:::tab[Razor]
+
+```cshtml
+@using Microsoft.AspNetCore.Identity
+@using OrchardCore.Users
+@using OrchardCore.Users.Models
+
+@inject UserManager<IUser> UserManager
+
+@{
+    var user = await UserManager.FindByNameAsync((string)Model.UserName);
+    var displayName = Model.UserName;
+
+    if (user is User userContent)
+    {
+        // Example: Access a custom ProfilePart with FirstName and LastName fields
+        // Replace ProfilePart with your actual custom part name
+        var firstName = userContent.Content.ProfilePart?.FirstName?.Text;
+        var lastName = userContent.Content.ProfilePart?.LastName?.Text;
+
+        if (!string.IsNullOrEmpty(firstName) || !string.IsNullOrEmpty(lastName))
+        {
+            displayName = $"{firstName} {lastName}".Trim();
+        }
+    }
+}
+@displayName
+```
+
+:::
+
+:::tab[Liquid]
+
+```liquid
+{% assign user = Model.UserName | users_by_name %}
+{% assign display_name = Model.UserName %}
+
+{% if user %}
+    {# Example: Access a custom ProfilePart with FirstName and LastName fields #}
+    {# Replace ProfilePart with your actual custom part name #}
+    {% assign first_name = user.Content.ProfilePart.FirstName.Text %}
+    {% assign last_name = user.Content.ProfilePart.LastName.Text %}
+
+    {% if first_name != blank or last_name != blank %}
+        {% assign display_name = first_name | append: " " | append: last_name | strip %}
     {% endif %}
+{% endif %}
 
-    {{ display_name }}
-    ```
+{{ display_name }}
+```
+
+:::
+
+::::
 
 ##### Per-User Template Override
 
 Create a user-specific template for a particular username (e.g., for user "admin"):
 
-=== "Razor"
+::::tabs
 
-    **Filename:** `UserDisplayName-admin.SummaryAdmin.cshtml`
+:::tab[Razor]
 
-    ```cshtml
-    <span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="@Model.Title">
-        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        <strong>@Model.UserName</strong>
-    </span>
-    ```
+**Filename:** `UserDisplayName-admin.SummaryAdmin.cshtml`
 
-=== "Liquid"
+```cshtml
+<span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="@Model.Title">
+    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+    <strong>@Model.UserName</strong>
+</span>
+```
 
-    **Filename:** `UserDisplayName-admin.SummaryAdmin.liquid`
+:::
 
-    ```liquid
-    <span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="{{ Model.Title }}">
-        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-        <strong>{{ Model.UserName }}</strong>
-    </span>
-    ```
+:::tab[Liquid]
+
+**Filename:** `UserDisplayName-admin.SummaryAdmin.liquid`
+
+```liquid
+<span class="badge ta-badge fw-normal text-danger" data-bs-toggle="tooltip" title="{{ Model.Title }}">
+    <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+    <strong>{{ Model.UserName }}</strong>
+</span>
+```
+
+:::
+
+::::
 
 #### Template Priority (Alternates Resolution Order)
 
@@ -1097,13 +1183,16 @@ You can override these defaults or add additional cache configuration via tag he
 
 ##### Database Query Implications
 
-!!! warning
-    Loading the full user object via `UserManager.FindByNameAsync()` in Razor templates or the `users_by_name` filter in Liquid templates will execute a database query **for each user display**, leading to the N+1 query problem. When displaying lists with many users:
-    
-    - The default templates only use the `UserName` property (no database query)
-    - Custom templates that load the user object should be used carefully to avoid performance degradation
-    - Consider using shape table events or content handlers to pre-load user data in bulk
-    - Rely on caching to minimize repeated queries for the same users
+:::warning
+
+Loading the full user object via `UserManager.FindByNameAsync()` in Razor templates or the `users_by_name` filter in Liquid templates will execute a database query **for each user display**, leading to the N+1 query problem. When displaying lists with many users:
+
+- The default templates only use the `UserName` property (no database query)
+- Custom templates that load the user object should be used carefully to avoid performance degradation
+- Consider using shape table events or content handlers to pre-load user data in bulk
+- Rely on caching to minimize repeated queries for the same users
+
+:::
 
 #### Common Use Cases
 

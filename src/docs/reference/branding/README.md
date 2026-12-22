@@ -103,4 +103,4 @@ We use the [Open Sans font family](https://fonts.google.com/specimen/Open+Sans).
 
 Displays a bouncing (DVD-style) Orchard Core logo, with the logo being encoded into the file, i.e. it is self-contained and offline-compatible. Double-clicking anywhere displays a dialog to set up (or remove) a countdown in the middle of the screen.
 
-- [Orchard Core Screensaver with Countdown](assets/orchard-core-screensaver.html)
+- [Orchard Core Screensaver with Countdown](pathname:///en/latest/reference/branding/assets/orchard-core-screensaver.html)

@@ -139,18 +139,26 @@ The page sizes are passed as `PageSizes` rather than `Items`: every shape alread
 
 In order to block search engines from crawling all your pagers links, it is possible to override the Pager anchors "rel" attributes with "no-follow". To achieve this, you can simply do this:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
-    ```
+:::tab[Liquid]
 
-=== "C#"
+```liquid
+{% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
+```
 
-    ``` html
-    Model.Pager.Attributes["rel"] = "no-follow;
-    @await DisplayAsync(Model.Pager)
-    ```
+:::
+
+:::tab[C#]
+
+```html
+Model.Pager.Attributes["rel"] = "no-follow;
+@await DisplayAsync(Model.Pager)
+```
+
+:::
+
+::::
 
 ## Breadcrumbs
 
@@ -512,8 +520,6 @@ As mentioned about, you can implement the `INavigationProvider` interface to add
 | `NamedNavigationProvider` | Inherit from this class to add menu items to a menu with a specific name.          |
 | `AdminNavigationProvider` | Inherit from this class to add menu items that will only appear in the admin menu. |
 
-
-
 This provider will be called as long as the site is using a theme that includes a line similar to the following, which causes the navigation menu to be rendered by your theme at the location specified:
 `@await DisplayAsync(await New.Navigation(MenuName: "main", RouteData: @ViewContext.RouteData))`
 
@@ -526,46 +532,54 @@ At this time, the Admin Menu is the only navigation with code dynamically adding
 
 ## Pager Code examples
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign previousText = "← Newer Posts" | t %}
-    {% assign nextText = "Older Posts →" | t %}
-    {% assign previousClass = "previous" | t %}
-    {% assign nextClass = "next" | t %}
-    {% assign itemClasses = "itemclass1 itemclass2" | split: " " %}
+:::tab[Liquid]
 
-    {% shape_pager Model.Pager previous_text: previousText, next_text: nextText,
-        previous_class: previousClass, next_class: nextClass, tag_name: "div", item_tag_name: "div", attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", item_attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", classes: "class1 class2", item_classes: itemClasses %}
+```liquid
+{% assign previousText = "← Newer Posts" | t %}
+{% assign nextText = "Older Posts →" | t %}
+{% assign previousClass = "previous" | t %}
+{% assign nextClass = "next" | t %}
+{% assign itemClasses = "itemclass1 itemclass2" | split: " " %}
 
-    {{ Model.Pager | shape_render }}
-    ```
+{% shape_pager Model.Pager previous_text: previousText, next_text: nextText,
+    previous_class: previousClass, next_class: nextClass, tag_name: "div", item_tag_name: "div", attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", item_attributes: "{\"key1\": \"value1\",\"key2\":\"value2\"}", classes: "class1 class2", item_classes: itemClasses %}
 
-=== "C#"
+{{ Model.Pager | shape_render }}
+```
 
-    ``` html
-    public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
-    {
-        var siteSettings = await _siteService.GetSiteSettingsAsync();
-        var pager = new Pager(pagerParameters, siteSettings.PageSize);
-        var query = _session.Query<ContentItem, ContentItemIndex>();
-        var maxPagedCount = siteSettings.MaxPagedCount;
-        
-        if (maxPagedCount > 0 && pager.PageSize > maxPagedCount)
-            pager.PageSize = maxPagedCount;
-                    
-        var pagerShape = (await New.Pager(pager)).TotalItemCount(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync()).RouteData(routeData).TagName("div").ItemTagName("div").Classes("class1 class2").ItemClasses(new List<string>(){ "itemclass1", "itemclass2" }).Attributes(new Dictionary<string, string>() { { "attribute", "value" } }).ItemAttributes(new Dictionary<string, string>() { { "itemattribute", "value" } });
+:::
 
-        // Or you can also set the Shape base properties this way too :
-        pagerShape.Id = "myid";
-        pagerShape.TagName = "span";
-        pagerShape.Attributes.Add("myattribute", "value");
-        pagerShape.Classes.Add("myclassname");
+:::tab[C#]
 
-        model.Pager = pagerShape;
-        return View(viewModel);
-    }
-    ```
+```html
+public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
+{
+    var siteSettings = await _siteService.GetSiteSettingsAsync();
+    var pager = new Pager(pagerParameters, siteSettings.PageSize);
+    var query = _session.Query<ContentItem, ContentItemIndex>();
+    var maxPagedCount = siteSettings.MaxPagedCount;
+
+    if (maxPagedCount > 0 && pager.PageSize > maxPagedCount)
+        pager.PageSize = maxPagedCount;
+
+    var pagerShape = (await New.Pager(pager)).TotalItemCount(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync()).RouteData(routeData).TagName("div").ItemTagName("div").Classes("class1 class2").ItemClasses(new List<string>(){ "itemclass1", "itemclass2" }).Attributes(new Dictionary<string, string>() { { "attribute", "value" } }).ItemAttributes(new Dictionary<string, string>() { { "itemattribute", "value" } });
+
+    // Or you can also set the Shape base properties this way too :
+    pagerShape.Id = "myid";
+    pagerShape.TagName = "span";
+    pagerShape.Attributes.Add("myattribute", "value");
+    pagerShape.Classes.Add("myclassname");
+
+    model.Pager = pagerShape;
+    return View(viewModel);
+}
+```
+
+:::
+
+::::
 
 ## Video
 

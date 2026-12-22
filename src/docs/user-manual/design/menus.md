@@ -39,8 +39,11 @@ Open **Content → Menus**. It is the content items list, filtered to the **Menu
 4. Fill in the fields and click **Publish** at the bottom of the item's form. You return to the menu.
 5. On the menu, click **Publish** to show the change on the site.
 
-!!! warning "Publish the menu after changing its items"
-    The **Publish** button of a menu item only saves the item into a draft of the menu. The same goes for editing or deleting an item. Visitors keep seeing the published menu until you click **Publish** on the menu itself.
+:::warning[Publish the menu after changing its items]
+
+The **Publish** button of a menu item only saves the item into a draft of the menu. The same goes for editing or deleting an item. Visitors keep seeing the published menu until you click **Publish** on the menu itself.
+
+:::
 
 ### Menu item types
 
@@ -95,8 +98,11 @@ The theme decides where a menu appears and how it looks. The Blog, Agency and De
 
 These themes keep the built menu in a cache, separately for each combination of roles, and refresh it when you publish the menu. Items with permissions are therefore shown correctly to each visitor.
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Videos
 

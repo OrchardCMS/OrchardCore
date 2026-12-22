@@ -18,8 +18,11 @@ A recipe is a file that changes a site in one go: it can turn on features, add c
 | **Permission** | *Manage Recipes*. Administrators have it by default. |
 | **Feature** | **Recipes** (`OrchardCore.Recipes`), always on. It uses **Recipes Core Services** (`OrchardCore.Recipes.Core`), turned on for you. |
 
-!!! warning "Recipes change the site at once"
-    Running a recipe applies all its changes immediately: it can replace content, settings and other configuration, and there is no undo. *Manage Recipes* is marked as a security-critical permission. Read the recipe's description first, and try it on a test site.
+:::warning[Recipes change the site at once]
+
+Running a recipe applies all its changes immediately: it can replace content, settings and other configuration, and there is no undo. *Manage Recipes* is marked as a security-critical permission. Read the recipe's description first, and try it on a test site.
+
+:::
 
 ## Find a recipe
 
@@ -75,8 +78,11 @@ Your list may contain more, from other modules. These come with Orchard Core:
 
 The **Blog** recipes are meant for sites set up with the **Blog** recipe, which has the blog content types and the **RecentBlogPosts** query.
 
-!!! warning "Developer recipes"
-    The OpenAPI and Media API recipes contain example addresses such as `https://localhost:5001`, and their descriptions tell developers to replace them first. Running them unchanged on a live site configures the wrong addresses and changes security settings. Leave them to your developer.
+:::warning[Developer recipes]
+
+The OpenAPI and Media API recipes contain example addresses such as `https://localhost:5001`, and their descriptions tell developers to replace them first. Running them unchanged on a live site configures the wrong addresses and changes security settings. Leave them to your developer.
+
+:::
 
 ## Run a recipe file you were given
 

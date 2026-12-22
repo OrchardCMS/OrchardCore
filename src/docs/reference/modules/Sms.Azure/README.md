@@ -11,7 +11,6 @@ Enabling this feature will introduce a new tab labeled **Azure Communication Ser
 | `Azure`        | This provider enables tenant-specific Azure Communication Services for sending SMS. Configure the SMS settings to activate this provider. |
 | `DefaultAzure` | This provider sets default Azure Communication Service configurations for all tenants.                                                    |
 
-
 ## Recipe Configuration
 
 Azure SMS settings can be configured using the `Settings` recipe step:
@@ -56,8 +55,11 @@ You may configure the **Default Azure Communication Services** using any configu
 
 For more information about configurations, please refer to [Configuration](../Configuration/README.md).
 
-!!! note
-    Configuration of the **Default Azure Communication Services** provider cannot be performed through Admin Settings. Instead, use the configuration provider for setup. Note that the provider will only appear if the configuration is present.
+:::note
+
+Configuration of the **Default Azure Communication Services** provider cannot be performed through Admin Settings. Instead, use the configuration provider for setup. Note that the provider will only appear if the configuration is present.
+
+:::
 
 ## Video
 

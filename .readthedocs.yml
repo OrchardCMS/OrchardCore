@@ -1,26 +1,21 @@
 # Read the Docs configuration file
-# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+# See https://docs.readthedocs.com/platform/stable/config-file/v2.html for details
 
-# Required
 version: 2
 
 build:
-  os: ubuntu-22.04
+  os: ubuntu-24.04
   tools:
-    python: "3.11"
-
-# Build documentation in the docs/ directory with Sphinx
-#sphinx:
-#  configuration: docs/conf.py
-
-# Build documentation with MkDocs
-mkdocs:
-  configuration: mkdocs.yml
-
-# Optionally build your docs in additional formats such as PDF and ePub
-formats: all
-
-# Optionally set the version of Python and requirements required to build your docs
-python:
-  install:
-    - requirements: src/docs/requirements.txt
+    nodejs: "24"
+  jobs:
+    post_checkout:
+      # The authors and the last update of each page come from the Git history.
+      - git fetch --unshallow || true
+    install:
+      - npm --prefix src/docs-site ci
+    build:
+      html:
+        - node src/docs-site/scripts/check-hosting.mjs
+        - npm --prefix src/docs-site run build
+        - mkdir -p "$READTHEDOCS_OUTPUT/html"
+        - cp -r src/docs-site/build/. "$READTHEDOCS_OUTPUT/html/"

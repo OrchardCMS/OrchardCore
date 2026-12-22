@@ -214,8 +214,11 @@ The strings will automatically appear in the Translation Editor under your speci
 
 ### Localization Key Guidelines
 
-!!! warning "Important"
-    The localization **key** (the `name` parameter in `DataLocalizedString`) should always be a **human-readable display value**, not a technical identifier.
+:::warning[Important]
+
+The localization **key** (the `name` parameter in `DataLocalizedString`) should always be a **human-readable display value**, not a technical identifier.
+
+:::
 
 When a translation does not exist for the current culture, `IDataLocalizer` returns the **key itself** as the displayed value. This means:
 

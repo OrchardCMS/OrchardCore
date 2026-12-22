@@ -19,8 +19,11 @@ This page is the full reference for forms. For a step-by-step walkthrough, see [
 | **Permission** | The permissions to edit the content item or the widgets the form lives in |
 | **Feature** | **Forms** (`OrchardCore.Forms`), which also turns on **Widgets** and **Flows** |
 
-!!! tip "Don't see the form widgets?"
-    They appear in the **Add widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
+:::tip[Don't see the form widgets?]
+
+They appear in the **Add widget** list only when the **Forms** feature is on. See [Features](../getting-started/features.md).
+
+:::
 
 ## How a form works
 
@@ -118,8 +121,11 @@ This example puts a contact form with a name, an email address and a message on 
 
 The page now shows the form. It doesn't send anything yet: create the workflow, then paste its URL in the Form's **Action** and publish the page again.
 
-!!! note
-    The form widgets don't check required fields by themselves. A field is required because the workflow checks it (with the **Validate Form Field Task**) and sends the visitor back with an error when it's empty.
+:::note
+
+The form widgets don't check required fields by themselves. A field is required because the workflow checks it (with the **Validate Form Field Task**) and sends the visitor back with an error when it's empty.
+
+:::
 
 ## Show or hide a field depending on another
 
@@ -179,8 +185,11 @@ The **Action** of a Form widget can be any URL, not only a workflow's: a page of
 
 Anti-forgery tokens protect against forms sent from other sites; the captcha protects against robots filling in your own form. Use both on public forms.
 
-!!! example "See it in practice"
-    [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+:::
 
 ## Videos
 

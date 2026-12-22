@@ -9,8 +9,11 @@ The Remote Deployment module adds remote Orchard Core sites as execution targets
 - Enable every feature required by the exported recipe steps on the destination site.
 - Grant the appropriate deployment permissions only to trusted administrators.
 
-!!! warning
-    A remote deployment executes a recipe on the destination site without prompting for confirmation. Use a dedicated, strong API key, transmit it only over HTTPS, and configure clients only for trusted source sites.
+:::warning
+
+A remote deployment executes a recipe on the destination site without prompting for confirmation. Use a dedicated, strong API key, transmit it only over HTTPS, and configure clients only for trusted source sites.
+
+:::
 
 ## Configure the destination site
 
@@ -42,8 +45,11 @@ Add the destination as a remote instance:
 5. Enter the client name and API key created on the destination site.
 6. Save the remote instance.
 
-!!! warning
-    The source site's remote instance document contains the API key needed to call the destination. Restrict access to the tenant database, backups, and the **Manage remote instances** permission.
+:::warning
+
+The source site's remote instance document contains the API key needed to call the destination. Restrict access to the tenant database, backups, and the **Manage remote instances** permission.
+
+:::
 
 ## Deploy a plan
 

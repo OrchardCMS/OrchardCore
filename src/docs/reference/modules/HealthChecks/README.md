@@ -127,8 +127,11 @@ The response does not include a check's exception, data dictionary, or tags.
 
 Both response modes disable response caching.
 
-!!! warning
-    The endpoint does not require authentication. Detailed descriptions can disclose dependency names or operational information, so enable `ShowDetails` only when the endpoint is restricted to trusted monitoring clients.
+:::warning
+
+The endpoint does not require authentication. Detailed descriptions can disclose dependency names or operational information, so enable `ShowDetails` only when the endpoint is restricted to trusted monitoring clients.
+
+:::
 
 ## Checks contributed by Orchard Core features
 

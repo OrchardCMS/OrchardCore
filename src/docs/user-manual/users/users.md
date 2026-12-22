@@ -65,8 +65,11 @@ Extra tabs appear when the site has [custom user settings](custom-user-settings.
 
 A new account is enabled. Its email address is not confirmed, so it shows **Unconfirmed**. If the site requires confirmed emails (see [Login and registration](login-and-registration.md)), use **Confirm email** or **Send verification email** in the row's **Actions** menu before the person can sign in.
 
-!!! note
-    The password rules (length, digits, upper case and so on) are set by your IT team. When a password breaks a rule, the form says which one.
+:::note
+
+The password rules (length, digits, upper case and so on) are set by your IT team. When a password breaks a rule, the form says which one.
+
+:::
 
 ## Edit a user
 
@@ -98,8 +101,11 @@ Click **Actions** on a row (or the actions cell in the grid). You see only the a
 | **Disable two-factor authentication** | Shown when the person uses two-factor authentication and you have *Disable two-factor authentication for any user*. Use it when someone lost their phone and their recovery codes. |
 | **Delete** | Deletes the account after you confirm. This can't be undone. Not shown on your own row. |
 
-!!! tip "Approving people who registered"
-    When the site requires approval of new accounts, a person who registers is created **Disabled**. Approve them with **Enable**.
+:::tip[Approving people who registered]
+
+When the site requires approval of new accounts, a person who registers is created **Disabled**. Approve them with **Enable**.
+
+:::
 
 ## Change many users at once
 

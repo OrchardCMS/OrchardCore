@@ -36,8 +36,11 @@ This page covers every localization screen. For a step-by-step walkthrough, see 
 | **Default culture** | The culture used when no other one applies, and the culture given to new content items. If you remove the default culture, the first culture in the table becomes the default. |
 | **Fall back to parent culture(s)** | When a text has no translation for `fr-CA`, use the `fr` one. |
 
-!!! warning
-    Saving restarts the site so the change takes effect. It may be slow to respond for a moment, and a message says *The site has been restarted for the settings to take effect.*
+:::warning
+
+Saving restarts the site so the change takes effect. It may be slow to respond for a moment, and a message says *The site has been restarted for the settings to take effect.*
+
+:::
 
 The **Localization** feature also translates the admin screens and the theme's built-in texts into the visitor's culture, using translation files your developer installs. Permission: *Manage supported culture* (**Administrator** by default).
 
@@ -140,8 +143,11 @@ Click **Statistics** at the bottom of **Dynamic translations**. The page shows t
 | *Manage ... translations* | One permission per supported culture, for example *Manage French (France) translations*: translate into that culture only. |
 | *Manage dynamic localizations* | An older permission kept for existing roles. |
 
-!!! example "See it in practice"
-    [Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+:::info[See it in practice]
+
+[Run a multilingual site](../use-cases/multilingual-site.md) walks through this step by step.
+
+:::
 
 ## Videos
 

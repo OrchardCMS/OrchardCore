@@ -275,10 +275,13 @@ Template filenames use punctuation that is converted to canonical shape names:
 For example, `Content-BlogPost.Summary.cshtml` is harvested as the binding
 `Content_Summary__BlogPost`, not `Content__BlogPost_Summary`.
 
-!!! note
-    Use canonical names such as `Content_Summary__BlogPost` in C# APIs,
-    `placement.json`, and shape metadata. Use the filename form such as
-    `Content-BlogPost.Summary.cshtml` only for template files.
+:::note
+
+Use canonical names such as `Content_Summary__BlogPost` in C# APIs,
+`placement.json`, and shape metadata. Use the filename form such as
+`Content-BlogPost.Summary.cshtml` only for template files.
+
+:::
 
 See [Templates](../../reference/modules/Templates/README.md) for the complete
 list of content, part, field, widget, and editor alternates.

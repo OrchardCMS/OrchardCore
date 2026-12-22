@@ -122,7 +122,7 @@ and look at them: a recording, a slide with code, and a card.
   <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/<id>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   ```
 
-  Introduce it with one sentence that says what it covers, without "new". Check the page with `mkdocs build`.
+  Introduce it with one sentence that says what it covers, without "new". Check the page by building the docs (`npm run build` in `src/docs-site`).
 - **Pull request**: GitHub only accepts videos through its web uploader (drag and drop, or the attachment button
   of the description editor), up to 10 MB on free plans. The upload gives a `https://github.com/user-attachments/assets/...`
   URL: put it alone on a line near the top of the description, so GitHub shows a player.

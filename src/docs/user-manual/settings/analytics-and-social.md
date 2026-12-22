@@ -46,8 +46,11 @@ Google Tag Manager loads your marketing and analytics tags from one place, manag
 
 The Tag Manager script is added to every page of the site (not to the admin). Use either Google Analytics or a Google Analytics tag in Tag Manager, not both, or visits are counted twice.
 
-!!! note "Visitor consent"
-    If your site asks visitors to accept tracking cookies, the Google Analytics, Google Tag Manager and Meta Pixel scripts are added only for visitors who accepted.
+:::note[Visitor consent]
+
+If your site asks visitors to accept tracking cookies, the Google Analytics, Google Tag Manager and Meta Pixel scripts are added only for visitors who accepted.
+
+:::
 
 ## Connect a Meta app
 
@@ -93,8 +96,11 @@ With the Conversions API set up, the **Meta Conversions API Event** workflow tas
 
 If the screen says *An error occurred while decrypting a setting. Please apply and save.*, type the access token again and click **Save**.
 
-!!! note "Permissions for the Meta Pixel screen"
-    The **Meta Pixel** menu item needs *Manage Facebook Pixel settings.*, but the form on that screen is shown only to roles that also have *View and edit the Facebook app.*
+:::note[Permissions for the Meta Pixel screen]
+
+The **Meta Pixel** menu item needs *Manage Facebook Pixel settings.*, but the form on that screen is shown only to roles that also have *View and edit the Facebook app.*
+
+:::
 
 ## Add Meta social plugin widgets
 
@@ -115,8 +121,11 @@ With the **Meta Social Plugins Widgets** feature on, editors can add Meta's soci
 3. In the widget's **Body**, adjust the plugin's template if you need to. It is written in Liquid and starts with Meta's default code for that plugin.
 4. Click **Publish**.
 
-!!! warning "Check the default code"
-    The **Facebook Chat** widget contains `<PAGE_ID>`: replace it with the ID of your Facebook page. The **Facebook Save** widget's `data-uri` starts with another website's address: replace it with your own site's address. A site builder can change the default code of each widget type in **Design → Content definition → Content types**, in the settings of the type's Facebook plugin part.
+:::warning[Check the default code]
+
+The **Facebook Chat** widget contains `<PAGE_ID>`: replace it with the ID of your Facebook page. The **Facebook Save** widget's `data-uri` starts with another website's address: replace it with your own site's address. A site builder can change the default code of each widget type in **Design → Content definition → Content types**, in the settings of the type's Facebook plugin part.
+
+:::
 
 ## Post to X (Twitter) from a workflow
 

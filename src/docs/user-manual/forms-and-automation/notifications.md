@@ -16,11 +16,17 @@ Notifications are messages the site sends to people who have an account, such as
 | **Permission** | *Manage notifications*: given by default to every signed-in user (Administrator, Editor, Moderator, Author, Contributor and Authenticated roles) |
 | **Feature** | **Notifications** (`OrchardCore.Notifications`), **Email Notifications** (`OrchardCore.Notifications.Email`), **SMS Notifications** (`OrchardCore.Notifications.Sms`) |
 
-!!! tip "Don't see the bell?"
-    It appears only when the **Notifications** feature is on and your role has *Manage notifications*. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+:::tip[Don't see the bell?]
 
-!!! note "Not the same as the messages after you save"
-    The green or red bar that says *Your content has been saved* is a confirmation of what you just did. It isn't stored and doesn't appear in the notification center.
+It appears only when the **Notifications** feature is on and your role has *Manage notifications*. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+
+:::
+
+:::note[Not the same as the messages after you save]
+
+The green or red bar that says *Your content has been saved* is a confirmation of what you just did. It isn't stored and doesn't appear in the notification center.
+
+:::
 
 ## Check your notifications
 
@@ -72,8 +78,11 @@ Every notification goes to your notification center. With **Email notifications*
 
 The notification center itself can't be turned off.
 
-!!! note
-    **Notification methods** doesn't appear when neither **Email notifications** nor **SMS notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
+:::note
+
+**Notification methods** doesn't appear when neither **Email notifications** nor **SMS notifications** is on. Emails and text messages are sent only when the site's email or SMS provider is set up; see [Email](../settings/email.md) and [SMS](../settings/sms.md).
+
+:::
 
 ## Turn on email and SMS notifications
 

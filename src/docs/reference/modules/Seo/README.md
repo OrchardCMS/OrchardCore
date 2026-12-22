@@ -19,16 +19,25 @@ Starting at version 1.7, the feature of creating a robots.txt file via site sett
 
 These default settings aim to provide a basic configuration that ensures search engines can access the necessary files and directories while restricting access to sensitive areas of the site. However, website owners can modify these settings according to their specific requirements by navigating to the admin dashboard then **Settings → Search → Search engine optimization → Robots**.
 
-!!! note
-    If the [Sitemaps](../Sitemaps/README.md) feature is enabled, all sitemap indexes and sitemaps are added to the `robots.txt` by default.
+:::note
 
-!!! warning
-    If the site's [filesystem](../Tenants/README.md#static-file-provider-feature) contains a `robots.txt`, this file will take precedence and the site settings to generate the files will be ignored.
+If the [Sitemaps](../Sitemaps/README.md) feature is enabled, all sitemap indexes and sitemaps are added to the `robots.txt` by default.
+
+:::
+
+:::warning
+
+If the site's [filesystem](../Tenants/README.md#static-file-provider-feature) contains a `robots.txt`, this file will take precedence and the site settings to generate the files will be ignored.
+
+:::
 
 The **Preview** card of the **Robots** settings shows the file exactly as `/robots.txt` serves it, and says so when the static file is served.
 
-!!! tip
-    A robot follows only the most specific `User-agent` group that matches it. When the **Additional rules** add a group for a robot, such as `User-agent: Googlebot`, that robot ignores the rules of the `User-agent: *` group, including `Disallow: /Admin`, so repeat them in its group when they should still apply.
+:::tip
+
+A robot follows only the most specific `User-agent` group that matches it. When the **Additional rules** add a group for a robot, such as `User-agent: Googlebot`, that robot ignores the rules of the `User-agent: *` group, including `Disallow: /Admin`, so repeat them in its group when they should still apply.
+
+:::
 
 ### Building the File
 
@@ -82,8 +91,11 @@ public sealed class MyRobotsHandler : IRobotsHandler
 services.AddTransient<IRobotsHandler, MyRobotsHandler>();
 ```
 
-!!! warning
-    `IRobotsProvider`, which returns text written in the `robots.txt` format, is obsolete and will be removed in a future version. The text of the registered providers is still merged into the groups with `RobotsBuilder.Parse()`, after the handlers. Implement `IRobotsHandler` instead: a provider returning `Disallow: /private/` becomes a handler calling `builder.ForAllUserAgents().Disallow("/private/")`.
+:::warning
+
+`IRobotsProvider`, which returns text written in the `robots.txt` format, is obsolete and will be removed in a future version. The text of the registered providers is still merged into the groups with `RobotsBuilder.Parse()`, after the handlers. Implement `IRobotsHandler` instead: a provider returning `Disallow: /private/` becomes a handler calling `builder.ForAllUserAgents().Disallow("/private/")`.
+
+:::
 
 ## Recipe Configuration
 

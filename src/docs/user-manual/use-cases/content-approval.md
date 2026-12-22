@@ -12,8 +12,11 @@ technical_manual:
 
 Many teams want a second pair of eyes before anything goes live: writers write, an editor checks and publishes. Orchard Core supports this with **drafts** and **permissions**: people who may edit but not publish can only save drafts, and people who may publish decide when a draft goes live. A **workflow** can tell the reviewers when there's something new.
 
-!!! note "What this is, and what it isn't"
-    Orchard Core has no built-in approval screen, approval states (such as *In review* or *Rejected*) or approval buttons. The process on this page is built from what exists: drafts, the **Publish** permission, the content list's filters, and an optional notification. Rejecting a draft means telling the writer, for example by email, and leaving it unpublished.
+:::note[What this is, and what it isn't]
+
+Orchard Core has no built-in approval screen, approval states (such as *In review* or *Rejected*) or approval buttons. The process on this page is built from what exists: drafts, the **Publish** permission, the content list's filters, and an optional notification. Rejecting a draft means telling the writer, for example by email, and leaving it unpublished.
+
+:::
 
 ## Who it's for and what you get
 
@@ -34,8 +37,11 @@ When it's done:
 | The permissions *Manage Roles*, *Manage security settings and all users* and, for the workflow, *Manage workflows* | The **Administrator** role has them |
 | Content types that are **Draftable**. **Page**, **Article** and **Blog Post** in the Blog recipe are. | See [Content types](../content/content-types.md) |
 
-!!! warning "Draftable matters"
-    The **Save draft** button exists only on draftable content types. On a type that isn't draftable, someone who can't publish can't save anything at all.
+:::warning[Draftable matters]
+
+The **Save draft** button exists only on draftable content types. On a type that isn't draftable, someone who can't publish can't save anything at all.
+
+:::
 
 ## Set up the roles
 
@@ -119,8 +125,11 @@ A workflow can send reviewers a notification each time someone saves a draft.
 
 **Content Save Draft Event** is the **Start** activity. The **URL** makes the notification open the item's editor. Reviewers see the notification in the bell icon of the admin's top bar and in the **Notification Center**. With **Email Notifications** on and email set up, people who chose email in their **Notification methods** get it by email too. See [Notifications](../forms-and-automation/notifications.md) and [Workflows](../forms-and-automation/workflows.md).
 
-!!! tip "Every draft, or only new items?"
-    **Content Save Draft Event** runs on every **Save draft**, by anyone, including editors. To be told only about new items, use **Content Created Event** instead. To email a list of addresses rather than notify users, use an **Email Task**.
+:::tip[Every draft, or only new items?]
+
+**Content Save Draft Event** runs on every **Save draft**, by anyone, including editors. To be told only about new items, use **Content Created Event** instead. To email a list of addresses rather than notify users, use an **Email Task**.
+
+:::
 
 ## Check that it works
 

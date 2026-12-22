@@ -54,8 +54,11 @@ Click the gear icon to change:
 | **Items per page** | How many files each page shows: 10, 20, 50 or 100. Use **First**, **Previous**, **Next** and **Last** under the list to move between pages. |
 | **Thumbnail size** | **Normal** or **Large** thumbnails in the grid view. |
 
-!!! note
-    If your IT team has turned thumbnails off, the library always uses the list view, and the grid icon and **Thumbnail size** are hidden. **Settings → Media → Options** shows **Thumbnails disabled** when this is the case.
+:::note
+
+If your IT team has turned thumbnails off, the library always uses the list view, and the grid icon and **Thumbnail size** are hidden. **Settings → Media → Options** shows **Thumbnails disabled** when this is the case.
+
+:::
 
 ### Select files
 
@@ -73,8 +76,11 @@ The **Delete** and **Download** buttons work on the selection.
 
 The new folder appears in the tree, inside its parent.
 
-!!! note
-    Folders can't be renamed. To rename one, create the new folder, move the files into it, and delete the old one.
+:::note
+
+Folders can't be renamed. To rename one, create the new folder, move the files into it, and delete the old one.
+
+:::
 
 ## Delete a folder
 
@@ -82,8 +88,11 @@ The new folder appears in the tree, inside its parent.
 2. Click **Delete**.
 3. Confirm with **Ok** when the library asks *Are you sure you want to delete this folder?*
 
-!!! warning
-    Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not found** in those items.
+:::warning
+
+Deleting a folder also deletes every file and subfolder inside it, and can't be undone. Files that content items still use then show **Not found** in those items.
+
+:::
 
 You can't delete the root folder, the `_Users` folder that holds personal folders, or the `mediafields` folder used by attached uploads.
 
@@ -106,8 +115,11 @@ Uploads are checked against these rules:
 
 Your site may use other values. **Settings → Media → Options** shows the ones in use; see [Media settings](media-settings.md#see-the-media-options).
 
-!!! note
-    If the site has **Media Slugify** turned on, new file and folder names are changed to web-friendly names, for example `The team (2020).jpg` becomes `the-team-2020.jpg`. See [Media settings](media-settings.md#make-file-names-web-friendly).
+:::note
+
+If the site has **Media Slugify** turned on, new file and folder names are changed to web-friendly names, for example `The team (2020).jpg` becomes `the-team-2020.jpg`. See [Media settings](media-settings.md#make-file-names-web-friendly).
+
+:::
 
 ### Upload large files
 
@@ -120,8 +132,11 @@ With the **Media TUS Uploads** (`OrchardCore.Media.Tus`) feature on, uploads are
 3. In **Rename file**, change the **File name**. It is required and must keep an extension, such as `.jpg`.
 4. Click **Ok**.
 
-!!! warning
-    Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not found** until you pick the file again.
+:::warning
+
+Content items keep the path of the file they use. After a rename, a move or a delete, items that used the old path show **Not found** until you pick the file again.
+
+:::
 
 ## Move files
 
@@ -238,8 +253,11 @@ These come on top of the *Manage* permissions above; they don't replace them. A 
 
 When someone without permission asks for a protected file, the site answers as if the file didn't exist (*Not Found*), so the file's name isn't revealed either.
 
-!!! warning "Turning on Secure Media changes access right away"
-    By default only Administrators get *View media content in all folders* and *View others media content*, and the **Authenticated** role gets *View own media content*. Everyone else, including visitors of the public site, can no longer open media files until you give their roles view permissions. Plan the permissions before you turn the feature on, then review your roles in [Roles](../users/roles.md).
+:::warning[Turning on Secure Media changes access right away]
+
+By default only Administrators get *View media content in all folders* and *View others media content*, and the **Authenticated** role gets *View own media content*. Everyone else, including visitors of the public site, can no longer open media files until you give their roles view permissions. Plan the permissions before you turn the feature on, then review your roles in [Roles](../users/roles.md).
+
+:::
 
 ## Videos
 

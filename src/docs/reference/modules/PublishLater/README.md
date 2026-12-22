@@ -33,8 +33,11 @@ The editor accepts a local date and time and converts it to UTC before storing i
 
 The local time zone is selected through `ILocalClock`. A configured user time zone takes precedence when the **User Time Zone** feature is enabled; otherwise, the site time zone is used. If neither provides a time zone, Orchard Core falls back to the server's system time zone.
 
-!!! warning
-    Local times skipped or repeated by a daylight-saving transition are converted strictly. Choose an unambiguous local time; otherwise, the conversion fails and the schedule is not saved.
+:::warning
+
+Local times skipped or repeated by a daylight-saving transition are converted strictly. Choose an unambiguous local time; otherwise, the conversion fails and the schedule is not saved.
+
+:::
 
 The editor does not require the value to be in the future. A time already in the past becomes eligible the next time the background task runs.
 
@@ -53,8 +56,11 @@ Because the task uses the normal content publication API, content handlers, work
 
 Enable the [Background Tasks](../BackgroundTasks/README.md) feature to manage the task from the admin. Disabling the task, stopping the application, or leaving a tenant unavailable keeps due items as drafts until a later run can process them.
 
-!!! note
-    The task processes all due items without a defined ordering or batch limit. If publishing an item throws an exception, the background-task infrastructure logs the error and the current run stops before later items are processed. A subsequent run queries eligible items again.
+:::note
+
+The task processes all due items without a defined ordering or batch limit. If publishing an item throws an exception, the background-task infrastructure logs the error and the current run stops before later items are processed. A subsequent run queries eligible items again.
+
+:::
 
 ## Programmatic scheduling
 

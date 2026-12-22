@@ -25,8 +25,11 @@ The Deployment module provides these general-purpose steps:
 | Recipe File | Sets the recipe metadata, such as its name, version, categories, and whether it is a setup recipe. |
 | Deployment Plans | Exports deployment plan definitions so they can be recreated on another site. |
 
-!!! note
-    A deployment step is available only when the feature that provides it is enabled. If an imported plan contains an unknown step type, enable the related feature before importing the plan again.
+:::note
+
+A deployment step is available only when the feature that provides it is enabled. If an imported plan contains an unknown step type, enable the related feature before importing the plan again.
+
+:::
 
 ## Import a package
 
@@ -37,8 +40,11 @@ In the admin, go to **Tools → Deployments** and use one of these options:
 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
-!!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
+:::warning
+
+Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
+
+:::
 
 ## Create deployment plans from a recipe
 
@@ -129,8 +135,11 @@ public sealed class MyDeploymentStep : DeploymentStep
 
 The properties return static readonly fields, so the sources are not allocated for every step instance. They can be shared across tenants and cultures because they are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the class that declares the source as the context, so a PO file entry for the title above uses `msgctxt "MyModule.MyModuleLocalizationSources"`, and the categories use `msgctxt "OrchardCore.Localization.CommonLocalizationSources"`. These sources are not persisted with the deployment plan; they are always read from the step's type.
 
-!!! warning
-    Add `[JsonIgnore]` to the `Category` and `Title` overrides. `System.Text.Json` doesn't apply the attribute of the base property to an override. A `LocalizationSource` is a static declaration and is never serialized or deserialized: the serializer that saves the plans also removes these properties from its contract, and the attribute keeps them out of every other serializer. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
+:::warning
+
+Add `[JsonIgnore]` to the `Category` and `Title` overrides. `System.Text.Json` doesn't apply the attribute of the base property to an override. A `LocalizationSource` is a static declaration and is never serialized or deserialized: the serializer that saves the plans also removes these properties from its contract, and the attribute keeps them out of every other serializer. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
+
+:::
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 

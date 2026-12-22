@@ -57,8 +57,11 @@ Changing the title of a published item doesn't change its address: links to the 
 1. Tick **Refresh the path**.
 2. Publish the item.
 
-!!! warning
-    The old address stops working. Links to it from other sites, bookmarks and search engines lead nowhere. Update your menus and links.
+:::warning
+
+The old address stops working. Links to it from other sites, bookmarks and search engines lead nowhere. Update your menus and links.
+
+:::
 
 You can also type a different address in **Permalink** yourself, with the same effect. **Refresh the path** is shown only when the content type allows it.
 
@@ -98,8 +101,11 @@ An alias is a fixed name for a content item, such as `main-menu` or `footer-text
 
 When the content type has a pattern, leave **Alias** empty to build it again from the pattern. An alias must be unique (*Your alias is already in use.*) and can be up to 735 characters. A greyed-out box means the alias is always built for you.
 
-!!! warning
-    Don't change the alias of an existing item unless you know where it is used. A template that looks for the old alias no longer finds the item.
+:::warning
+
+Don't change the alias of an existing item unless you know where it is used. A template that looks for the old alias no longer finds the item.
+
+:::
 
 ## Set up titles, permalinks and aliases (site builders)
 
@@ -149,8 +155,11 @@ To put every item of the type under a fixed start, add it before the pattern, fo
 | **Pattern** | A Liquid template that builds the alias when it is left empty. |
 | **Options** | **Alias is editable**, or **Alias is generated and input is disabled**. |
 
-!!! example "See it in practice"
-    [Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a landing page](../use-cases/landing-page-with-widgets.md) walks through this step by step.
+
+:::
 
 ## Videos
 

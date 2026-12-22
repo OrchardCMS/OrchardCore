@@ -5,13 +5,15 @@ on:
   # and breaks something after merge (or if we push to main).
   push:
     paths:
-      - 'mkdocs.yml'
       - 'src/docs/**'
+      - 'src/docs-site/**'
+      - '.github/workflows/docs_validation.yml'
     branches: [ main, release/** ]
   pull_request:
     paths:
-      - 'mkdocs.yml'
       - 'src/docs/**'
+      - 'src/docs-site/**'
+      - '.github/workflows/docs_validation.yml'
 
 concurrency:
   group: ${{ github.head_ref || github.run_id }}-docs_validation
@@ -27,12 +29,20 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        # Necessary to avoid mkdocs-git-revision-date-localized-plugin warnings.
+        # The authors and the last update of each page come from the Git history.
         fetch-depth: 0
 
-    - name: Install Dependencies
-      run: |
-        pip install -r src/docs/requirements.txt -v
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: '.node-version'
+        cache: npm
+        cache-dependency-path: src/docs-site/package-lock.json
 
+    - name: Install Dependencies
+      run: npm ci
+      working-directory: src/docs-site
+
+    # Fails on broken links and anchors, and on pages that are missing from the navigation.
     - name: Build Documentation
-      run: python -m mkdocs build --strict
+      run: npm run build
+      working-directory: src/docs-site

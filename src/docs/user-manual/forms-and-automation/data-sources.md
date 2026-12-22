@@ -17,8 +17,11 @@ Data sources are what lets a [data pipeline](data-pipelines.md) read the data of
 | **Permission** | *Manage data pipelines* to add them to a pipeline, plus the permissions to see the data itself (see each data source below) |
 | **Feature** | **Data Pipelines Core** (`OrchardCore.DataPipelines.Core`), turned on automatically with **Data Pipelines** (`OrchardCore.DataPipelines`) |
 
-!!! note "No screen of its own"
-    You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+:::note[No screen of its own]
+
+You don't turn **Data pipelines Core** on yourself: it turns on by itself when a feature that needs it, such as **Data pipelines**, is turned on, and **Tools → Features** shows it only then. It has no page for data sources. The only screen it adds is **Tools → Shared links**, described in [Shared links](shared-links.md).
+
+:::
 
 ## Where you choose a data source
 
@@ -86,8 +89,11 @@ Data source **Queries**, available when **Queries** (`OrchardCore.Queries`) is o
 - **Fields**: a query that returns content items has the common content item fields listed above (without the parts and fields). For any other query, the fields are worked out from a sample of its results.
 - **Parameters**: when a query takes parameters, type them in the **Parameters** box of the **Read a data source** step, one `name=value` per line, for example `limit=10`.
 
-!!! note
-    A query runs as a whole before its rows are passed on, so a query that returns a very large number of rows uses a lot of server memory. Limit the results in the query itself.
+:::note
+
+A query runs as a whole before its rows are passed on, so a query that returns a very large number of rows uses a lot of server memory. Limit the results in the query itself.
+
+:::
 
 ## Field types
 

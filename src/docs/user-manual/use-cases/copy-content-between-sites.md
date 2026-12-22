@@ -31,8 +31,11 @@ When it's done:
 | On the destination site: *Import Data*; for a direct link, *Manage remote clients* | The **Administrator** role has them |
 | Both sites on compatible versions of Orchard Core, with the same features on | Your IT team |
 
-!!! warning "Import overwrites"
-    Importing content updates the items that already exist on the destination with the same identity, and creates the others. Try it on a test site first, and make sure the destination has a recent backup (ask IT).
+:::warning[Import overwrites]
+
+Importing content updates the items that already exist on the destination with the same identity, and creates the others. Try it on a test site first, and make sure the destination has a recent backup (ask IT).
+
+:::
 
 ## Create the deployment plan
 

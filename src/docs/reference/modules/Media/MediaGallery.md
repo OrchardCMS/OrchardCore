@@ -96,8 +96,11 @@ The `MaxFileSize` setting is enforced at multiple layers:
 2. **ASP.NET Core** — The `MediaSizeLimitAttribute` configures both Kestrel's `MaxRequestBodySize` and the form `MultipartBodyLengthLimit` to match `MaxFileSize`.
 3. **TUS protocol** — When TUS is enabled, `MaxAllowedUploadSizeInBytesLong` is set to `MaxFileSize`.
 
-!!! warning
-    When hosting behind IIS, you must also configure `maxAllowedContentLength` in `web.config` to match or exceed `MaxFileSize`. If the IIS limit is lower, uploads will be rejected by IIS before reaching the application. A warning is logged at startup when this mismatch is detected. See [IIS Request Limits](https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/) for details.
+:::warning
+
+When hosting behind IIS, you must also configure `maxAllowedContentLength` in `web.config` to match or exceed `MaxFileSize`. If the IIS limit is lower, uploads will be rejected by IIS before reaching the application. A warning is logged at startup when this mismatch is detected. See [IIS Request Limits](https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/) for details.
+
+:::
 
 ### File Extension Validation
 
@@ -124,8 +127,11 @@ When TUS is enabled:
 
 The TUS endpoint is available at `/api/media/tus`.
 
-!!! warning
-    TUS stores partial upload data on local disk by default. In multi-instance deployments, you must ensure that all upload chunks for a given file reach the same server instance. This can be achieved by configuring the temporary file location (`OrchardCore:TempDirectory:Path`) to a **shared filesystem** path accessible from all instances, or by enabling **sticky sessions** (session affinity) on your load balancer. Without this, a chunked upload that spans multiple instances will fail because the second instance cannot find the partial file created by the first.
+:::warning
+
+TUS stores partial upload data on local disk by default. In multi-instance deployments, you must ensure that all upload chunks for a given file reach the same server instance. This can be achieved by configuring the temporary file location (`OrchardCore:TempDirectory:Path`) to a **shared filesystem** path accessible from all instances, or by enabling **sticky sessions** (session affinity) on your load balancer. Without this, a chunked upload that spans multiple instances will fail because the second instance cannot find the partial file created by the first.
+
+:::
 
 When Azure Media Storage or Amazon Media Storage is enabled and configured, TUS stores partial upload data in its container or bucket instead. Without a valid configuration, TUS keeps using the local disk.
 
@@ -172,8 +178,11 @@ Alternatively, configure sticky sessions on your load balancer instead of a shar
 - **HAProxy** — Use `cookie SERVERID insert indirect nocache` in the backend configuration.
 - **AWS ALB** — Enable stickiness on the target group.
 
-!!! note
-    Sticky sessions ensure all chunks reach the same instance, but if that instance goes down mid-upload, the partial file is lost and the upload must restart from scratch. A shared filesystem provides better resilience since any instance can continue the upload if the original instance becomes unavailable.
+:::note
+
+Sticky sessions ensure all chunks reach the same instance, but if that instance goes down mid-upload, the partial file is lost and the upload must restart from scratch. A shared filesystem provides better resilience since any instance can continue the upload if the original instance becomes unavailable.
+
+:::
 
 ## SignalR Real-time Updates (`OrchardCore.Media.SignalR`)
 
@@ -230,11 +239,17 @@ To fully scale the Media Library across multiple application instances, the foll
 | **Shared media storage** | Store media files accessible from all instances | Configure Azure Blob Storage, Amazon S3, or a shared filesystem |
 | **Shared Data Protection keys** | Let cookies, antiforgery tokens, and bearer tokens issued by one instance be validated by another | Enable `OrchardCore.Redis.DataProtection`, or configure Azure Blob key storage via `OrchardCore.DataProtection.Azure` |
 
-!!! note
-    Without a SignalR backplane, real-time updates only work within a single instance. Without sticky sessions (or a shared temp filesystem), TUS resumable uploads may fail when chunks are routed to different instances. Standard (non-TUS) uploads are not affected since each file is uploaded in a single request.
+:::note
 
-!!! warning
-    Sharing the Data Protection key ring is not optional once you scale out — it affects both authentication modes. The admin cookie and the antiforgery token (cookie mode) and the OAuth2 access tokens issued by the tenant's OpenID Connect server (bearer mode, which uses OpenIddict's Data Protection token format) are all encrypted with the instance's key ring. With per-instance keys, a token or cookie minted by one instance is rejected by the next with a `401`, which surfaces as intermittent gallery failures behind a round-robin load balancer.
+Without a SignalR backplane, real-time updates only work within a single instance. Without sticky sessions (or a shared temp filesystem), TUS resumable uploads may fail when chunks are routed to different instances. Standard (non-TUS) uploads are not affected since each file is uploaded in a single request.
+
+:::
+
+:::warning
+
+Sharing the Data Protection key ring is not optional once you scale out — it affects both authentication modes. The admin cookie and the antiforgery token (cookie mode) and the OAuth2 access tokens issued by the tenant's OpenID Connect server (bearer mode, which uses OpenIddict's Data Protection token format) are all encrypted with the instance's key ring. With per-instance keys, a token or cookie minted by one instance is rejected by the next with a `401`, which surfaces as intermittent gallery failures behind a round-robin load balancer.
+
+:::
 
 ### Reference Configuration (Redis)
 

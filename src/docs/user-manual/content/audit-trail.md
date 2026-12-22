@@ -19,8 +19,11 @@ The **audit trail** is the history of what happens in the admin: who created, sa
 
 ![The Audit Trail settings](images/audit-trail-settings.webp)
 
-!!! warning "Content events are recorded only for the types you pick"
-    Out of the box, no content type is selected, so no content event is recorded. Pick the content types on the **Content** tab of the settings before you rely on the audit trail.
+:::warning[Content events are recorded only for the types you pick]
+
+Out of the box, no content type is selected, so no content event is recorded. Pick the content types on the **Content** tab of the settings before you rely on the audit trail.
+
+:::
 
 1. Open **Settings → Audit trail**.
 2. On the **Events** tab, under **Events to record**, tick the events to keep. Each category (**Content**, **User**) has a **Select all** box. All content events are ticked by default. An event that must always be recorded has a grayed-out box.

@@ -112,11 +112,17 @@ Search engine robots read `https://your-site/robots.txt` to learn what they may 
 
 The **Preview** card, below the settings, shows the file built from these settings, with what other features add to it, such as the sitemaps. Click **Open robots.txt** to open the file in a new tab. The preview shows the saved settings: click **Save** to see a change in it.
 
-!!! tip
-    A robot follows only the most specific group of rules that names it. If the **Additional rules** start a group of their own for a robot, such as `User-agent: Googlebot`, that robot follows only that group and ignores the rules under `User-agent: *`, including the one that keeps robots out of the admin. Repeat in its group the rules it should still follow.
+:::tip
 
-!!! note
-    If your developer has placed a real `robots.txt` file in the site's web folder, or in the site's own static files with the **Static File Provider** feature, that file is served instead and these settings have no effect. For a file in the site's own static files, the **Preview** card says so and shows the file.
+A robot follows only the most specific group of rules that names it. If the **Additional rules** start a group of their own for a robot, such as `User-agent: Googlebot`, that robot follows only that group and ignores the rules under `User-agent: *`, including the one that keeps robots out of the admin. Repeat in its group the rules it should still follow.
+
+:::
+
+:::note
+
+If your developer has placed a real `robots.txt` file in the site's web folder, or in the site's own static files with the **Static File Provider** feature, that file is served instead and these settings have no effect. For a file in the site's own static files, the **Preview** card says so and shows the file.
+
+:::
 
 Permission: *Manage SEO related settings*.
 

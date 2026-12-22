@@ -127,8 +127,11 @@ When it works, you see *Message sent successfully.* Otherwise the screen shows t
 - [Notifications](../forms-and-automation/notifications.md): the **Email notifications** feature sends notifications to users by email.
 - [Workflow activities](../forms-and-automation/workflow-activities.md#messaging): the **Send Email** task.
 
-!!! example "See it in practice"
-    [Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add a contact form](../use-cases/contact-form.md) walks through this step by step.
+
+:::
 
 ## Videos
 

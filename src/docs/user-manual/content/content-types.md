@@ -20,8 +20,11 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 ![The Content Types list](images/content-types.webp)
 
-!!! warning "Changes apply to every content item of the type"
-    Changing a content type changes the editor and the display of all its content items at once. Try big changes on a test site first.
+:::warning[Changes apply to every content item of the type]
+
+Changing a content type changes the editor and the display of all its content items at once. Try big changes on a test site first.
+
+:::
 
 ## Find a content type
 
@@ -69,8 +72,11 @@ Open **Design → Content definition → Content types** and click **Edit** on t
 | **Thumbnail** | Optional. The path of a small picture shown for the type in content type pickers. |
 | **Full-text** | Decides which text of the content items is used for free-text searches: the display text, the body parts, and an optional Liquid template. See [Site search](../search/site-search.md). |
 
-!!! note
-    When the **Templates** or **Placements** features are on, the editor also shows **Edit templates** and **Edit placements** buttons. They open the matching designer screens, see [Templates and placements](../design/templates-and-placements.md).
+:::note
+
+When the **Templates** or **Placements** features are on, the editor also shows **Edit templates** and **Edit placements** buttons. They open the matching designer screens, see [Templates and placements](../design/templates-and-placements.md).
+
+:::
 
 ## Add parts to a content type
 

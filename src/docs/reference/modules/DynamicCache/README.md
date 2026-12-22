@@ -130,10 +130,13 @@ When called on a `ShapeResult` instance, sets the caching properties of the shap
 Example: A use case for this method would be in a [Notification Module](../Notifications/README.md), to cache unread user notifications. For more information, see the [NotificationNavbarDisplayDriver](
 https://github.com/OrchardCMS/OrchardCore/blob/bf11088ecc45210369ef75a596072661ab45ea0c/src/OrchardCore.Modules/OrchardCore.Notifications/Drivers/NotificationNavbarDisplayDriver.cs#L60-L80).
 
-!!! note
-    `AddDependency` differs from `AddContext` in that it doesn't store multiple values for each context,
-    but invalidates the cached shape content when the value of the context varies.
-    Internally they share the same implementation, as the physical cache key will contain the dependency context value.
+:::note
+
+`AddDependency` differs from `AddContext` in that it doesn't store multiple values for each context,
+but invalidates the cached shape content when the value of the context varies.
+Internally they share the same implementation, as the physical cache key will contain the dependency context value.
+
+:::
 
 #### Shape Tag Helper Attributes
 
@@ -231,9 +234,11 @@ Each item that is displayed by the query will now add its own cache dependency t
 
 ### Razor cache tag helper
 
-!!! note
-    This has been renamed from `<cache>` to `<dynamic-cache>` to prevent collisions with the ASP.NET Core cache tag helper.
+:::note
 
+This has been renamed from `<cache>` to `<dynamic-cache>` to prevent collisions with the ASP.NET Core cache tag helper.
+
+:::
 
 ## Cache Options
 

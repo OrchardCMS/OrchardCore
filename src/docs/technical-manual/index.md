@@ -84,5 +84,8 @@ The Technical Manual is for **developers and IT teams** who install, configure, 
 | Run Orchard Core in containers | [Using Docker](../topics/docker/README.md) |
 | Let an AI coding assistant help you | [AI Quick Start](../getting-started/ai-quick-start.md) |
 
-!!! tip "Pages for both audiences"
-    Many module pages start with a **Using this from the admin screens?** box. It links to the User Manual pages that explain the same feature step by step, which is handy when you hand a site over to its editors.
+:::tip[Pages for both audiences]
+
+Many module pages start with a **Using this from the admin screens?** box. It links to the User Manual pages that explain the same feature step by step, which is handy when you hand a site over to its editors.
+
+:::

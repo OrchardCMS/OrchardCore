@@ -954,8 +954,11 @@ public static class MyServiceConstants
 }
 ```
 
-!!! warning
-    Keep the purpose of the protector unchanged. Values protected with another purpose can't be decrypted, and can't be moved to secrets.
+:::warning
+
+Keep the purpose of the protector unchanged. Values protected with another purpose can't be decrypted, and can't be moved to secrets.
+
+:::
 
 ### Step 3: Use `SecretInputViewModel` in the editor model
 

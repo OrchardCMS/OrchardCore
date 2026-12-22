@@ -113,8 +113,11 @@ The following configuration values are used by default and can be customized:
 The `UseCdn` option, configured in the **Settings → General** section, is disabled by default.
 This is to allow access to resources when an internet connection is not available or in countries like China, where CDNs are not always accessible.  
 
-!!! note
-    It is recommended to enable the CDN setting after setup.
+:::note
+
+It is recommended to enable the CDN setting after setup.
+
+:::
 
 ## Additional information
 

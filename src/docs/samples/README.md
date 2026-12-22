@@ -1,93 +1,125 @@
 # Samples
 
-## Authors
+The Markdown these docs support, to check how it looks. Pages are plain Markdown: Liquid's `{{ }}` and generics such as `List<T>` need no escaping.
 
-{{ git_site_authors }}
+## Notes
 
-## Caret
+:::note
 
-^^Insert me^^
+A neutral aside.
 
-H^2^0
+:::
 
-text^a\ superscript^
+:::tip[A title of its own]
+
+A helpful suggestion.
+
+:::
+
+:::info
+
+More information.
+
+:::
+
+:::warning
+
+Something that can bite.
+
+:::
+
+:::danger
+
+Something that can't be undone.
+
+:::
 
 ## Details
 
-???+ note "Open styled details"
+<details>
+<summary>Open details</summary>
 
-    ??? danger "Nested details!"
-        And more content again.
+Content with **Markdown**.
 
-??? success
-   Content.
+</details>
 
-??? warning classes
-   Content.
+## Tabs
+
+::::tabs
+
+:::tab[Liquid]
+
+```liquid
+{{ Model.ContentItem | display_text }}
+```
+
+:::
+
+:::tab[Razor]
+
+```cshtml
+@Model.ContentItem.DisplayText
+```
+
+:::
+
+::::
+
+A tab can hold more than code. It needs one more colon outside for each level of blocks inside:
+
+:::::tabs
+
+::::tab[Windows]
+
+:::note
+
+A note in a tab.
+
+:::
+
+::::
+
+::::tab[Linux]
+
+- List item a
+- List item b
+
+::::
+
+:::::
+
+## Code
+
+```csharp title="Startup.cs" {3}
+public override void ConfigureServices(IServiceCollection services)
+{
+    services.AddScoped<IMyService, MyService>();
+}
+```
+
+## Label table
+
+| | |
+| --- | --- |
+| **Menu** | **Tools → Features** |
+| **Feature** | **Features** (`OrchardCore.Features`) |
+
+## Task list
+
+- [x] Item 1
+  - [x] Item A
+  - [ ] Item B
+- [ ] Item 2
 
 ## Emoji
 
 :smile: :heart: :thumbsup:
 
-## MagicLink
+## Links
 
-- Just paste links directly in the document like this: <https://google.com>.
-- Or even an email address: <fake.email@email.com>.
+- Just paste links directly in the document like this: https://orchardcore.net.
+- Link to another page by its file, so the link is checked: [Writing docs](../contributing/contributing-documentation.md).
 
-## SmartSymbols
-
-(tm)
-
-(c)
-
-## Tabbed
-
-=== "Tab 1"
-    Markdown **content**.
-
-    Multiple paragraphs.
-
-=== "Tab 2"
-    More Markdown **content**.
-
-    - list item a
-    - list item b
-
-===! "Tab A"
-    Different tab set.
-
-=== "Tab B"
-    ```
-    More content.
-    ```
-
-## Task List
-
-- [X] item 1
-  - [X] item A
-  - [ ] item B
-        more text
-    - [x] item a
-    - [ ] item b
-    - [x] item c
-  - [X] item C
-- [ ] item 2
-- [ ] item 3
-
-## Tilde
-
-CH~3~CH~2~OH
-
-text~a\ subscript~
+## Strikethrough
 
 ~~Delete me~~
-
-## Snippets
-
---8<-- "src/docs/samples/snippet1.md"
-
---8<--
-src/docs/samples/snippet2.md
-
-src/docs/samples/snippet3.md
---8<--

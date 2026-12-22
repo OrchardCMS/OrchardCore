@@ -2,13 +2,19 @@
 
 First of all, thank you for thinking about contributing to the docs! This is especially valuable while you're still new to Orchard because your experiences and revelations can help other newcomers a lot. Be sure to check out [the general contribution docs](README.md) first.
 
-The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [MkDocs](https://www.mkdocs.org/) and served from [Read the docs](https://readthedocs.org/projects/orchardcore/).
+The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [Docusaurus](https://docusaurus.io/) and served from [Read the Docs](https://readthedocs.org/projects/orchardcore/). The pages are Markdown files under `src/docs`, and the site that shows them (its configuration, navigation, theme and older versions) is under `src/docs-site`.
 
-!!! info
-    Are you looking for information on contributing code? Head over to [here](contributing-code.md) instead.
+:::info
 
-!!! tip
-    If you're looking for ideas on what to improve in the Orchard Core documentation, check out the [documentation issues](https://github.com/OrchardCMS/OrchardCore/labels/documentation).
+Are you looking for information on contributing code? Head over to [here](contributing-code.md) instead.
+
+:::
+
+:::tip
+
+If you're looking for ideas on what to improve in the Orchard Core documentation, check out the [documentation issues](https://github.com/OrchardCMS/OrchardCore/labels/documentation).
+
+:::
 
 ## The User Manual and the Technical Manual
 
@@ -72,9 +78,9 @@ Every person who signs in has a user account. This page explains how to add and 
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
 - Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
-- List the related Technical Manual pages in `technical_manual`, as paths relative to `src/docs/`. A build hook (`.scripts/docs/manuals.py`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those Technical Manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
+- List the related Technical Manual pages in `technical_manual`, as paths relative to `src/docs/`. A plugin of the site (`src/docs-site/plugins/remark-manuals.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those Technical Manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
-- Add the page to the `User Manual` section of the `nav` in `mkdocs.yml`, in the section that matches the job, and use the page title as its nav title.
+- Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, in the section that matches the job, and use the page title as its label.
 
 ## Editing documentation pages
 
@@ -84,7 +90,7 @@ If you open the Orchard Core solution (`OrchardCore.sln` in the root) in Visual 
 
 - To embed YouTube videos, be sure to tick "Enable privacy-enhanced mode." when generating the embed code (this will create a code that references youtube-nocookie.com).
 - The videos of the [Orchard Core YouTube channel](https://www.youtube.com/@OrchardCore) are made in [OrchardCore.Videos](https://github.com/OrchardCMS/OrchardCore.Videos). A page shows one with a `<!-- video:<slug> -->` comment followed by its embed code; keep the comment, because it is how the embed code is updated when the video gets a new version.
-- If you rename or move a documentation page, external links to it will break. Please add a redirect from the old URL in the `mkdocs.yml` file, under the `redirect_maps` section.
+- If you rename or move a documentation page, external links to it will break. Please add a redirect from the old page to the new one in `src/docs-site/redirects.json`, under `current`.
 
 ## Adding docs for a new extension or topic
 
@@ -93,7 +99,7 @@ Do the following if you're adding docs for a newly developed extension, or if yo
 1. Add a folder under `reference/modules` with the same name as the module's project without `OrchardCore.`. E.g. for `OrchardCore.AuditTrail` use `AuditTrail`.
 2. Add a `README.md` file to it, following the format of existing such files. There, add an overview of the extension's features, configuration, embed demo videos.
 3. Link to the `README.md` file from `reference/modules/README.md`.
-4. Link to the `README.md` file from the `mkdocs.yml` file in the repository root.
+4. Add the page to the navigation, in the `technicalManual` list of `src/docs-site/sidebars.mjs`.
 5. If the module contains content parts, also link the `README.md` file from `reference/modules/ContentParts/README.md`.
 
 ## Screenshots
@@ -117,14 +123,89 @@ To add or retake screenshots:
 
 When a change alters a screen that has a screenshot, retake it in the same pull request.
 
+## Markdown syntax
+
+Pages are plain Markdown, with tables, task lists and HTML. Liquid's `{{ }}` and generics such as `List<T>` need no escaping. The site adds a few blocks:
+
+### Notes
+
+`note`, `tip`, `info`, `warning` and `danger` show a box. A title is optional:
+
+```markdown
+:::warning[Back up the database first]
+
+Something that can bite.
+
+:::
+```
+
+### Tabs
+
+Tabs show the same thing for several languages or platforms. Choosing a tab chooses it in every group with the same tabs, on every page. The outer block has one more colon than the blocks inside:
+
+````markdown
+::::tabs
+
+:::tab[Liquid]
+
+```liquid
+{{ Model.ContentItem | display_text }}
+```
+
+:::
+
+:::tab[Razor]
+
+```cshtml
+@Model.ContentItem.DisplayText
+```
+
+:::
+
+::::
+````
+
+### Code
+
+Always name the language of a code block. `title="Startup.cs"` shows a file name above it, and `{2,4-6}` highlights lines:
+
+````markdown
+```csharp title="Startup.cs" {2}
+public override void ConfigureServices(IServiceCollection services)
+    => services.AddScoped<IMyService, MyService>();
+```
+````
+
+### Links
+
+Link to another page by its file, such as `[Placement](../Placement/README.md#format)`: the build checks that the page and the heading exist. The id of a heading is its text in lower case, with hyphens for spaces and without punctuation.
+
 ## Running the documentation site locally
 
-With MkDocs you can get the full docs.orchardcore.net experience locally too. If you are looking to contribute substantial amount of docs then please do run the site locally to make sure what you write will actually look like it should.
+You can get the full docs.orchardcore.net experience locally too. If you are looking to contribute a substantial amount of docs then please do run the site locally to make sure what you write will actually look like it should.
 
-1. Follow the [MkDocs installation guide](https://www.mkdocs.org/user-guide/installation/) to install Python, PIP and MkDocs. If you already have a fresh enough Python installation, you can simply run `pip install mkdocs`.
-2. Open a command line in the root of your clone of the repository.
-3. Run `python -m pip install -r src/docs/requirements.txt` to install dependencies.
-4. Run `python -m mkdocs serve` to start the site. You'll then be able to browse it under <http://127.0.0.1:8000>.
+1. Install [Node.js](https://nodejs.org/) 22 or later.
+2. Open a command line in the `src/docs-site` folder of your clone of the repository.
+3. Run `npm ci` to install the dependencies.
+4. Run `npm start` to start the site. It opens in your browser, and shows your changes as you save them. It has the current docs only, without search or older versions.
+
+Before you push, run `npm run build`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request. Set the `DOCS_VERSIONS` environment variable to `current` to leave out the older versions, which is much faster. `npm run serve` shows the built site, with search.
+
+## Versions
+
+The site shows several versions of the docs, chosen with the version menu:
+
+| Address | Version | Pages |
+| --- | --- | --- |
+| `/en/latest/` | The version in development | `src/docs` |
+| `/en/stable/` | The current release | `src/docs-site/versioned_docs`, the first version of `versions.json` |
+| `/en/2.2/`, `/en/2.1/` | Older releases | `src/docs-site/versioned_docs` |
+
+Change the pages under `src/docs`. Change an older version only to correct something that is wrong for that version. From 4.0 on, make the same correction in its release branch (e.g. `release/4.0`), because its next patch release replaces the pages of the version.
+
+Every release publishes its docs. The tag of the release (e.g. `v4.0.0`) starts the **Create Documentation Version PR** workflow, which opens a pull request to `main` with the docs as they are in that tag. A new major or minor number becomes the stable version, and a patch release updates the docs of its version. Merging the pull request puts them online.
+
+To do the same by hand, run `npm run new-version -- 4.0 --from <folder>` in `src/docs-site`, where the folder is a checkout of the tag, and commit the files it changes. Without `--from`, it publishes the docs of the current checkout.
 
 ## Submitting a pull request and gathering feedback
 

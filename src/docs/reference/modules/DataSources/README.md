@@ -139,8 +139,11 @@ Each saved query is a data set, grouped by its source (such as `Sql` or `Lucene`
 
 The parameters of a query are passed with `DataSourceQuery.Parameters`. In a data pipeline, they are entered in the **Parameters** setting of the **Read a data source** step, one `name=value` per line.
 
-!!! note
-    A query is executed as a whole, then its results are split into batches, so the number of rows a query returns is limited by the memory of the server. Use the query itself to limit its results.
+:::note
+
+A query is executed as a whole, then its results are split into batches, so the number of rows a query returns is limited by the memory of the server. Use the query itself to limit its results.
+
+:::
 
 ## Filter operators
 
@@ -328,8 +331,11 @@ Aggregate functions combine the values of a group of rows. They are available to
 | `COUNTD(value)` | Counts the distinct values of the group. Numbers compare by value, and text compares exactly. |
 | `COUNT([value])` | Counts the rows of the group, or the rows where the value is present. |
 
-!!! note
-    The formulas of data pipeline steps read one row at a time, so they don't accept aggregate functions. Use the **Group and summarize** step to compute counts, sums and averages.
+:::note
+
+The formulas of data pipeline steps read one row at a time, so they don't accept aggregate functions. Use the **Group and summarize** step to compute counts, sums and averages.
+
+:::
 
 ### Using formulas from code
 
@@ -722,8 +728,11 @@ public sealed class DataSourcesStartup : StartupBase
 
 Data sources are scoped services. Two data sources can't be registered with the same name. Keep the technical names of data sets and fields stable: saved definitions, such as data pipelines, store them.
 
-!!! tip
-    Use `DataValues.Coerce(value, fieldType)` to convert a raw value to the CLR type of a field type, and `dataSource.ReadRowsAsync(query, maxRows)` to read the first rows of a data set into memory, such as for a preview.
+:::tip
+
+Use `DataValues.Coerce(value, fieldType)` to convert a raw value to the CLR type of a field type, and `dataSource.ReadRowsAsync(query, maxRows)` to read the first rows of a data set into memory, such as for a preview.
+
+:::
 
 ### Adding a file format
 

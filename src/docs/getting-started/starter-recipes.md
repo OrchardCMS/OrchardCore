@@ -14,9 +14,12 @@ The first package `OrchardCore.Application.Cms.Core.Targets` is intended for use
 The `Core.Targets` package contains the minimum you need to set up an Orchard Core installation.
 It contains `TheAdmin` theme, and two recipes to base your installation on, but no front end themes.
 
-!!! tip
-    Any features that are not enabled by the selected setup recipe can be enabled after setup,
-    through the **Tools → Features** menu.
+:::tip
+
+Any features that are not enabled by the selected setup recipe can be enabled after setup,
+through the **Tools → Features** menu.
+
+:::
 
 The second package `OrchardCore.Application.Cms.Targets` contains all of the above plus
 
@@ -57,9 +60,12 @@ as an API, and Content Management System, with Administrator access to the host.
 - OpenID authentication features
 - Activates `TheAdmin` theme and set Admin as the home route
 
-!!! tip
-    You will want to review the default security configuration to be certain
-    it suits your requirements.
+:::tip
+
+You will want to review the default security configuration to be certain
+it suits your requirements.
+
+:::
 
 ## Headless Recipe Video
 

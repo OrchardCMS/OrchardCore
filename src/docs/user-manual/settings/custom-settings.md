@@ -18,7 +18,6 @@ Each custom settings screen is a content type with the **Custom settings** stere
 | **Permission** | *Manage Custom Settings - (name of the type)*, one for each custom settings type. To create the type you need the permissions of [content types](../content/content-types.md). |
 | **Feature** | **Custom Settings** (`OrchardCore.CustomSettings`) |
 
-
 ## Create a custom settings screen
 
 1. Open **Design → Content definition → Content types** and click **Create new type**.
@@ -30,8 +29,11 @@ Each custom settings screen is a content type with the **Custom settings** stere
 
 Your screen appears in the admin menu under **Settings**, with the display name of the type, for example **Settings → Footer Settings**.
 
-!!! warning "Use a new content type"
-    Give the **Custom settings** stereotype only to a content type you create for this purpose. Don't add it to a type that already has content items, such as **Page** or **Article**: those items would stop working.
+:::warning[Use a new content type]
+
+Give the **Custom settings** stereotype only to a content type you create for this purpose. Don't add it to a type that already has content items, such as **Page** or **Article**: those items would stop working.
+
+:::
 
 ## Fill in your custom settings
 

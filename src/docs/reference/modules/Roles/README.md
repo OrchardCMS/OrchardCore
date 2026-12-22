@@ -16,8 +16,11 @@ Orchard Core defines the following predefined permission stereotypes:
 | `Editor`        | Grants users the ability to edit existing content.                   |
 | `Moderator`     | Grants users the ability to moderate content.                        |
 
-!!! note
-    System roles cannot be deleted, and the `Administrator` role cannot be edited.
+:::note
+
+System roles cannot be deleted, and the `Administrator` role cannot be edited.
+
+:::
 
 ## Roles Configuration
 

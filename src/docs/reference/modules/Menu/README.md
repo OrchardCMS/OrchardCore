@@ -82,33 +82,41 @@ The `Menu` shape is used to render a Menu.
 
 #### Menu Example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <nav>
-        <ul class="nav navbar-nav {{ Model.Classes | join: " " }}">
-            {% for item in Model.Items %}
-                {{ item | shape_render }}
-            {% endfor %}
-        </ul>
-    </nav>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<nav>
+    <ul class="nav navbar-nav {{ Model.Classes | join: " " }}">
+        {% for item in Model.Items %}
+            {{ item | shape_render }}
+        {% endfor %}
+    </ul>
+</nav>
+```
 
-    ``` html
-    @{
-        TagBuilder tag = Tag(Model, "ul");
-        tag.AddCssClass("nav navbar-nav");
+:::
 
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
+:::tab[Razor]
+
+```html
+@{
+    TagBuilder tag = Tag(Model, "ul");
+    tag.AddCssClass("nav navbar-nav");
+
+    foreach (var item in Model.Items)
+    {
+        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
     }
+}
 
-    @tag
-    ```
+@tag
+```
+
+:::
+
+::::
 
 ### `MenuItem`
 
@@ -136,57 +144,65 @@ The `MenuItem` shape is used to render a menu item.
 
 #### MenuItem Example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <li class="nav-item{% if Model.HasItems %} dropdown{% endif %}">
-        {% shape_clear_alternates Model %}
-        {% shape_type Model "MenuItemLink" %}
-        {{ Model | shape_render }}
-        {% if Model.HasItems %}
-        <div class="dropdown-menu">
-            {% for item in Model.Items %}
-            {{ item | shape_render }}
-            {% endfor %}
-        </div>
-        {% endif %}
-    </li>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<li class="nav-item{% if Model.HasItems %} dropdown{% endif %}">
+    {% shape_clear_alternates Model %}
+    {% shape_type Model "MenuItemLink" %}
+    {{ Model | shape_render }}
+    {% if Model.HasItems %}
+    <div class="dropdown-menu">
+        {% for item in Model.Items %}
+        {{ item | shape_render }}
+        {% endfor %}
+    </div>
+    {% endif %}
+</li>
+```
 
-    ``` html
-    @{
-        TagBuilder tag = Tag(Model, "li");
+:::
 
-        if ((bool)Model.HasItems)
-        {
-            tag.AddCssClass("dropdown");
-        }
+:::tab[Razor]
 
-        // Morphing the shape to keep Model untouched
-        Model.Metadata.Alternates.Clear();
-        Model.Metadata.Type = "MenuItemLink";
+```html
+@{
+    TagBuilder tag = Tag(Model, "li");
 
-        tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
-
-        if ((bool)(Model.HasItems))
-        {
-            TagBuilder parentTag = Tag(Model, "div");
-            parentTag.AddCssClass("dropdown-menu");
-
-            foreach (var item in Model.Items)
-            {
-                item.ParentTag = parentTag;
-                parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
-            }
-
-            tag.InnerHtml.AppendHtml(parentTag);
-        }
+    if ((bool)Model.HasItems)
+    {
+        tag.AddCssClass("dropdown");
     }
 
-    @tag
-    ```
+    // Morphing the shape to keep Model untouched
+    Model.Metadata.Alternates.Clear();
+    Model.Metadata.Type = "MenuItemLink";
+
+    tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
+
+    if ((bool)(Model.HasItems))
+    {
+        TagBuilder parentTag = Tag(Model, "div");
+        parentTag.AddCssClass("dropdown-menu");
+
+        foreach (var item in Model.Items)
+        {
+            item.ParentTag = parentTag;
+            parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
+        }
+
+        tag.InnerHtml.AppendHtml(parentTag);
+    }
+}
+
+@tag
+```
+
+:::
+
+::::
 
 ### `MenuItemLink`
 
@@ -216,37 +232,45 @@ available on the `MenuItem` shape are still available.
 
 #### `MenuItemLink` Example
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign link = Model.ContentItem.Content.LinkMenuItemPart %}
+:::tab[Liquid]
 
-    {% if Model.HasItems %}
-        <a href="{{ link.Url | href }}" class="nav-link dropdown-toggle">{{ link.Name }}<b class="caret"></b></a>
-    {% else %}
-        <a href="{{ link.Url | href }}" class="nav-link">{{ link.Name }}</a>
-    {% endif %}
-    ```
+```liquid
+{% assign link = Model.ContentItem.Content.LinkMenuItemPart %}
 
-=== "Razor"
+{% if Model.HasItems %}
+    <a href="{{ link.Url | href }}" class="nav-link dropdown-toggle">{{ link.Name }}<b class="caret"></b></a>
+{% else %}
+    <a href="{{ link.Url | href }}" class="nav-link">{{ link.Name }}</a>
+{% endif %}
+```
 
-    ``` html
-    @using OrchardCore.ContentManagement
+:::
 
-    @{
-        ContentItem contentItem = Model.ContentItem;
-        var link = contentItem.Content["LinkMenuItemPart"];
-    }
+:::tab[Razor]
 
-    if ((bool)(Model.HasItems))
-    {
-        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content((string)link.Url)">@link.Name<b class="caret"></b></a>
-    }
-    else
-    {
-        <a class="nav-link" href="@Url.Content((string)link.Url)">@link.Name</a>
-    }
-    ```
+```html
+@using OrchardCore.ContentManagement
+
+@{
+    ContentItem contentItem = Model.ContentItem;
+    var link = contentItem.Content["LinkMenuItemPart"];
+}
+
+if ((bool)(Model.HasItems))
+{
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content((string)link.Url)">@link.Name<b class="caret"></b></a>
+}
+else
+{
+    <a class="nav-link" href="@Url.Content((string)link.Url)">@link.Name</a>
+}
+```
+
+:::
+
+::::
 
 ## Editing menu items
 
@@ -263,7 +287,7 @@ The menu editor finds a menu item by its `ContentItemId`, so every menu item nee
 Some times you need to set a menu item as active if it is the currently displayed one.
 Because menus are cached, this must be done from javascript. OrchardCore.Menu module provides a script to help you with that.
 
-``` javascript
+```javascript
 function activateLinks(options,cb)
 ```
 
@@ -274,33 +298,16 @@ function activateLinks(options,cb)
 
 ### `activateLinks` usage in `Layout` file
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    ...
-    {% script at:"Foot", src:"~/OrchardCore.Menu/Scripts/activate-links.min.js", debug_src:"~/OrchardCore.Menu/Scripts/activate-links.js" %}
-    ...
-        <resources type="Footer" />
-    ...
-        <script>
-            (function ($) {
-                $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
-                    var parents = $(items).closest(".has-treeview")
-                    parents.addClass('menu-open');
-                });
-            })(jQuery);
-        </script>
-    ...
-    ```
+:::tab[Liquid]
 
-=== "Razor"
-
-    ``` html
-    ...
-    <script at="Foot" asp-src="~/OrchardCore.Menu/Scripts/activate-links.min.js" debug-src="~/OrchardCore.Menu/Scripts/activate-links.js"></script>
-    ...
+```liquid
+...
+{% script at:"Foot", src:"~/OrchardCore.Menu/Scripts/activate-links.min.js", debug_src:"~/OrchardCore.Menu/Scripts/activate-links.js" %}
+...
     <resources type="Footer" />
-    ...
+...
     <script>
         (function ($) {
             $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
@@ -309,8 +316,33 @@ function activateLinks(options,cb)
             });
         })(jQuery);
     </script>
-    ...
-    ```
+...
+```
+
+:::
+
+:::tab[Razor]
+
+```html
+...
+<script at="Foot" asp-src="~/OrchardCore.Menu/Scripts/activate-links.min.js" debug-src="~/OrchardCore.Menu/Scripts/activate-links.js"></script>
+...
+<resources type="Footer" />
+...
+<script>
+    (function ($) {
+        $('#mainNav').activateLinks({ selector: 'a', traverse: 2 }, function (items) {
+            var parents = $(items).closest(".has-treeview")
+            parents.addClass('menu-open');
+        });
+    })(jQuery);
+</script>
+...
+```
+
+:::
+
+::::
 
 ## CREDITS
 

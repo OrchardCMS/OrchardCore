@@ -15,8 +15,11 @@ The part stores a single value, `ScheduledArchiveUtc`, on the content item via t
 
 A background task (`Content Items Archiver`) runs every minute. It finds published items whose scheduled archive time has passed, clears their schedule, and unpublishes them. Because it relies on a background task, the scheduled archiving only runs while the tenant is active.
 
-!!! note
-    Archiving here means the item is **unpublished** — it is removed from the published frontend while its latest draft is preserved.
+:::note
+
+Archiving here means the item is **unpublished** — it is removed from the published frontend while its latest draft is preserved.
+
+:::
 
 See also [Publish Later](../PublishLater/README.md) for scheduling the opposite operation.
 

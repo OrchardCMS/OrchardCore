@@ -49,8 +49,11 @@ Next, within `Startup.cs`, modify the method `ConfigureServices` to look like th
                 ;
 ```
 
-!!! note
-    Note the addition of `.AddMvc()`
+:::note
+
+Note the addition of `.AddMvc()`
+
+:::
 
 Asp.Net Mvc is now part of your pipeline.
 

@@ -23,26 +23,32 @@ kernelCommandLine = "sysctl.vm.max_map_count=262144"
 
 Then exit any WSL instance, `wsl --shutdown`, and restart.
 
-```cmd
+```batch
 > sysctl vm.max_map_count
 vm.max_map_count = 262144
 ```
 
-Elasticsearch Docker Compose file (check the current Elasticsearch version in the file if you need to run a specific version): [docker-compose.yml](`docker-compose.yml`).
+Elasticsearch Docker Compose file (check the current Elasticsearch version in the file if you need to run a specific version): [docker-compose.yml](docker-compose.yml).
 
 1. Copy this file in a folder named Elasticsearch somewhere safe.
 2. Open up a Terminal or Command Shell in this folder.
 3. Execute `docker-compose up` to deploy Elasticsearch containers.
 
-!!! tip
-    Don't remove this file from its folder if you want to remove all their containers at once later on in Docker desktop.
+:::tip
+
+Don't remove this file from its folder if you want to remove all their containers at once later on in Docker desktop.
+
+:::
 
 You should get this result in Docker Desktop app:
 
 ![Elasticsearch docker containers](images/elasticsearch-docker.png)
 
-!!! failure
-    If you've done this previously with an older `elasticsearch` Docker image, you might get errors similar to "The index [.geoip_databases/Zgrk5UXCRhmCFz98BImAHg] created in version [7.17.5] with current compatibility version [7.17.5] must be marked as read-only using the setting [index.blocks.write] set to [true] before upgrading to 9.0.0." While you can do what the error message says, if you just use the Elasticsearch instance for local development, instead, we recommend you to just remove the volume where it stores its data and start over. `docker volume ls` will show you which volumes exist, and you can then run `docker volume rm elasticsearchdocker_data01` or similar to remove the volumes used by Elasticsearch.
+:::danger[Failure]
+
+If you've done this previously with an older `elasticsearch` Docker image, you might get errors similar to "The index [.geoip_databases/Zgrk5UXCRhmCFz98BImAHg] created in version [7.17.5] with current compatibility version [7.17.5] must be marked as read-only using the setting [index.blocks.write] set to [true] before upgrading to 9.0.0." While you can do what the error message says, if you just use the Elasticsearch instance for local development, instead, we recommend you to just remove the volume where it stores its data and start over. `docker volume ls` will show you which volumes exist, and you can then run `docker volume rm elasticsearchdocker_data01` or similar to remove the volumes used by Elasticsearch.
+
+:::
 
 ### Set up Elasticsearch in Orchard Core
 
@@ -79,8 +85,11 @@ Here is a sample step:
 }
 ```
 
-!!! note
-     It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `ElasticIndexSettings` step is obsolete. 
+:::note
+
+ It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `ElasticIndexSettings` step is obsolete. 
+
+:::
 
 Here is an example of how to create `Elasticsearch` index profile using the `IndexProfile` for Content items.
 
@@ -154,8 +163,11 @@ To reset all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `ResetIndex` recipe step instead as the `elastic-index-reset` step is obsolete. 
+:::note
+
+It's recommended to use the `ResetIndex` recipe step instead as the `elastic-index-reset` step is obsolete. 
+
+:::
 
 ### Rebuild Elasticsearch Index Step
 
@@ -189,8 +201,11 @@ To rebuild all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `RebuildIndex` recipe step instead as the `elastic-index-rebuild` step is obsolete. 
+:::note
+
+It's recommended to use the `RebuildIndex` recipe step instead as the `elastic-index-rebuild` step is obsolete. 
+
+:::
 
 ### Queries recipe step
 
@@ -298,8 +313,11 @@ The Elasticsearch module connection configuration can be set globally in the `ap
 }
 ```
 
-!!! note
-    When `CloudConnectionPool` connection type is used, `CertificateFingerprint` is not needed.
+:::note
+
+When `CloudConnectionPool` connection type is used, `CertificateFingerprint` is not needed.
+
+:::
 
 The connection types documentation and examples can be found [in the official Elasticsearch documentation](https://www.elastic.co/guide/en/elasticsearch/client/net-api/7.17/connection-pooling.html).
 
@@ -345,8 +363,11 @@ Under the Elasticsearch-specific settings, the following configuration options a
 
 With this feature, Elasticsearch will return highlighted fragments wrapped in `<span class="search-highlight">` HTML tags, which can then be displayed in the Search module or other components. This enables the presentation of more relevant content that directly matches the search term.
 
-!!! note
-    Highlight requests only work when the content item is stored in the Elasticsearch service, i.e., the "Store Source Data" checkbox under the index settings is checked.
+:::note
+
+Highlight requests only work when the content item is stored in the Elasticsearch service, i.e., the "Store Source Data" checkbox under the index settings is checked.
+
+:::
 
 ## Elasticsearch Analyzers
 

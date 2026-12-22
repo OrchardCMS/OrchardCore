@@ -204,7 +204,7 @@ const t = getTranslations();
 
 Example `fr.po` for the strings above:
 
-```po
+```text
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -250,8 +250,11 @@ The exported template is written to `<output>/<TargetFramework>/<AssemblyName>.p
 
 This is the recommended successor to POExtractor. Follow the [build-time POT export workflow](README.md#export-translation-templates-for-localization-platforms) to produce a fresh snapshot, upload source templates, and download translated PO files for deployment.
 
-!!! note
-    Extraction reads the C# localizer calls in `GetLocalizations`; it does not scan JavaScript or TypeScript assets. Declare localizable strings as constant C# localizer keys and expose them through `IJSLocalizer` as shown above. The existing PO-file-backed runtime translation workflow is unchanged.
+:::note
+
+Extraction reads the C# localizer calls in `GetLocalizations`; it does not scan JavaScript or TypeScript assets. Declare localizable strings as constant C# localizer keys and expose them through `IJSLocalizer` as shown above. The existing PO-file-backed runtime translation workflow is unchanged.
+
+:::
 
 ## Video
 

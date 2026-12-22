@@ -41,8 +41,11 @@ Some steps are available only when another feature is on:
 
 What a pipeline can read depends on the data sources of the site; see [Data sources](data-sources.md).
 
-!!! warning "Publishing vouches for a pipeline"
-    A published pipeline runs with the access of the user who published it: it reads and writes what that user may read and write. That is why *Manage data pipelines* is a security critical permission. Give it only to people you trust with that access.
+:::warning[Publishing vouches for a pipeline]
+
+A published pipeline runs with the access of the user who published it: it reads and writes what that user may read and write. That is why *Manage data pipelines* is a security critical permission. Give it only to people you trust with that access.
+
+:::
 
 ## Find a pipeline
 

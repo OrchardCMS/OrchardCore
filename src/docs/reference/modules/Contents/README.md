@@ -38,8 +38,11 @@ The content life cycle is managed through different content item versions. In Or
 
 The `Latest` version refers to the most recent version of the content item, which may include unpublished changes.
 
-!!! note
-    `IContentManager.PublishAsync()` only raises the publishing events if the content item is a draft.
+:::note
+
+`IContentManager.PublishAsync()` only raises the publishing events if the content item is a draft.
+
+:::
 
 ## CommonPart
 
@@ -129,9 +132,12 @@ Well known properties include
 - Shapes (from the `Model.Content` property)
 - Objects that can serialize to json.
 
-!!! note
-    To log shapes call `{{ Model.Content | console_log }}` after calling `{{ Model.Content | shape_render }}`
-    This will allow the shape to execute, and populate the alternates for any child shapes.
+:::note
+
+To log shapes call `{{ Model.Content | console_log }}` after calling `{{ Model.Content | shape_render }}`
+This will allow the shape to execute, and populate the alternates for any child shapes.
+
+:::
 
 ## Razor Helper
 
@@ -164,9 +170,12 @@ Well known properties include
 - Shapes (from the `Model.Content` property)
 - Objects that can serialize to json.
 
-!!! note
-    To log shapes call `@Orchard.ConsoleLog(Model.Content as object)` after calling `@await DisplayAsync(Model.Content)`
-    This will allow the shape to execute, and populate the alternates for any child shapes.
+:::note
+
+To log shapes call `@Orchard.ConsoleLog(Model.Content as object)` after calling `@await DisplayAsync(Model.Content)`
+This will allow the shape to execute, and populate the alternates for any child shapes.
+
+:::
 
 ## Contents Module RESTful Web API
 
@@ -722,8 +731,11 @@ A background task — *Content Version Pruning Background Task* — runs on a da
 
 Deletions are flushed in batches to keep the unit of work bounded, and a failure to delete one version is logged and skipped without aborting the run.
 
-!!! warning
-    Pruned versions are permanently removed from the database and cannot be restored. Choose a retention period and version-keep count that match your audit and rollback needs before enabling the task.
+:::warning
+
+Pruned versions are permanently removed from the database and cannot be restored. Choose a retention period and version-keep count that match your audit and rollback needs before enabling the task.
+
+:::
 
 ## Videos
 

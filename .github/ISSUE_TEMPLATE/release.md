@@ -28,7 +28,7 @@ assignees: ''
       - Prerequisites for running the new version.
       - Upgrade steps and any breaking changes.
   - **Update Analyzer Release Tracking Files**: For analyzer projects (for example, `src/OrchardCore/OrchardCore.SourceGenerators`), move the rules being released from `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md`. Keep `AnalyzerReleases.Unshipped.md` checked in and reserve it for rules that have not shipped yet.
-  - **Update Documentation Navigation**: Add the release notes page to `mkdocs.yml` navigation and remove it from `not_in_nav`.
+  - **Update Documentation Navigation**: Add the release notes page to `src/docs-site/sidebars.mjs`, and remove it from `NOT_IN_NAVIGATION` in `src/docs-site/scripts/check-docs.mjs`.
   - **Version Mentions**: Update all references to the new version throughout the documentation, including:
     - [Status in the root README](https://docs.orchardcore.net/en/latest/#status)
     - CLI templates and commands.
@@ -105,8 +105,9 @@ dotnet run occms
 
 ## Step 7: Post-Release Tasks
 
+- [ ] **Publish the Documentation of the Version**: The release tag starts the [**Create Documentation Version PR** workflow](https://github.com/OrchardCMS/OrchardCore/actions/workflows/create_docs_version_pr.yml), which opens a pull request to `main` with the docs of the new version. Merge it to put them online as the stable version.
 - [ ] **Create New Milestone**: Set up a new milestone for the next release and close the previous one.
-- [ ] **Prepare Documentation for Next Major Version**: Create a new release notes file for the next version in the `OrchardCore.Docs` project (e.g., `/releases/4.0.0.md`). Exclude it from navigation and validation under `not_in_nav` in `mkdocs.yml`.
+- [ ] **Prepare Documentation for Next Major Version**: Create a new release notes file for the next version in the `OrchardCore.Docs` project (e.g., `/releases/4.0.0.md`). Leave it out of the navigation, in `NOT_IN_NAVIGATION` of `src/docs-site/scripts/check-docs.mjs`.
 - [ ] **Update `OrchardCore.Commons.props` for Next Release**: Set `<VersionPrefix></VersionPrefix>` to the next planned release number, but at least a minor one.
 - [ ] **Reassign Issues**: Reassign all still open, postponed issues from the current version milestone to the upcoming version milestone.
 - [ ] Update [`OrchardCore.Samples`](https://github.com/OrchardCMS/OrchardCore.Samples) to the newly released version (just change the `OrchardCoreVersion` property in the root `Directory.Build.props` file).

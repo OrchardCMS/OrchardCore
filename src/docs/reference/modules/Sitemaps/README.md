@@ -62,9 +62,12 @@ For the remaining Content Items, create another Sitemap, and repeat choosing dif
 
 For other Content Types, create another Sitemap and include all these Sitemaps in a Sitemap index.
 
-!!! note
-    The only content types listed for inclusion on a sitemap are those with the `AutoroutePart` attached.
-    To include content items routed without `Autoroute` implement a `IRouteableContentTypeProvider`
+:::note
+
+The only content types listed for inclusion on a sitemap are those with the `AutoroutePart` attached.
+To include content items routed without `Autoroute` implement a `IRouteableContentTypeProvider`
+
+:::
 
 ## SitemapPart
 
@@ -80,8 +83,11 @@ Settings here can override any Sitemap configuration.
 
 - Alter the Change Frequency.
 
-!!! note
-    You do not have to add the SitemapPart to a Content Type for it to be part of a Sitemap.
+:::note
+
+You do not have to add the SitemapPart to a Content Type for it to be part of a Sitemap.
+
+:::
 
 ## Localized Sitemaps
 
@@ -109,8 +115,11 @@ builder.Services.Configure<SitemapsRazorPagesOptions>(options =>
 });    
 ```
 
-!!! note
-    Be sure to include the area in the route values.
+:::note
+
+Be sure to include the area in the route values.
+
+:::
 
 ## Sitemap Cache
 

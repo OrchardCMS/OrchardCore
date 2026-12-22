@@ -32,8 +32,11 @@ You don't need to write code or edit files to follow anything here. When a task 
 
 Each role has an ordered reading list in [Training paths](getting-started/training-paths.md).
 
-!!! tip "You may not see everything described here"
-    What you see in the admin depends on two things: which **features** are turned on for your site, and which **permissions** your **role** gives you. Most people are not administrators, so some menus, buttons and settings in this manual may be missing for you. Every feature page lists the menu, the permission and the feature it needs. If something is missing, see [Roles and permissions](getting-started/roles-and-permissions.md).
+:::tip[You may not see everything described here]
+
+What you see in the admin depends on two things: which **features** are turned on for your site, and which **permissions** your **role** gives you. Most people are not administrators, so some menus, buttons and settings in this manual may be missing for you. Every feature page lists the menu, the permission and the feature it needs. If something is missing, see [Roles and permissions](getting-started/roles-and-permissions.md).
+
+:::
 
 ## What's in this manual
 

@@ -20,8 +20,11 @@ These settings decide what people meet on the login page: whether they can stay 
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`), plus the features named in each section |
 
-!!! warning "Test before you sign out"
-    A wrong setting here can stop people, including you, from signing in. After a change, try signing in from a private browser window before you close your own session.
+:::warning[Test before you sign out]
+
+A wrong setting here can stop people, including you, from signing in. After a change, try signing in from a private browser window before you close your own session.
+
+:::
 
 ## Set the login options
 
@@ -61,8 +64,11 @@ Self-registration is open as soon as the **Users Registration** feature (`Orchar
 
 People who register get no role. Give them the roles they need in [Users](users.md), or add permissions to the **Authenticated** role if every account should have them.
 
-!!! note
-    Which characters a user name may contain, and whether every account needs a different email address, are set by your IT team, not on these screens. By default user names allow letters, digits and `-._+`, and email addresses must be unique.
+:::note
+
+Which characters a user name may contain, and whether every account needs a different email address, are set by your IT team, not on these screens. By default user names allow letters, digits and `-._+`, and email addresses must be unique.
+
+:::
 
 The **External Authentication** tab on the same page holds the rules for people who register by signing in with an external service. See [External sign-in](external-sign-in.md).
 
@@ -127,8 +133,11 @@ When the matching method is on, the tab also has:
 | **Authenticator App Settings** | **Show email address in the app** | The entry in the person's app shows their email address instead of their user name. |
 | **SMS Authenticator Settings** | **Message body** | The text message that carries the code. Liquid is supported; include `{{ Code }}`. |
 
-!!! tip
-    Ask everyone to keep their recovery codes. If someone loses their phone and their codes, an administrator can use **Disable two-factor authentication** in the person's **Actions** menu in [Users](users.md), so they can sign in with their password and set it up again.
+:::tip
+
+Ask everyone to keep their recovery codes. If someone loses their phone and their codes, an administrator can use **Disable two-factor authentication** in the person's **Actions** menu in [Users](users.md), so they can sign in with their password and set it up again.
+
+:::
 
 ## Locked accounts and password rules
 

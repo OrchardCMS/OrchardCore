@@ -65,12 +65,15 @@ Auto-Setup parameters are defined in `appsettings.json`. Example excerpt:
 | `RequestUrlPrefix`         | The tenant URL prefix.                                                                                                                                                                                                    |
 | `FeatureProfile`           | Optionally, the name of the feature profile used by default. Only applicable if the "Feature Profiles" feature is used. See the [documentation of the Tenants module](../Tenants/README.md#feature-profiles) for details. |
 
-!!! note
-    Tenants array must contain the root tenant with `ShellName` equal to `Default`.
-    Each tenant will be installed on demand (on the first tenant request).  
-    If AutoSetupPath is provided, it must be used to trigger the installation for each tenant, e.g.:
-    `/autosetup` - trigger installation of the Root tenant.
-    `/mytenant/autosetup` - auto-install mytenant.
+:::note
+
+Tenants array must contain the root tenant with `ShellName` equal to `Default`.
+Each tenant will be installed on demand (on the first tenant request).  
+If AutoSetupPath is provided, it must be used to trigger the installation for each tenant, e.g.:
+`/autosetup` - trigger installation of the Root tenant.
+`/mytenant/autosetup` - auto-install mytenant.
+
+:::
 
 ### User Secrets and Environment Variables
 

@@ -36,8 +36,11 @@ A theme marked with the **Admin** tag is an admin theme. All other themes are si
 
 The site confirms *... was set as the default Site theme*. If the theme was off, it is turned on first (*... was enabled*). Open the public site to see the result.
 
-!!! warning
-    A theme often comes with its own content types, templates and widget zones, and starter recipes create content made for one theme. After switching, check your home page, menus and widgets: some widgets may sit in a zone the new theme doesn't show. See [Widgets and layers](widgets-and-layers.md).
+:::warning
+
+A theme often comes with its own content types, templates and widget zones, and starter recipes create content made for one theme. After switching, check your home page, menus and widgets: some widgets may sit in a zone the new theme doesn't show. See [Widgets and layers](widgets-and-layers.md).
+
+:::
 
 ## Change the admin theme
 

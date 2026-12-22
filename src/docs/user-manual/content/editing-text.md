@@ -102,8 +102,11 @@ To protect visitors, the site cleans the HTML of bodies and fields before it sho
 
 Which tags and attributes are allowed is set by your IT team, see the Technical Manual.
 
-!!! warning "The Trumbowyg editor cleans HTML when it opens"
-    The **Trumbowyg editor** cleans the HTML as it loads it into the editor, even when **Sanitize HTML** is off. If the body holds code such as a `<script>` tag, saving from this editor removes it. Use the **Standard** or **Monaco** editor for such content.
+:::warning[The Trumbowyg editor cleans HTML when it opens]
+
+The **Trumbowyg editor** cleans the HTML as it loads it into the editor, even when **Sanitize HTML** is off. If the body holds code such as a `<script>` tag, saving from this editor removes it. Use the **Standard** or **Monaco** editor for such content.
+
+:::
 
 ## Choose the editor of a content type (site builders)
 

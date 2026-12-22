@@ -53,8 +53,11 @@ The `ContentItem` global is also available to the pattern. For example:
 {{ ContentItem | display_text | slugify }}
 ```
 
-!!! important
-    A pattern is evaluated only when the current alias is empty. Changing the display text or the pattern does not replace an existing alias. With the editable option, clear the alias and save the item to generate it again.
+:::info[Important]
+
+A pattern is evaluated only when the current alias is empty. Changing the display text or the pattern does not replace an existing alias. With the editable option, clear the alias and save the item to generate it again.
+
+:::
 
 ### Define the part in a recipe
 

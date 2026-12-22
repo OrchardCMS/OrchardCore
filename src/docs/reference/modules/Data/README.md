@@ -112,8 +112,11 @@ The `OrchardCore:Data:TableOptions` section defines presets that Orchard Core co
 }
 ```
 
-!!! warning
-    Configure these presets before setting up a tenant. Changing them later doesn't rename existing tables or alter existing identity columns.
+:::warning
+
+Configure these presets before setting up a tenant. Changing them later doesn't rename existing tables or alter existing identity columns.
+
+:::
 
 The examples above show the root web application's `appsettings.json` shape. In a tenant-local `App_Data/Sites/{tenant}/appsettings.json` file, omit the outer `OrchardCore` section. See [Configuration](../Configuration/README.md) for the complete configuration source hierarchy.
 

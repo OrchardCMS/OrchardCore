@@ -150,8 +150,11 @@ documentIndex.Set(
     });
 ```
 
-!!! note
-    If a vector field doesn't specify `VectorSearchConfiguration`, Orchard Core uses the first configured profile from `AzureAISearchIndexMetadata.VectorSearchMappings.Profiles`. If no profile is configured, it falls back to the built-in default profile and algorithm.
+:::note
+
+If a vector field doesn't specify `VectorSearchConfiguration`, Orchard Core uses the first configured profile from `AzureAISearchIndexMetadata.VectorSearchMappings.Profiles`. If no profile is configured, it falls back to the built-in default profile and algorithm.
+
+:::
 
 ### Querying vector fields
 
@@ -254,8 +257,11 @@ The `Create Index Step` create an Azure AI Search index if one does not already 
 }
 ```
 
-!!! note
-    It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `azureai-index-create` step is obsolete. 
+:::note
+
+It's recommended to use the `CreateOrUpdateIndexProfile` recipe step instead as the `azureai-index-create` step is obsolete. 
+
+:::
 
 Here is an example of how to create `AzureAISearch` index profile using the `IndexProfile` for Content items.
 
@@ -324,8 +330,11 @@ To reset all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `ResetIndex` recipe step instead as the `azureai-index-reset` step is obsolete. 
+:::note
+
+It's recommended to use the `ResetIndex` recipe step instead as the `azureai-index-reset` step is obsolete. 
+
+:::
 
 ### Rebuild Azure AI Search Index Step
 
@@ -358,8 +367,11 @@ To rebuild all indices:
 }
 ```
 
-!!! note
-    It's recommended to use the `RebuildIndex` recipe step instead as the `azureai-index-rebuild` step is obsolete. 
+:::note
+
+It's recommended to use the `RebuildIndex` recipe step instead as the `azureai-index-rebuild` step is obsolete. 
+
+:::
 
 ## Search Module (`OrchardCore.Search`)
 

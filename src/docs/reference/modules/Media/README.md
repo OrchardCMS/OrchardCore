@@ -60,8 +60,11 @@ Convert the input URL to create a resized image with the specified size argument
 Refer [Query string tokens](#query-string-tokens) to understand the valid values for a width or height command,
 and when a query string must utilize a token.
 
-!!! note
-    You cannot mix named and indexed arguments. If any of the arguments is named, all arguments must be named.
+:::note
+
+You cannot mix named and indexed arguments. If any of the arguments is named, all arguments must be named.
+
+:::
 
 #### `width` (or first argument)
 
@@ -113,8 +116,11 @@ Resizes the image using the same functionality as `max` then removes any image a
 
 The quality used when compressing the image.
 
-!!! note
-    The quality argument is only supported for `JPG` images, but can be combined with the `format` argument to convert to `JPG`
+:::note
+
+The quality argument is only supported for `JPG` images, but can be combined with the `format` argument to convert to `JPG`
+
+:::
 
 #### `format` (or fifth argument)
 
@@ -187,8 +193,11 @@ Appends a version hash for an asset. Can be piped together with the other media 
 
 ## Razor Helpers
 
-!!! note
-    When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.Media` NuGet package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+:::note
+
+When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.Media` NuGet package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+
+:::
 
 To obtain the correct URL for an asset, use the `AssetUrl` helper extension method on the view's base `Orchard` property, e.g.:
 
@@ -274,7 +283,6 @@ Or when using the MVC tag helpers and the image is resolved from static assets, 
 
 The `AnchorTagHelper` in the Media module allows you to generate links (`<a>`) to files in the Media Library using logical paths, automatically resolving the correct URL.
 
-
 `asset-href` attribute is used to specify a logical path in the Media Library. It will be converted to a public `href` URL at render time, e.g.:
 
 `<a asset-href="demo/site-gusta-la-oscuridad-Libro.png" class="btn btn-link btn-sm view-button">View</a>`
@@ -291,10 +299,12 @@ Rendered HTML:
 
 `<a href="/media/demo/site-gusta-la-oscuridad-Libro.png?v=-xU7_qsnn4HeHXjHT1gPmep-7Ik68F_ZKYcNO9ChXXg" target="_blank" class="btn btn-link btn-sm view-button"> View </a>`
 
-!!! note
-    - The generated URL includes a version query string for cache busting.
-    - You can use standard HTML attributes like `class`, `target`, `rel`, etc.
+:::note
 
+- The generated URL includes a version query string for cache busting.
+- You can use standard HTML attributes like `class`, `target`, `rel`, etc.
+
+:::
 
 ## Deployment Step Editor
 
@@ -468,8 +478,11 @@ Configuration arrays replace the defaults rather than extending them. When setti
 
 Users need the existing media upload and folder permissions for all uploads. They additionally need `UploadRestrictedMedia` for extensions in `RestrictedFileExtensions`. The Media Gallery publishes the effective extension list for the current user, and the server enforces the same policy for regular uploads, API copy/rename operations, remote publishing, and TUS uploads, including completion.
 
-!!! warning
-    Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
+:::warning
+
+Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
+
+:::
 
 Recipe media imports are trusted system operations and do not use an ambient HTTP user. They may import extensions from either configured list, but extensions absent from both lists are rejected.
 The `TargetPath` (or its `Path` alias) must be a relative file path within the media store. Rooted paths,
@@ -506,8 +519,11 @@ services.Replace(ServiceDescriptor.Singleton<IImageProcessingEngine, MyImageProc
 
 The default engine supports resizing to `jpg`/`jpeg`, `png`, `gif` and `webp`. Any other or unspecified format falls back to JPEG. The `bmp` and `tga` formats are no longer supported.
 
-!!! note
-    The Media Library `StaticFileOptions` configuration is separated from the configuration for static files contained in module `wwwroot` folders.
+:::note
+
+The Media Library `StaticFileOptions` configuration is separated from the configuration for static files contained in module `wwwroot` folders.
+
+:::
 
 To configure `wwwroot` static file options apply:
 
@@ -527,26 +543,36 @@ You can create a media profile from the **Media → Profiles** menu.
 
 When specifying a media profile with either the Liquid, Razor helper, or tag helper, you provide the profile name and any additional commands which you want to apply to the media item.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% resize_url profile: 'medium' %}
-    {% resize_url profile: 'medium', mode: 'crop' %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% resize_url profile: 'medium' %}
+{% resize_url profile: 'medium', mode: 'crop' %}
+```
 
-    ``` html
-    @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium");
-    @await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
-    ```
+:::
 
-=== "Tag"
+:::tab[Razor]
 
-    ``` html
-    <img asset-src="Model.Paths[0]" img-profile="medium" />
-    <img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
-    ```
+```html
+@await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium");
+@await Orchard.AssetProfileUrlAsync(Model.Paths[0], "medium", resizeMode: ResizeMode.Crop);
+```
+
+:::
+
+:::tab[Tag]
+
+```html
+<img asset-src="Model.Paths[0]" img-profile="medium" />
+<img asset-src="Model.Paths[0]" img-profile="medium" img-resize-mode="Crop"/>
+```
+
+:::
+
+::::
 
 ## Media Text
 
@@ -572,18 +598,26 @@ When the setting is enabled the template must read and provide the value to the 
 
 The `Anchors[]` is a less well known property of a `MediaField` and can be accessed via the `GetAnchors()` extension, or directly.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
+```
 
-    ``` html
-    var anchors = @Model.Field.GetAnchors();
-    var anchors = (Anchor[])Model.ContentItem.Content.Blog.Image.Anchors.ToObject<Anchor[]>();
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+var anchors = @Model.Field.GetAnchors();
+var anchors = (Anchor[])Model.ContentItem.Content.Blog.Image.Anchors.ToObject<Anchor[]>();
+```
+
+:::
+
+::::
 
 The `Anchors[]` is kept in sync with the `Paths[]` array and the index for a given path represents the index of a `Anchor` value.
 
@@ -604,8 +638,11 @@ When the query string is signed with a token any width, height value may be used
 
 `<img src="/media/kittens.jpg?width=101&height=241&token=0J3hyv6jIPEsSdlvTCrf30fIdygkpmrF6mphqgYQyas%3D">`
 
-!!! note
-    Prior to tokens the width or height values are limited to `16`, `32`, `50`, `100`, `160`, `240`, `480`, `600`, `1024`, `2048`.
+:::note
+
+Prior to tokens the width or height values are limited to `16`, `32`, `50`, `100`, `160`, `240`, `480`, `600`, `1024`, `2048`.
+
+:::
 
 ## Media Content Search
 
@@ -622,11 +659,17 @@ File extraction is available through explicit features:
 
 Enable the feature that corresponds to the file types you want to extract and index.
 
-!!! note
-    Standalone files, i.e. files that are just uploaded to the Media Library but never referenced from a content item via a Media Field, can't be indexed.
+:::note
 
-!!! note
-    You need an indexing implementation enabled for Media Indexing and search to work. The below guide assumes you're using [Lucene](../Lucene/README.md).
+Standalone files, i.e. files that are just uploaded to the Media Library but never referenced from a content item via a Media Field, can't be indexed.
+
+:::
+
+:::note
+
+You need an indexing implementation enabled for Media Indexing and search to work. The below guide assumes you're using [Lucene](../Lucene/README.md).
+
+:::
 
 To set up indexing for Media do the following:
 
@@ -667,14 +710,17 @@ The `ViewMediaContent`, `ViewRootMediaContent`, `ViewOthersMediaContent`, and `V
 
 The Secure Media feature enhances security and control over media files within the Media module.
 
-!!! warning
-    When you enable **Secure Media** for the first time, access changes immediately.
+:::warning
 
-    - Users without newly assigned view permissions lose access to media files.
-    - By default, only **Administrators** can view all media.
-    - The **Authenticated** role gets `ViewOwnMediaContent` by default, which allows access only to the user's own media.
+When you enable **Secure Media** for the first time, access changes immediately.
 
-    After enabling the feature, review and update role permissions in the [Roles module](../Roles/README.md).
+- Users without newly assigned view permissions lose access to media files.
+- By default, only **Administrators** can view all media.
+- The **Authenticated** role gets `ViewOwnMediaContent` by default, which allows access only to the user's own media.
+
+After enabling the feature, review and update role permissions in the [Roles module](../Roles/README.md).
+
+:::
 
 When enabled, administrators can assign finer-grained view permissions for the root media folder and each first-level folder within the media root. This allows access to be restricted by folder even inside the Media Library, ensuring that only authorized users can view media files in specific locations.
 

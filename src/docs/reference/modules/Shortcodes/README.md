@@ -40,8 +40,11 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Usage`   | [display_text]                                          |
 | `Content` | `{{ Context.ContentItem.DisplayText }}`<br>`{{ More }}` |
 
-!!! note
-    The `ContentItem` `Context` is only available when the caller, i.e. an `HtmlBodyPart`, has passed the `ContentItem` value to the `Context`.
+:::note
+
+The `ContentItem` `Context` is only available when the caller, i.e. an `HtmlBodyPart`, has passed the `ContentItem` value to the `Context`.
+
+:::
 
 #### `[site_name]`
 
@@ -59,7 +62,7 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Name`    | primary                                                                                                                                                                                                                            |
 | `Hint`    | Formats text in the themes primary color.                                                                                                                                                                                          |
 | `Usage`   | [primary text]&lt;br&lt;[primary]text[/primary]                                                                                                                                                                                    |
-| `Content` | `{% capture output %}`<br>`{% if Args.Text != nil %}`<br>`<span class="text-primary">{{Args.Text}}</span>`<br>`{% else %}`<br>`<span class="text-primary">{{Content}}</span>`<br>`{% endif %}`<br>`{% endcapture %}`<br>`{{ output | sanitize | raw }}` |
+| `Content` | `{% capture output %}`<br>`{% if Args.Text != nil %}`<br>`<span class="text-primary">{{Args.Text}}</span>`<br>`{% else %}`<br>`<span class="text-primary">{{Content}}</span>`<br>`{% endif %}`<br>`{% endcapture %}`<br>`{{ output \| sanitize \| raw }}` |
 
 ## Shortcodes via code
 
@@ -75,7 +78,7 @@ Shortcodes can be registered in code via a `ShortcodeDelegate` using the `AddSho
 
 In this example, we register a `[bold]` Shortcode Delegate and describe the Shortcode.
 
-``` csharp
+```csharp
 services.AddShortcode("bold", (args, content, ctx) => {
     var text = args.NamedOrDefault("text");
     if (!String.IsNullOrEmpty(text))
@@ -99,7 +102,7 @@ Shortcodes may also be used by implementing the `IShortcodeProvider` interface a
 
 In this example we register an `ImageShortcodeProvider` as `[image]` and describe the Shortcode.
 
-``` csharp
+```csharp
 services.AddShortcode<ImageShortcodeProvider>("image", describe => {
     describe.DefaultValue = "[image] [/image]";
     describe.Hint = "Add a image from the media library.";
@@ -202,31 +205,47 @@ Shortcodes are automatically rendered when using a `Shape` produced by a display
 - `MarkdownBodyPart`
 - `MarkdownField`
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {{ Model.Content.HtmlBodyPart | shape_render }}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{{ Model.Content.HtmlBodyPart | shape_render }}
+```
 
-    ``` html
-    @await DisplayAsync(Model.Content.HtmlBodyPart)
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@await DisplayAsync(Model.Content.HtmlBodyPart)
+```
+
+:::
+
+::::
 
 Shortcodes can also be rendered via a liquid filter or html helper
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
+```
 
-    ``` html
-    @Html.Raw(await Orchard.ShortcodesToHtmlAsync((string)Model.ContentItem.Content.RawHtml.Content.Html))
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@Html.Raw(await Orchard.ShortcodesToHtmlAsync((string)Model.ContentItem.Content.RawHtml.Content.Html))
+```
+
+:::
+
+::::
 
 ## Videos
 

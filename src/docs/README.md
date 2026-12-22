@@ -1,7 +1,6 @@
 ---
-hide:
-  - navigation
-  - toc
+displayed_sidebar: null
+hide_table_of_contents: true
 ---
 
 # Orchard Core
@@ -12,9 +11,9 @@ Orchard Core is an open-source, modular, multi-tenant application framework and 
 
 The documentation is written for two kinds of readers. Pick the one that fits what you do.
 
-<div class="oc-manuals" markdown>
+<div class="oc-manuals">
 
-<div class="oc-manual oc-manual--user" markdown>
+<div class="oc-manual oc-manual--user">
 
 <div class="oc-manual__header">
 <span class="oc-manual__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span>
@@ -27,15 +26,15 @@ For editors, content managers, site builders and administrators who work in the 
 - Design pages with themes, widgets and menus
 - Manage users, roles, features and settings
 
-<div class="oc-manual__actions" markdown>
+<div class="oc-manual__actions">
 
-[Open the User Manual](user-manual/index.md){ .md-button .md-button--primary } [Use cases](user-manual/use-cases/index.md){ .md-button }
-
-</div>
+[Open the User Manual](user-manual/index.md) [Use cases](user-manual/use-cases/index.md)
 
 </div>
 
-<div class="oc-manual oc-manual--tech" markdown>
+</div>
+
+<div class="oc-manual oc-manual--tech">
 
 <div class="oc-manual__header">
 <span class="oc-manual__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4Zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4Z"/></svg></span>
@@ -48,9 +47,9 @@ For developers and IT teams who install, configure, host and extend Orchard Core
 - Build modules and themes
 - Configuration, APIs, hosting and deployment
 
-<div class="oc-manual__actions" markdown>
+<div class="oc-manual__actions">
 
-[Open the Technical Manual](technical-manual/index.md){ .md-button .md-button--primary } [Module reference](reference/README.md){ .md-button }
+[Open the Technical Manual](technical-manual/index.md) [Module reference](reference/README.md)
 
 </div>
 
@@ -98,9 +97,11 @@ Orchard Core CMS is a complete rewrite of Orchard CMS on ASP.NET Core. It's not 
 
 - **GraphQL**. We provide a very flexible GraphQL API, such that any authorized external application can reuse your content, like SPA applications or static site generators.
 
+:::tip
 
-!!! tip
-    Check out [the Reference of Built-in Modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
+Check out [the Reference of Built-in Modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
+
+:::
 
 ## Different website building strategies
 

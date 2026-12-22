@@ -28,8 +28,11 @@ Instead of a password kept by your site, people can sign in with an account they
 
 Each of these features turns on **External Authentication** (`OrchardCore.Users.ExternalAuthentication`), which holds the shared options described in [Decide what happens at the first sign-in](#decide-what-happens-at-the-first-sign-in).
 
-!!! tip "Don't see a menu?"
-    Turn the feature on in **Tools → Features** (see [Features](../getting-started/features.md)). The menu also needs the permission in the table. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+:::tip[Don't see a menu?]
+
+Turn the feature on in **Tools → Features** (see [Features](../getting-started/features.md)). The menu also needs the permission in the table. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+
+:::
 
 ## What people see
 
@@ -50,8 +53,11 @@ You give the service:
 
 - **The callback address**: your site's address followed by the **CallbackPath** shown in the settings. For example, with the default path for Google, `https://www.example.com/signin-google`. The service sends people back to this address after they sign in.
 
-!!! warning
-    Saving any of these settings pages may restart the site. The page warns: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* Save at a quiet time.
+:::warning
+
+Saving any of these settings pages may restart the site. The page warns: *The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process.* Save at a quiet time.
+
+:::
 
 ### Keep secrets in Secrets
 

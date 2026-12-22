@@ -11,8 +11,11 @@ Enabling the `SMS` feature will add a new settings page under **Settings → Com
 | `Log`    | This particular provider is exclusively meant for debugging purposes and should never be used in a production environment. It permits the message to be written to the logs. |
 | `Twilio` | Opting for this provider enables the utilization of Twilio service for sending SMS messages. Edit the SMS settings to enable this provider.                                  |
 
-!!! note
-    After enabling the SMS feature, you must configure the default provider in order to send SMS messages.
+:::note
+
+After enabling the SMS feature, you must configure the default provider in order to send SMS messages.
+
+:::
 
 ## Configuring the Twilio Providers
 
@@ -106,7 +109,7 @@ SMS settings can be configured using the `Settings` recipe step:
 
 An SMS message can be send by injecting `ISmsService` and invoke the `SendAsync` method. For instance
 
-```c#
+```csharp
 public class TestController
 {
     private readonly ISmsService _smsService;

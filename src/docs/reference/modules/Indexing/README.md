@@ -6,8 +6,11 @@ At its core, the module maintains an **append-only log of indexing tasks**, wher
 
 Although often used to index content items, the system is **not limited to content**—you can index any kind of document, such as user records, products, or data from external APIs.
 
-!!! note
-    Content item indexing is implemented as a consumer of the core `Indexing` infrastructure. It is optional and does not constrain the indexing module to Orchard Core content items.
+:::note
+
+Content item indexing is implemented as a consumer of the core `Indexing` infrastructure. It is optional and does not constrain the indexing module to Orchard Core content items.
+
+:::
 
 ## Indexing UI
 
@@ -96,8 +99,11 @@ Here is a sample step:
 }
 ```
 
-!!! note
-    To index Orchard Core content items, use the built-in `Content` category. This ensures full compatibility with the content indexing UI and configuration experience.
+:::note
+
+To index Orchard Core content items, use the built-in `Content` category. This ensures full compatibility with the content indexing UI and configuration experience.
+
+:::
 
 ### Reset Index Profile Step
 
@@ -131,7 +137,6 @@ To reset all indices:
   ]
 }
 ```
-
 
 ### rebuild Index Step
 

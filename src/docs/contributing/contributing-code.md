@@ -2,8 +2,11 @@
 
 First of all, thank you for thinking about contributing to the code! Be sure to check out [the general contribution docs](README.md) first.
 
-!!! info
-    Are you looking for information on contributing documentation? Head over to [here](contributing-documentation.md) instead.
+:::info
+
+Are you looking for information on contributing documentation? Head over to [here](contributing-documentation.md) instead.
+
+:::
 
 ## Working with Orchard Core's source code
 
@@ -39,8 +42,11 @@ You might also read these two blog posts on contributing code: [Open Source Cont
 
 ## Submitting a pull request (PR)
 
-!!! info
-    If you don't know what a pull request is, read [this article](https://help.github.com/articles/using-pull-requests).
+:::info
+
+If you don't know what a pull request is, read [this article](https://help.github.com/articles/using-pull-requests).
+
+:::
 
 - Familiarize yourself with the project and our coding conventions, as you can see in the repository. We follow the [ASP.NET Core Engineering guidelines](https://github.com/dotnet/aspnetcore/wiki/Engineering-guidelines).
 - Make sure the repository can be built and all tests pass. This is also checked by the CI workflows.
@@ -52,15 +58,21 @@ You might also read these two blog posts on contributing code: [Open Source Cont
 - If you add a significant new feature or a breaking change, then document this under the release notes of the upcoming release (you can find this in the `docs/OrchardCore.Docs/releases` folder).
 - So we can help you better, please [allow our core contributors to edit your PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork).
 
-!!! tip
-    When in doubt, just ask the community for guidance, we're happy to help!
+:::tip
+
+When in doubt, just ask the community for guidance, we're happy to help!
+
+:::
 
 ## Feedback
 
 All code submissions will be reviewed and tested by the core team, and only those that meet our bar for both quality and design/roadmap appropriateness will be merged. Please be patient; we very much appreciate you contributing to Orchard Core!
 
-!!! note
-    Following the below recommendations will ensure that your PR is merged as quickly as possible. Please work with us so it's a pleasant experience for everyone.
+:::note
+
+Following the below recommendations will ensure that your PR is merged as quickly as possible. Please work with us so it's a pleasant experience for everyone.
+
+:::
 
 - Please update your pull request according to feedback until it is approved by one of the core team members.
 - Apply [suggested changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/incorporating-feedback-in-your-pull-request#applying-suggested-changes) directly so the reviewer doesn't have to eyeball the changes. These resolve themselves after applying them, and that's fine.
@@ -70,5 +82,8 @@ All code submissions will be reviewed and tested by the core team, and only thos
 - When you're done addressing all feedback of a review, click ["Re-request review"](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/incorporating-feedback-in-your-pull-request#re-requesting-a-review) in the top-right corner for each reviewer when you're ready for another round of review, so they know that you're done.
 - [CodeRabbit](https://coderabbit.ai/) is available for AI on-demand code reviews, which they graciously provide for us as an open-source project for free. You can ask the bot for a code review with a `@coderabbitai review` comment under any pull request. You can have a conversation with it under its comments too. Note that AI code reviews can help, but are frequently incorrect; use your best judgment.
 
-!!! tip
-    Do you want to demo what you've done to others, to showcase your work and to gather feedback? Join one of [our meetings](meetings.md).
+:::tip
+
+Do you want to demo what you've done to others, to showcase your work and to gather feedback? Join one of [our meetings](meetings.md).
+
+:::

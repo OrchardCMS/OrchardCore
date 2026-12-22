@@ -2,27 +2,21 @@
 
 ## Toolchain
 
-- **MkDocs** with **Material for MkDocs** (`mkdocs-material`).
-- Config: `mkdocs.yml` at repo root (`site` settings, `theme`, `markdown_extensions`, `plugins`, `nav`).
-- `docs_dir: src/docs`. Custom theme overrides in `src/docs/theme`.
-- Dependencies: `src/docs/requirements.txt`:
+- **Docusaurus**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
+- `docusaurus.config.js`: the configuration. `versions.config.mjs`: the versions and their addresses. `redirects.json`: the pages that moved.
+- `sidebars.mjs`: the navigation, with one list per manual.
+- `plugins/`: the Markdown plugins (tabs, heading ids, links between the manuals, authors).
+- `src/css/custom.css`, `src/components/`, `src/theme/`: the theme.
+- `versioned_docs/`, `versioned_sidebars/`, `versions.json`: the docs of released versions.
 
-```
-mkdocs>=1.6.1
-mkdocs-material>=9.7.6
-mkdocs-git-authors-plugin>=0.10.0
-mkdocs-git-revision-date-localized-plugin>=1.5.3
-pymdown-extensions>=10.21.3
-mkdocs-exclude>=1.0.2
-mkdocs-redirects>=1.2.1
-```
-
-Commands (Python 3.11+):
+Commands, in `src/docs-site` (Node.js 22+):
 
 ```bash
-pip install -r src/docs/requirements.txt
-python -m mkdocs serve   # local preview at http://127.0.0.1:8000
-python -m mkdocs build   # static output
+npm ci
+npm start         # local preview of the current docs
+npm run build     # static output in build/, with every version
+npm run serve     # shows the static output
+npm run check     # navigation, redirects and leftover MkDocs syntax
 ```
 
 ## Directory map (`src/docs/`)
@@ -30,7 +24,6 @@ python -m mkdocs build   # static output
 | Folder | Contents |
 |--------|----------|
 | `README.md` | home / "About Orchard Core" |
-| `assets/` | images, logos |
 | `community/` | contributors, owners |
 | `contributing/` | contributing-code.md, contributing-documentation.md, code review, issues |
 | `getting-started/` | install, CMS setup, theme, dev tools |
@@ -40,62 +33,18 @@ python -m mkdocs build   # static output
 | `reference/glossary/`, `branding/`, `libraries/` | supporting reference |
 | `releases/` | per-version release notes |
 | `topics/` | deep-dive topics (content management, security, workflows, …) |
-| `theme/` | Material theme customizations |
 
-## Nav anatomy
+## Navigation
 
-`nav:` in `mkdocs.yml` is an explicit tree; each leaf is `Title: path`. Excerpt:
+`src/docs-site/sidebars.mjs` is an explicit tree, built with three helpers:
 
-```yaml
-nav:
-  - About Orchard Core: README.md
-  - Getting started:
-      - Development Tools: getting-started/development-tools.md
-      - Create a CMS Web application: getting-started/README.md
-  - Guides:
-      - Follow the Guides: guides/README.md
-  - Key Topics:
-      - Manage your Content: topics/content-management/README.md
-  - Reference:
-      - Modules:
-          - Overview: reference/README.md
-          - CMS Modules:
-              - Content Types: reference/modules/ContentTypes/README.md
-              - Content Parts:
-                  - Title: reference/modules/Title/README.md
-          - Core Modules:
-              - Display Management: reference/modules/DisplayManagement/README.md
+```js
+page('Title', 'reference/modules/Title/README'),            // a page, by its path without the extension
+link('Commerce', 'https://commerce.orchardcore.net/en/latest'), // another site
+section('Getting started', 'user-manual/getting-started/index', [ /* items */ ]), // the landing page is optional
 ```
 
-Add a page by inserting `- Page Title: relative/path.md` under the correct parent. Pages absent from nav build with a warning and aren't reachable via the menu.
-
-## Markdown extensions in use
-
-| Extension | Syntax |
-|-----------|--------|
-| Admonition | `!!! note` / `!!! warning` / `!!! tip` + indented body |
-| Superfences | language-tagged code fences |
-| Tabbed (alternate style) | `=== "Tab title"` then indented block |
-| Snippets | embed file fragments |
-| Tasklist | `- [ ]` / `- [x]` |
-| TOC | auto headings with anchor permalinks |
-
-Admonition example:
-
-```markdown
-!!! info
-    Looking for code contribution info? See contributing-code.md.
-```
-
-Tabbed example (blank line after the marker, 4-space indent):
-
-```markdown
-=== "App.razor.css"
-
-    ```css
-    html, body { font-family: Helvetica, Arial, sans-serif; }
-    ```
-```
+`npm run check`, which every build runs, reports the pages that aren't in it.
 
 ## Module header convention
 
@@ -109,20 +58,17 @@ Examples: `# Title (`OrchardCore.Title`)`, `# Content Types (`OrchardCore.Conten
 
 1. `src/docs/reference/modules/<Name>/README.md` — header + features, configuration, recipe steps, placement, migrations, demo videos as relevant.
 2. Link from `reference/modules/README.md`.
-3. `nav:` entry under the appropriate category in `mkdocs.yml`.
+3. `page(...)` entry under the appropriate category in `src/docs-site/sidebars.mjs`.
 4. Content part? also link from `reference/modules/ContentParts/README.md`.
 
 No manifest auto-linking — all references are manual.
 
 ## Redirects
 
-When moving/renaming a page, preserve inbound links via the `redirects` plugin in `mkdocs.yml`:
+When moving/renaming a page, preserve inbound links in `src/docs-site/redirects.json`, under `current`:
 
-```yaml
-plugins:
-  - redirects:
-      redirect_maps:
-        'old/path/README.md': 'new/path/README.md'
+```json
+"old/path/README.md": "new/path/README.md"
 ```
 
 ## Contributing notes

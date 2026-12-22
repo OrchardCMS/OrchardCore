@@ -51,8 +51,11 @@ Open **Media → Profiles**. Each row shows the profile name and its hint, with 
 | **Quality** | A percentage from 1 to 100, used only for JPG and WebP. 100 means no quality change. |
 | **Auto orient** | Turns the image the right way up using the orientation the camera recorded. Ticked by default. |
 
-!!! note
-    **Custom size** is offered only when the site signs its image addresses, which is the default. Otherwise the width and height must be one of the supported sizes.
+:::note
+
+**Custom size** is offered only when the site signs its image addresses, which is the default. Otherwise the width and height must be one of the supported sizes.
+
+:::
 
 To change a profile, click **Edit** on its row; the form is the same. Changing a profile changes every image that uses it.
 
@@ -94,8 +97,11 @@ The media library, the media pickers and uploads talk to the server through the 
     - **Bearer — OAuth2 + PKCE (requires OpenID Connect)** uses access tokens from the site's OpenID Connect server. It needs the **OpenID Connect Token validation** feature and a registered client, which your IT team prepares, usually with a recipe.
 3. Click **Save**.
 
-!!! warning
-    Don't switch to **Bearer** unless your IT team has set it up. Without that setup the media library can't sign in and shows *Could not sign in to the Media API*. Switch back to **Cookie (default)** to fix it.
+:::warning
+
+Don't switch to **Bearer** unless your IT team has set it up. Without that setup the media library can't sign in and shows *Could not sign in to the Media API*. Switch back to **Cookie (default)** to fix it.
+
+:::
 
 ## Purge the media cache
 
@@ -144,8 +150,11 @@ When a storage feature is on, a read-only page shows its configuration:
 - **Settings → Media → Azure Blob options** (permission *View Azure Media Options*): **Connection string** (only **Configured** or **Not configured**), **Container name**, **Base path**, **Create container**, **Remove container** and **Remove files from base path**.
 - **Settings → Media → Amazon S3 options** (permission *View Amazon S3 Media Options*): **Bucket name**, **Base path** and **Create bucket**.
 
-!!! warning
-    Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not found**.
+:::warning
+
+Turning on a cloud storage feature doesn't copy the files you already have. Ask your IT team to move them before switching, or the existing files show **Not found**.
+
+:::
 
 ## Videos
 

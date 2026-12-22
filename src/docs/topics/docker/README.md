@@ -59,7 +59,7 @@ ENTRYPOINT ["dotnet", "OrchardCore.Cms.Web.dll"]
 
 First example is a simple one. Use Docker to build an image and run it (inside a container).
 
-```cmd
+```batch
 REM Folder where the Dockerfile stands
 cd /orchardcore
 
@@ -74,7 +74,7 @@ docker run -p 80:80 oc
 
 ### When using `docker` command
 
-```cmd
+```batch
 REM Prunes intermediate containers created while building by using --rm
 docker build -t oc --rm .
 
@@ -95,7 +95,7 @@ Docker Compose will allow you to generate multiple containers locally by doing s
 
 docker-compose.yml file example :  
 
-```YML
+```yml
 version: '3.3'
 services:
     web:
@@ -147,7 +147,7 @@ volumes:
 
 ### When using `docker-compose` command
 
-```cmd
+```batch
 REM Builds images if they are not already built
 docker-compose build
 

@@ -8,8 +8,11 @@ These settings are edited in the standard Settings section and can be protected 
 Custom Settings are organized in sections. Each section is represented by a Content Type with the `CustomSettings` stereotype.  
 When creating such a section, remember to disable `Creatable`, `Listable`, `Draftable` and `Securable` metadata as they don't apply.
 
-!!! warning
-    Don't mark any existing Content Type with this `CustomSettings` stereotype, as this will break existing content items of this type.
+:::warning
+
+Don't mark any existing Content Type with this `CustomSettings` stereotype, as this will break existing content items of this type.
+
+:::
 
 Custom Settings are then comprised of parts and fields like any other content type.  
 Once created, open the Setting menu item and each of these sections should appear alongside the module-provided ones.
@@ -33,13 +36,19 @@ For instance the `HtmlBodyPart` of a custom settings section named `BlogSettings
 
 Custom Settings are a ContentItem, and by accessing it as a `ContentItem` you can access its parts and metadata.
 
-!!! note
-    You will need to register your `ContentPart` with Dependency Injection as demonstrated in the [ContentTypes documentation](../ContentTypes/README.md).
+:::note
+
+You will need to register your `ContentPart` with Dependency Injection as demonstrated in the [ContentTypes documentation](../ContentTypes/README.md).
+
+:::
 
 Here is an example of getting the `HtmlBodyPart` of a custom settings section named `BlogSettings`:
 
-!!! warning
-    These types may be modified in the CMS. It's important to make sure these types will not be modified outside of the development cycle when consuming them in code.
+:::warning
+
+These types may be modified in the CMS. It's important to make sure these types will not be modified outside of the development cycle when consuming them in code.
+
+:::
 
 ```csharp
 public sealed class MyController : Controller

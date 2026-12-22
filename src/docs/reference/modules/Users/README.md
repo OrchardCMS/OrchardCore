@@ -46,8 +46,11 @@ You can then display a user's name like this:
 
 This ensures user names are rendered consistently while making use of OrchardCore's caching system for performance.
 
-!!! note
-    You may add additional HTML attributes, such as `title`, to show a tooltip for the username badge.
+:::note
+
+You may add additional HTML attributes, such as `title`, to show a tooltip for the username badge.
+
+:::
 
 ## Email Confirmation
 
@@ -165,7 +168,7 @@ The **User Time Zone** editor uses the shared `ITimeZoneSelectListProvider` serv
 
 If you want to specify custom paths to access the authentication related urls, you can change them by using this option in the `appsettings.json`:
 
-``` json
+```json
 {
   "OrchardCore": {
     "Users": {

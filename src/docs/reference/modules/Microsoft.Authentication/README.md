@@ -8,8 +8,11 @@ Authenticates users with their Microsoft Account.
 If the site allows to register new users, a local user is created and the Microsoft Account is linked.
 If a local user with the same email is found, then the external login is linked to that account, after authenticating.
 
-!!! note
-    If you want to allow users to authenticate with their Microsoft account, but also with work or school accounts, use multi-tenant Entra ID authentication described below instead.
+:::note
+
+If you want to allow users to authenticate with their Microsoft account, but also with work or school accounts, use multi-tenant Entra ID authentication described below instead.
+
+:::
 
 You should create an app in the [Application Registration Portal](https://apps.dev.microsoft.com) and add the web platform.
 
@@ -28,9 +31,12 @@ If no value is provided, setup Microsoft Account app to use the default path /si
 
 Authenticates users with their Microsoft Entra ID Account, including Microsoft work, school, and personal accounts (such as Skype, Xbox, Outlook.com). If the site allows to register new users, a local user is created and the Microsoft Entra ID account is linked. If a local user with the same email is found, then the external login is linked to that account, after authenticating.
 
-!!! note
-    If you only want to allow Microsoft Accounts, use the Microsoft Account feature described above.
-  
+:::note
+
+If you only want to allow Microsoft Accounts, use the Microsoft Account feature described above.
+
+:::
+
 First, you need to create an Microsoft Entra ID app on the [Azure Portal](https://portal.azure.com) for your Microsoft Entra ID tenant.
 
 1. Go to the "Azure Active Directory" menu, which will open your organization's Active Directory settings.
@@ -73,8 +79,11 @@ When you register and configure an application, you can configure it to be singl
 | Accounts in any Microsoft Entra directory                                                                    | Multi-tenant        | `organizations`                                        | All users and guests with a work or school account from Microsoft can authenticate. This includes schools and businesses that use Microsoft 365. Use this option if your target audience is business or educational customers.                                                                    |
 | Accounts in any Microsoft Entra directory and personal Microsoft accounts (such as Skype, Xbox, Outlook.com) | Multi-tenant        | `common`                                               | All users with a work or school, or personal Microsoft account can authenticate. It includes schools and businesses that use Microsoft 365 as well as personal accounts that are used to sign in to services like Xbox and Skype. Use this option to target the widest set of Microsoft accounts. |
 
-!!! warning
-    When configuring your application for multitenancy, it's crucial to be aware of the security implications. Allowing users from any Microsoft Entra directory and personal Microsoft accounts to authenticate can significantly broaden the potential user base. 
+:::warning
+
+When configuring your application for multitenancy, it's crucial to be aware of the security implications. Allowing users from any Microsoft Entra directory and personal Microsoft accounts to authenticate can significantly broaden the potential user base. 
+
+:::
 
 ### Recipe Step
 

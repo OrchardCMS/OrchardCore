@@ -31,8 +31,11 @@ When it's done:
 | For PDFs: the feature **PDF Media Indexing** (`OrchardCore.Media.Indexing.Pdf`). **OpenXML Media Indexing** does the same for Word and PowerPoint files, and **Text Media Indexing** for `.txt` and `.md` files. | An administrator, in **Tools → Features** |
 | The permissions *Manage Indexes*, *Manage Search Settings* and *Manage Roles* | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
-!!! note "Elasticsearch or Azure AI Search instead?"
-    The same screens create **Elasticsearch** and **Azure AI Search** indexes. They need a server or an Azure account that your IT team connects to the site first. See [Site search](../search/site-search.md).
+:::note[Elasticsearch or Azure AI Search instead?]
+
+The same screens create **Elasticsearch** and **Azure AI Search** indexes. They need a server or an Azure account that your IT team connects to the site first. See [Site search](../search/site-search.md).
+
+:::
 
 ## Create the index
 

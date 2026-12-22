@@ -61,8 +61,11 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 | **Icon** | Click **Pick** to choose an icon in **Pick an icon**. It is shown when the link is at the first level of the menu. |
 | **Permissions** | Optional. The link shows only to people who have **all** the permissions you pick. |
 
-!!! tip
-    The easiest way to get a link address: open the admin page you want, copy the part of the address after `/Admin/`, and paste it in **Link URL**.
+:::tip
+
+The easiest way to get a link address: open the admin page you want, copy the part of the address after `/Admin/`, and paste it in **Link URL**.
+
+:::
 
 #### Placeholder Admin Node
 

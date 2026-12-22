@@ -60,8 +60,11 @@ public MyClass(IOrchardHelper orchard)
 }
 ```
 
-!!! note
-    If the extension method you want to use cannot be found (in a Theme for example), do not forget to reference the corresponding module.
+:::note
+
+If the extension method you want to use cannot be found (in a Theme for example), do not forget to reference the corresponding module.
+
+:::
 
 ## Video
 

@@ -40,22 +40,31 @@ Available Options and Their Definitions:
 
 There are many methods to send notifications to a user (e.g., Email, Web Push, Mobile Push, SMS, etc.). Any notification sent will be centralized in the notification center before being dispatched to users according to their specified preferences.
 
-!!! info
+:::info
+
 When multiple notification methods are enabled, the user can opt in/out of any method they wish to receive by editing their profile.
+
+:::
 
 ### Email Notifications
 
 The `Email Notifications` feature offers a means to inform users by dispatching notifications through email.
 
-!!! note
+:::note
+
 When using `Email Notifications` feature, you must also configure the [Email Service](../Email/README.md).
+
+:::
 
 ### SMS Notifications
 
 The `SMS Notifications` feature offers a means to inform users by dispatching notifications by phone via an SMS provider.
 
-!!! note
+:::note
+
 When using `SMS Notifications` feature, you must also configure the [SMS Services](../Sms/README.md).
+
+:::
 
 ## Adding Custom Notification Provider
 
@@ -332,8 +341,11 @@ When a handler throws an exception, it is called again with smaller groups of th
 
 When a handler is registered, the unread count of the navbar is computed by evaluating the most recent unread notifications, up to `MaxEvaluatedUnreadNotifications` (100 by default). When the user has more, the count of those that are not hidden is followed by a plus sign, for example `100+`. Older notifications are not evaluated, so the navbar shows no unread notification when the most recent ones are all hidden. When a handler failed, the navbar is cached for one minute at most, so that the notifications it hid are shown soon after it recovers. In the notification center, the hidden notifications are removed from the shown page, and its total count only excludes the hidden notifications of that page.
 
-!!! tip
-    A handler is a safety net that runs on every display. When the change is known, for example when a user leaves a team, also delete or update their notifications with `INotificationManager`, so they are not loaded only to be hidden. The navbar is cached per user: `INotificationManager` refreshes it, while a visibility change alone is only reflected when the cache entry expires.
+:::tip
+
+A handler is a safety net that runs on every display. When the change is known, for example when a user leaves a team, also delete or update their notifications with `INotificationManager`, so they are not loaded only to be hidden. The navbar is cached per user: `INotificationManager` refreshes it, while a visibility change alone is only reflected when the cache entry expires.
+
+:::
 
 ### Notification preferences per type
 
@@ -595,56 +607,66 @@ To fully switch back to inline alert-style messages instead of toasts, override 
 
 This shape renders a single notification entry.
 
-=== "Razor"
+::::tabs
 
-    Create `Views/Message.cshtml` in your theme or admin theme:
+:::tab[Razor]
 
-    ```cshtml
-    @{
-        string type = Model.Type.ToString().ToLowerInvariant();
-        var bsClassName = type switch
-        {
-            "information" => "info",
-            "error" => "danger",
-            _ => type,
-        };
-    }
+Create `Views/Message.cshtml` in your theme or admin theme:
 
-    <div class="alert alert-@bsClassName alert-dismissible fade show message-@type" role="alert">
-        @Model.Message
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    ```
+```cshtml
+@{
+    string type = Model.Type.ToString().ToLowerInvariant();
+    var bsClassName = type switch
+    {
+        "information" => "info",
+        "error" => "danger",
+        _ => type,
+    };
+}
 
-=== "Liquid"
+<div class="alert alert-@bsClassName alert-dismissible fade show message-@type" role="alert">
+    @Model.Message
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+```
 
-    Create `Views/Message.liquid` in your theme:
+:::
 
-    ```liquid
-    {% assign type = Model.Type | downcase %}
-    {% assign bs_class = type %}
-    {% if type == "information" %}
-      {% assign bs_class = "info" %}
-    {% elsif type == "error" %}
-      {% assign bs_class = "danger" %}
-    {% endif %}
+:::tab[Liquid]
 
-    <div class="alert alert-{{ bs_class }} alert-dismissible fade show message-{{ type }}" role="alert">
-        {{ Model.Message | raw }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    ```
+Create `Views/Message.liquid` in your theme:
 
-=== "Admin Templates UI"
+```liquid
+{% assign type = Model.Type | downcase %}
+{% assign bs_class = type %}
+{% if type == "information" %}
+  {% assign bs_class = "info" %}
+{% elsif type == "error" %}
+  {% assign bs_class = "danger" %}
+{% endif %}
 
-    To customize the admin toast item from the dashboard:
+<div class="alert alert-{{ bs_class }} alert-dismissible fade show message-{{ type }}" role="alert">
+    {{ Model.Message | raw }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+```
 
-    1. Enable the `OrchardCore.AdminTemplates` feature.
-    2. Go to **Design → Admin templates**.
-    3. Create or edit the `Message` template.
-    4. Paste the Liquid template shown above and save it.
+:::
 
-    This overrides the admin `Message` shape without changing your front-end theme.
+:::tab[Admin Templates UI]
+
+To customize the admin toast item from the dashboard:
+
+1. Enable the `OrchardCore.AdminTemplates` feature.
+2. Go to **Design → Admin templates**.
+3. Create or edit the `Message` template.
+4. Paste the Liquid template shown above and save it.
+
+This overrides the admin `Message` shape without changing your front-end theme.
+
+:::
+
+::::
 
 ```liquid
     {% assign type = Model.Type | downcase %}
@@ -665,28 +687,36 @@ This shape renders a single notification entry.
 
 This shape renders the collection of notification entries. The default implementation adds the toast container and JavaScript that shows each Bootstrap toast. Replace it if you want inline messages in the normal `Messages` zone.
 
-=== "Razor"
+::::tabs
 
-    Create `Views/NotifyMessages.cshtml` in your theme or admin theme:
+:::tab[Razor]
 
-    ```cshtml
-    @using OrchardCore.DisplayManagement.Notify
+Create `Views/NotifyMessages.cshtml` in your theme or admin theme:
 
-    @foreach (var entry in (IEnumerable<NotifyEntry>)Model.Entries)
-    {
-        @await DisplayAsync(await New.Message(Type: entry.Type, Message: entry.Message, Milliseconds: entry.Milliseconds))
-    }
-    ```
+```cshtml
+@using OrchardCore.DisplayManagement.Notify
 
-=== "Liquid"
+@foreach (var entry in (IEnumerable<NotifyEntry>)Model.Entries)
+{
+    @await DisplayAsync(await New.Message(Type: entry.Type, Message: entry.Message, Milliseconds: entry.Milliseconds))
+}
+```
 
-    Create `Views/NotifyMessages.liquid` in your theme:
+:::
 
-    ```liquid
-    {% for entry in Model.Entries %}
-        {% shape "Message", type: entry.Type, message: entry.Message, milliseconds: entry.Milliseconds %}
-    {% endfor %}
-    ```
+:::tab[Liquid]
+
+Create `Views/NotifyMessages.liquid` in your theme:
+
+```liquid
+{% for entry in Model.Entries %}
+    {% shape "Message", type: entry.Type, message: entry.Message, milliseconds: entry.Milliseconds %}
+{% endfor %}
+```
+
+:::
+
+::::
 
 ### Admin Templates UI
 

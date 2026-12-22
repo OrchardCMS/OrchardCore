@@ -21,8 +21,11 @@ Use nested groups to compose more complex expressions:
 
 The root rule and both group types evaluate their children in list order. Root and All groups stop at the first false result. Any groups stop at the first true result.
 
-!!! note
-    An empty rule, empty All group, or empty Any group evaluates to `false`. Add a Boolean condition set to `true` when an explicit "always" rule is required.
+:::note
+
+An empty rule, empty All group, or empty Any group evaluates to `false`. Add a Boolean condition set to `true` when an explicit "always" rule is required.
+
+:::
 
 For example, the following rule represents `(authenticated OR homepage) AND URL starts with /docs`:
 
@@ -85,8 +88,11 @@ URL, Culture, Role, and Content type conditions support these string operators:
 
 Each operator has a **Case sensitive** option. Case-insensitive comparisons are the default.
 
-!!! warning
-    A Content type condition only observes content items that have already passed through the content display pipeline for the current request. It ignores widgets and display types other than `Detail`. When no applicable content type has been observed, the condition compares an empty string; consequently, a negative operator can succeed.
+:::warning
+
+A Content type condition only observes content items that have already passed through the content display pipeline for the current request. It ignores widgets and display types other than `Detail`. When no applicable content type has been observed, the condition compares an empty string; consequently, a negative operator can succeed.
+
+:::
 
 ## JavaScript conditions
 

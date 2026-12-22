@@ -75,10 +75,13 @@ Add the following section to your `appsettings.json`:
 | `KnownNetworks`    | Array of known proxy networks in CIDR notation | `["192.168.1.0/24", "10.0.0.0/8"]`                                                                                          |
 | `KnownProxies`     | Array of known proxy IP addresses              | `["192.168.1.200", "192.168.1.201"]`                                                                                        |
 
-!!! warning
-    The `KnownNetworks` values must be specified in CIDR notation (e.g., `192.168.1.0/24`).
-    
-    The `KnownProxies` values must be valid IP addresses.
+:::warning
+
+The `KnownNetworks` values must be specified in CIDR notation (e.g., `192.168.1.0/24`).
+
+The `KnownProxies` values must be valid IP addresses.
+
+:::
 
 ## Configuration Precedence
 
@@ -107,8 +110,11 @@ When `ConfigureReverseProxySettings()` is called, settings from the configuratio
 
 ## Security Considerations
 
-!!! danger
-    Improperly configured reverse proxy settings can expose your application to security risks, including IP spoofing and header injection attacks.
+:::danger
+
+Improperly configured reverse proxy settings can expose your application to security risks, including IP spoofing and header injection attacks.
+
+:::
 
 When configuring reverse proxy settings:
 

@@ -50,8 +50,11 @@ The address has the form `https://www.example.com/Contents/Lists/<id>/rss`, wher
 
 Turn off the **Feeds** feature in **Tools → Features**, see [Features](../getting-started/features.md). The feed settings disappear from list editors and no feed is served.
 
-!!! note
-    Only lists have feeds. Other pages, such as taxonomy term pages or search results, don't offer one.
+:::note
+
+Only lists have feeds. Other pages, such as taxonomy term pages or search results, don't offer one.
+
+:::
 
 ## Video
 

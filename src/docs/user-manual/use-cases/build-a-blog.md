@@ -120,8 +120,11 @@ Then, to schedule a post:
 
 The post stays a draft until that time. The site checks for scheduled items every minute and publishes the post when its time comes. In the blog's list of posts, a scheduled post shows a clock badge with the time left; hover over it to see the exact date. To call it off, open the post and click **Cancel publish later**. See [Scheduling](../content/scheduling.md).
 
-!!! note
-    The date and time are in your own time zone if your profile has one, otherwise in the site's time zone. Scheduled publishing relies on the site's background tasks; if they are turned off in **Tools → Background tasks**, nothing gets published on time. See [Background tasks](../settings/background-tasks.md).
+:::note
+
+The date and time are in your own time zone if your profile has one, otherwise in the site's time zone. Scheduled publishing relies on the site's background tasks; if they are turned off in **Tools → Background tasks**, nothing gets published on time. See [Background tasks](../settings/background-tasks.md).
+
+:::
 
 ## Add the blog to the menu
 

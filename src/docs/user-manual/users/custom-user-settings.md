@@ -30,8 +30,11 @@ Each set of settings is a content type with the **Custom user settings** stereot
 
 For the content type editor, the fields and their settings, see [Content types](../content/content-types.md) and [Fields](../content/fields.md).
 
-!!! warning
-    Only use a new content type for custom user settings. Giving the stereotype to a content type that already has content items breaks those items.
+:::warning
+
+Only use a new content type for custom user settings. Giving the stereotype to a content type that already has content items breaks those items.
+
+:::
 
 You can create several sets, for example *Staff details* and *Preferences*. Each one gets its own tab and its own permission.
 

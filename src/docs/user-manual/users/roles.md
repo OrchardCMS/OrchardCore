@@ -17,8 +17,11 @@ A role is a named set of permissions, such as *Editor* or *Translator*. You give
 | **Permission** | *View Roles* to see the list, *Manage Roles* to add, edit and delete roles |
 | **Feature** | **Roles** (`OrchardCore.Roles`) |
 
-!!! warning
-    *Manage Roles* is marked **Security critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
+:::warning
+
+*Manage Roles* is marked **Security critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
+
+:::
 
 ## See the roles
 
@@ -37,8 +40,11 @@ The grid layout shows the same information in **Name**, **Kind** and **Actions**
 
 The site confirms *Role created successfully.* The name can't be changed later; to rename a role, create a new one and move the users.
 
-!!! tip
-    If you create a role with the name of one of the starter roles, such as *Editor* or *Author*, it gets the default permissions that the site's features define for that name.
+:::tip
+
+If you create a role with the name of one of the starter roles, such as *Editor* or *Author*, it gets the default permissions that the site's features define for that name.
+
+:::
 
 ## Choose a role's permissions
 
@@ -57,8 +63,11 @@ Permissions are grouped by the feature that provides them. Each group shows the 
 
 Each permission is shown by its description, for example *Publish or unpublish content for others*. A red **Security critical** badge marks permissions that could let someone raise their own access, such as *Manage Roles*, *Assign any role to users* or *Manage security settings and all users*.
 
-!!! note
-    A few groups are named after a related feature rather than the one you expect. For example, *Manage Google Authentication settings* is listed under **Google Tag Manager**, *Manage Microsoft Authentication settings* under **Microsoft Entra ID (Azure Active Directory) Authentication**, and *Manage Sign in with X (Twitter) settings* under **X (Twitter) Integration**. Use **Search permissions** when you can't find one.
+:::note
+
+A few groups are named after a related feature rather than the one you expect. For example, *Manage Google Authentication settings* is listed under **Google Tag Manager**, *Manage Microsoft Authentication settings* under **Microsoft Entra ID (Azure Active Directory) Authentication**, and *Manage Sign in with X (Twitter) settings* under **X (Twitter) Integration**. Use **Search permissions** when you can't find one.
+
+:::
 
 ### Allow and Effective
 
@@ -104,8 +113,11 @@ When a feature is turned on for the first time, it adds its default permissions 
 
 If the role editor shows a red **Duplicate permissions detected** box, two modules define a permission with the same name. That is a problem for your developer to fix.
 
-!!! example "See it in practice"
-    [Give an editor limited access](../use-cases/editor-with-limited-access.md) and [Set up content approval](../use-cases/content-approval.md) walk through this step by step.
+:::info[See it in practice]
+
+[Give an editor limited access](../use-cases/editor-with-limited-access.md) and [Set up content approval](../use-cases/content-approval.md) walk through this step by step.
+
+:::
 
 ## Videos
 

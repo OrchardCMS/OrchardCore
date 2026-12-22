@@ -23,8 +23,11 @@ Use them to plan a new site, or as a checklist the first time you set something 
 | [Set up content approval](content-approval.md) | Contributors write drafts, editors review and publish them, and reviewers get notified when a draft is saved. | Administrators, editors | **Contents**, **Roles**; optionally **Workflows** and **Notifications** |
 | [Copy content between sites](copy-content-between-sites.md) | Content (and media, types or settings) moved from one site to another, by file or directly over the internet. | Administrators | **Deployment**; optionally **Remote Deployment** |
 
-!!! tip "Not an administrator?"
-    Each use case lists the features and permissions it needs. Turning features on and changing roles needs an administrator. If a menu named in a step is missing, see [Roles and permissions](../getting-started/roles-and-permissions.md) for what to ask for.
+:::tip[Not an administrator?]
+
+Each use case lists the features and permissions it needs. Turning features on and changing roles needs an administrator. If a menu named in a step is missing, see [Roles and permissions](../getting-started/roles-and-permissions.md) for what to ask for.
+
+:::
 
 ## How to read a use case
 

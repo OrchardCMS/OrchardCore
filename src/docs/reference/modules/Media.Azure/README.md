@@ -76,8 +76,11 @@ or a single container with a base path per tenant.
 The `ShellSettings` property is made available to the liquid template.
 The `ContainerName` property and the `BasePath` property are the only templatable properties.
 
-!!! note
-    When templating the `ContainerName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+:::note
+
+When templating the `ContainerName`  using  `{{ ShellSettings.Name }}`, the tenant's name will be automatically lowercased, however, you must also make sure the `ContainerName` conforms to other Azure Blob naming conventions as set out in Azure's documentation.
+
+:::
 
 #### Configuring a container per tenant
 
@@ -119,9 +122,12 @@ The `ContainerName` property and the `BasePath` property are the only templatabl
 }
 ```
 
-!!! note
-    Only the default Liquid filters and tags are available during parsing of the Liquid template.
-    Extra filters like `slugify` will not be available.
+:::note
+
+Only the default Liquid filters and tags are available during parsing of the Liquid template.
+Extra filters like `slugify` will not be available.
+
+:::
 
 ### Media Cache
 
@@ -144,9 +150,12 @@ CDN providers also clear their caches at pre-determined times of their own devis
 are a valuable caching and performance asset, it is important that they are always be able to
 re-fetch the source file, as and when required, which the Media Cache Module will automatically handle.
 
-!!! note
-    The Media Feature is designed to support one storage provider at a time, whether that is
-    local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+:::note
+
+The Media Feature is designed to support one storage provider at a time, whether that is
+local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
+
+:::
 
 ## Azure Media Image Cache (`OrchardCore.Media.Azure.ImageCache`)
 
@@ -155,8 +164,11 @@ The feature replaces the default local filesystem cache that stores resized imag
 - Persistent image cache so you don't have to repeatedly resize images, even if the local file system of the web server is ephemeral. This helps if you use containers to host the app, or do clean deployments to the web server that remove all previously existing files.
 - Better performance if disk IO is a bottleneck: The local storage of the web server may be slow or access to it deliberately throttled, like it is the case with Azure App Services. Using Blob Storage can alleviate pressure on the local disk, leaving more resources available to serve other requests, as well as offer a higher request per second limit for image requests.
 
-!!! note
-    Cache files are only removed for a tenant when removing the tenant itself if you use a separate container for each tenant.
+:::note
+
+Cache files are only removed for a tenant when removing the tenant itself if you use a separate container for each tenant.
+
+:::
 
 ### Configuration
 
@@ -187,8 +199,11 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-!!! note
-    Templating the configuration and configuring a container per tenant work the same way as for Azure Media Storage; follow its documentation above.
+:::note
+
+Templating the configuration and configuring a container per tenant work the same way as for Azure Media Storage; follow its documentation above.
+
+:::
 
 ## Video
 

@@ -18,8 +18,11 @@ Import and export moves content and configuration from one site to another: from
 | **Permission** | *Manage deployment plans* and *Export Data*, both, to open **Plans**, create and change plans and run them. *Import Data* to import. Administrators have them by default. |
 | **Feature** | **Deployment** (`OrchardCore.Deployment`) |
 
-!!! warning "Importing changes the site right away"
-    An import runs the package as a [recipe](recipes.md): it adds or replaces content, settings and configuration as soon as you click **Import**, with no preview and no undo. *Import Data* is marked as a security-critical permission. Import only packages you trust, and try them on a test site first.
+:::warning[Importing changes the site right away]
+
+An import runs the package as a [recipe](recipes.md): it adds or replaces content, settings and configuration as soon as you click **Import**, with no preview and no undo. *Import Data* is marked as a security-critical permission. Import only packages you trust, and try them on a test site first.
+
+:::
 
 To send a plan straight to another site instead of downloading a file, see [Remote deployment](remote-deployment.md). For a step-by-step example, see [Copy content between sites](../use-cases/copy-content-between-sites.md).
 
@@ -167,8 +170,11 @@ To use another plan:
 
 If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export content to deployment target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.
 
-!!! example "See it in practice"
-    [Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+:::info[See it in practice]
+
+[Copy content between sites](../use-cases/copy-content-between-sites.md) walks through this step by step.
+
+:::
 
 ## Videos
 

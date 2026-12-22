@@ -8,13 +8,13 @@ More information about `dotnet new` can be found at <https://docs.microsoft.com/
 
 Once the .NET Core SDK has been installed, type the following command to install the templates for creating Orchard Core web applications:
 
-```CMD
+```batch
 dotnet new install OrchardCore.ProjectTemplates@3.0.1
 ```
 
 This will use the most stable release of Orchard Core. In order to use the latest `main` branch of Orchard Core, the following command can be used:
 
-```CMD
+```batch
 dotnet new install OrchardCore.ProjectTemplates@3.0.1-* --nuget-source https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json  
 ```
 
@@ -24,7 +24,7 @@ dotnet new install OrchardCore.ProjectTemplates@3.0.1-* --nuget-source https://n
 
 #### Generate an Orchard CMS Web Application
 
-```CMD
+```batch
 dotnet new occms
 ```
 
@@ -32,7 +32,7 @@ The above command will use the default options.
 
 You can pass the following CLI parameters for setup options:
 
-```CMD
+```batch
 Orchard Core Cms Web App (C#)
 Author: Orchard Project
 Options:
@@ -49,13 +49,13 @@ Options:
 
 Logging can be ignored with this command:
 
-```CMD
+```batch
 dotnet new occms --logger none
 ```
 
 #### Generate a modular ASP.NET MVC Core Web Application
 
-```CMD
+```batch
 dotnet new ocmvc  
 ```
 
@@ -72,8 +72,11 @@ Fire up Visual Studio, create a new solution file (`.sln`) by creating a new ASP
 Now that we created a new Web Application we need to add proper dependencies so that this new Web Application be targeted as an Orchard Core application.
 Orchard Core can be added through two distinct NuGet meta packages: `OrchardCore.Application.Cms.Core.Targets` and `OrchardCore.Application.Cms.Targets`. For additional information regarding these packages, please refer to [this link](../starter-recipes.md). You must add one of these NuGet packages in your Web Application.
 
-!!! note
-    If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+:::note
+
+If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+
+:::
 
 ![image](../assets/images/templates/orchard-screencast-2.gif)
 
@@ -111,7 +114,7 @@ app.Run();
 
 #### Module commands
 
-```CMD
+```batch
 dotnet new ocmodulecms
 ```
 
@@ -119,7 +122,7 @@ The above command will use the default options.
 
 You can pass the following CLI parameters for setup options:
 
-```CMD
+```batch
 Orchard Core Module (C#)
 Author: Orchard Project
 Options:
@@ -136,7 +139,7 @@ Options:
                          Default: 3.0.1
 ```
 
-```CMD
+```batch
 dotnet new ocmodulecms -n ModuleName.OrchardCore
 
 dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true
@@ -144,8 +147,11 @@ dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true
 dotnet new ocmodulecms -n ModuleName.OrchardCore --AddPart true --PartName Test 
 ```
 
-!!! note
-    `Part` is appended automatically to the end of the supplied `PartName`.
+:::note
+
+`Part` is appended automatically to the end of the supplied `PartName`.
+
+:::
 
 ### New module from Visual Studio (manual way)
 
@@ -155,8 +161,11 @@ Fire up Visual Studio, open Orchard Core solution file (`.sln`), select `Orchard
 
 For marking this new Class Library as an Orchard Module, we will now need to reference `OrchardCore.Module.Targets` NuGet package.
 
-!!! note
-    If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+:::note
+
+If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](../preview-package-source.md)
+
+:::
 
 Each of these `*.Targets` NuGet packages are used to mark a Class Library as a specific Orchard Core functionality.  
 `OrchardCore.Module.Targets` is the one we are interested in for now.  
@@ -197,7 +206,7 @@ Last step is to add our new module to the `OrchardCore.Cms.Web` project as a ref
 
 #### Theme commands
 
-```CMD
+```batch
 dotnet new octheme -n "ThemeName.OrchardCore"
 ```
 

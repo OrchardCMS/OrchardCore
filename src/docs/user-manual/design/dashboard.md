@@ -16,8 +16,11 @@ The dashboard is the first page you see after signing in to the admin, and the p
 | **Permission** | *Access the Admin Dashboard* to see the widgets; *Manage the Admin Dashboard* to change them |
 | **Feature** | **Admin** (`OrchardCore.Admin`) for the welcome page; **Admin Dashboard** (`OrchardCore.AdminDashboard`) for widgets |
 
-!!! tip "Don't see the widgets?"
-    Administrators have both permissions by default; Editors, Moderators, Authors and Contributors can see the dashboard but not change it. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+:::tip[Don't see the widgets?]
+
+Administrators have both permissions by default; Editors, Moderators, Authors and Contributors can see the dashboard but not change it. See [Roles and permissions](../getting-started/roles-and-permissions.md).
+
+:::
 
 ## The welcome dashboard
 

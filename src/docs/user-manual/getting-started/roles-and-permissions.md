@@ -46,11 +46,17 @@ Every site has three **system roles**, which can't be deleted. The starter recip
 
 Editor, Author, Contributor and Moderator can also edit their own profile and, with the **Notifications** feature, manage their own notifications. With **Content Localization** on, Authors and Contributors can also translate their own content items.
 
-!!! note "Authors and Contributors don't see **Content → Content Items**"
-    By default, only **Administrator** and **Editor** have *List content items*, so the content lists are hidden from Authors and Contributors. Before they start, an administrator adds *List content items* to their role, or the per-type permission such as *List Article content items* to show only some types. See [Roles](../users/roles.md).
+:::note[Authors and Contributors don't see **Content → Content Items**]
 
-!!! note
-    The descriptions the starter roles carry (for example *Grants users the ability to moderate content.*) are only labels. What a role can really do is the ticked permissions. To check, open **Access control → Roles** and the role.
+By default, only **Administrator** and **Editor** have *List content items*, so the content lists are hidden from Authors and Contributors. Before they start, an administrator adds *List content items* to their role, or the per-type permission such as *List Article content items* to show only some types. See [Roles](../users/roles.md).
+
+:::
+
+:::note
+
+The descriptions the starter roles carry (for example *Grants users the ability to moderate content.*) are only labels. What a role can really do is the ticked permissions. To check, open **Access control → Roles** and the role.
+
+:::
 
 ## Why a menu or button is missing
 

@@ -101,8 +101,11 @@ A widget placed through **Design → Widgets** isn't part of one page: it appear
 
 The banner shows in the **Content** zone of every page. Drag widgets within a zone to order them. To show the banner only on the home page, choose **Homepage** instead. See [Widgets and layers](../design/widgets-and-layers.md).
 
-!!! note "Which zones can I use?"
-    **Design → Widgets** lists the zones named in **Settings → Zones** (**Content** and **Footer** with the Blog recipe). A zone shows on the site only if the theme displays it. The Blog theme also displays **Header** and **Messages**; to use them, add their names in **Settings → Zones**. Ask your developer which zones your theme has.
+:::note[Which zones can I use?]
+
+**Design → Widgets** lists the zones named in **Settings → Zones** (**Content** and **Footer** with the Blog recipe). A zone shows on the site only if the theme displays it. The Blog theme also displays **Header** and **Messages**; to use them, add their names in **Settings → Zones**. Ask your developer which zones your theme has.
+
+:::
 
 ## Show a widget on some pages only
 

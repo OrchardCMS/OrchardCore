@@ -1,9 +1,12 @@
 # Gulp Pipeline
 
-!!! warning "DEPRECATED"
-    The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets Manager](../assets-manager/README.md) instead.
-    
-    This documentation is kept for historical reference only.
+:::warning[DEPRECATED]
+
+The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets Manager](../assets-manager/README.md) instead.
+
+This documentation is kept for historical reference only.
+
+:::
 
 Orchard Core included a processing pipeline for client-side assets (typically scripts and stylesheets) which was used to perform front-end development workflow tasks such as transpilation, minification and bundling of client-side assets in both core projects and extensions (i.e. modules and themes).
 

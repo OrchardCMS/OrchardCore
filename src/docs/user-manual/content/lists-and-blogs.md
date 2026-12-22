@@ -49,8 +49,11 @@ The screen shows a bar with **Edit ...** (edit the list item itself) and the but
 
 The item is saved inside the list. You only see the types your role is allowed to edit.
 
-!!! note
-    Items are added to a list only from the list's screen (or its editor). An item created elsewhere doesn't join a list, and the editor has no box to move an existing item to another list.
+:::note
+
+Items are added to a list only from the list's screen (or its editor). An item created elsewhere doesn't join a list, and the editor has no box to move an existing item to another list.
+
+:::
 
 ## Reorder the items of a list
 
@@ -91,8 +94,11 @@ When the **Feeds** feature is on, the editor of a list item has feed options: **
 
 To give editors a menu entry for each list, add a **Lists** node to an admin menu: it adds a link for each content item of the type you choose. See [Admin menu](../design/admin-menu.md).
 
-!!! example "See it in practice"
-    [Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+:::info[See it in practice]
+
+[Build a blog](../use-cases/build-a-blog.md) walks through this step by step.
+
+:::
 
 ## Videos
 

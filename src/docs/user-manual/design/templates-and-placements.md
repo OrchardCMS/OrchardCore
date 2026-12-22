@@ -23,8 +23,11 @@ If you have never written HTML, start small, keep a copy of what you change, and
 
 ![The Templates list](images/templates.webp)
 
-!!! warning "These permissions are powerful"
-    *Manage templates*, *Manage admin templates* and *Manage Liquid templates* are marked security critical: a template can show any data the site has to anyone who visits a page. Give them only to people you trust.
+:::warning[These permissions are powerful]
+
+*Manage templates*, *Manage admin templates* and *Manage Liquid templates* are marked security critical: a template can show any data the site has to anyone who visits a page. Give them only to people you trust.
+
+:::
 
 ## Shapes: what a template replaces
 
@@ -78,8 +81,11 @@ Deleting a template puts back the theme's own design for that shape.
 
 **Design → Admin templates** works the same way, but its templates replace shapes in the admin instead of the public site, for example to change how a content type looks in the admin list. Click **Add template**, type the **Name** and **Content**, and save. There is no preview for admin templates.
 
-!!! warning
-    A broken admin template can make parts of the admin hard to use. Keep the original text so you can put it back, and delete the admin template to return to normal.
+:::warning
+
+A broken admin template can make parts of the admin hard to use. Keep the original text so you can put it back, and delete the admin template to return to normal.
+
+:::
 
 ## Place, move or hide parts of a page
 
@@ -116,8 +122,11 @@ Open **Design → Placements**. Each shape type has one entry with **Edit** and 
 
 You can't create a second placement for a shape type that already has one: the site says *Placement rules for "..." already exists. Please edit existing rule.*
 
-!!! note
-    Your IT team can make placements be stored in a file instead of the database, with the **Placements file storage** (`OrchardCore.Placements.FileStorage`) feature. The screens stay the same.
+:::note
+
+Your IT team can make placements be stored in a file instead of the database, with the **Placements file storage** (`OrchardCore.Placements.FileStorage`) feature. The screens stay the same.
+
+:::
 
 ## Liquid in content
 

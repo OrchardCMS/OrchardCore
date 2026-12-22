@@ -1,0 +1,54 @@
+{
+  "name": "orchardcore-docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Orchard Core documentation site, https://docs.orchardcore.net. The pages are in ../docs.",
+  "scripts": {
+    "docusaurus": "docusaurus",
+    "start": "docusaurus start",
+    "check": "node scripts/check-docs.mjs",
+    "prebuild": "npm run check",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "new-version": "node scripts/new-version.mjs",
+    "postinstall": "patch-package"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/faster": "3.10.2",
+    "@docusaurus/plugin-client-redirects": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-common": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@fontsource-variable/roboto": "^5.2.0",
+    "@fontsource-variable/roboto-mono": "^5.2.0",
+    "@mdx-js/react": "^3.1.1",
+    "clsx": "^2.1.1",
+    "js-yaml": "^4.1.0",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-to-string": "^4.0.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=22.0"
+  }
+}

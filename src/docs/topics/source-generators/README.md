@@ -87,8 +87,11 @@ This is suitable for prototyping or infrequent usage where performance isn't cri
 
 OrchardCore creates strongly typed shapes by subclassing the model type with Castle DynamicProxy. If a view model used with proxy-based shape APIs is `sealed` and does not implement `IShape`, the proxy cannot be generated and shape creation fails at runtime.
 
-!!! note
-    `OCSG` stands for `OrchardCore Source Generators`.
+:::note
+
+`OCSG` stands for `OrchardCore Source Generators`.
+
+:::
 
 The `OCSG001` analyzer makes this discoverable at build time for APIs such as `Initialize<TModel>(...)` and proxy-based `CreateAsync<TModel>(...)` overloads.
 
@@ -115,7 +118,6 @@ warning OCSG001: Type 'DebugSettingsViewModel' is sealed and does not implement 
 - Remove the `sealed` modifier from the shape model.
 - Implement `IShape` on the model if it is intentionally a shape type.
 - Use a non-proxy pattern such as `View(...)`, `Copy(...)`, or `Dynamic(...)` when a proxy-backed shape is not required.
-
 
 ## Real-World Examples
 

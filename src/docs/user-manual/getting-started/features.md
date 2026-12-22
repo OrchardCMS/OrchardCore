@@ -18,8 +18,11 @@ An Orchard Core site is made of **features**: pieces you turn on only when your 
 
 ![The Features screen, listing the features grouped by category, with a switch on each](images/features.webp)
 
-!!! tip "Don't see this menu?"
-    Only people whose role has the *Manage Features* permission see **Tools → Features**. Usually that's the **Administrator** role. See [Roles and permissions](roles-and-permissions.md).
+:::tip[Don't see this menu?]
+
+Only people whose role has the *Manage Features* permission see **Tools → Features**. Usually that's the **Administrator** role. See [Roles and permissions](roles-and-permissions.md).
+
+:::
 
 ## Find a feature
 
@@ -71,8 +74,11 @@ The switch of a feature turned on or off with another one is locked: turn the sw
 
 Turning a feature off hides its menus and screens. The content and settings it created are kept, so turning it on again brings them back. After you turn a feature on, give the right roles its permissions in **Access control → Roles**. See [Roles](../users/roles.md).
 
-!!! warning
-    Some features change how the whole site works, such as **HTTPS** (which sends visitors to the secure address of the site) or the sign-in features. Turn them on or off only when you know what they do, and preferably on a test site first.
+:::warning
+
+Some features change how the whole site works, such as **HTTPS** (which sends visitors to the secure address of the site) or the sign-in features. Turn them on or off only when you know what they do, and preferably on a test site first.
+
+:::
 
 Some switches can't be turned: the feature is always on, it is turned on and off automatically with the features that need it, or some of the features it depends on are not available. Point at the switch to see why.
 

@@ -27,8 +27,11 @@ By default, transliteration happens when the feature is enabled. The following c
 }
 ```
 
-!!! note
-    Enabling the Media Slugify feature will not rename existing folders and files, only new folders and files will be _slugified_.
+:::note
+
+Enabling the Media Slugify feature will not rename existing folders and files, only new folders and files will be _slugified_.
+
+:::
 
 ## Videos
 

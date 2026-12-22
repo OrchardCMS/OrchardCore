@@ -12,8 +12,11 @@ Orchard Core is built on top of the ASP.NET Core configuration framework, which 
 
 The Configuration Sources are loaded in the order described in [Configuration Sources Order](#configuration-sources-order) below.
 
-!!! note
-    The `IShellConfiguration` patterns in the `appsettings.json` examples below will only work for modules that specifically support such configuration. You can check out the given module's code or documentation to see if this is the case.
+:::note
+
+The `IShellConfiguration` patterns in the `appsettings.json` examples below will only work for modules that specifically support such configuration. You can check out the given module's code or documentation to see if this is the case.
+
+:::
 
 ### `IShellConfiguration` in the `OrchardCore.Cms.Web.csproj` Startup Project
 
@@ -44,11 +47,17 @@ Each Orchard Core module has its own configuration section under the `OrchardCor
 
 See the `appsettings.json` file for more examples.
 
-!!! tip
-    When creating your own modules, follow the same convention: name your configuration sections without an `OrchardCore_` prefix, and group them by service using nesting, e.g. `OrchardCore:MyService:MyProvider`. This keeps environment variable names like `OrchardCore__MyService__MyProvider__MySetting` short.
+:::tip
 
-!!! warning
-    Tenant specific sections share the same path as the configuration sections, e.g. `OrchardCore:MyTenant`. Avoid giving a tenant the name of a configuration section, like `Media` or `Email`.
+When creating your own modules, follow the same convention: name your configuration sections without an `OrchardCore_` prefix, and group them by service using nesting, e.g. `OrchardCore:MyService:MyProvider`. This keeps environment variable names like `OrchardCore__MyService__MyProvider__MySetting` short.
+
+:::
+
+:::warning
+
+Tenant specific sections share the same path as the configuration sections, e.g. `OrchardCore:MyTenant`. Avoid giving a tenant the name of a configuration section, like `Media` or `Email`.
+
+:::
 
 #### Deprecated section names
 
@@ -116,19 +125,25 @@ The Orchard Core packages that read a configuration section include a `Configura
 
 Besides the section and setting names, the editor suggests the known values of settings like the database providers, the setup recipes, the time zones, the cultures, the AWS regions, or the security headers. The deprecated section names are flagged as such, and are not suggested.
 
-!!! note
-    Visual Studio applies the same schema to all the `appsettings.json` files of a project, so the tenant specific `App_Data/Sites/{tenant}/appsettings.json` files, whose sections are not nested in an `OrchardCore` section, don't get IntelliSense. Visual Studio Code doesn't support JSON schema segments yet.
+:::note
 
-!!! tip
-    A module can describe its own configuration sections the same way. Include a `ConfigurationSchema.json` file describing the sections under the `OrchardCore` property at the root of the NuGet package, and a `buildTransitive/{PackageId}.targets` file declaring it as a JSON schema segment:
+Visual Studio applies the same schema to all the `appsettings.json` files of a project, so the tenant specific `App_Data/Sites/{tenant}/appsettings.json` files, whose sections are not nested in an `OrchardCore` section, don't get IntelliSense. Visual Studio Code doesn't support JSON schema segments yet.
 
-    ```xml
-    <Project>
-      <ItemGroup>
-        <JsonSchemaSegment Include="$(MSBuildThisFileDirectory)..\ConfigurationSchema.json" FilePathPattern="appsettings\..*json" />
-      </ItemGroup>
-    </Project>
-    ```
+:::
+
+:::tip
+
+A module can describe its own configuration sections the same way. Include a `ConfigurationSchema.json` file describing the sections under the `OrchardCore` property at the root of the NuGet package, and a `buildTransitive/{PackageId}.targets` file declaring it as a JSON schema segment:
+
+```xml
+<Project>
+  <ItemGroup>
+    <JsonSchemaSegment Include="$(MSBuildThisFileDirectory)..\ConfigurationSchema.json" FilePathPattern="appsettings\..*json" />
+  </ItemGroup>
+</Project>
+```
+
+:::
 
 ### Tenant Pre-configuration
 
@@ -299,8 +314,11 @@ Set the names in a section named after the tenant to configure a single tenant:
 }
 ```
 
-!!! warning
-    Names set directly in the `OrchardCore:Cookies` section apply to all tenants. Tenants sharing the same host must not use the same name for a cookie that depends on the tenant, such as `Users:Authentication` or `Core:Antiforgery`, otherwise they overwrite each other's cookie.
+:::warning
+
+Names set directly in the `OrchardCore:Cookies` section apply to all tenants. Tenants sharing the same host must not use the same name for a cookie that depends on the tenant, such as `Users:Authentication` or `Core:Antiforgery`, otherwise they overwrite each other's cookie.
+
+:::
 
 Renaming a cookie on a running site discards the cookie the browsers already have, e.g. renaming `Users:Authentication` signs out every user.
 
@@ -348,8 +366,11 @@ services
     });
 ```
 
-!!! note
-    On the admin there will be no indication that this override happened, and the value displayed there will still be the one configured in site settings, so if you choose to do this you'll need to let your users know.
+:::note
+
+On the admin there will be no indication that this override happened, and the value displayed there will still be the one configured in site settings, so if you choose to do this you'll need to let your users know.
+
+:::
 
 #### Live tenant options with `IOptionsMonitor`
 
@@ -444,8 +465,11 @@ OrchardCore__Default__Media__MaxFileSize
 OrchardCore__MyTenant__Media__MaxFileSize
 ```
 
-!!! note
-    A double underscore `__` separates each level of the configuration path, e.g. `OrchardCore__Media__Azure__ConnectionString` for the `OrchardCore:Media:Azure:ConnectionString` setting.
+:::note
+
+A double underscore `__` separates each level of the configuration path, e.g. `OrchardCore__Media__Azure__ConnectionString` for the `OrchardCore:Media:Azure:ConnectionString` setting.
+
+:::
 
 ### Configuration Sources Order
 
@@ -459,8 +483,11 @@ By default an Orchard Core site will use `CreateDefaultBuilder` in the Startup P
     1. Global Tenant Configuration `App_Data/appsettings.json`
     2. Individual Tenant Configuration files located under each Tenant Folder in the `App_Data/Sites/{tenant_name}/appsettings.json` folder.
 
-!!! note
-    Configurations with the same key that are loaded later take precedence over those which were loaded earlier (last wins).
+:::note
+
+Configurations with the same key that are loaded later take precedence over those which were loaded earlier (last wins).
+
+:::
 
 ### Configuration during Deployment
 

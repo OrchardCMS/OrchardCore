@@ -75,8 +75,11 @@ The `OrchardCore.Resources` module provides some commonly used ones:
 | nouislider            | Script | 15.6.1       | -             |
 | nouislider            | Style  | 15.6.1       | -             |
 
-!!! warning "Obsolete"
-    The `vue-multiselect` script and style resources are obsolete and will be removed in the next major version. Nothing in Orchard Core uses them anymore: use the `bootstrap-select` resources instead.
+:::warning[Obsolete]
+
+The `vue-multiselect` script and style resources are obsolete and will be removed in the next major version. Nothing in Orchard Core uses them anymore: use the `bootstrap-select` resources instead.
+
+:::
 
 ### Registering a Resource Manifest
 
@@ -145,9 +148,12 @@ public class ResourceManagementOptionsConfiguration : IConfigureOptions<Resource
 
 In this example, we define a style that depends on Bootstrap version 4. In this case, the latest available minor version of bootstrap version 4 will be added. Alternatively, you can set a specific version of your choice or the latest version available. [See Inline definition](#inline-definition) for more details about versioning usage.
 
-!!! note "Registration"
-    Make sure to register this `IConfigureOptions<ResourceManagementOptions>` in the `Startup` or your theme or module.
-    `services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();`
+:::note[Registration]
+
+Make sure to register this `IConfigureOptions<ResourceManagementOptions>` in the `Startup` or your theme or module.
+`services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();`
+
+:::
 
 ## List management helper
 
@@ -355,96 +361,144 @@ From your module, in the `_ViewImports.cshtml` or your view, add `@addTagHelper 
 
 This example registers the script named `bootstrap` and all its dependencies (jquery).
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"bootstrap" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"bootstrap" %}
+```
 
-    ``` html
-    <script asp-name="bootstrap"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="bootstrap"></script>
+```
+
+:::
+
+::::
 
 And for a stylesheet:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% style name:"bootstrap" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% style name:"bootstrap" %}
+```
 
-    ``` html
-    <style asp-name="bootstrap"></style>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<style asp-name="bootstrap"></style>
+```
+
+:::
+
+::::
 
 ##### Force the CDN
 
 You can force a resource to be used from its CDN. By default the behavior is defined by configuration.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"bootstrap", use_cdn:"true" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"bootstrap", use_cdn:"true" %}
+```
 
-    ``` html
-    <script asp-name="bootstrap" use-cdn="true"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="bootstrap" use-cdn="true"></script>
+```
+
+:::
+
+::::
 
 ##### Use specific version
 
 This example will use the latest available version with a Major version of `3`, like `3.4.0`. If the version is not specified
 the latest one is always used.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"bootstrap", version:"4" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"bootstrap", version:"4" %}
+```
 
-    ``` html
-    <script asp-name="bootstrap" version="3"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="bootstrap" version="3"></script>
+```
+
+:::
+
+::::
 
 ##### Append a Version Hash
 
 You can append a version hash that will be calculated, and calculation cached, and appended in the format ?v=eER9OO6zWGKaIq1RlNjImsrWN9y2oTgQKg2TrJnDUWk
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"bootstrap", append_version:"true" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"bootstrap", append_version:"true" %}
+```
 
-    ``` html
-    <script asp-name="bootstrap" asp-append-version="true"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="bootstrap" asp-append-version="true"></script>
+```
+
+:::
+
+::::
 
 ##### Specify location
 
 Specify a location the script should load using `at`, for example `Foot` to rendered wherever the `FootScript` helper is located or `Head` to render with the `HeadScript` [See Foot Resources](#foot-resources). If the location is not specified, or specified as `Inline`, the script will be inserted wherever it is placed (inline).
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"bootstrap", at:"Foot" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"bootstrap", at:"Foot" %}
+```
 
-    ``` html
-    <script asp-name="bootstrap" at="Foot"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="bootstrap" at="Foot"></script>
+```
+
+:::
+
+::::
 
 Link and styles tag helpers always inject into the header section of the HTML document, unless the `at` location is set to `Inline`.
 
@@ -452,19 +506,27 @@ Link and styles tag helpers always inject into the header section of the HTML do
 
 You can declare a new resource directly from a view, and it will be injected only once even if the view is called multiple time.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% script name:"foo", src:"~/TheTheme/js/foo.min.js", debug_src:"~/TheTheme/js/foo.js", depends_on:"jQuery", version:"1.0" %}
-    {% script name:"bar", src:"~/TheTheme/js/bar.min.js", debug_src:"~/TheTheme/js/bar.js", depends_on:"foo:1.0", version:"1.0" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% script name:"foo", src:"~/TheTheme/js/foo.min.js", debug_src:"~/TheTheme/js/foo.js", depends_on:"jQuery", version:"1.0" %}
+{% script name:"bar", src:"~/TheTheme/js/bar.min.js", debug_src:"~/TheTheme/js/bar.js", depends_on:"foo:1.0", version:"1.0" %}
+```
 
-    ``` html
-    <script asp-name="foo" asp-src="~/TheTheme/js/foo.min.js?v=1.0" debug-src="~/TheTheme/js/foo.js?v=1.0" depends-on="jQuery" version="1.0"></script>
-    <script asp-name="bar" asp-src="~/TheTheme/js/bar.min.js?v=1.0" debug-src="~/TheTheme/js/bar.js?v=1.0" depends-on="foo:1.0" version="1.0"></script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="foo" asp-src="~/TheTheme/js/foo.min.js?v=1.0" debug-src="~/TheTheme/js/foo.js?v=1.0" depends-on="jQuery" version="1.0"></script>
+<script asp-name="bar" asp-src="~/TheTheme/js/bar.min.js?v=1.0" debug-src="~/TheTheme/js/bar.js?v=1.0" depends-on="foo:1.0" version="1.0"></script>
+```
+
+:::
+
+::::
 
 We define a script named `foo` with a dependency on `jQuery` with the version `1.0`.
 
@@ -480,19 +542,27 @@ When rendering the scripts the resource manager will order the output based on t
 
 You can also do the same for a stylesheet:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% style name:"bar", src:"~/TheTheme/css/bar.min.css", debug_src:"~/TheTheme/css/bar.css", depends_on:"foo" %}
-    {% style name:"foo", src:"~/TheTheme/css/foo.min.css", debug_src:"~/TheTheme/css/foo.css", depends_on:"bootstrap" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% style name:"bar", src:"~/TheTheme/css/bar.min.css", debug_src:"~/TheTheme/css/bar.css", depends_on:"foo" %}
+{% style name:"foo", src:"~/TheTheme/css/foo.min.css", debug_src:"~/TheTheme/css/foo.css", depends_on:"bootstrap" %}
+```
 
-    ``` html
-    <style asp-name="bar" asp-src="~/TheTheme/css/bar.min.css" debug-src="~/TheTheme/css/bar.css" depends-on="foo"></style>
-    <style asp-name="foo" asp-src="~/TheTheme/css/foo.min.css" debug-src="~/TheTheme/css/foo.css" depends-on="bootstrap"></style>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<style asp-name="bar" asp-src="~/TheTheme/css/bar.min.css" debug-src="~/TheTheme/css/bar.css" depends-on="foo"></style>
+<style asp-name="foo" asp-src="~/TheTheme/css/foo.min.css" debug-src="~/TheTheme/css/foo.css" depends-on="bootstrap"></style>
+```
+
+:::
+
+::::
 
 In this example define a style named `bar` with a dependency on the style named `foo`
 
@@ -504,46 +574,65 @@ When rendering the scripts the resource manager will order the output based on t
 2. `foo`
 3. `bar`
 
-!!! note
-    You do not have to define a name for your script or style unless you want to reference it as a dependency, or declare it as `Inline`. Hence why the above inline examples all include a name.
+:::note
+
+You do not have to define a name for your script or style unless you want to reference it as a dependency, or declare it as `Inline`. Hence why the above inline examples all include a name.
+
+:::
 
 #### Custom scripts
 
 The following example demonstrates how to inject a custom script in the footer section.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% scriptblock at: "Foot" %}
-        document.write('<!-- some script -->');
-    {% endscriptblock %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% scriptblock at: "Foot" %}
+    document.write('<!-- some script -->');
+{% endscriptblock %}
+```
 
-    ``` html
-    <script at="Foot">
-        document.write('<!-- some script -->');
-    </script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script at="Foot">
+    document.write('<!-- some script -->');
+</script>
+```
+
+:::
+
+::::
 
 You can also inject a named custom script.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% scriptblock name: "Carousel", at: "Foot", depends_on:"jQuery" %}
-        document.write('<!-- some script -->');
-    {% endscriptblock %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% scriptblock name: "Carousel", at: "Foot", depends_on:"jQuery" %}
+    document.write('<!-- some script -->');
+{% endscriptblock %}
+```
 
-    ``` html
-    <script asp-name="Carousel" at="Foot" depends-on="jQuery">
-        document.write('<!-- some script -->');
-    </script>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<script asp-name="Carousel" at="Foot" depends-on="jQuery">
+    document.write('<!-- some script -->');
+</script>
+```
+
+:::
+
+::::
 
 Named script will only be injected once and can optionally specify dependencies.
 
@@ -552,64 +641,88 @@ Named script will only be injected once and can optionally specify dependencies.
 The following example demonstrates how to inject a custom style in the head section.
 The style block will be injected after all stylesheet resources.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% styleblock at: "Head" %}
-        .my-class {
-            /* some style */
-        }
-    {% endstyleblock %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% styleblock at: "Head" %}
+    .my-class {
+        /* some style */
+    }
+{% endstyleblock %}
+```
 
-    ``` html
-    <style at="Head">
-        .my-class {
-            /* some style */
-        }
-    </style>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<style at="Head">
+    .my-class {
+        /* some style */
+    }
+</style>
+```
+
+:::
+
+::::
 
 You can also inject a named style block.
 The style block will only be injected once based on its name and can optionally specify dependencies.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% styleblock name: "my-style", depends_on:"the-theme" %}
-        .my-class {
-            /* some style */
-        }
-    {% endstyleblock %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% styleblock name: "my-style", depends_on:"the-theme" %}
+    .my-class {
+        /* some style */
+    }
+{% endstyleblock %}
+```
 
-    ``` html
-    <style asp-name="my-style" depends-on="the-theme">
-        .my-class {
-            /* some style */
-        }
-    </style>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<style asp-name="my-style" depends-on="the-theme">
+    .my-class {
+        /* some style */
+    }
+</style>
+```
+
+:::
+
+::::
 
 #### Link tag
 
 A link tag is used to define the relationship between the current document and an external resource such as a favicon or stylesheet. For a stylesheet, however, use the [style helper](#register-a-named-script-or-stylesheet).
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% link rel:"icon", type:"image/png", sizes:"16x16", src:"~/MyTheme/favicon/favicon-16x16.png" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% link rel:"icon", type:"image/png", sizes:"16x16", src:"~/MyTheme/favicon/favicon-16x16.png" %}
+```
 
-    ``` html
-    <link asp-src="~/MyTheme/favicon/favicon-16x16.png" rel="icon" type="image/png" sizes="16x16" />
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<link asp-src="~/MyTheme/favicon/favicon-16x16.png" rel="icon" type="image/png" sizes="16x16" />
+```
+
+:::
+
+::::
 
 Output
 
@@ -621,32 +734,48 @@ Output
 
 If you wish to use files contained in the media library when using the link tag helper, you can use the `AssetUrl` helper directly in razor but in liquid you will need to first assign the filter result to a variable like so to generate the correct URL:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign image_url = 'favicon/favicon-16x16.png' | asset_url %}
-    {% link rel:"icon", type:"image/png", sizes:"16x16", src:image_url %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign image_url = 'favicon/favicon-16x16.png' | asset_url %}
+{% link rel:"icon", type:"image/png", sizes:"16x16", src:image_url %}
+```
 
-    ``` html
-    <link asp-src=@Orchard.AssetUrl("favicon/favicon-16x16.png") rel="icon" type="image/png" sizes="16x16" />
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<link asp-src=@Orchard.AssetUrl("favicon/favicon-16x16.png") rel="icon" type="image/png" sizes="16x16" />
+```
+
+:::
+
+::::
 
 #### Meta tags
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% meta name:"description", content:"This is a website" %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% meta name:"description", content:"This is a website" %}
+```
 
-    ``` html
-    <meta asp-name="description" content="This is a website" />
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<meta asp-name="description" content="This is a website" />
+```
+
+:::
+
+::::
 
 These properties are available:
 
@@ -666,54 +795,73 @@ Your `Layout.cshtml` or `Layout.liquid` must make a call to the resource manager
 
 These are generally rendered at the lower portion of the `<head>` section.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <head>
-        ...
-        {% resources type: "Meta" %}
-        {% resources type: "HeadLink" %}
-        {% resources type: "HeadScript" %}
-        {% resources type: "Stylesheet" %}
-    </head>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<head>
+    ...
+    {% resources type: "Meta" %}
+    {% resources type: "HeadLink" %}
+    {% resources type: "HeadScript" %}
+    {% resources type: "Stylesheet" %}
+</head>
+```
 
-    ``` html
-    <head>
-        ...
-        <resources type="Meta" />
-        <resources type="HeadLink" />
-        <resources type="HeadScript" />
-        <resources type="Stylesheet" />
-    </head>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<head>
+    ...
+    <resources type="Meta" />
+    <resources type="HeadLink" />
+    <resources type="HeadScript" />
+    <resources type="Stylesheet" />
+</head>
+```
+
+:::
+
+::::
 
 #### Foot Resources
 
 These should be rendered at the bottom of the `<body>` section.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <body>
-        ...
-        {% resources type: "FootScript" %}
-    </body>    
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<body>
+    ...
+    {% resources type: "FootScript" %}
+</body>    
+```
 
-    ``` html
-    <body>
-        ...
-        <resources type="FootScript" />
-    </body>
-    ```
+:::
 
-!!! note
-    When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.ResourceManagement` nuget package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+:::tab[Razor]
+
+```html
+<body>
+    ...
+    <resources type="FootScript" />
+</body>
+```
+
+:::
+
+::::
+
+:::note
+
+When using tag helpers in Razor, you must take a direct reference to the `OrchardCore.ResourceManagement` nuget package in each theme or module that uses the tag helpers. This is not required when using Liquid.
+
+:::
 
 ### Logging
 
@@ -724,8 +872,11 @@ If you register a resource by name and it is not found this will be logged as an
 The `UseCdn` option, configured in the **Settings → General** section, is disabled by default.
 This is to allow access to resources when an internet connection is not available or in countries like China, where CDNs are not always accessible.  
 
-!!! note
-    It is recommended to enable the CDN setting after setup.
+:::note
+
+It is recommended to enable the CDN setting after setup.
+
+:::
 
 ## Video
 

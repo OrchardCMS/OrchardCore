@@ -57,34 +57,42 @@ You can also use this shape to define admin favicon.
 
 Here are samples using logo and favicon from media module.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% assign favicon_url = 'favicon.ico' | asset_url %}
-    {% zone "HeadMeta" %}
-        {% link rel:'shortcut icon', type:'image/x-icon', src:favicon_url %}
-    {% endzone %}
-    {% a area: 'OrchardCore.Admin', controller: 'Admin' , action: 'Index', class: 'ta-navbar-brand' %}
-        <div class="d-flex align-items-center">
-            <img src="{{ 'logo.png' | asset_url }}" alt="{{ Site.SiteName }}" class="pe-2" />
-            <span>{{ Site.SiteName }}</span>
-        </div>
-    {% enda %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% assign favicon_url = 'favicon.ico' | asset_url %}
+{% zone "HeadMeta" %}
+    {% link rel:'shortcut icon', type:'image/x-icon', src:favicon_url %}
+{% endzone %}
+{% a area: 'OrchardCore.Admin', controller: 'Admin' , action: 'Index', class: 'ta-navbar-brand' %}
+    <div class="d-flex align-items-center">
+        <img src="{{ 'logo.png' | asset_url }}" alt="{{ Site.SiteName }}" class="pe-2" />
+        <span>{{ Site.SiteName }}</span>
+    </div>
+{% enda %}
+```
 
-    ``` html
-    <zone name="HeadMeta">
-        <link asp-src="~/media/favicon.ico" type="image/x-icon" rel="shortcut icon" />
-    </zone>
-    <a class="ta-navbar-brand" asp-route-area="OrchardCore.Admin" asp-controller="Admin" asp-action="Index">
-        <div class="d-flex align-items-center">
-            <img src=@Url.Content("~/media/logo.png") alt="@Site.SiteName" class="pe-2" />
-            <span>@Site.SiteName</span>
-        </div>
-    </a>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<zone name="HeadMeta">
+    <link asp-src="~/media/favicon.ico" type="image/x-icon" rel="shortcut icon" />
+</zone>
+<a class="ta-navbar-brand" asp-route-area="OrchardCore.Admin" asp-controller="Admin" asp-action="Index">
+    <div class="d-flex align-items-center">
+        <img src=@Url.Content("~/media/logo.png") alt="@Site.SiteName" class="pe-2" />
+        <span>@Site.SiteName</span>
+    </div>
+</a>
+```
+
+:::
+
+::::
 
 ## Quick navigation
 
@@ -161,29 +169,37 @@ The endpoint combines stored and request-specific identifiers, deduplicates them
 
 The navigation bar shape is available in two display types: `Detail` for the frontend and `DetailAdmin` for the backend admin. The `Navbar` shape is composed and used by the `TheAdmin` and `TheTheme` themes. If you wish to compose and use the `Navbar` shape in other themes, you may create it using two steps
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    // Construct the shape at the beginning of the layout.liquid file to enable navbar items to potentially contribute to the resources output as necessary.
-    {% assign navbar = Navbar() | shape_render %}
+:::tab[Liquid]
 
-    // Subsequently in the layout.liquid file, invoke the shape at the location where you want to display it.
-    {{ navbar }}
-    ```
+```liquid
+// Construct the shape at the beginning of the layout.liquid file to enable navbar items to potentially contribute to the resources output as necessary.
+{% assign navbar = Navbar() | shape_render %}
 
-=== "Razor"
+// Subsequently in the layout.liquid file, invoke the shape at the location where you want to display it.
+{{ navbar }}
+```
 
-    ``` html
-    @inject IDisplayManager<Navbar> DisplayManager
-    @inject IUpdateModelAccessor UpdateModelAccessor
-    @{
-        // Construct the shape at the beginning of the layout.cshtml file to enable navbar items to potentially contribute to the resources output as necessary.
-        var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "Detail"));
-    }
+:::
 
-    // Subsequently in the layout.cshtml file, invoke the shape at the location where you want to display it.
-    @navbar
-    ```
+:::tab[Razor]
+
+```html
+@inject IDisplayManager<Navbar> DisplayManager
+@inject IUpdateModelAccessor UpdateModelAccessor
+@{
+    // Construct the shape at the beginning of the layout.cshtml file to enable navbar items to potentially contribute to the resources output as necessary.
+    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "Detail"));
+}
+
+// Subsequently in the layout.cshtml file, invoke the shape at the location where you want to display it.
+@navbar
+```
+
+:::
+
+::::
 
 If you wish to add a menu item to the navbar, simply create a display driver for `Navbar`.
 
@@ -202,25 +218,33 @@ public class VisitSiteNavbarDisplayDriver : DisplayDriver<Navbar>
 
 You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [custom admin theme](../../../guides/create-admin-theme/README.md) or using the Admin Templates feature.
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    <li class="nav-item">
-        <a href="{{ '~' | absolute_url }}" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ "Visit Site" | t }}" role="button">
-            <i class="fa-solid fa-external-link" aria-hidden="true"></i>
-        </a>
-    </li>
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+<li class="nav-item">
+    <a href="{{ '~' | absolute_url }}" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ "Visit Site" | t }}" role="button">
+        <i class="fa-solid fa-external-link" aria-hidden="true"></i>
+    </a>
+</li>
+```
 
-    ``` html
-    <li class="nav-item">
-        <a href="@Url.Content("~/")" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@T["Visit Site"]" role="button">
-            <i class="fa-solid fa-external-link" aria-hidden="true"></i>
-        </a>
-    </li>
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+<li class="nav-item">
+    <a href="@Url.Content("~/")" class="nav-link" data-bs-toggle="tooltip" data-bs-placement="bottom" title="@T["Visit Site"]" role="button">
+        <i class="fa-solid fa-external-link" aria-hidden="true"></i>
+    </a>
+</li>
+```
+
+:::
+
+::::
 
 ## Admin List Layouts
 

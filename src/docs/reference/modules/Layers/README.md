@@ -22,9 +22,12 @@ In the rule you may specify multiple conditions which must evaluate to true, or 
 
 _There can be multiple Rules in place for one Layer._
 
-!!! note
-    Layer rules have been upgraded from a single JavaScript rule to conditions during RC2, so this document may differ depending on your version.
-    A migration converts existing JavaScript rules into either matching conditions or JavaScript conditions.
+:::note
+
+Layer rules have been upgraded from a single JavaScript rule to conditions during RC2, so this document may differ depending on your version.
+A migration converts existing JavaScript rules into either matching conditions or JavaScript conditions.
+
+:::
 
 ## Conditions
 
@@ -56,17 +59,25 @@ The zones that are listed can be set in the **Design → Settings → Zones** ad
 
 You must have declared the corresponding zones as sections in your theme:
 
-=== "Liquid"
+::::tabs
 
-    ``` liquid
-    {% render_section "Header", required: false %}
-    ```
+:::tab[Liquid]
 
-=== "Razor"
+```liquid
+{% render_section "Header", required: false %}
+```
 
-    ``` html
-    @await RenderSectionAsync("Header", required: false)
-    ```
+:::
+
+:::tab[Razor]
+
+```html
+@await RenderSectionAsync("Header", required: false)
+```
+
+:::
+
+::::
 
 ## Videos
 

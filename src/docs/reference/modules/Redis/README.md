@@ -145,8 +145,11 @@ MyApp:Default:DataProtection-Keys
 
 ### Persistence Considerations
 
-!!! warning
-    Data protection keyrings are not cache files and must be kept in durable storage. Ensure that your Redis server has a backup strategy in place to prevent data loss. Use either AOF (Append-Only File) or RDB (Redis Database) persistence.
+:::warning
+
+Data protection keyrings are not cache files and must be kept in durable storage. Ensure that your Redis server has a backup strategy in place to prevent data loss. Use either AOF (Append-Only File) or RDB (Redis Database) persistence.
+
+:::
 
 For more details on Redis persistence, visit: [Redis documentation](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/).
 

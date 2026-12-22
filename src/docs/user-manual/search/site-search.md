@@ -33,8 +33,11 @@ Each search engine is a feature. Turn on the ones you need in **Tools → Featur
 | **Elasticsearch** | On an Elasticsearch server. | Install or rent an Elasticsearch server and add its address and credentials to the site's configuration. Until then, the Elasticsearch screens show *Elasticsearch is not configured*. |
 | **Azure AI Search** | In an Azure AI Search service in Microsoft Azure. | Create the Azure AI Search service. IT either puts the connection in the site's configuration, or gives you the endpoint and key to type in **Settings → Search → Azure AI Search** (see below). |
 
-!!! note "SQL"
-    The site's own database can't be used as a search index. To list content with database queries, see [Queries](queries.md).
+:::note[SQL]
+
+The site's own database can't be used as a search index. To list content with database queries, see [Queries](queries.md).
+
+:::
 
 ## Create an index
 
@@ -189,8 +192,11 @@ Deployment plans have steps that export index definitions and rebuild or reset i
 
 - **Lucene (Obsolete)** (`OrchardCore.Search.Lucene`), **Elasticsearch (Obsolete)** (`OrchardCore.Search.Elasticsearch`) and **Azure AI Search (Obsolete)** (`OrchardCore.Search.AzureAI`) are older names kept so existing sites keep working. Each turns on the current feature; you don't need to turn them on.
 
-!!! example "See it in practice"
-    [Add site search](../use-cases/site-search.md) walks through this step by step.
+:::info[See it in practice]
+
+[Add site search](../use-cases/site-search.md) walks through this step by step.
+
+:::
 
 ## Videos
 

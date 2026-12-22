@@ -73,8 +73,11 @@ A group for the type appears in the role editor. See [Content types](../content/
 
 The **Effective** column shows what the role really gets, including permissions implied by the ones you ticked: for example, *Edit Page for others* also gives *Edit Page* and *View Page by others*. Use the search box at the top to find a permission. See [Roles](../users/roles.md).
 
-!!! note "Widgets inside pages"
-    In the Blog recipe, the widgets used in a page's **Flow** (such as **Paragraph** and **Image**) are securable too. If the editor can't add or change a widget, also give the role *Edit ...* and *View ... by others* for those widget types, for example *Edit Paragraph for others*.
+:::note[Widgets inside pages]
+
+In the Blog recipe, the widgets used in a page's **Flow** (such as **Paragraph** and **Image**) are securable too. If the editor can't add or change a widget, also give the role *Edit ...* and *View ... by others* for those widget types, for example *Edit Paragraph for others*.
+
+:::
 
 ## Create the user
 

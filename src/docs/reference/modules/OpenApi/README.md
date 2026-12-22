@@ -330,7 +330,7 @@ The `notify()` function accepts several shapes:
 
 #### Listening for Notifications (Vue 3)
 
-```vue
+```html
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import { registerNotificationBus } from "@bloom/services/notifications/notifier";

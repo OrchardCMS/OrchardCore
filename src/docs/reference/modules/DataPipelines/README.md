@@ -75,8 +75,11 @@ Runs never execute the draft: they execute the **published version**. **Publish*
 - **Discard draft** drops the changes made since the pipeline was last published.
 - **Versions** lists the published versions. A version can be viewed, read-only, and restored, which copies it into the draft; it runs once the draft is published again.
 
-!!! warning
-    A published pipeline runs with the access of the user who published it: it reads and writes the data this user may read and write. Publishing a pipeline vouches for what it does, which is why the **Manage data pipelines** permission is security critical.
+:::warning
+
+A published pipeline runs with the access of the user who published it: it reads and writes the data this user may read and write. Publishing a pipeline vouches for what it does, which is why the **Manage data pipelines** permission is security critical.
+
+:::
 
 ### Previews
 
@@ -163,8 +166,11 @@ Writing a workbook uses about 16 MB of memory, whatever the number of rows. A wo
 
 The destinations record what they delivered, such as the path of a saved file or the URL a file was sent to, in the history of the run.
 
-!!! warning
-    The FTP and web API steps warn when the connection isn't encrypted: the credentials and the files then travel in clear text. The web API step sends its requests from the server, to the URL it is given.
+:::warning
+
+The FTP and web API steps warn when the connection isn't encrypted: the credentials and the files then travel in clear text. The web API step sends its requests from the server, to the URL it is given.
+
+:::
 
 The headers of the **Send to a web API** step can't hold credentials: the `Authorization` and `Proxy-Authorization` headers are set with the authentication settings, so they are stored as secrets, and the `Host`, `Content-Length`, `Transfer-Encoding` and `Connection` headers are set by the step. The step uses the `DataPipelines` named `HttpClient`, which can be configured, such as with a proxy, with `services.AddHttpClient("DataPipelines")`.
 
@@ -369,8 +375,11 @@ To save these files to the media library, add their extensions to the `AllowedFi
 }
 ```
 
-!!! warning
-    The files of the media library are served to anyone who knows their URL, unless the [Secure Media](../Media/README.md#secure-media) feature restricts them. Use the **Share a download link** step for data that must only reach some users.
+:::warning
+
+The files of the media library are served to anyone who knows their URL, unless the [Secure Media](../Media/README.md#secure-media) feature restricts them. Use the **Share a download link** step for data that must only reach some users.
+
+:::
 
 ## Recipes and deployment
 
@@ -622,8 +631,11 @@ public override async Task ExecuteAsync(DataPipelineStepContext context)
 }
 ```
 
-!!! note
-    A step reads and writes data for the user the run is for, `Run.User`: the user who published the pipeline, or the designer during a preview. A step that reads or writes data of the site must check this user's permissions, as the built-in steps do.
+:::note
+
+A step reads and writes data for the user the run is for, `Run.User`: the user who published the pipeline, or the designer during a preview. A step that reads or writes data of the site must check this user's permissions, as the built-in steps do.
+
+:::
 
 ### Giving a step type its icon
 

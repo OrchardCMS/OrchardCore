@@ -18,8 +18,11 @@ A query is a saved question to the site's data, such as "the three latest blog p
 | **Permission** | *Manage queries* for **All queries**. *Manage SQL Queries* for SQL queries and **Run SQL Query**. *Manage Lucene Indexes* for **Run Lucene Query**. *Manage Elasticsearch Indexes* for **Run Elasticsearch Query**. Administrators and Editors have *Manage queries* and *Manage SQL Queries* by default. |
 | **Feature** | **Queries** (`OrchardCore.Queries`), plus **SQL Queries** (`OrchardCore.Queries.Sql`), **Lucene** (`OrchardCore.Lucene`) or **Elasticsearch** (`OrchardCore.Elasticsearch`) for each kind of query |
 
-!!! warning "SQL queries can read everything"
-    A SQL query can read any table of the site's database. *Manage SQL Queries* is marked as a security-critical permission: give it only to people you trust with all the site's data.
+:::warning[SQL queries can read everything]
+
+A SQL query can read any table of the site's database. *Manage SQL Queries* is marked as a security-critical permission: give it only to people you trust with all the site's data.
+
+:::
 
 **Queries Core Services** (`OrchardCore.Queries.Core`) is turned on for you when a feature needs it.
 
@@ -67,8 +70,11 @@ SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY Cr
 
 `@limit:3` is a parameter: whoever runs the query can pass a `limit` value, and `3` is used when they don't. The tables you can query are listed in the Technical Manual.
 
-!!! warning "Never put visitor input in the query text"
-    SQL queries are Liquid templates. The editor reminds you not to use Liquid output such as `{{ input }}` for values that come from users, because that can let someone run their own SQL. Use parameters like `@name` instead. When it finds Liquid output in the query, a warning appears after you save; the query is still saved.
+:::warning[Never put visitor input in the query text]
+
+SQL queries are Liquid templates. The editor reminds you not to use Liquid output such as `{{ input }}` for values that come from users, because that can let someone run their own SQL. Use parameters like `@name` instead. When it finds Liquid output in the query, a warning appears after you save; the query is still saved.
+
+:::
 
 ### Lucene or Elasticsearch query
 
