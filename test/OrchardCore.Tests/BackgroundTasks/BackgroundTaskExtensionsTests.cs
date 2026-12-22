@@ -1,4 +1,5 @@
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.BackgroundTasks;
 
@@ -36,12 +37,43 @@ public class BackgroundTaskExtensionsTests
     }
 
     [Fact]
+    public void GetDefaultSettings_StaticTitle_TakesPrecedenceOverAttributeTitle()
+    {
+        var settings = new LocalizedSampleBackgroundTask().GetDefaultSettings();
+
+        Assert.Equal("Localized Title", settings.Title);
+        Assert.Equal("0 0 * * *", settings.Schedule);
+    }
+
+    [Fact]
     public void GetDefaultSettings_NoAttribute_UsesReadableTypeName()
     {
         var settings = new NoAttributeSampleTask().GetDefaultSettings();
 
         Assert.Equal("No Attribute Sample", settings.Title);
         Assert.Equal(typeof(NoAttributeSampleTask).FullName, settings.Name);
+    }
+
+    [Fact]
+    public void GetTitle_StaticTitle_ReturnsLocalizationSourceWithTaskContext()
+    {
+        var source = new LocalizedSampleBackgroundTask().GetTitle();
+
+        Assert.NotNull(source);
+        Assert.Equal("Localized Title", source.Value);
+        Assert.Equal(typeof(LocalizedSampleBackgroundTask), source.Type);
+    }
+
+    [Fact]
+    public void GetTitle_OnlyAttributeTitle_ReturnsNull()
+    {
+        Assert.Null(new TitledSampleBackgroundTask().GetTitle());
+    }
+
+    [Fact]
+    public void GetTitle_NoAttribute_ReturnsNull()
+    {
+        Assert.Null(new NoAttributeSampleTask().GetTitle());
     }
 
     [BackgroundTask(Schedule = "0 0 * * *")]
@@ -53,6 +85,14 @@ public class BackgroundTaskExtensionsTests
     [BackgroundTask(Title = "Sample Title")]
     private sealed class TitledSampleBackgroundTask : IBackgroundTask
     {
+        public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    [BackgroundTask(Title = "Attribute Title", Schedule = "0 0 * * *")]
+    private sealed class LocalizedSampleBackgroundTask : IBackgroundTask
+    {
+        public static LocalizationSource Title { get; } = LocalizationSource.Create<LocalizedSampleBackgroundTask>("Localized Title");
+
         public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
