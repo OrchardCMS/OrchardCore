@@ -18,7 +18,7 @@ msgstr ""
 
 #: Drivers/AzureSmsIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Azure.Drivers.AzureSmsIntegrationDisplayDriver"
-msgid "The phone number is a required."
+msgid "The phone number is required."
 msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
@@ -40,7 +40,7 @@ msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
 msgctxt "OrchardCore.Sms.Azure.Services.AzureSmsProviderBase"
-msgid "The Azure Communication Provider is disabled."
+msgid "The Azure Communication provider is disabled."
 msgstr ""
 
 #: Services/AzureSmsProviderBase.cs
@@ -71,7 +71,7 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Connection String"
+msgid "Connection string"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
@@ -81,10 +81,10 @@ msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/AzureSmsSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Azure.Views.AzureSmsSettings.Edit"
-msgid "The default phone number to use as a sender. Phone number must include a country code. For example, +1 for United States."
+msgid "The default phone number to use as a sender. The phone number must include a country code. For example, +1 for the United States."
 msgstr ""

@@ -23,7 +23,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Sms.AdminMenu"
-msgid "SMS Test"
+msgid "SMS test"
 msgstr ""
 
 #: AdminMenu.cs
@@ -63,12 +63,12 @@ msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Message Body requires a value."
+msgid "Phone number requires a value."
 msgstr ""
 
 #: Drivers/SmsTaskDisplayDriver.cs
 msgctxt "OrchardCore.Sms.Drivers.SmsTaskDisplayDriver"
-msgid "Phone number requires a value."
+msgid "The message body requires a value."
 msgstr ""
 
 #: Drivers/TwilioIntegrationDisplayDriver.cs
@@ -140,22 +140,22 @@ msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Optionally, From Phone Number"
+msgid "Optionally, from phone number"
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Optionally, set the send from phone number must include a country code. For example, +1 for United States. With Liquid support."
+msgid "Optionally, set the phone number to send from. It must include a country code. For example, +1 for the United States. With Liquid support."
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.Items.SmsTask.Fields.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States. With Liquid support."
+msgid "Phone number must include a country code. For example, +1 for the United States. With Liquid support."
 msgstr ""
 
 #: Views/Items/SmsTask.Fields.Edit.cshtml
@@ -175,12 +175,12 @@ msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.SmsTestGeneral.Edit"
-msgid "Phone Number"
+msgid "Phone number"
 msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.SmsTestGeneral.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""
 
 #: Views/SmsTestGeneral.Edit.cshtml
@@ -210,5 +210,5 @@ msgstr ""
 
 #: Views/TwilioSettings.Edit.cshtml
 msgctxt "OrchardCore.Sms.Views.TwilioSettings.Edit"
-msgid "Phone number must include a country code. For example, +1 for United States."
+msgid "Phone number must include a country code. For example, +1 for the United States."
 msgstr ""

@@ -171,7 +171,7 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Create"
-msgid "Add {0} Instance"
+msgid "Add {0} instance"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -200,7 +200,7 @@ msgstr ""
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Create"
-msgid "{0} Instances"
+msgid "{0} instances"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -256,12 +256,12 @@ msgstr ""
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Edit"
-msgid "{0} Instances"
+msgid "{0} instances"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure Integrations</strong> to connect an external service."
+msgid "<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure integrations</strong> to connect an external service."
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -286,7 +286,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Index"
-msgid "Configure Integrations"
+msgid "Configure integrations"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -341,7 +341,7 @@ msgstr ""
 
 #: Views/Admin/Instances.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
-msgid "<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add Instance</strong> to configure one."
+msgid "<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add instance</strong> to configure one."
 msgstr ""
 
 #: Views/Admin/Instances.cshtml
@@ -351,7 +351,7 @@ msgstr ""
 
 #: Views/Admin/Instances.cshtml
 msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
-msgid "Add Instance"
+msgid "Add instance"
 msgstr ""
 
 #: Views/Admin/Instances.cshtml
@@ -388,7 +388,7 @@ msgstr ""
 #: Views/Admin/Instances.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Admin.Instances"
-msgid "{0} Instances"
+msgid "{0} instances"
 msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
@@ -408,7 +408,7 @@ msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
-msgid "Disable Integration"
+msgid "Disable integration"
 msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
@@ -423,14 +423,14 @@ msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
-msgid "Set as Default"
+msgid "Set as default"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.Integration.ActionsMenuItems.SummaryAdmin"
-msgid "Set as Default for {0}"
+msgid "Set as default for {0}"
 msgstr ""
 
 #: Views/Integration.ActionsMenuItems.SummaryAdmin.cshtml
@@ -593,7 +593,7 @@ msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Add Instance"
+msgid "Add instance"
 msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -613,7 +613,7 @@ msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Disable Integration"
+msgid "Disable integration"
 msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -628,14 +628,14 @@ msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Set as Default"
+msgid "Set as default"
 msgstr ""
 
 #. Format arguments: {0}: type.DisplayName?.Value ?? type.Name
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Integrations.Views.IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin"
-msgid "Set as Default for {0}"
+msgid "Set as default for {0}"
 msgstr ""
 
 #: Views/IntegrationProviderEntry.ActionsMenuItems.SummaryAdmin.cshtml
@@ -776,12 +776,12 @@ msgstr ""
 
 #: Views/Items/AllIntegrationsDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Integrations.Views.Items.AllIntegrationsDeploymentStep.Summary"
-msgid "All Integrations"
+msgid "All integrations"
 msgstr ""
 
 #: Views/Items/AllIntegrationsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Integrations.Views.Items.AllIntegrationsDeploymentStep.Thumbnail"
-msgid "All Integrations"
+msgid "All integrations"
 msgstr ""
 
 #: Views/Items/AllIntegrationsDeploymentStep.Thumbnail.cshtml

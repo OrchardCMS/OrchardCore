@@ -8,12 +8,12 @@ msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "The Default Sender is a required field."
+msgid "The default sender is a required field."
 msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
 msgctxt "OrchardCore.Email.Smtp.Drivers.SmtpIntegrationDisplayDriver"
-msgid "The Default Sender is invalid."
+msgid "The default sender is invalid."
 msgstr ""
 
 #: Drivers/SmtpIntegrationDisplayDriver.cs
@@ -48,7 +48,7 @@ msgstr ""
 
 #: Services/DefaultSmtpEmailProvider.cs
 msgctxt "OrchardCore.Email.Smtp.Services.DefaultSmtpEmailProvider"
-msgid "Simple Mail Transfer Protocol (Default SMTP)"
+msgid "Simple mail transfer protocol (default SMTP)"
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -67,7 +67,7 @@ msgstr ""
 
 #: Services/SmtpEmailProviderBase.cs
 msgctxt "OrchardCore.Email.Smtp.Services.SmtpEmailProviderBase"
-msgid "The SMTP Email Provider is disabled."
+msgid "The SMTP email provider is disabled."
 msgstr ""
 
 #: Startup.cs
@@ -102,12 +102,12 @@ msgstr ""
 
 #: Views/SmtpSettings.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettings.Edit"
-msgid "The delivery method used when sending email. Use Network in production. The other options can be useful when developing and testing."
+msgid "The delivery method used when sending email. Use 'Network' in production. The other options can be useful when developing and testing."
 msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
-msgid "Auto Select Encryption method"
+msgid "Auto select encryption method"
 msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
@@ -117,7 +117,7 @@ msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
-msgid "Connect to server using SSL/TSL secure connection"
+msgid "Connect to server using SSL/TLS secure connection"
 msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
@@ -142,7 +142,7 @@ msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
-msgid "Ignore Invalid SSL Certificate"
+msgid "Ignore invalid SSL certificate"
 msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
@@ -202,7 +202,7 @@ msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
 msgctxt "OrchardCore.Email.Smtp.Views.SmtpSettingsNetwork.Edit"
-msgid "The encryption method used when connecting to mail server."
+msgid "The encryption method used when connecting to the mail server."
 msgstr ""
 
 #: Views/SmtpSettingsNetwork.Edit.cshtml
