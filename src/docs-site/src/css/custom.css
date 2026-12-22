@@ -24,6 +24,7 @@
   --oc-ink: #21323c;
   --oc-line: #d0dbe3;
   --oc-radius: 0.5rem;
+  --oc-site-width: 104.5rem;
   --oc-radius-small: 0.3rem;
 
   --ifm-color-primary: #00796b;
@@ -101,6 +102,16 @@
   --ifm-menu-color-background-hover: rgba(208, 219, 227, 0.06);
   --ifm-navbar-background-color: var(--ifm-background-color);
   --docusaurus-highlighted-code-line-bg: rgba(77, 182, 172, 0.2);
+}
+
+/* ---------- Width: on large screens, the header, the page and the footer are one centered block ---------- */
+
+.navbar__inner,
+[class*='docRoot_'],
+.footer > .container {
+  width: 100%;
+  max-width: var(--oc-site-width);
+  margin-inline: auto;
 }
 
 /* ---------- Header: one rounded bar ---------- */
