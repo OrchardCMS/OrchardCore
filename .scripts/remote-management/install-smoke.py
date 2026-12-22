@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix='pomi-install-smoke-') as scratch:
     password = 'Aa1!' + secrets.token_hex(20)
     env['OC_INSTALL_PASSWORD'] = password
     # A new site must not inherit an unrelated tenant's configuration.
-    env['OrchardCore__OrchardCore_AutoSetup__Tenants__1__ShellName'] = 'Unexpected'
+    env['OrchardCore__AutoSetup__Tenants__1__ShellName'] = 'Unexpected'
     no_sdk = env.copy()
     no_sdk['PATH'] = str(root / 'empty-path')
     diagnostics = subprocess.run([pomi, 'doctor', '--output', 'json'], env=no_sdk, capture_output=True, text=True, check=True, timeout=15)

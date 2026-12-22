@@ -8,8 +8,16 @@ internal static class OpenApiCliParser
 {
     public static IReadOnlyList<OpenApiOperationDefinition> Parse(string openApiJson)
     {
-        using var document = JsonDocument.Parse(openApiJson);
-        return Parse(document.RootElement);
+        try
+        {
+            using var document = JsonDocument.Parse(openApiJson);
+
+            return Parse(document.RootElement);
+        }
+        catch (Exception exception) when (exception is JsonException or InvalidOperationException)
+        {
+            throw new CliException("The tenant returned an invalid OpenAPI document. Check that its URL is correct and that no proxy changes its responses.");
+        }
     }
 
     public static IReadOnlyList<OpenApiOperationDefinition> Parse(JsonElement root)

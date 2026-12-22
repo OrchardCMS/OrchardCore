@@ -140,6 +140,12 @@ type_body = {'name': content_type, 'displayName': 'First ' + suffix, 'settings':
 verify('content types', 'api/content-definition/types/' + content_type, type_body, change=lambda update: {**update, 'displayName': 'Second ' + suffix},
     create=('api/content-definition/types', 'POST', type_body))
 
+# Content items. A save without an ID always creates an item, so it isn't retried.
+_, content_etag, item = request('api/content', 'POST', {'ContentType': content_type, 'DisplayText': 'first'}, status=200)
+item_path = 'api/content/' + item['ContentItemId']
+assert request(item_path)[1] == content_etag
+verify('content items', item_path, {'DisplayText': 'first'}, change=lambda update: {'DisplayText': 'second'})
+
 # Queries
 query = 'Occ' + suffix
 query_body = {'name': query, 'source': 'Sql', 'properties': {'SqlQueryMetadata': {'Template': "SELECT DocumentId FROM ContentItemIndex WHERE ContentType='First'"}}}

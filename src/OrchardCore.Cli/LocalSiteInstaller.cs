@@ -65,10 +65,11 @@ internal static partial class LocalSiteInstaller
         "TheAgencyTheme",
         "TheBlogTheme",
         "TheComingSoonTheme",
+        "TheOldAdmin",
         "TheTheme",
     ];
 
-    private const string AutoSetupPrefix = "OrchardCore__OrchardCore_AutoSetup__";
+    private const string AutoSetupPrefix = "OrchardCore__AutoSetup__";
 
     public static void Validate(LocalSiteInstallOptions options)
     {
@@ -236,7 +237,7 @@ internal static partial class LocalSiteInstaller
         };
         try
         {
-            await log.WriteLineAsync($"Creating CMS {DotnetEnvironment.PackageVersion} from the embedded template using .NET SDK {sdk}.");
+            await log.WriteLineAsync($"Creating CMS {DotnetEnvironment.PackageVersion} from the embedded template using .NET SDK {sdk}.", cancellationToken);
             var template = Path.Combine(scratch, "template");
             await ExtractTemplateAsync(template, cancellationToken);
             await WriteSdkSelectionAsync(scratch, sdk, cancellationToken);
@@ -259,13 +260,13 @@ internal static partial class LocalSiteInstaller
             await File.WriteAllTextAsync(programPath, program.Replace(orchardBuilder,
                 orchardBuilder + global::System.Environment.NewLine + "    .AddSetupFeatures(\"OrchardCore.AutoSetup\")", StringComparison.Ordinal), cancellationToken);
             var project = Directory.GetFiles(options.Directory, "*.csproj").Single();
-            await log.WriteLineAsync("Restoring and building the new site.");
+            await log.WriteLineAsync("Restoring and building the new site.", cancellationToken);
             // Template installation uses an isolated CLI home. Restore/build must use
             // the caller's normal NuGet hierarchy, credentials, and CLI home instead.
             environment.Remove("DOTNET_CLI_HOME");
             await DotnetEnvironment.RunAsync(["restore", project, "--disable-build-servers"], options.Directory, environment, diagnostics, cancellationToken, options.SecretEnvironmentVariables);
             await DotnetEnvironment.RunAsync(["build", project, "--no-restore", "--disable-build-servers", "-m:1"], options.Directory, environment, diagnostics, cancellationToken, options.SecretEnvironmentVariables);
-            await log.WriteLineAsync("Initializing the Default tenant.");
+            await log.WriteLineAsync("Initializing the Default tenant.", cancellationToken);
             await SetupAsync(options, project, diagnostics, cancellationToken);
             var listenUrls = ParseListenUrls(options.Urls!);
             var listenUrl = string.Join(';', listenUrls.Select(url => url.GetLeftPart(UriPartial.Authority)));
@@ -295,7 +296,7 @@ internal static partial class LocalSiteInstaller
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
             {
-                await log.WriteLineAsync($"Warning: could not remove temporary template files in '{scratch}'.");
+                await log.WriteLineAsync($"Warning: could not remove temporary template files in '{scratch}'.", CancellationToken.None);
             }
         }
     }
@@ -376,7 +377,7 @@ internal static partial class LocalSiteInstaller
         listener.Stop();
         var url = $"http://127.0.0.1:{port}";
         var setupPath = "/pomi-setup-" + Guid.NewGuid().ToString("N");
-        await log.WriteLineAsync("Auto Setup uses a temporary local-only server; it stops before the requested site URL starts.");
+        await log.WriteLineAsync("Auto Setup uses a temporary local-only server; it stops before the requested site URL starts.", cancellationToken);
         using var process = DotnetEnvironment.Start([ApplicationPath(project), "--urls", url], options.Directory,
             CreateSetupEnvironment(options, setupPath), options.SecretEnvironmentVariables);
         string[] secrets = [options.Password, options.ConnectionString ?? string.Empty, options.ClientCredentials?.ClientSecret ?? string.Empty];

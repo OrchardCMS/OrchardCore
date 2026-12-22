@@ -153,9 +153,7 @@ internal static class OutputFormatter
             {
                 foreach (var item in rowSource.EnumerateArray())
                 {
-                    rows.Add([.. tableColumns.Select(column => GetPropertyPathValue(
-                        item,
-                        RemoveRowSourcePrefix(column.PropertyPath, rowSourceProperty)))]);
+                    rows.Add([.. tableColumns.Select(column => GetPropertyPathValue(item, RemoveRowSourcePrefix(column.PropertyPath, rowSourceProperty)))]);
                 }
             }
             else if (element.ValueKind == JsonValueKind.Array)

@@ -37,7 +37,7 @@ internal static class CliUtilities
             "yaml" => OutputFormat.Yaml,
             "toml" => OutputFormat.Toml,
             "none" => OutputFormat.None,
-            _ => throw new CliException($"Unsupported output format '{value}'.")
+            _ => throw new CliException($"Unsupported output format '{value}'."),
         };
     }
 

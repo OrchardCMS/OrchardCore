@@ -138,8 +138,8 @@ internal sealed partial class CliApplication
             {
                 var names = parsed.Errors.Select(error => $"<{((ArgumentResult)error.SymbolResult!).Argument.Name}>");
                 var label = parsed.Errors.Count == 1 ? "argument" : "arguments";
-                await invocation.Error.WriteLineAsync($"Missing required {label}: {string.Join(", ", names)}.");
-                await invocation.Error.WriteLineAsync();
+                await invocation.Error.WriteLineAsync($"Missing required {label}: {string.Join(", ", names)}.", cancellationToken);
+                await invocation.Error.WriteLineAsync(cancellationToken);
                 if (errorAction.ShowHelp)
                 {
                     var commandPath = new Stack<string>();
@@ -166,7 +166,7 @@ internal sealed partial class CliApplication
         }
         catch (CliException exception)
         {
-            await (errorWriter ?? Console.Error).WriteLineAsync($"Error: {exception.Message}");
+            await (errorWriter ?? Console.Error).WriteLineAsync($"Error: {exception.Message}", CancellationToken.None);
             return 1;
         }
         catch (HttpRequestException exception)
@@ -250,17 +250,17 @@ internal sealed partial class CliApplication
             }
             catch (HttpRequestException exception) when (exception.StatusCode is HttpStatusCode.Unauthorized)
             {
-                await Console.Error.WriteLineAsync($"Warning: the tenant requires authentication to list its commands. Run 'pomi login {context.Name}', or set OC_CLIENT_ID and OC_CLIENT_SECRET with OC_CONTEXT={context.Name}.");
+                await Console.Error.WriteLineAsync($"Warning: the tenant requires authentication to list its commands. Run 'pomi login {context.Name}', or set OC_CLIENT_ID and OC_CLIENT_SECRET with OC_CONTEXT={context.Name}.", cancellationToken);
                 return;
             }
             catch (HttpRequestException exception) when (exception.StatusCode is HttpStatusCode.Forbidden)
             {
-                await Console.Error.WriteLineAsync($"Warning: the identity of context '{context.Name}' doesn't have the AccessRemoteManagement permission on this tenant, so its commands can't be listed.");
+                await Console.Error.WriteLineAsync($"Warning: the identity of context '{context.Name}' doesn't have the AccessRemoteManagement permission on this tenant, so its commands can't be listed.", cancellationToken);
                 return;
             }
             catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or CliException or JsonException)
             {
-                await Console.Error.WriteLineAsync($"Warning: dynamic commands could not be refreshed: {exception.Message}");
+                await Console.Error.WriteLineAsync($"Warning: dynamic commands could not be refreshed: {exception.Message}", CancellationToken.None);
                 return;
             }
         }
@@ -272,7 +272,7 @@ internal sealed partial class CliApplication
 
         if (cached.ExpiresAt <= DateTimeOffset.UtcNow)
         {
-            await Console.Error.WriteLineAsync("Warning: dynamic commands are using stale cached OpenAPI metadata.");
+            await Console.Error.WriteLineAsync("Warning: dynamic commands are using stale cached OpenAPI metadata.", cancellationToken);
         }
 
         var manifestCache = await _cacheService.ReadAsync(cacheKey, CacheKind.Manifest, cancellationToken);
@@ -281,13 +281,13 @@ internal sealed partial class CliApplication
             var compatibility = CompatibilityService.Evaluate(CliUtilities.ParseManifest(manifestCache.Content));
             if (!compatibility.ProtocolCompatible || !compatibility.MinimumVersionSatisfied)
             {
-                await Console.Error.WriteLineAsync("Warning: cached dynamic commands were skipped because the tenant management protocol is incompatible with this CLI.");
+                await Console.Error.WriteLineAsync("Warning: cached dynamic commands were skipped because the tenant management protocol is incompatible with this CLI.", cancellationToken);
                 return;
             }
 
             if (compatibility.ServerUsesNewerMinor)
             {
-                await Console.Error.WriteLineAsync($"Warning: the tenant uses management protocol {compatibility.ManifestProtocolMajor}.{compatibility.ManifestProtocolMinor}; this CLI targets {compatibility.ExpectedProtocolMajor}.{compatibility.ExpectedProtocolMinor}.");
+                await Console.Error.WriteLineAsync($"Warning: the tenant uses management protocol {compatibility.ManifestProtocolMajor}.{compatibility.ManifestProtocolMinor}; this CLI targets {compatibility.ExpectedProtocolMajor}.{compatibility.ExpectedProtocolMinor}.", cancellationToken);
             }
         }
 
@@ -403,7 +403,7 @@ internal sealed partial class CliApplication
                 "browser" => await _oauthClient.LoginWithAuthorizationCodeAsync(context, discovery, cancellationToken, openBrowser: !parseResult.GetValue(noBrowserOption)),
                 "device" => await _oauthClient.LoginWithDeviceCodeAsync(context, discovery, cancellationToken,
                     jsonQr ? 0 : TerminalQrCode.GetMaxWidth(parseResult.GetValue(qrOption)), jsonQr ? Console.Out : null),
-                _ => throw new CliException($"Unsupported grant type '{grantType}'.")
+                _ => throw new CliException($"Unsupported grant type '{grantType}'."),
             };
 
             await _credentialStore.SaveAsync(GetCredentialKey(context), tokenSet, cancellationToken);
@@ -890,7 +890,7 @@ internal sealed partial class CliApplication
                       }
                     }
                     """,
-                _ => throw new CliException($"Unsupported shell '{shell}'.")
+                _ => throw new CliException($"Unsupported shell '{shell}'."),
             };
 
             Console.Out.WriteLine(text);
@@ -1112,7 +1112,7 @@ internal sealed partial class CliApplication
                     throw new CliException("This operation is marked destructive. Re-run with --force to confirm.");
                 }
 
-                await Console.Error.WriteAsync($"Run {string.Join(' ', operation.CliMetadata.CommandGroup)} {operation.CliMetadata.Verb} on '{context.Name}' ({context.TenantUrl})? [y/N] ");
+                await Console.Error.WriteAsync($"Run {string.Join(' ', operation.CliMetadata.CommandGroup)} {operation.CliMetadata.Verb} on '{context.Name}' ({context.TenantUrl})? [y/N] ", cancellationToken);
                 var answer = await Console.In.ReadLineAsync(cancellationToken);
                 if (!string.Equals(answer, "y", StringComparison.OrdinalIgnoreCase) && !string.Equals(answer, "yes", StringComparison.OrdinalIgnoreCase))
                 {
@@ -1191,7 +1191,7 @@ internal sealed partial class CliApplication
             var response = await SendApiRequestAsync(context, operation.Method, routePath, query, headers, body, accessToken, cancellationToken, download, requestTimeout);
             if (showETagOption is not null && parseResult.GetValue(showETagOption) && response.ETag is not null)
             {
-                await Console.Error.WriteLineAsync($"ETag: {response.ETag}");
+                await Console.Error.WriteLineAsync($"ETag: {response.ETag}", CancellationToken.None);
             }
 
             var outputJson = secretOutput is not null ? await secretOutput.WriteAsync(response.Json, cancellationToken)
@@ -1668,7 +1668,8 @@ internal sealed partial class CliApplication
                     ? $"context '{context.Name}' has stored credentials, which they would replace"
                     : $"several contexts are saved and '{context.Name}' wasn't named";
             await Console.Error.WriteLineAsync(
-                $"Warning: {EnvironmentClientIdVariable} and {EnvironmentClientSecretVariable} were not used, because {reason}. To use them for this context, set {EnvironmentContextVariable}={context.Name}.");
+                $"Warning: {EnvironmentClientIdVariable} and {EnvironmentClientSecretVariable} were not used, because {reason}. To use them for this context, set {EnvironmentContextVariable}={context.Name}.",
+                cancellationToken);
         }
 
         return false;
@@ -2103,7 +2104,7 @@ internal sealed partial class CliApplication
         TextWriter promptWriter,
         CancellationToken cancellationToken)
     {
-        await promptWriter.WriteAsync($"Delete all {contextCount} saved context{(contextCount == 1 ? string.Empty : "s")} and stored credentials? [y/N] ");
+        await promptWriter.WriteAsync($"Delete all {contextCount} saved context{(contextCount == 1 ? string.Empty : "s")} and stored credentials? [y/N] ", cancellationToken);
         await promptWriter.FlushAsync(cancellationToken);
         var response = await input.ReadLineAsync(cancellationToken);
 

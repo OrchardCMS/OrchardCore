@@ -29,6 +29,22 @@ public class CompatibilityServiceTests
     }
 
     [Fact]
+    public void Evaluate_ManifestOfTheSameSources_AcceptsTheVersionOfTheCli()
+    {
+        var manifest = new RemoteManagementManifest
+        {
+            ProtocolMajorVersion = RemoteManagementConstants.ProtocolMajorVersion,
+            MinimumCliVersion = RemoteManagementConstants.MinimumCliVersion,
+            RecommendedCliVersion = RemoteManagementConstants.MinimumCliVersion,
+        };
+
+        var result = CompatibilityService.Evaluate(manifest);
+
+        Assert.True(result.MinimumVersionSatisfied);
+        Assert.True(result.RecommendedVersionSatisfied);
+    }
+
+    [Fact]
     public void Evaluate_WhenMinimumVersionIsHigher_ReturnsNegativeFlag()
     {
         var manifest = new RemoteManagementManifest

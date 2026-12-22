@@ -5,6 +5,14 @@ namespace OrchardCore.Cli.Tests;
 public class OpenApiCliParserTests
 {
     [Theory]
+    [InlineData("")]
+    [InlineData("<html><body>Sign in</body></html>")]
+    [InlineData("""{"paths":""")]
+    [InlineData("[]")]
+    public void Parse_MalformedDocument_ThrowsCliException(string document)
+        => Assert.Throws<CliException>(() => OpenApiCliParser.Parse(document));
+
+    [Theory]
     [InlineData("""{"type":"object","properties":{"apiKey":{"type":"string","writeOnly":true},"name":{"type":"string"}}}""", "apiKey", true)]
     [InlineData("""{"type":"object","properties":{"apiKey":{"$ref":"#/components/schemas/Secret"},"name":{"type":"string"}}}""", "apiKey", true)]
     [InlineData("""{"type":"object","properties":{"apiKey":{"$ref":"#/components/schemas/Plain","writeOnly":true},"name":{"type":"string"}}}""", "apiKey", true)]

@@ -325,7 +325,7 @@ This does not validate inline prose, option values, positional argument counts,
 JSON semantics, permissions, or entire workflows. Review those against source
 and API documentation, and run relevant functional smoke tests. Update both
 skill descriptions and body text when adding/removing capabilities; bump the
-plugin version and rebuild the archive. Recheck blind evaluations when a
+patch number of the plugin version, whose major and minor numbers follow Orchard Core, and rebuild the archive. Recheck blind evaluations when a
 workflow changes materially; syntax checks do not measure agent efficiency.
 
 ## Custom asset policy regression checks

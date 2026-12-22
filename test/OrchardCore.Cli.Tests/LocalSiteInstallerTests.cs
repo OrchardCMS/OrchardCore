@@ -36,7 +36,7 @@ public class LocalSiteInstallerTests
             .ToDictionary(source => source.Attribute("key")!.Value, source => source.Elements("package").Select(package => package.Attribute("pattern")!.Value).ToArray());
         Assert.Equal(["*", "OrchardCore.Translations.*"], mapping["nuget.org"]);
         Assert.Equal(
-            ["OrchardCore", "OrchardCore.*", "SafeMode", "TheAdmin", "TheAgencyTheme", "TheBlogTheme", "TheComingSoonTheme", "TheTheme", "OrchardCore.Translations.*"],
+            ["OrchardCore", "OrchardCore.*", "SafeMode", "TheAdmin", "TheAgencyTheme", "TheBlogTheme", "TheComingSoonTheme", "TheOldAdmin", "TheTheme", "OrchardCore.Translations.*"],
             mapping["OrchardCore"]);
         Assert.DoesNotContain("*", mapping["OrchardCore"]);
     }
@@ -105,7 +105,7 @@ public class LocalSiteInstallerTests
             ClientCredentials = credentials,
         };
         var environment = LocalSiteInstaller.CreateSetupEnvironment(options, "/setup");
-        const string prefix = "OrchardCore__OrchardCore_AutoSetup__Tenants__0__RemoteManagement";
+        const string prefix = "OrchardCore__AutoSetup__Tenants__0__RemoteManagement";
         Assert.Equal(enable, environment.ContainsKey(prefix + "ClientId"));
         Assert.Equal(enable, environment.ContainsKey(prefix + "ClientSecret"));
         var process = DotnetEnvironment.CreateStartInfo(["site.dll"], "unused", environment);
@@ -322,11 +322,11 @@ public class LocalSiteInstallerTests
         Assert.False(info.UseShellExecute);
         Assert.Equal("path with spaces/site.dll", info.ArgumentList[0]);
         Assert.DoesNotContain(options.Password, string.Join(' ', info.ArgumentList));
-        Assert.Equal(options.Password, info.Environment["OrchardCore__OrchardCore_AutoSetup__Tenants__0__AdminPassword"]);
-        Assert.Equal(options.ConnectionString, info.Environment["OrchardCore__OrchardCore_AutoSetup__Tenants__0__DatabaseConnectionString"]);
-        Assert.Equal("Default", info.Environment["OrchardCore__OrchardCore_AutoSetup__Tenants__0__ShellName"]);
+        Assert.Equal(options.Password, info.Environment["OrchardCore__AutoSetup__Tenants__0__AdminPassword"]);
+        Assert.Equal(options.ConnectionString, info.Environment["OrchardCore__AutoSetup__Tenants__0__DatabaseConnectionString"]);
+        Assert.Equal("Default", info.Environment["OrchardCore__AutoSetup__Tenants__0__ShellName"]);
         var normalRun = DotnetEnvironment.CreateStartInfo(["site.dll"], options.Directory, null);
-        Assert.DoesNotContain(normalRun.Environment.Keys, key => key.StartsWith("OrchardCore__OrchardCore_AutoSetup__", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(normalRun.Environment.Keys, key => key.StartsWith("OrchardCore__AutoSetup__", StringComparison.OrdinalIgnoreCase));
         Assert.Empty(Directory.GetFileSystemEntries(options.Directory));
     }
 
@@ -370,6 +370,20 @@ public class LocalSiteInstallerTests
         Assert.Contains("setup failed: [redacted]", output.ToString());
         Assert.DoesNotContain("a-secret", output.ToString());
         Assert.Equal(1, output.ToString().Split("setup failed").Length - 1);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task InstallLog_LineWrittenWithACancellationToken_IsKept(bool verbose)
+    {
+        using var output = new StringWriter();
+        using var log = new InstallProcessLog(output, verbose);
+
+        await log.WriteLineAsync("setup started", TestContext.Current.CancellationToken);
+        await log.WriteFailureAsync();
+
+        Assert.Single(output.ToString().Split(output.NewLine), line => line == "setup started");
     }
 
     [Fact]

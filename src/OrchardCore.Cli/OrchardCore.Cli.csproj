@@ -7,6 +7,10 @@
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- This project doesn't import OrchardCore.Commons.props, whose analyzers and localization targets don't suit a native
+         tool, so it reads the version from it. A tenant refuses a CLI older than its minimum version. -->
+    <VersionPrefix>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\OrchardCore.Build\OrchardCore.Commons.props')), '&lt;VersionPrefix&gt;(.+?)&lt;/VersionPrefix&gt;').Groups[1].Value)</VersionPrefix>
+    <VersionSuffix Condition="'$(VersionSuffix)' == ''">preview</VersionSuffix>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <!-- Tool packages are built per platform by the reusable native workflow. Keep ordinary

@@ -86,12 +86,12 @@ internal sealed partial class CliApplication
             {
                 if (hasErrors && CliUtilities.ParseOutputFormat(parseResult.GetValue(_outputOption)) == OutputFormat.Human)
                 {
-                    await Console.Error.WriteLineAsync(HumanErrorFormatter.Format("GraphQL returned errors.", JsonNode.Parse(result.GetRawText()), GetCorrelationId(response)));
+                    await Console.Error.WriteLineAsync(HumanErrorFormatter.Format("GraphQL returned errors.", JsonNode.Parse(result.GetRawText()), GetCorrelationId(response)), CancellationToken.None);
                     if (result.TryGetProperty("data", out var data) && data.ValueKind != JsonValueKind.Null)
                     {
                         await WriteOutputAsync(parseResult, data, cancellationToken);
                     }
-                    await Console.Error.WriteLineAsync("The response may contain partial data; check it before retrying a mutation.");
+                    await Console.Error.WriteLineAsync("The response may contain partial data; check it before retrying a mutation.", CancellationToken.None);
                     return 4;
                 }
 
@@ -100,7 +100,7 @@ internal sealed partial class CliApplication
                 await WriteOutputAsync(parseResult, result, cancellationToken);
                 if (hasErrors)
                 {
-                    await Console.Error.WriteLineAsync("GraphQL returned errors. The response may contain partial data; check it before retrying a mutation.");
+                    await Console.Error.WriteLineAsync("GraphQL returned errors. The response may contain partial data; check it before retrying a mutation.", CancellationToken.None);
                     return 4;
                 }
                 return 0;

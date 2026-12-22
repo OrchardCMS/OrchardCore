@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 
 spec = importlib.util.spec_from_file_location('prepare_packages', Path(__file__).with_name('prepare-packages.py'))
@@ -43,6 +44,11 @@ class PreparePackagesTests(unittest.TestCase):
         ordered = (self.output / 'publish-order.txt').read_text().splitlines()
         self.assertEqual(len(publisher.REQUIRED), len(ordered))
         self.assertEqual('OrchardCore.cli.' + VERSION + '.nupkg', Path(ordered[-1]).name)
+
+    def test_themes_match_the_packable_themes_of_the_repository(self):
+        themes = Path(__file__).resolve().parents[2] / 'src' / 'OrchardCore.Themes'
+        projects = sorted(project.stem for project in themes.glob('*/*.csproj') if '<IsPackable>false' not in project.read_text(encoding='utf-8-sig'))
+        self.assertEqual(sorted(publisher.THEMES.values()), projects)
 
     def remove_native(self):
         for path in self.source.glob('OrchardCore.cli*'):
@@ -133,7 +139,10 @@ class PreparePackagesTests(unittest.TestCase):
             publisher.prepare(self.source, self.output, VERSION)
 
     def test_separately_published_translation_dependency_is_allowed_at_pinned_version(self):
-        self.package('OrchardCore.Extra', dependency='OrchardCore.Translations.All', dependency_version='3.0.0')
+        central = Path(__file__).resolve().parents[2] / 'Directory.Packages.props'
+        pinned = next(item.attrib['Version'] for item in ET.parse(central).findall('.//{*}PackageVersion')
+                      if item.attrib.get('Include') == 'OrchardCore.Translations.All')
+        self.package('OrchardCore.Extra', dependency='OrchardCore.Translations.All', dependency_version=pinned)
         publisher.prepare(self.source, self.output, VERSION)
 
     def test_unexpected_translation_version_is_rejected(self):

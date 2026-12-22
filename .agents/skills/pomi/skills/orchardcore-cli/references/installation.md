@@ -8,7 +8,7 @@ Use `pomi install <directory>` to create a new standalone application **or initi
 SaaS host** and initialize its Default tenant. This static command needs no tenant context or
 login. It embeds this CLI build's `occms` template and uses matching Orchard
 dependency versions; no template download or version selection is needed.
-Run `pomi doctor` to check for the required stable .NET SDK (currently .NET 10).
+Run `pomi doctor` to check for the required .NET SDK (.NET 11).
 Dependencies still need a NuGet feed or populated package cache. Nuget.org is
 added by default; parent and user-level NuGet sources remain available. For
 official preview dependencies, use an inherited Cloudsmith configuration or

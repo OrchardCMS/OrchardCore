@@ -48,8 +48,12 @@ same skill files; run these commands inside Claude Code:
 /plugin install pomi@orchardcore
 ```
 
+These commands follow the `main` branch, for the previews. With a released version of Orchard
+Core, replace `main` by the tag of the release, for example `v4.0.0`, so the skills describe the
+commands of that version.
+
 See [compatibility.json](compatibility.json) for supported Pomi/server versions.
-The manifests hold the package version. Git marketplace installs select the
+The manifests hold the package version, whose major and minor numbers are the ones of Orchard Core. Git marketplace installs select the
 source revision; generated ZIPs also include `package-metadata.json` with the
 exact source commit and checksums.
 
@@ -57,6 +61,6 @@ exact source commit and checksums.
 
 This directory is the complete, directly installable plugin and the canonical
 source of the designer agent and all ten skills. Keep every sibling directory and reference together.
-Bump the version in both manifests when changing the shipped agent, skills, or assets, so
+Bump the patch number of the version in both manifests when changing the shipped agent, skills, or assets, so
 marketplace clients can detect updates. The documentation builder packages this
 directory; it does not generate an independent copy of the instructions.

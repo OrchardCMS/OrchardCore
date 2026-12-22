@@ -21,6 +21,8 @@ supported on x64 and Arm64. Use `dotnet tool update` to upgrade.
 
 Standalone archives and SHA-256 checksums are attached to
 [official releases](https://github.com/OrchardCMS/OrchardCore/releases).
+The executables aren't code signed. Verify the build provenance of an archive with
+`gh attestation verify <downloaded-archive> --repo OrchardCMS/OrchardCore`.
 Main CI also builds and verifies all six platforms and retains `pomi-<rid>`
 and `pomi-tool-<rid>` artifacts for 30 days. Those artifacts validate development
 changes; native tools are published to the package registry only for releases.
@@ -41,7 +43,7 @@ For local HTTPS, prepare the certificate with `dotnet dev-certs https --trust`.
 Multiple listen addresses use a quoted list, for example
 `--urls "https://localhost:5001;http://localhost:5000"`.
 Omit `--run` to stop after setup. Local installation requires the matching
-.NET SDK (currently .NET 10); `pomi doctor` reports whether it is available.
+.NET SDK (.NET 11); `pomi doctor` reports whether it is available.
 The template is embedded; restoring the site's dependencies still requires
 NuGet access or a populated package cache. Nuget.org is added by default, and
 parent/user NuGet sources remain available. For official preview dependencies,

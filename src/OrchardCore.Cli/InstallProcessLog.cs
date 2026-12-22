@@ -51,6 +51,12 @@ internal sealed class InstallProcessLog : TextWriter
         return Task.CompletedTask;
     }
 
+    // The overloads that take a cancellation token write through this method.
+    public override Task WriteLineAsync(ReadOnlyMemory<char> buffer, CancellationToken cancellationToken = default)
+        => cancellationToken.IsCancellationRequested
+            ? Task.FromCanceled(cancellationToken)
+            : WriteLineAsync(buffer.ToString());
+
     // Called only after the child process and both output readers have stopped.
     public async Task WriteFailureAsync()
     {

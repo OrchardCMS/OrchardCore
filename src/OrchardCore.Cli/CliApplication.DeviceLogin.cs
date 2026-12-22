@@ -121,10 +121,10 @@ internal sealed partial class CliApplication
         await WriteOutputAsync(parseResult, CliUtilities.ToJsonElement(output), cancellationToken);
         if (format == OutputFormat.Human)
         {
-            await Console.Out.WriteLineAsync($"\nTo complete sign-in: pomi login device wait {session.SessionId}");
+            await Console.Out.WriteLineAsync($"\nTo complete sign-in: pomi login device wait {session.SessionId}", CancellationToken.None);
             if (TerminalQrCode.Render(session.VerificationUri, TerminalQrCode.GetMaxWidth(qr)) is { } image)
             {
-                await Console.Error.WriteAsync(image);
+                await Console.Error.WriteAsync(image, CancellationToken.None);
             }
         }
         return 0;

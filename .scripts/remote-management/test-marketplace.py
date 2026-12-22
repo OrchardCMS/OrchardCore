@@ -28,6 +28,8 @@ manifest = json.loads((source / '.codex-plugin/plugin.json').read_text())
 claude = json.loads((source / '.claude-plugin/plugin.json').read_text())
 assert manifest['name'] == claude['name'] == source.name == 'pomi'
 assert manifest['version'] == claude['version']
+product = re.search(r'<VersionPrefix>([^<]+)</VersionPrefix>', (REPO / 'src/OrchardCore.Build/OrchardCore.Commons.props').read_text(encoding='utf-8-sig')).group(1)
+assert manifest['version'].split('.')[:2] == product.split('.')[:2], f"The plugin is version {manifest['version']} but Orchard Core is {product}: align their major and minor numbers"
 assert manifest['skills'] == './skills/'
 agents = list(source.glob('agents/*.agent.md'))
 assert [path.name for path in agents] == ['pomi.agent.md'], 'Ship one canonical designer agent'
