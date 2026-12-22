@@ -59,7 +59,7 @@
         @if (!Model.IsJobRegistered)
         {
             <div class="alert alert-warning" role="alert">
-                @T["The job of this run is not available, such as when its feature is disabled. A run that didn't start waits for it."]
+                @T["The job of this run is not available, such as when its feature is disabled. A run that didn't start waits for it, and fails a day after it was due."]
             </div>
         }
 

@@ -15,12 +15,16 @@ public sealed class JobRunTracker : IDisposable
     public JobRunTracker(IHostApplicationLifetime applicationLifetime)
     {
         _stopping = CancellationTokenSource.CreateLinkedTokenSource(applicationLifetime.ApplicationStopping);
+
+        // Kept, as the source can't be asked for its token once it is disposed, which is when the runs that still wait
+        // on this server look at it.
+        Stopping = _stopping.Token;
     }
 
     /// <summary>
     /// Gets the token that is cancelled when the tenant is released or the application stops.
     /// </summary>
-    public CancellationToken Stopping => _stopping.Token;
+    public CancellationToken Stopping { get; }
 
     /// <summary>
     /// Gets the number of runs executing on this server.
@@ -34,7 +38,7 @@ public sealed class JobRunTracker : IDisposable
     /// <returns>The cancellation source of the run.</returns>
     public CancellationTokenSource Start(string runId)
     {
-        var source = CancellationTokenSource.CreateLinkedTokenSource(_stopping.Token);
+        var source = CancellationTokenSource.CreateLinkedTokenSource(Stopping);
         _runs[runId] = source;
 
         return source;

@@ -152,7 +152,7 @@ The name of a task is the full name of its type, as returned by the `GetTaskName
 When a feature doesn't work without its background task, set `IsRequired` in the `[BackgroundTask]` attribute of the task. The task then always runs with the settings of its attribute: it can't be disabled in the admin, nor its settings changed, and the settings that were saved before are ignored. It can still be run on demand.
 
 ```csharp
-[BackgroundTask(Title = "Jobs", Schedule = "* * * * *", IsRequired = true)]
+[BackgroundTask(Schedule = "* * * * *", IsRequired = true)]
 public sealed class JobsBackgroundTask : IBackgroundTask
 ```
 

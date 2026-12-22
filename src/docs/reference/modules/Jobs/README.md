@@ -286,6 +286,8 @@ public sealed class NewsletterJobRunHandler : IJobRunHandler
 services.AddScoped<IJobRunHandler, NewsletterJobRunHandler>();
 ```
 
+A handler is called once, after the end of the run is saved, by the server that saved it. If that server stops in between, the handler isn't called, and a handler that throws isn't called again. When what it does can't be missed, or can fail and has to be tried again, make it queue a run of a job that does it, and check what is left to do on a schedule.
+
 ## Workflows
 
 With the [Workflows](../Workflows/README.md) feature:

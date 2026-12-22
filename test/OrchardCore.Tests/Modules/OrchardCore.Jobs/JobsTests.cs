@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Hosting;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.BackgroundTasks;
@@ -659,6 +660,22 @@ public sealed class JobsTests
         Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
         Assert.Equal(string.Empty, TestJob.GetState(key).UserName);
         Assert.Contains(run.Log, entry => entry.Message.Contains("executes without a user", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Stopping_TrackerThatIsDisposed_IsCanceled()
+    {
+        // Arrange
+        var lifetime = new Mock<IHostApplicationLifetime>();
+        var tracker = new JobRunTracker(lifetime.Object);
+        var stopping = tracker.Stopping;
+
+        // Act
+        tracker.Dispose();
+
+        // Assert: the runs that still wait on the server read the token after the tenant is released.
+        Assert.True(stopping.IsCancellationRequested);
+        Assert.True(tracker.Stopping.IsCancellationRequested);
     }
 
     [Fact]

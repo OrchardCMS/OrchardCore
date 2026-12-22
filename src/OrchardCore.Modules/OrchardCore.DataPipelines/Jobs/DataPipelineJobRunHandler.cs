@@ -41,16 +41,24 @@ public sealed class DataPipelineJobRunHandler : IJobRunHandler
             return;
         }
 
-        var cancelled = jobRun.Status == JobRunStatus.Canceled;
-
-        run.Status = cancelled ? DataPipelineRunStatus.Cancelled : DataPipelineRunStatus.Failed;
-        run.CompletedUtc = _clock.UtcNow;
-        run.Error = cancelled
-            ? (run.StartedUtc is null ? "The run was cancelled before it started." : "The run was cancelled.")
-            : jobRun.Error ?? "The run stopped unexpectedly, such as when the site restarted.";
+        RecordEnd(run, jobRun, _clock.UtcNow);
 
         await _session.SaveAsync(run);
 
         DataPipelineRunNotifications.NotifyAfterCommit(run);
+    }
+
+    /// <summary>
+    /// Records how the job run of a run that didn't record its own end ended.
+    /// </summary>
+    internal static void RecordEnd(DataPipelineRun run, JobRun jobRun, DateTime now)
+    {
+        var cancelled = jobRun.Status == JobRunStatus.Canceled;
+
+        run.Status = cancelled ? DataPipelineRunStatus.Cancelled : DataPipelineRunStatus.Failed;
+        run.CompletedUtc = now;
+        run.Error = cancelled
+            ? (run.StartedUtc is null ? "The run was cancelled before it started." : "The run was cancelled.")
+            : jobRun.Error ?? "The run stopped unexpectedly, such as when the site restarted.";
     }
 }

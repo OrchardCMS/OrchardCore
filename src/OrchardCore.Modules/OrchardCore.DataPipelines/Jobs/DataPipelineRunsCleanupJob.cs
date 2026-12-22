@@ -56,11 +56,22 @@ public sealed class DataPipelineRunsCleanupJob : IJob
             .ListAsync(cancellationToken);
 
         var requeued = 0;
+        var ended = 0;
 
         foreach (var run in queued)
         {
-            if (!string.IsNullOrEmpty(run.JobRunId) && await _jobManager.GetAsync(run.JobRunId) is not null)
+            if (!string.IsNullOrEmpty(run.JobRunId) && await _jobManager.GetAsync(run.JobRunId) is { } jobRun)
             {
+                // Its job run ended without telling it, such as while the feature was disabled. One that just ended is
+                // still being recorded.
+                if (jobRun.CompletedUtc < queuedBefore)
+                {
+                    DataPipelineJobRunHandler.RecordEnd(run, jobRun, now);
+                    await _session.SaveAsync(run, cancellationToken: cancellationToken);
+                    DataPipelineRunNotifications.NotifyAfterCommit(run);
+                    ended++;
+                }
+
                 continue;
             }
 
@@ -97,6 +108,11 @@ public sealed class DataPipelineRunsCleanupJob : IJob
         if (failed > 0)
         {
             context.LogWarning($"{failed} runs that stopped reporting their progress were marked as failed.");
+        }
+
+        if (ended > 0)
+        {
+            context.LogWarning($"{ended} queued runs whose job had ended were marked as ended.");
         }
 
         if (requeued > 0)

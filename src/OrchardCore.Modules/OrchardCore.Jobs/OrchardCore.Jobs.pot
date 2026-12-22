@@ -564,7 +564,7 @@ msgstr ""
 
 #: Views/JobRun/Details.cshtml
 msgctxt "OrchardCore.Jobs.Views.JobRun.Details"
-msgid "The job of this run is not available, such as when its feature is disabled. A run that didn't start waits for it."
+msgid "The job of this run is not available, such as when its feature is disabled. A run that didn't start waits for it, and fails a day after it was due."
 msgstr ""
 
 #: Views/JobRun/Details.cshtml
