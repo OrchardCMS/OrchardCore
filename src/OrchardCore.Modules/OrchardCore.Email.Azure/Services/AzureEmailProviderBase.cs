@@ -125,7 +125,7 @@ public abstract class AzureEmailProviderBase<TOptions> : IEmailProvider
 
         if (_logger.IsEnabled(LogLevel.Debug))
         {
-            _logger.LogDebug("Attempting to send email to {Email}.", message.To);
+            _logger.LogDebug("Attempting to send an email using Azure Communication Service.");
         }
 
         if (!string.IsNullOrWhiteSpace(senderAddress))

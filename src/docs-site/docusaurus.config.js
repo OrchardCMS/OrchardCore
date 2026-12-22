@@ -233,7 +233,7 @@ const config = {
         items: [
           {type: 'docSidebar', sidebarId: 'userManual', label: 'User manual', position: 'left'},
           {type: 'docSidebar', sidebarId: 'technicalManual', label: 'Technical manual', position: 'left'},
-          {href: GALLERY, label: 'Gallery', position: 'left'},
+          {href: GALLERY, label: 'Community extensions', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right', dropdownActiveClassDisabled: true},
           {type: 'search', position: 'right'},
           {href: REPOSITORY, position: 'right', className: 'oc-navbar-github', 'aria-label': 'Orchard Core on GitHub'},
@@ -263,7 +263,7 @@ const config = {
             title: 'Orchard Core',
             items: [
               {label: 'Website', href: 'https://orchardcore.net/'},
-              {label: 'Gallery', href: GALLERY},
+              {label: 'Community extensions', href: GALLERY},
               {label: 'Showcase', href: 'https://showorchard.com/'},
             ],
           },

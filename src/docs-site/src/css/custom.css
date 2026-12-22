@@ -328,8 +328,22 @@
 }
 
 /* Make room for the tabs on laptop screens: the logo stands alone. */
-@media (min-width: 997px) and (max-width: 1240px) {
+@media (min-width: 997px) and (max-width: 1270px) {
   .navbar__inner .navbar__title {
+    display: none;
+  }
+
+  .navbar__inner .navbar__brand {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 1100px) {
+  .navbar__inner .navbar__search-input {
+    width: 8rem;
+  }
+
+  .navbar__inner [class*='searchHintContainer'] {
     display: none;
   }
 }
