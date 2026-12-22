@@ -33,6 +33,9 @@
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <InvariantGlobalization>true</InvariantGlobalization>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <!-- With Xcode 15 and 16, the SDK uses the classic linker of Apple, which rejects an unaligned pointer in the static
+         libraries of .NET 11 for Intel Macs. -->
+    <UseLdClassicXCodeLinker Condition="'$(RuntimeIdentifier)' == 'osx-x64'">false</UseLdClassicXCodeLinker>
   </PropertyGroup>
 
   <ItemGroup>
@@ -64,6 +67,18 @@
                       LogicalName="OccmsTemplate/%(RecursiveDir)%(Filename)%(Extension)"
                       WithCulture="false" />
   </ItemGroup>
+
+  <!-- The SDK packs the tool installer with the native packages it can build on the current machine, which can include
+       another platform than the restored one. Pack the platform given by 'RuntimeIdentifiers', which is also restored. -->
+  <Target Name="SelectToolPackageRuntimeIdentifiers"
+          BeforeTargets="ComputeToolPackageRuntimeIdentifiersToPack"
+          Condition="'$(PackAsTool)' == 'true' And '$(RuntimeIdentifier)' == ''">
+    <Error Condition="'$(RuntimeIdentifiers)' == ''"
+           Text="Set the platform to pack, such as '-p:RuntimeIdentifiers=linux-x64'. It must be one that this machine can build." />
+    <ItemGroup>
+      <ToolPackageRuntimeIdentifiersToPack Include="$(RuntimeIdentifiers)" />
+    </ItemGroup>
+  </Target>
 
   <Import Project="..\OrchardCore.Build\OrchardCore.Commons.targets" />
 

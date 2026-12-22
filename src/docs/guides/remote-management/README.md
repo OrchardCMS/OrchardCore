@@ -96,16 +96,15 @@ For development without native compilation, use
 To create installable NativeAOT tool packages on your own computer:
 
 ```bash
-dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -o artifacts/tool
-dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -r osx-arm64 -o artifacts/tool
-dotnet tool install --tool-path ./artifacts/bin OrchardCore.Cli --add-source ./artifacts/tool --version 1.0.0
+dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -p:RuntimeIdentifiers=osx-arm64 -o artifacts/tool
+dotnet tool install --tool-path ./artifacts/bin OrchardCore.Cli --add-source ./artifacts/tool --prerelease
 ./artifacts/bin/pomi --version
 ```
 
-Replace the runtime identifier for your platform. The first pack command
-creates the installer package; the second builds the native implementation
-on the matching operating system. Use the same `-p:Version=<version>` on both
-pack commands when assigning a different package version. See the
+Replace the runtime identifier for your platform. The pack command creates the
+installer package and the native implementation of that platform, so run it on
+the matching operating system. Add `-p:Version=<version>` to assign a different
+package version. See the
 [.NET NativeAOT tool packaging documentation](https://learn.microsoft.com/en-us/dotnet/core/tools/rid-specific-tools)
 for details.
 

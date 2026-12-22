@@ -198,17 +198,17 @@ Runner labels follow the
 
 Tool packing is opt-in with `-p:PackAsTool=true`. Ordinary solution packing
 excludes the CLI because its installer package must not be published before
-all six native implementation packages exist. The .NET 10 SDK uses
-`ToolPackageRuntimeIdentifiers` to create the installer package; packing for
-one RID creates only that platform's NativeAOT implementation.
+all six native implementation packages exist. The .NET SDK uses
+`ToolPackageRuntimeIdentifiers` to create the installer package, and the project
+packs the NativeAOT implementation of the platform given by `RuntimeIdentifiers`
+with it.
 
 ```bash
-dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -p:Version=1.0.0-ci.1.1 -o artifacts/tool
-dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -p:Version=1.0.0-ci.1.1 -r osx-arm64 -o artifacts/tool
+dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -p:Version=1.0.0-ci.1.1 -p:RuntimeIdentifiers=osx-arm64 -o artifacts/tool
 python3 .scripts/remote-management/tool-smoke.py artifacts/tool osx-arm64 1.0.0-ci.1.1
 ```
 
-Run the RID-specific command on the matching OS. Keep the package version
+Run the command on the matching OS. Keep the package version
 identical across all builds. If publishing to a feed later, publish all six
 implementation packages first and the installer package last.
 

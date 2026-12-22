@@ -88,10 +88,9 @@ jobs:
           $python = if ($IsWindows) { 'python' } else { 'python3' }
           & $python .scripts/remote-management/device-qr-native-smoke.py (Join-Path artifacts/native $(if ($IsWindows) { 'pomi.exe' } else { 'pomi' }))
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Pack tool installer
-        run: dotnet pack src/OrchardCore.Cli -c Release -p:PackAsTool=true -p:Version=${{ env.CLI_PACKAGE_VERSION }} -p:RepositoryUrl=https://github.com/OrchardCMS/OrchardCore -p:RepositoryCommit=${{ github.sha }} -p:TreatWarningsAsErrors=true -o artifacts/tool
-      - name: Pack NativeAOT tool implementation
-        run: dotnet pack src/OrchardCore.Cli -c Release -r ${{ matrix.rid }} -p:PackAsTool=true -p:Version=${{ env.CLI_PACKAGE_VERSION }} -p:RepositoryUrl=https://github.com/OrchardCMS/OrchardCore -p:RepositoryCommit=${{ github.sha }} -p:TreatWarningsAsErrors=true -o artifacts/tool
+      # The project packs the platform given by RuntimeIdentifiers with the installer package.
+      - name: Pack tool installer and NativeAOT implementation
+        run: dotnet pack src/OrchardCore.Cli -c Release -p:RuntimeIdentifiers=${{ matrix.rid }} -p:PackAsTool=true -p:Version=${{ env.CLI_PACKAGE_VERSION }} -p:RepositoryUrl=https://github.com/OrchardCMS/OrchardCore -p:RepositoryCommit=${{ github.sha }} -p:TreatWarningsAsErrors=true -o artifacts/tool
       - name: Verify tool installation and native execution
         shell: pwsh
         run: |
