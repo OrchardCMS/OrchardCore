@@ -25,6 +25,9 @@ const ALIASES = {
 
 const aliasesOf = (version) => [...(version === releases[0] ? [version] : []), ...(ALIASES[version] ?? [])];
 
+/** The folders of the site a version is served from: its own, and those of its other addresses. */
+export const foldersOf = (version) => [pathOf(version), ...aliasesOf(version)].map((folder) => `${DOCS_BASE}/${folder}`);
+
 /** The `versions` option of the docs plugin. */
 export const versionOptions = Object.fromEntries([
   ['current', {label: 'Latest (preview)', path: 'latest', banner: 'none'}],

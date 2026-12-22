@@ -2,13 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
-import {DOCS_DIR, listFiles, locate} from './plugins/docs-files.mjs';
+import {DOCS_DIR, SITE_DIR, listFiles, locate} from './plugins/docs-files.mjs';
 import {readHistory} from './plugins/git-authors.mjs';
 import rehypeContributors from './plugins/rehype-contributors.mjs';
 import remarkHeadingIds from './plugins/remark-heading-ids.mjs';
 import remarkManuals from './plugins/remark-manuals.mjs';
 import remarkTabs from './plugins/remark-tabs.mjs';
-import {DOCS_BASE, aliasesOfUrl, movedPages, pathOf, releases, versionOptions} from './versions.config.mjs';
+import {DOCS_BASE, aliasesOfUrl, foldersOf, movedPages, pathOf, releases, versionOptions} from './versions.config.mjs';
 
 const ASSETS = /\.(ai|gif|html|jpe?g|pdf|png|stl|svg|ttf|txt|webp|yml|3mf)$/i;
 const REPOSITORY = 'https://github.com/OrchardCMS/OrchardCore';
@@ -139,18 +139,21 @@ const config = {
         createRedirects: aliasesOfUrl,
       }),
     ],
-    // The images and downloads of the current docs keep their own addresses too, for the sites that link to them, next to
+    // The images and downloads of every version keep their own addresses too, for the sites that link to them, next to
     // the copies with a hash in their name that the pages use. llms.txt is also served at the root, where tools look for it.
     function filesPlugin() {
       return {
         name: 'orchardcore-docs-files',
         async postBuild({outDir}) {
-          const target = path.join(outDir, ...latest.split('/'));
+          for (const version of versions) {
+            const source = version === 'current' ? DOCS_DIR : path.join(SITE_DIR, 'versioned_docs', `version-${version}`);
+            const files = listFiles(source).filter((file) => ASSETS.test(file));
 
-          for (const file of listFiles(DOCS_DIR)) {
-            if (ASSETS.test(file)) {
-              await fs.promises.mkdir(path.dirname(path.join(target, file)), {recursive: true});
-              await fs.promises.copyFile(path.join(DOCS_DIR, file), path.join(target, file));
+            for (const target of foldersOf(version).map((folder) => path.join(outDir, folder))) {
+              for (const file of files) {
+                await fs.promises.mkdir(path.dirname(path.join(target, file)), {recursive: true});
+                await fs.promises.copyFile(path.join(source, file), path.join(target, file));
+              }
             }
           }
 
