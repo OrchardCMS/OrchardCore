@@ -140,13 +140,20 @@ internal sealed class UITranslationsManager : IUITranslationsManager
                 throw new ArgumentException("Supply every required plural form, or remove the entire override.", nameof(translations));
             }
 
-            if (resource.Metadata.Any(metadata => metadata.StartsWith("#,", StringComparison.Ordinal) && metadata.Contains("csharp-format", StringComparison.Ordinal)))
+            // Localizers format every string that is a valid format, even without arguments (e.g. HTML localizers).
+            var keyArgumentCount = GetArgumentCount(resource.Key);
+            var pluralArgumentCount = resource.Plural == null ? 0 : GetArgumentCount(resource.Plural);
+            if (keyArgumentCount != null && pluralArgumentCount != null)
             {
-                var argumentCount = Math.Max(CompositeFormat.Parse(resource.Key).MinimumArgumentCount,
-                    resource.Plural == null ? 0 : CompositeFormat.Parse(resource.Plural).MinimumArgumentCount);
+                var argumentCount = Math.Max(keyArgumentCount.Value, pluralArgumentCount.Value);
                 foreach (var value in update.Values)
                 {
-                    if (CompositeFormat.Parse(value).MinimumArgumentCount > argumentCount)
+                    if (GetArgumentCount(value) is not { } valueArgumentCount)
+                    {
+                        throw new ArgumentException("The translation is not a valid format string. Escape braces as '{{' and '}}'.", nameof(translations));
+                    }
+
+                    if (valueArgumentCount > argumentCount)
                     {
                         throw new ArgumentException("The translation references a format argument not present in the source.", nameof(translations));
                     }
@@ -207,6 +214,18 @@ internal sealed class UITranslationsManager : IUITranslationsManager
     private static IUITranslationsFormat GetFormat(string format)
         => _formats.FirstOrDefault(value => string.Equals(value.Extension, format, StringComparison.OrdinalIgnoreCase))
             ?? throw new ArgumentException("The file format is not supported.", nameof(format));
+
+    private static int? GetArgumentCount(string format)
+    {
+        try
+        {
+            return CompositeFormat.Parse(format).MinimumArgumentCount;
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
+    }
 
     private async Task<string> ValidateCultureAsync(string culture)
     {

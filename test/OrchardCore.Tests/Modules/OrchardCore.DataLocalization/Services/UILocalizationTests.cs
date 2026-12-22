@@ -300,22 +300,24 @@ public sealed class UILocalizationTests
     }
 
     [Theory]
-    [InlineData("{0} only", true)]
-    [InlineData("{1} invalid", false)]
-    [InlineData("{", false)]
-    public async Task UpdateAsync_CompositeFormat_ValidatesArguments(string value, bool valid)
+    [InlineData("{0} item", "{0} only", true)]
+    [InlineData("{0} item", "{1} invalid", false)]
+    [InlineData("{0} item", "{", false)]
+    [InlineData("Hello", "{{Bonjour}}", true)]
+    [InlineData("Hello", "{0}", false)]
+    [InlineData("Hello", "Bonjour {", false)]
+    [InlineData("Literal {", "Littéral {", true)]
+    public async Task UpdateAsync_CompositeFormat_ValidatesArguments(string key, string value, bool valid)
     {
         var (manager, documents) = CreateManager();
         documents.Setup(document => document.GetOrCreateMutableAsync(null)).ReturnsAsync(new UITranslationsDocument());
-        var translation = new UITranslation { Context = "Context", Key = "{0} item", Plural = "{0} items", Values = [value, value, value] };
+        var translation = key == "{0} item"
+            ? new UITranslation { Context = "Context", Key = key, Plural = "{0} items", Values = [value, value, value] }
+            : Singular(key: key, value: value);
         if (valid)
         {
             await manager.UpdateAsync("fr", [translation]);
             documents.Verify(document => document.UpdateAsync(It.IsAny<UITranslationsDocument>(), null), Times.Once);
-        }
-        else if (value == "{")
-        {
-            await Assert.ThrowsAsync<FormatException>(() => manager.UpdateAsync("fr", [translation]));
         }
         else
         {
@@ -335,6 +337,7 @@ public sealed class UILocalizationTests
     {
         var singular = new UILocalizationResource { Context = "Context", Key = "Hello" };
         var plural = new UILocalizationResource { Context = "Context", Key = "{0} item", Plural = "{0} items" };
+        var literal = new UILocalizationResource { Context = "Context", Key = "Literal {" };
         plural.Metadata.Add("#, csharp-format");
         var localization = new Mock<ILocalizationService>();
         localization.Setup(value => value.GetSupportedCulturesAsync()).ReturnsAsync(["fr", "ja", "ar", "ru"]);
@@ -344,6 +347,6 @@ public sealed class UILocalizationTests
         overrideProvider.Setup(value => value.ApplyTranslations(It.IsAny<CultureDictionary>()))
             .Returns<CultureDictionary>(dictionary => provider.ApplyTranslations(dictionary, overrides ?? new UITranslationsDocument()));
         var localizationManager = new LocalizationManager([new DefaultPluralRuleProvider()], translationProviders, new MemoryCache(new MemoryCacheOptions()), [overrideProvider.Object]);
-        return (new UITranslationsManager(documents.Object, new UILocalizationCatalog([singular, plural]), localization.Object, localizationManager, provider), documents);
+        return (new UITranslationsManager(documents.Object, new UILocalizationCatalog([singular, plural, literal]), localization.Object, localizationManager, provider), documents);
     }
 }

@@ -88,6 +88,9 @@ entry removes its override. All entries are validated before any changes are sto
 unknown identifiers/contexts, mismatched plural sources, duplicate entries, fuzzy entries,
 malformed fields, invalid format strings and incomplete plural translations reject the
 entire import. Imports are limited to 2 MB.
+When the source text is a valid format string, every translation must be one too, using only
+the placeholders of the source, because localizers format it even without arguments: escape
+literal braces as `{{` and `}}`. The same validation applies to the editor.
 **Actions → Import overrides…** opens a dialog to select the PO file.
 Import uses the same editor's notifications and reloads the selected culture in place after
 success; pending edits prompt before import. Export is unavailable while there are unsaved
