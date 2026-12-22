@@ -12,7 +12,7 @@ public class QueriesIndexViewModel
     /// </summary>
     public IList<Query> Queries { get; set; }
     public ContentOptions Options { get; set; } = new ContentOptions();
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
     public IEnumerable<string> QuerySourceNames { get; set; }
 
     /// <summary>
@@ -25,7 +25,7 @@ public class QueryEntry
 {
     public Query Query { get; set; }
     public bool IsChecked { get; set; }
-    public IShape Shape { get; set; }
+    public Shape Shape { get; set; }
 }
 
 public class ContentOptions

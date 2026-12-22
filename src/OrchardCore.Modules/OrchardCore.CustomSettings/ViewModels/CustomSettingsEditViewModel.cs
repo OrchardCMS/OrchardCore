@@ -1,6 +1,8 @@
+using OrchardCore.DisplayManagement;
+
 namespace OrchardCore.CustomSettings.ViewModels;
 
 public class CustomSettingsEditViewModel
 {
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 }

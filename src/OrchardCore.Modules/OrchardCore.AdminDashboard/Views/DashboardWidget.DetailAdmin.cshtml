@@ -1,36 +1,36 @@
-<div class="card h-100 @string.Join(' ', Model.Classes.ToArray())">
-    @if (Model.Header != null || Model.Leading != null || Model.ActionsMenu != null)
+<div class="card h-100 @string.Join(' ', Shape.Classes.ToArray())">
+    @if (HasZone("Header") || HasZone("Leading") || HasZone("ActionsMenu"))
     {
         <div class="card-header">
-            @await DisplayAsync(Model.Leading)
-            @await DisplayAsync(Model.Header)
-            @if (Model.ActionsMenu != null)
+            @await DisplayZoneAsync("Leading")
+            @await DisplayZoneAsync("Header")
+            @if (HasZone("ActionsMenu"))
             {
                 <div class="btn-group float-end" title="@Localize(CommonLocalizationSources.Actions)">
                     <button type="button" class="btn btn-sm " data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="fa-solid fa-ellipsis-v" aria-hidden="true"></i>
                     </button>
                     <div class="actions-menu dropdown-menu">
-                        @await DisplayAsync(Model.ActionsMenu)
+                        @await DisplayZoneAsync("ActionsMenu")
                     </div>
                 </div>
             }
         </div>
     }
     <div class="dashboard-body-container card-body p-0 h-100">
-        @if (Model.Tags != null || Model.Meta != null)
+        @if (HasZone("Tags") || HasZone("Meta"))
         {
             <div class="dashboard-meta">
-                @await DisplayAsync(Model.Meta)
-                @await DisplayAsync(Model.Tags)
+                @await DisplayZoneAsync("Meta")
+                @await DisplayZoneAsync("Tags")
             </div>
         }
-        @await DisplayAsync(Model.Content)
+        @await DisplayZoneAsync("Content")
     </div>
-    @if (Model.Footer != null)
+    @if (HasZone("Footer"))
     {
         <div class="card-footer">
-            @await DisplayAsync(Model.Footer)
+            @await DisplayZoneAsync("Footer")
         </div>
     }
 </div>

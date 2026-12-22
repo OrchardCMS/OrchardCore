@@ -1,11 +1,11 @@
-@model ShapeViewModel<ContentDeploymentStep>
+@model ContentDeploymentStep
 @using OrchardCore.ContentTypes
 @using OrchardCore.Localization.Data
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
 @inject IDataLocalizer D
 
 @{
-    var contentTypes = Model.Value.ContentTypes;
+    var contentTypes = Model.ContentTypes;
 }
 
 <h5>@T["Content"]</h5>

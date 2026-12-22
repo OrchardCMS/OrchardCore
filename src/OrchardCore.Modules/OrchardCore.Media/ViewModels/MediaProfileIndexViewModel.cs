@@ -9,7 +9,7 @@ namespace OrchardCore.Media.ViewModels;
 public class MediaProfileIndexViewModel
 {
     public IList<MediaProfileEntry> MediaProfiles { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the profiles, the toolbar and the pager in the configured layout.

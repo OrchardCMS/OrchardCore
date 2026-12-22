@@ -7,7 +7,6 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Localization;
@@ -32,7 +31,6 @@ public sealed class MediaProfilesController : Controller
     private readonly MediaOptions _mediaOptions;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<MediaProfileViewModel> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
@@ -45,7 +43,6 @@ public sealed class MediaProfilesController : Controller
         IOptions<MediaOptions> mediaOptions,
         IOptions<PagerOptions> pagerOptions,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         IDisplayManager<MediaProfileViewModel> displayManager,
         IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<MediaProfilesController> stringLocalizer,
@@ -59,7 +56,6 @@ public sealed class MediaProfilesController : Controller
         _mediaOptions = mediaOptions.Value;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _displayManager = displayManager;
         _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
@@ -101,7 +97,7 @@ public sealed class MediaProfilesController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new MediaProfileIndexViewModel
         {

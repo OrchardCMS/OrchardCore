@@ -20,7 +20,7 @@ public class CreateSitemapIndexViewModel
     /// Gets or sets the editor of the sitemap index, built by the display drivers of <see cref="CreateSitemapIndexViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }
 
 public class ContainableSitemapEntryViewModel

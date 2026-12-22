@@ -1,51 +1,29 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Utilities;
 
 namespace OrchardCore.Taxonomies;
 
 internal static class TermAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<TermPartAlternatesCacheKey, string[]> s_termPartCache = new();
-    private static readonly ConcurrentDictionary<TermAlternatesCacheKey, string[]> s_termCache = new();
+    private static readonly AlternateCache<(string ContentType, string DisplayType)> s_termPart = new(static key =>
+    [
+        $"TermPart_{key.DisplayType}",
+        $"{key.ContentType}__TermPart",
+        $"{key.ContentType}_{key.DisplayType}__TermPart",
+    ]);
 
-    public static string[] GetTermPartAlternates(string contentType, string displayType)
-    {
-        var key = new TermPartAlternatesCacheKey(contentType ?? string.Empty, displayType ?? string.Empty);
-
-        return s_termPartCache.GetOrAdd(key, static k =>
-        [
-            $"TermPart_{k.DisplayType}",
-            $"{k.ContentType}__TermPart",
-            $"{k.ContentType}_{k.DisplayType}__TermPart",
-        ]);
-    }
-
-    public static string[] GetTermAlternates(string differentiator, string termContentType)
-    {
-        var key = new TermAlternatesCacheKey(differentiator ?? string.Empty, termContentType ?? string.Empty);
-
-        return s_termCache.GetOrAdd(key, static k =>
-        {
-            var encodedContentType = k.TermContentType.EncodeAlternateElement();
-
-            if (string.IsNullOrEmpty(k.Differentiator))
-            {
-                return ["Term__" + encodedContentType];
-            }
-
-            return
+    private static readonly AlternateCache<(string Differentiator, string ContentType)> s_term = new(static key =>
+        key.Differentiator.Length == 0
+            ? ["Term__" + key.ContentType.EncodeAlternateElement()]
+            :
             [
-                "Term__" + k.Differentiator,
-                "Term__" + encodedContentType,
-            ];
-        });
-    }
+                "Term__" + key.Differentiator,
+                "Term__" + key.ContentType.EncodeAlternateElement(),
+            ]);
 
-    private readonly record struct TermPartAlternatesCacheKey(
-        string ContentType,
-        string DisplayType);
+    public static AlternateSet GetTermPartAlternates(string contentType, string displayType)
+        => s_termPart.Get((contentType ?? string.Empty, displayType ?? string.Empty));
 
-    private readonly record struct TermAlternatesCacheKey(
-        string Differentiator,
-        string TermContentType);
+    public static AlternateSet GetTermAlternates(string differentiator, string termContentType)
+        => s_term.Get((differentiator ?? string.Empty, termContentType ?? string.Empty));
 }

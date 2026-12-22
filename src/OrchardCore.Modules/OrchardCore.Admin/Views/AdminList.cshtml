@@ -1,4 +1,4 @@
-﻿@*
+@*
     The default 'List' layout of an admin list.
 
     Properties:
@@ -21,14 +21,11 @@
 *@
 @using Microsoft.AspNetCore.Mvc.Rendering
 @using Microsoft.AspNetCore.Html
-@using OrchardCore.DisplayManagement
-@using OrchardCore.DisplayManagement.Shapes
 @using OrchardCore.Admin.Models
+@model AdminListViewModel
 @{
-    var listOptions = Model.ListOptions as AdminListLayoutOptions;
-    // Enumerated once, as they are: an empty list is only known once the loop over the rows ran.
-    var rows = (IEnumerable<IShape>)Model.Rows ?? [];
-    var hasRows = false;
+    var listOptions = Model.ListOptions;
+    var rows = Model.Rows ?? [];
 
     // Optional attributes for the element wrapping the rows, e.g. the id a sortable list needs. A class is merged
     // with the ones the layout gives the element: rendering it as an attribute of its own would leave the element
@@ -36,7 +33,7 @@
     string rowsCssClass = listOptions?.RowsCssClass;
     IHtmlContent rowsAttributesHtml = HtmlString.Empty;
 
-    if (Model.RowsAttributes is IDictionary<string, string> rowsAttributes && rowsAttributes.Count > 0)
+    if (Model.RowsAttributes is { Count: > 0 } rowsAttributes)
     {
         var attributesHtml = new HtmlContentBuilder();
 
@@ -55,35 +52,26 @@
 
         rowsAttributesHtml = attributesHtml;
     }
-    var header = Model.Header;
-    var toolbar = Model.Toolbar;
-    string itemCssClass = listOptions?.ItemCssClass ?? Model.ItemCssClass ?? "list-group-item list-group-item-action";
+    var itemCssClass = listOptions?.ItemCssClass ?? Model.ItemCssClass ?? "list-group-item list-group-item-action";
 }
 
-@{
-    // Everything the layout renders above the rows, so it can leave any of it out.
-    var layoutSelector = Model.LayoutSelector;
-    var search = Model.Search;
-    var actions = Model.Actions;
-}
-
-@if (search != null || actions != null)
+@if (Model.Search != null || Model.Actions != null)
 {
     @* The search bar and the buttons of the page. Only a bar carrying the search follows the page as it
        scrolls, so two of them never cover each other. *@
-    <div class="card text-bg-theme mb-3 @(search != null ? "position-sticky action-bar" : null)">
+    <div class="card text-bg-theme mb-3 @(Model.Search != null ? "position-sticky action-bar" : null)">
         <div class="card-body">
             <div class="row gx-2">
-                @if (search != null)
+                @if (Model.Search != null)
                 {
                     <div class="col">
-                        @await DisplayAsync(search)
+                        @await DisplayAsync(Model.Search)
                     </div>
                 }
-                @if (actions != null)
+                @if (Model.Actions != null)
                 {
                     <div class="col-auto ms-auto">
-                        @await DisplayAsync(actions)
+                        @await DisplayAsync(Model.Actions)
                     </div>
                 }
             </div>
@@ -92,59 +80,51 @@
 }
 
 <ul class="list-group with-checkbox admin-list admin-list-list @rowsCssClass" @rowsAttributesHtml>
-    @if (toolbar != null || header != null || layoutSelector != null)
+    @if (Model.Toolbar != null || Model.Header != null || Model.LayoutSelector != null)
     {
         <li class="list-group-item text-bg-theme">
             @* Wrapping: a narrow list sends the selector to a line of its own instead of over the filters, and puts the
                count under them, see _admin-list.scss. *@
             <div class="admin-list-toolbar-strip d-flex flex-wrap align-items-center gap-2">
                 <div class="admin-list-toolbar-content">
-                    @if (toolbar != null)
+                    @if (Model.Toolbar != null)
                     {
-                        @await DisplayAsync(toolbar)
+                        @await DisplayAsync(Model.Toolbar)
                     }
-                    else if (header != null)
+                    else if (Model.Header != null)
                     {
                         <div class="row gx-2 align-items-center">
                             <div class="col">
-                                @await DisplayAsync(header.Summary)
+                                @await DisplayAsync(Model.Header.GetZone("Summary"))
                             </div>
                             <div class="col col-md-auto text-end">
-                                @await DisplayAsync(header.Actions)
+                                @await DisplayAsync(Model.Header.GetZone("Actions"))
                             </div>
                         </div>
                     }
                 </div>
-                @if (layoutSelector != null)
-                {
-                    @await DisplayAsync(layoutSelector)
-                }
+                @await DisplayAsync(Model.LayoutSelector)
             </div>
         </li>
     }
     @foreach (var row in rows)
     {
-        hasRows = true;
-
         var item = new TagBuilder("li");
         item.AddCssClass(itemCssClass);
 
-        if (row is Shape rowShape)
+        foreach (var cssClass in row.Classes)
         {
-            foreach (var cssClass in rowShape.Classes)
-            {
-                item.AddCssClass(cssClass);
-            }
-
-            item.MergeAttributes(rowShape.Attributes);
+            item.AddCssClass(cssClass);
         }
+
+        item.MergeAttributes(row.Attributes);
 
         // The row is written as it is rendered, between the tags of its item, rather than buffered in it.
         @item.RenderStartTag()
         @await DisplayAsync(row)
         @item.RenderEndTag()
     }
-    @if (!hasRows)
+    @if (rows.Count == 0)
     {
         <li class="list-group-item">
             <div class="alert alert-info mb-0">
@@ -159,10 +139,7 @@
     @* The pager is centred on the row and the page size selector sits at its end, see _admin-list.scss. *@
     <div class="admin-list-footer d-flex flex-wrap align-items-center gap-2">
         <div class="admin-list-footer-pager">
-            @if (Model.Pager != null)
-            {
-                @await DisplayAsync(Model.Pager)
-            }
+            @await DisplayAsync(Model.Pager)
         </div>
         @if (Model.PageSize != null)
         {

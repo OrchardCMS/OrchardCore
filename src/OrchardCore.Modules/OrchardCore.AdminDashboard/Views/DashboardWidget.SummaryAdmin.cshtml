@@ -1,3 +1,4 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 @using OrchardCore.ContentManagement
 @using OrchardCore.Contents
 @inject IAuthorizationService AuthorizationService
@@ -20,33 +21,33 @@
             @contentItem
         }
         - <small class="text-muted">@contentItem.ContentType</small>
-        @if (Model.Header != null)
+        @if (HasZone("Header"))
         {
-            <div class="header">@await DisplayAsync(Model.Header)</div>
+            <div class="header">@await DisplayZoneAsync("Header")</div>
         }
-        @if (Model.Tags != null)
+        @if (HasZone("Tags"))
         {
-            @await DisplayAsync(Model.Tags)
+            @await DisplayZoneAsync("Tags")
         }
-        @if (Model.Meta != null)
+        @if (HasZone("Meta"))
         {
-        <div class="d-inline">@await DisplayAsync(Model.Meta)</div>
+        <div class="d-inline">@await DisplayZoneAsync("Meta")</div>
         }
     </div>
     <div class="col-xl-3 col-sm-12">
         <div class="float-end button-group">
-            @if (Model.Actions != null)
+            @if (HasZone("Actions"))
             {
-                @await DisplayAsync(Model.Actions)
+                @await DisplayZoneAsync("Actions")
             }
-            @if (Model.ActionsMenu != null)
+            @if (HasZone("ActionsMenu"))
             {
                 <div class="btn-group">
                     <button type="button" class="btn btn-sm text-secondary" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         @Localize(CommonLocalizationSources.Actions)
                     </button>
                     <div class="actions-menu dropdown-menu dropdown-menu-end">
-                        @await DisplayAsync(Model.ActionsMenu)
+                        @await DisplayZoneAsync("ActionsMenu")
                     </div>
                 </div>
             }
@@ -54,7 +55,7 @@
     </div>
 </div>
 
-@if (Model.Content != null)
+@if (HasZone("Content"))
 {
-    <div class="primary">@await DisplayAsync(Model.Content)</div>
+    <div class="primary">@await DisplayZoneAsync("Content")</div>
 }

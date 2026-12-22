@@ -7,5 +7,5 @@ public class RewriteRuleEntry
 {
     public RewriteRule Rule { get; set; }
 
-    public IShape Shape { get; set; }
+    public Shape Shape { get; set; }
 }

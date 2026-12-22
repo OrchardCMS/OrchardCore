@@ -7,23 +7,21 @@
         Layout    The AdminListActionsLayout value, resolved from the admin settings when not provided.
         ListName  Optional name of the list, used for the AdminListActions__{ListName}__{Layout} alternates.
 *@
-@using OrchardCore.DisplayManagement.Shapes
-@using OrchardCore.DisplayManagement.Zones
+@model OrchardCore.Admin.Models.AdminListActionsViewModel
 @{
-    var row = Model.Row as IZoneHolding;
+    var row = Model.Row;
 }
 @if (row != null)
 {
-    var hasActions = row.Zones.IsNotEmpty("Actions");
-    var menu = row.Zones.IsNotEmpty("ActionsMenu") ? row.Zones["ActionsMenu"] as Shape : null;
-    var hasMenu = menu is { HasItems: true };
+    var hasActions = row.HasZone("Actions");
+    var hasMenu = row.HasZone("ActionsMenu");
 
     if (hasActions || hasMenu)
     {
         <div class="actions admin-list-actions admin-list-actions-buttons">
             @if (hasActions)
             {
-                @await DisplayAsync(row.Zones["Actions"])
+                @await DisplayAsync(row.GetZone("Actions"))
             }
             @if (hasMenu)
             {
@@ -32,7 +30,7 @@
                         <span>@Localize(CommonLocalizationSources.Actions)</span>
                     </button>
                     <div class="actions-menu dropdown-menu dropdown-menu-end">
-                        @await DisplayAsync(menu)
+                        @await DisplayAsync(row.GetZone("ActionsMenu"))
                     </div>
                 </div>
             }

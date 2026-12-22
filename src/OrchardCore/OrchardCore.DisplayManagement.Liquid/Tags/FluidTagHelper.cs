@@ -3,6 +3,7 @@ using Fluid;
 using Fluid.Ast;
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Liquid.TagHelpers;
 using OrchardCore.Liquid;
 

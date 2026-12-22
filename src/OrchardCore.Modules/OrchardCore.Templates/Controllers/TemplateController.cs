@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
+using OrchardCore.Admin.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.ModelBinding;
@@ -29,7 +30,6 @@ public sealed class TemplateController : Controller
     private readonly TemplatesManager _templatesManager;
     private readonly AdminTemplatesManager _adminTemplatesManager;
     private readonly TemplateOverridesManager _templateOverridesManager;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<TemplateViewModel> _templateDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly PagerOptions _pagerOptions;
@@ -43,7 +43,6 @@ public sealed class TemplateController : Controller
         TemplatesManager templatesManager,
         AdminTemplatesManager adminTemplatesManager,
         TemplateOverridesManager templateOverridesManager,
-        IShapeFactory shapeFactory,
         IDisplayManager<TemplateViewModel> templateDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         IOptions<PagerOptions> pagerOptions,
@@ -57,7 +56,6 @@ public sealed class TemplateController : Controller
         _templatesManager = templatesManager;
         _adminTemplatesManager = adminTemplatesManager;
         _templateOverridesManager = templateOverridesManager;
-        _shapeFactory = shapeFactory;
         _templateDisplayManager = templateDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         _pagerOptions = pagerOptions.Value;
@@ -113,7 +111,7 @@ public sealed class TemplateController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
         var model = new TemplateIndexViewModel
         {
             Templates = templates.Select(x => new TemplateEntry { Name = x.Key, Template = x.Value, AdminTemplates = options.AdminTemplates }).ToList(),
@@ -126,30 +124,18 @@ public sealed class TemplateController : Controller
             new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
-        var search = await _shapeFactory.CreateAsync("AdminListSearch", Arguments.From(new
+        var search = new Shape(AdminListConstants.SearchShapeType, new AdminListSearchViewModel
         {
             Name = "Options.Search",
             Value = options.Search,
-        }));
+        });
 
-        var actions = await _shapeFactory.CreateAsync("TemplateCreateButton", Arguments.From(new
-        {
-            options.AdminTemplates,
-        }));
+        var actions = new Shape("TemplateCreateButton", options);
 
         // The page renders the selector through the layout, so the pager leaves its own out.
-        pagerShape.Properties["ShowPageSizeSelector"] = false;
+        pagerShape.GetModel<PagerViewModel>().ShowPageSizeSelector = false;
 
-        var pageSizes = PageSizeSelector.BuildOptions(HttpContext.RequestServices, pager.PageSize);
-
-        var pageSize = pageSizes == null
-            ? null
-            : await _shapeFactory.CreateAsync("Pager_PageSizeSelector", Arguments.From(new
-            {
-                // Not "Items": a shape already exposes that name for its child shapes.
-                PageSizes = pageSizes,
-                CurrentPageSize = pager.PageSize,
-            }));
+        var pageSize = PageSizeSelector.CreateShape(HttpContext.RequestServices, pager.PageSize);
 
         // The AdminList shape renders the templates with the configured layout (List, Grid, ...).
         model.List = new AdminListContext<TemplateEntry>

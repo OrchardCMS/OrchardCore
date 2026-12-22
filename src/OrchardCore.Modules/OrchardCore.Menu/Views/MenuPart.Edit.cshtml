@@ -40,9 +40,7 @@
                     if (Model.MenuItemContentTypes.Any(c => c.Name == menuItem.ContentType))
                     {
                         var menuItemShape = await ContentItemDisplayManager.BuildDisplayAsync(menuItem, updater, "Admin");
-                        menuItemShape.Properties["MenuPart"] = Model.MenuPart;
-                        menuItemShape.Properties["Index"] = index++;
-                        menuItemShape.Properties["Depth"] = 0;
+                        menuItemShape.Model = new MenuItemAdminViewModel(menuItem) { MenuPart = Model.MenuPart, Index = $"{index++}" };
 
                         @await DisplayAsync(menuItemShape)
                     }
@@ -66,9 +64,12 @@
                     {
                         var menuItem = await ContentManager.NewAsync(type.Name);
                         var thumbnail = await ContentItemDisplayManager.BuildDisplayAsync(menuItem, updater, "Thumbnail");
-                        thumbnail.Properties["MenuItemType"] = type.Name;
-                        thumbnail.Properties["MenuItemTypeDisplayName"] = D[type.DisplayName, "Content Types"];
-                        thumbnail.Properties["MenuContentItemId"] = Model.MenuPart.ContentItem.ContentItemId;
+                        thumbnail.Model = new MenuItemThumbnailViewModel(menuItem)
+                        {
+                            MenuItemType = type.Name,
+                            MenuItemTypeDisplayName = D[type.DisplayName, "Content Types"],
+                            MenuContentItemId = Model.MenuPart.ContentItem.ContentItemId,
+                        };
                         <div class="col">
                             @await DisplayAsync(thumbnail)
                         </div>

@@ -1,9 +1,8 @@
 @using OrchardCore.BackgroundTasks.ViewModels
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<BackgroundTaskEntry>
+@model BackgroundTaskEntry
 
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Localize(CommonLocalizationSources.Status)">
-    <i class="fa-solid @(Model.Value.Enable ? "fa-check text-success" : "fa-ban text-secondary")" aria-hidden="true"></i>
-    @(Model.Value.Enable ? Localize(CommonLocalizationSources.EnabledState) : Localize(CommonLocalizationSources.DisabledState))
+    <i class="fa-solid @(Model.Enable ? "fa-check text-success" : "fa-ban text-secondary")" aria-hidden="true"></i>
+    @(Model.Enable ? Localize(CommonLocalizationSources.EnabledState) : Localize(CommonLocalizationSources.DisabledState))
 </span>

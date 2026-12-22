@@ -9,16 +9,15 @@ namespace OrchardCore.DisplayManagement.Liquid.Tags;
 
 public class RenderBodyTag
 {
-    public static async ValueTask<Completion> WriteToAsync(IFluidOutput output, TextEncoder encoder, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync(IFluidOutput output, TextEncoder _, TemplateContext context)
     {
         var services = ((LiquidTemplateContext)context).Services;
 
-        var layout = await services.GetRequiredService<ILayoutAccessor>().GetLayoutAsync();
-        var displayHelper = services.GetRequiredService<IDisplayHelper>();
+        var layout = services.GetRequiredService<ILayoutAccessor>().Layout;
+        var shapeRenderer = services.GetRequiredService<IShapeRenderer>();
 
-        var htmlContent = await displayHelper.ShapeExecuteAsync(layout.Zones["Content"]);
+        await shapeRenderer.RenderAsync(layout.GetZone("Content"), output.AsTextWriter());
 
-        output.Write(htmlContent, (HtmlEncoder)encoder);
         return Completion.Normal;
     }
 }

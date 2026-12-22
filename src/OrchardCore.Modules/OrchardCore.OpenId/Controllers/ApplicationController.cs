@@ -10,7 +10,6 @@ using OpenIddict.Abstractions;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell.Descriptor.Models;
 using OrchardCore.Modules;
@@ -28,7 +27,6 @@ namespace OrchardCore.OpenId.Controllers;
 public sealed class ApplicationController : Controller
 {
     private readonly IAuthorizationService _authorizationService;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
     private readonly IOpenIdApplicationManager _applicationManager;
     private readonly IOpenIdScopeManager _scopeManager;
@@ -42,7 +40,6 @@ public sealed class ApplicationController : Controller
     internal readonly IHtmlLocalizer H;
 
     public ApplicationController(
-        IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<ApplicationController> stringLocalizer,
         IAuthorizationService authorizationService,
@@ -55,7 +52,6 @@ public sealed class ApplicationController : Controller
         IDisplayManager<EditOpenIdApplicationViewModel> editDisplayManager,
         IUpdateModelAccessor updateModelAccessor)
     {
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -115,7 +111,7 @@ public sealed class ApplicationController : Controller
         var model = new OpenIdApplicationsIndexViewModel
         {
             SearchText = searchText,
-            Pager = await _shapeFactory.PagerAsync(pager, count, routeData),
+            Pager = pager.CreateShape(count, routeData),
             Applications = applications.OrderBy(x => x.DisplayName)
             .ThenBy(x => x.Id)
             .Skip(pager.GetStartIndex())

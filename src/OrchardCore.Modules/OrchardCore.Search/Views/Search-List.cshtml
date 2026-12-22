@@ -3,8 +3,11 @@
 
 <h1>@Model.PageTitle</h1>
 
-@await DisplayAsync(Model.SearchForm)
-@await DisplayAsync(Model.SearchResults)
+@await DisplayAsync(new Shape("Search__Form", Model.SearchForm))
+@if (Model.SearchResults is not null)
+{
+    @await DisplayAsync(new Shape("Search__Results", Model.SearchResults))
+}
 @await DisplayAsync(Model.Pager)
 @if (!ViewData.ModelState.IsValid)
 {

@@ -1,12 +1,13 @@
 @model AuditTrailEventViewModel
 @using System.Globalization
+@using OrchardCore.DisplayManagement.ViewModels
 
 @{
     var createdUtc = Model.AuditTrailEvent.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
 }
 
-<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: Model.AuditTrailEvent.CreatedUtc, Format: "g"))">
-    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@createdUtc">@await DisplayAsync(await New.Timespan(Utc: Model.AuditTrailEvent.CreatedUtc))</time>
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.AuditTrailEvent.CreatedUtc, Format = "g" }))">
+    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@createdUtc">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.AuditTrailEvent.CreatedUtc }))</time>
 </span>
 
 <user-display-name user-name="@(Model.AuditTrailEvent.UserName)" title="@T["User name"]" cache-id="user-display-name-username" display-type="SummaryAdmin" />

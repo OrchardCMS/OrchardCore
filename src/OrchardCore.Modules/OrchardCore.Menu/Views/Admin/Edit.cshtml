@@ -1,3 +1,4 @@
+@model MenuItemEditViewModel
 @using OrchardCore.ContentManagement
 @using OrchardCore.ContentManagement.Metadata
 @using OrchardCore.Mvc.Utilities
@@ -7,37 +8,35 @@
 @inject IDataLocalizer D
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
     var typeDisplayName = contentTypeDefinition?.DisplayName ?? contentItem.ContentType.CamelFriendly();
     string localizedTypeDisplayName = D[typeDisplayName, "Content Types"];
-    string menuContentItemId = Model.MenuContentItemId;
-    string menuDisplayText = Model.MenuDisplayText;
 }
 
 <zone Name="Title">
     <breadcrumb name="MenuEdit" title="@T["Edit {0}", localizedTypeDisplayName]">
         <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage content"]</breadcrumb-item>
-        @if (!string.IsNullOrEmpty(menuContentItemId))
+        @if (!string.IsNullOrEmpty(Model.MenuContentItemId))
         {
-            <breadcrumb-item id="Menu" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@menuContentItemId">@T["Edit {0}", menuDisplayText]</breadcrumb-item>
+            <breadcrumb-item id="Menu" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@Model.MenuContentItemId">@T["Edit {0}", Model.MenuDisplayText]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>
 
 <form asp-action="Edit" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post" enctype="multipart/form-data" class="no-multisubmit">
     @Html.ValidationSummary()
-    @if (Model.IsMenuDraft == true)
+    @if (Model.IsMenuDraft)
     {
         <div class="ocat-wrapper">
             <div class="ocat-end-offset">
                 <div class="alert alert-warning" role="alert">
-                    @T["You are editing a draft of the <strong>{0}</strong> menu. Visitors won't see your changes until the menu is published.", menuDisplayText]
+                    @T["You are editing a draft of the <strong>{0}</strong> menu. Visitors won't see your changes until the menu is published.", Model.MenuDisplayText]
                 </div>
             </div>
         </div>
     }
-    @await DisplayAsync(Model)
+    @await DisplayAsync(Model.Editor)
 
     <input type="hidden" name="MenuContentItemId" value="@Model.MenuContentItemId" />
     <input type="hidden" name="MenuItemId" value="@Model.MenuItemId" />

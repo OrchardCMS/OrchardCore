@@ -1,9 +1,8 @@
-@using OrchardCore.Queries
+@model OrchardCore.Queries.Query
 @using OrchardCore.Elasticsearch.Models
 @using OrchardCore.Entities
 @{
-    var query = Model.Query as Query;
-    var metadata = query.GetOrCreate<ElasticsearchQueryMetadata>();
+    var metadata = Model.GetOrCreate<ElasticsearchQueryMetadata>();
 
     string base64Query = null;
 

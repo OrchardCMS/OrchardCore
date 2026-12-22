@@ -1,15 +1,14 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.ContentTypes.Deployment
-@model ShapeViewModel<DeleteContentDefinitionDeploymentStep>
+@model DeleteContentDefinitionDeploymentStep
 
 <h5>@T["Delete content definitions"]</h5>
 
-@foreach (var contentType in Model.Value.ContentTypes)
+@foreach (var contentType in Model.ContentTypes)
 {
     <span class="badge ta-badge">@contentType</span>
 }
    
-@foreach (var contentPart in Model.Value.ContentParts)
+@foreach (var contentPart in Model.ContentParts)
 {
     <span class="badge ta-badge">@contentPart</span>
 }

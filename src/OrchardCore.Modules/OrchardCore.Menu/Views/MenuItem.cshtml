@@ -1,22 +1,9 @@
+@model MenuItemViewModel
 @{
-    TagBuilder tag = Tag(Model, "li");
+    var tag = Tag(Shape, "li");
 
-    // Morphing the shape to keep Model untouched
-    Model.Classes.Clear();
-
-    tag.InnerHtml.AppendHtml(await DisplayAsAsync(Model, "MenuItemLink"));
-
-    if ((bool)Model.HasItems)
-    {
-        tag.InnerHtml.AppendHtml("<ul>");
-
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        tag.InnerHtml.AppendHtml("</ul>");
-    }
+    // The classes are the ones of the item, not of its link.
+    Shape.Classes.Clear();
 }
 
-@tag
+@tag.RenderStartTag()@await DisplayAsAsync(Shape, "MenuItemLink")@if (Shape.HasItems) {<ul>@await DisplayItemsAsync()</ul>}@tag.RenderEndTag()

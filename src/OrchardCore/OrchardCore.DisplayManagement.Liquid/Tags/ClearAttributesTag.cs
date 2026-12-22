@@ -10,7 +10,7 @@ public class ClearAttributesTag
     {
         var objectValue = (await expression.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape && shape.Attributes.Count > 0)
+        if (objectValue is Shape shape)
         {
             shape.Attributes.Clear();
         }

@@ -1,6 +1,4 @@
-using Microsoft.AspNetCore.Html;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Utilities;
@@ -8,314 +6,185 @@ using OrchardCore.Mvc.Utilities;
 namespace OrchardCore.DisplayManagement.Zones;
 
 [Feature(Application.DefaultFeatureId)]
-public class ZoneShapes : IShapeAttributeProvider
+public sealed class ZoneShapes : IShapeAttributeProvider
 {
     // By convention all placement delimiters default to the name 'Content' when not specified during placement.
     private const string ContentKey = TabAndCardNames.Default;
 
     [Shape]
-    public static async Task<IHtmlContent> Zone(IDisplayHelper DisplayAsync, IEnumerable<object> Shape)
-    {
-        var htmlContentBuilder = new HtmlContentBuilder();
-        foreach (var item in Shape)
-        {
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync((IShape)item));
-        }
-
-        return htmlContentBuilder;
-    }
+    public static ValueTask Zone(ShapeRenderContext context) => context.RenderItemsAsync();
 
     [Shape]
-    public static async Task<IHtmlContent> ContentZone(IDisplayHelper DisplayAsync, dynamic Shape, IShapeFactory ShapeFactory)
+    public static ValueTask ContentZone(ShapeRenderContext context)
     {
-        var htmlContentBuilder = new HtmlContentBuilder();
+        var items = context.Shape.Items;
 
-        // This maybe a collection of IShape, IHtmlContent, or plain object.
-        var shapes = (IEnumerable<object>)Shape;
-
-        // Evaluate shapes for grouping metadata, when it is not an IShape it cannot be grouped.
-        var isGrouped = shapes.Any(x => x is IShape s &&
-            (s.Metadata.TabGrouping.HasValue ||
-            s.Metadata.CardGrouping.HasValue ||
-            s.Metadata.ColumnGrouping.HasValue));
+        foreach (var item in items)
+        {
+            if (item.Tab.HasValue || item.Card.HasValue || item.Column.HasValue)
+            {
+                return RenderGroupsAsync(context, items);
+            }
+        }
 
         // When there is no grouping metadata on any shapes just render the Zone.
-        if (!isGrouped)
-        {
-            foreach (var item in shapes)
-            {
-                htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync((IShape)item));
-            }
+        return context.RenderItemsAsync();
+    }
 
-            return htmlContentBuilder;
-        }
-
-        var identifier = Shape.Identifier ?? string.Empty;
-
-        var groupings = shapes.ToLookup(shape =>
-        {
-            if (shape is IShape s)
-            {
-                var tabGrouping = s.Metadata.TabGrouping;
-                if (!tabGrouping.HasValue)
-                {
-                    return ContentKey;
-                }
-
-                return tabGrouping.Name;
-            }
-
-            return ContentKey;
-        });
-
+    private static ValueTask RenderGroupsAsync(ShapeRenderContext context, IReadOnlyList<Shape> items)
+    {
         // Process Tabs first, then Cards, then Columns.
-        if (groupings.Count > 1)
-        {
-            var orderedGroupings = groupings.OrderBy(grouping =>
-            {
-                var firstGroupWithModifier = grouping.FirstOrDefault(group => group is IShape shape &&
-                    !string.IsNullOrEmpty(shape.Metadata.TabGrouping.Position));
+        var identifier = context.Shape.Id ?? string.Empty;
+        var groupings = items.ToLookup(static item => item.Tab.HasValue ? item.Tab.Name : ContentKey);
 
-                if (firstGroupWithModifier is IShape shape)
-                {
-                    return shape.Metadata.TabGrouping.Position;
-                }
-
-                return null;
-            }, FlatPositionComparer.Instance).ToArray();
-
-            var container = await ShapeFactory.CreateAsync<GroupingsViewModel>("TabContainer", m =>
-            {
-                m.Identifier = identifier;
-                m.Groupings = orderedGroupings;
-            });
-
-            container.Classes.Add("accordion");
-
-            foreach (var orderedGrouping in orderedGroupings)
-            {
-                var groupingShape = await ShapeFactory.CreateAsync<GroupingViewModel>("Tab", m =>
-                {
-                    m.Identifier = identifier;
-                    m.Grouping = orderedGrouping;
-                });
-
-                foreach (var item in orderedGrouping)
-                {
-                    await groupingShape.AddAsync(item);
-                }
-
-                await container.AddAsync(groupingShape);
-            }
-
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync(container));
-        }
-        else if (groupings.Count == 1)
+        if (groupings.Count == 1)
         {
             // Evaluate for cards.
-            var cardGrouping = await ShapeFactory.CreateAsync<GroupingViewModel>("CardGrouping", m =>
+            return context.RenderAsync(new Shape("CardGrouping", new GroupingViewModel
             {
-                m.Identifier = identifier;
-                m.Grouping = groupings.ElementAt(0);
-            });
-
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync(cardGrouping));
+                Identifier = identifier,
+                Grouping = groupings.First(),
+            }));
         }
 
-        return htmlContentBuilder;
-    }
-
-    [Shape]
-    public static async Task<IHtmlContent> CardGrouping(IDisplayHelper DisplayAsync, GroupingViewModel Shape, IShapeFactory ShapeFactory)
-    {
-        var htmlContentBuilder = new HtmlContentBuilder();
-
-        var groupings = Shape.Grouping.ToLookup(x =>
+        var orderedGroupings = OrderGroupings(groupings, static item => item.Tab);
+        var container = new Shape("TabContainer", new GroupingsViewModel
         {
-            if (x is IShape s)
-            {
-                var cardGrouping = s.Metadata.CardGrouping;
-                if (!cardGrouping.HasValue)
-                {
-                    return ContentKey;
-                }
-
-                return cardGrouping.Name;
-            }
-
-            return ContentKey;
+            Identifier = identifier,
+            Groupings = orderedGroupings,
         });
 
-        // A single card is rendered too, unless it is the default group of the shapes placed in no card.
-        if (groupings.Count > 1 || (groupings.Count == 1 && groupings.First().Key != ContentKey))
+        container.Classes.Add("accordion");
+
+        foreach (var grouping in orderedGroupings)
         {
-            var container = await ShapeFactory.CreateAsync<GroupViewModel>("CardContainer", m =>
-            {
-                m.Identifier = Shape.Identifier;
-            });
-
-            container.Classes.Add("accordion");
-
-            var orderedGroupings = groupings.OrderBy(grouping =>
-            {
-                var firstGroupWithModifier = grouping.FirstOrDefault(group =>
-                    group is IShape s && !string.IsNullOrEmpty(s.Metadata.CardGrouping.Position));
-
-                if (firstGroupWithModifier is IShape shape)
-                {
-                    return shape.Metadata.CardGrouping.Position;
-                }
-
-                return null;
-            }, FlatPositionComparer.Instance);
-
-            foreach (var orderedGrouping in orderedGroupings)
-            {
-                var groupingShape = await ShapeFactory.CreateAsync<GroupingViewModel>("Card", m =>
-                {
-                    m.Identifier = Shape.Identifier;
-                    m.Grouping = orderedGrouping;
-                });
-
-                if (Shape.Properties.ContainsKey(GroupShapes.InTabPaneProperty))
-                {
-                    groupingShape.Properties[GroupShapes.InTabPaneProperty] = true;
-                }
-
-                foreach (var item in orderedGrouping)
-                {
-                    await groupingShape.AddAsync(item);
-                }
-
-                await container.AddAsync(groupingShape);
-            }
-
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync(container));
-        }
-        else
-        {
-            // Evaluate for columns.
-            var groupingShape = await ShapeFactory.CreateAsync<GroupingViewModel>("ColumnGrouping", m =>
-            {
-                m.Identifier = Shape.Identifier;
-                m.Grouping = Shape.Grouping;
-            });
-
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync(groupingShape));
+            container.Add(CreateGroup("Tab", identifier, grouping));
         }
 
-        return htmlContentBuilder;
+        return context.RenderAsync(container);
     }
 
     [Shape]
-    public static async Task<IHtmlContent> ColumnGrouping(IDisplayHelper DisplayAsync, GroupingViewModel Shape, IShapeFactory ShapeFactory)
+    public static ValueTask CardGrouping(ShapeRenderContext context)
     {
-        var htmlContentBuilder = new HtmlContentBuilder();
+        var model = context.GetModel<GroupingViewModel>();
+        var groupings = model.Grouping.ToLookup(static item => item.Card.HasValue ? item.Card.Name : ContentKey);
 
-        // Shape.Grouping enumeration already preserves the existing item position ordering.
-        var allItems = Shape.Grouping.ToList();
-        var hasColumnItems = allItems.Any(x => x is IShape s && s.Metadata.ColumnGrouping.HasValue);
-
-        if (hasColumnItems)
+        // A single card is rendered too, unless it is the default group of the shapes placed in no card.
+        if (groupings.Count == 1 && groupings.First().Key == ContentKey)
         {
-            // Each column-specified item gets its own column wrapper within a row.
-            // Non-column items render outside the row at their natural position.
-            List<object> beforeRow = null;
-            List<object> afterRow = null;
-            var columnItems = new List<IShape>();
-            var foundFirstColumnItem = false;
-
-            foreach (var item in allItems)
+            // Evaluate for columns.
+            return context.RenderAsync(new Shape("ColumnGrouping", new GroupingViewModel
             {
-                if (item is IShape s && s.Metadata.ColumnGrouping.HasValue)
-                {
-                    foundFirstColumnItem = true;
-                    columnItems.Add(s);
-                }
-                else
-                {
-                    if (!foundFirstColumnItem)
-                    {
-                        (beforeRow ??= []).Add(item);
-                    }
-                    else
-                    {
-                        (afterRow ??= []).Add(item);
-                    }
-                }
+                Identifier = model.Identifier,
+                Grouping = model.Grouping,
+            }));
+        }
+
+        var container = new Shape("CardContainer", new GroupViewModel { Identifier = model.Identifier });
+
+        container.Classes.Add("accordion");
+
+        foreach (var grouping in OrderGroupings(groupings, static item => item.Card))
+        {
+            container.Add(CreateGroup("Card", model.Identifier, grouping, model.InTabPane));
+        }
+
+        return context.RenderAsync(container);
+    }
+
+    [Shape]
+    public static async ValueTask ColumnGrouping(ShapeRenderContext context)
+    {
+        var model = context.GetModel<GroupingViewModel>();
+
+        // The enumeration of the grouping already preserves the ordering of the items.
+        var items = model.Grouping.ToArray();
+        var firstColumn = Array.FindIndex(items, static item => item.Column.HasValue);
+
+        // The columns are rendered in a row, and the other items outside of the row, before it when they are placed
+        // before the first column.
+        for (var i = 0; i < (firstColumn < 0 ? items.Length : firstColumn); i++)
+        {
+            await context.RenderAsync(items[i]);
+        }
+
+        if (firstColumn < 0)
+        {
+            return;
+        }
+
+        var container = new Shape("ColumnContainer", new GroupViewModel { Identifier = model.Identifier });
+
+        foreach (var item in items
+            .Where(static item => item.Column.HasValue)
+            .OrderBy(static item => item.Column.Position, FlatPositionComparer.Instance))
+        {
+            var column = new Shape("Column", new GroupViewModel { Identifier = model.Identifier });
+
+            column.Classes.Add("ta-col-grouping");
+            column.Classes.Add("column-" + item.Column.Name.HtmlClassify());
+            column.Classes.Add(GetColumnClasses(item.Column.Width));
+
+            container.Add(column.Add(item));
+        }
+
+        await context.RenderAsync(container);
+
+        for (var i = firstColumn; i < items.Length; i++)
+        {
+            if (!items[i].Column.HasValue)
+            {
+                await context.RenderAsync(items[i]);
             }
+        }
+    }
 
-            // Render non-column items that appear before the first column item.
-            if (beforeRow is not null)
+    // To adjust this breakpoint apply a modifier of lg-3 to every column.
+    private static string GetColumnClasses(string width)
+    {
+        if (string.IsNullOrEmpty(width))
+        {
+            return "col-12 col-md";
+        }
+
+        // When the modifier also has a - assume it is providing a breakpointed class.
+        // Otherwise assume a default md breakpoint.
+        return width.Contains('-') ? "col-12 col-" + width : "col-12 col-md-" + width;
+    }
+
+    private static Shape CreateGroup(string shapeType, string identifier, IGrouping<string, Shape> grouping, bool inTabPane = false)
+        => new Shape(shapeType, new GroupingViewModel
+        {
+            Identifier = identifier,
+            Grouping = grouping,
+            InTabPane = inTabPane,
+        }).AddRange(grouping);
+
+    // The position of a group is the first one that its shapes define.
+    private static IGrouping<string, Shape>[] OrderGroupings(ILookup<string, Shape> groupings, Func<Shape, GroupingMetadata> getGrouping)
+        => groupings
+            .OrderBy(
+                grouping => grouping.Select(getGrouping).FirstOrDefault(static metadata => !string.IsNullOrEmpty(metadata.Position)).Position,
+                FlatPositionComparer.Instance)
+            .ToArray();
+}
+
+public sealed class ZoneShapesTableProvider : ShapeTableProvider
+{
+    private static readonly AlternateCache<string> s_alternates = new(static zone => ["Zone__" + zone]);
+
+    public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
+    {
+        builder.Describe("Zone")
+            .OnDisplaying(static context =>
             {
-                foreach (var item in beforeRow)
+                if (context.Shape.Name is { Length: > 0 } name)
                 {
-                    htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync((IShape)item));
+                    context.Shape.AddAlternates(s_alternates.Get(name));
                 }
-            }
-
-            // Sort column items by their column position.
-            var sortedColumnItems = columnItems
-                .OrderBy(s => s.Metadata.ColumnGrouping.Position, FlatPositionComparer.Instance);
-
-            var container = (GroupViewModel)await ShapeFactory.CreateAsync<GroupViewModel>("ColumnContainer", m =>
-            {
-                m.Identifier = Shape.Identifier;
             });
 
-            foreach (var columnItem in sortedColumnItems)
-            {
-                var columnGrouping = columnItem.Metadata.ColumnGrouping;
-
-                var columnShape = (GroupViewModel)await ShapeFactory.CreateAsync<GroupViewModel>("Column", m =>
-                {
-                    m.Identifier = Shape.Identifier;
-                });
-
-                columnShape.Classes.Add("ta-col-grouping");
-                columnShape.Classes.Add("column-" + columnGrouping.Name.HtmlClassify());
-
-                // To adjust this breakpoint apply a modifier of lg-3 to every column.
-                var columnClasses = "col-12 col-md";
-                if (!string.IsNullOrEmpty(columnGrouping.Width))
-                {
-                    // When the modifier also has a - assume it is providing a breakpointed class.
-                    if (columnGrouping.Width.Contains('-'))
-                    {
-                        columnClasses = "col-12 col-" + columnGrouping.Width;
-                    }
-                    else // Otherwise assume a default md breakpoint.
-                    {
-                        columnClasses = "col-12 col-md-" + columnGrouping.Width;
-                    }
-                }
-
-                columnShape.Classes.Add(columnClasses);
-
-                await columnShape.AddAsync(columnItem);
-                await container.AddAsync(columnShape);
-            }
-
-            htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync(container));
-
-            // Render non-column items that appear after the column row.
-            if (afterRow is not null)
-            {
-                foreach (var item in afterRow)
-                {
-                    htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync((IShape)item));
-                }
-            }
-        }
-        else
-        {
-            // When nothing is grouped in a column, the grouping is rendered directly.
-            foreach (var item in allItems)
-            {
-                htmlContentBuilder.AppendHtml(await DisplayAsync.ShapeExecuteAsync((IShape)item));
-            }
-        }
-
-        return htmlContentBuilder;
+        return ValueTask.CompletedTask;
     }
 }

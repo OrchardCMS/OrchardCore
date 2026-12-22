@@ -35,5 +35,5 @@ public class EmailTestViewModel
     /// Gets or sets the editor of the test email page, built by the display drivers of <see cref="EmailTestViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

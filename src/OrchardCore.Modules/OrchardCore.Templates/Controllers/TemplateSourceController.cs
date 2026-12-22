@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
+using OrchardCore.Admin.Models;
 using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.DisplayManagement;
@@ -40,7 +41,6 @@ public sealed class TemplateSourceController : Controller
     private readonly TemplateAlternatesService _templateAlternatesService;
     private readonly ShapeTemplateFiles _shapeTemplateFiles;
     private readonly ActiveThemes _activeThemes;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
 
@@ -53,7 +53,6 @@ public sealed class TemplateSourceController : Controller
         TemplateAlternatesService templateAlternatesService,
         ShapeTemplateFiles shapeTemplateFiles,
         ActiveThemes activeThemes,
-        IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         INotifier notifier,
         IStringLocalizer<TemplateSourceController> stringLocalizer,
@@ -66,7 +65,6 @@ public sealed class TemplateSourceController : Controller
         _templateAlternatesService = templateAlternatesService;
         _shapeTemplateFiles = shapeTemplateFiles;
         _activeThemes = activeThemes;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         S = stringLocalizer;
@@ -179,7 +177,7 @@ public sealed class TemplateSourceController : Controller
             routeData.Values.TryAdd(_optionsLanguage, options.Language);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, filteredEntries.Count, routeData);
+        var pagerShape = pager.CreateShape(filteredEntries.Count, routeData);
 
         options.Filters =
         [
@@ -216,22 +214,16 @@ public sealed class TemplateSourceController : Controller
                 new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(SourceTemplatesBulkAction.Remove)),
             ];
 
-        var search = await _shapeFactory.CreateAsync(AdminListConstants.SearchShapeType, Arguments.From(new
+        var search = new Shape(AdminListConstants.SearchShapeType, new AdminListSearchViewModel
         {
             Name = _optionsSearch,
             Value = options.Search,
-        }));
+        });
 
-        var actions = await _shapeFactory.CreateAsync("TemplateSourceButtons", Arguments.From(new
-        {
-            Options = options,
-        }));
+        var actions = new Shape("TemplateSourceButtons", options);
 
         // The filter renders at the end of the toolbar, next to the bulk actions.
-        var filters = await _shapeFactory.CreateAsync("TemplateSourceFilters", Arguments.From(new
-        {
-            Options = options,
-        }));
+        var filters = new Shape("TemplateSourceFilters", options);
 
         var pageEntries = filteredEntries.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList();
         var templatesWithAlternates = await _templateAlternatesService.GetTemplatesWithAlternatesAsync(options.AdminTemplates);
@@ -407,18 +399,18 @@ public sealed class TemplateSourceController : Controller
             routeData.Values.TryAdd(nameof(search), search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, sortedAlternates.Count, routeData);
+        var pagerShape = pager.CreateShape(sortedAlternates.Count, routeData);
 
         var pageAlternates = sortedAlternates.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList();
 
         // The templates rendering the alternates, to view them from the source listing them.
         var sourceTemplates = await _sourceTemplatesService.FindSourceTemplatesAsync(pageAlternates.Select(alternate => alternate.Name), adminTemplates);
 
-        var searchShape = await _shapeFactory.CreateAsync(AdminListConstants.SearchShapeType, Arguments.From(new
+        var searchShape = new Shape(AdminListConstants.SearchShapeType, new AdminListSearchViewModel
         {
             Name = nameof(search),
             Value = search,
-        }));
+        });
 
         ViewData["ReturnUrl"] = Url.Action(nameof(Index), new RouteValueDictionary
         {

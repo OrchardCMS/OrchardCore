@@ -1,15 +1,15 @@
 using OrchardCore.ContentManagement.Metadata.Models;
-using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.ContentManagement.Display.ViewModels;
 
-public class ContentPartShapeViewModel : ShapeViewModel
+/// <summary>
+/// The model of the shapes that contain the fields of a content part: <c>ContentPart</c>, for the parts that are only
+/// defined in the content definition, and <c>ContentPart_Edit</c>.
+/// </summary>
+public class ContentPartShapeViewModel : ContentPartViewModel
 {
-    public ContentPartShapeViewModel()
-    {
-    }
-
-    public ContentPart ContentPart { get; set; }
-
+    /// <summary>
+    /// The definition of the part in its content type.
+    /// </summary>
     public ContentTypePartDefinition ContentTypePartDefinition { get; set; }
 }

@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Telemetry;
 
@@ -19,7 +18,7 @@ internal static class ShapeTelemetry
     /// <summary>
     /// Traces the rendering of a shape with a span when it was slow.
     /// </summary>
-    public static void RecordSlow(ShapeMetadata metadata, ShapeBinding binding, TimeSpan elapsed, TimeSpan slowShapeThreshold)
+    public static void RecordSlow(string shapeType, ShapeBinding binding, TimeSpan elapsed, TimeSpan slowShapeThreshold)
     {
         if (elapsed < slowShapeThreshold || !OrchardCoreTelemetry.ActivitySource.HasListeners())
         {
@@ -29,14 +28,14 @@ internal static class ShapeTelemetry
         // The span is only created once the shape is known to be slow, with the time it started at, so that the
         // spans started while rendering faster shapes keep a recorded parent.
         using var activity = OrchardCoreTelemetry.ActivitySource.StartActivity(
-            $"Render shape {metadata.Type}",
+            $"Render shape {shapeType}",
             ActivityKind.Internal,
             parentContext: default,
             startTime: DateTimeOffset.UtcNow - elapsed);
 
         if (activity is { IsAllDataRequested: true })
         {
-            activity.SetTag(OrchardCoreTelemetryConstants.Attributes.ShapeType, metadata.Type);
+            activity.SetTag(OrchardCoreTelemetryConstants.Attributes.ShapeType, shapeType);
             activity.SetTag(OrchardCoreTelemetryConstants.Attributes.TenantName, ShellScope.Context?.Settings.Name);
             activity.SetTag(OrchardCoreTelemetryConstants.Attributes.ShapeBinding, binding?.BindingSource);
         }

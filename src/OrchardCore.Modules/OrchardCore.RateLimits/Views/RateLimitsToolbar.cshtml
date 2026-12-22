@@ -1,18 +1,14 @@
+@model OrchardCore.RateLimits.ViewModels.RateLimitsToolbarViewModel
 @*
     The toolbar of the rate limit policies admin list. It is passed to the AdminList shape as its 'Toolbar',
     rather than the generic AdminListToolbar, because each bulk action needs its own confirmation warning:
     enabling, disabling or deleting an enabled policy restarts the website.
-
-    Properties:
-        ItemsCount   The number of policies displayed.
-        BulkActions  The SelectListItem collection of bulk actions.
 *@
 @using Microsoft.AspNetCore.Mvc.Localization
 @using Microsoft.AspNetCore.Mvc.Rendering
 @using OrchardCore.RateLimits.ViewModels
 @{
-    int itemsCount = Model.ItemsCount ?? 0;
-    var bulkActions = ((IEnumerable<SelectListItem>)Model.BulkActions ?? []).ToList();
+    var bulkActions = Model.BulkActions.ToList();
 
     LocalizedHtmlString TitleFor(string value) => value switch
     {
@@ -34,7 +30,7 @@
         <div class="form-check my-1">
             <input type="checkbox" class="form-check-input" id="select-all">
             <label class="form-check-label" for="select-all" id="select-all-label" title="@T["Select all"]"></label>
-            <label id="items" for="select-all">@T.Plural(itemsCount, "{0} policy", "{0} policies")</label>
+            <label id="items" for="select-all">@T.Plural(Model.ItemsCount, "{0} policy", "{0} policies")</label>
             <label id="selected-items" class="text-muted d-none" for="select-all"></label>
         </div>
     </div>

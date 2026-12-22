@@ -5,16 +5,22 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Title;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Localization;
 using OrchardCore.Settings;
 
 namespace OrchardCore.DisplayManagement.Razor;
 
-public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPage<TModel>, IRazorPage
+/// <summary>
+/// The base class of the Razor views, and of the Razor templates of shapes.
+/// </summary>
+/// <typeparam name="TModel">
+/// The type of the model of the view, or of the shape. Use <see cref="DisplayManagement.Shape"/> in the template of a
+/// shape that has no model.
+/// </typeparam>
+public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPage<TModel>, IRazorPage, IShapeTemplatePage
 {
-    private IDisplayHelper _displayHelper;
-    private IShapeFactory _shapeFactory;
+    private ShapeRenderContext _shapeContext;
+    private IShapeRenderer _shapeRenderer;
     private IOrchardDisplayHelper _orchardHelper;
     private ISite _site;
 
@@ -29,154 +35,194 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
         }
     }
 
-    private void EnsureDisplayHelper()
-        => _displayHelper ??= Context.RequestServices.GetService<IDisplayHelper>();
+    /// <summary>
+    /// The shape this template renders, or <see langword="null"/> in a view that isn't the template of a shape.
+    /// </summary>
+    public Shape Shape => _shapeContext.Shape;
 
-    private void EnsureShapeFactory()
-        => _shapeFactory ??= Context.RequestServices.GetService<IShapeFactory>();
+    // A view that isn't the template of a shape would silently render nothing, for instance the one of an action that
+    // displays the zones of its model.
+    private Shape TemplateShape
+        => Shape ?? throw new InvalidOperationException(
+            $"The view '{Path}' is not the template of a shape. Use 'DisplayAsync(shape.GetZone(name))' to render a zone of another shape.");
+
+    private IShapeRenderer ShapeRenderer
+        => _shapeRenderer ??= Context.RequestServices.GetRequiredService<IShapeRenderer>();
 
     /// <summary>
-    /// Gets a dynamic shape factory to create new shapes.
+    /// Renders a shape where it is called. Nothing is rendered when the shape is <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Use <see cref="CaptureAsync(Shape)"/> to get the content instead, for instance in the value of an attribute.
+    /// </remarks>
+    /// <param name="shape">The shape.</param>
     /// <example>
-    /// Usage:
     /// <code>
-    /// await New.MyShape()
-    /// await New.MyShape(A: 1, B: "Some text")
-    /// (await New.MyShape()).A(1).B("Some text")
+    /// @await DisplayAsync(Model.Editor)
+    /// @await DisplayAsync(new Shape("DateTime", new DateTimeModel { Utc = Model.CreatedUtc }))
     /// </code>
     /// </example>
-    public dynamic New
-        => Factory;
+    public ValueTask<WrittenContent> DisplayAsync(Shape shape)
+        => WrittenAsync(ShapeRenderer.RenderAsync(shape, Output));
 
     /// <summary>
-    /// Gets an <see cref="IShapeFactory"/> to create new shapes.
-    /// </summary>
-    public IShapeFactory Factory
-    {
-        get
-        {
-            EnsureShapeFactory();
-
-            return _shapeFactory;
-        }
-    }
-
-    /// <summary>
-    /// Renders a shape.
+    /// Renders a shape as another type where it is called, for instance when a template only changes the model and lets
+    /// a more generic one render it.
     /// </summary>
     /// <param name="shape">The shape.</param>
-    public Task<IHtmlContent> DisplayAsync(dynamic shape)
+    /// <param name="shapeType">The type of the shape to render.</param>
+    /// <example>
+    /// <code>
+    /// @await DisplayAsAsync(Shape, "Pager_Link")
+    /// </code>
+    /// </example>
+    public ValueTask<WrittenContent> DisplayAsAsync(Shape shape, string shapeType)
+        => DisplayAsync(shape?.WithType(shapeType));
+
+    /// <summary>
+    /// Renders the items of a shape where it is called.
+    /// </summary>
+    /// <param name="shape">The shape that holds the items, or <see langword="null"/> to use the shape of this template.</param>
+    public async ValueTask<WrittenContent> DisplayItemsAsync(Shape shape = null)
     {
-        if (shape is IShape s)
-        {
-            EnsureDisplayHelper();
+        shape ??= TemplateShape;
 
-            return _displayHelper.ShapeExecuteAsync(s);
+        foreach (var item in shape.Items)
+        {
+            await ShapeRenderer.RenderAsync(item, Output);
         }
 
-        if (shape is IHtmlContent hc)
-        {
-            return Task.FromResult(hc);
-        }
-
-        if (shape is string str)
-        {
-            return Task.FromResult<IHtmlContent>(new HtmlContentString(str));
-        }
-
-        throw new ArgumentException("DisplayAsync requires an instance of IShape");
+        return default;
     }
 
     /// <summary>
-    /// Renders a shape.
+    /// Renders a zone of the shape of this template where it is called. Nothing is rendered when the zone is empty.
+    /// </summary>
+    /// <param name="name">The name of the zone.</param>
+    public ValueTask<WrittenContent> DisplayZoneAsync(string name)
+        => DisplayAsync(TemplateShape.GetZone(name));
+
+    /// <summary>
+    /// Renders what this template wraps where it is called, when it is the template of a wrapper.
+    /// </summary>
+    public ValueTask<WrittenContent> DisplayChildContentAsync()
+    {
+        _ = TemplateShape;
+
+        // The output changes in the body of the tag helpers.
+        return WrittenAsync(_shapeContext.WithOutput(Output).RenderChildContentAsync());
+    }
+
+    /// <summary>
+    /// Whether a zone of the shape of this template has something to render.
+    /// </summary>
+    /// <param name="name">The name of the zone.</param>
+    public bool HasZone(string name) => TemplateShape.HasZone(name);
+
+    /// <summary>
+    /// Renders a shape to some content, without writing it to the page.
     /// </summary>
     /// <param name="shape">The shape.</param>
-    public Task<IHtmlContent> DisplayAsync(IShape shape)
+    /// <returns>The content, which is never <see langword="null"/>.</returns>
+    public async ValueTask<IHtmlContent> CaptureAsync(Shape shape)
     {
-        EnsureDisplayHelper();
+        if (shape is null)
+        {
+            return HtmlString.Empty;
+        }
 
-        return _displayHelper.ShapeExecuteAsync(shape);
+        if (shape.Content is { } content)
+        {
+            return content;
+        }
+
+        // It keeps the strings of the templates instead of copying them.
+        StartTagHelperWritingScope(HtmlEncoder);
+
+        try
+        {
+            await ShapeRenderer.RenderAsync(shape, Output);
+        }
+        catch
+        {
+            EndTagHelperWritingScope();
+
+            throw;
+        }
+
+        return EndTagHelperWritingScope();
     }
 
     /// <summary>
-    /// Renders the specified shape by morphing it to the specified type.
+    /// Ignores the content that was already written.
     /// </summary>
-    /// <param name="shape">The shape to render. Cannot be <see langword="null"/>.</param>
-    /// <param name="shapeType">The shape type to assign to the shape before rendering.</param>
-    /// <param name="clearAlternates">A value indicating whether to clear the shape's alternates before rendering.  <see langword="true"/> to clear
-    /// alternates; otherwise, <see langword="false"/>. Defaults to <see langword="true"/>.</param>
-    /// <returns>A task that represents the asynchronous operation. The task result contains the rendered HTML content.</returns>
-    public Task<IHtmlContent> DisplayAsAsync(IShape shape, string shapeType, bool? clearAlternates = null)
+#pragma warning disable CA1822, IDE0060 // Razor calls it on the page, with the value of the expressions.
+    public void Write(WrittenContent content)
     {
-        ArgumentNullException.ThrowIfNull(shape);
-        ArgumentException.ThrowIfNullOrEmpty(shapeType);
+    }
+#pragma warning restore CA1822, IDE0060
 
-        clearAlternates ??= true;
+    ViewDataDictionary IShapeTemplatePage.SetShape(ShapeRenderContext context, ViewDataDictionary viewData, ViewDataDictionary parentViewData)
+    {
+        _shapeContext = context;
 
-        if (clearAlternates.Value)
+        var model = context.Shape.GetModel<TModel>();
+
+        if (viewData is null)
         {
-            shape.Metadata.Alternates.Clear();
+            return new ViewDataDictionary<TModel>(parentViewData, model);
         }
 
-        shape.Metadata.Type = shapeType;
-        shape.Metadata.ChildContent = null;
+        // The page already rendered a shape in this request, it only needs the values of the new one.
+        viewData.Clear();
 
-        EnsureDisplayHelper();
+        foreach (var entry in parentViewData)
+        {
+            viewData.Add(entry);
+        }
 
-        return _displayHelper.ShapeExecuteAsync(shape);
+        viewData.Model = model;
+
+        return viewData;
+    }
+
+    private static ValueTask<WrittenContent> WrittenAsync(ValueTask task)
+    {
+        return task.IsCompletedSuccessfully ? default : AwaitedAsync(task);
+
+        static async ValueTask<WrittenContent> AwaitedAsync(ValueTask task)
+        {
+            await task;
+
+            return default;
+        }
     }
 
     public IOrchardDisplayHelper Orchard
-    {
-        get
-        {
-            if (_orchardHelper == null)
-            {
-                EnsureDisplayHelper();
-                _orchardHelper = new OrchardDisplayHelper(Context, _displayHelper);
-            }
+        => _orchardHelper ??= new OrchardDisplayHelper(Context, ShapeRenderer);
 
-            return _orchardHelper;
-        }
-    }
+    private Shape _themeLayout;
 
-    protected IZoneHolding _themeLayout;
-
-    public IZoneHolding ThemeLayout
+    /// <summary>
+    /// The layout of the page, to add shapes to its zones.
+    /// </summary>
+    public Shape ThemeLayout
     {
         get => _themeLayout ??= Context.Features.Get<RazorViewFeature>()?.ThemeLayout;
         set => _themeLayout = value;
     }
 
+    /// <summary>
+    /// The shape type or alternate that renders the layout of the page.
+    /// </summary>
     public string ViewLayout
     {
-        get
-        {
-            if (ThemeLayout is IShape layout)
-            {
-                if (layout.Metadata.Alternates.Count > 0)
-                {
-                    return layout.Metadata.Alternates.Last;
-                }
-
-                return layout.Metadata.Type;
-            }
-
-            return string.Empty;
-        }
-
+        get => ThemeLayout is { } layout ? layout.Alternates is { Count: > 0 } alternates ? alternates[^1] : layout.Type : string.Empty;
         set
         {
-            if (ThemeLayout is IShape layout)
+            if (ThemeLayout is { } layout)
             {
-                if (layout.Metadata.Alternates.Last == value)
-                {
-                    return;
-                }
-
-                layout.Metadata.Alternates.Remove(value);
-                layout.Metadata.Alternates.Add(value);
+                layout.Alternates = layout.Alternates.Remove(value).Add(value);
             }
         }
     }
@@ -283,7 +329,7 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
     /// </summary>
     /// <param name="shape">The shape.</param>
     /// <returns>A new <see cref="TagBuilder"/>.</returns>
-    public static TagBuilder Tag(IShape shape)
+    public static TagBuilder Tag(Shape shape)
         => shape.GetTagBuilder();
 
     /// <summary>
@@ -292,84 +338,40 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
     /// <param name="shape">The shape.</param>
     /// <param name="tag">The tag name to use.</param>
     /// <returns>A new <see cref="TagBuilder"/>.</returns>
-    public static TagBuilder Tag(IShape shape, string tag)
+    public static TagBuilder Tag(Shape shape, string tag)
         => shape.GetTagBuilder(tag);
 
     /// <summary>
     /// In a Razor layout page, renders the portion of a content page that is not within a named zone.
     /// </summary>
-    /// <returns>The HTML content to render.</returns>
-    public Task<IHtmlContent> RenderBodyAsync()
-        => DisplayAsync(ThemeLayout.Zones["Content"]);
+    public ValueTask<WrittenContent> RenderBodyAsync()
+        => DisplayAsync(ThemeLayout.GetZone("Content"));
 
     /// <summary>
-    /// Check if a zone is defined in the layout or it has items.
+    /// Whether a zone of the layout has something to render.
     /// </summary>
-    /// <param name="name"></param>
-    /// <returns></returns>
+    /// <param name="name">The name of the zone.</param>
     public new bool IsSectionDefined(string name)
     {
         // We can replace the base implementation as it can't be called on a view that is not an actual MVC Layout.
-
         ArgumentNullException.ThrowIfNull(name);
 
-        return ThemeLayout.Zones.IsNotEmpty(name);
+        return ThemeLayout.HasZone(name);
     }
 
     /// <summary>
-    /// Renders a zone from the layout.
+    /// Renders a zone of the layout where it is called.
     /// </summary>
     /// <param name="name">The name of the zone to render.</param>
-    public new IHtmlContent RenderSection(string name)
+    /// <param name="required">Whether to throw when the zone doesn't exist.</param>
+    public new ValueTask<WrittenContent> RenderSectionAsync(string name, bool required = true)
     {
         // We can replace the base implementation as it can't be called on a view that is not an actual MVC Layout.
-
         ArgumentNullException.ThrowIfNull(name);
 
-        return RenderSection(name, required: true);
-    }
+        var zone = ThemeLayout.GetZone(name);
 
-    /// <summary>
-    /// Renders a zone from the layout.
-    /// </summary>
-    /// <param name="name">The name of the zone to render.</param>
-    /// <param name="required">Whether the zone is required or not.</param>
-    public new IHtmlContent RenderSection(string name, bool required)
-    {
-        // We can replace the base implementation as it can't be called on a view that is not an actual MVC Layout.
-
-        ArgumentNullException.ThrowIfNull(name);
-
-        return RenderSectionAsync(name, required).GetAwaiter().GetResult();
-    }
-
-    /// <summary>
-    /// Renders a zone from the layout.
-    /// </summary>
-    /// <param name="name">The name of the zone to render.</param>
-    public new Task<IHtmlContent> RenderSectionAsync(string name)
-    {
-        // We can replace the base implementation as it can't be called on a view that is not an actual MVC Layout.
-
-        ArgumentNullException.ThrowIfNull(name);
-
-        return RenderSectionAsync(name, required: true);
-    }
-
-    /// <summary>
-    /// Renders a zone from the layout.
-    /// </summary>
-    /// <param name="name">The name of the zone to render.</param>
-    /// <param name="required">Whether the zone is required or not.</param>
-    public new Task<IHtmlContent> RenderSectionAsync(string name, bool required)
-    {
-        // We can replace the base implementation as it can't be called on a view that is not an actual MVC Layout.
-
-        ArgumentNullException.ThrowIfNull(name);
-
-        var zone = ThemeLayout.Zones[name];
-
-        if (required && zone.IsNullOrEmpty())
+        if (required && zone is null)
         {
             throw new InvalidOperationException("Zone not found: " + name);
         }
@@ -400,4 +402,7 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
         => _site ??= Context.Features.Get<RazorViewFeature>()?.Site;
 }
 
+/// <summary>
+/// The base class of the Razor views and templates that don't declare the type of their model.
+/// </summary>
 public abstract class RazorPage : RazorPage<dynamic>;

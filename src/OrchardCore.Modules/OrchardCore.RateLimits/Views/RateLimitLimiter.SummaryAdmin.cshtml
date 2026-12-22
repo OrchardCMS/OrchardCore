@@ -1,15 +1,14 @@
-@model dynamic
 
 <div class="w-100">
-    @if (Model.Actions != null && (Model.CanManage as bool? ?? false))
+    @if (HasZone("Actions"))
     {
         <div class="float-end">
-            @await DisplayAsync(Model.Actions)
+            @await DisplayZoneAsync("Actions")
         </div>
     }
 
-    @if (Model.Content != null)
+    @if (HasZone("Content"))
     {
-        @await DisplayAsync(Model.Content)
+        @await DisplayZoneAsync("Content")
     }
 </div>

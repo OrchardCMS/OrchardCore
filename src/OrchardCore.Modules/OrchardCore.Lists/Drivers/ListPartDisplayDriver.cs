@@ -19,20 +19,17 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IContainerService _containerService;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
 
     public ListPartDisplayDriver(
         IContentDefinitionManager contentDefinitionManager,
         IContainerService containerService,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions)
     {
         _contentDefinitionManager = contentDefinitionManager;
         _containerService = containerService;
         _updateModelAccessor = updateModelAccessor;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
     }
 
@@ -169,7 +166,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
 
                 var totalItemCount = await _containerService.GetItemCountAsync(listPart.ContentItem.ContentItemId, containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount);
+                model.Pager = pager.CreateShape(totalItemCount);
             }
             else
             {
@@ -181,7 +178,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                     pagerSlim,
                     containedItemOptions)).ToArray();
 
-                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim);
+                model.Pager = pagerSlim.CreateShape();
             }
 
             model.IsOrdering = model.EnableOrdering && model.ContentItems.Count() > 1
@@ -231,7 +228,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                 containedItemOptions.Status = ContentsStatus.Published;
                 var totalItemCount = await _containerService.GetItemCountAsync(listPart.ContentItem.ContentItemId, containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount);
+                model.Pager = pager.CreateShape(totalItemCount);
             }
             else
             {
@@ -243,7 +240,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                     pagerSlim,
                     containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim);
+                model.Pager = pagerSlim.CreateShape();
             }
         })
         .Location(OrchardCoreConstants.DisplayType.Detail, "Content:10");

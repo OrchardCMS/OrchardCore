@@ -1,7 +1,7 @@
-@model ShapeViewModel<ShellSettingsEntry>
+@model ShellSettingsEntry
 @using OrchardCore.Environment.Shell
 
-@if (!Model.Value.ShellSettings.IsDefaultShell() && Model.Value.ShellSettings.IsRunning())
+@if (!Model.ShellSettings.IsDefaultShell() && Model.ShellSettings.IsRunning())
 {
-    <a asp-action="Features" asp-controller="Admin" asp-route-tenant="@Model.Value.Name" asp-route-returnUrl="" asp-area="OrchardCore.Features" class="btn btn-primary btn-sm enable">@T["Features"]</a>
+    <a asp-action="Features" asp-controller="Admin" asp-route-tenant="@Model.Name" asp-route-returnUrl="" asp-area="OrchardCore.Features" class="btn btn-primary btn-sm enable">@T["Features"]</a>
 }

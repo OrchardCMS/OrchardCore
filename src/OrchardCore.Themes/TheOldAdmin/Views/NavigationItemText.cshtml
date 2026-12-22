@@ -1,3 +1,4 @@
+@model OrchardCore.Navigation.NavigationItemViewModel
 @using System.Linq
 @using OrchardCore
 @using OrchardCore.AdminMenu
@@ -8,15 +9,10 @@
 @{
     var prefix = "icon-class-";
 
-    // The shape is used through its static type, as it is rendered for each menu item, falling back to
-    // dynamic accesses for shapes that are not navigation items.
-    var shape = (OrchardCore.DisplayManagement.IShape)Model;
-    var navigationItem = shape as OrchardCore.Navigation.NavigationItemViewModel;
-
-    //extract icon classes from Model.Classes
+    //extract icon classes from Shape.Classes
     string iconClasses = null;
 
-    foreach (var className in shape.Classes)
+    foreach (var className in Shape.Classes)
     {
         if (className.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
         {
@@ -24,8 +20,7 @@
         }
     }
 
-    var context = OrchardCore.AdminMenu.DataLocalizationContext.AdminMenu(navigationItem is not null ? navigationItem.Item.MenuName : (string)Model.Item.MenuName);
-    var text = navigationItem is not null ? navigationItem.Text : (Microsoft.Extensions.Localization.LocalizedString)Model.Text;
+    var context = OrchardCore.AdminMenu.DataLocalizationContext.AdminMenu(Model.Item.MenuName);
 }
 
 @if (iconClasses is not null)
@@ -37,4 +32,4 @@ else
     <span class="icon icon-none" aria-hidden="true"></span>
 }
 
-<span class="title">@D[text, context]</span>
+<span class="title">@D[Model.Text, context]</span>

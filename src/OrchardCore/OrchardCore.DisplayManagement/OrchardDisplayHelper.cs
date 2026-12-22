@@ -4,12 +4,13 @@ namespace OrchardCore.DisplayManagement.Razor;
 
 internal sealed class OrchardDisplayHelper : IOrchardDisplayHelper
 {
-    public OrchardDisplayHelper(HttpContext context, IDisplayHelper displayHelper)
+    public OrchardDisplayHelper(HttpContext context, IShapeRenderer shapeRenderer)
     {
         HttpContext = context;
-        DisplayHelper = displayHelper;
+        ShapeRenderer = shapeRenderer;
     }
 
-    public HttpContext HttpContext { get; set; }
-    public IDisplayHelper DisplayHelper { get; set; }
+    public HttpContext HttpContext { get; }
+
+    public IShapeRenderer ShapeRenderer { get; }
 }

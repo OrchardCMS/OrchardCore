@@ -1,91 +1,49 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Utilities;
 
 namespace OrchardCore.Menu;
 
-/// <summary>
-/// Provides cached alternate patterns for MenuItem and MenuItemLink shapes.
-/// Alternates are computed once per unique configuration and cached for reuse.
-/// </summary>
 internal static class MenuItemAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<MenuItemAlternatesCacheKey, string[]> s_menuItemCache = new();
-    private static readonly ConcurrentDictionary<MenuItemAlternatesCacheKey, string[]> s_menuItemLinkCache = new();
+    private static readonly AlternateCache<(string ContentType, string Differentiator, int Level)> s_menuItem = new(static key => BuildAlternates("MenuItem__", key));
+    private static readonly AlternateCache<(string ContentType, string Differentiator, int Level)> s_menuItemLink = new(static key => BuildAlternates("MenuItemLink__", key));
 
-    /// <summary>
-    /// Gets or creates cached alternates for a MenuItem shape configuration.
-    /// </summary>
-    public static string[] GetMenuItemAlternates(string contentType, string differentiator, int level)
+    public static AlternateSet GetMenuItemAlternates(string contentType, string differentiator, int level)
+        => s_menuItem.Get((contentType ?? string.Empty, differentiator ?? string.Empty, level));
+
+    public static AlternateSet GetMenuItemLinkAlternates(string contentType, string differentiator, int level)
+        => s_menuItemLink.Get((contentType ?? string.Empty, differentiator ?? string.Empty, level));
+
+    private static AlternateSet BuildAlternates(string prefix, (string ContentType, string Differentiator, int Level) key)
     {
-        var key = new MenuItemAlternatesCacheKey(contentType ?? string.Empty, differentiator ?? string.Empty, level);
-        return s_menuItemCache.GetOrAdd(key, BuildMenuItemAlternates);
-    }
+        var contentType = key.ContentType.EncodeAlternateElement();
+        var level = "__level__" + key.Level;
 
-    public static string[] GetMenuItemLinkAlternates(string contentType, string differentiator, int level)
-    {
-        var key = new MenuItemAlternatesCacheKey(contentType ?? string.Empty, differentiator ?? string.Empty, level);
-        return s_menuItemLinkCache.GetOrAdd(key, BuildMenuItemLinkAlternates);
-    }
+        AlternateSet alternates =
+        [
+            // MenuItem__level__[level] e.g. MenuItem-level-2
+            prefix + "level__" + key.Level,
+            // MenuItem__[ContentType] e.g. MenuItem-HtmlMenuItem
+            // MenuItem__[ContentType]__level__[level] e.g. MenuItem-HtmlMenuItem-level-2
+            prefix + contentType,
+            prefix + contentType + level,
+        ];
 
-    internal readonly record struct MenuItemAlternatesCacheKey(
-        string ContentType,
-        string Differentiator,
-        int Level);
-
-    private static string[] BuildMenuItemAlternates(MenuItemAlternatesCacheKey key)
-    {
-        var alternates = new List<string>();
-        var encodedContentType = key.ContentType.EncodeAlternateElement();
-
-        // MenuItem__level__[level] e.g. MenuItem-level-2
-        alternates.Add("MenuItem__level__" + key.Level);
-
-        // MenuItem__[ContentType] e.g. MenuItem-HtmlMenuItem
-        // MenuItem__[ContentType]__level__[level] e.g. MenuItem-HtmlMenuItem-level-2
-        alternates.Add("MenuItem__" + encodedContentType);
-        alternates.Add("MenuItem__" + encodedContentType + "__level__" + key.Level);
-
-        if (!string.IsNullOrEmpty(key.Differentiator))
+        if (key.Differentiator.Length == 0)
         {
+            return alternates;
+        }
+
+        return alternates.AddRange(
+        [
             // MenuItem__[MenuName] e.g. MenuItem-MainMenu
             // MenuItem__[MenuName]__level__[level] e.g. MenuItem-MainMenu-level-2
-            alternates.Add("MenuItem__" + key.Differentiator);
-            alternates.Add("MenuItem__" + key.Differentiator + "__level__" + key.Level);
-
+            prefix + key.Differentiator,
+            prefix + key.Differentiator + level,
             // MenuItem__[MenuName]__[ContentType] e.g. MenuItem-MainMenu-HtmlMenuItem
             // MenuItem__[MenuName]__[ContentType]__level__[level] e.g. MenuItem-MainMenu-HtmlMenuItem-level-2
-            alternates.Add("MenuItem__" + key.Differentiator + "__" + encodedContentType);
-            alternates.Add("MenuItem__" + key.Differentiator + "__" + encodedContentType + "__level__" + key.Level);
-        }
-
-        return alternates.ToArray();
-    }
-
-    private static string[] BuildMenuItemLinkAlternates(MenuItemAlternatesCacheKey key)
-    {
-        var alternates = new List<string>();
-        var encodedContentType = key.ContentType.EncodeAlternateElement();
-
-        alternates.Add("MenuItemLink__level__" + key.Level);
-
-        // MenuItemLink__[ContentType] e.g. MenuItemLink-HtmlMenuItem
-        // MenuItemLink__[ContentType]__level__[level] e.g. MenuItemLink-HtmlMenuItem-level-2
-        alternates.Add("MenuItemLink__" + encodedContentType);
-        alternates.Add("MenuItemLink__" + encodedContentType + "__level__" + key.Level);
-
-        if (!string.IsNullOrEmpty(key.Differentiator))
-        {
-            // MenuItemLink__[MenuName] e.g. MenuItemLink-MainMenu
-            // MenuItemLink__[MenuName]__level__[level] e.g. MenuItemLink-MainMenu-level-2
-            alternates.Add("MenuItemLink__" + key.Differentiator);
-            alternates.Add("MenuItemLink__" + key.Differentiator + "__level__" + key.Level);
-
-            // MenuItemLink__[MenuName]__[ContentType] e.g. MenuItemLink-MainMenu-HtmlMenuItem
-            // MenuItemLink__[MenuName]__[ContentType]__level__[level] e.g. MenuItemLink-MainMenu-HtmlMenuItem-level-2
-            alternates.Add("MenuItemLink__" + key.Differentiator + "__" + encodedContentType);
-            alternates.Add("MenuItemLink__" + key.Differentiator + "__" + encodedContentType + "__level__" + key.Level);
-        }
-
-        return alternates.ToArray();
+            prefix + key.Differentiator + "__" + contentType,
+            prefix + key.Differentiator + "__" + contentType + level,
+        ]);
     }
 }

@@ -1,3 +1,4 @@
+@model OrchardCore.Workflows.ViewModels.WorkflowInstancesFiltersViewModel
 @*
     The filters of the workflow instances admin list, passed to the AdminListToolbar as its 'Actions' so they
     render at the end of the toolbar next to the bulk actions. The workflow filter is only shown on the page of
@@ -6,12 +7,11 @@
 @using OrchardCore.Workflows.ViewModels
 
 @{
-    var options = (WorkflowIndexOptions)Model.Options;
-    var showWorkflowTypes = Model.ShowWorkflowTypes == true;
+    var options = Model.Options;
 }
 
 <div class="btn-group filter">
-    @if (showWorkflowTypes)
+    @if (Model.ShowWorkflowTypes)
     {
         <select asp-for="@options.WorkflowTypeId" name="Options.WorkflowTypeId" asp-items="@options.WorkflowTypes" class="selectpicker show-tick" data-header="@T["Filter by workflow"]" data-live-search="true" data-width="fit" data-dropdown-align-right="true" title="@T["Workflow"]" data-style="btn-sm" data-cy="filter-workflow"></select>
     }

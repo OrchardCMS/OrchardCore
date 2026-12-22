@@ -1,8 +1,8 @@
-@model ShapeViewModel<CustomSettingsDeploymentStep>
+@model CustomSettingsDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var settingsTypeNames = Model.Value.SettingsTypeNames;
+    var includeAll = Model.IncludeAll;
+    var settingsTypeNames = Model.SettingsTypeNames;
 }
 
 <h5>@T["Custom settings"]</h5>

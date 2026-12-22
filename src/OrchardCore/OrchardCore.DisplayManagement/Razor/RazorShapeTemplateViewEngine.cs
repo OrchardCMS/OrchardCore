@@ -1,53 +1,73 @@
 using System.Collections.Concurrent;
-using Cysharp.Text;
-using Microsoft.AspNetCore.Html;
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc.Razor.Internal;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Descriptors.ShapeTemplateStrategy;
 using OrchardCore.DisplayManagement.Extensions;
-using OrchardCore.DisplayManagement.Implementation;
+using IMvcRazorPage = Microsoft.AspNetCore.Mvc.Razor.IRazorPage;
 
 namespace OrchardCore.DisplayManagement.Razor;
 
-public class RazorShapeTemplateViewEngine : IShapeTemplateViewEngine
+/// <summary>
+/// Renders the shape templates that are Razor files.
+/// </summary>
+/// <remarks>
+/// <para>
+/// A template is executed directly, instead of as a partial view, as it writes to the output of the shape that
+/// contains it.
+/// </para>
+/// <para>
+/// Creating a page and injecting its services costs more than executing most templates, and many templates render
+/// several shapes of a page, for instance the items of a list. So the pages are used again in the same scope.
+/// </para>
+/// </remarks>
+public sealed class RazorShapeTemplateViewEngine : IShapeTemplateViewEngine
 {
-    // Maps the relative paths of the shape templates to their view names, to not allocate them on each rendering.
-    private static readonly ConcurrentDictionary<string, string> s_viewNames = new(StringComparer.Ordinal);
+    // Maps the relative paths of the shape templates to their view paths, to not allocate them on each rendering.
+    private static readonly ConcurrentDictionary<string, string> s_viewPaths = new(StringComparer.Ordinal);
+    private static readonly ConcurrentDictionary<Type, bool> s_reusable = new();
 
-    private readonly IOptions<MvcViewOptions> _options;
     private readonly IEnumerable<IRazorViewExtensionProvider> _viewExtensionProviders;
+    private readonly IRazorViewEngine _razorViewEngine;
+    private readonly IRazorPageActivator _pageActivator;
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ViewContextAccessor _viewContextAccessor;
-    private readonly ITempDataProvider _tempDataProvider;
-    private readonly IHtmlHelper _htmlHelper;
+    private readonly ITempDataDictionaryFactory _tempDataDictionaryFactory;
+    private readonly IModelMetadataProvider _modelMetadataProvider;
+
+    // The pages that finished rendering a shape. A template can render itself, so there can be several ones.
+    private readonly Dictionary<string, Stack<ActivatedPage>> _pages = new(StringComparer.Ordinal);
 
     public RazorShapeTemplateViewEngine(
-        IOptions<MvcViewOptions> options,
         IEnumerable<IRazorViewExtensionProvider> viewExtensionProviders,
+        IRazorViewEngine razorViewEngine,
+        IRazorPageActivator pageActivator,
         IHttpContextAccessor httpContextAccessor,
         ViewContextAccessor viewContextAccessor,
-        ITempDataProvider tempDataProvider,
-        IHtmlHelper htmlHelper)
+        ITempDataDictionaryFactory tempDataDictionaryFactory,
+        IModelMetadataProvider modelMetadataProvider)
     {
-        _options = options;
         _viewExtensionProviders = viewExtensionProviders;
+        _razorViewEngine = razorViewEngine;
+        _pageActivator = pageActivator;
         _httpContextAccessor = httpContextAccessor;
         _viewContextAccessor = viewContextAccessor;
-        _tempDataProvider = tempDataProvider;
-        _htmlHelper = htmlHelper;
+        _tempDataDictionaryFactory = tempDataDictionaryFactory;
+        _modelMetadataProvider = modelMetadataProvider;
     }
 
+    /// <inheritdoc />
     public IEnumerable<string> TemplateFileExtensions
     {
         get
         {
             yield return RazorViewEngine.ViewExtension;
+
             foreach (var provider in _viewExtensionProviders)
             {
                 yield return provider.ViewExtension;
@@ -55,111 +75,200 @@ public class RazorShapeTemplateViewEngine : IShapeTemplateViewEngine
         }
     }
 
-    public Task<IHtmlContent> RenderAsync(string relativePath, DisplayContext displayContext)
+    /// <inheritdoc />
+    public ValueTask RenderAsync(string relativePath, ShapeRenderContext context)
     {
-        var viewName = s_viewNames.GetOrAdd(relativePath, static path => Path.ChangeExtension("/" + path, RazorViewEngine.ViewExtension));
-
-        var viewContext = _viewContextAccessor.ViewContext;
-
-        if (viewContext?.View != null)
-        {
-            // The partial view gets its own copy of the view data, so a copy with a different 'HtmlFieldPrefix'
-            // is only needed when the prefix changes, which is not the case of most displayed shapes.
-            var viewData = viewContext.ViewData;
-
-            if (!string.Equals(viewData.TemplateInfo.HtmlFieldPrefix, displayContext.HtmlFieldPrefix ?? string.Empty, StringComparison.Ordinal))
-            {
-                viewData = new ViewDataDictionary(viewContext.ViewData);
-                viewData.TemplateInfo.HtmlFieldPrefix = displayContext.HtmlFieldPrefix;
-            }
-
-            var htmlHelper = MakeHtmlHelper(viewContext, viewData);
-            return htmlHelper.PartialAsync(viewName, displayContext.Value);
-        }
-        else
-        {
-            return RenderRazorViewAsync(viewName, displayContext);
-        }
+        // It is null outside of a view, for instance when an endpoint renders a shape.
+        return _viewContextAccessor.ViewContext is { } parent
+            ? RenderAsync(relativePath, context, parent)
+            : RenderOutsideViewAsync(relativePath, context);
     }
 
-    private async Task<IHtmlContent> RenderRazorViewAsync(string viewName, DisplayContext displayContext)
+    private async ValueTask RenderOutsideViewAsync(string relativePath, ShapeRenderContext context)
     {
-        var viewEngines = _options.Value.ViewEngines;
+        var httpContext = _httpContextAccessor.HttpContext
+            ?? throw new InvalidOperationException($"The template '{relativePath}' can't be rendered without an 'HttpContext'.");
 
-        if (viewEngines.Count == 0)
-        {
-            throw new InvalidOperationException(string.Format("'{0}.{1}' must not be empty. At least one '{2}' is required to locate a view for rendering.",
-                typeof(MvcViewOptions).FullName,
-                nameof(MvcViewOptions.ViewEngines),
-                typeof(IViewEngine).FullName));
-        }
-
-        var viewEngine = viewEngines[0];
-
-        var result = await RenderViewToStringAsync(viewName, displayContext.Value, viewEngine);
-
-        return new HtmlString(result);
-    }
-
-    public async Task<string> RenderViewToStringAsync(string viewName, object model, IViewEngine viewEngine)
-    {
-        var actionContext = await _httpContextAccessor.HttpContext.GetActionContextAsync();
-        var view = FindView(actionContext, viewName, viewEngine);
-
-        using var output = new ZStringWriter();
-        var viewContext = new ViewContext(
-            actionContext,
-            view,
-            new ViewDataDictionary(
-                metadataProvider: new EmptyModelMetadataProvider(),
-                modelState: new ModelStateDictionary())
-            {
-                Model = model,
-            },
-            new TempDataDictionary(
-                actionContext.HttpContext,
-                _tempDataProvider),
-            output,
+        var parent = new ViewContext(
+            await httpContext.GetActionContextAsync(),
+            NullView.Instance,
+            new ViewDataDictionary(_modelMetadataProvider, new ModelStateDictionary()),
+            _tempDataDictionaryFactory.GetTempData(httpContext),
+            TextWriter.Null,
             new HtmlHelperOptions());
 
-        await view.RenderAsync(viewContext);
-
-        return output.ToString();
+        await RenderAsync(relativePath, context, parent);
     }
 
-    private static IView FindView(ActionContext actionContext, string viewName, IViewEngine viewEngine)
+    private ValueTask RenderAsync(string relativePath, ShapeRenderContext context, ViewContext parent)
     {
-        var getViewResult = viewEngine.GetView(executingFilePath: null, viewPath: viewName, isMainPage: true);
-        if (getViewResult.Success)
+        var page = GetPage(relativePath, context, parent);
+
+        Task task;
+
+        try
         {
-            return getViewResult.View;
+            task = page.Page.ExecuteAsync();
+        }
+        catch
+        {
+            _viewContextAccessor.ViewContext = parent;
+
+            throw;
         }
 
-        var findViewResult = viewEngine.FindView(actionContext, viewName, isMainPage: true);
-        if (findViewResult.Success)
+        if (!task.IsCompletedSuccessfully)
         {
-            return findViewResult.View;
+            return AwaitedAsync(task, page, relativePath, parent);
         }
 
-        var searchedLocations = getViewResult.SearchedLocations.Concat(findViewResult.SearchedLocations);
-        var errorMessage = string.Join(
-            System.Environment.NewLine,
-            new[] { $"Unable to find view '{viewName}'. The following locations were searched:" }.Concat(searchedLocations));
+        ReleasePage(page, relativePath, parent);
 
-        throw new InvalidOperationException(errorMessage);
+        return ValueTask.CompletedTask;
     }
 
-    private IHtmlHelper MakeHtmlHelper(ViewContext viewContext, ViewDataDictionary viewData)
+    private async ValueTask AwaitedAsync(Task task, ActivatedPage page, string relativePath, ViewContext parent)
     {
-        if (_htmlHelper is IViewContextAware contextAwareHelper)
+        try
         {
-            var newViewContext = viewData == viewContext.ViewData
-                ? viewContext
-                : new ViewContext(viewContext, viewContext.View, viewData, viewContext.Writer);
+            await task;
+        }
+        catch
+        {
+            // The state of the page is unknown, so it isn't used again.
+            _viewContextAccessor.ViewContext = parent;
 
-            contextAwareHelper.Contextualize(newViewContext);
+            throw;
         }
 
-        return _htmlHelper;
+        ReleasePage(page, relativePath, parent);
+    }
+
+    private ActivatedPage GetPage(string relativePath, ShapeRenderContext context, ViewContext parent)
+    {
+        if (_pages.TryGetValue(relativePath, out var pages) &&
+            pages.TryPeek(out var page) &&
+            ReferenceEquals(page.ViewContext.ViewData.ModelState, parent.ViewData.ModelState))
+        {
+            pages.Pop();
+
+            page.Template.SetShape(context, page.ViewContext.ViewData, parent.ViewData);
+            page.ViewContext.FormContext = GetFormContext(parent);
+            page.ViewContext.ClientValidationEnabled = parent.ClientValidationEnabled;
+            page.ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix = context.Shape.Prefix;
+            page.ViewContext.Writer = context.Output;
+
+            _viewContextAccessor.ViewContext = page.ViewContext;
+
+            return page;
+        }
+
+        return CreatePage(relativePath, context, parent);
+    }
+
+    private ActivatedPage CreatePage(string relativePath, ShapeRenderContext context, ViewContext parent)
+    {
+        var viewPath = s_viewPaths.GetOrAdd(relativePath, static path => Path.ChangeExtension("/" + path, RazorViewEngine.ViewExtension));
+        var result = _razorViewEngine.GetView(executingFilePath: null, viewPath, isMainPage: false);
+
+        if (result.View is not RazorView view)
+        {
+            throw new InvalidOperationException($"The template '{viewPath}' is not found.");
+        }
+
+        var page = view.RazorPage;
+        var template = page as IShapeTemplatePage;
+        var viewData = template?.SetShape(context, viewData: null, parent.ViewData)
+            ?? new ViewDataDictionary<object>(parent.ViewData, context.Shape.Model);
+
+        viewData.TemplateInfo.HtmlFieldPrefix = context.Shape.Prefix;
+
+        var viewContext = new ViewContext(parent, view, viewData, context.Output)
+        {
+            ExecutingFilePath = page.Path,
+            FormContext = GetFormContext(parent),
+        };
+
+        page.ViewContext = viewContext;
+        _pageActivator.Activate(page, viewContext);
+
+        return new ActivatedPage(page, template, viewContext);
+    }
+
+    // The tag helpers move the hidden fields of the checkboxes to the end of the form. The output of a shape has to be
+    // complete, as it can be captured or cached, so a shape doesn't use the form of the page that contains it.
+    private static FormContext GetFormContext(ViewContext parent)
+        => parent.FormContext.CanRenderAtEndOfForm ? new FormContext() : parent.FormContext;
+
+    private void ReleasePage(ActivatedPage page, string relativePath, ViewContext parent)
+    {
+        _viewContextAccessor.ViewContext = parent;
+
+        if (page.Template is null || !s_reusable.GetOrAdd(page.Page.GetType(), IsReusable))
+        {
+            return;
+        }
+
+        if (!_pages.TryGetValue(relativePath, out var pages))
+        {
+            _pages[relativePath] = pages = new Stack<ActivatedPage>();
+        }
+
+        pages.Push(page);
+    }
+
+    // A template can declare fields and properties in '@functions', which would keep the values of the previous shape.
+    // The other ones are the injected services and what the Razor compiler generates to run the tag helpers.
+    private static bool IsReusable(Type type)
+    {
+        for (; type is not null && !IsBasePage(type); type = type.BaseType)
+        {
+            foreach (var field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+            {
+                if (!field.Name.StartsWith("__", StringComparison.Ordinal) && !IsInjected(type, field))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static bool IsBasePage(Type type)
+        => type.IsGenericType && type.GetGenericTypeDefinition() == typeof(RazorPage<>);
+
+    // The name of the field of an automatic property is '<Name>k__BackingField'.
+    private static bool IsInjected(Type type, FieldInfo field)
+        => field.Name.StartsWith('<') &&
+            type.GetProperty(field.Name[1..field.Name.IndexOf('>')], BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                ?.IsDefined(typeof(RazorInjectAttribute)) == true;
+
+    private sealed class ActivatedPage
+    {
+        public ActivatedPage(IMvcRazorPage page, IShapeTemplatePage template, ViewContext viewContext)
+        {
+            Page = page;
+            Template = template;
+            ViewContext = viewContext;
+        }
+
+        public IMvcRazorPage Page { get; }
+
+        /// <summary>
+        /// The same page, or <see langword="null"/> when it doesn't inherit from the page of the display management.
+        /// </summary>
+        public IShapeTemplatePage Template { get; }
+
+        public ViewContext ViewContext { get; }
+    }
+
+    private sealed class NullView : IView
+    {
+        public static readonly NullView Instance = new();
+
+        public string Path => string.Empty;
+
+        public Task RenderAsync(ViewContext context) => Task.CompletedTask;
     }
 }

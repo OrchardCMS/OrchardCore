@@ -1,17 +1,3 @@
-@using OrchardCore.ContentTypes.Shapes
-@inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
-
-@{
-    Model.Metadata.Alternates.Clear();
-    Model.Metadata.Type = "ContentCard_Edit";
-}
-
-@await DisplayAsync(Model)
-
-@{
-    var inputShape = await Factory.CreateAsync<ContentCardFieldsEditShape>("ContentCard_Fields_Edit", shape =>
-    {
-        shape.CardShape = Model;
-    });
-}
-@await DisplayAsync(inputShape)
+@model ContentCardViewModel
+@await DisplayAsAsync(Shape, "ContentCard_Edit")
+@await DisplayAsAsync(Shape, "ContentCard_Fields_Edit")

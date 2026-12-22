@@ -1,18 +1,11 @@
-@using OrchardCore.DisplayManagement
 @inject OrchardCore.Settings.ISiteService siteService
 @using OrchardCore.Entities
 @using OrchardCore.Admin.Models
 @using OrchardCore.Navigation
 @{
     var adminSettings = (await siteService.GetSiteSettingsAsync()).GetOrCreate<AdminSettings>();
-    TagBuilder tag = Tag(Model, "ul");
+    var tag = Tag(Shape, "ul");
     tag.Attributes["Id"] = NavigationConstants.AdminMenuId;
-
-    // The items are rendered through their static type, to not dispatch each call dynamically.
-    foreach (var item in ((IShape)Model).Items)
-    {
-        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-    }
 }
 @if (adminSettings.DisplayMenuFilter)
 {
@@ -22,7 +15,7 @@
     </div>
 }
 <nav id="left-nav" aria-label="@T["Admin menu"]" data-menu-behavior="@(adminSettings.MenuBehavior == AdminMenuBehavior.Focused ? "focused" : "persistent")">
-    @tag
+    @tag.RenderStartTag()@await DisplayItemsAsync()@tag.RenderEndTag()
 </nav>
 @if (adminSettings.DisplayMenuFilter)
 {

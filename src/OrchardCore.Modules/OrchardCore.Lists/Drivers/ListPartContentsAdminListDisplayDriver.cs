@@ -15,7 +15,7 @@ public sealed class ListPartContentsAdminListDisplayDriver : DisplayDriver<Conte
 
     public override IDisplayResult Edit(ContentOptionsViewModel model, BuildEditorContext context)
     {
-        return Dynamic("ContentsAdminList__ListPartFilter").Location("Actions:20");
+        return View("ContentsAdminList__ListPartFilter").Location("Actions:20");
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentOptionsViewModel model, UpdateEditorContext context)

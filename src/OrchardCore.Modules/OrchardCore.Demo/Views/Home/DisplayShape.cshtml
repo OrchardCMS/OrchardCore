@@ -1,24 +1,18 @@
-@model dynamic
+@model Shape
+@using OrchardCore.Demo.ViewModels
 @addTagHelper "*, OrchardCore.Resources"
 @addTagHelper "*, OrchardCore.Demo"
 
-@Model.Line
+@(Model.GetModel<OrchardCore.Demo.Models.TestContentPartA>().Line)
 
-@*
-    The way it is done from a View is to use a DisplayHelper which is created for
-    each view. It return an IHtmlString
-*@
+@* A view renders a shape with DisplayAsync. *@
 @await DisplayAsync(Model)
 
-@*
-    We can still call the DisplayHelper with methods
-*@
-@await New.Bar()
+@* A shape is created with its type, and an optional model. *@
+@await DisplayAsync(new Shape("Bar"))
 
-@*
-    Or attribute shapes
-*@
-@await New.Baz(text: "Foo")
+@* A shape rendered by a method. *@
+@await DisplayAsync(new Shape("Baz", new BazViewModel { Text = "Foo", Count = 1 }))
 
 <shape type="Baz" text="Hello" count="3" />
 <baz text="Bertrand" count="4" />

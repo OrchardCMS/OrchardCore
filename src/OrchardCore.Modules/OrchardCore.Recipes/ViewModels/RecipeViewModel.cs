@@ -29,7 +29,7 @@ public class RecipesIndexViewModel
     /// itself. The page carries it beside its search bar: its features share one layout, so a selector on each
     /// of them would offer the same thing over and over.
     /// </summary>
-    public IShape LayoutSelector { get; set; }
+    public Shape LayoutSelector { get; set; }
 }
 
 public class RecipeGroupViewModel

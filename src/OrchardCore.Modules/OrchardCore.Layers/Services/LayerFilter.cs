@@ -9,9 +9,9 @@ using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.Contents;
 using OrchardCore.Data.Documents;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Layout;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.Documents;
 using OrchardCore.Layers.Handlers;
@@ -74,16 +74,10 @@ public sealed class LayerFilter : IAsyncResultFilter
         // including when it renders an admin page. Only a request that added widgets can hold stale ones.
         if (context.HttpContext.Items.ContainsKey(WidgetsAddedKey))
         {
-            var previousLayout = await _layoutAccessor.GetLayoutAsync();
-
-            foreach (var property in previousLayout.Properties)
+            foreach (var zone in _layoutAccessor.Layout.Zones)
             {
-                if (property.Value is Shape zone)
+                while (zone.RemoveItem(LayerWidgetName))
                 {
-                    while (zone.Named(LayerWidgetName) is not null)
-                    {
-                        zone.Remove(LayerWidgetName);
-                    }
                 }
             }
         }
@@ -122,7 +116,7 @@ public sealed class LayerFilter : IAsyncResultFilter
 
             var layers = (await _layerService.GetLayersAsync()).Layers;
 
-            var layout = await _layoutAccessor.GetLayoutAsync();
+            var layout = _layoutAccessor.Layout;
             var updater = _modelUpdaterAccessor.ModelUpdater;
 
             // The display state of a layer is only evaluated once, even if it holds multiple widgets.
@@ -166,27 +160,21 @@ public sealed class LayerFilter : IAsyncResultFilter
                     widgetContent.Classes.Add("widget");
                     widgetContent.Classes.Add("widget-" + contentItem.ContentType.HtmlClassify());
 
-                    var wrapper = new WidgetWrapper
+                    var wrapper = new Shape("Widget_Wrapper", new WidgetWrapper
                     {
                         Widget = contentItem,
                         Content = widgetContent,
                         // The cached metadata is shared with the view so that it is not deserialized again from the clone.
                         LayerMetadata = widget,
+                    })
+                    {
+                        Name = LayerWidgetName,
+                        Alternates = WidgetWrapperAlternatesFactory.GetAlternates(contentItem.ContentType, widget.Zone),
                     };
-
-                    // Get cached alternates and add them efficiently
-                    var cachedAlternates = WidgetWrapperAlternatesFactory.GetAlternates(
-                        contentItem.ContentType,
-                        widget.Zone);
-
-                    wrapper.Metadata.Alternates.AddRange(cachedAlternates);
-                    wrapper.Metadata.Name = LayerWidgetName;
-
-                    var contentZone = layout.Zones[widget.Zone];
 
                     // The value isn't important, it's just a marker for a later re-execution.
                     context.HttpContext.Items[WidgetsAddedKey] = null;
-                    await contentZone.AddAsync(wrapper, "");
+                    layout.GetOrAddZone(widget.Zone).Add(wrapper);
                 }
             }
         }

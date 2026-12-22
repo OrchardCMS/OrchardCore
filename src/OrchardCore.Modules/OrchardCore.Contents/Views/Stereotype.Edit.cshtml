@@ -1,6 +1,1 @@
-@model OrchardCore.DisplayManagement.IShape
-@{
-    Model.Metadata.Type = "Content_Edit";
-    Model.Metadata.Alternates.Clear();
-    @await DisplayAsync(Model)
-}
+@await DisplayAsAsync(Shape, "Content_Edit")

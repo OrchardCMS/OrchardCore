@@ -61,12 +61,12 @@ public sealed class NodeController : Controller
 
     private async Task<AdminNodeListViewModel> BuildDisplayViewModel(Models.AdminMenu tree)
     {
-        var thumbnails = new Dictionary<string, dynamic>();
+        var thumbnails = new Dictionary<string, Shape>();
         foreach (var factory in _factories)
         {
             var treeNode = factory.Create();
             var thumbnail = await _displayManager.BuildDisplayAsync(treeNode, _updateModelAccessor.ModelUpdater, "TreeThumbnail");
-            thumbnail.Properties["TreeNode"] = treeNode;
+            thumbnail.Model = new AdminNodeThumbnailViewModel { Type = factory.Name, AdminMenuId = tree.Id };
             thumbnails.Add(factory.Name, thumbnail);
         }
 
@@ -138,7 +138,6 @@ public sealed class NodeController : Controller
         treeNode.MenuName = adminMenu.Name;
 
         var editor = await _displayManager.UpdateEditorAsync(treeNode, updater: _updateModelAccessor.ModelUpdater, isNew: true, "", "");
-        editor.Properties["TreeNode"] = treeNode;
 
         if (ModelState.IsValid)
         {
@@ -186,8 +185,6 @@ public sealed class NodeController : Controller
             AdminNodeType = treeNode.GetType().Name,
             Editor = await _displayManager.BuildEditorAsync(treeNode, updater: _updateModelAccessor.ModelUpdater, isNew: false, "", ""),
         };
-
-        model.Editor.TreeNode = treeNode;
 
         return View(model);
     }

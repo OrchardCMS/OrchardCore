@@ -1,7 +1,7 @@
 using System.Globalization;
 using OrchardCore.BackgroundTasks.ViewModels;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.BackgroundTasks.Drivers;

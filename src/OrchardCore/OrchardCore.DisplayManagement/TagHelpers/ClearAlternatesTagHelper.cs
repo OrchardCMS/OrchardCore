@@ -7,9 +7,12 @@ public class ClearAlternatesTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
-        shape?.Metadata.Alternates.Clear();
+        if (shape is not null)
+        {
+            shape.Alternates = AlternateSet.Empty;
+        }
 
         output.SuppressOutput();
 

@@ -10,7 +10,6 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Navigation.Core;
@@ -37,7 +36,6 @@ public sealed class AdminController : Controller, IUpdateModel
     private readonly INotificationsAdminListQueryService _notificationsAdminListQueryService;
     private readonly IDisplayManager<ListNotificationOptions> _notificationOptionsDisplayManager;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
 
     internal readonly IStringLocalizer S;
@@ -55,7 +53,6 @@ public sealed class AdminController : Controller, IUpdateModel
         INotificationsAdminListQueryService notificationsAdminListQueryService,
         IDisplayManager<ListNotificationOptions> notificationOptionsDisplayManager,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer)
     {
@@ -69,7 +66,6 @@ public sealed class AdminController : Controller, IUpdateModel
         _notificationsAdminListQueryService = notificationsAdminListQueryService;
         _notificationOptionsDisplayManager = notificationOptionsDisplayManager;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
 
         S = stringLocalizer;
@@ -121,7 +117,7 @@ public sealed class AdminController : Controller, IUpdateModel
 
         var queryResult = await _notificationsAdminListQueryService.QueryAsync(pager.Page, pager.PageSize, options, this);
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, queryResult.TotalCount, options.RouteValues);
+        var pagerShape = pager.CreateShape(queryResult.TotalCount, options.RouteValues);
 
         var startIndex = (pager.Page - 1) * pager.PageSize + 1;
         options.StartIndex = startIndex;
@@ -139,13 +135,13 @@ public sealed class AdminController : Controller, IUpdateModel
             Pager = pagerShape,
         };
 
-        var shapeViewModel = await _shapeFactory.CreateAsync<ListNotificationsViewModel>("NotificationsAdminList", viewModel =>
+        var shapeViewModel = new Shape("NotificationsAdminList", new ListNotificationsViewModel
         {
-            viewModel.Options = options;
-            viewModel.Header = header;
-            viewModel.Notifications = queryResult.Notifications;
-            viewModel.Pager = pagerShape;
-            viewModel.List = list;
+            Options = options,
+            Header = header,
+            Notifications = queryResult.Notifications,
+            Pager = pagerShape,
+            List = list,
         });
 
         return View(shapeViewModel);

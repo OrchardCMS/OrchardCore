@@ -1,23 +1,22 @@
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<SourceTemplateEntry>
+@model SourceTemplateEntry
 
 @* Plain link, like the title of a content item in the Manage Content list: to the local template when there is one. *@
-@if (Model.Value.IsOverridden)
+@if (Model.IsOverridden)
 {
     <a asp-action="Edit"
        asp-controller="Template"
-       asp-route-name="@Model.Value.Template.Name"
-       asp-route-admintemplates="@Model.Value.AdminTemplates"
-       asp-route-returnUrl="@FullRequestPath">@Model.Value.Template.Name</a>
+       asp-route-name="@Model.Template.Name"
+       asp-route-admintemplates="@Model.AdminTemplates"
+       asp-route-returnUrl="@FullRequestPath">@Model.Template.Name</a>
 }
 else
 {
     <a asp-action="Display"
        asp-controller="TemplateSource"
-       asp-route-source="@Model.Value.Source"
-       asp-route-scope="@Model.Value.Scope"
-       asp-route-name="@Model.Value.Template.Name"
-       asp-route-admintemplates="@Model.Value.AdminTemplates"
-       asp-route-returnUrl="@FullRequestPath">@Model.Value.Template.Name</a>
+       asp-route-source="@Model.Source"
+       asp-route-scope="@Model.Scope"
+       asp-route-name="@Model.Template.Name"
+       asp-route-admintemplates="@Model.AdminTemplates"
+       asp-route-returnUrl="@FullRequestPath">@Model.Template.Name</a>
 }

@@ -1,12 +1,13 @@
+@model MenuItemViewModel
 @using OrchardCore.ContentManagement
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     if (!contentItem.TryGet<HtmlMenuItemPart>(out var htmlMenuItemPart))
     {
         return;
     }
 
-    TagBuilder tag = Tag(Model, "a");
+    var tag = Tag(Shape, "a");
 
     var url = htmlMenuItemPart.Url;
     if (url.StartsWith('/'))

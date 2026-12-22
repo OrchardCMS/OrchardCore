@@ -1,8 +1,9 @@
-@model dynamic
+@using OrchardCore.ContentManagement.Display
+@model OrchardCore.DisplayManagement.Shape
 @using OrchardCore.ContentManagement
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.GetContentItem();
 }
 
 <zone Name="Title"><h1>@RenderTitleSegments(contentItem.DisplayText)</h1></zone>

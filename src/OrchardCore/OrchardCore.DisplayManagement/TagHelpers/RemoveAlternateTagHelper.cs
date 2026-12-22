@@ -7,9 +7,12 @@ public class RemoveAlternateTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
-        shape?.Metadata.Alternates.Remove(Convert.ToString(output.Attributes["name"].Value));
+        if (shape is not null)
+        {
+            shape.Alternates = shape.Alternates.Remove(Convert.ToString(output.Attributes["name"].Value));
+        }
 
         output.SuppressOutput();
 

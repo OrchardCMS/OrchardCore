@@ -11,13 +11,13 @@ public class ShapeAddPropertyTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var attributes = arguments.Item2;
 
             foreach (var property in attributes)
             {
-                shape.Properties[property.Name.ToPascalCaseUnderscore()] = (await property.Expression.EvaluateAsync(context)).ToObjectValue(context);
+                shape.SetArgument(property.Name.ToPascalCaseUnderscore(), (await property.Expression.EvaluateAsync(context)).ToObjectValue(context));
             }
         }
 

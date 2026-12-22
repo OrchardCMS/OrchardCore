@@ -21,7 +21,7 @@ else
     <script asp-src="~/OrchardCore.Html/Scripts/trumbowyg/trumbowyg.media.tag.min.js" debug-src="~/OrchardCore.Html/Scripts/trumbowyg/trumbowyg.media.tag.js" depends-on="trumbowyg" at="Foot"></script>
 }
 
-@await DisplayAsync(await New.ShortcodeModal())
+@await DisplayAsync(new Shape("ShortcodeModal"))
 
 <div class="ocat-wrapper html-body-part-trumbowyg-editor" data-language-code="@culture.TwoLetterISOLanguageName" data-is-rtl="@(culture.GetLanguageDirection() == LanguageDirection.RTL ? "true" : "false")" data-language-direction="@culture.GetLanguageDirection()" data-options="@trumbowygSettings.Options" data-editor-value="@HtmlSanitizerService.Sanitize(Model.Html ?? string.Empty)">
     <label asp-for="Html" class="ocat-label">@Model.TypePartDefinition.DisplayName()</label>

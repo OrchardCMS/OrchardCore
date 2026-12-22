@@ -55,11 +55,11 @@ public static class LiquidViewFilters
 
     public static ValueTask<FluidValue> ShapeProperties(FluidValue input, FilterArguments arguments, TemplateContext ctx)
     {
-        if (input.ToObjectValue(ctx) is IShape shape)
+        if (input.ToObjectValue(ctx) is Shape shape)
         {
             foreach (var name in arguments.Names)
             {
-                shape.Properties[name.ToPascalCaseUnderscore()] = arguments[name].ToObjectValue(ctx);
+                shape.SetArgument(name.ToPascalCaseUnderscore(), arguments[name].ToObjectValue(ctx));
             }
             return FluidValue.Create(shape, ctx.Options);
         }

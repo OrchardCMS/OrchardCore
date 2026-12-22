@@ -12,7 +12,6 @@
     <!-- Without this, we get an "error CS0017: Program has more than one entry point defined." due to
     BenchmarkDotNet's auto-generated entry point. -->
     <StartupObject>OrchardCore.Benchmarks.Program</StartupObject>
-    <InterceptorsNamespaces>$(InterceptorsNamespaces);OrchardCore.DisplayManagement.Generated</InterceptorsNamespaces>
   </PropertyGroup>
 
   <ItemGroup>

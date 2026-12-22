@@ -10,10 +10,10 @@ public class ShapeTypeTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var shapeType = (await arguments.Item2.EvaluateAsync(context)).ToStringValue(context);
-            shape.Metadata.Type = shapeType;
+            shape.Type = shapeType;
         }
 
         return Completion.Normal;

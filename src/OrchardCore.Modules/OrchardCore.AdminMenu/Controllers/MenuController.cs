@@ -10,7 +10,6 @@ using OrchardCore.Admin;
 using OrchardCore.AdminMenu.Services;
 using OrchardCore.AdminMenu.ViewModels;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Localization;
@@ -29,7 +28,6 @@ public sealed class MenuController : Controller
     private readonly IAuthorizationService _authorizationService;
     private readonly IAdminMenuService _adminMenuService;
     private readonly PagerOptions _pagerOptions;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<AdminMenuCreateViewModel> _createDisplayManager;
     private readonly IDisplayManager<AdminMenuEditViewModel> _editDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
@@ -43,7 +41,6 @@ public sealed class MenuController : Controller
         IAuthorizationService authorizationService,
         IAdminMenuService adminMenuService,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IDisplayManager<AdminMenuCreateViewModel> createDisplayManager,
         IDisplayManager<AdminMenuEditViewModel> editDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
@@ -57,7 +54,6 @@ public sealed class MenuController : Controller
         _authorizationService = authorizationService;
         _adminMenuService = adminMenuService;
         _pagerOptions = pagerOptions.Value;
-        _shapeFactory = shapeFactory;
         _createDisplayManager = createDisplayManager;
         _editDisplayManager = editDisplayManager;
         _updateModelAccessor = updateModelAccessor;
@@ -112,7 +108,7 @@ public sealed class MenuController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, adminMenuList.Count, routeData);
+        var pagerShape = pager.CreateShape(adminMenuList.Count, routeData);
 
         var model = new AdminMenuListViewModel
         {

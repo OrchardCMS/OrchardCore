@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentManagement.Utilities;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentTypes.ViewModels;
 
@@ -40,5 +41,5 @@ public class EditPartViewModel
     public ContentPartDefinition PartDefinition { get; private set; }
 
     [BindNever]
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 }

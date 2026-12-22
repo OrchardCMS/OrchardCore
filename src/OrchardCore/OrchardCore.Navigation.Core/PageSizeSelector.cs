@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Navigation;
 
@@ -22,6 +23,21 @@ public static class PageSizeSelector
         "before",
         "after",
     };
+
+    /// <summary>
+    /// Creates the <c>Pager_PageSizeSelector</c> shape. Returns <see langword="null"/> when there is nothing to
+    /// select, see <see cref="BuildOptions(IServiceProvider, int)"/>.
+    /// </summary>
+    /// <param name="serviceProvider">The services of the request.</param>
+    /// <param name="currentPageSize">The size the listing is using, which is the selected option.</param>
+    public static Shape CreateShape(IServiceProvider serviceProvider, int currentPageSize)
+        => BuildOptions(serviceProvider, currentPageSize) is { } pageSizes
+            ? new Shape("Pager_PageSizeSelector", new PageSizeSelectorViewModel
+            {
+                PageSizes = pageSizes,
+                CurrentPageSize = currentPageSize,
+            })
+            : null;
 
     /// <summary>
     /// Builds the options of the page size selector: one per configured size, each a link to the current page

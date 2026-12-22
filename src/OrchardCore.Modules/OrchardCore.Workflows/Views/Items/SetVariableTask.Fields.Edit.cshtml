@@ -12,7 +12,7 @@
 </div>
 
 @{
-    var valueEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Value, editor =>
+    var valueEditor = Html.CreateWorkflowExpressionEditor(m => m.Value, editor =>
     {
         editor.Label = T["Value"].Value;
         editor.Hint = T["The value to store in the variable."].Value;

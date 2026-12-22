@@ -1,6 +1,9 @@
+using System.Globalization;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.Demo.Models;
+using OrchardCore.Demo.ViewModels;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 
@@ -19,26 +22,30 @@ public sealed class TestContentElementDisplayDriver : ContentDisplayDriver
         }
 
         return Combine(
-            // A new shape is created and the properties of the object are bound to it when rendered
-            Copy("TestContentPartA", testContentPart).Location(OrchardCoreConstants.DisplayType.Detail, "Content"),
-            // New shape, no initialization, custom location
-            Dynamic("LowerDoll").Location(OrchardCoreConstants.DisplayType.Detail, "Footer"),
-            // New shape
-            Factory("TestContentPartA",
-                async ctx => (await ctx.New.TestContentPartA()).Creating(s_creating++),
-                shape =>
+            // The model is created with the shape.
+            View("TestContentPartA", new TestContentPartAViewModel { Line = testContentPart.Line })
+                .Location(OrchardCoreConstants.DisplayType.Detail, "Content"),
+            // A shape without a model, in another zone.
+            View("LowerDoll").Location(OrchardCoreConstants.DisplayType.Detail, "Footer"),
+            // A shape created only when it is placed, and whose model is completed only when it isn't cached.
+            Factory("TestContentPartA", static () =>
+                new Shape("TestContentPartA", new TestContentPartAViewModel
                 {
-                    shape.Properties["Processing"] = s_processing++;
+                    Creating = (s_creating++).ToString(CultureInfo.InvariantCulture),
+                })
+                .OnDisplaying(static shape =>
+                {
+                    shape.GetModel<TestContentPartAViewModel>().Processing = (s_processing++).ToString(CultureInfo.InvariantCulture);
 
                     return ValueTask.CompletedTask;
-                })
+                }))
                 .Location(OrchardCoreConstants.DisplayType.Detail, "Content")
                 .Cache("lowerdoll2", cache => cache.WithExpiryAfter(TimeSpan.FromSeconds(5))),
-            // A strongly typed shape model is used and initialized when rendered
-            Initialize<TestContentPartAShape>(shape => { shape.Line = "Strongly typed shape"; })
+            // The model is initialized when the shape is placed.
+            Initialize<TestContentPartAViewModel>("TestContentPartA", model => model.Line = "Initialized model")
                 .Location(OrchardCoreConstants.DisplayType.Detail, "Content:2"),
-            // Cached shape
-            Dynamic("LowerDoll")
+            // A cached shape.
+            View("LowerDoll")
                 .Location(OrchardCoreConstants.DisplayType.Detail, "/Footer")
                 .Cache("lowerdoll", cache => cache.WithExpiryAfter(TimeSpan.FromSeconds(5)))
             );
@@ -51,7 +58,7 @@ public sealed class TestContentElementDisplayDriver : ContentDisplayDriver
             return null;
         }
 
-        return Copy("TestContentPartA_Edit", testContentPart).Location("Content");
+        return View("TestContentPartA_Edit", testContentPart).Location("Content");
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentItem contentItem, UpdateEditorContext context)
@@ -72,6 +79,6 @@ public sealed class TestContentElementDisplayDriver : ContentDisplayDriver
             contentItem.Apply(testContentPart);
         }
 
-        return Copy("TestContentPartA_Edit", testContentPart).Location("Content");
+        return View("TestContentPartA_Edit", testContentPart).Location("Content");
     }
 }

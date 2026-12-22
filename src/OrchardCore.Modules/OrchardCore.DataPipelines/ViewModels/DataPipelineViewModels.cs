@@ -60,7 +60,7 @@ public class DataPipelineCreateViewModel
     /// Gets or sets the editor of the pipeline to add, built by the display drivers of <see cref="DataPipelineCreateViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }
 
 public sealed class DataPipelineSettingsViewModel
@@ -123,5 +123,5 @@ public sealed class SharedLinksViewModel
 
     public DateTime UtcNow { get; set; }
 
-    public dynamic Pager { get; set; }
+    public Shape Pager { get; set; }
 }

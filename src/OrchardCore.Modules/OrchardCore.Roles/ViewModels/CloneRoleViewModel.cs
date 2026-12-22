@@ -20,5 +20,5 @@ public class CloneRoleViewModel
     /// Gets or sets the editor of the clone of a role, built by the display drivers of <see cref="CloneRoleViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

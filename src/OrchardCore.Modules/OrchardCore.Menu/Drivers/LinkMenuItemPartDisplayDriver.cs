@@ -39,15 +39,9 @@ public sealed class LinkMenuItemPartDisplayDriver : ContentPartDisplayDriver<Lin
     public override IDisplayResult Display(LinkMenuItemPart part, BuildPartDisplayContext context)
     {
         return Combine(
-            Dynamic("LinkMenuItemPart_Admin", static (shape, part) =>
-            {
-                shape.MenuItemPart = part;
-            }, part)
+            View("LinkMenuItemPart_Admin", part)
             .Location("Admin", "Content:10"),
-            Dynamic("LinkMenuItemPart_Thumbnail", static (shape, part) =>
-            {
-                shape.MenuItemPart = part;
-            }, part)
+            View("LinkMenuItemPart_Thumbnail", part)
             .Location("Thumbnail", "Content:10")
         );
     }

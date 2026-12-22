@@ -11,16 +11,8 @@ public sealed class UserLoggedInEventDisplayDriver : ActivityDisplayDriver<UserL
     public override Task<IDisplayResult> DisplayAsync(UserLoggedInEvent activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Factory("UserLoggedInEvent_Fields_Thumbnail", static (UserLoggedInEvent a) => new UserLoggedInEventViewModel(a), activity).Location("Thumbnail", "Content"),
-            Factory("UserLoggedInEvent_Fields_Design", static (ctx, activity) =>
-            {
-                var shape = new UserLoggedInEventViewModel
-                {
-                    Activity = activity,
-                };
-
-                return shape;
-            }, activity).Location("Design", "Content")
+            View("UserLoggedInEvent_Fields_Thumbnail", new UserLoggedInEventViewModel(activity)).Location("Thumbnail", "Content"),
+            View("UserLoggedInEvent_Fields_Design", new UserLoggedInEventViewModel(activity)).Location("Design", "Content")
         );
     }
 }

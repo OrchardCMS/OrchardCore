@@ -1,5 +1,5 @@
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.ContentTypes.Models;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 

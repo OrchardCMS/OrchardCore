@@ -1,14 +1,11 @@
-using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.Users.ViewModels;
 
-public class ConfirmEmailViewModel : ShapeViewModel
+/// <summary>
+/// The model of the <c>TemplateUserConfirmEmail</c> shape, the body of an email.
+/// </summary>
+public class ConfirmEmailViewModel
 {
-    public ConfirmEmailViewModel()
-         : base("TemplateUserConfirmEmail")
-    {
-    }
-
     public IUser User { get; set; }
     public string ConfirmEmailUrl { get; set; }
 }

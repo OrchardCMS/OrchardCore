@@ -54,7 +54,7 @@ public class CreateOpenIdApplicationViewModel
     /// Gets or sets the editor of a new application, built by the display drivers of <see cref="CreateOpenIdApplicationViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 
     public class RoleEntry
     {

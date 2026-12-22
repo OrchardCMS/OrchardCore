@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
-using OrchardCore.DisplayManagement.Implementation;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Modules;
 using OrchardCore.ResourceManagement;
 using OrchardCore.Security.Permissions;
@@ -22,7 +22,7 @@ public sealed class Startup : StartupBase
             options.Filters.Add<MiniProfilerFilter>();
         });
 
-        services.AddScoped<IShapeDisplayEvents, ShapeStep>();
+        services.AddScoped<IShapeRenderFilter, ShapeStep>();
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
 
         services.AddMiniProfiler();

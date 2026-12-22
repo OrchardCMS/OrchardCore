@@ -1,4 +1,2 @@
-@{
-    string currentDisplayMode = Model.DisplayMode;
-}
-<option value="Tags" selected="@(currentDisplayMode == "Tags")">@T["Tags"]</option>
+@model string
+<option value="Tags" selected="@(Model == "Tags")">@T["Tags"]</option>

@@ -10,7 +10,6 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Modules;
 using OrchardCore.Workflows.Helpers;
 using OrchardCore.Workflows.Models;
@@ -113,38 +112,21 @@ public sealed class WorkflowActivityEditorValidator : IWorkflowActivityEditorVal
         /// <summary>
         /// Keeps the models of the shapes of the editor: the view models the drivers filled in.
         /// </summary>
-        public void Capture(IShape editor)
+        public void Capture(Shape editor)
         {
-            var visited = new HashSet<object>(ReferenceEqualityComparer.Instance);
-            var pending = new Stack<object>();
-            pending.Push(editor);
-
-            while (pending.TryPop(out var item))
+            if (editor.Model is not null)
             {
-                if (item is not IShape shape || item is ZoneOnDemand || !visited.Add(item))
-                {
-                    continue;
-                }
+                _models.Add(editor.Model);
+            }
 
-                _models.Add(shape);
+            foreach (var item in editor.Items)
+            {
+                Capture(item);
+            }
 
-                var type = shape.GetType();
-
-                if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ShapeViewModel<>) &&
-                    type.GetProperty(nameof(ShapeViewModel<object>.Value))?.GetValue(shape) is { } value)
-                {
-                    _models.Add(value);
-                }
-
-                foreach (var child in shape.Items)
-                {
-                    pending.Push(child);
-                }
-
-                foreach (var property in shape.Properties.Values)
-                {
-                    pending.Push(property);
-                }
+            foreach (var zone in editor.Zones)
+            {
+                Capture(zone);
             }
         }
 

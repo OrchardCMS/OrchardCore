@@ -1,20 +1,14 @@
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Zones;
 
 namespace OrchardCore.DisplayManagement;
 
 public abstract class BaseDisplayManager
 {
-    private readonly IShapeFactory _shapeFactory;
     private readonly IEnumerable<IShapePlacementProvider> _placementProviders;
 
-    public BaseDisplayManager(
-        IShapeFactory shapeFactory,
-        IEnumerable<IShapePlacementProvider> placementProviders
-        )
+    protected BaseDisplayManager(IEnumerable<IShapePlacementProvider> placementProviders)
     {
-        _shapeFactory = shapeFactory;
         _placementProviders = placementProviders;
     }
 
@@ -62,15 +56,10 @@ public abstract class BaseDisplayManager
         return result;
     }
 
-    protected ValueTask<IShape> CreateContentShapeAsync(string actualShapeType)
-    {
-        return _shapeFactory.CreateAsync(
-            actualShapeType,
-            static (shapeFactory) =>
-                ValueTask.FromResult<IShape>(
-                    new ZoneHolding<IShapeFactory>(
-                        static (factory) => factory.CreateAsync("ContentZone"),
-                        shapeFactory)),
-            _shapeFactory);
-    }
+    /// <summary>
+    /// Creates the shape that holds the ones added by the drivers. Its zones render the tabs, the cards and the columns
+    /// that the placement defines.
+    /// </summary>
+    protected static Shape CreateContentShape(string shapeType, object model)
+        => new(shapeType, model) { ZoneType = "ContentZone" };
 }

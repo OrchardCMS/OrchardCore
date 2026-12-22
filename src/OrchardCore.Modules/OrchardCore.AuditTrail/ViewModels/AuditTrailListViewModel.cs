@@ -11,8 +11,8 @@ public class AuditTrailListViewModel
     /// </summary>
     public IList<AuditTrailEvent> Events { get; set; }
     public AuditTrailIndexOptions Options { get; set; } = new AuditTrailIndexOptions();
-    public IShape Pager { get; set; }
-    public IShape Header { get; set; }
+    public Shape Pager { get; set; }
+    public Shape Header { get; set; }
 
     /// <summary>
     /// The data context for rendering the events, the header and the pager in the configured layout.

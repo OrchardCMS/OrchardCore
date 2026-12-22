@@ -1,55 +1,49 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Utilities;
 
 namespace OrchardCore.Navigation;
 
 internal static class NavigationAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<string, string[]> s_navigationCache = new(StringComparer.Ordinal);
-    private static readonly ConcurrentDictionary<NavigationItemAlternatesCacheKey, string[]> s_navigationItemCache = new();
-    private static readonly ConcurrentDictionary<NavigationItemAlternatesCacheKey, string[]> s_navigationItemLinkCache = new();
+    private static readonly AlternateCache<string> s_navigation = new(static menuName => ["Navigation__" + menuName.EncodeAlternateElement()]);
 
-    public static string[] GetNavigationAlternates(string menuName)
+    private static readonly AlternateCache<(string MenuName, int Level)> s_navigationItem = new(static key =>
     {
-        menuName ??= string.Empty;
-        return s_navigationCache.GetOrAdd(menuName, static m => ["Navigation__" + m.EncodeAlternateElement()]);
-    }
+        var menuName = key.MenuName.EncodeAlternateElement();
 
-    public static string[] GetNavigationItemAlternates(string menuName, int level)
+        return
+        [
+            "NavigationItem__level__" + key.Level,
+            "NavigationItem__" + menuName,
+            "NavigationItem__" + menuName + "__level__" + key.Level,
+        ];
+    });
+
+    private static readonly AlternateCache<(string MenuName, int Level, string Id)> s_navigationItemLink = new(static key =>
     {
-        var key = new NavigationItemAlternatesCacheKey(menuName ?? string.Empty, level);
+        var menuName = key.MenuName.EncodeAlternateElement();
 
-        return s_navigationItemCache.GetOrAdd(key, static k =>
-        {
-            var encodedMenuName = k.MenuName.EncodeAlternateElement();
+        AlternateSet alternates =
+        [
+            "NavigationItemLink__level__" + key.Level,
+            "NavigationItemLink__" + menuName,
+            "NavigationItemLink__" + menuName + "__level__" + key.Level,
+        ];
 
-            return
-            [
-                "NavigationItem__level__" + k.Level,
-                "NavigationItem__" + encodedMenuName,
-                "NavigationItem__" + encodedMenuName + "__level__" + k.Level,
-            ];
-        });
-    }
+        return key.Id.Length == 0 ? alternates : alternates.Add("NavigationItemLink_Id__" + key.Id);
+    });
 
-    public static string[] GetNavigationItemLinkAlternates(string menuName, int level)
-    {
-        var key = new NavigationItemAlternatesCacheKey(menuName ?? string.Empty, level);
+    private static readonly AlternateCache<string> s_navigationItemText = new(static id => ["NavigationItemText_Id__" + id]);
 
-        return s_navigationItemLinkCache.GetOrAdd(key, static k =>
-        {
-            var encodedMenuName = k.MenuName.EncodeAlternateElement();
+    public static AlternateSet GetNavigationAlternates(string menuName)
+        => s_navigation.Get(menuName ?? string.Empty);
 
-            return
-            [
-                "NavigationItemLink__level__" + k.Level,
-                "NavigationItemLink__" + encodedMenuName,
-                "NavigationItemLink__" + encodedMenuName + "__level__" + k.Level,
-            ];
-        });
-    }
+    public static AlternateSet GetNavigationItemAlternates(string menuName, int level)
+        => s_navigationItem.Get((menuName ?? string.Empty, level));
 
-    private readonly record struct NavigationItemAlternatesCacheKey(
-        string MenuName,
-        int Level);
+    public static AlternateSet GetNavigationItemLinkAlternates(string menuName, int level, string id)
+        => s_navigationItemLink.Get((menuName ?? string.Empty, level, id ?? string.Empty));
+
+    public static AlternateSet GetNavigationItemTextAlternates(string id)
+        => s_navigationItemText.Get(id);
 }

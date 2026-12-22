@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Roles.ViewModels
 
-@model ShapeViewModel<RoleEntry>
+@model RoleEntry
 
-@if (Model.Value.IsSystemRole)
+@if (Model.IsSystemRole)
 {
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["The '{0}' role cannot be deleted.", Model.Value.Name]">
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["The '{0}' role cannot be deleted.", Model.Name]">
         <i class="fa-solid fa-shield text-secondary" aria-hidden="true"></i> @T["System"]
     </span>
 }

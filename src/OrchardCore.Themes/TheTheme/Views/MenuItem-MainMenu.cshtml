@@ -1,50 +1,36 @@
+@model OrchardCore.Menu.ViewModels.MenuItemViewModel
 @{
-    int level = (int)Model.Level;
-    TagBuilder tag = Tag(Model, "li");
+    var tag = Tag(Shape, "li");
     tag.AddCssClass("nav-item");
 
-    TagBuilder parentTag = null;
-    if ((bool)Model.HasItems)
+    TagBuilder itemsTag = null;
+
+    if (Shape.HasItems)
     {
+        itemsTag = Tag(Shape, "ul");
+        itemsTag.AddCssClass("dropdown-menu");
         tag.AddCssClass("dropdown");
-        parentTag = Tag(Model, "ul");
-        parentTag.AddCssClass("dropdown-menu");
         tag.AddCssClass("text-end");
-    } 
+    }
 
-    // Morphing the shape to keep Model untouched
-    Model.Metadata.Alternates.Clear();
-    Model.Classes.Clear();
-    Model.Metadata.Type = "MenuItemLink";
+    // The classes of the link.
+    Shape.Classes.Clear();
 
-    @if ((int)Model.Level > 0)
+    if (Model.Level > 0)
     {
-        Model.Classes.Add("dropdown-item");
+        Shape.Classes.Add("dropdown-item");
     }
     else
     {
-        Model.Classes.Add("nav-link");
-        Model.Classes.Add("text-end");
-        if (Model.HasItems)
+        Shape.Classes.Add("nav-link");
+        Shape.Classes.Add("text-end");
+
+        if (Shape.HasItems)
         {
-            Model.Classes.Add("dropdown-toggle");
-            Model.Attributes.Add("data-bs-toggle", "dropdown");
+            Shape.Classes.Add("dropdown-toggle");
+            Shape.Attributes.Add("data-bs-toggle", "dropdown");
         }
-    }
-
-    tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
-
-    if (parentTag != null)
-    {
-        foreach (var item in Model.Items)
-        {
-            item.Level = level + 1;
-            item.ParentTag = parentTag;
-            parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        tag.InnerHtml.AppendHtml(parentTag);
     }
 }
 
-@tag
+@tag.RenderStartTag()@await DisplayAsAsync(Shape, "MenuItemLink")@if (itemsTag is not null) {@itemsTag.RenderStartTag()@await DisplayItemsAsync()@itemsTag.RenderEndTag()}@tag.RenderEndTag()

@@ -24,7 +24,7 @@ public sealed class WorkflowDesignerModelBuilder
     private readonly IActivityLibrary _activityLibrary;
     private readonly IActivityDisplayManager _activityDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeHtmlRenderer _shapeHtmlRenderer;
+    private readonly IShapeRenderer _shapeRenderer;
     private readonly HtmlEncoder _htmlEncoder;
     private readonly WorkflowOptions _workflowOptions;
     private readonly IEnumerable<IActivityPresetProvider> _presetProviders;
@@ -40,7 +40,7 @@ public sealed class WorkflowDesignerModelBuilder
         IActivityLibrary activityLibrary,
         IActivityDisplayManager activityDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeHtmlRenderer shapeHtmlRenderer,
+        IShapeRenderer shapeRenderer,
         HtmlEncoder htmlEncoder,
         IOptions<WorkflowOptions> workflowOptions,
         IEnumerable<IActivityPresetProvider> presetProviders,
@@ -54,7 +54,7 @@ public sealed class WorkflowDesignerModelBuilder
         _activityLibrary = activityLibrary;
         _activityDisplayManager = activityDisplayManager;
         _updateModelAccessor = updateModelAccessor;
-        _shapeHtmlRenderer = shapeHtmlRenderer;
+        _shapeRenderer = shapeRenderer;
         _htmlEncoder = htmlEncoder;
         _workflowOptions = workflowOptions.Value;
         _presetProviders = presetProviders;
@@ -161,7 +161,7 @@ public sealed class WorkflowDesignerModelBuilder
                     Category = activity.Category.Value,
                     IsEvent = activity.IsEvent(),
                     HasEditor = activity.HasEditor,
-                    ThumbnailHtml = await _shapeHtmlRenderer.RenderZoneAsync(shape, "Content"),
+                    ThumbnailHtml = await _shapeRenderer.RenderToStringAsync(shape.GetZone("Content")),
                     Icon = WorkflowDesignerIcons.Resolve(activity, _workflowOptions),
                 });
             }
@@ -298,7 +298,7 @@ public sealed class WorkflowDesignerModelBuilder
             Title = title,
             DisplayText = displayText,
             Category = activity.Category.Value,
-            DesignHtml = await _shapeHtmlRenderer.RenderZoneAsync(shape, "Content"),
+            DesignHtml = await _shapeRenderer.RenderToStringAsync(shape.GetZone("Content")),
             Icon = WorkflowDesignerIcons.Resolve(activity, _workflowOptions),
             Outcomes = outcomes
                 .Select(outcome => new WorkflowDesignerOutcome

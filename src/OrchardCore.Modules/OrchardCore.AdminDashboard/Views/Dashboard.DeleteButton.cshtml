@@ -1,3 +1,4 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 <a class="dropdown-item"
    remove-for="@Model.ContentItem" asp-route-returnUrl="@FullRequestPath"
    data-url-af="RemoveUrl UnsafeUrl" data-title="@Localize(CommonLocalizationSources.Delete)" data-message="@T["Are you sure you want to delete this content item?"]"

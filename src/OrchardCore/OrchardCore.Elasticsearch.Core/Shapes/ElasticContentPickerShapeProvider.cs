@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.Elasticsearch;
 
@@ -17,15 +16,21 @@ public class ElasticContentPickerShapeProvider : IShapeAttributeProvider
 
     [Shape]
 #pragma warning disable CA1707 // Remove the underscores from member name
-    public IHtmlContent ContentPickerField_Option__Elasticsearch(dynamic shape)
+    public ValueTask ContentPickerField_Option__Elasticsearch(ShapeRenderContext context)
 #pragma warning restore CA1707
     {
-        var selected = shape.Editor == "Elasticsearch";
-        if (selected)
+        // The model is the selected editor.
+        var option = new TagBuilder("option");
+        option.MergeAttribute("value", "Elasticsearch");
+
+        if (context.GetModel<string>() == "Elasticsearch")
         {
-            return new HtmlString($"<option value=\"Elasticsearch\" selected=\"selected\">{S["Elasticsearch"]}</option>");
+            option.MergeAttribute("selected", "selected");
         }
 
-        return new HtmlString($"<option value=\"Elasticsearch\">{S["Elasticsearch"]}</option>");
+        option.InnerHtml.Append(S["Elasticsearch"]);
+        context.Write(option);
+
+        return ValueTask.CompletedTask;
     }
 }

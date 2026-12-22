@@ -1,11 +1,10 @@
 @using Microsoft.AspNetCore.Mvc.Localization
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Features.Models
 
-@model ShapeViewModel<FeatureEntry>
+@model FeatureEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
     var feature = entry.Feature;
     var descriptor = feature.Descriptor;
     var toggleId = "feature-toggle-" + Html.GenerateIdFromName(descriptor.Id);

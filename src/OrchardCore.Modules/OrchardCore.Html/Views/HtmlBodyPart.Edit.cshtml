@@ -4,7 +4,7 @@
     var culture = await Orchard.GetContentCultureAsync(Model.ContentItem);
 }
 
-@await DisplayAsync(await New.ShortcodeModal())
+@await DisplayAsync(new Shape("ShortcodeModal"))
 
 <div class="ocat-wrapper">
     <label asp-for="Html" class="ocat-label">@Model.TypePartDefinition.DisplayName()</label>

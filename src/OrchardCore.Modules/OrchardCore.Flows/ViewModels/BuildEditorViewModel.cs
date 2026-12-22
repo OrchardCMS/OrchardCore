@@ -1,6 +1,8 @@
+using OrchardCore.DisplayManagement;
+
 namespace OrchardCore.Flows.ViewModels;
 
 public class BuildEditorViewModel
 {
-    public dynamic EditorShape { get; set; }
+    public Shape EditorShape { get; set; }
 }

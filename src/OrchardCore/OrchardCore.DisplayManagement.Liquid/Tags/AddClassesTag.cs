@@ -11,7 +11,7 @@ public class AddClassesTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var classes = await arguments.Item2.EvaluateAsync(context);
 

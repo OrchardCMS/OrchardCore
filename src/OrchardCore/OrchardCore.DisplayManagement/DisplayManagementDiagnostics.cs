@@ -22,6 +22,11 @@ public static class DisplayManagementDiagnostics
     /// </summary>
     public const string MeterName = "OrchardCore.DisplayManagement";
 
+    /// <summary>
+    /// Whether anything listens to the traces or to the metrics.
+    /// </summary>
+    internal static bool IsEnabled => ShapesRendered.Enabled || ShapeRenderDuration.Enabled || ActivitySource.HasListeners();
+
     internal static readonly ActivitySource ActivitySource = new(ActivitySourceName);
 
     internal static readonly Meter Meter = new(MeterName);

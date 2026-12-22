@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Lucene.Deployment
 
-@model ShapeViewModel<LuceneIndexResetDeploymentStep>
+@model LuceneIndexResetDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indexNames = Model.Value.IndexNames;
+    var includeAll = Model.IncludeAll;
+    var indexNames = Model.IndexNames;
 }
 
 <h5>@T["Reset Lucene search indices"]</h5>

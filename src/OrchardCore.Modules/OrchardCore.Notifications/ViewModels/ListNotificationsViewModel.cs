@@ -16,10 +16,10 @@ public class ListNotificationsViewModel
     public IEnumerable<Notification> Notifications { get; set; }
 
     [BindNever]
-    public IShape Header { get; set; }
+    public Shape Header { get; set; }
 
     [BindNever]
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the notifications, the header and the pager in the configured layout.

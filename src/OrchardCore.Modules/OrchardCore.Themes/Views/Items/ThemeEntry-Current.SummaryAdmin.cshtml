@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Themes.Models
 
-@model ShapeViewModel<ThemeEntry>
+@model ThemeEntry
 
-@if (Model.Value.IsAdmin)
+@if (Model.IsAdmin)
 {
     <span class="text-muted">@T["This is the current admin theme"]</span>
 

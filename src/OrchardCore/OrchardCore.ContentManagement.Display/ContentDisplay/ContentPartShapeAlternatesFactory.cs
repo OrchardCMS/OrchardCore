@@ -1,134 +1,88 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentManagement.Display.ContentDisplay;
 
 /// <summary>
-/// Provides cached alternate patterns for ContentPart shapes in ContentItemDisplayCoordinator.
-/// Alternates are computed once per unique configuration and cached for reuse.
+/// Provides the alternates of the shapes that contain the fields of a content part.
 /// </summary>
 internal static class ContentPartShapeAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<DisplayAlternatesCacheKey, string[]> s_displayCache = new();
-    private static readonly ConcurrentDictionary<EditorAlternatesCacheKey, string[]> s_editorCache = new();
+    private static readonly AlternateCache<(string ContentType, string PartType, string PartName, string Stereotype, string DisplayType)> s_display = new(BuildDisplayAlternates);
+    private static readonly AlternateCache<(string ContentType, string PartType, string PartName, bool IsNamedPart)> s_editor = new(BuildEditorAlternates);
 
     /// <summary>
-    /// Gets or creates cached alternates for a ContentPart display shape.
+    /// Gets the alternates of a <c>ContentPart</c> shape.
     /// </summary>
-    public static string[] GetDisplayAlternates(
-        string contentType,
-        string partTypeName,
-        string partName,
-        string stereotype,
-        bool hasStereotype,
-        string displayType)
-    {
-        var key = new DisplayAlternatesCacheKey(
-            contentType,
-            partTypeName,
-            partName,
-            stereotype ?? string.Empty,
-            hasStereotype,
-            displayType);
-
-        return s_displayCache.GetOrAdd(key, BuildDisplayAlternates);
-    }
+    public static AlternateSet GetDisplayAlternates(string contentType, string partType, string partName, string stereotype, string displayType)
+        => s_display.Get((contentType, partType, partName, stereotype, displayType));
 
     /// <summary>
-    /// Gets or creates cached alternates for a ContentPart_Edit shape.
+    /// Gets the alternates of a <c>ContentPart_Edit</c> shape.
     /// </summary>
-    public static string[] GetEditorAlternates(
-        string contentType,
-        string partTypeName,
-        string partName,
-        bool isNamedPart)
-    {
-        var key = new EditorAlternatesCacheKey(
-            contentType,
-            partTypeName,
-            partName,
-            isNamedPart);
+    public static AlternateSet GetEditorAlternates(string contentType, string partType, string partName, bool isNamedPart)
+        => s_editor.Get((contentType, partType, partName, isNamedPart));
 
-        return s_editorCache.GetOrAdd(key, BuildEditorAlternates);
-    }
-
-    private static string[] BuildDisplayAlternates(DisplayAlternatesCacheKey key)
+    private static AlternateSet BuildDisplayAlternates((string ContentType, string PartType, string PartName, string Stereotype, string DisplayType) key)
     {
+        var (contentType, partType, partName, stereotype, displayType) = key;
         var alternates = new List<string>();
-        var displayTypes = new[] { string.Empty, "_" + key.DisplayType };
+        var suffixes = new[] { string.Empty, "_" + displayType };
 
-        foreach (var displayType in displayTypes)
+        foreach (var suffix in suffixes)
         {
             // eg. ServicePart,  ServicePart.Summary
-            alternates.Add($"{key.PartTypeName}{displayType}");
+            alternates.Add($"{partType}{suffix}");
 
             // [ContentType]_[DisplayType]__[PartType]
             // e.g. LandingPage-ServicePart, LandingPage-ServicePart.Summary
-            alternates.Add($"{key.ContentType}{displayType}__{key.PartTypeName}");
+            alternates.Add($"{contentType}{suffix}__{partType}");
 
-            if (key.HasStereotype)
+            if (stereotype is not null)
             {
                 // [Stereotype]_[DisplayType]__[PartType],
                 // e.g. Widget-ServicePart
-                alternates.Add($"{key.Stereotype}{displayType}__{key.PartTypeName}");
+                alternates.Add($"{stereotype}{suffix}__{partType}");
             }
         }
 
-        if (key.PartTypeName != key.PartName)
+        if (partType != partName)
         {
-            foreach (var displayType in displayTypes)
+            foreach (var suffix in suffixes)
             {
                 // [ContentType]_[DisplayType]__[PartName]
                 // e.g. Employee-Address1, Employee-Address2
-                alternates.Add($"{key.ContentType}{displayType}__{key.PartName}");
+                alternates.Add($"{contentType}{suffix}__{partName}");
 
-                if (key.HasStereotype)
+                if (stereotype is not null)
                 {
                     // [Stereotype]_[DisplayType]__[PartType]__[PartName]
                     // e.g. Widget-Services
-                    alternates.Add($"{key.Stereotype}{displayType}__{key.PartTypeName}__{key.PartName}");
+                    alternates.Add($"{stereotype}{suffix}__{partType}__{partName}");
                 }
             }
         }
 
-        return alternates.ToArray();
+        return [.. alternates];
     }
 
-    private static string[] BuildEditorAlternates(EditorAlternatesCacheKey key)
+    private static AlternateSet BuildEditorAlternates((string ContentType, string PartType, string PartName, bool IsNamedPart) key)
     {
         const string shapeType = "ContentPart_Edit";
 
-        var alternates = new List<string>
-        {
-            // ContentPart_Edit__[PartType]
-            // eg ContentPart-ServicePart.Edit
-            $"{shapeType}__{key.PartTypeName}",
+        var (contentType, partType, partName, isNamedPart) = key;
 
-            // ContentPart_Edit__[ContentType]__[PartType]
-            // e.g. ContentPart-LandingPage-ServicePart.Edit
-            $"{shapeType}__{key.ContentType}__{key.PartTypeName}",
-        };
+        // ContentPart_Edit__[PartType]
+        // eg ContentPart-ServicePart.Edit
+        var partAlternate = $"{shapeType}__{partType}";
 
-        if (key.IsNamedPart)
-        {
-            // ContentPart_Edit__[ContentType]__[PartName]
-            // e.g. ContentPart-LandingPage-BillingService.Edit ContentPart-LandingPage-HelplineService.Edit
-            alternates.Add($"{shapeType}__{key.ContentType}__{key.PartName}");
-        }
+        // ContentPart_Edit__[ContentType]__[PartType]
+        // e.g. ContentPart-LandingPage-ServicePart.Edit
+        var contentTypeAlternate = $"{shapeType}__{contentType}__{partType}";
 
-        return alternates.ToArray();
+        // ContentPart_Edit__[ContentType]__[PartName]
+        // e.g. ContentPart-LandingPage-BillingService.Edit ContentPart-LandingPage-HelplineService.Edit
+        return isNamedPart
+            ? [partAlternate, contentTypeAlternate, $"{shapeType}__{contentType}__{partName}"]
+            : [partAlternate, contentTypeAlternate];
     }
-
-    internal readonly record struct DisplayAlternatesCacheKey(
-        string ContentType,
-        string PartTypeName,
-        string PartName,
-        string Stereotype,
-        bool HasStereotype,
-        string DisplayType);
-
-    internal readonly record struct EditorAlternatesCacheKey(
-        string ContentType,
-        string PartTypeName,
-        string PartName,
-        bool IsNamedPart);
 }

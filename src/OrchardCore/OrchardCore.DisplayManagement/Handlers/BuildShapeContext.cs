@@ -1,35 +1,36 @@
-using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Zones;
 
 namespace OrchardCore.DisplayManagement.Handlers;
 
 public abstract class BuildShapeContext : IBuildShapeContext
 {
-    protected BuildShapeContext(IShape shape, string groupId, IShapeFactory shapeFactory, IZoneHolding layout, IUpdateModel updater)
+    protected BuildShapeContext(Shape shape, string groupId, Shape layout, IUpdateModel updater)
     {
         Shape = shape;
-        ShapeFactory = shapeFactory;
         GroupId = groupId;
         HtmlFieldPrefix = string.Empty;
         Layout = layout;
-        FindPlacement = FindDefaultPlacement;
+        FindPlacement = static (shapeType, differentiator, displayType, context) => null;
         Updater = updater;
     }
 
-    public IShape Shape { get; private set; }
-    public IShapeFactory ShapeFactory { get; private set; }
-    public dynamic New => ShapeFactory;
-    public IZoneHolding Layout { get; set; }
-    public string GroupId { get; private set; }
-    public string HtmlFieldPrefix { get; protected set; }
-    public FindPlacementDelegate FindPlacement { get; set; }
-    public IUpdateModel Updater { get; }
-    public string DefaultZone { get; set; }
-    public string DefaultPosition { get; set; }
+    /// <inheritdoc />
+    public Shape Shape { get; }
 
-    private static PlacementInfo FindDefaultPlacement(string shapeType, string differentiator, string displayType, IBuildShapeContext context)
-    {
-        return null;
-    }
+    /// <inheritdoc />
+    public Shape Layout { get; }
+
+    /// <inheritdoc />
+    public string GroupId { get; }
+
+    public string HtmlFieldPrefix { get; protected set; }
+
+    /// <inheritdoc />
+    public FindPlacementDelegate FindPlacement { get; set; }
+
+    public IUpdateModel Updater { get; }
+
+    public string DefaultZone { get; set; }
+
+    public string DefaultPosition { get; set; }
 }

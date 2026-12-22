@@ -1,5 +1,6 @@
 @using OrchardCore.Localization
 @inherits OrchardCore.DisplayManagement.Razor.RazorPage<TModel>
+@model object
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper *, OrchardCore.DisplayManagement
 @addTagHelper *, OrchardCore.Navigation.Core
@@ -11,5 +12,7 @@
 @using Microsoft.Extensions.Options
 @using OrchardCore.RateLimits
 @using OrchardCore.RateLimits.Core
+@using OrchardCore.RateLimits.ViewModels
 
 @addTagHelper *, OrchardCore.Admin.Abstractions
+@using OrchardCore.DisplayManagement

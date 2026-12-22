@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Html;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
@@ -52,7 +53,7 @@ public sealed class SeoContentDriver : ContentDisplayDriver
         _primaryContentRendered = true;
 
         // Do not include Widgets or any display type other than detail.
-        if (context.DisplayType != OrchardCoreConstants.DisplayType.Detail || context.Shape.TryGetProperty(nameof(ContentTypeSettings.Stereotype), out string _))
+        if (context.DisplayType != OrchardCoreConstants.DisplayType.Detail || context.Shape.Model is ContentItemViewModel { Stereotype.Length: > 0 })
         {
             return null;
         }

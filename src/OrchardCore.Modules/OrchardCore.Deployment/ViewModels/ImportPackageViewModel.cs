@@ -12,5 +12,5 @@ public class ImportPackageViewModel
     /// Gets or sets the editor of the package to import, built by the display drivers of <see cref="ImportPackageViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

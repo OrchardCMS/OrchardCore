@@ -1,10 +1,9 @@
-@model IShape
-@using OrchardCore.DisplayManagement.Shapes
 @{
-    var content = Model.GetProperty<Shape>("Content");
-    foreach(var shape in content.OfType<IShape>())
+    var content = Shape.GetZone("Content");
+
+    foreach (var shape in content?.Items ?? [])
     {
-        shape.Metadata.Wrappers.Add("AuditTrailAdminFilters_Thumbnail__Card");
+        shape.AddWrapper("AuditTrailAdminFilters_Thumbnail__Card");
     }
 }
 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">

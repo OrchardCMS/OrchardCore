@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Indexing.Core.Deployments
 
-@model ShapeViewModel<RebuildIndexDeploymentStep>
+@model RebuildIndexDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indexNames = Model.Value.IndexNames;
+    var includeAll = Model.IncludeAll;
+    var indexNames = Model.IndexNames;
 }
 
 <h5>@T["Rebuild indexes"]</h5>

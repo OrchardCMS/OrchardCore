@@ -1,17 +1,16 @@
 using System.Collections.Concurrent;
 using System.Text.Encodings.Web;
 using Fluid;
-using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Descriptors.ShapeTemplateStrategy;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Razor;
+using OrchardCore.DisplayManagement.Extensions;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.Environment.Shell.Scope;
-using OrchardCore.Liquid;
 
 namespace OrchardCore.DisplayManagement.Liquid;
 
@@ -25,7 +24,7 @@ public class LiquidShapeTemplateViewEngine : IShapeTemplateViewEngine
 
     private readonly ViewContextAccessor _viewContextAccessor;
     private readonly LiquidTemplateContextAccessor _templateContextAccessor;
-    private readonly RazorShapeTemplateViewEngine _razorShapeTemplateViewEngine;
+    private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IServiceProvider _serviceProvider;
     private readonly TemplateOptions _templateOptions;
     private readonly HtmlEncoder _htmlEncoder;
@@ -33,83 +32,81 @@ public class LiquidShapeTemplateViewEngine : IShapeTemplateViewEngine
     public LiquidShapeTemplateViewEngine(
         ViewContextAccessor viewContextAccessor,
         LiquidTemplateContextAccessor templateContextAccessor,
-        RazorShapeTemplateViewEngine razorShapeTemplateViewEngine,
+        IHttpContextAccessor httpContextAccessor,
         IServiceProvider serviceProvider,
         IOptions<TemplateOptions> templateOptions,
         HtmlEncoder htmlEncoder)
     {
         _viewContextAccessor = viewContextAccessor;
         _templateContextAccessor = templateContextAccessor;
-        _razorShapeTemplateViewEngine = razorShapeTemplateViewEngine;
+        _httpContextAccessor = httpContextAccessor;
         _serviceProvider = serviceProvider;
         _templateOptions = templateOptions.Value;
         _htmlEncoder = htmlEncoder;
     }
 
+    /// <inheritdoc />
     public IEnumerable<string> TemplateFileExtensions => [LiquidViewTemplate.ViewExtension];
 
-    public Task<IHtmlContent> RenderAsync(string relativePath, DisplayContext displayContext)
+    /// <inheritdoc />
+    public async ValueTask RenderAsync(string relativePath, ShapeRenderContext context)
     {
-        var viewContext = _viewContextAccessor.ViewContext;
-
-        // Without a current view, the Razor page of the template creates the view context it is rendered with.
-        if (viewContext?.View is null)
-        {
-            return _razorShapeTemplateViewEngine.RenderAsync(relativePath, displayContext);
-        }
-
         var view = s_views.GetOrAdd(relativePath, static path => new LiquidShapeTemplateView('/' + path));
+        var template = await LiquidViewTemplate.GetTemplateAsync(view.TemplatePath, _serviceProvider);
 
-        var templateTask = LiquidViewTemplate.GetTemplateAsync(view.TemplatePath, _serviceProvider);
+        var previousViewContext = _viewContextAccessor.ViewContext;
 
-        if (!templateTask.IsCompletedSuccessfully)
+        // It is null outside of a view, for instance when an endpoint renders a shape.
+        var parentViewContext = previousViewContext ??
+            LiquidViewTemplateExtensions.GetViewContext(await _httpContextAccessor.HttpContext.GetActionContextAsync());
+
+        // The template gets its own view data, whose model is the one of the shape, e.g. for the model expressions of
+        // the tag helpers, and whose prefix is the one of the shape.
+        var viewData = new ViewDataDictionary<object>(parentViewContext.ViewData, context.Shape.Model);
+        viewData.TemplateInfo.HtmlFieldPrefix = context.Shape.Prefix;
+
+        // A template rendered by another Liquid one writes to its output.
+        var content = context.Output as ViewBufferTextWriterContent;
+        var isOutput = content is not null;
+
+        if (!isOutput)
         {
-            return AwaitedAsync(templateTask, view, viewContext, displayContext);
+            // The writer of a Razor page keeps the content instead of copying it, so it is only disposed with the scope.
+            content = new ViewBufferTextWriterContent(releaseOnWrite: false);
+            ShellScope.Current.RegisterBeforeDispose(scope => content.Dispose());
         }
 
-        return RenderAsyncCore(templateTask.Result, view, viewContext, displayContext);
-
-        async Task<IHtmlContent> AwaitedAsync(ValueTask<IFluidTemplate> templateTask, LiquidShapeTemplateView view, ViewContext viewContext, DisplayContext displayContext)
-            => await RenderAsyncCore(await templateTask, view, viewContext, displayContext);
-    }
-
-    private async Task<IHtmlContent> RenderAsyncCore(IFluidTemplate template, LiquidShapeTemplateView view, ViewContext viewContext, DisplayContext displayContext)
-    {
-        // As when it is rendered by its Razor page as a partial view, the template gets its own view data whose model
-        // is the shape, e.g. for the model expressions of the tag helpers, and whose prefix is the one of the shape.
-        var viewData = new ViewDataDictionary<object>(viewContext.ViewData, displayContext.Value);
-        viewData.TemplateInfo.HtmlFieldPrefix = displayContext.HtmlFieldPrefix;
-
-        // Defer the buffer disposing so that a template can be rendered twice.
-        var content = new ViewBufferTextWriterContent(releaseOnWrite: false);
-        ShellScope.Current.RegisterBeforeDispose(scope => content.Dispose());
-
-        // As when it is rendered by its Razor page, the template gets its own view context, which is the current one
-        // while it is rendered, and whose executing file path is the one of its Razor page, e.g. to localize the template.
-        var templateViewContext = new ViewContext(viewContext, view, viewData, content)
+        // The view context is the current one while the template is rendered, and its executing file path is the one of
+        // its Razor page, e.g. to localize the template. The hidden fields of the checkboxes are not moved to the end of
+        // the form that contains the shape, as the output of a shape can be captured or cached.
+        var viewContext = new ViewContext(parentViewContext, view, viewData, content)
         {
             ExecutingFilePath = view.Path,
+            FormContext = parentViewContext.FormContext.CanRenderAtEndOfForm ? new FormContext() : parentViewContext.FormContext,
         };
 
-        _viewContextAccessor.ViewContext = templateViewContext;
+        _viewContextAccessor.ViewContext = viewContext;
 
         try
         {
             // The context is shared by all the templates of the request, each one is rendered in its own scope.
-            var context = _templateContextAccessor.GetContext(_templateOptions);
+            var templateContext = _templateContextAccessor.GetContext(_templateOptions);
 
-            await context.InvokeInScopeAsync(
-                templateViewContext,
-                displayContext.Value,
+            await templateContext.InvokeInScopeAsync(
+                viewContext,
+                context.Shape,
                 static state => state.Template.RenderAsync(state.Content, state.HtmlEncoder, state.Context),
-                (Template: template, Content: content, HtmlEncoder: _htmlEncoder, Context: context));
+                (Template: template, Content: content, HtmlEncoder: _htmlEncoder, Context: templateContext));
         }
         finally
         {
-            _viewContextAccessor.ViewContext = viewContext;
+            _viewContextAccessor.ViewContext = previousViewContext;
         }
 
-        return content;
+        if (!isOutput)
+        {
+            context.Write(content);
+        }
     }
 
     /// <summary>

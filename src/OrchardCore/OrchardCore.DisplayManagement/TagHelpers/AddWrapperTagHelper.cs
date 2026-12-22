@@ -7,9 +7,9 @@ public class AddWrapperTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
-        shape?.Metadata.Wrappers.Add(Convert.ToString(output.Attributes["name"].Value));
+        shape?.AddWrapper(Convert.ToString(output.Attributes["name"].Value));
 
         output.SuppressOutput();
 

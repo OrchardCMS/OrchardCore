@@ -9,7 +9,7 @@ namespace OrchardCore.Tenants.ViewModels;
 public class FeatureProfilesIndexViewModel
 {
     public List<FeatureProfileEntry> FeatureProfiles { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the profiles, the toolbar and the pager in the configured layout.

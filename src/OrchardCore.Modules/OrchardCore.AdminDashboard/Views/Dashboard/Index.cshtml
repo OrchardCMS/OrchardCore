@@ -40,7 +40,7 @@
         <div class="dashboard-container" style="--dashboard-columns: calc( @(settings.ColumnScale) * var(--dashboard-columns-default));">
             @foreach (var dashboard in Model.Dashboards)
             {
-                @await DisplayAsync(dashboard)
+                @await DisplayAsync(new Shape("Dashboard_Wrapper", dashboard))
             }
         </div>
     }
@@ -53,5 +53,5 @@
 }
 else
 {
-    @await DisplayAsync(await New.AdminDashboard())
+    @await DisplayAsync(new Shape("AdminDashboard"))
 }

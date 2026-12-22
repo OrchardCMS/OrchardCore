@@ -7,7 +7,6 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
@@ -24,7 +23,6 @@ public sealed class ScopeController : Controller
     private readonly IAuthorizationService _authorizationService;
     private readonly ShellSettings _shellSettings;
     private readonly IOpenIdScopeManager _scopeManager;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
     private readonly IDisplayManager<CreateOpenIdScopeViewModel> _createDisplayManager;
     private readonly IDisplayManager<EditOpenIdScopeViewModel> _editDisplayManager;
@@ -35,7 +33,6 @@ public sealed class ScopeController : Controller
 
     public ScopeController(
         IOpenIdScopeManager scopeManager,
-        IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<ScopeController> stringLocalizer,
         IHtmlLocalizer<ScopeController> htmlLocalizer,
@@ -46,7 +43,6 @@ public sealed class ScopeController : Controller
         IUpdateModelAccessor updateModelAccessor)
     {
         _scopeManager = scopeManager;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -106,7 +102,7 @@ public sealed class ScopeController : Controller
         var model = new OpenIdScopeIndexViewModel
         {
             SearchText = searchText,
-            Pager = await _shapeFactory.PagerAsync(pager, count, routeData),
+            Pager = pager.CreateShape(count, routeData),
         };
 
         foreach (var entry in scopes.OrderBy(x => x.DisplayName).ThenBy(x => x.Name).Skip(pager.GetStartIndex()).Take(pager.PageSize))

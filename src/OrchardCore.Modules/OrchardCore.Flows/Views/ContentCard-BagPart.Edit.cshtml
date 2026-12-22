@@ -1,3 +1,4 @@
+@model ContentCardViewModel
 @using OrchardCore.Localization
 @using OrchardCore.Flows.Models
 @using OrchardCore.Localization.Data
@@ -5,12 +6,12 @@
 @inject IDataLocalizer D
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
     var contentTypeDisplayText = D[contentTypeDefinition.DisplayName, "Content Types"];
 
-    var parentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync((string)Model.ParentContentType);
-    var collectionDefinition = parentTypeDefinition?.Parts?.FirstOrDefault(x => x.Name == (string)Model.CollectionPartName);
+    var parentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.ParentContentType);
+    var collectionDefinition = parentTypeDefinition?.Parts?.FirstOrDefault(x => x.Name == Model.CollectionPartName);
     var bagPartSettings = collectionDefinition?.GetSettings<BagPartSettings>();
 
     var collapsed = !Model.Inline && bagPartSettings?.CollapseContainedItems == true;
@@ -40,7 +41,7 @@
     </div>
     <div class="widget-editor-body card-body">
         <div class="w-100">
-            @if (Model.ContentEditor != null)
+            @if (Model.ContentEditor is not null)
             {
                 @await DisplayAsync(Model.ContentEditor)
             }

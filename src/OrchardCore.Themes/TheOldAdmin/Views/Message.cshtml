@@ -1,5 +1,6 @@
+@model OrchardCore.DisplayManagement.Notify.NotifyEntry
 @{
-    string type = Model.Type.ToString().ToLowerInvariant();
+    var type = Model.Type.ToString().ToLowerInvariant();
     var bsClassName = type switch
     {
         "information" => "info",
@@ -8,7 +9,7 @@
     };
 
     var closeButtonClass = bsClassName is "danger" or "success" ? "btn-close btn-close-white" : "btn-close";
-    int? milliseconds = Model.Milliseconds;
+    var milliseconds = Model.DismissalMilliseconds;
     var autoHide = milliseconds is > 0;
 }
 

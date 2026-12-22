@@ -6,7 +6,7 @@
 @(Model.TryGet<TestContentPartA>(out var testContentPart) ? testContentPart.Line : string.Empty)
 
 @{
-    await ThemeLayout.Zones["Footer"].AddAsync("In the footer", "2.0");
-    await ThemeLayout.Zones["Footer"].AddAsync("Before", "before");
-    await ThemeLayout.Zones["Footer"].AddAsync(new HtmlString("AFTER"), "after");
+    ThemeLayout.GetOrAddZone("Footer").Add("In the footer", "2.0");
+    ThemeLayout.GetOrAddZone("Footer").Add("Before", "before");
+    ThemeLayout.GetOrAddZone("Footer").Add(new HtmlString("AFTER"), "after");
 }

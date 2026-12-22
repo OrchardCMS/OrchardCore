@@ -15,5 +15,5 @@ public class EditRemoteInstanceViewModel
     /// Gets or sets the editor of the remote instance, built by the display drivers of <see cref="EditRemoteInstanceViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

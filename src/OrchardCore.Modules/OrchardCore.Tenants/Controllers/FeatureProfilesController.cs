@@ -9,7 +9,6 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell.Models;
@@ -34,7 +33,6 @@ public sealed class FeatureProfilesController : Controller
     private readonly FeatureProfilesManager _featureProfilesManager;
     private readonly INotifier _notifier;
     private readonly PagerOptions _pagerOptions;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<FeatureProfileViewModel> _featureProfileDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
@@ -46,7 +44,6 @@ public sealed class FeatureProfilesController : Controller
         FeatureProfilesManager featureProfilesManager,
         INotifier notifier,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IDisplayManager<FeatureProfileViewModel> featureProfileDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<FeatureProfilesController> stringLocalizer,
@@ -59,7 +56,6 @@ public sealed class FeatureProfilesController : Controller
         _featureProfilesManager = featureProfilesManager;
         _notifier = notifier;
         _pagerOptions = pagerOptions.Value;
-        _shapeFactory = shapeFactory;
         _featureProfileDisplayManager = featureProfileDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
@@ -104,7 +100,7 @@ public sealed class FeatureProfilesController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new FeatureProfilesIndexViewModel
         {

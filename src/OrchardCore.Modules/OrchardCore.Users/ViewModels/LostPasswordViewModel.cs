@@ -1,15 +1,12 @@
-using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Users.Models;
 
 namespace OrchardCore.Users.ViewModels;
 
-public class LostPasswordViewModel : ShapeViewModel
+/// <summary>
+/// The model of the <c>TemplateUserLostPassword</c> shape, the body of an email.
+/// </summary>
+public class LostPasswordViewModel
 {
-    public LostPasswordViewModel()
-        : base("TemplateUserLostPassword")
-    {
-    }
-
     public User User { get; set; }
     public string LostPasswordUrl { get; set; }
 }

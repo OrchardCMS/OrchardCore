@@ -9,7 +9,7 @@ public class ListSitemapViewModel
 {
     public IList<SitemapListEntry> Sitemaps { get; set; }
     public ContentOptions Options { get; set; } = new ContentOptions();
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the rows, the toolbar and the pager in the configured layout.

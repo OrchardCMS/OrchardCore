@@ -1,13 +1,9 @@
+@model NavigationViewModel
 @{
-    TagBuilder tag = Tag(Model, "ul");
-
-    foreach (var item in Model)
-    {
-        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-    }
+    var tag = Tag(Shape, "ul");
 }
 
 <nav>
-    @tag
+    @tag.RenderStartTag()@await DisplayItemsAsync()@tag.RenderEndTag()
 </nav>
 <!-- Menu rendered on @DateTime.UtcNow.ToString("r") -->

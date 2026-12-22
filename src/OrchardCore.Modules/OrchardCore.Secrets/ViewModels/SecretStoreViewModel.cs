@@ -20,5 +20,5 @@ public class SecretStoreViewModel
     /// Gets or sets the editor of the move of secrets to another store, built by the display drivers of <see cref="SecretStoreViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

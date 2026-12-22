@@ -1,20 +1,19 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.ContentTypes.Deployment
 @using OrchardCore.Localization.Data
-@model ShapeViewModel<ContentDefinitionDeploymentStep>
+@model ContentDefinitionDeploymentStep
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
 @inject IDataLocalizer D
 
 <h5>@T["Update content definitions"]</h5>
 
-@if (Model.Value.IncludeAll)
+@if (Model.IncludeAll)
 {
     <span class="badge ta-badge">All</span>
 }
 else
 {
-    var contentTypes = Model.Value.ContentTypes;
-    var contentParts = Model.Value.ContentParts;
+    var contentTypes = Model.ContentTypes;
+    var contentParts = Model.ContentParts;
 
     var allTypes = await ContentDefinitionManager.ListTypeDefinitionsAsync();
     var allParts = await ContentDefinitionManager.ListPartDefinitionsAsync();

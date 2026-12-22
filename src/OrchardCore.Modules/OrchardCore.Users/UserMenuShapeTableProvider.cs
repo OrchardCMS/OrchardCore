@@ -1,3 +1,4 @@
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Utilities;
 
@@ -17,19 +18,19 @@ public class UserMenuShapeTableProvider : ShapeTableProvider
         builder.Describe($"{ShapeTypePrefix}*")
             .OnDisplaying(context =>
             {
-                if (string.IsNullOrEmpty(context.Shape.Metadata.DisplayType) || context.Shape.Metadata.DisplayType == OrchardCoreConstants.DisplayType.Detail)
+                if (string.IsNullOrEmpty(context.Shape.DisplayType) || context.Shape.DisplayType == OrchardCoreConstants.DisplayType.Detail)
                 {
                     return;
                 }
 
                 // 'UserMenuItems_{displayType}' e.g. 'UserMenuItems.DetailAdmin.cshtml'.
-                context.Shape.Metadata.Alternates.Add($"{ShapeAlternatePrefix}{context.Shape.Metadata.DisplayType}");
+                context.Shape.AddAlternate($"{ShapeAlternatePrefix}{context.Shape.DisplayType}");
 
                 // The value of 'subType' is the encoded string that comes after 'UserMenuItems__'.
-                var subType = context.Shape.Metadata.Type[ShapeTypePrefix.Length..].EncodeAlternateElement();
+                var subType = context.Shape.Type[ShapeTypePrefix.Length..].EncodeAlternateElement();
 
                 // 'UserMenuItems_{displaType}__{subType}' e.g. 'UserMenuItems-Dashboard.DetailAdmin.cshtml'.
-                context.Shape.Metadata.Alternates.Add($"{ShapeAlternatePrefix}{context.Shape.Metadata.DisplayType}__{subType}");
+                context.Shape.AddAlternate($"{ShapeAlternatePrefix}{context.Shape.DisplayType}__{subType}");
             });
 
         return ValueTask.CompletedTask;

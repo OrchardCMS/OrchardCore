@@ -7,8 +7,6 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using OrchardCore.DisplayManagement.Liquid.Values;
-using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.DisplayManagement.Zones;
 
 namespace OrchardCore.DisplayManagement.Liquid;
 
@@ -51,7 +49,6 @@ public class TemplateOptionsConfigurations : IConfigureOptions<TemplateOptionsBu
         options.ConfigureMemberAccess(strategy =>
         {
             strategy.Register<Shape>("*", new ShapeAccessor());
-            strategy.Register<ZoneHolding>("*", new ShapeAccessor());
 
             strategy.Register<FormCollection, FluidValue>((forms, name) =>
             {

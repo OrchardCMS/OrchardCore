@@ -12,7 +12,7 @@
 
 @{
     // Pre-rendered so that what the branding injects in the head (its favicon) is rendered there.
-    var brandingHtml = await DisplayAsync(await New.AdminBranding());
+    var brandingHtml = await CaptureAsync(new Shape("AdminBranding"));
 
     // The schemes of the site, after every other stylesheet so their rules apply over the stylesheet's fallback.
     var schemesUrl = await AdminSchemes.GetStylesheetUrlAsync(Url);

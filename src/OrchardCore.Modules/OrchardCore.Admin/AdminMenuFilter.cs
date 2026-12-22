@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Filters;
-using Microsoft.AspNetCore.Routing;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Layout;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.Admin;
@@ -14,13 +12,10 @@ namespace OrchardCore.Admin;
 public sealed class AdminMenuFilter : IAsyncResultFilter
 {
     private readonly ILayoutAccessor _layoutAccessor;
-    private readonly IShapeFactory _shapeFactory;
 
-    public AdminMenuFilter(ILayoutAccessor layoutAccessor,
-        IShapeFactory shapeFactory)
+    public AdminMenuFilter(ILayoutAccessor layoutAccessor)
     {
         _layoutAccessor = layoutAccessor;
-        _shapeFactory = shapeFactory;
     }
 
     public async Task OnResultExecutionAsync(ResultExecutingContext filterContext, ResultExecutionDelegate next)
@@ -55,29 +50,9 @@ public sealed class AdminMenuFilter : IAsyncResultFilter
         }
 
         // Populate main nav
-        var menuShape = await _shapeFactory.CreateAsync("Navigation",
-            Arguments.From(new NavigationArguments
-            {
-                MenuName = NavigationConstants.AdminId,
-                RouteData = filterContext.RouteData,
-            }));
-
-        var layout = await _layoutAccessor.GetLayoutAsync();
-
-        var navigation = layout.Zones["Navigation"];
-
-        if (navigation is Shape shape)
-        {
-            await shape.AddAsync(menuShape);
-        }
+        _layoutAccessor.Layout.GetOrAddZone("Navigation")
+            .Add(new Shape("Navigation", new NavigationViewModel { MenuName = NavigationConstants.AdminId }));
 
         await next();
     }
-}
-
-[GenerateArguments]
-internal sealed partial class NavigationArguments
-{
-    public string MenuName { get; set; }
-    public RouteData RouteData { get; set; }
 }

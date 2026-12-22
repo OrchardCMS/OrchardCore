@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Routing;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Layout;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Modules;
+using OrchardCore.Secrets.ViewModels;
 
 namespace OrchardCore.Secrets.Filters;
 
@@ -19,20 +19,17 @@ public sealed class SecretExpirationWarningFilter : IAsyncResultFilter
     private readonly IAuthorizationService _authorizationService;
     private readonly IClock _clock;
     private readonly ILayoutAccessor _layoutAccessor;
-    private readonly IShapeFactory _shapeFactory;
 
     public SecretExpirationWarningFilter(
         ISecretManager secretManager,
         IAuthorizationService authorizationService,
         IClock clock,
-        ILayoutAccessor layoutAccessor,
-        IShapeFactory shapeFactory)
+        ILayoutAccessor layoutAccessor)
     {
         _secretManager = secretManager;
         _authorizationService = authorizationService;
         _clock = clock;
         _layoutAccessor = layoutAccessor;
-        _shapeFactory = shapeFactory;
     }
 
     public async Task OnResultExecutionAsync(ResultExecutingContext context, ResultExecutionDelegate next)
@@ -68,16 +65,12 @@ public sealed class SecretExpirationWarningFilter : IAsyncResultFilter
 
             if (expiredCount > 0 || expiringCount > 0)
             {
-                var warning = await _shapeFactory.CreateAsync("SecretsExpirationWarning", () =>
+                _layoutAccessor.Layout.GetOrAddZone("Messages").Add(new Shape("SecretsExpirationWarning", new SecretsExpirationWarningViewModel
                 {
-                    var shape = new Shape();
-                    shape.Properties["ExpiredCount"] = expiredCount;
-                    shape.Properties["ExpiringCount"] = expiringCount;
-                    shape.Properties["ShowReviewLink"] = true;
-                    return ValueTask.FromResult<IShape>(shape);
-                });
-                var layout = await _layoutAccessor.GetLayoutAsync();
-                await layout.Zones["Messages"].AddAsync(warning);
+                    ExpiredCount = expiredCount,
+                    ExpiringCount = expiringCount,
+                    ShowReviewLink = true,
+                }));
             }
         }
 

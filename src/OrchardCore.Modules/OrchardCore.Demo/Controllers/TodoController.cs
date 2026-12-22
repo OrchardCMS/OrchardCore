@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using OrchardCore.Demo.Models;
 using OrchardCore.Demo.ViewModels;
+using OrchardCore.DisplayManagement;
 using YesSql;
 
 namespace OrchardCore.Demo.Controllers;
@@ -19,13 +20,7 @@ public sealed class TodoController : Controller
     public async Task<IActionResult> Index()
     {
         var list = (await _session.Query<TodoModel>().ListAsync())
-            .Select(m => new TodoViewModel()
-            {
-                TodoId = m.TodoId,
-                Text = m.Text,
-                DueDate = m.DueDate,
-                IsCompleted = m.IsCompleted,
-            })
+            .Select(m => new Shape("Todo", CreateViewModel(m)))
             .ToList();
 
         return View(list);
@@ -33,13 +28,7 @@ public sealed class TodoController : Controller
 
     public IActionResult Create()
     {
-        var viewModel = new TodoViewModel
-        {
-            TodoId = _idGenerator.GenerateUniqueId(),
-            DisplayMode = "Edit",
-        };
-
-        return View(nameof(Edit), viewModel);
+        return EditView(new TodoViewModel { TodoId = _idGenerator.GenerateUniqueId() });
     }
 
     public async Task<IActionResult> Edit(string todoId)
@@ -52,16 +41,7 @@ public sealed class TodoController : Controller
             return NotFound();
         }
 
-        var viewModel = new TodoViewModel()
-        {
-            TodoId = model.TodoId,
-            Text = model.Text,
-            DueDate = model.DueDate,
-            IsCompleted = model.IsCompleted,
-            DisplayMode = "Edit",
-        };
-
-        return View(viewModel);
+        return EditView(CreateViewModel(model));
     }
 
     [HttpPost]
@@ -88,8 +68,7 @@ public sealed class TodoController : Controller
             return RedirectToAction(nameof(Index), "Todo");
         }
 
-        viewModel.DisplayMode = "Edit";
-        return View(nameof(Edit), viewModel);
+        return EditView(viewModel);
     }
 
     public async Task<IActionResult> Delete(string todoId)
@@ -106,4 +85,16 @@ public sealed class TodoController : Controller
 
         return RedirectToAction(nameof(Index), "Todo");
     }
+
+    private ViewResult EditView(TodoViewModel viewModel)
+        => View(nameof(Edit), new Shape("Todo_Edit", viewModel));
+
+    private static TodoViewModel CreateViewModel(TodoModel model)
+        => new()
+        {
+            TodoId = model.TodoId,
+            Text = model.Text,
+            DueDate = model.DueDate,
+            IsCompleted = model.IsCompleted,
+        };
 }

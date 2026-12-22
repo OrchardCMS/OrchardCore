@@ -17,7 +17,7 @@ public class AddPartsViewModel
     /// Gets or sets the editor of the parts to add, built by the display drivers of <see cref="AddPartsViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }
 
 public class AddReusablePartViewModel
@@ -38,7 +38,7 @@ public class AddReusablePartViewModel
     /// Gets or sets the editor of the named part to add, built by the display drivers of <see cref="AddReusablePartViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }
 
 public class PartSelectionViewModel

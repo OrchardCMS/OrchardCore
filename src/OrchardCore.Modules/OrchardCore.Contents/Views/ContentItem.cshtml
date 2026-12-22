@@ -1,5 +1,1 @@
-@model OrchardCore.DisplayManagement.IShape
-@foreach (var item in Model.Items)
-{
-    @await DisplayAsync(item)
-}
+@await DisplayItemsAsync()

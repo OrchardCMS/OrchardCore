@@ -1,3 +1,4 @@
+@model OrchardCore.BackgroundTasks.ViewModels.AdminIndexOptions
 @*
     The status filter of the background tasks admin list, passed to the AdminListToolbar as its 'Actions'
     so it renders at the end of the toolbar next to the bulk actions.
@@ -6,7 +7,7 @@
 @using OrchardCore.BackgroundTasks.ViewModels
 
 @{
-    var options = (AdminIndexOptions)Model.Options;
+    var options = Model;
 }
 
 <div class="btn-group filter">

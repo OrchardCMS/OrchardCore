@@ -11,7 +11,7 @@ public class AddWrappersTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var wrappers = (await arguments.Item2.EvaluateAsync(context));
 
@@ -21,14 +21,14 @@ public class AddWrappersTag
 
                 foreach (var value in values)
                 {
-                    shape.Metadata.Wrappers.Add(value);
+                    shape.AddWrapper(value);
                 }
             }
             else if (wrappers.Type == FluidValues.Array)
             {
                 await foreach (var value in wrappers.EnumerateAsync(context))
                 {
-                    shape.Metadata.Wrappers.Add(value.ToStringValue(context));
+                    shape.AddWrapper(value.ToStringValue(context));
                 }
             }
         }

@@ -18,7 +18,7 @@ public sealed class UserEmailService
     private readonly LinkGenerator _linkGenerator;
     private readonly UserManager<IUser> _userManager;
     private readonly IEmailService _emailService;
-    private readonly IDisplayHelper _displayHelper;
+    private readonly IShapeRenderer _shapeRenderer;
     private readonly HtmlEncoder _htmlEncoder;
 
     internal readonly IStringLocalizer S;
@@ -28,7 +28,7 @@ public sealed class UserEmailService
         LinkGenerator linkGenerator,
         UserManager<IUser> userManager,
         IEmailService emailService,
-        IDisplayHelper displayHelper,
+        IShapeRenderer shapeRenderer,
         HtmlEncoder htmlEncoder,
         IStringLocalizer<UserEmailService> stringLocalizer)
     {
@@ -36,7 +36,7 @@ public sealed class UserEmailService
         _linkGenerator = linkGenerator;
         _userManager = userManager;
         _emailService = emailService;
-        _displayHelper = displayHelper;
+        _shapeRenderer = shapeRenderer;
         _htmlEncoder = htmlEncoder;
         S = stringLocalizer;
     }
@@ -60,11 +60,11 @@ public sealed class UserEmailService
             return false;
         }
 
-        return await SendEmailAsync(email, S["Confirm your account"], new ConfirmEmailViewModel
+        return await SendEmailAsync(email, S["Confirm your account"], new Shape("TemplateUserConfirmEmail", new ConfirmEmailViewModel
         {
             User = user,
             ConfirmEmailUrl = confirmEmailUrl,
-        });
+        }));
     }
 
     public async Task<bool> SendPasswordResetAsync(User user)
@@ -82,24 +82,16 @@ public sealed class UserEmailService
             });
 
         // Send email with callback link.
-        return await SendEmailAsync(user.Email, S["Reset your password"], new LostPasswordViewModel()
+        return await SendEmailAsync(user.Email, S["Reset your password"], new Shape("TemplateUserLostPassword", new LostPasswordViewModel
         {
             User = user,
             LostPasswordUrl = lostPasswordUrl,
-        });
+        }));
     }
 
-    private async Task<bool> SendEmailAsync(string email, string subject, IShape model)
+    private async Task<bool> SendEmailAsync(string email, string subject, Shape shape)
     {
-        var body = string.Empty;
-
-        using (var sw = new StringWriter())
-        {
-            var htmlContent = await _displayHelper.ShapeExecuteAsync(model);
-            htmlContent.WriteTo(sw, _htmlEncoder);
-            body = sw.ToString();
-        }
-
+        var body = await _shapeRenderer.RenderToStringAsync(shape, _htmlEncoder);
         var result = await _emailService.SendAsync(email, subject, body);
 
         return result.Succeeded;

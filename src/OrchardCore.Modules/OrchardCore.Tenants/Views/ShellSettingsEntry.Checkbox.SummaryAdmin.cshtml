@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Tenants.ViewModels
 
-@model ShapeViewModel<ShellSettingsEntry>
+@model ShellSettingsEntry
 
 <div class="form-check">
-    <input type="checkbox" class="form-check-input" value="@Model.Value.Name" name="tenantNames" id="tenantNames-@Model.Value.Name">
-    <label class="form-check-label" for="tenantNames-@Model.Value.Name"><span class="visually-hidden">@T["Select {0}", Model.Value.Name]</span></label>
+    <input type="checkbox" class="form-check-input" value="@Model.Name" name="tenantNames" id="tenantNames-@Model.Name">
+    <label class="form-check-label" for="tenantNames-@Model.Name"><span class="visually-hidden">@T["Select {0}", Model.Name]</span></label>
 </div>

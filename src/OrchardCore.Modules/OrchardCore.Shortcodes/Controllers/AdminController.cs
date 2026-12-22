@@ -9,7 +9,6 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Infrastructure.Html;
@@ -36,7 +35,6 @@ public sealed class AdminController : Controller
     private readonly ILiquidTemplateManager _liquidTemplateManager;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IHtmlSanitizerService _htmlSanitizerService;
     private readonly IDisplayManager<ShortcodeTemplateViewModel> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
@@ -50,7 +48,6 @@ public sealed class AdminController : Controller
         ILiquidTemplateManager liquidTemplateManager,
         IOptions<PagerOptions> pagerOptions,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IHtmlSanitizerService htmlSanitizerService,
@@ -65,7 +62,6 @@ public sealed class AdminController : Controller
         _liquidTemplateManager = liquidTemplateManager;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
         _htmlSanitizerService = htmlSanitizerService;
@@ -107,7 +103,7 @@ public sealed class AdminController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new ShortcodeTemplateIndexViewModel
         {

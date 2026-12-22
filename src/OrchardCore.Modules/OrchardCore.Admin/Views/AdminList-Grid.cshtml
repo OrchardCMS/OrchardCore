@@ -1,4 +1,4 @@
-﻿@*
+@*
     The 'Grid' layout of an admin list: one column per AdminListColumn, laid out with a CSS grid. The header and every
     row are subgrids of the list (see _admin-list.scss), so their cells share the tracks computed here from the column
     widths and the header always lines up with the data, while a row keeps a box of its own, e.g. for a sortable list
@@ -26,15 +26,11 @@
 @using System.Text.Encodings.Web
 @using Microsoft.AspNetCore.Html
 @using OrchardCore.Admin.Models
-@using OrchardCore.DisplayManagement
-@using OrchardCore.DisplayManagement.Shapes
-@using OrchardCore.DisplayManagement.Zones
+@model AdminListViewModel
 @using OrchardCore.Mvc.Utilities
 @{
-    var gridOptions = Model.GridOptions as AdminListLayoutOptions;
-    // Enumerated once, as they are: an empty list is only known once the loop over the rows ran.
-    var rows = (IEnumerable<IShape>)Model.Rows ?? [];
-    var hasRows = false;
+    var gridOptions = Model.GridOptions;
+    var rows = Model.Rows ?? [];
 
     // Optional attributes for the element wrapping the rows, e.g. the id a sortable list needs. A class is merged
     // with the ones the layout gives the element: rendering it as an attribute of its own would leave the element
@@ -42,7 +38,7 @@
     string rowsCssClass = gridOptions?.RowsCssClass;
     IHtmlContent rowsAttributesHtml = HtmlString.Empty;
 
-    if (Model.RowsAttributes is IDictionary<string, string> rowsAttributes && rowsAttributes.Count > 0)
+    if (Model.RowsAttributes is { Count: > 0 } rowsAttributes)
     {
         var attributesHtml = new HtmlContentBuilder();
 
@@ -62,18 +58,15 @@
         rowsAttributesHtml = attributesHtml;
     }
 
-    var columns = (IList<AdminListColumn>)Model.Columns ?? [];
-    var header = Model.Header;
-    var toolbar = Model.Toolbar;
-    string name = Model.Name;
+    var columns = Model.Columns?.ToArray() ?? [];
 
     // The classes and the title of a column are the same on every row, so they are built once, with its track.
-    var columnCssClasses = new string[columns.Count];
-    var columnTitles = new string[columns.Count];
-    var columnTitleAttributes = new IHtmlContent[columns.Count];
-    var gridTracks = new string[columns.Count];
+    var columnCssClasses = new string[columns.Length];
+    var columnTitles = new string[columns.Length];
+    var columnTitleAttributes = new IHtmlContent[columns.Length];
+    var gridTracks = new string[columns.Length];
 
-    for (var i = 0; i < columns.Count; i++)
+    for (var i = 0; i < columns.Length; i++)
     {
         columnCssClasses[i] = ColumnCssClass(columns[i]);
         columnTitles[i] = string.IsNullOrEmpty(columns[i].Title?.Value) ? null : columns[i].Title.Value;
@@ -83,46 +76,31 @@
         gridTracks[i] = GridTrack(columns[i]);
     }
 
-    // How the cells of each column are rendered: an AdminListCell shape only when a template overrides it.
-    var cellRenderings = Model.CellRenderings as AdminListCellRendering[];
-
-    async Task RenderCellAsync(IShape row, int i)
+    async Task RenderCellAsync(Shape row, int i)
     {
-        switch (cellRenderings?[i] ?? AdminListCellRendering.Shape)
+        // How the cells of each column are rendered: an AdminListCell shape only when a template overrides it.
+        switch (Model.CellRenderings?[i] ?? AdminListCellRendering.Shape)
         {
             case AdminListCellRendering.Zones:
-                await RenderColumnAsync(row as IZoneHolding, i);
+                foreach (var zone in columns[i].Zones.Length > 0 ? columns[i].Zones : [columns[i].Name])
+                {
+                    @await DisplayAsync(row.GetZone(zone))
+                }
+
                 break;
 
             case AdminListCellRendering.Actions:
-                @await DisplayAsync(await Factory.CreateAdminListActionsAsync(row, name))
+                @await DisplayAsync(row.CreateAdminListActions(Model.Name))
                 break;
 
             default:
-                var cell = await Factory.CreateAsync(AdminListConstants.CellShapeType);
-                cell.Properties[AdminListConstants.ListNameProperty] = name;
-                cell.Properties["Row"] = row;
-                cell.Properties["Column"] = columns[i];
-
-                @await DisplayAsync(cell)
+                @await DisplayAsync(new Shape(AdminListConstants.CellShapeType, new AdminListCellViewModel
+                {
+                    ListName = Model.Name,
+                    Row = row,
+                    Column = columns[i],
+                }))
                 break;
-        }
-    }
-
-    async Task RenderColumnAsync(IZoneHolding row, int i)
-    {
-        if (row == null)
-        {
-            return;
-        }
-
-        var zones = columns[i].Zones.Length > 0 ? columns[i].Zones : [columns[i].Name];
-        foreach (var zone in zones)
-        {
-            if (row.Zones.IsNotEmpty(zone))
-            {
-                @await DisplayAsync(row.Zones[zone])
-            }
         }
     }
 
@@ -164,30 +142,23 @@
             : string.IsNullOrEmpty(column.Width) ? "minmax(8rem, 1fr)" : column.Width;
 }
 
-@{
-    // Everything the layout renders above the rows, so it can leave any of it out.
-    var layoutSelector = Model.LayoutSelector;
-    var search = Model.Search;
-    var actions = Model.Actions;
-}
-
-@if (search != null || actions != null)
+@if (Model.Search != null || Model.Actions != null)
 {
     @* The search bar and the buttons of the page. Only a bar carrying the search follows the page as it
        scrolls, so two of them never cover each other. *@
-    <div class="card text-bg-theme mb-3 @(search != null ? "position-sticky action-bar" : null)">
+    <div class="card text-bg-theme mb-3 @(Model.Search != null ? "position-sticky action-bar" : null)">
         <div class="card-body">
             <div class="row gx-2">
-                @if (search != null)
+                @if (Model.Search != null)
                 {
                     <div class="col">
-                        @await DisplayAsync(search)
+                        @await DisplayAsync(Model.Search)
                     </div>
                 }
-                @if (actions != null)
+                @if (Model.Actions != null)
                 {
                     <div class="col-auto ms-auto">
-                        @await DisplayAsync(actions)
+                        @await DisplayAsync(Model.Actions)
                     </div>
                 }
             </div>
@@ -196,39 +167,36 @@
 }
 
 <div class="admin-list admin-list-grid">
-    @if (toolbar != null || header != null || layoutSelector != null)
+    @if (Model.Toolbar != null || Model.Header != null || Model.LayoutSelector != null)
     {
         <div class="admin-list-toolbar text-bg-theme">
             @* Wrapping: a narrow list sends the selector to a line of its own instead of over the filters, and puts the
                count under them, see _admin-list.scss. *@
             <div class="admin-list-toolbar-strip d-flex flex-wrap align-items-center gap-2">
                 <div class="admin-list-toolbar-content">
-                    @if (toolbar != null)
+                    @if (Model.Toolbar != null)
                     {
-                        @await DisplayAsync(toolbar)
+                        @await DisplayAsync(Model.Toolbar)
                     }
-                    else if (header != null)
+                    else if (Model.Header != null)
                     {
                         <div class="row gx-2 align-items-center">
                             <div class="col">
-                                @await DisplayAsync(header.Summary)
+                                @await DisplayAsync(Model.Header.GetZone("Summary"))
                             </div>
                             <div class="col col-md-auto text-end">
-                                @await DisplayAsync(header.Actions)
+                                @await DisplayAsync(Model.Header.GetZone("Actions"))
                             </div>
                         </div>
                     }
                 </div>
-                @if (layoutSelector != null)
-                {
-                    @await DisplayAsync(layoutSelector)
-                }
+                @await DisplayAsync(Model.LayoutSelector)
             </div>
         </div>
     }
     <div class="admin-list-grid-table" role="table" style="--oc-admin-list-grid-columns: @string.Join(' ', gridTracks);">
         <div class="admin-list-grid-header" role="row">
-            @for (var i = 0; i < columns.Count; i++)
+            @for (var i = 0; i < columns.Length; i++)
             {
                 <div class="@columnCssClasses[i]" role="columnheader">@columnTitles[i]</div>
             }
@@ -236,8 +204,6 @@
         <div class="admin-list-grid-body @rowsCssClass" role="rowgroup" @rowsAttributesHtml>
             @foreach (var row in rows)
             {
-                hasRows = true;
-
                 var rowTag = new TagBuilder("div");
                 rowTag.AddCssClass("admin-list-grid-row");
                 if (!string.IsNullOrEmpty(gridOptions?.ItemCssClass))
@@ -247,27 +213,24 @@
 
                 rowTag.Attributes["role"] = "row";
 
-                if (row is Shape rowShape)
+                foreach (var cssClass in row.Classes)
                 {
-                    foreach (var cssClass in rowShape.Classes)
-                    {
-                        rowTag.AddCssClass(cssClass);
-                    }
-
-                    rowTag.MergeAttributes(rowShape.Attributes);
+                    rowTag.AddCssClass(cssClass);
                 }
+
+                rowTag.MergeAttributes(row.Attributes);
 
                 // The cells are written as they are rendered, between the tags of the row, rather than buffered in it.
                 // The title of a cell is kept for themes that want to show it when the rows are stacked.
 
                 @rowTag.RenderStartTag()
-                for (var i = 0; i < columns.Count; i++)
+                for (var i = 0; i < columns.Length; i++)
                 {
                     <div class="@columnCssClasses[i]" role="cell" @columnTitleAttributes[i]>@if (columnTitles[i] != null) {<span class="admin-list-grid-label">@columnTitles[i]</span>}@{ await RenderCellAsync(row, i); }</div>
                 }
                 @rowTag.RenderEndTag()
             }
-            @if (!hasRows)
+            @if (rows.Count == 0)
             {
                 <div class="admin-list-grid-row admin-list-empty">
                     @* No mb-0: the row has no padding, so the alert is spaced by the .admin-list-empty rule in _admin-list.scss. *@
@@ -285,10 +248,7 @@
     @* The pager is centred on the row and the page size selector sits at its end, see _admin-list.scss. *@
     <div class="admin-list-footer d-flex flex-wrap align-items-center gap-2">
         <div class="admin-list-footer-pager">
-            @if (Model.Pager != null)
-            {
-                @await DisplayAsync(Model.Pager)
-            }
+            @await DisplayAsync(Model.Pager)
         </div>
         @if (Model.PageSize != null)
         {

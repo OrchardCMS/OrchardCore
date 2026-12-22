@@ -1,5 +1,5 @@
-using System.Collections.Concurrent;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentManagement.Display.ContentDisplay;
 
@@ -11,7 +11,7 @@ public static class ContentFieldAlternatesFactory
 {
     private const string DisplayToken = "_Display";
 
-    private static readonly ConcurrentDictionary<FieldAlternatesCacheKey, string[]> s_cache = new();
+    private static readonly AlternateCache<FieldAlternatesCacheKey> s_cache = new(BuildAlternates);
 
     /// <summary>
     /// Gets or creates cached alternates for a content field configuration.
@@ -19,8 +19,9 @@ public static class ContentFieldAlternatesFactory
     /// <param name="typePartDefinition">The content type part definition.</param>
     /// <param name="partFieldDefinition">The content part field definition.</param>
     /// <param name="shapeType">The shape type being rendered.</param>
-    /// <returns>A cached array of alternates.</returns>
-    public static string[] GetAlternates(
+    /// <param name="displayType">The display type of the shape.</param>
+    /// <returns>The alternates.</returns>
+    public static AlternateSet GetAlternates(
         ContentTypePartDefinition typePartDefinition,
         ContentPartFieldDefinition partFieldDefinition,
         string shapeType,
@@ -37,7 +38,7 @@ public static class ContentFieldAlternatesFactory
             shapeType,
             displayType ?? string.Empty);
 
-        return s_cache.GetOrAdd(key, BuildAlternates);
+        return s_cache.Get(key);
     }
 
     /// <summary>
@@ -54,7 +55,7 @@ public static class ContentFieldAlternatesFactory
         string ShapeType,
         string DisplayType);
 
-    private static string[] BuildAlternates(FieldAlternatesCacheKey key)
+    private static AlternateSet BuildAlternates(FieldAlternatesCacheKey key)
     {
         var alternates = new List<string>();
         var displayTypes = new[] { string.Empty, "_" + key.DisplayType };
@@ -119,6 +120,6 @@ public static class ContentFieldAlternatesFactory
             }
         }
 
-        return alternates.ToArray();
+        return [.. alternates];
     }
 }

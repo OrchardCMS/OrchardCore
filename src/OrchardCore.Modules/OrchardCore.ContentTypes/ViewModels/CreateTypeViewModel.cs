@@ -12,5 +12,5 @@ public class CreateTypeViewModel
     /// Gets or sets the editor of the new content type, built by the display drivers of <see cref="CreateTypeViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

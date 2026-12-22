@@ -34,21 +34,14 @@ public abstract class ContentEventDisplayDriver<TActivity, TViewModel> : Activit
     public override Task<IDisplayResult> DisplayAsync(TActivity activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Factory($"{typeof(TActivity).Name}_Fields_Thumbnail", static (TActivity a) => new ContentEventViewModel<TActivity>(a), activity).Location("Thumbnail", "Content"),
-            Factory($"{typeof(TActivity).Name}_Fields_Design", static async (ctx, state) =>
+            View($"{typeof(TActivity).Name}_Fields_Thumbnail", new ContentEventViewModel<TActivity>(activity)).Location("Thumbnail", "Content"),
+            Initialize<ContentEventViewModel<TActivity>>($"{typeof(TActivity).Name}_Fields_Design", async model =>
             {
-                var (activity, contentDefinitionManager) = state;
-                var contentTypeDefinitions = (await contentDefinitionManager.ListTypeDefinitionsAsync()).ToDictionary(x => x.Name);
-                var selectedContentTypeDefinitions = activity.ContentTypeFilter.Select(x => contentTypeDefinitions[x]).ToList();
+                var contentTypeDefinitions = (await ContentDefinitionManager.ListTypeDefinitionsAsync()).ToDictionary(x => x.Name);
 
-                var shape = new ContentEventViewModel<TActivity>
-                {
-                    ContentTypeFilter = selectedContentTypeDefinitions,
-                    Activity = activity,
-                };
-
-                return shape;
-            }, (activity, ContentDefinitionManager)).Location("Design", "Content")
+                model.ContentTypeFilter = activity.ContentTypeFilter.Select(x => contentTypeDefinitions[x]).ToList();
+                model.Activity = activity;
+            }).Location("Design", "Content")
         );
     }
 

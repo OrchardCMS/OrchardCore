@@ -1,17 +1,9 @@
-@model dynamic
-
+@model Condition
 @{
-    var condition = Model.Condition as Condition;
-    var isGroup = false;
-    if (condition is ConditionGroup)
-    {
-        isGroup = true;
-    }
-
     var routeValues = (RouteValueDictionary)ViewData["ConditionRouteValues"];
 
     routeValues["action"] = "Edit";
-    routeValues["conditionId"] = condition.ConditionId;
+    routeValues["conditionId"] = Model.ConditionId;
 
     var editUrl = Url.RouteUrl(routeValues);
 
@@ -21,9 +13,9 @@
 
 <div class="w-100 rule.summary pr-3">
     <div class="float-end">
-        @if (isGroup)
+        @if (Model is ConditionGroup)
         {
-            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConditions" data-condition-group-id="@condition.ConditionId">
+            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalConditions" data-condition-group-id="@Model.ConditionId">
                 @T["Add"]
             </button>
         }
@@ -38,4 +30,4 @@
 
 </div>
 
-@await DisplayAsync(Model.Content)
+@await DisplayZoneAsync("Content")

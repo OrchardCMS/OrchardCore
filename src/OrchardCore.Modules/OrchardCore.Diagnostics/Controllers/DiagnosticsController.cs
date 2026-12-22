@@ -11,6 +11,6 @@ public sealed class DiagnosticsController : Controller
         // Most commonly used error messages.
         ViewData["StatusCode"] = status;
 
-        return View(new HttpErrorShapeViewModel(status));
+        return View(HttpErrorShapeViewModel.CreateShape(status));
     }
 }

@@ -11,5 +11,5 @@ public class CreatePartViewModel
     /// Gets or sets the editor of the new content part, built by the display drivers of <see cref="CreatePartViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

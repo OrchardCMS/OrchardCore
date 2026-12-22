@@ -7,7 +7,6 @@ using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Modules;
 
 namespace OrchardCore.ContentManagement.Display;
@@ -65,7 +64,7 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
             }
         }
 
-        var hasStereotype = contentTypeDefinition.TryGetStereotype(out var stereotype);
+        contentTypeDefinition.TryGetStereotype(out var stereotype);
 
         foreach (var contentTypePartDefinition in contentTypeDefinition.Parts)
         {
@@ -111,35 +110,23 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
 
                 var shapeResult = ShapeResult.Create(
                     shapeType,
-                    static (ctx, buildShapeType) => ctx.ShapeFactory.CreateAsync(
-                        buildShapeType,
-                        static shapeContext =>
-                            ValueTask.FromResult<IShape>(
-                                new ZoneHolding<IShapeFactory>(
-                                    static factory => factory.CreateAsync("Zone"),
-                                    shapeContext.ShapeFactory)),
-                        ctx),
-                    shapeType);
+                    static (shapeType, model) => ValueTask.FromResult(new Shape(shapeType, model)),
+                    new ContentPartShapeViewModel
+                    {
+                        ContentPart = part,
+                        ContentTypePartDefinition = contentTypePartDefinition,
+                    });
 
                 shapeResult.Differentiator(partName);
                 shapeResult.Name(partName);
                 shapeResult.Location("Content");
                 shapeResult.OnGroup(context.GroupId);
-                shapeResult.Displaying(ctx =>
-                {
-                    var displayType = ctx.Shape.Metadata.DisplayType;
-
-                    // Get cached alternates and add them efficiently
-                    var cachedAlternates = ContentPartShapeAlternatesFactory.GetDisplayAlternates(
-                        contentType,
-                        partTypeName,
-                        partName,
-                        stereotype,
-                        hasStereotype,
-                        displayType);
-
-                    ctx.Shape.Metadata.Alternates.AddRange(cachedAlternates);
-                });
+                shapeResult.Alternates(ContentPartShapeAlternatesFactory.GetDisplayAlternates(
+                    contentType,
+                    partTypeName,
+                    partName,
+                    stereotype,
+                    context.DisplayType));
 
                 await shapeResult.ApplyAsync(context);
 
@@ -151,11 +138,7 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
                     continue;
                 }
 
-                // Make the ContentPart property available on the shape
-                contentPartShape.Properties[partTypeName] = part.Content;
-                contentPartShape.Properties["ContentItem"] = part.ContentItem;
-
-                context = new BuildDisplayContext(shapeResult.Shape, context.DisplayType, context.GroupId, context.ShapeFactory, context.Layout, context.Updater)
+                context = new BuildDisplayContext(contentPartShape, context.DisplayType, context.GroupId, context.Layout, context.Updater)
                 {
                     // With a new display context we have the default FindPlacementDelegate that returns null, so we reuse the delegate from the temp context.
                     FindPlacement = tempContext.FindPlacement,
@@ -197,14 +180,12 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
             return;
         }
 
-        var contentShape = context.Shape as IZoneHolding;
-        var partsShape = await context.ShapeFactory.CreateAsync("ContentZone",
-            Arguments.From(new ContentZoneArguments
-            {
-                Identifier = contentItem.ContentItemId,
-            }));
-
-        contentShape.Zones["Parts"] = partsShape;
+        // The identifier distinguishes the tabs and the cards of the content items edited in the same page.
+        var partsShape = context.Shape.AddZone(new Shape("ContentZone")
+        {
+            Name = "Parts",
+            Id = contentItem.ContentItemId,
+        });
 
         foreach (var displayDriver in _displayDrivers)
         {
@@ -233,7 +214,7 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
             part.ContentItem = contentItem;
 
             // Create a custom shape to render all the part shapes into it
-            var typePartShapeResult = CreateShapeResult(context.GroupId, partTypeName, contentType, typePartDefinition, partPosition);
+            var typePartShapeResult = CreateShapeResult(context.GroupId, part, partTypeName, contentType, typePartDefinition, partPosition);
 
             await typePartShapeResult.ApplyAsync(context);
             var typePartShape = typePartShapeResult.Shape;
@@ -244,13 +225,8 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
                 continue;
             }
 
-            if (typePartShape is ContentPartShapeViewModel contentPartShapeViewModel)
-            {
-                contentPartShapeViewModel.ContentPart = part;
-                contentPartShapeViewModel.ContentTypePartDefinition = typePartDefinition;
-            }
-
-            partsShape.Properties[partName] = typePartShape;
+            // The shapes of the part and of its fields are placed in it, as 'Parts.[PartName]'.
+            partsShape.AddZone(typePartShape);
 
             context.DefaultZone = $"Parts.{partName}";
             context.DefaultPosition = partPosition;
@@ -292,14 +268,12 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
             return;
         }
 
-        var contentShape = context.Shape as IZoneHolding;
-        var partsShape = await context.ShapeFactory.CreateAsync("ContentZone",
-            Arguments.From(new ContentZoneArguments
-            {
-                Identifier = contentItem.ContentItemId,
-            }));
-
-        contentShape.Zones["Parts"] = partsShape;
+        // The identifier distinguishes the tabs and the cards of the content items edited in the same page.
+        var partsShape = context.Shape.AddZone(new Shape("ContentZone")
+        {
+            Name = "Parts",
+            Id = contentItem.ContentItemId,
+        });
 
         foreach (var displayDriver in _displayDrivers)
         {
@@ -328,7 +302,7 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
             part.ContentItem = contentItem;
 
             // Create a custom shape to render all the part shapes into it
-            var typePartShapeResult = CreateShapeResult(context.GroupId, partTypeName, contentType, typePartDefinition, partPosition);
+            var typePartShapeResult = CreateShapeResult(context.GroupId, part, partTypeName, contentType, typePartDefinition, partPosition);
 
             await typePartShapeResult.ApplyAsync(context);
             var typePartShape = typePartShapeResult.Shape;
@@ -339,13 +313,8 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
                 continue;
             }
 
-            if (typePartShape is ContentPartShapeViewModel contentPartShapeViewModel)
-            {
-                contentPartShapeViewModel.ContentPart = part;
-                contentPartShapeViewModel.ContentTypePartDefinition = typePartDefinition;
-            }
-
-            partsShape.Properties[partName] = typePartShape;
+            // The shapes of the part and of its fields are placed in it, as 'Parts.[PartName]'.
+            partsShape.AddZone(typePartShape);
 
             context.DefaultZone = $"Parts.{partName}:{partPosition}";
             var partDisplayDrivers = _contentPartDisplayDriverResolver.GetEditorDrivers(partTypeName, typePartDefinition.Editor());
@@ -377,35 +346,27 @@ public class ContentItemDisplayCoordinator : IContentDisplayHandler
         }
     }
 
-    private static ShapeResult CreateShapeResult(string groupId, string partTypeName, string contentType, ContentTypePartDefinition typePartDefinition, string partPosition)
+    private static ShapeResult CreateShapeResult(string groupId, ContentPart part, string partTypeName, string contentType, ContentTypePartDefinition typePartDefinition, string partPosition)
     {
         var shapeType = "ContentPart_Edit";
         var partName = typePartDefinition.Name;
         var isNamedPart = typePartDefinition.PartDefinition.IsReusable() && partName != partTypeName;
 
-        var typePartShapeResult = ShapeResult.Create(shapeType, static (_, _) => ValueTask.FromResult<IShape>(new ContentPartShapeViewModel()), shapeType);
+        var typePartShapeResult = ShapeResult.Create(
+            shapeType,
+            static (shapeType, model) => ValueTask.FromResult(new Shape(shapeType, model)),
+            new ContentPartShapeViewModel
+            {
+                ContentPart = part,
+                ContentTypePartDefinition = typePartDefinition,
+            });
+
         typePartShapeResult.Differentiator($"{contentType}-{partName}");
         typePartShapeResult.Name(partName);
         typePartShapeResult.Location($"Parts:{partPosition}");
         typePartShapeResult.OnGroup(groupId);
-        typePartShapeResult.Displaying(ctx =>
-        {
-            // Get cached alternates and add them efficiently
-            var cachedAlternates = ContentPartShapeAlternatesFactory.GetEditorAlternates(
-                contentType,
-                partTypeName,
-                partName,
-                isNamedPart);
-
-            ctx.Shape.Metadata.Alternates.AddRange(cachedAlternates);
-        });
+        typePartShapeResult.Alternates(ContentPartShapeAlternatesFactory.GetEditorAlternates(contentType, partTypeName, partName, isNamedPart));
 
         return typePartShapeResult;
     }
-}
-
-[GenerateArguments]
-internal sealed partial class ContentZoneArguments
-{
-    public string Identifier { get; set; }
 }

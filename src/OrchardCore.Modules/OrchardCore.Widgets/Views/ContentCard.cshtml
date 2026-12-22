@@ -1,67 +1,36 @@
-@using OrchardCore.ContentTypes.Shapes
-@using OrchardCore.DisplayManagement
+@model ContentCardViewModel
 @inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
 
-@{
-    var contentDefinitions = await ContentDefinitionManager.ListTypeDefinitionsAsync();
-    //Set Model (Current Shape) as Child content of Outer Frame, Later this Model is used to render other shapes
-    var contentCardFrameShape = (ContentCardFrameShape)await Factory.CreateAsync<ContentCardFrameShape>("ContentCard_Frame");
+@if (await ContentDefinitionManager.GetTypeDefinitionAsync(Model.ContentItem.ContentType) is not null)
+{
+    // The frame renders the card with another shape type, either the editor or the preview.
+    var frame = new ContentCardFrameViewModel { Card = Model };
 
-    var contentItem = Model.ContentItem;
-    Model.ContentTypeValue = contentItem.ContentType;
-
-    //AJAX will not have CollectionShape.
-    var updater = Model.CollectionShape?.Updater ?? Model.Updater;
-
-    if (contentDefinitions.Any(c => c.Name == contentItem.ContentType))
+    if (Model.BuildEditor)
     {
-        if (Model.BuildEditor == true)
+        if (string.IsNullOrEmpty(Model.PrefixValue))
         {
-            //Assign prefix
-            if (string.IsNullOrEmpty(Model.PrefixValue))
-            {
-                Model.PrefixValue = $"z{Guid.NewGuid():n}";
-            }
-
-            //Build Editor for Content Item
-            // AJAX request is new request and will not have CollectionShape.
-            var isNew = Model.CollectionShape == null ? true : false;
-            IShape contentItemEditor = await ContentItemDisplayManager.BuildEditorAsync(contentItem, updater, isNew, string.Empty, Model.PrefixValue);
-
-            //We don't show Actions and Side bar the parent editor has its own buttons.
-            contentItemEditor.Properties["Actions"] = null;
-            contentItemEditor.Properties["Sidebar"] = null;
-
-            //Move Content Footer to Card Footer, if any
-            Model.Footer = contentItemEditor.GetProperty<IShape>("Footer");
-            contentItemEditor.Properties["Footer"] = null;
-
-            Model.ContentEditor = contentItemEditor;
-
-            //Change Shape type to Editor, this shape will be rendered from within Other Frame
-            Model.Metadata.Alternates.Clear();
-            Model.Metadata.Type = "ContentCard_Editor";
-
-            contentCardFrameShape.ChildContent = Model;
-
-            contentCardFrameShape.ColumnSize = Model.ColumnSize;
+            Model.PrefixValue = $"z{Guid.NewGuid():n}";
         }
-        else
-        {
-            //Just Create Preview
-            Model.ContentPreview = await ContentItemDisplayManager.BuildDisplayAsync(contentItem, updater, Model.DisplayType ?? "Detail");
 
-            //Hide the Delete
-            Model.CanDelete = false;
+        Model.ContentEditor = await ContentItemDisplayManager.BuildEditorAsync(Model.ContentItem, Model.Updater, Model.IsNew, string.Empty, Model.PrefixValue);
 
-            //Change Shape type to Preview, this shape will be rendered from within Other Frame
-            Model.Metadata.Alternates.Clear();
-            Model.Metadata.Type = "ContentCard_Preview";
+        // The actions and the side bar aren't rendered, as the parent editor has its own ones.
+        Model.ContentEditor.RemoveZone("Actions");
+        Model.ContentEditor.RemoveZone("Sidebar");
+        Model.Footer = Model.ContentEditor.RemoveZone("Footer");
 
-            contentCardFrameShape.ChildContent = Model;
-        }
-        //Display Outer Frame
-        @await DisplayAsync(contentCardFrameShape)
+        frame.ChildContent = Shape.WithType("ContentCard_Editor");
+        frame.ColumnSize = Model.ColumnSize;
     }
+    else
+    {
+        Model.ContentPreview = await ContentItemDisplayManager.BuildDisplayAsync(Model.ContentItem, Model.Updater, Model.DisplayType ?? "Detail");
+        Model.CanDelete = false;
+
+        frame.ChildContent = Shape.WithType("ContentCard_Preview");
+    }
+
+    @await DisplayAsync(new Shape("ContentCard_Frame", frame))
 }

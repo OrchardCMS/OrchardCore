@@ -29,7 +29,7 @@ public class BuildDisplayFilter : ILiquidFilter
 
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext ctx)
     {
-        static async ValueTask<FluidValue> Awaited(Task<IShape> task, TemplateOptions options)
+        static async ValueTask<FluidValue> Awaited(Task<Shape> task, TemplateOptions options)
         {
             return FluidValue.Create(await task, options);
         }

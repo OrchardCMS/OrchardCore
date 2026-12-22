@@ -76,8 +76,7 @@ public sealed class WidgetsListPartDisplayDriver : ContentPartDisplayDriver<Widg
                     widgetContent.Classes.Add("widget");
                     widgetContent.Classes.Add("widget-" + widget.ContentItem.ContentType.HtmlClassify());
 
-                    var contentZone = layoutZones[zone];
-                    await contentZone.AddAsync(widgetContent, "");
+                    context.Layout.GetOrAddZone(zone).Add(widgetContent);
                 }
             }
         }

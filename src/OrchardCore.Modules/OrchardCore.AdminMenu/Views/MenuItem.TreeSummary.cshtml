@@ -1,21 +1,21 @@
-@model dynamic
+@model AdminNodeSummaryViewModel
 @using OrchardCore.Admin
-@using OrchardCore.DisplayManagement.Zones
 
 @inject OrchardCore.DisplayManagement.IDisplayManager<MenuItem> MenuItemDisplayManager
 @inject OrchardCore.DisplayManagement.ModelBinding.IUpdateModelAccessor ModelUpdaterAccessor
 
 @{
-    MenuItem menuItem = Model.MenuItem;
+    var menuItem = Model.MenuItem;
     var menuType = menuItem.GetType();
     var children = menuItem.Items;
     var index = 0;
-    var canDisplay = Model.Content.Items.Count > 0;
+    var canDisplay = HasZone("Content");
 
     string disabledClass = "";
     var toggleButtonText = T["Toggle"];
 
     var adminNode = menuItem as AdminNode;
+    var uniqueId = adminNode?.UniqueId;
     if (adminNode != null)
     {
         disabledClass = adminNode.Enabled ? "" : "disabled-admin-node";
@@ -26,50 +26,48 @@
 @* The buttons of the node go in its Actions and ActionsMenu zones, which are rendered in the actions layout configured
    in the admin settings (Buttons, or a Menu holding them). *@
 @{
-    var zones = ((IZoneHolding)Model).Zones;
-
     if (canDisplay)
     {
         Func<object, object> editAction =
             @<a asp-action="Edit"
                 asp-controller="Node"
                 asp-route-id="@Model.AdminMenuId"
-                asp-route-treeNodeId="@Model.MenuItem.UniqueId"
+                asp-route-treeNodeId="@uniqueId"
                 class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>;
 
         Func<object, object> toggleAction =
             @<a asp-controller="Node"
                 asp-action="Toggle"
                 asp-route-id="@Model.AdminMenuId"
-                asp-route-treeNodeId="@Model.MenuItem.UniqueId"
+                asp-route-treeNodeId="@uniqueId"
                 class="dropdown-item" data-url-af="UnsafeUrl">@toggleButtonText</a>;
 
-        await zones["Actions"].AddAsync(editAction(null), "10");
-        await zones["ActionsMenu"].AddAsync(toggleAction(null), "10");
+        Shape.GetOrAddZone("Actions").Add((IHtmlContent)editAction(null), "10");
+        Shape.GetOrAddZone("ActionsMenu").Add((IHtmlContent)toggleAction(null), "10");
     }
 
     Func<object, object> deleteAction =
         @<a asp-action="Delete"
             asp-controller="Node"
             asp-route-id="@Model.AdminMenuId"
-            asp-route-treeNodeId="@Model.MenuItem.UniqueId"
+            asp-route-treeNodeId="@uniqueId"
             class="btn btn-danger btn-sm"
             data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>;
 
-    await zones["Actions"].AddAsync(deleteAction(null), "20");
+    Shape.GetOrAddZone("Actions").Add((IHtmlContent)deleteAction(null), "20");
 }
 
-<li class="menu-item display-summary list-group-item" id="menu-id-@Model.Index" data-index="@Model.Index" data-treenode-id="@Model.MenuItem.UniqueId">
-    <div class="menu-item menu-item-title border rounded p-2 ps-3 mb-1 d-flex flex-row justify-content-between align-items-center @disabledClass" title="@Model.MenuItem.UniqueId">
+<li class="menu-item display-summary list-group-item" id="menu-id-@Model.Index" data-index="@Model.Index" data-treenode-id="@uniqueId">
+    <div class="menu-item menu-item-title border rounded p-2 ps-3 mb-1 d-flex flex-row justify-content-between align-items-center @disabledClass" title="@uniqueId">
         @if (canDisplay)
         {
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         }
         else
         {
             <span class="text-warning">@T["Can't show the item of type: {0}. Maybe a required module has been disabled?", menuType]</span>
         }
-        @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
+        @await DisplayAsync(Shape.CreateAdminListActions())
     </div>
 
     <ol class="menu-item menu-item-links">
@@ -80,10 +78,13 @@
             @foreach (var child in children)
             {
                 var adminNodeShape = await MenuItemDisplayManager.BuildDisplayAsync(child, updater, "TreeSummary");
-                adminNodeShape.Properties["AdminMenuId"] = Model.AdminMenuId;
-                adminNodeShape.Properties["MenuItem"] = child;
-                adminNodeShape.Properties["Index"] = Model.Index + "-" + index++;
-                @await DisplayAsync(adminNodeShape);
+                adminNodeShape.Model = new AdminNodeSummaryViewModel
+                {
+                    AdminMenuId = Model.AdminMenuId,
+                    MenuItem = child,
+                    Index = Model.Index + "-" + index++,
+                };
+                @await DisplayAsync(adminNodeShape)
             }
         }
     </ol>

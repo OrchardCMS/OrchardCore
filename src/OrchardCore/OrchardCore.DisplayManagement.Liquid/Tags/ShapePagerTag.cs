@@ -4,6 +4,7 @@ using Fluid;
 using Fluid.Ast;
 using Fluid.Values;
 using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Mvc.Utilities;
 
 namespace OrchardCore.DisplayManagement.Liquid.Tags;
@@ -23,11 +24,11 @@ public class ShapePagerTag
 
     public static async ValueTask<Completion> WriteToAsync(ValueTuple<Expression, IReadOnlyList<FilterArgument>> arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)
     {
-        var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context) as dynamic;
+        var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
         if (objectValue is Shape shape)
         {
-            if (shape.Metadata.Type == "PagerSlim")
+            if (shape.Type == "PagerSlim")
             {
                 foreach (var argument in arguments.Item2)
                 {
@@ -35,15 +36,24 @@ public class ShapePagerTag
 
                     if (s_properties.Contains(propertyName))
                     {
-                        objectValue[propertyName] = (await argument.Expression.EvaluateAsync(context)).ToStringValue(context);
+                        var value = (await argument.Expression.EvaluateAsync(context)).ToStringValue(context);
+
+                        switch (propertyName)
+                        {
+                            case nameof(Shape.Id): shape.Id = value; break;
+                            case nameof(Shape.TagName): shape.TagName = value; break;
+                            default: shape.SetArgument(propertyName, value); break;
+                        }
                     }
                 }
             }
 
             var expressions = new NamedExpressionList(arguments.Item2);
 
-            if (shape.Metadata.Type == "PagerSlim" || shape.Metadata.Type == "Pager")
+            if (shape.Type == "PagerSlim" || shape.Type == "Pager")
             {
+                var list = shape.GetModel<ListViewModel>();
+
                 if (expressions.HasNamed("item_classes"))
                 {
                     var itemClasses = await expressions["item_classes"].EvaluateAsync(context);
@@ -54,14 +64,14 @@ public class ShapePagerTag
 
                         foreach (var value in values)
                         {
-                            objectValue.ItemClasses.Add(value);
+                            list.ItemClasses.Add(value);
                         }
                     }
                     else if (itemClasses.Type == FluidValues.Array)
                     {
                         await foreach (var value in itemClasses.EnumerateAsync(context))
                         {
-                            objectValue.ItemClasses.Add(value.ToStringValue(context));
+                            list.ItemClasses.Add(value.ToStringValue(context));
                         }
                     }
                 }
@@ -76,14 +86,14 @@ public class ShapePagerTag
 
                         foreach (var value in values)
                         {
-                            objectValue.Classes.Add(value);
+                            shape.Classes.Add(value);
                         }
                     }
                     else if (classes.Type == FluidValues.Array)
                     {
                         await foreach (var value in classes.EnumerateAsync(context))
                         {
-                            objectValue.Classes.Add(value.ToStringValue(context));
+                            shape.Classes.Add(value.ToStringValue(context));
                         }
                     }
                 }
@@ -97,7 +107,7 @@ public class ShapePagerTag
                         var values = JConvert.DeserializeObject<Dictionary<string, string>>(attributes.ToStringValue(context));
                         foreach (var value in values)
                         {
-                            objectValue.Attributes.TryAdd(value.Key, value.Value);
+                            shape.Attributes.TryAdd(value.Key, value.Value);
                         }
                     }
                 }
@@ -111,7 +121,7 @@ public class ShapePagerTag
                         var values = JConvert.DeserializeObject<Dictionary<string, string>>(itemAttributes.ToStringValue(context));
                         foreach (var value in values)
                         {
-                            objectValue.ItemAttributes.TryAdd(value.Key, value.Value);
+                            list.ItemAttributes.TryAdd(value.Key, value.Value);
                         }
                     }
                 }

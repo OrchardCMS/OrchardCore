@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Deployment.Deployment
 
-@model ShapeViewModel<DeploymentPlanDeploymentStep>
+@model DeploymentPlanDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var deploymentPlanNames = Model.Value.DeploymentPlanNames;
+    var includeAll = Model.IncludeAll;
+    var deploymentPlanNames = Model.DeploymentPlanNames;
 }
 
 <h5>@T["Deployment plans"]</h5>

@@ -1,11 +1,9 @@
-@using OrchardCore.Queries
+@model OrchardCore.Queries.Query
 @using OrchardCore.Queries.Sql.Models
 @using OrchardCore.Entities
-@model dynamic
 
 @{
-    var query = Model.Query as Query;
-    var metadata = query.GetOrCreate<SqlQueryMetadata>();
+    var metadata = Model.GetOrCreate<SqlQueryMetadata>();
     var base64Query = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(metadata.Template ?? string.Empty));
 }
 

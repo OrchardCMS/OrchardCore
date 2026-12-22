@@ -7,12 +7,12 @@ public class RateLimitPolicyEntryViewModel
 {
     public string PolicyId { get; set; }
 
-    public dynamic ActionsMenu { get; set; }
+    public Shape ActionsMenu { get; set; }
 
     /// <summary>
     /// The full <c>SummaryAdmin</c> row shape rendered by the <c>AdminList</c> shape.
     /// </summary>
-    public IShape Shape { get; set; }
+    public Shape Shape { get; set; }
 
     public RateLimitPolicy Policy { get; set; }
 

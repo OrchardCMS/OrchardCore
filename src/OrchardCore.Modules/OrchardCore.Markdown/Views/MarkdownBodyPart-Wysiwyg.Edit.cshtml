@@ -14,7 +14,7 @@
 <style asp-name="codemirror"></style>
 <style asp-name="easymde"></style>
 
-@await DisplayAsync(await New.ShortcodeModal())
+@await DisplayAsync(new Shape("ShortcodeModal"))
 
 <div class="ocat-wrapper mde-editor markdown-body-part-wysiwyg-editor" data-is-rtl="@(culture.IsRightToLeft() ? "true" : "false")" data-options="@wysiwygSettings.Options">
     <label asp-for="Markdown" class="ocat-label">@Model.TypePartDefinition.DisplayName()</label>

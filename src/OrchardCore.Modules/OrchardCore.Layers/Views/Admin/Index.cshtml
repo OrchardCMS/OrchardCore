@@ -1,3 +1,5 @@
+@using OrchardCore.ContentManagement.Display
+@using OrchardCore.Layers.Models
 @using OrchardCore.Admin.Models
 @using OrchardCore.Admin
 @using System.Globalization
@@ -54,8 +56,11 @@
                                 {
                                     foreach (var contentItemSummary in contentItems)
                                     {
-                                        await contentItemSummary.Tags.AddAsync(Html.Raw("<span class=\"badge ta-badge\"><i class=\"fa-regular fa-bookmark text-info\" aria-hidden=\"true\"></i> " + Html.Encode(contentItemSummary.ContentItem.Content.LayerMetadata.Layer) + "</span>"));
-                                        maxPosition = Math.Max(maxPosition, (double)contentItemSummary.ContentItem.Content.LayerMetadata.Position);
+                                        var contentItem = contentItemSummary.GetContentItem();
+                                        var layerMetadata = contentItem.GetOrCreate<LayerMetadata>();
+
+                                        contentItemSummary.GetOrAddZone("Tags").Add(Html.Raw("<span class=\"badge ta-badge\"><i class=\"fa-regular fa-bookmark text-info\" aria-hidden=\"true\"></i> " + Html.Encode(layerMetadata.Layer) + "</span>"));
+                                        maxPosition = Math.Max(maxPosition, layerMetadata.Position);
 
                                         <li class="list-group-item">
                                             <div class="w-100 cursor-move properties">
@@ -64,9 +69,9 @@
                                             <input type="hidden"
                                                    class="layer-metadata"
                                                    data-zone="@zone"
-                                                   data-layer="@contentItemSummary.ContentItem.Content.LayerMetadata.Layer"
-                                                   data-position="@contentItemSummary.ContentItem.Content.LayerMetadata.Position.ToString(CultureInfo.InvariantCulture)"
-                                                   data-content-item-id="@contentItemSummary.ContentItem.ContentItemId" />
+                                                   data-layer="@layerMetadata.Layer"
+                                                   data-position="@layerMetadata.Position.ToString(CultureInfo.InvariantCulture)"
+                                                   data-content-item-id="@contentItem.ContentItemId" />
                                         </li>
                                     }
                                 }

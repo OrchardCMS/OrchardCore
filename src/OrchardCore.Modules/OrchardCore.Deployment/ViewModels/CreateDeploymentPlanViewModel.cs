@@ -13,5 +13,5 @@ public class CreateDeploymentPlanViewModel
     /// Gets or sets the editor of the deployment plan, built by the display drivers of <see cref="CreateDeploymentPlanViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

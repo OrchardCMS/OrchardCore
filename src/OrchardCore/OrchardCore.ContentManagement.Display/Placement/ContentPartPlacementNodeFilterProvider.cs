@@ -1,9 +1,8 @@
 using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
-using OrchardCore.DisplayManagement;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Descriptors.ShapePlacementStrategy;
-using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.ContentManagement.Display.Placement;
 
@@ -73,12 +72,7 @@ public class ContentTypePlacementNodeFilterProvider : ContentPlacementParseFilte
     }
 
     private static string GetStereotype(ShapePlacementContext context)
-    {
-        var shape = context.ZoneShape as Shape;
-        object stereotypeVal = null;
-        shape?.Properties?.TryGetValue("Stereotype", out stereotypeVal);
-        return stereotypeVal?.ToString();
-    }
+        => (context.ZoneShape?.Model as ContentItemViewModel)?.Stereotype;
 }
 
 public class ContentPlacementParseFilterProviderBase
@@ -88,23 +82,10 @@ public class ContentPlacementParseFilterProviderBase
     private static readonly ConditionalWeakTable<object, string[]> s_values = [];
 
     protected static bool HasContent(ShapePlacementContext context)
-    {
-        var shape = context.ZoneShape as Shape;
-        return shape != null && shape.TryGetProperty("ContentItem", out object contentItem) && contentItem != null;
-    }
+        => GetContent(context) is not null;
 
     protected static ContentItem GetContent(ShapePlacementContext context)
-    {
-        if (!HasContent(context))
-        {
-            return null;
-        }
-
-        var shape = context.ZoneShape as Shape;
-        shape.TryGetProperty("ContentItem", out ContentItem contentItem);
-
-        return contentItem;
-    }
+        => context.ZoneShape?.GetContentItem();
 
     /// <summary>
     /// Gets the string values of a filter expression, which can be a single value or an array of values.

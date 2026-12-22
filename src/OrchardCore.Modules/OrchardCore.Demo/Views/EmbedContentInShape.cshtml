@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Html
+@model OrchardCore.Demo.ViewModels.EmbedContentInShapeViewModel
 
 <div class="border">
     <p>The content is inserted below this line.</p>
@@ -10,11 +10,11 @@
         <p>And here is another property: @Model.SomeProperty.</p>
     }
 
-    @if (Model.OtherContent is IHtmlContent otherContent)
+    @if (Model.OtherContent != null)
     {
         <div class="border">
             <p>Another property called "OtherContent" starts here.</p>
-            <p>@otherContent</p>
+            <p>@Model.OtherContent</p>
             <p>Another property called "OtherContent" ends here.</p>
         </div>
     }

@@ -6,7 +6,7 @@
     Layout = null;
 
     IHtmlContent body = Model.Shape is not null
-        ? await DisplayAsync(Model.Shape)
+        ? await CaptureAsync(Model.Shape)
         : await Html.PartialAsync(Model.PartialName, Model.PartialModel);
 
     using var contentWriter = new System.IO.StringWriter();

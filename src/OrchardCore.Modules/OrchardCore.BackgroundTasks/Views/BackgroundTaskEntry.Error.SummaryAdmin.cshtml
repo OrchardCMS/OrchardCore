@@ -1,10 +1,9 @@
 @using OrchardCore.BackgroundTasks.ViewModels
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<BackgroundTaskEntry>
+@model BackgroundTaskEntry
 
 @{
-    var lastRun = Model.Value.State?.LastRun;
+    var lastRun = Model.State?.LastRun;
 }
 
 @if (lastRun?.Result == BackgroundTaskRunResult.Failed && !string.IsNullOrEmpty(lastRun.ErrorMessage))

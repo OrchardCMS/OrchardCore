@@ -1,14 +1,15 @@
 @model AuditTrailContentEventDetailViewModel
 @using OrchardCore.Contents.AuditTrail.Services
+@using OrchardCore.DisplayManagement.ViewModels
 
 @{
     var contentEvent = Model.ContentEvent;
     var contentItem = contentEvent.ContentItem;
     var versionNumber = contentEvent.VersionNumber;
     var latestVersionId = Model.LatestVersionId;
-    var newTime = await DisplayAsync(await New.Timespan(Utc: Model.AuditTrailEvent.CreatedUtc, Format: "g"));
+    var newTime = await CaptureAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.AuditTrailEvent.CreatedUtc }));
     var newText = contentItem.DisplayText;
-    var oldTime = await DisplayAsync(await New.Timespan(Utc: Model.PreviousContentItem?.ModifiedUtc, Format: "g"));
+    var oldTime = await CaptureAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.PreviousContentItem?.ModifiedUtc }));
     var oldText = Model.PreviousContentItem?.DisplayText;
 }
 

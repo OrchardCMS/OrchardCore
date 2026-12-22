@@ -15,6 +15,6 @@ public sealed class ContentItemAdminListDisplayManager : IAdminListItemDisplayMa
         _displayManager = displayManager;
     }
 
-    public Task<IShape> BuildDisplayAsync(ContentItem model, IUpdateModel updater, string displayType)
+    public Task<Shape> BuildDisplayAsync(ContentItem model, IUpdateModel updater, string displayType)
         => _displayManager.BuildDisplayAsync(model, updater, displayType);
 }

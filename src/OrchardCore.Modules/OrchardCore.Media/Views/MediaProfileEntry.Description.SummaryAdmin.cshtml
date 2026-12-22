@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Media.ViewModels
 
-@model ShapeViewModel<MediaProfileEntry>
+@model MediaProfileEntry
 
-@if (!string.IsNullOrWhiteSpace(Model.Value.MediaProfile?.Hint))
+@if (!string.IsNullOrWhiteSpace(Model.MediaProfile?.Hint))
 {
-    <div class="admin-list-secondary">@Model.Value.MediaProfile.Hint</div>
+    <div class="admin-list-secondary">@Model.MediaProfile.Hint</div>
 }

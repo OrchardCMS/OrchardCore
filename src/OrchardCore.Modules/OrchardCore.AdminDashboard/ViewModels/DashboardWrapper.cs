@@ -1,15 +1,13 @@
 using OrchardCore.ContentManagement;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.AdminDashboard.ViewModels;
 
-public class DashboardWrapper : ShapeViewModel
+/// <summary>
+/// The model of the <c>Dashboard_Wrapper</c> shape, which renders a widget of the admin dashboard.
+/// </summary>
+public class DashboardWrapper
 {
-    public DashboardWrapper() : base("Dashboard_Wrapper")
-    {
-    }
-
     public ContentItem Dashboard { get; set; }
-    public IShape Content { get; set; }
+    public Shape Content { get; set; }
 }

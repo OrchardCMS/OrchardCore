@@ -10,7 +10,7 @@ internal static class PositionedListExtensions
     /// Sorts the items by position, in place and keeping the order of the items with equal positions, as they
     /// were added. Nothing is allocated when the items are already in order, which is the common case.
     /// </summary>
-    public static void SortByPosition(this List<IPositioned> items)
+    public static void SortByPosition(this List<Shape> items)
     {
         var count = items.Count;
 

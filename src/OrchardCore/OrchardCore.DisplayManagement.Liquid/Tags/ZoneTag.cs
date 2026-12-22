@@ -3,6 +3,7 @@ using Fluid;
 using Fluid.Ast;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Layout;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Liquid;
@@ -60,21 +61,15 @@ public class ZoneTag
                 return completion;
             }
 
-            var layout = await layoutAccessor.GetLayoutAsync();
+            var zone = layoutAccessor.Layout.GetOrAddZone(name);
 
-            var zone = layout.Zones[name];
-
-            if (zone is Shape shape)
+            if (zone.Content is null)
             {
-                await shape.AddAsync(content, position);
+                zone.Add(content, position);
             }
             else
             {
-                logger.LogWarning(
-                    "Unable to add shape to the zone using the {{% zone %}} Liquid tag because the zone's type " +
-                    "is \"{ActualType}\" instead of the expected {ExpectedType}",
-                    zone.GetType().FullName,
-                    nameof(Shape));
+                logger.LogWarning("The content of a '{{% zone %}}' Liquid tag is ignored because the zone '{ZoneName}' is already rendered.", name);
             }
         }
 

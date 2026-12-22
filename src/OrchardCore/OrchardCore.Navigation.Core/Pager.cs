@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Routing;
+using OrchardCore.DisplayManagement;
+
 namespace OrchardCore.Navigation;
 
 public class Pager
@@ -63,4 +66,26 @@ public class Pager
     {
         return ((page ?? Page) - PageDefault) * PageSize;
     }
+
+    /// <summary>
+    /// Creates the <c>Pager</c> shape.
+    /// </summary>
+    /// <param name="totalItemCount">The number of items in all the pages.</param>
+    /// <param name="routeData">The route data of the links, in addition to the one of the request.</param>
+    public Shape CreateShape(int totalItemCount, RouteData routeData = null)
+        => CreateShape(totalItemCount, routeData?.Values);
+
+    /// <summary>
+    /// Creates the <c>Pager</c> shape.
+    /// </summary>
+    /// <param name="totalItemCount">The number of items in all the pages.</param>
+    /// <param name="routeValues">The route values of the links, in addition to the ones of the request.</param>
+    public Shape CreateShape(int totalItemCount, RouteValueDictionary routeValues)
+        => new(nameof(Pager), new PagerViewModel
+        {
+            Page = Page,
+            PageSize = PageSize,
+            TotalItemCount = totalItemCount,
+            RouteValues = routeValues,
+        });
 }

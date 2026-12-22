@@ -10,7 +10,7 @@ public class WorkflowTypeIndexViewModel
 {
     public IList<WorkflowTypeEntry> WorkflowTypes { get; set; }
     public WorkflowTypeIndexOptions Options { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the types, the toolbar and the pager in the configured layout.

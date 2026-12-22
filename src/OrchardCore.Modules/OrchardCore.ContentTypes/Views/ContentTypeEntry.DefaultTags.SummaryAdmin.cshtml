@@ -1,14 +1,13 @@
 @using OrchardCore.ContentManagement.Metadata.Settings
 @using OrchardCore.ContentTypes.Models
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<ContentTypeEntry>
+@model ContentTypeEntry
 
 @{
-    var settings = Model.Value.TypeDefinition.GetSettings<ContentTypeSettings>();
+    var settings = Model.TypeDefinition.GetSettings<ContentTypeSettings>();
 }
 
-<span class="badge rounded-pill ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Technical name"]"><i class="fa-solid fa-file-alt text-danger" aria-hidden="true"></i> @Model.Value.Name</span>
+<span class="badge rounded-pill ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Technical name"]"><i class="fa-solid fa-file-alt text-danger" aria-hidden="true"></i> @Model.Name</span>
 
 @if (!string.IsNullOrWhiteSpace(settings.Stereotype))
 {

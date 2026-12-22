@@ -24,7 +24,7 @@ public class RateLimitsIndexViewModel
     public IList<SelectListItem> BulkActions { get; set; } = [];
 
     [BindNever]
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the policies, the toolbar and the pager in the configured layout.

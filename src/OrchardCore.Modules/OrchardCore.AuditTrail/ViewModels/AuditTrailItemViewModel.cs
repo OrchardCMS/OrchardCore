@@ -6,5 +6,5 @@ namespace OrchardCore.AuditTrail.ViewModels;
 public class AuditTrailItemViewModel
 {
     [BindNever]
-    public IShape Shape { get; set; }
+    public Shape Shape { get; set; }
 }

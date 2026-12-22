@@ -530,7 +530,7 @@ public sealed class WorkflowDesignerController : Controller
         }
 
         var editor = await _activityDisplayManager.BuildEditorAsync(activityContext.Activity, _updateModelAccessor.ModelUpdater, isNew: false, "", "");
-        editor.Metadata.Type = "Activity_Edit";
+        editor.Type = "Activity_Edit";
 
         return Fragment(new WorkflowDesignerFragmentViewModel
         {
@@ -561,7 +561,7 @@ public sealed class WorkflowDesignerController : Controller
 
         if (!ModelState.IsValid)
         {
-            editor.Metadata.Type = "Activity_Edit";
+            editor.Type = "Activity_Edit";
 
             return Fragment(new WorkflowDesignerFragmentViewModel
             {

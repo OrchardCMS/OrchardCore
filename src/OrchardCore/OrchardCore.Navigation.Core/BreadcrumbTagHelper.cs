@@ -162,16 +162,16 @@ public sealed class BreadcrumbTagHelper : TagHelper
             return;
         }
 
-        var shapeFactory = ViewContext.HttpContext.RequestServices.GetRequiredService<IShapeFactory>();
-        var displayHelper = ViewContext.HttpContext.RequestServices.GetRequiredService<IDisplayHelper>();
-        var shape = await shapeFactory.BreadcrumbAsync(
+        var shape = BreadcrumbViewModel.CreateShape(
             Name,
             items,
             heading,
             string.IsNullOrWhiteSpace(DisplayType) ? (isAdmin ? "DetailAdmin" : "Detail") : DisplayType);
 
+        var shapeRenderer = ViewContext.HttpContext.RequestServices.GetRequiredService<IShapeRenderer>();
+
         output.TagName = null;
-        output.Content.SetHtmlContent(await displayHelper.ShapeExecuteAsync(shape));
+        output.Content.SetHtmlContent(await shapeRenderer.CaptureAsync(shape));
     }
 
     private string GetTitleText()

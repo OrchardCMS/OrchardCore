@@ -46,7 +46,7 @@ internal sealed class LazyViewLocalizer : IViewLocalizer
     }
 
     // The view localizer is named after the path of the view, which a view context created to render a shape outside
-    // a view doesn't have, e.g. by the IShapeHtmlRenderer: it's localized like the fallback view of the Liquid templates.
+    // a view doesn't have, e.g. by an endpoint: it's localized like the fallback view of the Liquid templates.
     private static ViewContext GetPathViewContext(ViewContext viewContext)
     {
         if (viewContext.View is null || !string.IsNullOrEmpty(viewContext.ExecutingFilePath) || !string.IsNullOrEmpty(viewContext.View.Path))

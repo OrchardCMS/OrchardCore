@@ -54,7 +54,7 @@ public sealed class CustomUserSettingsDisplayDriver : DisplayDriver<User>
 
         foreach (var contentTypeDefinition in contentTypeDefinitions)
         {
-            results.Add(Factory("CustomUserSettings_SummaryAdmin", async builder =>
+            results.Add(Factory("CustomUserSettings_SummaryAdmin", async () =>
                 {
                     var contentItem = await GetUserSettingsAsync(user, contentTypeDefinition);
                     return await _contentItemDisplayManager.BuildDisplayAsync(contentItem, updater: null, context.DisplayType);

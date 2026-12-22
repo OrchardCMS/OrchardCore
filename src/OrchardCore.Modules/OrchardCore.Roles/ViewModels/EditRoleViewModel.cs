@@ -18,5 +18,5 @@ public class EditRoleViewModel
     /// Gets or sets the editor of the role, built by the display drivers of <see cref="EditRoleViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Admin;
+using OrchardCore.Admin.Models;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
@@ -58,8 +59,7 @@ public sealed class AdminController : Controller
     }
 
     [Admin("Recipes", "Recipes")]
-    public async Task<ActionResult> Index(
-        [FromServices] IShapeFactory shapeFactory)
+    public async Task<ActionResult> Index()
     {
         if (!await _authorizationService.AuthorizeAsync(User, RecipePermissions.ManageRecipes))
         {
@@ -75,10 +75,10 @@ public sealed class AdminController : Controller
 
         // The groups share one layout, so the page offers it once, beside its search bar, and its lists do not
         // carry a selector of their own.
-        model.LayoutSelector = await shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
+        model.LayoutSelector = new Shape(AdminListConstants.LayoutSelectorShapeType, new AdminListLayoutSelectorViewModel
         {
             ListName = RecipesAdminList.Name,
-        }));
+        });
 
         // The page keeps one list per feature, and every list follows the configured layout.
         foreach (var group in entries.GroupBy(entry => entry.Feature).OrderBy(group => group.Key))

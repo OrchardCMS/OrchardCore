@@ -60,6 +60,15 @@ public sealed class RazorViewActionFilter : IAsyncViewActionFilter
 
         var services = context.HttpContext.RequestServices;
 
+        razorViewFeature.ThemeLayout ??= services.GetService<ILayoutAccessor>()?.Layout;
+
+        return razorViewFeature.Site is null || razorViewFeature.Theme is null
+            ? InitializeAsync(razorViewFeature, services)
+            : Task.CompletedTask;
+    }
+
+    private static async Task InitializeAsync(RazorViewFeature razorViewFeature, IServiceProvider services)
+    {
         if (razorViewFeature.Site is null)
         {
             var shellSettings = services.GetService<ShellSettings>();
@@ -68,111 +77,13 @@ public sealed class RazorViewActionFilter : IAsyncViewActionFilter
             // 'ISiteService' may be null during a setup and can't be used if the tenant is 'Uninitialized'.
             if (siteService is not null && !shellSettings.IsUninitialized())
             {
-                var getSiteSettingsTask = siteService.GetSiteSettingsAsync();
-
-                if (!getSiteSettingsTask.IsCompletedSuccessfully)
-                {
-                    // Must go async - execute remaining operations sequentially
-                    return AwaitedSiteSettings(razorViewFeature, services, getSiteSettingsTask);
-                }
-
-                razorViewFeature.Site = getSiteSettingsTask.Result;
+                razorViewFeature.Site = await siteService.GetSiteSettingsAsync();
             }
         }
 
-        if (razorViewFeature.ThemeLayout is null)
+        if (razorViewFeature.Theme is null && services.GetService<IThemeManager>() is { } themeManager)
         {
-            var layoutAccessor = services.GetService<ILayoutAccessor>();
-
-            if (layoutAccessor is not null)
-            {
-                var layoutAccessorTask = layoutAccessor.GetLayoutAsync();
-
-                if (!layoutAccessorTask.IsCompletedSuccessfully)
-                {
-                    // Must go async - execute remaining operations sequentially
-                    return AwaitedLayout(razorViewFeature, services, layoutAccessorTask);
-                }
-
-                razorViewFeature.ThemeLayout = layoutAccessorTask.Result;
-            }
-        }
-
-        // Step 3: Theme
-        if (razorViewFeature.Theme is null)
-        {
-            var themeManager = services.GetService<IThemeManager>();
-
-            if (themeManager is not null)
-            {
-                var themeTask = themeManager.GetThemeAsync();
-
-                if (!themeTask.IsCompletedSuccessfully)
-                {
-                    // Must go async
-                    return AwaitedTheme(razorViewFeature, themeTask);
-                }
-
-                razorViewFeature.Theme = themeTask.Result;
-            }
-        }
-
-        return Task.CompletedTask;
-
-        static async Task AwaitedSiteSettings(
-            RazorViewFeature razorViewFeature,
-            IServiceProvider services,
-            Task<ISite> getSiteSettingsTask)
-        {
-            razorViewFeature.Site = await getSiteSettingsTask;
-
-            // Continue with layout
-            if (razorViewFeature.ThemeLayout is null)
-            {
-                var layoutAccessor = services.GetService<ILayoutAccessor>();
-
-                if (layoutAccessor is not null)
-                {
-                    razorViewFeature.ThemeLayout = await layoutAccessor.GetLayoutAsync();
-                }
-            }
-
-            // Continue with theme
-            if (razorViewFeature.Theme is null)
-            {
-                var themeManager = services.GetService<IThemeManager>();
-
-                if (themeManager is not null)
-                {
-                    razorViewFeature.Theme = await themeManager.GetThemeAsync();
-                }
-            }
-        }
-
-        static async Task AwaitedLayout(
-            RazorViewFeature razorViewFeature,
-            IServiceProvider services,
-            Task<Zones.IZoneHolding> layoutAccessorTask)
-        {
-            razorViewFeature.ThemeLayout = await layoutAccessorTask;
-
-            // Continue with theme
-            if (razorViewFeature.Theme is null)
-            {
-                var themeManager = services.GetService<IThemeManager>();
-
-                if (themeManager is not null)
-                {
-                    razorViewFeature.Theme = await themeManager.GetThemeAsync();
-                }
-            }
-        }
-
-        static async Task AwaitedTheme(
-            RazorViewFeature razorViewFeature,
-            Task<Environment.Extensions.IExtensionInfo> themeTask)
-        {
-            razorViewFeature.Theme = await themeTask;
+            razorViewFeature.Theme = await themeManager.GetThemeAsync();
         }
     }
 }

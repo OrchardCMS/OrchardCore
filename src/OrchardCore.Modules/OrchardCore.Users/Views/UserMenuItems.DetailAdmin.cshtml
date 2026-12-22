@@ -1,6 +1,5 @@
 @{
-    Model.Metadata.DisplayType = "Detail";
-    Model.Metadata.Alternates.Clear();
+    Shape.DisplayType = "Detail";
 }
 
-@await DisplayAsync(Model)
+@await DisplayAsAsync(Shape, Shape.Type)

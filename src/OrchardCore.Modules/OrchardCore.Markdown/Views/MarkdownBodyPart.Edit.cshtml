@@ -11,7 +11,7 @@
 <div class="ocat-wrapper">
     <label asp-for="Markdown" class="ocat-label">@Model.TypePartDefinition.DisplayName()</label>
     <div class="ocat-end">
-        @await DisplayAsync(await New.ShortcodeModal())
+        @await DisplayAsync(new Shape("ShortcodeModal"))
         <textarea asp-for="Markdown" rows="5" class="form-control content-preview-text shortcode-modal-input" dir="@culture.GetLanguageDirection()"></textarea>
         <span class="hint">@T["The body of the content item, in Markdown format."]</span>
     </div>

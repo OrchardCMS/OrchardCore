@@ -14,7 +14,7 @@ internal sealed class AdminListRowBuilder
         _serviceProvider = serviceProvider;
     }
 
-    public Task<IList<IShape>> BuildAsync(IEnumerable source, Type itemType, string displayType, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<Shape>> BuildAsync(IEnumerable source, Type itemType, string displayType, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(source);
         cancellationToken.ThrowIfCancellationRequested();
@@ -41,7 +41,7 @@ internal sealed class AdminListRowBuilder
 
     private interface IRowBuilder
     {
-        Task<IList<IShape>> BuildAsync(IEnumerable source, string displayType, CancellationToken cancellationToken);
+        Task<IReadOnlyList<Shape>> BuildAsync(IEnumerable source, string displayType, CancellationToken cancellationToken);
     }
 
     private sealed class RowBuilder<TModel> : IRowBuilder
@@ -55,9 +55,9 @@ internal sealed class AdminListRowBuilder
             _updateModelAccessor = updateModelAccessor;
         }
 
-        public async Task<IList<IShape>> BuildAsync(IEnumerable source, string displayType, CancellationToken cancellationToken)
+        public async Task<IReadOnlyList<Shape>> BuildAsync(IEnumerable source, string displayType, CancellationToken cancellationToken)
         {
-            var rows = new List<IShape>();
+            var rows = new List<Shape>();
             foreach (var item in source)
             {
                 cancellationToken.ThrowIfCancellationRequested();

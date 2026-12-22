@@ -7,17 +7,15 @@
         Layout    The AdminListActionsLayout value, Menu or SplitButton here.
         ListName  Optional name of the list, used for the AdminListActions__{ListName}__{Layout} alternates.
 *@
-@using OrchardCore.DisplayManagement.Shapes
-@using OrchardCore.DisplayManagement.Zones
+@model OrchardCore.Admin.Models.AdminListActionsViewModel
 @{
-    var row = Model.Row as IZoneHolding;
+    var row = Model.Row;
     var splitButton = Model.Layout is AdminListActionsLayout.SplitButton;
 }
 @if (row != null)
 {
-    var hasActions = row.Zones.IsNotEmpty("Actions");
-    var menu = row.Zones.IsNotEmpty("ActionsMenu") ? row.Zones["ActionsMenu"] as Shape : null;
-    var hasMenu = menu is { HasItems: true };
+    var hasActions = row.HasZone("Actions");
+    var hasMenu = row.HasZone("ActionsMenu");
 
     if (hasActions || hasMenu)
     {
@@ -34,7 +32,7 @@
                 @if (hasActions)
                 {
                     <div class="admin-list-actions-primary">
-                        @await DisplayAsync(row.Zones["Actions"])
+                        @await DisplayAsync(row.GetZone("Actions"))
                     </div>
                 }
                 @if (hasActions && hasMenu)
@@ -43,7 +41,7 @@
                 }
                 @if (hasMenu)
                 {
-                    @await DisplayAsync(menu)
+                    @await DisplayAsync(row.GetZone("ActionsMenu"))
                 }
             </div>
         </div>

@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.ReCaptcha.Configuration;
+using OrchardCore.ReCaptcha.ViewModels;
 using OrchardCore.Users.Models;
 
 namespace OrchardCore.ReCaptcha.Drivers;
@@ -23,9 +24,6 @@ public sealed class RegisterUserFormDisplayDriver : DisplayDriver<RegisterUserFo
             return null;
         }
 
-        return Dynamic("ReCaptcha", (m) =>
-        {
-            m.language = CultureInfo.CurrentUICulture.Name;
-        }).Location("Content:after");
+        return View("ReCaptcha", new ReCaptchaViewModel { Language = CultureInfo.CurrentUICulture.Name }).Location("Content:after");
     }
 }

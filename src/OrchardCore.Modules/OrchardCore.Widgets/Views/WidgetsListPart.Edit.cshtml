@@ -1,6 +1,5 @@
 @using OrchardCore.ContentManagement.Metadata.Models
 @using OrchardCore.ContentManagement.Metadata.Settings
-@using OrchardCore.ContentTypes.Shapes
 @using OrchardCore.Mvc.Utilities
 @using OrchardCore.Widgets.Models
 @using OrchardCore.Widgets.ViewModels
@@ -17,7 +16,7 @@
     var htmlFieldPrefix = ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix;
     var widgetContentTypes = (await ContentDefinitionManager.ListTypeDefinitionsAsync()).Where(t => t.GetStereotype() == "Widget");
     var parentContentType = Model.WidgetsListPart.ContentItem.ContentType;
-    string partName = ((dynamic)Model).Metadata.Name;
+    string partName = Shape.Name;
 }
 
 <div>
@@ -39,38 +38,36 @@
                             foreach (var widget in Model.WidgetsListPart.Widgets[zone])
                             {
                                 //Create a Card Shape
-                                var contentCard = await Factory.CreateAsync<ContentCardShape>("ContentCard", shape =>
+                                var contentCard = new Shape("ContentCard", new ContentCardViewModel
                                 {
-                                    //For Updater
-                                    shape.CollectionShape = Model;
-                                    //Shape Specific
-                                    shape.CollectionShapeType = nameof(WidgetsListPart);
-                                    shape.ContentItem = widget;
-                                    shape.BuildEditor = true;
-                                    shape.ParentContentType = parentContentType;
-                                    shape.CollectionPartName = partName;
+                                    Updater = Model.Updater,
+                                    CollectionShapeType = nameof(WidgetsListPart),
+                                    ContentItem = widget,
+                                    BuildEditor = true,
+                                    ParentContentType = parentContentType,
+                                    CollectionPartName = partName,
                                     //WidgetListPart Specific
-                                    shape.ZoneValue = zone;
+                                    ZoneValue = zone,
                                     //Card Specific Properties
-                                    shape.TargetId = widgetTemplatePlaceholderId;
-                                    shape.Inline = false;
-                                    shape.CanMove = true;
-                                    shape.CanDelete = true;
+                                    TargetId = widgetTemplatePlaceholderId,
+                                    Inline = false,
+                                    CanMove = true,
+                                    CanDelete = true,
                                     //Input hidden
                                     //Prefixes
-                                    shape.HtmlFieldPrefix = htmlFieldPrefix;
-                                    shape.PrefixValue = htmlFieldPrefix + '-' + zone + '-' + (index++).ToString();
-                                    shape.PrefixesId = Html.IdFor(x => x.Prefixes);
-                                    shape.PrefixesName = Html.NameFor(x => x.Prefixes);
+                                    HtmlFieldPrefix = htmlFieldPrefix,
+                                    PrefixValue = htmlFieldPrefix + '-' + zone + '-' + (index++).ToString(),
+                                    PrefixesId = Html.IdFor(x => x.Prefixes),
+                                    PrefixesName = Html.NameFor(x => x.Prefixes),
                                     //Content Types
-                                    shape.ContentTypesId = Html.IdFor(x => x.ContentTypes);
-                                    shape.ContentTypesName = Html.NameFor(x => x.ContentTypes);
+                                    ContentTypesId = Html.IdFor(x => x.ContentTypes),
+                                    ContentTypesName = Html.NameFor(x => x.ContentTypes),
                                     //Content Items
-                                    shape.ContentItemsId = Html.IdFor(x => x.ContentItems);
-                                    shape.ContentItemsName = Html.NameFor(x => x.ContentItems);
+                                    ContentItemsId = Html.IdFor(x => x.ContentItems),
+                                    ContentItemsName = Html.NameFor(x => x.ContentItems),
                                     //Zone
-                                    shape.ZonesId = Html.IdFor(x => x.Zones);
-                                    shape.ZonesName = Html.NameFor(x => x.Zones);
+                                    ZonesId = Html.IdFor(x => x.Zones),
+                                    ZonesName = Html.NameFor(x => x.Zones),
                                 });
                                 @await DisplayAsync(contentCard)
                             }
@@ -114,7 +111,7 @@
         {
             // Render a mock widget so that its resources are included in the page
             var contentItem = await ContentManager.NewAsync(type.Name);
-            await DisplayAsync(await ContentItemDisplayManager.BuildEditorAsync(contentItem, Model.Updater, true, string.Empty, $"z{Guid.NewGuid():n}"));
+            await CaptureAsync(await ContentItemDisplayManager.BuildEditorAsync(contentItem, Model.Updater, true, string.Empty, $"z{Guid.NewGuid():n}"));
         }
         
         <script asp-name="widgetslist-edit" at="Foot"></script>

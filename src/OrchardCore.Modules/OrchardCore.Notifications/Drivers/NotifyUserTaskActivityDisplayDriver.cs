@@ -162,9 +162,9 @@ public abstract class NotifyUserTaskActivityDisplayDriver<TActivity, TEditViewMo
     public override Task<IDisplayResult> DisplayAsync(TActivity activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Factory($"{ActivityName}_Fields_Thumbnail", static (TActivity a) => new ActivityViewModel<TActivity>(a), activity)
+            View($"{ActivityName}_Fields_Thumbnail", new ActivityViewModel<TActivity>(activity))
                 .Location("Thumbnail", "Content"),
-            Factory($"{ActivityName}_Fields_Design", static (TActivity a) => new ActivityViewModel<TActivity>(a), activity)
+            View($"{ActivityName}_Fields_Design", new ActivityViewModel<TActivity>(activity))
                 .Location("Design", "Content")
         );
     }

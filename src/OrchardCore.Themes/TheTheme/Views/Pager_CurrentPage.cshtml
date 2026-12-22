@@ -1,13 +1,7 @@
-﻿@{
-    Model.Metadata.Alternates.Clear();
-    Model.Metadata.Type = "Pager_Link";
-    var parentTag = Model.Tag as TagBuilder;
-
-    if (parentTag != null)
-    {
-        parentTag.AddCssClass("active");
-        parentTag.MergeAttribute("aria-current", "page");
-    }
+﻿@model OrchardCore.Navigation.PagerLinkViewModel
+@{
+    Model.Tag?.AddCssClass("active");
+    Model.Tag?.MergeAttribute("aria-current", "page");
 }
 
-@await DisplayAsync(Model)
+@await DisplayAsAsync(Shape, "Pager_Link")

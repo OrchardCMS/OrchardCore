@@ -1,5 +1,6 @@
 @using OrchardCore.Admin
 @using OrchardCore.Lists
+@using OrchardCore.Navigation
 
 @model OrchardCore.Lists.ViewModels.ListPartViewModel
 
@@ -36,11 +37,13 @@ else
 
         @if (enableOrdering)
         {
+            var pager = Model.Pager.GetModel<PagerSlimViewModel>();
+
             <div id="ordering-url" class="d-none" data-url="@Url.Action("UpdateContentItemOrders", "Order", new { area = "OrchardCore.Lists" })" />
             <div id="container-id" class="d-none" data-id="@Model.ListPart.ContentItem.ContentItemId" />
-            <div id="pager-before" class="d-none" data-before="@Model.Pager.Before" />
-            <div id="pager-after" class="d-none" data-after="@Model.Pager.After" />
-            <div id="pager-pagesize" class="d-none" data-pagesize="@Model.Pager.PageSize" />
+            <div id="pager-before" class="d-none" data-before="@pager.Before" />
+            <div id="pager-after" class="d-none" data-after="@pager.After" />
+            <div id="pager-pagesize" class="d-none" data-pagesize="@pager.PageSize" />
             <div id="update-order-error-message" class="d-none" data-message="@T["There was an error when updating the order of the items."]" />
         }
     }

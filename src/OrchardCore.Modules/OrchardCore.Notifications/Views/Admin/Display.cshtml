@@ -1,12 +1,11 @@
-@model IShape
+@model OrchardCore.DisplayManagement.Shape
 @using Microsoft.AspNetCore.Html
 @{
-    Notification notification = Model.Properties[nameof(Notification)] as Notification;
-    var restricted = Model.Properties.TryGetValue(nameof(NotificationVisibility), out var visibility) && visibility is NotificationVisibility.Restricted;
+    var viewModel = Model.GetModel<NotificationViewModel>();
 }
 
 <zone Name="Title">
-    <breadcrumb name="NotificationsDisplay" title="@(restricted ? T["Notification"] : new HtmlContentBuilder().Append(notification?.Subject ?? string.Empty))">
+    <breadcrumb name="NotificationsDisplay" title="@(viewModel.Visibility == NotificationVisibility.Restricted ? T["Notification"] : new HtmlContentBuilder().Append(viewModel.Notification.Subject ?? string.Empty))">
         <breadcrumb-item id="Notifications" action="List" controller="Admin" area="OrchardCore.Notifications" permission="@NotificationPermissions.ManageNotifications.Name">@T["Notification center"]</breadcrumb-item>
     </breadcrumb>
 </zone>

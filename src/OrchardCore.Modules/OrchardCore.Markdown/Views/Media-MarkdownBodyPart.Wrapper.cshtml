@@ -1,7 +1,7 @@
 @using System.Text.Json
 @inject Microsoft.Extensions.Options.IOptions<OrchardCore.Media.MediaOptions> MediaOptions
 
-@Model.Metadata.ChildContent
+@await DisplayChildContentAsync()
 
 @if (!Context.Items.ContainsKey("Media_Assets__MarkdownBodyPart"))
 {

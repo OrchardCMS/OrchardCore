@@ -24,7 +24,6 @@ public sealed class SharedLinksAdminController : Controller
     private readonly SharedLinkManager _manager;
     private readonly IAuthorizationService _authorizationService;
     private readonly ISiteService _siteService;
-    private readonly IShapeFactory _shapeFactory;
     private readonly INotifier _notifier;
     private readonly IClock _clock;
     private readonly IStringLocalizerFactory _localizerFactory;
@@ -35,7 +34,6 @@ public sealed class SharedLinksAdminController : Controller
         SharedLinkManager manager,
         IAuthorizationService authorizationService,
         ISiteService siteService,
-        IShapeFactory shapeFactory,
         INotifier notifier,
         IClock clock,
         IStringLocalizerFactory localizerFactory,
@@ -44,7 +42,6 @@ public sealed class SharedLinksAdminController : Controller
         _manager = manager;
         _authorizationService = authorizationService;
         _siteService = siteService;
-        _shapeFactory = shapeFactory;
         _notifier = notifier;
         _clock = clock;
         _localizerFactory = localizerFactory;
@@ -76,7 +73,7 @@ public sealed class SharedLinksAdminController : Controller
                 .Where(entry => !string.IsNullOrEmpty(entry.Url))
                 .ToDictionary(entry => entry.LinkId, entry => entry.Url, StringComparer.Ordinal),
             UtcNow = _clock.UtcNow,
-            Pager = await _shapeFactory.PagerAsync(pager, count, new RouteData(new RouteValueDictionary { ["q"] = q })),
+            Pager = pager.CreateShape(count, new RouteData(new RouteValueDictionary { ["q"] = q })),
         });
     }
 

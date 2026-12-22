@@ -1,3 +1,4 @@
+@using OrchardCore.DisplayManagement.ViewModels
 @model TimeSpan
 
 @if (Model.TotalSeconds < 1)
@@ -10,5 +11,5 @@ else if (Model.TotalMinutes < 1)
 }
 else
 {
-    @await DisplayAsync(await New.Duration(timeSpan: Model))
+    @await DisplayAsync(new Shape("Duration", new DurationViewModel { TimeSpan = Model }))
 }

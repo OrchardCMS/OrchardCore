@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Search.Models
 
-@model ShapeViewModel<SearchFormPart>
+@model SearchFormPart
 
-<form asp-action="Search" asp-controller="Search" asp-area="OrchardCore.Search" asp-route-index="@Model.Value.IndexName" method="get">
+<form asp-action="Search" asp-controller="Search" asp-area="OrchardCore.Search" asp-route-index="@Model.IndexName" method="get">
     <div class="input-group mb-3 mt-5">
-        <input name="Terms" type="text" value="" class="form-control form-control-lg" placeholder="@Model.Value.Placeholder" autofocus />
+        <input name="Terms" type="text" value="" class="form-control form-control-lg" placeholder="@Model.Placeholder" autofocus />
         <button type="submit" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Commands.Search)</button>
     </div>
 </form>

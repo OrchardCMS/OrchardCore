@@ -9,16 +9,19 @@ namespace OrchardCore.ContentManagement.Display.ContentDisplay;
 public abstract class ContentFieldDisplayDriver<TField> : DisplayDriverBase, IContentFieldDisplayDriver where TField : ContentField, new()
 {
     private const string DisplaySeparator = "_Display__";
+    private const string EditDisplayType = "Edit";
 
     private ContentTypePartDefinition _typePartDefinition;
     private ContentPartFieldDefinition _partFieldDefinition;
+    private string _displayType;
 
-    public override ShapeResult Factory<TBuilderState, TInitState>(string shapeType, Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> shapeBuilder, TBuilderState shapeBuilderState, Func<IShape, TInitState, ValueTask> initializingAsync, TInitState initializingState)
+    /// <inheritdoc />
+    public override ShapeResult Factory<TState>(string shapeType, Func<string, TState, ValueTask<Shape>> shapeBuilder, TState state)
     {
         // e.g., HtmlBodyPart.Summary, HtmlBodyPart-BlogPost, BagPart-LandingPage-Services
         // context.Shape is the ContentItem shape, we need to alter the part shape
 
-        var result = base.Factory(shapeType, shapeBuilder, shapeBuilderState, initializingAsync, initializingState);
+        var result = base.Factory(shapeType, shapeBuilder, state);
 
         if (_typePartDefinition != null && _partFieldDefinition != null)
         {
@@ -55,18 +58,7 @@ public abstract class ContentFieldDisplayDriver<TField> : DisplayDriverBase, ICo
                 result.Differentiator($"{partName}-{fieldName}-{shapeType}");
             }
 
-            // The definitions will be cleared before the displaying event is raised, so
-            // we need to cache it here for use in the displaying event to add alternates.
-            var typePartDefinition = _typePartDefinition;
-            var partFieldDefinition = _partFieldDefinition;
-            result.Displaying(ctx =>
-            {
-                var displayType = ctx.Shape.Metadata.DisplayType;
-
-                // Get cached alternates for this display type and add them efficiently
-                var cachedAlternates = ContentFieldAlternatesFactory.GetAlternates(typePartDefinition, partFieldDefinition, shapeType, displayType);
-                ctx.Shape.Metadata.Alternates.AddRange(cachedAlternates);
-            });
+            result.Alternates(ContentFieldAlternatesFactory.GetAlternates(_typePartDefinition, _partFieldDefinition, shapeType, _displayType));
         }
 
         return result;
@@ -89,6 +81,7 @@ public abstract class ContentFieldDisplayDriver<TField> : DisplayDriverBase, ICo
 
             _typePartDefinition = typePartDefinition;
             _partFieldDefinition = partFieldDefinition;
+            _displayType = context.DisplayType;
 
             var result = DisplayAsync(field, fieldDisplayContext);
 
@@ -117,6 +110,7 @@ public abstract class ContentFieldDisplayDriver<TField> : DisplayDriverBase, ICo
 
         _typePartDefinition = typePartDefinition;
         _partFieldDefinition = partFieldDefinition;
+        _displayType = EditDisplayType;
 
         var result = EditAsync(field, fieldEditorContext);
 
@@ -142,6 +136,7 @@ public abstract class ContentFieldDisplayDriver<TField> : DisplayDriverBase, ICo
 
         _typePartDefinition = typePartDefinition;
         _partFieldDefinition = partFieldDefinition;
+        _displayType = EditDisplayType;
 
         var result = await UpdateAsync(field, updateFieldEditorContext);
 

@@ -15,6 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Extensions;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Liquid;
 using OrchardCore.Modules;
@@ -320,12 +321,12 @@ public static class LiquidTemplateContextExtensions
         // The view localizer is only resolved and contextualized if the template localizes something.
         context.SetValue("ViewLocalizer", ObjectValue.Create(new LazyViewLocalizer(context.Services, viewContext)));
 
-        if (context.GetValue("Model")?.ToObjectValue(context) == model && model is IShape shape)
+        if (context.GetValue("Model")?.ToObjectValue(context) == model && model is Shape shape)
         {
             if (context.ShapeRecursions++ > LiquidTemplateContext.MaxShapeRecursions)
             {
                 throw new InvalidOperationException(
-                    $"The '{shape.Metadata.Type}' shape has been called recursively more than {LiquidTemplateContext.MaxShapeRecursions} times.");
+                    $"The '{shape.Type}' shape has been called recursively more than {LiquidTemplateContext.MaxShapeRecursions} times.");
             }
         }
         else

@@ -1,7 +1,6 @@
 @model SecretMigrationViewModel
-@using OrchardCore.DisplayManagement.Zones
 @{
-    var hasItems = Model.Editor is IZoneHolding zoneHolding && zoneHolding.Zones.IsNotEmpty("Content");
+    var hasItems = Model.Editor.HasZone("Content");
 }
 
 <zone Name="Title">

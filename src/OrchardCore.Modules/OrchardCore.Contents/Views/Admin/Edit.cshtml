@@ -1,3 +1,5 @@
+@using OrchardCore.ContentManagement.Display
+@model OrchardCore.DisplayManagement.Shape
 @using OrchardCore.ContentManagement
 @using OrchardCore.ContentManagement.Metadata.Models
 @using OrchardCore.Contents
@@ -9,7 +11,7 @@
 @inject IDataLocalizer D
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.GetContentItem();
     var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
     var typeDisplayName = contentTypeDefinition?.DisplayName ?? contentItem.ContentType.CamelFriendly();
     string localizedTypeDisplayName = D[typeDisplayName, DataLocalizationContext.ContentType];

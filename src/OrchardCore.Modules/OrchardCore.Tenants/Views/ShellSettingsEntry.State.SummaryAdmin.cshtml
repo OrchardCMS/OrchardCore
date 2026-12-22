@@ -1,12 +1,11 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Environment.Shell.Models
 @using OrchardCore.Tenants.ViewModels
 
-@model ShapeViewModel<ShellSettingsEntry>
+@model ShellSettingsEntry
 
 @* The badge links to the list filtered by that state, the way the content type badge of a content item does. *@
-<a asp-controller="Admin" asp-action="Index" asp-route-Options.Status="@Model.Value.ShellSettings.State">
-    @switch (Model.Value.ShellSettings.State)
+<a asp-controller="Admin" asp-action="Index" asp-route-Options.Status="@Model.ShellSettings.State">
+    @switch (Model.ShellSettings.State)
     {
         case TenantState.Uninitialized:
             <span class="badge ta-badge fw-normal"><i class="fa-solid fa-gear text-secondary" aria-hidden="true"></i> @T["Uninitialized"]</span>

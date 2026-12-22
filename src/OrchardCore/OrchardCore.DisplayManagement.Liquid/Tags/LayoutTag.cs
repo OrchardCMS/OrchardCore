@@ -17,21 +17,11 @@ public class LayoutTag
         var viewContextAccessor = services.GetRequiredService<ViewContextAccessor>();
         var viewContext = viewContextAccessor.ViewContext;
 
-        if (viewContext.View is RazorView razorView && razorView.RazorPage is Razor.IRazorPage razorPage)
+        if (viewContext.HttpContext?.Features.Get<RazorViewFeature>()?.ThemeLayout is { } layout)
         {
-            razorPage.ViewLayout = (await expression.EvaluateAsync(context)).ToStringValue(context);
-        }
-        else if (viewContext.HttpContext?.Features.Get<RazorViewFeature>()?.ThemeLayout is IShape layout)
-        {
-            // Shape templates are rendered without a Razor page, so the alternate is added to the layout of the theme
-            // as the Razor page does.
             var value = (await expression.EvaluateAsync(context)).ToStringValue(context);
 
-            if (layout.Metadata.Alternates.Last != value)
-            {
-                layout.Metadata.Alternates.Remove(value);
-                layout.Metadata.Alternates.Add(value);
-            }
+            layout.Alternates = layout.Alternates.Remove(value).Add(value);
         }
 
         return Completion.Normal;

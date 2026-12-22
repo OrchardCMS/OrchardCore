@@ -1,3 +1,4 @@
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Modules;
 
@@ -13,14 +14,14 @@ public class MediaShapes : ShapeTableProvider
             {
                 var editor = displaying.Shape;
 
-                if (editor.Metadata.Type == "HtmlField_Edit__Wysiwyg")
+                if (editor.Type == "HtmlField_Edit__Wysiwyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__HtmlField");
+                    editor.AddWrapper("Media_Wrapper__HtmlField");
                 }
 
-                if (editor.Metadata.Type == "HtmlField_Edit__Trumbowyg")
+                if (editor.Type == "HtmlField_Edit__Trumbowyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__HtmlField");
+                    editor.AddWrapper("Media_Wrapper__HtmlField");
                 }
             });
 

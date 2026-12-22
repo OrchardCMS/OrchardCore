@@ -1,6 +1,5 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Themes.Models
 
-@model ShapeViewModel<ThemeEntry>
+@model ThemeEntry
 
-<div class="card-theme-thumbnail" style="background-image: url('@Url.Content($"~/{Model.Value.Extension.Id}/Theme.png")');"></div>
+<div class="card-theme-thumbnail" style="background-image: url('@Url.Content($"~/{Model.Extension.Id}/Theme.png")');"></div>

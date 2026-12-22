@@ -13,7 +13,6 @@ using OrchardCore.Deployment.Remote.Services;
 using OrchardCore.Deployment.Remote.ViewModels;
 using OrchardCore.Deployment.Remote.Models;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Navigation;
@@ -31,7 +30,6 @@ public sealed class RemoteClientController : Controller
     private readonly IDataProtector _dataProtector;
     private readonly IAuthorizationService _authorizationService;
     private readonly PagerOptions _pagerOptions;
-    private readonly IShapeFactory _shapeFactory;
     private readonly RemoteClientService _remoteClientService;
     private readonly INotifier _notifier;
     private readonly IDisplayManager<EditRemoteClientViewModel> _editorDisplayManager;
@@ -45,7 +43,6 @@ public sealed class RemoteClientController : Controller
         RemoteClientService remoteClientService,
         IAuthorizationService authorizationService,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IStringLocalizer<RemoteClientController> stringLocalizer,
         IHtmlLocalizer<RemoteClientController> htmlLocalizer,
         INotifier notifier,
@@ -57,7 +54,6 @@ public sealed class RemoteClientController : Controller
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _pagerOptions = pagerOptions.Value;
-        _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
         _notifier = notifier;
@@ -98,7 +94,7 @@ public sealed class RemoteClientController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new RemoteClientIndexViewModel
         {

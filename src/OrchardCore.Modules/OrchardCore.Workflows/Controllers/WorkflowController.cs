@@ -10,7 +10,6 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Localization;
 using OrchardCore.Locking.Distributed;
 using OrchardCore.Modules;
@@ -48,7 +47,6 @@ public sealed class WorkflowController : Controller
     private readonly IWorkflowStore _workflowStore;
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDistributedLock _distributedLock;
     private readonly IEnumerable<IJSLocalizer> _jsLocalizers;
     private readonly IWorkflowExecutionJournal _journal;
@@ -64,7 +62,6 @@ public sealed class WorkflowController : Controller
         IWorkflowTypeStore workflowTypeStore,
         IWorkflowStore workflowStore,
         IAuthorizationService authorizationService,
-        IShapeFactory shapeFactory,
         INotifier notifier,
         IHtmlLocalizer<WorkflowController> htmlLocalizer,
         IDistributedLock distributedLock,
@@ -82,7 +79,6 @@ public sealed class WorkflowController : Controller
         _workflowStore = workflowStore;
         _authorizationService = authorizationService;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         H = htmlLocalizer;
         _distributedLock = distributedLock;
         S = stringLocalizer;
@@ -223,7 +219,7 @@ public sealed class WorkflowController : Controller
             routeData.Values.Add("Options.WorkflowTypeId", workflowTypeId);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, statusCounts[options.Filter], routeData);
+        var pagerShape = pager.CreateShape(statusCounts[options.Filter], routeData);
 
         var pageOfItems = await query.Skip(pager.GetStartIndex()).Take(pager.PageSize).ListAsync();
 
@@ -327,11 +323,11 @@ public sealed class WorkflowController : Controller
         ];
 
         // The status, workflow, creation date and sort filters render at the end of the toolbar, next to the bulk actions.
-        var filters = await _shapeFactory.CreateAsync("WorkflowInstancesFilters", Arguments.From(new
+        var filters = new Shape("WorkflowInstancesFilters", new WorkflowInstancesFiltersViewModel
         {
             Options = options,
             ShowWorkflowTypes = workflowType is null,
-        }));
+        });
 
         // The AdminList shape renders the instances with the configured layout (List, Grid, ...).
         viewModel.List = new AdminListContext<WorkflowEntry>

@@ -12,7 +12,7 @@ public class OpenIdApplicationsIndexViewModel
     public IList<OpenIdApplicationEntry> Applications { get; set; }
 
     [BindNever]
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the applications and the pager in the configured layout.

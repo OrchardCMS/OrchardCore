@@ -29,7 +29,6 @@ public sealed class AdminController : Controller
     private readonly DataPipelineStateManager _stateManager;
     private readonly IDataPipelineStepTypeManager _stepTypeManager;
     private readonly IAuthorizationService _authorizationService;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<DataPipelineCreateViewModel> _createDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly ISiteService _siteService;
@@ -44,7 +43,6 @@ public sealed class AdminController : Controller
         DataPipelineStateManager stateManager,
         IDataPipelineStepTypeManager stepTypeManager,
         IAuthorizationService authorizationService,
-        IShapeFactory shapeFactory,
         IDisplayManager<DataPipelineCreateViewModel> createDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         ISiteService siteService,
@@ -59,7 +57,6 @@ public sealed class AdminController : Controller
         _stepTypeManager = stepTypeManager;
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
-        _shapeFactory = shapeFactory;
         _createDisplayManager = createDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         _siteService = siteService;
@@ -104,7 +101,7 @@ public sealed class AdminController : Controller
             List = new AdminListContext<DataPipelineEntry>
             {
                 Source = entries,
-                Pager = await _shapeFactory.PagerAsync(pager, count, new RouteData(new RouteValueDictionary { ["q"] = q })),
+                Pager = pager.CreateShape(count, new RouteData(new RouteValueDictionary { ["q"] = q })),
             },
         });
     }
@@ -311,16 +308,13 @@ public sealed class AdminController : Controller
             List = new AdminListContext<DataPipelineRunEntry>
             {
                 Source = [.. runs.Select(run => new DataPipelineRunEntry { Run = run, CanRun = canRun, ShowPipelineHistory = pipeline is null })],
-                Pager = await _shapeFactory.PagerAsync(pager, count, new RouteData(new RouteValueDictionary
+                Pager = pager.CreateShape(count, new RouteData(new RouteValueDictionary
                 {
                     ["pipelineId"] = pipelineId,
                     ["q"] = filter.Search,
                     ["status"] = status?.ToString(),
                 })),
-                ToolbarActions = await _shapeFactory.CreateAsync("DataPipelineRunsFilters", Arguments.From(new
-                {
-                    Status = status,
-                })),
+                ToolbarActions = new Shape("DataPipelineRunsFilters", status),
             },
         });
     }

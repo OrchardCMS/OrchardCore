@@ -1,3 +1,4 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 @using OrchardCore.Feeds.Models
 @using OrchardCore.Infrastructure
 @using OrchardCore.ResourceManagement
@@ -7,7 +8,7 @@
 @inject IContentManager ContentManager
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     var feedMetadata = await ContentManager.PopulateAspectAsync<FeedMetadata>(contentItem);
 
     if (!feedMetadata.DisableRssFeed)

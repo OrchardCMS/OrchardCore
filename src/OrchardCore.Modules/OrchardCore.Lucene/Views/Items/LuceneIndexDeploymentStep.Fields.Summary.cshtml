@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Lucene.Deployment
 
-@model ShapeViewModel<LuceneIndexDeploymentStep>
+@model LuceneIndexDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indexNames = Model.Value.IndexNames;
+    var includeAll = Model.IncludeAll;
+    var indexNames = Model.IndexNames;
 }
 
 <h5>@T["Lucene search indexes"]</h5>

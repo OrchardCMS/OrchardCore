@@ -1,6 +1,5 @@
 @model EditTypePartViewModel
 @using OrchardCore.ContentManagement.Metadata.Settings
-@using OrchardCore.DisplayManagement
 
 @{
     var isReusable = Model.TypePartDefinition.PartDefinition.IsReusable();
@@ -33,9 +32,7 @@
             <select asp-for="Editor" class="form-select" data-type-part-editor-select>
                 @foreach (var editorShape in Model.EditorShapes)
                 {
-                    var shape = await Factory.CreateAsync(editorShape);
-                    shape.Properties["Editor"] = Model.Editor;
-                    @await DisplayAsync(shape)
+                    @await DisplayAsync(new Shape(editorShape, Model.Editor))
                 }
             </select>
         </div>
@@ -50,9 +47,7 @@
             <select asp-for="DisplayMode" class="form-select" data-type-part-display-select>
                 @foreach (var displayShape in Model.DisplayShapes)
                 {
-                    var shape = await Factory.CreateAsync(displayShape);
-                    shape.Properties["DisplayMode"] = Model.DisplayMode;
-                    @await DisplayAsync(shape)
+                    @await DisplayAsync(new Shape(displayShape, Model.DisplayMode))
                 }
             </select>
         </div>

@@ -36,7 +36,6 @@ public sealed class AdminController : Controller
     private readonly PagerOptions _pagerOptions;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -53,7 +52,6 @@ public sealed class AdminController : Controller
         IOptions<PagerOptions> pagerOptions,
         IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizerFactory localizerFactory)
@@ -70,7 +68,6 @@ public sealed class AdminController : Controller
         _pagerOptions = pagerOptions.Value;
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -113,7 +110,7 @@ public sealed class AdminController : Controller
         {
             Sitemaps = results.Select(sm => new SitemapListEntry { SitemapId = sm.SitemapId, Name = sm.Name, Enabled = sm.Enabled }).ToList(),
             Options = options,
-            Pager = await _shapeFactory.PagerAsync(pager, count, routeData),
+            Pager = pager.CreateShape(count, routeData),
         };
 
         model.Options.ContentsBulkAction =
@@ -153,23 +150,25 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        var items = new List<dynamic>();
+        var items = new List<Shape>();
         foreach (var source in sitemap.SitemapSources)
         {
             var item = await _displayManager.BuildDisplayAsync(source, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin);
-            item.Properties["SitemapId"] = sitemap.SitemapId;
-            item.Properties["SitemapSource"] = source;
+            item.Model = new SitemapSourceSummaryViewModel { SitemapId = sitemap.SitemapId, SitemapSource = source };
             items.Add(item);
         }
 
-        var thumbnails = new Dictionary<string, dynamic>();
+        var thumbnails = new Dictionary<string, Shape>();
         foreach (var factory in _sourceFactories)
         {
             var source = factory.Create();
             var thumbnail = await _displayManager.BuildDisplayAsync(source, _updateModelAccessor.ModelUpdater, "Thumbnail");
-            thumbnail.Properties["SitemapSource"] = source;
-            thumbnail.Properties["SitemapSourceType"] = factory.Name;
-            thumbnail.Properties["Sitemap"] = sitemap;
+            thumbnail.Model = new SitemapSourceThumbnailViewModel
+            {
+                SitemapId = sitemap.SitemapId,
+                SitemapSource = source,
+                SitemapSourceType = factory.Name,
+            };
 
             thumbnails.Add(factory.Name, thumbnail);
         }

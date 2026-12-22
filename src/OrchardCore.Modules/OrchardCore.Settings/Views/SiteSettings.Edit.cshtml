@@ -1,24 +1,24 @@
 <div class="edit-item">
     <div class="edit-item-primary">
-        @if (Model.Content != null)
+        @if (HasZone("Content"))
         {
             <div class="edit-item-content">
-                @await DisplayAsync(Model.Content)
+                @await DisplayZoneAsync("Content")
             </div>
         }
     </div>
 
     <div class="edit-item-secondary group">
-        @if (Model.Actions != null)
+        @if (HasZone("Actions"))
         {
             <div class="edit-item-actions">
-                @await DisplayAsync(Model.Actions)
+                @await DisplayZoneAsync("Actions")
             </div>
         }
-        @if (Model.Sidebar != null)
+        @if (HasZone("Sidebar"))
         {
             <div class="edit-item-sidebar group">
-                @await DisplayAsync(Model.Sidebar)
+                @await DisplayZoneAsync("Sidebar")
             </div>
         }
     </div>

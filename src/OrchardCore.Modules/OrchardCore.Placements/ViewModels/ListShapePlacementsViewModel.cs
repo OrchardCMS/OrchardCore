@@ -9,7 +9,7 @@ namespace OrchardCore.Placements.ViewModels;
 public class ListShapePlacementsViewModel
 {
     public IList<ShapePlacement> ShapePlacements { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
     public ContentOptions Options { get; set; } = new ContentOptions();
 
     /// <summary>

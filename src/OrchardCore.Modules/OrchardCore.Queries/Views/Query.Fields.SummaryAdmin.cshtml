@@ -1,4 +1,3 @@
-@model dynamic
-
+@model OrchardCore.Queries.Query
 @* Plain link, like the title of a content item in the Manage Content list: the badges carry the emphasis. *@
 <a asp-action="Edit" asp-controller="Admin" asp-route-id="@Model.Name">@Model.Name</a>

@@ -1,3 +1,4 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentPartShapeViewModel
 @using OrchardCore.ContentManagement
 @using OrchardCore.ContentManagement.Metadata.Models
 @using OrchardCore.ContentManagement.Metadata.Settings
@@ -6,7 +7,7 @@
 @using OrchardCore.Mvc.Utilities
 
 @{
-    var shapes = Model.Items;
+    var shapes = Shape.Items;
 
     if (shapes.Count == 0)
     {

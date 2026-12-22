@@ -15,5 +15,5 @@ public class AdminMenuEditViewModel
     /// Gets or sets the editor of the admin menu, built by the display drivers of <see cref="AdminMenuEditViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

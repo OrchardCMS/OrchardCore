@@ -18,9 +18,11 @@ public abstract class ActivityDisplayDriver<TActivity> : DisplayDriver<IActivity
 
     public override Task<IDisplayResult> DisplayAsync(TActivity activity, BuildDisplayContext context)
     {
+        var viewModel = new ActivityViewModel<TActivity>(activity);
+
         return CombineAsync(
-            Factory(s_thumbnailShapeType, static (TActivity a) => new ActivityViewModel<TActivity>(a), activity).Location("Thumbnail", "Content"),
-            Factory(s_designShapeType, static (TActivity a) => new ActivityViewModel<TActivity>(a), activity).Location("Design", "Content")
+            View(s_thumbnailShapeType, viewModel).Location("Thumbnail", "Content"),
+            View(s_designShapeType, viewModel).Location("Design", "Content")
         );
     }
 }

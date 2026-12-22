@@ -78,8 +78,6 @@ public sealed class SourceController : Controller
             Editor = await _displayManager.BuildEditorAsync(source, updater: _updateModelAccessor.ModelUpdater, isNew: true, "", ""),
         };
 
-        model.Editor.SitemapSource = source;
-
         return View(model);
     }
 
@@ -106,7 +104,6 @@ public sealed class SourceController : Controller
         }
 
         var editor = await _displayManager.UpdateEditorAsync(source, updater: _updateModelAccessor.ModelUpdater, isNew: true, "", "");
-        editor.Properties["SitemapStep"] = source;
 
         if (ModelState.IsValid)
         {
@@ -154,8 +151,6 @@ public sealed class SourceController : Controller
             SitemapSourceId = source.Id,
             Editor = await _displayManager.BuildEditorAsync(source, updater: _updateModelAccessor.ModelUpdater, isNew: false, "", ""),
         };
-
-        model.Editor.SitemapSource = source;
 
         return View(model);
     }

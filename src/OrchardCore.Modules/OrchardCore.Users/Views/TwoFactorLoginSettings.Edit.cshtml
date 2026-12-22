@@ -1,11 +1,12 @@
 @using Microsoft.AspNetCore.Authentication.Cookies
 @using Microsoft.Extensions.Options
+@using OrchardCore.DisplayManagement.ViewModels
 
 @inject IOptions<CookieAuthenticationOptions> CookieAuthenticationOptions
 
 @model OrchardCore.Users.Models.TwoFactorLoginSettings
 @{
-    var duration = await DisplayAsync(await New.Duration(timeSpan: CookieAuthenticationOptions.Value.ExpireTimeSpan));
+    var duration = await CaptureAsync(new Shape("Duration", new DurationViewModel { TimeSpan = CookieAuthenticationOptions.Value.ExpireTimeSpan }));
 }
 
 <div class="ocat-wrapper" asp-validation-class-for="AllowRememberClientTwoFactorAuthentication">

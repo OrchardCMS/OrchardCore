@@ -8,7 +8,6 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Indexing.Core;
@@ -66,8 +65,7 @@ public sealed class AdminController : Controller
     public async Task<IActionResult> Index(
         IndexingEntityOptions options,
         PagerParameters pagerParameters,
-        [FromServices] IOptions<PagerOptions> pagerOptions,
-        [FromServices] IShapeFactory shapeFactory)
+        [FromServices] IOptions<PagerOptions> pagerOptions)
     {
         if (!await _authorizationService.AuthorizeAsync(User, IndexingPermissions.ManageIndexes))
         {
@@ -113,7 +111,7 @@ public sealed class AdminController : Controller
         {
             Models = result.Models.ToList(),
             Options = options,
-            Pager = await shapeFactory.PagerAsync(pager, result.Count, routeData),
+            Pager = pager.CreateShape(result.Count, routeData),
             Sources = sourceGroups.SelectMany(x => x.Sources).ToArray(),
             SourceGroups = sourceGroups,
         };

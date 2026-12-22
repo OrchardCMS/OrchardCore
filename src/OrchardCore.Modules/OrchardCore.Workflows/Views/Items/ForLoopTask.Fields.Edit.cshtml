@@ -2,7 +2,7 @@
 @model ForLoopTaskViewModel
 
 @{
-    var fromEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.From, editor =>
+    var fromEditor = Html.CreateWorkflowExpressionEditor(m => m.From, editor =>
     {
         editor.Label = T["From"].Value;
         editor.Hint = T["The start value."].Value;
@@ -16,7 +16,7 @@
 @await DisplayAsync(fromEditor)
 
 @{
-    var toEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.To, editor =>
+    var toEditor = Html.CreateWorkflowExpressionEditor(m => m.To, editor =>
     {
         editor.Label = T["To"].Value;
         editor.Hint = T["The end value."].Value;
@@ -40,7 +40,7 @@
 </div>
 
 @{
-    var stepEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Step, editor =>
+    var stepEditor = Html.CreateWorkflowExpressionEditor(m => m.Step, editor =>
     {
         editor.Label = T["Step"].Value;
         editor.Hint = T["The value added at each iteration."].Value;

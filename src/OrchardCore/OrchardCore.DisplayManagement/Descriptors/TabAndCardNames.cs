@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Localization;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Localization;
 using OrchardCore.Localization.Data;
 
@@ -72,8 +71,8 @@ public static class TabAndCardNames
     /// <param name="tab">The shapes of the tab, keyed by its name.</param>
     /// <param name="localizerFactory">The string localizer factory that translates the sources of the names.</param>
     /// <param name="dataLocalizer">The data localizer that translates the names supplied by data.</param>
-    public static string GetTabCaption(IGrouping<string, object> tab, IStringLocalizerFactory localizerFactory, IDataLocalizer dataLocalizer)
-        => GetCaption(tab, static metadata => metadata.TabGrouping, localizerFactory, dataLocalizer);
+    public static string GetTabCaption(IGrouping<string, Shape> tab, IStringLocalizerFactory localizerFactory, IDataLocalizer dataLocalizer)
+        => GetCaption(tab, static shape => shape.Tab, localizerFactory, dataLocalizer);
 
     /// <summary>
     /// Gets the caption of a card in the current culture.
@@ -81,12 +80,12 @@ public static class TabAndCardNames
     /// <param name="card">The shapes of the card, keyed by its name.</param>
     /// <param name="localizerFactory">The string localizer factory that translates the sources of the names.</param>
     /// <param name="dataLocalizer">The data localizer that translates the names supplied by data.</param>
-    public static string GetCardCaption(IGrouping<string, object> card, IStringLocalizerFactory localizerFactory, IDataLocalizer dataLocalizer)
-        => GetCaption(card, static metadata => metadata.CardGrouping, localizerFactory, dataLocalizer);
+    public static string GetCardCaption(IGrouping<string, Shape> card, IStringLocalizerFactory localizerFactory, IDataLocalizer dataLocalizer)
+        => GetCaption(card, static shape => shape.Card, localizerFactory, dataLocalizer);
 
     private static string GetCaption(
-        IGrouping<string, object> grouping,
-        Func<ShapeMetadata, GroupingMetadata> select,
+        IGrouping<string, Shape> grouping,
+        Func<Shape, GroupingMetadata> select,
         IStringLocalizerFactory localizerFactory,
         IDataLocalizer dataLocalizer)
     {
@@ -97,14 +96,9 @@ public static class TabAndCardNames
         var isDataOwned = false;
         LocalizationSource source = null;
 
-        foreach (var item in grouping)
+        foreach (var shape in grouping)
         {
-            if (item is not IShape shape)
-            {
-                continue;
-            }
-
-            var metadata = select(shape.Metadata);
+            var metadata = select(shape);
 
             isDataOwned |= metadata.IsDataOwned;
 

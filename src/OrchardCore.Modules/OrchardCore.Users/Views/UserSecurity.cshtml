@@ -1,4 +1,4 @@
-@if (Model.Content == null)
+@if (!HasZone("Content"))
 {
     <div class="alert alert-info text-center">@T["There are no security settings to manage."]</div>
 
@@ -6,5 +6,5 @@
 }
 
 <div class="d-flex flex-column gap-4">
-    @await DisplayAsync(Model.Content)
+    @await DisplayZoneAsync("Content")
 </div>

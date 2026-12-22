@@ -1,4 +1,3 @@
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Mvc.Utilities;
 
@@ -9,40 +8,31 @@ public sealed class BreadcrumbShapes : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Breadcrumb")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var breadcrumb = displaying.Shape;
-                var name = breadcrumb.GetProperty<string>("Name");
+                var shape = context.Shape;
+                var name = shape.GetModel<BreadcrumbViewModel>().Name;
 
-                breadcrumb.Classes.Add("oc-breadcrumb");
-                breadcrumb.Classes.Add("breadcrumb-" + name.HtmlClassify());
+                shape.Classes.Add("oc-breadcrumb");
+                shape.Classes.Add("breadcrumb-" + name.HtmlClassify());
 
                 // Breadcrumb__[Name] e.g. Breadcrumb-ContentsEdit.cshtml
                 // Breadcrumb_[DisplayType] e.g. Breadcrumb.DetailAdmin.cshtml
                 // Breadcrumb_[DisplayType]__[Name] e.g. Breadcrumb-ContentsEdit.DetailAdmin.cshtml
-                breadcrumb.Metadata.Alternates.AddRange(
-                    BreadcrumbAlternatesFactory.GetBreadcrumbAlternates(name, breadcrumb.Metadata.DisplayType));
+                shape.AddAlternates(BreadcrumbAlternatesFactory.GetBreadcrumbAlternates(name, shape.DisplayType));
             });
 
         builder.Describe("BreadcrumbItem")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var breadcrumbItem = displaying.Shape;
-
-                var name = breadcrumbItem is BreadcrumbItemViewModel viewModel
-                    ? viewModel.Name
-                    : breadcrumbItem.GetProperty<string>(nameof(BreadcrumbItemViewModel.Name));
-
-                var id = breadcrumbItem is BreadcrumbItemViewModel typedViewModel
-                    ? typedViewModel.Item?.Id
-                    : breadcrumbItem.GetProperty<BreadcrumbItem>(nameof(BreadcrumbItemViewModel.Item))?.Id;
+                var shape = context.Shape;
+                var item = shape.GetModel<BreadcrumbItemViewModel>();
 
                 // BreadcrumbItem__[Name] e.g. BreadcrumbItem-ContentsEdit.cshtml
                 // BreadcrumbItem__[Id] e.g. BreadcrumbItem-Dashboard.cshtml
                 // BreadcrumbItem__[Name]__[Id] e.g. BreadcrumbItem-ContentsEdit-ContentItem.cshtml
                 // BreadcrumbItem_[DisplayType]__[Name]__[Id] e.g. BreadcrumbItem-ContentsEdit-ContentItem.DetailAdmin.cshtml
-                breadcrumbItem.Metadata.Alternates.AddRange(
-                    BreadcrumbAlternatesFactory.GetBreadcrumbItemAlternates(name, id, breadcrumbItem.Metadata.DisplayType));
+                shape.AddAlternates(BreadcrumbAlternatesFactory.GetBreadcrumbItemAlternates(item.Breadcrumb?.Name, item.Item?.Id, shape.DisplayType));
             });
 
         return ValueTask.CompletedTask;

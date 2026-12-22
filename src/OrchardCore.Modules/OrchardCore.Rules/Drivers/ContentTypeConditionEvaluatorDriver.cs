@@ -1,5 +1,6 @@
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
@@ -27,7 +28,7 @@ public sealed class ContentTypeConditionEvaluatorDriver : ContentDisplayDriver, 
     public override Task<IDisplayResult> DisplayAsync(ContentItem contentItem, BuildDisplayContext context)
     {
         // Do not include Widgets or any display type other than Detail.
-        if (context.DisplayType == OrchardCoreConstants.DisplayType.Detail && (!context.Shape.TryGetProperty(nameof(ContentTypeSettings.Stereotype), out string stereotype) || stereotype != "Widget"))
+        if (context.DisplayType == OrchardCoreConstants.DisplayType.Detail && context.Shape.Model is not ContentItemViewModel { Stereotype: "Widget" })
         {
             _contentTypes.Add(contentItem.ContentType);
         }

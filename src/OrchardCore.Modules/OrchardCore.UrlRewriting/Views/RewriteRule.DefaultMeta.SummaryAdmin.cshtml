@@ -1,18 +1,18 @@
 @using System.Globalization
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.UrlRewriting.Models
+@using OrchardCore.DisplayManagement.ViewModels
 
-@model ShapeViewModel<RewriteRule>
+@model RewriteRule
 
 @{
-    var createdAt = Model.Value.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
+    var createdAt = Model.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
 }
 
-<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: Model.Value.CreatedUtc, Format: "g"))">
-    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@createdAt">@await DisplayAsync(await New.Timespan(Utc: Model.Value.CreatedUtc))</time>
+<span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.CreatedUtc, Format = "g" }))">
+    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@createdAt">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.CreatedUtc }))</time>
 </span>
 
-@if (!string.IsNullOrEmpty(Model.Value.Author))
+@if (!string.IsNullOrEmpty(Model.Author))
 {
-    <user-display-name user-name="@(Model.Value.Author)" title="@T["Author"]" display-type="@Model.Metadata.DisplayType" cache-id="user-display-name-author" />
+    <user-display-name user-name="@(Model.Author)" title="@T["Author"]" display-type="@Shape.DisplayType" cache-id="user-display-name-author" />
 }

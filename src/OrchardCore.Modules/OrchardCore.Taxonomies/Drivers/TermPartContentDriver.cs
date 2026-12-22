@@ -66,7 +66,7 @@ public sealed class TermPartContentDriver : ContentDisplayDriver
                 routeValues[_autorouteOptions.JsonPathKey] = jsonPath;
             }
 
-            m.Pager = await context.ShapeFactory.PagerAsync(pager, totalItemCount, routeValues);
+            m.Pager = pager.CreateShape(totalItemCount, routeValues);
         }).Location(OrchardCoreConstants.DisplayType.Detail, "Content:5");
     }
 

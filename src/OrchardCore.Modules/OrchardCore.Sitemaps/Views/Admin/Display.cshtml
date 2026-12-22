@@ -33,8 +33,6 @@
                 <ul class="list-group">
                     @foreach (var item in Model.Items)
                     {
-                        item.SitemapPlanId = Model.Sitemap.SitemapId;
-
                         <li class="list-group-item">
                             @await DisplayAsync(item)
                         </li>

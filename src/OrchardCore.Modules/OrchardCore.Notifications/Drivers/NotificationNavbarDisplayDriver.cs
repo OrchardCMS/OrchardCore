@@ -51,8 +51,11 @@ public sealed class NotificationNavbarDisplayDriver : DisplayDriver<Navbar>
         var userId = user.FindFirstValue(ClaimTypes.NameIdentifier);
 
         var result = Initialize<UserNotificationNavbarViewModel>("UserNotificationNavbar")
-            .Processing<UserNotificationNavbarViewModel>(async model =>
+            // The notifications are only queried when the shape is not cached.
+            .Displaying(async shape =>
             {
+                var model = shape.GetModel<UserNotificationNavbarViewModel>();
+
                 model.MaxVisibleNotifications = _notificationOptions.TotalUnreadNotifications;
 
                 if (_visibilityEvaluator.HasHandlers)
@@ -61,7 +64,7 @@ public sealed class NotificationNavbarDisplayDriver : DisplayDriver<Navbar>
 
                     if (_visibilityEvaluator.HasFailures)
                     {
-                        LimitCacheDuration((IShape)model);
+                        LimitCacheDuration(shape);
                     }
 
                     return;
@@ -106,14 +109,14 @@ public sealed class NotificationNavbarDisplayDriver : DisplayDriver<Navbar>
         // A cached shape doesn't register its resources when its content comes from the cache, so they have their own shape.
         return Combine(
             result,
-            Dynamic("UserNotificationNavbarResources")
+            View("UserNotificationNavbarResources")
                 .Location(OrchardCoreConstants.DisplayType.Detail, "Content:9")
                 .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:9"));
     }
 
-    private static void LimitCacheDuration(IShape shape)
+    private static void LimitCacheDuration(Shape shape)
     {
-        var cacheContext = shape.Metadata.Cache();
+        var cacheContext = shape.CacheContext;
 
         if (cacheContext != null && !(cacheContext.ExpiresAfter < _failedEvaluationCacheDuration))
         {

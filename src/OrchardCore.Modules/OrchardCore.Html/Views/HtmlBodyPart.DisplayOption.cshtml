@@ -1,4 +1,2 @@
-@{
-    string currentDisplayMode = Model.DisplayMode;
-}
-<option value="" selected="@string.IsNullOrEmpty(currentDisplayMode)">@Localize(CommonLocalizationSources.DisplayModes.Standard)</option>
+@model string
+<option value="" selected="@string.IsNullOrEmpty(Model)">@Localize(CommonLocalizationSources.DisplayModes.Standard)</option>

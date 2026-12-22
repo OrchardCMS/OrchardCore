@@ -10,10 +10,10 @@ public class ShapeTabTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var shapeTab = (await arguments.Item2.EvaluateAsync(context)).ToStringValue(context);
-            shape.Metadata.Tab = shapeTab;
+            shape.Tab = shapeTab;
         }
 
         return Completion.Normal;

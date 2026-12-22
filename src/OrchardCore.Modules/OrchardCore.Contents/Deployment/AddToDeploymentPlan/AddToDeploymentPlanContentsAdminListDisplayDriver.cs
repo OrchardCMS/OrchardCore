@@ -19,8 +19,8 @@ public sealed class AddToDeploymentPlanContentsAdminListDisplayDriver : DisplayD
         if (await _deploymentPlanService.DoesUserHavePermissionsAsync())
         {
             return Combine(
-                Dynamic("AddToDeploymentPlan__Button__ContentsBulkActions").Location("BulkActions", "Content:20"),
-                Dynamic("AddToDeploymentPlan_Modal__ContentsBulkActionsDeploymentPlan").Location("BulkActions", "Content:20")
+                View("AddToDeploymentPlan__Button__ContentsBulkActions").Location("BulkActions", "Content:20"),
+                View("AddToDeploymentPlan_Modal__ContentsBulkActionsDeploymentPlan").Location("BulkActions", "Content:20")
             );
         }
 

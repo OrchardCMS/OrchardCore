@@ -9,6 +9,7 @@ using OrchardCore.ContentManagement.Display;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Razor;
+using OrchardCore.DisplayManagement.Shapes;
 
 #pragma warning disable CA1050 // Declare types in namespaces
 public static class ContentOrchardRazorHelperExtensions
@@ -19,7 +20,7 @@ public static class ContentOrchardRazorHelperExtensions
         var displayManager = orchardDisplayHelper.HttpContext.RequestServices.GetService<IContentItemDisplayManager>();
         var shape = await displayManager.BuildDisplayAsync(content, updater, displayType, groupId);
 
-        return await orchardDisplayHelper.DisplayHelper.ShapeExecuteAsync(shape);
+        return await orchardDisplayHelper.ShapeRenderer.CaptureAsync(shape);
     }
 
     /// <summary>
@@ -52,7 +53,7 @@ public static class ContentOrchardRazorHelperExtensions
         {
             builder.AppendHtml(ConvertContentItem(contentItem).ToString());
         }
-        else if (content is IShape shape)
+        else if (content is Shape shape)
         {
             builder.AppendHtml(shape.ShapeToJson().ToString());
         }

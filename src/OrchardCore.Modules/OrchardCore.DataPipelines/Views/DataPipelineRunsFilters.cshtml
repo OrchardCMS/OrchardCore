@@ -1,9 +1,10 @@
+@model DataPipelineRunStatus?
 @*
     The status filter of the run history, passed to the AdminListToolbar as its 'Actions' so it renders at the end of
     the toolbar. Picking a status submits the filter (list-management, '.filter-options select').
 *@
 @{
-    var current = (DataPipelineRunStatus?)Model.Status;
+    var current = Model;
 }
 
 <div class="btn-group filter filter-options">

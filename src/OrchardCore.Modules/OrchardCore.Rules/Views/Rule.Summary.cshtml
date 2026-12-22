@@ -1,4 +1,4 @@
-@model dynamic
+@model Rule
 
 <script asp-src="~/OrchardCore.Rules/Scripts/rules.min.js" debug-src="~/OrchardCore.Rules/Scripts/rules.js" depends-on="sortable" at="Foot"></script>
 <style asp-src="~/OrchardCore.Rules/Styles/rules.min.css" debug-src="~/OrchardCore.Rules/Styles/rules.css"></style>
@@ -13,7 +13,7 @@
                 </button>
             </div>
 
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         </div>
     </div>
 </div>

@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<SourceTemplateEntry>
+@model SourceTemplateEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
 }
 
 @if (entry.Template.IsLiquid)

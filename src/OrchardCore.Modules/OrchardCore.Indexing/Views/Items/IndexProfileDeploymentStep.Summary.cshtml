@@ -1,19 +1,18 @@
 @using Microsoft.AspNetCore.Mvc.Localization
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Indexing.Core.Deployments
 @using OrchardCore.Indexing.Deployments
 
-@model ShapeViewModel<IndexProfileDeploymentStep>
+@model IndexProfileDeploymentStep
 
 <h5>@T["Index profiles"]</h5>
 
-@if (Model.Value.IncludeAll)
+@if (Model.IncludeAll)
 {
     <span class="badge text-bg-success">@T["All index profiles"]</span>
 }
-else if (Model.Value.IndexNames?.Length > 0)
+else if (Model.IndexNames?.Length > 0)
 {
-    foreach (var indexName in Model.Value.IndexNames)
+    foreach (var indexName in Model.IndexNames)
     {
         <span class="badge ta-badge">@indexName</span>
     }

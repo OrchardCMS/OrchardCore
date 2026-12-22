@@ -1,5 +1,4 @@
 @using OrchardCore.Admin.Models
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.ModelBinding
 @using OrchardCore.Entities
 @using OrchardCore.Themes.Services
@@ -10,7 +9,7 @@
 @inject ThemeTogglerService ThemeTogglerService
 @{
     // Navbar is pre-rendered to allow resource injection.
-    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater));
+    var navbar = await CaptureAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater));
 }
 <!DOCTYPE html>
 <html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()" data-bs-theme="@await ThemeTogglerService.CurrentTheme()" data-tenant="@ThemeTogglerService.CurrentTenant">

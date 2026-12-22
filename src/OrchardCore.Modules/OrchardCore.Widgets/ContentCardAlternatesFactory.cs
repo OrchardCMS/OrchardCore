@@ -1,71 +1,63 @@
-using System.Collections.Concurrent;
+using OrchardCore.ContentTypes.ViewModels;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Widgets;
 
 internal static class ContentCardAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<ContentCardAlternatesCacheKey, string[]> s_editCache = new();
-    private static readonly ConcurrentDictionary<ContentCardAlternatesCacheKey, string[]> s_frameCache = new();
-    private static readonly ConcurrentDictionary<string, string[]> s_fieldsEditCache = new(StringComparer.Ordinal);
+    private static readonly AlternateCache<CardKey> s_edit = new(static key => BuildAlternates("ContentCard_Edit", key));
+    private static readonly AlternateCache<CardKey> s_frame = new(static key => BuildAlternates("ContentCard_Frame", key));
+    private static readonly AlternateCache<string> s_fieldsEdit = new(static collectionType => [collectionType + "_Fields_Edit"]);
 
-    private const string ContentCardEdit = "ContentCard_Edit";
-    private const string ContentCardFrame = "ContentCard_Frame";
+    public static AlternateSet GetEditAlternates(ContentCardViewModel card)
+        => s_edit.Get(CardKey.Create(card));
 
-    public static string[] GetEditAlternates(string collectionType, string contentType, string parentContentType, string namedPart)
+    public static AlternateSet GetFrameAlternates(ContentCardViewModel card)
+        => s_frame.Get(CardKey.Create(card));
+
+    public static AlternateSet GetFieldsEditAlternates(string collectionType)
+        => s_fieldsEdit.Get(collectionType);
+
+    private static AlternateSet BuildAlternates(string shapeType, CardKey key)
     {
-        var key = new ContentCardAlternatesCacheKey(
-            collectionType ?? string.Empty,
-            contentType ?? string.Empty,
-            parentContentType ?? string.Empty,
-            namedPart ?? string.Empty);
-
-        return s_editCache.GetOrAdd(key, static k => BuildAlternates(ContentCardEdit, k));
-    }
-
-    public static string[] GetFrameAlternates(string collectionType, string contentType, string parentContentType, string namedPart)
-    {
-        var key = new ContentCardAlternatesCacheKey(
-            collectionType ?? string.Empty,
-            contentType ?? string.Empty,
-            parentContentType ?? string.Empty,
-            namedPart ?? string.Empty);
-
-        return s_frameCache.GetOrAdd(key, static k => BuildAlternates(ContentCardFrame, k));
-    }
-
-    public static string[] GetFieldsEditAlternates(string collectionType)
-    {
-        return s_fieldsEditCache.GetOrAdd(collectionType, static c => [$"{c}_Fields_Edit"]);
-    }
-
-    private static string[] BuildAlternates(string shapeType, ContentCardAlternatesCacheKey key)
-    {
-        var alternates = new List<string>
-        {
+        AlternateSet alternates =
+        [
             $"{shapeType}__{key.CollectionType}",
             $"{shapeType}__{key.ContentType}",
             $"{shapeType}__{key.CollectionType}__{key.ContentType}",
-        };
+        ];
 
-        if (!string.IsNullOrWhiteSpace(key.ParentContentType))
+        if (string.IsNullOrWhiteSpace(key.ParentContentType))
         {
-            alternates.Add($"{shapeType}__{key.ParentContentType}__{key.CollectionType}");
-            alternates.Add($"{shapeType}__{key.ParentContentType}__{key.ContentType}");
-            alternates.Add($"{shapeType}__{key.ParentContentType}__{key.CollectionType}__{key.ContentType}");
-
-            if (!string.IsNullOrWhiteSpace(key.NamedPart) && !key.NamedPart.Equals(key.CollectionType, StringComparison.Ordinal))
-            {
-                alternates.Add($"{shapeType}__{key.ParentContentType}__{key.NamedPart}");
-                alternates.Add($"{shapeType}__{key.ParentContentType}__{key.NamedPart}__{key.ContentType}");
-            }
+            return alternates;
         }
 
-        return alternates.ToArray();
+        alternates = alternates.AddRange(
+        [
+            $"{shapeType}__{key.ParentContentType}__{key.CollectionType}",
+            $"{shapeType}__{key.ParentContentType}__{key.ContentType}",
+            $"{shapeType}__{key.ParentContentType}__{key.CollectionType}__{key.ContentType}",
+        ]);
+
+        if (string.IsNullOrWhiteSpace(key.NamedPart) || key.NamedPart == key.CollectionType)
+        {
+            return alternates;
+        }
+
+        return alternates.AddRange(
+        [
+            $"{shapeType}__{key.ParentContentType}__{key.NamedPart}",
+            $"{shapeType}__{key.ParentContentType}__{key.NamedPart}__{key.ContentType}",
+        ]);
     }
 
-    private readonly record struct ContentCardAlternatesCacheKey(
-        string CollectionType,
-        string ContentType,
-        string ParentContentType,
-        string NamedPart);
+    private readonly record struct CardKey(string CollectionType, string ContentType, string ParentContentType, string NamedPart)
+    {
+        public static CardKey Create(ContentCardViewModel card)
+            => new(
+                card.CollectionShapeType ?? string.Empty,
+                card.ContentItem?.ContentType ?? string.Empty,
+                card.ParentContentType ?? string.Empty,
+                card.CollectionPartName ?? string.Empty);
+    }
 }

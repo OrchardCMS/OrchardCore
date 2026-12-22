@@ -1,8 +1,9 @@
+@model SourceTemplatesOptions
 @* The buttons of a template source list, passed to the AdminList shape as its 'Actions' so the layout places it. *@
 @using Microsoft.Extensions.DependencyInjection
 @inject OrchardCore.Templates.Services.SourceTemplatesService SourceTemplatesService
 @{
-    var options = (SourceTemplatesOptions)Model.Options;
+    var options = Model;
     var currentSource = ViewContext.RouteData.Values["source"]?.ToString();
     var sources = SourceTemplatesService.Sources.ToList();
 

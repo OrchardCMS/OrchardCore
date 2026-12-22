@@ -1,9 +1,9 @@
 @using OrchardCore.Forms.ViewModels
 @using OrchardCore.Forms.Models
-@model ShapeViewModel<FormElementLabelPart>
+@model FormElementLabelPart
 @{
-    if (!Model.Value.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
-        !Model.Value.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
+    if (!Model.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
+        !Model.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
     {
         return;
     }
@@ -12,11 +12,11 @@
     var fieldId = !string.IsNullOrEmpty(elementId) ? elementId : !string.IsNullOrEmpty(fieldName) ? Html.GenerateIdFromName(fieldName) : default(string);
 }
 
-@if (Model.Value.Option == LabelOptions.Standard)
+@if (Model.Option == LabelOptions.Standard)
 {
-    <label for="@fieldId" class="ocat-label">@Model.Value.Label</label>
+    <label for="@fieldId" class="ocat-label">@Model.Label</label>
 }
-else if (Model.Value.Option == LabelOptions.ScreenReaders)
+else if (Model.Option == LabelOptions.ScreenReaders)
 {
-    <label for="@fieldId" class="visually-hidden">@Model.Value.Label</label>
+    <label for="@fieldId" class="visually-hidden">@Model.Label</label>
 }

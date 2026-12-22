@@ -9,10 +9,10 @@ using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Contents;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Infrastructure.Html;
 using OrchardCore.Menu.Models;
 using OrchardCore.Menu.Settings;
+using OrchardCore.Menu.ViewModels;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Security.Permissions;
 
@@ -23,179 +23,139 @@ public class MenuShapes : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Menu")
-            .OnProcessing(async context =>
+            .OnDisplaying(async context =>
             {
-                var menu = context.Shape;
+                var shape = context.Shape;
+                var menu = shape.GetModel<MenuViewModel>();
+                var services = context.ServiceProvider;
 
-                // Menu population is executed when processing the shape so that its value
-                // can be cached. IShapeDisplayEvents is called before the ShapeDescriptor
-                // events and thus this code can be cached.
-
-                var shapeFactory = context.ServiceProvider.GetRequiredService<IShapeFactory>();
-                var contentManager = context.ServiceProvider.GetRequiredService<IContentManager>();
-                var handleManager = context.ServiceProvider.GetRequiredService<IContentHandleManager>();
-
-                var contentItemId = menu.TryGetProperty("Alias", out object alias) && alias != null
-                    ? await handleManager.GetContentItemIdAsync(alias.ToString())
-                    : menu.TryGetProperty("ContentItemId", out object id)
-                        ? id.ToString()
-                        : null;
+                // The menu is populated when the shape is rendered, so nothing is loaded when the shape is cached.
+                var contentItemId = !string.IsNullOrEmpty(menu?.Alias)
+                    ? await services.GetRequiredService<IContentHandleManager>().GetContentItemIdAsync(menu.Alias)
+                    : menu?.ContentItemId;
 
                 if (contentItemId == null)
                 {
                     return;
                 }
 
-                menu.Classes.Add("menu");
+                shape.Classes.Add("menu");
 
-                var menuContentItem = await contentManager.GetAsync(contentItemId);
+                menu.ContentItem = await services.GetRequiredService<IContentManager>().GetAsync(contentItemId);
 
-                if (menuContentItem == null)
+                if (menu.ContentItem == null)
                 {
                     return;
                 }
 
-                menu.Properties["ContentItem"] = menuContentItem;
+                menu.MenuName = menu.ContentItem.DisplayText;
 
-                menu.Properties["MenuName"] = menuContentItem.DisplayText;
-
-                if (!menuContentItem.TryGet<MenuItemsListPart>(out var menuItemsListPart))
+                if (!menu.ContentItem.TryGet<MenuItemsListPart>(out var menuItemsListPart))
                 {
                     return;
                 }
 
-                var menuItems = menuItemsListPart.MenuItems;
-
-                var differentiator = FormatName(menu.GetProperty<string>("MenuName"));
+                var differentiator = FormatName(menu.MenuName);
 
                 if (!string.IsNullOrEmpty(differentiator))
                 {
-                    // Get cached alternate and add it efficiently
-                    var cachedAlternates = MenuAlternatesFactory.GetMenuAlternates(differentiator);
-                    menu.Metadata.Alternates.AddRange(cachedAlternates);
-                    menu.Metadata.Differentiator = differentiator;
-                    menu.Classes.Add(("menu-" + differentiator).HtmlClassify());
+                    shape.AddAlternates(MenuAlternatesFactory.GetMenuAlternates(differentiator));
+                    shape.Differentiator = differentiator;
+                    shape.Classes.Add(("menu-" + differentiator).HtmlClassify());
                 }
 
-                // The first level of menu item shapes is created.
-                // Each other level is created when the menu item is displayed.
-
-                var permissionService = context.ServiceProvider.GetRequiredService<IPermissionService>();
-                var httpContextAccessor = context.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
-                var authorizationService = context.ServiceProvider.GetRequiredService<IAuthorizationService>();
-
-                foreach (var contentItem in menuItems)
-                {
-                    if (!await ShouldCreateAsync(contentItem, contentManager, permissionService, authorizationService, httpContextAccessor.HttpContext?.User))
-                    {
-                        continue;
-                    }
-
-                    var shape = await shapeFactory.CreateAsync("MenuItem", Arguments.From(new MenuItemArguments
-                    {
-                        ContentItem = contentItem,
-                        Level = 0,
-                        Menu = menu,
-                    }));
-
-                    shape.Metadata.Differentiator = differentiator;
-
-                    // Don't use Items.Add() or the collection won't be sorted
-                    await ((Shape)menu).AddAsync(shape);
-                }
+                // The other levels are created when the parent menu item is displayed.
+                await AddMenuItemsAsync(shape, menuItemsListPart.MenuItems, menu, differentiator, level: 0, services);
             });
 
         builder.Describe("MenuItem")
             .OnDisplaying(async context =>
             {
-                var menuItem = context.Shape;
-                var menuContentItem = menuItem.GetProperty<ContentItem>("ContentItem");
-                var menu = menuItem.GetProperty<IShape>("Menu");
-                var level = menuItem.GetProperty<int>("Level");
-                var differentiator = menuItem.Metadata.Differentiator;
+                var shape = context.Shape;
+                var menuItem = shape.GetModel<MenuItemViewModel>();
 
-                var shapeFactory = context.ServiceProvider.GetRequiredService<IShapeFactory>();
-
-                if (menuContentItem.TryGet<MenuItemsListPart>(out var menuItemsListPart))
+                if (menuItem.ContentItem.TryGet<MenuItemsListPart>(out var menuItemsListPart))
                 {
-                    var permissionService = context.ServiceProvider.GetRequiredService<IPermissionService>();
-                    var httpContextAccessor = context.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
-                    var authorizationService = context.ServiceProvider.GetRequiredService<IAuthorizationService>();
-                    var contentManager = context.ServiceProvider.GetRequiredService<IContentManager>();
-                    var menuItems = menuItemsListPart.MenuItems;
-
-                    foreach (var contentItem in menuItems)
-                    {
-                        if (!await ShouldCreateAsync(contentItem, contentManager, permissionService, authorizationService, httpContextAccessor.HttpContext?.User))
-                        {
-                            continue;
-                        }
-
-                        var shape = await shapeFactory.CreateAsync("MenuItem", Arguments.From(new MenuItemArguments
-                        {
-                            ContentItem = contentItem,
-                            Level = level + 1,
-                            Menu = menu,
-                        }));
-
-                        shape.Metadata.Differentiator = differentiator;
-
-                        // Don't use Items.Add() or the collection won't be sorted
-                        await menuItem.AddAsync(shape);
-                    }
+                    await AddMenuItemsAsync(
+                        shape,
+                        menuItemsListPart.MenuItems,
+                        menuItem.Menu,
+                        shape.Differentiator,
+                        menuItem.Level + 1,
+                        context.ServiceProvider);
                 }
 
-                // Get cached alternates and add them efficiently
-                var cachedAlternates = MenuItemAlternatesFactory.GetMenuItemAlternates(
-                    menuContentItem.ContentItem.ContentType,
-                    differentiator,
-                    level);
-
-                menuItem.Metadata.Alternates.AddRange(cachedAlternates);
+                shape.AddAlternates(MenuItemAlternatesFactory.GetMenuItemAlternates(
+                    menuItem.ContentItem.ContentType,
+                    shape.Differentiator,
+                    menuItem.Level));
             });
 
         builder.Describe("MenuItemLink")
-            .OnDisplaying(async displaying =>
+            .OnDisplaying(async context =>
             {
-                var menuItem = displaying.Shape;
-                var level = menuItem.GetProperty<int>("Level");
-                var differentiator = menuItem.Metadata.Differentiator;
+                var shape = context.Shape;
+                var menuItem = shape.GetModel<MenuItemViewModel>();
+                var contentItem = menuItem.ContentItem;
 
-                var menuContentItem = menuItem.GetProperty<ContentItem>("ContentItem");
-
-                if (menuContentItem.TryGet<HtmlMenuItemPart>(out var htmlMenuItemPart))
+                if (contentItem.TryGet<HtmlMenuItemPart>(out _))
                 {
-                    var contentDefinitionManager = displaying.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
-                    var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(menuContentItem.ContentType);
+                    var contentDefinitionManager = context.ServiceProvider.GetRequiredService<IContentDefinitionManager>();
+                    var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
                     var typePartDefinition = contentTypeDefinition.Parts.FirstOrDefault(
                         part => string.Equals(part.PartDefinition.Name, nameof(HtmlMenuItemPart), StringComparison.Ordinal));
                     var settings = typePartDefinition?.GetSettings<HtmlMenuItemPartSettings>() ?? new();
-                    var sanitizer = displaying.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
-                    menuItem.Properties["ContentItem"] = CreateSafeMenuItem(
-                        menuContentItem,
-                        settings.SanitizeHtml,
-                        sanitizer);
+                    var sanitizer = context.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
+
+                    menuItem.ContentItem = CreateSafeMenuItem(contentItem, settings.SanitizeHtml, sanitizer);
                 }
-                else if (menuContentItem.TryGet<LinkMenuItemPart>(out var linkMenuItemPart))
+                else if (contentItem.TryGet<LinkMenuItemPart>(out var linkMenuItemPart))
                 {
-                    var sanitizer = displaying.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
+                    var sanitizer = context.ServiceProvider.GetRequiredService<IHtmlSanitizerService>();
 
                     if (!IsSafeUrl(linkMenuItemPart.Url, sanitizer))
                     {
-                        menuItem.Properties["ContentItem"] = CreateSafeLinkContentItem(menuContentItem);
+                        menuItem.ContentItem = CreateSafeLinkContentItem(contentItem);
                     }
                 }
 
-                // Get cached alternates and add them efficiently
-                var cachedAlternates = MenuItemAlternatesFactory.GetMenuItemLinkAlternates(
-                    menuContentItem.ContentItem.ContentType,
-                    differentiator,
-                    level);
-
-                menuItem.Metadata.Alternates.AddRange(cachedAlternates);
+                shape.AddAlternates(MenuItemAlternatesFactory.GetMenuItemLinkAlternates(
+                    contentItem.ContentType,
+                    shape.Differentiator,
+                    menuItem.Level));
             });
 
         return ValueTask.CompletedTask;
+    }
+
+    private static async Task AddMenuItemsAsync(
+        Shape parent,
+        IEnumerable<ContentItem> menuItems,
+        MenuViewModel menu,
+        string differentiator,
+        int level,
+        IServiceProvider services)
+    {
+        var contentManager = services.GetRequiredService<IContentManager>();
+        var permissionService = services.GetRequiredService<IPermissionService>();
+        var authorizationService = services.GetRequiredService<IAuthorizationService>();
+        var user = services.GetRequiredService<IHttpContextAccessor>().HttpContext?.User;
+
+        foreach (var contentItem in menuItems)
+        {
+            if (await ShouldCreateAsync(contentItem, contentManager, permissionService, authorizationService, user))
+            {
+                parent.Add(new Shape("MenuItem", new MenuItemViewModel
+                {
+                    ContentItem = contentItem,
+                    Level = level,
+                    Menu = menu,
+                })
+                {
+                    Differentiator = differentiator,
+                });
+            }
+        }
     }
 
     internal static bool IsSafeUrl(string url, IHtmlSanitizerService sanitizer)
@@ -308,6 +268,7 @@ public class MenuShapes : ShapeTableProvider
 
         return true;
     }
+
     /// <summary>
     /// Converts "foo-ba r" to "FooBaR".
     /// </summary>
@@ -345,12 +306,4 @@ public class MenuShapes : ShapeTableProvider
 
         return result.ToString();
     }
-}
-
-[GenerateArguments]
-internal sealed partial class MenuItemArguments
-{
-    public ContentItem ContentItem { get; set; }
-    public int Level { get; set; }
-    public IShape Menu { get; set; }
 }

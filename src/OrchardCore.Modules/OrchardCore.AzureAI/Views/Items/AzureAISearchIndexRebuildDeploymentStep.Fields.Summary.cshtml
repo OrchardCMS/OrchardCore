@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.AzureAI.Deployment
 
-@model ShapeViewModel<AzureAISearchIndexRebuildDeploymentStep>
+@model AzureAISearchIndexRebuildDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indices = Model.Value.Indices;
+    var includeAll = Model.IncludeAll;
+    var indices = Model.Indices;
 }
 
 <h5>@T["Rebuild Azure AI Search indices"]</h5>

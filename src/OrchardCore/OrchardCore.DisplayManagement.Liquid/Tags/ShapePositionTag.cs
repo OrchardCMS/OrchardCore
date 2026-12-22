@@ -10,10 +10,10 @@ public class ShapePositionTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var position = (await arguments.Item2.EvaluateAsync(context)).ToStringValue(context);
-            shape.Metadata.Position = position;
+            shape.Position = position;
         }
 
         return Completion.Normal;

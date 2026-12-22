@@ -9,7 +9,6 @@ using OrchardCore.AuditTrail.Services;
 using OrchardCore.AuditTrail.ViewModels;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 using YesSql.Filters.Query;
@@ -19,7 +18,6 @@ namespace OrchardCore.AuditTrail.Controllers;
 public sealed class AdminController : Controller
 {
     private readonly PagerOptions _pagerOptions;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IAuditTrailManager _auditTrailManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IAuthorizationService _authorizationService;
@@ -31,7 +29,6 @@ public sealed class AdminController : Controller
 
     public AdminController(
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IAuditTrailManager auditTrailManager,
         IUpdateModelAccessor updateModelAccessor,
         IAuthorizationService authorizationService,
@@ -41,7 +38,6 @@ public sealed class AdminController : Controller
         IStringLocalizer<AdminController> stringLocalizer)
     {
         _pagerOptions = pagerOptions.Value;
-        _shapeFactory = shapeFactory;
         _auditTrailManager = auditTrailManager;
         _updateModelAccessor = updateModelAccessor;
         _authorizationService = authorizationService;
@@ -89,7 +85,7 @@ public sealed class AdminController : Controller
         // Populate route values to maintain previous route data when generating page links.
         options.RouteValues.TryAdd("q", options.FilterResult.ToString());
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, result.TotalCount, options.RouteValues);
+        var pagerShape = pager.CreateShape(result.TotalCount, options.RouteValues);
 
         var startIndex = (pager.Page - 1) * pager.PageSize + 1;
         options.StartIndex = startIndex;
@@ -107,13 +103,13 @@ public sealed class AdminController : Controller
             Pager = pagerShape,
         };
 
-        var shapeViewModel = await _shapeFactory.CreateAsync<AuditTrailListViewModel>("AuditTrailAdminList", viewModel =>
+        var shapeViewModel = new Shape("AuditTrailAdminList", new AuditTrailListViewModel
         {
-            viewModel.Events = result.Events.ToList();
-            viewModel.Pager = pagerShape;
-            viewModel.Options = options;
-            viewModel.Header = header;
-            viewModel.List = list;
+            Events = result.Events.ToList(),
+            Pager = pagerShape,
+            Options = options,
+            Header = header,
+            List = list,
         });
 
         return View(shapeViewModel);

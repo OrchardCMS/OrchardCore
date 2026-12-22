@@ -1,7 +1,6 @@
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<SourceTemplateEntry>
+@model SourceTemplateEntry
 
 <div class="admin-list-secondary">
-    @Model.Value.Template.ExtensionId <code>@Model.Value.Template.RelativePath</code>
+    @Model.Template.ExtensionId <code>@Model.Template.RelativePath</code>
 </div>

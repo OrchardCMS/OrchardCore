@@ -29,7 +29,6 @@ public sealed class SearchController : Controller
     private readonly IServiceProvider _serviceProvider;
     private readonly INotifier _notifier;
     private readonly IEnumerable<ISearchHandler> _searchHandlers;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILogger _logger;
     private readonly IIndexProfileStore _indexProfileStore;
 
@@ -44,7 +43,6 @@ public sealed class SearchController : Controller
         IHtmlLocalizer<SearchController> htmlLocalizer,
         IIndexProfileStore indexProfileStore,
         IEnumerable<ISearchHandler> searchHandlers,
-        IShapeFactory shapeFactory,
         ILogger<SearchController> logger
         )
     {
@@ -56,7 +54,6 @@ public sealed class SearchController : Controller
         H = htmlLocalizer;
         _indexProfileStore = indexProfileStore;
         _searchHandlers = searchHandlers;
-        _shapeFactory = shapeFactory;
         _logger = logger;
     }
 
@@ -139,7 +136,7 @@ public sealed class SearchController : Controller
                 model.SearchForm.Placeholder = placeholder;
             }
 
-            return View(model);
+            return View(new Shape("Search__List", model));
         }
 
         var pager = new PagerSlim(pagerParameters, siteSettings.PageSize);
@@ -195,7 +192,7 @@ public sealed class SearchController : Controller
                 model.SearchForm.Placeholder = placeholder;
             }
 
-            return View(model);
+            return View(new Shape("Search__List", model));
         }
 
         // Query the database to retrieve content items.
@@ -235,7 +232,7 @@ public sealed class SearchController : Controller
             pager.After = (size - 1).ToString();
         }
 
-        var shape = new SearchIndexViewModel()
+        var resultsModel = new SearchIndexViewModel()
         {
             Index = indexProfile.Name,
             Terms = terms,
@@ -252,7 +249,7 @@ public sealed class SearchController : Controller
                 .ToList(),
                 Highlights = searchResult.Highlights,
             },
-            Pager = await _shapeFactory.PagerSlimAsync(pager, new Dictionary<string, string>()
+            Pager = pager.CreateShape(new Dictionary<string, string>()
             {
                 { nameof(terms), terms },
                 { nameof(index), indexProfile.Name },
@@ -261,10 +258,10 @@ public sealed class SearchController : Controller
 
         if (hasSearchSettings)
         {
-            shape.PageTitle = pageTitle;
-            shape.SearchForm.Placeholder = placeholder;
+            resultsModel.PageTitle = pageTitle;
+            resultsModel.SearchForm.Placeholder = placeholder;
         }
 
-        return View(shape);
+        return View(new Shape("Search__List", resultsModel));
     }
 }

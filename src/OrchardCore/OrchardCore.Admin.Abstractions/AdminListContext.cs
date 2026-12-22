@@ -13,6 +13,41 @@ namespace OrchardCore.Admin;
 /// </summary>
 public class AdminListContext
 {
+    public AdminListContext()
+    {
+        Data = new(StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Creates a copy of a context.
+    /// </summary>
+    protected AdminListContext(AdminListContext context)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+
+        Source = context.Source;
+        ItemType = context.ItemType;
+        Columns = context.Columns;
+        Layout = context.Layout;
+        Header = context.Header;
+        Toolbar = context.Toolbar;
+        ShowToolbar = context.ShowToolbar;
+        BulkActions = context.BulkActions;
+        ShowSelectAll = context.ShowSelectAll;
+        ToolbarActions = context.ToolbarActions;
+        Search = context.Search;
+        Actions = context.Actions;
+        Pager = context.Pager;
+        PageSize = context.PageSize;
+        ShowLayoutSelector = context.ShowLayoutSelector;
+        RowsAttributes = context.RowsAttributes;
+        ItemCssClass = context.ItemCssClass;
+        ListOptions = context.ListOptions;
+        GridOptions = context.GridOptions;
+        EmptyMessage = context.EmptyMessage;
+        Data = context.Data;
+    }
+
     /// <summary>
     /// The model items to render. The list invokes their display manager after selecting the layout.
     /// </summary>
@@ -41,19 +76,19 @@ public class AdminListContext
     /// content types the items are filtered by. It reaches the providers as <see cref="AdminListColumnsContext.Data"/>.
     /// A list documents the keys it fills, e.g. <c>ContentsAdminList.ContentTypesKey</c>.
     /// </summary>
-    public Dictionary<string, object> Data { get; } = new(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, object> Data { get; }
 
     /// <summary>
     /// The options editor shape whose <c>Summary</c> and <c>Actions</c> zones are rendered above the rows.
     /// </summary>
-    public IShape Header { get; set; }
+    public Shape Header { get; set; }
 
     /// <summary>
     /// Alternative to <see cref="Header"/>: a shape rendered as is above the rows, for a list that needs a toolbar
     /// of its own. When the page sets neither, the list builds the <c>AdminListToolbar</c> shape, see
     /// <see cref="ShowToolbar"/>.
     /// </summary>
-    public IShape Toolbar { get; set; }
+    public Shape Toolbar { get; set; }
 
     /// <summary>
     /// Whether the list builds the <c>AdminListToolbar</c> shape when the page sets neither <see cref="Header"/>
@@ -78,27 +113,27 @@ public class AdminListContext
     /// <summary>
     /// A shape rendered at the end of the toolbar the list builds, e.g. the filters of the list.
     /// </summary>
-    public IShape ToolbarActions { get; set; }
+    public Shape ToolbarActions { get; set; }
 
     /// <summary>
     /// The search bar of the list, e.g. the <c>AdminListSearch</c> shape, rendered in the action bar above the list.
     /// </summary>
-    public IShape Search { get; set; }
+    public Shape Search { get; set; }
 
     /// <summary>
     /// The buttons of the page, e.g. "Add", rendered beside the search in the action bar.
     /// </summary>
-    public IShape Actions { get; set; }
+    public Shape Actions { get; set; }
 
     /// <summary>
     /// The pager shape.
     /// </summary>
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The page size selector, so a layout can place it apart from the pager.
     /// </summary>
-    public IShape PageSize { get; set; }
+    public Shape PageSize { get; set; }
 
     /// <summary>
     /// Whether the list offers the user its other layouts, when the site lets a user choose. A page that renders

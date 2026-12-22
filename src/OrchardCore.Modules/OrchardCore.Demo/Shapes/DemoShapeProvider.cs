@@ -1,5 +1,5 @@
-using System.Text;
 using Microsoft.AspNetCore.Html;
+using OrchardCore.Demo.ViewModels;
 
 namespace OrchardCore.DisplayManagement.Descriptors;
 
@@ -8,24 +8,23 @@ public class DemoShapeProvider : ShapeTableProvider, IShapeAttributeProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Foo")
-            .OnDisplaying(displaying =>
-                displaying.ChildContent = new HtmlString("<h1>Hi</h1>")
-            );
+            .OnDisplaying(context => context.Shape.Content = new HtmlString("<h1>Hi</h1>"));
 
         return ValueTask.CompletedTask;
     }
 
     [Shape]
 #pragma warning disable CA1822 // Mark members as static
-    public IHtmlContent Baz(string text, int count)
+    public ValueTask Baz(ShapeRenderContext context)
 #pragma warning restore CA1822 // Mark members as static
     {
-        var sb = new StringBuilder();
-        for (var i = 0; i < count; i++)
+        var model = context.GetModel<BazViewModel>();
+
+        for (var i = 0; i < model.Count; i++)
         {
-            sb.Append(text);
+            context.Write(model.Text);
         }
 
-        return new HtmlString(sb.ToString());
+        return ValueTask.CompletedTask;
     }
 }

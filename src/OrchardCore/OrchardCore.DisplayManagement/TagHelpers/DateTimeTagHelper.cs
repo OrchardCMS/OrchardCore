@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using OrchardCore.DisplayManagement.ViewModels;
 
 namespace OrchardCore.DisplayManagement.TagHelpers;
 
@@ -8,13 +9,11 @@ public class DateTimeTagHelper : TagHelper
     private const string UtcAttribute = "utc";
     private const string FormatAttribute = "format";
 
-    protected IShapeFactory _shapeFactory;
-    protected IDisplayHelper _displayHelper;
+    private readonly IShapeRenderer _shapeRenderer;
 
-    public DateTimeTagHelper(IShapeFactory shapeFactory, IDisplayHelper displayHelper)
+    public DateTimeTagHelper(IShapeRenderer shapeRenderer)
     {
-        _shapeFactory = shapeFactory;
-        _displayHelper = displayHelper;
+        _shapeRenderer = shapeRenderer;
     }
 
     [HtmlAttributeName(UtcAttribute)]
@@ -25,12 +24,9 @@ public class DateTimeTagHelper : TagHelper
 
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shapeType = "DateTime";
-        var shape = await _shapeFactory.CreateAsync(shapeType);
-        shape.Properties["Utc"] = Utc;
-        shape.Properties["Format"] = Format;
+        var shape = new Shape("DateTime", new DateTimeViewModel { Utc = Utc, Format = Format });
 
-        output.Content.SetHtmlContent(await _displayHelper.ShapeExecuteAsync(shape));
+        output.Content.SetHtmlContent(await _shapeRenderer.CaptureAsync(shape));
 
         // We don't want any encapsulating tag around the shape
         output.TagName = null;

@@ -1,5 +1,6 @@
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Forms.Models;
@@ -15,7 +16,7 @@ public sealed class FormContentDisplayDriver : ContentDisplayDriver
         if (model.TryGet<FormPart>(out _) && context.DisplayType == OrchardCoreConstants.DisplayType.Detail)
         {
             // Add wrapper for content type if template is not available it will fall back to Form_Wrapper
-            formItemShape.Metadata.Wrappers.Add($"Form_Wrapper__{model.ContentType}");
+            formItemShape.AddWrapper($"Form_Wrapper__{model.ContentType}");
         }
 
         // We don't need to return a shape result

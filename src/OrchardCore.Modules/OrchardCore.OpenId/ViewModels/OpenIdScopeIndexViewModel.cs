@@ -8,7 +8,7 @@ public class OpenIdScopeIndexViewModel
     public string SearchText { get; set; }
 
     public IList<OpenIdScopeEntry> Scopes { get; } = [];
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the scopes and the pager in the configured layout.

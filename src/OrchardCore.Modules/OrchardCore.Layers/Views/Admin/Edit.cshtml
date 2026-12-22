@@ -30,4 +30,4 @@
     </div>
 </form>
 
-@await DisplayAsync(await New.ConditionsModal(Thumbnails: Model.Thumbnails, Name: Model.Name))
+@await DisplayAsync(new Shape("ConditionsModal", new OrchardCore.Rules.ViewModels.ConditionsModalViewModel { Thumbnails = Model.Thumbnails }))

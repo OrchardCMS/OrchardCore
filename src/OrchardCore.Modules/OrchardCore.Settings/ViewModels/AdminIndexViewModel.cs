@@ -1,7 +1,9 @@
+using OrchardCore.DisplayManagement;
+
 namespace OrchardCore.Settings.ViewModels;
 
 public class AdminIndexViewModel
 {
-    public dynamic Shape { get; set; }
+    public Shape Shape { get; set; }
     public string GroupId { get; set; }
 }

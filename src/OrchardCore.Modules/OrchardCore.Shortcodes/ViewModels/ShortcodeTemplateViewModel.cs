@@ -17,5 +17,5 @@ public class ShortcodeTemplateViewModel
     /// Gets or sets the editor of the shortcode template, built by the display drivers of <see cref="ShortcodeTemplateViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

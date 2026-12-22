@@ -14,7 +14,6 @@
     @foreach (var entry in Model.Entries)
     {
         var summary = await DisplayManager.BuildDisplayAsync(entry.Condition, null, "Summary");
-        summary.Properties["Condition"] = entry.Condition;
 
         <li class="list-group-item pr-0" data-conditionid="@entry.Condition.ConditionId">
             @await DisplayAsync(summary)

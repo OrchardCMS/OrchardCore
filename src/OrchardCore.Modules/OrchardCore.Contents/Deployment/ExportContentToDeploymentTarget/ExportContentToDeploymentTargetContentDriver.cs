@@ -24,7 +24,7 @@ public sealed class ExportContentToDeploymentTargetContentDriver : ContentDispla
     public override Task<IDisplayResult> DisplayAsync(ContentItem model, BuildDisplayContext context)
     {
         return CombineAsync(
-            Dynamic("ExportContentToDeploymentTarget_Modal__ActionDeploymentTarget")
+            View("ExportContentToDeploymentTarget_Modal__ActionDeploymentTarget")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:30")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:30")
                 .RenderWhen(static async (driver) =>
@@ -41,7 +41,7 @@ public sealed class ExportContentToDeploymentTargetContentDriver : ContentDispla
 
                     return false;
                 }, this),
-            Factory("ExportContentToDeploymentTarget_SummaryAdmin__Button__Actions", static (ContentItem m) => new ContentItemViewModel(m), model)
+            View("ExportContentToDeploymentTarget_SummaryAdmin__Button__Actions", new ContentItemViewModel(model))
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:40")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:40")
                 .RenderWhen(static async (driver) =>

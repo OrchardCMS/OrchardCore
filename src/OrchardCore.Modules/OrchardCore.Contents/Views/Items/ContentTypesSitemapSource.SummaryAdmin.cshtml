@@ -1,25 +1,25 @@
-@model ShapeViewModel<ContentTypesSitemapSource>
+@model ContentTypesSitemapSource
 @inject OrchardCore.Sitemaps.Services.IRouteableContentTypeCoordinator RoutableContentTypeCoordinator
 @{
     var allRoutableContentTypes = await RoutableContentTypeCoordinator.ListRoutableTypeDefinitionsAsync();
 
-    var selectedContentTypes = Model.Value.ContentTypes ?? [];
+    var selectedContentTypes = Model.ContentTypes ?? [];
 
     var selectedDisplayNames = allRoutableContentTypes
         .Where(ctd => selectedContentTypes.Any(sct => sct.ContentTypeName == ctd.Name))
         .Select(x => x.DisplayName);
 
     var limitedDisplayName = allRoutableContentTypes
-        .FirstOrDefault(cdt => cdt.Name == Model.Value.LimitedContentType.ContentTypeName)?
+        .FirstOrDefault(cdt => cdt.Name == Model.LimitedContentType.ContentTypeName)?
         .DisplayName;
 }
 
 <div>
-    @if (Model.Value.IndexAll)
+    @if (Model.IndexAll)
     {
         <span class="badge ta-badge">@T["All"]</span>
     }
-    else if (Model.Value.LimitItems)
+    else if (Model.LimitItems)
     {
         <span class="badge ta-badge">@limitedDisplayName</span>
 

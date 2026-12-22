@@ -44,7 +44,6 @@ public sealed class AdminController : Controller
     private readonly IRoleService _roleService;
     private readonly IUsersAdminListQueryService _usersAdminListQueryService;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILogger _logger;
 
     internal readonly IHtmlLocalizer H;
@@ -62,7 +61,6 @@ public sealed class AdminController : Controller
         IUsersAdminListQueryService usersAdminListQueryService,
         INotifier notifier,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         ILogger<AdminController> logger,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizer<AdminController> stringLocalizer,
@@ -84,7 +82,6 @@ public sealed class AdminController : Controller
         _roleService = roleService;
         _usersAdminListQueryService = usersAdminListQueryService;
         _updateModelAccessor = updateModelAccessor;
-        _shapeFactory = shapeFactory;
         _logger = logger;
         H = htmlLocalizer;
         S = stringLocalizer;
@@ -126,7 +123,7 @@ public sealed class AdminController : Controller
             .Take(pager.PageSize)
             .ListAsync();
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, options.RouteValues);
+        var pagerShape = pager.CreateShape(count, options.RouteValues);
 
         options.UserFilters =
         [
@@ -194,13 +191,13 @@ public sealed class AdminController : Controller
             Pager = pagerShape,
         };
 
-        var shapeViewModel = await _shapeFactory.CreateAsync<UsersIndexViewModel>("UsersAdminList", viewModel =>
+        var shapeViewModel = new Shape("UsersAdminList", new UsersIndexViewModel
         {
-            viewModel.Users = results.ToList();
-            viewModel.Pager = pagerShape;
-            viewModel.Options = options;
-            viewModel.Header = header;
-            viewModel.List = list;
+            Users = results.ToList(),
+            Pager = pagerShape,
+            Options = options,
+            Header = header,
+            List = list,
         });
 
         return View(shapeViewModel);

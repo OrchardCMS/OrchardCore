@@ -362,7 +362,7 @@ public sealed class DataPipelineDesignerController : Controller
         await PrepareEditorAsync(pipeline, step);
 
         var editor = await _displayManager.BuildEditorAsync(step, _updateModelAccessor.ModelUpdater, isNew: false, string.Empty, string.Empty);
-        editor.Metadata.Type = "DataPipelineStep_Edit";
+        editor.Type = "DataPipelineStep_Edit";
 
         return Fragment(new DesignerFragmentViewModel { Shape = editor, PipelineId = pipelineId, StepId = stepId });
     }
@@ -393,7 +393,7 @@ public sealed class DataPipelineDesignerController : Controller
 
         if (!ModelState.IsValid)
         {
-            editor.Metadata.Type = "DataPipelineStep_Edit";
+            editor.Type = "DataPipelineStep_Edit";
 
             return Fragment(new DesignerFragmentViewModel { Shape = editor, PipelineId = pipelineId, StepId = stepId, Valid = false });
         }

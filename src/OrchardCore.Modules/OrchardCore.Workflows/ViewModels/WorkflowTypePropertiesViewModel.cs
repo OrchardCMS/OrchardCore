@@ -53,7 +53,7 @@ public class WorkflowTypePropertiesViewModel : IWorkflowTypeExecutionSettings
     /// Gets or sets the editor of the properties, built by the display drivers of <see cref="WorkflowTypePropertiesViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }
 
 /// <summary>

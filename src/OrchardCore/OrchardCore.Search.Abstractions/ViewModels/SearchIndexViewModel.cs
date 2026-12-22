@@ -1,21 +1,11 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement;
-using OrchardCore.DisplayManagement.Views;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Search.ViewModels;
 
-public class SearchIndexViewModel : ShapeViewModel
+public class SearchIndexViewModel
 {
-    public SearchIndexViewModel()
-        : base("Search__List")
-    {
-    }
-
-    public SearchIndexViewModel(string shapeType)
-        : base(shapeType)
-    {
-    }
-
     public string Terms { get; set; }
 
     public string Index { get; set; }
@@ -30,7 +20,7 @@ public class SearchIndexViewModel : ShapeViewModel
     public SearchResultsViewModel SearchResults { get; set; }
 
     [BindNever]
-    public dynamic Pager { get; set; }
+    public Shape Pager { get; set; }
 
     [BindNever]
     public IEnumerable<ContentItem> ContentItems { get; set; }
