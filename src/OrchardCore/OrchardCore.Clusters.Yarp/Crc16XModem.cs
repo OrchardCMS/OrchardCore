@@ -7,11 +7,11 @@ namespace OrchardCore.Clusters;
 /// </summary>
 public static class Crc16XModem
 {
-    private static readonly int[] _lookup = new int[256];
+    private static readonly int[] s_lookup = new int[256];
 
     static Crc16XModem()
     {
-        for (var i = 0; i < _lookup.Length; i++)
+        for (var i = 0; i < s_lookup.Length; i++)
         {
             var result = i << 8;
             for (var n = 0; n < 8; n++)
@@ -23,7 +23,7 @@ public static class Crc16XModem
                 }
             }
 
-            _lookup[i] = result;
+            s_lookup[i] = result;
         }
     }
 
@@ -35,7 +35,7 @@ public static class Crc16XModem
         var result = 0;
         foreach (var value in Encoding.ASCII.GetBytes(input))
         {
-            result = _lookup[(result >> 8 ^ value) & 0xff] ^ result << 8;
+            result = s_lookup[(result >> 8 ^ value) & 0xff] ^ result << 8;
         }
 
         return result & 0xffff;

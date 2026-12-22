@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Routing.Matching;
+using global::Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using OrchardCore.Clusters;
 using Yarp.ReverseProxy;
@@ -17,7 +18,7 @@ public class ClustersProxyTests
     {
         var route = new RouteConfig { RouteId = ClustersOptions.RouteTemplate };
 
-        var configured = await new ClustersProxyConfigFilter().ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
+        var configured = await new ClustersProxyConfigFilter(new ConfigurationBuilder().Build()).ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
 
         Assert.Contains(configured.Transforms, transform => transform.TryGetValue("RequestHeaderOriginalHost", out var value) && value == "True");
         Assert.Equal(-1, configured.MaxRequestBodySize);
@@ -28,7 +29,7 @@ public class ClustersProxyTests
     {
         var route = new RouteConfig { RouteId = ClustersOptions.RouteTemplate, MaxRequestBodySize = 1024 };
 
-        var configured = await new ClustersProxyConfigFilter().ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
+        var configured = await new ClustersProxyConfigFilter(new ConfigurationBuilder().Build()).ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
 
         Assert.Equal(1024, configured.MaxRequestBodySize);
     }
@@ -38,7 +39,7 @@ public class ClustersProxyTests
     {
         var route = new RouteConfig { RouteId = "other" };
 
-        var configured = await new ClustersProxyConfigFilter().ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
+        var configured = await new ClustersProxyConfigFilter(new ConfigurationBuilder().Build()).ConfigureRouteAsync(route, null, TestContext.Current.CancellationToken);
 
         Assert.Same(route, configured);
     }
@@ -154,6 +155,27 @@ public class ClustersProxyTests
 
         Assert.False(nextCalled);
         Assert.Equal(StatusCodes.Status503ServiceUnavailable, httpContext.Response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Middleware_OtherRoute_IsNotReassigned()
+    {
+        var nextCalled = false;
+        var middleware = new ClustersProxyMiddleware(
+            _ =>
+            {
+                nextCalled = true;
+                return Task.CompletedTask;
+            },
+            Mock.Of<IProxyStateLookup>());
+
+        var httpContext = new DefaultHttpContext();
+        httpContext.SetEndpoint(CreateProxyEndpoint("other"));
+
+        await middleware.Invoke(httpContext);
+
+        Assert.True(nextCalled);
+        Assert.Equal(StatusCodes.Status200OK, httpContext.Response.StatusCode);
     }
 
     private static (ClustersProxyMatcherPolicy Policy, ClustersOptions Options) CreatePolicy(bool enabled)

@@ -12,6 +12,7 @@ using global::Microsoft.Extensions.Options;
 using OrchardCore.Clusters;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Telemetry;
+using Yarp.ReverseProxy.Configuration;
 using Yarp.ReverseProxy.Forwarder;
 
 namespace OrchardCore.Tests.Clusters;
@@ -146,6 +147,38 @@ public class ClustersForwardingTests
         Assert.True(edge.TenantRan);
     }
 
+    [Theory]
+    // The route references a cluster that doesn't exist, YARP would respond to all the requests with a 503.
+    [InlineData("OrchardCore:Clusters:Routes:RouteTemplate:ClusterId", "removed")]
+    // The slot ranges overlap, so the last valid ones are still used, with the clusters and destinations they were defined with.
+    [InlineData("OrchardCore:Clusters:Clusters:other-cluster:SlotRange:0", "0")]
+    public async Task Forward_InvalidReload_KeepsTheLastValidDestinations(string key, string value)
+    {
+        await using var edge = await Edge.StartAsync();
+
+        edge.Configuration[key] = value;
+        edge.Configuration["OrchardCore:Clusters:Clusters:tenant-cluster:Destinations:destination:Address"] = "http://reloaded.test/";
+        await edge.ReloadAsync();
+
+        var response = await edge.SendAsync("http://tenant.example/");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("http://tenant-cluster.test/", Assert.Single(edge.Backend.Requests).Uri);
+    }
+
+    [Fact]
+    public async Task Forward_ValidReload_UsesTheNewDestinations()
+    {
+        await using var edge = await Edge.StartAsync();
+
+        edge.Configuration["OrchardCore:Clusters:Clusters:tenant-cluster:Destinations:destination:Address"] = "http://reloaded.test/";
+        await edge.ReloadAsync();
+
+        await edge.SendAsync("http://tenant.example/");
+
+        Assert.Equal("http://reloaded.test/", Assert.Single(edge.Backend.Requests).Uri);
+    }
+
     [Fact]
     public async Task Forward_TenantInNoCluster_ReturnsServiceUnavailable()
     {
@@ -181,8 +214,29 @@ public class ClustersForwardingTests
         Assert.True(edge.TenantRan);
     }
 
+    [Fact]
+    public async Task Forward_OtherRouteOfTheProxy_ReachesItsOwnClusterWithoutRunningTheTenant()
+    {
+        await using var edge = await Edge.StartAsync();
+
+        edge.Configuration["OrchardCore:Clusters:Routes:Other:ClusterId"] = "other-cluster";
+        edge.Configuration["OrchardCore:Clusters:Routes:Other:Match:Path"] = "/prefix/other/{**rest}";
+        await edge.ReloadAsync();
+
+        var response = await edge.SendAsync("http://tenant.example/prefix/other/page");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var request = Assert.Single(edge.Backend.Requests);
+
+        Assert.Equal("http://other-cluster.test/prefix/other/page", request.Uri);
+        Assert.Empty(request.ProxyHeader);
+        Assert.False(edge.TenantRan);
+    }
+
     private sealed class Edge : IAsyncDisposable
     {
+        private readonly ConfigListener _listener = new();
         private IHost _host;
 
         private Edge(IConfigurationRoot configuration, BackendHandler backend)
@@ -242,6 +296,7 @@ public class ClustersForwardingTests
                         services.AddSingleton<global::Microsoft.Extensions.Configuration.IConfiguration>(configuration);
                         services.AddSingleton(shellHost.Object);
                         services.AddSingleton(runningShellTable.Object);
+                        services.AddSingleton<IConfigChangeListener>(edge._listener);
                         services.AddSingleton<IForwarderHttpClientFactory>(new BackendClientFactory(backend));
                         services
                             .AddReverseProxy()
@@ -273,6 +328,17 @@ public class ClustersForwardingTests
             return edge;
         }
 
+        /// <summary>
+        /// Reloads the configuration, and waits until YARP has either applied or rejected it.
+        /// </summary>
+        public Task ReloadAsync()
+        {
+            var processed = _listener.WaitForNextAsync();
+            Configuration.Reload();
+
+            return processed.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        }
+
         public Task<HttpResponseMessage> SendAsync(string url, string proxyHeader = null)
         {
             var request = new HttpRequestMessage(HttpMethod.Get, url);
@@ -290,6 +356,23 @@ public class ClustersForwardingTests
             await _host.StopAsync(TestContext.Current.CancellationToken);
             _host.Dispose();
         }
+    }
+
+    private sealed class ConfigListener : IConfigChangeListener
+    {
+        private TaskCompletionSource _processed = new();
+
+        public Task WaitForNextAsync() => (_processed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously)).Task;
+
+        public void ConfigurationLoadingFailed(IProxyConfigProvider configProvider, Exception exception) => _processed.TrySetResult();
+
+        public void ConfigurationLoaded(IReadOnlyList<IProxyConfig> proxyConfigs)
+        {
+        }
+
+        public void ConfigurationApplyingFailed(IReadOnlyList<IProxyConfig> proxyConfigs, Exception exception) => _processed.TrySetResult();
+
+        public void ConfigurationApplied(IReadOnlyList<IProxyConfig> proxyConfigs) => _processed.TrySetResult();
     }
 
     private sealed record ForwardedRequest(string Uri, string Host, string ProxyHeader);

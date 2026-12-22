@@ -39,6 +39,9 @@ public sealed class ClustersProxyMatcherPolicy : MatcherPolicy, IEndpointSelecto
         return Task.CompletedTask;
     }
 
+    internal static bool IsProxyRoute(Endpoint endpoint) =>
+        endpoint.Metadata.GetMetadata<RouteModel>() is not null;
+
     internal static bool IsRouteTemplate(Endpoint endpoint) =>
         endpoint.Metadata.GetMetadata<RouteModel>()?.Config.RouteId == ClustersOptions.RouteTemplate;
 }

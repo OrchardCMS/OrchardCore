@@ -69,6 +69,49 @@ public class ClusteredTenantInactivityServiceTests
         shellHost.Verify(host => host.ReleaseShellContextAsync(It.IsAny<ShellSettings>(), It.IsAny<bool>()), Times.Once);
     }
 
+    [Fact]
+    public async Task Release_RequestInProgress_DoesNotRelease()
+    {
+        var context = CreateContext("Tenant", hasPipeline: true, TimeSpan.FromHours(1));
+        context.ServiceProvider = Mock.Of<IServiceProvider>();
+        context.AddRef();
+
+        // For instance a WebSocket connection, or a large upload, that started before the max idle time.
+        var shellHost = await RunAsync(TimeSpan.FromMinutes(1), context);
+        shellHost.Verify(host => host.ReleaseShellContextAsync(It.IsAny<ShellSettings>(), It.IsAny<bool>()), Times.Never);
+
+        context.Release();
+
+        shellHost = await RunAsync(TimeSpan.FromMinutes(1), context);
+        shellHost.Verify(host => host.ReleaseShellContextAsync(context.Settings, false), Times.Once);
+    }
+
+    [Fact]
+    public async Task Release_TenantReloadedInTheMeantime_DoesNotReleaseWithItsPreviousSettings()
+    {
+        var context = CreateContext("Tenant", hasPipeline: true, TimeSpan.FromHours(1));
+        await context.ReleaseAsync();
+        context.Pipeline = Mock.Of<IShellPipeline>();
+
+        var shellHost = await RunAsync(TimeSpan.FromMinutes(1), context);
+
+        shellHost.Verify(host => host.ReleaseShellContextAsync(It.IsAny<ShellSettings>(), It.IsAny<bool>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Release_TenantFailsToRelease_ReleasesTheOtherTenants()
+    {
+        var failing = CreateContext("Failing", hasPipeline: true, TimeSpan.FromHours(1));
+        var idle = CreateContext("Idle", hasPipeline: true, TimeSpan.FromHours(1));
+
+        var shellHost = new Mock<IShellHost>();
+        shellHost.Setup(host => host.ReleaseShellContextAsync(failing.Settings, false)).ThrowsAsync(new InvalidOperationException());
+
+        await RunAsync(shellHost, TimeSpan.FromMinutes(1), failing, idle);
+
+        shellHost.Verify(host => host.ReleaseShellContextAsync(idle.Settings, false), Times.Once);
+    }
+
     private static Task<Mock<IShellHost>> RunAsync(TimeSpan? maxIdleTime, bool hasPipeline, TimeSpan? idle) =>
         RunAsync(maxIdleTime, CreateContext("Tenant", hasPipeline, idle));
 
@@ -88,9 +131,11 @@ public class ClusteredTenantInactivityServiceTests
         return shellContext;
     }
 
-    private static async Task<Mock<IShellHost>> RunAsync(TimeSpan? maxIdleTime, params ShellContext[] shellContexts)
+    private static Task<Mock<IShellHost>> RunAsync(TimeSpan? maxIdleTime, params ShellContext[] shellContexts) =>
+        RunAsync(new Mock<IShellHost>(), maxIdleTime, shellContexts);
+
+    private static async Task<Mock<IShellHost>> RunAsync(Mock<IShellHost> shellHost, TimeSpan? maxIdleTime, params ShellContext[] shellContexts)
     {
-        var shellHost = new Mock<IShellHost>();
         shellHost.Setup(host => host.ListShellContexts()).Returns(shellContexts);
 
         var monitor = new Mock<IOptionsMonitor<ClustersOptions>>();

@@ -25,11 +25,11 @@ public sealed class ClustersOptionsSetup : IConfigureOptions<ClustersOptions>
 
         try
         {
-            configuredOptions = BindOptions();
+            configuredOptions = GetValidOptions(_configurationSection);
         }
         catch (InvalidOperationException ex) when (_lastValidOptions is not null)
         {
-            // A configuration reload should not stop all the tenants, YARP also keeps its last valid configuration.
+            // A configuration reload should not stop all the tenants, the proxy also keeps its last valid configuration.
             _logger.LogError(ex, "The reloaded tenant clusters configuration is invalid, the last valid configuration is still used.");
 
             configuredOptions = _lastValidOptions;
@@ -43,10 +43,13 @@ public sealed class ClustersOptionsSetup : IConfigureOptions<ClustersOptions>
         options.Clusters = configuredOptions.Clusters;
     }
 
-    private ClustersOptions BindOptions()
+    /// <summary>
+    /// Returns the options defined by the provided section, or throws if they are invalid.
+    /// </summary>
+    internal static ClustersOptions GetValidOptions(IConfigurationSection configurationSection)
     {
         var options = new ClustersOptions();
-        var configuration = _configurationSection.Get<ClustersConfiguration>();
+        var configuration = configurationSection.Get<ClustersConfiguration>();
 
         if (configuration is null)
         {
@@ -99,9 +102,17 @@ public sealed class ClustersOptionsSetup : IConfigureOptions<ClustersOptions>
         }
 
         // Without this route nothing is forwarded, and all the requests would end up with an empty 404.
-        if (!_configurationSection.GetSection($"Routes:{ClustersOptions.RouteTemplate}").Exists())
+        var routeSection = configurationSection.GetSection($"Routes:{ClustersOptions.RouteTemplate}");
+
+        if (!routeSection.Exists())
         {
             throw new InvalidOperationException($"Tenant clustering is enabled but the '{ClustersOptions.RouteTemplate}' route is not configured.");
+        }
+
+        // YARP rejects all the requests of a route having no cluster, before the requests are reassigned to the cluster of their tenant.
+        if (!options.Clusters.Any(cluster => string.Equals(cluster.ClusterId, routeSection["ClusterId"], StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new InvalidOperationException($"The ClusterId of the '{ClustersOptions.RouteTemplate}' route must be the identifier of a configured tenant cluster.");
         }
 
         // Without this secret a client could prevent a request from being forwarded, and run any tenant on this instance.

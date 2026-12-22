@@ -52,7 +52,7 @@ public class ShellContext : IDisposable, IAsyncDisposable
     /// </summary>
     public DateTime LastRequestTimeUtc
     {
-        get => new(Volatile.Read(ref _requestTicks));
+        get => new(Volatile.Read(ref _requestTicks), DateTimeKind.Utc);
         internal set => Volatile.Write(ref _requestTicks, value.Ticks);
     }
 

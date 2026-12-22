@@ -44,5 +44,8 @@ public class TenantActivityTests
 
         Assert.True(model.IsAwake);
         Assert.Equal(lastRequestUtc, model.LastRequestUtc);
+
+        // Otherwise the date is displayed as if it was in the time zone of the server.
+        Assert.Equal(DateTimeKind.Utc, model.LastRequestUtc.Value.Kind);
     }
 }

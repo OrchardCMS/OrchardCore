@@ -42,9 +42,17 @@ public sealed class ClustersRoutingMiddleware
 
         var endpoint = httpContext.GetEndpoint();
 
-        // An endpoint more specific than the route template, mapped by the host application, is not forwarded.
+        // An endpoint more specific than the route template is not forwarded to the cluster of the tenant.
         if (endpoint is not null && !ClustersProxyMatcherPolicy.IsRouteTemplate(endpoint))
         {
+            if (ClustersProxyMatcherPolicy.IsProxyRoute(endpoint))
+            {
+                // Another route of the proxy has its own cluster. Running it in the pipeline of the tenant
+                // would build this tenant here, and remove the prefix of the tenant from the forwarded path.
+                await endpoint.RequestDelegate(httpContext);
+                return;
+            }
+
             await _next(httpContext);
             return;
         }

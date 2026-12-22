@@ -19,6 +19,13 @@ public sealed class ClustersProxyMiddleware
 
     public async Task Invoke(HttpContext context)
     {
+        // Another route of the proxy keeps its own cluster.
+        if (context.GetEndpoint() is { } endpoint && !ClustersProxyMatcherPolicy.IsRouteTemplate(endpoint))
+        {
+            await _next(context);
+            return;
+        }
+
         // A tenant should only be served by its cluster, so don't let the route forward it to its default cluster.
         var clusterId = context.Features.Get<ClusterFeature>()?.ClusterId;
 

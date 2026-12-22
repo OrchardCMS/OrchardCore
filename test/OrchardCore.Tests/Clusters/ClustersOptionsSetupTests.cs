@@ -160,6 +160,25 @@ public class ClustersOptionsSetupTests
     [Theory]
     [InlineData(null)]
     [InlineData("")]
+    [InlineData("removed")]
+    public void Configure_RouteTemplateWithoutConfiguredCluster_Throws(string clusterId)
+    {
+        var exception = Assert.Throws<InvalidOperationException>(() => Configure(new Dictionary<string, string>
+        {
+            ["OrchardCore:Clusters:Enabled"] = "true",
+            ["OrchardCore:Clusters:ProxySecret"] = "secret",
+            ["OrchardCore:Clusters:Routes:RouteTemplate:ClusterId"] = clusterId,
+            ["OrchardCore:Clusters:Routes:RouteTemplate:Match:Path"] = "{**catch-all}",
+            ["OrchardCore:Clusters:Clusters:cluster1:SlotRange:0"] = "0",
+            ["OrchardCore:Clusters:Clusters:cluster1:SlotRange:1"] = "16383",
+        }));
+
+        Assert.Equal("The ClusterId of the 'RouteTemplate' route must be the identifier of a configured tenant cluster.", exception.Message);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
     [InlineData("  ")]
     public void Configure_EnabledWithoutProxySecret_Throws(string proxySecret)
     {

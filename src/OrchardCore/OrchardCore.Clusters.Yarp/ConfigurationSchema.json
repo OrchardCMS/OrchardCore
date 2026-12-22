@@ -22,7 +22,7 @@
             },
             "Routes": {
               "type": "object",
-              "description": "The YARP routes. The 'RouteTemplate' route is the catch-all route used to forward the requests.",
+              "description": "The YARP routes. The 'RouteTemplate' route is the catch-all route used to forward the requests. Any other route forwards its requests to its own cluster, whatever their tenant.",
               "properties": {
                 "RouteTemplate": {
                   "type": "object",

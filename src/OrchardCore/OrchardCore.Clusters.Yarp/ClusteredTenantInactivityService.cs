@@ -2,6 +2,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Clusters;
@@ -29,6 +30,7 @@ public sealed class ClusteredTenantInactivityService : BackgroundService
 
     /// <summary>
     /// Releases the tenants having a pipeline which didn't get a request during the max idle time, if it is configured.
+    /// A tenant still in use, for instance by a long request or a WebSocket connection, is not idle.
     /// </summary>
     public async Task ReleaseIdleTenantsAsync()
     {
@@ -41,12 +43,29 @@ public sealed class ClusteredTenantInactivityService : BackgroundService
 
         foreach (var shellContext in _shellHost.ListShellContexts())
         {
-            if (shellContext.HasPipeline() && DateTime.UtcNow - shellContext.LastRequestTimeUtc > maxIdleTime.Value)
+            if (!IsIdle(shellContext, maxIdleTime.Value))
+            {
+                continue;
+            }
+
+            try
             {
                 await _shellHost.ReleaseShellContextAsync(shellContext.Settings, eventSource: false);
             }
+            catch (Exception ex) when (!ex.IsFatal())
+            {
+                // Otherwise this tenant would prevent the next ones from being released, on each check.
+                _logger.LogError(ex, "Failed to release the idle tenant '{TenantName}'.", shellContext.Settings.Name);
+            }
         }
     }
+
+    // A context released in the meantime, for instance by a reload, holds the previous settings of its tenant.
+    private static bool IsIdle(ShellContext shellContext, TimeSpan maxIdleTime) =>
+        !shellContext.Released &&
+        shellContext.HasPipeline() &&
+        !shellContext.IsActive() &&
+        DateTime.UtcNow - shellContext.LastRequestTimeUtc > maxIdleTime;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
