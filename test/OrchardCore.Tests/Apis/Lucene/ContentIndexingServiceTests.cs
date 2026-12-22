@@ -1,7 +1,10 @@
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Lucene.Net.Index;
 using Lucene.Net.Search;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata;
+using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.Entities;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Indexing;
@@ -69,6 +72,44 @@ public class ContentIndexingServiceTests
 
         await UpdateContentItemAsync(context, contentItemId, (contentManager, contentItem) => contentManager.RemoveAsync(contentItem));
         await CreateArticleAsync(context, contentItemId);
+
+        await ProcessRecordsAsync(context, PublishedIndexName);
+
+        Assert.True(await IsIndexedAsync(context, PublishedIndexName, contentItemId));
+    }
+
+    [Fact]
+    public async Task ProcessRecordsAsync_ImportRemovesDraftOfPublishedContentItem_KeepsDocument()
+    {
+        using var context = await CreateContextAsync();
+
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IContentDefinitionManager>()
+            .AlterTypeDefinitionAsync("Article", type => type.Draftable().Versionable()));
+
+        var contentItemId = await CreateArticleAsync(context);
+        JsonObject importedVersion = null;
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentManager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+
+            importedVersion = JObject.FromObject(await contentManager.GetAsync(contentItemId, VersionOptions.Published));
+            importedVersion[nameof(ContentItem.DisplayText)] = "Imported article";
+
+            var draft = await contentManager.GetAsync(contentItemId, VersionOptions.DraftRequired);
+            await contentManager.UpdateAsync(draft);
+            await contentManager.SaveDraftAsync(draft);
+        });
+
+        await ProcessRecordsAsync(context, PublishedIndexName);
+
+        await context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<IContentManager>()
+            .ImportAsync([importedVersion.Deserialize<ContentItem>()]));
+
+        // Removing the draft creates the last task of the content item, which is still published.
+        var task = Assert.Single(await GetUnprocessedTasksAsync(context, PublishedIndexName));
+        Assert.Equal(contentItemId, task.RecordId);
+        Assert.Equal(RecordIndexingTaskTypes.Delete, task.Type);
 
         await ProcessRecordsAsync(context, PublishedIndexName);
 

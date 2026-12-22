@@ -75,8 +75,9 @@ public sealed class ContentIndexingService : NamedIndexingService
             }
         }
 
-        var updatedContentItemIds = tasks
-            .Where(x => x.Type == RecordIndexingTaskTypes.Update)
+        // The versions in the database decide what to index, whatever the type of the task. A content item can still have an
+        // active version after a 'Delete' task, for example when importing its published version removed its draft.
+        var contentItemIds = tasks
             .Select(x => x.RecordId)
             .ToArray();
 
@@ -85,7 +86,7 @@ public sealed class ContentIndexingService : NamedIndexingService
 
         if (_publishedContentTypes.Count > 0)
         {
-            var contentItems = await _readonlySession.Query<ContentItem, ContentItemIndex>(index => index.Published && index.ContentType.IsIn(_publishedContentTypes) && index.ContentItemId.IsIn(updatedContentItemIds))
+            var contentItems = await _readonlySession.Query<ContentItem, ContentItemIndex>(index => index.Published && index.ContentType.IsIn(_publishedContentTypes) && index.ContentItemId.IsIn(contentItemIds))
                 .ListAsync();
 
             _publishedContentItems = contentItems.DistinctBy(x => x.ContentItemId).ToDictionary(k => k.ContentItemId);
@@ -93,7 +94,7 @@ public sealed class ContentIndexingService : NamedIndexingService
 
         if (_latestContentTypes.Count > 0)
         {
-            var contentItems = await _readonlySession.Query<ContentItem, ContentItemIndex>(index => index.Latest && index.ContentType.IsIn(_latestContentTypes) && index.ContentItemId.IsIn(updatedContentItemIds))
+            var contentItems = await _readonlySession.Query<ContentItem, ContentItemIndex>(index => index.Latest && index.ContentType.IsIn(_latestContentTypes) && index.ContentItemId.IsIn(contentItemIds))
                 .ListAsync();
 
             _latestContentItems = contentItems.DistinctBy(x => x.ContentItemId).ToDictionary(k => k.ContentItemId);
@@ -102,11 +103,6 @@ public sealed class ContentIndexingService : NamedIndexingService
 
     protected override Task<BuildDocumentIndexContext> GetBuildDocumentIndexAsync(IndexProfileEntryContext entry, RecordIndexingTask task)
     {
-        if (task.Type != RecordIndexingTaskTypes.Update)
-        {
-            return Task.FromResult<BuildDocumentIndexContext>(null);
-        }
-
         var metadata = entry.IndexProfile.GetOrCreate<ContentIndexMetadata>();
 
         ContentItem contentItem = null;
