@@ -56,7 +56,7 @@ Each module or theme of Orchard Core that creates data strings has a `<Project>.
 
 Together, the templates list the strings that the Data Localization editor lists on a site set up with each setup recipe, except the permission descriptions and categories, which are templates filled with data, such as "Edit Blog Post" or "Manage French (France) translations".
 
-The `DataTranslationsTemplateTests` test sets up a site with each setup recipe and fails when a template is out of date, for instance when a recipe adds or renames a content type. Update the templates with the same test, with the `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS` environment variable set to `true`, and commit them. When the migrations of a module create a new string, first add the string to the `s_moduleStrings` field of the test, with the name of the module:
+The `DataTranslationsTemplateTests` test sets up a site with each setup recipe and fails when a template is out of date, for instance when a recipe adds or renames a content type. Update the templates with the same test, with the `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS` environment variable set to `true`, and commit them. When the migrations or the content parts of a module create a new string, first add the string to the `s_moduleStrings` field of the test, with the name of the module:
 
 ```bash
 ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Templates_SetupRecipes_ListTheirDataStrings"

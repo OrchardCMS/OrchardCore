@@ -15,6 +15,26 @@ msgid "Form"
 msgstr ""
 
 msgctxt "data:Content Types"
+msgid "FormElement"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormElementLabel"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormElementValidation"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormInputElement"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "FormInputElementVisibility"
+msgstr ""
+
+msgctxt "data:Content Types"
 msgid "Input"
 msgstr ""
 
@@ -31,9 +51,17 @@ msgid "Text Area"
 msgstr ""
 
 msgctxt "data:Content Types"
+msgid "TextArea"
+msgstr ""
+
+msgctxt "data:Content Types"
 msgid "Validation"
 msgstr ""
 
 msgctxt "data:Content Types"
 msgid "Validation Summary"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "ValidationSummary"
 msgstr ""
