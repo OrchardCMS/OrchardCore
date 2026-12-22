@@ -234,6 +234,32 @@ public class ClustersForwardingTests
         Assert.False(edge.TenantRan);
     }
 
+    [Theory]
+    [InlineData("RouteTemplate", "http://tenant.example/")]
+    [InlineData("Other", "http://tenant.example/other/page")]
+    public async Task Forward_RouteWithAuthorizationPolicyNotEvaluated_Throws(string routeId, string url)
+    {
+        await using var edge = await Edge.StartAsync(authorizedRoute: routeId);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => edge.SendAsync(url));
+
+        Assert.Empty(edge.Backend.Requests);
+        Assert.False(edge.TenantRan);
+    }
+
+    [Theory]
+    [InlineData("RouteTemplate", "http://tenant.example/")]
+    [InlineData("Other", "http://tenant.example/other/page")]
+    public async Task Forward_RouteWithAuthorizationPolicyEvaluated_ReachesTheBackend(string routeId, string url)
+    {
+        await using var edge = await Edge.StartAsync(authorizedRoute: routeId, useAuthorization: true);
+
+        var response = await edge.SendAsync(url);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Single(edge.Backend.Requests);
+    }
+
     private sealed class Edge : IAsyncDisposable
     {
         private readonly ConfigListener _listener = new();
@@ -253,7 +279,7 @@ public class ClustersForwardingTests
 
         public string TenantProxyHeader { get; private set; }
 
-        public static async Task<Edge> StartAsync(bool enabled = true, bool tenantInCluster = true, bool tenantMatches = true)
+        public static async Task<Edge> StartAsync(bool enabled = true, bool tenantInCluster = true, bool tenantMatches = true, string authorizedRoute = null, bool useAuthorization = false)
         {
             var settings = new ShellSettings { Name = "Tenant", VersionId = "tenant-identifier" };
             var slot = settings.GetClusterSlot();
@@ -275,6 +301,13 @@ public class ClustersForwardingTests
                 })
                 .Build();
 
+            if (authorizedRoute is not null)
+            {
+                configuration["OrchardCore:Clusters:Routes:Other:ClusterId"] = "other-cluster";
+                configuration["OrchardCore:Clusters:Routes:Other:Match:Path"] = "/other/{**rest}";
+                configuration[$"OrchardCore:Clusters:Routes:{authorizedRoute}:AuthorizationPolicy"] = "allowed";
+            }
+
             var shellHost = new Mock<IShellHost>();
             shellHost.Setup(host => host.InitializeAsync()).Returns(Task.CompletedTask);
 
@@ -293,6 +326,7 @@ public class ClustersForwardingTests
                     .ConfigureServices(services =>
                     {
                         services.AddRouting();
+                        services.AddAuthorization(options => options.AddPolicy("allowed", policy => policy.RequireAssertion(_ => true)));
                         services.AddSingleton<global::Microsoft.Extensions.Configuration.IConfiguration>(configuration);
                         services.AddSingleton(shellHost.Object);
                         services.AddSingleton(runningShellTable.Object);
@@ -306,6 +340,12 @@ public class ClustersForwardingTests
                     .Configure(app =>
                     {
                         app.UseRouting();
+
+                        if (useAuthorization)
+                        {
+                            app.UseAuthorization();
+                        }
+
                         app.UseTenantClusterRouting();
 
                         // Stands for 'UseOrchardCore()', a forwarded request should not reach it.

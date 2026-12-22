@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using OrchardCore.Environment.Shell;
@@ -10,6 +11,9 @@ namespace OrchardCore.Clusters;
 /// </summary>
 public sealed class ClustersRoutingMiddleware
 {
+    // Set by the authorization middleware, and checked by the endpoint middleware of ASP.NET Core.
+    private const string AuthorizationInvokedKey = "__AuthorizationMiddlewareWithEndpointInvoked";
+
     private readonly RequestDelegate _next;
     private readonly IShellHost _shellHost;
     private readonly IRunningShellTable _runningShellTable;
@@ -49,7 +53,7 @@ public sealed class ClustersRoutingMiddleware
             {
                 // Another route of the proxy has its own cluster. Running it in the pipeline of the tenant
                 // would build this tenant here, and remove the prefix of the tenant from the forwarded path.
-                await endpoint.RequestDelegate(httpContext);
+                await ForwardAsync(httpContext, endpoint);
                 return;
             }
 
@@ -83,6 +87,18 @@ public sealed class ClustersRoutingMiddleware
             TenantName = shellSettings.Name,
         });
 
-        await endpoint.RequestDelegate(httpContext);
+        await ForwardAsync(httpContext, endpoint);
+    }
+
+    private static Task ForwardAsync(HttpContext httpContext, Endpoint endpoint)
+    {
+        // The endpoint middleware doesn't run here, so do its check, otherwise the policy of the route would be silently ignored.
+        if (endpoint.Metadata.GetMetadata<IAuthorizeData>() is not null && !httpContext.Items.ContainsKey(AuthorizationInvokedKey))
+        {
+            throw new InvalidOperationException(
+                $"The route '{endpoint.DisplayName}' has an authorization policy, but the authorization middleware didn't run. Call 'UseAuthorization()' before 'UseTenantClusterRouting()'.");
+        }
+
+        return endpoint.RequestDelegate(httpContext);
     }
 }
