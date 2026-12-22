@@ -46,9 +46,11 @@ msgctxt "OrchardCore.UrlRewriting.Controllers.AdminController"
 msgid "The rule is invalid."
 msgstr ""
 
+#. Format arguments: {0}: id
 #: Controllers/AdminController.cs
+#, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Controllers.AdminController"
-msgid "Unable to find a rule-source that can handle the source '{Source}'."
+msgid "Unable to find a rule-source that can handle the source '{0}'."
 msgstr ""
 
 #: Drivers/UrlRedirectRuleDisplayDriver.cs
@@ -96,9 +98,11 @@ msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
 msgid "Could not find rule source value. The rule will not be imported."
 msgstr ""
 
+#. Format arguments: {0}: sourceName
 #: Recipes/UrlRewritingStep.cs
+#, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Recipes.UrlRewritingStep"
-msgid "Unable to find a rule-source that can handle the source '{Source}'."
+msgid "Unable to find a rule-source that can handle the source '{0}'."
 msgstr ""
 
 #. Card name.

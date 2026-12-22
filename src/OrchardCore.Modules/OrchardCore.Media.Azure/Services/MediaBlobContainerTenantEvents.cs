@@ -129,7 +129,7 @@ public sealed class MediaBlobContainerTenantEvents : ModularTenantEvents
                     {
                         _logger.LogError("File removal process failed on file {ItemName}.", blobItem.Name);
 
-                        context.ErrorMessage = S["File removal process failed on file {ItemName}.", blobItem.Name];
+                        context.ErrorMessage = S["File removal process failed on file {0}.", blobItem.Name];
 
                         // Also stop the removal process if a file fails.
                         break;
