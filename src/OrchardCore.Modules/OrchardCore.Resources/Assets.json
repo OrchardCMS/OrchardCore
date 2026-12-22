@@ -794,7 +794,6 @@
     "source": [
       "Assets/trumbowyg/plugins/allowtagsfrompaste/trumbowyg.allowtagsfrompaste.js",
       "Assets/trumbowyg/plugins/base64/trumbowyg.base64.js",
-      "Assets/trumbowyg/plugins/cleanpaste/trumbowyg.cleanpaste.js",
       "Assets/trumbowyg/plugins/colors/trumbowyg.colors.js",
       "Assets/trumbowyg/plugins/emoji/trumbowyg.emoji.js",
       "Assets/trumbowyg/plugins/fontfamily/trumbowyg.fontfamily.js",
