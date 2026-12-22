@@ -23,7 +23,7 @@ The cluster is the placement boundary. A tenant maps to one cluster at a time, n
 | `HttpContextExtensions.AsClustersProxy()` | Detects whether the current request should be forwarded by the clustering proxy. |
 | `ClusterFeature` | Carries the selected cluster ID through the request pipeline. |
 | `ClustersOptionsSetup` | Binds and validates the `OrchardCore:Clusters` configuration into `ClustersOptions`. |
-| `ClustersProxyConfigFilter` | Updates the YARP route template to keep the original `Host` header and to let the tenants decide their request size limits. |
+| `ClustersProxyConfigFilter` | Updates the YARP route template to keep the original `Host` header and to let the tenants decide their request size limits. Rejects an invalid `OrchardCore:Clusters` configuration, so that YARP and `ClustersOptions` both keep their last valid values. |
 | `AddTenantClusters()` | Also adds a YARP request transform setting the loop-prevention request header to the current `ProxySecret`. |
 | `ClustersProxyMatcherPolicy` | Only selects the YARP route template for the requests that the current node should forward. |
 | `ClustersProxyMiddleware` | Reassigns a YARP proxy request to the selected cluster. |
@@ -36,6 +36,8 @@ The cluster is the placement boundary. A tenant maps to one cluster at a time, n
 ### 1. Edge request
 
 On a node acting as the clustering proxy, `ClustersRoutingMiddleware` resolves the tenant first. When clustering applies, it computes the destination cluster ID, stores it in `ClusterFeature` and runs the YARP route selected by the routing, so the request doesn't enter the Orchard Core pipeline.
+
+A request matching a more specific endpoint isn't forwarded to the cluster of its tenant. Another YARP route runs right away with its own cluster, also without building the tenant. Any other endpoint mapped by the host application, such as a `MapGet()`, runs in the pipeline of the tenant as it does without clustering.
 
 ### 2. Proxy routing
 
@@ -56,7 +58,7 @@ On backend nodes, `ModularTenantRouterMiddleware` updates `ShellContext.LastRequ
 1. checks whether a tenant pipeline has already been built
 2. reads `ShellContext.LastRequestTimeUtc`
 3. compares it with the configured `MaxIdleTime`
-4. releases the shell context when the timeout has expired
+4. releases the shell context when the timeout has expired, unless it is still in use by a request or a background task
 
 Releasing the shell context removes the cached tenant pipeline and service scope. Orchard Core rebuilds them on the next request.
 

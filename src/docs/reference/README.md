@@ -120,6 +120,7 @@ Here's a categorized overview of all built-in Orchard Core features at a glance.
 - [Key Vault (Azure)](modules/KeyVault.Azure/README.md)
 - [DataProtection (Azure Storage)](modules/DataProtection.Azure/README.md)
 - [Reverse Proxy](modules/ReverseProxy/README.md)
+- [Tenant Clustering](modules/ReverseProxy/TenantClusters.md)
 - [Tenants](modules/Tenants/README.md)
 - [Health Check](modules/HealthChecks/README.md)
 - [HTTPS](modules/Https/README.md)

@@ -54,7 +54,7 @@ This demo is useful when you want to verify all of the following on a local mach
 ## Prerequisites
 
 - a local clone of the Orchard Core repository
-- .NET SDK 10 or later
+- .NET SDK 11 or later
 - either Bash with `rsync`, or PowerShell
 - four terminals
 
@@ -111,13 +111,13 @@ await app.RunAsync();
 === "Bash"
 
     ```bash
-    dotnet build src/OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj -c Debug -f net10.0
+    dotnet build src/OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj -c Debug -f net11.0
     ```
 
 === "PowerShell"
 
     ```powershell
-    dotnet build src/OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj -c Debug -f net10.0
+    dotnet build src/OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj -c Debug -f net11.0
     ```
 
 ## 3. Create one working root per node
@@ -129,7 +129,7 @@ All nodes run the same compiled application. The only thing that changes per nod
     ```bash
     export OC_REPO="$PWD"
     export OC_DEMO="$OC_REPO/.demo/tenant-clustering"
-    export OC_DLL="$OC_REPO/src/OrchardCore.Cms.Web/bin/Debug/net10.0/OrchardCore.Cms.Web.dll"
+    export OC_DLL="$OC_REPO/src/OrchardCore.Cms.Web/bin/Debug/net11.0/OrchardCore.Cms.Web.dll"
 
     mkdir -p "$OC_DEMO"
 
@@ -150,7 +150,7 @@ All nodes run the same compiled application. The only thing that changes per nod
     ```powershell
     $OC_REPO = (Get-Location).Path
     $OC_DEMO = Join-Path $OC_REPO ".demo/tenant-clustering"
-    $OC_DLL = Join-Path $OC_REPO "src/OrchardCore.Cms.Web/bin/Debug/net10.0/OrchardCore.Cms.Web.dll"
+    $OC_DLL = Join-Path $OC_REPO "src/OrchardCore.Cms.Web/bin/Debug/net11.0/OrchardCore.Cms.Web.dll"
 
     New-Item -ItemType Directory -Force -Path $OC_DEMO | Out-Null
 
@@ -249,7 +249,7 @@ Open `http://127.0.0.1:55797/` and complete setup with:
 - **Email**: `admin@orchard.com`
 - **Password**: `Orchard1!`
 
-Then sign in and create six tenants from **Admin -> Tenants**:
+Then sign in and create six tenants from **Multi-Tenancy → Tenants**:
 
 | Tenant | Prefix | Recipe |
 | --- | --- | --- |
@@ -621,7 +621,7 @@ backend2 (:55799) no longer receives tenant requests
 
 ## 11. How to verify the demo
 
-You can verify the behavior in three ways:
+You can verify the behavior in four ways:
 
 1. Watch the backend terminals. Each request appears in the node that actually handled it.
 2. Confirm that editing only `edge-root/appsettings.json` changes placement after the next request.

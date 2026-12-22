@@ -103,11 +103,12 @@ Add an `OrchardCore:Clusters` section to `appsettings.json`:
 | `Enabled` | When `true`, the current node behaves as a clustering proxy and forwards tenant requests to backend clusters. This can be changed while the node is running. |
 | `ProxySecret` | The secret sent with the forwarded requests, see [Loop prevention](#loop-prevention). Required when `Enabled` is `true`. This can be changed while the node is running. |
 | `MaxIdleTime` | Inactivity timeout used by the clustered tenant background task before releasing an idle tenant pipeline, which must be greater than zero. This is read from the configuration of the node running the tenant, so it should be set on the backend nodes. |
-| `Routes.RouteTemplate` | The YARP route definition used as the catch-all route for clustered tenant forwarding. Required when `Enabled` is `true`. |
-| `Clusters.{clusterId}.SlotRange` | Inclusive tenant slot range handled by the cluster. Tenants whose slot isn't in any range get a `503` response. |
+| `Routes.RouteTemplate` | The YARP route definition used as the catch-all route for clustered tenant forwarding. Required when `Enabled` is `true`. Its `ClusterId` must be one of the configured clusters, any of them, as each request is then reassigned to the cluster of its tenant. |
+| `Routes.{routeId}` | Any other YARP route, for requests that shouldn't go to the cluster of their tenant. The proxy forwards them to the cluster of this route, one of the configured clusters, without the `ProxySecret`. Only define it on the nodes having `Enabled` set to `true`, as any other node also applies it, in the pipeline of the tenant. |
+| `Clusters.{clusterId}.SlotRange` | Inclusive tenant slot range handled by the cluster. Required for each cluster of this section when `Enabled` is `true`. Tenants whose slot isn't in any range get a `503` response. |
 | `Clusters.{clusterId}.Destinations` | Standard YARP destination list for that cluster. |
 
-When `Enabled` is `true`, a node with an invalid configuration (a missing route or `ProxySecret`, no cluster, an invalid or overlapping `SlotRange`) fails to start. An invalid `MaxIdleTime` also prevents a node from starting when `Enabled` is `false`. If the configuration becomes invalid while the node is running, the error is logged and the last valid tenant placement is still used.
+When `Enabled` is `true`, a node with an invalid configuration (a missing route or `ProxySecret`, no cluster, a route referencing a cluster that isn't configured, an invalid or overlapping `SlotRange`) fails to start. An invalid `MaxIdleTime` also prevents a node from starting when `Enabled` is `false`. If the configuration becomes invalid while the node is running, the error is logged, and the last valid tenant placement and destinations are still used until the configuration is fixed.
 
 ## How tenant selection works
 
@@ -121,6 +122,10 @@ When `Enabled` is `true`, a node with an invalid configuration (a missing route 
 The request is forwarded with its original `Host` header, so that the backend node resolves the same tenant, including the tenants mapped with a `RequestUrlHost`. Because of this, a backend reached over HTTPS must present a certificate valid for the host of the tenant, which is also the name sent to it during the TLS handshake.
 
 If the scheme differs between the entry point and the backend, enable the [Reverse Proxy](README.md) feature on the tenants and select the `X-Forwarded-Proto` header, which is added by the proxy. Otherwise a tenant generates its redirections for the scheme of the backend, and a backend reached over HTTPS marks the cookies as secure, so a client reaching the entry point over HTTP can't sign in.
+
+### An entry point behind another proxy
+
+The proxy replaces the `X-Forwarded-For`, `X-Forwarded-Host` and `X-Forwarded-Proto` headers that it receives with the values of its own request, so that a client can't forge them. When the entry point is itself behind a load balancer or a TLS termination proxy, it must first apply the headers of this proxy, otherwise the backend nodes get the address and the scheme of the load balancer. The [Reverse Proxy](README.md) feature can't do it on the entry point, as no tenant runs there. Set the `ASPNETCORE_FORWARDEDHEADERS_ENABLED` environment variable to `true` on the entry point, or configure the forwarded headers middleware in its `Program.cs`, see [Configure ASP.NET Core to work with proxy servers and load balancers](https://learn.microsoft.com/aspnet/core/host-and-deploy/proxy-load-balancer).
 
 ## Request limits and timeouts
 
@@ -201,7 +206,7 @@ If clustering is disabled, Orchard Core behaves as usual and any node that has t
 
 The proxy route sets the `From-Clusters-Proxy` request header to the value of `ProxySecret`, replacing any value sent by the client. A node with `Enabled` set to `true` only runs the tenant of a request having this header with its own `ProxySecret`, and forwards any other request. This prevents proxy loops when a destination also has `Enabled` set to `true`, without letting a client run a tenant on a clustering proxy.
 
-Use a long random value of visible ASCII characters, and set the same one on all the nodes having `Enabled` set to `true`. Prefer an environment variable or another secret store to the `appsettings.json` file. The header is removed before running a tenant, so the code of a tenant can't read it. A node with `Enabled` set to `false` doesn't use this secret.
+Use a long random value of visible ASCII characters, and set the same one on all the nodes having `Enabled` set to `true`. Prefer an environment variable or another secret store to the `appsettings.json` file. The header is removed before running a tenant, so the code of a tenant can't read it. A node with `Enabled` set to `false` doesn't use this secret, so don't configure it there: as any value of the `OrchardCore` section, the recipes run on a node can read it with the `configuration()` function.
 
 !!! warning
     A node with `Enabled` set to `false` runs the tenants of any request that it receives, so don't expose the backend nodes publicly.
@@ -210,7 +215,7 @@ Use a long random value of visible ASCII characters, and set the same one on all
 
 `AddTenantClusters()` registers a service that checks the last request time recorded for each tenant pipeline running on the node. When the configured `MaxIdleTime` expires, Orchard Core releases that shell context so it can be rebuilt on the next request.
 
-This check runs each minute, so a tenant is released up to one minute after `MaxIdleTime` expires. A tenant that didn't receive a request since it has been built isn't released.
+This check runs each minute, so a tenant is released up to one minute after `MaxIdleTime` expires. The idle time starts with the last request, or when the tenant is built if it didn't receive any request. A tenant still in use, for instance by a WebSocket connection or a large upload, isn't released.
 
 The tenants admin list of the `Default` tenant shows which tenants are awake or asleep on the node serving this page. Each node only knows its own tenants, so in a cluster a tenant running on another node is shown as asleep.
 
