@@ -2,6 +2,7 @@ using System.Diagnostics;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Jobs.Services;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Modules.OrchardCore.DataPipelines;
 
@@ -80,5 +81,37 @@ internal static class JobsTestSite
         }
 
         throw new TimeoutException($"The run of '{jobName}' didn't end; its status is {run?.Status}, its error '{run?.Error}'.");
+    }
+
+    /// <summary>
+    /// Waits until every run of a job with a deduplication key ended.
+    /// </summary>
+    public static async Task WaitForNoActiveRunAsync(SiteContext context, string jobName, string deduplicationKey)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        JobRun run = null;
+
+        while (stopwatch.Elapsed < TimeSpan.FromSeconds(90))
+        {
+            await context.UsingTenantScopeAsync(async scope =>
+            {
+                run = await scope.ServiceProvider.GetRequiredService<IJobManager>().FindActiveAsync(jobName, deduplicationKey);
+
+                if (run?.Status == JobRunStatus.Queued)
+                {
+                    // As the background task does. It does nothing when the run already waits on this server.
+                    scope.ServiceProvider.GetRequiredService<JobRunDispatcher>().Dispatch(run.RunId, run.DueUtc, run.JobName);
+                }
+            });
+
+            if (run is null)
+            {
+                return;
+            }
+
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException($"A run of '{jobName}' didn't end; its status is {run?.Status}, its error '{run?.Error}'.");
     }
 }

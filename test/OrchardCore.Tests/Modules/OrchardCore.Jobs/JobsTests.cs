@@ -281,10 +281,19 @@ public sealed class JobsTests
             }
 
             // Act: several servers each try to execute every run at the same time.
-            await Task.WhenAll(runIds.SelectMany(runId => Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+            var executions = Task.WhenAll(runIds.SelectMany(runId => Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
                 context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<JobRunExecutor>().ExecuteAsync(runId))))));
 
-            // Assert: a run that a server takes once the first one ended executes, and is then kept.
+            // Assert: a duplicate is removed at once, so nobody sees it as a run that ended without executing.
+            do
+            {
+                Assert.Equal(0, await CountRunsAsync(context, index => index.DeduplicationKey == key && index.Status == nameof(JobRunStatus.Canceled)));
+            }
+            while (!executions.IsCompleted);
+
+            await executions;
+
+            // A run that a server takes once the first one ended executes, and is then kept.
             var succeeded = 0;
 
             foreach (var runId in runIds)

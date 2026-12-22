@@ -185,8 +185,10 @@ internal static class JobRunStore
     /// <param name="runId">The run.</param>
     /// <param name="change">Changes the run, and returns <see langword="false"/> when the change doesn't apply. It
     /// gets the session the run was read with, to check other runs first.</param>
+    /// <param name="deletes">Tells, once the change applied, whether the run is deleted instead of kept. It is deleted
+    /// with the same concurrency check and in the same transaction, so nobody sees the run as it was changed.</param>
     /// <returns>The run as it was saved, or <see langword="null"/>, and what happened.</returns>
-    public static async Task<(JobRun Run, JobRunUpdateOutcome Outcome)> TryUpdateAsync(string runId, Func<ISession, JobRun, Task<bool>> change)
+    public static async Task<(JobRun Run, JobRunUpdateOutcome Outcome)> TryUpdateAsync(string runId, Func<ISession, JobRun, Task<bool>> change, Func<bool> deletes = null)
     {
         var result = (Run: (JobRun)null, Outcome: JobRunUpdateOutcome.NotFound);
 
@@ -211,6 +213,13 @@ internal static class JobRunStore
 
             try
             {
+                if (deletes?.Invoke() == true)
+                {
+                    // Deleting a document doesn't check its version, while saving it does.
+                    await session.FlushAsync();
+                    session.Delete(run, collection: JobRun.Collection);
+                }
+
                 // Commit now, to know here whether the run was changed by another scope in between.
                 await session.SaveChangesAsync();
                 result = (run, JobRunUpdateOutcome.Saved);
@@ -222,23 +231,6 @@ internal static class JobRunStore
         });
 
         return result;
-    }
-
-    /// <summary>
-    /// Deletes a run in a scope of its own.
-    /// </summary>
-    public static Task DeleteAsync(string runId)
-    {
-        return ShellScope.UsingChildScopeAsync(async scope =>
-        {
-            var session = scope.ServiceProvider.GetRequiredService<ISession>();
-            var run = await QueryAsync(session, runId);
-
-            if (run is not null)
-            {
-                session.Delete(run, collection: JobRun.Collection);
-            }
-        });
     }
 
     /// <summary>

@@ -106,12 +106,10 @@ public sealed class JobRunExecutor
 
             if (!string.IsNullOrEmpty(run.DeduplicationKey) && await IsDuplicateAsync(session, run))
             {
-                // It ends here, and is then removed. As its end is only saved if nobody changed the run in between, a
-                // run that another server just took, once the first one ended, is never removed while it executes.
+                // It is removed, but only if nobody changed it in between: a run that another server just took, once
+                // the first one ended, is never removed while it executes.
                 duplicate = true;
                 run.Status = JobRunStatus.Canceled;
-                run.CompletedUtc = now;
-                run.Error = "Another run of the job with the same deduplication key was queued at the same time.";
 
                 return true;
             }
@@ -149,21 +147,14 @@ public sealed class JobRunExecutor
             run.ProgressMessage = null;
 
             return true;
-        });
+        }, deletes: () => duplicate);
 
         if (duplicate)
         {
             // Queuing a run with the key of an active run returns that run, which a server can't see while the
             // server that queues it didn't commit it. The run that was queued in the meantime is the same work, and
             // is removed as if it had not been queued.
-            if (outcome != JobRunUpdateOutcome.Saved)
-            {
-                return (null, null);
-            }
-
-            await JobRunStore.DeleteAsync(runId);
-
-            if (_logger.IsEnabled(LogLevel.Information))
+            if (outcome == JobRunUpdateOutcome.Saved && _logger.IsEnabled(LogLevel.Information))
             {
                 _logger.LogInformation("The job run '{RunId}' was removed: another run of the job '{JobName}' with the same deduplication key was queued at the same time.", runId, run.JobName);
             }

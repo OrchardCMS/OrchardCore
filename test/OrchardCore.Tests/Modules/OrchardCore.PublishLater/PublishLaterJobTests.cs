@@ -65,11 +65,20 @@ public sealed class PublishLaterJobTests
             Assert.Single(runs, candidate => candidate.Log.Any(entry => entry.Message.Contains("was published", StringComparison.Ordinal)));
         });
 
+        // The other runs that the servers queued at the same time, if any, end without publishing. One that waits for
+        // another with the same concurrency key can take several seconds to start.
+        await JobsTestSite.WaitForNoActiveRunAsync(context, PublishLaterJob.Name, contentItemId);
+
         // The content item is not due anymore: nothing is queued again.
         await context.UsingTenantScopeAsync(scope => ActivatorUtilities.CreateInstance<ScheduledPublishingBackgroundTask>(scope.ServiceProvider).DoWorkAsync(scope.ServiceProvider, CancellationToken.None));
         await context.UsingTenantScopeAsync(async scope =>
         {
-            Assert.Null(await scope.ServiceProvider.GetRequiredService<global::OrchardCore.Jobs.IJobManager>().FindActiveAsync(PublishLaterJob.Name, contentItemId));
+            var runs = await scope.ServiceProvider.GetRequiredService<ISession>()
+                .Query<JobRun, JobRunIndex>(index => index.DeduplicationKey == contentItemId, collection: JobRun.Collection)
+                .ListAsync();
+
+            Assert.All(runs, candidate => Assert.Equal(JobRunStatus.Succeeded, candidate.Status));
+            Assert.Single(runs, candidate => candidate.Log.Any(entry => entry.Message.Contains("was published", StringComparison.Ordinal)));
         });
     }
 
