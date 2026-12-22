@@ -104,7 +104,7 @@ Do the following if you're adding docs for a newly developed extension, or if yo
 
 ## Screenshots
 
-User manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.py` takes them all:
+User manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.cs` takes them all:
 
 | | |
 | --- | --- |
@@ -117,8 +117,8 @@ User manual pages show the screens they describe. Every screenshot follows the s
 To add or retake screenshots:
 
 1. Run a local site set up with the Blog recipe (see [Running the documentation site locally](#running-the-documentation-site-locally) for the docs themselves).
-2. Add the screen to `SHOTS` in `.scripts/docs/screenshots.py`: the image file and the address of the screen.
-3. Run `pip install playwright pillow`, then `python .scripts/docs/screenshots.py --url <site address> --password <admin password>`. Add `--only <name>` to take only the shots whose file contains that name.
+2. Add the screen to `shots` in `.scripts/docs/screenshots.cs`: the image file and the address of the screen.
+3. Run `dotnet run .scripts/docs/screenshots.cs -- --url <site address> --password <admin password>` from the root of the repository. It only needs the .NET SDK. Add `--only <name>` to take only the shots whose file contains that name. The script uses Microsoft Edge: add `--browser chrome` to use Google Chrome, or `--browser chromium` to download and use the Chromium of Playwright.
 4. Add the image to the page with `![Alt text](images/<name>.webp)`, and commit it.
 
 When a change alters a screen that has a screenshot, retake it in the same pull request.

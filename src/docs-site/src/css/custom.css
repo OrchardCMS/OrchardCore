@@ -474,7 +474,7 @@
   border: 0;
 }
 
-/* Screenshots (see .scripts/docs/screenshots.py): a plain border separates their white background from the page. */
+/* Screenshots (see .scripts/docs/screenshots.cs): a plain border separates their white background from the page. */
 .markdown img[src*='.webp'] {
   border: 1px solid var(--ifm-table-border-color);
   border-radius: var(--oc-radius-small);
