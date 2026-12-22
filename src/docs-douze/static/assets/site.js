@@ -2,7 +2,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const store = {
   get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
-  set: (key, value) => { try { localStorage.setItem(key, value); } catch {} },
+  set: (key, value) => { try { localStorage.setItem(key, value); } catch { /* Storage is blocked: the choice only lasts for this page. */ } },
 };
 
 // ---------- Theme ----------

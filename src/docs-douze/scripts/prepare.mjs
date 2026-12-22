@@ -12,6 +12,7 @@
  * - a second `#` heading becomes `##`;
  * - what comes from the other pages or from Git (links between the manuals, authors, dates) is added to the front matter.
  */
+import {Buffer} from 'node:buffer';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -61,7 +62,7 @@ const urlOf = (version, page) => `/en/${version.folder}/${targetOf(page).replace
 
 /** The ids the docs have always had, by the rules of Python-Markdown. */
 const publishedSlug = (text) =>
-  text.normalize('NFKD').replace(/[^\x00-\x7F]/g, '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[-\s]+/g, '-');
+  text.normalize('NFKD').replace(/\P{ASCII}/gu, '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[-\s]+/g, '-');
 
 /** The ids Douze gives, by the rules of GitHub (Slugger.cs). */
 const douzeSlug = (text) => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/ /g, '-') || 'heading';
