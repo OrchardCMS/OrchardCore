@@ -113,7 +113,7 @@ With the **Localized Content Item Sitemaps** feature on, content item sitemaps l
 
 ## Translate names shown in the admin
 
-**Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
+**Data Localization** translates texts that people typed into the site rather than texts in the code, such as the display names of content types and of their parts, the display names of content fields, and the texts of admin menu items. For example, a French editor can see *Article de blog* instead of *Blog Post*.
 
 Orchard Core comes with translations of the names that its setup recipes create, such as the content types and fields of the **Blog** and **Agency** recipes, for the languages of its translation packages. A site shows them as soon as the **Localization** feature is on, even without **Data Localization**. These translations are mostly made for a language without a region, such as `fr`: for a culture such as `fr-FR` to use them, check **Fall back to parent culture(s)** in **Settings → Localization → Cultures**. Turn on **Data Localization** to change them, or to translate the names you add.
 

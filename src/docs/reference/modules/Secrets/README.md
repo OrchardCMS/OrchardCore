@@ -920,7 +920,7 @@ A module that stores a password, an API key, a connection string, or any other c
 - **Without the Secrets feature**, the editor is a password input. The value is protected with Data Protection and kept in the settings, and an empty value keeps the current one. This is how credentials were stored before the Secrets module, so existing values keep working.
 - **With the Secrets feature**, the user chooses where the value is kept:
     - **User-specified value**, the default, keeps the value entered in the settings, as above.
-    - **Use a secret** selects a `TextSecret` of the Secrets module. **New secret** opens the secret editor in a new tab, with a suggested name filled in. Once the secret is saved, the reload button refreshes the list without reloading the page, and selects the suggested secret. The value kept in the settings is removed when the settings are saved with a secret.
+    - **Use a secret** selects a `TextSecret` of the Secrets module. **New secret** opens the secret editor in a new tab, with a suggested name filled in. Once the secret is saved, the reload button refreshes the list without reloading the page, and selects the suggested secret. The value kept in the settings is removed when the settings are saved with a secret. When the selected secret no longer exists, the list keeps its name, marked as not found, and a warning asks the user to choose another secret or enter a value. Saving it unchanged fails with an error saying the secret does not exist.
 
 A value already kept in the settings can be moved to a secret without being entered again, from the **Migrate secrets** screen.
 
