@@ -28,8 +28,9 @@ public class PhoneFormatValidatorTests
     [InlineData("4155552671", null, "The phone number has a missing or invalid country code. For example, use +1 for the United States.")]
     [InlineData("phone", "US", "The value provided is not a valid phone number.")]
     [InlineData("+1", null, "The value provided is not a valid phone number.")]
-    [InlineData("+3312", null, "Please provide a valid phone number.")]
-    [InlineData("+3361234567890123456", null, "The phone number is too long.")]
+    [InlineData("+10000000000", null, "Please provide a valid phone number.")]
+    [InlineData("+3312", null, "The phone number is not valid for the detected region (FR).")]
+    [InlineData("+336123456789012345678", null, "The phone number is too long.")]
     public void Validate_InvalidNumber_ReturnsError(string phoneNumber, string defaultRegion, string error)
     {
         var result = _validator.Validate(phoneNumber, defaultRegion);

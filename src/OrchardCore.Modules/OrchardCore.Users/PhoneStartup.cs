@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Modules;
+using OrchardCore.Settings.Deployment;
 using OrchardCore.Users.Drivers;
 using OrchardCore.Users.Models;
 

@@ -780,11 +780,6 @@ msgctxt "OrchardCore.Users.Drivers.UserDisplayDriver"
 msgid "The password and the password confirmation fields must match."
 msgstr ""
 
-#: Drivers/UserPhoneNumberDisplayDriver.cs
-msgctxt "OrchardCore.Users.Drivers.UserPhoneNumberDisplayDriver"
-msgid "A phone number is required."
-msgstr ""
-
 #. Format arguments: {0}: OrchardCoreConstants.Roles.Administrator
 #: Drivers/UserRoleDisplayDriver.cs
 #, csharp-format
@@ -855,6 +850,16 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.Users.LoginDeploymentStartup"
 msgid "Login settings"
+msgstr ""
+
+#: PhoneStartup.cs
+msgctxt "OrchardCore.Users.PhoneDeploymentStartup"
+msgid "Exports the phone login settings."
+msgstr ""
+
+#: PhoneStartup.cs
+msgctxt "OrchardCore.Users.PhoneDeploymentStartup"
+msgid "Phone login settings"
 msgstr ""
 
 #: RegistrationAdminMenu.cs

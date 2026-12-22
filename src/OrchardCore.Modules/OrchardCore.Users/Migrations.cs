@@ -368,7 +368,10 @@ public sealed class Migrations : DataMigration
 
             var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
 
-            await featuresManager.EnableFeaturesAsync(UserConstants.Features.Phone);
+            var phoneFeature = (await featuresManager.GetAvailableFeaturesAsync()).Where(feature => feature.Id == UserConstants.Features.Phone);
+
+            // Without forcing it, the feature isn't enabled, as the features enabled by dependency only are considered missing.
+            await featuresManager.EnableFeaturesAsync(phoneFeature, force: true);
         });
 
         return 16;

@@ -46,7 +46,7 @@ public class TextFieldDisplayDriverTests
             new ContentPart(),
             typePartDefinition: null,
             fieldDefinition,
-            new UpdateEditorContext(model: null, groupId: string.Empty, isNew: false, htmlFieldPrefix: string.Empty, shapeFactory: null, zoneHolding: null, updater.Object));
+            new UpdateEditorContext(model: null, groupId: string.Empty, isNew: false, htmlFieldPrefix: string.Empty, shapeFactory: null, layout: null, updater.Object));
 
         var textField = new TextField();
 

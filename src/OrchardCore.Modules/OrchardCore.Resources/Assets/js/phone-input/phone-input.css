@@ -24,6 +24,14 @@
 }
 
 /* Dark mode overrides for intl-tel-input */
+[data-bs-theme="dark"] .iti {
+    --iti-arrow-color: var(--bs-body-color, #dee2e6);
+}
+
+[data-bs-theme="dark"] .iti__globe {
+    filter: invert(1);
+}
+
 [data-bs-theme="dark"] .iti__country-container .iti__selected-country,
 [data-bs-theme="dark"] .iti__country-container .iti__selected-country-primary {
     background-color: transparent !important;
