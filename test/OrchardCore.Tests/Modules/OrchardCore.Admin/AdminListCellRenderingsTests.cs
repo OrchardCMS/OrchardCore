@@ -1,5 +1,6 @@
 using OrchardCore.Admin.Models;
 using OrchardCore.Admin.Services;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Tests.Apis.Context;
 

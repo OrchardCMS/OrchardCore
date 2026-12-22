@@ -13,33 +13,6 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Taxonomies;
 
 public class SettingsDisplayDriverTests
 {
-    private readonly IServiceProvider _serviceProvider;
-    private readonly IShapeFactory _shapeFactory;
-    private readonly ShapeTable _shapeTable;
-
-    public SettingsDisplayDriverTests()
-    {
-        var serviceCollection = new ServiceCollection();
-
-        serviceCollection.AddScoped<ILoggerFactory, NullLoggerFactory>()
-            .AddScoped<IThemeManager, ThemeManager>()
-            .AddScoped<IShapeFactory, DefaultShapeFactory>()
-            .AddScoped<IExtensionManager, StubExtensionManager>()
-            .AddScoped<IShapeTableManager, TestShapeTableManager>();
-
-        _shapeTable = new ShapeTable
-        (
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)
-        );
-
-        serviceCollection.AddSingleton(_shapeTable);
-
-        _serviceProvider = serviceCollection.BuildServiceProvider();
-
-        _shapeFactory = _serviceProvider.GetRequiredService<IShapeFactory>();
-    }
-
     [Fact]
     public async Task TaxonomyFieldSettings_Default_Deserialize()
     {
@@ -55,9 +28,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<TaxonomyField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TaxonomyFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TaxonomyFieldSettingsDriver>(contentDefinition);
 
-        var shape = (TaxonomyFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<TaxonomyFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -77,9 +50,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<TaxonomyField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TaxonomyFieldTagsEditorSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TaxonomyFieldTagsEditorSettingsDriver>(contentDefinition);
 
-        var shape = (TaxonomyFieldTagsEditorSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<TaxonomyFieldTagsEditorSettings>();
 
         Assert.Equal(settings.Open, shape.Open);
     }

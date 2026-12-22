@@ -10,8 +10,8 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Contents;
 using OrchardCore.Contents.QuickNavigation;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Entities;
 using OrchardCore.Extensions;
 using OrchardCore.Json;
@@ -247,8 +247,8 @@ public class ContentQuickNavigationTests : IAsyncLifetime
             _authorization.Object);
         var settings = new ContentQuickNavigationSettings();
 
-        Assert.Null(await driver.EditAsync(_site, settings, new BuildEditorContext(new Shape(), "admin", false, "", null, null, null)));
-        Assert.Null(await driver.UpdateAsync(_site, settings, new UpdateEditorContext(new Shape(), "admin", false, "", null, null, null)));
+        Assert.Null(await driver.EditAsync(_site, settings, new BuildEditorContext(new Shape("Test"), "admin", false, "", null, null)));
+        Assert.Null(await driver.UpdateAsync(_site, settings, new UpdateEditorContext(new Shape("Test"), "admin", false, "", null, null)));
         Assert.Equal(50, settings.MaxItems);
         _authorization.Verify(service => service.AuthorizeAsync(
             It.IsAny<ClaimsPrincipal>(), null,

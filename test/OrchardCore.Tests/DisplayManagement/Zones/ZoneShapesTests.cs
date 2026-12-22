@@ -1,213 +1,43 @@
-using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Html;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.DisplayManagement.Zones;
-using OrchardCore.Environment.Extensions;
-using OrchardCore.Localization;
 using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.DisplayManagement.Zones;
 
-public class ZoneShapesTests
+public sealed class ZoneShapesTests : IDisposable
 {
-    private readonly ShapeTable _defaultShapeTable;
-    private readonly IServiceProvider _serviceProvider;
-    private readonly IShapeFactory _shapeFactory;
-    private readonly IDisplayHelper _displayHelper;
+    private readonly TestShapeRenderer _renderer = new();
 
     public ZoneShapesTests()
     {
-        _defaultShapeTable = new ShapeTable(
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)
-        );
+        _renderer
+            .AddTemplate("Zone", ZoneShapes.Zone)
+            .AddTemplate("ContentZone", ZoneShapes.ContentZone)
+            .AddTemplate("CardGrouping", ZoneShapes.CardGrouping)
+            .AddTemplate("ColumnGrouping", ZoneShapes.ColumnGrouping)
+            .AddTemplate("TabContainer", context => RenderElementAsync(context, "class=\"tab-container\"", context.RenderItemsAsync))
+            .AddTemplate("Tab", context => RenderElementAsync(context, "class=\"tab\"", context.RenderItemsAsync))
+            .AddTemplate("CardContainer", context => RenderElementAsync(context, "class=\"card-container\"", context.RenderItemsAsync))
+            // Like the Card shape of the application, it renders the columns of its shapes.
+            .AddTemplate("Card", context => RenderElementAsync(
+                context,
+                $"class=\"card\" data-card=\"{context.GetModel<GroupingViewModel>().Grouping.Key}\"",
+                () => context.RenderAsync(new Shape("ColumnGrouping", context.Shape.Model))))
+            .AddTemplate("ColumnContainer", context => RenderElementAsync(context, "class=\"row\"", context.RenderItemsAsync))
+            .AddTemplate("Column", context => RenderElementAsync(context, $"class=\"{string.Join(' ', context.Shape.Classes)}\"", context.RenderItemsAsync))
+            .AddTemplate("TestShape", context => RenderElementAsync(context, null, () =>
+            {
+                context.Write(context.GetModel<string>() ?? "TestShape");
 
-        var services = new ServiceCollection();
-        services.AddLogging();
-        services.AddScoped<IShapeFactory, DefaultShapeFactory>();
-        services.AddScoped<IDisplayHelper, DisplayHelper>();
-        services.AddScoped<IHtmlDisplay, DefaultHtmlDisplay>();
-        services.AddScoped<IShapeTableManager, TestShapeTableManager>();
-        services.AddScoped<IThemeManager, ThemeManager>();
-        services.AddScoped<IExtensionManager, StubExtensionManager>();
-        services.AddScoped<IShapeBindingResolver, TestShapeBindingResolver>();
-        services.AddSingleton<IStringLocalizerFactory, NullStringLocalizerFactory>();
-        services.AddTransient(typeof(IStringLocalizer<>), typeof(StringLocalizer<>));
-        services.AddSingleton(_defaultShapeTable);
-        services.AddSingleton(new TestShapeBindingsDictionary());
-        services.AddWebEncoders();
-
-        _serviceProvider = services.BuildServiceProvider();
-        _shapeFactory = _serviceProvider.GetRequiredService<IShapeFactory>();
-        _displayHelper = _serviceProvider.GetRequiredService<IDisplayHelper>();
-
-        // Add shape descriptors for all the shapes used in tests
-        AddBasicShapeDescriptors();
+                return ValueTask.CompletedTask;
+            }));
     }
 
-    private void AddBasicShapeDescriptors()
-    {
-        // Add TestShape
-        var testShapeDescriptor = new ShapeDescriptor { ShapeType = "TestShape" };
-        AddBinding(testShapeDescriptor, "TestShape", ctx =>
-        {
-            var name = ctx.Value.Properties.TryGetValue("Name", out var nameValue) ? nameValue?.ToString() : "TestShape";
-            return Task.FromResult<IHtmlContent>(new HtmlString($"<div>{name}</div>"));
-        });
-        AddShapeDescriptor(testShapeDescriptor);
-
-        // Add TabContainer
-        var tabContainerDescriptor = new ShapeDescriptor { ShapeType = "TabContainer" };
-        AddBinding(tabContainerDescriptor, "TabContainer", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var shape = (IShape)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-            tagBuilder.AddCssClass("tab-container");
-
-            foreach (var item in shape.Items)
-            {
-                tagBuilder.InnerHtml.AppendHtml(await displayHelper.ShapeExecuteAsync((IShape)item));
-            }
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(tabContainerDescriptor);
-
-        // Add Tab
-        var tabDescriptor = new ShapeDescriptor { ShapeType = "Tab" };
-        AddBinding(tabDescriptor, "Tab", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var shape = (IShape)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-            tagBuilder.AddCssClass("tab");
-
-            foreach (var item in shape.Items)
-            {
-                tagBuilder.InnerHtml.AppendHtml(await displayHelper.ShapeExecuteAsync((IShape)item));
-            }
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(tabDescriptor);
-
-        // Add CardContainer
-        var cardContainerDescriptor = new ShapeDescriptor { ShapeType = "CardContainer" };
-        AddBinding(cardContainerDescriptor, "CardContainer", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var shape = (IShape)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-            tagBuilder.AddCssClass("card-container");
-
-            foreach (var item in shape.Items)
-            {
-                tagBuilder.InnerHtml.AppendHtml(await displayHelper.ShapeExecuteAsync((IShape)item));
-            }
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(cardContainerDescriptor);
-
-        // Add Card: like the Card shape of the application, it renders the columns of its shapes.
-        var cardDescriptor = new ShapeDescriptor { ShapeType = "Card" };
-        AddBinding(cardDescriptor, "Card", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var groupingViewModel = (GroupingViewModel)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-            tagBuilder.AddCssClass("card");
-            tagBuilder.Attributes["data-card"] = groupingViewModel.Grouping.Key;
-            tagBuilder.InnerHtml.AppendHtml(await ZoneShapes.ColumnGrouping(displayHelper, groupingViewModel, _shapeFactory));
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(cardDescriptor);
-
-        // Add CardGrouping
-        var cardGroupingDescriptor = new ShapeDescriptor { ShapeType = "CardGrouping" };
-        AddBinding(cardGroupingDescriptor, "CardGrouping", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var groupingViewModel = (GroupingViewModel)ctx.Value;
-            return await ZoneShapes.CardGrouping(displayHelper, groupingViewModel, _shapeFactory);
-        });
-        AddShapeDescriptor(cardGroupingDescriptor);
-
-        // Add ColumnContainer
-        var columnContainerDescriptor = new ShapeDescriptor { ShapeType = "ColumnContainer" };
-        AddBinding(columnContainerDescriptor, "ColumnContainer", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var shape = (IShape)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-            tagBuilder.AddCssClass("row");
-
-            foreach (var item in shape.Items)
-            {
-                tagBuilder.InnerHtml.AppendHtml(await displayHelper.ShapeExecuteAsync((IShape)item));
-            }
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(columnContainerDescriptor);
-
-        // Add Column
-        var columnDescriptor = new ShapeDescriptor { ShapeType = "Column" };
-        AddBinding(columnDescriptor, "Column", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var shape = (IShape)ctx.Value;
-            var tagBuilder = new TagBuilder("div");
-
-            // Add all classes from the shape including column classes
-            foreach (var cssClass in shape.Classes)
-            {
-                tagBuilder.AddCssClass(cssClass);
-            }
-
-            foreach (var item in shape.Items)
-            {
-                tagBuilder.InnerHtml.AppendHtml(await displayHelper.ShapeExecuteAsync((IShape)item));
-            }
-
-            return tagBuilder;
-        });
-        AddShapeDescriptor(columnDescriptor);
-
-        // Add ColumnGrouping
-        var columnGroupingDescriptor = new ShapeDescriptor { ShapeType = "ColumnGrouping" };
-        AddBinding(columnGroupingDescriptor, "ColumnGrouping", async ctx =>
-        {
-            var displayHelper = ctx.ServiceProvider.GetRequiredService<IDisplayHelper>();
-            var groupingViewModel = (GroupingViewModel)ctx.Value;
-            return await ZoneShapes.ColumnGrouping(displayHelper, groupingViewModel, _shapeFactory);
-        });
-        AddShapeDescriptor(columnGroupingDescriptor);
-    }
-
-    private void AddShapeDescriptor(ShapeDescriptor shapeDescriptor)
-    {
-        _defaultShapeTable.Descriptors[shapeDescriptor.ShapeType] = shapeDescriptor;
-        foreach (var binding in shapeDescriptor.Bindings)
-        {
-            _defaultShapeTable.Bindings[binding.Key] = binding.Value;
-        }
-    }
-
-    private static void AddBinding(ShapeDescriptor descriptor, string bindingName, Func<DisplayContext, Task<IHtmlContent>> binding)
-    {
-        descriptor.Bindings[bindingName] = new ShapeBinding
-        {
-            BindingName = bindingName,
-            BindingAsync = binding,
-        };
-    }
+    public void Dispose() => _renderer.Dispose();
 
     #region Zone Shape Tests
 
@@ -215,7 +45,7 @@ public class ZoneShapesTests
     public async Task Zone_Default_RenderAllShapes()
     {
         // Arrange
-        var shapes = new List<object>
+        var shapes = new List<Shape>
         {
             CreateTestShape("Shape1"),
             CreateTestShape("Shape2"),
@@ -223,11 +53,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.Zone(_displayHelper, shapes);
+        var html = await _renderer.RenderAsync(new Shape("Zone").AddRange(shapes));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Contains("Shape1", html);
         Assert.Contains("Shape2", html);
         Assert.Contains("Shape3", html);
@@ -237,14 +65,12 @@ public class ZoneShapesTests
     public async Task Zone_EmptyCollection_ReturnsEmpty()
     {
         // Arrange
-        var shapes = new List<object>();
+        var shapes = new List<Shape>();
 
         // Act
-        var result = await ZoneShapes.Zone(_displayHelper, shapes);
+        var html = await _renderer.RenderAsync(new Shape("Zone").AddRange(shapes));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Equal(string.Empty, html);
     }
 
@@ -256,19 +82,15 @@ public class ZoneShapesTests
     public async Task ContentZone_OutGrouping_RenderDirectly()
     {
         // Arrange
-        var shape = await _shapeFactory.CreateAsync<Shape>("TestShape");
-        shape.Properties["Name"] = "Test Content";
+        var shape = CreateTestShape("Test Content");
 
-        var zone = new Shape();
-        await zone.AddAsync(shape);
+        var zone = new Shape("ContentZone");
+        zone.Add(shape);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.NotEmpty(html);
         Assert.Contains("Test Content", html);
     }
@@ -277,15 +99,12 @@ public class ZoneShapesTests
     public async Task ContentZone_EmptyShapes_ReturnsEmpty()
     {
         // Arrange
-        var zone = new Shape();
+        var zone = new Shape("ContentZone");
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Equal(string.Empty, html);
     }
 
@@ -297,17 +116,15 @@ public class ZoneShapesTests
         var second = CreateTestShape("Second");
         var third = CreateTestShape("Third");
 
-        var zone = new Shape();
-        await zone.AddAsync(third, "3");
-        await zone.AddAsync(first, "1");
-        await zone.AddAsync(second, "2");
+        var zone = new Shape("ContentZone");
+        zone.Add(third, "3");
+        zone.Add(first, "1");
+        zone.Add(second, "2");
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        var html = GetHtmlString(result);
         Assert.True(html.IndexOf("First", StringComparison.Ordinal) < html.IndexOf("Second", StringComparison.Ordinal));
         Assert.True(html.IndexOf("Second", StringComparison.Ordinal) < html.IndexOf("Third", StringComparison.Ordinal));
     }
@@ -324,20 +141,17 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithTabGrouping("Tab2", "2");
         var shape3 = CreateShapeWithTabGrouping("Tab1", "3");
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
-        await zone.AddAsync(shape3);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
+        zone.Add(shape3);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
         // Multiple tabs should create a container
-        var html = GetHtmlString(result);
         Assert.Contains("tab-container", html);
         Assert.Contains("Tab1", html);
         Assert.Contains("Tab2", html);
@@ -350,19 +164,15 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithTabGrouping("Tab1", "1");
         var shape2 = CreateShapeWithTabGrouping("Tab1", "2");
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
-
         // Should NOT create a tab container since there's only one tab
         Assert.DoesNotContain("tab-container", html);
 
@@ -381,20 +191,16 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithTabGrouping("Tab1", "1");
         var shape3 = CreateShapeWithTabGrouping("Tab2", "2");
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
-        await zone.AddAsync(shape3);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
+        zone.Add(shape3);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
-
         // Verify the tabs are rendered in order based on position
         var tab1Index = html.IndexOf("Shape in Tab1", StringComparison.Ordinal);
         var tab2Index = html.IndexOf("Shape in Tab2", StringComparison.Ordinal);
@@ -414,24 +220,20 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithTabGrouping("Tab1", "1");
         var shape2 = CreateShapeWithoutGrouping(); // This should go to "Content" key
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
-
         // Should create a tab container because we have multiple tabs (Content + Tab1)
         Assert.Contains("tab-container", html);
 
         // Should contain two tab divs
-        var tabCount = System.Text.RegularExpressions.Regex.Count(html, "<div class=\"tab\">");
+        var tabCount = Regex.Count(html, "<div class=\"tab\">");
         Assert.Equal(2, tabCount);
 
         // Should render the shape with explicit Tab1 grouping
@@ -453,7 +255,7 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithCardGrouping("Card2", "2");
         var shape3 = CreateShapeWithCardGrouping("Card1", "3");
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -461,11 +263,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.CardGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("CardGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Multiple cards should create a container
         Assert.Contains("card-container", html);
         Assert.Contains("<div>TestShape</div>", html);
@@ -478,7 +278,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithCardGrouping("Card1", "1");
         var shape2 = CreateShapeWithCardGrouping("Card1", "2");
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -486,10 +286,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.CardGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("CardGrouping", viewModel));
 
         // Assert
-        var html = GetHtmlString(result);
         // A single card is still rendered as a card.
         Assert.Contains("card-container", html);
         Assert.Contains("data-card=\"Card1\"", html);
@@ -503,7 +302,7 @@ public class ZoneShapesTests
         var shape1 = CreateTestShape("TestShape");
         var shape2 = CreateTestShape("TestShape");
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -511,11 +310,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.CardGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("CardGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Shapes placed in no card render directly, without a card container.
         Assert.DoesNotContain("card-container", html);
         Assert.Contains("<div>TestShape</div>", html);
@@ -526,13 +323,13 @@ public class ZoneShapesTests
     {
         // Arrange
         var shape1 = CreateShapeWithCardGrouping("Card3", "3");
-        shape1.Properties["Name"] = "Shape in Card3";
+        shape1.Model = "Shape in Card3";
         var shape2 = CreateShapeWithCardGrouping("Card1", "1");
-        shape2.Properties["Name"] = "Shape in Card1";
+        shape2.Model = "Shape in Card1";
         var shape3 = CreateShapeWithCardGrouping("Card2", "2");
-        shape3.Properties["Name"] = "Shape in Card2";
+        shape3.Model = "Shape in Card2";
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -540,11 +337,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.CardGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("CardGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Cards should be ordered by position: Card1, Card2, Card3
         Assert.Contains("card-container", html);
         Assert.Contains("Shape in Card1", html);
@@ -570,7 +365,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithCardGrouping("Card1", "1");
         var shape2 = CreateShapeWithoutGrouping(); // Goes to "Content" key
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -578,16 +373,14 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.CardGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("CardGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should handle both grouped and ungrouped shapes
         Assert.Contains("card-container", html);
         Assert.Contains("<div>TestShape</div>", html);
         // Verify there are 2 shapes rendered
-        var shapeCount = System.Text.RegularExpressions.Regex.Count(html, "<div>TestShape</div>");
+        var shapeCount = Regex.Count(html, "<div>TestShape</div>");
         Assert.Equal(2, shapeCount);
     }
 
@@ -603,7 +396,7 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithColumnGrouping("Col2", "2", null);
         var shape3 = CreateShapeWithColumnGrouping("Col1", "3", null);
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -611,11 +404,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Contains("row", html); // Should contain Bootstrap row class
     }
 
@@ -626,7 +417,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithColumnGrouping("Col1", "1", null);
         var shape2 = CreateShapeWithColumnGrouping("Col1", "2", null);
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -634,20 +425,18 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Each item should get its own column wrapper in a row
         Assert.Contains("row", html);
         Assert.Contains("ta-col-grouping", html);
         Assert.Contains("column-col1", html);
         // Verify there are 2 shapes rendered
-        var shapeCount = System.Text.RegularExpressions.Regex.Count(html, "<div>TestShape</div>");
+        var shapeCount = Regex.Count(html, "<div>TestShape</div>");
         Assert.Equal(2, shapeCount);
         // Verify there are 2 separate column wrappers
-        var colGroupCount = System.Text.RegularExpressions.Regex.Count(html, "ta-col-grouping");
+        var colGroupCount = Regex.Count(html, "ta-col-grouping");
         Assert.Equal(2, colGroupCount);
     }
 
@@ -659,7 +448,7 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithColumnGrouping("Col1", "1", null);
         var shape3 = CreateShapeWithColumnGrouping("Col2", "2", null);
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -667,11 +456,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Columns should be ordered by position: Col1, Col2, Col3
         Assert.Contains("row", html);
         Assert.Contains("ta-col-grouping", html);
@@ -699,7 +486,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithColumnGrouping("Col1", "1", "6");
         var shape2 = CreateShapeWithColumnGrouping("Col2", "2", "6");
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -707,11 +494,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Contains("col-12 col-md-6", html); // Should contain Bootstrap column classes
     }
 
@@ -722,7 +507,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithColumnGrouping("Col1", "1", "lg-4");
         var shape2 = CreateShapeWithColumnGrouping("Col2", "2", "lg-8");
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -730,11 +515,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Contains("col-12 col-lg-4", html);
         Assert.Contains("col-12 col-lg-8", html);
     }
@@ -746,7 +529,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithColumnGrouping("Col1", "1", null);
         var shape2 = CreateShapeWithColumnGrouping("Col2", "2", null);
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -754,11 +537,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         Assert.Contains("col-12 col-md", html); // Default classes
     }
 
@@ -769,7 +550,7 @@ public class ZoneShapesTests
         var shape1 = CreateShapeWithColumnGrouping("Col1", "1", null);
         var shape2 = CreateShapeWithoutGrouping(); // Goes to "Content" key
 
-        var grouping = CreateMockGrouping(shape1, shape2);
+        var grouping = CreateGrouping(shape1, shape2);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -777,11 +558,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should create a row for column items only
         Assert.Contains("row", html);
         Assert.Contains("ta-col-grouping", html);
@@ -789,7 +568,7 @@ public class ZoneShapesTests
         // Non-column items should NOT be inside the row as a "column-content" div
         Assert.DoesNotContain("column-content", html);
         // Both shapes should still be rendered
-        var shapeCount = System.Text.RegularExpressions.Regex.Count(html, "<div>TestShape</div>");
+        var shapeCount = Regex.Count(html, "<div>TestShape</div>");
         Assert.Equal(2, shapeCount);
     }
 
@@ -801,7 +580,7 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithColumnGrouping("Right", "2", "8");
         var shape3 = CreateShapeWithoutGrouping(); // Goes to "Content" key, after columns
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -809,11 +588,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should have a row with column items
         Assert.Contains("row", html);
         Assert.Contains("column-left", html);
@@ -835,7 +612,7 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithColumnGrouping("Left", "1", "6");
         var shape3 = CreateShapeWithColumnGrouping("Right", "2", "6");
 
-        var grouping = CreateMockGrouping(shape1, shape2, shape3);
+        var grouping = CreateGrouping(shape1, shape2, shape3);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -843,11 +620,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should have a row with column items
         Assert.Contains("row", html);
         Assert.Contains("column-left", html);
@@ -868,14 +643,14 @@ public class ZoneShapesTests
         var afterSecond = CreateTestShape("AfterSecond");
         var afterFirst = CreateTestShape("AfterFirst");
 
-        var zone = new Shape();
-        await zone.AddAsync(afterSecond, "5");
-        await zone.AddAsync(column, "3");
-        await zone.AddAsync(beforeSecond, "2");
-        await zone.AddAsync(afterFirst, "4");
-        await zone.AddAsync(beforeFirst, "1");
+        var zone = new Shape("ContentZone");
+        zone.Add(afterSecond, "5");
+        zone.Add(column, "3");
+        zone.Add(beforeSecond, "2");
+        zone.Add(afterFirst, "4");
+        zone.Add(beforeFirst, "1");
 
-        var grouping = zone.Cast<object>().ToLookup(_ => "TestGroup").First();
+        var grouping = CreateGrouping([.. zone.Items]);
         var viewModel = new GroupingViewModel
         {
             Identifier = "test-id",
@@ -883,10 +658,9 @@ public class ZoneShapesTests
         };
 
         // Act
-        var result = await ZoneShapes.ColumnGrouping(_displayHelper, viewModel, _shapeFactory);
+        var html = await _renderer.RenderAsync(new Shape("ColumnGrouping", viewModel));
 
         // Assert
-        var html = GetHtmlString(result);
         Assert.True(html.IndexOf("BeforeFirst", StringComparison.Ordinal) < html.IndexOf("BeforeSecond", StringComparison.Ordinal));
         Assert.True(html.IndexOf("BeforeSecond", StringComparison.Ordinal) < html.IndexOf("row", StringComparison.Ordinal));
         Assert.True(html.LastIndexOf("AfterFirst", StringComparison.Ordinal) < html.LastIndexOf("AfterSecond", StringComparison.Ordinal));
@@ -904,30 +678,27 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithFullGrouping("Tab1", "1", "Card1", "1", "Col2", "2", "6");
         var shape3 = CreateShapeWithFullGrouping("Tab2", "2", "Card2", "1", "Col1", "1", null);
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
-        await zone.AddAsync(shape3);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
+        zone.Add(shape3);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should create tabs first, then cards within tabs, then columns within cards
         Assert.Contains("tab-container", html);
         Assert.Contains("class=\"tab\"", html);
         Assert.Contains("<div>TestShape</div>", html);
 
         // Verify there are 2 tabs (Tab1 and Tab2)
-        var tabCount = System.Text.RegularExpressions.Regex.Count(html, "<div class=\"tab\">");
+        var tabCount = Regex.Count(html, "<div class=\"tab\">");
         Assert.Equal(2, tabCount);
 
         // Verify there are 3 shapes rendered
-        var shapeCount = System.Text.RegularExpressions.Regex.Count(html, "<div>TestShape</div>");
+        var shapeCount = Regex.Count(html, "<div>TestShape</div>");
         Assert.Equal(3, shapeCount);
     }
 
@@ -939,19 +710,16 @@ public class ZoneShapesTests
         var shape2 = CreateShapeWithCardGrouping("Card1", "1"); // No tab, just card
         var shape3 = CreateShapeWithColumnGrouping("Col1", "1", null); // No tab or card
 
-        var zone = new Shape();
-        zone.Properties["Identifier"] = "test-id";
-        await zone.AddAsync(shape1);
-        await zone.AddAsync(shape2);
-        await zone.AddAsync(shape3);
+        var zone = new Shape("ContentZone");
+        zone.Id = "test-id";
+        zone.Add(shape1);
+        zone.Add(shape2);
+        zone.Add(shape3);
 
         // Act
-        dynamic dynamicZone = zone;
-        var result = await ZoneShapes.ContentZone(_displayHelper, dynamicZone, _shapeFactory);
+        var html = await _renderer.RenderAsync(zone);
 
         // Assert
-        Assert.NotNull(result);
-        var html = GetHtmlString(result);
         // Should handle mixed grouping levels gracefully
         Assert.Contains("tab-container", html);
         Assert.Contains("class=\"tab\"", html);
@@ -963,7 +731,7 @@ public class ZoneShapesTests
         Assert.Contains("<div>TestShape</div>", html);
 
         // Verify there are 2 tabs (Content and Tab1)
-        var tabCount = System.Text.RegularExpressions.Regex.Count(html, "<div class=\"tab\">");
+        var tabCount = Regex.Count(html, "<div class=\"tab\">");
         Assert.Equal(2, tabCount);
     }
 
@@ -971,119 +739,42 @@ public class ZoneShapesTests
 
     #region Helper Methods
 
-    private static Shape CreateTestShape(string name)
+    private static async ValueTask RenderElementAsync(ShapeRenderContext context, string attributes, Func<ValueTask> content)
     {
-        var shape = new Shape
-        {
-            Metadata =
-            {
-                Type = "TestShape",
-                Name = name,
-            },
-        };
-        shape.Properties["Name"] = name;
-        return shape;
+        context.Write(new HtmlString(attributes is null ? "<div>" : $"<div {attributes}>"));
+        await content();
+        context.Write(new HtmlString("</div>"));
     }
 
-    private static Shape CreateShapeWithoutGrouping()
-    {
-        return new Shape
-        {
-            Metadata = { Type = "TestShape" },
-        };
-    }
+    private static Shape CreateTestShape(string name) => new("TestShape", name) { Name = name };
+
+    private static Shape CreateShapeWithoutGrouping() => new("TestShape");
 
     private static Shape CreateShapeWithTabGrouping(string tabName, string position)
-    {
-        var shape = new Shape
-        {
-            Metadata = { Type = "TestShape" },
-        };
-        shape.Metadata.Tab = string.IsNullOrEmpty(position) ? tabName : $"{tabName};{position}";
-        shape.Properties["Name"] = $"Shape in {tabName}";
-        return shape;
-    }
+        => new("TestShape", $"Shape in {tabName}") { Tab = Group(tabName, position) };
 
     private static Shape CreateShapeWithCardGrouping(string cardName, string position)
-    {
-        var shape = new Shape
-        {
-            Metadata = { Type = "TestShape" },
-        };
-        shape.Metadata.Card = string.IsNullOrEmpty(position) ? cardName : $"{cardName};{position}";
-        return shape;
-    }
+        => new("TestShape") { Card = Group(cardName, position) };
 
     private static Shape CreateShapeWithColumnGrouping(string columnName, string position, string width)
-    {
-        var shape = new Shape
-        {
-            Metadata = { Type = "TestShape" },
-        };
-        shape.Metadata.Column = string.IsNullOrEmpty(position) && string.IsNullOrEmpty(width)
-            ? columnName
-            : string.IsNullOrEmpty(width)
-                ? $"{columnName};{position}"
-                : string.IsNullOrEmpty(position)
-                    ? $"{columnName}_{width}"
-                    : $"{columnName}_{width};{position}";
-
-        return shape;
-    }
+        => new("TestShape") { Column = Group(columnName, position, width) };
 
     private static Shape CreateShapeWithFullGrouping(
         string tabName, string tabPosition,
         string cardName, string cardPosition,
         string columnName, string columnPosition, string columnWidth)
-    {
-        var shape = new Shape
+        => new("TestShape")
         {
-            Metadata = { Type = "TestShape" },
+            Tab = Group(tabName, tabPosition),
+            Card = Group(cardName, cardPosition),
+            Column = Group(columnName, columnPosition, columnWidth),
         };
 
-        shape.Metadata.Tab = string.IsNullOrEmpty(tabPosition) ? tabName : $"{tabName};{tabPosition}";
-        shape.Metadata.Card = string.IsNullOrEmpty(cardPosition) ? cardName : $"{cardName};{cardPosition}";
-        shape.Metadata.Column = string.IsNullOrEmpty(columnPosition) && string.IsNullOrEmpty(columnWidth)
-            ? columnName
-            : string.IsNullOrEmpty(columnWidth)
-                ? $"{columnName};{columnPosition}"
-                : string.IsNullOrEmpty(columnPosition)
-                    ? $"{columnName}_{columnWidth}"
-                    : $"{columnName}_{columnWidth};{columnPosition}";
+    private static string Group(string name, string position, string width = null)
+        => $"{name}{(string.IsNullOrEmpty(width) ? null : $"_{width}")}{(string.IsNullOrEmpty(position) ? null : $";{position}")}";
 
-        return shape;
-    }
-
-    private static IGrouping<string, object> CreateMockGrouping(params object[] items)
-    {
-        return items.ToLookup(x => "TestGroup").First();
-    }
-
-    private static string GetHtmlString(IHtmlContent htmlContent)
-    {
-        using var writer = new StringWriter();
-        htmlContent.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
-        return writer.ToString();
-    }
-
-    #endregion
-
-    #region Test Helper Classes
-
-    private sealed class TestShapeTableManager : IShapeTableManager
-    {
-        private readonly ShapeTable _shapeTable;
-
-        public TestShapeTableManager(ShapeTable shapeTable)
-        {
-            _shapeTable = shapeTable;
-        }
-
-        public Task<ShapeTable> GetShapeTableAsync(string themeName)
-        {
-            return Task.FromResult(_shapeTable);
-        }
-    }
+    private static IGrouping<string, Shape> CreateGrouping(params Shape[] items)
+        => items.ToLookup(_ => "TestGroup").First();
 
     #endregion
 }

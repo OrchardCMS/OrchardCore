@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.Routing;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Navigation;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Navigation;
 
@@ -19,17 +19,13 @@ public class PagerShapesTests
     }
 
     [Fact]
-    public void Pager_PageSizeSelector_WithItems_RendersSelectWithSelectedOption()
+    public async Task Pager_PageSizeSelector_WithItems_RendersSelectWithSelectedOption()
     {
-        var shapes = CreatePagerShapes();
-
-        var result = shapes.Pager_PageSizeSelector(
+        var html = await RenderPageSizeSelectorAsync(
         [
             new SelectListItem { Text = "10", Value = "/blog?pageSize=10" },
             new SelectListItem { Text = "25", Value = "/blog?q=a&pageSize=25", Selected = true },
         ]);
-
-        var html = ToHtmlString(result);
 
         Assert.Contains("<div class=\"pager-page-size\"><label>Items per page</label><select", html);
         Assert.Contains("aria-label=\"Items per page\"", html);
@@ -38,55 +34,55 @@ public class PagerShapesTests
     }
 
     [Fact]
-    public void Pager_PageSizeSelector_WithoutItems_RendersNothing()
+    public async Task Pager_PageSizeSelector_WithoutItems_RendersNothing()
     {
-        var shapes = CreatePagerShapes();
-
-        Assert.Empty(ToHtmlString(shapes.Pager_PageSizeSelector(null)));
-        Assert.Empty(ToHtmlString(shapes.Pager_PageSizeSelector([])));
+        Assert.Empty(await RenderPageSizeSelectorAsync(null));
+        Assert.Empty(await RenderPageSizeSelectorAsync([]));
     }
 
     [Fact]
-    public void Pager_PageSizeSelector_PageSizesArgument_IsWhatATemplateReadsFromModel()
+    public async Task ActionLink_Disabled_RendersWithoutHrefAndRel()
     {
-        // A theme template reads the page sizes through the dynamic Model. The argument must not be named "Items":
-        // Shape already has an Items property (its child shapes), and dynamic binding prefers it over the argument.
-        List<SelectListItem> pageSizes = [new SelectListItem { Text = "10", Value = "/admin?pageSize=10" }];
-
-        var shape = new Shape();
-        shape.Properties["PageSizes"] = pageSizes;
-        shape.Properties["Items"] = pageSizes;
-
-        dynamic model = shape;
-
-        Assert.Same(pageSizes, model.PageSizes as List<SelectListItem>);
-        Assert.Null(model.Items as List<SelectListItem>);
-    }
-
-    [Fact]
-    public void ActionLink_Disabled_RendersWithoutHrefAndRel()
-    {
-        var shape = new Shape();
+        var shape = new Shape("ActionLink", new ActionLinkViewModel { Value = "Previous", Disabled = true });
         shape.Attributes["rel"] = "prev";
 
-        var html = ToHtmlString(PagerShapes.ActionLink(shape, Mock.Of<IUrlHelper>(), "Previous", Disabled: true));
-
-        Assert.Equal("<a>Previous</a>", html);
+        Assert.Equal("<a>Previous</a>", await RenderActionLinkAsync(shape));
     }
 
     [Fact]
-    public void ActionLink_Enabled_KeepsRel()
+    public async Task ActionLink_Enabled_KeepsRel()
     {
-        var shape = new Shape();
+        var shape = new Shape("ActionLink", new ActionLinkViewModel { Value = "Next" });
         shape.Attributes["rel"] = "next";
 
-        var url = new Mock<IUrlHelper>();
-        url.Setup(u => u.Action(It.IsAny<UrlActionContext>())).Returns("/blog?pagenum=2");
-
-        var html = ToHtmlString(PagerShapes.ActionLink(shape, url.Object, "Next"));
+        var html = await RenderActionLinkAsync(shape);
 
         Assert.Contains("href=\"/blog?pagenum=2\"", html);
         Assert.Contains("rel=\"next\"", html);
+    }
+
+    private static async Task<string> RenderPageSizeSelectorAsync(IList<SelectListItem> pageSizes)
+    {
+        using var renderer = new TestShapeRenderer();
+        renderer.AddTemplate("Pager_PageSizeSelector", CreatePagerShapes().Pager_PageSizeSelector);
+
+        return await renderer.RenderAsync(new Shape("Pager_PageSizeSelector", new PageSizeSelectorViewModel { PageSizes = pageSizes }));
+    }
+
+    private static async Task<string> RenderActionLinkAsync(Shape shape)
+    {
+        var url = new Mock<IUrlHelper>();
+        url.Setup(u => u.Action(It.IsAny<UrlActionContext>())).Returns("/blog?pagenum=2");
+
+        using var services = new ServiceCollection()
+            .AddSingleton(new ViewContextAccessor { ViewContext = new ViewContext() })
+            .AddSingleton(Mock.Of<IUrlHelperFactory>(factory => factory.GetUrlHelper(It.IsAny<ActionContext>()) == url.Object))
+            .BuildServiceProvider();
+
+        using var renderer = new TestShapeRenderer { Services = services };
+        renderer.AddTemplate("ActionLink", PagerShapes.ActionLink);
+
+        return await renderer.RenderAsync(shape);
     }
 
     private static PagerShapes CreatePagerShapes()
@@ -96,13 +92,5 @@ public class PagerShapesTests
             .Returns<string>(name => new LocalizedString(name, name));
 
         return new PagerShapes(localizer.Object);
-    }
-
-    private static string ToHtmlString(IHtmlContent content)
-    {
-        using var writer = new StringWriter();
-        content.WriteTo(writer, HtmlEncoder.Default);
-
-        return writer.ToString();
     }
 }

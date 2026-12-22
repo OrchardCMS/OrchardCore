@@ -12,11 +12,11 @@ internal sealed class EmailTestDisplayDriver : DisplayDriver<EmailTestViewModel>
     public override IDisplayResult Edit(EmailTestViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<EmailTestViewModel>("EmailTestProvider_Edit", m => Populate(model, m))
+            View("EmailTestProvider_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(EmailLocalizationSources.Provider, "10")),
-            Initialize<EmailTestViewModel>("EmailTestAddresses_Edit", m => Populate(model, m))
+            View("EmailTestAddresses_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(EmailLocalizationSources.Addresses, "20")),
-            Initialize<EmailTestViewModel>("EmailTestMessage_Edit", m => Populate(model, m))
+            View("EmailTestMessage_Edit", model)
                 .Location(l => l.Zone("Content", "3").Card(EmailLocalizationSources.Message, "30")));
     }
 
@@ -39,18 +39,5 @@ internal sealed class EmailTestDisplayDriver : DisplayDriver<EmailTestViewModel>
     protected override void BuildPrefix(EmailTestViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(EmailTestViewModel source, EmailTestViewModel model)
-    {
-        model.Provider = source.Provider;
-        model.To = source.To;
-        model.From = source.From;
-        model.Cc = source.Cc;
-        model.Bcc = source.Bcc;
-        model.ReplyTo = source.ReplyTo;
-        model.Subject = source.Subject;
-        model.Body = source.Body;
-        model.Providers = source.Providers;
     }
 }

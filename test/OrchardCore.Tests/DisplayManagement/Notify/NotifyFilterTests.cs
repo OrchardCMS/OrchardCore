@@ -61,7 +61,6 @@ public class NotifyFilterTests
 
         return new NotifyFilter(
             notifier,
-            shapeFactory: null,
             layoutAccessor: null,
             new EphemeralDataProtectionProvider(),
             HtmlEncoder.Default,

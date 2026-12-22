@@ -7,7 +7,7 @@ description: Controls how OrchardCore renders content — placement.json rules, 
 
 This skill guides you through OrchardCore's display system following project conventions.
 
-OrchardCore renders content by building **shapes** (dynamic view models) from drivers, then placing each shape into a **zone** of the layout. **Drivers** decide *what* shapes exist and their default location; **`placement.json`** overrides *where* they go, *whether* they show, and *which* template renders them.
+OrchardCore renders content by building **shapes** (a type and a model, rendered by a template) from drivers, then placing each shape into a **zone** of the layout. **Drivers** decide *what* shapes exist and their default location; **`placement.json`** overrides *where* they go, *whether* they show, and *which* template renders them.
 
 ## Mental model
 
@@ -15,7 +15,7 @@ OrchardCore renders content by building **shapes** (dynamic view models) from dr
 ContentItem ──drivers──▶ shapes ──placement.json──▶ zones ──templates──▶ HTML
 ```
 
-- **Shape** — a dynamic object with a `ShapeType` and `Metadata`. The shape type (e.g. `TextField`, `Parts_Contents_Publish`, `ContentPart`) selects the template and the placement rule.
+- **Shape** — a `Shape` object with a `Type`, a plain `Model`, and optional zones, items, alternates and wrappers. A Razor template declares the type of its model with `@model`, and reads the shape itself from the `Shape` property; in Liquid, `Model` is the shape and falls through to its model. The shape type (e.g. `TextField`, `Parts_Contents_Publish`, `ContentPart`) selects the template and the placement rule.
 - **Driver** — `DisplayDriver` / `ContentPartDisplayDriver` / `ContentFieldDisplayDriver`. Returns `IDisplayResult`s from `Display`, `Edit`, `UpdateAsync`, each with a default `.Location(...)`.
 - **Placement** — `placement.json` at the **root** of a module or theme. Filters shapes and rewrites their location/visibility/template.
 - **Zone** — named region of the layout (`Content`, `Header`, `Footer`, `Actions`, …) or an editor group (tab/card/column).

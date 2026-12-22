@@ -764,7 +764,7 @@ Every admin page that lists items (an index page, e.g. the content items, users,
 | Controller | Query the raw items and pass them in an `AdminListContext<TModel>` (`Source`, `Pager`, `Header` or `BulkActions`, ...). Never build the list shape or the row shapes. |
 | View | Render the list with `<admin-list name="..." context="Model.List">` inside the page form, declaring the grid columns with `<admin-list-grid>` and `<admin-list-column>`. Import the tag helpers in the module's `_ViewImports.cshtml` with `@addTagHelper *, OrchardCore.Admin.Abstractions`. |
 | Row display driver | Place every shape for both display types: `.Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Content:1")` for the `List` layout and `.Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Name:1")` for the column of the `Grid` layout. Register it in the feature owning the list. |
-| Row template | `{Model}.SummaryAdmin.cshtml` renders the zones of the row, and its actions with `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`. |
+| Row template | `{Model}.SummaryAdmin.cshtml` renders the zones of the row, and its actions with `@await DisplayAsync(Shape.CreateAdminListActions())`. |
 | Other modules | Add or change the columns of a list with an `IAdminListColumnsProvider` registered with `services.AddAdminListColumnsProvider<T>(listName)`, and fill them from their display driver with a `SummaryAdminGrid` location. |
 | Tests | Add the page to `_lists` in `AdminListLayoutTests`, which renders every list as a grid and fails on a column that renders nothing. |
 

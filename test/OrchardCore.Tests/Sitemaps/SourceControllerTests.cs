@@ -1,7 +1,6 @@
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Sitemaps.Controllers;
 using OrchardCore.Sitemaps.Models;
 using OrchardCore.Sitemaps.Services;
@@ -26,8 +25,8 @@ public class SourceControllerTests
             .ReturnsAsync(AuthorizationResult.Success());
 
         var displayManager = new Mock<IDisplayManager<SitemapSource>>();
-        displayManager.Setup(x => x.BuildEditorAsync(It.IsAny<SitemapSource>(), null, true, "", "")).ReturnsAsync(new Shape());
-        displayManager.Setup(x => x.UpdateEditorAsync(It.IsAny<SitemapSource>(), null, true, "", "")).ReturnsAsync(new Shape());
+        displayManager.Setup(x => x.BuildEditorAsync(It.IsAny<SitemapSource>(), null, true, "", "")).ReturnsAsync(new Shape("Test"));
+        displayManager.Setup(x => x.UpdateEditorAsync(It.IsAny<SitemapSource>(), null, true, "", "")).ReturnsAsync(new Shape("Test"));
 
         var idGenerator = new Mock<ISitemapIdGenerator>();
         idGenerator.Setup(x => x.GenerateUniqueId()).Returns("source");

@@ -12,7 +12,7 @@ internal sealed class AddFieldDisplayDriver : DisplayDriver<AddFieldViewModel>
 {
     public override IDisplayResult Edit(AddFieldViewModel model, BuildEditorContext context)
     {
-        return Initialize<AddFieldViewModel>("AddFieldGeneral_Edit", m => Populate(model, m))
+        return View("AddFieldGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -27,14 +27,5 @@ internal sealed class AddFieldDisplayDriver : DisplayDriver<AddFieldViewModel>
     protected override void BuildPrefix(AddFieldViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(AddFieldViewModel source, AddFieldViewModel model)
-    {
-        model.DisplayName = source.DisplayName;
-        model.Name = source.Name;
-        model.FieldTypeName = source.FieldTypeName;
-        model.Part = source.Part;
-        model.Fields = source.Fields;
     }
 }

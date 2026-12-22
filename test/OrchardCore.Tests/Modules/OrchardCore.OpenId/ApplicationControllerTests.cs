@@ -15,7 +15,6 @@ public class ApplicationControllerTests
     public async Task Users_Default_NotBeAbleToCreateIfNotAllowed()
     {
         var controller = new ApplicationController(
-            Mock.Of<IShapeFactory>(),
             Mock.Of<IOptions<PagerOptions>>(),
             Mock.Of<IStringLocalizer<ApplicationController>>(),
             Mock.Of<IAuthorizationService>(),
@@ -41,7 +40,6 @@ public class ApplicationControllerTests
         mockOpenIdScopeManager.Setup(m => m.ListAsync(null, null, default)).Returns(mockData.ToAsyncEnumerable());
 #pragma warning restore xUnit1051 // Calls to methods which accept CancellationToken should use TestContext.Current.CancellationToken
         var controller = new ApplicationController(
-            Mock.Of<IShapeFactory>(),
             Mock.Of<IOptions<PagerOptions>>(),
             Mock.Of<IStringLocalizer<ApplicationController>>(),
             MockAuthorizationServiceMock().Object,
@@ -69,7 +67,6 @@ public class ApplicationControllerTests
     public async Task ConfidentialClientNeedsSecret_Default_Succeeds(string clientType, string clientSecret, bool allowAuthFlow, bool allowPasswordFlow, bool expectValidModel)
     {
         var controller = new ApplicationController(
-            Mock.Of<IShapeFactory>(),
             Mock.Of<IOptions<PagerOptions>>(),
             MockStringLocalizer().Object,
             MockAuthorizationServiceMock().Object,
@@ -113,7 +110,6 @@ public class ApplicationControllerTests
     {
         // Arrange
         var controller = new ApplicationController(
-            Mock.Of<IShapeFactory>(),
             Mock.Of<IOptions<PagerOptions>>(),
             MockStringLocalizer().Object,
             MockAuthorizationServiceMock().Object,

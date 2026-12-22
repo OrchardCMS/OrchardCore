@@ -1,6 +1,6 @@
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement;
 using OrchardCore.MiniProfiler;
+using OrchardCore.Tests.Stubs;
 using StackExchange.Profiling.Internal;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.MiniProfiler;
@@ -8,29 +8,30 @@ namespace OrchardCore.Tests.Modules.OrchardCore.MiniProfiler;
 public class ShapeStepTests
 {
     [Fact]
-    public async Task DeeplyNestedShapes_KeepTheProfileSerializable()
+    public async Task RenderAsync_DeeplyNestedShapes_KeepsTheProfileSerializable()
     {
         var profiler = StackExchange.Profiling.MiniProfiler.StartNew("Nested shapes");
-        var shapeStep = new ShapeStep();
-        var contexts = new List<ShapeDisplayContext>();
+
+        using var renderer = new TestShapeRenderer();
+        renderer.AddFilter(new ShapeStep());
 
         // A full admin page nests shapes deeper than System.Text.Json's default limit of 64 allows for timings.
-        for (var i = 0; i < 40; i++)
+        Shape shape = null;
+
+        for (var i = 39; i >= 0; i--)
         {
-            var shape = new Shape();
-            shape.Metadata.Type = $"Shape{i}";
+            var parent = new Shape($"Shape{i}");
 
-            var context = new ShapeDisplayContext { Shape = shape };
-            contexts.Add(context);
+            if (shape is not null)
+            {
+                parent.Add(shape);
+            }
 
-            await shapeStep.DisplayingAsync(context);
+            renderer.AddTemplate(parent.Type, context => context.RenderItemsAsync());
+            shape = parent;
         }
 
-        for (var i = contexts.Count - 1; i >= 0; i--)
-        {
-            await shapeStep.DisplayedAsync(contexts[i]);
-        }
-
+        await renderer.RenderAsync(shape);
         await profiler.StopAsync();
 
         var json = profiler.ToJson();

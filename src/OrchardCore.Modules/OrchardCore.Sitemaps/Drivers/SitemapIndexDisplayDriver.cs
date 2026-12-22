@@ -13,9 +13,9 @@ internal sealed class SitemapIndexDisplayDriver : DisplayDriver<CreateSitemapInd
     public override IDisplayResult Edit(CreateSitemapIndexViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<CreateSitemapIndexViewModel>("SitemapIndexGeneral_Edit", m => Populate(model, m))
+            View("SitemapIndexGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<CreateSitemapIndexViewModel>("SitemapIndexSitemaps_Edit", m => Populate(model, m))
+            View("SitemapIndexSitemaps_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(SitemapsLocalizationSources.Sitemaps, "20")));
     }
 
@@ -34,13 +34,5 @@ internal sealed class SitemapIndexDisplayDriver : DisplayDriver<CreateSitemapInd
     protected override void BuildPrefix(CreateSitemapIndexViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(CreateSitemapIndexViewModel source, CreateSitemapIndexViewModel model)
-    {
-        model.Name = source.Name;
-        model.Path = source.Path;
-        model.Enabled = source.Enabled;
-        model.ContainableSitemaps = source.ContainableSitemaps;
     }
 }

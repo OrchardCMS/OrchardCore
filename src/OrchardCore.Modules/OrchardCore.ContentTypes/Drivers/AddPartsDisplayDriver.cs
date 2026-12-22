@@ -11,7 +11,7 @@ internal sealed class AddPartsDisplayDriver : DisplayDriver<AddPartsViewModel>
 {
     public override IDisplayResult Edit(AddPartsViewModel model, BuildEditorContext context)
     {
-        return Initialize<AddPartsViewModel>("AddPartsSelection_Edit", m => Populate(model, m))
+        return View("AddPartsSelection_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(ContentTypesLocalizationSources.Parts, "10"));
     }
 
@@ -26,11 +26,5 @@ internal sealed class AddPartsDisplayDriver : DisplayDriver<AddPartsViewModel>
     protected override void BuildPrefix(AddPartsViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(AddPartsViewModel source, AddPartsViewModel model)
-    {
-        model.Type = source.Type;
-        model.PartSelections = source.PartSelections;
     }
 }

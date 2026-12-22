@@ -1,11 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.Environment.Extensions;
 using OrchardCore.Navigation;
-using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Navigation;
 
@@ -28,14 +23,24 @@ public class NavigationHelperTests
             Text = new LocalizedString(text, text),
         };
 
-    private static NavigationItemViewModel CreateItemShape(bool selected, int score = 0, int priority = 0) =>
-        new() { Selected = selected, Score = score, Priority = priority };
+    private static Shape CreateMenuShape() => new("Navigation", new NavigationViewModel());
+
+    private static Shape CreateItemShape(bool selected, int score = 0, int priority = 0) =>
+        new("NavigationItem", new NavigationItemViewModel { Selected = selected, Score = score, Priority = priority });
+
+    private static void AddItem(Shape parent, Shape item, string position)
+    {
+        item.GetModel<NavigationItemViewModel>().Parent = parent.Model as NavigationItemViewModel;
+        parent.Add(item, position);
+    }
+
+    private static bool IsSelected(Shape item) => item.GetModel<NavigationItemViewModel>().Selected;
 
     private static void InvokeMarkAsSelectedIfMatchesPath(
         MenuItem menuItem, NavigationItemViewModel shape, ViewContext viewContext) =>
         NavigationHelper.MarkAsSelectedIfMatchesPath(menuItem, shape, viewContext);
 
-    private static void InvokeApplySelection(IShape parentShape) =>
+    private static void InvokeApplySelection(Shape parentShape) =>
         NavigationHelper.ApplySelection(parentShape);
 
     #endregion
@@ -353,131 +358,108 @@ public class NavigationHelperTests
     // -----------------------------------------------------------------------
 
     [Fact]
-    public async Task ApplySelection_SingleSelectedItem_RemainsSelected()
+    public void ApplySelection_SingleSelectedItem_RemainsSelected()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
         var child = CreateItemShape(selected: true, score: 2);
-        await root.AddAsync(child, "");
+        AddItem(root, child, "");
 
         InvokeApplySelection(root);
 
-        Assert.True(child.Selected);
+        Assert.True(IsSelected(child));
     }
 
     [Fact]
-    public async Task ApplySelection_TwoSelectedItems_HigherScoreWins()
+    public void ApplySelection_TwoSelectedItems_HigherScoreWins()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
         var low = CreateItemShape(selected: true, score: 1);
         var high = CreateItemShape(selected: true, score: 3);
-        await root.AddAsync(low, "1");
-        await root.AddAsync(high, "2");
+        AddItem(root, low, "1");
+        AddItem(root, high, "2");
 
         InvokeApplySelection(root);
 
-        Assert.False(low.Selected);
-        Assert.True(high.Selected);
+        Assert.False(IsSelected(low));
+        Assert.True(IsSelected(high));
     }
 
     [Fact]
-    public async Task ApplySelection_EqualScore_HigherPriorityWins()
+    public void ApplySelection_EqualScore_HigherPriorityWins()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
         var lowPriority = CreateItemShape(selected: true, score: 2, priority: 0);
         var highPriority = CreateItemShape(selected: true, score: 2, priority: 10);
-        await root.AddAsync(lowPriority, "1");
-        await root.AddAsync(highPriority, "2");
+        AddItem(root, lowPriority, "1");
+        AddItem(root, highPriority, "2");
 
         InvokeApplySelection(root);
 
-        Assert.False(lowPriority.Selected);
-        Assert.True(highPriority.Selected);
+        Assert.False(IsSelected(lowPriority));
+        Assert.True(IsSelected(highPriority));
     }
 
     [Fact]
-    public async Task ApplySelection_SelectedLeaf_PropagatesSelectionToParent()
+    public void ApplySelection_SelectedLeaf_PropagatesSelectionToParent()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
         var parent = CreateItemShape(selected: false);
         var child = CreateItemShape(selected: true, score: 2);
-        child.Parent = parent;
-        parent.Parent = root;
-        await root.AddAsync(parent, "1");
-        await parent.AddAsync(child, "1");
+        AddItem(root, parent, "1");
+        AddItem(parent, child, "1");
 
         InvokeApplySelection(root);
 
-        Assert.True(child.Selected);
-        Assert.True(parent.Selected);
+        Assert.True(IsSelected(child));
+        Assert.True(IsSelected(parent));
     }
 
     [Fact]
-    public async Task ApplySelection_NoSelectedItems_NothingChanges()
+    public void ApplySelection_NoSelectedItems_NothingChanges()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
         var child1 = CreateItemShape(selected: false);
         var child2 = CreateItemShape(selected: false);
-        await root.AddAsync(child1, "1");
-        await root.AddAsync(child2, "2");
+        AddItem(root, child1, "1");
+        AddItem(root, child2, "2");
 
         InvokeApplySelection(root);
 
-        Assert.False(child1.Selected);
-        Assert.False(child2.Selected);
+        Assert.False(IsSelected(child1));
+        Assert.False(IsSelected(child2));
     }
 
     [Fact]
-    public async Task ApplySelection_DeepTree_OnlyHighestScoredLeafAndAncestorsSelected()
+    public void ApplySelection_DeepTree_OnlyHighestScoredLeafAndAncestorsSelected()
     {
-        var root = new NavigationItemViewModel();
+        var root = CreateMenuShape();
 
         var branch1 = CreateItemShape(selected: false);
         var leaf1 = CreateItemShape(selected: true, score: 2);    // /Admin match
-        leaf1.Parent = branch1;
-        branch1.Parent = root;
-        await root.AddAsync(branch1, "1");
-        await branch1.AddAsync(leaf1, "1");
+        AddItem(root, branch1, "1");
+        AddItem(branch1, leaf1, "1");
 
         var branch2 = CreateItemShape(selected: false);
         var leaf2 = CreateItemShape(selected: true, score: 5);   // /Admin/Contents match — wins
-        leaf2.Parent = branch2;
-        branch2.Parent = root;
-        await root.AddAsync(branch2, "2");
-        await branch2.AddAsync(leaf2, "1");
+        AddItem(root, branch2, "2");
+        AddItem(branch2, leaf2, "1");
 
         InvokeApplySelection(root);
 
-        Assert.False(leaf1.Selected);
-        Assert.False(branch1.Selected);
-        Assert.True(leaf2.Selected);
-        Assert.True(branch2.Selected);
+        Assert.False(IsSelected(leaf1));
+        Assert.False(IsSelected(branch1));
+        Assert.True(IsSelected(leaf2));
+        Assert.True(IsSelected(branch2));
     }
 
     // -----------------------------------------------------------------------
-    // PopulateMenuAsync — end-to-end integration
+    // PopulateMenu — end-to-end integration
     // -----------------------------------------------------------------------
-
-    private static IShapeFactory BuildShapeFactory()
-    {
-        IServiceCollection services = new ServiceCollection();
-        services.AddScoped<ILoggerFactory, NullLoggerFactory>();
-        services.AddScoped<IThemeManager, ThemeManager>();
-        services.AddScoped<IShapeFactory, DefaultShapeFactory>();
-        services.AddScoped<IExtensionManager, StubExtensionManager>();
-        services.AddScoped<IShapeTableManager, TestShapeTableManager>();
-        services.AddSingleton(new ShapeTable(
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)));
-
-        return services.BuildServiceProvider().GetRequiredService<IShapeFactory>();
-    }
 
     [Fact]
-    public async Task PopulateMenuAsync_SingleItem_CreatesMenuItemShape()
+    public void PopulateMenu_SingleItem_CreatesMenuItemShape()
     {
-        var shapeFactory = BuildShapeFactory();
-        var menu = new NavigationItemViewModel();
-        var parent = new NavigationItemViewModel();
+        var menu = CreateMenuShape();
         var viewContext = CreateViewContext("/Admin");
 
         var items = new[]
@@ -485,20 +467,17 @@ public class NavigationHelperTests
             CreateMenuItem("/Admin", "Dashboard"),
         };
 
-        await NavigationHelper.PopulateMenuAsync(shapeFactory, parent, menu, items, viewContext);
+        NavigationHelper.PopulateMenu(menu, items, viewContext);
 
-        Assert.Single(parent.Items);
-        var item = parent.Items[0] as NavigationItemViewModel;
-        Assert.NotNull(item);
-        Assert.Equal("Dashboard", item.Text.Value);
+        var item = Assert.Single(menu.Items);
+        Assert.Equal("NavigationItem", item.Type);
+        Assert.Equal("Dashboard", item.GetModel<NavigationItemViewModel>().Text.Value);
     }
 
     [Fact]
-    public async Task PopulateMenuAsync_ExactUrlMatch_MarksItemSelected()
+    public void PopulateMenu_ExactUrlMatch_MarksItemSelected()
     {
-        var shapeFactory = BuildShapeFactory();
-        var menu = new NavigationItemViewModel();
-        var parent = new NavigationItemViewModel();
+        var menu = CreateMenuShape();
         var viewContext = CreateViewContext("/Admin/Contents");
 
         var items = new[]
@@ -507,19 +486,17 @@ public class NavigationHelperTests
             CreateMenuItem("/Admin/Contents", "Contents"),
         };
 
-        await NavigationHelper.PopulateMenuAsync(shapeFactory, parent, menu, items, viewContext);
+        NavigationHelper.PopulateMenu(menu, items, viewContext);
 
-        var shapes = parent.Items.OfType<NavigationItemViewModel>().ToList();
-        Assert.False(shapes[0].Selected);
-        Assert.True(shapes[1].Selected);
+        var shapes = menu.Items;
+        Assert.False(IsSelected(shapes[0]));
+        Assert.True(IsSelected(shapes[1]));
     }
 
     [Fact]
-    public async Task PopulateMenuAsync_MultipleMatchingItems_OnlyHighestScoredIsSelected()
+    public void PopulateMenu_MultipleMatchingItems_OnlyHighestScoredIsSelected()
     {
-        var shapeFactory = BuildShapeFactory();
-        var menu = new NavigationItemViewModel();
-        var parent = new NavigationItemViewModel();
+        var menu = CreateMenuShape();
         var viewContext = CreateViewContext("/Admin/Contents");
 
         // Both match the request path, but /Admin/Contents is a more specific match.
@@ -529,22 +506,20 @@ public class NavigationHelperTests
             CreateMenuItem("/Admin/Contents", "Contents"),
         };
 
-        await NavigationHelper.PopulateMenuAsync(shapeFactory, parent, menu, items, viewContext);
+        NavigationHelper.PopulateMenu(menu, items, viewContext);
 
-        var shapes = parent.Items.OfType<NavigationItemViewModel>().ToList();
-        var adminShape = shapes.Single(s => s.Text.Value == "Admin");
-        var contentsShape = shapes.Single(s => s.Text.Value == "Contents");
+        var shapes = menu.Items;
+        var adminShape = shapes.Single(s => s.GetModel<NavigationItemViewModel>().Text.Value == "Admin");
+        var contentsShape = shapes.Single(s => s.GetModel<NavigationItemViewModel>().Text.Value == "Contents");
 
-        Assert.True(contentsShape.Selected);
-        Assert.False(adminShape.Selected);
+        Assert.True(IsSelected(contentsShape));
+        Assert.False(IsSelected(adminShape));
     }
 
     [Fact]
-    public async Task PopulateMenuAsync_NestedItems_BuildsHierarchy()
+    public void PopulateMenu_NestedItems_BuildsHierarchy()
     {
-        var shapeFactory = BuildShapeFactory();
-        var menu = new NavigationItemViewModel();
-        var parent = new NavigationItemViewModel();
+        var menu = CreateMenuShape();
         var viewContext = CreateViewContext("/Admin");
 
         var child = CreateMenuItem("/Admin/Sub", "Sub");
@@ -555,21 +530,18 @@ public class NavigationHelperTests
             Items = [child],
         };
 
-        await NavigationHelper.PopulateMenuAsync(shapeFactory, parent, menu, [root], viewContext);
+        NavigationHelper.PopulateMenu(menu, [root], viewContext);
 
-        var rootShape = parent.Items.OfType<NavigationItemViewModel>().Single();
-        Assert.Single(rootShape.Items);
-        var childShape = rootShape.Items[0] as NavigationItemViewModel;
-        Assert.NotNull(childShape);
-        Assert.Equal("Sub", childShape.Text.Value);
+        var rootShape = Assert.Single(menu.Items);
+        var childShape = Assert.Single(rootShape.Items);
+        Assert.Equal("Sub", childShape.GetModel<NavigationItemViewModel>().Text.Value);
+        Assert.Same(rootShape.Model, childShape.GetModel<NavigationItemViewModel>().Parent);
     }
 
     [Fact]
-    public async Task PopulateMenuAsync_SelectedChildItem_PropagatesSelectionToParent()
+    public void PopulateMenu_SelectedChildItem_PropagatesSelectionToParent()
     {
-        var shapeFactory = BuildShapeFactory();
-        var menu = new NavigationItemViewModel();
-        var parent = new NavigationItemViewModel();
+        var menu = CreateMenuShape();
         var viewContext = CreateViewContext("/Admin/Contents");
 
         var child = CreateMenuItem("/Admin/Contents", "Contents");
@@ -580,12 +552,12 @@ public class NavigationHelperTests
             Items = [child],
         };
 
-        await NavigationHelper.PopulateMenuAsync(shapeFactory, parent, menu, [rootItem], viewContext);
+        NavigationHelper.PopulateMenu(menu, [rootItem], viewContext);
 
-        var rootShape = parent.Items.OfType<NavigationItemViewModel>().Single();
-        var childShape = rootShape.Items.OfType<NavigationItemViewModel>().Single();
+        var rootShape = Assert.Single(menu.Items);
+        var childShape = Assert.Single(rootShape.Items);
 
-        Assert.True(childShape.Selected);
-        Assert.True(rootShape.Selected);
+        Assert.True(IsSelected(childShape));
+        Assert.True(IsSelected(rootShape));
     }
 }

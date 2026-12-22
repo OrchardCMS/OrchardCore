@@ -251,9 +251,9 @@ services.AddDisplayDriver<UserIndexOptions, SsnUsersAdminListDisplayDriver>();
 The shape name `UsersAdminFilters_Thumbnail__Ssn` resolves to a Razor view named `UsersAdminFilters-Ssn.Thumbnail.cshtml` placed under `Views/Items/`. Each card is automatically wrapped in a Bootstrap card and laid out in the responsive grid, so the template only supplies the card's inner content: a title with its capability icons on the first line, the filter token below it, and a short description.
 
 ```html
-@model ShapeViewModel<UserIndexOptions>
+@model UserIndexOptions
 @{
-    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "ssn");
+    var term = Model.FilterResult.FirstOrDefault(x => x.TermName == "ssn");
 }
 
 <div class="d-flex justify-content-between align-items-center gap-2">

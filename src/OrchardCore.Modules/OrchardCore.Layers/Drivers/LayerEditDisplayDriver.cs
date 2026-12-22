@@ -13,16 +13,18 @@ internal sealed class LayerEditDisplayDriver : DisplayDriver<LayerEditViewModel>
 {
     public override IDisplayResult Edit(LayerEditViewModel model, BuildEditorContext context)
     {
+        model.IsNew = context.IsNew;
+
         var results = new List<IDisplayResult>
         {
-            Initialize<LayerEditViewModel>("LayerGeneral_Edit", m => Populate(model, m, context.IsNew))
+            View("LayerGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
         };
 
         // The rules of an existing layer, with the button adding one: the shape of its rule, built by the controller.
         if (model.LayerRule is not null)
         {
-            results.Add(Initialize<LayerEditViewModel>("LayerRules_Edit", m => Populate(model, m, context.IsNew))
+            results.Add(View("LayerRules_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(LayersLocalizationSources.Rules, "20")));
         }
 
@@ -40,14 +42,5 @@ internal sealed class LayerEditDisplayDriver : DisplayDriver<LayerEditViewModel>
     protected override void BuildPrefix(LayerEditViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(LayerEditViewModel source, LayerEditViewModel model, bool isNew)
-    {
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.LayerRule = source.LayerRule;
-        model.Thumbnails = source.Thumbnails;
-        model.IsNew = isNew;
     }
 }

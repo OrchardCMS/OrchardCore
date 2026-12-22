@@ -1,4 +1,4 @@
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Tests.DisplayManagement.Zones;
 
@@ -10,17 +10,17 @@ public class ShapePositionOrderingTests
     /// registering shapes in arbitrary order).
     /// </summary>
     [Fact]
-    public async Task Items_RegardlessOfInsertionOrder_OrderByPosition()
+    public void Items_RegardlessOfInsertionOrder_OrderByPosition()
     {
         // Arrange - Add shapes in reverse order to prove insertion order doesn't matter.
-        var zone = new Shape();
-        var shape3 = new Shape { Position = "3" };
-        var shape1 = new Shape { Position = "1" };
-        var shape2 = new Shape { Position = "2" };
+        var zone = new Shape("Test");
+        var shape3 = new Shape("Test") { Position = "3" };
+        var shape1 = new Shape("Test") { Position = "1" };
+        var shape2 = new Shape("Test") { Position = "2" };
 
-        await zone.AddAsync(shape3, "3");
-        await zone.AddAsync(shape1, "1");
-        await zone.AddAsync(shape2, "2");
+        zone.Add(shape3, "3");
+        zone.Add(shape1, "1");
+        zone.Add(shape2, "2");
 
         // Act
         var items = zone.Items;
@@ -37,21 +37,21 @@ public class ShapePositionOrderingTests
     /// determines the final order, not the project/registration order.
     /// </summary>
     [Fact]
-    public async Task Items_NotByProjectRegistrationOrder_OrderByPosition()
+    public void Items_NotByProjectRegistrationOrder_OrderByPosition()
     {
         // Arrange
-        var zone = new Shape();
+        var zone = new Shape("Test");
 
         // Simulate Project A (registered first because alphabetically shorter name)
         // placing a shape at position 5.
-        var shapeFromProjectA = new Shape();
-        shapeFromProjectA.Metadata.Name = "ProjectA_Shape";
-        await zone.AddAsync(shapeFromProjectA, "5");
+        var shapeFromProjectA = new Shape("Test");
+        shapeFromProjectA.Name = "ProjectA_Shape";
+        zone.Add(shapeFromProjectA, "5");
 
         // Simulate Project B (registered second) placing a shape at position 2.
-        var shapeFromProjectB = new Shape();
-        shapeFromProjectB.Metadata.Name = "ProjectB_Shape";
-        await zone.AddAsync(shapeFromProjectB, "2");
+        var shapeFromProjectB = new Shape("Test");
+        shapeFromProjectB.Name = "ProjectB_Shape";
+        zone.Add(shapeFromProjectB, "2");
 
         // Act
         var items = zone.Items;
@@ -68,23 +68,23 @@ public class ShapePositionOrderingTests
     /// are sorted purely by their position value.
     /// </summary>
     [Fact]
-    public async Task Items_ByPositionOnly_OrderMultipleModuleShapes()
+    public void Items_ByPositionOnly_OrderMultipleModuleShapes()
     {
         // Arrange - Simulate 5 different modules adding shapes in arbitrary order.
-        var zone = new Shape();
-        var moduleE = new Shape { Position = "1" };
-        var moduleA = new Shape { Position = "5" };
-        var moduleC = new Shape { Position = "3" };
-        var moduleB = new Shape { Position = "2" };
-        var moduleD = new Shape { Position = "4" };
+        var zone = new Shape("Test");
+        var moduleE = new Shape("Test") { Position = "1" };
+        var moduleA = new Shape("Test") { Position = "5" };
+        var moduleC = new Shape("Test") { Position = "3" };
+        var moduleB = new Shape("Test") { Position = "2" };
+        var moduleD = new Shape("Test") { Position = "4" };
 
         // Add in "alphabetical module name" order (A, B, C, D, E)
         // but positions are scrambled.
-        await zone.AddAsync(moduleA, "5");
-        await zone.AddAsync(moduleB, "2");
-        await zone.AddAsync(moduleC, "3");
-        await zone.AddAsync(moduleD, "4");
-        await zone.AddAsync(moduleE, "1");
+        zone.Add(moduleA, "5");
+        zone.Add(moduleB, "2");
+        zone.Add(moduleC, "3");
+        zone.Add(moduleD, "4");
+        zone.Add(moduleE, "1");
 
         // Act
         var items = zone.Items;
@@ -102,17 +102,17 @@ public class ShapePositionOrderingTests
     /// and "after" comes after all numbered positions.
     /// </summary>
     [Fact]
-    public async Task Items_AfterBeLast_BeforeBeFirst()
+    public void Items_AfterBeLast_BeforeBeFirst()
     {
         // Arrange
-        var zone = new Shape();
-        var afterShape = new Shape();
-        var middleShape = new Shape();
-        var beforeShape = new Shape();
+        var zone = new Shape("Test");
+        var afterShape = new Shape("Test");
+        var middleShape = new Shape("Test");
+        var beforeShape = new Shape("Test");
 
-        await zone.AddAsync(afterShape, "after");
-        await zone.AddAsync(middleShape, "5");
-        await zone.AddAsync(beforeShape, "before");
+        zone.Add(afterShape, "after");
+        zone.Add(middleShape, "5");
+        zone.Add(beforeShape, "before");
 
         // Act
         var items = zone.Items;
@@ -127,27 +127,27 @@ public class ShapePositionOrderingTests
     /// Proves the full ordering: before &lt; 0 &lt; 1 &lt; 2 &lt; ... &lt; after.
     /// </summary>
     [Fact]
-    public async Task Items_BeforeNumbersAfter_OrderCorrectly()
+    public void Items_BeforeNumbersAfter_OrderCorrectly()
     {
         // Arrange
-        var zone = new Shape();
+        var zone = new Shape("Test");
         var shapes = new Dictionary<string, Shape>
         {
-            ["after"] = new Shape(),
-            ["2"] = new Shape(),
-            ["before"] = new Shape(),
-            ["0"] = new Shape(),
-            ["1"] = new Shape(),
-            ["10"] = new Shape(),
+            ["after"] = new Shape("Test"),
+            ["2"] = new Shape("Test"),
+            ["before"] = new Shape("Test"),
+            ["0"] = new Shape("Test"),
+            ["1"] = new Shape("Test"),
+            ["10"] = new Shape("Test"),
         };
 
         // Add in random order.
-        await zone.AddAsync(shapes["after"], "after");
-        await zone.AddAsync(shapes["2"], "2");
-        await zone.AddAsync(shapes["before"], "before");
-        await zone.AddAsync(shapes["0"], "0");
-        await zone.AddAsync(shapes["1"], "1");
-        await zone.AddAsync(shapes["10"], "10");
+        zone.Add(shapes["after"], "after");
+        zone.Add(shapes["2"], "2");
+        zone.Add(shapes["before"], "before");
+        zone.Add(shapes["0"], "0");
+        zone.Add(shapes["1"], "1");
+        zone.Add(shapes["10"], "10");
 
         // Act
         var items = zone.Items;
@@ -165,17 +165,17 @@ public class ShapePositionOrderingTests
     /// Proves that a shape with no position (empty string) is treated as position "0".
     /// </summary>
     [Fact]
-    public async Task Items_EmptyPosition_IsTreatedAsZero()
+    public void Items_EmptyPosition_IsTreatedAsZero()
     {
         // Arrange
-        var zone = new Shape();
-        var shapeAtOne = new Shape();
-        var shapeNoPosition = new Shape();
-        var shapeAtTwo = new Shape();
+        var zone = new Shape("Test");
+        var shapeAtOne = new Shape("Test");
+        var shapeNoPosition = new Shape("Test");
+        var shapeAtTwo = new Shape("Test");
 
-        await zone.AddAsync(shapeAtTwo, "2");
-        await zone.AddAsync(shapeNoPosition, "");
-        await zone.AddAsync(shapeAtOne, "1");
+        zone.Add(shapeAtTwo, "2");
+        zone.Add(shapeNoPosition, "");
+        zone.Add(shapeAtOne, "1");
 
         // Act
         var items = zone.Items;
@@ -191,19 +191,19 @@ public class ShapePositionOrderingTests
     /// 12.5 should come after 12.4, and both after 11.
     /// </summary>
     [Fact]
-    public async Task Items_DotNotation_OrderCorrectly()
+    public void Items_DotNotation_OrderCorrectly()
     {
         // Arrange
-        var zone = new Shape();
-        var shape12_5 = new Shape();
-        var shape11 = new Shape();
-        var shape12_4 = new Shape();
-        var shape12 = new Shape();
+        var zone = new Shape("Test");
+        var shape12_5 = new Shape("Test");
+        var shape11 = new Shape("Test");
+        var shape12_4 = new Shape("Test");
+        var shape12 = new Shape("Test");
 
-        await zone.AddAsync(shape12_5, "12.5");
-        await zone.AddAsync(shape11, "11");
-        await zone.AddAsync(shape12_4, "12.4");
-        await zone.AddAsync(shape12, "12");
+        zone.Add(shape12_5, "12.5");
+        zone.Add(shape11, "11");
+        zone.Add(shape12_4, "12.4");
+        zone.Add(shape12, "12");
 
         // Act
         var items = zone.Items;
@@ -219,24 +219,24 @@ public class ShapePositionOrderingTests
     /// Proves that sub-positions work: 1 &lt; 1.1 &lt; 1.2 &lt; 1.10 &lt; 2.
     /// </summary>
     [Fact]
-    public async Task Items_SubPositions_OrderNumerically()
+    public void Items_SubPositions_OrderNumerically()
     {
         // Arrange
-        var zone = new Shape();
+        var zone = new Shape("Test");
         var shapes = new Dictionary<string, Shape>
         {
-            ["1.10"] = new Shape(),
-            ["2"] = new Shape(),
-            ["1"] = new Shape(),
-            ["1.2"] = new Shape(),
-            ["1.1"] = new Shape(),
+            ["1.10"] = new Shape("Test"),
+            ["2"] = new Shape("Test"),
+            ["1"] = new Shape("Test"),
+            ["1.2"] = new Shape("Test"),
+            ["1.1"] = new Shape("Test"),
         };
 
-        await zone.AddAsync(shapes["1.10"], "1.10");
-        await zone.AddAsync(shapes["2"], "2");
-        await zone.AddAsync(shapes["1"], "1");
-        await zone.AddAsync(shapes["1.2"], "1.2");
-        await zone.AddAsync(shapes["1.1"], "1.1");
+        zone.Add(shapes["1.10"], "1.10");
+        zone.Add(shapes["2"], "2");
+        zone.Add(shapes["1"], "1");
+        zone.Add(shapes["1.2"], "1.2");
+        zone.Add(shapes["1.1"], "1.1");
 
         // Act
         var items = zone.Items;
@@ -254,31 +254,31 @@ public class ShapePositionOrderingTests
     /// Proves the complete ordering model works end-to-end.
     /// </summary>
     [Fact]
-    public async Task Items_CompleteOrdering_WorksEndToEnd()
+    public void Items_CompleteOrdering_WorksEndToEnd()
     {
         // Arrange
-        var zone = new Shape();
+        var zone = new Shape("Test");
         var shapes = new Dictionary<string, Shape>
         {
-            ["after"] = new Shape(),
-            ["3.1"] = new Shape(),
-            ["before"] = new Shape(),
-            ["1"] = new Shape(),
-            [""] = new Shape(),      // empty = position 0
-            ["2.5"] = new Shape(),
-            ["2"] = new Shape(),
-            ["3"] = new Shape(),
+            ["after"] = new Shape("Test"),
+            ["3.1"] = new Shape("Test"),
+            ["before"] = new Shape("Test"),
+            ["1"] = new Shape("Test"),
+            [""] = new Shape("Test"),      // empty = position 0
+            ["2.5"] = new Shape("Test"),
+            ["2"] = new Shape("Test"),
+            ["3"] = new Shape("Test"),
         };
 
         // Add in deliberately scrambled order.
-        await zone.AddAsync(shapes["3.1"], "3.1");
-        await zone.AddAsync(shapes["after"], "after");
-        await zone.AddAsync(shapes["1"], "1");
-        await zone.AddAsync(shapes[""], "");
-        await zone.AddAsync(shapes["before"], "before");
-        await zone.AddAsync(shapes["2.5"], "2.5");
-        await zone.AddAsync(shapes["3"], "3");
-        await zone.AddAsync(shapes["2"], "2");
+        zone.Add(shapes["3.1"], "3.1");
+        zone.Add(shapes["after"], "after");
+        zone.Add(shapes["1"], "1");
+        zone.Add(shapes[""], "");
+        zone.Add(shapes["before"], "before");
+        zone.Add(shapes["2.5"], "2.5");
+        zone.Add(shapes["3"], "3");
+        zone.Add(shapes["2"], "2");
 
         // Act
         var items = zone.Items;
@@ -300,21 +300,21 @@ public class ShapePositionOrderingTests
     /// but the position itself is the primary sort key.
     /// </summary>
     [Fact]
-    public async Task Items_SamePosition_MaintainStableOrder()
+    public void Items_SamePosition_MaintainStableOrder()
     {
         // Arrange
-        var zone = new Shape();
-        var first = new Shape();
-        first.Metadata.Name = "First";
-        var second = new Shape();
-        second.Metadata.Name = "Second";
-        var third = new Shape();
-        third.Metadata.Name = "Third";
+        var zone = new Shape("Test");
+        var first = new Shape("Test");
+        first.Name = "First";
+        var second = new Shape("Test");
+        second.Name = "Second";
+        var third = new Shape("Test");
+        third.Name = "Third";
 
         // All at the same position.
-        await zone.AddAsync(first, "1");
-        await zone.AddAsync(second, "1");
-        await zone.AddAsync(third, "1");
+        zone.Add(first, "1");
+        zone.Add(second, "1");
+        zone.Add(third, "1");
 
         // Act
         var items = zone.Items;
@@ -330,19 +330,19 @@ public class ShapePositionOrderingTests
     /// Proves that deeply nested dot notation (e.g., 1.2.3) is supported.
     /// </summary>
     [Fact]
-    public async Task Items_DeepDotNotation_OrderCorrectly()
+    public void Items_DeepDotNotation_OrderCorrectly()
     {
         // Arrange
-        var zone = new Shape();
-        var shape1_2_3 = new Shape();
-        var shape1_2_1 = new Shape();
-        var shape1_1 = new Shape();
-        var shape1_2 = new Shape();
+        var zone = new Shape("Test");
+        var shape1_2_3 = new Shape("Test");
+        var shape1_2_1 = new Shape("Test");
+        var shape1_1 = new Shape("Test");
+        var shape1_2 = new Shape("Test");
 
-        await zone.AddAsync(shape1_2_3, "1.2.3");
-        await zone.AddAsync(shape1_2_1, "1.2.1");
-        await zone.AddAsync(shape1_1, "1.1");
-        await zone.AddAsync(shape1_2, "1.2");
+        zone.Add(shape1_2_3, "1.2.3");
+        zone.Add(shape1_2_1, "1.2.1");
+        zone.Add(shape1_1, "1.1");
+        zone.Add(shape1_2, "1.2");
 
         // Act
         var items = zone.Items;

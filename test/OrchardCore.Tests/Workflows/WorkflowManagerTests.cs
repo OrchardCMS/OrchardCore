@@ -752,7 +752,6 @@ public class WorkflowManagerTests
     {
         var services = new ServiceCollection();
         services.AddScoped(typeof(Resolver<>));
-        services.AddScoped(provider => new Mock<IShapeFactory>().Object);
         services.AddScoped(provider => new Mock<IViewLocalizer>().Object);
         services.AddScoped<IWorkflowExecutionContextHandler, DefaultWorkflowExecutionContextHandler>();
         services.AddScoped<IWorkflowExecutionContextHandler, CancelWorkflowMethodHandler>();
@@ -807,7 +806,6 @@ public class WorkflowManagerTests
     {
         var services = new ServiceCollection();
         services.AddScoped(typeof(Resolver<>));
-        services.AddScoped(provider => new Mock<IShapeFactory>().Object);
         services.AddScoped(provider => new Mock<IViewLocalizer>().Object);
         services.AddScoped<IWorkflowExecutionContextHandler, DefaultWorkflowExecutionContextHandler>();
 

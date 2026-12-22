@@ -8,13 +8,11 @@ using Microsoft.AspNetCore.Routing;
 using Moq;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.Layout;
-using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Modules;
 using OrchardCore.Secrets;
 using OrchardCore.Secrets.Filters;
+using OrchardCore.Secrets.ViewModels;
 using OrchardCore.Security;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Secrets;
@@ -38,16 +36,19 @@ public class SecretExpirationWarningFilterTests
             new SecretInfo { ExpiresUtc = s_now.AddDays(31) },
             new SecretInfo(),
         ]);
-        var layout = CreateLayout();
+        var layout = new Shape("Layout");
         var context = CreateContext(area, controller);
 
         await ExecuteAsync(manager, layout, context);
 
-        var warning = Assert.IsType<Shape>(Assert.Single(Assert.IsType<Shape>(layout.Zones["Messages"]).Items));
-        Assert.Equal("SecretsExpirationWarning", warning.Metadata.Type);
-        Assert.Equal(1, warning.Properties["ExpiredCount"]);
-        Assert.Equal(2, warning.Properties["ExpiringCount"]);
-        Assert.Equal(true, warning.Properties["ShowReviewLink"]);
+        var warning = Assert.Single(layout.GetZone("Messages").Items);
+        Assert.Equal("SecretsExpirationWarning", warning.Type);
+
+        var model = warning.GetModel<SecretsExpirationWarningViewModel>();
+        Assert.Equal(1, model.ExpiredCount);
+        Assert.Equal(2, model.ExpiringCount);
+        Assert.True(model.ShowReviewLink);
+
         manager.Verify(service => service.GetSecretInfosAsync(), Times.Once);
         manager.VerifyNoOtherCalls();
     }
@@ -62,11 +63,11 @@ public class SecretExpirationWarningFilterTests
         [
             new SecretInfo { ExpiresUtc = hasExpiration ? s_now.AddDays(30) : null },
         ]);
-        var layout = CreateLayout();
+        var layout = new Shape("Layout");
 
         await ExecuteAsync(manager, layout, CreateContext());
 
-        Assert.Empty(Assert.IsType<Shape>(layout.Zones["Messages"]).Items);
+        Assert.False(layout.HasZone("Messages"));
     }
 
     [Theory]
@@ -80,7 +81,7 @@ public class SecretExpirationWarningFilterTests
     public async Task IneligibleRequest_DoesNotReadSecretMetadata(string request)
     {
         var manager = new Mock<ISecretManager>(MockBehavior.Strict);
-        var layout = CreateLayout();
+        var layout = new Shape("Layout");
         var context = CreateContext();
         if (request == "frontend")
         {
@@ -110,15 +111,8 @@ public class SecretExpirationWarningFilterTests
 
         await ExecuteAsync(manager, layout, context, authorized: request != "unauthorized");
 
-        Assert.Empty(Assert.IsType<Shape>(layout.Zones["Messages"]).Items);
+        Assert.False(layout.HasZone("Messages"));
         manager.VerifyNoOtherCalls();
-    }
-
-    private static ZoneHolding CreateLayout()
-    {
-        var layout = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
-        layout.Zones["Messages"] = new Shape();
-        return layout;
     }
 
     private static ResultExecutingContext CreateContext(string area = "OrchardCore.Admin", string controller = "Admin", string action = "Index")
@@ -142,7 +136,7 @@ public class SecretExpirationWarningFilterTests
 
     private static async Task ExecuteAsync(
         Mock<ISecretManager> manager,
-        ZoneHolding layout,
+        Shape layout,
         ResultExecutingContext context,
         bool authorized = true)
     {
@@ -157,26 +151,12 @@ public class SecretExpirationWarningFilterTests
         var clock = new Mock<IClock>();
         clock.SetupGet(service => service.UtcNow).Returns(s_now);
         var accessor = new Mock<ILayoutAccessor>();
-        accessor.Setup(service => service.GetLayoutAsync()).ReturnsAsync(layout);
-        var factory = new Mock<IShapeFactory>();
-        factory.Setup(service => service.CreateAsync(
-            It.IsAny<string>(),
-            It.IsAny<Func<ValueTask<IShape>>>(),
-            It.IsAny<Action<ShapeCreatingContext>>(),
-            It.IsAny<Action<ShapeCreatedContext>>()))
-            .Returns<string, Func<ValueTask<IShape>>, Action<ShapeCreatingContext>, Action<ShapeCreatedContext>>(
-                async (type, create, creating, created) =>
-                {
-                    var shape = await create();
-                    shape.Metadata.Type = type;
-                    return shape;
-                });
+        accessor.SetupGet(service => service.Layout).Returns(layout);
         var filter = new SecretExpirationWarningFilter(
             manager.Object,
             authorization.Object,
             clock.Object,
-            accessor.Object,
-            factory.Object);
+            accessor.Object);
         var nextCalls = 0;
 
         await filter.OnResultExecutionAsync(context, () =>

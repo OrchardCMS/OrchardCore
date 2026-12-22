@@ -14,9 +14,9 @@ internal sealed class EditRemoteInstanceDisplayDriver : DisplayDriver<EditRemote
     public override IDisplayResult Edit(EditRemoteInstanceViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<EditRemoteInstanceViewModel>("RemoteInstanceGeneral_Edit", m => Populate(model, m))
+            View("RemoteInstanceGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<EditRemoteInstanceViewModel>("RemoteInstanceCredentials_Edit", m => Populate(model, m))
+            View("RemoteInstanceCredentials_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(DeploymentRemoteLocalizationSources.Credentials, "20")));
     }
 
@@ -31,14 +31,5 @@ internal sealed class EditRemoteInstanceDisplayDriver : DisplayDriver<EditRemote
     protected override void BuildPrefix(EditRemoteInstanceViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(EditRemoteInstanceViewModel source, EditRemoteInstanceViewModel model)
-    {
-        model.Id = source.Id;
-        model.Name = source.Name;
-        model.Url = source.Url;
-        model.ClientName = source.ClientName;
-        model.ApiKey = source.ApiKey;
     }
 }

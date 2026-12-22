@@ -10,8 +10,6 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Email;
 using OrchardCore.Environment.Options;
 using OrchardCore.Environment.Shell;
@@ -139,7 +137,7 @@ public class SettingsAuthorizationTests
     [Fact]
     public async Task Index_AuthorizedSpecializedEditor_ReturnsView()
     {
-        var shape = await CreateEditorShapeAsync(hasEditorContent: true);
+        var shape = CreateEditorShape(hasEditorContent: true);
         var displayManager = new Mock<IDisplayManager<ISite>>();
         displayManager
             .Setup(x => x.BuildEditorAsync(
@@ -162,7 +160,7 @@ public class SettingsAuthorizationTests
     [Fact]
     public async Task IndexPost_NoAuthorizedEditorContent_DoesNotSave()
     {
-        var shape = await CreateEditorShapeAsync(hasEditorContent: false);
+        var shape = CreateEditorShape(hasEditorContent: false);
         var displayManager = new Mock<IDisplayManager<ISite>>();
         displayManager
             .Setup(x => x.UpdateEditorAsync(
@@ -247,10 +245,10 @@ public class SettingsAuthorizationTests
     }
 
     private static BuildEditorContext CreateBuildEditorContext(string groupId)
-        => new(new Shape(), groupId, false, string.Empty, null, null, null);
+        => new(new Shape("Test"), groupId, false, string.Empty, null, null);
 
     private static UpdateEditorContext CreateUpdateEditorContext(string groupId)
-        => new(new Shape(), groupId, false, string.Empty, null, null, null);
+        => new(new Shape("Test"), groupId, false, string.Empty, null, null);
 
     private static Mock<ISiteService> CreateSiteService()
     {
@@ -285,18 +283,14 @@ public class SettingsAuthorizationTests
                 },
             };
 
-    private static async Task<IShape> CreateEditorShapeAsync(bool hasEditorContent)
+    private static Shape CreateEditorShape(bool hasEditorContent)
     {
-        var shape = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
-        var actions = new Shape();
-        await actions.AddAsync(new Shape());
-        shape.Properties["Actions"] = actions;
+        var shape = new Shape("ISite_Edit");
+        shape.GetOrAddZone("Actions").Add(new Shape("Test"));
 
         if (hasEditorContent)
         {
-            var content = new Shape();
-            await content.AddAsync(new Shape());
-            shape.Properties["Content"] = content;
+            shape.GetOrAddZone("Content").Add(new Shape("Test"));
         }
 
         return shape;

@@ -1,5 +1,6 @@
 using Fluid;
 using Fluid.Values;
+using Microsoft.AspNetCore.Html;
 
 namespace OrchardCore.DisplayManagement.Liquid;
 
@@ -124,5 +125,7 @@ internal sealed class ShapeAccessor : MemberAccessor
         public IReadOnlyList<string> Alternates => _shape.Alternates;
 
         public IReadOnlyList<string> Wrappers => _shape.Wrappers;
+
+        public IHtmlContent ChildContent => _shape.ChildContent;
     }
 }

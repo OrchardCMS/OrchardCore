@@ -227,6 +227,8 @@ Field used to display a link.
 === "Razor"
 
 ```html
+@model OrchardCore.ContentFields.ViewModels.DisplayLinkFieldViewModel
+
 <a href="@Model.Url" target="@Model.Target">@Model.Text</a>
 ```
 

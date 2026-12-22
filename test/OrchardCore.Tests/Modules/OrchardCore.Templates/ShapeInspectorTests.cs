@@ -1,6 +1,6 @@
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Templates.Services;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Templates;
 
@@ -10,14 +10,13 @@ public class ShapeInspectorTests
     public async Task Stop_RenderedShapes_ListsEachShapeBeforeItsChildrenWithAlternates()
     {
         var inspector = new ShapeInspector();
-        var content = CreateContext("Content", "Detail", "Content__BlogPost", "Content__Alias__about");
-        var field = CreateContext("TextField", "Detail", "TextField_Detail", "BlogPost__TextField");
+        using var renderer = CreateRenderer(inspector);
+
+        var content = new Shape("Content") { Alternates = ["Content__BlogPost", "Content__Alias__about"] };
+        content.Add(new Shape("TextField") { Alternates = ["TextField_Detail", "BlogPost__TextField"] });
 
         inspector.Start();
-        await inspector.DisplayingAsync(content);
-        await inspector.DisplayingAsync(field);
-        await inspector.DisplayingFinalizedAsync(field);
-        await inspector.DisplayingFinalizedAsync(content);
+        await renderer.RenderAsync(content);
         var shapes = inspector.Stop();
 
         Assert.Collection(
@@ -37,24 +36,23 @@ public class ShapeInspectorTests
     }
 
     [Fact]
-    public async Task DisplayingAsync_NotStarted_RecordsNothing()
+    public async Task RenderAsync_NotStarted_RecordsNothing()
     {
         var inspector = new ShapeInspector();
-        var context = CreateContext("Content", "Detail");
+        using var renderer = CreateRenderer(inspector);
 
-        await inspector.DisplayingAsync(context);
-        await inspector.DisplayingFinalizedAsync(context);
+        await renderer.RenderAsync(new Shape("Content"));
 
         Assert.Empty(inspector.Stop());
     }
 
-    private static ShapeDisplayContext CreateContext(string type, string displayType, params string[] alternates)
+    private static TestShapeRenderer CreateRenderer(ShapeInspector inspector)
     {
-        var shape = new Shape();
-        shape.Metadata.Type = type;
-        shape.Metadata.DisplayType = displayType;
-        shape.Metadata.Alternates.AddRange(alternates);
+        var renderer = new TestShapeRenderer();
+        renderer.AddTemplate("Content", context => context.RenderItemsAsync());
+        renderer.AddTemplate("TextField", "text");
+        renderer.AddFilter(inspector);
 
-        return new ShapeDisplayContext { Shape = shape };
+        return renderer;
     }
 }

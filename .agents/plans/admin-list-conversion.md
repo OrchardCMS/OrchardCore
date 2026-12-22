@@ -116,7 +116,7 @@ takes a line under them, the way the `summary` of the List layout stacks below `
    > `Models/` when only a view model exists. Missing templates surface as
    > `InvalidOperationException: The shape type '...' is not found for the theme 'TheAdmin'`.
 2. **Row template** — `{Entity}.SummaryAdmin.cshtml` renders zones only. The actions zone uses
-   `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`.
+   `@await DisplayAsync(Shape.CreateAdminListActions())`.
 3. **Columns** — declare a stable list `name` and its columns in the rendering view. Extend them with `IAdminListColumnsProvider`. Do not add a name constant for a single module use.
 4. **Controller** — build the row shapes, then create the list with
    `new AdminListContext<ModelType> { Source = items, Pager = pager, ... }`.

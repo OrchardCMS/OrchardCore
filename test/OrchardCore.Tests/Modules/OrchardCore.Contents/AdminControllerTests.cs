@@ -1,9 +1,10 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Localization;
-using OrchardCore.Localization;
 using Microsoft.Extensions.Options;
 using Moq;
 using OrchardCore.Admin;
@@ -16,9 +17,9 @@ using OrchardCore.Contents.Controllers;
 using OrchardCore.Contents.Services;
 using OrchardCore.Contents.ViewModels;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using YesSql;
 using YesSql.Filters.Query;
@@ -39,7 +40,6 @@ public class AdminControllerTests
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
             Options.Create(new PagerOptions()),
-            Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
             options,
@@ -64,7 +64,6 @@ public class AdminControllerTests
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
             Options.Create(new PagerOptions()),
-            Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
             options,
@@ -89,7 +88,6 @@ public class AdminControllerTests
 
         await Assert.ThrowsAsync<QueryReachedException>(() => controller.List(
             Options.Create(new PagerOptions()),
-            Mock.Of<IShapeFactory>(),
             queryService.Object,
             filterResult,
             options,
@@ -114,11 +112,11 @@ public class AdminControllerTests
     {
         var query = CreateQuery(contentItemsCount);
 
-        var (options, pagerShape) = await ListAsync(query, new PagerOptions { PageSize = 10, MaxPagedCount = 1000 }, page);
+        var (options, pager) = await ListAsync(query, new PagerOptions { PageSize = 10, MaxPagedCount = 1000 }, page);
 
         Assert.Equal(contentItemsCount, options.ContentItemsCount);
         Assert.Equal(expectedTotalItemCount, options.TotalItemCount);
-        Assert.Equal(expectedTotalItemCount, pagerShape.Properties["TotalItemCount"]);
+        Assert.Equal(expectedTotalItemCount, pager.TotalItemCount);
         query.Verify(value => value.CountAsync(It.IsAny<CancellationToken>()), Times.Never());
     }
 
@@ -130,30 +128,30 @@ public class AdminControllerTests
             .Setup(value => value.CountAsync(It.IsAny<CancellationToken>()))
             .ReturnsAsync(25);
 
-        var (options, pagerShape) = await ListAsync(query, new PagerOptions { PageSize = 10 }, 1);
+        var (options, pager) = await ListAsync(query, new PagerOptions { PageSize = 10 }, 1);
 
         Assert.Equal(25, options.TotalItemCount);
-        Assert.Equal(25, pagerShape.Properties["TotalItemCount"]);
+        Assert.Equal(25, pager.TotalItemCount);
     }
 
-    private static async Task<(ContentOptionsViewModel Options, IShape PagerShape)> ListAsync(Mock<IQuery<ContentItem>> query, PagerOptions pagerOptions, int page)
+    private static async Task<(ContentOptionsViewModel Options, PagerViewModel Pager)> ListAsync(Mock<IQuery<ContentItem>> query, PagerOptions pagerOptions, int page)
     {
         var (controller, queryService) = CreateController();
         var options = new ContentOptionsViewModel();
-        var shapeFactory = new TestShapeFactory();
         queryService
             .Setup(service => service.QueryAsync(options, controller))
             .ReturnsAsync(query.Object);
 
-        await Assert.ThrowsAsync<HeaderReachedException>(() => controller.List(
+        var result = await controller.List(
             Options.Create(pagerOptions),
-            shapeFactory,
             queryService.Object,
             CreateFilterResult(),
             options,
-            new PagerParameters { Page = page }));
+            new PagerParameters { Page = page });
 
-        return (options, shapeFactory.Shape);
+        var list = Assert.IsType<Shape>(Assert.IsType<ViewResult>(result).Model).GetModel<ListContentsViewModel>();
+
+        return (options, list.Pager.GetModel<PagerViewModel>());
     }
 
     private static Mock<IQuery<ContentItem>> CreateQuery(int contentItemsCount)
@@ -224,7 +222,7 @@ public class AdminControllerTests
                 It.IsAny<bool>(),
                 It.IsAny<string>(),
                 It.IsAny<string>()))
-            .ThrowsAsync(new HeaderReachedException());
+            .ReturnsAsync(new Shape("ContentOptionsViewModel_Edit"));
 
         var controller = new AdminController(
             authorizationService.Object,
@@ -247,6 +245,7 @@ public class AdminControllerTests
                         "Test")),
                 },
             },
+            TempData = Mock.Of<ITempDataDictionary>(),
         };
 
         return (controller, new Mock<IContentsAdminListQueryService>());
@@ -261,23 +260,4 @@ public class AdminControllerTests
     }
 
     private sealed class QueryReachedException : Exception;
-
-    private sealed class HeaderReachedException : Exception;
-
-    private sealed class TestShapeFactory : IShapeFactory
-    {
-        public dynamic New => throw new NotSupportedException();
-
-        public IShape Shape { get; private set; }
-
-        public async ValueTask<IShape> CreateAsync(
-            string shapeType, Func<ValueTask<IShape>> shapeFactory,
-            Action<ShapeCreatingContext> creating, Action<ShapeCreatedContext> created)
-        {
-            Shape = await shapeFactory();
-            created?.Invoke(new ShapeCreatedContext { Shape = Shape });
-
-            return Shape;
-        }
-    }
 }

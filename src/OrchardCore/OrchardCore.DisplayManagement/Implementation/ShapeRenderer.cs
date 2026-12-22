@@ -205,6 +205,16 @@ public sealed class ShapeRenderer : IShapeRenderer, IDisposable
             : binding.RenderAsync(new ShapeRenderContext(this, shape, output, ShapeRenderContext.TemplateIndex));
     }
 
+    internal async ValueTask CaptureChildContentAsync(Shape shape, int index)
+    {
+        var writer = CreateBuffer();
+
+        await RenderTemplateAsync(shape, writer, index);
+
+        // It is set afterwards, as the wrapped template can be another wrapper.
+        shape.ChildContent = writer;
+    }
+
     private ValueTask DisplayingAsync(Shape shape)
     {
         var descriptor = _shapeTable.GetDescriptor(shape.Type);

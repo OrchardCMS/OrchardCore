@@ -60,7 +60,7 @@ public class FacebookPluginPartSecurityTests
             new HttpContextAccessor { HttpContext = new DefaultHttpContext { User = user } },
             localizer.Object);
         var part = new FacebookPluginPart { Liquid = "{{ original }}" };
-        var editorContext = new UpdateEditorContext(null, null, false, string.Empty, null, null, updater.Object);
+        var editorContext = new UpdateEditorContext(null, null, false, string.Empty, null, updater.Object);
         var context = new UpdatePartEditorContext(null, editorContext);
 
         var result = await driver.UpdateAsync(part, context);

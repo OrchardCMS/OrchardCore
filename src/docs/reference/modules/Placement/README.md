@@ -490,10 +490,10 @@ This produces a row with a 3/12 width column (FieldA) and a 9/12 width column (F
 
 In the following example we place a dynamic part (part without driver, i.e. created in json) `GalleryPart` in a zone called `MyGalleryZone`. When displaying that part inside Content template we would execute:
 
-=== Content-Product.Detail.html
+=== Content-Product.cshtml
 
-``` html
-@await DisplayAsync(Model.MyGalleryZone)
+``` cshtml
+@await DisplayZoneAsync("MyGalleryZone")
 ```
 
 Dynamic parts use `ContentPart` shape for detail display with differentiator of Part name, so the placement file would look like this:
@@ -513,10 +513,10 @@ This setup would then show your template (e.g. `GalleryPart.cshtml` or `GalleryP
 
 If we would like to show the same part in a summary display content template (or any other that isn't `Detail` display type):
 
-=== Content-Product.Summary.html
+=== Content-Product.Summary.cshtml
 
-``` html
-@await DisplayAsync(Model.MyGalleryZone)
+``` cshtml
+@await DisplayZoneAsync("MyGalleryZone")
 ```
 
 Our placement would look like this (note the `_Summary` suffix to ContentPart name; change your suffix accordingly):

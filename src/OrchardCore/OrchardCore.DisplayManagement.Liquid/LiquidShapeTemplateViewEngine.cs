@@ -54,6 +54,8 @@ public class LiquidShapeTemplateViewEngine : IShapeTemplateViewEngine
         var view = s_views.GetOrAdd(relativePath, static path => new LiquidShapeTemplateView('/' + path));
         var template = await LiquidViewTemplate.GetTemplateAsync(view.TemplatePath, _serviceProvider);
 
+        await context.CaptureChildContentAsync();
+
         var previousViewContext = _viewContextAccessor.ViewContext;
 
         // It is null outside of a view, for instance when an endpoint renders a shape.

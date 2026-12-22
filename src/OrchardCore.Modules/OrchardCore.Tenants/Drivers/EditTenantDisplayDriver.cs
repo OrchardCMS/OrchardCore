@@ -12,26 +12,26 @@ internal sealed class EditTenantDisplayDriver : DisplayDriver<EditTenantViewMode
 {
     public override IDisplayResult Edit(EditTenantViewModel model, BuildEditorContext context)
     {
-        var isNew = context.IsNew;
+        model.IsNewTenant = context.IsNew;
 
         var results = new List<IDisplayResult>
         {
-            Initialize<EditTenantViewModel>("TenantGeneral_Edit", m => Populate(model, m, isNew))
+            View("TenantGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<EditTenantViewModel>("TenantUrl_Edit", m => Populate(model, m, isNew))
+            View("TenantUrl_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(TenantsLocalizationSources.Url, "20")),
         };
 
         // The setup presets of an existing tenant can only be changed until it is set up.
-        if (isNew || model.Recipes is not null)
+        if (context.IsNew || model.Recipes is not null)
         {
-            results.Add(Initialize<EditTenantViewModel>("TenantSetup_Edit", m => Populate(model, m, isNew))
+            results.Add(View("TenantSetup_Edit", model)
                 .Location(l => l.Zone("Content", "3").Card(TenantsLocalizationSources.SetupPresets, "30")));
         }
 
         if (model.FeatureProfilesItems?.Count > 0)
         {
-            results.Add(Initialize<EditTenantViewModel>("TenantFeatures_Edit", m => Populate(model, m, isNew))
+            results.Add(View("TenantFeatures_Edit", model)
                 .Location(l => l.Zone("Content", "4").Card(TenantsLocalizationSources.Features, "40")));
         }
 
@@ -60,31 +60,5 @@ internal sealed class EditTenantDisplayDriver : DisplayDriver<EditTenantViewMode
     protected override void BuildPrefix(EditTenantViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(EditTenantViewModel source, EditTenantViewModel model, bool isNew)
-    {
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.Category = source.Category;
-        model.DatabaseProvider = source.DatabaseProvider;
-        model.RequestUrlPrefix = source.RequestUrlPrefix;
-        model.RequestUrlHost = source.RequestUrlHost;
-        model.ConnectionString = source.ConnectionString;
-        model.TablePrefix = source.TablePrefix;
-        model.Schema = source.Schema;
-        model.RecipeName = source.RecipeName;
-        model.FeatureProfiles = source.FeatureProfiles;
-        model.IsNewTenant = isNew;
-        model.FeatureProfilesItems = source.FeatureProfilesItems;
-        model.Recipes = source.Recipes;
-        model.CanEditDatabasePresets = source.CanEditDatabasePresets;
-        model.DatabaseConfigurationPreset = source.DatabaseConfigurationPreset;
-        model.DatabaseProviderPreset = source.DatabaseProviderPreset;
-        model.RequireTablePrefix = source.RequireTablePrefix;
-        model.HasTablePrefixPattern = source.HasTablePrefixPattern;
-        model.ResolvedTablePrefix = source.ResolvedTablePrefix;
-        model.HasSchemaPattern = source.HasSchemaPattern;
-        model.ResolvedSchema = source.ResolvedSchema;
     }
 }

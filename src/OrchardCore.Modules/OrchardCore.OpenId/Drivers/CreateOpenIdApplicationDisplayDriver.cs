@@ -13,19 +13,19 @@ internal sealed class CreateOpenIdApplicationDisplayDriver : DisplayDriver<Creat
     public override IDisplayResult Edit(CreateOpenIdApplicationViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<CreateOpenIdApplicationViewModel>("CreateOpenIdApplicationGeneral_Edit", m => Populate(model, m))
+            View("CreateOpenIdApplicationGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<CreateOpenIdApplicationViewModel>("CreateOpenIdApplicationFlows_Edit", m => Populate(model, m))
+            View("CreateOpenIdApplicationFlows_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(OpenIdLocalizationSources.Flows, "20")),
 
             // The scripts of the page show the redirect settings when a flow uses them.
-            Initialize<CreateOpenIdApplicationViewModel>("CreateOpenIdApplicationAuthorization_Edit", m => Populate(model, m))
+            View("CreateOpenIdApplicationAuthorization_Edit", model)
                 .Location(l => l.Zone("Content", "3").Card(OpenIdLocalizationSources.Authorization, "30")),
-            Initialize<CreateOpenIdApplicationViewModel>("CreateOpenIdApplicationScopes_Edit", m => Populate(model, m))
+            View("CreateOpenIdApplicationScopes_Edit", model)
                 .Location(l => l.Zone("Content", "4").Card(OpenIdLocalizationSources.AllowedScopes, "40")),
 
             // The scripts of the page show the roles when the client credentials flow is allowed.
-            Initialize<CreateOpenIdApplicationViewModel>("CreateOpenIdApplicationRoles_Edit", m => Populate(model, m))
+            View("CreateOpenIdApplicationRoles_Edit", model)
                 .Location(l => l.Zone("Content", "5").Card(OpenIdLocalizationSources.ClientCredentialsRoles, "50")));
     }
 
@@ -58,29 +58,5 @@ internal sealed class CreateOpenIdApplicationDisplayDriver : DisplayDriver<Creat
     protected override void BuildPrefix(CreateOpenIdApplicationViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(CreateOpenIdApplicationViewModel source, CreateOpenIdApplicationViewModel model)
-    {
-        model.ClientId = source.ClientId;
-        model.DisplayName = source.DisplayName;
-        model.RedirectUris = source.RedirectUris;
-        model.PostLogoutRedirectUris = source.PostLogoutRedirectUris;
-        model.Type = source.Type;
-        model.ConsentType = source.ConsentType;
-        model.ClientSecret = source.ClientSecret;
-        model.RoleEntries.AddRange(source.RoleEntries);
-        model.ScopeEntries.AddRange(source.ScopeEntries);
-        model.AllowPasswordFlow = source.AllowPasswordFlow;
-        model.AllowClientCredentialsFlow = source.AllowClientCredentialsFlow;
-        model.AllowAuthorizationCodeFlow = source.AllowAuthorizationCodeFlow;
-        model.AllowRefreshTokenFlow = source.AllowRefreshTokenFlow;
-        model.AllowHybridFlow = source.AllowHybridFlow;
-        model.AllowImplicitFlow = source.AllowImplicitFlow;
-        model.AllowLogoutEndpoint = source.AllowLogoutEndpoint;
-        model.AllowIntrospectionEndpoint = source.AllowIntrospectionEndpoint;
-        model.AllowRevocationEndpoint = source.AllowRevocationEndpoint;
-        model.RequireProofKeyForCodeExchange = source.RequireProofKeyForCodeExchange;
-        model.RequirePushedAuthorizationRequests = source.RequirePushedAuthorizationRequests;
     }
 }

@@ -16,7 +16,9 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.Contents.AdminNodes;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Implementation;
+using OrchardCore.DisplayManagement.Razor;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Features.Models;
@@ -46,11 +48,12 @@ public class LocalizedViewEncodingTests
         using var context = new SiteContext();
         await context.InitializeAsync();
 
-        var model = new Shape();
-        model.Properties["ContentItem"] = new ContentItem { Author = "admin" };
-        model.Metadata.DisplayType = OrchardCoreConstants.DisplayType.SummaryAdmin;
+        var shape = new Shape("ContentsMeta_SummaryAdmin", new ContentItemViewModel(new ContentItem { Author = "admin" }))
+        {
+            DisplayType = OrchardCoreConstants.DisplayType.SummaryAdmin,
+        };
 
-        var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsMeta_SummaryAdmin", model, "Author", translation);
+        var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsMeta_SummaryAdmin", shape, "Author", translation);
         using var document = new HtmlParser().ParseDocument(html);
 
         var tooltip = Assert.Single(document.QuerySelectorAll("[data-bs-toggle='tooltip']"));
@@ -117,11 +120,11 @@ public class LocalizedViewEncodingTests
         using var context = new SiteContext();
         await context.InitializeAsync();
 
-        var model = new ShapeViewModel<RateLimitPolicy>(new RateLimitPolicy
+        var model = new RateLimitPolicy
         {
             Scope = RateLimitPolicyScope.Endpoint,
             Path = "/api?a=1&b=<2>",
-        });
+        };
 
         var html = await RenderAsync(context, "OrchardCore.RateLimits", "RateLimitPolicy.Description.SummaryAdmin", model, "Matches requests starting with '{0}'.", "Matches requests &amp; paths starting with &quot;{0}&quot;.");
         using var document = new HtmlParser().ParseDocument(html);
@@ -209,20 +212,20 @@ public class LocalizedViewEncodingTests
         await context.InitializeAsync();
 
         var text = "Menu \"name\" & <items>";
-        var model = new NavigationItemViewModel
+        var shape = new Shape("NavigationItem", new NavigationItemViewModel
         {
             Text = new LocalizedString("Menu", text),
             Href = "/menu",
             Level = 1,
             Hash = "TestMenu",
-        };
-        await model.AddAsync(new NavigationItemViewModel
+        });
+        shape.Add(new Shape("NavigationItem", new NavigationItemViewModel
         {
             Text = new LocalizedString("Child", "Child"),
             Href = "/child",
             Level = 2,
-        }, "0");
-        var html = await RenderAsync(context, "TheAdmin", "NavigationItem-admin", model, "Toggle {0}", "Expand {0}");
+        }), "0");
+        var html = await RenderAsync(context, "TheAdmin", "NavigationItem-admin", shape, "Toggle {0}", "Expand {0}");
         using var document = new HtmlParser().ParseDocument(html);
 
         var toggle = Assert.Single(document.QuerySelectorAll("button.nav-toggle"));
@@ -240,15 +243,14 @@ public class LocalizedViewEncodingTests
         var contentItem = new ContentItem { ContentType = contentType };
         var dataLocalizer = CreateDataLocalizer("Content Types", "Blog Post", "Billet \"blog\" & <texte>");
 
-        var model = new Shape();
-        model.Properties["ContentItem"] = contentItem;
+        var model = new ContentItemViewModel(contentItem);
 
         var html = await RenderAsync(context, "OrchardCore.Contents", "ContentsType_SummaryAdmin", model, dataLocalizer: dataLocalizer);
         using var document = new HtmlParser().ParseDocument(html);
         Assert.Equal(expected, Assert.Single(document.QuerySelectorAll(".ta-badge a")).TextContent);
 
         // The layers show the same badge without a link.
-        html = await RenderAsync(context, "OrchardCore.Layers", "ContentsType_SummaryAdmin_NoLink", new ContentItemViewModel(contentItem), dataLocalizer: dataLocalizer);
+        html = await RenderAsync(context, "OrchardCore.Layers", "ContentsType_SummaryAdmin_NoLink", model, dataLocalizer: dataLocalizer);
         using var layersDocument = new HtmlParser().ParseDocument(html);
         Assert.Equal(expected, Assert.Single(layersDocument.QuerySelectorAll(".ta-badge [data-bs-toggle='tooltip']")).TextContent);
     }
@@ -280,7 +282,7 @@ public class LocalizedViewEncodingTests
 
         var node = new ContentTypesAdminNode { ContentTypes = [new ContentTypeEntry { ContentTypeName = "BlogPost" }] };
 
-        var html = await RenderAsync(context, "OrchardCore.Contents", "Items/ContentTypesAdminNode.Fields.TreeSummary", new ShapeViewModel<ContentTypesAdminNode>(node), dataLocalizer: CreateDataLocalizer("Content Types", "Blog Post", "Billet de blog"));
+        var html = await RenderAsync(context, "OrchardCore.Contents", "Items/ContentTypesAdminNode.Fields.TreeSummary", node, dataLocalizer: CreateDataLocalizer("Content Types", "Blog Post", "Billet de blog"));
         using var document = new HtmlParser().ParseDocument(html);
 
         Assert.Equal("Billet de blog", Assert.Single(document.QuerySelectorAll(".ta-badge")).TextContent);
@@ -344,7 +346,20 @@ public class LocalizedViewEncodingTests
                 Assert.True(result.Success, string.Join(System.Environment.NewLine, result.SearchedLocations ?? []));
 
                 using var writer = new StringWriter();
-                var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), new ModelStateDictionary()) { Model = model };
+                var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), new ModelStateDictionary());
+
+                if (model is Shape shape)
+                {
+                    // The view is the template of a shape, whose items it can read.
+                    var renderer = Assert.IsType<ShapeRenderer>(scope.ServiceProvider.GetRequiredService<IShapeRenderer>());
+                    var template = Assert.IsAssignableFrom<IShapeTemplatePage>(Assert.IsType<RazorView>(result.View).RazorPage);
+                    viewData = template.SetShape(new ShapeRenderContext(renderer, shape, writer, ShapeRenderContext.TemplateIndex), viewData: null, viewData);
+                }
+                else
+                {
+                    viewData.Model = model;
+                }
+
                 var tempData = new TempDataDictionary(httpContext, scope.ServiceProvider.GetRequiredService<ITempDataProvider>());
                 var viewContext = new ViewContext(actionContext, result.View, viewData, tempData, writer, new HtmlHelperOptions());
                 await result.View.RenderAsync(viewContext);

@@ -46,8 +46,13 @@ internal static class DocumentShapeTemplates
         {
             BindingName = name,
             BindingSource = $"{source}/{name}.liquid",
-            RenderAsync = context => new ValueTask(context.Services.GetRequiredService<ILiquidTemplateManager>()
-                .RenderAsync(content, context.Output, context.HtmlEncoder, context.Shape, properties: null)),
+            RenderAsync = async context =>
+            {
+                await context.CaptureChildContentAsync();
+
+                await context.Services.GetRequiredService<ILiquidTemplateManager>()
+                    .RenderAsync(content, context.Output, context.HtmlEncoder, context.Shape, properties: null);
+            },
         };
     }
 }

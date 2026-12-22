@@ -23,7 +23,7 @@ You can use the `<shape>` tag helper to render any shape, even pass properties.
         var stringValue = "a";
     }
 
-    @await DisplayAsync(await New.MyShape(Foo: 1, Bar: "a"))
+    @await DisplayAsync(new Shape("MyShape", new MyShapeViewModel { Foo = 1, Bar = "a" }))
 
     <shape type="MyShape" foo="1" bar="a" />
 
@@ -42,19 +42,21 @@ You can use the `<shape>` tag helper to render any shape, even pass properties.
     {% "MyShape" | shape_new | shape_properties: my_int: 3, my_string: "String Test 3" | shape_render %}
     ```
 
+The attributes, and the properties in Liquid, set the properties of the model declared by the template of the shape, see [Models created by name](../../../topics/display/shapes.md#models-created-by-name). Attributes without the `prop-` prefix are strings, which are converted to the types of the properties.
+
 For rendering content items, you could also use the following tag helper.
 Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your `_ViewImports.cshtml` file to load this tag helper. Ensure your project file also has a reference to OrchardCore.Contents.TagHelpers.
 
 === "Razor"
 
     ``` html
-    <contentitem alias="alias:main-menu" display-type="Detail" />
+    <contentitem handle="alias:main-menu" display-type="Detail" />
     ```
 
 === "Liquid"
 
     ``` liquid
-    {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
+    {% contentitem handle: "alias:main-menu", display_type: "Detail" %}
     ```
 
 #### Linking to a content item
@@ -130,9 +132,9 @@ This is the same as `<shape type="MyShape" prop-foo="1" prop-bar="a" prop-conten
 
 ### Layout recovery during error handling
 
-If adding the view body or rendering the zones or the layout fails in `ThemeLayout`, the layout's zones and cached output are cleared and the original exception is rethrown. An error handler can then render with the same layout without reusing the failed body, partially rendered zones, or widgets. The layout shape, its metadata and alternates, and its non-shape properties are kept, while every `IShape`-valued property is treated as a zone and removed. Other scoped services, such as the page title builder, keep their state.
+If adding the view body or rendering the zones or the layout fails in `ThemeLayout`, the layout's zones and cached output are cleared and the original exception is rethrown. An error handler can then render with the same layout without reusing the failed body, partially rendered zones, or widgets. The layout shape, its model and its alternates are kept. Other scoped services, such as the page title builder, keep their state.
 
-Failures before `ThemeLayout` starts, failures while writing the rendered output, and successful request re-executions don't reset the layout. Only layouts deriving from `ZoneHolding`, such as the default `Layout` shape, are reset.
+Failures before `ThemeLayout` starts, failures while writing the rendered output, and successful request re-executions don't reset the layout.
 
 ### Shape debug information
 
@@ -145,7 +147,7 @@ When enabled, rendered shapes are wrapped with comments similar to the following
 ```html
 <!--shape-start type:Menu bindings:Menu__Main => Themes/Contoso/Views/Menu-Main.cshtml (razor) -->
 ...
-<!--shape-end type:Menu-->
+<!--shape-end type:Menu -->
 ```
 
 The start comment contains the shape type and the binding that was used. Razor bindings report the `.cshtml` path, while Liquid bindings report a virtual `.liquid` source.

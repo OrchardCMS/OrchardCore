@@ -53,7 +53,9 @@ The selected assets are stored in the field as relative paths (`Paths`), togethe
 
 Or in Razor with the media tag helpers:
 
-```html
+```cshtml
+@model OrchardCore.Media.ViewModels.DisplayMediaFieldViewModel
+
 <img asset-src="@Model.Field.Paths[0]" img-width="480" alt="@Model.Field.MediaTexts[0]" />
 ```
 

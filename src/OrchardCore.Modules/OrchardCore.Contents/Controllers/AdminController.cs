@@ -286,7 +286,6 @@ public sealed class AdminController : Controller, IUpdateModel
             list.Data[ContentsAdminList.StereotypesKey] = stereotypes;
         }
 
-
         var shapeViewModel = new Shape("ContentsAdminList", new ListContentsViewModel
         {
             ContentItems = pageOfContentItems.ToList(),

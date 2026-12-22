@@ -1,7 +1,6 @@
 using System.Text.Encodings.Web;
 using Fluid;
 using Fluid.Values;
-using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
@@ -13,14 +12,13 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.Liquid;
 using OrchardCore.DisplayManagement.Razor;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Liquid;
 using OrchardCore.Modules;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.DisplayManagement;
 
@@ -37,8 +35,8 @@ public class LiquidShapeTemplateViewEngineTests
             Directory.CreateDirectory(Path.Combine(folder.FullName, "Views"));
             await File.WriteAllTextAsync(Path.Combine(folder.FullName, "Views", "Item.liquid"), "<p>{{ 'Item' | view_context }}</p>", TestContext.Current.CancellationToken);
 
-            var shape = new Shape();
-            shape.Metadata.Type = "Item";
+            var model = new object();
+            var shape = new Shape("Item", model) { Prefix = "Item" };
 
             ViewContext templateViewContext = null;
             ViewContextAccessor viewContextAccessor = null;
@@ -49,6 +47,7 @@ public class LiquidShapeTemplateViewEngineTests
                 .AddSingleton<IHostEnvironment>(Mock.Of<IHostEnvironment>(environment => environment.EnvironmentName == Environments.Production))
                 .AddSingleton(HtmlEncoder.Default)
                 .AddSingleton(CreateLocalClock())
+                .AddHttpContextAccessor()
                 .AddScoped<ViewContextAccessor>()
                 .AddScoped<LiquidTemplateContextAccessor>()
                 .AddScoped<LiquidShapeTemplateViewEngine>()
@@ -73,7 +72,6 @@ public class LiquidShapeTemplateViewEngineTests
                 ServiceProvider = services,
             };
 
-            IHtmlContent result = null;
             ViewContext outerViewContext = null;
 
             await (await shellContext.CreateScopeAsync()).UsingAsync(async scope =>
@@ -92,26 +90,21 @@ public class LiquidShapeTemplateViewEngineTests
                 var engine = scope.ServiceProvider.GetRequiredService<LiquidShapeTemplateViewEngine>();
 
                 // Act
-                result = await engine.RenderAsync("Views/Item.liquid", new DisplayContext
-                {
-                    Value = shape,
-                    HtmlFieldPrefix = "Item",
-                    ServiceProvider = scope.ServiceProvider,
-                });
+                using var renderer = new TestShapeRenderer { Services = scope.ServiceProvider };
+                renderer.AddTemplate("Item", context => engine.RenderAsync("Views/Item.liquid", context));
+                var result = await renderer.RenderAsync(shape);
 
                 // Assert
-                using var writer = new StringWriter();
-                result.WriteTo(writer, HtmlEncoder.Default);
-                Assert.Equal("<p>Item</p>", writer.ToString());
+                Assert.Equal("<p>Item</p>", result);
                 Assert.Same(outerViewContext, viewContextAccessor.ViewContext);
             }, activateShell: false);
 
             // As when rendered by its Razor page as a partial view, the template has its own view context, which is
-            // the current one while it is rendered, whose model is the shape, and whose file path is the Razor page.
+            // the current one while it is rendered, whose model is the one of the shape, and whose file path is the Razor page.
             Assert.NotNull(templateViewContext);
             Assert.NotSame(outerViewContext, templateViewContext);
             Assert.True(currentWhileRendering);
-            Assert.Same(shape, templateViewContext.ViewData.Model);
+            Assert.Same(model, templateViewContext.ViewData.Model);
             Assert.Equal("Item", templateViewContext.ViewData.TemplateInfo.HtmlFieldPrefix);
             Assert.Equal("/Views/Item.cshtml", templateViewContext.ExecutingFilePath);
             Assert.Equal("Outer", outerViewContext.ViewData.Model);

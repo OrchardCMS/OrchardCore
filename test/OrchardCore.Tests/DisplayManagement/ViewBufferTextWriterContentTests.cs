@@ -1,4 +1,5 @@
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Liquid;
 
 namespace OrchardCore.Tests.DisplayManagement;

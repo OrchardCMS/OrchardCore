@@ -474,21 +474,21 @@ services.AddDisplayDriver<Notification, TaskAssignedNotificationDisplayDriver>()
 With a template for each shape, in the `Views` folder of the module:
 
 ```cshtml title="TaskAssignedNotificationProject.cshtml"
-@model ShapeViewModel<TaskAssignedInfo>
+@model TaskAssignedInfo
 
-<span class="small text-body-secondary">@Model.Value.ProjectName &middot; @T["by {0}", Model.Value.AssignedBy]</span>
+<span class="small text-body-secondary">@Model.ProjectName &middot; @T["by {0}", Model.AssignedBy]</span>
 ```
 
 ```cshtml title="TaskAssignedNotificationDue.cshtml"
-@model ShapeViewModel<TaskAssignedInfo>
+@model TaskAssignedInfo
 
-@if (Model.Value.DueUtc != null)
+@if (Model.DueUtc != null)
 {
-    <p>@T["Due on {0}", await DisplayAsync(await New.DateTime(Utc: Model.Value.DueUtc, Format: "D"))]</p>
+    <p>@T["Due on {0}", await DisplayAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.DueUtc, Format = "D" }))]</p>
 }
 ```
 
-`View()` wraps the model in a `ShapeViewModel<T>`, whose `Value` is the model. The templates need `@using OrchardCore.DisplayManagement.Views`, in their `_ViewImports.cshtml` for example.
+The object passed to `View()` is the model of the template. `DateTimeViewModel` is in the `OrchardCore.DisplayManagement.ViewModels` namespace, which the templates import with `@using`, in their `_ViewImports.cshtml` for example.
 
 In the navbar, the `Meta` zone is one line of small muted text, with a dot between its shapes: render plain text there rather than badges, and keep buttons for the `Actions` zone.
 
@@ -600,8 +600,9 @@ This shape renders a single notification entry.
     Create `Views/Message.cshtml` in your theme or admin theme:
 
     ```cshtml
+    @model OrchardCore.DisplayManagement.Notify.NotifyEntry
     @{
-        string type = Model.Type.ToString().ToLowerInvariant();
+        var type = Model.Type.ToString().ToLowerInvariant();
         var bsClassName = type switch
         {
             "information" => "info",
@@ -670,11 +671,11 @@ This shape renders the collection of notification entries. The default implement
     Create `Views/NotifyMessages.cshtml` in your theme or admin theme:
 
     ```cshtml
-    @using OrchardCore.DisplayManagement.Notify
+    @model OrchardCore.DisplayManagement.ViewModels.NotifyMessagesViewModel
 
-    @foreach (var entry in (IEnumerable<NotifyEntry>)Model.Entries)
+    @foreach (var entry in Model.Entries)
     {
-        @await DisplayAsync(await New.Message(Type: entry.Type, Message: entry.Message, Milliseconds: entry.Milliseconds))
+        @await DisplayAsync(new Shape("Message", entry))
     }
     ```
 
@@ -684,7 +685,7 @@ This shape renders the collection of notification entries. The default implement
 
     ```liquid
     {% for entry in Model.Entries %}
-        {% shape "Message", type: entry.Type, message: entry.Message, milliseconds: entry.Milliseconds %}
+        {% shape "Message", type: entry.Type, message: entry.Message, dismissal_milliseconds: entry.DismissalMilliseconds %}
     {% endfor %}
     ```
 

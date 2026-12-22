@@ -149,12 +149,16 @@ public sealed class Shape : IPositioned
     }
 
     /// <summary>
-    /// The column the shape is rendered in.
+    /// The column the shape is rendered in, for instance <c>"Left"</c>, <c>"Left_4"</c> with its width, or
+    /// <c>"Left_4;2"</c> with its position too.
     /// </summary>
     public GroupingMetadata Column
     {
         get => _details is null ? default : _details.Column;
-        set => EnsureDetails().Column = value;
+        // A string is converted as the one of a tab or a card, which has no width.
+        set => EnsureDetails().Column = value.Width is null && (value.Name?.Contains('_') == true || value.Position?.Contains('_') == true)
+            ? GroupingMetadata.ParseColumn(value.ToString())
+            : value;
     }
 
     /// <summary>
@@ -222,6 +226,16 @@ public sealed class Shape : IPositioned
         {
             (EnsureDetails().Arguments ??= [])[name] = value;
         }
+    }
+
+    /// <summary>
+    /// What the wrapper that is being rendered wraps, for the templates that can't render it themselves, such as the
+    /// Liquid ones, or <see langword="null"/>.
+    /// </summary>
+    public IHtmlContent ChildContent
+    {
+        get => _details?.ChildContent;
+        internal set => EnsureDetails().ChildContent = value;
     }
 
     /// <summary>
@@ -644,6 +658,7 @@ public sealed class Shape : IPositioned
         public List<string> Classes;
         public Dictionary<string, string> Attributes;
         public ShapeArguments Arguments;
+        public IHtmlContent ChildContent;
         public CacheContext CacheContext;
         public List<Func<Shape, ValueTask>> Displaying;
 
@@ -651,6 +666,7 @@ public sealed class Shape : IPositioned
         {
             var details = (Details)MemberwiseClone();
 
+            details.ChildContent = null;
             details.CacheContext = null;
             details.Displaying = null;
 

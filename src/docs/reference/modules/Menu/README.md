@@ -66,7 +66,7 @@ This example caches the menu for 5 minutes and varies the cache based on the use
 
 ### `Menu`
 
-The `Menu` shape is used to render a Menu.
+The `Menu` shape is used to render a Menu. The properties below use the Liquid syntax. In Razor, the model is a `MenuViewModel`, and `Shape` gives the members of the shape itself: `Shape.Items`, `Shape.HasItems` and `Shape.Differentiator`.
 
 | Property               | Description                                                                           |
 |------------------------|---------------------------------------------------------------------------------------|
@@ -96,23 +96,21 @@ The `Menu` shape is used to render a Menu.
 
 === "Razor"
 
-    ``` html
+    ``` cshtml
+    @model OrchardCore.Menu.ViewModels.MenuViewModel
     @{
-        TagBuilder tag = Tag(Model, "ul");
+        var tag = Tag(Shape, "ul");
         tag.AddCssClass("nav navbar-nav");
-
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
     }
 
-    @tag
+    @tag.RenderStartTag()
+        @await DisplayItemsAsync()
+    @tag.RenderEndTag()
     ```
 
 ### `MenuItem`
 
-The `MenuItem` shape is used to render a menu item.
+The `MenuItem` shape is used to render a menu item. In Razor, the model is a `MenuItemViewModel`, and `Shape` gives the members of the shape itself: `Shape.Items`, `Shape.HasItems` and `Shape.Differentiator`.
 
 | Property               | Description                                                                   |
 |------------------------|-------------------------------------------------------------------------------|
@@ -155,43 +153,32 @@ The `MenuItem` shape is used to render a menu item.
 
 === "Razor"
 
-    ``` html
+    ``` cshtml
+    @model OrchardCore.Menu.ViewModels.MenuItemViewModel
     @{
-        TagBuilder tag = Tag(Model, "li");
+        var tag = Tag(Shape, "li");
 
-        if ((bool)Model.HasItems)
+        if (Shape.HasItems)
         {
             tag.AddCssClass("dropdown");
         }
-
-        // Morphing the shape to keep Model untouched
-        Model.Metadata.Alternates.Clear();
-        Model.Metadata.Type = "MenuItemLink";
-
-        tag.InnerHtml.AppendHtml(await DisplayAsync(Model));
-
-        if ((bool)(Model.HasItems))
-        {
-            TagBuilder parentTag = Tag(Model, "div");
-            parentTag.AddCssClass("dropdown-menu");
-
-            foreach (var item in Model.Items)
-            {
-                item.ParentTag = parentTag;
-                parentTag.InnerHtml.AppendHtml(await DisplayAsync(item));
-            }
-
-            tag.InnerHtml.AppendHtml(parentTag);
-        }
     }
 
-    @tag
+    @tag.RenderStartTag()
+        @await DisplayAsAsync(Shape, "MenuItemLink")
+        @if (Shape.HasItems)
+        {
+            <div class="dropdown-menu">
+                @await DisplayItemsAsync()
+            </div>
+        }
+    @tag.RenderEndTag()
     ```
 
 ### `MenuItemLink`
 
 The `MenuItemLink` shape is used to render a menu item link.
-This shape is created by morphing a `MenuItem` shape into a `MenuItemLink`. Hence all the properties
+It is the `MenuItem` shape rendered as a `MenuItemLink`. Hence all the properties
 available on the `MenuItem` shape are still available.
 
 | Property               | Description                                                                   |
@@ -230,21 +217,21 @@ available on the `MenuItem` shape are still available.
 
 === "Razor"
 
-    ``` html
+    ``` cshtml
     @using OrchardCore.ContentManagement
+    @model OrchardCore.Menu.ViewModels.MenuItemViewModel
 
     @{
-        ContentItem contentItem = Model.ContentItem;
-        var link = contentItem.Content["LinkMenuItemPart"];
+        var link = Model.ContentItem.As<LinkMenuItemPart>();
     }
 
-    if ((bool)(Model.HasItems))
+    @if (Shape.HasItems)
     {
-        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content((string)link.Url)">@link.Name<b class="caret"></b></a>
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="@Url.Content(link.Url)">@Model.ContentItem.DisplayText<b class="caret"></b></a>
     }
     else
     {
-        <a class="nav-link" href="@Url.Content((string)link.Url)">@link.Name</a>
+        <a class="nav-link" href="@Url.Content(link.Url)">@Model.ContentItem.DisplayText</a>
     }
     ```
 

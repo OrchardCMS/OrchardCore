@@ -905,11 +905,11 @@ A custom activity edits an expression with the `WorkflowExpressionEditor` shape,
 
 1. In the activity's view model, the input is a `WorkflowExpressionInput`.
 2. In the driver, `EditActivity` fills it with `WorkflowExpressionInput.From(activity.Condition)`, and `UpdateAsync` reads it back with `WorkflowExpressionInputValidator.Validate<T>()`. It adds the errors to the model state: a missing required expression, an unknown or disallowed syntax, and what the syntax's provider finds wrong.
-3. In the editor view, `Factory.CreateWorkflowExpressionEditorAsync()` creates the shape, which `DisplayAsync` renders.
+3. In the editor view, `Html.CreateWorkflowExpressionEditor()` creates the shape, which `DisplayAsync` renders.
 
 ```cshtml
 @{
-    var conditionEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Condition, editor =>
+    var conditionEditor = Html.CreateWorkflowExpressionEditor(m => m.Condition, editor =>
     {
         editor.Label = T["Condition"].Value;
         editor.Required = true;
@@ -1108,8 +1108,8 @@ public abstract class ActivityDisplayDriver<TActivity, TEditViewModel> : Activit
     public override Task<IDisplayResult> DisplayAsync(TActivity activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Shape(ThumbnailshapeType, new ActivityViewModel<TActivity>(activity)).Location("Thumbnail", "Content"),
-            Shape(DesignShapeType, new ActivityViewModel<TActivity>(activity)).Location("Design", "Content")
+            View(ThumbnailshapeType, new ActivityViewModel<TActivity>(activity)).Location("Thumbnail", "Content"),
+            View(DesignShapeType, new ActivityViewModel<TActivity>(activity)).Location("Design", "Content")
         );
     }
 

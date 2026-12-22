@@ -335,26 +335,19 @@ public class DefaultShapeTableManagerTests : IDisposable
     [Fact]
     public async Task CallbackAlterationsContributeToDescriptor_Default_Succeeds()
     {
-        Func<ShapeCreatingContext, Task> cb1 = x => { return Task.CompletedTask; };
-        Func<ShapeCreatedContext, Task> cb2 = x => { return Task.CompletedTask; };
-        Func<ShapeDisplayContext, Task> cb3 = x => { return Task.CompletedTask; };
-        Func<ShapeDisplayContext, Task> cb4 = x => { return Task.CompletedTask; };
+        Func<ShapeDisplayContext, ValueTask> displaying = _ => ValueTask.CompletedTask;
 
         _serviceProvider.GetService<TestShapeProvider>().Discover =
             builder => builder.Describe("Foo").From(TestFeature())
-                           .OnCreating(cb1)
-                           .OnCreated(cb2)
-                           .OnDisplaying(cb3)
-                           .OnDisplayed(cb4);
+                .OnDisplaying(displaying)
+                .Wrapper("FooWrapper");
 
         var manager = _serviceProvider.GetService<IShapeTableManager>();
 
         var foo = (await manager.GetShapeTableAsync(null)).Descriptors["Foo"];
 
-        Assert.Same(cb1, foo.CreatingAsync.Single());
-        Assert.Same(cb2, foo.CreatedAsync.Single());
-        Assert.Same(cb3, foo.DisplayingAsync.Single());
-        Assert.Same(cb4, foo.DisplayedAsync.Single());
+        Assert.Same(displaying, foo.Displaying.Single());
+        Assert.Equal(["FooWrapper"], foo.Wrappers);
     }
 
     [Fact]

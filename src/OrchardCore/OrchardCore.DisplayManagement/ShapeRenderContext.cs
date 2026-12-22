@@ -72,6 +72,14 @@ public readonly struct ShapeRenderContext
         => _index == TemplateIndex ? ValueTask.CompletedTask : _renderer.RenderTemplateAsync(Shape, Output, _index - 1);
 
     /// <summary>
+    /// Renders what the template wraps to the <see cref="Shape.ChildContent"/> of the shape, when it renders a
+    /// wrapper. It is for the template engines whose templates can only read a value, use
+    /// <see cref="RenderChildContentAsync"/> otherwise.
+    /// </summary>
+    public ValueTask CaptureChildContentAsync()
+        => _index == TemplateIndex ? ValueTask.CompletedTask : _renderer.CaptureChildContentAsync(Shape, _index - 1);
+
+    /// <summary>
     /// Renders a shape, without writing it to the output.
     /// </summary>
     public ValueTask<IHtmlContent> CaptureAsync(Shape shape) => _renderer.CaptureAsync(shape);

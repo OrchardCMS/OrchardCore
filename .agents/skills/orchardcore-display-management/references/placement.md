@@ -137,7 +137,7 @@ A part created in JSON (no driver) renders as `ContentPart` (detail) / `ContentP
 { "ContentPart": [{ "place": "MyGalleryZone", "differentiator": "GalleryPart" }] }
 ```
 
-Then in `Content-Product.Detail.cshtml`: `@await DisplayAsync(Model.MyGalleryZone)`.
+Then in `Content-Product.cshtml`: `@await DisplayZoneAsync("MyGalleryZone")`.
 
 ## Precedence
 

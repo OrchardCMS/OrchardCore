@@ -11,9 +11,7 @@ using OrchardCore.ContentManagement.Records;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Layout;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Documents;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Layers.Handlers;
@@ -35,13 +33,13 @@ public class LayerFilterTests
         using var test = new LayerFilterContext(
             CreateWidget("first", "Footer", "Always"),
             CreateWidget("second", "Footer", "Always"));
-        var unrelated = new Shape();
-        await test.Layout.Zones["Footer"].AddAsync(unrelated, "0");
+        var unrelated = new Shape("Test");
+        test.Layout.GetOrAddZone("Footer").Add(unrelated, "0");
         var filter = test.CreateFilter();
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             filter.OnResultExecutionAsync(test.ResultContext, () => throw new InvalidOperationException("Before layout rendering")));
-        Assert.Equal(3, test.Layout.Zones["Footer"].Items.Count);
+        Assert.Equal(3, test.Layout.GetZone("Footer").Items.Count);
 
         test.HttpContext.Request.Path = "/Error";
         if (newFilterInstance)
@@ -52,10 +50,10 @@ public class LayerFilterTests
         await filter.OnResultExecutionAsync(test.ResultContext, test.Next);
         await filter.OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        var items = test.Layout.Zones["Footer"].Items;
+        var items = test.Layout.GetZone("Footer").Items;
         Assert.Equal(3, items.Count);
         Assert.Contains(unrelated, items);
-        Assert.Equal(["first", "second"], items.OfType<WidgetWrapper>().Select(wrapper => wrapper.Widget.ContentItemId));
+        Assert.Equal(["first", "second"], GetWidgetIds(items));
     }
 
     [Fact]
@@ -65,10 +63,10 @@ public class LayerFilterTests
             CreateWidget("original", "Header", "Original"),
             CreateWidget("error", "Footer", "Error"),
             CreateWidget("always", "Footer", "Always"));
-        var headerContent = new Shape();
-        var footerContent = new WidgetWrapper();
-        await test.Layout.Zones["Header"].AddAsync(headerContent, "0");
-        await test.Layout.Zones["Footer"].AddAsync(footerContent, "0");
+        var headerContent = new Shape("Test");
+        var footerContent = new Shape("Widget_Wrapper");
+        test.Layout.GetOrAddZone("Header").Add(headerContent, "0");
+        test.Layout.GetOrAddZone("Footer").Add(footerContent, "0");
         test.RuleService
             .Setup(service => service.EvaluateAsync(It.IsAny<Rule>()))
             .Returns((Rule rule) => ValueTask.FromResult(
@@ -78,18 +76,16 @@ public class LayerFilterTests
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             test.CreateFilter().OnResultExecutionAsync(test.ResultContext, () => throw new InvalidOperationException("Before layout rendering")));
-        Assert.Equal(2, test.Layout.Zones["Header"].Items.Count);
+        Assert.Equal(2, test.Layout.GetZone("Header").Items.Count);
 
         test.HttpContext.Request.Path = "/Error";
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        Assert.Same(headerContent, Assert.Single(test.Layout.Zones["Header"].Items));
-        var footerItems = test.Layout.Zones["Footer"].Items;
+        Assert.Same(headerContent, Assert.Single(test.Layout.GetZone("Header").Items));
+        var footerItems = test.Layout.GetZone("Footer").Items;
         Assert.Equal(3, footerItems.Count);
         Assert.Contains(footerContent, footerItems);
-        Assert.Equal(["error", "always"], footerItems.OfType<WidgetWrapper>()
-            .Where(wrapper => wrapper.Widget != null)
-            .Select(wrapper => wrapper.Widget.ContentItemId));
+        Assert.Equal(["error", "always"], GetWidgetIds(footerItems));
     }
 
     [Fact]
@@ -101,7 +97,7 @@ public class LayerFilterTests
         test.RuleService.Setup(service => service.EvaluateAsync(It.IsAny<Rule>())).ReturnsAsync(false);
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        Assert.Empty(test.Layout.Zones["Footer"].Items);
+        Assert.False(test.Layout.HasZone("Footer"));
     }
 
     [Fact]
@@ -114,7 +110,7 @@ public class LayerFilterTests
             .ReturnsAsync(Mock.Of<IExtensionInfo>(theme => theme.Id == "Admin"));
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        Assert.Empty(test.Layout.Zones["Footer"].Items);
+        Assert.False(test.Layout.HasZone("Footer"));
     }
 
     [Fact]
@@ -122,12 +118,12 @@ public class LayerFilterTests
     {
         using var test = new LayerFilterContext(CreateWidget("footer", "Footer", "Always"));
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
-        Assert.Single(test.Layout.Zones["Footer"].Items);
+        Assert.Single(test.Layout.GetZone("Footer").Items);
 
         AdminAttribute.Apply(test.HttpContext);
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        Assert.Empty(test.Layout.Zones["Footer"].Items);
+        Assert.False(test.Layout.HasZone("Footer"));
     }
 
     [Fact]
@@ -138,20 +134,22 @@ public class LayerFilterTests
             CreateWidget("second", "Footer", "Always"));
         test.DisplayManager.SetupSequence(manager => manager.BuildDisplayAsync(
             It.IsAny<ContentItem>(), It.IsAny<IUpdateModel>(), "", ""))
-            .ReturnsAsync(new Shape())
+            .ReturnsAsync(new Shape("Test"))
             .ThrowsAsync(new InvalidOperationException("Widget display failed"))
-            .ReturnsAsync(new Shape())
-            .ReturnsAsync(new Shape());
+            .ReturnsAsync(new Shape("Test"))
+            .ReturnsAsync(new Shape("Test"));
 
         await Assert.ThrowsAsync<InvalidOperationException>(() =>
             test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next));
-        Assert.Single(test.Layout.Zones["Footer"].Items);
+        Assert.Single(test.Layout.GetZone("Footer").Items);
 
         await test.CreateFilter().OnResultExecutionAsync(test.ResultContext, test.Next);
 
-        Assert.Equal(["first", "second"], test.Layout.Zones["Footer"].Items
-            .OfType<WidgetWrapper>().Select(wrapper => wrapper.Widget.ContentItemId));
+        Assert.Equal(["first", "second"], GetWidgetIds(test.Layout.GetZone("Footer").Items));
     }
+
+    private static IEnumerable<string> GetWidgetIds(IEnumerable<Shape> items)
+        => items.Select(item => item.Model).OfType<WidgetWrapper>().Select(wrapper => wrapper.Widget.ContentItemId);
 
     private static LayerMetadata CreateWidget(string id, string zone, string layer)
     {
@@ -177,7 +175,7 @@ public class LayerFilterTests
         private readonly IVolatileDocumentManager<LayerState> _layerStateManager;
 
         public DefaultHttpContext HttpContext { get; } = new();
-        public ZoneHolding Layout { get; } = new(() => ValueTask.FromResult<IShape>(new Shape()));
+        public Shape Layout { get; } = new("Layout");
         public Mock<IRuleService> RuleService { get; } = new();
         public Mock<IThemeManager> ThemeManager { get; } = new();
         public Mock<IContentItemDisplayManager> DisplayManager { get; } = new();
@@ -204,13 +202,13 @@ public class LayerFilterTests
                 .ReturnsAsync(widgets);
             layerService.Setup(service => service.GetLayersAsync()).ReturnsAsync(new LayersDocument { Layers = Layers });
             _layerService = layerService.Object;
-            _layoutAccessor = Mock.Of<ILayoutAccessor>(accessor => accessor.GetLayoutAsync() == Task.FromResult<IZoneHolding>(Layout));
+            _layoutAccessor = Mock.Of<ILayoutAccessor>(accessor => accessor.Layout == Layout);
             _layerStateManager = Mock.Of<IVolatileDocumentManager<LayerState>>(manager =>
                 manager.GetOrCreateImmutableAsync() == Task.FromResult(new LayerState()));
             RuleService.Setup(service => service.EvaluateAsync(It.IsAny<Rule>())).ReturnsAsync(true);
             ThemeManager.Setup(manager => manager.GetThemeAsync()).ReturnsAsync(Mock.Of<IExtensionInfo>(theme => theme.Id == "Theme"));
             DisplayManager.Setup(manager => manager.BuildDisplayAsync(It.IsAny<ContentItem>(), It.IsAny<IUpdateModel>(), "", ""))
-                .ReturnsAsync(() => new Shape());
+                .ReturnsAsync(() => new Shape("Test"));
         }
 
         public LayerFilter CreateFilter() => new(

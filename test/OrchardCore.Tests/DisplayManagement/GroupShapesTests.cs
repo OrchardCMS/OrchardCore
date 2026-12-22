@@ -6,6 +6,7 @@ using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Localization;
 using OrchardCore.Localization.Data;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.DisplayManagement;
 
@@ -26,11 +27,11 @@ public class GroupShapesTests
     };
 
     [Fact]
-    public void AdminTabs_TabNamedBySource_ShowsItsTranslationAndKeepsTheTabId()
+    public async Task AdminTabs_TabNamedBySource_ShowsItsTranslationAndKeepsTheTabId()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance);
 
-        var html = RenderTabs(groupShapes, "Site", PlacedIn(tab: new GroupingMetadata(s_siteTab)));
+        var html = await RenderTabsAsync(groupShapes, "Site", PlacedIn(tab: new GroupingMetadata(s_siteTab)));
 
         Assert.Contains(">Ιστότοπος</a>", html);
         Assert.Contains("href=\"#tab-site-test-id\"", html);
@@ -38,37 +39,37 @@ public class GroupShapesTests
     }
 
     [Fact]
-    public void AdminTabs_TabSourceResolvedWhenRendered_ShowsTheTranslationOfTheCurrentCulture()
+    public async Task AdminTabs_TabSourceResolvedWhenRendered_ShowsTheTranslationOfTheCurrentCulture()
     {
         // The placement keeps the untranslated source, so the same shape is shown in the culture of each request.
         var shape = PlacedIn(tab: new GroupingMetadata(s_siteTab));
         var french = new Dictionary<LocalizationSource, string> { [s_siteTab] = "Site web" };
 
-        var greekHtml = RenderTabs(new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance), "Site", shape);
-        var frenchHtml = RenderTabs(new GroupShapes(new TestLocalizerFactory(french), NullDataLocalizer.Instance), "Site", shape);
+        var greekHtml = await RenderTabsAsync(new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance), "Site", shape);
+        var frenchHtml = await RenderTabsAsync(new GroupShapes(new TestLocalizerFactory(french), NullDataLocalizer.Instance), "Site", shape);
 
         Assert.Contains(">Ιστότοπος</a>", greekHtml);
         Assert.Contains(">Site web</a>", frenchHtml);
     }
 
     [Fact]
-    public void AdminTabs_TabNamedByAString_ShowsTheNameUntranslated()
+    public async Task AdminTabs_TabNamedByAString_ShowsTheNameUntranslated()
     {
         // A driver name isn't data: a data translation of the same name doesn't apply to it.
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), new TestDataLocalizer(new() { ["Site"] = "Δεδομένα" }));
 
-        var html = RenderTabs(groupShapes, "Site", PlacedIn(tab: "Site"));
+        var html = await RenderTabsAsync(groupShapes, "Site", PlacedIn(tab: "Site"));
 
         Assert.Contains(">Site</a>", html);
         Assert.Contains("href=\"#tab-site-test-id\"", html);
     }
 
     [Fact]
-    public void AdminTabs_DataOwnedMemberWithADataTranslation_OverridesTheSource()
+    public async Task AdminTabs_DataOwnedMemberWithADataTranslation_OverridesTheSource()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), new TestDataLocalizer(new() { ["Site"] = "Δεδομένα" }));
 
-        var html = RenderTabs(groupShapes, "Site",
+        var html = await RenderTabsAsync(groupShapes, "Site",
             PlacedIn(tab: new GroupingMetadata(s_siteTab)),
             PlacedIn(tab: new GroupingMetadata("Site").AsDataOwned()));
 
@@ -77,11 +78,11 @@ public class GroupShapesTests
     }
 
     [Fact]
-    public void AdminTabs_DataOwnedMemberWithoutADataTranslation_ShowsTheSourceTranslation()
+    public async Task AdminTabs_DataOwnedMemberWithoutADataTranslation_ShowsTheSourceTranslation()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), new TestDataLocalizer(new()));
 
-        var html = RenderTabs(groupShapes, "Site",
+        var html = await RenderTabsAsync(groupShapes, "Site",
             PlacedIn(tab: new GroupingMetadata("Site").AsDataOwned()),
             PlacedIn(tab: new GroupingMetadata(s_siteTab)));
 
@@ -89,35 +90,35 @@ public class GroupShapesTests
     }
 
     [Fact]
-    public void AdminTabs_DataOwnedTabWithDataLocalizationDisabled_ShowsTheName()
+    public async Task AdminTabs_DataOwnedTabWithDataLocalizationDisabled_ShowsTheName()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance);
 
-        var html = RenderTabs(groupShapes, "Profile", PlacedIn(tab: new GroupingMetadata("Profile").AsDataOwned()));
+        var html = await RenderTabsAsync(groupShapes, "Profile", PlacedIn(tab: new GroupingMetadata("Profile").AsDataOwned()));
 
         Assert.Contains(">Profile</a>", html);
     }
 
     [Fact]
-    public void AdminTabs_DataOwnedTabWithADataTranslation_ShowsIt()
+    public async Task AdminTabs_DataOwnedTabWithADataTranslation_ShowsIt()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), new TestDataLocalizer(new() { ["Profile"] = "Προφίλ" }));
 
-        var html = RenderTabs(groupShapes, "Profile", PlacedIn(tab: new GroupingMetadata("Profile").AsDataOwned()));
+        var html = await RenderTabsAsync(groupShapes, "Profile", PlacedIn(tab: new GroupingMetadata("Profile").AsDataOwned()));
 
         Assert.Contains(">Προφίλ</a>", html);
         Assert.Contains("href=\"#tab-profile-test-id\"", html);
     }
 
     [Fact]
-    public void AdminTabs_ConflictingSources_UseTheSameSourceWhateverTheShapeOrder()
+    public async Task AdminTabs_ConflictingSources_UseTheSameSourceWhateverTheShapeOrder()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance);
         var first = PlacedIn(tab: new GroupingMetadata(s_siteTab));
         var second = PlacedIn(tab: new GroupingMetadata(s_otherSiteTab));
 
-        var html = RenderTabs(groupShapes, "Site", first, second);
-        var reversedHtml = RenderTabs(groupShapes, "Site", second, first);
+        var html = await RenderTabsAsync(groupShapes, "Site", first, second);
+        var reversedHtml = await RenderTabsAsync(groupShapes, "Site", second, first);
 
         // The type name of OtherSiteSources comes first in ordinal order.
         Assert.Contains(">Τοποθεσία</a>", html);
@@ -125,11 +126,11 @@ public class GroupShapesTests
     }
 
     [Fact]
-    public void AdminTabs_ShapesPlacedInNoTab_ShowTheCommonContentTranslation()
+    public async Task AdminTabs_ShapesPlacedInNoTab_ShowTheCommonContentTranslation()
     {
         var groupShapes = new GroupShapes(new TestLocalizerFactory(s_greek), NullDataLocalizer.Instance);
 
-        var html = RenderTabs(groupShapes, TabAndCardNames.Default, new Shape());
+        var html = await RenderTabsAsync(groupShapes, TabAndCardNames.Default, new Shape("Test"));
 
         Assert.Contains(">Περιεχόμενο</a>", html);
         Assert.Contains("href=\"#tab-content-test-id\"", html);
@@ -170,48 +171,39 @@ public class GroupShapesTests
 
     private static Shape PlacedIn(GroupingMetadata tab = default, GroupingMetadata card = default)
     {
-        var shape = new Shape();
-        shape.Metadata.TabGrouping = tab;
-        shape.Metadata.CardGrouping = card;
-
-        return shape;
+        return new Shape("Test")
+        {
+            Tab = tab,
+            Card = card,
+        };
     }
 
-    private static string RenderTabs(GroupShapes groupShapes, string tab, params Shape[] shapes)
+    private static async Task<string> RenderTabsAsync(GroupShapes groupShapes, string tab, params Shape[] shapes)
     {
-        var shape = new Shape();
-        shape.Properties["Identifier"] = "test-id";
-        shape.Properties["Tabs"] = new List<IGrouping<string, object>> { CreateGrouping(tab, shapes) };
+        using var renderer = new TestShapeRenderer { HtmlEncoder = s_encoder }.AddTemplate("AdminTabs", groupShapes.AdminTabs);
 
-        return GetHtmlString(groupShapes.AdminTabs(shape));
+        return await renderer.RenderAsync(new Shape("AdminTabs", new GroupingsViewModel
+        {
+            Identifier = "test-id",
+            Groupings = [CreateGrouping(tab, shapes)],
+        }));
     }
 
     private static async Task<string> RenderCardAsync(GroupShapes groupShapes, string card, params Shape[] shapes)
     {
-        var displayHelper = new Mock<IDisplayHelper>();
-        displayHelper
-            .Setup(helper => helper.ShapeExecuteAsync(It.IsAny<IShape>()))
-            .ReturnsAsync(HtmlString.Empty);
+        using var renderer = new TestShapeRenderer { HtmlEncoder = s_encoder }
+            .AddTemplate("Card", groupShapes.Card)
+            .AddTemplate("ColumnGrouping", string.Empty);
 
-        var shape = new GroupingViewModel
+        return await renderer.RenderAsync(new Shape("Card", new GroupingViewModel
         {
             Identifier = "test-id",
             Grouping = CreateGrouping(card, shapes),
-        };
-
-        return GetHtmlString(await groupShapes.Card(displayHelper.Object, shape));
+        }));
     }
 
-    private static IGrouping<string, object> CreateGrouping(string key, params Shape[] shapes)
-        => shapes.Cast<object>().ToLookup(_ => key).First();
-
-    private static string GetHtmlString(IHtmlContent htmlContent)
-    {
-        using var writer = new StringWriter();
-        htmlContent.WriteTo(writer, s_encoder);
-
-        return writer.ToString();
-    }
+    private static IGrouping<string, Shape> CreateGrouping(string key, params Shape[] shapes)
+        => shapes.ToLookup(_ => key).First();
 
     private sealed class SiteSources;
 

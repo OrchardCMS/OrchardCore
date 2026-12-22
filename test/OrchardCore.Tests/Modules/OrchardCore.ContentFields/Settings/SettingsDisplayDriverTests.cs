@@ -14,33 +14,6 @@ namespace OrchardCore.Tests.Modules.OrchardCore.ContentFields.Settings;
 
 public class SettingsDisplayDriverTests
 {
-    private readonly IServiceProvider _serviceProvider;
-    private readonly IShapeFactory _shapeFactory;
-    private readonly ShapeTable _shapeTable;
-
-    public SettingsDisplayDriverTests()
-    {
-        var serviceCollection = new ServiceCollection();
-
-        serviceCollection.AddScoped<ILoggerFactory, NullLoggerFactory>()
-            .AddScoped<IThemeManager, ThemeManager>()
-            .AddScoped<IShapeFactory, DefaultShapeFactory>()
-            .AddScoped<IExtensionManager, StubExtensionManager>()
-            .AddScoped<IShapeTableManager, TestShapeTableManager>();
-
-        _shapeTable = new ShapeTable
-        (
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)
-        );
-
-        serviceCollection.AddSingleton(_shapeTable);
-
-        _serviceProvider = serviceCollection.BuildServiceProvider();
-
-        _shapeFactory = _serviceProvider.GetRequiredService<IShapeFactory>();
-    }
-
     [Fact]
     public async Task BooleanFieldSettings_Default_Deserialize()
     {
@@ -53,9 +26,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<BooleanField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<BooleanFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<BooleanFieldSettingsDriver>(contentDefinition);
 
-        var shape = (BooleanFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<BooleanFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Label, shape.Label);
@@ -73,9 +46,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<DateField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<DateFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<DateFieldSettingsDriver>(contentDefinition);
 
-        var shape = (DateFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<DateFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -92,9 +65,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<DateTimeField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<DateTimeFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<DateTimeFieldSettingsDriver>(contentDefinition);
 
-        var shape = (DateTimeFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<DateTimeFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -118,9 +91,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<LinkField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<LinkFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<LinkFieldSettingsDriver>(contentDefinition);
 
-        var shape = (LinkFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<LinkFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.HintLinkText, shape.HintLinkText);
@@ -146,9 +119,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<LocalizationSetContentPickerField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<LocalizationSetContentPickerFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<LocalizationSetContentPickerFieldSettingsDriver>(contentDefinition);
 
-        var shape = (LocalizationSetContentPickerFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<LocalizationSetContentPickerFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -172,9 +145,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<NumericField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<NumericFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<NumericFieldSettingsDriver>(contentDefinition);
 
-        var shape = (NumericFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<NumericFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -210,12 +183,11 @@ public class SettingsDisplayDriverTests
 
         var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync(
             new TextFieldSettingsDriver(liquidTemplateManagerMock.Object, new StringLocalizer<TextFieldSettingsDriver>(new NullStringLocalizerFactory())),
-            _shapeFactory,
             contentDefinition);
 
         var stringLocalizer = new StringLocalizer<TextFieldSettingsDriver>(new NullStringLocalizerFactory());
 
-        var shape = (TextFieldSettingsViewModel)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<TextFieldSettingsViewModel>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.DefaultValue, shape.DefaultValue);
@@ -236,9 +208,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<TimeField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TimeFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<TimeFieldSettingsDriver>(contentDefinition);
 
-        var shape = (TimeFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<TimeFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Required, shape.Required);
@@ -259,9 +231,9 @@ public class SettingsDisplayDriverTests
 
         var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<YoutubeField>(field => field.WithSettings(settings));
 
-        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<YoutubeFieldSettingsDriver>(_shapeFactory, contentDefinition);
+        var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync<YoutubeFieldSettingsDriver>(contentDefinition);
 
-        var shape = (YoutubeFieldSettings)shapeResult.Shape;
+        var shape = shapeResult.Shape.GetModel<YoutubeFieldSettings>();
 
         Assert.Equal(settings.Hint, shape.Hint);
         Assert.Equal(settings.Label, shape.Label);

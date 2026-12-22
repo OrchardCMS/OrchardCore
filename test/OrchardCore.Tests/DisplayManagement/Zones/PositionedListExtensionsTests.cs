@@ -1,5 +1,4 @@
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Zones;
 
 namespace OrchardCore.Tests.DisplayManagement.Zones;
@@ -13,12 +12,12 @@ public class PositionedListExtensionsTests
     [InlineData(50)]
     public void SortByPosition_ItemsOutOfOrder_SortsByPosition(int count)
     {
-        var items = new List<IPositioned>();
+        var items = new List<Shape>();
 
         // Added in reverse order, with the positions 'count', 'count - 1', ... '1'.
         for (var i = count; i >= 1; i--)
         {
-            items.Add(new Shape { Position = i.ToString() });
+            items.Add(new Shape("Test") { Position = i.ToString() });
         }
 
         items.SortByPosition();
@@ -34,18 +33,18 @@ public class PositionedListExtensionsTests
     [InlineData(40)]
     public void SortByPosition_EqualPositions_KeepsTheInsertionOrder(int count)
     {
-        var items = new List<IPositioned>();
+        var items = new List<Shape>();
 
         // Half the items share the position '2', the others '1', interleaved: 2, 1, 2, 1, ...
         for (var i = 0; i < count; i++)
         {
-            items.Add(new Shape { Position = i % 2 == 0 ? "2" : "1", Id = i.ToString() });
+            items.Add(new Shape("Test") { Position = i % 2 == 0 ? "2" : "1", Id = i.ToString() });
         }
 
         items.SortByPosition();
 
         // The '1' items come first, each group in insertion order.
-        var ids = items.Select(item => int.Parse(((Shape)item).Id)).ToArray();
+        var ids = items.Select(item => int.Parse(item.Id)).ToArray();
 
         Assert.Equal(Enumerable.Range(0, count).Where(i => i % 2 == 1), ids.Take(count / 2));
         Assert.Equal(Enumerable.Range(0, count).Where(i => i % 2 == 0), ids.Skip(count / 2));
@@ -54,10 +53,10 @@ public class PositionedListExtensionsTests
     [Fact]
     public void SortByPosition_AlreadySorted_KeepsTheItems()
     {
-        var first = new Shape { Position = "1" };
-        var second = new Shape { Position = "1.5" };
-        var third = new Shape { Position = "after" };
-        var items = new List<IPositioned> { first, second, third };
+        var first = new Shape("Test") { Position = "1" };
+        var second = new Shape("Test") { Position = "1.5" };
+        var third = new Shape("Test") { Position = "after" };
+        var items = new List<Shape> { first, second, third };
 
         items.SortByPosition();
 
@@ -65,16 +64,16 @@ public class PositionedListExtensionsTests
     }
 
     [Fact]
-    public async Task Items_AddedOutOfOrder_AreReadSorted()
+    public void Items_AddedOutOfOrder_AreReadSorted()
     {
-        var shape = new Shape();
-        var late = new Shape { Position = "10" };
-        var early = new Shape { Position = "2" };
-        var before = new Shape();
+        var shape = new Shape("Test");
+        var late = new Shape("Test") { Position = "10" };
+        var early = new Shape("Test") { Position = "2" };
+        var before = new Shape("Test");
 
-        await shape.AddAsync(late, "10");
-        await shape.AddAsync(early, "2");
-        await shape.AddAsync(before, "before");
+        shape.Add(late, "10");
+        shape.Add(early, "2");
+        shape.Add(before, "before");
 
         Assert.Equal([before, early, late], shape.Items);
 

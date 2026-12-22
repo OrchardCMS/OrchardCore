@@ -77,7 +77,7 @@ public class JavascriptConditionDisplayDriverTests
     }
 
     private static UpdateEditorContext CreateUpdateContext(string script)
-        => new(null, null, false, string.Empty, null, null, new StubUpdater(script));
+        => new(null, null, false, string.Empty, null, new StubUpdater(script));
 
     private static (JavascriptConditionDisplayDriver Driver, Mock<INotifier> Notifier) CreateDriver()
     {

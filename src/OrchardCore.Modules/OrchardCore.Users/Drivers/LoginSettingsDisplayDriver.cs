@@ -30,11 +30,11 @@ public sealed class LoginSettingsDisplayDriver : SiteDisplayDriver<LoginSettings
     public override IDisplayResult Edit(ISite site, LoginSettings settings, BuildEditorContext context)
     {
         return Combine(
-            Initialize<LoginSettings>("LoginSettings_Edit", model => PopulateViewModel(settings, model))
+            View("LoginSettings_Edit", settings)
                 .Location(l => l.Zone("Content", "5").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.Login, "10"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId),
-            Initialize<LoginSettings>("LoginSettings_Edit__Account", model => PopulateViewModel(settings, model))
+            View("LoginSettings_Edit__Account", settings)
                 .Location(l => l.Zone("Content", "5.1").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.AccountChanges, "20"))
                 .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
                 .OnGroup(SettingsGroupId)
@@ -51,16 +51,5 @@ public sealed class LoginSettingsDisplayDriver : SiteDisplayDriver<LoginSettings
         await context.Updater.TryUpdateModelAsync(section, Prefix);
 
         return await EditAsync(site, section, context);
-    }
-
-    private static void PopulateViewModel(LoginSettings settings, LoginSettings model)
-    {
-        model.UseSiteTheme = settings.UseSiteTheme;
-        model.DisableLocalLogin = settings.DisableLocalLogin;
-        model.AllowChangingEmail = settings.AllowChangingEmail;
-        model.AllowChangingUsername = settings.AllowChangingUsername;
-        model.AllowChangingPhoneNumber = settings.AllowChangingPhoneNumber;
-        model.AllowRememberMe = settings.AllowRememberMe;
-        model.UsePersistentAuthenticationCookie = settings.UsePersistentAuthenticationCookie;
     }
 }
