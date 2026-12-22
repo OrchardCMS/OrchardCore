@@ -469,12 +469,13 @@ Editor registration is separate from display-mode registration:
 
 ```csharp
 services.AddContentField<TextField>()
-    .ForEditor<TextFieldDisplayDriver>(d => d != "MyCustomEditor")
+    .ForEditor<TextFieldDisplayDriver>(d => d != "PhoneNumber" && d != "MyCustomEditor")
     .ForEditor<MyCustomTextFieldDisplayDriver>(d => d == "MyCustomEditor");
 ```
 
-This example will alter the registration for the `TextFieldDisplayDriver` to resolve for all editors except the custom editor,
-and register `MyCustomTextFieldDisplayDriver` to resolve for only the custom editor.
+This example will alter the registration for the `TextFieldDisplayDriver` to resolve for all editors except the custom editor
+and `PhoneNumber`, which the built-in `TextFieldPhoneNumberDisplayDriver` handles, and register
+`MyCustomTextFieldDisplayDriver` to resolve for only the custom editor.
 
 !!! note
     When an existing driver also matches your custom display mode or editor, you must alter its registration.

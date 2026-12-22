@@ -12,15 +12,10 @@ namespace OrchardCore.ContentFields.Drivers;
 
 public sealed class TextFieldDisplayDriver : ContentFieldDisplayDriver<TextField>
 {
-    private readonly IPhoneFormatValidator _phoneFormatValidator;
-
     internal readonly IStringLocalizer S;
 
-    public TextFieldDisplayDriver(
-        IPhoneFormatValidator phoneFormatValidator,
-        IStringLocalizer<TextFieldDisplayDriver> localizer)
+    public TextFieldDisplayDriver(IStringLocalizer<TextFieldDisplayDriver> localizer)
     {
-        _phoneFormatValidator = phoneFormatValidator;
         S = localizer;
     }
 
@@ -56,21 +51,6 @@ public sealed class TextFieldDisplayDriver : ContentFieldDisplayDriver<TextField
         if (settings.Required && string.IsNullOrWhiteSpace(field.Text))
         {
             context.Updater.ModelState.AddModelError(Prefix, nameof(field.Text), S["A value is required for {0}.", context.PartFieldDefinition.DisplayName()]);
-        }
-
-        if (context.PartFieldDefinition.Editor() == "PhoneNumber" && settings.Type == FieldBehaviorType.Editable && !string.IsNullOrWhiteSpace(field.Text))
-        {
-            var result = _phoneFormatValidator.ValidateWithCurrentRegion(field.Text);
-
-            if (result.Succeeded)
-            {
-                field.Text = result.Value.E164Number;
-            }
-
-            foreach (var error in result.Errors)
-            {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(field.Text), error.Message);
-            }
         }
 
         var length = field.Text?.Length ?? 0;
