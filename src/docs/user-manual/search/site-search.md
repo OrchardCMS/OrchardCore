@@ -95,7 +95,7 @@ Each turns on **Media Indexing** (`OrchardCore.Media.Indexing`), which you don't
 
 ## Keep an index up to date
 
-When someone creates, saves, publishes, unpublishes or deletes a content item, the indexes are updated at the end of that request.
+When someone creates, saves, publishes, unpublishes or deletes a content item, the indexes are updated at the end of that request. Saving a draft of a published item doesn't change what visitors find: the index keeps the published version. An index with **Index latest version** ticked holds the draft instead, and goes back to the published version when you discard the draft. When a content type is not **Versionable**, saving a draft takes the item off the site, so it also leaves the index of the published versions, see [Drafts, published items and versions](../content/content-items.md#drafts-published-items-and-versions).
 
 **Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
 
