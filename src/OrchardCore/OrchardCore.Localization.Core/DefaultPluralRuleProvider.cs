@@ -53,7 +53,7 @@ public class DefaultPluralRuleProvider : IPluralRuleProvider
         AddRule(["br"], GetBretonPluralForm, EndsIn(1, 1).Except(EndsIn(2, 11, 71, 91)), Remaining, EndsIn(1, 2).Except(EndsIn(2, 12, 72, 92)), EndsIn(1, 3, 4, 9).Except(EndsInRange(2, 10, 19).Or(EndsInRange(2, 70, 79)).Or(EndsInRange(2, 90, 99))), NonzeroMillions);
         AddRule(["ga"], n => (n == 1 ? 0 : n == 2 ? 1 : n is > 2 and < 7 ? 2 : n is > 6 and < 11 ? 3 : 4), Exactly(1), Exactly(2), Between(3, 6), Between(7, 10), Remaining);
         AddRule(["gv"], n => (n % 10 == 1 ? 0 : n % 10 == 2 ? 1 : n % 100 is 0 or 20 or 40 or 60 or 80 ? 2 : 3), EndsIn(1, 1), EndsIn(1, 2), EndsIn(2, 0, 20, 40, 60, 80), Remaining);
-        AddRule(["ar", "ars"], n => (n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5), Exactly(0), Exactly(1), Exactly(2), EndsInRange(2, 3, 10), EndsInRange(2, 11, 99), Remaining);
+        AddRule(["ar"], n => (n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5), Exactly(0), Exactly(1), Exactly(2), EndsInRange(2, 3, 10), EndsInRange(2, 11, 99), Remaining);
     }
 
     /// <summary>
