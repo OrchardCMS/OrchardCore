@@ -18,16 +18,18 @@ The scanner is wired through Orchard Core's file event handling abstractions, so
 
 ### Configuration
 
-Configure the ClamAV connection in application configuration. The settings key remains `OrchardCore_Antivirus_ClamAV` for compatibility:
+Configure the ClamAV connection in application configuration, under the `OrchardCore:Antivirus:ClamAV` section:
 
 ```json
 {
   "OrchardCore": {
-    "OrchardCore_Antivirus_ClamAV": {
-      "Host": "localhost",
-      "Port": 3310,
-      "ConnectTimeoutSeconds": 5,
-      "TransferTimeoutSeconds": 30
+    "Antivirus": {
+      "ClamAV": {
+        "Host": "localhost",
+        "Port": 3310,
+        "ConnectTimeoutSeconds": 5,
+        "TransferTimeoutSeconds": 30
+      }
     }
   }
 }
@@ -36,10 +38,10 @@ Configure the ClamAV connection in application configuration. The settings key r
 The same settings can be provided with environment variables:
 
 ```text
-OrchardCore__Antivirus_ClamAV__Host=localhost
-OrchardCore__Antivirus_ClamAV__Port=3310
-OrchardCore__Antivirus_ClamAV__ConnectTimeoutSeconds=5
-OrchardCore__Antivirus_ClamAV__TransferTimeoutSeconds=30
+OrchardCore__Antivirus__ClamAV__Host=localhost
+OrchardCore__Antivirus__ClamAV__Port=3310
+OrchardCore__Antivirus__ClamAV__ConnectTimeoutSeconds=5
+OrchardCore__Antivirus__ClamAV__TransferTimeoutSeconds=30
 ```
 
 ### Usage
@@ -59,3 +61,10 @@ See [File Upload Security](../../core/file-upload-security.md) for the canonical
 - The currently audited upload surfaces covered by this change are media uploads plus deployment package imports, both local and remote.
 - Media uploads are scanned before storage because they flow through `DefaultMediaFileStore`.
 - Deployment package zip/json uploads are scanned before Orchard Core writes the uploaded file to a temporary archive location for import.
+
+## Video
+
+This video scans uploaded files for viruses and explains where temporary files go.
+
+<!-- video:file-upload-security -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/o8fWqsPk0Ds" title="File Upload Security: Antivirus Scanning and Temporary Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

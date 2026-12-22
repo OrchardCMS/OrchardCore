@@ -3,23 +3,22 @@ using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.ReCaptcha.Configuration;
-using OrchardCore.Settings;
 using OrchardCore.Users.Models;
 
 namespace OrchardCore.ReCaptcha.Drivers;
 
 public sealed class RegisterUserFormDisplayDriver : DisplayDriver<RegisterUserForm>
 {
-    private readonly ReCaptchaSettings _settings;
+    private readonly IOptionsMonitor<ReCaptchaSettings> _settings;
 
-    public RegisterUserFormDisplayDriver(IOptions<ReCaptchaSettings> options)
+    public RegisterUserFormDisplayDriver(IOptionsMonitor<ReCaptchaSettings> options)
     {
-        _settings = options.Value;
+        _settings = options;
     }
 
     public override async Task<IDisplayResult> EditAsync(RegisterUserForm model, BuildEditorContext context)
     {
-        if (!_settings.ConfigurationExists())
+        if (!_settings.CurrentValue.ConfigurationExists())
         {
             return null;
         }

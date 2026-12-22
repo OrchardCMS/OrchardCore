@@ -226,6 +226,10 @@ services.AddElasticsearchIndexingSource("CustomSource", o =>
 
 ## Web APIs
 
+The Web APIs require the **Query Elasticsearch API** permission, and the permission to query the index: **Query any index**, or **Query '{index}' index** for this index only. A request for an index that doesn't exist returns a `404 Not Found` response.
+
+The `content` endpoint only returns the content items that the user is allowed to view, and, for versions that aren't published, to preview.
+
 ### `api/elasticsearch/content`
 
 Executes a query with the specified name and returns the corresponding content items.
@@ -263,27 +267,31 @@ The Elasticsearch module connection configuration can be set globally in the `ap
 
 ```json
 {
-  "OrchardCore_Elasticsearch": {
-    "ConnectionType": "SingleNodeConnectionPool",
-    "Url": "http://localhost",
-    "Ports": [
-      9200
-    ],
-    "AuthenticationType":"Basic", // Supported values are:'Basic', 'ApiKey', 'Base64ApiKey' or 'KeyIdAndKey'
-    "ApiKey": "", // Required when using ApiKey authentication type
-    "Base64ApiKey": "", // Required when using Base64ApiKey authentication type
-    "CloudId": "The cloud id", // Required when using CloudConnectionPool connection type
-    "Username": "admin", // Required  using Basic authentication types
-    "Password": "admin", // Required  using Basic authentication types
-    "KeyId": "The key id", // Required  using KeyIdAndKey authentication types
-    "Key": "The key", // Required  using KeyIdAndKey authentication types
-    "CertificateFingerprint": "75:21:E7:92:8F:D5:7A:27:06:38:8E:A4:35:FE:F5:17:D7:37:F4:DF:F0:9A:D2:C0:C4:B6:FF:EE:D1:EA:2B:A7",
-    "EnableDebugMode": false,
-    "EnableHttpCompression": true,
-    "IndexPrefix": "",
-    "Analyzers": {
-      "standard": {
-        "type": "standard"
+  "OrchardCore": {
+    "Search": {
+      "Elasticsearch": {
+        "ConnectionType": "SingleNodeConnectionPool",
+        "Url": "http://localhost",
+        "Ports": [
+          9200
+        ],
+        "AuthenticationType":"Basic", // Supported values are:'Basic', 'ApiKey', 'Base64ApiKey' or 'KeyIdAndKey'
+        "ApiKey": "", // Required when using ApiKey authentication type
+        "Base64ApiKey": "", // Required when using Base64ApiKey authentication type
+        "CloudId": "The cloud id", // Required when using CloudConnectionPool connection type
+        "Username": "admin", // Required  using Basic authentication types
+        "Password": "admin", // Required  using Basic authentication types
+        "KeyId": "The key id", // Required  using KeyIdAndKey authentication types
+        "Key": "The key", // Required  using KeyIdAndKey authentication types
+        "CertificateFingerprint": "75:21:E7:92:8F:D5:7A:27:06:38:8E:A4:35:FE:F5:17:D7:37:F4:DF:F0:9A:D2:C0:C4:B6:FF:EE:D1:EA:2B:A7",
+        "EnableDebugMode": false,
+        "EnableHttpCompression": true,
+        "IndexPrefix": "",
+        "Analyzers": {
+          "standard": {
+            "type": "standard"
+          }
+        }
       }
     }
   }
@@ -297,7 +305,7 @@ The connection types documentation and examples can be found [in the official El
 
 ### Indexing settings
 
-When editing an Elasticsearch-based index from the Index Management page (Search > Indexing), you can configure both general indexing settings and Elasticsearch-specific settings.
+When editing an Elasticsearch-based index from the Index Management page (**Search → Indexing**), you can configure both general indexing settings and Elasticsearch-specific settings.
 
 Under the Elasticsearch-specific settings, the following configuration options are available:
 
@@ -346,13 +354,17 @@ As of version 1.6, [built-in](https://www.elastic.co/guide/en/elasticsearch/refe
 
 ```json
 {
-  "OrchardCore_Elasticsearch": {
-    "Analyzers": {
-      "standard": {
-        "type": "standard"
-      },
-      "stop": {
-        "type": "stop"
+  "OrchardCore": {
+    "Search": {
+      "Elasticsearch": {
+        "Analyzers": {
+          "standard": {
+            "type": "standard"
+          },
+          "stop": {
+            "type": "stop"
+          }
+        }
       }
     }
   }
@@ -363,30 +375,34 @@ At the same time, you may define custom analyzers using the [appsettings.json](.
 
 ```json
 {
-  "OrchardCore_Elasticsearch": {
-    "Analyzers": {
-      "standard": {
-        "type": "standard"
-      },
-      "stop": {
-        "type": "stop",
-        "stopwords": [
-          "a",
-          "the",
-          "and",
-          "or"
-        ]
-      },
-      "english_analyzer": {
-        "type": "custom",
-        "tokenizer": "standard",
-        "filter": [
-          "lowercase",
-          "stop"
-        ],
-        "char_filter": [
-          "html_strip"
-        ]
+  "OrchardCore": {
+    "Search": {
+      "Elasticsearch": {
+        "Analyzers": {
+          "standard": {
+            "type": "standard"
+          },
+          "stop": {
+            "type": "stop",
+            "stopwords": [
+              "a",
+              "the",
+              "and",
+              "or"
+            ]
+          },
+          "english_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": [
+              "lowercase",
+              "stop"
+            ],
+            "char_filter": [
+              "html_strip"
+            ]
+          }
+        }
       }
     }
   }
@@ -401,20 +417,24 @@ For instance, to create a token filter named `english_stop`, you can include the
 
 ```json
 {
-  "OrchardCore_Elasticsearch": {
-    "TokenFilters": {
-      "english_stop": {
-        "type": "stop",
-        "stopwords": "_english_"
-      }
-    },
-    "Analyzers": {
-      "my_new_analyzer": {
-        "type": "custom",
-        "tokenizer": "standard",
-        "filter": [
-          "english_stop"
-        ]
+  "OrchardCore": {
+    "Search": {
+      "Elasticsearch": {
+        "TokenFilters": {
+          "english_stop": {
+            "type": "stop",
+            "stopwords": "_english_"
+          }
+        },
+        "Analyzers": {
+          "my_new_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": [
+              "english_stop"
+            ]
+          }
+        }
       }
     }
   }
@@ -454,7 +474,11 @@ There may be differences between Lucene and Elasticsearch indexed fields. Lucene
 
 ### Indexed vs Stored
 
-When we say that a field is indexed it means that it is parsed by the configured Analyzer that is set on the index (Elasticsearch also allows to pass custom Analyzers on Queries too).
+For indexing, Elasticsearch uses the `analyzer` specified in a `text` field's mapping first. Text fields without a field-level analyzer, such as `Content.ContentItem.FullText`, use the index default.
+
+When Orchard Core creates or rebuilds an index with a configured analyzer other than `standard`, it sets that analyzer as the index default. If the profile uses `standard` or leaves the analyzer unset, a matching Elasticsearch index template can still supply the default. Elasticsearch falls back to `standard` when there is no index default.
+
+Full-text search queries can also specify their own analyzer.
 
 Though, when a field is stored it can have different contexts.
 
@@ -475,3 +499,18 @@ Here is a small table to compare Lucene and Elasticsearch (string) types:
 ## Video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7Mx1Vjsy3Xw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+This video relates content items to each other and to users with the Content Picker and User Picker fields.
+
+<!-- video:content-picker-fields -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6a2SSz2Ky60" title="Content Picker and User Picker Fields: Relate Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video searches indexes on an Elasticsearch server.
+
+<!-- video:elasticsearch-search -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Nmv3RxGGVgk" title="Elasticsearch: Search Indexes on an Elasticsearch Server" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video searches from a saved Lucene or Elasticsearch query.
+
+<!-- video:queries-lucene-elasticsearch -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oXM2A97Hvio" title="Lucene and Elasticsearch Queries: Search From a Saved Query" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

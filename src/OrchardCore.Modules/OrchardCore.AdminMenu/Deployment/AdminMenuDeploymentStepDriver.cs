@@ -17,6 +17,6 @@ public sealed class AdminMenuDeploymentStepDriver : DisplayDriver<DeploymentStep
 
     public override IDisplayResult Edit(AdminMenuDeploymentStep step, BuildEditorContext context)
     {
-        return View("AdminMenuDeploymentStep_Fields_Edit", step).Location("Content");
+        return View("AdminMenuDeploymentStep_Fields_Edit", step).Location(l => l.Zone("Content").Card(AdminMenuLocalizationSources.AdminMenus, "10"));
     }
 }

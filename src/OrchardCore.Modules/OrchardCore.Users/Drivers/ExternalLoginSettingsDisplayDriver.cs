@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Options;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
 
@@ -13,16 +13,16 @@ public sealed class ExternalLoginSettingsDisplayDriver : SiteDisplayDriver<Exter
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
-    private readonly IShellReleaseManager _shellReleaseManager;
+    private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
 
     public ExternalLoginSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IShellReleaseManager shellReleaseManager)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        _shellReleaseManager = shellReleaseManager;
+        _optionsUpdateNotifier = optionsUpdateNotifier;
     }
 
     protected override string SettingsGroupId
@@ -30,14 +30,16 @@ public sealed class ExternalLoginSettingsDisplayDriver : SiteDisplayDriver<Exter
 
     public override IDisplayResult Edit(ISite site, ExternalLoginSettings settings, BuildEditorContext context)
     {
-        return Initialize<ExternalLoginSettings>("ExternalLoginSettings_Edit", model =>
-        {
-            model.UseExternalProviderIfOnlyOneDefined = settings.UseExternalProviderIfOnlyOneDefined;
-            model.UseScriptToSyncProperties = settings.UseScriptToSyncProperties;
-            model.SyncPropertiesScript = settings.SyncPropertiesScript;
-        }).Location("Content:5#External Login;10")
-        .RenderWhen(() => _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers))
-        .OnGroup(SettingsGroupId);
+        return Combine(
+            Initialize<ExternalLoginSettings>("ExternalLoginSettings_Edit", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "5").Tab(UsersLocalizationSources.ExternalLogin, "10").Card(UsersLocalizationSources.Login, "10"))
+                .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
+                .OnGroup(SettingsGroupId),
+            Initialize<ExternalLoginSettings>("ExternalLoginSettings_Edit__Script", model => PopulateViewModel(settings, model))
+                .Location(l => l.Zone("Content", "5.1").Tab(UsersLocalizationSources.ExternalLogin, "10").Card(UsersLocalizationSources.UserSynchronization, "20"))
+                .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
+                .OnGroup(SettingsGroupId)
+        );
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, ExternalLoginSettings settings, UpdateEditorContext context)
@@ -53,9 +55,16 @@ public sealed class ExternalLoginSettingsDisplayDriver : SiteDisplayDriver<Exter
 
         if (valueBefore != settings.UseExternalProviderIfOnlyOneDefined)
         {
-            _shellReleaseManager.RequestRelease();
+            _optionsUpdateNotifier.RequestUpdate<ExternalLoginOptions>();
         }
 
         return Edit(site, settings, context);
+    }
+
+    private static void PopulateViewModel(ExternalLoginSettings settings, ExternalLoginSettings model)
+    {
+        model.UseExternalProviderIfOnlyOneDefined = settings.UseExternalProviderIfOnlyOneDefined;
+        model.UseScriptToSyncProperties = settings.UseScriptToSyncProperties;
+        model.SyncPropertiesScript = settings.SyncPropertiesScript;
     }
 }

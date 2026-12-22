@@ -10,6 +10,8 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.Admin;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.ViewModels;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.FileStorage;
 using OrchardCore.Mvc.Utilities;
@@ -25,6 +27,10 @@ public sealed class ImportController : Controller
     private readonly INotifier _notifier;
     private readonly ILogger _logger;
     private readonly FileCreationService _fileCreationService;
+    private readonly ITempDirectoryProvider _tempDirectoryProvider;
+    private readonly IDisplayManager<ImportPackageViewModel> _packageDisplayManager;
+    private readonly IDisplayManager<ImportJsonViewModel> _jsonDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -33,6 +39,10 @@ public sealed class ImportController : Controller
         IDeploymentManager deploymentManager,
         IAuthorizationService authorizationService,
         FileCreationService fileCreationService,
+        ITempDirectoryProvider tempDirectoryProvider,
+        IDisplayManager<ImportPackageViewModel> packageDisplayManager,
+        IDisplayManager<ImportJsonViewModel> jsonDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         ILogger<ImportController> logger,
         IHtmlLocalizer<ImportController> htmlLocalizer,
@@ -42,6 +52,10 @@ public sealed class ImportController : Controller
         _deploymentManager = deploymentManager;
         _authorizationService = authorizationService;
         _fileCreationService = fileCreationService;
+        _tempDirectoryProvider = tempDirectoryProvider;
+        _packageDisplayManager = packageDisplayManager;
+        _jsonDisplayManager = jsonDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _logger = logger;
         H = htmlLocalizer;
@@ -55,7 +69,11 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
-        return View();
+        var model = new ImportPackageViewModel();
+
+        model.Editor = await _packageDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -68,8 +86,8 @@ public sealed class ImportController : Controller
 
         if (importedPackage != null)
         {
-            var tempArchiveName = PathExtensions.GetTempFileName() + Path.GetExtension(importedPackage.FileName);
-            var tempArchiveFolder = PathExtensions.GetTempFileName();
+            var tempArchiveName = _tempDirectoryProvider.GetTempFileName(Path.GetExtension(importedPackage.FileName));
+            var tempArchiveFolder = _tempDirectoryProvider.GetTempFileName();
 
             try
             {
@@ -81,7 +99,9 @@ public sealed class ImportController : Controller
 
                 if (!fileCreatingResult.Succeeded)
                 {
+#pragma warning disable OCLOC104 // The error message comes from the file creation service, which localizes it.
                     await _notifier.ErrorAsync(H[fileCreatingResult.ErrorMessage ?? $"The uploaded file '{importedPackage.FileName}' was rejected."]);
+#pragma warning restore OCLOC104
 
                     return RedirectToAction(nameof(Index));
                 }
@@ -102,7 +122,7 @@ public sealed class ImportController : Controller
                 }
                 else
                 {
-                    await _notifier.ErrorAsync(H["Only zip or json files are supported."]);
+                    await _notifier.ErrorAsync(H["Only zip or JSON files are supported."]);
 
                     return RedirectToAction(nameof(Index));
                 }
@@ -121,7 +141,7 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a deployment package.");
 
-                await _notifier.ErrorAsync(H["Unexpected error occurred while importing the deployment package."]);
+                await _notifier.ErrorAsync(H["An unexpected error occurred while importing the deployment package."]);
             }
             finally
             {
@@ -151,7 +171,11 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
-        return View();
+        var model = new ImportJsonViewModel();
+
+        model.Editor = await _jsonDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -162,6 +186,8 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
+        model.Editor = await _jsonDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         if (!model.Json.IsJson(JOptions.Document))
         {
             ModelState.AddModelError(nameof(model.Json), S["The recipe is written in an incorrect JSON format."]);
@@ -169,11 +195,10 @@ public sealed class ImportController : Controller
 
         if (ModelState.IsValid)
         {
-            var tempArchiveFolder = PathExtensions.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+            var tempArchiveFolder = _tempDirectoryProvider.CreateTempSubdirectory();
 
             try
             {
-                Directory.CreateDirectory(tempArchiveFolder);
                 System.IO.File.WriteAllText(Path.Combine(tempArchiveFolder, "Recipe.json"), model.Json);
 
                 await _deploymentManager.ImportDeploymentPackageAsync(new PhysicalFileProvider(tempArchiveFolder));
@@ -190,7 +215,7 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a recipe from JSON input.");
 
-                ModelState.AddModelError(string.Empty, S["Unexpected error occurred while importing the recipe."]);
+                ModelState.AddModelError(string.Empty, S["An unexpected error occurred while importing the recipe."]);
             }
             finally
             {

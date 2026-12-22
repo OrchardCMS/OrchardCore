@@ -43,6 +43,11 @@ The following properties are available on the `ListPartSettings` class.
 | `EnableOrdering`        | Flag to enable drag and drop ordering of content items. |
 | `ContainedContentTypes` | The content types that may be contained by this part.   |
 
+When ordering is enabled, an unfiltered admin list showing the latest versions of more than one item uses
+the `List` layout and hides its layout selector, even when the site's default or the browser's preference is
+`Grid`. Drag a row's handle to change its order; the change is persisted immediately. Searching or filtering
+the list disables drag ordering and allows the normal admin list layout selection.
+
 ### Template
 
 The following example is used to render the items of a `ListPart` and customize the pager.  
@@ -89,6 +94,31 @@ The `list_items` filter loads published content items for a given `ContentItem` 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/a3yyR27vdQQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video groups content items in a container with the List part.
+
+<!-- video:lists-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vkE32ZCRHXE" title="Lists: Group Content Items in a Container" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets the order of a list, the number of items per page, and the types it can contain.
+
+<!-- video:lists-ordering-paging -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/qOUnxBy9_Tw" title="Lists: Ordering, Paging and Contained Types" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows a list and its items in Liquid templates.
+
+<!-- video:lists-in-templates -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IXGsED-FvrA" title="Lists in Templates: Liquid Filters for Containers and Their Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video publishes an RSS feed of your content.
+
+<!-- video:feeds-rss -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/CbMGEGMzUcE" title="Feeds: Publish an RSS Feed of Your Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a blog with posts, categories, tags and a menu.
+
+<!-- video:build-a-blog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Wu3KvCqOhkQ" title="Build a Blog: Posts, Categories, Tags and a Menu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Lucene Indexing
 

@@ -12,7 +12,7 @@ public class CheckMarkModelBinderProvider : IModelBinderProvider
     {
         ArgumentNullException.ThrowIfNull(context);
 
-        if (context.Metadata.ModelType == typeof(CheckMarkModelBinder))
+        if (context.Metadata.ModelType == typeof(bool))
         {
             return new CheckMarkModelBinder();
         }

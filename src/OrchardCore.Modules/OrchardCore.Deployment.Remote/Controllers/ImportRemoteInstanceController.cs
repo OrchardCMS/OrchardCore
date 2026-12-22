@@ -24,6 +24,7 @@ public sealed class ImportRemoteInstanceController : Controller
     private readonly ILogger _logger;
     private readonly IDataProtector _dataProtector;
     private readonly FileCreationService _fileCreationService;
+    private readonly ITempDirectoryProvider _tempDirectoryProvider;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -33,6 +34,7 @@ public sealed class ImportRemoteInstanceController : Controller
         RemoteClientService remoteClientService,
         IDeploymentManager deploymentManager,
         FileCreationService fileCreationService,
+        ITempDirectoryProvider tempDirectoryProvider,
         INotifier notifier,
         IHtmlLocalizer<ImportRemoteInstanceController> htmlLocalizer,
         IStringLocalizer<ImportRemoteInstanceController> stringLocalizer,
@@ -40,6 +42,7 @@ public sealed class ImportRemoteInstanceController : Controller
     {
         _deploymentManager = deploymentManager;
         _fileCreationService = fileCreationService;
+        _tempDirectoryProvider = tempDirectoryProvider;
         _notifier = notifier;
         _logger = logger;
         _remoteClientService = remoteClientService;
@@ -73,10 +76,10 @@ public sealed class ImportRemoteInstanceController : Controller
         }
 
         // Create a temporary filename to save the archive
-        var tempArchiveName = PathExtensions.GetTempFileName() + ".zip";
+        var tempArchiveName = _tempDirectoryProvider.GetTempFileName(".zip");
 
         // Create a temporary folder to extract the archive to
-        var tempArchiveFolder = PathExtensions.GetTempFileName();
+        var tempArchiveFolder = _tempDirectoryProvider.GetTempFileName();
 
         try
         {
@@ -110,7 +113,7 @@ public sealed class ImportRemoteInstanceController : Controller
         {
             _logger.LogError(e, "Unexpected error occurred while executing a deployment plan.");
 
-            await _notifier.ErrorAsync(H["Unexpected error occurred while executing a deployment plan."]);
+            await _notifier.ErrorAsync(H["An unexpected error occurred while executing a deployment plan."]);
         }
         finally
         {

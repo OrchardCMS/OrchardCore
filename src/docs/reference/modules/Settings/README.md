@@ -8,7 +8,7 @@ For user-defined settings managed from the admin without writing code, see [Cust
 
 ## General settings
 
-The built-in **General** group is available in the admin under **Settings** > **General** (requires the `Manage settings` permission). It exposes options such as:
+The built-in **General** group is available in the admin under **Settings → General** (requires the `Manage general settings` permission). It exposes options such as:
 
 | Setting             | Description                                                                 |
 |---------------------|-----------------------------------------------------------------------------|
@@ -19,7 +19,7 @@ The built-in **General** group is available in the admin under **Settings** > **
 | `Calendar`          | The default calendar system.                                                |
 | `PageSize`          | The default number of items per page.                                       |
 | `MaxPageSize`       | The maximum page size a client can request.                                 |
-| `MaxPagedCount`     | The maximum number of items that can be paged through.                      |
+| `MaxPagedCount`     | The maximum number of items that can be paged through. When `0`, the `OrchardCore:Navigation:PagerOptions:MaxPagedCount` configuration value is used. The lists report it as the total instead of counting its items, unless the current page isn't full, which shows where the list ends. |
 | `UseCdn` / `CdnBaseUrl` | Whether to serve framework assets from a CDN, and the CDN base URL.     |
 | `ResourceDebugMode` | Whether to serve debuggable (non-minified) versions of resources.           |
 | `AppendVersion`     | Whether to append a version token to static asset URLs for cache busting.   |
@@ -29,12 +29,22 @@ A separate **Debugging** group exposes diagnostic options.
 
 ## Permissions
 
-| Permission               | Description                                                                  |
-|--------------------------|------------------------------------------------------------------------------|
-| `Manage settings`        | Grants access to all site settings groups.                                   |
-| `Manage group settings`  | Grants access to a specific settings group only. Used to scope access per section. |
+| Permission                  | Description                                                               |
+|-----------------------------|---------------------------------------------------------------------------|
+| `Manage settings`           | Grants both built-in settings permissions for backward compatibility.     |
+| `Manage general settings`   | Grants access to the built-in General settings group.                      |
+| `Manage debugging settings` | Grants access to the built-in Debugging settings group.                    |
+| `Manage group settings`     | Internal resource permission used to authorize registered and custom settings groups. |
 
-Both are granted to the `Administrator` role by default. Modules that add a settings group typically authorize against `Manage group settings` for their own group id.
+The assignable permissions are granted to the `Administrator` role by default. Modules that contribute a settings group must register the permission that grants access to the group and enforce the same permission in both the edit and update methods of their display driver:
+
+```csharp
+services
+    .AddSiteDisplayDriver<MySettingsDisplayDriver>()
+    .AddSiteSettingsPermission(MySettingsDisplayDriver.GroupId, Permissions.ManageMySettings);
+```
+
+Registering the group permission lets the shared settings controller authorize the route without requiring the broader `Manage settings` permission. The display-driver checks remain necessary to prevent unauthorized settings from rendering or updating when multiple drivers contribute to the same group.
 
 ## Accessing settings in code
 
@@ -66,6 +76,26 @@ In Liquid, the current site settings are available through the `Site` accessor:
 {{ Site.PageSize }}
 ```
 
+This accessor has all properties of `ISite`, with two security limitations:
+
+1. `ISite.SiteSalt` may not be accessed. If you try to use `{{ Site.SiteSalt }}` in Liquid, you will get `[REDACTED]` instead of the actual value.
+2. `ISite.Properties` is filtered. By default, this object appears empty in Liquid. You can configure the `OrchardCore.Settings.SettingsLiquidOptions` object to specify which properties should be exposed through Liquid. For example using _appsettings.json_:
+   ```json
+   {
+     "OrchardCore": {
+       "Liquid": {
+         "PermittedSiteProperties": [
+           "ExternalRegistrationSettings",
+           "ExternalLoginSettings",
+           "CurrentThemeName",
+           "CurrentAdminThemeName",
+           "LayerSettings"
+         ]
+       }
+     }
+   }
+   ```
+
 ## Recipes
 
 Site settings can be set from a recipe using the `settings` step. Recognized keys map to the built-in properties; any other key is stored in the site settings `Properties` bag, which lets modules import their own settings.
@@ -86,10 +116,27 @@ Site settings can be set from a recipe using the `settings` step. Recognized key
 
 ## Deployment
 
-Use the **Site Settings** deployment step to export and import the site settings between environments as part of a deployment plan.
+Use the **Site settings** deployment step to export and import the site settings between environments as part of a deployment plan.
 
 ## Time zone select list customization
 
 The built-in site settings editor, setup screen, and user time zone editor all resolve their time zone `<option>` items through `ITimeZoneSelectListProvider`.
 
 Replace the default `DefaultTimeZoneSelectListProvider` service to change the rendered labels, ordering, or filtering of the available time zones anywhere Orchard Core consumes that shared list.
+
+## Videos
+
+This video goes through the general site settings: the site name, the time zone, the page size and more.
+
+<!-- video:site-settings-general -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6jg2SpIKvVY" title="Site Settings: Name, Time Zone, Page Size and More" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video finds the template behind any part of a page.
+
+<!-- video:debugging-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FX6WE3WQqKU" title="Debugging Settings: Find the Template Behind Any Part of a Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds site settings to your module.
+
+<!-- video:site-settings-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ymTNJVPvY6w" title="Add Site Settings to Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

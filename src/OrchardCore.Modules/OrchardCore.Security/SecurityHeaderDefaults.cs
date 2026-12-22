@@ -4,7 +4,9 @@ namespace OrchardCore.Security;
 
 public static class SecurityHeaderDefaults
 {
-    internal const char PoliciesSeparator = ';';
+    internal const char ContentSecurityPolicySeparator = ';';
+
+    internal const char PermissionsPolicySeparator = ',';
 
     internal static readonly string[] ContentSecurityPolicyNames =
     [
@@ -22,7 +24,7 @@ public static class SecurityHeaderDefaults
         ContentSecurityPolicyValue.ObjectSource,
         ContentSecurityPolicyValue.ScriptSource,
         ContentSecurityPolicyValue.StyleSource,
-        ContentSecurityPolicyValue.Sandbox
+        ContentSecurityPolicyValue.Sandbox,
     ];
 
     internal static readonly string[] PermissionsPolicyNames =
@@ -55,7 +57,7 @@ public static class SecurityHeaderDefaults
         PermissionsPolicyValue.UnsizedMedia,
         PermissionsPolicyValue.Usb,
         PermissionsPolicyValue.WebShare,
-        PermissionsPolicyValue.WebXR
+        PermissionsPolicyValue.WebXR,
     ];
 
     public static readonly string[] ContentSecurityPolicy = [];

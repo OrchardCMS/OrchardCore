@@ -264,7 +264,7 @@ This clever trick:
 Check for generated files after building:
 
 ```
-obj/Debug/net10.0/generated/
+obj/Debug/net11.0/generated/
   OrchardCore.SourceGenerators/
     OrchardCore.DisplayManagement.SourceGenerators.ArgumentsFromInterceptor/
       ArgumentsFromInterceptors.g.cs
@@ -406,6 +406,14 @@ Reports `OCSG001` when a sealed non-`IShape` model is passed to OrchardCore APIs
 
 **Purpose:** Catch runtime Castle DynamicProxy failures at build time
 
+### FeatureAttributeTargetAnalyzer
+
+Reports `OCSG002` when `OrchardCore.Modules.FeatureAttribute` targets a feature ID that is not declared by the current module assembly.
+
+**Status:** ✅ Stable
+
+**Purpose:** Catch silently ignored cross-module feature targets at build time
+
 ## Advanced Usage
 
 ### Nested Types
@@ -451,3 +459,10 @@ public class ExtendedArgs : BaseArgs
 ```
 
 Note: Only properties on the class marked with `[GenerateArguments]` will be included in the generated accessor.
+
+## Video
+
+This video uses source generators to write less boilerplate in your modules.
+
+<!-- video:source-generators -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JqeMrAxt5Ns" title="Source Generators: Less Boilerplate in Your Modules" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

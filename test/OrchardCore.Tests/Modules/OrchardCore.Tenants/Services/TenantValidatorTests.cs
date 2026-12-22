@@ -23,8 +23,8 @@ public class TenantValidatorTests : SiteContext
     [InlineData("Tenant7", "tenant7", "", "Feature", new[] { "The feature profile does not exist." })]
     [InlineData("@Invalid Tenant", "tenant7", "example1.com", "Feature Profile", new[] { "Invalid tenant name. Must contain characters only and no spaces." })]
     [InlineData("Tenant7", null, "  ", "Feature Profile", new[] { "A tenant with the same host and prefix already exists." })]
-    [InlineData("Tenant7", "/tenant7", "", "Feature Profile", new[] { "The url prefix can not contain more than one segment." })]
-    [InlineData("@Invalid Tenant", "/tenant7", "", "Feature Profile", new[] { "Invalid tenant name. Must contain characters only and no spaces.", "The url prefix can not contain more than one segment." })]
+    [InlineData("Tenant7", "/tenant7", "", "Feature Profile", new[] { "The URL prefix cannot contain more than one segment." })]
+    [InlineData("@Invalid Tenant", "/tenant7", "", "Feature Profile", new[] { "Invalid tenant name. Must contain characters only and no spaces.", "The URL prefix cannot contain more than one segment." })]
     [InlineData("Tenant8", "tenant4", "example6.com,example4.com, example5.com", "Feature Profile", new[] { "A tenant with the same host and prefix already exists." })]
     [InlineData("Tenant9", "tenant9", "", "Feature Profile", new string[] { })]
     [InlineData("Tenant9", "", "example6.com", "Feature Profile", new string[] { })]
@@ -221,11 +221,44 @@ public class TenantValidatorTests : SiteContext
         Assert.Equal("The table schema must be a valid SQL identifier using only letters, numbers, and underscores, and it must start with a letter or underscore.", error.Message);
     }
 
+    [Fact]
+    public async Task ValidateAsync_InvalidTenantName_DoesNotValidateDatabaseConnection()
+    {
+        // Arrange
+        await ShellHost.InitializeAsync();
+
+        var dbConnectionValidatorMock = new Mock<IDbConnectionValidator>();
+        var tenantValidator = CreateTenantValidator(
+            defaultTenant: false,
+            dbConnectionValidatorMock: dbConnectionValidatorMock);
+        var viewModel = new EditTenantViewModel
+        {
+            Name = "../Tenant",
+            RequestUrlPrefix = "unique-tenant-prefix",
+            RequestUrlHost = "unique.example.com",
+            DatabaseProvider = DatabaseProviderValue.Sqlite,
+            FeatureProfiles = ["Feature Profile"],
+            IsNewTenant = true,
+        };
+
+        // Act
+        var errors = await tenantValidator.ValidateAsync(viewModel);
+
+        // Assert
+        var error = Assert.Single(errors);
+        Assert.Equal(nameof(viewModel.Name), error.Key);
+        Assert.Equal("Invalid tenant name. Must contain characters only and no spaces.", error.Message);
+        dbConnectionValidatorMock.Verify(
+            validator => validator.ValidateAsync(It.IsAny<DbConnectionValidatorContext>()),
+            Times.Never);
+    }
+
     private static TenantValidator CreateTenantValidator(
         bool defaultTenant = true,
         bool requireTablePrefix = false,
         string tablePrefixPattern = null,
-        string schemaPattern = null)
+        string schemaPattern = null,
+        Mock<IDbConnectionValidator> dbConnectionValidatorMock = null)
     {
         var featureProfilesServiceMock = new Mock<IFeatureProfilesService>();
         featureProfilesServiceMock.Setup(fp => fp.GetFeatureProfilesAsync())
@@ -254,7 +287,7 @@ public class TenantValidatorTests : SiteContext
             ? ShellHost.GetSettings(ShellSettings.DefaultShellName)
             : new ShellSettings();
 
-        var dbConnectionValidatorMock = new Mock<IDbConnectionValidator>();
+        dbConnectionValidatorMock ??= new Mock<IDbConnectionValidator>();
         var validationContext = new DbConnectionValidatorContext(shellSettings);
 
         dbConnectionValidatorMock.Setup(v => v.ValidateAsync(validationContext));

@@ -9,6 +9,16 @@ public static class OrchardCoreConstants
         public const string TenantsFileName = "tenants.json";
     }
 
+    public static class AuthenticationSchemes
+    {
+        public const string Api = "Api";
+    }
+
+    public static class TokenNames
+    {
+        public const string AccessToken = "access_token";
+    }
+
     public static class Configuration
     {
         public const string ApplicationSettingsFileName = "appsettings.json";
@@ -98,6 +108,13 @@ public static class OrchardCoreConstants
         public const string DetailAdmin = "DetailAdmin";
 
         public const string SummaryAdmin = "SummaryAdmin";
+
+        /// <summary>
+        /// The display type for admin rows rendered in columns, with shapes placed directly in column zones.
+        /// </summary>
+        public const string SummaryAdminGrid = "SummaryAdminGrid";
+
+        public const string Thumbnail = "Thumbnail";
     }
 
     public static class Security

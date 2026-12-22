@@ -39,15 +39,15 @@ public sealed class LinkMenuItemPartDisplayDriver : ContentPartDisplayDriver<Lin
     public override IDisplayResult Display(LinkMenuItemPart part, BuildPartDisplayContext context)
     {
         return Combine(
-            Dynamic("LinkMenuItemPart_Admin", shape =>
+            Dynamic("LinkMenuItemPart_Admin", static (shape, part) =>
             {
                 shape.MenuItemPart = part;
-            })
+            }, part)
             .Location("Admin", "Content:10"),
-            Dynamic("LinkMenuItemPart_Thumbnail", shape =>
+            Dynamic("LinkMenuItemPart_Thumbnail", static (shape, part) =>
             {
                 shape.MenuItemPart = part;
-            })
+            }, part)
             .Location("Thumbnail", "Content:10")
         );
     }
@@ -92,7 +92,7 @@ public sealed class LinkMenuItemPartDisplayDriver : ContentPartDisplayDriver<Lin
 
             if (!Uri.IsWellFormedUriString(urlToValidate, UriKind.RelativeOrAbsolute))
             {
-                context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid url.", part.Url]);
+                context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid URL.", part.Url]);
             }
             else
             {
@@ -100,7 +100,7 @@ public sealed class LinkMenuItemPartDisplayDriver : ContentPartDisplayDriver<Lin
 
                 if (!string.Equals(link, _htmlSanitizerService.Sanitize(link), StringComparison.OrdinalIgnoreCase))
                 {
-                    context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid url.", part.Url]);
+                    context.Updater.ModelState.AddModelError(nameof(part.Url), S["{0} is an invalid URL.", part.Url]);
                 }
             }
         }

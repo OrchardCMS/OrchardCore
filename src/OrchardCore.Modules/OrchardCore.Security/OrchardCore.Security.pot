@@ -1,0 +1,389 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Security\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Security.AdminMenu"
+msgid "Security"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Security.AdminMenu"
+msgid "Security headers"
+msgstr ""
+
+#: Drivers/SecuritySettingsDisplayDriver.cs
+msgctxt "OrchardCore.Security.Drivers.SecuritySettingsDisplayDriver"
+msgid "The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.Security.SecurityDeploymentStartup"
+msgid "Exports the Security settings."
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.Security.SecurityDeploymentStartup"
+msgid "Security settings"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Content Security Policy"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Directives"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Features"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Permissions Policy"
+msgstr ""
+
+#. Card name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Policy"
+msgstr ""
+
+#. Tab name.
+#: SecurityLocalizationSources.cs
+msgctxt "OrchardCore.Security.SecurityLocalizationSources"
+msgid "Referrer Policy"
+msgstr ""
+
+#: SecurityPermissions.cs
+msgctxt "OrchardCore.Security.SecurityPermissions"
+msgid "Manage security headers settings"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Allows administrators to control resources the user agent is allowed to load for a given page."
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Base URI"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Child source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Connect source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Default source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Font source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Form action"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Frame ancestors"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Frame source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Image source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Manifest source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Media source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Object source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Sandbox"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Script source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings-Directives.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings-Directives.Edit"
+msgid "Style source"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings.Edit"
+msgid "Enable sandbox"
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings.Edit"
+msgid "Enables a sandbox for the requested resource similar to the iframe sandbox attribute."
+msgstr ""
+
+#: Views/ContentSecurityPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ContentSecurityPolicySettings.Edit"
+msgid "Upgrade insecure requests"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Accelerometer"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Allows a site to control which features and APIs can be used in the browser."
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Ambient light sensor"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Any"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Autoplay"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Battery"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Camera"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Display capture"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Document domain"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Encrypted media"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Full screen"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Game pad"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Geolocation"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Gyroscope"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Layout animations"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Legacy image format"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Magnetometer"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Microphone"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Midi"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "None"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Oversized images"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Payment"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Picture in picture"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Public key retrieval"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Push"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Screen wake lock"
+msgstr ""
+
+#. Column header: the feature is allowed for the origin of the site itself.
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Self"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Speaker selection"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Synchronous XML HTTP request"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "USB"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Unoptimized images"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Unsized media"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Web XR"
+msgstr ""
+
+#: Views/PermissionsPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.PermissionsPolicySettings.Edit"
+msgid "Web share"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Allows a site to control how much information the browser includes when navigating away from a page."
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "No referrer"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "No referrer when downgrade"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Origin"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Origin when cross origin"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Referrer policy"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Same origin"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Strict origin"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Strict origin when cross origin"
+msgstr ""
+
+#: Views/ReferrerPolicySettings.Edit.cshtml
+msgctxt "OrchardCore.Security.Views.ReferrerPolicySettings.Edit"
+msgid "Unsafe URL"
+msgstr ""

@@ -1,0 +1,493 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Seo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Seo.AdminMenu"
+msgid "Robots"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Seo.AdminMenu"
+msgid "Search engine optimization"
+msgstr ""
+
+#: Drivers/SeoMetaPartDisplayDriver.cs
+msgctxt "OrchardCore.Seo.Drivers.SeoMetaPartDisplayDriver"
+msgid "The Google schema is written in an incorrect format."
+msgstr ""
+
+#: Drivers/SeoMetaPartDisplayDriver.cs
+msgctxt "OrchardCore.Seo.Drivers.SeoMetaPartDisplayDriver"
+msgid "The canonical entry contains invalid characters."
+msgstr ""
+
+#: Drivers/SeoMetaPartDisplayDriver.cs
+msgctxt "OrchardCore.Seo.Drivers.SeoMetaPartDisplayDriver"
+msgid "The meta entries are written in an incorrect format."
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "Charset of the meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "Content of the meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "HttpEquiv of the meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "Meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "Name of the meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "Property of the meta entry"
+msgstr ""
+
+#: GraphQL/MetaEntryQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.MetaEntryQueryObjectType"
+msgid "The generated tag of the meta entry"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "SEO meta fields"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Google schema"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Open Graph description"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Open Graph title"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Open Graph type"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Twitter card"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Twitter creator"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Twitter description"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Twitter site"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO meta Twitter title"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The SEO page title"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The canonical link of the content item"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The content item specific meta robots definition"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The meta description of the content item"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "The meta keywords of the content item"
+msgstr ""
+
+#: GraphQL/SeoMetaQueryObjectType.cs
+msgctxt "OrchardCore.Seo.GraphQL.SeoMetaQueryObjectType"
+msgid "Whether to render the SEO metas."
+msgstr ""
+
+#. Card name, of the structured data for Google.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Google schema"
+msgstr ""
+
+#. Card name, of the Open Graph protocol meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Open Graph"
+msgstr ""
+
+#. Card name, of the preview of the robots.txt file that the site serves.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Preview"
+msgstr ""
+
+#. Card name.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Rules"
+msgstr ""
+
+#. Card name, of the Twitter card meta tags.
+#: SeoLocalizationSources.cs
+msgctxt "OrchardCore.Seo.SeoLocalizationSources"
+msgid "Twitter"
+msgstr ""
+
+#. Format arguments: {0}: "[ { content: 'First content', name: 'name1', property: 'prop1', httpEquiv: 'http-equiv1', charset: 'charset1' }, { content: 'Second content', name: 'name2', property: 'prop2', httpEquiv: 'http-equiv2', charset: 'charset2' } ]"
+#: Services/SeoJSLocalizer.cs
+#, csharp-format
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "A JSON representation of the allowed values, e.g. {0}"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Add a custom meta tag"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Charset"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Content"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Custom meta tags"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Edit data"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "HTTP equiv"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "OK"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Property"
+msgstr ""
+
+#: Services/SeoJSLocalizer.cs
+msgctxt "OrchardCore.Seo.Services.SeoJSLocalizer"
+msgid "Remove element from list"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "Content"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "Open robots.txt"
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The file exactly as <code>/robots.txt</code> serves it."
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The file is empty, so robots may visit every page."
+msgstr ""
+
+#: Views/RobotsFilePreview.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsFilePreview.Edit"
+msgid "The site serves its static <code>robots.txt</code> file, so the settings on this page have no effect until the file is removed."
+msgstr ""
+
+#. Format arguments: {0}: "User-agent"; {1}: "User-agent: *"
+#: Views/RobotsSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "A robot that has a <code>{0}</code> group of its own follows only that group, and ignores the <code>{1}</code> rules."
+msgstr ""
+
+#: Views/RobotsSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "Add a rule to allow all web robots."
+msgstr ""
+
+#: Views/RobotsSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "Add a rule to disallow web robots to the admin routes."
+msgstr ""
+
+#: Views/RobotsSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "Additional rules"
+msgstr ""
+
+#. Format arguments: {0}: "User-agent: *", $"Disallow: /{AdminOptions.Value.AdminUrlPrefix}"
+#: Views/RobotsSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "Adds: <code>{0}</code>"
+msgstr ""
+
+#: Views/RobotsSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.RobotsSettings.Edit"
+msgid "Optionally, you can include any additional rules."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Canonical"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Custom meta tags"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Meta description"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Meta keywords"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Meta robots"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Override the default canonical URL."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Override the default generated web browser page title (we recommend keeping it under 70 characters)."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Page title"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Render"
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "The meta description to render for this page."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "The meta keywords to render for this page, comma-separated."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "The robots meta to render for this page."
+msgstr ""
+
+#: Views/SeoMetaPart.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPart.Edit"
+msgid "Whether to render metadata for this page."
+msgstr ""
+
+#: Views/SeoMetaPartGoogleSchema.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartGoogleSchema.Edit"
+msgid "Google schema"
+msgstr ""
+
+#: Views/SeoMetaPartGoogleSchema.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartGoogleSchema.Edit"
+msgid "The Social Meta Google Schema is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "Open Graph description"
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "Open Graph title"
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "Open Graph type"
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "The Social Meta Open Graph Type is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "The meta description is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartOpenGraph.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartOpenGraph.Edit"
+msgid "The title is used by default, then the page title, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Check to display the 'Custom meta tags'."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Check to display the 'Google schema' panel."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Check to display the 'Keywords' panel."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Check to display the Open Graph panel."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Check to display the Twitter panel."
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display Google schema"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display Open Graph"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display Twitter"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display custom meta tags"
+msgstr ""
+
+#: Views/SeoMetaPartSettings.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartSettings.Edit"
+msgid "Display keywords"
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The Social Meta Twitter Card is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The Social Meta Twitter Creator is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The Social Meta Twitter Site is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The meta description is used by default, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "The title is used by default, then the page title, or can be overridden here."
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "Twitter card"
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "Twitter creator"
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "Twitter description"
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "Twitter site"
+msgstr ""
+
+#: Views/SeoMetaPartTwitter.Edit.cshtml
+msgctxt "OrchardCore.Seo.Views.SeoMetaPartTwitter.Edit"
+msgid "Twitter title"
+msgstr ""
