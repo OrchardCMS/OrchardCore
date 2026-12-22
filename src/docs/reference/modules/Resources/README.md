@@ -104,9 +104,9 @@ public class ResourceManagementOptionsConfiguration : IConfigureOptions<Resource
         _manifest
             .DefineScript("TheBlogTheme-vendor-jQuery")
             .SetUrl("~/TheBlogTheme/vendor/jquery/jquery.min.js", "~/TheBlogTheme/vendor/jquery/jquery.js")
-            .SetCdn("https://code.jquery.com/jquery-3.4.1.min.js", "https://code.jquery.com/jquery-3.4.1.js")
-            .SetCdnIntegrity("sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh", "sha384-mlceH9HlqLp7GMKHrj5Ara1+LvdTZVMx4S1U43/NxCvAkzIo8WJ0FE7duLel3wVo")
-            .SetVersion("3.4.1");
+            .SetCdn("https://code.jquery.com/jquery-3.6.0.min.js", "https://code.jquery.com/jquery-3.6.0.js")
+            .SetCdnIntegrity("sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK", "sha384-S58meLBGKxIiQmJ/pJ8ilvFUcGcqgla+mWH9EEKGm6i6rKxSTA2kpXJQJ8n7XK4w")
+            .SetVersion("3.6.0");
     }
 
     public void Configure(ResourceManagementOptions options)
@@ -122,7 +122,7 @@ We use a name that is unique to `TheBlogTheme` to prevent collisions when multip
 
 We set a url for the minified version, and the unminified version, which will be used in `ResourceDebugMode`.
 For the same reason we define two CDN Url's, which will be preferred over the local urls if the `UseCdn` setting in the site admin is set.
-We set the Cdn Integrity Hashes and the version to `3.4.1`
+We set the Cdn Integrity Hashes and the version to `3.6.0`
 
 This script will then be available for the tag helper or API to register by name.
 
@@ -319,10 +319,10 @@ settings.AtFoot();
 ##### Set the version to use
 
 ```csharp
-settings.UseVersion("3.4");
+settings.UseVersion("3.6");
 ```
 
-This will use the latest available version between `3.4` and `3.5`. If the version is not available an exception is thrown.
+This will use the latest available version between `3.6` and `3.7`. If the version is not available an exception is thrown.
 
 ##### Append a version
 

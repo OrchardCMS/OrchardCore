@@ -852,6 +852,15 @@ The following activities are available with any default Orchard installation:
 | **User**                      | *     | *                                                                                   | * |
 | ValidateUser                  | Task  | Used to check if the user is logged in and has the specified role(s).               |
 
+### Securing the HTTP Request Task
+
+The server sends the requests of the **HTTP Request** task, so they can reach hosts that the visitors of the site can't, such as internal services or the metadata endpoint of a cloud provider. The task doesn't restrict its destinations. When a workflow uses values that come from a visitor, such as the query string or a posted form:
+
+- Write the scheme and host in the **URL**, and use the values only in the path or the query string. In Liquid, the values are URL encoded, unless the `raw` filter is used.
+- To let a value choose the destination, compare it with a list of allowed values first, for example with an **If / Else** task, instead of using it as the URL.
+- Restrict the outbound traffic of the server on its network, for defense in depth.
+- Give the **Manage workflows** permission only to trusted users: it lets them send requests from the server.
+
 ## Developing custom activities
 
 Orchard is built to be extended, and the `Workflows` module is no different. When creating your own module, you can develop custom workflow activities.  
