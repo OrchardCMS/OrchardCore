@@ -30,6 +30,8 @@ When enabled, content item indexing uses the append-only task log to track chang
 
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
 
+When a tenant starts, a background job creates the indexes that don't exist, and indexes the content items of the update tasks that each content index didn't process, starting from its cursor. The job runs after the request that starts the tenant, so it doesn't delay it. It lets a server with its own Lucene files catch up with the content items created or changed on the other servers while it was stopped. The **Indexing Worker** feature (`OrchardCore.Indexing.Worker`) does the same every minute, for the indexes that exist.
+
 ## Indexing Other Data (Custom Sources)
 
 The indexing system supports **custom data sources** out of the box. You can index data from:

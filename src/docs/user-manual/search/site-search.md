@@ -97,6 +97,8 @@ Each turns on **Media Indexing** (`OrchardCore.Media.Indexing`), which you don't
 
 When someone creates, saves, publishes, unpublishes or deletes a content item, the indexes are updated at the end of that request.
 
+When the site starts, the content indexes catch up in the background with the content items that were created or changed without being indexed. An index that doesn't exist, for example the Lucene index of a new server with its own files, is created and filled.
+
 **Indexing Worker** (`OrchardCore.Indexing.Worker`) adds a background task, **Indexes Content Updater**, that runs every minute and catches up with any change the indexes missed, for example when the site runs on several servers. **Lucene Worker** (`OrchardCore.Search.Lucene.Worker`) and **Elasticsearch Worker** (`OrchardCore.Search.Elasticsearch.Worker`) are kept for older sites; on a site that uses them, **Indexing Worker** is turned on and does this work. See [Background tasks](../settings/background-tasks.md).
 
 To fix an index by hand, open **Search → Indexes** and use the row's **Actions** menu:
