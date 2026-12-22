@@ -184,6 +184,8 @@ SHOTS = [
     {"file": "administration/images/tenants.webp", "path": "/Admin/Tenants"},
     {"file": "administration/images/create-tenant.webp", "path": "/Admin/Tenants/Create"},
     {"file": "administration/images/feature-profiles.webp", "path": "/Admin/TenantFeatureProfiles"},
+    # Needs the 'Remote Management CLI' feature, with remote management and the command line client enabled.
+    {"file": "administration/images/remote-management.webp", "path": "/Admin/RemoteManagement"},
     # Technical Manual: Secrets. Needs a secret to list and edit.
     {"file": "../reference/modules/Secrets/images/features-secrets.webp", "path": "/Admin/Features",
      "steps": [("fill", "#search-box", "Secrets"), ("wait", 500)]},

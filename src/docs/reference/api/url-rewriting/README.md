@@ -6,7 +6,7 @@ For the runtime behavior, see the [URL Rewriting module](../../modules/UrlRewrit
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and `ManageUrlRewritingRules`. An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and `ManageUrlRewritingRules`. An absent or invalid token returns `401`, a missing permission returns `403`.
 
 ## Base route
 

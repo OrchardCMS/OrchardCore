@@ -8,7 +8,7 @@ This API manages front-end custom templates. It does not manage the separate adm
 
 All operations require an access token authenticated with the `Api` bearer scheme. The authenticated principal must have both:
 
-- **Access remote management API** (`AccessRemoteManagement`)
+- **Access remote management APIs** (`AccessRemoteManagement`)
 - **Manage templates** (`ManageTemplates`)
 
 `ManageTemplates` is security-critical because custom Liquid templates control rendered output. The same permission protects reads and mutations; the Templates feature does not define a separate view permission.

@@ -4,7 +4,7 @@ The templates module allows editors to create custom Liquid templates.
 
 ## Remote management
 
-When `OrchardCore.Templates` and `OrchardCore.RemoteManagement` are enabled, authenticated remote clients can list, inspect, create, replace, and delete custom templates through the Templates management API. Every operation requires both **Access remote management API** and the security-critical **Manage templates** permission.
+When `OrchardCore.Templates` and `OrchardCore.RemoteManagement` are enabled, authenticated remote clients can list, inspect, create, replace, and delete custom templates through the Templates management API. Every operation requires both **Access remote management APIs** and the security-critical **Manage templates** permission.
 
 The `pomi` CLI discovers the `templates` capability and exposes `templates list`, `templates show`, `templates create`, `templates update`, `templates delete`, and `templates schema` commands from the tenant OpenAPI document.
 

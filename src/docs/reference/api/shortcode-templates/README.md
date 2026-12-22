@@ -11,7 +11,7 @@ can expose the provider again. Existing content containing the shortcode is not 
 
 ## Authentication and permissions
 
-Every operation requires bearer authentication with **Access remote management API**
+Every operation requires bearer authentication with **Access remote management APIs**
 (`AccessRemoteManagement`) and **Manage Shortcode Templates** (`ManageShortcodeTemplates`).
 Application principals use the same permissions as administrators. Missing/invalid tokens return
 `401`; authenticated principals without either permission receive `403`.

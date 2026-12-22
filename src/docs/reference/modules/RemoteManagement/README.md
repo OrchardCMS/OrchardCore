@@ -30,12 +30,12 @@ register client applications. Choose the client feature for your workflow:
 | `OrchardCore.RemoteManagement.Mcp` | Tenant MCP endpoint and MCP application registration |
 
 For Pomi, enable **Remote Management CLI** under **Configuration → Features**.
-Open **Settings → Remote Management**, then **Configure Pomi CLI**. The CLI action
+Open **Settings → Remote management**, then **Configure Pomi CLI**. The CLI action
 configures shared authentication and the `orchardcore-cli` public native application,
 its loopback callback, and device authorization. Existing applications and unrelated
 OpenID settings are preserved.
 
-The shared **Configure Remote Management** action checks and repairs the authorization
+The shared **Configure remote management** action checks and repairs the authorization
 code flow, refresh tokens, client credentials, local token validation, and the
 `orchardcore.management` scope. It creates neither a CLI nor an MCP application.
 The Pomi and MCP applications require PKCE individually, so the tenant's other authorization
@@ -57,7 +57,7 @@ or repairs the CLI application. Both resolve the current tenant automatically.
 
 The public bootstrap document is available at `/.well-known/orchardcore-management`. It contains only the protocol version, authentication authority, client ID, and supported grants. The authenticated `/api/management/manifest` endpoint additionally returns tenant identity, compatibility ranges, capabilities, OpenAPI coordinates, and documentation index information.
 
-Access to the authenticated manifest and management APIs requires the **Access remote management API** permission. Each contributed operation also enforces its own Orchard Core permission. `GET /api/management/me` (`pomi management whoami`) returns the tenant, the user or client, the scopes and the effective permissions of the caller.
+Access to the authenticated manifest and management APIs requires the **Access remote management APIs** permission. Each contributed operation also enforces its own Orchard Core permission. `GET /api/management/me` (`pomi management whoami`) returns the tenant, the user or client, the scopes and the effective permissions of the caller.
 
 ## Install the CLI
 
@@ -146,7 +146,7 @@ A context represents and authenticates to exactly one tenant. From a context for
 pomi tenants enable-remote-management Site1
 ```
 
-The command enables Remote Management and its dependencies, configures the tenant's OpenID server and CLI application, and grants **Access remote management API** to the tenant's Administrator role. Its output includes the tenant URL. Register that URL as a separate context and authenticate directly as a user of the tenant:
+The command enables Remote Management and its dependencies, configures the tenant's OpenID server and CLI application, and grants **Access remote management APIs** to the tenant's Administrator role. Its output includes the tenant URL. Register that URL as a separate context and authenticate directly as a user of the tenant:
 
 ```bash
 pomi context add site1 https://cms.example.com/site1 --current
@@ -189,7 +189,7 @@ This enables the token endpoint and client-credentials grant, creates the
 `orchardcore-cli` application for browser and device login.
 
 Open **Access Control → Roles**, create a role named `Automation`, and grant
-**Access remote management API** (`AccessRemoteManagement`). Add the permissions
+**Access remote management APIs** (`AccessRemoteManagement`). Add the permissions
 required by your intended commands. For the `pomi features list` example below,
 also grant **Manage Features** (`ManageFeatures`). That permission also permits
 feature changes; it is not a read-only permission. Save the role.
@@ -369,7 +369,7 @@ takes precedence.
 | `invalid_client` | The application exists in the selected tenant, its type is confidential, and its client ID and secret match. |
 | `unauthorized_client` or an unsupported-grant error | Client credentials must be enabled on both the server and the application. |
 | `invalid_scope` | The application allows `orchardcore.management`, and that scope exists in the target tenant. Do not request `offline_access` for this flow. |
-| `403` when fetching metadata | The application's selected role needs **Access remote management API**. |
+| `403` when fetching metadata | The application's selected role needs **Access remote management APIs**. |
 | Login succeeds but a command returns `403` | The application role also needs that operation's permissions. |
 | A command asks for login after a successful check | The check did not save a session. Supply `OC_CLIENT_ID` and `OC_CLIENT_SECRET` to the command's process, with `OC_CONTEXT` naming the context. |
 | Authentication targets an unexpected tenant or client | Check `pomi context show`, the explicit `--context`, and any inherited `OC_CONTEXT` / `OC_CLIENT_ID` / `OC_CLIENT_SECRET` variables. |
@@ -677,8 +677,8 @@ identifies the MCP URL, the tenant's configured authorization server, and the
 
 ### Automatic client registration
 
-Open **Settings → Remote Management → Configure MCP authentication**. If shared
-Remote Management authentication is not ready, select **Configure MCP
+Open **Settings → Remote management**, then **Configure MCP authentication**. If the shared
+authentication is not ready, select **Configure MCP
 authentication** once. If it is already configured (for example, for Pomi), you
 can immediately connect an OAuth-capable MCP client using only the tenant's
 `/mcp` URL. No callback URLs or shared MCP client identifier are needed.
@@ -757,7 +757,8 @@ requests return `429` with `Retry-After: 60`. Behind a reverse proxy, forward th
 address with the Reverse Proxy feature, otherwise all callers share the limit of the proxy's
 address. Automatic registration stops at **1,000 automatically registered
 applications** by default; capacity or unconfigured authentication returns `503`. When full,
-registrations older than a day that no user authorized are removed to make room.
+the oldest registrations that no user authorized are removed to make room, except the
+ones of the last 10 minutes, whose user may still be logging in.
 The application count and creation are protected by the configured tenant
 lock. Deploy a distributed lock provider for coordination across nodes, and
 apply any additional global rate limits at your ingress.
@@ -790,7 +791,7 @@ another application; administrators can remove unused registrations.
 
 ### Manual registration and unattended clients
 
-Expand **Advanced: register a client manually** on the MCP configuration page.
+Select **Register a client manually** on the **MCP authentication** page.
 Enter an identifier (default `orchardcore-mcp`) and the exact callbacks supplied
 by that client, then select **Register MCP client**. This configures shared
 authentication and creates a public application with PKCE and explicit consent.
@@ -864,7 +865,9 @@ or `SecretResponse`, such as creating users or rotating client secrets, those se
 `ExcludedFromMcp`, such as enabling remote management, which can return a new client secret,
 and those whose OpenAPI input schema declares a `writeOnly` value. Settings sections take a
 free-form body, so `settings_sections_update` stays a tool but refuses the sections whose
-schema declares a `writeOnly` value, such as `smtp` and the OpenID sections.
+schema declares a `writeOnly` value, such as `smtp` and the OpenID sections. In the same way,
+`tenants_create` and `tenants_update` refuse a connection string, and the tenants returned
+to a tool have no `setupUrl`, which lets its holder create the administrator of the tenant.
 Use Pomi or the HTTP APIs for these operations and for file transfers.
 
 The operations for which Pomi asks a confirmation (`RequiresConfirmation`), such as executing
@@ -896,11 +899,11 @@ Remote management gives clients the same administrative power as the admin UI, f
 
 ### Who can enable remote management
 
-**Manage remote management configuration** (`ManageRemoteManagementConfiguration`) controls who can change how a tenant is managed remotely. The Administrator role has it by default, next to **Access remote management API** (`AccessRemoteManagement`). Grant it only to people who could already administer the tenant.
+**Manage remote management configuration** (`ManageRemoteManagementConfiguration`) controls who can change how a tenant is managed remotely. The Administrator role has it by default, next to **Access remote management APIs** (`AccessRemoteManagement`). Grant it only to people who could already administer the tenant.
 
 | Action | Required permissions |
 | --- | --- |
-| The actions of **Settings → Remote Management**, on the tenant itself | `ManageRemoteManagementConfiguration` and `ManageServerSettings`, see [Enable and configure](#enable-and-configure) |
+| The actions of **Settings → Remote management**, on the tenant itself | `ManageRemoteManagementConfiguration` and `ManageServerSettings`, see [Enable and configure](#enable-and-configure) |
 | [`POST /api/tenants/{tenantName}:enable-remote-management`](../../api/tenants/README.md#enable-remote-management-for-a-tenant) and [`:disable-remote-management`](../../api/tenants/README.md#disable-remote-management-for-a-tenant), from the Default tenant | `ManageTenants` and `ManageRemoteManagementConfiguration` |
 | `enableRemoteManagement` when [installing a tenant](../../api/tenants/README.md#install-a-tenant), from the Default tenant | `ManageTenants` and `ManageRemoteManagementConfiguration` |
 

@@ -433,8 +433,9 @@ references. Retain that name or update dependent definitions when renaming.
 The default Lucene compatibility version
 is `LUCENE_48`; existing named compatibility versions, including `LUCENE_30`, remain
 accepted. Analyzer names must be registered, content types must be nonempty and unique,
-and index names must be single filenames without path separators or reserved characters.
-The same filename rule protects direct Lucene filesystem access for existing profiles.
+and index names can't be made of only dots and spaces. Characters that aren't allowed in a
+folder name, such as `/`, are encoded, so each index is stored in a folder of its own directly
+inside the tenant's `Lucene` folder.
 
 | HTTP operation | Behavior |
 | --- | --- |

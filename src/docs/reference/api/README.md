@@ -24,7 +24,7 @@ Authorization: Bearer <access-token>
 Accept: application/json
 ```
 
-Remote clients should request the `orchardcore.management` scope, which identifies the `orchardcore` resource. Endpoint authorization evaluates the authenticated principal's permission claims rather than checking the scope directly. The principal must have **Access remote management API** and the operation-specific permission listed on the API page. A missing or invalid token results in `401 Unauthorized`; an authenticated principal without a required permission receives `403 Forbidden`.
+Remote clients should request the `orchardcore.management` scope, which identifies the `orchardcore` resource. Endpoint authorization evaluates the authenticated principal's permission claims rather than checking the scope directly. The principal must have **Access remote management APIs** and the operation-specific permission listed on the API page. A missing or invalid token results in `401 Unauthorized`; an authenticated principal without a required permission receives `403 Forbidden`.
 
 See [Authentication](authentication/README.md) for the OpenID Connect endpoints and grants used by remote clients.
 
@@ -77,6 +77,7 @@ See [Authentication](authentication/README.md) for the OpenID Connect endpoints 
 ## Request and response conventions
 
 - A management action that isn't the creation, replacement or deletion of the resource uses `POST` with a colon before the name of the action, for example `POST /api/content/{contentItemId}:publish` or `POST /api/content:validate`. A path segment names a resource, including a sub-resource replaced by `PUT` such as `/api/content/{contentItemId}/draft`. Routes that predate the management APIs keep their form.
+- A route identifies a resource by the identifier that never changes: a generated ID when it has one, such as `contentItemId`, `userId` or a workflow type ID, and otherwise its unique name, such as a role, a query, a layer or a content type. An identifier that can contain a slash, such as a template name or an index ID, is sent in the query string of a `by-name` or `by-id` route.
 - JSON property names use the casing shown in request and response examples. They are generated from the shipped endpoint contracts.
 - The OpenAPI document carries a request and a response `example` on the main create operations: tenants, content items, users, roles, queries and OpenID applications. A password or client secret in an example is a placeholder that starts with `replace` in any casing. Replace it, as the example would otherwise create a resource with a publicly known credential.
 - Queries, roles, templates, layers, placements and shortcode templates can be exported one by one to a recipe when the Deployment feature is enabled, see their pages.
@@ -132,7 +133,7 @@ Content-Type: application/json
 - The version covers what an update can replace. It doesn't change when something else does, such as a login attempt on a user, the features enabled on the tenant for a role, or the position of a URL rewriting rule. Secrets aren't returned, so changing one alone doesn't change the version either, and an update omitting it keeps it.
 - The check detects a stale write. It doesn't serialize two requests running at the very same time, the last of which still wins.
 
-These resources support it, and declare the headers in the OpenAPI document: [roles](roles/README.md), [users](users/README.md), [tenants](tenants/README.md), [OpenID applications and scopes](openid/README.md), [content types and parts](content-definitions/README.md), [queries](queries/README.md), [layers](layers/README.md), [index definitions](indexes/README.md), [placements](placements/README.md), [templates](templates/README.md), [URL rewriting rules](url-rewriting/README.md), [workflow types](workflows/README.md), [sitemaps](sitemaps/README.md), [site settings and their sections](settings/README.md).
+These resources support it, and declare the headers in the OpenAPI document: [content items](content-items/README.md#concurrent-updates), [roles](roles/README.md), [users](users/README.md), [tenants](tenants/README.md), [OpenID applications and scopes](openid/README.md), [content types and parts](content-definitions/README.md), [queries](queries/README.md), [layers](layers/README.md), [index definitions](indexes/README.md), [placements](placements/README.md), [templates](templates/README.md), [URL rewriting rules](url-rewriting/README.md), [workflow types](workflows/README.md), [sitemaps](sitemaps/README.md), [site settings and their sections](settings/README.md).
 
 With `pomi`, update commands have an `--if-match` option generated from the OpenAPI document, and `--show-etag` writes the version to the standard error:
 

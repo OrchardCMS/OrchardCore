@@ -153,7 +153,7 @@ The anchor of the new image.
 
 ### `bgcolor` (or seventh argument)
 
-The background color of the new image when `mode` is `pad` or `boxpad`. Examples of valid values: `white`, `ffff00`, `ffff0080`, `128,64,32` and `128,64,32,16`.
+The background color of the new image when `mode` is `pad` or `boxpad`. A hexadecimal color of 3 or 6 digits, for example `ff0`, `ffff00` or `#ffff00`. Any other value is rendered as white.
 
 #### `bgcolor` Input
 

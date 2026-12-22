@@ -55,10 +55,12 @@ Each option turns on one address on your site. Turn on only what your applicatio
 | **Enable user info endpoint** | `/connect/userinfo`, where applications read information about the signed-in person. |
 | **Enable introspection endpoint** | `/connect/introspect`, where applications check whether a token is valid. |
 | **Enable revocation endpoint** | `/connect/revoke`, where applications cancel a token. |
+| **Enable device authorization endpoint** | `/connect/device`, where a program on a device without a browser asks for a code. |
+| **Enable end-user verification endpoint** | `/connect/verify`, where people type that code to approve the sign-in. |
 
 ### Flows
 
-Tick the flows the server accepts: **Allow authorization code flow**, **Allow implicit flow**, **Allow hybrid flow**, **Allow password flow**, **Allow refresh token flow** and **Allow client credentials flow**. Each has a link to its specification. At least one flow must be on. The refresh token flow needs the password, authorization code or hybrid flow. Each application then picks among the flows you allow here.
+Tick the flows the server accepts: **Allow authorization code flow**, **Allow implicit flow**, **Allow hybrid flow**, **Allow password flow**, **Allow refresh token flow**, **Allow client credentials flow** and **Allow device authorization flow**. Each has a link to its specification. At least one flow must be on. The refresh token flow needs the password, authorization code, hybrid or device authorization flow. The device authorization flow needs the device authorization, end-user verification and token endpoints. Each application then picks among the flows you allow here.
 
 ### Proof Key for Code Exchange and Pushed Authorization Requests
 
@@ -94,10 +96,11 @@ With the **OpenID Connect Secrets** feature (`OrchardCore.OpenId.Secrets`, which
 | Field | What it does |
 | --- | --- |
 | **Display name** | Required. The name shown in the list and on the consent page. |
-| **Type** | **Confidential client** for applications that run on a server and can keep a secret; they must send their secret with each token request. **Public client** for apps that run on people's devices or in the browser and can't keep a secret. |
+| **Application type** | **Web application** for a website, or **Native application** for a program installed on a computer or a phone. A native application can send people back to a local address of their own computer, on any port. |
+| **Client type** | **Confidential client** for applications that run on a server and can keep a secret; they must send their secret with each token request. **Public client** for apps that run on people's devices or in the browser and can't keep a secret. |
 | **Client ID** | Required and unique. The application's identifier. Use the buttons to generate a value or copy it. |
 | **Client secret** | Required for a confidential client, not allowed for a public one. Use the buttons to show, generate or copy it. Copy it before you click **Save** and give it to the developer securely; the site won't show it again. |
-| Flows | Tick the flows this application uses. Only the flows allowed on the server are shown. **Allow client credentials flow** is only for confidential clients, and **Allow refresh token flow** needs the password, authorization code or hybrid flow. Each flow shows *Recommended Parameters* for the developer. |
+| Flows | Tick the flows this application uses. Only the flows allowed on the server are shown. **Allow client credentials flow** is only for confidential clients, and **Allow refresh token flow** needs the password, authorization code, hybrid or device authorization flow. Each flow shows *Recommended Parameters* for the developer. |
 | **Redirect URIs** | Shown for the authorization code, implicit and hybrid flows. The addresses your site may send people back to after they sign in, separated by spaces. |
 | **Allow end session endpoint** | Lets the application sign people out. Then fill in **Post-logout redirect URIs**, the addresses people may land on afterwards, separated by spaces. |
 | **Require proof key for code exchange** | Forces PKCE for this application. Check that the application supports it first. |

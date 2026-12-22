@@ -7,7 +7,7 @@ sources and are not edited by this API. Tenant overrides take precedence over th
 
 ## Authentication and permissions
 
-All operations require bearer authentication, **Access remote management API**
+All operations require bearer authentication, **Access remote management APIs**
 (`AccessRemoteManagement`) and **Manage placements** (`ManagePlacements`). Application principals
 and human users use the same permissions. Missing/invalid tokens return `401`; authenticated
 principals without either required permission receive `403`.

@@ -6,7 +6,7 @@ To configure remote sites and send a plan to them, see the [Remote Deployment AP
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token and **Access remote management API** (`AccessRemoteManagement`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token and **Access remote management APIs** (`AccessRemoteManagement`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 | Operations | Additional permission |
 | --- | --- |

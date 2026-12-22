@@ -234,6 +234,7 @@ nav:
           - Recipes: user-manual/administration/recipes.md
           - Import and export: user-manual/administration/import-and-export.md
           - Remote deployment: user-manual/administration/remote-deployment.md
+          - Remote management: user-manual/administration/remote-management.md
           - Audit trail: user-manual/content/audit-trail.md
           - Background tasks: user-manual/settings/background-tasks.md
           - URL rewriting: user-manual/settings/url-rewriting.md

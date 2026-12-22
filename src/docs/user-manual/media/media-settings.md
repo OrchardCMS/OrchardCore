@@ -46,7 +46,7 @@ Open **Media → Profiles**. Each row shows the profile name and its hint, with 
 | **Width** | The width of the resized image, picked from the list of supported sizes (16 to 2048 pixels by default). **Default** means the width isn't changed. **Custom size** shows a box for any number. |
 | **Height** | The same choices for the height. |
 | **Resize mode** | How the image fits the width and height. **Default (max)** and **Max** shrink the image to fit inside the size and keep its proportions. **Crop** fills the size and cuts off what sticks out. **Pad** fits the image inside the size and fills the rest with a background color. **BoxPad** pads to the size without enlarging the image. **Min** resizes to the smallest size that covers the box, keeping proportions. **Stretch** forces the exact size, which can distort the image. |
-| **Background color** | Shown for **Pad** and **BoxPad**. The fill color, such as `white`, `ffff00`, or `128,64,32`. Empty means no color is set. |
+| **Background color** | Shown for **Pad** and **BoxPad**. The fill color, as 3 or 6 hexadecimal digits, such as `ff0` or `ffff00`. Empty means white. |
 | **Format** | Converts the image to **Gif**, **Jpg**, **Png** or **WebP**. **Default** keeps the original format. |
 | **Quality** | A percentage from 1 to 100, used only for JPG and WebP. 100 means no quality change. |
 | **Auto orient** | Turns the image the right way up using the orientation the camera recorded. Ticked by default. |

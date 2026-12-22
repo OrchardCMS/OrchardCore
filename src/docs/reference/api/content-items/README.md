@@ -32,6 +32,7 @@ Resource permissions are evaluated in addition to those permissions:
 | Show or render an exact version | `ViewContent` if that version is published, otherwise `PreviewContent`, on both that version and the current item |
 | Restore a version | Read permission above, plus `EditContent` and `PublishContent` on both versions |
 | Delete an archived version | `PreviewContent` and `DeleteContent` on both versions |
+| Export an item | `Export`, plus `EditContent` on the item. `AccessContentApi` isn't required |
 | Get schema | At least one of `ListContent`, `EditContent`, or `ViewContent` for the type |
 
 Orchard Core's normal ownership and content-type permission rules apply when these permissions
@@ -64,6 +65,7 @@ All request and response bodies use `application/json`.
 | `Authorization` | Yes | Credentials for the configured `Api` scheme, for example `Bearer <token>`. |
 | `Content-Type` | For requests with a body | `application/json` |
 | `Accept` | No | `application/json` |
+| `If-Match` | No | The `ETag` of the version to update, for the `PUT` operations. See [Concurrent updates](#concurrent-updates). |
 
 ## Endpoints
 
@@ -91,6 +93,7 @@ All request and response bodies use `application/json`.
 | `GET` | `/api/content/versions/{contentItemVersionId}/render` | Render an exact stored version |
 | `POST` | `/api/content/versions/{contentItemVersionId}:restore` | Restore into a new unpublished draft |
 | `DELETE` | `/api/content/versions/{contentItemVersionId}` | Permanently delete an archived version |
+| `GET` | `/api/content/{contentItemId}/export` | Export an item as JSON |
 
 ## Shared contracts
 
@@ -154,6 +157,18 @@ Arrays replace the existing array in full, so preserve any embedded items that s
 Validation uses the same merge rules without persisting the candidate. A null value must still
 satisfy the live schema and content validation rules. Server-managed identity/state properties
 and the ownership restrictions above remain in effect.
+
+### Concurrent updates
+
+Reading, saving and updating a content item returns its version in the `ETag` header. The two
+`PUT` operations accept it in the optional `If-Match` header, and answer `412 Precondition Failed`
+without changing anything when the latest version of the item has other content. See
+[Optimistic concurrency](../README.md#optimistic-concurrency).
+
+An update replaces the latest version, so read the item with `version=latest` first: the published
+version has another tag than a draft with other content. The tag covers the content, the display text and the owner,
+and not the version IDs, dates and publication state. Publishing an item, or creating
+a draft without changing it, keeps its tag.
 
 ### Version selection
 
@@ -497,7 +512,7 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" \
 ```
 
 Changing `ContentType` produces a `400` validation error with key `ContentType` and message
-`The content type cannot be changed.`. Also returns `401`, `403`, or `404`.
+`The content type cannot be changed.`. Also returns `401`, `403`, `404`, or `412` with a stale `If-Match`.
 
 ### Update a draft content item
 
@@ -542,7 +557,7 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" \
 }
 ```
 
-Also returns `400`, `401`, `403`, or `404`.
+Also returns `400`, `401`, `403`, `404`, or `412` with a stale `If-Match`.
 
 ### Create or refresh a draft version
 
@@ -977,7 +992,7 @@ An existing draft without that option returns `409` Problem Details. Validation
 failures return `400` Validation Problem Details with messages under the empty
 `errors` key. A missing source returns `404`. Each successful request creates a
 new version: after a timeout, inspect the latest draft before retrying, especially
-when using `replaceDraft=true`. This endpoint does not publish automatically. There is no expected-version or ETag
+when using `replaceDraft=true`. This endpoint does not publish automatically. It has no `If-Match`
 precondition; coordinate concurrent editorial changes before restoring or purging
 versions. The draft check is not a lock against another editor.
 
@@ -1003,12 +1018,34 @@ published version returns `409` Problem Details and remains unchanged. For examp
 All five version operations also return `401` for missing authentication and
 `403` for missing required permissions, using the shared Problem Details contract.
 
+## Export a content item
+
+`GET /api/content/{contentItemId}/export`
+
+Returns the JSON document that the admin downloads for the item. The endpoint is provided by the
+`OrchardCore.Contents.Deployment.Download` feature, and requires `AccessRemoteManagement`, `Export`
+and `EditContent` on the item.
+
+| Query parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `latest` | Boolean | `false` | Exports the latest version, including a draft, instead of the published one. |
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+  "https://localhost:5001/api/content/4xyz6d8qk2s9r1n7m5p3t0vabc/export?latest=true"
+```
+
+`200 OK` returns the content item, in the format of [Content item JSON](#content-item-json). Also
+returns `401`, `403`, or `404` when the item doesn't have the requested version. To move content between sites, see
+[Remote content export](../../modules/Contents/README.md#remote-content-export).
+
 ## Endpoint coverage and sources
 
-This page covers all 22 routes mapped by:
+This page covers all 23 routes mapped by:
 
 * `src/OrchardCore.Modules/OrchardCore.Contents/Endpoints/Api/ContentManagementApiEndpoints.cs`
 * `src/OrchardCore.Modules/OrchardCore.Contents/Endpoints/Api/ContentVersionApiEndpoints.cs`
+* `src/OrchardCore.Modules/OrchardCore.Contents/Deployment/Download/ContentExportEndpoints.cs`
 
 Contracts and behavior were also derived from:
 

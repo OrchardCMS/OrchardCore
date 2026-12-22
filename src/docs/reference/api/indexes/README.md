@@ -6,7 +6,7 @@ These operations contribute the `pomi indexes` commands and MCP tools. For the i
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and **Manage Indexes** (`ManageIndexes`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and **Manage Indexes** (`ManageIndexes`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 ## Base route
 
@@ -168,7 +168,7 @@ These operations only apply to profiles of the Lucene provider and the content s
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | string | Yes | The unique administrative name, at most 255 characters, without surrounding whitespace. Queries and search settings refer to it. |
-| `indexName` | string | Yes | The provider index name, at most 255 characters. A single file name without path separators or reserved characters. It can't change after creation. |
+| `indexName` | string | Yes | The provider index name, at most 255 characters. A Lucene index name can't be made of only dots and spaces. It can't change after creation. |
 | `indexedContentTypes` | array of strings | Yes | 1 to 200 unique, existing content types. |
 | `indexLatest` | boolean | No | Whether to index the latest version, including drafts. Default `false`. |
 | `culture` | string | No | The content culture, or `any`, which is the default. At most 100 characters. |

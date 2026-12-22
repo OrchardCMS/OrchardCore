@@ -59,15 +59,15 @@ The server may expose unrelated endpoints configured independently, such as user
 
 ## Setup and configuration
 
-An administrator with `ManageRemoteManagementConfiguration` can open the **Remote Management** admin page at:
+An administrator with `ManageRemoteManagementConfiguration` can open the **Settings → Remote management** admin page at:
 
 ```text
 https://host/{tenant-prefix}/Admin/RemoteManagement
 ```
 
-The page reports seven shared readiness checks: fixed server endpoints, authorization
-code, client credentials, refresh tokens, PKCE, local validation, and management
-scope. **Configure Remote Management** repairs shared settings without registering
+The page reports six shared readiness checks: server endpoints, authorization
+code, client credentials, refresh tokens, local validation, and management
+scope. **Configure remote management** repairs shared settings without registering
 applications or enabling device authorization.
 
 Enable `OrchardCore.RemoteManagement.Cli` for the separate **Configure Pomi CLI**
@@ -75,8 +75,7 @@ action, which additionally registers the native application and device flow. Ena
 `OrchardCore.RemoteManagement.Mcp` for **Configure MCP authentication**. Once shared
 authentication is ready, OAuth-capable MCP clients discover the tenant's
 `/connect/mcp/register` endpoint and register public PKCE applications automatically.
-The configuration page also offers manual client IDs and callbacks under
-**Advanced**. Admin configuration POST actions require
+**Register a client manually** registers a client with its own client ID and callbacks. Admin configuration POST actions require
 `ManageRemoteManagementConfiguration` and antiforgery tokens. The bounded,
 anonymous registration endpoint never grants roles or issues access tokens.
 See [MCP client configuration](../../modules/RemoteManagement/README.md#mcp-server).

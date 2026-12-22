@@ -126,11 +126,13 @@ The list shows the **Name**, the **Source** (search engine and type) and when ea
 1. Open **Settings → Search → Site search**.
 2. Pick the **Default search index**.
 3. Type a **Placeholder** if you want, the hint shown in the empty search box.
-4. Click **Save**.
+4. Type a **Page title** if you want, the title of the search page.
+5. Click **Save**.
 
 | Field | What it does |
 | --- | --- |
 | **Default search index** | The index the search page uses when its address doesn't name one. |
+| **Page title** | The title of the search page. Leave it empty to show no title. |
 | **Placeholder** | The text shown in the empty search box. When it is empty, the box shows *Enter your search term(s)*. With Dynamic Translations, you can translate it, see [Localization](../content/localization.md). |
 
 If the page shows *No available indexes. Add at least one index to search.*, create an index first.

@@ -6,7 +6,7 @@ These operations don't offer immediate execution, cancellation or an execution h
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and **Manage background tasks** (`ManageBackgroundTasks`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and **Manage background tasks** (`ManageBackgroundTasks`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 ## Base route
 

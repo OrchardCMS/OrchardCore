@@ -21,6 +21,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 | Add features, content or settings in one step with a recipe | [Recipes](recipes.md#run-a-recipe) |
 | Export content and settings to a file, and import it on another site | [Import and export](import-and-export.md#create-a-deployment-plan) |
 | Send content straight from a staging site to the live site | [Remote deployment](remote-deployment.md#send-a-plan-to-another-site) |
+| Manage the site from a command line, a script or an AI assistant | [Remote management](remote-management.md) |
 | See who changed a page, and restore an earlier version | [Audit trail](../content/audit-trail.md#restore-an-earlier-version) |
 | Run a scheduled job now, or change its schedule | [Background tasks](../settings/background-tasks.md#run-a-task-now) |
 | Send visitors from an old address to a new one | [URL rewriting](../settings/url-rewriting.md#add-a-redirect-rule) |
@@ -37,6 +38,7 @@ Most of these screens are under **Tools** in the admin menu: **Tools → Feature
 - [Recipes](recipes.md): the recipes your site offers, and running one.
 - [Import and export](import-and-export.md): deployment plans, package and JSON import, and exporting from the content list.
 - [Remote deployment](remote-deployment.md): send deployment plans straight from one site to another.
+- [Remote management](remote-management.md): manage the site with the Pomi command line, scripts and MCP clients.
 - [Audit trail](../content/audit-trail.md): the history of changes, comparing versions and restoring items.
 - [Background tasks](../settings/background-tasks.md): the jobs the site runs on a schedule.
 - [URL rewriting](../settings/url-rewriting.md): redirect and rewrite rules.

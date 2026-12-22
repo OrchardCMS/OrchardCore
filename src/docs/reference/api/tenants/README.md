@@ -14,7 +14,7 @@ on the `Default` tenant before a client can authenticate to these endpoints.
 Tenant lifecycle operations use the Orchard Core API authentication scheme and require:
 
 - an authenticated bearer token;
-- the **Access remote management API** permission
+- the **Access remote management APIs** permission
   (`AccessRemoteManagement`); and
 - the **Manage tenants** permission (`ManageTenants`).
 

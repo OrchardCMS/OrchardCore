@@ -25,6 +25,14 @@ needs no separate .NET runtime. Linux, Windows, and macOS each support x64 and
 Arm64. Use `dotnet tool update --global OrchardCore.Cli --version <release-version>`
 to upgrade, or `dotnet tool uninstall --global OrchardCore.Cli` to remove it.
 
+The native executables aren't code signed, so Windows or macOS can warn about an archive
+downloaded with a browser. Check that Orchard Core's release workflow built the archive with its
+build provenance attestation before you run it, with the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh attestation verify <downloaded-archive> --repo OrchardCMS/OrchardCore
+```
+
 ### Development artifacts
 
 [Main CI](https://github.com/OrchardCMS/OrchardCore/actions/workflows/main_ci.yml)
@@ -110,7 +118,7 @@ download, selected tenant context, or remote authentication is needed.
 Other project templates remain available through `dotnet new`.
 
 1. Install the stable .NET SDK matching the template's target framework
-   (currently **.NET 10**), and make `dotnet` available on your `PATH`.
+   (**.NET 11**), and make `dotnet` available on your `PATH`.
    `pomi doctor` reports the selected SDK or a warning when it is unavailable.
    This SDK requirement applies to local site creation; remote management
    commands still work without .NET installed.
@@ -325,8 +333,8 @@ Custom server policies can impose additional requirements.
 
 Sign into the tenant's administration dashboard as an administrator. Enable
 **Remote Management CLI** under **Configuration → Features**, then open
-**Settings → Remote Management → Configure Pomi CLI**. Select **Configure CLI
-authentication** or **Repair CLI configuration**.
+**Settings → Remote management** and select **Configure Pomi CLI**. Select **Configure CLI
+authentication** or **Repair CLI authentication**.
 
 This configures shared authentication, the management scope, the public
 `orchardcore-cli` application, PKCE, device authorization, refresh tokens, and
@@ -334,7 +342,7 @@ local token validation. Unrelated OpenID settings are preserved. For automation,
 the **Orchard Core Remote Management CLI** recipe (`RemoteManagementCli`) performs
 the same configuration for the current tenant.
 
-Your identity needs **Access remote management API** and the permissions for
+Your identity needs **Access remote management APIs** and the permissions for
 the resources you will use. A production automation account should receive
 only the permissions its job requires.
 

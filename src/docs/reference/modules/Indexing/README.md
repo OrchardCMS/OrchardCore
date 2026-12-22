@@ -249,25 +249,28 @@ Provider index-name uniqueness is enforced for all registered providers, not onl
 
 The shared background indexer reads provider state and its cursor under the per-index
 lock, and keeps an index's cursor before a failed batch. A
-failed document handler, provider rejection, or cursor update stops that index for
+failed document handler, a provider rejection or outage, or a failed cursor update stops that index for
 the current run; other indexes may continue. A subsequent run retries from its last
 saved cursor, so provider mutations in an incomplete batch may be repeated. A batch
 read/preparation failure stops the run rather than skipping ahead.
 
-A document that always fails to build would hold an index back forever, so a task
-whose document handlers failed five times is skipped: the failure is logged as an error
-with the record identifier, the cursor moves on, and the document stays out of the index
-until it changes again or the index is rebuilt. The attempts are stored in the tenant
+A document that always fails would hold an index back forever, so a task
+whose document handlers failed, or that the provider rejected, five times is skipped: the
+failure is logged as an error with the record identifier, the cursor moves on, and the
+document stays out of the index until it changes again or the index is rebuilt. The attempts are stored in the tenant
 database, so they survive a restart, and they are forgotten once the cursor moves, or
 when the index is reset or deleted. A tracked operation reports these tasks as
 `skippedTasks`. Derived services can change the limit with `MaxDocumentAttempts`.
 
-Only document handler failures count. A failure of the provider, whether it's an
-exception or a rejected batch, never skips anything: a batch doesn't say which document
-caused it and an outage isn't the fault of any document, so the index retries until the
-provider accepts it. A provider that keeps rejecting a batch therefore still stops its
-index, and the log shows it on each run. Likewise, a handler failure caused by a
-database, HTTP or timeout error isn't counted.
+A batch doesn't say which of its documents the provider rejected, so the documents of a
+rejected batch are sent again one at a time. A rejection counts for a document only
+when the provider accepts another document of the batch. When it accepts none, the problem is
+the provider or the index, not a document: nothing is skipped, the index retries on each
+run until the provider accepts the documents, and the log shows it.
+
+An outage never counts, since it isn't the fault of any document: an exception of the provider,
+or a document handler failing because of a database, timeout or HTTP error. An HTTP response
+refusing the request itself (`400`, `413` or `422`) is a failure of the document and does count.
 
 Records successfully excluded by an index's selection still advance its cursor.
 They do not require a provider write. These progress rules do not make a scheduled

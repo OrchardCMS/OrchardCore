@@ -6,7 +6,7 @@ See the [Email module](../../modules/Email/README.md). Provider credentials belo
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and **Manage Email Settings** (`ManageEmailSettings`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and **Manage Email Settings** (`ManageEmailSettings`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 ## Base route
 

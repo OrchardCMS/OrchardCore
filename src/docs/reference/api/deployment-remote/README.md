@@ -6,7 +6,7 @@ For the workflow and the site-to-site protocol, see the [Remote Deployment modul
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token and **Access remote management API** (`AccessRemoteManagement`), with one of the following:
+Every operation requires an `Api` scheme bearer token and **Access remote management APIs** (`AccessRemoteManagement`), with one of the following:
 
 | Operations | Additional permission |
 | --- | --- |

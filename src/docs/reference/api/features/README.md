@@ -9,7 +9,7 @@ The owning feature is `OrchardCore.Features` (**Features**). It is always enable
 Every operation requires:
 
 - an access token accepted by the `Api` authentication scheme, sent as `Authorization: Bearer <token>`;
-- an authenticated principal with **Access remote management API** (`AccessRemoteManagement`);
+- an authenticated principal with **Access remote management APIs** (`AccessRemoteManagement`);
 - **Manage Features** (`ManageFeatures`).
 
 Antiforgery validation is disabled for these bearer-token endpoints. An absent or invalid token produces `401 Unauthorized`. An authenticated principal missing either permission produces `403 Forbidden`.

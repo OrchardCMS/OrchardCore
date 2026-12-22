@@ -9,7 +9,7 @@ Enable the owning feature, `OrchardCore.Users` (**Users**), and configure `Orcha
 Every operation first requires:
 
 - an access token accepted by the `Api` authentication scheme, sent as `Authorization: Bearer <token>`;
-- an authenticated principal with **Access remote management API** (`AccessRemoteManagement`).
+- an authenticated principal with **Access remote management APIs** (`AccessRemoteManagement`).
 
 Operations then enforce resource-aware user permissions:
 

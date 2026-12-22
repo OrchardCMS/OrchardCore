@@ -6,7 +6,7 @@ For the behavior of the policies at runtime, see the [Rate Limits module](../../
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and **Manage Rate Limits** (`ManageRateLimits`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and **Manage Rate Limits** (`ManageRateLimits`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 The seeded Default Global Policy also limits discovery, management and token requests. Budget automation traffic accordingly, or configure the policy for the intended workload.
 

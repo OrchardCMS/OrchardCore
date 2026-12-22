@@ -6,7 +6,7 @@ For the module's concepts, see the [Sitemaps module](../../modules/Sitemaps/READ
 
 ## Authentication and permissions
 
-Every operation requires an `Api` scheme bearer token, **Access remote management API** (`AccessRemoteManagement`) and **Manage sitemaps** (`ManageSitemaps`). An absent or invalid token returns `401`, a missing permission returns `403`.
+Every operation requires an `Api` scheme bearer token, **Access remote management APIs** (`AccessRemoteManagement`) and **Manage sitemaps** (`ManageSitemaps`). An absent or invalid token returns `401`, a missing permission returns `403`.
 
 ## Base route
 

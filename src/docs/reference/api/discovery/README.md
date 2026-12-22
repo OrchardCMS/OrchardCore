@@ -102,8 +102,8 @@ JSON property names are camel-cased.
 | `openApiETag` | string or null | null | Currently null | Reserved OpenAPI entity tag coordinate. |
 | `capabilities` | array | Empty | Set | Enabled capability descriptors. |
 | `jsonSchemaDialect` | absolute URI or null | null | `https://json-schema.org/draft/2020-12/schema` | Dialect used by resource schemas. |
-| `minimumCliVersion` | string or null | null | `1.0.0` | Oldest supported CLI version; null when the CLI feature is disabled. |
-| `recommendedCliVersion` | string or null | null | `1.0.0` | Recommended CLI version; null when the CLI feature is disabled. |
+| `minimumCliVersion` | string or null | null | `4.0.0` | Oldest supported CLI version; null when the CLI feature is disabled. |
+| `recommendedCliVersion` | string or null | null | `4.0.0` | Recommended CLI version, the version of Orchard Core; null when the CLI feature is disabled. |
 | `documentationIndexUrl` | absolute URI or null | null | `https://docs.orchardcore.net/en/latest/search/search_index.json` | Documentation search index. |
 
 The HTTP JSON serializer may omit null properties when an application customizes `Microsoft.AspNetCore.Http.Json.JsonOptions`; clients must accept both an absent property and JSON `null` for optional coordinates.
@@ -268,8 +268,8 @@ curl -H 'Authorization: Bearer ACCESS_TOKEN' \
     }
   ],
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
-  "minimumCliVersion": "1.0.0",
-  "recommendedCliVersion": "1.0.0",
+  "minimumCliVersion": "4.0.0",
+  "recommendedCliVersion": "4.0.0",
   "documentationIndexUrl": "https://docs.orchardcore.net/en/latest/search/search_index.json"
 }
 ```
