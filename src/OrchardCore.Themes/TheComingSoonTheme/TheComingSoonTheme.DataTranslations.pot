@@ -37,3 +37,7 @@ msgstr ""
 msgctxt "data:Content Types"
 msgid "Social Icon"
 msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Social Icons"
+msgstr ""
