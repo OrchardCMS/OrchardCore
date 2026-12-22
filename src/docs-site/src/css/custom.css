@@ -521,6 +521,25 @@
   font-size: 0.875rem;
 }
 
+/* The same space on both sides of the entries. Docusaurus leaves the right side to the scrollbar, which takes no space in
+   browsers that draw it over the page. */
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container .menu {
+    padding: 0.5rem;
+    scrollbar-gutter: stable both-edges;
+  }
+}
+
+/* The first nested level indents its text, not the background of the entry. */
+.theme-doc-sidebar-item-category-level-1 > .menu__list {
+  padding-left: 0;
+}
+
+.theme-doc-sidebar-item-category-level-1 > .menu__list > .menu__list-item > .menu__link,
+.theme-doc-sidebar-item-category-level-1 > .menu__list > .menu__list-item > .menu__list-item-collapsible > .menu__link {
+  padding-left: 1.6rem;
+}
+
 .theme-doc-sidebar-menu .menu__link {
   border-radius: 6px;
   line-height: 1.35;
@@ -562,6 +581,10 @@
   margin: 0.2rem 0 0.4rem 1.35rem;
   padding-left: 0.4rem;
   border-left: 1px solid var(--oc-line);
+}
+
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-category-level-2 > .menu__list {
+  margin-left: 2.15rem;
 }
 
 /* The icons of the top-level entries: Lucide icons, set by icon() in sidebars.mjs. */
