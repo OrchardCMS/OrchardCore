@@ -43,7 +43,7 @@
   --ifm-pre-border-radius: var(--oc-radius);
   --ifm-global-radius: var(--oc-radius);
   --ifm-container-width-xl: 1520px;
-  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-height: 5rem;
   /* Transparent by default, which would show the page through the header and the drawer. */
   --ifm-background-color: #fff;
   --ifm-navbar-background-color: var(--ifm-background-color);
