@@ -39,6 +39,10 @@ public sealed class Startup : StartupBase
 
         services.Replace(ServiceDescriptor.Singleton<ILocalizationFileLocationProvider, ModularPoFileLocationProvider>());
 
+        // Translates the data strings with the default translations of the PO files, the Data Localization feature
+        // adds the translations of the site.
+        services.AddDataLocalization();
+
         services.AddLiquidFilter<TransliterateFilter>("transliterate");
 
         services.ConfigureOptions<LocalizationCookieOptionsSetup>();
