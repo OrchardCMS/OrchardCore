@@ -43,6 +43,7 @@ public sealed class TitlePartDisplayDriver : ContentPartDisplayDriver<TitlePart>
             model.TitlePart = titlePart;
             model.ContentItem = titlePart.ContentItem;
             model.Settings = context.TypePartDefinition.GetSettings<TitlePartSettings>();
+            model.TypePartDefinition = context.TypePartDefinition;
         });
     }
 
@@ -53,7 +54,7 @@ public sealed class TitlePartDisplayDriver : ContentPartDisplayDriver<TitlePart>
 
         if (settings.Options == TitlePartOptions.EditableRequired && string.IsNullOrWhiteSpace(model.Title))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Title), S["A value is required for Title."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Title), S["A value is required for the title."]);
         }
         else
         {

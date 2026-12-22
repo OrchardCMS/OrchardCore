@@ -4,7 +4,8 @@ namespace OrchardCore.BackgroundTasks;
 public sealed class BackgroundTaskAttribute : Attribute
 {
     /// <summary>
-    /// The display name of this background task.
+    /// The display name of this background task, which is not translated. Declare a static
+    /// <see cref="IBackgroundTask.Title"/> on the task instead to have it translated.
     /// </summary>
     public string Title { get; set; }
 

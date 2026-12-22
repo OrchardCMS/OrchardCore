@@ -9,8 +9,10 @@ using OrchardCore.Admin;
 using OrchardCore.Deployment.Indexes;
 using OrchardCore.Deployment.ViewModels;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
@@ -26,12 +28,14 @@ public sealed class DeploymentPlanController : Controller
 
     private readonly IAuthorizationService _authorizationService;
     private readonly IDisplayManager<DeploymentStep> _displayManager;
+    private readonly IDisplayManager<CreateDeploymentPlanViewModel> _planDisplayManager;
     private readonly IEnumerable<IDeploymentStepFactory> _factories;
     private readonly ISession _session;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IStringLocalizerFactory _stringLocalizerFactory;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -39,16 +43,19 @@ public sealed class DeploymentPlanController : Controller
     public DeploymentPlanController(
         IAuthorizationService authorizationService,
         IDisplayManager<DeploymentStep> displayManager,
+        IDisplayManager<CreateDeploymentPlanViewModel> planDisplayManager,
         IEnumerable<IDeploymentStepFactory> factories,
         ISession session,
         IOptions<PagerOptions> pagerOptions,
         IShapeFactory shapeFactory,
+        IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<DeploymentPlanController> stringLocalizer,
         IHtmlLocalizer<DeploymentPlanController> htmlLocalizer,
         INotifier notifier,
         IUpdateModelAccessor updateModelAccessor)
     {
         _displayManager = displayManager;
+        _planDisplayManager = planDisplayManager;
         _factories = factories;
         _authorizationService = authorizationService;
         _session = session;
@@ -56,11 +63,14 @@ public sealed class DeploymentPlanController : Controller
         _notifier = notifier;
         _updateModelAccessor = updateModelAccessor;
         _shapeFactory = shapeFactory;
+        _stringLocalizerFactory = stringLocalizerFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
 
-    public async Task<IActionResult> Index(ContentOptions options, PagerParameters pagerParameters)
+    public async Task<IActionResult> Index(
+        ContentOptions options,
+        PagerParameters pagerParameters)
     {
         if (!await _authorizationService.AuthorizeAsync(User, DeploymentPermissions.ManageDeploymentPlan))
         {
@@ -108,8 +118,15 @@ public sealed class DeploymentPlanController : Controller
 
         model.Options.DeploymentPlansBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Delete)),
+            new SelectListItem(_stringLocalizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Delete)),
         ];
+
+        // The AdminList shape renders the plans with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<DeploymentPlanEntry>
+        {
+            Source = model.DeploymentPlans,
+            Pager = model.Pager,
+        };
 
         return View(model);
     }
@@ -181,7 +198,7 @@ public sealed class DeploymentPlanController : Controller
             var step = factory.Create();
             var thumbnail = await _displayManager.BuildDisplayAsync(step, _updateModelAccessor.ModelUpdater, "Thumbnail");
             thumbnail.Properties["DeploymentStep"] = step;
-            var category = step.Category?.Value ?? string.Empty;
+            var category = _stringLocalizerFactory.Localize(step.Category)?.Value ?? string.Empty;
 
             thumbnails.Add(new DisplayDeploymentPlanThumbnailViewModel
             {
@@ -221,6 +238,8 @@ public sealed class DeploymentPlanController : Controller
 
         var model = new CreateDeploymentPlanViewModel();
 
+        model.Editor = await _planDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -231,6 +250,8 @@ public sealed class DeploymentPlanController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _planDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -279,6 +300,8 @@ public sealed class DeploymentPlanController : Controller
             Name = deploymentPlan.Name,
         };
 
+        model.Editor = await _planDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -296,6 +319,8 @@ public sealed class DeploymentPlanController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _planDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

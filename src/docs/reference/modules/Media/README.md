@@ -311,103 +311,144 @@ The following configuration values are used by default and can be customized:
 
 ```json
 {
-  "OrchardCore_Media": {
-    // The accepted sizes for custom width and height.
-    // When the 'UseTokenizedQueryString' is True (default) all sizes are valid.
-    "SupportedSizes": [
-      16,
-      32,
-      50,
-      100,
-      160,
-      240,
-      480,
-      600,
-      1024,
-      2048
-    ],
-    // The number of days to store images in the browser cache.
-    // NB: To control cache headers for module static assets, refer to the Orchard Core Modules Section.
-    "MaxBrowserCacheDays": 30,
-    // The number of days to store secure media files in the browser cache.
-    // Set to 0 (default) to disable caching secure files.
-    "MaxSecureFilesBrowserCacheDays": 0,
-    // The number of days a cached resized media item will be valid for, before being rebuilt on request.
-    "MaxCacheDays": 365,
-    // The maximum size of an uploaded file in bytes. 
-    // NB: You might still need to configure the limit in IIS (https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/)
-    "MaxFileSize": 30000000,
-    // A CDN base url that will be prefixed to the request path when serving images.
-    "CdnBaseUrl": "https://your-cdn.com",
-    // The path used when serving media assets.
-    "AssetsRequestPath": "/media",
-    // The name of the folder used to store media assets inside the App_Data folder.
-    "AssetsPath": "Media",
-    // Whether to use a token in the query string to prevent disc filling.
-    "UseTokenizedQueryString": true,
-    // The list of file extensions that require the standard media upload permissions.
-    "AllowedFileExtensions": [
-      // Images
-      ".jpg",
-      ".jpeg",
-      ".png",
-      ".gif",
-      ".ico",
-      // Documents
-      ".pdf",
-      // Portable Document Format; Adobe Acrobat
-      ".doc",
-      // Microsoft Word Document
-      ".docx",
-      ".ppt",
-      // Microsoft PowerPoint Presentation
-      ".pptx",
-      ".pps",
-      ".ppsx",
-      ".odt",
-      // OpenDocument Text Document
-      ".xls",
-      // Microsoft Excel Document
-      ".xlsx",
-      ".psd",
-      // Adobe Photoshop Document
+  "OrchardCore": {
+    "Media": {
+      // The accepted sizes for custom width and height.
+      // When the 'UseTokenizedQueryString' is True (default) all sizes are valid.
+      "SupportedSizes": [
+        16,
+        32,
+        50,
+        100,
+        160,
+        240,
+        480,
+        600,
+        1024,
+        2048
+      ],
+      // The number of days to store images in the browser cache.
+      // NB: To control cache headers for module static assets, refer to the Orchard Core Modules Section.
+      "MaxBrowserCacheDays": 30,
+      // The number of days to store secure media files in the browser cache.
+      // Set to 0 (default) to disable caching secure files.
+      "MaxSecureFilesBrowserCacheDays": 0,
+      // The number of days a cached resized media item will be valid for, before being rebuilt on request.
+      "MaxCacheDays": 365,
+      // The maximum size of an uploaded file in bytes. 
+      // NB: You might still need to configure the limit in IIS (https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/)
+      "MaxFileSize": 30000000,
+      // A CDN base URL that will be prefixed to the request path when serving images.
+      "CdnBaseUrl": "https://your-cdn.com",
+      // The path used when serving media assets.
+      "AssetsRequestPath": "/media",
+      // The relative subdirectory used to store media assets inside the tenant's data directory.
+      "AssetsPath": "Media",
+      // Whether to use a token in the query string to prevent disc filling.
+      "UseTokenizedQueryString": true,
+      // The list of file extensions that require the standard media upload permissions.
+      "AllowedFileExtensions": [
+        // Images
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".ico",
+        // Documents
+        ".pdf",
+        // Portable Document Format; Adobe Acrobat
+        ".doc",
+        // Microsoft Word Document
+        ".docx",
+        ".ppt",
+        // Microsoft PowerPoint Presentation
+        ".pptx",
+        ".pps",
+        ".ppsx",
+        ".odt",
+        // OpenDocument Text Document
+        ".xls",
+        // Microsoft Excel Document
+        ".xlsx",
+        ".csv",
+        // Comma-Separated Values
+        ".psd",
+        // Adobe Photoshop Document
 
-      // Audio
-      ".mp3",
-      ".m4a",
-      ".ogg",
-      ".wav",
-      // Video
-      ".mp4",
-      // MPEG-4
-      ".m4v",
-      ".mov",
-      // QuickTime
-      ".wmv",
-      // Windows Media Video
-      ".avi",
-      ".mpg",
-      ".ogv",
-      // Ogg
-      ".3gp",
-      // 3GPP
-      ".webm"
-    ],
-    // The list of file extensions that also require the UploadRestrictedMedia permission.
-    "RestrictedFileExtensions": [
-      ".css",
-      ".js",
-      ".svg"
-    ],
-    // The Content Security Policy to apply to assets served from the media library.
-    "ContentSecurityPolicy": "default-src 'self'; style-src 'unsafe-inline'",
-    // The maximum chunk size when uploading files in bytes. If 0, no chunked upload is used. This is useful to work around request size limitations of a hosting environment.
-    "MaxUploadChunkSize": 104857600,
-    // The lifetime of temporary files created during upload. Defaults to 1 hour.
-    "TemporaryFileLifetime": "01:00:00"
+        // Audio
+        ".mp3",
+        ".m4a",
+        ".ogg",
+        ".wav",
+        // Video
+        ".mp4",
+        // MPEG-4
+        ".m4v",
+        ".mov",
+        // QuickTime
+        ".wmv",
+        // Windows Media Video
+        ".avi",
+        ".mpg",
+        ".ogv",
+        // Ogg
+        ".3gp",
+        // 3GPP
+        ".webm"
+      ],
+      // The list of file extensions that also require the UploadRestrictedMedia permission.
+      "RestrictedFileExtensions": [
+        ".css",
+        ".js",
+        ".svg"
+      ],
+      // The Content Security Policy to apply to assets served from the media library.
+      "ContentSecurityPolicy": "default-src 'self'; style-src 'unsafe-inline'",
+      // The maximum chunk size when uploading files in bytes. If 0, no chunked upload is used. This is useful to work around request size limitations of a hosting environment.
+      "MaxUploadChunkSize": 104857600,
+      // The lifetime of temporary files created during upload. Defaults to 1 hour.
+      "TemporaryFileLifetime": "01:00:00",
+      // Disables the thumbnails (grid) view in the media gallery, e.g. for security or performance
+      // reasons. When enabled, the gallery always uses the list view and hides the grid/list toggle.
+      "DisableThumbnails": false
+    }
   }
 }
 ```
+
+`MaxFileSize` is the maximum size of an individual upload, in bytes. The admin media library
+and media field editors pass the tenant's configured value to the uploader, including galleries
+opened by media fields and HTML/Markdown editors. Files larger than a positive limit are rejected
+locally with a validation notification without starting an upload; files exactly at the limit
+pass this client-side size check. This applies to regular and resumable gallery uploads.
+Existing file-extension restrictions still apply, and server-side validation remains authoritative.
+
+For a standalone media gallery, set the optional numeric `maxFileSize` property in its
+`config.json` to the same byte limit as the tenant's `Media:MaxFileSize`, for example:
+
+```json
+{
+  "orchardBaseUrl": "https://cms.example.com/",
+  "maxFileSize": 30000000
+}
+```
+
+Keep this value aligned with the tenant configuration. An absent or nonpositive `maxFileSize`
+disables only the client-side size limit; it does not bypass server-side validation.
+
+### Media storage location
+
+`AssetsPath` is relative to the current tenant's data directory, which defaults to `App_Data/Sites/{tenant}`.
+The default value `Media` therefore stores files in `App_Data/Sites/{tenant}/Media`. Nested directories such as
+`Assets/Media` are supported, and both `/` and `\` can be used as separators.
+
+Absolute paths, drive prefixes (including drive-relative paths such as `C:Media`), empty paths or segments,
+and segments ending in a dot or space (including `.` and `..`) are rejected. A trailing directory separator is
+allowed. Invalid configuration fails Media options validation instead of exposing another tenant's data or
+the application directory through the media store or static file provider.
+
+To relocate tenant data to another volume, configure the host's application data location (for example, with
+the `ORCHARD_APP_DATA` environment variable) rather than using an absolute path or traversal in `AssetsPath`.
 
 ### Temporary upload storage location
 
@@ -431,6 +472,11 @@ Users need the existing media upload and folder permissions for all uploads. The
     Permission-gating risky or active file types is defense in depth, not file sanitization. Validate file contents separately, use a restrictive content security policy, and configure the web server and storage provider appropriately for the file types you accept.
 
 Recipe media imports are trusted system operations and do not use an ambient HTTP user. They may import extensions from either configured list, but extensions absent from both lists are rejected.
+The `TargetPath` (or its `Path` alias) must be a relative file path within the media store. Rooted paths,
+drive prefixes, empty segments, and segments ending in a dot or space (including `.` and `..`) are rejected
+before any source is read or file is overwritten. This applies equally to `Base64`, `SourcePath`, and `SourceUrl`
+imports. Valid imports can overwrite existing media files, but cannot target application assemblies or files
+outside the tenant's media directory.
 
 To configure the `StaticFileOptions` in more detail, including event handlers, for the Media Library `StaticFileMiddleware` apply:
 
@@ -440,18 +486,15 @@ services.PostConfigure<MediaOptions>(o => ...);
 
 On-demand image resizing is performed by a built-in middleware backed by an `IImageProcessingEngine` service. Resized images are produced by that engine and stored through an `IResizedImageCache` implementation, so no additional middleware configuration is required.
 
+The default filesystem resized image cache stores files under `<web root>/<tenant name>/media-cache`. If the host has no web root, it uses `wwwroot` under the content root instead. Cache directories are created when an image is cached, so an empty `wwwroot` directory does not need to be included in the published application for this cache.
+
+The same fallback applies to the other per-tenant folders under the web root: the remote media cache of the Azure Blob and Amazon S3 media stores and its cleanup task, the sitemap cache, and the tenant folder deleted when a tenant is removed.
+
 ### Image processing engines
 
 The image processing engine is a pluggable service contract (`IImageProcessingEngine`, defined in `OrchardCore.Media.Abstractions`). The middleware parses the validated request into an engine-agnostic `ImageProcessingCommands` instance and hands it to the registered engine, so engines never deal with query strings, tokens or cache keys.
 
-Two engines ship with Orchard Core:
-
-| Engine | Provided by | Backed by | Default |
-| --- | --- | --- | --- |
-| NetVips | `OrchardCore.Media` (built in) | [NetVips](https://github.com/kleisauke/net-vips), a managed binding over the native [libvips](https://www.libvips.org/) library | Yes |
-| ImageSharp (v3) | `OrchardCore.Media.ImageSharpV3` feature | [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp) `3.1.x` | No |
-
-The NetVips engine is registered by default. To use ImageSharp instead, enable the **Media ImageSharp Image Processing** feature (`OrchardCore.Media.ImageSharpV3`); it replaces the default engine registration. Only one engine should be enabled at a time.
+Orchard Core ships a single engine, backed by [NetVips](https://github.com/kleisauke/net-vips), a managed binding over the native [libvips](https://www.libvips.org/) library. It is registered by default by the `OrchardCore.Media` module.
 
 To provide your own engine, implement `IImageProcessingEngine` and replace the registration after the `OrchardCore.Media` module's services are configured:
 
@@ -461,7 +504,7 @@ services.Replace(ServiceDescriptor.Singleton<IImageProcessingEngine, MyImageProc
 
 ### Supported output formats
 
-Both engines support resizing to `jpg`/`jpeg`, `png`, `gif` and `webp`. Any other or unspecified format falls back to JPEG. The `bmp` and `tga` formats are no longer supported.
+The default engine supports resizing to `jpg`/`jpeg`, `png`, `gif` and `webp`. Any other or unspecified format falls back to JPEG. The `bmp` and `tga` formats are no longer supported.
 
 !!! note
     The Media Library `StaticFileOptions` configuration is separated from the configuration for static files contained in module `wwwroot` folders.
@@ -480,7 +523,7 @@ For documentation on the Media Gallery admin UI, including authentication (cooki
 
 Media profiles allow you to define preset image resizing and formatting commands.
 
-You can create a media profile from the _Media -> Profiles_ menu.
+You can create a media profile from the **Media → Profiles** menu.
 
 When specifying a media profile with either the Liquid, Razor helper, or tag helper, you provide the profile name and any additional commands which you want to apply to the media item.
 
@@ -776,6 +819,46 @@ To increase the limit, you can use one of the following approaches:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/monQap7FuiU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LVsdTvurGEY" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video gives an overview of how Orchard Core manages the files of your site.
+
+<!-- video:media-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/rZ8-gT1Rcxg" title="Media: Manage the Files of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uploads, organizes and reuses files in the media library.
+
+<!-- video:media-library-basics -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/96HKBh1upho" title="Media Library: Upload, Organize and Reuse Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video attaches images and files to content items with the Media field.
+
+<!-- video:media-field -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/5wbolSzAOpg" title="Media Field: Attach Images and Files to Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes and crops images the same way everywhere with media profiles.
+
+<!-- video:media-profiles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/kobmZSw_z_w" title="Media Profiles: Resize and Crop Images Consistently" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the media options, the allowed file types and the media API.
+
+<!-- video:media-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8UT6FKmFhSo" title="Media Settings: Options, Allowed Files and the Media API" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video resizes images, builds asset URLs and uses the media tag helpers in templates.
+
+<!-- video:media-in-templates -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aGWXBEQEa-0" title="Media in Templates: Image Resizing, Asset URLs and Tag Helpers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes PDF, Office and text documents of the media library searchable.
+
+<!-- video:media-indexing -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3XJtNZbw-xw" title="Search Media Files: Index PDF, Office and Text Documents" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Media Indexing
 

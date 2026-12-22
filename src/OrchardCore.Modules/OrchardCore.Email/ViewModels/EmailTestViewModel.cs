@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Email.ViewModels;
 
@@ -12,7 +13,7 @@ public class EmailTestViewModel
     [Required(AllowEmptyStrings = false)]
     public string To { get; set; }
 
-    [EmailAddress(ErrorMessage = "Invalid Email.")]
+    [EmailAddress(ErrorMessage = "Invalid email.")]
     public string From { get; set; }
 
     public string Bcc { get; set; }
@@ -29,4 +30,10 @@ public class EmailTestViewModel
 
     [BindNever]
     public IList<SelectListItem> Providers { get; set; }
+
+    /// <summary>
+    /// Gets or sets the editor of the test email page, built by the display drivers of <see cref="EmailTestViewModel"/>.
+    /// </summary>
+    [BindNever]
+    public IShape Editor { get; set; }
 }

@@ -139,3 +139,46 @@ describe("UploadList", () => {
     expect(wrapper.emitted("dismissAll")).toBeTruthy();
   });
 });
+
+describe("UploadList stack", () => {
+  beforeEach(() => {
+    setupTranslations();
+    document.body.querySelectorAll(".mf-upload-toast-stack").forEach((stack) => stack.remove());
+  });
+
+  // Mounted with the real Teleport, as on a page.
+  const mountOnPage = (files: ReturnType<typeof makeUploadEntry>[]) =>
+    mount(UploadList, {
+      props: { files },
+      attachTo: document.body,
+      global: getGlobalMountOptions({ teleport: false }),
+    });
+
+  it("stacks the toasts of several uploaders in one container, so that none hides another", () => {
+    const field = mountOnPage([makeUploadEntry({ name: "field.png" })]);
+    const second = mountOnPage([makeUploadEntry({ name: "second.png" })]);
+
+    const stacks = document.body.querySelectorAll(".mf-upload-toast-stack");
+    expect(stacks).toHaveLength(1);
+    const toasts = stacks[0].querySelectorAll(".mf-upload-toast");
+    expect(toasts).toHaveLength(2);
+    expect(toasts[0].textContent).toContain("field.png");
+    expect(toasts[1].textContent).toContain("second.png");
+
+    field.unmount();
+    second.unmount();
+  });
+
+  it("removes a toast from the stack when its uploader is unmounted", () => {
+    const field = mountOnPage([makeUploadEntry({ name: "field.png" })]);
+    const second = mountOnPage([makeUploadEntry({ name: "second.png" })]);
+
+    field.unmount();
+
+    const toasts = document.body.querySelectorAll(".mf-upload-toast-stack > .mf-upload-toast");
+    expect(toasts).toHaveLength(1);
+    expect(toasts[0].textContent).toContain("second.png");
+
+    second.unmount();
+  });
+});

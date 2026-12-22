@@ -1,4 +1,5 @@
 using Fluid;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
@@ -20,6 +21,7 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Microsoft.Net.Http.Headers;
 using OrchardCore;
+using OrchardCore.Cookies;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
@@ -143,7 +145,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IHtmlLocalizerFactory, NullHtmlLocalizerFactory>();
 
         // Register no-op data localization services as defaults.
-        // These can be replaced when the OrchardCore.DataLocalization module is enabled.
+        // The OrchardCore.Localization feature replaces them.
         services.TryAddSingleton<IDataLocalizerFactory, NullDataLocalizerFactory>();
         services.TryAddTransient<IDataLocalizer>(sp =>
         {
@@ -182,8 +184,15 @@ public static class ServiceCollectionExtensions
 
             var configuration = serviceProvider.GetService<IShellConfiguration>();
 
-            services.Configure<CultureOptions>(configuration.GetSection("OrchardCore_Localization_CultureOptions"));
+            // The 'OrchardCore_Localization_CultureOptions' section is deprecated and will be removed in a future major version, use 'Localization:CultureOptions' instead.
+            services.Configure<CultureOptions>(configuration.GetSectionCompat("Localization:CultureOptions", "OrchardCore_Localization_CultureOptions"));
             services.Configure<TempDirectoryOptions>(configuration.GetSection("TempDirectory"));
+
+            services.ConfigureOptions<CoreCookieOptionsSetup>();
+            services.AddOptions<CookieTempDataProviderOptions>()
+                .Configure<IOptions<CoreCookieOptions>>((options, cookieOptions) => options.Cookie.Name = cookieOptions.Value.TempData);
+            services.AddOptions<CookiePolicyOptions>()
+                .Configure<IOptions<CoreCookieOptions>>((options, cookieOptions) => options.ConsentCookie.Name = cookieOptions.Value.Consent);
         });
 
         services.AddSingleton(new FluidParser());
@@ -242,26 +251,32 @@ public static class ServiceCollectionExtensions
     {
         builder.ConfigureServices(services =>
         {
+            // Serves the application's physical web-root files through the application module prefix.
+            services.AddSingleton<ApplicationStaticFileProvider>();
+
+            // Serves static files embedded in module assemblies under their module prefixes.
+            services.AddSingleton<ModuleEmbeddedStaticFileProvider>();
+
+            // Serves physical module project files during development so asset changes are available without repackaging.
+            services.AddSingleton<ModuleProjectStaticFileProvider>();
+
             services.AddSingleton<IModuleStaticFileProvider>(serviceProvider =>
             {
                 var env = serviceProvider.GetRequiredService<IHostEnvironment>();
-                var appContext = serviceProvider.GetRequiredService<IApplicationContext>();
+                var fileProviders = new List<IStaticFileProvider>();
 
-                IModuleStaticFileProvider fileProvider;
                 if (env.IsDevelopment())
                 {
-                    var fileProviders = new List<IStaticFileProvider>
-                    {
-                        new ModuleProjectStaticFileProvider(appContext),
-                        new ModuleEmbeddedStaticFileProvider(appContext),
-                    };
-                    fileProvider = new ModuleCompositeStaticFileProvider(fileProviders);
+                    // Prefer project files while developing, then fall back to packaged embedded assets.
+                    fileProviders.Add(serviceProvider.GetRequiredService<ModuleProjectStaticFileProvider>());
                 }
-                else
-                {
-                    fileProvider = new ModuleEmbeddedStaticFileProvider(appContext);
-                }
-                return fileProvider;
+
+                fileProviders.Add(serviceProvider.GetRequiredService<ModuleEmbeddedStaticFileProvider>());
+
+                // Application files are physical rather than embedded, so resolve them last through the configured web root.
+                fileProviders.Add(serviceProvider.GetRequiredService<ApplicationStaticFileProvider>());
+
+                return new ModuleCompositeStaticFileProvider(fileProviders);
             });
 
             services.AddSingleton<IStaticFileProvider>(serviceProvider =>
@@ -434,21 +449,18 @@ public static class ServiceCollectionExtensions
     {
         builder.ApplicationServices.AddAntiforgery();
 
-        builder.ConfigureServices((services, serviceProvider) =>
+        builder.ConfigureServices(services =>
         {
-            var settings = serviceProvider.GetRequiredService<ShellSettings>();
-            var cookieName = "__orchantiforgery_" + settings.VersionId;
-
             // Re-register the antiforgery services to be tenant-aware.
             var collection = new ServiceCollection()
-                .AddAntiforgery(options =>
-                {
-                    options.Cookie.Name = cookieName;
+                .AddAntiforgery();
 
-                    // Don't set the cookie builder 'Path' so that it uses the 'IAuthenticationFeature' value
-                    // set by the pipeline and coming from the request 'PathBase' which already ends with the
-                    // tenant prefix but may also start by a path related e.g to a virtual folder.
-                });
+            // Don't set the cookie builder 'Path' so that it uses the 'IAuthenticationFeature' value
+            // set by the pipeline and coming from the request 'PathBase' which already ends with the
+            // tenant prefix but may also start by a path related e.g to a virtual folder.
+            collection
+                .AddOptions<AntiforgeryOptions>()
+                .Configure<IOptions<CoreCookieOptions>>((options, cookieOptions) => options.Cookie.Name = cookieOptions.Value.Antiforgery);
 
             services.Add(collection);
         });

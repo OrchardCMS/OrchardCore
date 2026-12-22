@@ -21,6 +21,8 @@ public abstract class NamedRecipeStepHandler : IRecipeStepHandler
             return Task.CompletedTask;
         }
 
+        context.IsHandled = true;
+
         return HandleAsync(context);
     }
 

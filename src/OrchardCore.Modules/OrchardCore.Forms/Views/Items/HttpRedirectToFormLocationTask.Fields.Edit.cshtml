@@ -3,10 +3,10 @@
 @model HttpRedirectToFormLocationTaskViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="FormLocationKey">
-    <label asp-for="FormLocationKey" class="ocat-label">@T["Form Location Key"]</label>
+    <label asp-for="FormLocationKey" class="ocat-label">@T["Form location key"]</label>
     <div class="ocat-end">
         <input type="text" asp-for="FormLocationKey" class="form-control" />
         <span asp-validation-for="FormLocationKey"></span>
-        <span class="hint">@T["This key name should be equal to the 'Form Location Key' of the HTTP request event. Leave blank if the workflow only handles a single form."]</span>
+        <span class="hint">@T["This key name should be equal to the 'Form location key' of the HTTP request event. Leave blank if the workflow only handles a single form."]</span>
     </div>
 </div>

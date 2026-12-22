@@ -57,7 +57,7 @@ The `OrchardCore.Resources` module provides some commonly used ones:
 | bootstrap             | Script | 5.3.8        | popperjs      |
 | bootstrap             | Style  | 4.6.1, 5.3.8 | -             |
 | bootstrap-select      | Script | 1.2.4        | bootstrap     |
-| bootstrap-select      | Style  | 1.2.4        | bootstrap     |
+| bootstrap-select      | Style  | 1.2.6        | bootstrap     |
 | codemirror            | Script | 5.65.7       | -             |
 | codemirror            | Style  | 5.65.7       | -             |
 | font-awesome          | Style  | 6.7.2, 7.3.1 | -             |
@@ -67,12 +67,16 @@ The `OrchardCore.Resources` module provides some commonly used ones:
 | list-management       | Script | 1.0.0        | -             |
 | trumbowyg             | Style  | 2.28.0       | -             |
 | trumbowyg             | Script | 2.28.0       | -             |
-| vue-multiselect       | Script | 2.1.6        | -             |
+| vue-multiselect       | Script | 3.2.0        | vuejs         |
+| vue-multiselect       | Style  | 3.2.0        | -             |
 | vuedraggable          | Script | 2.24.3       | Sortable      |
 | monaco-loader         | Script | 0.52.2       | -             |
 | monaco                | Script | 0.52.2       | monaco-loader |
 | nouislider            | Script | 15.6.1       | -             |
 | nouislider            | Style  | 15.6.1       | -             |
+
+!!! warning "Obsolete"
+    The `vue-multiselect` script and style resources are obsolete and will be removed in the next major version. Nothing in Orchard Core uses them anymore: use the `bootstrap-select` resources instead.
 
 ### Registering a Resource Manifest
 
@@ -92,9 +96,9 @@ public class ResourceManagementOptionsConfiguration : IConfigureOptions<Resource
         _manifest
             .DefineScript("TheBlogTheme-vendor-jQuery")
             .SetUrl("~/TheBlogTheme/vendor/jquery/jquery.min.js", "~/TheBlogTheme/vendor/jquery/jquery.js")
-            .SetCdn("https://code.jquery.com/jquery-3.4.1.min.js", "https://code.jquery.com/jquery-3.4.1.js")
-            .SetCdnIntegrity("sha384-vk5WoKIaW/vJyUAd9n/wmopsmNhiy+L2Z+SBxGYnUkunIxVxAv/UtMOhba/xskxh", "sha384-mlceH9HlqLp7GMKHrj5Ara1+LvdTZVMx4S1U43/NxCvAkzIo8WJ0FE7duLel3wVo")
-            .SetVersion("3.4.1");
+            .SetCdn("https://code.jquery.com/jquery-3.6.0.min.js", "https://code.jquery.com/jquery-3.6.0.js")
+            .SetCdnIntegrity("sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK", "sha384-S58meLBGKxIiQmJ/pJ8ilvFUcGcqgla+mWH9EEKGm6i6rKxSTA2kpXJQJ8n7XK4w")
+            .SetVersion("3.6.0");
     }
 
     public void Configure(ResourceManagementOptions options)
@@ -110,7 +114,7 @@ We use a name that is unique to `TheBlogTheme` to prevent collisions when multip
 
 We set a url for the minified version, and the unminified version, which will be used in `ResourceDebugMode`.
 For the same reason we define two CDN Url's, which will be preferred over the local urls if the `UseCdn` setting in the site admin is set.
-We set the Cdn Integrity Hashes and the version to `3.4.1`
+We set the Cdn Integrity Hashes and the version to `3.6.0`
 
 This script will then be available for the tag helper or API to register by name.
 
@@ -304,10 +308,10 @@ settings.AtFoot();
 ##### Set the version to use
 
 ```csharp
-settings.UseVersion("3.4");
+settings.UseVersion("3.6");
 ```
 
-This will use the latest available version between `3.4` and `3.5`. If the version is not available an exception is thrown.
+This will use the latest available version between `3.6` and `3.7`. If the version is not available an exception is thrown.
 
 ##### Append a version
 
@@ -717,7 +721,7 @@ If you register a resource by name and it is not found this will be logged as an
 
 ## CDN disabled by default
 
-The `UseCdn` option, configured in the _Settings -> General_ section, is disabled by default.
+The `UseCdn` option, configured in the **Settings → General** section, is disabled by default.
 This is to allow access to resources when an internet connection is not available or in countries like China, where CDNs are not always accessible.  
 
 !!! note
@@ -726,3 +730,18 @@ This is to allow access to resources when an internet connection is not availabl
 ## Video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video compares the starter recipes you can choose from when you set up a site.
+
+<!-- video:starter-recipes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/VtnARneJ6GY" title="Starter Recipes: Choose How Your Site Starts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video changes the look of your site by choosing a theme.
+
+<!-- video:themes-choose -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gi1KWyaQ7mI" title="Themes: Change the Look of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video declares scripts and stylesheets as resources and includes them in pages.
+
+<!-- video:resources-scripts-styles -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iy_tJVNDFRs" title="Resources: Declare and Include Scripts and Stylesheets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

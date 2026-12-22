@@ -95,3 +95,10 @@ You just created a modular ASP.NET Core MVC web application using Orchard Core. 
 ## Tutorial
 
 <https://www.youtube.com/watch?v=LoPlECp31Oo>
+
+## Video
+
+This video builds a modular ASP.NET Core MVC application with Orchard Core.
+
+<!-- video:modular-mvc-application -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gyZdMLq3orU" title="A Modular ASP.NET Core MVC Application With Orchard Core" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

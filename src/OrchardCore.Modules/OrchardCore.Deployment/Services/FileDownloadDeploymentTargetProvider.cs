@@ -17,7 +17,7 @@ public class FileDownloadDeploymentTargetProvider : IDeploymentTargetProvider
         return Task.FromResult<IEnumerable<DeploymentTarget>>(
             new[] {
                 new DeploymentTarget(
-                    name: S["File Download"],
+                    name: S["File download"],
                     description: S["Download a deployment plan locally."],
                     route: new RouteValueDictionary(new
                     {

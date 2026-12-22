@@ -1,10 +1,5 @@
 @model ElasticIndexResetDeploymentStepViewModel
 
-<div class="ocat-wrapper">
-    <div class="ocat-end-offset">
-        <h5>@T["Reset Elasticsearch Indices"]</h5>
-    </div>
-</div>
 
 <div class="ocat-wrapper" asp-validation-class-for="IncludeAll">
     <div class="ocat-end-offset">
@@ -18,7 +13,7 @@
 <div id="indexes-list" class="collapse@(Model.IncludeAll ? string.Empty : " show")">
     <div class="ocat-wrapper">
         <div class="ocat-end-offset">
-            <span class="hint">@T["The Elasticsearch Indices to reset as part of the plan."]</span>
+            <span class="hint">@T["The Elasticsearch indices to reset as part of the plan."]</span>
         </div>
     </div>
     <div class="ocat-wrapper">
