@@ -8,6 +8,8 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 using OrchardCore.Templates.Models;
@@ -19,12 +21,17 @@ namespace OrchardCore.Templates.Controllers;
 [Admin("Templates/{action}/{name?}", "Templates.{action}")]
 public sealed class TemplateController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
     private readonly TemplatesManager _templatesManager;
     private readonly AdminTemplatesManager _adminTemplatesManager;
+    private readonly TemplateOverridesManager _templateOverridesManager;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<TemplateViewModel> _templateDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
 
@@ -35,23 +42,33 @@ public sealed class TemplateController : Controller
         IAuthorizationService authorizationService,
         TemplatesManager templatesManager,
         AdminTemplatesManager adminTemplatesManager,
+        TemplateOverridesManager templateOverridesManager,
         IShapeFactory shapeFactory,
+        IDisplayManager<TemplateViewModel> templateDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<TemplateController> stringLocalizer,
         IHtmlLocalizer<TemplateController> htmlLocalizer,
-        INotifier notifier)
+        INotifier notifier,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _templatesManager = templatesManager;
         _adminTemplatesManager = adminTemplatesManager;
+        _templateOverridesManager = templateOverridesManager;
         _shapeFactory = shapeFactory;
+        _templateDisplayManager = templateDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
 
-    public Task<IActionResult> Admin(ContentOptions options, PagerParameters pagerParameters)
+    public Task<IActionResult> Admin(
+        ContentOptions options,
+        PagerParameters pagerParameters)
     {
         options.AdminTemplates = true;
 
@@ -60,19 +77,16 @@ public sealed class TemplateController : Controller
     }
 
     [Admin("Templates", "Templates.Index")]
-    public async Task<IActionResult> Index(ContentOptions options, PagerParameters pagerParameters)
+    public async Task<IActionResult> Index(
+        ContentOptions options,
+        PagerParameters pagerParameters)
     {
-        if (!options.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
+        if (!await IsAuthorizedAsync(options.AdminTemplates))
         {
             return Forbid();
         }
 
-        if (options.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
-        {
-            return Forbid();
-        }
-
-        var pager = new Pager(pagerParameters, _pagerOptions.GetPageSize());
+        var pager = new Pager(pagerParameters, _pagerOptions);
         var templatesDocument = options.AdminTemplates
             ? await _adminTemplatesManager.GetTemplatesDocumentAsync()
             : await _templatesManager.GetTemplatesDocumentAsync()
@@ -102,15 +116,50 @@ public sealed class TemplateController : Controller
         var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
         var model = new TemplateIndexViewModel
         {
-            Templates = templates.Select(x => new TemplateEntry { Name = x.Key, Template = x.Value }).ToList(),
+            Templates = templates.Select(x => new TemplateEntry { Name = x.Key, Template = x.Value, AdminTemplates = options.AdminTemplates }).ToList(),
             Options = options,
             Pager = pagerShape,
         };
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
+
+        var search = await _shapeFactory.CreateAsync("AdminListSearch", Arguments.From(new
+        {
+            Name = "Options.Search",
+            Value = options.Search,
+        }));
+
+        var actions = await _shapeFactory.CreateAsync("TemplateCreateButton", Arguments.From(new
+        {
+            options.AdminTemplates,
+        }));
+
+        // The page renders the selector through the layout, so the pager leaves its own out.
+        pagerShape.Properties["ShowPageSizeSelector"] = false;
+
+        var pageSizes = PageSizeSelector.BuildOptions(HttpContext.RequestServices, pager.PageSize);
+
+        var pageSize = pageSizes == null
+            ? null
+            : await _shapeFactory.CreateAsync("Pager_PageSizeSelector", Arguments.From(new
+            {
+                // Not "Items": a shape already exposes that name for its child shapes.
+                PageSizes = pageSizes,
+                CurrentPageSize = pager.PageSize,
+            }));
+
+        // The AdminList shape renders the templates with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<TemplateEntry>
+        {
+            Source = model.Templates,
+            Search = search,
+            Actions = actions,
+            Pager = model.Pager,
+            PageSize = pageSize,
+        };
 
         // The 'Admin' action redirect the user to the 'Index' action.
         // To ensure we render the same 'Index' view in both cases, we have to explicitly specify the name of the view that should be rendered.
@@ -127,12 +176,7 @@ public sealed class TemplateController : Controller
 
     public async Task<IActionResult> Create(string name = null, bool adminTemplates = false, string returnUrl = null)
     {
-        if (!adminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
-        {
-            return Forbid();
-        }
-
-        if (adminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
+        if (!await IsAuthorizedAsync(adminTemplates))
         {
             return Forbid();
         }
@@ -143,6 +187,8 @@ public sealed class TemplateController : Controller
             Name = name,
         };
 
+        model.Editor = await _templateDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
     }
@@ -150,17 +196,14 @@ public sealed class TemplateController : Controller
     [HttpPost, ActionName(nameof(Create))]
     public async Task<IActionResult> CreatePost(TemplateViewModel model, string submit, string returnUrl = null)
     {
-        if (!model.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
-        {
-            return Forbid();
-        }
-
-        if (model.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
+        if (!await IsAuthorizedAsync(model.AdminTemplates))
         {
             return Forbid();
         }
 
         ViewData["ReturnUrl"] = returnUrl;
+
+        model.Editor = await _templateDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -194,12 +237,7 @@ public sealed class TemplateController : Controller
 
     public async Task<IActionResult> Edit(string name, bool adminTemplates = false, string returnUrl = null)
     {
-        if (!adminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
-        {
-            return Forbid();
-        }
-
-        if (adminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
+        if (!await IsAuthorizedAsync(adminTemplates))
         {
             return Forbid();
         }
@@ -222,6 +260,8 @@ public sealed class TemplateController : Controller
             Description = template.Description,
         };
 
+        model.Editor = await _templateDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
     }
@@ -229,12 +269,7 @@ public sealed class TemplateController : Controller
     [HttpPost]
     public async Task<IActionResult> Edit(string sourceName, TemplateViewModel model, string submit, string returnUrl = null)
     {
-        if (!model.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
-        {
-            return Forbid();
-        }
-
-        if (model.AdminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
+        if (!await IsAuthorizedAsync(model.AdminTemplates))
         {
             return Forbid();
         }
@@ -243,6 +278,8 @@ public sealed class TemplateController : Controller
             ? await _adminTemplatesManager.LoadTemplatesDocumentAsync()
             : await _templatesManager.LoadTemplatesDocumentAsync()
             ;
+
+        model.Editor = await _templateDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {
@@ -268,6 +305,11 @@ public sealed class TemplateController : Controller
                 : _templatesManager.UpdateTemplateAsync(model.Name, template)
                 );
 
+            if (!string.Equals(sourceName, model.Name, StringComparison.OrdinalIgnoreCase))
+            {
+                await _templateOverridesManager.ForgetClonesAsync([sourceName], model.AdminTemplates);
+            }
+
             if (submit != "SaveAndContinue")
             {
                 return RedirectToReturnUrlOrIndex(returnUrl);
@@ -286,12 +328,7 @@ public sealed class TemplateController : Controller
     [HttpPost]
     public async Task<IActionResult> Delete(string name, string returnUrl, bool adminTemplates = false)
     {
-        if (!adminTemplates && !await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
-        {
-            return Forbid();
-        }
-
-        if (adminTemplates && !await _authorizationService.AuthorizeAsync(User, AdminTemplatesPermissions.ManageAdminTemplates))
+        if (!await IsAuthorizedAsync(adminTemplates))
         {
             return Forbid();
         }
@@ -309,6 +346,8 @@ public sealed class TemplateController : Controller
                 ? _adminTemplatesManager.RemoveTemplateAsync(name)
                 : _templatesManager.RemoveTemplateAsync(name));
 
+        await _templateOverridesManager.ForgetClonesAsync([name], adminTemplates);
+
         await _notifier.SuccessAsync(H["Template deleted successfully."]);
 
         return RedirectToReturnUrlOrIndex(returnUrl);
@@ -318,7 +357,7 @@ public sealed class TemplateController : Controller
     [FormValueRequired("submit.BulkAction")]
     public async Task<ActionResult> ListPost(ContentOptions options, IEnumerable<string> itemIds)
     {
-        if (!await _authorizationService.AuthorizeAsync(User, Permissions.ManageTemplates))
+        if (!await IsAuthorizedAsync(options.AdminTemplates))
         {
             return Forbid();
         }
@@ -334,7 +373,8 @@ public sealed class TemplateController : Controller
                         ? await _adminTemplatesManager.LoadTemplatesDocumentAsync()
                         : await _templatesManager.LoadTemplatesDocumentAsync();
                     var checkedContentItemIds = templatesDocument.Templates.Keys
-                        .Intersect(itemIds, StringComparer.OrdinalIgnoreCase);
+                        .Intersect(itemIds, StringComparer.OrdinalIgnoreCase)
+                        .ToList();
 
                     foreach (var id in checkedContentItemIds)
                     {
@@ -342,6 +382,8 @@ public sealed class TemplateController : Controller
                             ? _adminTemplatesManager.RemoveTemplateAsync(id)
                             : _templatesManager.RemoveTemplateAsync(id));
                     }
+
+                    await _templateOverridesManager.ForgetClonesAsync(checkedContentItemIds, options.AdminTemplates);
 
                     await _notifier.SuccessAsync(H["Templates successfully removed."]);
                 }
@@ -360,11 +402,15 @@ public sealed class TemplateController : Controller
         {
             return this.Redirect(returnUrl, true);
         }
+
         else
         {
             return RedirectToAction(nameof(Index));
         }
     }
+
+    private Task<bool> IsAuthorizedAsync(bool adminTemplates)
+        => _authorizationService.AuthorizeTemplatesAsync(User, adminTemplates);
 
     private async Task ValidateModelAsync(TemplateViewModel model, TemplatesDocument templatesDocument = null, string sourceName = null)
     {

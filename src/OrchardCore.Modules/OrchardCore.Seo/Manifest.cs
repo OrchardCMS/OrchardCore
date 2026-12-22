@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Provides SEO meta features",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/content/seo/",
     Category = "Content Management",
     Dependencies =
     [

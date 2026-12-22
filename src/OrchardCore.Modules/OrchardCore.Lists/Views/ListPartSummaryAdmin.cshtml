@@ -5,14 +5,11 @@
 
 @inject IDataLocalizer D
 
-@if (Model.ContainedContentTypes.Length == 1)
+@if (Model.ContainedContentTypeDefinitions.Length == 1)
 {
-    var contentType = Model.TypePartDefinition.Name == nameof(ListPart)
-        ? Model.ContainedContentTypes[0]
-        : Model.TypePartDefinition.DisplayName();
-    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem" asp-route-partName="@Model.TypePartDefinition.Name">@T["List {0} Items", D[contentType, DataLocalizationContext.ContentType]]</a>
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List {0} items", D[Model.ContainedContentTypeDefinitions[0].DisplayName, DataLocalizationContext.ContentType]]</a>
 }
 else
 {
-    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List Items"]</a>
+    <a class="btn btn-sm btn-secondary" admin-for="@Model.ContentItem">@T["List items"]</a>
 }

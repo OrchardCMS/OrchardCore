@@ -16,8 +16,9 @@ namespace OrchardCore.Users.Controllers;
 
 public abstract class TwoFactorAuthenticationBaseController : AccountBaseController
 {
-    private static readonly string _twoFactorAuthenticationControllerName = typeof(TwoFactorAuthenticationController).ControllerName();
-    private static readonly string _accountControllerName = typeof(AccountController).ControllerName();
+    private static readonly string s_twoFactorAuthenticationControllerName = typeof(TwoFactorAuthenticationController).ControllerName();
+    private static readonly string s_accountControllerName = typeof(AccountController).ControllerName();
+    private static readonly string s_securityControllerName = typeof(SecurityController).ControllerName();
 
     protected readonly UserManager<IUser> UserManager;
     protected readonly IDistributedCache DistributedCache;
@@ -142,7 +143,7 @@ public abstract class TwoFactorAuthenticationBaseController : AccountBaseControl
 
             await Notifier.WarningAsync(H["New recovery codes were generated."]);
 
-            return RedirectToAction(nameof(TwoFactorAuthenticationController.ShowRecoveryCodes), _twoFactorAuthenticationControllerName);
+            return RedirectToAction(nameof(TwoFactorAuthenticationController.ShowRecoveryCodes), s_twoFactorAuthenticationControllerName);
         }
 
         return RedirectToTwoFactorIndex();
@@ -155,11 +156,15 @@ public abstract class TwoFactorAuthenticationBaseController : AccountBaseControl
         return providers.Intersect(TwoFactorOptions.Providers).ToList();
     }
 
+    // Two-factor authentication is managed from a section of the Security page.
     protected IActionResult RedirectToTwoFactorIndex()
-        => RedirectToAction(nameof(TwoFactorAuthenticationController.Index), _twoFactorAuthenticationControllerName);
+        => RedirectToSecurity("two-factor");
+
+    protected IActionResult RedirectToSecurity(string section)
+        => RedirectToAction(nameof(SecurityController.Index), s_securityControllerName, null, section);
 
     protected IActionResult RedirectToAccountLogin()
-        => RedirectToAction(nameof(AccountController.Login), _accountControllerName);
+        => RedirectToAction(nameof(AccountController.Login), s_accountControllerName);
 
     protected IActionResult UserNotFound()
         => NotFound("Unable to load user.");

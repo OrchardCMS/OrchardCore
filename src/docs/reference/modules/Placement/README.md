@@ -178,8 +178,10 @@ Examples:
 | `Content`        | Content | *(empty, treated as 0)* | Places in Content zone at default position               |
 | `Content:5`      | Content | 5                       | Places in Content zone at position 5                     |
 | `Content:5.1`    | Content | 5.1                     | Places in Content zone at position 5.1 (between 5 and 6) |
-| `Content:before` | Content | before                  | Places at the very beginning of the zone                 |
-| `Content:after`  | Content | after                   | Places at the very end of the zone                       |
+| `Content:before` | Content | before                  | Places before all numbered positions                     |
+| `Content:after`  | Content | after                   | Places after all numbered positions                      |
+| `Content:start`  | Content | start                   | Places truly first, before everything (including `before`) |
+| `Content:end`    | Content | end                     | Places truly last, after everything (including free text) |
 
 ##### Position ordering rules
 
@@ -189,10 +191,27 @@ Shapes within a zone are sorted by their position using these rules:
 - **Dot notation** is supported for sub-positioning: `1.1` comes after `1` but before `2`. Positions like `1.5` can be used to insert shapes between `1` and `2`.
 - The special keyword **`before`** places a shape before all numbered positions (internally mapped to `-9999`).
 - The special keyword **`after`** places a shape after all numbered positions (internally mapped to `9999`).
+- The special keyword **`start`** places a shape truly first — before *every* other position, including `before`.
+- The special keyword **`end`** places a shape truly last — after *every* other position, including non-numeric (free-text) positions.
 - A shape with **no position** (empty string) is treated as position `0`.
 - When multiple shapes share the **same position**, they maintain their registration order (stable sort).
 
-The full ordering is: `before`, `0` (empty), `1`, `1.1`, `1.2`, `2`, `10`, then `after`.
+The full ordering is:
+
+```
+start  <  before  <  0 (empty)  <  1  <  1.1  <  2  <  10  <  after  <  free-text  <  end
+```
+
+###### `after` vs `end`, and `before` vs `start`
+
+`before` and `after` are anchors **within the numeric range** — they behave like a very small and a very large number. Any **non-numeric** position (for example a value produced by the admin-menu `PrefixPosition()` helper, which alphabetizes sibling items) is *not* a number, so it sorts **after `after`**. Likewise, nothing sorts before `before` in the numeric range, but `before` is still just the low end of that range.
+
+Use the **terminal sentinels** when an item must sort truly first or truly last regardless of *any* other position, including free text:
+
+- **`end`** always sorts after everything, including free-text positions — use it when `after` is "not last enough."
+- **`start`** always sorts before everything, including `before` — use it when `before` is "not first enough."
+
+Like `before`/`after`, the sentinels support sub-ordering: `end.50` sorts before `end.100`, and a bare `end` sorts before both (the same way bare `after` sorts before `after.50`).
 
 !!! note
     Position ordering within a zone is determined solely by the position value. The module or project name does not affect the order of shapes within a zone.
@@ -302,6 +321,10 @@ Each of these modifiers support a position modifier for the group, in the format
 To apply a position modifier, or column width modifier, apply the appropriate value to every group name.
 
 Fields or Parts which do not have a grouping will fall into the default `Content` group when other fields apply a grouping.
+
+A single card is rendered as a card too. In the admin theme, cards render as fieldsets styled as Bootstrap cards, titled by a legend with the name of the card, and the shapes of the default `Content` group render as they are. See [Admin Theme Conventions](../../themes/admin-theme.md#cards).
+
+Display drivers declare the card of their editor shapes with the fluent API, naming it with a localization source, whose translation is its title: `.Location(l => l.Zone("Content", "1").Card(SettingsLocalizationSources.Cache, "10"))`. Card names written in placement files are translated with Data Localization. See [Translating tab and card names](#translating-tab-and-card-names).
 
 !!! warning "Shape position vs. group position"
     The **position** (the number after `:`) controls the order of shapes **within a zone**. The **group position** (the number after `;`) controls the order of the **groups themselves** (e.g., which tab appears first). These are two different things.
@@ -511,6 +534,71 @@ Our placement would look like this (note the `_Summary` suffix to ContentPart na
 
 This setup would then show your template  (e.g. `GalleryPart.cshtml` or `GalleryPart.Summary.cshtml`) where `DisplayAsync` was called.
 
+### Translating tab and card names
+
+A name remains the identifier of its group, so placement rules and the generated element ids are the same in every culture: only the caption of a tab or card is translated, in the current culture, when the group is rendered.
+
+#### Names declared by drivers
+
+A display driver names a tab or card with a `LocalizationSource`, which PO files translate. Declare the source in the `{Area}LocalizationSources` class of the module, or reuse a member of `CommonLocalizationSources`, such as `CommonLocalizationSources.General`:
+
+```csharp
+internal static class SeoLocalizationSources
+{
+    public static readonly LocalizationSource OpenGraph = LocalizationSource.Create("Open Graph", typeof(SeoLocalizationSources),
+        note: "Card name.");
+}
+```
+
+```csharp
+.Location(l => l.Zone("Parts").Tab(CommonLocalizationSources.Seo, "50").Card(SeoLocalizationSources.OpenGraph, "20"))
+```
+
+The value of the source, `Open Graph`, names the card, and the card is shown with the translation of the source. The sources are listed in the translation template of their project, see [Translation templates](../Localize/README.md#translation-templates).
+
+Drivers that contribute to the same tab or card should share its source. When the shapes of a group are placed with different sources, the source whose type name, then value, comes first in ordinal order is used, whatever the order of the shapes.
+
+The shapes placed in no tab are grouped in the `Content` tab, which is shown with the translation of `CommonLocalizationSources.Content`.
+
+A tab or card named with a string, such as `.Tab("Settings")` or `.Location("Content:5#Settings")`, is shown with its name, untranslated. `.Tab()` and `.Card()` don't accept a localized string, such as `S["Settings"]`: it would name the group with its translation, which changes with the culture.
+
+#### Names supplied by data
+
+The tab and card names of the `placement.json` files of the enabled modules and themes, of the placement rules stored by the Placements feature, and of the custom user settings tabs, are data. They are translated with [Data Localization](../DataLocalization/README.md), in the `Tabs and Cards` category, where they are listed for translation.
+
+When such a name has a data translation, the group is shown with it, even when a driver names the same group with a source. Otherwise, the group is shown with the translation of its source, if a driver declares one, or else with its name. When the `OrchardCore.DataLocalization` feature is disabled, the names supplied by data aren't translated.
+
+A driver that names a tab or card from data, such as from the name of a content type, marks its location with `AsDataOwned()`, and lists the names with an `ILocalizationDataProvider` under the `Tabs and Cards` context, registered when the `OrchardCore.DataLocalization` feature is enabled. A name that several providers list is shown once in the translation editor.
+
+```csharp
+.Location(l => l.Zone("Content", "10").Tab(section.DisplayName).AsDataOwned())
+```
+
+```csharp
+internal sealed class ProfileTabLocalizationDataProvider : ILocalizationDataProvider
+{
+    private readonly ProfileService _profileService;
+
+    public ProfileTabLocalizationDataProvider(ProfileService profileService)
+    {
+        _profileService = profileService;
+    }
+
+    public async Task<IEnumerable<DataLocalizedString>> GetDescriptorsAsync()
+        => (await _profileService.GetSectionNamesAsync())
+            .Select(name => new DataLocalizedString(TabAndCardNames.DataLocalizationContext, name, string.Empty));
+}
+
+[RequireFeatures("OrchardCore.DataLocalization")]
+public sealed class DataLocalizationStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<ILocalizationDataProvider, ProfileTabLocalizationDataProvider>();
+    }
+}
+```
+
 ## Fluent Location API
 
 When setting placement locations in display drivers, you can use the `PlacementLocationBuilder` fluent API as an alternative to manually constructing location strings. This makes the placement intent more explicit and reduces mistakes.
@@ -542,6 +630,9 @@ The builder starts with `.Zone()` and all methods return the same `PlacementLoca
 
 !!! note
     The `.Column()` method parameters are: `name`, `position`, `width`. For example, `.Column("Left", "1", "9")` creates a column named "Left" at position 1 with width 9.
+
+!!! note
+    `.Tab()` and `.Card()` also accept a `LocalizationSource`, such as `.Tab(CommonLocalizationSources.Settings, "1")`: the group is named `Settings` in the location, and shown with the translation of the source. See [Translating tab and card names](#translating-tab-and-card-names).
 
 Methods can be called in any order after `.Zone()`. Levels can be skipped (e.g., `.Zone().Card()` without a `.Tab()` is valid).
 
@@ -600,3 +691,8 @@ Set location per display type:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pGLggL_T9jc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video decides where parts and fields appear with placement files.
+
+<!-- video:placement-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sl51Xv2lO-E" title="Placement: Decide Where Parts and Fields Appear" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

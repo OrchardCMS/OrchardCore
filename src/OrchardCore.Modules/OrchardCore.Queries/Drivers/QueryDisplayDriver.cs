@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Mvc.Utilities;
 using OrchardCore.Queries.ViewModels;
@@ -24,20 +25,30 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
     public override Task<IDisplayResult> DisplayAsync(Query query, BuildDisplayContext context)
     {
         return CombineAsync(
-            Dynamic("Query_Fields_SummaryAdmin", model =>
+            Dynamic("Query_Checkbox_SummaryAdmin", static (model, query) =>
             {
                 model.Name = query.Name;
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location("Content:1"),
-            Dynamic("Query_Buttons_SummaryAdmin", model =>
+            }, query).Location("Checkbox:1")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Select:1"),
+            Dynamic("Query_Fields_SummaryAdmin", static (model, query) =>
             {
                 model.Name = query.Name;
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location("Actions:5")
+            }, query).Location("Content:1")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Name:1"),
+            Dynamic("Query_Buttons_SummaryAdmin", static (model, query) =>
+            {
+                model.Name = query.Name;
+                model.Source = query.Source;
+                model.Schema = query.Schema;
+                model.Query = query;
+            }, query).Location("Actions:5")
+                .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:5")
         );
     }
 
@@ -50,7 +61,14 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
                 model.Source = query.Source;
                 model.Schema = query.Schema;
                 model.Query = query;
-            }).Location("Content:1"),
+            }).Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
+            Initialize<EditQueryViewModel>("QuerySchema_Edit", model =>
+            {
+                model.Name = query.Name;
+                model.Source = query.Source;
+                model.Schema = query.Schema;
+                model.Query = query;
+            }).Location(l => l.Zone("Content", "10").Card(QueriesLocalizationSources.GraphQL, "30")),
             Initialize<EditQueryViewModel>("Query_Fields_Buttons", model =>
             {
                 model.Name = query.Name;
@@ -88,7 +106,7 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
 
             if (existing != null && existing != model)
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["A query with the same name already exists"]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.Name), S["A query with the same name already exists."]);
             }
         }
 

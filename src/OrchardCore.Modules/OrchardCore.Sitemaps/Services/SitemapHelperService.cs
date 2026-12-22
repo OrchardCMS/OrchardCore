@@ -10,6 +10,8 @@ public class SitemapHelperService : ISitemapHelperService
 {
     // Path requirements for sitemaps include . as acceptable character.
     public static readonly char[] InvalidCharactersForPath = ":?#[]@!$&'()*+,;=<>\\|%".ToCharArray();
+    // Path separators and characters that are not valid in a file name on any platform.
+    public static readonly char[] InvalidCharactersForName = "/\\:*?\"<>|".ToCharArray();
     public const int MaxPathLength = 1024;
     public const string Prefix = "";
     public const string Path = "Path";
@@ -75,6 +77,35 @@ public class SitemapHelperService : ISitemapHelperService
     public string GetSitemapSlug(string name)
     {
         return _slugService.Slugify(name) + Sitemap.PathExtension;
+    }
+
+    /// <summary>
+    /// Returns <see langword="true"/> if <paramref name="name"/> can be used as the name of a sitemap. The name is
+    /// part of the name of the file the sitemap is cached in, so it can't contain '..', path separators or characters
+    /// that are not valid in a file name on any platform. An empty name is considered valid, as it is reported as
+    /// required by the editor.
+    /// </summary>
+    public static bool IsValidName(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return true;
+        }
+
+        if (name.Contains("..", StringComparison.Ordinal) || name.IndexOfAny(InvalidCharactersForName) >= 0)
+        {
+            return false;
+        }
+
+        foreach (var character in name)
+        {
+            if (char.IsControl(character))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
 }

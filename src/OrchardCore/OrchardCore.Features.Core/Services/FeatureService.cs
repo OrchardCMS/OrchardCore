@@ -71,6 +71,19 @@ public class FeatureService
         return moduleFeatures;
     }
 
+    /// <summary>
+    /// Disables and enables features in a single update of the tenant, with their dependents and dependencies.
+    /// </summary>
+    /// <param name="featuresToDisable">The features to disable, with the enabled features depending on them.</param>
+    /// <param name="featuresToEnable">The features to enable, with the features they depend on.</param>
+    /// <returns>The features that were disabled and the features that were enabled.</returns>
+    public Task<(IEnumerable<IFeatureInfo> Disabled, IEnumerable<IFeatureInfo> Enabled)> UpdateFeaturesAsync(
+        IEnumerable<IFeatureInfo> featuresToDisable,
+        IEnumerable<IFeatureInfo> featuresToEnable)
+    {
+        return _shellFeaturesManager.UpdateFeaturesAsync(featuresToDisable, featuresToEnable, force: true);
+    }
+
     public async Task EnableOrDisableFeaturesAsync(IEnumerable<IFeatureInfo> features, FeaturesBulkAction action, bool? force, Func<IEnumerable<IFeatureInfo>, bool, Task> notifyAsync)
     {
         switch (action)
@@ -83,17 +96,6 @@ public class FeatureService
                 await _shellFeaturesManager.DisableFeaturesAsync(features, force == true);
                 await notifyAsync(features, false);
                 break;
-            case FeaturesBulkAction.Toggle:
-                // The features array has already been checked for validity.
-                var enabledFeatures = await _shellFeaturesManager.GetEnabledFeaturesAsync();
-                var disabledFeatures = await _shellFeaturesManager.GetDisabledFeaturesAsync();
-                var featuresToEnable = disabledFeatures.Intersect(features);
-                var featuresToDisable = enabledFeatures.Intersect(features);
-
-                await _shellFeaturesManager.UpdateFeaturesAsync(featuresToDisable, featuresToEnable, force == true);
-                await notifyAsync(featuresToEnable, true);
-                await notifyAsync(featuresToDisable, false);
-                return;
             default:
                 break;
         }

@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata.Models;
 
@@ -8,8 +7,13 @@ public class ListPartSummaryAdminViewModel
 {
     public ContentItem ContentItem { get; set; }
 
+    /// <summary>
+    /// Gets or sets the technical names of the content types the list can contain.
+    /// </summary>
     public string[] ContainedContentTypes { get; set; }
 
-    [BindNever]
-    public ContentTypePartDefinition TypePartDefinition { get; set; }
+    /// <summary>
+    /// Gets or sets the definitions of the content types the list can contain, without the ones that don't exist.
+    /// </summary>
+    public ContentTypeDefinition[] ContainedContentTypeDefinitions { get; set; } = [];
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using OrchardCore.Admin;
 using OrchardCore.Data.Migration;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
@@ -15,6 +16,7 @@ using OrchardCore.RateLimits.Migrations;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.Recipes;
 using OrchardCore.RateLimits.Services;
+using OrchardCore.RateLimits.ViewModels;
 using OrchardCore.Recipes;
 using OrchardCore.Security.Permissions;
 
@@ -22,8 +24,6 @@ namespace OrchardCore.RateLimits;
 
 public sealed class Startup : StartupBase
 {
-    public override int ConfigureOrder => OrchardCoreConstants.ConfigureOrder.RateLimiter;
-
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddRateLimiter();
@@ -32,6 +32,9 @@ public sealed class Startup : StartupBase
         services.AddSingleton<IRateLimitPolicyStore, RateLimitPolicyStore>();
         services.AddDisplayDriver<RateLimitLimiter, RateLimitLimiterDisplayDriver>();
         services.AddDisplayDriver<RateLimitPolicy, RateLimitPolicyDisplayDriver>();
+
+        // Builds the editor of a policy.
+        services.AddDisplayDriver<RateLimitPolicyEditViewModel, RateLimitPolicyEditDisplayDriver>();
 
         services.AddKeyedSingleton<IRateLimiterSource, FixedWindowRateLimiterSource>(FixedWindowRateLimiterSource.SourceName)
             .AddDisplayDriver<RateLimitLimiter, FixedWindowRateLimiterDisplayDriver>();
@@ -47,6 +50,7 @@ public sealed class Startup : StartupBase
 
         services.AddNavigationProvider<AdminMenu>();
         services.AddPermissionProvider<Permissions>();
+
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

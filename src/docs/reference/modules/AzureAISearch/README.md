@@ -2,28 +2,30 @@
 
 The Azure AI Search module allows you to manage Azure AI Search indices.
 
-Before enabling the service, you'll need to configure the connection to the service. By default, you can navigate to `Settings` → `Search` → `Azure AI Search` and provide the Azure Search AI service info.
+Before enabling the service, you'll need to configure the connection to the service. By default, you can navigate to **Settings → Search → Azure AI Search** and provide the Azure Search AI service info.
 
 Alternatively, you can configure the Azure Search AI service for all your tenants using one of the configuration providers. For example, you can add the following to the `appsettings.json`:
 
 ```json
 {
   "OrchardCore":{
-    "OrchardCore_AzureAISearch":{
-      "Endpoint":"https://[search service name].search.windows.net",
-      "IndexesPrefix":"", // Specify value to prefix all indexes. If using the same instance for production and staging, provide the environment name here to prevent naming conflicts.
-      "AuthenticationType":"ApiKey", // Use 'Default' for default authentication, 'ManagedIdentity' for managed-identity authentication, or 'ApiKey' for  key-based authentication.
-      "IdentityClientId":null, // If you do not want to use system-identity, optionally, you may specify a client id to authenticate for a user assigned managed identity.
-      "DisableUIConfiguration":false, // Enabling this option will globally disable per-tenant UI configuration. This implies that all tenants will utilize the settings specified in the appsettings.
-      "Credential":{
-        "Key":"the server key goes here"
+    "Search": {
+      "AzureAISearch":{
+        "Endpoint":"https://[search service name].search.windows.net",
+        "IndexesPrefix":"", // Specify value to prefix all indexes. If using the same instance for production and staging, provide the environment name here to prevent naming conflicts.
+        "AuthenticationType":"ApiKey", // Use 'Default' for default authentication, 'ManagedIdentity' for managed-identity authentication, or 'ApiKey' for  key-based authentication.
+        "IdentityClientId":null, // If you do not want to use system-identity, optionally, you may specify a client id to authenticate for a user assigned managed identity.
+        "DisableUIConfiguration":false, // Enabling this option will globally disable per-tenant UI configuration. This implies that all tenants will utilize the settings specified in the appsettings.
+        "Credential":{
+          "Key":"the server key goes here"
+        }
       }
     }
   }
 }
 ```
 
-Then navigate to `Search` > `Indexes` to add an index.
+Then navigate to **Search → Indexes** to add an index.
 
 ![image](images/management.gif)
 
@@ -363,7 +365,7 @@ To rebuild all indices:
 
 When the Search module is enabled along with Azure AI Search, you'll be able to use run the frontend site search against your Azure AI Search indices.
 
-To configure the frontend site search settings, navigate to `Settings` >> `Search` >> `Site Search`. Select the default index to use.
+To configure the frontend site search settings, navigate to **Settings → Search → Site search**. Select the default index to use.
 
 ### Using the Search Feature to Perform Full-Text Search
 ![image](images/frontend-search.gif)

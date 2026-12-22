@@ -15,11 +15,13 @@ These settings need to be available to the `IShellConfiguration` implementation.
 ```json
 {
   "OrchardCore": {
-    "OrchardCore_DataProtection_Azure": {
-      "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=<myaccountname>;AccountKey=<myaccountkey>;EndpointSuffix=core.windows.net",
-      "ContainerName": "dataprotection",
-      "BlobName": "",
-      "CreateContainer": true
+    "DataProtection": {
+      "Azure": {
+        "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=<myaccountname>;AccountKey=<myaccountkey>;EndpointSuffix=core.windows.net",
+        "ContainerName": "dataprotection",
+        "BlobName": "",
+        "CreateContainer": true
+      }
     }
   }
 }
@@ -57,11 +59,13 @@ For more granular isolation, you can configure a separate container for each ten
 ```json
 {
   "OrchardCore": {
-    "OrchardCore_DataProtection_Azure": {
-      "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=<myaccountname>;AccountKey=<myaccountkey>;EndpointSuffix=core.windows.net",
-      "ContainerName": "{{ ShellSettings.Name }}-dataprotection",
-      "BlobName": "{{ ShellSettings.Name }}DataProtectionKeys.xml",
-      "CreateContainer": true
+    "DataProtection": {
+      "Azure": {
+        "ConnectionString": "DefaultEndpointsProtocol=https;AccountName=<myaccountname>;AccountKey=<myaccountkey>;EndpointSuffix=core.windows.net",
+        "ContainerName": "{{ ShellSettings.Name }}-dataprotection",
+        "BlobName": "{{ ShellSettings.Name }}DataProtectionKeys.xml",
+        "CreateContainer": true
+      }
     }
   }
 }
@@ -71,3 +75,10 @@ For more granular isolation, you can configure a separate container for each ten
     Only the default Liquid filters and tags are available during parsing of the Liquid template. Extra filters like `slugify` will not be available.
 
 Refer also to the [Configuration Section](../Configuration/README.md).
+
+## Video
+
+This video shares data protection keys across several servers.
+
+<!-- video:data-protection -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z-nS-gUqUFI" title="Data Protection Keys: Share Them Across Servers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

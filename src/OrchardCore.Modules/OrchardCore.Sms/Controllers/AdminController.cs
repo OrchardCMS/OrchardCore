@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Sms.ViewModels;
 
@@ -12,29 +14,35 @@ namespace OrchardCore.Sms.Controllers;
 
 public sealed class AdminController : Controller
 {
-    private readonly SmsProviderOptions _smsProviderOptions;
+    private readonly IOptionsMonitor<SmsProviderOptions> _smsProviderOptions;
     private readonly IPhoneFormatValidator _phoneFormatValidator;
     private readonly INotifier _notifier;
     private readonly IAuthorizationService _authorizationService;
     private readonly ISmsProviderResolver _smsProviderResolver;
+    private readonly IDisplayManager<SmsTestViewModel> _smsTestDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
 
     public AdminController(
-        IOptions<SmsProviderOptions> smsProviderOptions,
+        IOptionsMonitor<SmsProviderOptions> smsProviderOptions,
         IPhoneFormatValidator phoneFormatValidator,
         ISmsProviderResolver smsProviderResolver,
         INotifier notifier,
         IAuthorizationService authorizationService,
+        IDisplayManager<SmsTestViewModel> smsTestDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         IStringLocalizer<AdminController> stringLocalizer)
     {
-        _smsProviderOptions = smsProviderOptions.Value;
+        _smsProviderOptions = smsProviderOptions;
         _phoneFormatValidator = phoneFormatValidator;
         _smsProviderResolver = smsProviderResolver;
         _notifier = notifier;
         _authorizationService = authorizationService;
+        _smsTestDisplayManager = smsTestDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         H = htmlLocalizer;
         S = stringLocalizer;
     }
@@ -51,6 +59,8 @@ public sealed class AdminController : Controller
 
         PopulateModel(model);
 
+        model.Editor = await _smsTestDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -61,6 +71,11 @@ public sealed class AdminController : Controller
         {
             return Forbid();
         }
+
+        // The providers are listed by the editor, which is also rendered when the message can't be sent.
+        PopulateModel(model);
+
+        model.Editor = await _smsTestDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -95,14 +110,12 @@ public sealed class AdminController : Controller
             }
         }
 
-        PopulateModel(model);
-
         return View(model);
     }
 
     private void PopulateModel(SmsTestViewModel model)
     {
-        model.Providers = _smsProviderOptions.Providers
+        model.Providers = _smsProviderOptions.CurrentValue.Providers
             .Where(entry => entry.Value.IsEnabled)
             .Select(entry => new SelectListItem(entry.Key, entry.Key))
             .OrderBy(item => item.Text)

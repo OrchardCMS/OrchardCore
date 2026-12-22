@@ -17,12 +17,12 @@ public class PlacementInfo
 
     public const char ColumnDelimiter = '|';
 
-    private static readonly char[] _delimiters = [PositionDelimiter, TabDelimiter, GroupDelimiter, CardDelimiter, ColumnDelimiter];
+    private static readonly char[] s_delimiters = [PositionDelimiter, TabDelimiter, GroupDelimiter, CardDelimiter, ColumnDelimiter];
 
     /// <summary>
     /// Cache for commonly used PlacementInfo instances with only Location set.
     /// </summary>
-    private static readonly ConcurrentDictionary<string, PlacementInfo> _locationCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<string, PlacementInfo> s_locationCache = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly string _position;
     private readonly bool _isLayoutZone;
@@ -99,6 +99,31 @@ public class PlacementInfo
         string defaultPosition = null,
         string[] alternates = null,
         string[] wrappers = null)
+        : this(location, source, shapeType, defaultPosition, alternates, wrappers, isDataOwned: false)
+    {
+    }
+
+    /// <summary>
+    /// Creates a placement from a location, whose tab and card names can be supplied by data.
+    /// </summary>
+    /// <param name="location">The placement location, such as <c>Parts:1#Settings;2%Details</c>.</param>
+    /// <param name="source">The source of the placement.</param>
+    /// <param name="shapeType">The shape type that the placement sets.</param>
+    /// <param name="defaultPosition">The default position.</param>
+    /// <param name="alternates">The alternates that the placement adds.</param>
+    /// <param name="wrappers">The wrappers that the placement adds.</param>
+    /// <param name="isDataOwned">
+    /// Whether the tab and card names of the location are supplied by data, such as by a placement rule, so that their
+    /// captions are translated with data localization. See <see cref="GroupingMetadata.IsDataOwned"/>.
+    /// </param>
+    public PlacementInfo(
+        string location,
+        string source,
+        string shapeType,
+        string defaultPosition,
+        string[] alternates,
+        string[] wrappers,
+        bool isDataOwned)
     {
         _location = location;
         Source = source;
@@ -112,9 +137,9 @@ public class PlacementInfo
             _isLayoutZone = location[0] == '/';
             ParseLocation(location, out var zones, out _position, out var group, out var tabGrouping, out var cardGrouping, out var columnGrouping);
             Zones = zones;
-            Tab = tabGrouping;
+            Tab = isDataOwned ? tabGrouping.AsDataOwned() : tabGrouping;
             Group = group;
-            Card = cardGrouping;
+            Card = isDataOwned ? cardGrouping.AsDataOwned() : cardGrouping;
             Column = columnGrouping;
         }
         else
@@ -204,7 +229,7 @@ public class PlacementInfo
             return Hidden;
         }
 
-        return _locationCache.GetOrAdd(location, static loc => new PlacementInfo(loc));
+        return s_locationCache.GetOrAdd(location, static loc => new PlacementInfo(loc));
     }
 
     /// <summary>
@@ -396,7 +421,7 @@ public class PlacementInfo
             location = location[1..];
         }
 
-        var firstDelimiter = location.IndexOfAny(_delimiters);
+        var firstDelimiter = location.IndexOfAny(s_delimiters);
         string zonesString;
         if (firstDelimiter == -1)
         {
@@ -411,7 +436,7 @@ public class PlacementInfo
         var positionDelimiter = location.IndexOf(PositionDelimiter);
         if (positionDelimiter != -1)
         {
-            var secondDelimiter = location.IndexOfAny(_delimiters, positionDelimiter + 1);
+            var secondDelimiter = location.IndexOfAny(s_delimiters, positionDelimiter + 1);
             if (secondDelimiter == -1)
             {
                 position = location[(positionDelimiter + 1)..];
@@ -425,7 +450,7 @@ public class PlacementInfo
         var tabDelimiter = location.IndexOf(TabDelimiter);
         if (tabDelimiter != -1)
         {
-            var nextDelimiter = location.IndexOfAny(_delimiters, tabDelimiter + 1);
+            var nextDelimiter = location.IndexOfAny(s_delimiters, tabDelimiter + 1);
             string tabString;
             if (nextDelimiter == -1)
             {
@@ -441,7 +466,7 @@ public class PlacementInfo
         var groupDelimiter = location.IndexOf(GroupDelimiter);
         if (groupDelimiter != -1)
         {
-            var nextDelimiter = location.IndexOfAny(_delimiters, groupDelimiter + 1);
+            var nextDelimiter = location.IndexOfAny(s_delimiters, groupDelimiter + 1);
             if (nextDelimiter == -1)
             {
                 group = location[(groupDelimiter + 1)..];
@@ -455,7 +480,7 @@ public class PlacementInfo
         var cardDelimiter = location.IndexOf(CardDelimiter);
         if (cardDelimiter != -1)
         {
-            var nextDelimiter = location.IndexOfAny(_delimiters, cardDelimiter + 1);
+            var nextDelimiter = location.IndexOfAny(s_delimiters, cardDelimiter + 1);
             string cardString;
             if (nextDelimiter == -1)
             {
@@ -471,7 +496,7 @@ public class PlacementInfo
         var colDelimiter = location.IndexOf(ColumnDelimiter);
         if (colDelimiter != -1)
         {
-            var nextDelimiter = location.IndexOfAny(_delimiters, colDelimiter + 1);
+            var nextDelimiter = location.IndexOfAny(s_delimiters, colDelimiter + 1);
             string columnString;
             if (nextDelimiter == -1)
             {

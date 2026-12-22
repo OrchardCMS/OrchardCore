@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using OrchardCore.Json.Extensions;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.LocationExpander;
 using OrchardCore.Mvc.ModelBinding;
@@ -37,6 +38,23 @@ public sealed class Startup : StartupBase
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
     {
+        routes.MapControllers().Add(builder =>
+        {
+            // Dynamic controller routes make MVC create an inert endpoint for every action. MVC
+            // copies action metadata to these placeholders, but they cannot be used for link
+            // generation and must not own endpoint names.
+            if (builder is not RouteEndpointBuilder)
+            {
+                for (var i = builder.Metadata.Count - 1; i >= 0; i--)
+                {
+                    if (builder.Metadata[i] is IEndpointNameMetadata)
+                    {
+                        builder.Metadata.RemoveAt(i);
+                    }
+                }
+            }
+        });
+
         var descriptors = serviceProvider.GetRequiredService<IActionDescriptorCollectionProvider>()
             .ActionDescriptors.Items
             .OfType<ControllerActionDescriptor>()
@@ -79,7 +97,9 @@ public sealed class Startup : StartupBase
             options.ModelBinderProviders.Insert(0, new CheckMarkModelBinderProvider());
 
             options.ModelBinderProviders.Insert(0, new SafeBoolModelBinderProvider());
-        });
+        })
+        // A LocalizationSource is a static declaration owned by code, never serialized or deserialized.
+        .AddJsonOptions(options => options.JsonSerializerOptions.IgnoreLocalizationSources());
 
         // Add a route endpoint selector policy.
         services.AddSingleton<MatcherPolicy, FormValueRequiredMatcherPolicy>();

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Workflows.Trimming.Drivers;
 
@@ -7,7 +8,9 @@ namespace OrchardCore.Workflows.Trimming;
 
 public sealed class AdminMenu : AdminNavigationProvider
 {
-    private static readonly RouteValueDictionary _routeValues = new()
+    private readonly IStringLocalizerFactory _localizerFactory;
+
+    private static readonly RouteValueDictionary s_routeValues = new()
     {
         { "area", "OrchardCore.Settings" },
         { "groupId", WorkflowTrimmingDisplayDriver.GroupId },
@@ -15,33 +18,18 @@ public sealed class AdminMenu : AdminNavigationProvider
 
     internal readonly IStringLocalizer S;
 
-    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer)
+    public AdminMenu(IStringLocalizer<AdminMenu> stringLocalizer, IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
-        if (NavigationHelper.UseLegacyFormat())
-        {
-            builder
-               .Add(S["Configuration"], configuration => configuration
-                   .Add(S["Settings"], settings => settings
-                       .Add(S["Workflow Trimming"], S["Workflow Trimming"], trimming => trimming
-                           .Action("Index", "Admin", _routeValues)
-                           .Permission(WorkflowsPermissions.ManageWorkflowSettings)
-                           .LocalNav()
-                       )
-                   )
-               );
-
-            return ValueTask.CompletedTask;
-        }
-
         builder
-            .Add(S["Settings"], settings => settings
-                .Add(S["Workflow Trimming"], S["Workflow Trimming"].PrefixPosition(), trimming => trimming
-                    .Action("Index", "Admin", _routeValues)
+            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
+                .Add(S["Workflow trimming"], S["Workflow trimming"].PrefixPosition(), trimming => trimming
+                    .Action("Index", "Admin", s_routeValues)
                     .Permission(WorkflowsPermissions.ManageWorkflowSettings)
                     .LocalNav()
                 )

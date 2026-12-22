@@ -39,7 +39,7 @@ This reference allows Orchard Core to discover and load the custom module at run
 ## Enabling the module
 Once the module is installed, it can be enabled from the administration panel:
 1. Go to the Admin dashboard
-2. Navigate to **Tools > Features**
+2. Navigate to **Tools → Features**
 3. Search using the name defined in the `Name` property of the manifest file
 4. Click the **Enable** button
 
@@ -47,3 +47,9 @@ If the module does not appear in the list, check the following:
 - The module must contain a manifest file (`Manifest.cs`)
 - The CMS web project must reference the module project
 
+## Video
+
+This video creates your first Orchard Core module.
+
+<!-- video:module-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1Rnf38zX_ec" title="Create a Module: Your First Orchard Core Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

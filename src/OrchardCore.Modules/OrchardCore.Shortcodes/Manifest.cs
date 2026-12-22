@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Shortcodes",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/shortcodes/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

@@ -1,14 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Email.Services;
 using OrchardCore.Email.ViewModels;
-using OrchardCore.Environment.Shell;
+using OrchardCore.Environment.Options;
 using OrchardCore.Settings;
 
 namespace OrchardCore.Email.Drivers;
@@ -17,12 +16,10 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
-    private readonly EmailOptions _emailOptions;
+    private readonly IOptionsMonitor<EmailOptions> _emailOptions;
     private readonly IEmailProviderResolver _emailProviderResolver;
-    private readonly IShellReleaseManager _shellReleaseManager;
-    private readonly EmailProviderOptions _emailProviders;
-
-    internal readonly IStringLocalizer S;
+    private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
+    private readonly IOptionsMonitor<EmailProviderOptions> _emailProviders;
 
     protected override string SettingsGroupId
         => EmailSettings.GroupId;
@@ -30,20 +27,19 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
     public EmailSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IOptions<EmailProviderOptions> emailProviders,
-        IOptions<EmailOptions> emailOptions,
+        IOptionsMonitor<EmailProviderOptions> emailProviders,
+        IOptionsMonitor<EmailOptions> emailOptions,
         IEmailProviderResolver emailProviderResolver,
-        IShellReleaseManager shellReleaseManager,
-        IStringLocalizer<EmailSettingsDisplayDriver> stringLocalizer)
+        IOptionsUpdateNotifier optionsUpdateNotifier)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        _emailOptions = emailOptions.Value;
+        _emailOptions = emailOptions;
         _emailProviderResolver = emailProviderResolver;
-        _emailProviders = emailProviders.Value;
-        _shellReleaseManager = shellReleaseManager;
-        S = stringLocalizer;
+        _emailProviders = emailProviders;
+        _optionsUpdateNotifier = optionsUpdateNotifier;
     }
+
     public override async Task<IDisplayResult> EditAsync(ISite site, EmailSettings settings, BuildEditorContext context)
     {
         if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext?.User, EmailPermissions.ManageEmailSettings))
@@ -51,13 +47,11 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
             return null;
         }
 
-        context.AddTenantReloadWarningWrapper();
-
         return Initialize<EmailSettingsViewModel>("EmailSettings_Edit", async model =>
         {
-            model.DefaultProvider = settings.DefaultProviderName ?? _emailOptions.DefaultProviderName;
+            model.DefaultProvider = settings.DefaultProviderName ?? _emailOptions.CurrentValue.DefaultProviderName;
             model.Providers = await GetProviderOptionsAsync();
-        }).Location("Content:1#Providers")
+        }).Location(l => l.Zone("Content", "1").Tab(EmailLocalizationSources.Providers).Card(EmailLocalizationSources.DefaultProvider, "10"))
         .OnGroup(SettingsGroupId);
     }
 
@@ -76,7 +70,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         {
             settings.DefaultProviderName = model.DefaultProvider;
 
-            _shellReleaseManager.RequestRelease();
+            _optionsUpdateNotifier.RequestUpdate<EmailOptions>();
         }
 
         return await EditAsync(site, settings, context);
@@ -86,7 +80,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
     {
         var options = new List<SelectListItem>();
 
-        foreach (var entry in _emailProviders.Providers)
+        foreach (var entry in _emailProviders.CurrentValue.Providers)
         {
             if (!entry.Value.IsEnabled)
             {
