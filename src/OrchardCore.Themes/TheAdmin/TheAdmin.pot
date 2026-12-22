@@ -168,7 +168,7 @@ msgctxt "TheAdmin.Views.Breadcrumb"
 msgid "Breadcrumb"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Scheme.Name
+#. Format arguments: {0}: Model.Scheme.Name
 #: Views/Items/AdminScheme.ActionsMenu.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "TheAdmin.Views.Items.AdminScheme.ActionsMenu.SummaryAdmin"
@@ -185,7 +185,7 @@ msgctxt "TheAdmin.Views.Items.AdminScheme.Fields.SummaryAdmin"
 msgid "Default"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Scheme.Name
+#. Format arguments: {0}: Model.Scheme.Name
 #: Views/Items/AdminScheme.Swatch.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "TheAdmin.Views.Items.AdminScheme.Swatch.SummaryAdmin"
@@ -260,6 +260,13 @@ msgstr ""
 #: Views/Navigation-admin.cshtml
 msgctxt "TheAdmin.Views.Navigation-admin"
 msgid "Filter the admin menu"
+msgstr ""
+
+#. Format arguments: {0}: text
+#: Views/NavigationItem-admin.cshtml
+#, csharp-format
+msgctxt "TheAdmin.Views.NavigationItem-admin"
+msgid "Toggle {0}"
 msgstr ""
 
 #: Views/Pager.cshtml

@@ -436,7 +436,7 @@ msgctxt "OrchardCore.Roles.Views.RoleEntry.DefaultTags.SummaryAdmin"
 msgid "System"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/RoleEntry.DefaultTags.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Roles.Views.RoleEntry.DefaultTags.SummaryAdmin"

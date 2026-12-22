@@ -242,7 +242,7 @@ msgctxt "OrchardCore.Placements.Views.PlacementSettings"
 msgid "Edit placements"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.ShapeType
+#. Format arguments: {0}: Model.ShapeType
 #: Views/ShapePlacement.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Placements.Views.ShapePlacement.Checkbox.SummaryAdmin"

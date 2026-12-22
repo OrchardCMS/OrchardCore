@@ -2599,6 +2599,13 @@ msgctxt "OrchardCore.Users.Views.TwoFactorLoginSettings.Edit"
 msgid "When selected, any user with enabled two-factor authentication will be required to use it."
 msgstr ""
 
+#. Format arguments: {0}: duration
+#: Views/TwoFactorLoginSettings.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Users.Views.TwoFactorLoginSettings.Edit"
+msgid "When selected, users may use 'Remember client' during login to avoid having to provide a token every time. The client will be remembered for: {0}"
+msgstr ""
+
 #: Views/User.DetailAdmin.cshtml
 msgctxt "OrchardCore.Users.Views.User.DetailAdmin"
 msgid "Users"
@@ -2895,6 +2902,13 @@ msgctxt "OrchardCore.Users.Views.UserSecurityPasskeys"
 msgid "Add a passkey"
 msgstr ""
 
+#. Format arguments: {0}: await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = passkey.CreatedUtc, Format = "g" }))
+#: Views/UserSecurityPasskeys.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Users.Views.UserSecurityPasskeys"
+msgid "Added {0}"
+msgstr ""
+
 #: Views/UserSecurityPasskeys.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecurityPasskeys"
 msgid "Are you sure you want to remove this passkey? You won't be able to log in with it anymore."
@@ -2903,6 +2917,13 @@ msgstr ""
 #: Views/UserSecurityPasskeys.cshtml
 msgctxt "OrchardCore.Users.Views.UserSecurityPasskeys"
 msgid "For example, my laptop"
+msgstr ""
+
+#. Format arguments: {0}: await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = passkey.LastUsedUtc.Value, Format = "g" }))
+#: Views/UserSecurityPasskeys.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Users.Views.UserSecurityPasskeys"
+msgid "Last used {0}"
 msgstr ""
 
 #: Views/UserSecurityPasskeys.cshtml

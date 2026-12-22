@@ -579,7 +579,7 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Buttons.SummaryAdmin"
 msgid "View"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/SitemapIndexListEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Views.SitemapIndexListEntry.Checkbox.SummaryAdmin"
@@ -616,7 +616,7 @@ msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Buttons.SummaryAdmin"
 msgid "View"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/SitemapListEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Sitemaps.Views.SitemapListEntry.Checkbox.SummaryAdmin"

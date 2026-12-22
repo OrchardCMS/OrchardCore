@@ -98,7 +98,7 @@ msgctxt "OrchardCore.Taxonomies.TaxonomiesLocalizationSources"
 msgid "Taxonomies"
 msgstr ""
 
-#. Format arguments: {0}: taxonomyDisplayText
+#. Format arguments: {0}: Model.TaxonomyDisplayText
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Create"
@@ -117,14 +117,14 @@ msgctxt "OrchardCore.Taxonomies.Views.Admin.Create"
 msgid "New {0}"
 msgstr ""
 
-#. Format arguments: {0}: taxonomyDisplayText
+#. Format arguments: {0}: Model.TaxonomyDisplayText
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Create"
 msgid "You are editing a draft of the <strong>{0}</strong> taxonomy. Visitors won't see your changes until the taxonomy is published."
 msgstr ""
 
-#. Format arguments: {0}: localizedTypeDisplayName, taxonomyDisplayText
+#. Format arguments: {0}: Model.TaxonomyDisplayText, localizedTypeDisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Edit"
@@ -136,7 +136,7 @@ msgctxt "OrchardCore.Taxonomies.Views.Admin.Edit"
 msgid "Manage content"
 msgstr ""
 
-#. Format arguments: {0}: taxonomyDisplayText
+#. Format arguments: {0}: Model.TaxonomyDisplayText
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Taxonomies.Views.Admin.Edit"

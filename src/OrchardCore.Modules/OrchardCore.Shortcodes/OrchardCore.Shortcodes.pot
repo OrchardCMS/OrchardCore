@@ -180,7 +180,7 @@ msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateCreateContent.Edit"
 msgid "The Shortcode Liquid template."
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/ShortcodeTemplateEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateEntry.Checkbox.SummaryAdmin"

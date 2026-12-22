@@ -1,7 +1,6 @@
 using System.Text.Encodings.Web;
 using Fluid.Values;
 using Microsoft.Extensions.DependencyInjection;
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Facebook.Widgets.ViewModels;
 using OrchardCore.Liquid;

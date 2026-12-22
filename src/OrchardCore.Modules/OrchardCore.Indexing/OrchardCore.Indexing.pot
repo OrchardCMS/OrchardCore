@@ -369,7 +369,7 @@ msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
 msgid "Your index will be rebuilt, which might alter some services during the process. Continue?"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/IndexProfile.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.Checkbox.SummaryAdmin"

@@ -17,8 +17,8 @@ using OrchardCore.Layers.Models;
 using OrchardCore.Layers.Services;
 using OrchardCore.Layers.ViewModels;
 using OrchardCore.Rules;
-using OrchardCore.Rules.ViewModels;
 using OrchardCore.Rules.Services;
+using OrchardCore.Rules.ViewModels;
 using OrchardCore.Settings;
 using YesSql;
 

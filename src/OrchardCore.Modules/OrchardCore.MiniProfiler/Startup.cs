@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement;
 using OrchardCore.Modules;
-using OrchardCore.ResourceManagement;
 using OrchardCore.Security.Permissions;
 using YesSql;
 

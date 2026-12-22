@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing;
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ViewModels;
 
 namespace OrchardCore.Navigation;

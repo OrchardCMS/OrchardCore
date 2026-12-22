@@ -6,7 +6,6 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.Admin;
 using OrchardCore.DataPipelines.SharedLinks;
 using OrchardCore.DataPipelines.ViewModels;
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;

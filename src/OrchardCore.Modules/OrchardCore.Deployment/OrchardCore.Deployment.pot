@@ -314,7 +314,7 @@ msgctxt "OrchardCore.Deployment.Views.DeploymentPlanEntry.Buttons.SummaryAdmin"
 msgid "Manage steps"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.DeploymentPlan.Name
+#. Format arguments: {0}: Model.DeploymentPlan.Name
 #: Views/DeploymentPlanEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Views.DeploymentPlanEntry.Checkbox.SummaryAdmin"
@@ -566,7 +566,7 @@ msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStepMetadata.Fie
 msgid "WebSite"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/Items/UnknownDeploymentStep.Fields.Summary.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Views.Items.UnknownDeploymentStep.Fields.Summary"

@@ -222,7 +222,7 @@ msgctxt "OrchardCore.UrlRewriting.Views.Admin.Index"
 msgid "selected"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/RewriteRule.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.UrlRewriting.Views.RewriteRule.Checkbox.SummaryAdmin"

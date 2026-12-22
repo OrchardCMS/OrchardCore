@@ -131,7 +131,7 @@ msgctxt "OrchardCore.Deployment.Remote.DeploymentRemoteLocalizationSources"
 msgid "Credentials"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.ClientName
+#. Format arguments: {0}: Model.ClientName
 #: Views/RemoteClient.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Checkbox.SummaryAdmin"
@@ -188,7 +188,7 @@ msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
 msgid "Client name"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/RemoteInstance.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Checkbox.SummaryAdmin"

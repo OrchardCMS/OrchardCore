@@ -1,7 +1,6 @@
 using System.Text.Encodings.Web;
 using Fluid;
 using Fluid.Ast;
-using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.DisplayManagement.Liquid.Tags;
 

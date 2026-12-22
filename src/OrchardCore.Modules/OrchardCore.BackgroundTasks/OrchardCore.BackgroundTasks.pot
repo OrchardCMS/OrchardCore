@@ -324,6 +324,20 @@ msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
 msgid "due, waiting for the background service"
 msgstr ""
 
+#. Format arguments: {0}: await CaptureAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = state.QueuedTime.Value }))
+#: Views/BackgroundTask/Details.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "requested {0}"
+msgstr ""
+
+#. Format arguments: {0}: await CaptureAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = state.LastStartTime }))
+#: Views/BackgroundTask/Details.cshtml
+#, csharp-format
+msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Details"
+msgid "started {0}"
+msgstr ""
+
 #: Views/BackgroundTask/Edit.cshtml
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTask.Edit"
 msgid "Background tasks"
@@ -443,7 +457,7 @@ msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Buttons.SummaryAd
 msgid "Enable"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/BackgroundTaskEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.BackgroundTasks.Views.BackgroundTaskEntry.Checkbox.SummaryAdmin"

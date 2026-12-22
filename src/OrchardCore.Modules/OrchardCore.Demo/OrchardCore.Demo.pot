@@ -91,7 +91,7 @@ msgctxt "OrchardCore.Demo.Permissions"
 msgid "Manage own user profile"
 msgstr ""
 
-#. Format arguments: {0}: Model.ContentItem.ContentType
+#. Format arguments: {0}: Model.GetContentItem().ContentType
 #: Views/Content/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Demo.Views.Content.Edit"

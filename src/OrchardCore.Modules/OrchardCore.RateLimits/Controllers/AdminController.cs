@@ -1,5 +1,4 @@
 using OrchardCore.Localization;
-using System.Globalization;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;

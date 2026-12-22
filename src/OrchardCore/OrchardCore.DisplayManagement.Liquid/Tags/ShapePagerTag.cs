@@ -3,7 +3,6 @@ using System.Text.Json;
 using Fluid;
 using Fluid.Ast;
 using Fluid.Values;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Mvc.Utilities;
 
