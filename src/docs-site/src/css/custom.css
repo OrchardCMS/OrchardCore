@@ -137,11 +137,13 @@
 }
 
 /* Links in a text are heavier than it, as their color alone doesn't set them apart. They are underlined on hover and focus. */
+.theme-doc-version-banner a,
 .markdown :where(p, li, td, th, dd, blockquote) a:where(:not(.hash-link)) {
   font-weight: 600;
   text-decoration: none;
 }
 
+.theme-doc-version-banner a:is(:hover, :focus-visible),
 .markdown :where(p, li, td, th, dd, blockquote) a:where(:not(.hash-link)):is(:hover, :focus-visible) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -154,9 +156,9 @@
   --ifm-link-decoration: none;
 }
 
-/* The gray of a note is lighter than the page in the dark theme, so its links are too. */
+/* Notes are lighter than the page in the dark theme, so their links are too. */
 [data-theme='dark'] .alert {
-  --ifm-link-color: color-mix(in srgb, var(--oc-teal-text) 70%, var(--oc-ink));
+  --ifm-link-color: color-mix(in srgb, var(--oc-teal-text) 55%, var(--oc-ink));
   --ifm-link-hover-color: var(--ifm-link-color);
 }
 
