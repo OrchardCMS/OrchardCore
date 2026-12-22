@@ -9,3 +9,7 @@ msgstr ""
 msgctxt "data:Content Types"
 msgid "Re Captcha"
 msgstr ""
+
+msgctxt "data:Content Types"
+msgid "ReCaptcha"
+msgstr ""
