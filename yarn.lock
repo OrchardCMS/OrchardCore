@@ -2505,7 +2505,6 @@ __metadata:
     "@popperjs/core": "npm:2.11.8"
     bootstrap: "npm:5.3.8"
     fontawesome-iconpicker: "npm:3.2.0"
-    intl-tel-input: "npm:25.15.1"
   languageName: unknown
   linkType: soft
 
@@ -2905,6 +2904,7 @@ __metadata:
     bootstrap-4.6.1: "npm:bootstrap@4.6.1"
     codemirror: "npm:5.65.7"
     fontawesome-iconpicker: "npm:3.2.0"
+    intl-tel-input: "npm:25.15.1"
     jquery: "npm:3.7.1"
     jquery-3.5.1: "npm:jquery@3.5.1"
     jquery-3.6.0: "npm:jquery@3.6.0"
