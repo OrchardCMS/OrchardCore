@@ -1,4 +1,9 @@
-# Settings (`OrchardCore.Settings`)
+---
+features:
+  OrchardCore.Settings: Settings
+---
+
+# Settings
 
 The `OrchardCore.Settings` module provides the **site settings** infrastructure: a single, per-tenant container of configuration that other modules contribute to. It is always enabled and cannot be disabled.
 

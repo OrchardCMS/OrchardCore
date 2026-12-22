@@ -12,9 +12,24 @@ page_authors:
   - "Tokyo1985"
   - "Michael Petrinolis"
   - "awyl"
+features:
+  OrchardCore.Users: Users
+  OrchardCore.Users.ExternalAuthentication: External Authentication
+  OrchardCore.Users.ChangeEmail: Users Change Email
+  OrchardCore.Users.Registration: Users Registration
+  OrchardCore.Users.ResetPassword: Users Reset Password
+  OrchardCore.Users.TimeZone: User Time Zone
+  OrchardCore.Users.Localization: User Localization
+  OrchardCore.Users.CustomUserSettings: Custom User Settings
+  OrchardCore.Users.AuditTrail: Users Audit Trail
+  OrchardCore.Users.Authentication.CacheTicketStore: Users Authentication Ticket Store
+  OrchardCore.Users.2FA: Two-Factor Authentication Services
+  OrchardCore.Users.2FA.AuthenticatorApp: Two-Factor Authenticator App Method
+  OrchardCore.Users.2FA.Email: Two-Factor Email Method
+  OrchardCore.Users.2FA.Sms: Two-Factor SMS Method
 ---
 
-# Users (`OrchardCore.Users`)
+# Users
 
 The Users module enables authentication UI and user management.
 
@@ -254,14 +269,14 @@ User module settings can be configured using the `Settings` recipe step:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/78m04Inmilw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/78m04Inmilw" title="Dynamic user permissions - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ZgDkWUi2HGs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ZgDkWUi2HGs" title="Assign Role Dynamic Permissions - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/83-6Kj-IXPw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/83-6Kj-IXPw" title="Two-factor Authentication - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BbJG_wdHbak" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/BbJG_wdHbak" title="Enhance the two-factor authentication process and make the UI extensible - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="User management in Orchard Core - Dojo Course 3 (06)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/b-lHY0NxZNI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/b-lHY0NxZNI" title="Event handlers in Orchard Core - Dojo Course 3 (34)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

@@ -1,4 +1,9 @@
-# Health Checks (`OrchardCore.HealthChecks`)
+---
+features:
+  OrchardCore.HealthChecks: Health Checks
+---
+
+# Health Checks
 
 The Health Checks module exposes the health checks registered with ASP.NET Core through a tenant endpoint.
 It registers the health check infrastructure and a response writer, but it does not add a health check by itself.

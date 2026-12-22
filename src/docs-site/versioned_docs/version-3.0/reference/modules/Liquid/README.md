@@ -21,9 +21,12 @@ page_authors:
   - "tempcode"
   - "Sipke Schoorstra"
   - "Seth Cleaver"
+features:
+  OrchardCore.Liquid: Liquid
+  OrchardCore.Liquid.Core: Liquid Core Services
 ---
 
-# Liquid (`OrchardCore.Liquid`)
+# Liquid
 
 This module provides a way to create templates securely from the admin site.  
 For more information about the Liquid syntax, please refer to this site: <https://shopify.github.io/liquid/>.
@@ -477,7 +480,7 @@ The following properties are available on the `User` object.
 | `Identity.Name`   | `admin` | The name of the authenticated user.   |
 | `Identity.Claims` |         | The claims of the authenticated user. |
 
-##### user_email filter
+#### user_email filter
 
 Returns the user's email.
 
@@ -485,7 +488,7 @@ Returns the user's email.
 {{ User | user_email }}
 ```
 
-##### user_id filter
+#### user_id filter
 
 Returns the user's unique identifier.
 
@@ -647,7 +650,7 @@ The following properties are available on the `Culture` object.
 | `SupportedCultures`        | `['en-US', 'fr' ]`        | The list of the currently supported cultures in the site. Each result can be chained with other properties listed in this table. |
 | `DefaultCulture`           | `en-US`                   | The default culture as defined in the settings.                                                                                  |
 
-##### Usage
+#### Usage
 
 Here is an example of how to print the names of supported cultures and find which one is currently used:
 
@@ -1285,4 +1288,4 @@ MIT License
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pi_WiSqp5x4" title="Automating tasks in Orchard Core with Workflows and Liquid markup - Dojo Course 3 (12)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

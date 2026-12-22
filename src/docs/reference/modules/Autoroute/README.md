@@ -1,4 +1,9 @@
-# Autoroute (`OrchardCore.Autoroute`)
+---
+features:
+  OrchardCore.Autoroute: Autoroute
+---
+
+# Autoroute
 
 This module allows you to specify custom URLs (permalinks) for your content items.
 

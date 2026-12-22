@@ -1,4 +1,9 @@
-# Resources (`OrchardCore.Resources`)
+---
+features:
+  OrchardCore.Resources: Resources
+---
+
+# Resources
 
 ## Purpose
 
@@ -880,7 +885,7 @@ It is recommended to enable the CDN setting after setup.
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="Using static resources like stylesheets and scripts in Orchard Core - Dojo Course 3 (24)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

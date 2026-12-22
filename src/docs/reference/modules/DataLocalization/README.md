@@ -1,4 +1,9 @@
-# Data Localization (`OrchardCore.DataLocalization`)
+---
+features:
+  OrchardCore.DataLocalization: Data Localization
+---
+
+# Data Localization
 
 This module provides a database-backed localization system for translating dynamic content that cannot be handled by static PO files, such as:
 

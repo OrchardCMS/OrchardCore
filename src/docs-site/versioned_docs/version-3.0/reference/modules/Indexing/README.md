@@ -6,9 +6,12 @@ page_authors:
   - "Gábor Pór"
   - "Hisham Bin Ateya"
   - "Antoine Griffard"
+features:
+  OrchardCore.Indexing: Indexing
+  OrchardCore.Indexing.Worker: Indexing Worker
 ---
 
-# Indexing (`OrchardCore.Indexing`)
+# Indexing
 
 The `Indexing` module provides a flexible and extensible infrastructure for indexing any kind of data in Orchard Core. It supports multiple index providers—including Lucene, Elasticsearch, and Azure AI Search—and is designed to be fully agnostic of specific data types.
 

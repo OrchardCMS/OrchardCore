@@ -1,4 +1,9 @@
-# Rules (`OrchardCore.Rules`)
+---
+features:
+  OrchardCore.Rules: Rules
+---
+
+# Rules
 
 The Rules module provides a reusable condition model, evaluation services, operators, and admin display drivers for building rules from nested conditions.
 
@@ -415,7 +420,7 @@ Grant a role the `ManageLayers` permission. The Rules feature itself has no mana
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" title="Rules Module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video writes the rule conditions that decide when a layer shows.
 

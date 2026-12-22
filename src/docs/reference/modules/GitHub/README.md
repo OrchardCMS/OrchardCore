@@ -1,4 +1,9 @@
-# GitHub (`OrchardCore.GitHub`)
+---
+features:
+  OrchardCore.GitHub.Authentication: GitHub Authentication
+---
+
+# GitHub
 
 This module adds GitHub Authentication to OrchardCore.
 

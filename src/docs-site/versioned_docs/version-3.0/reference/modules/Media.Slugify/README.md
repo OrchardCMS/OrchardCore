@@ -5,9 +5,11 @@ page_authors:
   - "Steven Spits"
   - "Sotiris Roussos"
   - "Hisham Bin Ateya"
+features:
+  OrchardCore.Media.Slugify: Media Slugify
 ---
 
-# Media Slugify (`OrchardCore.Media.Slugify`)
+# Media Slugify
 
 The Media Slugify feature enables _slugifying_ assets in the Media Library.
 

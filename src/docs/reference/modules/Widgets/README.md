@@ -1,4 +1,9 @@
-# Widgets (`OrchardCore.Widgets`)
+---
+features:
+  OrchardCore.Widgets: Widgets
+---
+
+# Widgets
 
 Widgets are content items of a specific category (stereotype) that can be rendered in custom locations of a page.  
 The Widgets module provides a `Widget` stereotype and some templates to render it.  
@@ -150,11 +155,11 @@ If the part is attached as a named part, use that part name instead of `WidgetsL
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9gARrrvoAY4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9gARrrvoAY4" title="Creating Pages in Orchard Core and live preview - Dojo Course 3 (04)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="Adding widgets anywhere in the Orchard Core layout with layers - Dojo Course 3 (08)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/mN4H6hIBzWI" title="Creating a custom Orchard Core widget - Dojo Course 3 (31)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

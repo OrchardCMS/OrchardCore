@@ -1,8 +1,13 @@
-# Background Tasks (`OrchardCore.BackgroundTasks`)
+---
+features:
+  OrchardCore.BackgroundTasks: Background Tasks
+---
+
+# Background Tasks
 
 This module provides tools to manage background tasks. This includes an admin UI to show which background tasks are registered, how they ran, and to control them.
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xgHO128P1bU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xgHO128P1bU" title="Orchard Core Background Tasks: Monitor and Run Tasks On Demand" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 After enabling the feature, you'll be able to manage background tasks under Tools → Background tasks. This includes the following:
 
@@ -152,7 +157,7 @@ The name of a task is the full name of its type, as returned by the `GetTaskName
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Rx11bdawew0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Rx11bdawew0" title="Creating background tasks in Orchard Core - Dojo Course 3 (38)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video shows, schedules and runs background tasks.
 

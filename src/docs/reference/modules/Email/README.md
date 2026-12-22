@@ -1,4 +1,9 @@
-# Email (`OrchardCore.Email`)
+---
+features:
+  OrchardCore.Email: Email
+---
+
+# Email
 
 This module provides the infrastructure necessary to send emails using multiple email providers.
 
@@ -107,7 +112,7 @@ You can easily monitor various events triggered during the message-sending proce
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="User management in Orchard Core - Dojo Course 3 (06)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video sends an email when content is published.
 

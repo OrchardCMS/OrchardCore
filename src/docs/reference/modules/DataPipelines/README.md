@@ -1,4 +1,10 @@
-# Data Pipelines (`OrchardCore.DataPipelines`)
+---
+features:
+  OrchardCore.DataPipelines.Core: Data Pipelines Core
+  OrchardCore.DataPipelines: Data Pipelines
+---
+
+# Data Pipelines
 
 The Data Pipelines module lets administrators design pipelines that read data, transform it, and deliver it, without writing code. A pipeline can, for example, read the orders of the last 30 days, join them with their customers, compute their totals, write them to an Excel workbook and upload it to an SFTP server every night, or import the rows of a CSV file of the media library as content items.
 

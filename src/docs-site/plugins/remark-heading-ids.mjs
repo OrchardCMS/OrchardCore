@@ -10,6 +10,9 @@ import {visit} from 'unist-util-visit';
  *
  * A page has one title, so every other `#` heading becomes a `##` one: Docusaurus gives no id to a title, and leaves it
  * out of the table of contents.
+ *
+ * The title of a page with feature ids had them in its own id, so a section with the same name as the page, such as Liquid,
+ * keeps the plain one. The title takes an id that no section has, which isn't rendered.
  */
 export function slugify(text) {
   return text
@@ -22,14 +25,21 @@ export function slugify(text) {
 }
 
 export default function remarkHeadingIds() {
-  return (tree) => {
+  return (tree, file) => {
+    const {features, packages} = file.data.frontMatter ?? {};
     const used = new Set();
     let hasTitle = false;
 
     visit(tree, 'heading', (heading) => {
       if (heading.depth === 1) {
-        heading.depth = hasTitle ? 2 : 1;
+        const isTitle = !hasTitle;
+        heading.depth = isTitle ? 1 : 2;
         hasTitle = true;
+
+        if (isTitle && (features || packages)) {
+          heading.data = {...heading.data, hProperties: {...heading.data?.hProperties, id: 'oc-page-title'}};
+          return;
+        }
       }
 
       const text = toString(heading, {includeHtml: false});

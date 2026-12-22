@@ -1,4 +1,9 @@
-# Navigation (`OrchardCore.Navigation`)
+---
+features:
+  OrchardCore.Navigation: Navigation
+---
+
+# Navigation
 
 ## Purpose
 
@@ -583,7 +588,7 @@ public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pag
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3w68lDwUzFQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3w68lDwUzFQ" title="Adding an admin menu from code in Orchard Core - Dojo Course 3 (37)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

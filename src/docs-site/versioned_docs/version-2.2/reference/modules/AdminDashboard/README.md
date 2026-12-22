@@ -7,13 +7,15 @@ page_authors:
   - "Gábor Domonkos"
   - "Hisham Bin Ateya"
   - "Antoine Griffard"
+features:
+  OrchardCore.AdminDashboard: Admin Dashboard
 ---
 
-# Admin Dashboard (`OrchardCore.AdminDashboard`)
+# Admin Dashboard
 
 Admin widgets are created using content items and can be secured like any other content item. To create a content type as a dashboard widget, set the stereotype to `DashboardWidget`.
 
-### Creating a New Widget
+## Creating a New Widget
 
 To create a new widget of the recently created content type, perform the following steps:
 
@@ -24,7 +26,7 @@ To create a new widget of the recently created content type, perform the followi
 
 Please note that users lacking the `ManageAdminDashboard` permission will require the `AccessAdminDashboard` permission to view the admin dashboard, in addition to the `ViewContent` or permission.
 
-### Widget Configuration
+## Widget Configuration
 
 Each widget has the following customizable settings:
 
@@ -34,7 +36,7 @@ Each widget has the following customizable settings:
 | `Width`   | An integer value between 1 and 6, representing the widget's width on the screen. Please note that 1 indicates (1/6) of the screen, while 6 signifies full screen width. |
 | `Height`  | An integer value between 1 and 6, representing the widget's height on the screen. Please note that 1 indicates (1/6) of the screen, while 6 signifies full screen height. |
 
-### Styling
+## Styling
 
 If you wish to modify the look of your widget, consider incorporating a template named `DashboardWidget-{ContentType}.DetailAdmin.cshtml`, where `{ContentType}` represents the specific technical name of your content type. Below is an illustration of a template that introduces spacing around the widget:
 
@@ -77,8 +79,8 @@ If you wish to modify the look of your widget, consider incorporating a template
 </div>
 ```
 
-### Videos
+## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" title="Admin Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" title="Resize, Drag and Drop Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

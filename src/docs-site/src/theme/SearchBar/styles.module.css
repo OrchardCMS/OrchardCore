@@ -2,6 +2,16 @@
   position: relative;
 }
 
+/* Read by screen readers only. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* A panel that opens with the search box, above the results. */
 .scopes {
   position: absolute;

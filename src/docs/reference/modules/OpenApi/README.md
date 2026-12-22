@@ -1,4 +1,12 @@
-# OpenAPI (`OrchardCore.OpenApi`)
+---
+features:
+  OrchardCore.OpenApi: OpenApi
+  OrchardCore.OpenApi.SwaggerUI: OpenApi Swagger UI
+  OrchardCore.OpenApi.ReDocUI: OpenApi ReDoc UI
+  OrchardCore.OpenApi.ScalarUI: OpenApi Scalar UI
+---
+
+# OpenAPI
 
 The OpenAPI module exposes an OpenAPI (Swagger) specification for your Orchard Core site and provides auto-generated TypeScript and C# clients via [NSwag](https://github.com/RicoSuter/NSwag).
 

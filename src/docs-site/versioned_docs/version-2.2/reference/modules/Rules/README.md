@@ -7,13 +7,15 @@ page_authors:
   - "Gábor Domonkos"
   - "Antoine Griffard"
   - "Dean Marcussen"
+features:
+  OrchardCore.Rules: Rules
 ---
 
-# Rules (`OrchardCore.Rules`)
+# Rules
 
 Enabling the `OrchardCore.Rules` module allows you to implement condition based rules.
 
-### Custom Conditions
+## Custom Conditions
 
 For more intricate scenarios, you have the option to craft your own conditions. To achieve this, you'll be required to implement the following abstractions from the `OrchardCore.Rules.Abstractions` package:
 
@@ -29,6 +31,6 @@ services.AddRule<BooleanCondition, BooleanConditionEvaluator, BooleanConditionDi
 
 Refer [Layers](../Layers/README.md) for more information about rules and conditions.
 
-#### Video
+### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Iq6VbXZg0B0" title="Rules Module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

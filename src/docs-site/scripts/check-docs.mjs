@@ -38,6 +38,24 @@ for (const page of pages) {
   fs.readFileSync(path.join(DOCS_DIR, page), 'utf8')
     .split(/\r?\n/)
     .forEach((line, index) => {
+      if (fence === null) {
+        const place = `${page}:${index + 1}`;
+
+        if (/^#\s.*\bOrchardCore\.[A-Z]/.test(line)) {
+          errors.push(`${place} has a technical name in its title: list it under "features" or "packages" in the front matter.`);
+        }
+
+        if (/!\[(|image|img|alt text)\]\(/i.test(line.replace(/`[^`]*`/g, ''))) {
+          errors.push(`${place} has an image without a description: say what it shows, as in ![The Features page](...).`);
+        }
+
+        for (const [frame] of line.matchAll(/<iframe[^>]*>/g)) {
+          if (!/\stitle="(?!YouTube video player")[^"]+"/.test(frame)) {
+            errors.push(`${place} has a video without its title: add title="..." to its embed code.`);
+          }
+        }
+      }
+
       const marker = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
 
       if (marker) {

@@ -6,9 +6,11 @@ page_authors:
   - "James Pretorius"
   - "Gábor Pór"
   - "Hisham Bin Ateya"
+features:
+  OrchardCore.MiniProfiler: Mini Profiler
 ---
 
-# Mini Profiler (`OrchardCore.MiniProfiler`)
+# Mini Profiler
 
 The module lets you use [Mini Profiler](https://miniprofiler.com/) to troubleshoot performance issues and generally to profile the performance of the application. Just enable the corresponding feature.
 
@@ -16,4 +18,4 @@ By default, the module will display the Mini Profiler performance widget on the 
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tFLZ4Ha7PZE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/tFLZ4Ha7PZE" title="Optimizing an Orchard Core app’s performance - Dojo Course 3 (40)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

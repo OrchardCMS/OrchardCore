@@ -5,9 +5,11 @@ page_authors:
   - "Jean-Thierry Kéchichian"
   - "Andrew Carney"
   - "Zoltán Lehóczky"
+packages:
+  - OrchardCore.Logging.Serilog
 ---
 
-# OrchardCore.Logging.Serilog
+# Serilog Logging
 
 `OrchardCore.Logging.Serilog` integrates [Serilog](https://serilog.net/) structured logging with OrchardCore.
 

@@ -8,9 +8,11 @@ page_authors:
   - "Gábor Pór"
   - "Antoine Griffard"
   - "Dean Marcussen"
+features:
+  OrchardCore.Flows: Flows
 ---
 
-# Bag (`OrchardCore.Flows`)
+# Bag
 
 The BagPart is part of the Flows module, and is a content part that can contain multiple types of content items directly within it.
 
@@ -219,4 +221,4 @@ For a non-named BagPart, use the part type as the part name:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

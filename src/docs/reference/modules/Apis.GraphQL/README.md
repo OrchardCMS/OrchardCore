@@ -1,4 +1,9 @@
-# GraphQL (OrchardCore.GraphQL)
+---
+features:
+  OrchardCore.Apis.GraphQL: GraphQL
+---
+
+# GraphQL
 
 ## GraphQL
 

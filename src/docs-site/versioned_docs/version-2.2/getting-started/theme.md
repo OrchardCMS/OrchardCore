@@ -28,7 +28,7 @@ In this article, we are going to create an Orchard Core Theme by adding it to an
 
  - The Admin UI can utilize a thumbnail by incorporating a `wwwroot\Theme.png` file within the root folder of the theme project.
 
-![image](assets/MyTheme.png)
+![Solution Explorer with the MyTheme.OrchardCore project: a recipe, Liquid views, a wwwroot folder with Theme.png, and Manifest.cs, referenced by the Cms.Web project](assets/MyTheme.png)
 
 The properties of the theme can be changed in the __Manifest.cs__ file:
 

@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Mike Alhayek"
+features:
+  OrchardCore.Diagnostics: Orchard Diagnostics
 ---
 
-# Diagnostics (`OrchardCore.Diagnostics`)
+# Diagnostics
 
 ## Purpose
 

@@ -7,9 +7,11 @@ page_authors:
   - "Brent"
   - "Claire Botman"
   - "Antoine Griffard"
+features:
+  OrchardCore.Autoroute: Autoroute
 ---
 
-# Autoroute (`OrchardCore.Autoroute`)
+# Autoroute
 
 This module allows you to specify custom URLs (permalinks) for your content items.
 

@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.ReverseProxy: Reverse Proxy Configuration
 ---
 
-# Reverse Proxy (`OrchardCore.ReverseProxy`)
+# Reverse Proxy
 
 Enables configuration of hosting scenarios with a reverse proxy, like which HTTP headers to forward.
 

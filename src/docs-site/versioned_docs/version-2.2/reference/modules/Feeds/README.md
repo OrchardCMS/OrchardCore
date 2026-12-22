@@ -4,8 +4,10 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.Feeds: Feeds
 ---
 
-# Feeds (`OrchardCore.Feeds`)
+# Feeds
 
 Adds capabilities for feeds like RSS feeds.

@@ -8,9 +8,13 @@ page_authors:
   - "Jasmin Savard"
   - "Zoltán Lehóczky"
   - "Antoine Griffard"
+features:
+  OrchardCore.Google.GoogleAuthentication: Google Authentication
+  OrchardCore.Google.Analytics: Google Analytics
+  OrchardCore.Google.TagManager: Google Tag Manager
 ---
 
-# Google (`OrchardCore.Google`)
+# Google
 
 This module adds Google features to OrchardCore.
 

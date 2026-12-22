@@ -1,4 +1,9 @@
-# OrchardCore.DisplayManagement
+---
+packages:
+  - OrchardCore.DisplayManagement
+---
+
+# Display Management
 
 ## Shapes
 

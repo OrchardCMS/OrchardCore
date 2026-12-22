@@ -8,9 +8,12 @@ page_authors:
   - "Michael Petrinolis"
   - "Dario Alvarez"
   - "Antoine Griffard"
+features:
+  OrchardCore.Microsoft.Authentication.MicrosoftAccount: Microsoft Account Authentication
+  OrchardCore.Microsoft.Authentication.AzureAD: Microsoft Entra ID (Azure Active Directory) Authentication
 ---
 
-# Microsoft Authentication (`OrchardCore.Microsoft.Authentication`)
+# Microsoft Authentication
 
 This module configures Orchard to support Microsoft Account and/or Microsoft Microsoft Entra ID (Azure Active Directory) accounts.
 

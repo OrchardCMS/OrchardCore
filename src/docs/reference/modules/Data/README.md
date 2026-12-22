@@ -1,4 +1,9 @@
-# Data (`OrchardCore.Data`)
+---
+packages:
+  - OrchardCore.Data
+---
+
+# Data
 
 Orchard Core uses [YesSql](https://github.com/sebastienros/yessql) to store documents and indexes in a relational database. The Data services configure YesSql for each tenant and provide access to the tenant's database connection, SQL dialect, schema, and table naming conventions.
 

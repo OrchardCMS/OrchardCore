@@ -1,4 +1,9 @@
-# Spatial (OrchardCore.Spatial)
+---
+features:
+  OrchardCore.Spatial: Spatial
+---
+
+# Spatial
 
 This modules provides a **GeoPointField** which can be used to give a geographic position to content.
 

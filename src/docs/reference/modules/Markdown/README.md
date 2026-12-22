@@ -1,4 +1,9 @@
-# Markdown (`OrchardCore.Markdown`)
+---
+features:
+  OrchardCore.Markdown: Markdown
+---
+
+# Markdown
 
 ## Theming
 

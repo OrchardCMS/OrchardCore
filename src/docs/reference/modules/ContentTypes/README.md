@@ -1,4 +1,9 @@
-# Content Types (`OrchardCore.ContentTypes`)
+---
+features:
+  OrchardCore.ContentTypes: Content Types
+---
+
+# Content Types
 
 ## Changing a content type's stereotype
 
@@ -445,9 +450,9 @@ These defaults are applied to content types that do not have an explicit categor
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="Orchard Core's content model: content types, parts, and fields - Dojo Course 3 (03)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 This video explains how content types model the content of your site.
 

@@ -15,9 +15,11 @@ page_authors:
   - "Dean Marcussen"
   - "BSH"
   - "Jean-Philippe Tissot"
+features:
+  OrchardCore.Scripting: Scripting
 ---
 
-# Scripting (`OrchardCore.Scripting`)
+# Scripting
 
 ## Purpose
 
@@ -72,7 +74,9 @@ The File scripting engine provides methods to read file contents.
 | `text`   | `file:text('../wwwroot/template.html')` | Returns the content of a text file.           |
 | `base64` | `file:base64('../wwwroot/image.jpg')`   | Returns the base64 encoded content of a file. |
 
-## JavaScript `OrchardCore.Scripting.JavaScript`
+## JavaScript {#javascript-orchardcorescriptingjavascript}
+
+**NuGet package:** `OrchardCore.Scripting.JavaScript`
 
 The JavaScript scripting module implements a `IScriptingEngine` that uses [Esprima.NET](https://github.com/sebastienros/esprima-dotnet) to evaluate scripts.
 
@@ -126,7 +130,9 @@ To read the value back later using JavaScript:
 var plainText = decrypt(encryptedValue);
 ```
 
-#### Content (`OrchardCore.Contents`)
+#### Content {#content-orchardcorecontents}
+
+**Feature ID:** `OrchardCore.Contents`
 
 | Function                                                                                                   | Description                                                         |
 |------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|
@@ -136,7 +142,9 @@ var plainText = decrypt(encryptedValue);
 | `deleteContentItemAsync(contentItem: IContent): Promise`                                                   | Deletes an existing content item                                    |
 | `getUrlPrefix(path: String): String`                                                                       | Prefixes the path with the Tenant prefix (if specified)             |
 
-#### Layers (`OrchardCore.Layers`)
+#### Layers {#layers-orchardcorelayers}
+
+**Feature ID:** `OrchardCore.Layers`
 
 | Function                         | Description                                                                                                                          |
 |----------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
@@ -146,13 +154,17 @@ var plainText = decrypt(encryptedValue);
 | `url(url: String): Boolean`      | Returns true if the current URL matches the provided URL. Add a `*` to the end of the URL parameter to match any URL that starts with the provided value. |
 | `culture(name: String): Boolean` | Returns true if the current culture name or the current culture's parent name matches the `name` argument                            |
 
-#### Queries (`OrchardCore.Queries`)
+#### Queries {#queries-orchardcorequeries}
+
+**Feature ID:** `OrchardCore.Queries`
 
 | Function                                                                                               | Description                      |
 |--------------------------------------------------------------------------------------------------------|----------------------------------|
 | `executeQueryAsync(name: String, parameters: Dictionary<string,object>): Promise<IEnumerable<object>>` | Returns the result of the query. |
 
-#### HTTP (`OrchardCore.Workflows.Http`)
+#### HTTP {#http-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 | Function                                                             | Description                                                                                                                                                                 |
 |----------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -164,7 +176,9 @@ var plainText = decrypt(encryptedValue);
 | `requestForm(name: String): String \| Array`                                                                                                                                                                      | Returns the value(s) of the form field name passed in as an argument. |
 | `deserializeRequestDataAsync(): Promise<Dictionary<string, object>>` | Deserializes the request data as a Dictionary<string, object> for requests that send JSON or form data. Replaces deprecated queryStringAsJson and requestFormAsJson methods |
 
-#### Recipes (`OrchardCore.Recipes`)
+#### Recipes {#recipes-orchardcorerecipes}
+
+**Feature ID:** `OrchardCore.Recipes`
 
 | Function                                                   | Description                                                                                                                                                                                                            |
 |------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -172,7 +186,9 @@ var plainText = decrypt(encryptedValue);
 | `parameters(): string`                                     | Retrieves the parameters specified during the setup. Ex: `"Owner": "[js: parameters('AdminUserId')]"` See the available [Setup Recipe parameters](../Setup/README.md#recipe-parameters)                                |
 | `configuration(key: String, defaultValue: String): string` | Retrieves the specified configuration setting by its key, optionally providing a default. Ex: `[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin')]` See [IShellConfiguration](../Configuration/README.md) |
 
-#### Workflows (`OrchardCore.Workflows.Http`)
+#### Workflows {#workflows-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 The following JavaScript functions are available by default to any workflow activity that supports script expressions:
 

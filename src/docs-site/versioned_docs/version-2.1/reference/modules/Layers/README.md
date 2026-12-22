@@ -8,9 +8,11 @@ page_authors:
   - "Steven Spits"
   - "Richard Garside"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.Layers: Layers
 ---
 
-# Layers (`OrchardCore.Layers`)
+# Layers
 
 The Layers can be managed from the `Design > Widgets` page in the admin.
 
@@ -91,4 +93,4 @@ You must have declared the corresponding zones as sections in your theme:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="Adding widgets anywhere in the Orchard Core layout with layers - Dojo Course 3 (08)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

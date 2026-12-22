@@ -1,4 +1,11 @@
-# Localization (`OrchardCore.Localization`)
+---
+features:
+  OrchardCore.Localization: Localization
+  OrchardCore.Localization.ContentLanguageHeader: Content Language Header
+  OrchardCore.Localization.AdminCulturePicker: Admin Culture Picker
+---
+
+# Localization
 
 This module provides the infrastructure necessary to support the PO (Portable Object) localization file format.  
 It also supports plural forms.
@@ -994,7 +1001,7 @@ For more information on using locaization filters in Liquid templates, see the [
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video takes a tour of the admin: its menu, its search and its main screens.
 

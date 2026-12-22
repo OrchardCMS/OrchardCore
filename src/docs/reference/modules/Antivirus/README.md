@@ -1,8 +1,15 @@
-# Antivirus (`OrchardCore.Antivirus`)
+---
+features:
+  OrchardCore.Antivirus.ClamAV: ClamAV Antivirus Scanner
+---
+
+# Antivirus
 
 The Antivirus module provides features that inspect uploaded files before Orchard Core stores or imports them permanently.
 
-## ClamAV feature (`OrchardCore.Antivirus.ClamAV`)
+## ClamAV feature {#clamav-feature-orchardcoreantivirusclamav}
+
+**Feature ID:** `OrchardCore.Antivirus.ClamAV`
 
 The ClamAV feature scans files with a `clamd` service before Orchard Core stores or imports them.
 

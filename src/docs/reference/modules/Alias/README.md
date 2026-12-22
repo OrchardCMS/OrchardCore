@@ -1,4 +1,9 @@
-# Alias (`OrchardCore.Alias`)
+---
+features:
+  OrchardCore.Alias: Alias
+---
+
+# Alias
 
 The Alias module adds `AliasPart`, which gives a content item a stable logical identifier such as `main-menu` or `footer-widget`.
 Aliases are useful when code, templates, recipes, and deployment plans need to find content without relying on environment-specific content item IDs.

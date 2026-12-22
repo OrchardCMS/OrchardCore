@@ -12,9 +12,15 @@ page_authors:
   - "Pierre Grimaud"
   - "Zoltán Lehóczky"
   - "Michael Petrinolis"
+features:
+  OrchardCore.OpenId: OpenID Connect Core Services
+  OrchardCore.OpenId.Client: OpenID Connect Client Integration
+  OrchardCore.OpenId.Management: OpenID Connect Management UI
+  OrchardCore.OpenId.Server: OpenID Connect Authorization Server
+  OrchardCore.OpenId.Validation: OpenID Connect Token Validation
 ---
 
-# OpenID (`OrchardCore.OpenId`)
+# OpenID
 
 ## OpenID Connect Module
 

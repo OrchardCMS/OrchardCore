@@ -1,4 +1,9 @@
-# Admin (`OrchardCore.Admin`)
+---
+features:
+  OrchardCore.Admin: Admin
+---
+
+# Admin
 
 The Admin module provides an admin dashboard for your site.
 

@@ -22,27 +22,27 @@ Follow the guide to [create a new Orchard Core CMS website](../../guides/create-
 
 Navigate to <https://localhost:5001/admin> and enable the Facebook Social Plugins Widgets.
 
-![image](assets/enable-facebook-widgets.jpg)
+![The Features page filtered on "face", with the Facebook Social Plugins Widgets feature checked](assets/enable-facebook-widgets.jpg)
 
 Create a new application at <https://developers.facebook.com/apps/> and copy the appid and app secret to <https://localhost:5001/Admin/Settings/OrchardCore.Facebook>
 
-![image](assets/update-facebook-settings.jpg)
+![The Facebook settings page, with the application identifier, the secret key and the JavaScript SDK options](assets/update-facebook-settings.jpg)
 
 ## Add the Facebook Quote widget to Footer Layer
 
 Navigate to <https://localhost:5001/OrchardCore.Layers/Admin/Index>. At the Footer Zone Press Add Widget and Select `Facebook Quote` from the list.
 
-![image](assets/add-fb-widget.jpg)
+![The Edit Widget Layers page, with Facebook Quote highlighted in the Add Widget menu](assets/add-fb-widget.jpg)
 
 Give a title and publish the widget.
 
-![image](assets/configure-fb-widget.jpg)
+![The Edit Facebook Quote page, with a title and the Always layer selected](assets/configure-fb-widget.jpg)
 
 ## Check the result
 
 Navigate to a blog post eg. <https://localhost:5001/blog/post-1> and select the title. Now you can share is as a Quote.
 
-![image](assets/share-post-1-title.jpg)
+![A blog post with its title selected and a Share Quote button of Facebook above the selection](assets/share-post-1-title.jpg)
 
 ## Summary
 

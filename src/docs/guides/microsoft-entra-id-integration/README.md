@@ -24,31 +24,31 @@ Navigate to <https://localhost:5001/Admin/Features> and enable the Microsoft Ent
 
 Create the Orchard Core roles you want to manage/assign as Security Groups at [Azure Portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade/AllGroups). Copy the Object Id's as you will need it later to make the mapping.
 
-![image](assets/create-azure-groups.jpg)
+![The All groups page of Azure Active Directory, listing the Administrator, Author, Contributor, Editor and Moderator security groups](assets/create-azure-groups.jpg)
 
 [Register a new application](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and configure authentication,
 
-![image](assets/register-azuread-app.jpg)
+![The Register an application page, with a name, a single tenant account type and the redirect URI https://localhost:5001/signin-oidc](assets/register-azuread-app.jpg)
 
 make sure to provide a redirect URI and enable at least ID tokens to be issued.
 
-![image](assets/configure-azuread-app-authentication.jpg)
+![The Authentication page of the app registration, with ID tokens checked under Implicit grant](assets/configure-azuread-app-authentication.jpg)
 
 Navigate to Token configuration and add the groups token as shown below.
 
-![image](assets/add-groups-claim.jpg)
+![The Edit groups claim pane, with Security groups checked and Emit groups as role claims checked for the ID token](assets/add-groups-claim.jpg)
 
 On the same screen, click on `Add optional claim`, select `ID`, check `email` as shown below and then click Add:
 
-![image](assets/add-email-optional-claim.jpg)
+![The Add optional claim pane, with the ID token type and the email claim selected](assets/add-email-optional-claim.jpg)
 
 A popup may appear to authorize the call to the Graph API. Check `Turn on the Microsoft Graph email permission` as shown below and then click Add:
 
-![image](assets/add-email-optional-claim-popup.jpg)
+![The Add optional claim dialog, with Turn on the Microsoft Graph email permission checked](assets/add-email-optional-claim-popup.jpg)
 
 The last step is to copy Application Id and Tenant Id from Azure Portal
 
-![image](assets/get-appid-tenantid-from-portal.jpg)
+![The Overview page of the app registration, with the Application (client) ID and Directory (tenant) ID highlighted](assets/get-appid-tenantid-from-portal.jpg)
 
 [Navigate to Settings/Security/Authentication/Microsoft Entra ID](https://localhost:5001/Admin/Settings/OrchardCore.Microsoft.Authentication.AzureAD) in OrchardCore Admin to configure the AzureAD app.
 

@@ -1,4 +1,9 @@
-# Custom Settings (`OrchardCore.CustomSettings`)
+---
+features:
+  OrchardCore.CustomSettings: Custom Settings
+---
+
+# Custom Settings
 
 Custom Settings allow a site administrator to create a customized set of properties that are global to the web sites.  
 These settings are edited in the standard Settings section and can be protected with specific permissions.
@@ -79,7 +84,7 @@ public sealed class MyController : Controller
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/RuDsBx4wdT0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/RuDsBx4wdT0" title="Custom Settings - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video turns a content type into a screen of site settings.
 

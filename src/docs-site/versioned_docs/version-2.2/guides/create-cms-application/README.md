@@ -69,11 +69,11 @@ For demonstration purposes, we will create the website using the __Blog__ recipe
 
 Complete the setup form and select the __Blog__ recipe and __SQLite__ for the database.
 
-![image](assets/setup-screen.jpg)
+![The Setup page, with the Blog recipe, the Sqlite database and the super user filled in](assets/setup-screen.jpg)
 
 Submit the form. A few seconds later you should be looking at a Blog Site.
 
-![image](assets/blog-home-page.jpg)
+![The home page of a new blog site, with its first post](assets/blog-home-page.jpg)
 
 In order to configure it and start writing content you can go to <https://localhost:5001/admin>.
 

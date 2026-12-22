@@ -16,9 +16,11 @@ page_authors:
   - "Rajdeep Chandra"
   - "Thierry Fleury"
   - "Tony Han"
+features:
+  OrchardCore.Resources: Resources
 ---
 
-# Resources (`OrchardCore.Resources`)
+# Resources
 
 ## Purpose
 
@@ -766,4 +768,4 @@ It is recommended to enable the CDN setting after setup.
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jlv60tte8UE" title="Using static resources like stylesheets and scripts in Orchard Core - Dojo Course 3 (24)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,4 +1,9 @@
-# Content Preview (`OrchardCore.ContentPreview`)
+---
+features:
+  OrchardCore.ContentPreview: Content Preview
+---
+
+# Content Preview
 
 The Content Preview module adds a live preview to the content editor. It renders the current
 form values in a separate window without saving or publishing the content item.

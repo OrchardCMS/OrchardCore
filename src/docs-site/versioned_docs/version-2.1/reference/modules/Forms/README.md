@@ -5,9 +5,11 @@ page_authors:
   - "Antoine Griffard"
   - "Gábor Pór"
   - "Hisham Bin Ateya"
+features:
+  OrchardCore.Forms: Forms
 ---
 
-# Forms (`OrchardCore.Forms`)
+# Forms
 
 The Forms module provides components in the form of widgets and workflow activities to create, validate and process forms.
 
@@ -231,4 +233,4 @@ The low-level validation activities will remain part of the toolbox to support w
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Sd-aYy5DblI" title="Building a form from the admin in Orchard Core (Forms, Workflows, Liquid)  - Dojo Course 3 (13)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

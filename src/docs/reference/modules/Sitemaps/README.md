@@ -1,4 +1,11 @@
-# Sitemaps (`OrchardCore.Sitemaps`)
+---
+features:
+  OrchardCore.Sitemaps: Sitemaps
+  OrchardCore.Sitemaps.RazorPages: Sitemaps for Decoupled Razor Pages
+  OrchardCore.Sitemaps.Cleanup: Sitemaps Cleanup
+---
+
+# Sitemaps
 
 The sitemaps module provides automatic generation of sitemaps.
 
@@ -156,7 +163,7 @@ Sitemaps robots settings can be configured using the `Settings` recipe step:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/fG_rFD0wffw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/fG_rFD0wffw" title="Sitemaps - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video creates a sitemap that helps search engines find your pages.
 

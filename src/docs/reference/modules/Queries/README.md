@@ -1,4 +1,11 @@
-# Queries (`OrchardCore.Queries`)
+---
+features:
+  OrchardCore.Queries.Core: Queries Core Services
+  OrchardCore.Queries: Queries
+  OrchardCore.Queries.Sql: SQL Queries
+---
+
+# Queries
 
 The queries module provides a management UI and APIs for querying data.
 
@@ -143,7 +150,9 @@ For SQL and Lucene queries you can then define a custom field type name in their
 }
 ```
 
-## SQL Queries (`OrchardCore.Queries.Sql`)
+## SQL Queries {#sql-queries-orchardcorequeriessql}
+
+**Feature ID:** `OrchardCore.Queries.Sql`
 
 This feature provides a new type of query targeting the SQL database.
 
@@ -335,11 +344,11 @@ The following JavaScript functions are available with this module.
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6ZaqWmq8Pog" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6ZaqWmq8Pog" title="Demoing the capabilities of Orchard Core Beta 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IYKEeYxeNck" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IYKEeYxeNck" title="Querying Orchard Core content items and index tables - Dojo Course 3 (32)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video saves search and database queries to reuse them.
 

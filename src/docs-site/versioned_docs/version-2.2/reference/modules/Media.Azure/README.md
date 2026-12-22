@@ -10,13 +10,18 @@ page_authors:
   - "agriffard"
   - "Seth Cleaver"
   - "Antoine Griffard"
+features:
+  OrchardCore.Media.Azure.Storage: Azure Media Storage
+  OrchardCore.Media.Azure.ImageSharpImageCache: Azure Media ImageSharp Image Cache
 ---
 
-# Azure Media (`OrchardCore.Media.Azure`)
+# Azure Media
 
 The Azure Media module enables support for storing assets in Microsoft Azure Blob Storage.
 
-## Azure Media Storage (`OrchardCore.Media.Azure.Storage`)
+## Azure Media Storage {#azure-media-storage-orchardcoremediaazurestorage}
+
+**Feature ID:** `OrchardCore.Media.Azure.Storage`
 
 The feature replaces the default `App_Data` file based media store with an Azure Media Storage Provider.
 
@@ -144,7 +149,9 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Azure Media ImageSharp Image Cache (`OrchardCore.Media.Azure.ImageSharpImageCache`)
+## Azure Media ImageSharp Image Cache {#azure-media-imagesharp-image-cache-orchardcoremediaazureimagesharpimagecache}
+
+**Feature ID:** `OrchardCore.Media.Azure.ImageSharpImageCache`
 
 The feature replaces the default `PhysicalFileSystemCache` of ImageSharp that stores resized images in the `App_Data` folder with [`AzureBlobStorageImageCache`](https://docs.sixlabors.com/articles/imagesharp.web/imagecaches.html#azureblobstorageimagecache) that stores them in Azure Blob Storage. Depending on your use case, this can provide the following advantages:
 

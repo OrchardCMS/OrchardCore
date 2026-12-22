@@ -8,9 +8,11 @@ page_authors:
   - "Zoltán Lehóczky"
   - "Gábor Domonkos"
   - "Jean-Philippe Tissot"
+features:
+  OrchardCore.Users.CustomUserSettings: Custom User Settings
 ---
 
-# Custom Users Settings (`OrchardCore.User.CustomUserSettings`)
+# Custom Users Settings
 
 Custom Users Settings allow a site administrator to create a customized set of properties for a given user.  
 
@@ -68,4 +70,4 @@ and `UserProfile` is the property to extend the `User` entity with.
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_ff79hm5PAc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/_ff79hm5PAc" title="Custom User Settings - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

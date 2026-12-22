@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Antoine Griffard"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.ResponseCompression: Response Compression
 ---
 
-# Response Compression (`OrchardCore.ResponseCompression`)
+# Response Compression
 
 The `OrchardCore.ResponseCompression` module enables ASP.NET Core [response compression](https://learn.microsoft.com/aspnet/core/performance/response-compression) for the tenant, reducing the size of HTTP responses sent to clients.
 

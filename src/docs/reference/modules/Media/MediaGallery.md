@@ -112,7 +112,9 @@ Field-level extension settings intersect with the effective global list and can 
 
 When uploading multiple files, the Media Library uploads each file as a separate request with a maximum of **5 concurrent uploads**. Files beyond this limit are queued and uploaded as previous uploads complete. This prevents overwhelming the server while still allowing efficient batch uploads.
 
-## TUS Resumable Uploads (`OrchardCore.Media.Tus`)
+## TUS Resumable Uploads {#tus-resumable-uploads-orchardcoremediatus}
+
+**Feature ID:** `OrchardCore.Media.Tus`
 
 The TUS feature enables resumable file uploads using the [TUS protocol](https://tus.io/). When enabled, it replaces the default upload mechanism, allowing uploads to be paused, resumed, and recovered after network interruptions.
 
@@ -184,7 +186,9 @@ Sticky sessions ensure all chunks reach the same instance, but if that instance 
 
 :::
 
-## SignalR Real-time Updates (`OrchardCore.Media.SignalR`)
+## SignalR Real-time Updates {#signalr-real-time-updates-orchardcoremediasignalr}
+
+**Feature ID:** `OrchardCore.Media.SignalR`
 
 The SignalR feature enables real-time media updates. When enabled, changes to media files and folders (uploads, renames, moves, deletes) are broadcast to all connected clients. This keeps the Media Gallery in sync across multiple browser tabs and users.
 

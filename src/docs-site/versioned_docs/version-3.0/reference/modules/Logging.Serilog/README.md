@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "James Pretorius"
+packages:
+  - OrchardCore.Logging.Serilog
 ---
 
-# OrchardCore.Logging.Serilog
+# Serilog Logging
 
 `OrchardCore.Logging.Serilog` integrates [Serilog](https://serilog.net/) structured logging with OrchardCore.
 

@@ -1,10 +1,15 @@
-# Secrets (`OrchardCore.Secrets`)
+---
+features:
+  OrchardCore.Secrets: Secrets
+---
+
+# Secrets
 
 The Secrets module provides a secure, centralized way to store and manage sensitive data such as passwords, API keys, connection strings, and certificates. It addresses common challenges in managing secrets across development, staging, and production environments.
 
 The following video explains why the Secrets module exists, walks through each of its features, and shows how to adopt it in your own modules.
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/DmAkNFIj33Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/DmAkNFIj33Y" title="The Secrets Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Why Use the Secrets Module?
 
@@ -1542,7 +1547,9 @@ The following settings render their credential with the [secret input](#adding-s
 | OpenID Connect client | Client secret | `OpenIdClient.ClientSecret` |
 | Azure AI Search | API key | `AzureAISearch.ApiKey` |
 
-### OpenID Connect Secrets (`OrchardCore.OpenId.Secrets`)
+### OpenID Connect Secrets {#openid-connect-secrets-orchardcoreopenidsecrets}
+
+**Feature ID:** `OrchardCore.OpenId.Secrets`
 
 This optional feature is included in the `OrchardCore.OpenId` module and allows you to store OpenID Connect signing and encryption keys as secrets instead of using auto-generated certificates. It must be enabled explicitly; enabling the OpenID Connect server and Secrets features alone does not activate it. No separate OpenID Connect Secrets package is required.
 

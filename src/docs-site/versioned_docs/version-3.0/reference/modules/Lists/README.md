@@ -6,9 +6,11 @@ page_authors:
   - "Zoltán Lehóczky"
   - "Gábor Pór"
   - "Jasmin Savard"
+features:
+  OrchardCore.Lists: Lists
 ---
 
-# Lists (`OrchardCore.Lists`)
+# Lists
 
 A ListPart allows you to associate content items to a parent container (Ex: A blog contains a list of blog posts).
 
@@ -96,9 +98,9 @@ The `list_items` filter loads published content items for a given `ContentItem` 
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/a3yyR27vdQQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/a3yyR27vdQQ" title="Sorting items with the ListPart - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Lucene Indexing
 

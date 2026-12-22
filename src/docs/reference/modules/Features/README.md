@@ -1,4 +1,9 @@
-# Features (`OrchardCore.Features`)
+---
+features:
+  OrchardCore.Features: Features
+---
+
+# Features
 
 The `OrchardCore.Features` module lets the administrator of a site manage the installed modules and enable or disable the features they provide.
 

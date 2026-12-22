@@ -24,49 +24,49 @@ An Azure Account with Microsoft Entra ID configured.
 
 Navigate to <https://localhost:5001/Admin/Features> and enable the Microsoft Entra ID Authentication and the Users Registration features
 
-![image](assets/enable-azuread.jpg)
+![The Features page filtered on "Azure Active", with the Enable button of Microsoft Azure Active Directory Authentication circled](assets/enable-azuread.jpg)
 
-![image](assets/enable-users-registration.jpg)
+![The Features page filtered on "Registration", with the Enable button of Users Registration circled](assets/enable-users-registration.jpg)
 
 ## Login to Azure Portal to configure the Directory
 
 Create the Orchard Core roles you want to manage/assign as Security Groups at [Azure Portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade/AllGroups). Copy the Object Id's as you will need it later to make the mapping.
 
-![image](assets/create-azure-groups.jpg)
+![The All groups page of Azure Active Directory, listing the Administrator, Author, Contributor, Editor and Moderator security groups](assets/create-azure-groups.jpg)
 
 [Register a new application](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and configure authentication,
 
-![image](assets/register-azuread-app.jpg)
+![The Register an application page, with a name, a single tenant account type and the redirect URI https://localhost:5001/signin-oidc](assets/register-azuread-app.jpg)
 
 make sure to provide a redirect URI and enable at least ID tokens to be issued.
 
-![image](assets/configure-azuread-app-authentication.jpg)
+![The Authentication page of the app registration, with ID tokens checked under Implicit grant](assets/configure-azuread-app-authentication.jpg)
 
 Navigate to Token configuration and add the groups token as shown below.
 
-![image](assets/add-groups-claim.jpg)
+![The Edit groups claim pane, with Security groups checked and Emit groups as role claims checked for the ID token](assets/add-groups-claim.jpg)
 
 On the same screen, click on `Add optional claim`, select `ID`, check `email` as shown below and then click Add:
 
-![image](assets/add-email-optional-claim.jpg)
+![The Add optional claim pane, with the ID token type and the email claim selected](assets/add-email-optional-claim.jpg)
 
 A popup may appear to authorize the call to the Graph API. Check `Turn on the Microsoft Graph email permission` as shown below and then click Add:
 
-![image](assets/add-email-optional-claim-popup.jpg)
+![The Add optional claim dialog, with Turn on the Microsoft Graph email permission checked](assets/add-email-optional-claim-popup.jpg)
 
 The last step is to copy Application Id and Tenant Id from Azure Portal
 
-![image](assets/get-appid-tenantid-from-portal.jpg)
+![The Overview page of the app registration, with the Application (client) ID and Directory (tenant) ID highlighted](assets/get-appid-tenantid-from-portal.jpg)
 
 [Navigate to Settings/Security/Authentication/Microsoft Entra ID](https://localhost:5001/Admin/Settings/OrchardCore.Microsoft.Authentication.AzureAD) in OrchardCore Admin to configure the AzureAD app.
 
-![image](assets/configure-orchardcore-azuread.jpg)
+![The Azure AD Authentication Settings page, with the display name, application ID, tenant ID and callback path](assets/configure-orchardcore-azuread.jpg)
 
 ## Configure registration settings
 
 [Navigate to Settings/Security/Registration](https://localhost:5001/Admin/Settings/RegistrationSettings) and enable registration as shown
 
-![image](assets/registration-settings-a.jpg)
+![The Registration settings page, with AllowOnlyExternalUsers selected and the user name script turned on](assets/registration-settings-a.jpg)
 
 check Use a script to generate userName based on external provider claims and copy the following script to discover and use the user principal name as username if the user does not exist
 
@@ -90,7 +90,7 @@ switch (context.loginProvider) {
 
 also check the settings to disable asking user info on first registration
 
-![image](assets/registration-settings-b.jpg)
+![The script of the Registration settings page, and the options that skip the user name, email address and password of external users](assets/registration-settings-b.jpg)
 
 ## Configure login settings
 

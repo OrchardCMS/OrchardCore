@@ -1,4 +1,9 @@
-# OpenTelemetry (`OrchardCore.OpenTelemetry`)
+---
+packages:
+  - OrchardCore.OpenTelemetry
+---
+
+# OpenTelemetry
 
 `OrchardCore.OpenTelemetry` collects the traces, metrics and logs of an Orchard Core application with [OpenTelemetry](https://opentelemetry.io/), and exports them over OTLP to any compatible backend: the Aspire dashboard, Jaeger, Prometheus, Grafana, Azure Monitor, Datadog, Honeycomb, Elastic, and many more.
 

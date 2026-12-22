@@ -15,6 +15,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  min-height: 1.5rem;
   white-space: nowrap;
   cursor: pointer;
 }

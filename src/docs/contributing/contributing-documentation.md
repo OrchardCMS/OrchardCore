@@ -20,7 +20,7 @@ If you're looking for ideas on what to improve in the Orchard Core documentation
 
 The documentation has two manuals, for two kinds of readers. Before you write, decide which one your change belongs to; a change to Orchard Core often needs both.
 
-| | User Manual | Technical Manual |
+| Manual | User Manual | Technical Manual |
 | --- | --- | --- |
 | **Reader** | Editors, content managers, site builders and administrators who work in the admin screens in the browser. | Developers and IT teams who install, configure, host and extend Orchard Core. |
 | **Folder** | `src/docs/user-manual/` | Everything else: `getting-started/`, `guides/`, `topics/`, `reference/`, `releases/`, `contributing/`, `community/` |
@@ -97,7 +97,7 @@ If you open the Orchard Core solution (`OrchardCore.sln` in the root) in Visual 
 Do the following if you're adding docs for a newly developed extension, or if you add some other completely new topic (in which case adapt it to the section you add the topic to):
 
 1. Add a folder under `reference/modules` with the same name as the module's project without `OrchardCore.`. E.g. for `OrchardCore.AuditTrail` use `AuditTrail`.
-2. Add a `README.md` file to it, following the format of existing such files. There, add an overview of the extension's features, configuration, embed demo videos.
+2. Add a `README.md` file to it, following the format of existing such files. Its title is the name of the module, and its [feature IDs](#feature-ids) are listed in its front matter. There, add an overview of the extension's features, configuration, embed demo videos.
 3. Link to the `README.md` file from `reference/modules/README.md`.
 4. Add the page to the navigation, in the `technicalManual` list of `src/docs-site/sidebars.mjs`.
 5. If the module contains content parts, also link the `README.md` file from `reference/modules/ContentParts/README.md`.
@@ -123,9 +123,44 @@ To add or retake screenshots:
 
 When a change alters a screen that has a screenshot, retake it in the same pull request.
 
+## Accessibility
+
+The site follows [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA, in light and dark mode. Most of it is taken care of by the theme. When you write a page:
+
+- Describe every image in its alt text: which screen it is and what it shows. The build fails on an image without a description.
+- Give every video its title, in the `title` attribute of its embed code: `title="Admin Menus: Add Your Own Links to the Admin Navigation"`, not `title="YouTube video player"`. The build checks it too.
+- Don't skip heading levels: a `###` heading belongs under a `##` one.
+- Write links that say where they lead, rather than "here" or "this link".
+- Don't rely on color alone to tell things apart.
+
 ## Markdown syntax
 
 Pages are plain Markdown, with tables, task lists and HTML. Liquid's `{{ }}` and generics such as `List<T>` need no escaping. The site adds a few blocks:
+
+### Feature IDs
+
+The ID of a feature, such as `OrchardCore.Templates`, is a technical name, so it isn't part of a title. List the features a page is about in its front matter, with the IDs and names of the module's `Manifest.cs`, and the page shows them under its title:
+
+```markdown
+---
+features:
+  OrchardCore.Templates: Templates
+  OrchardCore.AdminTemplates: Admin Templates
+---
+
+# Templates
+```
+
+A page about a library, which isn't a feature, lists its NuGet packages instead:
+
+```markdown
+---
+packages:
+  - OrchardCore.Data
+---
+```
+
+A section about another feature gives its ID in the line under its heading: `**Feature ID:** `, then the ID as code.
 
 ### Notes
 

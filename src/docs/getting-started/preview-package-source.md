@@ -23,7 +23,7 @@ Both feeds receive the same packages from each successful preview build. Choose 
 In order to be able to use the __preview__ feed from Visual Studio, open the Tools menu under NuGet Package Manager --> Package Manager Settings.
 Use either NuGet v3 source URL from the table above.
 
-![image](assets/add-preview-package-source.png)
+![The Package Sources page of the Visual Studio options, with the OrchardCorePreview source added and selected](assets/add-preview-package-source.png)
 
 ## Adding Orchard Core preview feed with NuGet.config
 

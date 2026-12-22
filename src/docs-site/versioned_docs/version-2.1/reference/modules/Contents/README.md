@@ -9,9 +9,15 @@ page_authors:
   - "MarGraz"
   - "Mike Alhayek"
   - "Sébastien Ros"
+features:
+  OrchardCore.Contents: Contents
+  OrchardCore.Contents.FileContentDefinition: File Content Definition
+  OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget: Export Content To Deployment Target
+  OrchardCore.Contents.Deployment.AddToDeploymentPlan: Add Content To Deployment Plan
+  OrchardCore.Contents.Deployment.Download: View Or Download Content As JSON
 ---
 
-# Contents (`OrchardCore.Contents`)
+# Contents
 
 This module provides Content Management services.
 
@@ -587,6 +593,6 @@ The `UseExactMatch` option in the `ContentsAdminListFilterOptions` class modifie
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j6xuupq9FYY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j6xuupq9FYY" title="Click to deploy - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wbTEUl_N0Lk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wbTEUl_N0Lk" title="Click to deploy improvements - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,4 +1,9 @@
-# Deployment (`OrchardCore.Deployment`)
+---
+features:
+  OrchardCore.Deployment: Deployment
+---
+
+# Deployment
 
 The Deployment module provides a way to build, export, and import packages that move content and configuration between Orchard Core sites. A deployment package contains a `Recipe.json` file and can contain additional files required by its recipe steps.
 
@@ -147,9 +152,9 @@ To send packages directly to another Orchard Core site, see [Remote Deployment](
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="Generic Site Settings Deployment Step - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="Moving content and config between Orchard Core sites with Deployment/recipes - Dojo Course 3 (15)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video moves configuration and content between sites with deployment.
 

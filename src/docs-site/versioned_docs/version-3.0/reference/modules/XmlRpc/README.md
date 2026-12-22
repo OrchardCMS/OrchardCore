@@ -5,9 +5,12 @@ page_authors:
   - "Antoine Griffard"
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.XmlRpc: XML-RPC
+  OrchardCore.RemotePublishing: Remote Publishing
 ---
 
-# XML-RPC (`OrchardCore.XmlRpc`)
+# XML-RPC
 
 The `OrchardCore.XmlRpc` module adds support for the XML-RPC protocol, allowing client applications such as [Open Live Writer](http://openlivewriter.com/) to interact with the site.
 

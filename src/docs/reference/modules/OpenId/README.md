@@ -1,4 +1,14 @@
-# OpenID (`OrchardCore.OpenId`)
+---
+features:
+  OrchardCore.OpenId: OpenID Connect Core Services
+  OrchardCore.OpenId.Client: OpenID Connect Client Integration
+  OrchardCore.OpenId.Management: OpenID Connect Management UI
+  OrchardCore.OpenId.Server: OpenID Connect Authorization Server
+  OrchardCore.OpenId.Secrets: OpenID Connect Secrets
+  OrchardCore.OpenId.Validation: OpenID Connect Token Validation
+---
+
+# OpenID
 
 ## OpenID Connect Module
 

@@ -8,9 +8,11 @@ page_authors:
   - "Sipke Schoorstra"
   - "Seth Cleaver"
   - "Antoine Griffard"
+features:
+  OrchardCore.DataProtection.Azure: Data Protection (Azure Storage)
 ---
 
-# Data Protection (Azure Storage) (`OrchardCore.DataProtection.Azure`)
+# Data Protection (Azure Storage)
 
 ## Purpose
 

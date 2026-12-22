@@ -1,4 +1,9 @@
-# OrchardCore.Logging.Serilog
+---
+packages:
+  - OrchardCore.Logging.Serilog
+---
+
+# Serilog Logging
 
 `OrchardCore.Logging.Serilog` integrates [Serilog](https://serilog.net/) structured logging with OrchardCore.
 

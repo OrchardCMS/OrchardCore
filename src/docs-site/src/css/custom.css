@@ -7,6 +7,7 @@
 
 :root {
   --oc-teal: #00897b;
+  --oc-teal-fill: #00796b;
   --oc-teal-strong: #00695c;
   --oc-teal-text: #00695c;
   --oc-teal-soft: #e0f2f1;
@@ -15,8 +16,8 @@
   --oc-indigo: #3f51b5;
   --oc-indigo-text: #3949ab;
   --oc-header-start: #00695c;
-  --oc-header-middle: #00897b;
-  --oc-header-end: #009688;
+  --oc-header-middle: #00776a;
+  --oc-header-end: #007f72;
   --oc-header-shadow: rgba(0, 0, 0, 0.16);
   --oc-header-overlay: rgba(0, 0, 0, 0.2);
   --oc-header-overlay-strong: rgba(0, 0, 0, 0.3);
@@ -114,6 +115,68 @@
   margin-inline: auto;
 }
 
+/* ---------- Accessibility ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.navbar__inner :focus-visible,
+.navbar-sidebar__brand :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--oc-on-accent);
+}
+
+.navbar__inner :is(.dropdown__menu, [class*='dropdownMenu'], [class*='scopes']) :focus-visible {
+  outline-color: var(--ifm-color-primary);
+}
+
+.oc-table:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Links in a text are underlined, as their color alone doesn't set them apart from it. */
+.markdown :where(p, li, td, dd, blockquote) a:where(:not(.hash-link)) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.markdown :where(p, li, td, dd, blockquote) a:where(:not(.hash-link)):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* A menu closed with the Escape key, see src/client/menus.js. */
+.dropdown.oc-dismissed .dropdown__menu {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.navbar__search button[class*='searchClearButton'],
+.navbar-sidebar__close {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+/* Long entries of the menu aren't cut, also when a reader sets a wider spacing between letters and words. */
+.menu [class*='inkLabel_'] {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 /* ---------- Header: one rounded bar ---------- */
 
 .navbar {
@@ -162,14 +225,9 @@
   font-size: 0.925rem;
   font-weight: 500;
   white-space: nowrap;
-  opacity: 0.88;
 }
 
-.navbar__inner .navbar__link:hover,
-.navbar__inner .navbar__link--active {
-  opacity: 1;
-}
-
+.navbar__inner .navbar__item.navbar__link:hover,
 .navbar__inner .navbar__item.navbar__link--active {
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -201,7 +259,7 @@
 
 .navbar__inner .navbar__search-input::placeholder {
   color: var(--oc-on-accent);
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .navbar__inner .navbar__search kbd {
@@ -268,6 +326,11 @@
     padding-right: 3rem;
   }
 
+  /* There is no room for the keyboard shortcut next to the word. */
+  .navbar__inner [class*='searchHintContainer'] {
+    display: none;
+  }
+
   /* Open, it covers the title. */
   .navbar__inner .navbar__search-input:focus,
   .navbar__inner .navbar__search-input:not(:placeholder-shown) {
@@ -309,13 +372,10 @@
   font-weight: 700;
 }
 
+/* Their frame is drawn by src/components/Table. */
 .markdown table {
-  width: fit-content;
-  max-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--ifm-table-border-color);
-  border-radius: var(--oc-radius);
 }
 
 .markdown table tr {
@@ -352,29 +412,24 @@
   text-decoration: underline;
 }
 
-/* Tables of a label and a value, such as Menu / Permission / Feature, have an empty header row. */
-.markdown table:not(:has(thead th:not(:empty))) thead {
-  display: none;
-}
-
-.markdown table:not(:has(thead th:not(:empty))) tbody tr {
+/* Tables of a label and a value, such as Menu / Permission / Feature, see plugins/rehype-accessibility.mjs. */
+.markdown table.oc-facts tbody tr {
   background-color: transparent;
 }
 
-.markdown table:not(:has(thead th:not(:empty))) tbody tr:first-child td {
+.markdown table.oc-facts tr:first-child td {
   border-top: 0;
 }
 
-.markdown table:has(thead):not(:has(thead th:not(:empty))) td:first-child {
-  background-color: var(--oc-teal-soft);
+.markdown table.oc-facts th {
   color: var(--oc-teal-text);
+  font-weight: 400;
   white-space: nowrap;
 }
 
 /* The table of the contributors. */
-.markdown table:not(:has(thead)) td {
+.markdown table:not(.oc-facts):not(:has(thead)) td {
   background: none;
-  white-space: normal;
 }
 
 .markdown code {
@@ -385,6 +440,80 @@
 .markdown img[src*='.webp'] {
   border: 1px solid var(--ifm-table-border-color);
   border-radius: var(--oc-radius-small);
+}
+
+/* The ids of the features of a page, under its title, see plugins/remark-features.mjs. */
+.markdown .oc-ids {
+  margin-bottom: 1.5rem;
+  font-size: 0.925rem;
+}
+
+.markdown div.oc-ids {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: var(--oc-radius);
+}
+
+.markdown .oc-ids__label {
+  margin: 0 0.35rem 0 0;
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+}
+
+.markdown .oc-ids code {
+  overflow-wrap: anywhere;
+}
+
+.markdown .oc-ids__list {
+  display: grid;
+  grid-template-columns: fit-content(50%) 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.markdown .oc-ids__list > div {
+  display: contents;
+}
+
+.markdown .oc-ids__list dt {
+  font-weight: 400;
+}
+
+.markdown .oc-ids__list dd {
+  margin: 0;
+}
+
+.markdown .oc-ids details {
+  --docusaurus-details-decoration-color: var(--ifm-color-primary);
+  margin: 0.6rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.markdown .oc-ids summary {
+  width: fit-content;
+  color: var(--ifm-color-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.markdown .oc-ids details > div > div {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 576px) {
+  .markdown .oc-ids__list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .markdown .oc-ids__list dd {
+    margin-bottom: 0.5rem;
+  }
 }
 
 /* Notes: a light tint and a plain border. */
@@ -433,6 +562,7 @@
 
 .oc-manual {
   --oc-accent: var(--oc-teal);
+  --oc-accent-fill: var(--oc-teal-fill);
   --oc-accent-text: var(--oc-teal-text);
   display: flex;
   flex-direction: column;
@@ -450,6 +580,7 @@
 
 .oc-manual--tech {
   --oc-accent: var(--oc-indigo);
+  --oc-accent-fill: var(--oc-indigo);
   --oc-accent-text: var(--oc-indigo-text);
 }
 
@@ -468,7 +599,7 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: var(--oc-radius);
-  background: var(--oc-accent);
+  background: var(--oc-accent-fill);
   color: var(--oc-on-accent);
 }
 
@@ -522,7 +653,7 @@
 
 .oc-manual__actions a:first-child,
 .oc-manual__actions a:hover {
-  background: var(--oc-accent);
+  background: var(--oc-accent-fill);
   color: var(--oc-on-accent);
 }
 
@@ -574,7 +705,7 @@
   min-width: 1rem;
   height: 1rem;
   background-size: 1.1rem 1.1rem;
-  opacity: 0.55;
+  opacity: 0.9;
 }
 
 /* The buttons that hide and show the menu. Their drawing has no viewBox, so it's scaled. */
@@ -682,4 +813,26 @@
 /* The version is shown by the version menu. */
 .theme-doc-version-badge {
   display: none;
+}
+
+/* ---------- High contrast mode: it replaces the backgrounds that draw the icons and the bar ---------- */
+
+@media (forced-colors: active) {
+  .oc-navbar-github::before,
+  .oc-menu-icon > .menu__link::before,
+  .oc-menu-icon > .menu__list-item-collapsible > .menu__link::before {
+    forced-color-adjust: none;
+    background-color: LinkText;
+  }
+
+  .dropdown > .navbar__link::after {
+    forced-color-adjust: none;
+    color: LinkText;
+  }
+
+  .navbar__logo img {
+    forced-color-adjust: none;
+    border-radius: 50%;
+    background-color: var(--oc-header-start);
+  }
 }

@@ -7,9 +7,11 @@ page_authors:
   - "Mike Alhayek"
   - "Zoltán Lehóczky"
   - "Gábor Domonkos"
+features:
+  OrchardCore.AdminDashboard: Admin Dashboard
 ---
 
-# Admin Dashboard (`OrchardCore.AdminDashboard`)
+# Admin Dashboard
 
 The `OrchardCore.AdminDashboard` module lets you compose the landing page of the admin area (`/admin`) from widgets. Each widget is a regular content item, so it can be edited, secured, versioned and localized like any other content.
 
@@ -156,6 +158,6 @@ A ready-to-use `dashboard-widgets-samples` recipe is included with the module.
 
 ### Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MQuiXEnyEBw" title="Admin Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c7aiCPi2-BM" title="Resize, Drag and Drop Dashboard Widgets - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

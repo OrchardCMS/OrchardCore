@@ -6,9 +6,11 @@ page_authors:
   - "Mike Alhayek"
   - "James Pretorius"
   - "Gábor Domonkos"
+features:
+  OrchardCore.Security: Security
 ---
 
-# Security (`OrchardCore.Security`)
+# Security
 
 This module adds `HTTP` headers to follow security best practices.
 
@@ -84,4 +86,4 @@ For more information please refer to [Configuration](../Configuration/README.md)
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYfNq8sTIAg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nYfNq8sTIAg" title="Security Module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

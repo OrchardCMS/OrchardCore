@@ -3,9 +3,11 @@ last_update:
   date: 2024-02-27
 page_authors:
   - "Mike Alhayek"
+features:
+  OrchardCore.Email.Smtp: SMTP Email Provider
 ---
 
-# Email (`OrchardCore.Email.Smtp`)
+# SMTP Email
 
 This module provides an Email provider for sending emails through the Simple Mail Transfer Protocol (SMTP).
 

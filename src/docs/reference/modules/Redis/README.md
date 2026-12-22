@@ -1,4 +1,13 @@
-# Redis (`OrchardCore.Redis`)
+---
+features:
+  OrchardCore.Redis: Redis
+  OrchardCore.Redis.Cache: Redis Cache
+  OrchardCore.Redis.Bus: Redis Bus
+  OrchardCore.Redis.Lock: Redis Lock
+  OrchardCore.Redis.DataProtection: Distributed Data Protection (Redis)
+---
+
+# Redis
 
 Integrates Redis into Orchard Core. Provides the following features:
 
@@ -77,7 +86,7 @@ public sealed class Startup : StartupBase
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/etH6IJOGUe8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/etH6IJOGUe8" title="Distributed Redis Cache - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video uses Redis for the distributed cache, locks, message bus and data protection.
 

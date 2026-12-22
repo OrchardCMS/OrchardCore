@@ -4,8 +4,10 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.HomeRoute: Home Route
 ---
 
-# Home Route (`OrchardCore.HomeRoute`)
+# Home Route
 
 Provides a way to set the route corresponding to the homepage (i.e. the URL "/") of the site. This module allows e.g. for content items to be promoted to the homepage.

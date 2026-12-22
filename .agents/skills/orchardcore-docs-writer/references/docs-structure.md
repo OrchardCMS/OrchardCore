@@ -51,10 +51,15 @@ Top-level entries only are wrapped in `icon('rocket', section(...))`. The name i
 ## Module header convention
 
 ```markdown
-# <Display Name> (`OrchardCore.<Id>`)
+---
+features:
+  OrchardCore.<Id>: <Feature name in Manifest.cs>
+---
+
+# <Display Name>
 ```
 
-Examples: `# Title (`OrchardCore.Title`)`, `# Content Types (`OrchardCore.ContentTypes`)`, `# Audit Trail (`OrchardCore.AuditTrail`)`.
+The site shows the IDs under the title. List every feature of the module, with the ID and name in its `Manifest.cs`. A page about a library lists its NuGet packages under `packages` instead. IDs are never part of a title or a heading.
 
 ## Adding a new module's docs
 

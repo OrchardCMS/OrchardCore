@@ -7,9 +7,13 @@ page_authors:
   - "rjpowers10"
   - "Gábor Pór"
   - "Mike Alhayek"
+features:
+  OrchardCore.Localization: Localization
+  OrchardCore.Localization.ContentLanguageHeader: Content Language Header
+  OrchardCore.Localization.AdminCulturePicker: Admin Culture Picker
 ---
 
-# Localization (`OrchardCore.Localization`)
+# Localization
 
 This module provides the infrastructure necessary to support the PO (Portable Object) localization file format.  
 It also supports plural forms.
@@ -196,4 +200,4 @@ extractpo <INTPUT_PATH> <OUTPUT_PATH> [-l|--language {"C#"|"VB"}] [-t|--template
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

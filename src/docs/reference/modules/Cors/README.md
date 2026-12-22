@@ -1,4 +1,9 @@
-# CORS (`OrchardCore.Cors`)
+---
+features:
+  OrchardCore.Cors: CORS Configuration
+---
+
+# CORS
 
 The CORS Configuration module configures [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) policies for a tenant. CORS controls whether a browser can make a cross-origin request to the tenant and expose the response to client-side code.
 
@@ -143,7 +148,7 @@ For protocol details, see [Cross-Origin Resource Sharing (CORS) on MDN](https://
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OYXFvKWyVGo" title="CORS - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video lets other sites call your APIs with CORS policies.
 

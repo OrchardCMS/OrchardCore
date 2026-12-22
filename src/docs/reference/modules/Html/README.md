@@ -1,4 +1,9 @@
-# Body (`OrchardCore.Html`)
+---
+features:
+  OrchardCore.Html: Html
+---
+
+# Body
 
 ## Theming
 
@@ -50,9 +55,9 @@ There are three predefined editor names:
 - `Wysiwyg` is the editor that provides a WYSIWYG experience.
 - `Monaco` is the editor that provides a source code experience.
 
-#### Video
+### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lnjdRildsL8" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lnjdRildsL8" title="Monaco Editor - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Custom Editors
 

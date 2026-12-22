@@ -34,7 +34,7 @@ Give a title and publish the widget.
 
 Navigate to a blog post eg. <https://localhost:5001/blog/post-1> and select the title. Now you can share is as a Quote.
 
-![image](assets/share-post-1-title.jpg)
+![A blog post with its title selected and a Share Quote button of Facebook above the selection](assets/share-post-1-title.jpg)
 
 ## Summary
 

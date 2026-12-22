@@ -13,9 +13,12 @@ page_authors:
   - "Gábor Pór"
   - "Niraj Soni"
   - "Dean Marcussen"
+features:
+  OrchardCore.Templates: Templates
+  OrchardCore.AdminTemplates: Admin Templates
 ---
 
-# Templates (`OrchardCore.Templates`)
+# Templates
 
 The templates module allows editors to create custom Liquid templates.
 
@@ -1149,8 +1152,8 @@ option under the `Settings -> Security -> User Login` page in the admin.
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8Hm9HeZMsDA" title="Overriding the Layout shape and localizing templates in Orchard Core - Dojo Course 3 (21)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bwFH-C18rrA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bwFH-C18rrA" title="Overriding content part shape templates in Orchard Core - Dojo Course 3 (22)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pfPkPH7PN5w" title="Modularizing your layout with ad-hoc Orchard Core shapes - Dojo Course 3 (23)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

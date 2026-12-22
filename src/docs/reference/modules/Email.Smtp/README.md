@@ -1,4 +1,9 @@
-# Email (`OrchardCore.Email.Smtp`)
+---
+features:
+  OrchardCore.Email.Smtp: SMTP Email Provider
+---
+
+# SMTP Email
 
 This module provides an Email provider for sending emails through the Simple Mail Transfer Protocol (SMTP).
 

@@ -1,4 +1,9 @@
-# Publish Later (`OrchardCore.PublishLater`)
+---
+features:
+  OrchardCore.PublishLater: Publish Later
+---
+
+# Publish Later
 
 The Publish Later module schedules a draft content item to be published at a specific date and time.
 
@@ -88,7 +93,7 @@ The built-in display driver exposes the `PublishLaterPart_Edit` editor shape in 
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E7UH8R14EUA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E7UH8R14EUA" title="Publish Later module - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video schedules content with Publish Later and Archive Later.
 

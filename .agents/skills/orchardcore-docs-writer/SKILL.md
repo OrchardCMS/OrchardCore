@@ -80,7 +80,12 @@ Module name in the path drops the `OrchardCore.` prefix: `OrchardCore.Title` →
 Create the file under the right section. For a module, use the header convention:
 
 ```markdown
-# Title (`OrchardCore.Title`)
+---
+features:
+  OrchardCore.Title: Title
+---
+
+# Title
 
 Short description of what the module does.
 
@@ -111,7 +116,7 @@ npm run build   # static site; DOCS_VERSIONS=current leaves out the older versio
 
 ## Workflow B: document a new module
 
-1. Create `src/docs/reference/modules/<Name>/README.md` (no `OrchardCore.` prefix) with the `# Name (`OrchardCore.Name`)` header.
+1. Create `src/docs/reference/modules/<Name>/README.md` (no `OrchardCore.` prefix) titled with the name of the module, and list its features (ID and name, from `Manifest.cs`) under `features` in the front matter. Never put a feature or module ID in a title or a heading.
 2. Link it from `src/docs/reference/modules/README.md` (the module index).
 3. Add a `page(...)` entry in `src/docs-site/sidebars.mjs` under the right category (CMS Modules / Core Modules / Content Parts / …).
 4. If it's a content part, also link from `reference/modules/ContentParts/README.md`.
@@ -232,7 +237,12 @@ Add a redirect so old links survive, in `src/docs-site/redirects.json` under `cu
 ### Module header
 
 ```markdown
-# <Display Name> (`OrchardCore.<Id>`)
+---
+features:
+  OrchardCore.<Id>: <Feature name in Manifest.cs>
+---
+
+# <Display Name>
 ```
 
 ## Gotchas
@@ -241,7 +251,8 @@ Add a redirect so old links survive, in `src/docs-site/redirects.json` under `cu
 - A block that holds other blocks (tabs, a note with a note) needs more colons than they have. Leave a blank line around the `:::` lines.
 - Use repo-relative Markdown links between docs pages (`../Placement/README.md`), not absolute URLs.
 - When moving a page, add a `redirects.json` entry — broken inbound links otherwise.
-- Match the module-header convention exactly; the docs are scanned for consistency.
+- Match the module-header convention exactly: `npm run check` rejects a title with an `OrchardCore.*` name. A library lists its NuGet packages under `packages` instead of `features`, and a section about another feature has a `**Feature ID:**` line under its heading.
+- The site meets WCAG 2.2 AA in light and dark mode. Describe every image, give every video its own `title`, don't skip heading levels, and check the contrast of any color you add to the theme (4.5:1 for text, 3:1 for icons and borders that carry meaning).
 
 ## References
 

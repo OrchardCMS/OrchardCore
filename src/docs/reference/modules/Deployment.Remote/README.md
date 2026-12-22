@@ -1,4 +1,9 @@
-# Remote Deployment (`OrchardCore.Deployment.Remote`)
+---
+features:
+  OrchardCore.Deployment.Remote: Remote Deployment
+---
+
+# Remote Deployment
 
 The Remote Deployment module adds remote Orchard Core sites as execution targets for [deployment plans](../Deployment/README.md). When a plan is executed, the source site generates a deployment package, sends it to the destination site, and the destination immediately imports and executes its recipe.
 
@@ -85,7 +90,7 @@ Use separate role assignments when operators should be allowed to deploy but sho
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="Moving content and config between Orchard Core sites with Deployment/recipes - Dojo Course 3 (15)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video sends a deployment plan straight to another site.
 

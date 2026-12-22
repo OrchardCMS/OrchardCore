@@ -11,9 +11,11 @@ page_authors:
   - "Thierry Fleury"
   - "Zoltán Lehóczky"
   - "Sipke Schoorstra"
+features:
+  OrchardCore.Admin: Admin
 ---
 
-# Admin (`OrchardCore.Admin`)
+# Admin
 
 The Admin module provides an admin dashboard for your site.
 

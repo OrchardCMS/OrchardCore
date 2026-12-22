@@ -1,4 +1,9 @@
-# Data Sources (`OrchardCore.DataPipelines.Core`)
+---
+features:
+  OrchardCore.DataPipelines.Core: Data Pipelines Core
+---
+
+# Data Sources
 
 The **Data Pipelines Core** feature (`OrchardCore.DataPipelines.Core`) of the [Data Pipelines](../DataPipelines/README.md) module is the data layer that data pipelines and other features, such as reports, share. It provides:
 

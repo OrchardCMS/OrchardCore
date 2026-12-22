@@ -13,9 +13,13 @@ page_authors:
   - "Eli Gassert"
   - "Marco Guetg"
   - "Andrei Grigorev"
+features:
+  OrchardCore.ContentFields: Content Fields
+  OrchardCore.ContentFields.Indexing.SQL: Content Fields Indexing (SQL)
+  OrchardCore.ContentFields.Indexing.SQL.UserPicker: Content Fields Indexing (SQL) - User Picker
 ---
 
-# Content Fields (`OrchardCore.ContentFields`)
+# Content Fields
 
 This module provides common content fields.  
 Some fields are available in their specific module.
@@ -297,13 +301,13 @@ When adding the field to a content type, use the settings to specify whether to
 
 #### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vqXwK69vtMw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/vqXwK69vtMw" title="User Picker Field - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### `MultiText Field`
 
 #### Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WfP_rXz1id0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WfP_rXz1id0" title="Multi Text Field - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Creating Custom Fields
 
@@ -434,6 +438,6 @@ This will make your modules `Startup.cs` run later, and allow your registrations
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="Orchard Core's content model: content types, parts, and fields - Dojo Course 3 (03)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="Developing the basics of an Orchard Core content part and content type  - Dojo Course 3 (28)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>

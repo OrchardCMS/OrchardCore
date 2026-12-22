@@ -5,8 +5,10 @@ page_authors:
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
   - "Antoine Griffard"
+features:
+  OrchardCore.Features: Features
 ---
 
-# Features (`OrchardCore.Features`)
+# Features
 
 The Features module enables the administrator of the site to manage the installed modules as well as activate and de-activate features within those modules.

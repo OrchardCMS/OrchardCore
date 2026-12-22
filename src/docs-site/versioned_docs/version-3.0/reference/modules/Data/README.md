@@ -5,9 +5,11 @@ page_authors:
   - "Hisham Bin Ateya"
   - "Mike Alhayek"
   - "James Pretorius"
+packages:
+  - OrchardCore.Data
 ---
 
-# Data (`OrchardCore.Data`)
+# Data
 
 ## Configuring Databases
 
@@ -89,7 +91,7 @@ The following database table settings, only used as presets before a given tenan
 | `DefaultTableNameSeparator` | Table name separator, one or multiple '_', "NULL" means no separator, defaults to '_'. |
 | `DefaultIdentityColumnSize` | Identity column size, 'Int32' or 'Int64', defaults to 'Int64'.                         |
 
-#### Configuration Source (ex., `appsettings.json`)
+### Configuration Source (ex., `appsettings.json`)
 
 ```json
 {

@@ -1,8 +1,9 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {useActivePlugin, useActiveVersion} from '@docusaurus/plugin-content-docs/client';
 import SearchBar from '@theme-original/SearchBar';
 import ManualScopes from '@site/src/components/ManualScopes';
 import {BOTH_MANUALS, searchContextOf} from '@site/src/components/searchScope';
+import useAccessibleResults from './useAccessibleResults';
 import styles from './styles.module.css';
 
 const STORAGE_KEY = 'oc-search-manuals';
@@ -27,6 +28,8 @@ export default function SearchBarWrapper(props) {
   // Versions before 4.0 have one manual.
   const hasManuals = !activeVersion || activeVersion.isLast;
   const [scope, setScope] = useState(BOTH_MANUALS);
+  const ref = useRef(null);
+  const status = useAccessibleResults(ref);
 
   useEffect(() => setScope(readScope()), []);
 
@@ -40,9 +43,19 @@ export default function SearchBarWrapper(props) {
     }
   };
 
+  // The choice of the manuals opens with the focus, so Escape closes it.
+  const onKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      document.activeElement?.blur();
+    }
+  };
+
   return (
-    <div className={styles.search}>
+    <div ref={ref} className={styles.search} onKeyDown={onKeyDown}>
       <SearchBar {...props} searchContextOverride={hasManuals ? searchContextOf(scope) : ''} />
+      <span className={styles.status} role="status">
+        {status}
+      </span>
       {hasManuals && <ManualScopes className={styles.scopes} scope={scope} onChange={onChange} />}
     </div>
   );

@@ -6,9 +6,11 @@ page_authors:
   - "Georg von Kries"
   - "Hisham Bin Ateya"
   - "James Pretorius"
+packages:
+  - OrchardCore.DisplayManagement
 ---
 
-# OrchardCore.DisplayManagement
+# Display Management
 
 ## Shapes
 

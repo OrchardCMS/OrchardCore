@@ -7,9 +7,11 @@ page_authors:
   - "Antoine Griffard"
   - "James Pretorius"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.GitHub.Authentication: GitHub Authentication
 ---
 
-# GitHub (`OrchardCore.GitHub`)
+# GitHub
 
 This module adds GitHub Authentication to OrchardCore.
 

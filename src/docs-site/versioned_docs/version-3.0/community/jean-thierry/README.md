@@ -7,7 +7,7 @@ page_authors:
 
 # In honor of Jean-Thierry Kéchichian
 
-![image](images/profile.png)
+![Jean-Thierry Kéchichian](images/profile.png)
 
 It is with sadness that we grieve the loss of [Jean Thierry Kéchichian](https://github.com/jtkech) on the morning of December 24, 2023. His incredible kindness, unwavering assistance and vast knowledge have left an impression on our community. Jean-Thierry was a guiding light to provide detailed answers and educate those in search of guidance. His dedication to the Orchard Core project was unmatched. His contributions will forever resonate within the spaces he helped shape.
 

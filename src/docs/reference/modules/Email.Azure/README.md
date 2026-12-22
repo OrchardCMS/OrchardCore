@@ -1,4 +1,9 @@
-# Azure Communication Services Email (`OrchardCore.Email.Azure`)
+---
+features:
+  OrchardCore.Email.Azure: Azure Communication Services Email
+---
+
+# Azure Communication Services Email
 
 This module adds Email providers for sending emails through [Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/email-overview).
 

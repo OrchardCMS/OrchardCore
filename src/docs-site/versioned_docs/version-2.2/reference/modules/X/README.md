@@ -3,9 +3,12 @@ last_update:
   date: 2024-04-13
 page_authors:
   - "Hisham Bin Ateya"
+features:
+  OrchardCore.Twitter: X (Twitter) Integration
+  OrchardCore.Twitter.Signin: Sign in with X (Twitter)
 ---
 
-# X (Twitter) (`OrchardCore.Twitter`)
+# X (Twitter)
 
 This module adds Twitter for Websites features to OrchardCore.
 

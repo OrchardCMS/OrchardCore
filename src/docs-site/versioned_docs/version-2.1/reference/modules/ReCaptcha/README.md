@@ -7,9 +7,12 @@ page_authors:
   - "Zoltán Lehóczky"
   - "Matthijs Krempel"
   - "Antoine Griffard"
+features:
+  OrchardCore.ReCaptcha: ReCaptcha
+  OrchardCore.ReCaptcha.Users: ReCaptcha Users
 ---
 
-# ReCaptcha (`OrchardCore.ReCaptcha`)
+# ReCaptcha
 
 The OrchardCore.ReCaptcha module can be used to prevent robots from abusing your OrchardCore website.
 

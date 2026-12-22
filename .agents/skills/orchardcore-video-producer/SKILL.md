@@ -119,7 +119,7 @@ and look at them: a recording, a slide with code, and a card.
   the user to upload it and to give you its id, then embed it in privacy mode under the introduction of the page:
 
   ```html
-  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/<id>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/<id>" title="<the title of the video>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   ```
 
   Introduce it with one sentence that says what it covers, without "new". Check the page by building the docs (`npm run build` in `src/docs-site`).

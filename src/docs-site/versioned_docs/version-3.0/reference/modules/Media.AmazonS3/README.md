@@ -7,9 +7,12 @@ page_authors:
   - "neglectedvalue"
   - "Goh Chun Lin"
   - "James Pretorius"
+features:
+  OrchardCore.Media.AmazonS3: Amazon Media Storage
+  OrchardCore.Media.AmazonS3.ImageSharpImageCache: Amazon Media ImageSharp Image Cache
 ---
 
-# Amazon S3 Media (`OrchardCore.Media.AmazonS3`)
+# Amazon S3 Media
 
 The Amazon S3 Media module enables support for storing assets in Amazon S3 Buckets.
 
@@ -19,7 +22,9 @@ For a scalable Orchard Core setup that is fully deployed on the AWS stack with E
 
 :::
 
-## Amazon S3 Media Storage (`OrchardCore.Media.AmazonS3`)
+## Amazon S3 Media Storage {#amazon-s3-media-storage-orchardcoremediaamazons3}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3`
 
 The feature replaces the default App_Data file-based media store with an Amazon Media Storage Provider.
 
@@ -246,7 +251,9 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Amazon Media ImageSharp Image Cache (`OrchardCore.Media.AmazonS3.ImageSharpImageCache`)
+## Amazon Media ImageSharp Image Cache {#amazon-media-imagesharp-image-cache-orchardcoremediaamazons3imagesharpimagecache}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3.ImageSharpImageCache`
 
 The feature replaces the default `PhysicalFileSystemCache` of ImageSharp that stores resized images in the `App_Data` folder with [`AWSS3StorageCache`](https://docs.sixlabors.com/articles/imagesharp.web/imagecaches.html#awss3storagecache) that stores them in Amazon S3 storage. Depending on your use case, this can provide the following advantages:
 

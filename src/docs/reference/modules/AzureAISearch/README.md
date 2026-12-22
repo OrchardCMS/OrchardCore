@@ -1,4 +1,10 @@
-# Azure AI Search (`OrchardCore.AzureAI`)
+---
+features:
+  OrchardCore.AzureAI: Azure AI Search
+  OrchardCore.Search.AzureAI: Azure AI Search (Obsolete)
+---
+
+# Azure AI Search
 
 The Azure AI Search module allows you to manage Azure AI Search indices.
 
@@ -27,7 +33,7 @@ Alternatively, you can configure the Azure Search AI service for all your tenant
 
 Then navigate to **Search → Indexes** to add an index.
 
-![image](images/management.gif)
+![Adding a search index in the admin](images/management.gif)
 
 ## Indexing custom data
 
@@ -373,14 +379,16 @@ It's recommended to use the `RebuildIndex` recipe step instead as the `azureai-i
 
 :::
 
-## Search Module (`OrchardCore.Search`)
+## Search Module {#search-module-orchardcoresearch}
+
+**Feature ID:** `OrchardCore.Search`
 
 When the Search module is enabled along with Azure AI Search, you'll be able to use run the frontend site search against your Azure AI Search indices.
 
 To configure the frontend site search settings, navigate to **Settings → Search → Site search**. Select the default index to use.
 
 ### Using the Search Feature to Perform Full-Text Search
-![image](images/frontend-search.gif)
+![Searching the site with the search feature](images/frontend-search.gif)
 
 ### Frontend Search Settings
-![image](images/settings.gif)
+![Changing the settings of the site search in the admin](images/settings.gif)

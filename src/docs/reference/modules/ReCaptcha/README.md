@@ -1,4 +1,10 @@
-# ReCaptcha (`OrchardCore.ReCaptcha`)
+---
+features:
+  OrchardCore.ReCaptcha: ReCaptcha
+  OrchardCore.ReCaptcha.Users: ReCaptcha Users
+---
+
+# ReCaptcha
 
 The OrchardCore.ReCaptcha module can be used to prevent robots from abusing your OrchardCore website.
 

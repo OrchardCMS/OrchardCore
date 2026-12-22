@@ -1,4 +1,10 @@
-# SMS (`OrchardCore.Sms`)
+---
+features:
+  OrchardCore.Sms: SMS
+  OrchardCore.Notifications.Sms: SMS Notifications
+---
+
+# SMS
 
 This module provides SMS settings configuration.
 
@@ -145,7 +151,9 @@ public class TestController
 
 When both the `SMS` and `Workflows` features are enabled at the same time, a new "Send SMS" workflow task will become available to allow you to send SMS message using workflow.
 
-## SMS Notification (`OrchardCore.Notifications.Sms`)
+## SMS Notification {#sms-notification-orchardcorenotificationssms}
+
+**Feature ID:** `OrchardCore.Notifications.Sms`
 
 This feature provides you a way to send user notifications using SMS based on user preferences. [Click here](../Notifications/README.md) to read more about notifications.
 

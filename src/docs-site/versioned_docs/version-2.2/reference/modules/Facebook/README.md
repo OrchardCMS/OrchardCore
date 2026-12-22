@@ -6,9 +6,14 @@ page_authors:
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
   - "Antoine Griffard"
+features:
+  OrchardCore.Facebook: Meta Core Components
+  OrchardCore.Facebook.Login: Meta Login
+  OrchardCore.Facebook.Widgets: Meta Social Plugins Widgets
+  OrchardCore.Facebook.Pixel: Meta Pixel
 ---
 
-# Facebook/Meta (`OrchardCore.Facebook`)
+# Facebook/Meta
 
 ## Facebook/Meta Module
 

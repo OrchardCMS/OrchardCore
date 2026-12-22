@@ -5,9 +5,11 @@ page_authors:
   - "Mike Alhayek"
   - "Hisham Bin Ateya"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.Https: HTTPS
 ---
 
-# HTTPS (`OrchardCore.Https`)
+# HTTPS
 
 The module will ensure HTTPS is used when accessing the website. You can force HTTPS on all pages, choose how HSTS is applied, and configure the HTTPS port.
 

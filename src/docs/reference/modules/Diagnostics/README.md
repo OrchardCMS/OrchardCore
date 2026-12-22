@@ -1,4 +1,9 @@
-# Diagnostics (`OrchardCore.Diagnostics`)
+---
+features:
+  OrchardCore.Diagnostics: Orchard Diagnostics
+---
+
+# Diagnostics
 
 ## Purpose
 

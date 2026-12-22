@@ -1,4 +1,12 @@
-# Tenants (`OrchardCore.Tenants`)
+---
+features:
+  OrchardCore.Tenants: Tenants
+  OrchardCore.Tenants.FileProvider: Static File Provider
+  OrchardCore.Tenants.Distributed: Distributed Tenants
+  OrchardCore.Tenants.FeatureProfiles: Tenant Feature Profiles
+---
+
+# Tenants
 
 The `Tenants` module allows you to manage tenants from the admin.
 
@@ -177,9 +185,9 @@ This is intended for shared-database providers that support table prefixes. The 
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aQAjTG2ma64" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aQAjTG2ma64" title="Tenant Feature Profiles - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2nKvyP6lRWM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2nKvyP6lRWM" title="Building an Orchard Core SaaS with multi-tenancy - Dojo Course 3 (17)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video compares the starter recipes you can choose from when you set up a site.
 

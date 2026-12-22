@@ -10,9 +10,13 @@ page_authors:
   - "Hisham Bin Ateya"
   - "Peter Davis"
   - "Brent"
+features:
+  OrchardCore.Search.Lucene: Lucene
+  OrchardCore.Search.Lucene.Worker: Lucene Worker
+  OrchardCore.Search.Lucene.ContentPicker: Lucene Content Picker
 ---
 
-# Lucene (`OrchardCore.Search.Lucene`)
+# Lucene
 
 The Lucene module allows you to manage Lucene indices.
 
@@ -88,7 +92,9 @@ Verbs: `POST` and `GET`
 | `query` | `{ "query": { "match_all": {} } }` | A JSON object representing the query. |
 | `parameters` | `{ size: 3}` | A JSON object representing the parameters of the query. |
 
-## Lucene Worker (`OrchardCore.Search.Lucene.Worker`)
+## Lucene Worker {#lucene-worker-orchardcoresearchluceneworker}
+
+**Feature ID:** `OrchardCore.Search.Lucene.Worker`
 
 This feature creates a background task that will keep the local file system index synchronized with
 other instances that could have their own local index.  
@@ -341,6 +347,6 @@ Starting from OC version 1.5 the Lucene module will automatically map text field
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9EgZ_J1npw4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9EgZ_J1npw4" title="Spatial Search - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6jJH9ntqi_A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6jJH9ntqi_A" title="Searching and indexing Orchard Core content items - Dojo Course 3 (11)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

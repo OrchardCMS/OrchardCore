@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Arkadiusz Wójcik"
+features:
+  OrchardCore.UrlRewriting: URL Rewriting
 ---
 
-# URL Rewriting (`OrchardCore.UrlRewriting`)
+# URL Rewriting
 
 The URL Rewriting feature allows you to configure URL rewrites and redirects for incoming HTTP requests, significantly improving your site's SEO and user experience. This feature enables you to control how URLs are presented to both users and search engines.
 

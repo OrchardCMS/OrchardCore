@@ -11,9 +11,14 @@ page_authors:
   - "Dean Marcussen"
   - "Niraj Soni"
   - "Antoine Griffard"
+features:
+  OrchardCore.Tenants: Tenants
+  OrchardCore.Tenants.FileProvider: Static File Provider
+  OrchardCore.Tenants.Distributed: Distributed Tenants
+  OrchardCore.Tenants.FeatureProfiles: Tenant Feature Profiles
 ---
 
-# Tenants (`OrchardCore.Tenants`)
+# Tenants
 
 The `Tenants` module allows to manage tenants from the admin.
 
@@ -159,6 +164,6 @@ Tenant Removal can be allowed from any configuration source (e.g. `appsettings.j
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aQAjTG2ma64" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/aQAjTG2ma64" title="Tenant Feature Profiles - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2nKvyP6lRWM" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2nKvyP6lRWM" title="Building an Orchard Core SaaS with multi-tenancy - Dojo Course 3 (17)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

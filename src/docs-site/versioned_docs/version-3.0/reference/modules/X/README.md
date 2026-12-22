@@ -5,9 +5,12 @@ page_authors:
   - "Mike Alhayek"
   - "Hisham Bin Ateya"
   - "James Pretorius"
+features:
+  OrchardCore.Twitter: X (Twitter) Integration
+  OrchardCore.Twitter.Signin: Sign in with X (Twitter)
 ---
 
-# X (Twitter) (`OrchardCore.Twitter`)
+# X (Twitter)
 
 This module adds Twitter for Websites features to OrchardCore.
 

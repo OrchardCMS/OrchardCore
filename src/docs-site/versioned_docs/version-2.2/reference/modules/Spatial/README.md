@@ -6,9 +6,11 @@ page_authors:
   - "Jasmin Savard"
   - "Antoine Griffard"
   - "Peter Davis"
+features:
+  OrchardCore.Spatial: Spatial
 ---
 
-# Spatial (OrchardCore.Spatial)
+# Spatial
 
 This modules provides a **GeoPointField** which can be used to give a geographic position to content.
 

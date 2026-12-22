@@ -1,4 +1,11 @@
-# Google (`OrchardCore.Google`)
+---
+features:
+  OrchardCore.Google.GoogleAuthentication: Google Authentication
+  OrchardCore.Google.Analytics: Google Analytics
+  OrchardCore.Google.TagManager: Google Tag Manager
+---
+
+# Google
 
 This module adds Google features to OrchardCore.
 

@@ -7,9 +7,11 @@ page_authors:
   - "Brian Roskamp"
   - "jeff-techstension"
   - "James Pretorius"
+packages:
+  - OrchardCore.DisplayManagement
 ---
 
-# OrchardCore.DisplayManagement
+# Placement
 
 This article is about Display management and placement files.
 
@@ -630,8 +632,8 @@ Set location per display type:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/h0lZMQkUApo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/h0lZMQkUApo" title="Tabs, Cards, and Columns for the Admin - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/YR8QzyAEgo4" title="Configuring part and field shape display with Placement in Orchard Core - Dojo Course 3 (25)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pGLggL_T9jc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/pGLggL_T9jc" title="Filters and injecting shapes into the Orchard Core layout - Dojo Course 3 (33)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

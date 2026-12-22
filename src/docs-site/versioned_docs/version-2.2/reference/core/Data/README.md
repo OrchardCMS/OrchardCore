@@ -9,9 +9,11 @@ page_authors:
   - "Sébastien Ros"
   - "Dean Marcussen"
   - "Zoltán Lehóczky"
+packages:
+  - OrchardCore.Data
 ---
 
-# Data (`OrchardCore.Data`)
+# Data
 
 ## Configuring Databases
 

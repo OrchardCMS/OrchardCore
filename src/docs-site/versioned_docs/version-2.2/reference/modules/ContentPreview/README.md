@@ -5,9 +5,11 @@ page_authors:
   - "Gábor Pór"
   - "Zoltán Lehóczky"
   - "Antoine Griffard"
+features:
+  OrchardCore.ContentPreview: Content Preview
 ---
 
-# Content Preview (`OrchardCore.ContentPreview`)
+# Content Preview
 
 Content preview allows you to display the result that will be rendered on the frontend in a separate window, while you are editing a content item in the admin.
 
@@ -24,4 +26,4 @@ Released under the MIT license
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="Orchard Core's content model: content types, parts, and fields - Dojo Course 3 (03)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

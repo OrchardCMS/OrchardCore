@@ -6,9 +6,11 @@ page_authors:
   - "Antoine Griffard"
   - "Dean Marcussen"
   - "Eli Gassert"
+features:
+  OrchardCore.Markdown: Markdown
 ---
 
-# Markdown (`OrchardCore.Markdown`)
+# Markdown
 
 ## Theming
 

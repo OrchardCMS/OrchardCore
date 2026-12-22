@@ -1,17 +1,20 @@
 // @ts-check
 import fs from 'node:fs';
 import path from 'node:path';
-import {themes as prismThemes} from 'prism-react-renderer';
 import {DOCS_DIR, SITE_DIR, listFiles, locate} from './plugins/docs-files.mjs';
 import {readHistory} from './plugins/git-authors.mjs';
+import rehypeAccessibility from './plugins/rehype-accessibility.mjs';
 import rehypeContributors from './plugins/rehype-contributors.mjs';
+import remarkFeatures from './plugins/remark-features.mjs';
 import remarkHeadingIds from './plugins/remark-heading-ids.mjs';
 import remarkManuals from './plugins/remark-manuals.mjs';
 import remarkTabs from './plugins/remark-tabs.mjs';
+import * as prismThemes from './src/prism-themes.mjs';
 import {DOCS_BASE, aliasesOfUrl, foldersOf, movedPages, pathOf, releases, versionOptions} from './versions.config.mjs';
 
 const ASSETS = /\.(ai|gif|html|jpe?g|pdf|png|stl|svg|ttf|txt|webp|yml|3mf)$/i;
 const REPOSITORY = 'https://github.com/OrchardCMS/OrchardCore';
+const GALLERY = 'https://gallery.orchardcore.net/';
 
 // DOCS_VERSIONS=current builds the current docs only, which is much faster while writing. `npm start` does it by default.
 const isServing = process.argv.includes('start');
@@ -103,6 +106,8 @@ const config = {
     },
   ],
 
+  clientModules: ['./src/client/menus.js'],
+
   themes: [
     [
       '@easyops-cn/docusaurus-search-local',
@@ -183,8 +188,8 @@ const config = {
           versions: Object.fromEntries(Object.entries(versionOptions).filter(([version]) => versions.includes(version))),
           editUrl: ({version, docPath, versionDocsDirPath}) =>
             version === 'current' ? `${REPOSITORY}/edit/main/src/docs/${docPath}` : `${REPOSITORY}/edit/main/src/docs-site/${versionDocsDirPath}/${docPath}`,
-          beforeDefaultRemarkPlugins: [remarkTabs, remarkHeadingIds, remarkManuals],
-          rehypePlugins: [rehypeContributors],
+          beforeDefaultRemarkPlugins: [remarkTabs, remarkHeadingIds, remarkManuals, remarkFeatures],
+          rehypePlugins: [rehypeContributors, rehypeAccessibility],
         },
         blog: false,
         pages: false,
@@ -228,6 +233,7 @@ const config = {
         items: [
           {type: 'docSidebar', sidebarId: 'userManual', label: 'User Manual', position: 'left'},
           {type: 'docSidebar', sidebarId: 'technicalManual', label: 'Technical Manual', position: 'left'},
+          {href: GALLERY, label: 'Gallery', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right', dropdownActiveClassDisabled: true},
           {type: 'search', position: 'right'},
           {href: REPOSITORY, position: 'right', className: 'oc-navbar-github', 'aria-label': 'Orchard Core on GitHub'},
@@ -254,6 +260,14 @@ const config = {
             ],
           },
           {
+            title: 'Orchard Core',
+            items: [
+              {label: 'Website', href: 'https://orchardcore.net/'},
+              {label: 'Gallery', href: GALLERY},
+              {label: 'Showcase', href: 'https://showorchard.com/'},
+            ],
+          },
+          {
             title: 'Contributing',
             items: [
               {label: 'Contribute to Orchard Core', to: `/${latest}/contributing/`},
@@ -264,7 +278,6 @@ const config = {
           {
             title: 'Community',
             items: [
-              {label: 'orchardcore.net', href: 'https://orchardcore.net'},
               {label: 'GitHub', href: REPOSITORY},
               {label: 'Discord', href: 'https://orchardcore.net/discord'},
               {label: 'YouTube', href: 'https://www.youtube.com/@OrchardCore'},
@@ -276,8 +289,8 @@ const config = {
         copyright: 'Orchard Core is a project of the .NET Foundation.',
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.oneDark,
+        theme: prismThemes.light,
+        darkTheme: prismThemes.dark,
         additionalLanguages: ['bash', 'batch', 'csharp', 'cshtml', 'docker', 'json', 'less', 'liquid', 'markup-templating', 'powershell', 'sql'],
       },
     }),

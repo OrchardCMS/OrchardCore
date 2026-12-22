@@ -1,4 +1,9 @@
-# Data Protection (Azure Storage) (`OrchardCore.DataProtection.Azure`)
+---
+features:
+  OrchardCore.DataProtection.Azure: Distributed Data Protection (Azure Storage)
+---
+
+# Data Protection (Azure Storage)
 
 ## Purpose
 

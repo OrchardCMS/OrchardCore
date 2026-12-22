@@ -1,4 +1,9 @@
-# Rate Limits (`OrchardCore.RateLimits`)
+---
+features:
+  OrchardCore.RateLimits: Rate Limits
+---
+
+# Rate Limits
 
 The Rate Limits module centralizes ASP.NET Core request rate limiting for Orchard Core tenants.
 

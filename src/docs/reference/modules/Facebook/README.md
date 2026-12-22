@@ -1,4 +1,12 @@
-# Facebook/Meta (`OrchardCore.Facebook`)
+---
+features:
+  OrchardCore.Facebook: Meta Core Components
+  OrchardCore.Facebook.Login: Meta Login
+  OrchardCore.Facebook.Widgets: Meta Social Plugins Widgets
+  OrchardCore.Facebook.Pixel: Meta Pixel
+---
+
+# Facebook/Meta
 
 ## Facebook/Meta Module
 

@@ -4,9 +4,11 @@ last_update:
 page_authors:
   - "Hisham Bin Ateya"
   - "Sébastien Ros"
+features:
+  OrchardCore.DataLocalization: Data Localization
 ---
 
-# Data Localization (`OrchardCore.DataLocalization`)
+# Data Localization
 
 This module provides a database-backed localization system for translating dynamic content that cannot be handled by static PO files, such as:
 

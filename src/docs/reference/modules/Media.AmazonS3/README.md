@@ -1,4 +1,11 @@
-# Amazon S3 Media (`OrchardCore.Media.AmazonS3`)
+---
+features:
+  OrchardCore.Media.AmazonS3: Amazon Media Storage
+  OrchardCore.Media.AmazonS3.ImageCache: Amazon Media Image Cache
+  OrchardCore.Media.AmazonS3.ImageSharpImageCache: Amazon Media Image Cache (Obsolete)
+---
+
+# Amazon S3 Media
 
 The Amazon S3 Media module enables support for storing assets in Amazon S3 Buckets.
 
@@ -8,7 +15,9 @@ For a scalable Orchard Core setup that is fully deployed on the AWS stack with E
 
 :::
 
-## Amazon S3 Media Storage (`OrchardCore.Media.AmazonS3`)
+## Amazon S3 Media Storage {#amazon-s3-media-storage-orchardcoremediaamazons3}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3`
 
 The feature replaces the default App_Data file-based media store with an Amazon Media Storage Provider.
 
@@ -245,7 +254,9 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Amazon Media Image Cache (`OrchardCore.Media.AmazonS3.ImageCache`)
+## Amazon Media Image Cache {#amazon-media-image-cache-orchardcoremediaamazons3imagecache}
+
+**Feature ID:** `OrchardCore.Media.AmazonS3.ImageCache`
 
 The feature replaces the default local filesystem cache that stores resized images in the `App_Data` folder with an Amazon S3 cache. Depending on your use case, this can provide the following advantages:
 

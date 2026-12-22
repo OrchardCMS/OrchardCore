@@ -1,4 +1,9 @@
-# Reverse Proxy (`OrchardCore.ReverseProxy`)
+---
+features:
+  OrchardCore.ReverseProxy: Reverse Proxy Configuration
+---
+
+# Reverse Proxy
 
 Enables configuration of hosting scenarios with a reverse proxy, like which HTTP headers to forward.
 

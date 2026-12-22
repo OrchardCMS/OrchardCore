@@ -6,9 +6,11 @@ page_authors:
   - "Zoltán Lehóczky"
   - "Dean Marcussen"
   - "Antoine Griffard"
+features:
+  OrchardCore.HealthChecks: Health Checks
 ---
 
-# Health Checks (`OrchardCore.HealthChecks`)
+# Health Checks
 
 This module enables the health checks feature from ASP.NET Core.
 

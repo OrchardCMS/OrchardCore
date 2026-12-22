@@ -8,9 +8,13 @@ page_authors:
   - "Gábor Pór"
   - "Jean-Thierry Kéchichian"
   - "Jean-Philippe Tissot"
+features:
+  OrchardCore.ContentLocalization: Content Localization
+  OrchardCore.ContentLocalization.ContentCulturePicker: Content Culture Picker
+  OrchardCore.ContentLocalization.Sitemaps: Localized Content Item Sitemaps
 ---
 
-# ContentLocalization (`OrchardCore.ContentLocalization`)
+# Content Localization
 
 This module allows you to localize your content items.
 
@@ -18,7 +22,9 @@ This module allows you to localize your content items.
 
 Attach this part to a content type to manage multiple localized versions of a content item.
 
-## ContentCulturePicker (`OrchardCore.ContentLocalization.ContentCulturePicker`)
+## ContentCulturePicker {#contentculturepicker-orchardcorecontentlocalizationcontentculturepicker}
+
+**Feature ID:** `OrchardCore.ContentLocalization.ContentCulturePicker`
 
 ## ContentCulturePicker Feature
 
@@ -141,4 +147,4 @@ The following configuration is used by default and can be customized:
 
 ## Video
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

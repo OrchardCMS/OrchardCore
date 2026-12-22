@@ -7,9 +7,11 @@ page_authors:
   - "Mike Alhayek"
   - "Brent"
   - "Sipke Schoorstra"
+features:
+  OrchardCore.Apis.GraphQL: GraphQL
 ---
 
-# GraphQL (OrchardCore.GraphQL)
+# GraphQL
 
 ## GraphQL
 

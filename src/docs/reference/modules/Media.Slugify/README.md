@@ -1,4 +1,9 @@
-# Media Slugify (`OrchardCore.Media.Slugify`)
+---
+features:
+  OrchardCore.Media.Slugify: Media Slugify
+---
+
+# Media Slugify
 
 The Media Slugify feature enables _slugifying_ assets in the Media Library.
 

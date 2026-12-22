@@ -1,4 +1,10 @@
-# X (Twitter) (`OrchardCore.Twitter`)
+---
+features:
+  OrchardCore.Twitter: X (Twitter) Integration
+  OrchardCore.Twitter.Signin: Sign in with X (Twitter)
+---
+
+# X (Twitter)
 
 This module adds Twitter for Websites features to OrchardCore.
 

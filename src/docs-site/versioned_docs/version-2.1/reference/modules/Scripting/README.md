@@ -11,9 +11,11 @@ page_authors:
   - "Dean Marcussen"
   - "BSH"
   - "Jean-Philippe Tissot"
+features:
+  OrchardCore.Scripting: Scripting
 ---
 
-# Scripting (`OrchardCore.Scripting`)
+# Scripting
 
 ## Purpose
 
@@ -68,7 +70,9 @@ The File scripting engine provides methods to read file contents.
 | `text` | `file:text('../wwwroot/template.html')` | Returns the content of a text file. |
 | `base64` | `file:base64('../wwwroot/image.jpg')` | Returns the base64 encoded content of a file. |
 
-## JavaScript `OrchardCore.Scripting.JavaScript`
+## JavaScript {#javascript-orchardcorescriptingjavascript}
+
+**NuGet package:** `OrchardCore.Scripting.JavaScript`
 
 The JavaScript scripting module implements a `IScriptingEngine` that uses [Esprima.NET](https://github.com/sebastienros/esprima-dotnet) to evaluate scripts.
 
@@ -86,7 +90,9 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `html(String): String` | Decodes the specified string from HTML encoding. |
 | `gzip(String): String` | Decodes the specified string from gzip/base64 encoding. Use <http://www.txtwizard.net/compression> to gzip your strings. |
 
-#### Content (`OrchardCore.Contents`)
+#### Content {#content-orchardcorecontents}
+
+**Feature ID:** `OrchardCore.Contents`
 
 | Function | Description
 | -------- | ----------- |
@@ -96,7 +102,9 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `deleteContentItem(contentItem: IContent)`| Deletes an existing content item |
 | `getUrlPrefix(path: String): String`| Prefixes the path with the Tenant prefix (if specified) |
 
-#### Layers (`OrchardCore.Layers`)
+#### Layers {#layers-orchardcorelayers}
+
+**Feature ID:** `OrchardCore.Layers`
 
 | Function | Description
 | -------- | ----------- |
@@ -106,13 +114,17 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `url(url: String): Boolean` | Returns true if the current url matches the provided url. Add a `*` to the end of the url parameter to match any url that start with  |
 | `culture(name: String): Boolean` | Returns true if the current culture name or the current culture's parent name matches the `name` argument |
 
-#### Queries (`OrchardCore.Queries`)
+#### Queries {#queries-orchardcorequeries}
+
+**Feature ID:** `OrchardCore.Queries`
 
 | Function | Description
 | -------- | ----------- |
 | `executeQuery(name: String, parameters: Dictionary<string,object>): IEnumerable<object>` | Returns the result of the query. |
 
-#### HTTP (`OrchardCore.Workflows.Http`)
+#### HTTP {#http-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 | Function | Description
 | -------- | ----------- |
@@ -124,7 +136,9 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `requestForm(name: String): String \| Array` | Returns the value(s) of the form field name passed in as an argument. |
 | `deserializeRequestData(): Dictionary<string, object>` | Deserializes the request data as a Dictionary<string, object> for requests that send JSON or form data. Replaces deprecated queryStringAsJson and requestFormAsJson methods |
 
-#### Recipes (`OrchardCore.Recipes`)
+#### Recipes {#recipes-orchardcorerecipes}
+
+**Feature ID:** `OrchardCore.Recipes`
 
 | Function | Description
 | -------- | ----------- |
@@ -132,7 +146,9 @@ Here is a list of javascript methods provided by Orchard Modules.
 | `parameters()` | Retrieves the parameters specified during the setup. Ex: `"Owner": "[js: parameters('AdminUserId')]"` See the available [Setup Recipe parameters](../Setup/README.md#recipe-parameters) |
 | `configuration(key: String, defaultValue: String)` | Retrieves the specified configuration setting by its key, optionally providing a default. Ex: `[js: configuration('OrchardCore_Admin:AdminUrlPrefix', 'Admin')]` See [IShellConfiguration](../../core/Configuration/README.md) |
 
-#### Workflows (`OrchardCore.Workflows.Http`)
+#### Workflows {#workflows-orchardcoreworkflowshttp}
+
+**Feature ID:** `OrchardCore.Workflows.Http`
 
 The following JavaScript functions are available by default to any workflow activity that supports script expressions:
 

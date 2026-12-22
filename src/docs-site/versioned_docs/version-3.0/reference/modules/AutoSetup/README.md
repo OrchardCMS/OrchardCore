@@ -11,9 +11,11 @@ page_authors:
   - "Mike Alhayek"
   - "Sára El-Saig"
   - "Zoltán Lehóczky"
+features:
+  OrchardCore.AutoSetup: Auto Setup
 ---
 
-# Auto Setup (`OrchardCore.AutoSetup`)
+# Auto Setup
 
 The auto-setup module allows to automatically install the application/tenants on the first request.
 

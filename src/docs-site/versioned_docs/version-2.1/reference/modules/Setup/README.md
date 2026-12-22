@@ -11,9 +11,11 @@ page_authors:
   - "Jasmin Savard"
   - "Sipke Schoorstra"
   - "Dario Alvarez"
+features:
+  OrchardCore.Setup: Setup
 ---
 
-# Setup (`OrchardCore.Setup`)
+# Setup
 
 When you begin with an empty site, a start screen allows you to setup the different parameters as the Title, the selected database, or the recipe that will be used to generate the site. This is done by the Setup module.
 
@@ -134,6 +136,6 @@ Please refer to separate sections for additional information on setup:
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/usjGbjwbmNo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/usjGbjwbmNo" title="Culture picker on the Setup page - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cQJeS21wZHw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cQJeS21wZHw" title="Setting up your first Orchard Core website - Dojo Course 3 (02)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,8 +1,17 @@
-# Azure Media (`OrchardCore.Media.Azure`)
+---
+features:
+  OrchardCore.Media.Azure.Storage: Azure Media Storage
+  OrchardCore.Media.Azure.ImageCache: Azure Media Image Cache
+  OrchardCore.Media.Azure.ImageSharpImageCache: Azure Media Image Cache (Obsolete)
+---
+
+# Azure Media
 
 The Azure Media module enables support for storing assets in Microsoft Azure Blob Storage.
 
-## Azure Media Storage (`OrchardCore.Media.Azure.Storage`)
+## Azure Media Storage {#azure-media-storage-orchardcoremediaazurestorage}
+
+**Feature ID:** `OrchardCore.Media.Azure.Storage`
 
 The feature replaces the default `App_Data` file based media store with an Azure Media Storage Provider.
 
@@ -157,7 +166,9 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Azure Media Image Cache (`OrchardCore.Media.Azure.ImageCache`)
+## Azure Media Image Cache {#azure-media-image-cache-orchardcoremediaazureimagecache}
+
+**Feature ID:** `OrchardCore.Media.Azure.ImageCache`
 
 The feature replaces the default local filesystem cache that stores resized images in the `App_Data` folder with an Azure Blob Storage cache. Depending on your use case, this can provide the following advantages:
 

@@ -1,4 +1,9 @@
-# Dynamic Cache (`OrchardCore.DynamicCache`)
+---
+features:
+  OrchardCore.DynamicCache: Dynamic Cache
+---
+
+# Dynamic Cache
 
 ## Purpose
 
@@ -251,7 +256,7 @@ There are four options that can be configured for Dynamic Cache in the `General 
 
 ## Videos
 
-<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Fx2e-Sy9FF8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Fx2e-Sy9FF8" title="Increasing performance with caching in Orchard Core - Dojo Course 3 (39)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 This video caches parts of a page with the dynamic cache.
 
