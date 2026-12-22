@@ -52,6 +52,7 @@ public sealed class Startup : StartupBase
         services.AddNavigationProvider<AdminMenu>();
         services.AddScoped<IContentDefinitionService, ContentDefinitionService>();
         services.AddScoped<IStereotypeService, StereotypeService>();
+        services.ConfigureOptions<ContentTypesCookieOptionsSetup>();
 
         // Build the rows of the content types and content parts admin lists.
         services.AddDisplayDriver<ContentTypeEntry, ContentTypeEntryDisplayDriver>();

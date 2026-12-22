@@ -866,6 +866,26 @@ msgctxt "OrchardCore.ContentTypes.Views.ContentTypeSettingsBehavior.Edit"
 msgid "Versionable"
 msgstr ""
 
+#: Views/ContentTypesGroupHeader.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypesGroupHeader"
+msgid "Uncategorized"
+msgstr ""
+
+#: Views/ContentTypesListGrouping.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypesListGrouping"
+msgid "Category"
+msgstr ""
+
+#: Views/ContentTypesListGrouping.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypesListGrouping"
+msgid "Group by"
+msgstr ""
+
+#: Views/ContentTypesListGrouping.cshtml
+msgctxt "OrchardCore.ContentTypes.Views.ContentTypesListGrouping"
+msgid "None"
+msgstr ""
+
 #: Views/CreatePartGeneral.Edit.cshtml
 msgctxt "OrchardCore.ContentTypes.Views.CreatePartGeneral.Edit"
 msgid "Use no spaces or special characters. For example, \"MyCustomPart\"."

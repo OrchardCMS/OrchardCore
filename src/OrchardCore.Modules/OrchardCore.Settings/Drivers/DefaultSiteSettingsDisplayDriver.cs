@@ -90,7 +90,6 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         site.PageTitleFormat = model.PageTitleFormat;
         site.TimeZoneId = model.TimeZone;
         site.PageSize = model.PageSize.Value;
-        site.ShowContentTypesGrouping = model.ShowContentTypesGrouping;
         site.AllowPageSizeSelection = model.AllowPageSizeSelection;
         site.UseCdn = model.UseCdn;
         site.ResourceDebugMode = model.ResourceDebugMode;
@@ -157,7 +156,6 @@ public sealed class DefaultSiteSettingsDisplayDriver : DisplayDriver<ISite>
         model.BaseUrl = site.BaseUrl;
         model.TimeZone = site.TimeZoneId;
         model.PageSize = site.PageSize;
-        model.ShowContentTypesGrouping = site.ShowContentTypesGrouping;
         model.AllowPageSizeSelection = site.AllowPageSizeSelection;
         model.PageSizeOptions = site.PageSizeOptions is { Length: > 0 }
             ? string.Join(", ", site.PageSizeOptions)

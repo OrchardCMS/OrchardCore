@@ -27,6 +27,8 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 Open **Design → Content definition → Content types**. Each row shows the type's display name, its technical name and, when it has one, its stereotype and description. Type in the **Search** box to narrow the list as you type.
 
+To see the types by category, open **Group by** above the list and choose **Category**. The types without a category are listed last, under **Uncategorized**. Choose **None** to go back to a single list. The choice only applies to you, and is remembered by your browser. A type's category is one of its [settings](#change-a-content-types-settings).
+
 Each row has these buttons:
 
 - **Create New ...**: creates a content item of that type. Shown only when the type is **Creatable**.
@@ -65,7 +67,7 @@ Open **Design → Content definition → Content types** and click **Edit** on t
 | **Versionable** | The site keeps the earlier versions of a content item when it is published again. The [audit trail](audit-trail.md) uses these versions to compare and restore. |
 | **Securable** | The type gets its own permissions in the role editor (for example *Publish or unpublish Event for others*), so you can let a role edit one type but not another. See [Roles](../users/roles.md). |
 | **Stereotype** | Optional. Gives the type a special role. Pick one from the list or type it: **Widget** (a block placed in zones or inside a [flow](flows-and-bags.md)), **Menu item**, **Custom settings**, **Custom user settings**, **DashboardWidget**. Leave it empty for ordinary content. It must start with a letter and contain only letters and digits. For some stereotypes, such as **Custom settings**, some of the boxes above are hidden after you save. |
-| **Category** | Optional. Groups types in content type pickers, for example *Layout* or *Media*. |
+| **Category** | Optional. Groups types in content type pickers, and in the list of content types when you group it by category, for example *Layout* or *Media*. |
 | **Thumbnail** | Optional. The path of a small picture shown for the type in content type pickers. |
 | **Full-text** | Decides which text of the content items is used for free-text searches: the display text, the body parts, and an optional Liquid template. See [Site search](../search/site-search.md). |
 

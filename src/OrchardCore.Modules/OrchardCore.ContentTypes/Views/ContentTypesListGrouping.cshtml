@@ -1,0 +1,17 @@
+@*
+    The selector grouping the content types by category, rendered at the end of the toolbar of the content types admin list.
+
+    Properties:
+        GroupByCategory  Whether the content types are grouped by category.
+*@
+@{
+    bool groupByCategory = Model.GroupByCategory;
+}
+
+<div class="dropdown content-types-grouping">
+    <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">@T["Group by"]</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li><a class="dropdown-item @(groupByCategory ? null : "active")" href="@Url.Action("List", new { groupByCategory = false })" aria-current="@(groupByCategory ? null : "true")">@T["None"]</a></li>
+        <li><a class="dropdown-item @(groupByCategory ? "active" : null)" href="@Url.Action("List", new { groupByCategory = true })" aria-current="@(groupByCategory ? "true" : null)">@T["Category"]</a></li>
+    </ul>
+</div>

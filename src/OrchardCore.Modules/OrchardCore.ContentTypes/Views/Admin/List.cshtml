@@ -1,6 +1,9 @@
 @using OrchardCore.Admin.Models
 @using OrchardCore.Admin
 @model ListContentTypesViewModel
+@{
+    var isGrouped = Model.Groups.Count > 0;
+}
 
 <zone Name="Title">
     <breadcrumb name="ContentTypes" title="@Localize(CommonLocalizationSources.ContentTypes)" />
@@ -23,17 +26,38 @@
         </div>
     </div>
 
-    @* The rows are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
-    <admin-list name="ContentTypes" context="Model.List"
-                show-select-all="false"
-                empty-message="@T["<strong>Nothing here!</strong> There are no content types for the moment."]">
-        <admin-list-list item-css-class="list-group-item" />
-        <admin-list-grid>
-            <admin-list-column name="DisplayName" position="10" title="@T["Display name"]" />
-            <admin-list-column name="TechnicalName" position="20" title="@T["Technical name"]" width="auto" />
-            <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
-        </admin-list-grid>
-    </admin-list>
+    @if (isGrouped)
+    {
+        @* The strip above the lists has the markup of the toolbar of an admin list, so it takes the same colors. *@
+        <div class="list-group admin-list admin-list-list mb-3">
+            <div class="list-group-item text-bg-theme">
+                <div class="admin-list-toolbar-strip d-flex flex-wrap align-items-center gap-2">
+                    <div class="admin-list-toolbar-content">
+                        @await DisplayAsync(Model.Toolbar)
+                    </div>
+                    @await DisplayAsync(Model.LayoutSelector)
+                </div>
+            </div>
+        </div>
+    }
+
+    @* The rows are rendered by the AdminList shape using the configured layout (List, Grid, ...), in one list, or in one
+       list per category, which the search hides when none of its rows match. *@
+    @foreach (var list in isGrouped ? Model.Groups : [Model.List])
+    {
+        <div class="@(isGrouped ? "list-management-group mb-3" : null)">
+            <admin-list name="ContentTypes" context="list"
+                        show-select-all="false"
+                        empty-message="@T["<strong>Nothing here!</strong> There are no content types for the moment."]">
+                <admin-list-list item-css-class="list-group-item" />
+                <admin-list-grid>
+                    <admin-list-column name="DisplayName" position="10" title="@T["Display name"]" />
+                    <admin-list-column name="TechnicalName" position="20" title="@T["Technical name"]" width="auto" />
+                    <admin-list-column type="Actions" title="@Localize(CommonLocalizationSources.Actions)" />
+                </admin-list-grid>
+            </admin-list>
+        </div>
+    }
 
     <div id="list-alert" class="alert alert-info my-3 d-none text-center" role="alert">
         @T["Your search returned no results."]
