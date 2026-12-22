@@ -18,6 +18,8 @@ namespace OrchardCore.Tests.Apis.Lucene;
 
 public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentHandlerFixture>
 {
+    private const string DisplayTextFieldName = ContentIndexingConstants.DisplayTextKey + ContentIndexingConstants.KeywordKey;
+
     private readonly IndexingContentHandlerFixture _fixture;
 
     public IndexingContentHandlerTests(IndexingContentHandlerFixture fixture)
@@ -253,6 +255,50 @@ public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentH
         await AssertIndexedAsync(published.ContentItemId, published.ContentItemVersionId, published.ContentItemVersionId);
     }
 
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, true)]
+    [InlineData(true, true, true)]
+    [InlineData(true, true, false)]
+    public async Task Import_ExistingVersion_IndexesImportedData(bool withDraft, bool importDraft, bool importAsPublished)
+    {
+        var published = await CreateArticleAsync(VersionOptions.Published);
+        var draft = withDraft ? await SaveDraftAsync(published.ContentItemId) : null;
+        var imported = importDraft ? draft : published;
+
+        await ImportAsync(imported, "Imported", importAsPublished);
+
+        await AssertIndexedAsync(
+            published.ContentItemId,
+            importAsPublished ? imported.ContentItemVersionId : published.ContentItemVersionId,
+            imported.ContentItemVersionId);
+
+        Assert.Equal(
+            [importAsPublished ? "Imported" : "Article"],
+            await GetIndexedValuesAsync(IndexingContentHandlerFixture.PublishedIndexName, DisplayTextFieldName, published.ContentItemId));
+
+        Assert.Equal(
+            ["Imported"],
+            await GetIndexedValuesAsync(IndexingContentHandlerFixture.LatestIndexName, DisplayTextFieldName, published.ContentItemId));
+    }
+
+    [Fact]
+    public async Task Import_ExistingVersionWithDraftMissedByIndex_IsCaughtUp()
+    {
+        var published = await CreateArticleAsync(VersionOptions.Published);
+        var draft = await SaveDraftAsync(published.ContentItemId);
+
+        await CatchUpLatestIndexAsync();
+        await ImportAsync(published, "Imported", published: true);
+        await SetLatestVersionAsync(draft);
+
+        await AssertIndexedAsync(published.ContentItemId, published.ContentItemVersionId, draft.ContentItemVersionId);
+
+        await CatchUpLatestIndexAsync();
+
+        await AssertIndexedAsync(published.ContentItemId, published.ContentItemVersionId, published.ContentItemVersionId);
+    }
+
     private Task UsingContentManagerAsync(Func<IContentManager, Task> execute)
         => _fixture.Context.UsingTenantScopeAsync(scope => execute(scope.ServiceProvider.GetRequiredService<IContentManager>()));
 
@@ -300,6 +346,17 @@ public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentH
         return contentItem;
     }
 
+    // Imports a version that exists, with another display text, like a deployment plan or a recipe.
+    private Task ImportAsync(ContentItem contentItem, string displayText, bool published)
+    {
+        var imported = JObject.FromObject(contentItem);
+        imported[nameof(ContentItem.DisplayText)] = displayText;
+        imported[nameof(ContentItem.Published)] = published;
+        imported[nameof(ContentItem.Latest)] = true;
+
+        return UsingContentManagerAsync(contentManager => contentManager.ImportAsync([imported.ToObject<ContentItem>()]));
+    }
+
     // The indexes are updated at the end of the scope that changes a content item. Setting the previous version again gives
     // the index of another server, which missed the change.
     private Task SetLatestVersionAsync(ContentItem contentItem)
@@ -327,9 +384,12 @@ public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentH
         Assert.Equal((publishedVersionId, latestVersionId), (publishedVersionIds.SingleOrDefault(), latestVersionIds.SingleOrDefault()));
     }
 
-    private async Task<string[]> GetIndexedVersionIdsAsync(string indexName, params string[] contentItemIds)
+    private Task<string[]> GetIndexedVersionIdsAsync(string indexName, params string[] contentItemIds)
+        => GetIndexedValuesAsync(indexName, ContentIndexingConstants.ContentItemVersionIdKey, contentItemIds);
+
+    private async Task<string[]> GetIndexedValuesAsync(string indexName, string fieldName, params string[] contentItemIds)
     {
-        string[] versionIds = [];
+        string[] values = [];
 
         await _fixture.Context.UsingTenantScopeAsync(async scope =>
         {
@@ -338,9 +398,9 @@ public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentH
 
             await scope.ServiceProvider.GetRequiredService<ILuceneIndexStore>().SearchAsync(indexProfile, searcher =>
             {
-                versionIds = contentItemIds
+                values = contentItemIds
                     .SelectMany(id => searcher.Search(new TermQuery(new Term(keyFieldName, id)), 10).ScoreDocs)
-                    .Select(x => searcher.Doc(x.Doc).Get(ContentIndexingConstants.ContentItemVersionIdKey))
+                    .Select(x => searcher.Doc(x.Doc).Get(fieldName))
                     .Order()
                     .ToArray();
 
@@ -348,7 +408,7 @@ public sealed class IndexingContentHandlerTests : IClassFixture<IndexingContentH
             });
         });
 
-        return versionIds;
+        return values;
     }
 
     private static async Task<IndexProfile> GetIndexProfileAsync(ShellScope scope, string indexName)

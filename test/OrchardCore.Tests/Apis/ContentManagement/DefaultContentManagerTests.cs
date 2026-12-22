@@ -3,6 +3,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Tests.Apis.Context;
+using YesSql.Services;
 using ISession = YesSql.ISession;
 
 namespace OrchardCore.Tests.Apis.ContentManagement;
@@ -266,6 +267,41 @@ public class DefaultContentManagerTests
             Assert.Equal(2, versions.Count);
             Assert.Equal(draftVersionId, Assert.Single(versions, x => x.Latest).ContentItemVersionId);
             Assert.Equal(publishedVersionId, Assert.Single(versions, x => x.Published).ContentItemVersionId);
+        });
+    }
+
+    [Fact]
+    public async Task ImportAsync_ExistingVersions_KeepsContentItemsApart()
+    {
+        using var context = new BlogContext();
+        await context.InitializeAsync();
+
+        var firstId = await CreateBlogPostAsync(context, "First Blog Post");
+        var secondId = await CreateBlogPostAsync(context, "Second Blog Post");
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var contentManager = scope.ServiceProvider.GetRequiredService<IContentManager>();
+            var session = scope.ServiceProvider.GetRequiredService<ISession>();
+
+            var existingVersions = await session.Query<ContentItem, ContentItemIndex>(x => x.ContentItemId.IsIn(new[] { firstId, secondId })).ListAsync();
+            var documentIds = existingVersions.ToDictionary(x => x.ContentItemId, x => x.Id);
+
+            await contentManager.ImportAsync(existingVersions.Select(x =>
+            {
+                var contentItem = JObject.FromObject(x).ToObject<ContentItem>();
+                contentItem.DisplayText += " Imported";
+
+                return contentItem;
+            }).ToArray());
+
+            var first = await contentManager.GetAsync(firstId, VersionOptions.Latest);
+            var second = await contentManager.GetAsync(secondId, VersionOptions.Latest);
+
+            Assert.Equal((firstId, "First Blog Post Imported"), (first.ContentItemId, first.DisplayText));
+            Assert.Equal((secondId, "Second Blog Post Imported"), (second.ContentItemId, second.DisplayText));
+            Assert.Equal(documentIds[firstId], first.Id);
+            Assert.Equal(documentIds[secondId], second.Id);
         });
     }
 
