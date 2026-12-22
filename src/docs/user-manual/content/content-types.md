@@ -27,7 +27,7 @@ A **content type** is the template for a kind of content: *Article*, *Blog Post*
 
 Open **Design → Content definition → Content types**. Each row shows the type's display name, its technical name and, when it has one, its stereotype and description. Type in the **Search** box to narrow the list as you type.
 
-To see the types by category, open **Group by** above the list and choose **Category**. The types without a category are listed last, under **Uncategorized**. Choose **None** to go back to a single list. The choice only applies to you, and is remembered by your browser. A type's category is one of its [settings](#change-a-content-types-settings).
+To see the types by category, click the **Group by** button above the list, next to the **List** and **Grid** buttons, and choose **Category**. The types without a category are listed last, under **Uncategorized**. Choose **None** to go back to a single list. The choice only applies to you, and is remembered by your browser. A type's category is one of its [settings](#change-a-content-types-settings).
 
 Each row has these buttons:
 

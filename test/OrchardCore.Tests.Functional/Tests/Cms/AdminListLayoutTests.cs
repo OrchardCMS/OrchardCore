@@ -331,7 +331,7 @@ public sealed class AdminListLayoutTests : CmsTestBase<AdminListLayoutTestsFixtu
             await Assertions.Expect(groups.Locator("h2")).ToHaveTextAsync(["Publishing", "Uncategorized"]);
             await Assertions.Expect(groups.First.Locator("[data-type-name='Article']")).ToBeVisibleAsync();
             await Assertions.Expect(rows).ToHaveCountAsync(typesCount);
-            await Assertions.Expect(page.Locator(".admin-list-layout-selector")).ToHaveCountAsync(1);
+            await Assertions.Expect(page.Locator(".admin-list-layout-selector a[title='Grid']")).ToHaveCountAsync(1);
 
             // A category without any match is hidden with its rows.
             await page.Locator("#search-box").FillAsync("Article");
