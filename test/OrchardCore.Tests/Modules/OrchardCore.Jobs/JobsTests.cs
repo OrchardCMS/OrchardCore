@@ -241,7 +241,7 @@ public sealed class JobsTests
 
         for (var i = 0; i < 3; i++)
         {
-            runIds.Add(await CreateRunAsync(context, new TestJobParameters { Key = key, DelayMilliseconds = 200 }, run => run.DeduplicationKey = key));
+            runIds.Add(await CreateRunAsync(context, new TestJobParameters { Key = key, DelayMilliseconds = 2_000 }, run => run.DeduplicationKey = key));
         }
 
         // Act: several servers each try to execute every run at the same time.
@@ -262,6 +262,42 @@ public sealed class JobsTests
         var executed = Assert.Single(remaining);
         Assert.True(executed.Status == JobRunStatus.Succeeded, executed.Error);
         Assert.Equal(1, TestJob.GetState(key).Executions);
+    }
+
+    [Fact]
+    public async Task Execute_DuplicateRunsTakenWhileTheFirstOneEnds_NeverRemovesARunThatExecuted()
+    {
+        // Arrange: the runs don't last, so the first one ends while the servers check whether the others are duplicates.
+        using var context = await CreateContextAsync();
+
+        for (var i = 0; i < 15; i++)
+        {
+            var key = NewKey();
+            var runIds = new List<string>();
+
+            for (var j = 0; j < 3; j++)
+            {
+                runIds.Add(await CreateRunAsync(context, new TestJobParameters { Key = key }, run => run.DeduplicationKey = key));
+            }
+
+            // Act: several servers each try to execute every run at the same time.
+            await Task.WhenAll(runIds.SelectMany(runId => Enumerable.Range(0, 4).Select(_ => Task.Run(() =>
+                context.UsingTenantScopeAsync(scope => scope.ServiceProvider.GetRequiredService<JobRunExecutor>().ExecuteAsync(runId))))));
+
+            // Assert: a run that a server takes once the first one ended executes, and is then kept.
+            var succeeded = 0;
+
+            foreach (var runId in runIds)
+            {
+                if (await GetRunAsync(context, runId) is { Status: JobRunStatus.Succeeded })
+                {
+                    succeeded++;
+                }
+            }
+
+            Assert.InRange(succeeded, 1, runIds.Count);
+            Assert.Equal(succeeded, TestJob.GetState(key).Executions);
+        }
     }
 
     [Fact]
