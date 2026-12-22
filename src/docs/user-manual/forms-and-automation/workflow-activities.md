@@ -34,7 +34,7 @@ This page lists every activity of the workflow designer. The **Activities** list
 | **Create Content Task**, **Retrieve Content Task**, **Update Content Task**, **Publish Content Task**, **Unpublish Content Task**, **Delete Content Task** | Create, load, change, publish, unpublish or delete a content item. |
 | **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and Save**. |
 
-## Control Flow
+## Control flow
 
 | Activity | What it does |
 | --- | --- |

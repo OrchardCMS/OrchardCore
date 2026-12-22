@@ -1,4 +1,4 @@
-# Media Gallery
+# Media gallery
 
 The Media Gallery is a Vue 3 application that provides the admin UI for managing media files and folders.
 
@@ -29,7 +29,7 @@ The gallery SPA can also run on its own origin, outside the Orchard admin. Since
 - **Media API — Standalone external app** — layers the cross-origin (CORS) configuration and the standalone redirect URIs on top of the Bearer/PKCE recipe. Apply **Media API — Bearer/PKCE** first. Before running it, replace `https://media.example.com` with the origin of the standalone app (scheme, host and port) and `https://localhost:5001` with your tenant's origin. CORS origins are origins only: no path and no trailing slash. The redirect URIs must match exactly the `callback.html` and `silent-callback.html` pages the app serves.
 - **Media API — Standalone external app (localhost dev)** — the same configuration with localhost origins baked in (app at `http://localhost:5173`, the pinned Vite dev port, against a tenant at `https://localhost:5001`), for local development. Apply **Media API — Bearer/PKCE** first, and don't use it in production: run **Media API — Standalone external app** with your own origins instead.
 
-## File Operations
+## File operations
 
 The gallery supports the following operations on files:
 
@@ -40,19 +40,19 @@ The gallery supports the following operations on files:
 - **Delete** — Delete one or more selected files. A confirmation dialog is shown before deletion.
 - **Download** — Download a single file via its context menu.
 
-## Folder Management
+## Folder management
 
 - **Create subfolder** — Right-click a folder in the tree to create a subfolder.
 - **Delete folder** — Right-click a folder to delete it. The root folder cannot be deleted.
 - **Breadcrumb navigation** — Navigate the folder hierarchy via the breadcrumb bar.
 
-## Search, Sort, and Pagination
+## Search, sort, and pagination
 
 - **Search** — Filter the file list by name using the search bar.
 - **Sort** — Sort by name, size, MIME type, or last modified date in ascending or descending order.
 - **Pagination** — The file list is paginated. Page size can be configured via the settings popover.
 
-## Display Modes
+## Display modes
 
 The gallery opens in the **list view** by default: a table showing a file-type icon, name, last modified date and size, without downloading or rendering the media files themselves. The toolbar toggle switches to the **grid view**, which renders thumbnails for images (other file types show an icon with the file extension). The chosen view and the thumbnail size (from the settings popover) are persisted in the browser (per device/profile) using local storage.
 
@@ -74,7 +74,7 @@ When enabled, the gallery always uses the list view: the grid/list toggle and th
 
 The option applies to every media browsing surface: the Media Library admin page, the media picker modal opened from media fields and from the HTML/Markdown editors, and the media field gallery editor (whose own grid/list toggle is hidden and locked to the list view as well).
 
-## Storage Information
+## Storage information
 
 The storage info popover (accessible from the toolbar) displays information about the configured storage provider:
 
@@ -84,11 +84,11 @@ The storage info popover (accessible from the toolbar) displays information abou
 - Atomic move support
 - SignalR and TUS feature status
 
-## Upload Behavior
+## Upload behavior
 
 `POST api/media/Upload` accepts the destination folder in the `path` query parameter. If the parameter is missing, the endpoint uses the `path` field from the multipart form. To upload to the library root, send `?path=` or omit `path` from both the query and the form.
 
-### File Size Validation
+### File size validation
 
 The `MaxFileSize` setting is enforced at multiple layers:
 
@@ -102,17 +102,17 @@ When hosting behind IIS, you must also configure `maxAllowedContentLength` in `w
 
 :::
 
-### File Extension Validation
+### File extension validation
 
 The `AllowedFileExtensions` setting is enforced both client-side and server-side. Extensions configured in `RestrictedFileExtensions` additionally require the `UploadRestrictedMedia` permission. The Media Gallery receives the effective list for the current user, while the server remains authoritative for regular, API, and TUS uploads.
 
 Field-level extension settings intersect with the effective global list and can only further restrict uploads. They cannot make a globally disallowed or permission-gated extension uploadable.
 
-### Concurrent Uploads
+### Concurrent uploads
 
 When uploading multiple files, the Media Library uploads each file as a separate request with a maximum of **5 concurrent uploads**. Files beyond this limit are queued and uploaded as previous uploads complete. This prevents overwhelming the server while still allowing efficient batch uploads.
 
-## TUS Resumable Uploads {#tus-resumable-uploads-orchardcoremediatus}
+## TUS resumable uploads {#tus-resumable-uploads-orchardcoremediatus}
 
 **Feature ID:** `OrchardCore.Media.Tus`
 
@@ -186,7 +186,7 @@ Sticky sessions ensure all chunks reach the same instance, but if that instance 
 
 :::
 
-## SignalR Real-time Updates {#signalr-real-time-updates-orchardcoremediasignalr}
+## SignalR real-time updates {#signalr-real-time-updates-orchardcoremediasignalr}
 
 **Feature ID:** `OrchardCore.Media.SignalR`
 
@@ -199,7 +199,7 @@ For multi-instance deployments, a backplane is required. The backplane is provid
 - **`OrchardCore.SignalR.Azure`** — Uses Azure SignalR Service as the backplane.
 - **`OrchardCore.SignalR.Redis`** — Uses Redis as the backplane.
 
-### Backplane Configuration
+### Backplane configuration
 
 The Redis backplane reuses the same connection string as the `OrchardCore.Redis` module (`OrchardCore:Redis:Configuration`), so a single Redis instance can serve the backplane and the other Redis-backed features (cache, lock, Data Protection):
 
@@ -232,7 +232,7 @@ Set `ApplicationName` to a unique value when multiple Orchard Core deployments s
 
 If a backplane feature is enabled but its connection string is missing, a warning is logged at startup and SignalR keeps working in single-instance (in-memory) mode — updates then only reach clients connected to the same instance.
 
-## Multi-instance Deployment
+## Multi-instance deployment
 
 To fully scale the Media Library across multiple application instances, the following components must be configured:
 
@@ -255,7 +255,7 @@ Sharing the Data Protection key ring is not optional once you scale out — it a
 
 :::
 
-### Reference Configuration (Redis)
+### Reference configuration (Redis)
 
 A single Redis instance can carry the whole cross-instance coordination load. Enable the **`OrchardCore.Redis`**, **`OrchardCore.Redis.DataProtection`**, and **`OrchardCore.SignalR.Redis`** features, and configure:
 
@@ -274,7 +274,7 @@ A single Redis instance can carry the whole cross-instance coordination load. En
 
 This gives you the SignalR backplane, a shared Data Protection key ring, and Redis-backed cache/lock, leaving only media storage (blob/S3/shared filesystem) and the shared TUS path (or sticky sessions) to provision. TUS chunk data itself is filesystem-based and is not stored in Redis.
 
-## Media Field Editor Types
+## Media field editor types
 
 The `MediaField` supports three editor types, configurable per field instance:
 

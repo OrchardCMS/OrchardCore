@@ -65,9 +65,9 @@ The values are saved with the user account right away; there is no draft or publ
 
 ## Use the settings elsewhere
 
-- Developers and template designers can show the values on the site, for example a job title next to an author's name. The Technical Manual explains how.
+- Developers and template designers can show the values on the site, for example a job title next to an author's name. The technical manual explains how.
 - In **Tools → Deployments**, the **Custom user settings** step exports all sets or the ones you choose, so you can copy them to another site. See [Import and export](../administration/import-and-export.md).
-- With the **Users Audit trail** feature, each set can be kept in the snapshot of user events, see [Users](users.md#record-what-happens-to-user-accounts).
+- With the **Users Audit Trail** feature, each set can be kept in the snapshot of user events, see [Users](users.md#record-what-happens-to-user-accounts).
 
 ## Remove a set
 

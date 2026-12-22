@@ -136,15 +136,28 @@
   outline-offset: -2px;
 }
 
-/* Links in a text are underlined, as their color alone doesn't set them apart from it. */
-.markdown :where(p, li, td, dd, blockquote) a:where(:not(.hash-link)) {
+/* Links in a text are heavier than it, as their color alone doesn't set them apart. They are underlined on hover and focus. */
+.markdown :where(p, li, td, th, dd, blockquote) a:where(:not(.hash-link)) {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.markdown :where(p, li, td, th, dd, blockquote) a:where(:not(.hash-link)):is(:hover, :focus-visible) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 
-.markdown :where(p, li, td, dd, blockquote) a:where(:not(.hash-link)):hover {
-  text-decoration-thickness: 2px;
+.alert {
+  --ifm-link-color: var(--oc-teal-text);
+  --ifm-link-hover-color: var(--oc-teal-text);
+  --ifm-link-decoration: none;
+}
+
+/* The gray of a note is lighter than the page in the dark theme, so its links are too. */
+[data-theme='dark'] .alert {
+  --ifm-link-color: color-mix(in srgb, var(--oc-teal-text) 70%, var(--oc-ink));
+  --ifm-link-hover-color: var(--ifm-link-color);
 }
 
 /* A menu closed with the Escape key, see src/client/menus.js. */
@@ -407,11 +420,6 @@
   text-align: start;
 }
 
-.markdown table th a {
-  color: inherit;
-  text-decoration: underline;
-}
-
 /* Tables of a label and a value, such as Menu / Permission / Feature, see plugins/rehype-accessibility.mjs. */
 .markdown table.oc-facts tbody tr {
   background-color: transparent;
@@ -422,6 +430,7 @@
 }
 
 .markdown table.oc-facts th {
+  width: 1%;
   color: var(--oc-teal-text);
   font-weight: 400;
   white-space: nowrap;
@@ -657,6 +666,90 @@
   color: var(--oc-on-accent);
 }
 
+/* ---------- Cards: the sections of a manual on its first page ---------- */
+
+.markdown .oc-cards > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown .oc-cards--three > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
+.markdown .oc-cards > ul > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ifm-table-border-color);
+  border-radius: var(--oc-radius);
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.markdown .oc-cards > ul > li > p {
+  margin: 0;
+  font-size: 0.925rem;
+}
+
+/* The icon and the title. */
+.markdown .oc-cards > ul > li > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ifm-heading-color);
+  font-size: 1.05rem;
+}
+
+.markdown .oc-cards > ul > li > p:first-child a {
+  text-decoration: none;
+}
+
+/* The links of a card line up at its bottom. */
+.markdown .oc-cards > ul > li > p:nth-child(3) {
+  margin-top: auto;
+}
+
+.oc-card-icon {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  background-color: var(--oc-teal-text);
+  mask: var(--oc-menu-icon) center / contain no-repeat;
+}
+
+/* A card whose title is a link is that link. */
+.markdown .oc-cards strong > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--oc-radius);
+}
+
+.markdown .oc-cards > ul > li:has(strong > a):hover {
+  border-color: var(--oc-teal);
+  background-color: var(--oc-teal-softer);
+}
+
+.markdown .oc-cards > ul > li:has(strong > a):hover strong > a {
+  text-decoration: underline;
+}
+
+.markdown .oc-cards strong > a:focus-visible {
+  outline: none;
+}
+
+.markdown .oc-cards strong > a:focus-visible::after {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
 /* ---------- Sidebar and table of contents ---------- */
 
 .theme-doc-sidebar-menu {
@@ -823,6 +916,11 @@
   .oc-menu-icon > .menu__list-item-collapsible > .menu__link::before {
     forced-color-adjust: none;
     background-color: LinkText;
+  }
+
+  .oc-card-icon {
+    forced-color-adjust: none;
+    background-color: CanvasText;
   }
 
   .dropdown > .navbar__link::after {

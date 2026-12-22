@@ -98,7 +98,7 @@ This video builds a landing page with flows, widgets and layers.
 <!-- video:build-a-landing-page -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ta8TipzNdOs" title="Build a Landing Page With Flows, Widgets and Layers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Layer settings can be configured using the `Settings` recipe step:
 

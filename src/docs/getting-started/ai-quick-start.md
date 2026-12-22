@@ -1,4 +1,4 @@
-# AI Quick Start
+# AI quick start
 
 Orchard Core is a large, modular framework, and the fastest way to become productive with it is to let an AI assistant work alongside you. Instead of searching the documentation by hand, you can ask an assistant to scaffold modules, write recipes, generate content type migrations, and explain how a feature works — all grounded in accurate, up-to-date Orchard Core knowledge.
 
@@ -139,7 +139,7 @@ Edit `.cursor/mcp.json` in your project (or the global `~/.cursor/mcp.json`):
 
 Any client that supports remote (HTTP) MCP servers can connect. Look for an "MCP", "Model Context Protocol", or "Tools/Connectors" setting and register a new **HTTP** server with the URL `https://ai.orchardcore.net`.
 
-## Power your assistant with AI Skills
+## Power your assistant with AI skills
 
 Beyond the MCP server, you can teach your assistant repeatable, Orchard Core–specific workflows using **AI Skills**. The [CrestApps.AgentSkills](https://github.com/CrestApps/CrestApps.AgentSkills) project provides a curated set of skills and plugins for building Orchard Core solutions with AI.
 
@@ -188,6 +188,6 @@ This video builds an Orchard Core site with a coding agent.
 
 ## Next steps
 
-- [Create a CMS Web application](README.md)
-- [Recipes and Starter Themes](starter-recipes.md)
-- [Code Generation Templates](templates/README.md)
+- [Create a CMS web application](README.md)
+- [Recipes and starter themes](starter-recipes.md)
+- [Code generation templates](templates/README.md)

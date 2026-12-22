@@ -6,10 +6,10 @@ page_authors:
   - "Manuel Tamayo Montero"
 ---
 
-# Lucene Query Syntax
+# Lucene query syntax
 The search form in Orchard Core uses Lucene's query syntax, which allows you to search for specific terms, perform wildcard searches, approximate searches, proximity searches, range searches, and combine conditions using Boolean operators.
 
-## Boolean Operators
+## Boolean operators
 Boolean operators allow you to combine query terms using logical operators. These Boolean operators are compatible.
 
 
@@ -64,7 +64,7 @@ The expression * *:* * is a search query that returns all documents in the index
 ![match-all-3](images/match-all-3.PNG)
 
 
-## Fuzzy Searches
+## Fuzzy searches
 The *~* operator performs a fuzzy search that matches similar terms, including misspelled words.
 
 To search for terms that match the word "Lucen", use the approximate search:
@@ -86,7 +86,7 @@ To search, type the field name (e.g., Subtitle) followed by a colon ":".
 ![text field search](images/text-field.PNG)
 
 
-## Wildcard Searches
+## Wildcard searches
 It allows you to search for terms using patterns or wildcard characters (*, ?) in any position.
 
 - The symbol `*` performs a search that represents multiple characters.
@@ -104,7 +104,7 @@ The multi-character wildcard search "*" looks for terms that match any character
 ![multiple characters](images/multi-character-wildcard.PNG)
 
 
-## Range Searches
+## Range searches
 They allow you to search for documents within a range of field values ​​that fall between the lower and upper limits specified by the query.
 
 The search will find documents whose titles are greater than "A" and less than "P":

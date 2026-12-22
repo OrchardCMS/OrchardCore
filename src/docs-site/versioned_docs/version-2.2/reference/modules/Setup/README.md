@@ -19,7 +19,7 @@ features:
 
 When you begin with an empty site, a start screen allows you to setup the different parameters as the Title, the selected database, or the recipe that will be used to generate the site. This is done by the Setup module.
 
-## Recipe Parameters
+## Recipe parameters
 
 During setup, all recipes have access to the setup screen values using these parameters:
 
@@ -36,7 +36,7 @@ During setup, all recipes have access to the setup screen values using these par
 
 These parameters can be used in the recipe using a scripted value like `[js: parameters('AdminUserId')]`.
 
-### Recipe Configuration Keys
+### Recipe configuration keys
 
 Custom configuration keys can also be used in the recipe, using a scripted key value like `[js: configuration('CustomConfigurationKey')]`.
 
@@ -67,7 +67,7 @@ In this example we also provide a default value, which will be used if the key i
     }
 ```
 
-## Setup Configuration
+## Setup configuration
 
 The following configuration values are used by default and can be customized:
 
@@ -132,7 +132,7 @@ It is recommended to enable the CDN setting after setup.
 
 Please refer to separate sections for additional information on setup:
 
-- [Auto Setup - how to predefine setup parameters when deploying an empty site](../AutoSetup/README.md)
+- [Auto setup - how to predefine setup parameters when deploying an empty site](../AutoSetup/README.md)
 
 ## Videos
 

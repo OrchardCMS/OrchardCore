@@ -3,9 +3,9 @@ features:
   OrchardCore.DataPipelines.Core: Data Pipelines Core
 ---
 
-# Data Sources
+# Data sources
 
-The **Data Pipelines Core** feature (`OrchardCore.DataPipelines.Core`) of the [Data Pipelines](../DataPipelines/README.md) module is the data layer that data pipelines and other features, such as reports, share. It provides:
+The **Data Pipelines Core** feature (`OrchardCore.DataPipelines.Core`) of the [Data pipelines](../DataPipelines/README.md) module is the data layer that data pipelines and other features, such as reports, share. It provides:
 
 - the **data sources**, which expose the data of a site, such as its content items, its users and the results of its saved queries, as typed, tabular data sets. Features read data through them without knowing where the data is stored or who may see it;
 - the **file formats** that rows are written to and read from: CSV, Excel, JSON and JSON Lines;

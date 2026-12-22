@@ -37,7 +37,7 @@ All outputs are encoded into HTML by default.
 This means that any HTML reserved chars will be converted to the corresponding HTML entities.  
 If you need to render some raw HTML chars you can use the `raw` filter.
 
-## Content Item Filters
+## Content item filters
 
 All the default filters that are available in the standard Liquid syntax are available in OrchardCore.  
 On top of that each Orchard module can provide custom filters for their own purpose.
@@ -93,7 +93,7 @@ Output
 Blog
 ```
 
-## String Filters
+## String filters
 
 ### `slugify`
 
@@ -165,7 +165,7 @@ Output
 Bonjour!
 ```
 
-## Html Filters
+## HTML filters
 
 ### `absolute_url`
 
@@ -288,7 +288,7 @@ Renders Shortcodes. Should be combined with the `raw` filter.
 {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
 ```
 
-## Json Filters
+## JSON filters
 
 ### `json`
 
@@ -587,7 +587,7 @@ Removes key from HttpContext.Items collection
 
 `{% httpcontext_remove_items "Item1" %}`
 
-## Shape Filters
+## Shape filters
 
 These filters let you create and filter shapes.
 
@@ -645,7 +645,7 @@ Input
 {% assign my_shape = "MyCustomShape" | shape_new | shape_properties: prop_value1: "some value", prop_value2: 5 %}
 ```
 
-## Layout Tags
+## Layout tags
 
 ### `layout`
 
@@ -693,7 +693,7 @@ The default parameter is a text that is appended to the current value of the tit
 `position` is where the value is appended, in this example at the beginning.  
 `separator` is a string that is used to separate all the fragments of the title.
 
-## Shape Tags
+## Shape tags
 
 ### `shape_clear_alternates`
 
@@ -927,7 +927,7 @@ Input
 
 The content of this block can then be reused from the Layout using the `{% render_section "Header" %}` code.
 
-## Tag Helper tags
+## Tag helper tags
 
 ASP.NET Core MVC provides a set of tag helpers to render predefined HTML outputs. The Liquid module provides a way to call into these Tag Helpers using custom liquid tags.
 
@@ -1046,7 +1046,7 @@ Block Tag example
 {% endblock %}
 ```
 
-## Razor Helpers
+## Razor helpers
 
 ### `LiquidToHtmlAsync`
 

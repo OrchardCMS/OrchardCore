@@ -40,7 +40,7 @@ Every piece of a page, such as a whole content item, its title, a field or a men
 | `Content__Alias__about` | The content item whose alias is `about`. |
 | `Widget__Paragraph` | Every Paragraph widget. |
 
-The full list, with the names used by fields, parts, menus and more, is in the Technical Manual.
+The full list, with the names used by fields, parts, menus and more, is in the technical manual.
 
 The easiest way to get the right name: open **Design → Content definition → Content types**, edit a type, and use the **Edit templates** button. It lists *Template for a ... content item in detail views* and *Template for a ... content item in summary views*, and opens the template editor with the name filled in. The **Edit** page of each part of the type, opened from the content type editor, has the same button.
 
@@ -65,11 +65,11 @@ Here is a small template for `Content__Article`. It shows the title in a heading
 </article>
 ```
 
-`{{ ... }}` prints a value. `Model.ContentItem` is the content item being shown, and `Model.Content` holds the shapes of its parts and fields. The Technical Manual describes every value and filter you can use.
+`{{ ... }}` prints a value. `Model.ContentItem` is the content item being shown, and `Model.Content` holds the shapes of its parts and fields. The technical manual describes every value and filter you can use.
 
 ### Preview a template while you type
 
-On **Design → Templates**, while creating or editing a template, click **Preview** at the bottom of the form. A new tab, **Template preview**, opens your site. As you type in the template editor, the preview tab refreshes with your unsaved template. Browse to a page that uses the template to see it. If the tabs lose contact, the preview shows *Preview Disconnected*; errors in the template show *Preview Error* with details.
+On **Design → Templates**, while creating or editing a template, click **Preview** at the bottom of the form. A new tab, **Template preview**, opens your site. As you type in the template editor, the preview tab refreshes with your unsaved template. Browse to a page that uses the template to see it. If the tabs lose contact, the preview shows *Preview disconnected*; errors in the template show *Preview error* with details.
 
 ### Edit or delete a template
 
@@ -114,7 +114,7 @@ The most common thing to set is `place`: the zone and position (`Content:5`), or
 ]
 ```
 
-A rule must contain at least `place`, `shape`, `wrappers` or `alternates`; otherwise saving fails with a message pointing at the rule. If the JSON can't be read, the error says where. The Technical Manual explains every filter and option.
+A rule must contain at least `place`, `shape`, `wrappers` or `alternates`; otherwise saving fails with a message pointing at the rule. If the JSON can't be read, the error says where. The technical manual explains every filter and option.
 
 ### Edit or delete a placement
 

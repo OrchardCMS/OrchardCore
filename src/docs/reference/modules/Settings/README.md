@@ -9,7 +9,7 @@ The `OrchardCore.Settings` module provides the **site settings** infrastructure:
 
 Site settings are where global, site-wide options live (site name, time zone, page size, …) as opposed to per-content-item data. Modules extend these settings by adding their own groups (for example, the SMTP settings, the search settings, or the reCAPTCHA settings all appear as additional sections of the site settings).
 
-For user-defined settings managed from the admin without writing code, see [Custom Settings](../CustomSettings/README.md). For application-level (`appsettings.json`) configuration, see [Configuration](../Configuration/README.md).
+For user-defined settings managed from the admin without writing code, see [Custom settings](../CustomSettings/README.md). For application-level (`appsettings.json`) configuration, see [Configuration](../Configuration/README.md).
 
 ## General settings
 

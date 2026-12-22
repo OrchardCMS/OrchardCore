@@ -22,9 +22,9 @@ Integrates Redis into Orchard Core. Provides the following features:
 - Redis Lock: Distributed Lock using Redis.
 - Redis DataProtection: Distributed DataProtection using Redis.
 
-## Health Checks
+## Health checks
 
-This module provides a health check to report the status for the Redis server. Refer also to the [Health Checks Section](../HealthChecks/README.md).
+This module provides a health check to report the status for the Redis server. Refer also to the [Health checks section](../HealthChecks/README.md).
 
 ## Video
 

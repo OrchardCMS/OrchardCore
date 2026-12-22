@@ -7,11 +7,11 @@ features:
 
 This modules provides a **GeoPointField** which can be used to give a geographic position to content.
 
-## Lucene Geo Queries
+## Lucene geo queries
 
 See <https://www.elastic.co/guide/en/elasticsearch/reference/current/geo-queries.html> for details.
 
-## Terms Specifications
+## Terms specifications
 
 `geo_bounding_box`: Finds documents within a top, left, bottom, right coordinates given. Does not evaluate a distance between a central point and it's borders.
 
@@ -23,7 +23,7 @@ See:
 <https://en.wikipedia.org/wiki/As_the_crow_flies>  
 <https://en.wikipedia.org/wiki/Haversine_formula>
 
-## Geo Bounding Box
+## Geo bounding box
 
 A filtered query returning documents based on a point location using a bounding box. The `geo_bounding_box` is commonly used to retrieve records quick without taking care of precision.
 
@@ -64,7 +64,7 @@ This will return a result assuming that you have a content item with a **GeoPoin
 See Elasticsearch documentation for more details :
 <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-geo-bounding-box-query.html>
 
-## Geo Distance
+## Geo distance
 
 A filtered query returning documents that exist within a specific distance from a geo point.
 

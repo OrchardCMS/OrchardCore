@@ -69,7 +69,7 @@ In the rich text editors and the Markdown **WYSIWYG editor**:
 3. In the media library window, pick one or more files, or upload new ones. See [Media library](../media/media-library.md).
 4. Confirm your choice.
 
-The editor adds an `[image]` shortcode with the file path, for example `[image]photos/beach.jpg[/image]`. The site turns it into the picture when the page is shown. In the **Trumbowyg editor**, the site builder can choose **Insert Media with url** instead: then the editor adds the picture itself, using the file's address.
+The editor adds an `[image]` shortcode with the file path, for example `[image]photos/beach.jpg[/image]`. The site turns it into the picture when the page is shown. In the **Trumbowyg editor**, the site builder can choose **Insert media with URL** instead: then the editor adds the picture itself, using the file's address.
 
 In the other editors, type the shortcode yourself, or insert it with the shortcode button (see below).
 
@@ -100,7 +100,7 @@ To protect visitors, the site cleans the HTML of bodies and fields before it sho
 | --- | --- | --- |
 | **Sanitize HTML** | The settings of the **HtmlBody** or **MarkdownBody** part, or of an **HTML** or **Markdown** field, in the content type | On by default. Turn it off only for content you fully trust, such as a page where a site builder adds an embed code. |
 
-Which tags and attributes are allowed is set by your IT team, see the Technical Manual.
+Which tags and attributes are allowed is set by your IT team, see the technical manual.
 
 :::warning[The Trumbowyg editor cleans HTML when it opens]
 
@@ -125,7 +125,7 @@ The **Trumbowyg editor** cleans the HTML as it loads it into the editor, even wh
 | --- | --- | --- |
 | **Sanitize HTML** | Every editor | Cleans the HTML before it is shown, see above. |
 | **Hint** | **HTML** and **Markdown** fields | A help text shown under the box. |
-| **Insert Media with url** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
+| **Insert media with URL** | **Trumbowyg editor** | Inserts pictures as images with their address, instead of an `[image]` shortcode. |
 | **Enter the editor options** | **Trumbowyg editor**, Markdown **WYSIWYG editor** | The toolbar and behavior of the editor, written in the editor's own configuration format. Follow the **Documentation for options** link, or ask a developer. |
 | **Enter the editor options, language is always set to `html` when saved.** | **Monaco editor** | The behavior of the code editor, in its configuration format. |
 

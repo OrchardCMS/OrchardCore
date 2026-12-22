@@ -15,12 +15,12 @@ Import and export moves content and configuration from one site to another: from
 | | |
 | --- | --- |
 | **Menu** | **Tools → Deployments → Plans**, **Package import** and **JSON import**; **Settings → Deployment targets** |
-| **Permission** | *Manage deployment plans* and *Export Data*, both, to open **Plans**, create and change plans and run them. *Import Data* to import. Administrators have them by default. |
+| **Permission** | *Manage deployment plans* and *Export data*, both, to open **Plans**, create and change plans and run them. *Import data* to import. Administrators have them by default. |
 | **Feature** | **Deployment** (`OrchardCore.Deployment`) |
 
 :::warning[Importing changes the site right away]
 
-An import runs the package as a [recipe](recipes.md): it adds or replaces content, settings and configuration as soon as you click **Import**, with no preview and no undo. *Import Data* is marked as a security-critical permission. Import only packages you trust, and try them on a test site first.
+An import runs the package as a [recipe](recipes.md): it adds or replaces content, settings and configuration as soon as you click **Import**, with no preview and no undo. *Import data* is marked as a security-critical permission. Import only packages you trust, and try them on a test site first.
 
 :::
 
@@ -34,7 +34,7 @@ To send a plan straight to another site instead of downloading a file, see [Remo
 2. Type a **Name**. It is required and must be unique.
 3. Click **Create**.
 4. Click **Manage steps** in the plan's row.
-5. Click **Add step**. The **Available Steps** window lists every step, grouped by category on the left. Type in **Filter** to find one.
+5. Click **Add step**. The **Available steps** window lists every step, grouped by category on the left. Type in **Filter** to find one.
 6. Click **Add** on the step you want, fill in its options if it has any, and click **Create**.
 7. Repeat for each step.
 
@@ -50,7 +50,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 | --- | --- |
 | **All content** | The published version of every content item. Option: **Export as setup recipe**. |
 | **Content** | The content items of the content types you tick. Option: **Export as setup recipe**. |
-| **Content Item** | One content item, by its **Content item ID**. The **Add to deployment plan** action of the content list adds this step for you. |
+| **Content item** | One content item, by its **Content item ID**. The **Add to deployment plan** action of the content list adds this step for you. |
 | **Queried content items** | The content items returned by a saved **Query**, with optional **Parameters** as JSON. The query must be set to return documents. Option: **Export as setup recipe**. See [Queries](../search/queries.md). |
 | **Update content definitions** | The content types and parts you tick (or all of them with **Include all content types and parts definitions.**), merged into the target site's definitions. |
 | **Replace content definitions** | The same, but replacing the target site's definitions of those types and parts. |
@@ -88,7 +88,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 | **All feature profiles** | Every tenant feature profile. |
 | **All rate limit policies** | Every rate limit policy. |
 | **Secrets** | Every secret. Without an **Encryption key**, only the names and details of the secrets are exported; with one, their values are exported encrypted, and the target site needs the same key to read them. |
-| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics settings**, **Microsoft Entra ID settings**, **OpenID server settings** and others. |
+| **... settings** | One step for each settings page, for example **Admin settings**, **Audit trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics settings**, **Microsoft Entra ID settings**, **OpenID server settings** and others. |
 
 ### Search, languages, workflows and data
 
@@ -117,7 +117,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 1. Open **Tools → Deployments → Plans**.
 2. Click **Manage steps** in the plan's row.
 3. Click **Execute**.
-4. In **Available Targets**, click **Select** under **File Download**.
+4. In **Available targets**, click **Select** under **File download**.
 
 Your browser downloads a `.zip` file named after the plan. It contains `Recipe.json` and any files the steps added, such as media. The other targets in the window are remote sites, see [Remote deployment](remote-deployment.md).
 
@@ -149,15 +149,15 @@ You see *Recipe imported successfully!*. If the text isn't valid JSON, you see *
 
 ## Export content items from the content list
 
-Three features add export actions to **Content → Content Items**, see [Content items](../content/content-items.md):
+Three features add export actions to **Content → Content items**, see [Content items](../content/content-items.md):
 
 | Feature | Actions it adds |
 | --- | --- |
-| **Add Content To Deployment Plan** (`OrchardCore.Contents.Deployment.AddToDeploymentPlan`) | **Add to deployment plan** in a row's **Actions** menu, and **Add to deployment plan** in the bulk **Actions** menu. Pick the plan in **Available Deployment Plans** and click **Select**. A **Content Item** step is added to the plan for each item. Needs *Manage deployment plans* and *Export Data*, and permission to edit the items. |
-| **View Or Download Content As JSON** (`OrchardCore.Contents.Deployment.Download`) | **View as JSON** and **Download as JSON** in a row's **Actions** menu. When the item has a draft, you get **View draft as JSON**, **Download draft as JSON**, **View published as JSON** and **Download published as JSON**. The view page has a **Download** button. Needs *Export Data* and permission to edit the item. |
-| **Export Content To Deployment Target** (`OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget`) | **Export to deployment target** in a row's **Actions** menu (**Export draft to deployment target** and **Export published to deployment target** when the item has a draft), and **Export to deployment target** in the bulk **Actions** menu. Pick a target in **Available Targets** and click **Select**: **File Download** downloads a package, a remote instance receives it directly. The bulk action exports the published versions only. Needs *Export Data*. |
+| **Add Content To Deployment Plan** (`OrchardCore.Contents.Deployment.AddToDeploymentPlan`) | **Add to deployment plan** in a row's **Actions** menu, and **Add to deployment plan** in the bulk **Actions** menu. Pick the plan in **Available deployment plans** and click **Select**. A **Content item** step is added to the plan for each item. Needs *Manage deployment plans* and *Export data*, and permission to edit the items. |
+| **View Or Download Content As JSON** (`OrchardCore.Contents.Deployment.Download`) | **View as JSON** and **Download as JSON** in a row's **Actions** menu. When the item has a draft, you get **View draft as JSON**, **Download draft as JSON**, **View published as JSON** and **Download published as JSON**. The view page has a **Download** button. Needs *Export data* and permission to edit the item. |
+| **Export Content To Deployment Target** (`OrchardCore.Contents.Deployment.ExportContentToDeploymentTarget`) | **Export to deployment target** in a row's **Actions** menu (**Export draft to deployment target** and **Export published to deployment target** when the item has a draft), and **Export to deployment target** in the bulk **Actions** menu. Pick a target in **Available targets** and click **Select**: **File download** downloads a package, a remote instance receives it directly. The bulk action exports the published versions only. Needs *Export data*. |
 
-### Choose the plan used by Export to Deployment Target
+### Choose the plan used by Export to deployment target
 
 **Export to deployment target** runs a deployment plan that contains the **Export content to deployment target** step, with the items you chose. Turning the feature on creates a plan named **Export content to deployment plan target** for this. You can add other steps to that plan, for example the content definitions.
 
@@ -165,7 +165,7 @@ To use another plan:
 
 1. Create the plan and add the **Export content to deployment target** step to it.
 2. Open **Settings → Deployment targets**.
-3. Pick the plan in **Deployment Plan**.
+3. Pick the plan in **Deployment plan**.
 4. Click **Save**.
 
 If the page says *No export content to deployment target plans found. Create a deployment plan and add an 'Export content to deployment target' step to it.*, add that step to a plan first. The page needs *Manage deployment plans*.

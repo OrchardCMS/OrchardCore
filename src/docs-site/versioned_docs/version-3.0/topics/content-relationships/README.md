@@ -7,7 +7,7 @@ page_authors:
   - "Zoltán Lehóczky"
 ---
 
-# Content Relationships
+# Content relationships
 
 How can you relate (connect) content items to other content items in Orchard Core? When would you use each built-in option? This guide aims to clear up the available options.
 
@@ -23,7 +23,7 @@ If you're working with the content relationship features mentioned below from co
 
 :::
 
-## Bag Part (`BagPart`) for Embedding Content Items within a Parent Item
+## Bag part (`BagPart`) for embedding content items within a parent item
 
 Bag Part can contain other content items in a specified order. The contained items are stored within their parent item, so you can edit all of them in the same editor, and they're fast to retrieve from the database. You can also attach multiple Bag Parts to the same content type since it's a named (reusable) part. However, you can't directly add existing content items, just new ones. Learn more about Bag Part [here](../../reference/modules/Flow/BagPart.md).
 
@@ -37,7 +37,7 @@ The editor of a FAQ page modeled like in the example mentioned above:
 
 ![The editor of a FAQ page modeled like in the example mentioned above.](images/faq-page-editor.jpg)
 
-## Content Picker Field for Many-to-Many Relationships of Specific Items
+## Content picker field for many-to-many relationships of specific items
 
 Content Picker Field can be used to select one or more arbitrary other content items that are related to a given content item. Furthermore, you can have any number of Content Picker Fields attached to a content part (and thus in effect, a content type), allowing you to manage multiple such relationships for each item. Learn more about Content Picker Field [here](../../reference/modules/ContentFields/README.md#contentpickerfield).
 
@@ -53,11 +53,11 @@ The editor of a product bundle item, with products selected:
 
 :::note
 
-While it's not only about content item relationships, there's also the [User Picker Field](../../reference/modules/ContentFields/README.md#userpickerfield) that can be used to connect user accounts to content items.
+While it's not only about content item relationships, there's also the [User picker field](../../reference/modules/ContentFields/README.md#userpickerfield) that can be used to connect user accounts to content items.
 
 :::
 
-## Flow Part (`FlowPart`) for Building Structured, Responsive Layouts
+## Flow part (`FlowPart`) for building structured, responsive layouts
 
 If you not only want to list content items under another item but also specify in what layout structure they'll be displayed, then Flow Part is the answer. With Flow Part, you can add [widgets](../../reference/modules/Widgets/README.md) to a canvas, and specify where they are displayed relative to each other. This can be used to build pages with complex layouts. Similar to Bag Part, see above, the widgets are stored within the parent content item. Learn more about Flow Part [here](../../reference/modules/Flow/README.md).
 
@@ -71,7 +71,7 @@ The editor of an About Us page using Flow Part:
 
 ![The editor of an About Us page using Flow Part.](images/page-editor-with-flow-part.jpg)
 
-## List Part for One-To-Many Hierarchical Relationships
+## List part for one-to-many hierarchical relationships
 
 With List Part, you can connect two otherwise independently managed content items in one-to-many relationships. The content items can be opened and fetched by their URL directly, but one of them is "contained" in the other one. Learn more about List Part [here](../../reference/modules/Lists/README.md).
 
@@ -85,7 +85,7 @@ List of Blog Post content items in a Blog:
 
 ![List of Blog Post content items in a Blog.](images/blog-posts-list.jpg)
 
-## Taxonomies for Categorization and Tagging
+## Taxonomies for categorization and tagging
 
 The Taxonomies module is about categorizing and tagging content items with Terms. Then, you can e.g. list all content items with a given Term, like all blog posts with the "Exploration" tag. In a way, the Term content items of Taxonomies provide a way to have indirect many-to-many relationships of content items. Learn more about Taxonomies [here](../../reference/modules/Taxonomies/README.md).
 

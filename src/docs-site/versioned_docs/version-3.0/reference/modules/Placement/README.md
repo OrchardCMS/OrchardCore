@@ -192,7 +192,7 @@ The `place` value follows the format `Zone:Position`, where:
 
 Examples:
 
-| Place Value      | Zone    | Position                | Description                                              |
+| Place value      | Zone    | Position                | Description                                              |
 |------------------|---------|-------------------------|----------------------------------------------------------|
 | `Content`        | Content | *(empty, treated as 0)* | Places in Content zone at default position               |
 | `Content:5`      | Content | 5                       | Places in Content zone at position 5                     |
@@ -245,7 +245,7 @@ The placement info chosen for a shape is based on the following order:
 2. Active theme (This will be the active front end theme if you're viewing the front end, or the active admin theme if you're viewing the admin)
 3. Modules (Ordered by dependencies)
 
-### Placing Fields
+### Placing fields
 
 Fields have a custom differentiator as their shape is used in many places.  
 It is built using the `Part` it's contained in, and the name of the `Field`.  
@@ -274,7 +274,7 @@ For a field named `City` attached to an `Address` part:
 }
 ```
 
-### Field Display Modes
+### Field display modes
 
 The placement rules are stricter for non-standard display modes.
 
@@ -296,8 +296,8 @@ The placement rules are stricter for non-standard display modes.
 
 You can find information about shape differentiators in the [Templates documentation](../../modules/Templates/README.md#content-field-differentiator)
 
-## Related Articles
-- [Display Management](../DisplayManagement/README.md)
+## Related articles
+- [Display management](../DisplayManagement/README.md)
 
 ## Editor shape placement
 
@@ -545,7 +545,7 @@ Our placement would look like this (note the `_Summary` suffix to ContentPart na
 
 This setup would then show your template  (e.g. `GalleryPart.cshtml` or `GalleryPart.Summary.cshtml`) where `DisplayAsync` was called.
 
-## Fluent Location API
+## Fluent location API
 
 When setting placement locations in display drivers, you can use the `PlacementLocationBuilder` fluent API as an alternative to manually constructing location strings. This makes the placement intent more explicit and reduces mistakes.
 

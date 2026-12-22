@@ -8,15 +8,15 @@ page_authors:
   - "Antoine Griffard"
 ---
 
-# SQL Indexing
+# SQL indexing
 
-## Content Item Indexing
+## Content item indexing
 
 Here are some SQL tables that you can query and their columns.
 
 ### **ContentItemIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -32,7 +32,7 @@ Here are some SQL tables that you can query and their columns.
 
 ### **LocalizedContentItemIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -42,7 +42,7 @@ Here are some SQL tables that you can query and their columns.
 | **LocalizationSet** | **nvarchar** | **false** | **false** |
 | **Culture** | **nvarchar** | **false** | **false** |
 
-## Content Fields Indexing
+## Content fields indexing
 
 The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing for content fields.
 
@@ -50,11 +50,11 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
     *SQLite doesn't have a length limit on text fields.*
 
-## Available Content Fields Tables
+## Available content fields tables
 
 ### **BooleanFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -69,7 +69,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **ContentPickerFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -84,7 +84,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **DateFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -99,7 +99,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **DateTimeFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -114,7 +114,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **HtmlFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -129,7 +129,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **LinkFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -147,7 +147,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **MultiTextFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `Int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -163,7 +163,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **NumericFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -178,7 +178,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **TextFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `Int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -194,7 +194,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **TimeFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `Int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -209,7 +209,7 @@ The `OrchardCore.ContentFields.Indexing.SQL` module provides database indexing f
 
 ### **UserPickerFieldIndex**
 
-| Name | Type | Non-Null | Primary Key |
+| Name | Type | Non-null | Primary key |
 | --- | --- | --- | --- |
 | `Id` | `Int` | `true` | `true` |
 | `DocumentId` | `int` | `false` | `false` |
@@ -276,7 +276,7 @@ In our Liquid template we will now retrieve these records.
 
 Please note that Datetimes are stored as UTC so a conversion with the current request culture will be required.
 
-## GraphQL Usage
+## GraphQL usage
 
 Enabling the `OrchardCore.ContentFields.Indexing.SQL` module allows building filters based on dynamic content fields in GraphQL queries.
 

@@ -10,7 +10,7 @@ page_authors:
   - "Antoine Griffard"
 ---
 
-# Shells Configuration Providers
+# Shells configuration providers
 
 The Azure Shells Configuration and Database Shells Configuration providers allow hosting of shell / tenant
 `tenants.json` files and related tenants `appsettings.json` configuration settings in an environment external to the Orchard Core host.
@@ -27,7 +27,7 @@ where tenants need to be created, and their settings mutated, during live operat
 
 It is not intended to support shared configuration between local development and production environments.
 
-## Azure Shells Configuration Provider
+## Azure shells configuration provider
 
 The Azure Shells Configuration provider uses an Azure Blob Storage Container to store the `tenants.json` and related tenant `appsettings.json`
 files in a similar hierarchy to that of the default `App_Data` configuration.
@@ -47,7 +47,7 @@ Individual tenants do not support a `appsettings.Environment.json` file.
 
 :::
 
-### Enable Azure Shells Configuration
+### Enable Azure shells configuration
 
 The Azure Shells Configuration is provided by a separate NuGet package: `OrchardCore.Shells.Azure`
 
@@ -89,14 +89,14 @@ Make sure this container is secure and access to keys is limited.
 
 :::
 
-## Database Shells Configuration Provider
+## Database shells configuration provider
 
 The Database Shells Configuration provider uses any supported database to store all the tenant related configuration
 as part of a single json document.
 
 The Database Shells Configuration provider does not support a site `appsettings.json` and `appsettings.Environment.json` file.
 
-### Enable Database Shells Configuration
+### Enable database shells configuration
 
 The Database Shells Configuration is configured via the `appsettings.json` section in the web host project.
 
@@ -136,7 +136,7 @@ Make sure this database is secure and access to it is limited.
 
 :::
 
-## Migrate From Files
+## Migrate from files
 
 The `MigrateFromFiles` option is available for both the Azure Shells and Database Shells Configuration providers
 to assist migrating from an existing `App_Data` configuration.
@@ -147,7 +147,7 @@ for the chosen storage platform, Database, or Azure Blob Storage.
 If the configuration does not exist, the provider will try to load it from the `App_Data` folder,
 and migrate it to the storage platform of choice.
 
-## Environment Options
+## Environment options
 
 To disable a provider in Development, or different environments, inject the `IHostEnvironment`
 

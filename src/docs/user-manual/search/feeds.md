@@ -12,7 +12,7 @@ An RSS feed lets people follow your site in a feed reader or another website: ea
 
 | | |
 | --- | --- |
-| **Menu** | The editor of a list content item, for example **Content → Content Items**, then **Edit** on your blog |
+| **Menu** | The editor of a list content item, for example **Content → Content items**, then **Edit** on your blog |
 | **Permission** | Permission to edit that content item, see [Content items](../content/content-items.md) |
 | **Feature** | **Feeds** (`OrchardCore.Feeds`), with **Lists** (`OrchardCore.Lists`) |
 
@@ -21,7 +21,7 @@ The **Blog** recipe turns on **Feeds**, so a new blog already has a feed. See [L
 ## Find the feed of a list
 
 1. Open the list's editor, for example your **Blog**.
-2. Look under **Feed proxy Url**: the hint *The current feed is available at ...* shows the feed's address, as a link.
+2. Look under **Feed proxy URL**: the hint *The current feed is available at ...* shows the feed's address, as a link.
 
 The address has the form `https://www.example.com/Contents/Lists/<id>/rss`, where `<id>` is the list's content item id. The list's page on the site also announces the feed to browsers and feed readers, so visitors can subscribe by entering the address of the list page, such as `https://www.example.com/blog`.
 
@@ -43,7 +43,7 @@ The address has the form `https://www.example.com/Contents/Lists/<id>/rss`, wher
 | Field | What it does |
 | --- | --- |
 | **Disable RSS feed link generation.** | Turns the feed off for this list: the page stops announcing it, and the feed address shows "not found". |
-| **Feed proxy Url** | Optional. The address of an outside feed service (for example one that counts subscribers) that republishes this feed. When filled in, the list page announces this address instead of the site's own feed. The site's feed keeps working at its own address, which the service reads. |
+| **Feed proxy URL** | Optional. The address of an outside feed service (for example one that counts subscribers) that republishes this feed. When filled in, the list page announces this address instead of the site's own feed. The site's feed keeps working at its own address, which the service reads. |
 | **Feed items count** | How many items the feed shows. The default is 20. With `0`, the feed has no items. |
 
 ## Turn off all feeds

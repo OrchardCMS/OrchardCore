@@ -15,11 +15,11 @@ features:
   OrchardCore.AutoSetup: Auto Setup
 ---
 
-# Auto Setup
+# Auto setup
 
 The auto-setup module allows to automatically install the application/tenants on the first request.
 
-## JSON Configuration Parameters
+## JSON configuration parameters
 
 Auto-Setup parameters are defined in `appsettings.json`. Example excerpt:
 
@@ -80,7 +80,7 @@ Auto-Setup parameters are defined in `appsettings.json`. Example excerpt:
 | `RecipeName`               | The tenant installation Recipe name.                                                                                                                                                                                      |
 | `RequestUrlHost`           | The tenant host URL.                                                                                                                                                                                                      |
 | `RequestUrlPrefix`         | The tenant URL prefix.                                                                                                                                                                                                    |
-| `FeatureProfile`           | Optionally, the name of the feature profile used by default. Only applicable if the "Feature Profiles" feature is used. See the [documentation of the Tenants module](../Tenants/README.md#feature-profiles) for details. |
+| `FeatureProfile`           | Optionally, the name of the feature profile used by default. Only applicable if the "Feature Profiles" feature is used. See the [documentation of the tenants module](../Tenants/README.md#feature-profiles) for details. |
 
 :::note
 
@@ -92,7 +92,7 @@ If AutoSetupPath is provided, it must be used to trigger the installation for ea
 
 :::
 
-### User Secrets and Environment Variables
+### User secrets and environment variables
 
 If your JSON configuration contains sensitive information, or you don't want to commit it to the repository (because e.g. Auto Setup is not utilized by the whole development team), it is recommended to use user secrets or environment variables instead.
 
@@ -150,7 +150,7 @@ Then, start the web app project with the following command:
 dotnet run --launch-profile web
 ```
 
-## Enabling Auto Setup Feature
+## Enabling auto setup feature
 
 To enable the Auto Setup feature, it is necessary to add it in the Web project's Startup file:
 
@@ -167,7 +167,7 @@ This feature is enabled by default in the default project included in the source
 is not with the application templates to prevent any unexpected behavior when a custom project
 is created.
 
-## Using Distributed Lock For Auto Setup
+## Using distributed lock for auto setup
 
 If multiple OrchardCore instances sharing the same database are launched, you might need a distributed lock for an atomic auto setup.
 ![Use case](./assets/lock-use-case.png)
@@ -190,7 +190,7 @@ Make sure you set the Redis configuration string via an environment variable or 
 
 Optional Distributed Lock Parameters.
 
-| Parameter | Description | Default Value |
+| Parameter | Description | Default value |
 | --- | --- |
 | `LockTimeout` | The timeout in milliseconds to acquire a distributed auto setup lock. | 60 seconds |
 | `LockExpiration` | The expiration in milliseconds of the distributed setup lock. | 60 seconds |

@@ -7,7 +7,7 @@ page_authors:
   - "Jasmin Savard"
 ---
 
-# Understanding Content Definition Stores
+# Understanding content definition stores
 
 `Content Definitions` are a record of the `Content Types`, `Content Parts`, and `Content Fields` used by a tenant.
 
@@ -22,7 +22,7 @@ As you move your site to a `Production` phase you may wish to disable the featur
 
 To migrate your `ContentDefinition.json` file to the database use the following procedure:
 
-## Step One - Create a Deployment Plan
+## Step one - Create a deployment plan
 
 - Go to the _Tools -> Deployments -> Plans_ menu
 - Select _Add Deployment Plan_
@@ -35,12 +35,12 @@ To migrate your `ContentDefinition.json` file to the database use the following 
 
 This will download a file called `ContentDefinitions.zip` to your computer.
 
-## Step Two - Disable the File Content Definition Feature
+## Step two - Disable the file content definition feature
 
 - Go to the _Tools -> Features_ menu
 - Disable the Feature named `File Content Definition`
 
-## Step Three - Import your Deployment Plan
+## Step three - Import your deployment plan
 
 - Go to the _Tools -> Deployments -> Package Import_ menu
 - Choose the file you created in Step One, and select _Import_

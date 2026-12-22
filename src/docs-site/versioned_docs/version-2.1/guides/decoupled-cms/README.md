@@ -16,7 +16,7 @@ page_authors:
   - "Nemanja Đorđević"
 ---
 
-# Creating a new decoupled CMS Website
+# Creating a new decoupled CMS website
 
 ## Introduction
 
@@ -43,7 +43,7 @@ You should:
 
 ## Setting up the project
 
-### Creating the Orchard Core CMS Web Application
+### Creating the Orchard Core CMS web application
 
 #### Option 1 - From Visual Studio .NET
 
@@ -65,7 +65,7 @@ From the folder where the project
 
 This creates a Web application using Razor Pages.
 
-### Testing the Website
+### Testing the website
 
 - Start the project.
 
@@ -73,7 +73,7 @@ The newly created website should be able to run, and look like this:
 
 ![Setup](images/home.jpg)
 
-### Adding Orchard Core CMS to the Website
+### Adding Orchard Core CMS to the website
 
 - Double-click or edit the __.csproj__ file
 - Modify the `<PropertyGroup>` section like this:
@@ -174,11 +174,11 @@ If you chose __Sqlite__, all the state of the application is now stored in a fol
 
 > If something went wrong, try deleting the `App_Data` folder if it exists and go through this section again.
 
-## Creating Blog Posts
+## Creating blog posts
 
 This part covers the basic content management concepts of Orchard Core CMS, like __Content Types__ and __Content Items__.
 
-### Content Modeling
+### Content modeling
 
 In Orchard Core CMS most of the content that is managed is called a __Content Item__. A content item is a versioned document like a page, an article, a blog post, a news item, or anything you need to edit. Each of these documents are based on a __Content Type__ that defines which properties it is made of. For instance any article will have a title and some text. A blog post might also have tags. Orchard Core CMS lets you model the content types the way you want, which is known as _content modeling_.
 
@@ -188,7 +188,7 @@ A Content Type is analogous to a class, where a Content Item can be seen as an i
 
 :::
 
-### Creating a Blog Post content type
+### Creating a blog post content type
 
 Orchard comes pre-configured with a set of composable elements of data management called __Content Parts__ that can be used to create custom types like a LEGO. A __Title Part__ for instance will provide a nice editor to enter the title of a content item, and also set it to the text to display by default in the screens. Another important content part is the __Markdown Body Part__ which provides a way to store and render Markdown as the main text of a content item. This is also useful for a Blog Post.
 
@@ -246,7 +246,7 @@ This shows that we now have a new blog post content item named `This is a new da
 
 The next step is to create a custom Razor Page that will display any blog post with a custom url.
 
-### Creating a custom Razor Page
+### Creating a custom Razor page
 
 - In the editor, in the `Pages` folder, create a new file named `BlogPost.cshtml` with the following content:
 
@@ -270,7 +270,7 @@ In the route, url segment named `{id}` is automatically assigned to the `Id` pro
 
 :::
 
-### Loading a Blog Post from its identifier
+### Loading a blog post from its identifier
 
 Each content item in Orchard Core has a unique and immutable Content Item Identifier. We can use it in our Razor Page to load a blog post.
 
@@ -303,7 +303,7 @@ Each content item in Orchard Core has a unique and immutable Content Item Identi
 
 ![Blog Post by Id](images/blogpost-id.jpg)
 
-### Accessing the other properties of a Content Item
+### Accessing the other properties of a content item
 
 In the previous section the `DisplayText` property is used to render the title of the blog post. This property is common to every content items, so is the `ContentItemId` or `Author` for instance. However each Content Type defines a unique set of dynamic properties, like the __Markdown Part__ that we added in the __Content Modeling__ section.
 
@@ -346,7 +346,7 @@ Expanding the `MarkdownBodyPart` node reveals the `Markdown` field with the cont
 <p>@await Orchard.MarkdownToHtmlAsync((string) blogPost.Content.MarkdownBodyPart.Markdown)</p>
 ```
 
-### Loading a Blog Post from a custom slug
+### Loading a blog post from a custom slug
 
 Even though we can load blog posts from their Content Item Id, this is not user friendly and a good SEO optimization is to reuse the title in the URL.
 
@@ -414,7 +414,7 @@ Create a new Blog Post with a __Title__ and verify that the alias is auto-genera
 
 :::
 
-## Configuring the Preview feature for Blog Posts
+## Configuring the preview feature for blog posts
 
 One very useful feature for the users who will have to edit the content is called __Preview__. If you try to edit a blog post and click on the __Preview__ button, a new window will open with a live preview of the currently edited values.
 

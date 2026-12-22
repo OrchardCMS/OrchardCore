@@ -31,11 +31,11 @@ An example of this can be found in TheAgencyTheme where four Named BagParts are 
 - About
 - Team
 
-## Blocks Editor
+## Blocks editor
 
-The blocks editor provides an alternative editor for BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content Type Settings for Block Pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
+The blocks editor provides an alternative editor for BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content type settings for block pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
 
-### Enabling the Blocks Editor
+### Enabling the blocks editor
 
 To enable the blocks editor for a BagPart, set the **Editor** option to `Blocks` in the content type definition.
 
@@ -56,7 +56,7 @@ _contentDefinitionManager.AlterTypeDefinition("MyContentType", type => type
 );
 ```
 
-### Blocks Editor Settings
+### Blocks editor settings
 
 When the blocks editor is enabled for a BagPart, additional settings become available in the part editor options:
 
@@ -98,7 +98,7 @@ When templating in a decoupled manner the content items are accessed directly th
 
 In this example Services is a Named BagPart.
 
-## Templating with Display Management
+## Templating with display management
 
 When templating with Liquid the `shape_build_display` filter is used on the contained items to build
 the display shapes for the content items, then the `shape_render` filter is used to render these shapes.
@@ -142,7 +142,7 @@ to build the display shapes for the content items, then `DisplayAsync` is used t
 
 ::::
 
-## Template Alternates
+## Template alternates
 
 The BagPart supports standard alternates and for a Named BagPart, you can include the name of the part, in the alternate.
 
@@ -162,7 +162,7 @@ More alternates are available. You can examine these using the `ConsoleLog` Razo
 
 :::
 
-## Placement Differentiator
+## Placement differentiator
 
 The name of a BagPart is used as the differentiator in `placement.json`
 

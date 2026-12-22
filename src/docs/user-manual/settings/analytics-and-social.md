@@ -15,7 +15,7 @@ These screens connect your site to outside services: Google Analytics and Google
 | --- | --- | --- | --- |
 | Google Analytics | **Settings → Integrations → Google Analytics** | *Manage Google Analytics settings* | **Google Analytics** (`OrchardCore.Google.Analytics`) |
 | Google Tag Manager | **Settings → Integrations → Google Tag Manager** | *Manage Google Tag Manager settings* | **Google Tag Manager** (`OrchardCore.Google.TagManager`) |
-| Meta app | **Settings → Integrations → Meta App** | *View and edit the Facebook app.* | **Meta Core Components** (`OrchardCore.Facebook`), turned on with the other Meta features |
+| Meta app | **Settings → Integrations → Meta app** | *View and edit the Facebook app.* | **Meta Core Components** (`OrchardCore.Facebook`), turned on with the other Meta features |
 | Meta Pixel | **Settings → Integrations → Meta Pixel** | *Manage Facebook Pixel settings.* and *View and edit the Facebook app.* (see the note below) | **Meta Pixel** (`OrchardCore.Facebook.Pixel`) |
 | Meta widgets | **Design → Widgets** | The permissions of [widgets](../design/widgets-and-layers.md) | **Meta Social Plugins Widgets** (`OrchardCore.Facebook.Widgets`) |
 | X (Twitter) | **Settings → Integrations → X (Twitter)** | *Manage X (Twitter) settings* | **X (Twitter) Integration** (`OrchardCore.Twitter`) |
@@ -52,7 +52,7 @@ If your site asks visitors to accept tracking cookies, the Google Analytics, Goo
 
 :::
 
-## Connect a Meta app
+## Connect a meta app
 
 A Meta app connects your site to Meta's developer platform. The [Meta widgets](#add-meta-social-plugin-widgets) and Meta sign-in need it.
 
@@ -67,8 +67,8 @@ A Meta app connects your site to Meta's developer platform. The [Meta widgets](#
 | --- | --- |
 | **Application identifier** | The App ID of your Meta app. |
 | **Secret key** | The App Secret of your Meta app. It is stored encrypted and never shown again: leave it blank to keep the current one. You can keep it in a [secret](secrets.md) instead. |
-| **Javascript SDK version** | The version of Meta's Graph API and plugins to use. The default is `v3.2`. |
-| **Javascript Sdk js** | The Meta script file to load. The default is `sdk.js`. For the chat plugin, use `sdk/xfbml.customerchat.js`. |
+| **JavaScript SDK version** | The version of Meta's Graph API and plugins to use. The default is `v3.2`. |
+| **JavaScript SDK js** | The Meta script file to load. The default is `sdk.js`. For the chat plugin, use `sdk/xfbml.customerchat.js`. |
 | **Init on every page** | Loads and starts Meta's script on every page of the site. When it is cleared, pages that contain a Meta widget load the script themselves. |
 | **Parameters for the FB.init() call** | Optional extra options for Meta's script. The App ID and version are added for you. |
 
@@ -102,7 +102,7 @@ The **Meta Pixel** menu item needs *Manage Facebook Pixel settings.*, but the fo
 
 :::
 
-## Add Meta social plugin widgets
+## Add meta social plugin widgets
 
 With the **Meta Social Plugins Widgets** feature on, editors can add Meta's social plugins to pages as [widgets](../design/widgets-and-layers.md). The feature adds these widget types:
 

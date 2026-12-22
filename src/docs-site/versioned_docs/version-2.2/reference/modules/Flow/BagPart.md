@@ -62,7 +62,7 @@ When templating in a decoupled manner the content items are accessed directly th
 
 In this example Services is a Named BagPart.
 
-## Templating with Display Management
+## Templating with display management
 
 When templating with Liquid the `shape_build_display` filter is used on the contained items to build
 the display shapes for the content items, then the `shape_render` filter is used to render these shapes.
@@ -106,7 +106,7 @@ to build the display shapes for the  content items, then `DisplayAsync` is used 
 
 ::::
 
-## Template Alternates
+## Template alternates
 
 The BagPart supports standard alternates and for a Named BagPart, you can include the name of the part, in the alternate.
 
@@ -126,7 +126,7 @@ More alternates are available. You can examine these using the `ConsoleLog` Razo
 
 :::
 
-## Placement Differentiator
+## Placement differentiator
 
 The name of a BagPart is used as the differentiator in `placement.json`
 

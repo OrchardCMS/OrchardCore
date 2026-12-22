@@ -28,7 +28,7 @@ Enabling the `Email` feature will add a new settings page under `Configurations`
 | **Default Azure Communication Service** | The Default Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md). |
 
 
-## Adding Custom Providers
+## Adding custom providers
 
 The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface and then proceed to register it using one of the following approaches:
 
@@ -68,7 +68,7 @@ public class SmtpProviderOptionsConfigurations : IConfigureOptions<EmailProvider
 }
 ```
 
-## Sending Email Messages
+## Sending email messages
 
 An Email message can be sent by injecting `IEmailService` and invoking the `SendAsync` method. For instance:
 
@@ -105,7 +105,7 @@ public class TestController
 }
 ```
 
-## Testing Provider
+## Testing provider
 
 After configuring a provider, you may test it by visiting `Configuration` → `Settings` → `Email Test`.
 

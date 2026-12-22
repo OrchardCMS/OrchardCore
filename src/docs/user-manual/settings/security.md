@@ -18,11 +18,11 @@ These screens protect your site and its visitors: they tell browsers what a page
 
 | Screen | Menu | Permission | Feature |
 | --- | --- | --- | --- |
-| Security headers | **Settings → Security → Security Headers** | *Manage Security Headers Settings* | **Security** (`OrchardCore.Security`) |
-| CORS | **Settings → Security → Cross-Origin Resource Sharing** | *Managing Cors Settings* | **CORS Configuration** (`OrchardCore.Cors`) |
-| reCAPTCHA | **Settings > Security > reCaptcha** | *Manage ReCaptcha Settings* | **ReCaptcha** (`OrchardCore.ReCaptcha`), **ReCaptcha Users** (`OrchardCore.ReCaptcha.Users`) |
-| Rate limits | **Tools → Rate Limits** | *Manage Rate Limits* | **Rate Limits** (`OrchardCore.RateLimits`) |
-| Reverse proxy | **Settings → Reverse Proxy** | *Manage Reverse Proxy Settings* | **Reverse Proxy Configuration** (`OrchardCore.ReverseProxy`) |
+| Security headers | **Settings → Security → Security headers** | *Manage security headers settings* | **Security** (`OrchardCore.Security`) |
+| CORS | **Settings → Security → Cross-origin resource sharing** | *Managing CORS settings* | **CORS Configuration** (`OrchardCore.Cors`) |
+| reCAPTCHA | **Settings > Security > reCaptcha** | *Manage ReCaptcha settings* | **ReCaptcha** (`OrchardCore.ReCaptcha`), **ReCaptcha Users** (`OrchardCore.ReCaptcha.Users`) |
+| Rate limits | **Tools → Rate limits** | *Manage rate limits* | **Rate Limits** (`OrchardCore.RateLimits`) |
+| Reverse proxy | **Settings → Reverse proxy** | *Manage reverse proxy settings* | **Reverse Proxy Configuration** (`OrchardCore.ReverseProxy`) |
 | HTTPS | **Settings → Security → HTTPS** | *Manage HTTPS* | **HTTPS** (`OrchardCore.Https`) |
 | Response compression | No screen | | **Response Compression** (`OrchardCore.ResponseCompression`) |
 

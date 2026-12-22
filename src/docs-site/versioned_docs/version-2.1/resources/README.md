@@ -13,7 +13,7 @@ Many external resources are available in order to teach you how to develop with 
 ## Overview
 
 - [Tutorials](tutorials/README.md): List of tutorials to discover Orchard Core.
-- [Development Tools](development-tools/README.md): List of tools that help you developing with Orchard Core.
+- [Development tools](development-tools/README.md): List of tools that help you developing with Orchard Core.
 - [Meeting](meeting/README.md): Join us for our weekly meetings each Tuesdays and Thursdays.
 - [Branding](branding/README.md): Get some official assets and share about the project philosophy.
 - [Libraries](libraries/README.md): List of external libraries and licenses used in Orchard Core.

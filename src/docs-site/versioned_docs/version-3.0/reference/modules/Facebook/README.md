@@ -16,7 +16,7 @@ features:
 
 # Facebook/Meta
 
-## Facebook/Meta Module
+## Facebook/Meta module
 
 `OrchardCore.Facebook` provides the following features:
 
@@ -26,7 +26,7 @@ features:
 
 Configuration can be set through the _Settings -> Integrations -> Meta App_ settings menu in the admin dashboard.
 
-## Core Components
+## Core components
 
 Registers the Meta App with site.
 
@@ -45,7 +45,7 @@ AppId and AppSecret settings are available in the [Meta for developers applicati
 
 It registers the sdk with ResourceManager (resources: fb and fbsdk), so you can use it from liquid or razor templates
 
-## Meta Login
+## Meta login
 
 Authenticates users from Meta.  
 If the site allows to register new users, a local user is created and the Meta login is linked.  
@@ -58,13 +58,13 @@ Available settings are:
 - CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.  
 If no value is provided, setup Meta app to use the default path /signin-facebook.
 
-## Users Registration
+## Users registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you also want local site registration.
 - New external-user creation and profile generation are controlled from the Users module's [`ExternalRegistrationSettings`](../Users/README.md#external-authentication-settings).
 - An existing user can link the account through the External Logins link from the user menu.
 
-## Meta Social Plugins Widgets
+## Meta social plugins widgets
 
 This modules adds a `FacebookPlugin` part that can be used to integrate the [Social Plugins](https://developers.facebook.com/docs/plugins)  
 It defines the following widgets:
@@ -81,7 +81,7 @@ It defines the following widgets:
 
 This feature provides you a way to add Meta Pixel tracking to your site. Simply navigate to _Settings -> Integrations -> Meta Pixel_ settings and provide your `Pixel Identifier`.
 
-## Recipe Configuration
+## Recipe configuration
 
 Facebook settings can be configured using the `Settings` recipe step:
 
@@ -107,7 +107,7 @@ Facebook settings can be configured using the `Settings` recipe step:
 }
 ```
 
-### Core Settings
+### Core settings
 
 | Property       | Type    | Description                                                        |
 |----------------|---------|--------------------------------------------------------------------|
@@ -118,14 +118,14 @@ Facebook settings can be configured using the `Settings` recipe step:
 | `SdkJs`        | String  | The name of the SDK JavaScript file to load. **Required.**         |
 | `Version`      | String  | The Facebook Graph API version to use (e.g., `v3.2`).              |
 
-### Login Settings
+### Login settings
 
 | Property       | Type    | Description                                                                  |
 |----------------|---------|------------------------------------------------------------------------------|
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication. |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                               |
 
-## Meta Settings Configuration
+## Meta settings configuration
 
 The `OrchardCore.Facebook` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureFacebookSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

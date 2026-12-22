@@ -22,7 +22,7 @@ features:
   OrchardCore.ContentFields.Indexing.SQL.UserPicker: Content Fields Indexing (SQL) - User Picker
 ---
 
-# Content Fields
+# Content fields
 
 This module provides common content fields for capturing data in Orchard Core. Fields are typically added to a content part, which is then added to a content type. 
 
@@ -34,9 +34,9 @@ While the UI allows adding fields directly to content types, behind the scenes i
 
 Fields support multiple editors — different UIs for data input. For example, a TextField can have editors like `Email`, `TextArea`, or `Tel`. Editors can be configured in the field settings.
 
-## Available Fields
+## Available fields
 
-| Name                                | Properties                                                     | Available Editors                                                                                                                  |
+| Name                                | Properties                                                     | Available editors                                                                                                                  |
 |-------------------------------------|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|
 | `BooleanField`                      | `bool Value`                                                   | (Standard "empty"), `Switch`                                                                                                       |
 | `ContentPickerField`                | `string[] ContentItemIds`                                      | (Standard "empty")                                                                                                                 |
@@ -63,12 +63,12 @@ Example: `BooleanField` uses shape type `BooleanField` with `DisplayBooleanField
 
 :::
 
-## Editors and Display Modes
+## Editors and display modes
 
 Fields support different editors for input and display modes for output:
 
 - **Editors**: Control how data is entered (e.g., WYSIWYG for HTML, DatePicker for dates)
-- **Display Modes**: Control how data is rendered (e.g., different formatting for dates)
+- **Display modes**: Control how data is rendered (e.g., different formatting for dates)
 
 You can create custom editors and display modes by following the patterns in the "Creating Custom Fields" section.
 
@@ -125,7 +125,7 @@ Some view models have special properties that are computed from the actual field
 |----------|---------------------------------------------------------------|
 | `Html`   | The processed HTML, once all liquid tags have been processed. |
 
-#### Html Field Example
+#### HTML field example
 
 ```liquid
 {{ Model.Html }}
@@ -145,7 +145,7 @@ or, to display the raw content before the tags are converted:
 |-----------------|---------------------------------------------|
 | `LocalDateTime` | The date time in the time zone of the site. |
 
-#### DateTime Field Example
+#### DateTime field example
 
 ```liquid
 {{ Model.LocalDateTime }}
@@ -172,7 +172,7 @@ or, to display the UTC value before it is converted:
 | `Hint`                   | The hint text to display below the field on the editor.                                                                                        |
 | `TitlePattern`           | A Liquid pattern used to render the title of each item in the picker. Defaults to `{{ Model.ContentItem \| display_text }}`.                   |
 
-#### Displaying Localized Content Items
+#### Displaying localized content items
 
 When the content type uses `LocalizationPart`, you can display the culture code alongside the display text in the picker by setting the `TitlePattern` to:
 
@@ -182,7 +182,7 @@ When the content type uses `LocalizationPart`, you can display the culture code 
 
 This renders the display text of the content item followed by its culture code in parentheses, for example `My Article (en)`.
 
-#### ContentPicker Field Example
+#### ContentPicker field example
 
 ::::tabs
 
@@ -252,11 +252,11 @@ Field used to display a link.
 
 :::note
 
-By default the http and https are the only URIs permitted. In order to use other URIs like mailto and tel you must configure the [HTML Sanitizer](../Sanitizer/README.md). 
+By default the http and https are the only URIs permitted. In order to use other URIs like mailto and tel you must configure the [HTML sanitizer](../Sanitizer/README.md). 
 
 :::
 
-#### Link Field Example 
+#### Link field example 
 
 ::::tabs
 
@@ -290,7 +290,7 @@ This simplifies getting a content item of the correct culture on the frontend.
 The following example uses the `localization_set` liquid filter which returns a single ContentItem
 per set based on the request culture, if no culture is specified.
 
-#### LocalizationSet ContentPicker Field Example
+#### LocalizationSet ContentPicker field example
 
 ::::tabs
 
@@ -340,7 +340,7 @@ When adding the field to a content type, use the settings to specify whether to
 - List all users,
 - List users from specific roles.
 
-#### UserPicker Field Example
+#### UserPicker field example
 
 ::::tabs
 
@@ -401,7 +401,7 @@ When adding the field to a content type, use the settings to specify whether to
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WfP_rXz1id0" title="Multi Text Field - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Creating Custom Fields
+## Creating custom fields
 
 ### What to extend
 
@@ -413,7 +413,7 @@ be used to edit a field differently, for instance the WYSIWYG HTML editor is a c
 field. Formatters are alternate shapes that can be used to render a field on the front end, for instance
 a `Link` field could be rendered as a Youtube video player.
 
-### Model Class
+### Model class
 
 Create a class inheriting from `ContentField` that will represent the state of your field.
 Its content will be serialized as part of the content item.
@@ -434,7 +434,7 @@ This class needs to be registered in the DI like this:
 services.AddContentField<TextField>();
 ```
 
-### Display Driver
+### Display driver
 
 The display driver is the component that drives how the field is displayed on the front end, edited on
 the admin, updated and validated.
@@ -451,7 +451,7 @@ services.AddContentField<TextField>()
 
 This will register the display driver for use with all display modes and editors.
 
-## Creating Custom Display Modes
+## Creating custom display modes
 
 For each field, the convention is to create an alternate that can target different display modes. To provide
 a new choice in the list of available editors for a field, create a new shape template that matches this
@@ -473,7 +473,7 @@ represented by a template file named `{FIELDTYPE}-{DISPLAYMODE}.Display.cshtml`.
 
 For instance, the filename for the Header Display Mode on the Text Field is named `TextField-Header.Display.cshtml`.
 
-## Creating Custom Editors
+## Creating custom editors
 
 For each field, the convention is to create an alternate that can target different editors. To provide
 a new choice in the list of available editors for a field, create a new shape template that matches this
@@ -494,7 +494,7 @@ represented by a template file named `{FIELDTYPE}-{EDITORNAME}.Edit.cshtml`.
 
 For instance the filename for the Wysiwyg editor on the Html Field is named `HtmlField-Wysiwyg.Edit.cshtml`.
 
-### Customising Display Driver Registration
+### Customising display driver registration
 
 For both Display Modes and Editors you can customise the Display Driver that will be resolved for the particular mode.
 

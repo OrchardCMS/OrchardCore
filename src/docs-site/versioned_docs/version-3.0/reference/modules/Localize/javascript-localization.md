@@ -5,7 +5,7 @@ page_authors:
   - "Hisham Bin Ateya"
 ---
 
-# JavaScript Localization (`IJSLocalizer`)
+# JavaScript localization (`IJSLocalizer`)
 
 The `IJSLocalizer` infrastructure allows modules to expose PO-file-backed translations to their JavaScript / TypeScript assets, using the same `.po` files already used for server-side Razor or Liquid templates.
 
@@ -143,7 +143,7 @@ console.log(t["Save"]);
 
 If your UI framework needs reactivity, wrap `getTranslations()` in framework-specific state inside your app. The shared Orchard helper stays framework agnostic.
 
-### Media App pattern
+### Media app pattern
 
 The Vue 3 Media App on `skrypt/vue-3` uses the helper in a framework-agnostic way:
 

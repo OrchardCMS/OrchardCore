@@ -13,7 +13,7 @@ features:
 
 This module allows you to specify friendly identifiers for your content items. Aliases can also be imported and exported, which means that they are persisted when running recipes or deploying content (whereas content item IDs are not).
 
-## Alias Part
+## Alias part
 
 Attach this part to a content type to specify aliases for your content items.
 

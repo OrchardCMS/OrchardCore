@@ -18,7 +18,7 @@ The principles are the same, but in prior versions, the attribute constructors w
 
 We also had a requirement that our assembly versions, in particular, are bumped during the build targets, so we wanted that to happen before being relayed into the _Orchard Core_ targets. Consult with the [Microsoft `MSBuild` documentation](https://docs.microsoft.com/en-us/visualstudio/msbuild) for broader details concerning the build properties that are available.
 
-## MSBuild Item Lists
+## MSBuild item lists
 
 There are several items you may be interested in, depending on your projects, i.e. whether _Module_, _Theme_, and/or any _Features_. There are also a couple of properties that we use during the _Orchard Core_ targets. Obviously, one would not specify all of these in the same project, but for documentation brevity, are enumerated here. There are [some caveats](#some-caveats) to mention, but overall, these are the attributes of interest.
 
@@ -132,7 +132,7 @@ Per assembly, the following heuristics are detected by the _Orchard Core_ build 
 * A _Module_ and a _Theme_ may not both be defined
 * Any number of purely _Feature_ (i.e. non-_Module_ nor _Theme_) attributes may be defined
 
-## Drop the Manifest CSharp file
+## Drop the manifest CSharp file
 
 When you are happy with your `CSPROJ` item lists, then you may comment out the contents of the `Manifest.cs` file, or delete it altogether from your project, at your discretion.
 

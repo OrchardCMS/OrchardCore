@@ -5,7 +5,7 @@ page_authors:
   - "James Pretorius"
 ---
 
-# Developer Meetings
+# Developer meetings
 
 Every week, we organize 2 meetings on <http://orchardcore.net/meeting>.  
 You can join by using the online webclient or install Microsoft Teams.

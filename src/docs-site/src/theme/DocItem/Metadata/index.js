@@ -10,7 +10,7 @@ const USER_MANUAL = 'user-manual/';
 /**
  * Adds what search engines need to tell pages apart:
  *
- * - User Manual pages say so in their title, since both manuals can have a page about the same feature;
+ * - User manual pages say so in their title, since both manuals can have a page about the same feature;
  * - a page of an older version names the same page of the latest version as canonical, so results lead to the latest.
  */
 export default function MetadataWrapper(props) {
@@ -20,7 +20,7 @@ export default function MetadataWrapper(props) {
   return (
     <>
       <Metadata {...props} />
-      {isUserManual && <PageMetadata title={`${metadata.title} - User Manual`} />}
+      {isUserManual && <PageMetadata title={`${metadata.title} - User manual`} />}
       <OlderVersionCanonical />
     </>
   );

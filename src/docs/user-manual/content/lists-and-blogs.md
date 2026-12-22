@@ -12,7 +12,7 @@ Some content belongs inside other content: blog posts inside a blog, episodes in
 
 | | |
 | --- | --- |
-| **Menu** | The list's content item: **Content → Content Items**, then **List ... items** on its row. Settings: **Design → Content definition → Content types** |
+| **Menu** | The list's content item: **Content → Content items**, then **List ... items** on its row. Settings: **Design → Content definition → Content types** |
 | **Permission** | The content permissions of the list and of its contained types (for example *Edit content for others*, *Publish or unpublish content for others*); *Edit content types* to change the list settings |
 | **Feature** | **Lists** (`OrchardCore.Lists`) |
 
@@ -22,14 +22,14 @@ A site set up with the **Blog** recipe has a ready-made list:
 
 - The **Blog** content type has a **List** part whose contained type is **Blog Post**, with 10 items per page.
 - One **Blog** content item exists. The **Blog** entry at the top of the admin menu opens it.
-- **Blog Post** is not **Creatable** or **Listable**, so it doesn't appear in the **New** menu or in **Content → Content Items**: you create and find posts through the blog.
+- **Blog Post** is not **Creatable** or **Listable**, so it doesn't appear in the **New** menu or in **Content → Content items**: you create and find posts through the blog.
 - The permalink of a post starts with the blog's own address, for example `/blog/my-first-post`.
 
 ## Open the items of a list
 
 ![The items of the blog, with the Create Blog Post button](images/blog-items.webp)
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. On the row of the list (for example your blog), click **List ... items** (for example **List Blog Post items**), or **List items** when the list holds several types.
 
 On a Blog site, click **Blog** at the top of the admin menu instead.
@@ -88,7 +88,7 @@ Usually you also untick **Creatable** and **Listable** on the contained type, so
 
 ## RSS feed of a list
 
-When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy Url** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy Url** shows the address of the list's feed. See [Feeds](../search/feeds.md).
+When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy URL** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy URL** shows the address of the list's feed. See [Feeds](../search/feeds.md).
 
 ## Add lists to the admin menu
 

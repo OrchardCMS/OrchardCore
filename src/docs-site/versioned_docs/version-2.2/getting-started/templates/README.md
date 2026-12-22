@@ -14,7 +14,7 @@ page_authors:
   - "Nemanja Đorđević"
 ---
 
-# Code Generation Templates
+# Code generation templates
 
 Orchard Core Templates uses `dotnet new` template configurations for creating new websites, themes and modules from the command shell.
 
@@ -36,9 +36,9 @@ dotnet new install OrchardCore.ProjectTemplates::2.2.1-* --nuget-source https://
 
 ## Create a new website
 
-### From Command Shell (automated way)
+### From command shell (automated way)
 
-#### Generate an Orchard Cms Web Application
+#### Generate an Orchard CMS web application
 
 ```batch
 dotnet new occms
@@ -69,13 +69,13 @@ Logging can be ignored with this command:
 dotnet new occms --logger none
 ```
 
-#### Generate a modular ASP.NET MVC Core Web Application
+#### Generate a modular ASP.NET MVC core web application
 
 ```batch
 dotnet new ocmvc  
 ```
 
-### From Visual Studio (New Project dialog)
+### From Visual Studio (new project dialog)
 
 The templates can also be used from the New Project dialog in Visual Studio.
 
@@ -90,7 +90,7 @@ Orchard Core can be added through two distinct NuGet meta packages: `OrchardCore
 
 :::note
 
-If you want to use the `preview` packages, [configure the OrchardCore Preview url in your Package sources](../preview-package-source.md)
+If you want to use the `preview` packages, [configure the OrchardCore preview url in your package sources](../preview-package-source.md)
 
 :::
 
@@ -126,7 +126,7 @@ app.Run();
 
 ## Create a new CMS module
 
-### New module from Command Shell (automated way)
+### New module from command shell (automated way)
 
 #### Module commands
 
@@ -179,7 +179,7 @@ For marking this new Class Library as an Orchard Module, we will now need to ref
 
 :::note
 
-If you want to use the `preview` packages, [configure the OrchardCore Preview url in your Package sources](../preview-package-source.md)
+If you want to use the `preview` packages, [configure the OrchardCore preview url in your package sources](../preview-package-source.md)
 
 :::
 
@@ -218,7 +218,7 @@ Last step is to add our new module to the `OrchardCore.Cms.Web` project as a ref
 
 ## Create a new theme
 
-### New theme From Command Shell (automated way)
+### New theme from command shell (automated way)
 
 #### Theme commands
 

@@ -19,14 +19,14 @@ We do not suggest you use the preview packages in production. Preview packages a
 
 :::
 
-## Adding Orchard Core preview Feed to Visual Studio
+## Adding Orchard Core preview feed to Visual Studio
 
 In order to be able to use the __preview__ feed from Visual Studio, open the Tools menu under NuGet Package Manager --> Package Manager Settings.
 The feed url is <https://nuget.cloudsmith.io/orchardcore/preview/v3/index.json>
 
 ![The Package Sources page of the Visual Studio options, with the OrchardCorePreview source added and selected](assets/add-preview-package-source.png)
 
-## Adding Orchard Core preview Feed with NuGet.config
+## Adding Orchard Core preview feed with NuGet.config
 
 You can also add the package source by using a NuGet.config file:
 

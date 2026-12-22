@@ -19,7 +19,7 @@ Are you looking for information on contributing documentation? Head over to [her
 
 First, clone the repository using the command `git clone https://github.com/OrchardCMS/OrchardCore.git` and checkout the `main` branch. Then, you have multiple options, see below. You can also use [any other .NET IDE](../../resources/development-tools/README.md) too.
 
-### Command Line
+### Command line
 
 1. Install the latest version of the .NET SDK from <https://dotnet.microsoft.com/download>.
 2. Navigate to `./OrchardCore/src/OrchardCore.Cms.Web`.

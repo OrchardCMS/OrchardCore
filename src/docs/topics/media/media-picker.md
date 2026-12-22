@@ -1,13 +1,13 @@
-# Media Picker
+# Media picker
 
-The Media Picker is the dialog that lets users browse the [Media Library](../../reference/modules/Media/README.md) and select one or more assets, without leaving the page they are editing. It appears everywhere a media asset can be referenced:
+The Media Picker is the dialog that lets users browse the [Media library](../../reference/modules/Media/README.md) and select one or more assets, without leaving the page they are editing. It appears everywhere a media asset can be referenced:
 
 - In the editor of a **Media Field** attached to a content type.
 - In the toolbar of the **HTML editors** (`HtmlBodyPart`, `HtmlField`) and of the **Markdown editor** (`MarkdownBodyPart`), to insert an image into the body text.
 
 It requires the `OrchardCore.Media` feature to be enabled, and the current user needs a permission to access the Media Library (for example `ManageMedia`, or `ManageOwnMedia` for the user's own folder).
 
-## Using the Media Picker with a Media Field
+## Using the media picker with a media field
 
 Add a *Media Field* to a content type (or content part) from **Content → Content definition** in the admin. When editing a content item of that type, the field displays an empty area with a `+` button that opens the Media Picker. From the dialog you can navigate folders, search, upload new files, and select existing ones.
 
@@ -30,7 +30,7 @@ The Media Field ships with several editors, selectable in the field settings:
 - **Attached**: uploads files that are owned by the content item rather than picked from the shared library. The files are stored under the `mediafields/` folder and managed with the dedicated `ManageAttachedMediaFieldsFolder` permission.
 - **Gallery**: like Standard, with an editor better suited to managing a large set of images.
 
-## Using the Media Picker from a text editor
+## Using the media picker from a text editor
 
 The Wysiwyg and Trumbowyg editors of the `HtmlBodyPart` and `HtmlField`, and the Markdown editor of the `MarkdownBodyPart`, include a toolbar button that opens the same Media Picker. Selecting an asset inserts an `[image]` [shortcode](../../reference/modules/Shortcodes/README.md) at the cursor position:
 

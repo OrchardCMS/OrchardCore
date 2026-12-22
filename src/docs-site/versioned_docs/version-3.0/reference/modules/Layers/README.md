@@ -97,7 +97,7 @@ You must have declared the corresponding zones as sections in your theme:
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NCvytsdED_o" title="Adding widgets anywhere in the Orchard Core layout with layers - Dojo Course 3 (08)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Layer settings can be configured using the `Settings` recipe step:
 

@@ -5,17 +5,17 @@ page_authors:
   - "Zoltán Lehóczky"
 ---
 
-# Orchard Core Branding
+# Orchard Core branding
 
 Here you can find some guidelines and graphic assets for Orchard Core's branding.
 
-# Branding Guidelines
+# Branding guidelines
 
 When referring to Orchard Core please use one of the logo variations, without altering anything apart from the resolution (so don't change the colors, aspect ratio, graphics, or anything else). Further information on how to use these assets and colors see the [Branding Guidelines (PDF)](assets/orchard-core-branding-guidelines.pdf) (and [here's the AI version](assets/orchard-core-branding-guidelines.ai)).
 
-# Logo Variations
+# Logo variations
 
-## Color Logo
+## Color logo
 
 ![Color Orchard Core logo](assets/logo/color/orchard-core-logo-color.png)
 
@@ -26,7 +26,7 @@ Other formats:
 - [PNG, high-resolution](assets/logo/color/orchard-core-logo-color-high-resolution.png)
 - [SVG](assets/logo/color/orchard-core-logo-color.svg)
 
-## Dark Logo
+## Dark logo
 
 ![Dark Orchard Core logo](assets/logo/dark/orchard-core-logo-dark.png)
 
@@ -37,7 +37,7 @@ Other formats:
 - [PNG, high-resolution](assets/logo/dark/orchard-core-logo-dark-high-resolution.png)
 - [SVG](assets/logo/dark/orchard-core-logo-dark.svg)
 
-## Light Logo
+## Light logo
 
 The background of this logo in the below display is set to black so it's actually visible but otherwise it has a transparent background.
 
@@ -50,7 +50,7 @@ Other formats:
 - [PNG, high-resolution](assets/logo/light/orchard-core-logo-light-high-resolution.png)
 - [SVG](assets/logo/light/orchard-core-logo-light.svg)
 
-## Color Symbol Logo
+## Color symbol logo
 
 ![Color Orchard Core symbol logo](assets/logo/symbol/color/orchard-core-symbol-logo-color.png)
 
@@ -60,7 +60,7 @@ Other formats:
 - [PDF](assets/logo/symbol/color/orchard-core-symbol-logo-color.pdf)
 - [SVG](assets/logo/symbol/color/orchard-core-symbol-logo-color.svg)
 
-## Dark Symbol Logo
+## Dark symbol logo
 
 ![Dark Orchard Core symbol logo](assets/logo/symbol/dark/orchard-core-symbol-logo-dark.png)
 
@@ -70,7 +70,7 @@ Other formats:
 - [PDF](assets/logo/symbol/dark/orchard-core-symbol-logo-dark.pdf)
 - [SVG](assets/logo/symbol/dark/orchard-core-symbol-logo-dark.svg)
 
-## Light Symbol Logo
+## Light symbol logo
 
 The background of this logo in the below display is set to black so it's actually visible but otherwise it has a transparent background.
 

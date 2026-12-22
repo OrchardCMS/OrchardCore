@@ -3,7 +3,7 @@ packages:
   - OrchardCore.DisplayManagement
 ---
 
-# Display Management
+# Display management
 
 ## Shapes
 
@@ -202,7 +202,7 @@ Or to watch the number of rendered shapes and the slowest shape types of a runni
 dotnet-counters monitor --name OrchardCore.Cms.Web --counters OrchardCore.DisplayManagement
 ```
 
-### Date Time shapes
+### Date time shapes
 
 #### `DateTime`
 
@@ -254,7 +254,7 @@ Tag helper example:
 <duration timeSpan="@TimeSpan.FromSeconds(5)" />
 ```
 
-### Related Articles
+### Related articles
 - [Placement](../Placement/README.md)
 
 ## Videos

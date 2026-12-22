@@ -9,7 +9,7 @@ page_authors:
 
 Orchard Core allows you to upload your media, store them in Azure if needed and reference your scripts and css files.
 
-## Manage the Assets
+## Manage the assets
 
 - [Media](../../reference/modules/Media/README.md)
 - [Media Azure](../../reference/modules/Media.Azure/README.md)

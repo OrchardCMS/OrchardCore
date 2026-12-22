@@ -14,11 +14,11 @@ features:
 
 # Menu
 
-## Rendering Menus
+## Rendering menus
 
 Menus can be rendered in your theme using either Razor tag helpers or Liquid. This section describes how to render a menu on the frontend of your site.
 
-### Razor Tag Helper
+### Razor tag helper
 
 In Razor views, you can use the `<menu>` tag helper to render a menu:
 
@@ -26,7 +26,7 @@ In Razor views, you can use the `<menu>` tag helper to render a menu:
 <menu alias="alias:main-menu" cache-id="main-menu" cache-fixed-duration="00:05:00" cache-tag="alias:main-menu" />
 ```
 
-#### Tag Helper Attributes
+#### Tag helper attributes
 
 | Attribute                | Description                                                                  |
 |--------------------------|------------------------------------------------------------------------------|
@@ -37,7 +37,7 @@ In Razor views, you can use the `<menu>` tag helper to render a menu:
 | `cache-fixed-duration`   | Optional. Fixed duration for caching (e.g., `00:05:00` for 5 minutes).       |
 | `cache-sliding-duration` | Optional. Sliding expiration duration for caching.                           |
 
-#### Example with Cache Context
+#### Example with cache context
 
 ```html
 <menu alias="alias:main-menu" cache-id="main-menu" cache-fixed-duration="00:05:00" cache-tag="alias:main-menu" cache-context="user.roles" />
@@ -53,7 +53,7 @@ In Liquid templates, you can use the `shape` tag to render a menu:
 {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu" %}
 ```
 
-#### Liquid Parameters
+#### Liquid parameters
 
 | Parameter                | Description                                                                  |
 |--------------------------|------------------------------------------------------------------------------|
@@ -64,7 +64,7 @@ In Liquid templates, you can use the `shape` tag to render a menu:
 | `cache_fixed_duration`   | Optional. Fixed duration for caching (e.g., `00:05:00` for 5 minutes).       |
 | `cache_sliding_duration` | Optional. Sliding expiration duration for caching.                           |
 
-#### Example with Cache Context
+#### Example with cache context
 
 ```liquid
 {% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu", cache_context: "user.roles" %}
@@ -84,13 +84,13 @@ The `Menu` shape is used to render a Menu.
 | `Model.Items`          | The list of menu items shapes for the menu. These are shapes of type `MenuItem`.      |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu (title). For instance `MainMenu`. |
 
-#### Menu Alternates
+#### Menu alternates
 
 | Definition               | Template         | Filename               |
 |--------------------------|------------------|------------------------|
 | `Menu__[Differentiator]` | `Menu__MainMenu` | `Menu-MainMenu.cshtml` |
 
-#### Menu Example
+#### Menu example
 
 ::::tabs
 
@@ -140,7 +140,7 @@ The `MenuItem` shape is used to render a menu item.
 | `Model.Items`          | The list of sub menu items shapes. These are shapes of type `MenuItem`.       |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### MenuItem Alternates
+#### MenuItem alternates
 
 | Definition                                            | Template                                     | Filename                                        |
 |-------------------------------------------------------|----------------------------------------------|-------------------------------------------------|
@@ -152,7 +152,7 @@ The `MenuItem` shape is used to render a menu item.
 | `MenuItem__[MenuName]__[ContentType]`                 | `MenuItem__MainMenu__HtmlMenuItem`           | `MenuItem-MainMenu-HtmlMenuItem.cshtml`         |
 | `MenuItem__[MenuName]__[ContentType]__level__[level]` | `MenuItem__MainMenu__HtmlMenuItem__level__2` | `MenuItem-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### MenuItem Example
+#### MenuItem example
 
 ::::tabs
 
@@ -228,7 +228,7 @@ available on the `MenuItem` shape are still available.
 | `Model.Items`          | The list of sub menu items shapes. These are shapes of type `MenuItem`.       |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### `MenuItemLink` Alternates
+#### `MenuItemLink` alternates
 
 | Definition                                                | Template                                         | Filename                                            |
 |-----------------------------------------------------------|--------------------------------------------------|-----------------------------------------------------|
@@ -240,7 +240,7 @@ available on the `MenuItem` shape are still available.
 | `MenuItemLink__[MenuName]__[ContentType]`                 | `MenuItemLink__MainMenu__HtmlMenuItem`           | `MenuItemLink-MainMenu-HtmlMenuItem.cshtml`         |
 | `MenuItemLink__[MenuName]__[ContentType]__level__[level]` | `MenuItemLink__MainMenu__HtmlMenuItem__level__2` | `MenuItemLink-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### `MenuItemLink` Example
+#### `MenuItemLink` example
 
 ::::tabs
 

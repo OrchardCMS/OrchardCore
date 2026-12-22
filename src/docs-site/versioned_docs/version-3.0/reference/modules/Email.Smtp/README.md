@@ -10,11 +10,11 @@ features:
   OrchardCore.Email.Smtp: SMTP Email Provider
 ---
 
-# SMTP Email
+# SMTP email
 
 This module provides an Email provider for sending emails through the Simple Mail Transfer Protocol (SMTP).
 
-## Simple Mail Transfer Protocol (SMTP) Settings
+## Simple mail transfer protocol (SMTP) settings
 
 To enable the `SMTP` provider, navigate to `Settings` → `Communication` → `Email`. Click on the `SMTP` tab, click the Enable checkbox, and provide your SMTP configuration. Then in the `Providers` tab, select SMTP as your default provider.
 
@@ -43,7 +43,7 @@ You must configure `ProxyHost` and `ProxyPort` if the SMTP server runs through a
 
 :::
 
-## Default Simple Mail Transfer Protocol (SMTP) Configuration
+## Default simple mail transfer protocol (SMTP) configuration
 
 You may configure the Default SMTP provider by the configuration provider using the following settings:
 
@@ -113,7 +113,7 @@ By default, `PickupDirectoryLocationBase` resolves from `{{ AppData }}\Sites\{{ 
 
 :::
 
-## Recipe Configuration
+## Recipe configuration
 
 SMTP email settings can be configured using the `Settings` recipe step:
 

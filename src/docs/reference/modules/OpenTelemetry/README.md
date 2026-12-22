@@ -303,7 +303,7 @@ To find the slow parts of a site:
 3. Compare the time of a shape with the time of its child shapes: the time a shape spends itself is the work of its template, driver or shape method, such as loading content.
 4. Add `YesSql` to `Tracing:Sources` to see the [database commands](#database-telemetry) nested in these spans, and tell a slow query from many small ones.
 
-See the [Display Management](../DisplayManagement/README.md) module for the shape rendering telemetry.
+See the [Display management](../DisplayManagement/README.md) module for the shape rendering telemetry.
 
 ## Using an existing OpenTelemetry configuration
 

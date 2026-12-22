@@ -4,8 +4,8 @@ import {toggleManual} from '@site/src/components/searchScope';
 import styles from './styles.module.css';
 
 const MANUALS = [
-  ['user', 'User Manual'],
-  ['technical', 'Technical Manual'],
+  ['user', 'User manual'],
+  ['technical', 'Technical manual'],
 ];
 
 /** The checkboxes that choose the manuals to search. */

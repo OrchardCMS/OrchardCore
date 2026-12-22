@@ -173,7 +173,7 @@ Add the **All feature profiles** step to a deployment plan, see [Import and expo
 
 ## Run tenants on several servers
 
-**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. See the Technical Manual.
+**Distributed Tenants** (`OrchardCore.Tenants.Distributed`) keeps tenants in sync when the site runs on several servers: when a tenant is added, changed or reloaded on one server, the others follow. It needs a shared cache, such as Redis, and other hosting set-up by your IT team. See the technical manual.
 
 ## Automate tenants
 

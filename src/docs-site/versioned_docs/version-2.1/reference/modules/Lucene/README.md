@@ -92,7 +92,7 @@ Verbs: `POST` and `GET`
 | `query` | `{ "query": { "match_all": {} } }` | A JSON object representing the query. |
 | `parameters` | `{ size: 3}` | A JSON object representing the parameters of the query. |
 
-## Lucene Worker {#lucene-worker-orchardcoresearchluceneworker}
+## Lucene worker {#lucene-worker-orchardcoresearchluceneworker}
 
 **Feature ID:** `OrchardCore.Search.Lucene.Worker`
 
@@ -102,7 +102,7 @@ It is recommended to use it only if you are running the same tenant on multiple 
 
 If you are running on Azure App Services or if you are using Elasticsearch, then you don't need this feature.
 
-## Lucene Queries
+## Lucene queries
 
 The Lucene module provides a management UI and APIs for querying Lucene data using ElasticSearch Queries.
 See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html>
@@ -158,7 +158,7 @@ Here is an example for setting default search settings:
 }
 ```
 
-### Reset Lucene Index Step
+### Reset Lucene index step
 
 This Reset Index Step resets an Lucene index.
 Restarts the indexing process from the beginning in order to update current content items.
@@ -191,7 +191,7 @@ To reset all indices:
 }
 ```
 
-### Rebuild Lucene Index Step
+### Rebuild Lucene index step
 
 This Rebuild Index Step rebuilds an Lucene index.
 Deletes and recreates the full index content.
@@ -223,7 +223,7 @@ To rebuild all indices:
 }
 ```
 
-### Query Filters
+### Query filters
 
 Query filters are used to retrieve records from Lucene without taking care of the boost values on them. So, it is retrieving records just like a SQL database would do.
 

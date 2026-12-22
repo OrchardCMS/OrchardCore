@@ -3,7 +3,7 @@ features:
   OrchardCore.HealthChecks: Health Checks
 ---
 
-# Health Checks
+# Health checks
 
 The Health Checks module exposes the health checks registered with ASP.NET Core through a tenant endpoint.
 It registers the health check infrastructure and a response writer, but it does not add a health check by itself.
@@ -218,7 +218,7 @@ This extension point affects only detailed mode; compact mode continues to use t
 - In detailed mode, configure the monitor to parse the JSON `Status`.
 - Include the tenant host and URL prefix in the probe URL.
 - Restrict the endpoint with network policy, a reverse proxy, or another perimeter control when it should not be public.
-- An endpoint policy from the [Rate Limits](../RateLimits/README.md) module can limit repeated requests to the health check path.
+- An endpoint policy from the [Rate limits](../RateLimits/README.md) module can limit repeated requests to the health check path.
 
 The module exposes one configurable endpoint that runs all registered checks.
 If an application needs separate liveness and readiness semantics, add appropriately filtered endpoints in application or module code instead of treating this endpoint as both without considering its registrations.

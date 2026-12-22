@@ -99,7 +99,7 @@ The bar across the top of every admin page holds, from left to right:
 | Language picker | Shown when the site has more than one culture and the **Admin Culture Picker** feature is on. Changes the language of the admin screens. |
 | **Notifications** (bell) | Shown when the **Notifications** feature is on. A number shows how many notifications you haven't read. Click it to see the latest ones, or click **Notification center** to open them all. See [Notifications](../forms-and-automation/notifications.md). |
 | **Toggle theme** (half circle) | Switches the admin between **Light**, **Dark** and **Auto** (follows your computer's setting). Your choice is kept in your browser. |
-| **Visit Site** (arrow out of a box) | Opens the public site. |
+| **Visit site** (arrow out of a box) | Opens the public site. |
 | User menu (person icon) | Shows **Signed in as** and your user name, and links to **Profile**, **Change password**, **Security** and **Log off**. See [Signing in](signing-in.md). |
 
 The user menu shows **Profile** only when you may edit your own account or view users. **Change password** is hidden when the site turns off password sign-in. **Security** appears when two-factor authentication is turned on for the site, and opens your two-factor settings. The menu can also show **External logins**, when the site offers sign-in with an outside account, and **Change email**, when the site lets users change their email address.
@@ -206,7 +206,7 @@ Administrators decide which of these tools everyone sees.
 | | |
 | --- | --- |
 | **Menu** | **Settings → Admin** |
-| **Permission** | *Manage Admin Settings* (given to the **Administrator** role by default) |
+| **Permission** | *Manage admin settings* (given to the **Administrator** role by default) |
 | **Feature** | **Admin** (`OrchardCore.Admin`) |
 
 1. Open **Settings → Admin**.

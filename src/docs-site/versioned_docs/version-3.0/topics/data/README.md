@@ -10,7 +10,7 @@ page_authors:
 
 Orchard Core allows you to access your internal data with YesSql and expose them with GraphQL.
 
-## Expose your Data
+## Expose your data
 
 - [Data](../../reference/modules/Data/README.md)
 - [GraphQL](../../reference/modules/Apis.GraphQL/README.md)

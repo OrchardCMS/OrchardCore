@@ -5,7 +5,7 @@ page_authors:
   - "Laode Muhammad Al Fatih"
 ---
 
-# Data Protection in Orchard Core
+# Data protection in Orchard Core
 
 This guide provides information about implementing data protection in Orchard Core applications, particularly in multi-tenant and load-balanced environments.
 
@@ -21,7 +21,7 @@ Orchard Core provides several options for persisting data protection keys:
 
 This guide will focus on the distributed options, since the local storage one just works out of the box without any configuration.
 
-## Why Distributed Data Protection Matters
+## Why distributed data protection matters
 
 In a single-server deployment, data protection keys are stored locally by default. However, this approach creates problems in:
 
@@ -31,16 +31,16 @@ In a single-server deployment, data protection keys are stored locally by defaul
 
 Distributed data protection solves these issues by storing keys in one or more shared locations accessible to all application instances.
 
-## Implementation Options
+## Implementation options
 
 ### Azure Blob Storage
 
 For detailed information about implementing data protection with Azure Blob Storage, including configuration options and Liquid templating, see:
 
-[Data Protection (Azure Storage)](../../reference/modules/DataProtection.Azure/README.md)
+[Data protection (Azure Storage)](../../reference/modules/DataProtection.Azure/README.md)
 
 ### Redis
 
 For detailed information about implementing data protection with Redis, including configuration options and persistence considerations, see:
 
-[Redis Data Protection](../../reference/modules/Redis/README.md#data-protection)
+[Redis data protection](../../reference/modules/Redis/README.md#data-protection)

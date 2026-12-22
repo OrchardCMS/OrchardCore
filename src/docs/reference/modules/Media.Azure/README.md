@@ -5,11 +5,11 @@ features:
   OrchardCore.Media.Azure.ImageSharpImageCache: Azure Media Image Cache (Obsolete)
 ---
 
-# Azure Media
+# Azure media
 
 The Azure Media module enables support for storing assets in Microsoft Azure Blob Storage.
 
-## Azure Media Storage {#azure-media-storage-orchardcoremediaazurestorage}
+## Azure media storage {#azure-media-storage-orchardcoremediaazurestorage}
 
 **Feature ID:** `OrchardCore.Media.Azure.Storage`
 
@@ -51,8 +51,8 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-Refer also to the [Configuration Section](../Configuration/README.md),
-and the [Media Section](../Media/README.md) for other Media related configuration settings.
+Refer also to the [Configuration section](../Configuration/README.md),
+and the [Media section](../Media/README.md) for other Media related configuration settings.
 
 If the `CreateContainer` option is set to `true` an activating event will check on `Startup` for a
 valid connection string, and test that the container exists, creating if it does not.
@@ -60,7 +60,7 @@ Set `CreateContainer` to `false` to disable this check if your container already
 
 If these are not present in `appSettings.json`, it will not enable the feature, and report an error message in the log file.
 
-#### Hierarchical Namespace (ADLS Gen2) Support
+#### Hierarchical namespace (ADLS Gen2) support
 
 Azure Media Storage supports Azure Storage accounts with Hierarchical Namespace (HNS), also known as
 Azure Data Lake Storage Gen2, in addition to standard flat-namespace (Gen1) accounts.
@@ -77,7 +77,7 @@ Gen2 account or `false` for a Gen1 account so the configured behavior is used wh
 The Data Lake SDK derives the account's DFS endpoint from the configured connection string, so no
 separate DFS endpoint setting is required.
 
-### Templating Configuration
+### Templating configuration
 
 Optionally you may use liquid templating to further configure Azure Media Storage, perhaps creating a container per tenant,
 or a single container with a base path per tenant.
@@ -138,7 +138,7 @@ Extra filters like `slugify` will not be available.
 
 :::
 
-### Media Cache
+### Media cache
 
 The Media Cache feature will automatically be enabled when Azure Media Storage is enabled.
 
@@ -166,7 +166,7 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Azure Media Image Cache {#azure-media-image-cache-orchardcoremediaazureimagecache}
+## Azure media image cache {#azure-media-image-cache-orchardcoremediaazureimagecache}
 
 **Feature ID:** `OrchardCore.Media.Azure.ImageCache`
 

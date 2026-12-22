@@ -1,4 +1,4 @@
-# Create a Decoupled CMS site with a .NET Blazor Application (Server Side)
+# Create a decoupled CMS site with a .NET Blazor application (server side)
 
 ## Introduction
 
@@ -15,7 +15,7 @@ In this article, you will learn how to use Orchard CMS as a decoupled CMS with t
 - Be familiar with C# and HTML.
 - Basic knowledge of Orchard Core CMS modules, e.g. creating content definitions, creating content, and executing recipes.
 
-### Create Orchard Core CMS Application
+### Create Orchard Core CMS application
  
 - Create a new Orchard Core CMS application and set up the default site using a `headless` recipe. Follow the [Create an Orchard Core CMS website guide](https://docs.orchardcore.net/en/latest/docs/guides/create-cms-application/) to create a new Orchard Core website.
 - Alternatively, you can run the following commands to create a new Orchard Core application. 
@@ -142,11 +142,11 @@ dotnet sln add ./BlazorCms
 }
 ```
 
-- Go to **Content → Content Items** and verify that the content item is available as shown in the image below.
+- Go to **Content → Content items** and verify that the content item is available as shown in the image below.
  
 ![The content items list, with the Markdown Page ORCHARD CORE.](images/content-items.webp)
 
-### Create a Blazor App in the Razor Class library.
+### Create a Blazor app in the Razor class library.
 
 In this section, we will create a .NET Blazor application, as Razor Class library and then, we will reference it in the Orchard Core application.
 
@@ -636,7 +636,7 @@ Our blazor application's basic structure is finished. Now we are ready to create
 
 - Our Blazor application razor class library is now complete.
  
-### Serving Blazor App from Orchard Core CMS.
+### Serving Blazor app from Orchard Core CMS.
 
 The Blazor application razor class library is not ready to be served by the ASP.NET pipeline yet. To achieve this, in the `BlazorCms` project, open `Program.cs` and replace all comments for `\\Orchard Specific Pipeline` with the following code.
 
@@ -663,7 +663,7 @@ Now, it's time to run our application. Once the application is running, notice t
 
 ![Working Blazor App served from Orchard Core](./images/image-004.gif)
 
-### Add Orchard Core CMS content to the Blazor Page
+### Add Orchard Core CMS content to the Blazor page
 
 In our `OCBlazorLib` blazor Library project, Let's enrich our `/content` page to serve content from Orchard Core CMS. To achieve this, follow these steps:
 
@@ -765,7 +765,7 @@ Run the application. Click on the `Orchard Core` link on the Left Nav will load 
 
 ![Sendering Orchard Content in Blazor App](./images/image-006.gif)
 
-# Add multitenancy to the Blazor App
+# Add multitenancy to the Blazor app
 One of the key features of Orchard Core is its multi-tenancy support. In this section, we will add multi-tenancy support to our Blazor application.
 
 :::note
@@ -836,7 +836,7 @@ Navigate to **Multi-Tenancy → Tenants** and add a new tenant with the followin
 ![The Tenants page, listing the Default tenant.](images/tenants.webp)
 
 - Tenant name: FirstTenant
-- URL Prefix: tenant01
+- URL prefix: tenant01
 - Recipe: Headless site
 
 ![The Create Tenant page, with FirstTenant as the name and tenant01 as the URL prefix.](images/first-tenant.webp)

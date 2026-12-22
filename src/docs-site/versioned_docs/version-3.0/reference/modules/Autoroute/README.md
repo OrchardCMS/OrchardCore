@@ -16,7 +16,7 @@ features:
 
 This module allows you to specify custom URLs (permalinks) for your content items.
 
-## Autoroute Part
+## Autoroute part
 
 Attach this part to a content type to specify custom URLs to your content items.
 
@@ -48,7 +48,7 @@ it is compatible with a URL.
 {{ ContentItem.Content.Product.Color.Text | slugify }}
 ```
 
-## Autoroute Slug Handle
+## Autoroute slug handle
 
 Content items with an `Autoroute` can be retrieved by URL anywhere you can retrieve content by its slug handle (see example below). The syntax for this is `slug:<URL>`, e.g. `slug:my-blog/my-blog-post`.
 
@@ -66,13 +66,13 @@ or
 {% assign my_content = Content.Slug["my-blog/my-blog-post"] %}
 ```
 
-## Container Routing
+## Container routing
 
 The `AutoroutePart` supports routing of content items which are children of a parent content item.
 
-### Container and Contained Definitions
+### Container and contained definitions
 
-### Container Definition
+### Container definition
 
 A _container_ content item is a parent content item, which _contains_ child content items.
 
@@ -82,7 +82,7 @@ For example:
 
 - A `Taxonomy` is also a _container_ content item.
 
-### Contained Definition
+### Contained definition
 
 A _contained_ content item refers to a content item which is _contained_ inside a _container_ content item.
 
@@ -94,7 +94,7 @@ For example:
 
 _Contained_ content items are stored as part of the JSON inside the _container_ document.
 
-### Supported Containers
+### Supported containers
 
 The `AutoroutePart` supports routing of these _container_ types.
 
@@ -111,7 +111,7 @@ To enable routing of _contained_ content items the `AutoroutePart` must be confi
 
 Optionally, add the `AutoroutePart` to the content type definition of the _contained or child_ content items, to manage the contained item routes.
 
-#### Path Generation
+#### Path generation
 
 By default, when the `AutoroutePart` is added to a _container_ content item and `Route Contained Items` is enabled, the generated route will be made up of the _container_ segment, then the `ContentItemId` of the _contained_ content item, and if present, the `DisplayText`.
 
@@ -127,37 +127,37 @@ For example:
 
 Routing is, by default, relative to the parent, and there is no `Liquid` filter for the parent as there is with the `ListPart`.
 
-#### AutoroutePart Settings
+#### AutoroutePart settings
 
 Settings on the `AutoroutePart` allow the site administrator to control how _container and contained_ routing is enabled for a user.
 
-##### Allow Route Contained Items
+##### Allow route contained items
 
 Enable this on a `container` content type definition, i.e. the parent, to allow a user to turn on routing for _contained_, i.e. child, content items.
 
-##### Manage Contained Item Routes
+##### Manage contained item routes
 
 Enable this on a `contained` content type definition, i.e. the child, to allow the `AutoroutePart` to configure individual control of routing for these content items.
 
-##### Allow Absolute Path
+##### Allow absolute path
 
 Enable `AllowAbsolutePath` to allow a user to set a path as absolute.
 
 By default, _container_ routing will build a URL relative to the _container_ route.
 
-##### Allow Disabled
+##### Allow disabled
 
 Enable this option to allow content editors to disable route generation.
 
 Use this option when you have a _container_ with two `BagParts` and routing should only be enabled for one.
 
-#### AutoroutePart Content Item Editor
+#### AutoroutePart content item editor
 
 ##### Disabled
 
 Content editors can select to disable route generation for a particular _contained_ content item.
 
-##### Route Contained Items
+##### Route contained items
 
 When editing the content item select `Route Contained Items` on the _container_ content item to turn on routing for the _contained_ content items.
 

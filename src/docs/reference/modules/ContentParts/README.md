@@ -1,8 +1,8 @@
-# Content Parts
+# Content parts
 
 Orchard Core allows you to add Parts to a content type.
 
-## Available Parts
+## Available parts
 
 | Name                                                   | Description                                                                                              |
 |--------------------------------------------------------|----------------------------------------------------------------------------------------------------------|

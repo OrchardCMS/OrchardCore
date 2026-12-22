@@ -51,7 +51,7 @@ The node appears in the tree. Open the admin menu on the left to see it; entries
 | **Content types** | *Add a link for each one of the selected content types.* Each link opens the content items list of that type. Comes from the **Contents** feature. |
 | **Lists** | *Adds links for list content items* One link for each content item of a type that holds a list, such as each blog. Comes from the **Lists** feature. |
 
-#### Link Admin Node
+#### Link admin node
 
 | Field | What it does |
 | --- | --- |
@@ -67,13 +67,13 @@ The easiest way to get a link address: open the admin page you want, copy the pa
 
 :::
 
-#### Placeholder Admin Node
+#### Placeholder admin node
 
 It has a **Link text** (required), an **Icon** and **Permissions**, but no address. Add other nodes and drag them inside it.
 
 If a placeholder or link has the same text as an existing section of the admin menu, such as **Content**, its nodes are added to that section instead of creating a second one.
 
-#### Content Types
+#### Content types
 
 | Field | What it does |
 | --- | --- |
@@ -117,7 +117,7 @@ On **Tools → Admin menus**, open the row's **Actions** menu and click **Disabl
 
 ## Choose who sees an admin menu
 
-Each admin menu creates a permission named *View Admin Menu - name*. Only people whose role has that permission see its entries. *View Admin Menu - View All* gives access to every admin menu, and *Manage the admin menu* includes both.
+Each admin menu creates a permission named *View Admin Menu - name*. Only people whose role has that permission see its entries. *View admin menu - view all* gives access to every admin menu, and *Manage the admin menu* includes both.
 
 Seeing an entry doesn't give access to the page it opens: people still need the permissions of that page. Use the **Permissions** box of a node to hide links people can't use anyway. Set the permissions in [Roles](../users/roles.md).
 

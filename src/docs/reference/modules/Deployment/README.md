@@ -148,7 +148,7 @@ Add `[JsonIgnore]` to the `Category` and `Title` overrides. `System.Text.Json` d
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 
-To send packages directly to another Orchard Core site, see [Remote Deployment](../Deployment.Remote/README.md).
+To send packages directly to another Orchard Core site, see [Remote deployment](../Deployment.Remote/README.md).
 
 ## Videos
 

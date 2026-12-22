@@ -31,13 +31,13 @@ Available settings are:
 - CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.  
 If no value is provided, setup Authorization callback URL in GitHub app to use the default path /signin-github.
 
-## Users Registration
+## Users registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you also want local site registration.
 - New external-user creation and profile generation are controlled from the Users module's [`ExternalRegistrationSettings`](../Users/README.md#external-authentication-settings).
 - An existing user can link the account through the External Logins link from the user menu.
 
-## Recipe Configuration
+## Recipe configuration
 
 GitHub authentication settings can be configured using the `Settings` recipe step:
 
@@ -64,7 +64,7 @@ GitHub authentication settings can be configured using the `Settings` recipe ste
 | `CallbackPath` | String  | The request path where the user-agent will be returned after authentication. |
 | `SaveTokens`   | Boolean | Whether to save the access and refresh tokens.                               |
 
-## GitHub Settings Configuration
+## GitHub settings configuration
 
 The `OrchardCore.GitHub` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureGitHubSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

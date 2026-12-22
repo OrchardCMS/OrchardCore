@@ -12,7 +12,7 @@ features:
   OrchardCore.Media.AmazonS3.ImageSharpImageCache: Amazon Media ImageSharp Image Cache
 ---
 
-# Amazon S3 Media
+# Amazon S3 media
 
 The Amazon S3 Media module enables support for storing assets in Amazon S3 Buckets.
 
@@ -22,7 +22,7 @@ For a scalable Orchard Core setup that is fully deployed on the AWS stack with E
 
 :::
 
-## Amazon S3 Media Storage {#amazon-s3-media-storage-orchardcoremediaamazons3}
+## Amazon S3 media storage {#amazon-s3-media-storage-orchardcoremediaamazons3}
 
 **Feature ID:** `OrchardCore.Media.AmazonS3`
 
@@ -63,8 +63,8 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-Refer also to the [Configuration Section](../Configuration/README.md),
-and the [Media Section](../Media/README.md) for other Media related configuration settings.
+Refer also to the [Configuration section](../Configuration/README.md),
+and the [Media section](../Media/README.md) for other Media related configuration settings.
 
 There are two hosting options: inside and outside AWS Cloud.
 In case you are hosting Orchard Core inside AWS (EC2, EKS, etc.) you need to configure only `BucketName` and you may delete or comment out the other sections.
@@ -73,7 +73,7 @@ In case you are hosting Orchard Core outside of AWS, you should fill the `Creden
 
 You can find region endpoints in the [Official AWS S3 Documentation](https://docs.aws.amazon.com/general/latest/gr/s3.html), see Region column. For example for the Frankfurt region you should use `eu-central-1`
 
-### AWS Credentials and its loading order
+### AWS credentials and its loading order
 
 `OrchardCore_Media_AmazonS3` is a subset of `AWSOptions` configuration and should be configured the same as a generic [AWSOptions](https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/net-dg-config-netcore.html).
 
@@ -97,7 +97,7 @@ If you have an option to use profiles or environment variables - you should use 
 
 :::
 
-### AWS S3 Bucket Configuration
+### AWS S3 bucket configuration
 
 If `CreateBucket` was configured as `true` and `BucketName` follows official [Bucket naming rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html), then a new bucket will be created.
 The new bucket will be created without [Access Control Lists](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html) due to security reasons. If you create the bucket manually then you need to do it with ACLs enabled. When using a previously created bucket, you may need to configure ACLs manually:
@@ -107,7 +107,7 @@ The new bucket will be created without [Access Control Lists](https://docs.aws.a
 3. Edit "Block public access".
 4. Tick "Block all public access".
 
-#### S3 Bucket policies
+#### S3 bucket policies
 
 By default, AWS 3S Bucket has limitations for newly uploaded files. If you want media files to be available from the outside of AWS, you should set up your bucket permissions.
 
@@ -130,7 +130,7 @@ The simplest way of doing it is to add a policy:
 
 After this policy will be added to your bucket permissions all newly added files will have Read permission and will be available from the outside of the Amazon Cloud.
 
-### Templating Configuration
+### Templating configuration
 
 Optionally you may use Liquid templating to further configure Amazon Media Storage, perhaps creating a bucket per tenant,
 or a single bucket with a base path per tenant.
@@ -184,7 +184,7 @@ When templating the `BucketName`  using  `{{ ShellSettings.Name }}`, the tenant'
 }
 ```
 
-## Configuring a Local Emulator
+## Configuring a local emulator
 
 During development, instead of using an online S3 resource, you can use a local storage emulator too. This is especially important for development teams since you don't want to step on each others' feet by using a shared storage.
 
@@ -229,7 +229,7 @@ docker run -p 9444:9090 -t adobe/s3mock:latest
 docker run -d -e MODE=IN_MEMORY -p 9444:80 luofuxiang/local-s3:latest
 ```
 
-### Media Cache
+### Media cache
 
 The Media Cache feature will automatically be enabled when Amazon Media Storage is enabled.
 
@@ -251,7 +251,7 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Amazon Media ImageSharp Image Cache {#amazon-media-imagesharp-image-cache-orchardcoremediaamazons3imagesharpimagecache}
+## Amazon media ImageSharp image cache {#amazon-media-imagesharp-image-cache-orchardcoremediaamazons3imagesharpimagecache}
 
 **Feature ID:** `OrchardCore.Media.AmazonS3.ImageSharpImageCache`
 

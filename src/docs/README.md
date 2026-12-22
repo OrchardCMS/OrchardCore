@@ -17,7 +17,7 @@ The documentation is written for two kinds of readers. Pick the one that fits wh
 
 <div class="oc-manual__header">
 <span class="oc-manual__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span>
-<div><p class="oc-manual__eyebrow">For admin users</p><p class="oc-manual__title">User Manual</p></div>
+<div><p class="oc-manual__eyebrow">For admin users</p><p class="oc-manual__title">User manual</p></div>
 </div>
 
 For editors, content managers, site builders and administrators who work in the admin screens of an Orchard Core site. Step by step, one task at a time, with no code.
@@ -28,7 +28,7 @@ For editors, content managers, site builders and administrators who work in the 
 
 <div class="oc-manual__actions">
 
-[Open the User Manual](user-manual/index.md) [Use cases](user-manual/use-cases/index.md)
+[Open the user manual](user-manual/index.md) [Use cases](user-manual/use-cases/index.md)
 
 </div>
 
@@ -38,7 +38,7 @@ For editors, content managers, site builders and administrators who work in the 
 
 <div class="oc-manual__header">
 <span class="oc-manual__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 16.6 4.1 12l4.6-4.6L7.3 6l-6 6 6 6 1.4-1.4Zm6.6 0 4.6-4.6-4.6-4.6L16.7 6l6 6-6 6-1.4-1.4Z"/></svg></span>
-<div><p class="oc-manual__eyebrow">For developers and IT</p><p class="oc-manual__title">Technical Manual</p></div>
+<div><p class="oc-manual__eyebrow">For developers and IT</p><p class="oc-manual__title">Technical manual</p></div>
 </div>
 
 For developers and IT teams who install, configure, host and extend Orchard Core.
@@ -49,7 +49,7 @@ For developers and IT teams who install, configure, host and extend Orchard Core
 
 <div class="oc-manual__actions">
 
-[Open the Technical Manual](technical-manual/index.md) [Module reference](reference/README.md)
+[Open the technical manual](technical-manual/index.md) [Module reference](reference/README.md)
 
 </div>
 
@@ -64,13 +64,13 @@ Orchard Core consists of two different targets:
 
 It's important to note the differences between the framework and the CMS. Some developers who want to develop SaaS applications will only be interested in the modular framework. Others who want to build administrable websites will focus on the CMS and build modules to enhance their sites or the whole ecosystem.
 
-## Building Software as a Service (SaaS) solutions with the Orchard Core Framework
+## Building software as a service (SaaS) solutions with the Orchard Core Framework
 
 It's very important to understand the Orchard Core Framework is distributed independently from the CMS on nuget.org. We've made some sample applications on <https://github.com/OrchardCMS/OrchardCore.Samples> that will guide you on how to build **modular** and **multi-tenant** applications using just Orchard Core Framework without any of the CMS-specific features.
 
 One of our goals is to enable community-based ecosystems of hosted applications which can be extended with modules, like e-commerce systems, blog engines and more. The Orchard Core Framework enables a modular environment that allows different teams to work on separate parts of an application and make components reusable across projects.
 
-## Building a Website with Orchard Core CMS
+## Building a website with Orchard Core CMS
 
 Orchard Core CMS is a complete rewrite of Orchard CMS on ASP.NET Core. It's not just a port as we wanted to improve the performance drastically and align as close as possible to the development models of ASP.NET Core.
 
@@ -99,7 +99,7 @@ Orchard Core CMS is a complete rewrite of Orchard CMS on ASP.NET Core. It's not 
 
 :::tip
 
-Check out [the Reference of Built-in Modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
+Check out [the reference of built-in modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
 
 :::
 
@@ -117,7 +117,7 @@ Orchard Core CMS supports all major site building strategies:
 
 The latest released version of Orchard Core is `3.0.1`. The release notes can be found under [Releases](releases/3.0.1.md).
 
-## Getting Started
+## Getting started
 
 - See [our getting started guide](getting-started/README.md) or [test drive Orchard Core](getting-started/test-drive-orchard-core.md).
 - Watch the [ASP.NET Community Standup video where Orchard Core was demonstrated](https://www.youtube.com/watch?v=HeDjv3blBjQ&t=2246s&list=PL1rZQsJPBU2StolNg0aqvQswETPcYnNKL&index=24).
@@ -133,11 +133,11 @@ The latest released version of Orchard Core is `3.0.1`. The release notes can be
 
 The documentation lives in the [`src/docs`](https://github.com/OrchardCMS/OrchardCore/tree/main/src/docs) folder of the repository and changes with the code, in the same pull requests.
 
-- The **User Manual** (`src/docs/user-manual/`) is updated whenever a change affects what people see or do in the admin: menus, screens, labels, settings, permissions or features. It explains each task step by step, without code.
-- The **Technical Manual** (every other folder) is updated whenever a change affects how developers and IT teams install, configure or extend Orchard Core: configuration, recipes, APIs and extension points.
+- The **user manual** (`src/docs/user-manual/`) is updated whenever a change affects what people see or do in the admin: menus, screens, labels, settings, permissions or features. It explains each task step by step, without code.
+- The **technical manual** (every other folder) is updated whenever a change affects how developers and IT teams install, configure or extend Orchard Core: configuration, recipes, APIs and extension points.
 - Both manuals describe the current code: menu paths, labels, permissions and behavior are checked against the source before they are written.
 
-See [Contributing to the documentation](contributing/contributing-documentation.md#the-user-manual-and-the-technical-manual) for the rules, the User Manual page template, and how to run the site locally.
+See [Contributing to the documentation](contributing/contributing-documentation.md#the-user-manual-and-the-technical-manual) for the rules, the user manual page template, and how to run the site locally.
 
 ## Video
 

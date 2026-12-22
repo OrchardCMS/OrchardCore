@@ -252,6 +252,7 @@ features:
 - Use repo-relative Markdown links between docs pages (`../Placement/README.md`), not absolute URLs.
 - When moving a page, add a `redirects.json` entry — broken inbound links otherwise.
 - Match the module-header convention exactly: `npm run check` rejects a title with an `OrchardCore.*` name. A library lists its NuGet packages under `packages` instead of `features`, and a section about another feature has a `**Feature ID:**` line under its heading.
+- Titles, headings, sidebar labels, table headers, tab labels and link texts are in sentence case: only the first word, names and acronyms are capitalized (`## Create a content type`). On-screen names, such as features and menu paths, keep the casing the app shows.
 - The site meets WCAG 2.2 AA in light and dark mode. Describe every image, give every video its own `title`, don't skip heading levels, and check the contrast of any color you add to the theme (4.5:1 for text, 3:1 for icons and borders that carry meaning).
 
 ## References

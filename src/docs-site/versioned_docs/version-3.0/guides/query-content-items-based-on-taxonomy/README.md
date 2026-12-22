@@ -182,7 +182,7 @@ Finally, gluing it all together into a usable query:
 }
 ```
 
-## Using this Query in Code
+## Using this query in code
 
 This article is not intended to provide a complete implementation. However, as a simple example, you could do something like this in a View:
 

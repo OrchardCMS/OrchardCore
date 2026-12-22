@@ -3,7 +3,7 @@ features:
   OrchardCore.BackgroundTasks: Background Tasks
 ---
 
-# Background Tasks
+# Background tasks
 
 This module provides tools to manage background tasks. This includes an admin UI to show which background tasks are registered, how they ran, and to control them.
 
@@ -17,7 +17,7 @@ After enabling the feature, you'll be able to manage background tasks under Tool
 - See the execution state of each task: when it last ran, whether that run succeeded or failed and with which error, how long it took, and when it is expected to run next.
 - Run a task on demand.
 
-## Execution State
+## Execution state
 
 Each task of the list shows badges next to its title telling whether it is running or queued, when its last run started with its outcome and duration, when its next scheduled run is expected, and how many of its runs failed. The error message of a failed run is shown under the description of the task. With the **Grid** layout of the admin lists, the last run and the next run are shown in columns of their own. The **Status** filter lists the tasks that are running or queued, or whose last run failed.
 
@@ -41,7 +41,7 @@ The execution state is kept in memory by the background service of each server, 
 
 :::
 
-## Declaring the Title of a Task
+## Declaring the title of a task
 
 Declare the title shown in the admin as the static `Title` member of `IBackgroundTask`, a `LocalizationSource` whose context is the class of the task:
 
@@ -63,7 +63,7 @@ The title is extracted to the [translation template](../Localize/README.md) of t
 
 The member is optional. A task that doesn't declare it is shown with the `Title` of its `[BackgroundTask]` attribute, which is not translated, or else with a title built from the name of its type, for instance **Report Cleanup** for `ReportCleanupBackgroundTask`.
 
-## Running a Task on Demand
+## Running a task on demand
 
 The **Run now** item of the **Actions** menu of a task, available in the list and on the details page, queues the task to run as soon as possible, regardless of its schedule. With the **Menu** layout of the actions of the admin lists, it's in the menu of the row of the task. Select several tasks and use the **Run now** bulk action to queue them all at once.
 
@@ -74,7 +74,7 @@ The **Run now** item of the **Actions** menu of a task, available in the list an
 - If the task was already due on that server, the requested run takes the place of the scheduled one. The next scheduled run is not affected.
 - Right after a tenant starts, its tasks are only known to the background service after its next polling, so a task may first be reported as not loaded yet. The request triggers that polling, so trying again a moment later succeeds.
 
-## Long-Running Tasks
+## Long-running tasks
 
 The background service runs the due tasks of a tenant one after the other, and the tenants in parallel. It waits for each task at most for its polling time, the `PollingTime` setting, one minute by default, or for its minimum idle time if it is longer, so that a task that takes longer, or never completes, doesn't prevent the other tasks of all tenants from running:
 
@@ -84,7 +84,7 @@ The background service runs the due tasks of a tenant one after the other, and t
 
 The background service can't stop a task that doesn't observe its cancellation token, or that blocks its thread. A task that calls a service that may not respond should use a timeout, so that it completes even when the service doesn't. Several long tasks that are due at the same time in a tenant are still waited for one after the other, so they can delay the other tasks by several polling times.
 
-## Running in a Web Farm
+## Running in a web farm
 
 When the application runs on several servers, each server runs its own background service, which runs the tasks of the tenants independently of the other servers:
 
@@ -125,7 +125,7 @@ The background service that runs the tasks of all tenants is configured in the `
 | `MinimumIdleTime` | The minimum idle time before the background tasks of a tenant are triggered, as well as between tasks. | `00:00:10` |
 | `MaxRecentRuns` | The number of completed runs kept in memory for each task and shown on its details page. | `10` |
 
-## Using the Execution State from Code
+## Using the execution state from code
 
 The `IBackgroundTaskMonitor` service gives access to the execution state of the background tasks of a tenant, and lets them be run on demand. It is registered at the host level along with the background service, so it is shared by all tenants, and it is not available in an application that doesn't call `AddBackgroundService()`. Inject it as an `IEnumerable<IBackgroundTaskMonitor>` if your code may run without it.
 

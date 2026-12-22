@@ -5,7 +5,7 @@ features:
   OrchardCore.ContentLocalization.Sitemaps: Localized Content Item Sitemaps
 ---
 
-# Content Localization
+# Content localization
 
 This module allows you to localize your content items.
 
@@ -17,7 +17,7 @@ Attach this part to a content type to manage multiple localized versions of a co
 
 **Feature ID:** `OrchardCore.ContentLocalization.ContentCulturePicker`
 
-## ContentCulturePicker Feature
+## ContentCulturePicker feature
 
 The `ContentCulturePicker` feature helps you manage cultures for the frontend.
 
@@ -32,7 +32,7 @@ The `ContentCulturePicker` selects the url to redirect using the following rules
 - OR If a HomePage is specified, attempts to find a Localization of the Homepage `ContentItem` for the current culture.
 - OR redirects to the current page.
 
-### Localization Cookie
+### Localization cookie
 
 By default, the `ContentCulturePicker` sets a cookie for the `CookieRequestCultureProvider`. This can be disabled in the  `Settings/Localization/Content Culture Picker` settings page.
 
@@ -40,7 +40,7 @@ The cookie is `HttpOnly`, as it is only read on the server, and it is marked as 
 
 The `ContentRequestCultureProvider` can set the cookie based on the ContentItem that matches the current url. This setting can be edited in the  `Settings/Localization/Content Culture` settings page.
 
-#### Recipe Step
+#### Recipe step
 
 The cookie can be set during recipes using the settings step. Here is a sample step:
 
@@ -90,7 +90,7 @@ Output
 Title
 ```
 
-## Recipe Configuration
+## Recipe configuration
 
 Content localization settings can be configured using the `Settings` recipe step:
 

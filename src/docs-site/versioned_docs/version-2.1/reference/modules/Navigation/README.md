@@ -160,7 +160,7 @@ Model.Pager.Attributes["rel"] = "no-follow;
 
 ::::
 
-## Extending Navigation
+## Extending navigation
 
 Navigation can be extended, through code, by implementing `INavigationProvider` and registering it in the extending module (or theme) `Startup.cs` file.
 
@@ -195,11 +195,11 @@ public sealed class MainMenu : INavigationProvider
 }
 ```  
 
-### Implementing `INavigationProvider` to Add Menu Items
+### Implementing `INavigationProvider` to add menu items
 
 As mentioned about, you can implement the `INavigationProvider` interface to add menu items to any menu in your application. Below are specific implementations to guide you:
 
-| **Class Name**                | **Description**                                                                  |
+| **Class name**                | **Description**                                                                  |
 | ----------------------------- | -------------------------------------------------------------------------------- |
 | `NamedNavigationProvider`      | Inherit from this class to add menu items to a menu with a specific name.         |
 | `AdminNavigationProvider`  | Inherit from this class to add menu items that will only appear in the admin menu. |
@@ -214,7 +214,7 @@ Examples of extending the admin navigation can be found in various OrchardCore m
 
 At this time, the Admin Menu is the only navigation with code dynamically adding items in the OrchardCore git repository. However, as the example above shows, the pattern can be used to control any named navigation.
 
-## Pager Code examples
+## Pager code examples
 
 ::::tabs
 

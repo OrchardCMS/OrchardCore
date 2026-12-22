@@ -12,7 +12,7 @@ technical_manual:
 Search engine optimization (SEO) is about helping search engines and social networks show your pages well. Orchard Core gives you three tools:
 
 - The **SEO** part on a content item: its page title, meta description, canonical address, robots instructions, and the title, text and picture used when the page is shared on social networks.
-- **Social Meta Settings**: site-wide defaults used when a content item doesn't fill in its own values.
+- **Social meta settings**: site-wide defaults used when a content item doesn't fill in its own values.
 - The **Robots** settings: the `robots.txt` file that tells search engine robots what they may visit.
 
 | | |
@@ -54,7 +54,7 @@ All five are unticked when you add the part, so editors see only the basic boxes
 | **Custom meta tags** | Extra meta tags. Click **Add a custom meta tag** and fill in **Name**, **Property**, **Content**, **HTTP equiv** or **Charset** as needed. |
 | **Default social image**, **Open graph image**, **Twitter image** | Pictures from the media library used when the page is shared. The default social image is used when the network's own image is empty. |
 
-### Open Graph, Twitter and Google Schema panels
+### Open Graph, Twitter and Google schema panels
 
 These panels appear in the **SEO** tab when the part settings tick them. Every box falls back to a default when empty.
 
@@ -66,7 +66,7 @@ These panels appear in the **SEO** tab when the part settings tick them. Every b
 | **Twitter title** | The **Page title**, then the content item's title. |
 | **Twitter description** | The **Meta description**. |
 | **Twitter card**, **Twitter creator**, **Twitter site** | The matching values of the Social Meta Settings. |
-| **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The google schema is written in an incorrect format.* |
+| **Google schema** | The **Google schema** of the Social Meta Settings. Type structured data (JSON-LD) here; it must be valid JSON, otherwise saving fails with *The Google schema is written in an incorrect format.* |
 
 ## Set site-wide sharing defaults
 

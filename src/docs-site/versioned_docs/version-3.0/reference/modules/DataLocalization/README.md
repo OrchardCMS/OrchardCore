@@ -8,7 +8,7 @@ features:
   OrchardCore.DataLocalization: Data Localization
 ---
 
-# Data Localization
+# Data localization
 
 This module provides a database-backed localization system for translating dynamic content that cannot be handled by static PO files, such as:
 
@@ -23,7 +23,7 @@ This module provides a database-backed localization system for translating dynam
 - **Per-Culture Permissions**: Assign translation rights to specific cultures
 - **Extensible Providers**: Add custom data sources via `ILocalizationDataProvider`
 
-## Getting Started
+## Getting started
 
 1. Enable the **Data Localization** feature in the admin under **Tools → Features**
 2. Navigate to **Settings → Localization → Dynamic Translations** in the admin menu
@@ -33,7 +33,7 @@ This module provides a database-backed localization system for translating dynam
 
 ## Admin UI
 
-### Translation Editor
+### Translation editor
 
 The translation editor displays all translatable strings grouped by category:
 
@@ -49,7 +49,7 @@ Each category is displayed as an accordion section showing:
 - An input field for the translated value
 - Translation progress indicators
 
-### Statistics Dashboard
+### Statistics dashboard
 
 The statistics dashboard shows translation completion progress:
 
@@ -71,7 +71,7 @@ Progress bars are color-coded:
 | `ManageTranslations`           | Edit translations for all cultures                                          |
 | `ManageTranslations_{culture}` | Edit translations for a specific culture (e.g., `ManageTranslations_fr-FR`) |
 
-### Permission Hierarchy
+### Permission hierarchy
 
 ```
 ViewTranslations                      (Read-only access)
@@ -81,12 +81,12 @@ ManageTranslations                    (Full edit access - implies ViewTranslatio
 └── ManageTranslations_{culture}      (Dynamically generated per supported culture)
 ```
 
-### Default Role Assignments
+### Default role assignments
 
 - **Administrator**: `ManageTranslations` (full access)
 - **Editor**: `ViewTranslations` (read-only)
 
-### Assigning Culture-Specific Permissions
+### Assigning culture-specific permissions
 
 To allow a user to only edit translations for a specific culture:
 
@@ -94,46 +94,46 @@ To allow a user to only edit translations for a specific culture:
 2. Edit the desired role
 3. Under **Data Localization**, check the culture-specific permission (e.g., "Manage fr-FR translations")
 
-## Built-in Data Providers
+## Built-in data providers
 
 The module includes these built-in `ILocalizationDataProvider` implementations:
 
-### Admin Menu Provider
+### Admin menu provider
 
 Provides admin menu display names for translation.
 
 - **Context**: `Admin Menus` or `Admin Menus:{menuName}`
 - **Strings**: Display names of all admin menu / sub menu items
 
-### Content Type Provider
+### Content type provider
 
 Provides content type display names for translation.
 
 - **Context**: `Content Types`
 - **Strings**: Display names of all content types
 
-### Content Field Provider
+### Content field provider
 
 Provides content field display names for translation.
 
 - **Context**: `Content Fields:{fieldName}`
 - **Strings**: Display names of all content fields
 
-### Permissions Provider
+### Permissions provider
 
 Provides permission descriptions for translation.
 
 - **Context**: `Permissions` or `Permissions:{groupName}`
 - **Strings**: Descriptions of all non-template permissions
 
-### Search Provider
+### Search provider
 
 Provides search-related strings for translation.
 
 - **Context**: `Search`
 - **Strings**: Display names of all search-related items
 
-## Creating Custom Providers
+## Creating custom providers
 
 Implement `ILocalizationDataProvider` to add your own translatable strings:
 
@@ -166,7 +166,7 @@ public override void ConfigureServices(IServiceCollection services)
 
 The strings will automatically appear in the Translation Editor under your specified category.
 
-### Localization Key Guidelines
+### Localization key guidelines
 
 :::warning[Important]
 
@@ -176,7 +176,7 @@ The localization **key** (the `name` parameter in `DataLocalizedString`) should 
 
 When a translation does not exist for the current culture, `IDataLocalizer` returns the **key itself** as the displayed value. This means:
 
-| Key Type        | Example Key              | Displayed if untranslated | Result                   |
+| Key type        | Example key              | Displayed if untranslated | Result                   |
 |-----------------|--------------------------|---------------------------|--------------------------|
 | ✅ Display value | `"Welcome Message"`      | `Welcome Message`         | Good - readable          |
 | ❌ Technical ID  | `"welcome_msg_001"`      | `welcome_msg_001`         | Bad - confusing to users |
@@ -203,11 +203,11 @@ new DataLocalizedString("Menu Items", "User Settings", string.Empty)
 new DataLocalizedString("Menu Items", "menu.dashboard", string.Empty)
 ```
 
-## Recipe Step
+## Recipe step
 
 Import/export translations via recipes:
 
-### Import Translations
+### Import translations
 
 ```json
 {
@@ -224,13 +224,13 @@ Import/export translations via recipes:
 }
 ```
 
-### Deployment Step
+### Deployment step
 
 Use the **All Data Translations** deployment step to export all translations for backup or transfer between environments.
 
-## When to Use
+## When to use
 
-| Use Case                         | Recommended Approach                     |
+| Use case                         | Recommended approach                     |
 |----------------------------------|------------------------------------------|
 | Static UI strings in views/code  | PO files (`OrchardCore.Localization`)    |
 | Content type/field display names | Data Localization                        |
@@ -239,7 +239,7 @@ Use the **All Data Translations** deployment step to export all translations for
 | User-defined content             | `OrchardCore.ContentLocalization` module |
 | Database-stored dynamic strings  | Data Localization (with custom provider) |
 
-## API Reference
+## API reference
 
 ### ILocalizationDataProvider
 
@@ -283,7 +283,7 @@ Translations are cached by the `LocalizationManager`. When translations are upda
 
 - `OrchardCore.Localization` - Required for culture support and base localization infrastructure
 
-## Using IDataLocalizer in Views
+## Using IDataLocalizer in views
 
 To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 
@@ -295,7 +295,7 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 <p>@D["Manage HTTPS", "Permissions"]</p>
 ```
 
-### HTML Encoding
+### HTML encoding
 
 `DataLocalizedString` converts implicitly to `string`. When used with Razor's `@` syntax, the output is **automatically HTML-encoded**, making it safe against XSS attacks. Translated values should contain plain text only, not HTML markup.
 
@@ -321,4 +321,4 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 
 ## Liquid filters
 
-For more information on using data locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+For more information on using data locaization filters in Liquid templates, see the [Liquid localization filters documentation](../Liquid/README.md#localization-filters).

@@ -8,7 +8,7 @@ features:
 
 This module provides SMS settings configuration.
 
-## SMS Settings
+## SMS settings
 
 Enabling the `SMS` feature will add a new settings page under **Settings → Communication → SMS**. You can utilize these settings to set up the default SMS provider configuration. The following are the providers that are readily accessible.
 
@@ -23,15 +23,15 @@ After enabling the SMS feature, you must configure the default provider in order
 
 :::
 
-## Configuring the Twilio Providers
+## Configuring the Twilio providers
 
 To enable the [Twilio](https://www.twilio.com) provider, navigate to **Settings → Communication → SMS**. Click on the `Twilio` tab, click the Enable checkbox and provider your Twilio account info. Then in the `Providers` tab, select Twilio as your default provider.
 
-## Additional Available Providers
+## Additional available providers
 
 - [Azure Communication](../Sms.Azure/README.md) service provider.
 
-## Adding Custom Providers
+## Adding custom providers
 
 The `OrchardCore.Sms` module provides you with the capability to integrate additional providers for dispatching SMS messages. To achieve this, you can easily create an implementation of the `ISmsProvider` interface and then proceed to register it using one of the following approaches:
 
@@ -73,7 +73,7 @@ public class TwilioProviderOptionsConfigurations : IConfigureOptions<SmsProvider
 }
 ```
 
-## Recipe Configuration
+## Recipe configuration
 
 SMS settings can be configured using the `Settings` recipe step:
 
@@ -111,7 +111,7 @@ SMS settings can be configured using the `Settings` recipe step:
 | `AccountSID`  | String  | The Twilio Account SID. **Required.**                            |
 | `AuthToken`   | String  | The Twilio Auth Token. **Required.**                             |
 
-## Sending SMS Message
+## Sending SMS message
 
 An SMS message can be send by injecting `ISmsService` and invoke the `SendAsync` method. For instance
 
@@ -151,15 +151,15 @@ public class TestController
 
 When both the `SMS` and `Workflows` features are enabled at the same time, a new "Send SMS" workflow task will become available to allow you to send SMS message using workflow.
 
-## SMS Notification {#sms-notification-orchardcorenotificationssms}
+## SMS notification {#sms-notification-orchardcorenotificationssms}
 
 **Feature ID:** `OrchardCore.Notifications.Sms`
 
 This feature provides you a way to send user notifications using SMS based on user preferences. [Click here](../Notifications/README.md) to read more about notifications.
 
-## Health Checks
+## Health checks
 
-This module provides a health check to report the status for the Twilio SMS service. Refer also to the [Health Checks Section](../HealthChecks/README.md).
+This module provides a health check to report the status for the Twilio SMS service. Refer also to the [Health checks section](../HealthChecks/README.md).
 
 ## Credits
 

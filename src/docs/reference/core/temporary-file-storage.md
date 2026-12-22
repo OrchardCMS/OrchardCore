@@ -1,4 +1,4 @@
-# Temporary File Storage
+# Temporary file storage
 
 When Orchard Core needs to write a file temporarily — an in-progress chunked or resumable (TUS) upload, an extracted deployment/recipe archive, or a recipe written to disk before setup — it goes through the `ITempDirectoryProvider` abstraction (`OrchardCore.FileStorage`) instead of writing directly to the operating system temporary directory.
 

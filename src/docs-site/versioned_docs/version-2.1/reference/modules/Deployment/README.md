@@ -10,7 +10,7 @@ features:
 
 # Deployment
 
-Provides features to move content and configuration between Orchard Core sites via [Recipes](../Recipes/README.md). Also see [Remote Deployment](../Deployment.Remote/README.md).
+Provides features to move content and configuration between Orchard Core sites via [Recipes](../Recipes/README.md). Also see [Remote deployment](../Deployment.Remote/README.md).
 
 ## Videos
 

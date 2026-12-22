@@ -54,11 +54,11 @@ or when using your added content
 
 Renders an `<img src />` HTML tag.
 
-#### img_tag Input
+#### img_tag input
 
 `{{ 'animals/kittens.jpg' | asset_url | img_tag }}`
 
-#### img_tag Output
+#### img_tag output
 
 `<img src="~/media/animals/kittens.jpg" />`
 
@@ -73,11 +73,11 @@ You can add as many html attributes as you want with the img_tag.
 
 Convert the input URL to create a resized image with the specified size arguments.
 
-#### resize_url Input
+#### resize_url input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240 | img_tag }}`
 
-#### resize_url Output
+#### resize_url output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240" />`
 
@@ -114,7 +114,7 @@ If only one dimension is passed, the original aspect ratio will be maintained.
 Pads the image to fit the bounds of the container without resizing the original source.  
 When downscaling, performs the same functionality as `pad`.
 
-##### `max` (Default)
+##### `max` (default)
 
 Constrains the resized image to fit the bounds of its container maintaining the original aspect ratio.
 
@@ -130,11 +130,11 @@ Stretches the resized image to fit the bounds of its container.
 
 Resizes the image using the same functionality as `max` then removes any image area falling outside the bounds of its container.
 
-#### mode Input
+#### mode input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop' }}`
 
-#### mode Output
+#### mode output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop" />`
 
@@ -156,11 +156,11 @@ Supported formats include `bmp`, `gif`, `jpg`, `png`, `tga`.
 
 Can be combined with the `quality` argument to convert an image to a `JPG` and reduce the quality.
 
-#### quality/format Input
+#### quality/format input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop', quality: 50, format:'jpg' }}`
 
-#### quality/format Output
+#### quality/format output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop&quality=50&format=jpg" />`
 
@@ -168,14 +168,14 @@ Can be combined with the `quality` argument to convert an image to a `JPG` and r
 
 The anchor of the new image.
 
-#### anchor Input
+#### anchor input
 
 ```
 {% assign anchor = Model.ContentItem.Content.Blog.Image.Anchors.first %}
 {{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'crop', anchor:anchor }}
 ```
 
-#### anchor Output
+#### anchor output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=crop&rxy=0.5,0.5" />`
 
@@ -183,13 +183,13 @@ The anchor of the new image.
 
 The background color of the new image when `mode` is `pad` or `boxpad`. Examples of valid values: `white`, `ffff00`, `ffff0080`, `128,64,32` and `128,64,32,16`.
 
-#### `bgcolor` Input
+#### `bgcolor` input
 
 ```
 {{ 'animals/kittens.jpg' | asset_url | resize_url: width:100, height:240, mode:'pad', bgcolor:'white' }}
 ```
 
-#### `bgcolor` Output
+#### `bgcolor` output
 
 `<img src="~/media/animals/kittens.jpg?width=100&height=240&rmode=pad&bgcolor=white" />`
 
@@ -197,11 +197,11 @@ The background color of the new image when `mode` is `pad` or `boxpad`. Examples
 
 A [Media Profile](#media-profiles) can be specified as a named argument to provide preset formatting commands.
 
-#### `profile` Input
+#### `profile` input
 
 `{{ 'animals/kittens.jpg' | asset_url | resize_url: profile : 'medium' }}`
 
-#### `profile` Output
+#### `profile` output
 
 `<img src="~/media/animals/kittens.jpg?width=240&height=240" />`
 
@@ -209,15 +209,15 @@ A [Media Profile](#media-profiles) can be specified as a named argument to provi
 
 Appends a version hash for an asset. Can be piped together with the other media filters.
 
-#### version Input
+#### version input
 
 `{{ 'animals/kittens.jpg' | asset_url | append_version | img_tag }}`
 
-#### version Output
+#### version output
 
 `<img src="~/media/animals/kittens.jpg?v=Ailxbj_jQtYc9LRXKa21DygRzmQqc3OfN1XxSaQ3UWE" />`
 
-## Razor Helpers
+## Razor helpers
 
 To obtain the correct URL for an asset, use the `AssetUrl` helper extension method on the view's base `Orchard` property, e.g.:
 
@@ -305,7 +305,7 @@ When using tag helpers in Razor, you must take a direct reference to the `Orchar
 
 :::
 
-## Deployment Step Editor
+## Deployment step editor
 
 Keep these things in mind when working with the deployment step editor:
 
@@ -429,7 +429,7 @@ To configure `wwwroot` static file options apply:
 services.Configure<StaticFileOptions>(o => ...);
 ```
 
-## Media Profiles
+## Media profiles
 
 Media profiles allow you to defined preset image resizing and formatting commands.
 
@@ -468,7 +468,7 @@ When specifying a media profile with either the liquid, razor helper, or tag hel
 
 ::::
 
-## Media Text
+## Media text
 
 Media text is an optional setting, on by default, on the `MediaField`.
 
@@ -480,7 +480,7 @@ When the setting is enabled the template must read and provide the value to the 
 
 The `MediaTexts[]` is kept in sync with the `Paths[]` array and the index for a given path represents the index of a `MediaText` value.
 
-## Image Anchors
+## Image anchors
 
 Image anchors are an optional setting, off by default, on the `MediaField`.
 
@@ -538,7 +538,7 @@ Prior to tokens the width or height values are limited to `16`, `32`, `50`, `100
 
 :::
 
-## Media Content Search
+## Media content search
 
 Media can be optionally indexed for search as well if files are referenced via Media Fields. The following data can be indexed for each file referenced from a Media Field:
 
@@ -564,7 +564,7 @@ To set up indexing for Media do the following:
 3. Configure the new field to be used for search. You can do this from the admin under Search, Settings, Search, and adding the name of the new field under "Default search fields" (arriving at something like "Content.ContentItem.FullText, BlogPost.File.MediaText, BlogPost.File.FileText").
 4. Try searching for content only available in the Media Text of selected media files, or referenced PDF files. You should see corresponding results.
 
-## Secure Media
+## Secure media
 
 The Secure Media feature enhances security and control over media files within the Media module. 
 
@@ -574,11 +574,11 @@ New permissions to allow users to view their own media files, view media files u
 
 Media files attached to content items will also adhere to the `ViewContent` permission of the respective content item automatically.
 
-### Handling Unauthorized Access
+### Handling unauthorized access
 
 A middleware component returns a 404 NotFound response for unauthenticated access attempts to secured media files. This not only restricts access but also conceals the existence of the file, enhancing privacy and security.
 
-### Configurable Cache-Control for Secured Files
+### Configurable Cache-Control for secured files
 
 The `Cache-Control` header for secured files is set to `no-store` by default, preventing their caching. This can be changed with the `MaxSecureFilesBrowserCacheDays` configuration, [see above](#configuration).
 
@@ -590,7 +590,7 @@ The `Cache-Control` header for secured files is set to `no-store` by default, pr
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/LVsdTvurGEY" title="Secure Media feature - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Media Indexing
+## Media indexing
 
 The `Media Indexing` feature extends the media indexing capability to also encompass searching within files with the following extensions `.txt`, `.md`, `.docx`, and `.pptx`.
 

@@ -20,7 +20,7 @@ A ListPart allows you to associate content items to a parent container (Ex: A bl
 
 These shapes are available for theming when a `ListPart` is attached to a content item.
 
-| Name | Display Type | Default Location | Model Type |
+| Name | Display type | Default location | Model type |
 | ------| ------------ |----------------- | ---------- |
 | `ListPart` | `Detail`, `DetailAdmin` | `Content:10` | `ListPartViewModel` |
 
@@ -76,7 +76,7 @@ For instance, it can be set in a file named `Blog-ListPart.liquid` to override t
 {{ Model.Pager | shape_render }}
 ```
 
-## Orchard Helpers
+## Orchard helpers
 
 ### QueryListItemsCountAsync
 
@@ -86,7 +86,7 @@ Returns the count of `IEnumerable<ContentItem>` satisfying the given predicate.
 
 Returns the `IEnumerable<ContentItem>` satisfying the given predicate.
 
-## Liquid Tags
+## Liquid tags
 
 ### list_count
 
@@ -102,9 +102,9 @@ The `list_items` filter loads published content items for a given `ContentItem` 
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="Listing and querying content items on the UI in Orchard Core - Dojo Course 3 (16)" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Lucene Indexing
+## Lucene indexing
 
-**Breaking Change**: Every content item that is contained in a list has a `ContainedPart` associated with it.
+**Breaking change**: Every content item that is contained in a list has a `ContainedPart` associated with it.
 The indexed data in Lucene before Orchard Core 1.1 was:
 
 `"Content.ContentItem.ListContentItemId"`

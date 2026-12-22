@@ -12,7 +12,7 @@ features:
 
 This module adds `HTTP` headers to follow security best practices.
 
-## Security Settings
+## Security settings
 
 Enabling the `OrchardCore.Security` module will allow the user to set the following settings:
 
@@ -29,7 +29,7 @@ The `Content-Security-Policy` HTTP header contains the `frame-ancestors` directi
 
 :::
 
-## Security Settings Configuration
+## Security settings configuration
 
 The `OrchardCore.Security` module allows the user to use configuration values to override the `AdminSettings` by calling `ConfigureSecuritySettings()` extension method.
 

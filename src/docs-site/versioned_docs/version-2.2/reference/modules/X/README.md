@@ -12,7 +12,7 @@ features:
 
 This module adds Twitter for Websites features to OrchardCore.
 
-## X (Twitter) Integration
+## X (Twitter) integration
 
 Integrate with X. Provides a client to integrate with X API
 Configuration can be set through the _X -> X Integration_ menu in the admin dashboard.
@@ -44,12 +44,12 @@ Available settings are:
 - CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.
 If no value is provided, setup Callback URL in Twitter app to use the default path /signin-x.
 
-### Users Registration
+### Users registration
 
 - If you want to enable new users to register to the site through their Twitter account, the `OrchardCore.Users.Registration` feature must be enabled and setup accordingly.
 - An existing user can link his account to his Twitter account through the External Logins link from User menu.
 
-## X (Twitter) Settings Configuration
+## X (Twitter) settings configuration
 
 The `OrchardCore.Twitter` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureTwitterSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

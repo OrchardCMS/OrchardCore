@@ -66,7 +66,7 @@ If you've done this previously with an older `elasticsearch` Docker image, you m
 
 ## Recipe step
 
-### Create Index Step
+### Create index step
 
 Elasticsearch indices can be created during recipe execution using the `ElasticIndexSettings` step.  
 Here is a sample step:
@@ -138,7 +138,7 @@ Here is an example of how to create `Elasticsearch` index profile using the `Ind
 }
 ```
 
-### Reset Elasticsearch Index Step
+### Reset Elasticsearch index step
 
 This Reset Index Step resets an Elasticsearch index.
 Restarts the indexing process from the beginning in order to update current content items.
@@ -177,7 +177,7 @@ It's recommended to use the `ResetIndex` recipe step instead as the `elastic-ind
 
 :::
 
-### Rebuild Elasticsearch Index Step
+### Rebuild Elasticsearch index step
 
 This Rebuild Index Step rebuilds an Elasticsearch index.
 Deletes and recreates the full index content.
@@ -277,7 +277,7 @@ Verbs: `POST` and `GET`
 | `query`      | `{ "query": { "match_all": {} }, "size": 10 }` | A JSON object representing the query.                   |
 | `parameters` | `{ size: 3}`                                   | A JSON object representing the parameters of the query. |
 
-## Elasticsearch Queries
+## Elasticsearch queries
 
 The Elasticsearch module provides a management UI and APIs for querying Elasticsearch data using Elasticsearch Queries.
 See: <https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html>
@@ -339,7 +339,7 @@ Under the Elasticsearch-specific settings, the following configuration options a
 - Search type: Determines how the index will be searched.
   - Multi-Match Query: The default search type that uses the [`multi_match` query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query) to search across multiple fields, as configured.
   - Query String Query: Uses the [`query_string` query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-query-string-query), which allows for more complex queries using a query syntax.
-  - Custom Query: Allows you to define a custom Elasticsearch query for each search request. Liquid is supported, so use the `{{ term }}` template in place of the user-provided search term. An example query that utilizes **search highlights** is shown below:
+  - Custom query: Allows you to define a custom Elasticsearch query for each search request. Liquid is supported, so use the `{{ term }}` template in place of the user-provided search term. An example query that utilizes **search highlights** is shown below:
 
 ```json
 {
@@ -377,7 +377,7 @@ Highlight requests only work when the content item is stored in the Elasticsearc
 
 :::
 
-## Elasticsearch Analyzers
+## Elasticsearch analyzers
 
 As of version 1.6, [built-in](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html) and custom analyzers are supported. By default, only the `standard` analyzer is available. You may update the Elasticsearch configurations to enable any built-in or custom analyzers. For example, to enable the built-in `stop` and `standard` analyzers, you may add the following to the [appsettings.json](../Configuration/README.md) file:
 
@@ -438,7 +438,7 @@ At the same time, you may define custom analyzers using the [appsettings.json](.
 }
 ```
 
-## Elasticsearch Token-Filters
+## Elasticsearch token-filters
 
 As of version 2.1, you can define custom [token filters](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-tokenfilters.html) in your Elasticsearch configuration. To add new custom token filters, update your Elasticsearch settings accordingly. 
 
@@ -501,7 +501,7 @@ Elasticsearch will do an automatic mapping based on CLR Types. Every data field 
 
 There may be differences between Lucene and Elasticsearch indexed fields. Lucene allows to `store` and set a field as a `keyword` explicitly. Elasticsearch, for now, is not affected by the `stored` or `keyword` options on a ContentField index settings. We may allow it eventually by executing manual mapping on the indices. So, right now, this can result in having fields that are `text` in Lucene and `keyword` in Elasticsearch when using the same Field name in a Query. You then need to adapt your Queries to use the proper type of Queries.
 
-### Indexed vs Stored
+### Indexed vs stored
 
 For indexing, Elasticsearch uses the `analyzer` specified in a `text` field's mapping first. Text fields without a field-level analyzer, such as `Content.ContentItem.FullText`, use the index default.
 
@@ -519,7 +519,7 @@ The equivalent of a `StringField` that will behave the same way as a `keyword` i
 
 Here is a small table to compare Lucene and Elasticsearch (string) types:
 
-| Lucene      | Elasticsearch                              | Description                                                                              | When Stored                | Search Query type                                                                                                                           |
+| Lucene      | Elasticsearch                              | Description                                                                              | When stored                | Search query type                                                                                                                           |
 |-------------|--------------------------------------------|------------------------------------------------------------------------------------------|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
 | StringField | Keyword                                    | A field that is indexed but not tokenized: the entire value is indexed as a single token | original value AND indexed | [stored fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/term-level-queries.html) because indexed as a single token. |
 | TextField   | Text                                       | A field that is indexed and tokenized, without term vectors                              | original value AND indexed | [analyzed fields](https://www.elastic.co/guide/en/elasticsearch/reference/current/full-text-queries.html). Also known as full-text search   |

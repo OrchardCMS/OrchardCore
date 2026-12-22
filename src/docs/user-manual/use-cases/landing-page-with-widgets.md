@@ -33,7 +33,7 @@ When it's done:
 
 ## Build the page
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. Click **New**.
 3. Choose **Page**.
 4. Type **Welcome** in **Title**.

@@ -1,4 +1,4 @@
-# File Upload Security
+# File upload security
 
 When your feature accepts a user-uploaded file and stores it outside Orchard Core's built-in media flow, use `FileCreationService` to run the shared pre-storage security pipeline.
 

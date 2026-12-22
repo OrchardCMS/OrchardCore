@@ -79,7 +79,7 @@ Alternatively, you can extend `NamedRecipeStepHandler` and implement the require
 
 Here are the available recipe steps:
 
-### Feature Step
+### Feature step
 
 The Feature step allows you to disable/enable some features.
 
@@ -101,7 +101,7 @@ If you want to use your own theme (Ex: `YourTheme`), do not forget to enable its
 
 :::
 
-### Themes Step
+### Themes step
 
 The Themes step allows you to set the admin and the site themes.
 
@@ -113,7 +113,7 @@ The Themes step allows you to set the admin and the site themes.
     }
 ```
 
-### Settings Step
+### Settings step
 
 The Settings step allows you to set multiple settings.
 
@@ -132,7 +132,7 @@ The Settings step allows you to set multiple settings.
     }
 ```
 
-### ContentDefinition Step
+### ContentDefinition step
 
 The Content step allows you to import some content types.
 
@@ -147,7 +147,7 @@ The Content step allows you to import some content types.
     }
 ```
 
-### Lucene Step
+### Lucene step
 
 The Lucene index step allows you to run the Lucene indexation of content types.  
 You can also set the default Lucene Settings.
@@ -181,7 +181,7 @@ You can also set the default Lucene Settings.
     }
 ```
 
-### Reset Lucene Search Index Step
+### Reset Lucene search index step
 
 This Reset Lucene Index Step resets a Lucene index.
 Restarts the indexing process from the beginning in order to update current content items.
@@ -206,7 +206,7 @@ The `includeAll` property indicates whether to include all available Lucene indi
     }
 ```
 
-### Rebuild Lucene Search Index Step
+### Rebuild Lucene search index step
 
 This Rebuild Lucene Index Step rebuilds a Lucene index.
 Deletes and recreates the full index content.
@@ -230,7 +230,7 @@ The `includeAll` property indicates whether to include all available Lucene indi
     }
 ```
 
-### Content Step
+### Content step
 
 The Content step allows you to create content items.
 
@@ -253,7 +253,7 @@ There is also `QueryBasedContentDeploymentStep` which produces exactly the same 
 
 :::
 
-### Media Step
+### Media step
 
 The Media step allows you to import media files to the tenant Media folder.
 
@@ -273,7 +273,7 @@ The Media step allows you to import media files to the tenant Media folder.
     }
 ```
 
-### Layers Step
+### Layers step
 
 The Layers step allows you to create multiple layers.
 
@@ -295,7 +295,7 @@ The Layers step allows you to create multiple layers.
     }
 ```
 
-### Queries Step
+### Queries step
 
 The Queries step allows you to create multiple Lucene or SQL queries.
 
@@ -315,7 +315,7 @@ The Queries step allows you to create multiple Lucene or SQL queries.
     }
 ```
 
-### AdminMenu Step
+### AdminMenu step
 
 The AdminMenu step allows you to create multiple admin menus.
 
@@ -335,7 +335,7 @@ The AdminMenu step allows you to create multiple admin menus.
     }
 ```
 
-### Roles Step
+### Roles step
 
 The Roles step allows you to set permissions to specific roles.
 
@@ -361,7 +361,7 @@ As of version 1.6, the default roles are no longer auto created. Setup recipe mu
 
 :::
 
-### Template and AdminTemplate Step
+### Template and AdminTemplate step
 
 The Template and AdminTemplate steps allow you to create Liquid Templates.
 
@@ -377,7 +377,7 @@ The Template and AdminTemplate steps allow you to create Liquid Templates.
     }
 ```
 
-### Workflow Step
+### Workflow step
 
 The WorkflowType step allows you to create a Workflow.
 
@@ -394,7 +394,7 @@ The WorkflowType step allows you to create a Workflow.
     }
 ```
 
-### Deployment Step
+### Deployment step
 
 The Deployment step allows you to create a deployment plan with deployment steps. Also see [Deployment](../Deployment/README.md).
 
@@ -425,7 +425,7 @@ The Deployment step allows you to create a deployment plan with deployment steps
     }
 ```
 
-### CustomSettings Step
+### CustomSettings step
 
 The CustomSettings step allows you to populate your custom settings with initial values.
 
@@ -453,7 +453,7 @@ The CustomSettings step allows you to populate your custom settings with initial
     }
 ```
 
-### Recipes Step
+### Recipes step
 
 The Recipes step allows you to execute other recipes from the current recipe. You can use this to modularize your recipes. E.g. instead of having a single large setup recipe you can put content into multiple smaller ones and execute them from the setup recipe.
 
@@ -475,7 +475,7 @@ The Recipes step allows you to execute other recipes from the current recipe. Yo
 
 As `executionid` use a custom identifier to distinguish these recipe executions from others. As `name` use the `name` field from the given recipe's head (this is left blank when you export to recipes).
 
-### Other settings Step
+### Other settings step
 
 Here are other available steps:
 
@@ -509,7 +509,7 @@ Recipes can use script helpers like this:
 | `html(string)` | Decodes the specified string from HTML encoding. |
 | `gzip(string)` | Decodes the specified string from gzip/base64 encoding. Use <http://www.txtwizard.net/compression> to gzip your strings. |
 
-## Recipe Migrations
+## Recipe migrations
 
 A recipe migration is a way to perform updates via a recipe file. The most common uses for this would be to update metadata like content types or workflows, but one could update anything that is updateable via a recipe.
 

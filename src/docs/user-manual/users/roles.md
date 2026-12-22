@@ -14,18 +14,18 @@ A role is a named set of permissions, such as *Editor* or *Translator*. You give
 | | |
 | --- | --- |
 | **Menu** | **Access control → Roles** |
-| **Permission** | *View Roles* to see the list, *Manage Roles* to add, edit and delete roles |
+| **Permission** | *View roles* to see the list, *Manage roles* to add, edit and delete roles |
 | **Feature** | **Roles** (`OrchardCore.Roles`) |
 
 :::warning
 
-*Manage Roles* is marked **Security critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
+*Manage roles* is marked **Security critical**: someone who can edit roles can give themselves any permission. Give it only to people you trust with the whole site.
 
 :::
 
 ## See the roles
 
-Open **Access control → Roles**. Each row shows the role name, its description, and a **System** badge for the roles that can't be deleted. Type in **Search** to filter the list by name as you type. With *Manage Roles*, each row has **Edit** and, except for system roles, **Delete**, and the top of the page has **Add role**.
+Open **Access control → Roles**. Each row shows the role name, its description, and a **System** badge for the roles that can't be deleted. Type in **Search** to filter the list by name as you type. With *Manage roles*, each row has **Edit** and, except for system roles, **Delete**, and the top of the page has **Add role**.
 
 ![The Roles list](images/roles.webp)
 
@@ -61,11 +61,11 @@ The site confirms *Role updated successfully.* To apply the change, the site end
 
 Permissions are grouped by the feature that provides them. Each group shows the feature name with its id in brackets, for example **Contents (OrchardCore.Contents)**. Content types that allow their own permissions get their own group, such as **Article Content Type - Article**. Only enabled features appear: turn a feature on first to give its permissions.
 
-Each permission is shown by its description, for example *Publish or unpublish content for others*. A red **Security critical** badge marks permissions that could let someone raise their own access, such as *Manage Roles*, *Assign any role to users* or *Manage security settings and all users*.
+Each permission is shown by its description, for example *Publish or unpublish content for others*. A red **Security critical** badge marks permissions that could let someone raise their own access, such as *Manage roles*, *Assign any role to users* or *Manage security settings and all users*.
 
 :::note
 
-A few groups are named after a related feature rather than the one you expect. For example, *Manage Google Authentication settings* is listed under **Google Tag Manager**, *Manage Microsoft Authentication settings* under **Microsoft Entra ID (Azure Active Directory) Authentication**, and *Manage Sign in with X (Twitter) settings* under **X (Twitter) Integration**. Use **Search permissions** when you can't find one.
+A few groups are named after a related feature rather than the one you expect. For example, *Manage Google authentication settings* is listed under **Google Tag Manager**, *Manage Microsoft authentication settings* under **Microsoft Entra ID (Azure Active Directory) Authentication**, and *Manage sign in with X (Twitter) settings* under **X (Twitter) Integration**. Use **Search permissions** when you can't find one.
 
 :::
 

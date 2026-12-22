@@ -15,11 +15,11 @@ features:
   OrchardCore.Media.Azure.ImageSharpImageCache: Azure Media ImageSharp Image Cache
 ---
 
-# Azure Media
+# Azure media
 
 The Azure Media module enables support for storing assets in Microsoft Azure Blob Storage.
 
-## Azure Media Storage {#azure-media-storage-orchardcoremediaazurestorage}
+## Azure media storage {#azure-media-storage-orchardcoremediaazurestorage}
 
 **Feature ID:** `OrchardCore.Media.Azure.Storage`
 
@@ -55,8 +55,8 @@ The following configuration values are used by default and can be customized:
 }
 ```
 
-Refer also to the [Configuration Section](../../core/Configuration/README.md),
-and the [Media Section](../Media/README.md) for other Media related configuration settings.
+Refer also to the [Configuration section](../../core/Configuration/README.md),
+and the [Media section](../Media/README.md) for other Media related configuration settings.
 
 If the `CreateContainer` option is set to `true` an activating event will check on `Startup` for a
 valid connection string, and test that the container exists, creating if it does not.
@@ -64,7 +64,7 @@ Set `CreateContainer` to `false` to disable this check if your container already
 
 If these are not present in `appSettings.json`, it will not enable the feature, and report an error message in the log file.
 
-### Templating Configuration
+### Templating configuration
 
 Optionally you may use liquid templating to further configure Azure Media Storage, perhaps creating a container per tenant,
 or a single container with a base path per tenant.
@@ -121,7 +121,7 @@ Extra filters like `slugify` will not be available.
 
 :::
 
-### Media Cache
+### Media cache
 
 The Media Cache feature will automatically be enabled when Azure Media Storage is enabled.
 
@@ -149,7 +149,7 @@ local File Storage (the default), Azure Blob Storage, or Amazon S3 Storage.
 
 :::
 
-## Azure Media ImageSharp Image Cache {#azure-media-imagesharp-image-cache-orchardcoremediaazureimagesharpimagecache}
+## Azure media ImageSharp image cache {#azure-media-imagesharp-image-cache-orchardcoremediaazureimagesharpimagecache}
 
 **Feature ID:** `OrchardCore.Media.Azure.ImageSharpImageCache`
 

@@ -9,7 +9,7 @@ features:
   OrchardCore.Media.Slugify: Media Slugify
 ---
 
-# Media Slugify
+# Media slugify
 
 The Media Slugify feature enables _slugifying_ assets in the Media Library.
 

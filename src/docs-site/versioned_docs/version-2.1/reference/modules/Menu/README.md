@@ -25,13 +25,13 @@ The `Menu` shape is used to render a Menu.
 | `Model.Items` | The list of menu items shapes for the menu. These are shapes of type `MenuItem`. |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu (title). For instance `MainMenu`. |
 
-#### Menu Alternates
+#### Menu alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
 | `Menu__[Differentiator]` | `Menu__MainMenu` | `Menu-MainMenu.cshtml` |
 
-#### Menu Example
+#### Menu example
 
 ::::tabs
 
@@ -81,7 +81,7 @@ The `MenuItem` shape is used to render a menu item.
 | `Model.Items` | The list of sub menu items shapes. These are shapes of type `MenuItem`. |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### MenuItem Alternates
+#### MenuItem alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
@@ -93,7 +93,7 @@ The `MenuItem` shape is used to render a menu item.
 | `MenuItem__[MenuName]__[ContentType]` | `MenuItem__MainMenu__HtmlMenuItem` | `MenuItem-MainMenu-HtmlMenuItem.cshtml` |
 | `MenuItem__[MenuName]__[ContentType]__level__[level]` | `MenuItem__MainMenu__HtmlMenuItem__level__2` | `MenuItem-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### MenuItem Example
+#### MenuItem example
 
 ::::tabs
 
@@ -169,7 +169,7 @@ available on the `MenuItem` shape are still available.
 | `Model.Items` | The list of sub menu items shapes. These are shapes of type `MenuItem`. |
 | `Model.Differentiator` | If defined, contains the formatted name of the menu. For instance `MainMenu`. |
 
-#### `MenuItemLink` Alternates
+#### `MenuItemLink` alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
@@ -181,7 +181,7 @@ available on the `MenuItem` shape are still available.
 | `MenuItemLink__[MenuName]__[ContentType]` | `MenuItemLink__MainMenu__HtmlMenuItem` | `MenuItemLink-MainMenu-HtmlMenuItem.cshtml` |
 | `MenuItemLink__[MenuName]__[ContentType]__level__[level]` | `MenuItemLink__MainMenu__HtmlMenuItem__level__2` | `MenuItemLink-MainMenu-HtmlMenuItem-level-2.cshtml` |
 
-#### `MenuItemLink` Example
+#### `MenuItemLink` example
 
 ::::tabs
 

@@ -116,7 +116,7 @@ This will allow the shape to execute, and populate the alternates for any child 
 
 :::
 
-## Razor Helper
+## Razor helper
 
 The following methods are available from the Razor helper.
 
@@ -154,7 +154,7 @@ This will allow the shape to execute, and populate the alternates for any child 
 
 :::
 
-## Contents Module RESTful Web API
+## Contents module RESTful web API
 
 The `OrchardCore.Contents` module provides RESTful API endpoints via [`minimal API`](https://github.com/OrchardCMS/OrchardCore/tree/main/src/OrchardCore.Modules/OrchardCore.Contents/Endpoints/Api) featuring endpoints to manage _content items_. These endpoints allow for operations such as retrieving, creating, updating, and deleting single content item instances. Access to these endpoints requires authentication and appropriate user role permissions.
 
@@ -164,7 +164,7 @@ The `OrchardCore.Contents` module provides RESTful API endpoints via [`minimal A
 - There's a [Swagger module](https://github.com/OrchardCoreContrib/OrchardCoreContrib.Modules/blob/main/src/OrchardCoreContrib.Apis.Swagger/README.md) made by the community, that allows you to create APIs documentation using Swagger.
 - Lombiq provide a [client library](https://github.com/Lombiq/Orchard-Core-API-Client) for communicating with the Orchard Core web APIs.
 
-### Activating the "OpenId Authorization Server" and "OpenId Token Validation" Features, and setting User Roles
+### Activating the "OpenId Authorization Server" and "OpenId Token Validation" features, and setting user roles
 
 To utilize the Orchard Core Contents API endpoints, user accounts must authenticate using the OAuth 2 standard by activating and configuring the "OpenId Authorization Server" and "OpenId Token Validation" features. Detailed configuration steps can be found in the [OpenId Authorization Server documentation](https://docs.orchardcore.net/en/main/docs/reference/modules/OpenId/#authorization-server) and the [OpenId Token Validation documentation](https://docs.orchardcore.net/en/main/docs/reference/modules/OpenId/#token-validation).
 
@@ -176,7 +176,7 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 - View, add, edit, and remove the OpenID Connect applications
 - View, add, edit, and remove the OpenID Connect scopes
 
-### Contents API Controller Endpoints
+### Contents API controller endpoints
 
 #### GET /api/content/{contentItemId}
 
@@ -251,7 +251,7 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 The contents module provides a feature to provide GraphQL queries for content items.
 For more information about how to send GraphQL queries, please refer to [this section](../Apis.GraphQL/README.md).
 
-### Content Type Queries
+### Content type queries
 
 You can use content queries to fetch either a single content item, or a list of content items for a certain content type.
 
@@ -356,7 +356,7 @@ It's also not currently possible to order responses by their parts or custom fie
 When querying all content items of a type you can supply different parameters to the where argument to constrain the data in the response according to your requirements.
 The available options depend on the scalar and part fields defined on the type in question.
 
-##### Single Filters
+##### Single filters
 
 If you supply exactly one parameter to the `where` argument, the query response will only contain content items that adhere to this constraint.  
 Multiple filters can be combined using `AND` and/or `OR`, see [below](#arbitrary-combination-of-filters-with-and-or-and-not) for more details.
@@ -423,7 +423,7 @@ query {
 }
 ```
 
-##### Content Part Filters
+##### Content part filters
 
 For content parts, you can define conditions on the part by nesting the according argument in `where`.
 
@@ -443,7 +443,7 @@ query {
 }
 ```
 
-##### Combining Multiple Filters
+##### Combining multiple filters
 
 You can use the filter combinators `OR`, `AND` and `NOT` to create an arbitrary logical combination of filter conditions:
 
@@ -540,13 +540,13 @@ query {
 }
 ```
 
-## List Content Types by Stereotype
+## List content types by stereotype
 
 Starting with version 1.7, the Contents admin UI provides a way to manage content items of content types that share the same Stereotype.
 
 For example, lets say we want list all content items of a content types that use `Test` stereotype. To do that, add an admin menu item that directs the user to `/Admin/Contents/ContentItems?stereotype=Test`. Adding `stereotype=Test` to the URL will render the UI using any content type that has `Test` as it's stereotype.
 
-## Full-Text Search for Admin UI
+## Full-text search for admin UI
 
 Starting with version 1.7, a new options have been introduced to enable control over the behavior of the full-text search in the administration user interface for content items.
 

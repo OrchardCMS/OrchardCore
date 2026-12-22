@@ -24,7 +24,7 @@ Find your symptom below and work through the checks in order. Most problems come
     - **Set as homepage** shows only on types whose **Autoroute** settings allow it, and only with the permission *Set homepage.*
     - **Localizations** shows only on types with the **Localization** part, once the item has been saved.
 4. **Content Items is missing.** It needs *List content items*, or a per-type permission such as *List Page content items*. The built-in **Author** and **Contributor** roles don't have it.
-5. **The New menu is missing.** It's off by default; administrators turn it on with **Display new menu** in **Settings → Admin**. You can always create content from **Content → Content Items → New**.
+5. **The New menu is missing.** It's off by default; administrators turn it on with **Display new menu** in **Settings → Admin**. You can always create content from **Content → Content items → New**.
 
 ## I get "You do not have access to this resource."
 
@@ -46,7 +46,7 @@ If you aren't signed in, the site sends you to the sign-in page instead; sign in
 
 The site shows *The page could not be found.*
 
-1. **Check it's published.** In **Content → Content Items**, the item must show **Published**. A draft, or a scheduled item before its time, isn't visible.
+1. **Check it's published.** In **Content → Content items**, the item must show **Published**. A draft, or a scheduled item before its time, isn't visible.
 2. **Check its address.** Open the item and look at **Permalink**. The address you typed must match it exactly. Blog posts' addresses start with the blog's address, such as `/blog/my-post`.
 3. **Did the address change?** Editing **Permalink** changes the address; old links stop working. Change it back, or ask IT about a redirect (see [URL rewriting](settings/url-rewriting.md)).
 4. **No Permalink box at all?** The content type has no **Autoroute** part, so its items have no address of their own. See [URLs and the home page](content/urls-and-homepage.md).
@@ -148,4 +148,4 @@ If a site that was working suddenly shows the setup screen, don't run the setup:
 
 - Get help from [our community](https://github.com/OrchardCMS/OrchardCore#help-and-support).
 - The [Glossary](glossary.md) explains the admin's words.
-- Your developer or IT team can find more in the Technical Manual, linked at the bottom of each page.
+- Your developer or IT team can find more in the technical manual, linked at the bottom of each page.

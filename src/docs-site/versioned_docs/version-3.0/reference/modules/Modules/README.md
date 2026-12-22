@@ -43,7 +43,7 @@ You can add your favourite application framework to the pipeline, easily. The be
 
 The modular framework wrappers below are designed to work directly with the modular application framework, so avoid just adding the raw framework and expect it to just work.
 
-### Asp.Net Mvc
+### ASP.NET MVC
 
 Install `OrchardCore.Application.Mvc.Targets` into the project by managing the project NuGet packages.
 

@@ -24,11 +24,11 @@ The `OrchardCore.Recipes` module allows you to automate Orchard Core tenant setu
 
 ---
 
-## What is a Recipe?
+## What is a recipe?
 
 A recipe is a `.recipe.json` file placed in a Recipes folder within your module or theme. Recipes are picked up by Orchard Core and can be executed via the admin panel or automatically during tenant setup.
 
-### Key Properties
+### Key properties
 
 | Property        | Type    | Description                                                                                                                           |
 |-----------------|---------|---------------------------------------------------------------------------------------------------------------------------------------|
@@ -70,11 +70,11 @@ Recipes, despite being JSON files, may contain comments: `// This is a comment.`
 
 :::
 
-## Recipe Helpers
+## Recipe helpers
 
 These helpers allow dynamic expressions inside recipe values using a special syntax.
 
-| Helper         | Example Usage                                                                       | Description                                                                                                            |
+| Helper         | Example usage                                                                       | Description                                                                                                            |
 |----------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
 | `js`           | `"ContentItemId": "[js:variables('homePageId')]"`                                   | Evaluates a JavaScript expression. Common for referencing `variables`.                                                 |
 | `file`         | `"Content": "[file:text('Snippets/homepage.liquid')]"`                              | Loads content from an external file. Often used for Liquid templates.                                                  |
@@ -88,7 +88,7 @@ These helpers allow dynamic expressions inside recipe values using a special syn
 
 ---
 
-## Custom Recipes
+## Custom recipes
 
 To create a new recipe step, implement the `IRecipeStepHandler` interface and its `ExecuteAsync` method:
 
@@ -98,7 +98,7 @@ public async Task ExecuteAsync(RecipeExecutionContext context)
 
 Alternatively, you can extend `NamedRecipeStepHandler` and implement the required abstract method, providing additional functionality for named steps.
 
-## Built-in Recipe Steps
+## Built-in recipe steps
 
 Each step is a JSON object in the `steps` array. Here are all built-in types:
 
@@ -450,7 +450,7 @@ As `executionid` use a custom identifier to distinguish these recipe executions 
 
 ---
 
-## Recipe Migrations
+## Recipe migrations
 
 **Recipe migrations** allow you to perform updates using Orchard Core recipe files. These migrations are especially useful for updating metadata such as content types, workflows, settings, or any other component that can be updated via a recipe.
 
@@ -458,7 +458,7 @@ While many changes can be made through the admin UI, recipe migrations provide a
 
 ---
 
-### Basic Concept
+### Basic concept
 
 A recipe migration is implemented by creating a `DataMigration` class in your module or theme. Inside this class, you call into the `IRecipeMigrator` service to execute recipe files.
 
@@ -481,11 +481,11 @@ Recipe files must be stored in a `Migrations` folder within your project, and th
 
 ---
 
-### Example: Media Asset Migration
+### Example: Media asset migration
 
 Let's say we want to deploy media assets as part of a module. Here's how we'd structure this:
 
-#### Migration Class
+#### Migration class
 
 ```csharp
 public sealed class Migrations : DataMigration
@@ -519,7 +519,7 @@ public sealed class Migrations : DataMigration
 
 ---
 
-### Recipe Files
+### Recipe files
 
 Place the following JSON files in a folder named `Migrations`.
 

@@ -9,7 +9,7 @@ page_authors:
   - "Dean Marcussen"
 ---
 
-# HTML Sanitizer
+# HTML sanitizer
 
 An HTML Sanitizer is available as part of the Orchard Core Infrastructure.
 
@@ -28,7 +28,7 @@ To disable sanitization on these fields disable the `Sanitize Html` option in th
 
 :::
 
-## Razor Helper
+## Razor helper
 
 `@Orchard.SanitizeHtml((string)Model.ContentItem.HtmlBodyPart.Html);`
 
@@ -41,7 +41,7 @@ Orchard Core changes these defaults by:
 - allowing the attribute `class`
 - removing the tag `form`
 
-## Configuring the Sanitizer
+## Configuring the sanitizer
 
 The sanitizer is configurable using `IOptions<HtmlSanitizerOptions>` during service registration with a configuration
 extension method `ConfigureHtmlSanitizer`.

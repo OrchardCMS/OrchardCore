@@ -27,8 +27,8 @@ When it's done:
 | --- | --- |
 | The feature **Deployment** (`OrchardCore.Deployment`) on both sites. The Blog recipe turns it on. | An administrator, in **Tools → Features** |
 | For a direct link: **Remote Deployment** (`OrchardCore.Deployment.Remote`) on both sites | An administrator, in **Tools → Features** |
-| On the source site: *Manage deployment plans* and *Export Data*; for a direct link, *Manage remote instances* and *Export to remote instances* | The **Administrator** role has them |
-| On the destination site: *Import Data*; for a direct link, *Manage remote clients* | The **Administrator** role has them |
+| On the source site: *Manage deployment plans* and *Export data*; for a direct link, *Manage remote instances* and *Export to remote instances* | The **Administrator** role has them |
+| On the destination site: *Import data*; for a direct link, *Manage remote clients* | The **Administrator** role has them |
 | Both sites on compatible versions of Orchard Core, with the same features on | Your IT team |
 
 :::warning[Import overwrites]
@@ -55,7 +55,7 @@ To find a step, use the categories or the search box. The steps you'll use most 
 | Step | What it exports |
 | --- | --- |
 | **Content** | All the content items of the content types you tick. |
-| **Content Item** | One content item you choose. |
+| **Content item** | One content item you choose. |
 | **All content** | Every content item of the site. |
 | **Media** | The media files you choose, or all of them with **Include all media.** Content refers to its images by path; without this step the destination shows broken images unless it already has the files. |
 | **Update content definitions** | The content types and parts you tick, so the destination has the same fields. Include it when the destination doesn't have your content types yet, or they changed. |
@@ -70,7 +70,7 @@ To add single items without editing the plan, use the content items list: in an 
 ### Export
 
 1. On the plan's **Manage steps** page, click **Execute**.
-2. In **Available Targets**, click **Select** next to **File Download**.
+2. In **Available targets**, click **Select** next to **File download**.
 
 Your browser downloads a `.zip` file with what the steps export, including the media files if the plan has a **Media** step.
 
@@ -116,7 +116,7 @@ Both fields are required. Keep the name and key for the next step, and share the
 ### Send the content
 
 1. On the plan's **Manage steps** page, click **Execute**.
-2. In **Available Targets**, click **Select** next to your remote instance (*Sends the deployment plan to a remote instance.*).
+2. In **Available targets**, click **Select** next to your remote instance (*Sends the deployment plan to a remote instance.*).
 
 *Deployment executed successfully.* means the destination imported it. Otherwise, the message shows the error the destination returned.
 
@@ -124,11 +124,11 @@ See [Remote deployment](../administration/remote-deployment.md).
 
 ## Send single items from the content list
 
-With the **Export content to deployment target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File Download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
+With the **Export content to deployment target** feature on, the content items list has an **Export to deployment target** action, for an item or for the items you tick. It sends them straight to a target you choose, such as **File download** or a remote instance, through the plan chosen in **Settings → Deployment targets**. See [Import and export](../administration/import-and-export.md).
 
 ## Check that it works
 
-1. On the destination, open **Content → Content Items** and find the copied items.
+1. On the destination, open **Content → Content items** and find the copied items.
 2. Open one on the site, and check its images and links.
 3. Check the publication state: items arrive published or as drafts, as they were on the source.
 
@@ -137,4 +137,4 @@ With the **Export content to deployment target** feature on, the content items l
 - Copy in small, named plans (*Pages*, *Blog posts*, *Site settings*) rather than one big plan, so you know what each run changes.
 - Users are exported only by the **All users** step, which includes their passwords in scrambled (hashed) form, so they can sign in on the other site; think twice before copying accounts between sites.
 - The **Secrets** step exports only the names and details of the secrets, unless you choose an **Encryption key** in it: then the values are exported encrypted, and the destination needs the same key to read them. Without a key, set the values again on the destination. See [Secrets](../settings/secrets.md).
-- To copy a whole site to a new one, an IT team can also use the export as the site's setup recipe; see the Technical Manual.
+- To copy a whole site to a new one, an IT team can also use the export as the site's setup recipe; see the technical manual.

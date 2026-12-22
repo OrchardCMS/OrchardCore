@@ -15,7 +15,7 @@ features:
 
 # Facebook/Meta
 
-## Facebook/Meta Module
+## Facebook/Meta module
 
 `OrchardCore.Facebook` provides the following features:
 
@@ -25,7 +25,7 @@ features:
 
 Configuration can be set through the _Configuration -> Meta_ settings menu in the admin dashboard.
 
-## Core Components
+## Core components
 
 Registers the Meta App with site.
 
@@ -44,7 +44,7 @@ AppId and AppSecret settings are available in the [Meta for developers applicati
 
 It registers the sdk with ResourceManager (resources: fb and fbsdk), so you can use it from liquid or razor templates
 
-## Meta Login
+## Meta login
 
 Authenticates users from Meta.  
 If the site allows to register new users, a local user is created and the Meta login is linked.  
@@ -57,12 +57,12 @@ Available settings are:
 - CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.  
 If no value is provided, setup Meta app to use the default path /signin-facebook.
 
-## Users Registration
+## Users registration
 
 - If you want to enable new users to register to the site through their Meta login, the `OrchardCore.Users.Registration` feature must be enabled and setup accordingly.
 - An existing user can link his account to his Meta login through the External Logins link from User menu
 
-## Meta Social Plugins Widgets
+## Meta social plugins widgets
 
 This modules adds a `FacebookPlugin` part that can be used to integrate the [Social Plugins](https://developers.facebook.com/docs/plugins)  
 It defines the following widgets:
@@ -79,7 +79,7 @@ It defines the following widgets:
 
 This feature provides you a way to add Meta Pixel tracking to your site. Simply navigate to _Configuration -> Settings -> Meta Pixel_ settings and provide your `Pixel Identifier`.
 
-## Meta Settings Configuration
+## Meta settings configuration
 
 The `OrchardCore.Facebook` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureFacebookSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

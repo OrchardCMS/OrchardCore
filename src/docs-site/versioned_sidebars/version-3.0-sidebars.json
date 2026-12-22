@@ -12,12 +12,12 @@
       "items": [
         {
           "type": "doc",
-          "label": "Development Tools",
+          "label": "Development tools",
           "id": "getting-started/development-tools"
         },
         {
           "type": "doc",
-          "label": "Create a CMS Web application",
+          "label": "Create a CMS web application",
           "id": "getting-started/README"
         },
         {
@@ -27,27 +27,27 @@
         },
         {
           "type": "doc",
-          "label": "Configure Preview package source",
+          "label": "Configure preview package source",
           "id": "getting-started/preview-package-source"
         },
         {
           "type": "doc",
-          "label": "Recipes and Starter Themes",
+          "label": "Recipes and starter themes",
           "id": "getting-started/starter-recipes"
         },
         {
           "type": "doc",
-          "label": "Code Generation Templates",
+          "label": "Code generation templates",
           "id": "getting-started/templates/README"
         },
         {
           "type": "doc",
-          "label": "Create a Theme",
+          "label": "Create a theme",
           "id": "getting-started/theme"
         },
         {
           "type": "doc",
-          "label": "External Resources",
+          "label": "External resources",
           "id": "getting-started/external-resources"
         }
       ],
@@ -59,7 +59,7 @@
       "items": [
         {
           "type": "doc",
-          "label": "Follow the Guides",
+          "label": "Follow the guides",
           "id": "guides/README"
         },
         {
@@ -79,12 +79,12 @@
         },
         {
           "type": "doc",
-          "label": "Create a Decoupled CMS site",
+          "label": "Create a decoupled CMS site",
           "id": "guides/decoupled-cms/README"
         },
         {
           "type": "doc",
-          "label": "Create a Decoupled CMS site with a .NET Blazor Application (Server Side)",
+          "label": "Create a decoupled CMS site with a .NET Blazor application (server side)",
           "id": "guides/create-blazor-cms/README"
         },
         {
@@ -99,7 +99,7 @@
         },
         {
           "type": "doc",
-          "label": "Implement Full Text search",
+          "label": "Implement full text search",
           "id": "guides/implement-fulltext-search/README"
         },
         {
@@ -119,12 +119,12 @@
         },
         {
           "type": "doc",
-          "label": "Creating an Admin Theme",
+          "label": "Creating an admin theme",
           "id": "guides/create-admin-theme/README"
         },
         {
           "type": "doc",
-          "label": "Create a Custom Module",
+          "label": "Create a custom module",
           "id": "guides/create-install-custom-module/README"
         },
         {
@@ -134,7 +134,7 @@
         },
         {
           "type": "doc",
-          "label": "Understanding Content Definitions Stores",
+          "label": "Understanding content definitions stores",
           "id": "guides/content-definitions/README"
         },
         {
@@ -154,22 +154,22 @@
         },
         {
           "type": "doc",
-          "label": "Create a Liquid Widget",
+          "label": "Create a Liquid widget",
           "id": "guides/create-liquid-widget/README"
         },
         {
           "type": "doc",
-          "label": "Query Content Items Based on Taxonomy",
+          "label": "Query content items based on taxonomy",
           "id": "guides/query-content-items-based-on-taxonomy/README"
         },
         {
           "type": "doc",
-          "label": "Data Protection",
+          "label": "Data protection",
           "id": "guides/data-protection/README"
         },
         {
           "type": "category",
-          "label": "Manage Assets and NPM dependencies",
+          "label": "Manage assets and NPM dependencies",
           "items": [
             {
               "type": "doc",
@@ -190,7 +190,7 @@
         },
         {
           "type": "doc",
-          "label": "Lucene Query Syntax",
+          "label": "Lucene query syntax",
           "id": "guides/lucene-query-syntax/README"
         }
       ],
@@ -198,21 +198,21 @@
     },
     {
       "type": "category",
-      "label": "Key Topics",
+      "label": "Key topics",
       "items": [
         {
           "type": "doc",
-          "label": "Manage your Content",
+          "label": "Manage your content",
           "id": "topics/content-management/README"
         },
         {
           "type": "doc",
-          "label": "Content Relationships",
+          "label": "Content relationships",
           "id": "topics/content-relationships/README"
         },
         {
           "type": "doc",
-          "label": "Customize the Display",
+          "label": "Customize the display",
           "id": "topics/display/README"
         },
         {
@@ -222,7 +222,7 @@
         },
         {
           "type": "doc",
-          "label": "Handle the Media",
+          "label": "Handle the media",
           "id": "topics/media/README"
         },
         {
@@ -232,7 +232,7 @@
         },
         {
           "type": "doc",
-          "label": "Query and Search data",
+          "label": "Query and search data",
           "id": "topics/search/README"
         },
         {
@@ -277,7 +277,7 @@
         },
         {
           "type": "doc",
-          "label": "Source Generators",
+          "label": "Source generators",
           "id": "topics/source-generators/README"
         }
       ],
@@ -298,20 +298,20 @@
             },
             {
               "type": "category",
-              "label": "CMS Modules",
+              "label": "CMS modules",
               "items": [
                 {
                   "type": "doc",
-                  "label": "Content Types",
+                  "label": "Content types",
                   "id": "reference/modules/ContentTypes/README"
                 },
                 {
                   "type": "category",
-                  "label": "Content Parts",
+                  "label": "Content parts",
                   "items": [
                     {
                       "type": "doc",
-                      "label": "Add Parts to your Content",
+                      "label": "Add parts to your content",
                       "id": "reference/modules/ContentParts/README"
                     },
                     {
@@ -331,12 +331,12 @@
                     },
                     {
                       "type": "doc",
-                      "label": "Archive Later",
+                      "label": "Archive later",
                       "id": "reference/modules/ArchiveLater/README"
                     },
                     {
                       "type": "doc",
-                      "label": "Html",
+                      "label": "HTML",
                       "id": "reference/modules/Html/README"
                     },
                     {
@@ -361,29 +361,29 @@
                     },
                     {
                       "type": "doc",
-                      "label": "Publish Later",
+                      "label": "Publish later",
                       "id": "reference/modules/PublishLater/README"
                     },
                     {
                       "type": "doc",
-                      "label": "SEO Meta",
+                      "label": "SEO meta",
                       "id": "reference/modules/Seo/README"
                     }
                   ]
                 },
                 {
                   "type": "doc",
-                  "label": "Content Fields",
+                  "label": "Content fields",
                   "id": "reference/modules/ContentFields/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Content Preview",
+                  "label": "Content preview",
                   "id": "reference/modules/ContentPreview/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Content Localization",
+                  "label": "Content localization",
                   "id": "reference/modules/ContentLocalization/README"
                 },
                 {
@@ -418,7 +418,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Admin Theme Conventions",
+                  "label": "Admin theme conventions",
                   "id": "reference/themes/admin-theme"
                 },
                 {
@@ -437,7 +437,7 @@
                     },
                     {
                       "type": "doc",
-                      "label": "Media Slugify",
+                      "label": "Media slugify",
                       "id": "reference/modules/Media.Slugify/README"
                     },
                     {
@@ -469,7 +469,7 @@
                 },
                 {
                   "type": "category",
-                  "label": "Search, Indexing, Querying",
+                  "label": "Search, indexing, querying",
                   "items": [
                     {
                       "type": "doc",
@@ -498,7 +498,7 @@
                     },
                     {
                       "type": "doc",
-                      "label": "SQL Indexing",
+                      "label": "SQL indexing",
                       "id": "reference/modules/SQLIndexing/README"
                     },
                     {
@@ -555,12 +555,12 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Admin Dashboard",
+                  "label": "Admin dashboard",
                   "id": "reference/modules/AdminDashboard/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Admin Menu",
+                  "label": "Admin menu",
                   "id": "reference/modules/AdminMenu/README"
                 },
                 {
@@ -610,7 +610,7 @@
                     },
                     {
                       "type": "doc",
-                      "label": "Custom User Settings",
+                      "label": "Custom user settings",
                       "id": "reference/modules/Users/CustomUserSettings/README"
                     },
                     {
@@ -627,7 +627,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Home Route",
+                  "label": "Home route",
                   "id": "reference/modules/HomeRoute/README"
                 },
                 {
@@ -644,21 +644,21 @@
             },
             {
               "type": "category",
-              "label": "Core Modules",
+              "label": "Core modules",
               "items": [
                 {
                   "type": "doc",
-                  "label": "Display Management",
+                  "label": "Display management",
                   "id": "reference/modules/DisplayManagement/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Audit Trail",
+                  "label": "Audit trail",
                   "id": "reference/modules/AuditTrail/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Auto Setup",
+                  "label": "Auto setup",
                   "id": "reference/modules/AutoSetup/README"
                 },
                 {
@@ -678,12 +678,12 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Cors",
+                  "label": "CORS",
                   "id": "reference/modules/Cors/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Custom Settings",
+                  "label": "Custom settings",
                   "id": "reference/modules/CustomSettings/README"
                 },
                 {
@@ -708,7 +708,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Data Migrations",
+                  "label": "Data migrations",
                   "id": "reference/modules/Migrations/README"
                 },
                 {
@@ -718,7 +718,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Dynamic Cache",
+                  "label": "Dynamic cache",
                   "id": "reference/modules/DynamicCache/README"
                 },
                 {
@@ -728,12 +728,12 @@
                 },
                 {
                   "type": "doc",
-                  "label": "SMTP Provider",
+                  "label": "SMTP provider",
                   "id": "reference/modules/Email.Smtp/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Azure Email Provider",
+                  "label": "Azure email provider",
                   "id": "reference/modules/Email.Azure/README"
                 },
                 {
@@ -748,7 +748,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Health Check",
+                  "label": "Health check",
                   "id": "reference/modules/HealthChecks/README"
                 },
                 {
@@ -768,17 +768,17 @@
                 },
                 {
                   "type": "doc",
-                  "label": "JavaScript Localization",
+                  "label": "JavaScript localization",
                   "id": "reference/modules/Localize/javascript-localization"
                 },
                 {
                   "type": "doc",
-                  "label": "Data Localization",
+                  "label": "Data localization",
                   "id": "reference/modules/DataLocalization/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Logging Serilog",
+                  "label": "Serilog logging",
                   "id": "reference/modules/Logging.Serilog/README"
                 },
                 {
@@ -793,7 +793,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "OpenId",
+                  "label": "OpenID",
                   "id": "reference/modules/OpenId/README"
                 },
                 {
@@ -803,7 +803,7 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Razor Helpers",
+                  "label": "Razor helpers",
                   "id": "reference/modules/Razor/README"
                 },
                 {
@@ -818,12 +818,12 @@
                 },
                 {
                   "type": "doc",
-                  "label": "Remote Deployment",
+                  "label": "Remote deployment",
                   "id": "reference/modules/Deployment.Remote/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Response Compression",
+                  "label": "Response compression",
                   "id": "reference/modules/ResponseCompression/README"
                 },
                 {
@@ -868,22 +868,22 @@
                 },
                 {
                   "type": "doc",
-                  "label": "DataProtection (Azure Storage)",
+                  "label": "Data protection (Azure Storage)",
                   "id": "reference/modules/DataProtection.Azure/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Background Tasks",
+                  "label": "Background tasks",
                   "id": "reference/modules/BackgroundTasks/README"
                 },
                 {
                   "type": "doc",
-                  "label": "URL Rewriting",
+                  "label": "URL rewriting",
                   "id": "reference/modules/UrlRewriting/README"
                 },
                 {
                   "type": "doc",
-                  "label": "Reverse Proxy",
+                  "label": "Reverse proxy",
                   "id": "reference/modules/ReverseProxy/README"
                 }
               ]
@@ -910,7 +910,7 @@
     },
     {
       "type": "category",
-      "label": "Releases Notes",
+      "label": "Release notes",
       "items": [
         {
           "type": "doc",
@@ -1156,7 +1156,7 @@
         },
         {
           "type": "doc",
-          "label": "Developer Meetings",
+          "label": "Developer meetings",
           "id": "contributing/meetings"
         }
       ],
@@ -1173,17 +1173,17 @@
         },
         {
           "type": "doc",
-          "label": "Contributors Map",
+          "label": "Contributors map",
           "id": "community/contributors/Map"
         },
         {
           "type": "doc",
-          "label": "Feature Owners",
+          "label": "Feature owners",
           "id": "community/owners/README"
         },
         {
           "type": "category",
-          "label": "Honorable Contributors",
+          "label": "Honorable contributors",
           "items": [
             {
               "type": "doc",

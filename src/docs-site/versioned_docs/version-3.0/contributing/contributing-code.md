@@ -21,7 +21,7 @@ Are you looking for information on contributing documentation? Head over to [her
 
 First, clone the repository using the command `git clone https://github.com/OrchardCMS/OrchardCore.git` and checkout the `main` branch. Then, you have multiple options, see below. You can also use [any other .NET IDE](../getting-started/development-tools.md) too.
 
-### Command Line
+### Command line
 
 1. Install the latest version of the .NET SDK from <https://dotnet.microsoft.com/download>.
 2. Navigate to `./OrchardCore/src/OrchardCore.Cms.Web`.
@@ -59,7 +59,7 @@ If you don't know what a pull request is, read [this article](https://help.githu
 
 - Familiarize yourself with the project and our coding conventions, as you can see in the repository. We follow the [ASP.NET Core Engineering guidelines](https://github.com/dotnet/aspnetcore/wiki/Engineering-guidelines).
 - Make sure the repository can be built and all tests pass. This is also checked by the CI workflows.
-- If you change CSS or JavaScript files, be sure to run `yarn build` (see the [Assets Manager](../guides/assets-manager/README.md)).
+- If you change CSS or JavaScript files, be sure to run `yarn build` (see the [Assets manager](../guides/assets-manager/README.md)).
 - If you want to start a conversation with other community members or run the CI workflows but you're not done yet, open your PR as a [draft](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests). Then, [change it to ready for review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request).
 - If your PR addresses an issue, be sure to [link them](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) (e.g. with `Fixes #IssueId`). This helps everyone find their way around contributions, and merging your PR will automatically close the issue too.
 - If there's no issue for your PR, then please describe the context and rationale in the pull request description, and provide screenshots/screen recordings of the changes if they affect the UX.

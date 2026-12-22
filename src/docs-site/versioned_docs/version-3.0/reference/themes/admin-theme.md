@@ -6,19 +6,19 @@ page_authors:
   - "Quoc Bao An Nguyen"
 ---
 
-# Admin Theme Conventions
+# Admin theme conventions
 
 Orchard Core provides specific attributes and services to manage Admin Themes within your modules.
 
-## OCAT CSS Classes for Admin Editors
+## OCAT CSS classes for admin editors
 
 The Admin Theme uses a set of CSS classes prefixed with `ocat-` (Orchard Core Admin Theme) to style form editors. These classes decouple the HTML structure from any specific CSS framework, allowing theme authors to restyle the admin without modifying Razor views.
 
 By default, the `ocat-*` classes render a stacked (vertical) form layout equivalent to Bootstrap's default form styling. To create alternative layouts (e.g., horizontal forms), override the `ocat-*` classes in your custom admin theme's SCSS/CSS.
 
-### Available OCAT Classes
+### Available OCAT classes
 
-| CSS Class | Purpose | Default Style |
+| CSS class | Purpose | Default style |
 |-----------|---------|---------------|
 | `ocat-wrapper` | Outer wrapper for each form field group | `margin-bottom: 1rem` |
 | `ocat-label` | Label element styling | Same as Bootstrap `.form-label` |
@@ -29,7 +29,7 @@ By default, the `ocat-*` classes render a stacked (vertical) form layout equival
 | `ocat-limited-wrapper` | Wrapper for limited-width fields (dropdowns, numbers) | Stacked field wrapper with `margin-bottom: 1rem` |
 | `ocat-limited` | Constrains input width for limited-width fields | `100%`, then `50%` at `md`, `33.333%` at `lg`, `25%` at `xxl` |
 
-### Using OCAT Classes in Custom Views
+### Using OCAT classes in custom views
 
 When building custom admin editor views, use the `ocat-*` classes so your views work with any admin theme.
 
@@ -84,7 +84,7 @@ When building custom admin editor views, use the `ocat-*` classes so your views 
 </div>
 ```
 
-### Creating a Horizontal Form Layout
+### Creating a horizontal form layout
 
 To achieve a horizontal form layout, override the `ocat-*` classes in your custom admin theme CSS or SCSS. Here's a pure CSS example:
 
@@ -155,7 +155,7 @@ With these styles applied, admin editors display with a horizontal form layout:
 
 ![content-parts](https://user-images.githubusercontent.com/24724371/195202640-1f7c7dcf-191e-4246-9690-5a7a2bf8c03f.gif)
 
-### Content Part & Field Wrapper Classes
+### Content part & field wrapper classes
 
 For content parts and fields, render the wrapper classes directly in the view instead of using helper methods:
 
@@ -169,7 +169,7 @@ If the part or field is a named part, also append the named-part-specific class:
 
 These classes enable targeted styling of specific content type editors without relying on C# helper extensions.
 
-## The `[Admin]` Attribute
+## The `[Admin]` attribute
 
 To ensure a controller or a specific action uses the Admin Theme, decorate it with the `[Admin]` attribute. This is essential when creating custom administration pages.
 
@@ -205,7 +205,7 @@ public sealed class SettingsController : Controller
 }
 ```
 
-## AdminController Base Class
+## AdminController base class
 
 For convenience, inheriting from AdminController (in the OrchardCore.Admin namespace) automatically applies the [Admin] attribute to your entire controller.
 

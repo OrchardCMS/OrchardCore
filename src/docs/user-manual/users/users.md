@@ -131,15 +131,15 @@ Replace *Editor* with any role. A user who has no role at all can be handled by 
 
 ## Record what happens to user accounts
 
-The **Users Audit Trail** feature (`OrchardCore.Users.AuditTrail`) writes user events to the audit trail: logged in, login failed, login account locked, created, updated, deleted, enabled, disabled and confirmed, plus registered, password reset and password recovered when those features are on. *Login failed* is off by default. You read the events in **Tools → Audit Trail** and choose which events are recorded in **Settings → Audit Trail**, see [Audit trail](../content/audit-trail.md).
+The **Users Audit Trail** feature (`OrchardCore.Users.AuditTrail`) writes user events to the audit trail: logged in, login failed, login account locked, created, updated, deleted, enabled, disabled and confirmed, plus registered, password reset and password recovered when those features are on. *Login failed* is off by default. You read the events in **Tools → Audit trail** and choose which events are recorded in **Settings → Audit trail**, see [Audit trail](../content/audit-trail.md).
 
 | | |
 | --- | --- |
 | **Menu** | **Settings → Security → User audit trail** |
-| **Permission** | *Manage Audit Trail settings for user events* (settings), *View Audit Trail events about users*, *View Audit Trail events about own user* (events) |
+| **Permission** | *Manage audit trail settings for user events* (settings), *View audit trail events about users*, *View audit trail events about own user* (events) |
 | **Feature** | **Users Audit Trail** (`OrchardCore.Users.AuditTrail`), which needs **Audit Trail** |
 
-Each event can keep a copy of the account as it was (the "User Snapshot"). The **Audit trail User Event Settings** page, under **User Properties to Store**, lists every property of an account, such as `Email`, `PhoneNumber` or `RoleNames`. For each one, choose:
+Each event can keep a copy of the account as it was (the "User Snapshot"). The **Audit trail User Event Settings** page, under **User properties to store**, lists every property of an account, such as `Email`, `PhoneNumber` or `RoleNames`. For each one, choose:
 
 | Choice | What is kept |
 | --- | --- |
@@ -148,7 +148,7 @@ Each event can keep a copy of the account as it was (the "User Snapshot"). The *
 | **PartialAsteriskRedactor** | The value with every character except the first and the last replaced by `*`, for example `j******m`. Good for emails and names. |
 | **ErasingRedactor** | An empty value: the property is listed but its content is erased. |
 
-Click **Save**. Passwords, reset tokens and other secret tokens are never stored. Every signed-in user has *View Audit Trail events about own user* by default, but only roles with *View audit trail* (Administrator by default) can open **Tools → Audit trail**.
+Click **Save**. Passwords, reset tokens and other secret tokens are never stored. Every signed-in user has *View audit trail events about own user* by default, but only roles with *View audit trail* (Administrator by default) can open **Tools → Audit trail**.
 
 ## Let people choose their time zone and language
 
@@ -157,7 +157,7 @@ Click **Save**. Passwords, reset tokens and other secret tokens are never stored
 
 Both are optional for each person.
 
-## Users Authentication Ticket Store
+## Users authentication ticket store
 
 When someone signs in, the site normally keeps their sign-in details in a cookie in their browser. People with many roles or claims can end up with a cookie that is too large for some servers. The **Users Authentication Ticket Store** feature (`OrchardCore.Users.Authentication.CacheTicketStore`) keeps those details on the server instead and leaves only a small cookie in the browser. It has no screen. Turn it on only when your IT team asks; on a site that runs on several servers it needs a shared (distributed) cache. Everyone may need to sign in again after it is turned on or off.
 

@@ -59,7 +59,7 @@ Recipes that set up a whole site run only at setup, so on an existing site you b
 3. Add the fields you want to **Blog Post**, such as a **Media Field** for a banner image and **Taxonomy Field**s for tags and a category.
 4. Create a **Blog** content type with the **Title**, **Autoroute** and **List** parts.
 5. In the **List** part settings of **Blog**, tick **Blog Post** in **Contained content types**.
-6. Open **Content → Content Items → New → Blog** to create a **Blog** content item.
+6. Open **Content → Content items → New → Blog** to create a **Blog** content item.
 7. Click **Publish**.
 
 See [Content types](../content/content-types.md) for creating types and adding fields, and [Lists and blogs](../content/lists-and-blogs.md) for the **List** part. The rest of this page uses the names from the Blog recipe.
@@ -82,7 +82,7 @@ The changes to the taxonomy go live only when you publish it. In the Blog recipe
 
 ## Write and publish a post
 
-1. Click **Blog** at the top of the admin menu (or open the **Blog** item from **Content → Content Items**).
+1. Click **Blog** at the top of the admin menu (or open the **Blog** item from **Content → Content items**).
 2. Click **Create Blog Post**.
 3. Type the **Title**.
 4. Leave **Permalink** empty.
@@ -147,13 +147,13 @@ Adding an item saves the menu as a draft, so the link appears on the site only o
 The blog has an RSS feed as soon as the **Feeds** feature is on. The blog's page tells browsers and news readers about it, so most readers find it from the blog's address.
 
 1. Open the **Blog** item and click **Edit** (from **Blog** in the admin menu, click **Edit Blog**).
-2. Below the body, copy the feed's address from the hint under **Feed proxy Url**, such as `https://example.com/Contents/Lists/<id>/rss`, to share or link it.
+2. Below the body, copy the feed's address from the hint under **Feed proxy URL**, such as `https://example.com/Contents/Lists/<id>/rss`, to share or link it.
 3. Type in **Feed items count** how many posts the feed holds (20 by default).
-4. To use a feed service, paste its public address in **Feed proxy Url**.
+4. To use a feed service, paste its public address in **Feed proxy URL**.
 5. To stop advertising the feed, tick **Disable RSS feed link generation.**
 6. Click **Publish**.
 
-With a **Feed proxy Url**, the blog points readers to the feed service. **Disable RSS feed link generation.** also turns the feed address off. See [RSS feeds](../search/feeds.md).
+With a **Feed proxy URL**, the blog points readers to the feed service. **Disable RSS feed link generation.** also turns the feed address off. See [RSS feeds](../search/feeds.md).
 
 ## Check that it works
 

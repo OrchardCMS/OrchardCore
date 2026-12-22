@@ -43,13 +43,13 @@ The module contains the following features apart from the base feature:
 - Reset Password: Allows users to reset their password.
 - User Time Zone: Provides a way to set the time zone per user.
 - Custom User Settings: See [its own documentation page](CustomUserSettings/README.md).
-- [Users Authentication Ticket Store](./TicketStore.md): Stores users authentication tickets on server in memory cache instead of cookies. If distributed cache feature is enabled it will store authentication tickets on distributed cache.
+- [Users authentication ticket store](./TicketStore.md): Stores users authentication tickets on server in memory cache instead of cookies. If distributed cache feature is enabled it will store authentication tickets on distributed cache.
 - Two-Factor Authentication Services: Provides Two-factor core services. This feature cannot be manually enabled or disable as it is enabled by dependency on demand.
 - Two-Factor Email Method: Allows users to two-factor authenticate using an email.
 - Two-Factor Authenticator App Method: Allows users to two-factor authenticate using any Authenticator App.
 - User Localization: Allows ability to configure user culture per user from admin UI.
 
-### User Display Name Shape
+### User display name shape
 
 The `UserDisplayName` shape has been introduced to render a user's display name in a consistent and cache-friendly way. This is frequently used in admin content lists.
 
@@ -81,11 +81,11 @@ You may add additional HTML attributes, such as `title`, to show a tooltip for t
 
 :::
 
-## Two-factor Authentication
+## Two-factor authentication
 
 Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from `Settings` → `Security` → `User Login` on the "Two-Factor Authentication" tab.
 
-## User Localization
+## User localization
 
 The feature adds the ability to configure the culture per user from the admin UI.
 
@@ -95,7 +95,7 @@ This feature adds a `RequestCultureProvider` to retrieve the current user cultur
 
 The **User Time Zone** editor uses the shared `ITimeZoneSelectListProvider` service for its `<select>` items. Replace `DefaultTimeZoneSelectListProvider` if you need different labels, ordering, or filtering for time zone options across Orchard Core.
 
-## Custom Paths
+## Custom paths
 
 If you want to specify custom paths to access the authentication related urls, you can change them by using this option in the `appsettings.json`:
 
@@ -113,11 +113,11 @@ If you want to specify custom paths to access the authentication related urls, y
   }
 ```
 
-## Recipe Configuration
+## Recipe configuration
 
 User module settings can be configured using the `Settings` recipe step:
 
-### Login Settings
+### Login settings
 
 ```json
 {
@@ -144,7 +144,7 @@ User module settings can be configured using the `Settings` recipe step:
 | `AllowChangingEmail`       | Boolean | Whether to allow users to change their email address.                 |
 | `AllowChangingPhoneNumber` | Boolean | Whether to allow users to change their phone number. Default: `true`. |
 
-### Registration Settings
+### Registration settings
 
 ```json
 {
@@ -167,7 +167,7 @@ User module settings can be configured using the `Settings` recipe step:
 | `UsersAreModerated`      | Boolean | Whether new user registrations require administrator approval.     |
 | `UseSiteTheme`           | Boolean | Whether to use the site theme for the registration page.           |
 
-### Reset Password Settings
+### Reset password settings
 
 ```json
 {
@@ -188,7 +188,7 @@ User module settings can be configured using the `Settings` recipe step:
 | `AllowResetPassword` | Boolean | Whether to allow users to reset their password.            |
 | `UseSiteTheme`       | Boolean | Whether to use the site theme for the reset password page. |
 
-### Change Email Settings
+### Change email settings
 
 ```json
 {
@@ -207,7 +207,7 @@ User module settings can be configured using the `Settings` recipe step:
 |--------------------|---------|-------------------------------------------------------|
 | `AllowChangeEmail` | Boolean | Whether to allow users to change their email address. |
 
-### External Authentication Settings
+### External authentication settings
 
 ```json
 {
@@ -232,7 +232,7 @@ User module settings can be configured using the `Settings` recipe step:
 }
 ```
 
-### Two-Factor Authentication Settings
+### Two-factor authentication settings
 
 ```json
 {

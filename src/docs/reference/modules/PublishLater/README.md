@@ -3,7 +3,7 @@ features:
   OrchardCore.PublishLater: Publish Later
 ---
 
-# Publish Later
+# Publish later
 
 The Publish Later module schedules a draft content item to be published at a specific date and time.
 
@@ -59,7 +59,7 @@ Publication can therefore happen after, but not before, the requested time. The 
 
 Because the task uses the normal content publication API, content handlers, workflows, indexing, notifications, and other publication integrations run as they do for an editor-triggered publication.
 
-Enable the [Background Tasks](../BackgroundTasks/README.md) feature to manage the task from the admin. Disabling the task, stopping the application, or leaving a tenant unavailable keeps due items as drafts until a later run can process them.
+Enable the [Background tasks](../BackgroundTasks/README.md) feature to manage the task from the admin. Disabling the task, stopping the application, or leaving a tenant unavailable keeps due items as drafts until a later run can process them.
 
 :::note
 

@@ -15,7 +15,7 @@ features:
 
 Enabling the `OrchardCore.Roles` module will allow you to manage the user roles.
 
-## Predefined Roles
+## Predefined roles
 
 Orchard Core defines the following predefined permission stereotypes:
 
@@ -35,7 +35,7 @@ System roles cannot be deleted, and the `Administrator` role cannot be edited.
 
 :::
 
-## Roles Configuration
+## Roles configuration
 
 Roles can be created and configured through the roles menu in the admin dashboard, but also through a recipe step. Note that roles for features are not predefined. They are created out of predefined permission stereotypes.
 

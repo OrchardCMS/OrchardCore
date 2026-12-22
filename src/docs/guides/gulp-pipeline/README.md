@@ -1,8 +1,8 @@
-# Gulp Pipeline
+# Gulp pipeline
 
 :::warning[DEPRECATED]
 
-The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets Manager](../assets-manager/README.md) instead.
+The Gulp pipeline has been removed as of Orchard Core 2.1. Please use the [Assets manager](../assets-manager/README.md) instead.
 
 This documentation is kept for historical reference only.
 
@@ -35,7 +35,7 @@ The client-side asset pipeline is not configured by default to be invoked automa
 
 The Gulp pipeline is removed and can no longer be executed.
 
-To build/watch assets locally, use the [Assets Manager](../assets-manager/README.md):
+To build/watch assets locally, use the [Assets manager](../assets-manager/README.md):
 
 1. Follow its prerequisites (Node + Corepack/Yarn).
 2. From the repo root run `yarn build` (or `yarn watch -n <asset-name>`).

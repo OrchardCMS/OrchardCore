@@ -3,7 +3,7 @@ features:
   OrchardCore.DynamicCache: Dynamic Cache
 ---
 
-# Dynamic Cache
+# Dynamic cache
 
 ## Purpose
 
@@ -52,7 +52,7 @@ Cached sections can also be configured with a sliding expiration window, an abso
 If no expiration window is provided, a default sliding window of one minute will be used.  
 If both types of expiration windows are supplied, the sliding policy will be used, up to the maximum absolute time allowed by the absolute expiration window.
 
-### Well-known Cache dependencies
+### Well-known cache dependencies
 
 Here is a list of common cache dependency values that can be used to invalidate cache entries.
 
@@ -63,7 +63,7 @@ Here is a list of common cache dependency values that can be used to invalidate 
 
 You can create your own dependencies by calling `RemoveTagAsync()` on `ITagCache` in response to events.
 
-## Varying cached sections (Contexts)
+## Varying cached sections (contexts)
 
 You may have a cached section that needs to be varied depending on the context of the request.  
 An example of this would be a header section that is included on every page on the site, but contains different markup for each user (e.g. a log in form, or the currently logged in user's username etc...').
@@ -77,7 +77,7 @@ as it's more specialized than the `user.roles` one.
 
 Contexts can be parameterized, for instance `query:age` will pick the `age` value of the query string.
 
-### Available Contexts
+### Available contexts
 
 | Context                  | Description                     |
 |--------------------------|---------------------------------|
@@ -91,7 +91,7 @@ Contexts can be parameterized, for instance `query:age` will pick the `age` valu
 
 You can create your own Contexts by implementing `ICacheContextProvider`.
 
-### Fallback Contexts
+### Fallback contexts
 
 Sometimes you may want to vary by a known value that is not an available context.
 
@@ -132,7 +132,7 @@ Example: `myShape.Cache("myshape")`
 
 When called on a `ShapeResult` instance, sets the caching properties of the shape to render. Returns the same `ShapeResult` instance.
 
-Example: A use case for this method would be in a [Notification Module](../Notifications/README.md), to cache unread user notifications. For more information, see the [NotificationNavbarDisplayDriver](
+Example: A use case for this method would be in a [Notification module](../Notifications/README.md), to cache unread user notifications. For more information, see the [NotificationNavbarDisplayDriver](
 https://github.com/OrchardCMS/OrchardCore/blob/bf11088ecc45210369ef75a596072661ab45ea0c/src/OrchardCore.Modules/OrchardCore.Notifications/Drivers/NotificationNavbarDisplayDriver.cs#L60-L80).
 
 :::note
@@ -143,11 +143,11 @@ Internally they share the same implementation, as the physical cache key will co
 
 :::
 
-#### Shape Tag Helper Attributes
+#### Shape tag helper attributes
 
 When using shape tag helpers, the following attributes can be used:
 
-| Razor Attribute          | Liquid Attribute         | Description                                                             | Required |
+| Razor attribute          | Liquid attribute         | Description                                                             | Required |
 |--------------------------|--------------------------|-------------------------------------------------------------------------|----------|
 | `cache-id`               | `cache_id`               | The identifier of the cached shape.                                     | Yes      |
 | `cache-context`          | `cache_context`          | A set of space/comma-separated context values.                          | No       |
@@ -170,7 +170,7 @@ The liquid `cache` block can be used to cache sections of markup. `cache` blocks
 
 #### Arguments
 
-| Liquid Attribute  | Description                                                             | Required                                                                                              |
+| Liquid attribute  | Description                                                             | Required                                                                                              |
 |-------------------|-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|
 | `id`              | The identifier of the cached shape.                                     | Yes (this is the default first argument --- no need to explicitly specify the name of this argument.) |
 | `contexts`        | A set of space/comma-separated context values.                          | No                                                                                                    |
@@ -212,7 +212,7 @@ An example might be a cache block around a list of content items from a query --
 
 There are four tags that allow you to alter the current cache scope. It's safe to use these tags even if you don't necessarily know if you're inside a cache block:
 
-| Liquid Tag              | Description                                                                                                                                                                                                                                       | Example                                                                                                         |
+| Liquid tag              | Description                                                                                                                                                                                                                                       | Example                                                                                                         |
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | `cache_dependency`      | Adds a dependency to the current cache scope.                                                                                                                                                                                                     | `{% cache_dependency "alias:{Alias}" %}`                                                                        |
 | `cache_expires_on`      | Sets a fixed date and time that the cache item will expire. The most restrictive cache policy (i.e. the one with the shortest life) will win in the event of multiple expiry policies being defined for a single block.                           | `{% cache_expires_on {A DateTime or DateTimeOffset instance %}` (e.g. from a date/time field on a content item) |
@@ -245,7 +245,7 @@ This has been renamed from `<cache>` to `<dynamic-cache>` to prevent collisions 
 
 :::
 
-## Cache Options
+## Cache options
 
 There are four options that can be configured for Dynamic Cache in the `General Settings`:
 

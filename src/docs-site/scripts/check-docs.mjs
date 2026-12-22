@@ -60,8 +60,8 @@ for (const page of pages) {
 
       if (marker) {
         fence = fence === null ? marker : line.trim() === marker && marker.startsWith(fence) ? null : fence;
-      } else if (fence === null && /^\s*(!!!\s*\w|\?\?\?\+?\s+\w|===!?\s+")/.test(line)) {
-        errors.push(`${page}:${index + 1} uses MkDocs syntax. Write ":::note" for notes and "::::tabs" for tabs, see src/docs/contributing/contributing-documentation.md.`);
+      } else if (fence === null && /^\s*(!!!\s*\w|\?\?\?\+?\s+\w|===!?\s+"|<\w+[^>]*\smarkdown[\s=>])/.test(line)) {
+        errors.push(`${page}:${index + 1} uses MkDocs syntax. Write ":::note" for notes, "::::tabs" for tabs and <div class="oc-cards"> for cards, see src/docs/contributing/contributing-documentation.md.`);
       }
     });
 }

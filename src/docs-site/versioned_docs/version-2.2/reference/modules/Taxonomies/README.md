@@ -36,7 +36,7 @@ The `TermPart` is rendered when a `Term` is displayed with the `Container routin
 
 It renders a list of all content items that have been categorized by the `TaxonomyField` as part of that `Term` hierarchy.
 
-### Term Shape
+### Term shape
 
 The `TermShape` is used by the `TaxonomyPart` display to render the list of term hierarchies for the `Taxonomy`.
 
@@ -93,14 +93,14 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 | `Model.Differentiator` | If defined, contains the formatted name of the taxonomy (display text). For instance `Categories`. |
 | `Model.TermContentItemId` | If defined, contains the content item identifier of the term to start rendering the hierarchy. |
 
-#### Term Alternates
+#### Term alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
 | `Term__[Differentiator]` | `Term__Categories` | `Term-Categories.cshtml` |
 | `Term__[ContentType]` | `Term__Category` | `Term-Category.cshtml` |
 
-#### Term Examples
+#### Term examples
 
 ::::tabs
 
@@ -162,7 +162,7 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 
 :::
 
-#### TermItem Alternates
+#### TermItem alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
@@ -174,7 +174,7 @@ When rendering a partial hierarchy of terms using the `TermContentItemId` proper
 | `TermItem__[Differentiator]__[ContentType]` | `TermItem__Categories__Category` | `TermItem-Categories-Category.cshtml` |
 | `TermItem__[Differentiator]__[ContentType]__level__[level]` | `TermItem__Categories__ContentType__level__2` | `TermItem-Categories-Category-level-2.cshtml` |
 
-#### TermItem Example
+#### TermItem example
 
 ::::tabs
 
@@ -241,7 +241,7 @@ available on the `TermItem` shape are still available.
 | `Model.Terms` | The list of term content items for the lower items in the hierarchy. |
 | `Model.Differentiator` | If defined, contains the formatted name of the term. For instance `Travel`. |
 
-#### TermContentItem Alternates
+#### TermContentItem alternates
 
 | Definition | Template | Filename|
 | ---------- | --------- | ------------ |
@@ -253,7 +253,7 @@ available on the `TermItem` shape are still available.
 | `TermContentItem__[Differentiator]__[ContentType]` | `TermContentItem__Categories__Category` | `TermContentItem-Categories-Category.cshtml` |
 | `TermContentItem__[Differentiator]__[ContentType]__level__[level]` | `TermContentItem__Categories__Category__level__2` | `TermContentItem-Categories-Category-level-2.cshtml` |
 
-#### TermContentItem Example
+#### TermContentItem example
 
 ::::tabs
 
@@ -301,7 +301,7 @@ The following properties are available on the `DisplayTaxonomyFieldViewModel` cl
 | `Part` | `ContentPart` | The part this field attached to |
 | `PartFieldDefinition` | `ContentPartFieldDefinition` | The part field definition |
 
-## Orchard Helpers
+## Orchard helpers
 
 ### GetTaxonomyTermAsync
 
@@ -334,7 +334,7 @@ Returns the list of terms including their parents.
 
 Provides a way to query content items that are categorized with specific terms.
 
-#### QueryCategorizedContentItemsAsync Example
+#### QueryCategorizedContentItemsAsync example
 
 The following example queries content items that are related to the current content item
 by the term category, but excluding the current content item.
@@ -354,13 +354,13 @@ by the term category, but excluding the current content item.
 }
 ```
 
-## Liquid Tags
+## Liquid tags
 
 ### taxonomy_terms
 
 The `taxonomy_terms` filter loads the specified term content items.
 
-#### taxonomy_terms Example
+#### taxonomy_terms example
 
 The following example lists all the terms related to the **Colors** field on the **BlogPost**
 content type, then renders them.
@@ -398,7 +398,7 @@ The `inherited_terms` filter loads all the parents of a given term.
 The input must be a term content item or content item id.  
 The first argument must be the taxonomy content item or content item id.
 
-## Taxonomy Index
+## Taxonomy index
 
 The `TaxonomyIndex` SQL table contains a list of all content items that are associated with a Taxonomy field.  
 Each record corresponds to a selected term for a field.
@@ -456,7 +456,7 @@ If the display text property of the term is updated any content items will need 
 
 :::
 
-## Taxonomies Contents List Filters
+## Taxonomies contents list filters
 
 Provides taxonomy filters in the admin contents list.
 

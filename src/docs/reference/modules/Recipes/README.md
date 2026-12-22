@@ -12,11 +12,11 @@ The `OrchardCore.Recipes` module allows you to automate Orchard Core tenant setu
 
 ---
 
-## What is a Recipe?
+## What is a recipe?
 
 A recipe is a `.recipe.json` file placed in a Recipes folder within your module or theme. Recipes are picked up by Orchard Core and can be executed via the admin panel or automatically during tenant setup.
 
-### Key Properties
+### Key properties
 
 | Property        | Type    | Description                                                                                                                           |
 |-----------------|---------|---------------------------------------------------------------------------------------------------------------------------------------|
@@ -71,18 +71,18 @@ Recipes, despite being JSON files, may contain comments: `// This is a comment.`
 
 :::
 
-## Recipe Helpers
+## Recipe helpers
 
 These helpers allow dynamic expressions inside recipe values using the `[prefix:script]` syntax. Only the `js` and `file` scripting engines are available. An expression with any other prefix is not evaluated, and is stored as a literal string without its surrounding brackets.
 
-| Prefix | Example Usage                                          | Description                                                           |
+| Prefix | Example usage                                          | Description                                                           |
 |--------|--------------------------------------------------------|-----------------------------------------------------------------------|
 | `js`   | `"ContentItemId": "[js:variables('homePageId')]"`      | Evaluates a JavaScript expression. Common for referencing `variables`. |
 | `file` | `"Content": "[file:text('Snippets/homepage.liquid')]"` | Loads content from an external file. Often used for Liquid templates. |
 
 The following methods are commonly used in `js` expressions. They are JavaScript methods, not prefixes, see the [Scripting](../Scripting/README.md) documentation for the full list:
 
-| Method          | Example Usage                                                                       | Description                                                                                                            |
+| Method          | Example usage                                                                       | Description                                                                                                            |
 |-----------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
 | `configuration` | `"value": "[js:configuration('SiteName', 'fallback')]"`                             | Reads a tenant configuration value, with an optional default. Keys are relative to the `OrchardCore` section.          |
 | `uuid`          | `"Id": "[js:uuid()]"`                                                               | Generates a new unique identifier (UUID/GUID).                                                                         |
@@ -100,13 +100,13 @@ Each step is offered to every recipe step handler. A handler processes the steps
 
 The warning uses the name of the recipe, or its file name when the recipe has no name or is a deployment import.
 
-## Custom Recipes
+## Custom recipes
 
 Extend `NamedRecipeStepHandler` and implement `HandleAsync` to create a recipe step. The base class runs the step when its name matches, ignoring case, and marks the step handled.
 
 A step can also be created by implementing `IRecipeStepHandler` and `ExecuteAsync` directly. Set `RecipeExecutionContext.IsHandled` to `true` when the step name is one this handler processes, so a step it does not target can be reported as skipped.
 
-## Built-in Recipe Steps
+## Built-in recipe steps
 
 Each step is a JSON object in the `steps` array. Here are all built-in types:
 
@@ -483,7 +483,7 @@ Other commands, such as `help commands` (lists every available command) and `rec
 
 ---
 
-## Recipe Migrations
+## Recipe migrations
 
 **Recipe migrations** allow you to perform updates using Orchard Core recipe files. These migrations are especially useful for updating metadata such as content types, workflows, settings, or any other component that can be updated via a recipe.
 
@@ -491,7 +491,7 @@ While many changes can be made through the admin UI, recipe migrations provide a
 
 ---
 
-### Basic Concept
+### Basic concept
 
 A recipe migration is implemented by creating a `DataMigration` class in your module or theme. Inside this class, you call into the `IRecipeMigrator` service to execute recipe files.
 
@@ -514,11 +514,11 @@ Recipe files must be stored in a `Migrations` folder within your project, and th
 
 ---
 
-### Example: Media Asset Migration
+### Example: Media asset migration
 
 Let's say we want to deploy media assets as part of a module. Here's how we'd structure this:
 
-#### Migration Class
+#### Migration class
 
 ```csharp
 public sealed class Migrations : DataMigration
@@ -552,7 +552,7 @@ public sealed class Migrations : DataMigration
 
 ---
 
-### Recipe Files
+### Recipe files
 
 Place the following JSON files in a folder named `Migrations`.
 

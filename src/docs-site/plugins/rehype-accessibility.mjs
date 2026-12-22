@@ -4,7 +4,7 @@ import {visit} from 'unist-util-visit';
 /**
  * Gives assistive technologies what Markdown has no syntax for:
  *
- * - a table with an empty header row, such as the Menu / Permission / Feature table of the User Manual, has its headers
+ * - a table with an empty header row, such as the Menu / Permission / Feature table of the user manual, has its headers
  *   in the first column instead;
  * - the checkboxes of a task list say whether the task is done.
  */

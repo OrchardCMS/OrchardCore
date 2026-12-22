@@ -7,6 +7,6 @@ features:
   OrchardCore.ResponseCompression: Response Compression
 ---
 
-# Response Compression
+# Response compression
 
 Compresses HTTP responses with gzip, just enable the feature.

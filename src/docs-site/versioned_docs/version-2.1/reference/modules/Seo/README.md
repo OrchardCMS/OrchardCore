@@ -20,7 +20,7 @@ Provides Search Engine Optimization (SEO) features:
 - [Twitter Card Tags](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/markup)
 - [Google schema](https://developers.google.com/search/docs/advanced/structured-data/intro-structured-data)
 
-## `robots.txt` File
+## `robots.txt` file
 
 Starting at version 1.7, the feature of creating a robots.txt file via site settings was introduced. This feature allows website owners to easily define the directives for search engine crawlers and other web robots accessing their site. By default, the following settings are provided in the robots.txt file:
 

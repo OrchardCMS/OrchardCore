@@ -40,7 +40,7 @@ All outputs are encoded into HTML by default.
 This means that any HTML reserved chars will be converted to the corresponding HTML entities.  
 If you need to render some raw HTML chars you can use the `raw` filter.
 
-## Content Item Filters
+## Content item filters
 
 All the default filters that are available in the standard Liquid syntax are available in OrchardCore.  
 On top of that each Orchard module can provide custom filters for their own purpose.
@@ -96,7 +96,7 @@ Output
 Blog
 ```
 
-## String Filters
+## String filters
 
 ### `transliterate`
 Convert Unicode text (e.g. Greek, Cyrillic, Arabic, Chinese, etc.) into its closest ASCII/Latin representation using the <https://github.com/anyascii/anyascii> library.
@@ -183,7 +183,7 @@ Output
 Wednesday, 02 August 2017 11:54:48
 ```
 
-## Html Filters
+## HTML filters
 
 ### `absolute_url`
 
@@ -306,7 +306,7 @@ Renders Shortcodes. Should be combined with the `raw` filter.
 {{ Model.ContentItem.Content.RawHtml.Content.Html | shortcode | raw }}
 ```
 
-## Localization Filters
+## Localization filters
 
 ### `t`
 
@@ -338,7 +338,7 @@ Output
 Bonjour John!
 ```
 
-## Json Filters
+## JSON filters
 
 ### `json`
 
@@ -375,7 +375,7 @@ Example:
 {% endfor %}
 ```
 
-## Data Protection Filters
+## Data protection filters
 
 ### `encrypt`
 
@@ -496,7 +496,7 @@ Returns the user's unique identifier.
 {{ User | user_id }}
 ```
 
-#### User Object Properties
+#### User object properties
 
 When using the `users_by_id` or `users_by_name` filters to load user objects from the database, the following properties are available:
 
@@ -727,7 +727,7 @@ Here is an example of how to use the `TrackingConsent` object in a Liquid templa
 {% endif %}
 ```
 
-## Localization Filters
+## Localization filters
 
 ### `d`
 
@@ -781,7 +781,7 @@ For `it` culture, it will return:
 New Articolo
 ```
 
-## Shape Filters
+## Shape filters
 
 These filters let you create and filter shapes.
 
@@ -839,7 +839,7 @@ Input
 {% assign my_shape = "MyCustomShape" | shape_new | shape_properties: prop_value1: "some value", prop_value2: 5 %}
 ```
 
-## Layout Tags
+## Layout tags
 
 ### `layout`
 
@@ -903,7 +903,7 @@ You can also use `position: "after"` to append the segment at the end of the tit
 
 The page title is rendered when the `page_title` tag is called.
 
-## Shape Tags
+## Shape tags
 
 ### `shape_clear_alternates`
 
@@ -1137,7 +1137,7 @@ Input
 
 The content of this block can then be reused from the Layout using the `{% render_section "Header" %}` code.
 
-## Tag Helper tags
+## Tag helper tags
 
 ASP.NET Core MVC provides a set of tag helpers to render predefined HTML outputs. The Liquid module provides a way to call into these Tag Helpers using custom liquid tags.
 
@@ -1256,7 +1256,7 @@ Block Tag example
 {% endblock %}
 ```
 
-## Razor Helpers
+## Razor helpers
 
 ### `LiquidToHtmlAsync`
 

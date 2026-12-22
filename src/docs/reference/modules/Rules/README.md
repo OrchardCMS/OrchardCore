@@ -410,7 +410,7 @@ Register it with `AddRule` or `AddRuleCondition`; both register polymorphic JSON
 
 Ensure that the expression is valid JavaScript, that all referenced global methods are registered by enabled features, and that the result can be converted to a Boolean. Layers-specific functions such as `url()` are not supplied by the Rules feature alone.
 
-### A Content type condition does not match
+### A content type condition does not match
 
 Confirm that the content item is rendered with the `Detail` display type and is not a widget. The evaluator only knows about applicable content types observed during the current request.
 

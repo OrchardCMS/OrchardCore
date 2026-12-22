@@ -38,7 +38,7 @@ Then navigate to `Search` > `Indexing` > `Azure AI Indices` to add an index.
 
 ## Recipes 
 
-### Creating Azure AI Search Index Step
+### Creating Azure AI Search index step
 
 The `Create Index Step` create an Azure AI Search index if one does not already exists. It will also index all the content items starting at the beginning. 
 
@@ -72,7 +72,7 @@ The `Create Index Step` create an Azure AI Search index if one does not already 
 }
 ```
 
-### Reset Azure AI Search Index Step
+### Reset Azure AI Search index step
 
 The `Reset Index Step` resets an Azure AI Search index. Restarts the indexing process from the beginning in order to update current content items. It doesn't delete existing entries from the index.
 
@@ -103,7 +103,7 @@ To reset all indices:
 }
 ```
 
-### Rebuild Azure AI Search Index Step
+### Rebuild Azure AI Search index step
 
 The `Rebuild Index Step` rebuilds an Azure AI Search index. It deletes and recreates the full index content.
 
@@ -134,7 +134,7 @@ To rebuild all indices:
 }
 ```
 
-## Search Module {#search-module-orchardcoresearch}
+## Search module {#search-module-orchardcoresearch}
 
 **Feature ID:** `OrchardCore.Search`
 
@@ -142,8 +142,8 @@ When the Search module is enabled along with Azure AI Search, you'll be able to 
 
 To configure the frontend site search settings, navigate to `Search` >> `Settings`. On the `Content` tab, change the default search provider to `Azure AI Search`. Then click on the `Azure AI Search` tab select the default search index to use.
 
-### Using the Search Feature to Perform Full-Text Search
+### Using the search feature to perform full-text search
 ![Searching the site with the search feature](images/frontend-search.gif)
 
-### Frontend Search Settings
+### Frontend search settings
 ![Changing the settings of the site search in the admin](images/settings.gif)

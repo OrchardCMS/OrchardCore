@@ -64,7 +64,7 @@ The search box understands terms such as `username:alice`, `category:Content`, `
 
 ## See the history of one content item
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. On the item's row, open **Actions** and click **Audit trail**.
 
 The audit trail opens with only that item's events, and an extra drop-down to filter by event (for example only **Published**). The **Audit trail** action is shown only to people with *View audit trail*.
@@ -96,13 +96,13 @@ The tab compares this version with the previous one, showing lines removed and a
 1. In the audit trail, find the **Removed** event of the item.
 2. Click **Restore** on its row and confirm with **Yes**.
 
-The item comes back as a draft. Open it from **Content → Content Items** and publish it.
+The item comes back as a draft. Open it from **Content → Content items** and publish it.
 
 Restoring needs the permission to publish the item: *Publish or unpublish content for others*, *Publish or unpublish own content* for your own items, or the same permissions for that content type. Each restore is recorded as a **Restored** event.
 
 ## Ask editors for a comment
 
-Add the **AuditTrail** part to a content type (**Design → Content definition → Content types**, **Edit**, **Add Parts**) to give its editor a **Comment** box. What the editor types there is saved with the event and shown in its details. The part's setting **Show comment** (ticked by default) shows or hides the box.
+Add the **AuditTrail** part to a content type (**Design → Content definition → Content types**, **Edit**, **Add parts**) to give its editor a **Comment** box. What the editor types there is saved with the event and shown in its details. The part's setting **Show comment** (ticked by default) shows or hides the box.
 
 ## Videos
 

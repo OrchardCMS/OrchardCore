@@ -47,7 +47,7 @@ If you edit a .po file, you need to restart the application to make your change 
 
 :::
 
-### Publishing Localization files
+### Publishing localization files
 
 The PO files need to be included in the publish output directory.
 Add the following configurations to your `[Web Project].csproj` file to include them as Content.
@@ -66,7 +66,7 @@ Translation files can be provided by a module, in that case they are embedded au
 
 :::
 
-## Recipe Step
+## Recipe step
 
 Cultures can be added during recipes using the settings step. Here is a sample step:
 
@@ -98,7 +98,7 @@ To prevent entries in different PO files from overriding each other, they define
 For instance two views could use the string named `Hello` but they might have different translation. It's then necessary to
 provide two entries and specify which _context_ is associated with each translation. In this case each view name is a context.
 
-### From a View
+### From a view
 
 The context string must match the view location up to the module folder.
 
@@ -106,7 +106,7 @@ The context string must match the view location up to the module folder.
 
 Assuming the view's path is `TheAdmin\Views\Layout.cshtml`.
 
-#### PO File
+#### PO file
 
 ```
 msgctxt "TheAdmin.Views.Layout"
@@ -114,7 +114,7 @@ msgid "Hello"
 msgstr "Bonjour"
 ```
 
-### From a Service
+### From a service
 
 The context string must match the full name of the type the localizer is injecting in.
 
@@ -198,19 +198,19 @@ Then, you will be able to run this command to generate the .po files:
 extractpo <INTPUT_PATH> <OUTPUT_PATH> [-l|--language {"C#"|"VB"}] [-t|--template {"razor"|"liquid"}]
 ```
 
-## JavaScript Localization
+## JavaScript localization
 
-See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for guidance on exposing PO-file-backed translations to JavaScript / TypeScript assets.
+See [JavaScript localization (`IJSLocalizer`)](javascript-localization.md) for guidance on exposing PO-file-backed translations to JavaScript / TypeScript assets.
 
 ## Liquid filters
 
-For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+For more information on using locaization filters in Liquid templates, see the [Liquid localization filters documentation](../Liquid/README.md#localization-filters).
 
 ## Video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="Creating a multi-language Orchard Core site with Content Localization - Dojo Course 3 (18)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Localization settings can be configured using the `Settings` recipe step:
 

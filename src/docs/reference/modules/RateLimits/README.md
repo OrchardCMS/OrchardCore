@@ -3,7 +3,7 @@ features:
   OrchardCore.RateLimits: Rate Limits
 ---
 
-# Rate Limits
+# Rate limits
 
 The Rate Limits module centralizes ASP.NET Core request rate limiting for Orchard Core tenants.
 
@@ -41,7 +41,7 @@ Signed-in users are not affected, as each of them has their own budget. Anonymou
 
 When the site runs behind a reverse proxy, a load balancer, or a CDN, the remote IP address of every request is the address of the proxy, unless the forwarded headers are processed. All the anonymous visitors then share a single budget, and the limits apply to the whole site instead of each visitor.
 
-Enable the [Reverse Proxy](../ReverseProxy/README.md) feature with the `X-Forwarded-For` header, or configure the ASP.NET Core forwarded headers middleware, so that the rate limits see the address of each client. Only trust the forwarded headers sent by your own proxies, otherwise clients can choose the address they are counted against.
+Enable the [Reverse proxy](../ReverseProxy/README.md) feature with the `X-Forwarded-For` header, or configure the ASP.NET Core forwarded headers middleware, so that the rate limits see the address of each client. Only trust the forwarded headers sent by your own proxies, otherwise clients can choose the address they are counted against.
 
 ## Tenant policies
 

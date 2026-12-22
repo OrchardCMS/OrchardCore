@@ -11,7 +11,7 @@ features:
   OrchardCore.Themes: Themes
 ---
 
-# Orchard Core Theming explained
+# Orchard Core theming explained
 
 This article explains how a Content Item is rendered, and the many ways in which the HTML that is rendered can be customized.  
 It also explains the fundamental theming concepts, namely __Shapes__, __Alternates__, __Templates__, __Differentiators__, __Content Zones__ and __Display Types__.
@@ -75,7 +75,7 @@ Take the time to drag and drop the __Title__ part at the top of the list such th
 
 ![Project](./assets/project.png)
 
-## Creating the Portfolio
+## Creating the portfolio
 
 Click on __New__, then __Portfolio__.
 
@@ -102,7 +102,7 @@ The URL got associated with the portfolio thanks to the __Autoroute__ part that 
 The autoroute registers a custom URL and stores the associated content item id.  
 At this point the action will issue a database request to load the portfolio in its entirety, including the projects, as this is how it was modeled with the __Bag__ part.
 
-### How a Content Item is displayed
+### How a content item is displayed
 
 With the portfolio in memory, the theming engine is invoked to render the content item.  
 What happens at that moment is that all the components which want to participate in the rendering of a content item are invoked (the Display Drivers), and each component can return an object representing what to render (the Shapes).
@@ -153,7 +153,7 @@ This file can be created by copying the original `Content.cshtml` file or by cre
 Many other alternates are available to be able to selectively create templates for a content item.  
 See [Content templates](../Templates/README.md#content-templates)
 
-### Customizing Part templates
+### Customizing part templates
 
 It might not be necessary to change the __Content__ template, but only to change how a single part or field is rendered.  
 These are also rendered as shapes and have specific templates that can be customized.
@@ -174,11 +174,11 @@ Changing how the title is rendered for every content items would mean creating o
 <h1>{{ Model.Title }}</h1>
 ```
 
-Assuming only the title of __Portfolio__ content items should be customized, alternates can be used to create a specialized template. Content part shapes have alternates specific to their parent's content type, in this case `Portfolio__TitlePart`. see [Content type, Display type, Part type](../Templates/README.md#contenttype_displaytype__parttype)
+Assuming only the title of __Portfolio__ content items should be customized, alternates can be used to create a specialized template. Content part shapes have alternates specific to their parent's content type, in this case `Portfolio__TitlePart`. see [Content type, display type, part type](../Templates/README.md#contenttype_displaytype__parttype)
 
 The template file name for this shape is `Portfolio-TitlePart.cshtml`.
 
-### Customizing Field templates
+### Customizing field templates
 
 Because multiple fields of the same type can be added to the same content type or even the same content part, their shape type is not the optimal way to customize the template. Fortunately different alternates based on their name are available.
 

@@ -23,15 +23,15 @@ Integrates Redis into Orchard Core. Provides the following features:
 - Redis Lock: Distributed Lock using Redis.
 - Redis DataProtection: [Distributed Data Protection using Redis](#data-protection).
 
-## Health Checks
+## Health checks
 
-This module provides a health check to report the status for the Redis server. Refer also to the [Health Checks Section](../HealthChecks/README.md).
+This module provides a health check to report the status for the Redis server. Refer also to the [Health checks section](../HealthChecks/README.md).
 
 ## Video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/etH6IJOGUe8" title="Distributed Redis Cache - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Data Protection
+## Data protection
 
 The `OrchardCore.Redis.DataProtection` feature enables storing data protection keys in Redis, providing a high-performance solution for distributed applications.
 
@@ -65,13 +65,13 @@ First, configure the basic Redis connection in your `appsettings.json`:
 }
 ```
 
-#### Configuration Options
+#### Configuration options
 
 - **Configuration**: The Redis connection string (required)
 - **InstancePrefix**: A prefix to be added to all Redis keys (optional)
 - **AllowAdmin**: Whether to allow admin commands (optional, defaults to false)
 
-### Key Storage Structure
+### Key storage structure
 
 Redis Data Protection stores keys using the following pattern:
 
@@ -85,7 +85,7 @@ For example, with an InstancePrefix of "MyApp:" and a tenant named "Default", th
 MyApp:Default:DataProtection-Keys
 ```
 
-### Persistence Considerations
+### Persistence considerations
 
 :::warning
 

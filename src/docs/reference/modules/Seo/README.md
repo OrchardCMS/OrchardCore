@@ -13,7 +13,7 @@ Provides Search Engine Optimization (SEO) features:
 - [Twitter Card Tags](https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/markup)
 - [Google schema](https://developers.google.com/search/docs/advanced/structured-data/intro-structured-data)
 
-## `robots.txt` File
+## `robots.txt` file
 
 Starting at version 1.7, the feature of creating a robots.txt file via site settings was introduced. This feature allows website owners to easily define the directives for search engine crawlers and other web robots accessing their site. By default, the following settings are provided in the robots.txt file:
 
@@ -44,16 +44,16 @@ A robot follows only the most specific `User-agent` group that matches it. When 
 
 :::
 
-### Building the File
+### Building the file
 
 The `robots.txt` file is built by `IRobotsFileService`, which both the `/robots.txt` endpoint and the preview use:
 
-- When an `IStaticFileProvider` serving files at the root of the tenant has a `robots.txt` file, for instance the one of the [Static File Provider](../Tenants/README.md#static-file-provider-feature) feature, it returns that file (`RobotsFile.IsStaticFile` and `RobotsFile.StaticFile`), and the endpoint serves it. Providers with a virtual path base (`IVirtualPathBaseProvider`), like the media, are skipped, since they serve their files under that path.
+- When an `IStaticFileProvider` serving files at the root of the tenant has a `robots.txt` file, for instance the one of the [Static file provider](../Tenants/README.md#static-file-provider-feature) feature, it returns that file (`RobotsFile.IsStaticFile` and `RobotsFile.StaticFile`), and the endpoint serves it. Providers with a virtual path base (`IVirtualPathBaseProvider`), like the media, are skipped, since they serve their files under that path.
 - Otherwise it builds the file with a `RobotsBuilder`: every `IRobotsHandler` adds groups, rules and sitemaps, in the order of their registration, then the text of every obsolete `IRobotsProvider`, in the reverse order of their registration, is merged in (`RobotsFile.Content`).
 
 `RobotsFile.ReadContentAsync()` returns the text of the file in both cases. The service is scoped, so the endpoint resolves it, and the handlers and providers, on each request.
 
-#### The Builder
+#### The builder
 
 A `RobotsBuilder` holds one `RobotsGroup` per user agent, the sitemap addresses and comments, so that several features can add rules to the same group:
 
@@ -72,7 +72,7 @@ Disallow: /Admin
 Sitemap: https://example.com/sitemap.xml
 ```
 
-#### Adding Rules
+#### Adding rules
 
 To add rules to the generated file, register an `IRobotsHandler`:
 
@@ -102,7 +102,7 @@ services.AddTransient<IRobotsHandler, MyRobotsHandler>();
 
 :::
 
-## Recipe Configuration
+## Recipe configuration
 
 SEO settings can be configured using the `Settings` recipe step:
 

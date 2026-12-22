@@ -4,7 +4,7 @@ features:
   OrchardCore.DataPipelines: Data Pipelines
 ---
 
-# Data Pipelines
+# Data pipelines
 
 The Data Pipelines module lets administrators design pipelines that read data, transform it, and deliver it, without writing code. A pipeline can, for example, read the orders of the last 30 days, join them with their customers, compute their totals, write them to an Excel workbook and upload it to an SFTP server every night, or import the rows of a CSV file of the media library as content items.
 
@@ -271,7 +271,7 @@ Runs are deleted `RunRetentionDays` days after they ended (30 by default).
 
 When the Workflows feature is enabled, the Data Pipelines feature adds two activities, in the **Data** category.
 
-### Run Data Pipeline Task
+### Run data pipeline task
 
 Queues a run of the published version of a pipeline. The run executes in the background, with the access of the user who published the pipeline.
 
@@ -284,7 +284,7 @@ Queues a run of the published version of a pipeline. The run executes in the bac
 
 The task takes the **Failed** outcome at once when the pipeline doesn't exist, was never published, or is disabled.
 
-### Data Pipeline Run Completed Event
+### Data pipeline run completed event
 
 Starts or resumes a workflow when a run ends, such as to notify someone when a run fails.
 
@@ -481,7 +481,7 @@ services.Configure<DataPipelineOptions>(options =>
 
 ## Extending data pipelines
 
-A module extends data pipelines with services it registers in its startup. Each extension point is described below, or in the [Data Sources](../DataSources/README.md) page for the parts of the Data Pipelines Core feature, which other modules, such as reports, use too:
+A module extends data pipelines with services it registers in its startup. Each extension point is described below, or in the [Data sources](../DataSources/README.md) page for the parts of the Data Pipelines Core feature, which other modules, such as reports, use too:
 
 | To add | Implement | Register with | See |
 |--------|-----------|---------------|-----|

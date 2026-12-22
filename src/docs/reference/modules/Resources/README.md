@@ -11,7 +11,7 @@ The `Resources` module provides commonly used resources like JavaScript librarie
 so any module can describe what resources are necessary on any page or component. When the full page is rendered all the required
 resources are computed and custom `<script>` and `<link>` tags are rendered accordingly. You can also register custom `<meta>` tags.
 
-## Resource Locations
+## Resource locations
 
 `Resources` will be served via the `StaticFileMiddleware` from either a module or themes `wwwroot` folder.
 When defining a resource the naming convention is `~/ThemeName/scripts/path-to-file.js` or `~/Module.Name/styles/path-to-file.css`
@@ -19,7 +19,7 @@ When defining a resource the naming convention is `~/ThemeName/scripts/path-to-f
 The tilde (~) is a convention used to indicate a relative path, for example a tenant base path.
 All script or stylesheet resources should be prefixed with the `~` character.
 
-## Resource Settings
+## Resource settings
 
 Resource Settings are configured through the site admin.
 
@@ -41,7 +41,7 @@ This will also disable the `CdnBaseUrl` prepending.
 
 When supplied, this will prepend local resources served via the `IResourceManager` or Tag Helpers with the absolute URL provided. This will be disabled in `ResourceDebugMode`.
 
-## Named Resources
+## Named resources
 
 Named resources are well-known scripts and stylesheets that are described in a module or theme.  
 They have a name, a type (script, stylesheet) and optionally a version.  
@@ -86,7 +86,7 @@ The `vue-multiselect` script and style resources are obsolete and will be remove
 
 :::
 
-### Registering a Resource Manifest
+### Registering a resource manifest
 
 Named resources are registered by configuring the `ResourceManagementOptions` options.
 
@@ -358,7 +358,7 @@ You can also add more content to an existing tag like this:
 resourceManager.AppendMeta(new MetaEntry { Name = "keywords", Content = "orchard" }, ",");
 ```
 
-### Using the Tag Helpers
+### Using the tag helpers
 
 From your module, in the `_ViewImports.cshtml` or your view, add `@addTagHelper *, OrchardCore.ResourceManagement`, and take a direct reference to the `OrchardCore.ResourceManagement` nuget package.
 
@@ -457,7 +457,7 @@ the latest one is always used.
 
 ::::
 
-##### Append a Version Hash
+##### Append a version hash
 
 You can append a version hash that will be calculated, and calculation cached, and appended in the format ?v=eER9OO6zWGKaIq1RlNjImsrWN9y2oTgQKg2TrJnDUWk
 
@@ -796,7 +796,7 @@ These properties are available:
 
 Your `Layout.cshtml` or `Layout.liquid` must make a call to the resource manager to render resources that have been registered.
 
-#### Head Resources
+#### Head resources
 
 These are generally rendered at the lower portion of the `<head>` section.
 
@@ -832,7 +832,7 @@ These are generally rendered at the lower portion of the `<head>` section.
 
 ::::
 
-#### Foot Resources
+#### Foot resources
 
 These should be rendered at the bottom of the `<body>` section.
 

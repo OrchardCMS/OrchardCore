@@ -13,7 +13,7 @@ features:
   OrchardCore.Microsoft.Authentication.AzureAD: Microsoft Entra ID (Azure Active Directory) Authentication
 ---
 
-# Microsoft Authentication
+# Microsoft authentication
 
 This module configures Orchard to support Microsoft Account and/or Microsoft Microsoft Entra ID (Azure Active Directory) accounts.
 
@@ -79,7 +79,7 @@ Now, the login screen will display a button for Microsoft Entra ID login:
 
 Existing users who have the same e-mail address in Orchard and in Microsoft Entra ID will be able to log in and attach their two accounts. New users will be able to register if registration is otherwise enabled and set up, see below.
 
-### Multi-tenant App registrations
+### Multi-tenant app registrations
 
 This feature supports either single-tenant or multi-tenant app registrations. Be aware of the audiences allowed to authenticate.
 
@@ -100,7 +100,7 @@ When configuring your application for multitenancy, it's crucial to be aware of 
 
 :::
 
-### Recipe Step
+### Recipe step
 
 The Microsoft Entra ID can be set during recipes using the settings step. Here is a sample step:
 
@@ -114,12 +114,12 @@ The Microsoft Entra ID can be set during recipes using the settings step. Here i
 }
 ```
 
-## User Registration
+## User registration
 
 - If you want to enable new users to register to the site through their Microsoft Account and/or Microsoft Microsoft Entra ID login, the `OrchardCore.Users.Registration` feature must be enabled and setup accordingly.
 - Apart from during login, existing users can link their account to their Microsoft Account and/or Microsoft Microsoft Entra ID login through the External Logins link from User menu.
 
-## Microsoft Account & Microsoft Entra ID (Azure Active Directory) Settings Configuration
+## Microsoft Account & Microsoft Entra ID (Azure Active Directory) settings configuration
 
 The `OrchardCore.Microsoft.Authentication` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureMicrosoftAccountSettings()` or `ConfigureAzureADSettings()` extension methods on `OrchardCoreBuilder` when initializing the app.
 

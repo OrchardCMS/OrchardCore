@@ -74,7 +74,7 @@ the zone is empty. Both methods take an optional `CancellationToken`, such as
 `HttpContext.RequestAborted`; it is checked before rendering starts, since a
 shape can't be stopped once it renders.
 
-The [Display Management](../../reference/modules/DisplayManagement/README.md)
+The [Display management](../../reference/modules/DisplayManagement/README.md)
 reference also describes the `<shape>` tag helper and the equivalent Liquid
 filters.
 
@@ -735,8 +735,8 @@ This video shows how Orchard Core builds a page from shapes.
 
 ## Related topics
 
-- [Customize the Display](README.md)
-- [Display Management](../../reference/modules/DisplayManagement/README.md)
-- [Templates and Alternates](../../reference/modules/Templates/README.md)
+- [Customize the display](README.md)
+- [Display management](../../reference/modules/DisplayManagement/README.md)
+- [Templates and alternates](../../reference/modules/Templates/README.md)
 - [Placement](../../reference/modules/Placement/README.md)
 - [Liquid](../../reference/modules/Liquid/README.md)

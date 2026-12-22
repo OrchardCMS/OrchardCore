@@ -15,7 +15,7 @@ features:
 
 Enabling the `OrchardCore.Rules` module allows you to implement condition based rules.
 
-## Custom Conditions
+## Custom conditions
 
 For more intricate scenarios, you have the option to craft your own conditions. To achieve this, you'll be required to implement the following abstractions from the `OrchardCore.Rules.Abstractions` package:
 

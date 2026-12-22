@@ -20,7 +20,7 @@ It also ships UI explorers — Swagger UI, ReDoc, and Scalar — so developers c
 | ReDoc | Alternative read-only API documentation at `/redoc` |
 | Scalar | Modern API reference at `/scalar/v1` |
 
-## Getting Started
+## Getting started
 
 1. Enable the **OrchardCore.OpenApi** feature and the desired UI sub-feature(s) — **OpenApi Swagger UI**, **OpenApi ReDoc UI**, **OpenApi Scalar UI** — from the admin dashboard (Tools → Features).
 2. Log in with an account that has the **ViewOpenApiContent** permission (granted to Administrators by default).
@@ -37,7 +37,7 @@ The OpenAPI settings page (**Settings → OpenApi**) shows the enablement status
 
 There is nothing else to configure: API authentication for the documentation UIs is automatic once provisioned, as described below.
 
-## API Authentication
+## API authentication
 
 Orchard Core API endpoints authenticate with the `"Api"` scheme, which only accepts Bearer tokens — session cookies are never used for API calls. Instead of an interactive "Authorize" step, the Swagger and Scalar UIs acquire a token **silently**: a script injected into the pages runs an OAuth2 **authorization-code + PKCE** flow against the same tenant's OpenID Connect server in a hidden iframe (`prompt=none`), using your existing admin cookie session. The token is renewed the same way before it expires and is attached automatically to every "Try it out" / "Send" request. ReDoc is read-only documentation with no request surface, so it needs no token.
 
@@ -68,7 +68,7 @@ The injected script is a self-contained ES module configured through `data-*` at
 - **Self-healing.** If the server rejects the cached token (for example after the site was set up again and the old token can no longer be decrypted), the script discards it, silently signs in once, and retries the request one time.
 - **Manual tokens are respected.** A token pasted into Swagger's Authorize dialog is sent untouched, with no override or retry.
 
-## OpenAPI Client Generation
+## OpenAPI client generation
 
 The module uses an NSwag configuration (`OrchardCore.OpenApi.nswag`) to generate typed clients from the live OpenAPI specification.
 
@@ -99,9 +99,9 @@ The manual procedure below remains useful when you want to regenerate against a 
 
     > **Warning:** the recipe's settings step **replaces the tenant's stored OpenApi settings**, so any configured OAuth2 authentication (client ID, endpoint URLs, scopes) is reset. Prefer running it on a throwaway generation tenant; on a configured tenant, enable the setting manually instead.
 
-### Regeneration Steps
+### Regeneration steps
 
-#### 1. Start the Application
+#### 1. Start the application
 
 ```powershell
 cd src/OrchardCore.Cms.Web
@@ -110,7 +110,7 @@ dotnet run
 
 Wait for the message *"Application started."* in the console.
 
-#### 2. Verify the OpenAPI Endpoint
+#### 2. Verify the OpenAPI endpoint
 
 Open the Swagger UI to confirm your endpoints are listed:
 
@@ -133,7 +133,7 @@ This generates two clients:
 | TypeScript (Axios) | `.scripts/bloom/services/OpenApiClient.ts` |
 | C# (HttpClient) | `Services/OpenApiClient.cs` |
 
-#### 4. Build Frontend Assets
+#### 4. Build frontend assets
 
 After regenerating the TypeScript client, rebuild the frontend:
 
@@ -142,7 +142,7 @@ After regenerating the TypeScript client, rebuild the frontend:
 yarn build
 ```
 
-### NSwag Configuration
+### NSwag configuration
 
 The generation is configured via `OrchardCore.OpenApi.nswag`:
 
@@ -155,14 +155,14 @@ The generation is configured via `OrchardCore.OpenApi.nswag`:
 
 The `ApiService` class (`.scripts/bloom/services/api-service.ts`) is a reusable HTTP service that wraps Axios with authentication handling. It supports both cookie and Bearer token authentication and provides the configured Axios instance to NSwag-generated clients.
 
-### Authentication Types
+### Authentication types
 
 | Type | Behavior |
 |------|----------|
 | `"cookie"` (default) | Sets `withCredentials: true` and attaches the anti-forgery token from the page. |
 | `"bearer"` | Sets `withCredentials: false` and attaches an `Authorization: Bearer <token>` header. |
 
-### Basic Usage
+### Basic usage
 
 ```typescript
 import { ApiService, createApiService } from "@bloom/services/api-service";
@@ -179,7 +179,7 @@ await api.post("/api/content", { contentType: "Article" });
 api.setToken("newToken...");
 ```
 
-### Using with the NSwag-Generated Client
+### Using with the NSwag-generated client
 
 The `ApiService` exposes its underlying Axios instance via `getAxiosInstance()`, which can be passed directly to the NSwag-generated `Client` constructor:
 
@@ -200,7 +200,7 @@ await client.contentGET("my-content-item-id");
 
 This gives the NSwag-generated client all the authentication handling (cookies + anti-forgery token, or Bearer token) without any additional configuration.
 
-### Manual Token Management
+### Manual token management
 
 If you already have a token (e.g., from a different auth flow), pass it directly:
 
@@ -212,7 +212,7 @@ const client = new Client("", apiService.getAxiosInstance());
 apiService.setToken("newToken...");
 ```
 
-### Available Methods
+### Available methods
 
 | Method | Description |
 |--------|-------------|
@@ -224,7 +224,7 @@ apiService.setToken("newToken...");
 | `setToken(token)` | Update the Bearer token for subsequent requests. |
 | `getAxiosInstance()` | Returns the underlying Axios instance for use with generated clients. |
 
-## Adding New API Endpoints
+## Adding new API endpoints
 
 To add a new API endpoint that is auto-discovered by the OpenAPI specification:
 
@@ -236,7 +236,7 @@ To add a new API endpoint that is auto-discovered by the OpenAPI specification:
 6. Decorate actions with `[ProducesResponseType]` to document all response types.
 7. Follow the regeneration steps above to update the clients.
 
-### Example Controller
+### Example controller
 
 ```csharp
 [ApiController]
@@ -256,11 +256,11 @@ public sealed class MyFeatureController : ControllerBase
 }
 ```
 
-## Frontend Notification System
+## Frontend notification system
 
 The Bloom frontend framework includes a notification service (`@bloom/services/notifications/notifier`) that understands [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) responses out of the box. This creates a seamless error-handling pipeline from the API to the user interface.
 
-### How It Works
+### How it works
 
 1. An API endpoint returns a `ProblemDetails` response (e.g. via `Problem()` or `TypedResults.Problem()`).
 2. The NSwag-generated client throws the response as an error.
@@ -291,7 +291,7 @@ The Bloom frontend framework includes a notification service (`@bloom/services/n
                                                      └─────────────────────────┘
 ```
 
-### Using the Notifier
+### Using the notifier
 
 #### Setup
 
@@ -303,7 +303,7 @@ import { registerNotificationBus } from "@bloom/services/notifications/notifier"
 registerNotificationBus();
 ```
 
-#### Sending Notifications
+#### Sending notifications
 
 ```typescript
 import { notify, NotificationMessage } from "@bloom/services/notifications/notifier";
@@ -324,7 +324,7 @@ try {
 }
 ```
 
-#### Supported Message Types
+#### Supported message types
 
 The `notify()` function accepts several shapes:
 
@@ -336,7 +336,7 @@ The `notify()` function accepts several shapes:
 | `Error` | `"Server Error"` summary, `message` as detail. |
 | Falsy / unknown | Falls back to a generic error message. |
 
-#### Listening for Notifications (Vue 3)
+#### Listening for notifications (Vue 3)
 
 ```html
 <script setup lang="ts">
@@ -356,7 +356,7 @@ onUnmounted(() => bus.off("notify", onNotify));
 </script>
 ```
 
-### Severity Levels
+### Severity levels
 
 The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines four levels:
 
@@ -369,28 +369,28 @@ The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines fo
 
 ## Troubleshooting
 
-### `401 Unauthorized` on "Try it out" Requests
+### `401 Unauthorized` on "Try it out" requests
 
 - **Run the OpenApiPkce recipe**: The most common cause is that the silent-auth client is not provisioned, or the **OpenID Token validation** feature is disabled — without it the API cannot validate Bearer tokens. The recipe sets up both; see [API Authentication](#api-authentication).
 - **Redirect URI mismatch**: The registered redirect URI must exactly match your tenant's origin plus `/OrchardCore.OpenApi/openapi-oidc-silent.html` (including any tenant URL prefix). A mismatch makes the silent sign-in fail — check the browser console for `[openapi-ui]` errors.
 - **Missing roles**: A token is acquired but the endpoint returns `401`/`403` — verify the signed-in user has roles granting the API permissions being exercised; the `roles` scope carries them into the token.
 - **Stale token after re-setup**: If the site was set up again while a documentation tab stayed open, the first rejected request triggers one automatic silent re-sign-in and retry; at worst, reload the page.
 
-### Endpoints Not Appearing in Swagger
+### Endpoints not appearing in Swagger
 
 - Ensure the controller has the `[ApiController]` attribute.
 - Verify the module containing the controller is enabled.
 - Check the route does not conflict with MVC routes.
 - Restart the application after adding new controllers.
 
-### NSwag Generation Fails
+### NSwag generation fails
 
 - Verify the application is running and accessible.
 - Check the OpenAPI JSON URL is correct.
 - Ensure NSwag CLI is installed correctly (`dotnet tool list -g`).
 - Check for syntax errors in the `.nswag` configuration.
 
-### TypeScript Compilation Errors
+### TypeScript compilation errors
 
 - Run `yarn build` to rebuild all assets.
 - Check for type mismatches in your components.

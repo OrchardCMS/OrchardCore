@@ -11,7 +11,7 @@ features:
 
 The following shapes are rendered when the `MarkdownBodyPart` is attached to a content type:
 
-| Name               | Display Type | Default Location | Model Type                  |
+| Name               | Display type | Default location | Model type                  |
 |--------------------|--------------|------------------|-----------------------------|
 | `MarkdownBodyPart` | `Detail`     | `Content:5`      | `MarkdownBodyPartViewModel` |
 | `MarkdownBodyPart` | `Summary`    | `Content:10`     | `MarkdownBodyPartViewModel` |
@@ -57,7 +57,7 @@ The following properties are available on the `MarkdownFieldViewModel` class.
 
 Markdown output is sanitized after Markdown conversion and shortcode processing. The authored Markdown source is persisted unchanged.
 
-You can disable this by unchecking the `Sanitize HTML` setting, or further configuring the [HTML Sanitizer](../Sanitizer/README.md)
+You can disable this by unchecking the `Sanitize HTML` setting, or further configuring the [HTML sanitizer](../Sanitizer/README.md)
 
 When rendering content directly you can disable sanitization by passing a boolean to the helper.
 
@@ -86,7 +86,7 @@ There are two predefined editor names:
 - `Default` is the editor that is used by default.
 - `Wysiwyg` is the editor that provides a WYSIWYG experience.
 
-### Custom Editors
+### Custom editors
 
 Customizing the editor can mean to replace the predefined one with different experiences, or to provide
 new options for the user to choose from.
@@ -109,7 +109,7 @@ Sample content:
 <option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
-#### HTML Editor
+#### HTML editor
 
 To define what HTML to render when the editor is selected from the settings, a shape named
 `Markdown_Edit__{Name}` corresponding to a file `Markdown-{Name}.Edit.cshtml` can be created.
@@ -133,7 +133,7 @@ You can override the HTML editor for the `Default` editor by creating a shape fi
 `Markdown.Edit.cshtml`. The WYSIWYG editor is defined by using the file named
 `Markdown-Wysiwyg.Edit.cshtml`.
 
-## Razor Helper
+## Razor helper
 
 To render a Markdown string to HTML within Razor use the `MarkdownToHtmlAsync` helper extension method on the view's base `Orchard` property, e.g.:
 
@@ -151,7 +151,7 @@ To disable sanitization:
 @await Orchard.MarkdownToHtmlAsync((string)Model.ContentItem.Content.MarkdownParagraph.Content.Markdown, sanitize: false)
 ```
 
-## Markdown Configuration
+## Markdown configuration
 
 The following configuration values are used by default and can be customized:
 
@@ -199,7 +199,7 @@ The supported extensions described as following:
 | `autolinks`         | Enable autolinks from text `http://`, `https://`, `ftp://`, `mailto:`, `www.xxx.yyy`           |
 | `globalization`     | Adds support for right-to-left content by adding appropriate html attributes                   |
 
-## Markdown Pipeline
+## Markdown pipeline
 
 The markdown pipeline is configurable using `IOptions<MarkdownPipelineOptions>` during service registration with a configuration
 extension method `ConfigureMarkdownPipeline`.

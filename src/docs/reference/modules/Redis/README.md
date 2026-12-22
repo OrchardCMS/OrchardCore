@@ -17,15 +17,15 @@ Integrates Redis into Orchard Core. Provides the following features:
 - Redis Lock: Distributed Lock using Redis.
 - Redis DataProtection: [Distributed Data Protection using Redis](#data-protection).
 
-## Health Checks
+## Health checks
 
-This module provides a health check to report the status for the Redis server. Refer also to the [Health Checks Section](../HealthChecks/README.md).
+This module provides a health check to report the status for the Redis server. Refer also to the [Health checks section](../HealthChecks/README.md).
 
-## Missing or Invalid Configuration
+## Missing or invalid configuration
 
 When the `Configuration` string is missing or invalid, an error is logged and the tenant keeps running without Redis: Redis Cache, Redis Bus, Redis Lock, Redis DataProtection and the [SignalR Redis backplane](../SignalR/README.md) aren't active, so the tenant uses the default implementations, and the health check reports the Redis server as unhealthy.
 
-## Using Redis from a Module
+## Using Redis from a module
 
 A module whose feature depends on `OrchardCore.Redis` can take `IRedisService` in the constructor of its services, as it's always registered while this feature is enabled. When the `Configuration` string is missing or invalid it resolves to `NullRedisService`, which never connects. Whatever the implementation, `Connection` and `Database` are `null` until a connection is created, which can fail, and a connection doesn't mean that the server is reachable:
 
@@ -98,7 +98,7 @@ This video shares data protection keys across several servers.
 <!-- video:data-protection -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Z-nS-gUqUFI" title="Data Protection Keys: Share Them Across Servers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Data Protection
+## Data protection
 
 The `OrchardCore.Redis.DataProtection` feature enables storing data protection keys in Redis, providing a high-performance solution for distributed applications.
 
@@ -132,13 +132,13 @@ First, configure the basic Redis connection in your `appsettings.json`:
 }
 ```
 
-#### Configuration Options
+#### Configuration options
 
 - **Configuration**: The Redis connection string (required)
 - **InstancePrefix**: A prefix to be added to all Redis keys (optional)
 - **AllowAdmin**: Whether to allow admin commands (optional, defaults to false)
 
-### Key Storage Structure
+### Key storage structure
 
 Redis Data Protection stores keys using the following pattern:
 
@@ -152,7 +152,7 @@ For example, with an InstancePrefix of "MyApp:" and a tenant named "Default", th
 MyApp:Default:DataProtection-Keys
 ```
 
-### Persistence Considerations
+### Persistence considerations
 
 :::warning
 

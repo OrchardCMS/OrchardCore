@@ -8,11 +8,11 @@ features:
   OrchardCore.ReverseProxy: Reverse Proxy Configuration
 ---
 
-# Reverse Proxy
+# Reverse proxy
 
 Enables configuration of hosting scenarios with a reverse proxy, like which HTTP headers to forward.
 
-## Reverse Proxy Settings Configuration
+## Reverse proxy settings configuration
 
 The `OrchardCore.ReverseProxy` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureReverseProxySettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

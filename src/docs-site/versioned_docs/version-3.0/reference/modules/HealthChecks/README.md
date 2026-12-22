@@ -10,7 +10,7 @@ features:
   OrchardCore.HealthChecks: Health Checks
 ---
 
-# Health Checks
+# Health checks
 
 This module enables the health checks feature from ASP.NET Core.
 
@@ -22,7 +22,7 @@ The health check endpoint is available at `/health/live` for each  tenant that n
 
 More information about health checks in ASP.NET Core can be found here: <https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks>
 
-## Health Checks Configuration
+## Health checks configuration
 
 The following configurations are available and can be customized:
 

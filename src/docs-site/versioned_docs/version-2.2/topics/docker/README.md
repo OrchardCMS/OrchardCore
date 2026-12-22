@@ -27,7 +27,7 @@ You will build Docker images and containers from command shell using `docker` an
 
 ## Dockerfile
 
-The Dockerfile that is provided in the Orchard Core source code is using an intermediate image to build Orchard Core in a specific environment which contains the .NET SDK. Then we create the "real" image by using only the ASP.NET core runtime.
+The Dockerfile that is provided in the Orchard Core source code is using an intermediate image to build Orchard Core in a specific environment which contains the .NET SDK. Then we create the "real" image by using only the ASP.NET Core runtime.
 
 ```dockerfile
 # Create an intermediate image using .NET Core SDK
@@ -170,7 +170,7 @@ docker-compose up
 
 We added some commands examples to prune intermediate images because our `Dockerfile` uses an intermediate image to do a `dotnet publish` of our source code. If you don't prune your intermediate images ; over time it can certainly take some significant amount of disk space. We label those intermediate images with `stage=build-env` so that they can be pruned easily.
 
-## Create tenants automatically (Autosetup feature)
+## Create tenants automatically (autosetup feature)
 
 TODO
 

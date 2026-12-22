@@ -126,9 +126,9 @@ const config = {
         // One index per manual, so a reader can search both or only one of them, see src/theme/SearchBar. `exclude` is
         // added by our patch (patches/@easyops-cn+docusaurus-search-local+*.patch).
         searchContextByPaths: [
-          {label: 'User Manual', path: `${latest}/user-manual`},
+          {label: 'User manual', path: `${latest}/user-manual`},
           // @ts-ignore
-          {label: 'Technical Manual', path: latest, exclude: [`${latest}/user-manual`]},
+          {label: 'Technical manual', path: latest, exclude: [`${latest}/user-manual`]},
         ],
         useAllContextsWithNoSearchContext: true,
       }),
@@ -231,8 +231,8 @@ const config = {
           target: '_self',
         },
         items: [
-          {type: 'docSidebar', sidebarId: 'userManual', label: 'User Manual', position: 'left'},
-          {type: 'docSidebar', sidebarId: 'technicalManual', label: 'Technical Manual', position: 'left'},
+          {type: 'docSidebar', sidebarId: 'userManual', label: 'User manual', position: 'left'},
+          {type: 'docSidebar', sidebarId: 'technicalManual', label: 'Technical manual', position: 'left'},
           {href: GALLERY, label: 'Gallery', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right', dropdownActiveClassDisabled: true},
           {type: 'search', position: 'right'},
@@ -242,7 +242,7 @@ const config = {
       footer: {
         links: [
           {
-            title: 'User Manual',
+            title: 'User manual',
             items: [
               {label: 'Start here', to: `/${latest}/user-manual/`},
               {label: 'Use cases', to: `/${latest}/user-manual/use-cases/`},
@@ -251,7 +251,7 @@ const config = {
             ],
           },
           {
-            title: 'Technical Manual',
+            title: 'Technical manual',
             items: [
               {label: 'Start here', to: `/${latest}/technical-manual/`},
               {label: 'Getting started', to: `/${latest}/getting-started/`},

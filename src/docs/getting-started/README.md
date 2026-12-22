@@ -20,13 +20,13 @@ In Visual Studio (or [any other .NET IDE](../getting-started/development-tools.m
 
 :::note
 
-If you want to use the `preview` packages, [configure the OrchardCore Preview URL in your Package sources](preview-package-source.md).
+If you want to use the `preview` packages, [configure the OrchardCore preview URL in your package sources](preview-package-source.md).
 
 :::
 
 To add a reference to the package, right-click on the project and click on `Manage NuGet packages...`, check `Include prerelease` if required. If you added the preview source above, select this from the `Package Source` selection in the top right.  In the `Browse` tab, search for `OrchardCore.Application.Cms.Targets` and `Install` the package.
 
-### Getting Started with `Program.cs` Only Using .NET 6 and later?
+### Getting started with `Program.cs` only using .NET 6 and later?
 
 :::tip
 
@@ -82,7 +82,7 @@ app.UseOrchardCore();
 app.Run();
 ```
 
-### Getting Started Using `Program.cs` file?
+### Getting started using `Program.cs` file?
 
 Open `Program.cs` file, then add the OrchardCore CMS services by adding this line:
 

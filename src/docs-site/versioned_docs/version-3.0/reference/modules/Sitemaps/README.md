@@ -22,13 +22,13 @@ It supports creation of XML Sitemap files and XML Sitemap Index files conforming
 
 For more information about sitemaps see [sitemaps.org](https://www.sitemaps.org/)
 
-## General Concepts
+## General concepts
 
 Sitemaps are configured by creating a Sitemap and adding Sitemap Sources.
 
 Sitemap Indexes are configured by creating a Sitemap Index and selecting which Sitemaps are contained within the index.
 
-## How to create a Sitemap
+## How to create a sitemap
 
 - Ensure the Sitemaps feature is enabled.
 
@@ -46,7 +46,7 @@ Sitemap Indexes are configured by creating a Sitemap Index and selecting which S
 
 - The sitemap can now be browsed to and will be served on the specified path.
 
-## Sitemap Content Types Source
+## Sitemap content types source
 
 The Content Types Source will provide a sitemap for your content items,
 on a per Content Type basis.
@@ -105,7 +105,7 @@ You do not have to add the SitemapPart to a Content Type for it to be part of a 
 
 :::
 
-## Localized Sitemaps
+## Localized sitemaps
 
 To support the google hreflang sitemap extensions, enable the Localized Content Items Sitemap feature.
 
@@ -137,7 +137,7 @@ Be sure to include the area in the route values.
 
 :::
 
-## Sitemap Cache
+## Sitemap cache
 
 Sitemaps are cached on a tenant by tenant basic in the `wwwroot/sm-cache` folder.
 
@@ -145,11 +145,11 @@ The cache is automatically cleared when content items are published.
 
 To clear the cache manually use the _Tools -> Search Engine Optimization -> Sitemaps Cache_ feature.
 
-## `robots.txt` File
+## `robots.txt` file
 
 When both `SEO` and `Sitemaps` features are enabled and no `robots.txt` file is found on the filesystem, the sitemap indexes and sitemaps are added to the `robots.txt` file by default. This can be changed by navigating to **Settings** → **Search** → **Search Engine Optimization** → **Robots**.
 
-## Recipe Configuration
+## Recipe configuration
 
 Sitemaps robots settings can be configured using the `Settings` recipe step:
 

@@ -34,7 +34,7 @@ A wrong setting here can stop people, including you, from signing in. After a ch
 2. Change the options on the **General** tab (see the table).
 3. Click **Save**.
 
-The page has more tabs when features add them: **Two-factor authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External Login** (see [External sign-in](external-sign-in.md)).
+The page has more tabs when features add them: **Two-factor authentication** (see [Set up two-factor authentication](#set-up-two-factor-authentication)) and **External login** (see [External sign-in](external-sign-in.md)).
 
 | Option | What it does |
 | --- | --- |
@@ -107,11 +107,11 @@ Two-factor authentication asks for a one-time code after the password. Turn on a
 | **Two-Factor Email Method** (`OrchardCore.Users.2FA.Email`) | Codes sent by email. Needs **Email** set up, see [Email](../settings/email.md). |
 | **Two-Factor SMS Method** (`OrchardCore.Users.2FA.Sms`) | Codes sent by text message. Needs **SMS** set up, see [SMS](../settings/sms.md). |
 
-Turning one on also turns on **Two-Factor Authentication Services** (`OrchardCore.Users.2FA`), which adds **Security** to everyone's user menu and the **Two-Factor Authentication** tab to **Settings → Security → User Login**.
+Turning one on also turns on **Two-Factor Authentication Services** (`OrchardCore.Users.2FA`), which adds **Security** to everyone's user menu and the **Two-factor authentication** tab to **Settings → Security → User login**.
 
 Each person then sets up their own method from **Security** in the user menu, see [Signing in](../getting-started/signing-in.md#manage-your-two-factor-authentication).
 
-### Two-Factor Authentication tab
+### Two-factor authentication tab
 
 1. Open **Settings → Security → User login** and the **Two-factor authentication** tab.
 2. Set the options.
@@ -147,7 +147,7 @@ When the **Rate limits** feature is on, the login, registration, password and tw
 
 ## Protect the forms with reCAPTCHA
 
-The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a New Account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
+The **ReCaptcha Users** feature (`OrchardCore.ReCaptcha.Users`) adds a reCAPTCHA check to the **Log in**, **Register a new account**, **Forgot password?** and **Reset password** forms, to stop automated sign-in and sign-up attempts. It turns on **ReCaptcha** too.
 
 The check appears only after the site key and secret key are filled in on **Settings > Security > reCaptcha**, see [Security](../settings/security.md). People who sign in with an external service aren't asked to solve it.
 

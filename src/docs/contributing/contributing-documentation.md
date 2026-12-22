@@ -16,16 +16,16 @@ If you're looking for ideas on what to improve in the Orchard Core documentation
 
 :::
 
-## The User Manual and the Technical Manual
+## The user manual and the technical manual
 
 The documentation has two manuals, for two kinds of readers. Before you write, decide which one your change belongs to; a change to Orchard Core often needs both.
 
-| Manual | User Manual | Technical Manual |
+| Manual | User manual | Technical manual |
 | --- | --- | --- |
 | **Reader** | Editors, content managers, site builders and administrators who work in the admin screens in the browser. | Developers and IT teams who install, configure, host and extend Orchard Core. |
 | **Folder** | `src/docs/user-manual/` | Everything else: `getting-started/`, `guides/`, `topics/`, `reference/`, `releases/`, `contributing/`, `community/` |
 | **Content** | One task at a time: where the screen is in the admin menu, numbered steps with the exact labels shown on screen, what each field does, the permission and the feature it needs. | Modules and features, configuration (`appsettings.json`, environment variables), recipes and recipe steps, APIs, extension points, code samples, deployment and hosting. |
-| **Never** | Code, JSON, `appsettings.json`, recipes or command lines. When a task needs a developer or IT, say so in one sentence and link the Technical Manual. | Step-by-step admin instructions that duplicate the User Manual: link to it instead. |
+| **Never** | Code, JSON, `appsettings.json`, recipes or command lines. When a task needs a developer or IT, say so in one sentence and link the technical manual. | Step-by-step admin instructions that duplicate the user manual: link to it instead. |
 
 ### Keep the docs honest
 
@@ -42,12 +42,12 @@ Both manuals describe the current code, not memory or older docs. Before you wri
 
 Update the docs in the same pull request as the code:
 
-1. **Admin screens, menus, labels, settings, permissions or features changed?** Update the User Manual page that covers them. `user-manual/getting-started/features.md` lists every feature with its User Manual page; a new feature needs a row there and a section on the right page.
+1. **Admin screens, menus, labels, settings, permissions or features changed?** Update the user manual page that covers them. `user-manual/getting-started/features.md` lists every feature with its user manual page; a new feature needs a row there and a section on the right page.
 2. **Configuration, APIs, recipes, extension points or behavior for developers changed?** Update the module's page under `reference/modules/` or the matching guide or topic.
-3. **A new module or feature?** Document it in both manuals: the Technical Manual page (see [Adding docs for a new extension or topic](#adding-docs-for-a-new-extension-or-topic)) and the User Manual task pages for its admin screens.
+3. **A new module or feature?** Document it in both manuals: the technical manual page (see [Adding docs for a new extension or topic](#adding-docs-for-a-new-extension-or-topic)) and the user manual task pages for its admin screens.
 4. **Something removed or renamed?** Search both manuals for the old name, menu path and label, and fix every page.
 
-### Writing a User Manual page
+### Writing a user manual page
 
 Each page starts with front matter, then a title equal to the `title`, a short introduction, and a **Menu / Permission / Feature** table:
 
@@ -78,7 +78,7 @@ Every person who signs in has a user account. This page explains how to add and 
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
 - Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
-- List the related Technical Manual pages in `technical_manual`, as paths relative to `src/docs/`. A plugin of the site (`src/docs-site/plugins/remark-manuals.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those Technical Manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
+- List the related technical manual pages in `technical_manual`, as paths relative to `src/docs/`. A plugin of the site (`src/docs-site/plugins/remark-manuals.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those technical manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
 - Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, in the section that matches the job, and use the page title as its label.
 
@@ -104,7 +104,7 @@ Do the following if you're adding docs for a newly developed extension, or if yo
 
 ## Screenshots
 
-User Manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.py` takes them all:
+User manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.py` takes them all:
 
 | | |
 | --- | --- |
@@ -122,6 +122,12 @@ To add or retake screenshots:
 4. Add the image to the page with `![Alt text](images/<name>.webp)`, and commit it.
 
 When a change alters a screen that has a screenshot, retake it in the same pull request.
+
+## Casing
+
+Write everything in sentence case: page titles, headings, menu entries of the site, table headers, tab labels, titles of notes and link texts. Only the first word, names and acronyms start with a capital: `## Create a content type`, `## Azure Blob Storage`, `## Reset the Lucene index`. The rules are the ones of [Writing UI text](writing-ui-text.md).
+
+The exact name of something on screen keeps the casing it has there, such as the name of a feature (**Admin Templates**), a workflow activity (**Create Content Task**) or a menu path (**Tools → Features**). Changing the casing of a heading doesn't change its address.
 
 ## Accessibility
 
@@ -199,6 +205,20 @@ Tabs show the same thing for several languages or platforms. Choosing a tab choo
 
 ::::
 ````
+
+### Cards
+
+A list in a `<div class="oc-cards">` shows a card for each item, for the landing page of a manual. A title that is a link makes the whole card clickable. The icon is one of `src/docs-site/src/css/icons`:
+
+```markdown
+<div class="oc-cards">
+
+- <span class="oc-card-icon oc-menu-icon--rocket"></span> **[Getting started](getting-started/index.md)**
+
+  Find your way around the admin, sign in, and understand roles and permissions.
+
+</div>
+```
 
 ### Code
 

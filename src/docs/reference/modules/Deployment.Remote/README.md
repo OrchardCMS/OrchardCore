@@ -3,7 +3,7 @@ features:
   OrchardCore.Deployment.Remote: Remote Deployment
 ---
 
-# Remote Deployment
+# Remote deployment
 
 The Remote Deployment module adds remote Orchard Core sites as execution targets for [deployment plans](../Deployment/README.md). When a plan is executed, the source site generates a deployment package, sends it to the destination site, and the destination immediately imports and executes its recipe.
 

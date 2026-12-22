@@ -3,12 +3,12 @@ features:
   OrchardCore.ContentPreview: Content Preview
 ---
 
-# Content Preview
+# Content preview
 
 The Content Preview module adds a live preview to the content editor. It renders the current
 form values in a separate window without saving or publishing the content item.
 
-## Enable Content Preview
+## Enable content preview
 
 Enable the **Content Preview** feature from **Tools → Features**. The feature depends on the Contents module.
 
@@ -202,7 +202,7 @@ request reaches another node.
 
 ## Troubleshoot live preview
 
-### The Preview button is missing
+### The preview button is missing
 
 Confirm that the Content Preview feature is enabled, the user has permission to preview the
 item, and placement rules don't hide the `ContentPreview_Button` shape for the content type.
@@ -242,7 +242,7 @@ This video previews the changes to a content item before they are published.
 
 ## Credits
 
-### JavaScript Cookie
+### JavaScript cookie
 
 <https://github.com/js-cookie/js-cookie>
 

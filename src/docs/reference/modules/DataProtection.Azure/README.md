@@ -3,7 +3,7 @@ features:
   OrchardCore.DataProtection.Azure: Distributed Data Protection (Azure Storage)
 ---
 
-# Data Protection (Azure Storage)
+# Data protection (Azure Storage)
 
 ## Purpose
 
@@ -32,7 +32,7 @@ These settings need to be available to the `IShellConfiguration` implementation.
 }
 ```
 
-### Configuration Options
+### Configuration options
 
 - **ConnectionString**: The Azure Storage account connection string (required)
 - **ContainerName**: The name of the Azure Blob container (defaults to "dataprotection"). It must be a valid DNS name and conform to Azure container naming rules, e.g. lowercase only.
@@ -47,7 +47,7 @@ dataprotection/Sites/tenant_name/DataProtectionKeys.xml
 
 During `Startup` if `CreateContainer` is set to `true`, Data Protection will check if the container exists and create it if it doesn't. Set `CreateContainer` to `false` to disable this check if your container already exists.
 
-## Advanced Configuration with Liquid Templating
+## Advanced configuration with Liquid templating
 
 Optionally you may use Liquid templating to further configure Data Protection.
 The `ShellSettings` property is made available to the Liquid template.
@@ -85,7 +85,7 @@ Only the default Liquid filters and tags are available during parsing of the Liq
 
 :::
 
-Refer also to the [Configuration Section](../Configuration/README.md).
+Refer also to the [Configuration section](../Configuration/README.md).
 
 ## Video
 

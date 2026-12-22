@@ -28,11 +28,11 @@ The module contains the following features apart from the base feature:
 
 - Users Change Email: Allows users to change their email address.
 - Users Registration: Allows new users to sign up to the site and ask to confirm their email.
-- External User Authentication: Enables a way to authenticate users using an external identity provider.
-- Reset Password: Allows users to reset their password.
+- External user authentication: Enables a way to authenticate users using an external identity provider.
+- Reset password: Allows users to reset their password.
 - User Time Zone: Provides a way to set the time zone per user.
 - Custom User Settings: See [its own documentation page](CustomUserSettings/README.md).
-- [Users Authentication Ticket Store](./TicketStore.md): Stores users authentication tickets on server in memory cache instead of cookies. If distributed cache feature is enabled it will store authentication tickets on distributed cache.
+- [Users authentication ticket store](./TicketStore.md): Stores users authentication tickets on server in memory cache instead of cookies. If distributed cache feature is enabled it will store authentication tickets on distributed cache.
 - User Security: Provides the [Security page](#security-page), where users manage their two-factor authentication and their passkeys. This feature is enabled by dependency by the two-factor and passkey features.
 - Two-Factor Authentication Services: Provides Two-factor core services. This feature cannot be manually enabled or disable as it is enabled by dependency on demand.
 - Two-Factor Email Method: Allows users to two-factor authenticate using an email.
@@ -40,7 +40,7 @@ The module contains the following features apart from the base feature:
 - Passkeys: Allows users to log in with a passkey, and to use it as a two-factor authentication method. See [Passkeys](#passkeys).
 - User Localization: Allows ability to configure user culture per user from admin UI.
 
-### User Display Name Shape
+### User display name shape
 
 The `UserDisplayName` shape has been introduced to render a user's display name in a consistent and cache-friendly way. This is frequently used in admin content lists.
 
@@ -72,13 +72,13 @@ You may add additional HTML attributes, such as `title`, to show a tooltip for t
 
 :::
 
-## Email Confirmation
+## Email confirmation
 
 When **Users must verify their email address** is enabled in the User Registration settings (`UsersMustValidateEmail` in recipes), users can't sign in until they confirm their email address. If a user signs in with a valid user name and password before confirming their email, they're taken to a page that explains that their email must be confirmed, with a **Send confirmation email** action that sends a new confirmation link. This lets users recover when the original email was lost or its link expired.
 
-The action is only offered for about 10 minutes after the successful password check, in the same browser. A short-lived cookie remembers which user passed the check; it doesn't sign the user in. A user can request a new email at most once a minute. When the [Rate Limits](../RateLimits/README.md) feature is enabled, the `ResendEmailConfirmation` route is also limited to 2 requests per minute for the user who passed the password check, using the `email-confirmation` policy, so that the users who share an IP address don't share this limit.
+The action is only offered for about 10 minutes after the successful password check, in the same browser. A short-lived cookie remembers which user passed the check; it doesn't sign the user in. A user can request a new email at most once a minute. When the [Rate limits](../RateLimits/README.md) feature is enabled, the `ResendEmailConfirmation` route is also limited to 2 requests per minute for the user who passed the password check, using the `email-confirmation` policy, so that the users who share an IP address don't share this limit.
 
-## Security Page
+## Security page
 
 The **User Security** feature provides the **Security** page (`/Security`), linked from the **Security** item of the user menu, where users manage their security settings. Each feature adds its own section to the page:
 
@@ -89,9 +89,9 @@ The page is the `UserSecurity` shape, built by the display drivers of the `UserS
 
 The `/TwoFactor` path, and its custom value set in `TwoFactorAuthenticationPath`, redirects to the Two-Factor Authentication section.
 
-By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User login**, on the **Security Page** tab.
+By default, the Security page and the pages it links to, such as the setup of an authenticator app or the recovery codes, use the admin theme. To use the site theme instead, select **Use site theme for the security pages** in **Settings → Security → User login**, on the **Security page** tab.
 
-## Two-factor Authentication
+## Two-factor authentication
 
 Orchard Core includes the features needed to secure your app with two-factor authentication. To use two-factor authentication, enable "Two-Factor Email Method" and/or "Two-Factor Authenticator App Method". Configure the process from **Settings → Security → User login** on the "Two-Factor Authentication" tab.
 
@@ -168,13 +168,13 @@ Passkeys are a local login: they aren't offered when **Disable local login** is 
 
 ### Rate limiting
 
-When the [Rate Limits](../RateLimits/README.md) feature is enabled, the `Passkeys/Login` route is limited to 10 requests per IP address, using the `password-authentication` policy shared with the login page.
+When the [Rate limits](../RateLimits/README.md) feature is enabled, the `Passkeys/Login` route is limited to 10 requests per IP address, using the `password-authentication` policy shared with the login page.
 
 ### Storage
 
 The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
 
-## User Localization
+## User localization
 
 The feature adds the ability to configure the culture per user from the admin UI.
 
@@ -184,7 +184,7 @@ This feature adds a `RequestCultureProvider` to retrieve the current user cultur
 
 The **User Time Zone** editor uses the shared `ITimeZoneSelectListProvider` service for its `<select>` items. Replace `DefaultTimeZoneSelectListProvider` if you need different labels, ordering, or filtering for time zone options across Orchard Core.
 
-## Custom Paths
+## Custom paths
 
 If you want to specify custom paths to access the authentication related urls, you can change them by using this option in the `appsettings.json`:
 
@@ -206,7 +206,7 @@ If you want to specify custom paths to access the authentication related urls, y
 
 `TwoFactorAuthenticationPath` is the path of the former two-factor authentication page, which redirects to the Security page.
 
-## Audit Trail Integration
+## Audit trail integration
 
 By enabling the "Users Audit Trail" feature within this module, user events such as user creation, updating, or deletion are logged in **Tools → Audit trail**. By default, the event stores the user's name and ID beyond the common Audit Trail data.
 
@@ -221,7 +221,7 @@ You can also create your own redactor simply by adding a singleton [`Redactor`](
 
 Note that when a user is deleted, all `User` snapshots are cleared out from existing Audit Trail events to comply with regulations about personal information retention.
 
-## Documenting Filters in the Admin UI
+## Documenting filters in the admin UI
 
 The users admin list (**Security → Users**) has a **Filters** dropdown next to the search box. Its **Filter syntax** entry opens the **Available filters** dialog, which lists every filter a user can type into the search box (`name:`, `email:`, `status:`, `role:`, `sort:`, …) as a compact grid of cards. Each card shows the filter title, its capability icons, the syntax token, and a short description.
 
@@ -291,11 +291,11 @@ The shape name `UsersAdminFilters_Thumbnail__Ssn` resolves to a Razor view named
 
 Use the same capability icons the built-in filters use so the shared legend at the bottom of the dialog stays accurate: `fa-check` (**Default** — may be entered with or without the term name), `fa-minus` (**Single** — accepts a single value), and `fa-bars` (**Multiple** — supports the `AND`, `OR`, and `NOT` operators and groups).
 
-## Recipe Configuration
+## Recipe configuration
 
 User module settings can be configured using the `Settings` recipe step:
 
-### Login Settings
+### Login settings
 
 ```json
 {
@@ -326,7 +326,7 @@ User module settings can be configured using the `Settings` recipe step:
 | `AllowChangingEmail`       | Boolean | Whether to allow users to change their email address.                 |
 | `AllowChangingPhoneNumber` | Boolean | Whether to allow users to change their phone number. Default: `true`. |
 
-### Registration Settings
+### Registration settings
 
 ```json
 {
@@ -349,7 +349,7 @@ User module settings can be configured using the `Settings` recipe step:
 | `UsersAreModerated`      | Boolean | Whether new user registrations require administrator approval.     |
 | `UseSiteTheme`           | Boolean | Whether to use the site theme for the registration page.           |
 
-### Reset Password Settings
+### Reset password settings
 
 ```json
 {
@@ -370,9 +370,9 @@ User module settings can be configured using the `Settings` recipe step:
 | `AllowResetPassword` | Boolean | Whether to allow users to reset their password.            |
 | `UseSiteTheme`       | Boolean | Whether to use the site theme for the reset password page. |
 
-A user receives at most one password reset email per minute. Further requests during that minute show the same confirmation page without sending an email, so that the page doesn't reveal whether the account exists. When the [Rate Limits](../RateLimits/README.md) feature is enabled, the forgot password and reset password pages are also limited to 20 requests per minute per IP address, using the `password-recovery` policy.
+A user receives at most one password reset email per minute. Further requests during that minute show the same confirmation page without sending an email, so that the page doesn't reveal whether the account exists. When the [Rate limits](../RateLimits/README.md) feature is enabled, the forgot password and reset password pages are also limited to 20 requests per minute per IP address, using the `password-recovery` policy.
 
-### Change Email Settings
+### Change email settings
 
 ```json
 {
@@ -391,7 +391,7 @@ A user receives at most one password reset email per minute. Further requests du
 |--------------------|---------|-------------------------------------------------------|
 | `AllowChangeEmail` | Boolean | Whether to allow users to change their email address. |
 
-### External Authentication Settings
+### External authentication settings
 
 ```json
 {
@@ -416,7 +416,7 @@ A user receives at most one password reset email per minute. Further requests du
 }
 ```
 
-### Two-Factor Authentication Settings
+### Two-factor authentication settings
 
 ```json
 {

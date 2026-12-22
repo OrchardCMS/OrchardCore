@@ -12,7 +12,7 @@ features:
   OrchardCore.DataProtection.Azure: Data Protection (Azure Storage)
 ---
 
-# Data Protection (Azure Storage)
+# Data protection (Azure Storage)
 
 ## Purpose
 
@@ -46,7 +46,7 @@ By default this will use a single container to store all the Data Protection Key
 During `Startup` if `CreateContainer` is set to true, Data Protection will check the container exists, and create it, if it does not.
 Set `CreateContainer` to `false` to disable this check if your container already exists.
 
-## Templating Configuration
+## Templating configuration
 
 Optionally you may use liquid templating to further configure Data Protection.
 The `ShellSettings` property is made available to the liquid template.
@@ -82,4 +82,4 @@ Extra filters like `slugify` will not be available.
 
 :::
 
-Refer also to the [Configuration Section](../../core/Configuration/README.md).
+Refer also to the [Configuration section](../../core/Configuration/README.md).

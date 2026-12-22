@@ -5,7 +5,7 @@ page_authors:
   - "Antoine Griffard"
 ---
 
-# Using Orchard Core Agent Skills
+# Using Orchard Core agent skills
 
 Orchard Core ships a set of **agent skills** that help AI coding assistants (such as Claude Code, GitHub Copilot, or any agent that supports the skills convention) perform common Orchard Core development tasks consistently and correctly.
 

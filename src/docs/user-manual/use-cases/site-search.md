@@ -29,7 +29,7 @@ When it's done:
 | --- | --- |
 | The features **Indexing** (`OrchardCore.Indexing`), **Lucene** (`OrchardCore.Lucene`) and **Search** (`OrchardCore.Search`) | An administrator, in **Tools → Features** |
 | For PDFs: the feature **PDF Media Indexing** (`OrchardCore.Media.Indexing.Pdf`). **OpenXML Media Indexing** does the same for Word and PowerPoint files, and **Text Media Indexing** for `.txt` and `.md` files. | An administrator, in **Tools → Features** |
-| The permissions *Manage Indexes*, *Manage Search Settings* and *Manage Roles* | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
+| The permissions *Manage indexes*, *Manage search settings* and *Manage roles* | Your administrator; see [Roles and permissions](../getting-started/roles-and-permissions.md) |
 
 :::note[Elasticsearch or Azure AI Search instead?]
 

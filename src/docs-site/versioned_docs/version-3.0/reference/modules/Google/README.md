@@ -38,7 +38,7 @@ Copy the _Container ID_ generated for you to use on your website.
 
 Το configure Orchard Core, go to _Google -> Google Tag Manager_ settings menu in the admin dashboard and enter the Container ID.
 
-## Google Authentication
+## Google authentication
 
 Enable Google Authentication to allow users to use their Google Account to login.
 
@@ -68,13 +68,13 @@ Available settings are:
 + CallbackPath: The request path within the application's base path where the user-agent will be returned. The middleware will process this request when it arrives.  
 If no value is provided, setup Callback URL in Google API to use the default path /signin-google.
 
-## Users Registration
+## Users registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you also want local site registration.
 - New external-user creation and profile generation are controlled from the Users module's [`ExternalRegistrationSettings`](../Users/README.md#external-authentication-settings).
 - An existing user can link the account through the External Logins link from the user menu.
 
-## Google Settings Configuration
+## Google settings configuration
 
 The `OrchardCore.Google` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureGoogleSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 
@@ -93,11 +93,11 @@ The following configuration values can be customized:
 
 For more information please refer to [Configuration](../Configuration/README.md).
 
-## Recipe Configuration
+## Recipe configuration
 
 Google module settings can be configured using the `Settings` recipe step:
 
-### Google Authentication
+### Google authentication
 
 ```json
 {

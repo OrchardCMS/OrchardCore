@@ -40,7 +40,7 @@ Adding labels and otherwise updating a pull request, as well as merging them are
 - You can add the [Feedback section](contributing-code.md) to your review comment (i.e. the one that you send your per-line comments with) to remind the author about the practices.
 - You can ask [CodeRabbit](https://coderabbit.ai/) for an AI code review with a `@coderabbitai review` comment under any PR.
 
-## Backporting Pull Requests to Another Branch
+## Backporting pull requests to another branch
 
 Occasionally, you may find it necessary to cherry-pick a pull request into a release branch after it has been merged into `main`. To facilitate this process, we've established a dedicated workflow called `backport`.
 

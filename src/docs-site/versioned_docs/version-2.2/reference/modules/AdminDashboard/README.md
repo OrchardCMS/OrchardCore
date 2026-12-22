@@ -11,11 +11,11 @@ features:
   OrchardCore.AdminDashboard: Admin Dashboard
 ---
 
-# Admin Dashboard
+# Admin dashboard
 
 Admin widgets are created using content items and can be secured like any other content item. To create a content type as a dashboard widget, set the stereotype to `DashboardWidget`.
 
-## Creating a New Widget
+## Creating a new widget
 
 To create a new widget of the recently created content type, perform the following steps:
 
@@ -26,7 +26,7 @@ To create a new widget of the recently created content type, perform the followi
 
 Please note that users lacking the `ManageAdminDashboard` permission will require the `AccessAdminDashboard` permission to view the admin dashboard, in addition to the `ViewContent` or permission.
 
-## Widget Configuration
+## Widget configuration
 
 Each widget has the following customizable settings:
 

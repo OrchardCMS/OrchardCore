@@ -3,17 +3,17 @@ features:
   OrchardCore.AuditTrail: Audit Trail
 ---
 
-# Audit Trail
+# Audit trail
 
 The Audit Trail module provides an immutable (for users, even administrators but not for developers), auditable log of certain changes and events in the system. This includes e.g. creation or deletion of content items, and events like user login failures. For content items, previous versions and deleted items can be restored, and changes can be tracked.
 
-## General Concepts
+## General concepts
 
 Audit Trail events are created if a certain supported event happened in the system. While there are several built-in event handlers for the most important events, this is extensible and module authors can provide their own ones.
 
 Once you've enabled the module, you will see a new menu item in the admin UI called *Audit Trail*. The list there shows you the logged Audit Trail events.
 
-## Using the Audit Trail event list
+## Using the audit trail event list
 
 The Audit Trail event list provides you with filtering and pagination to be able to find the Audit Trail events that you are looking for easily. By default, you can filter by the following criteria:
 
@@ -31,7 +31,7 @@ Events provide various details on their line:
 - Event-specific buttons, if any. E.g. events of the *Content* category will display a *View* button that you can use to view the content item at the given version, and a *Restore* button that you can use to restore the content item to the version even if the item was deleted (the restored item will be created as a draft version that you then need to publish).
 - A *Details* link. Here you can get more general information about the given event, as well as event handlers can provide custom information. E.g. if you check out the *Detail* view of a *Content* event you can also see the textual differences between the current version of the content item and the previous version under the *Diff* tab. The values of the current version will be shown in green, and the values of the previous version will be shown in red.
 
-## Audit Trail Settings
+## Audit trail settings
 
 If you navigate to **Settings → Audit trail**, you will see various configuration options, depending on the enabled Audit Trail features:
 
@@ -40,11 +40,11 @@ If you navigate to **Settings → Audit trail**, you will see various configurat
 - The *Trimming* settings are about configuring how long you would like to keep the Audit Trail events in the database. You can disable trimming if you would like to keep the events indefinitely.
 - Further tabs can be added. E.g. the *Content* tab allows you to select items of which content types you want to record Audit Trail events for.
 
-## Audit Trail Part
+## Audit trail part
 
 You can attach the `AuditTrailPart` content part to your content type. This will allow content editors to enter a comment to be saved into the Audit Trail event when saving a content item. This will then be visible in the Audit Trail event list.
 
-## Recording Custom Events
+## Recording custom events
 
 Orchard Core is built to be extended, and the Audit Trail module is no different. So, when creating your own module, you can log your events with Audit Trail too. Check out the source of the `OrchardCore.Users` or `OrchardCore.Contents` modules for examples.
 
@@ -69,7 +69,7 @@ This video compares and restores versions of a content item from the audit trail
 <!-- video:audit-trail-restore-content -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/KI6OK55KCH8" title="Audit Trail: Compare and Restore Content Versions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Audit trail settings can be configured using the `Settings` recipe step:
 

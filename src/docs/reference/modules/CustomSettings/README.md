@@ -3,12 +3,12 @@ features:
   OrchardCore.CustomSettings: Custom Settings
 ---
 
-# Custom Settings
+# Custom settings
 
 Custom Settings allow a site administrator to create a customized set of properties that are global to the web sites.  
 These settings are edited in the standard Settings section and can be protected with specific permissions.
 
-## Creating Custom Settings
+## Creating custom settings
 
 Custom Settings are organized in sections. Each section is represented by a Content Type with the `CustomSettings` stereotype.  
 When creating such a section, remember to disable `Creatable`, `Listable`, `Draftable` and `Securable` metadata as they don't apply.

@@ -77,7 +77,7 @@ Settings: **Required**, **Hint**, **Placeholder**, and:
 
 On the site, a text field can be shown as plain text (**Standard**) or as a heading (**Header**, with a heading level from **H1** to **H6**).
 
-## Html field and Markdown field
+## HTML field and Markdown field
 
 A block of formatted text, like a second body. The editors and settings are the same as for the body, see [Editing text](editing-text.md). The **HTML** field also offers a **Multiline** editor, a plain text box. The **Markdown** field comes with the **Markdown** feature (`OrchardCore.Markdown`).
 
@@ -115,7 +115,7 @@ Settings: **Required**, **Hint**, and:
 
 A value outside the limits, or with too many decimals, is refused with a message such as *The value must be less than 100.*
 
-## Date, Date Time and Time fields
+## Date, date time and time fields
 
 | Field | How you fill it in |
 | --- | --- |
@@ -139,9 +139,9 @@ Settings:
 | **Text** | **Text is optional**, **Text is required**, **Use the default value** (everyone gets **Default value of the text**, and the box is hidden) or **Use the URL of the link** (the address is shown as the text, and the box is hidden). |
 | **Hint for the URL**, **Hint for the text** | Help texts under each box. |
 | **Watermark for the URL**, **Watermark for the text** | Grey example texts in each empty box. |
-| **Default value of the URL**, **Default value of the text**, **Default value of the Target** | Values filled in for new items. |
+| **Default value of the URL**, **Default value of the text**, **Default value of the target** | Values filled in for new items. |
 
-## Multi Text field
+## Multi text field
 
 Several choices from a fixed list, such as the days a shop is open.
 
@@ -153,7 +153,7 @@ Several choices from a fixed list, such as the days a shop is open.
 
 Settings: **Required**, **Hint**, and **Options**: the list of choices, each with an **Option label**, a **Value** and **Default?**. Click **Add an option** to add one, drag options to reorder them, and use **Edit data** to edit the whole list as text.
 
-## Content Picker field
+## Content picker field
 
 Links to other content items, such as related articles or the author's page.
 
@@ -178,7 +178,7 @@ Settings:
 | **Title pattern** | How each item is named in the picker, as a Liquid template. Leave the default unless a developer suggests otherwise. |
 | **Index** | For **Lucene** and **Elasticsearch**: the search index to use. See [Site search](../search/site-search.md). |
 
-## User Picker field
+## User picker field
 
 Links to user accounts, such as the people responsible for a project. Needs the **Users** feature.
 
@@ -217,7 +217,7 @@ The **Media field** comes with the **Media** feature (`OrchardCore.Media`).
 
 Categories or tags from a taxonomy, such as the topics of a blog post. With the **Standard** editor you tick terms in a list; with the **Tags** editor you type tags and, when allowed, create new ones as you type. Settings include **Taxonomy** (which taxonomy to use), **Unique** (only one term), **Leaves only**, **Required**, **Hint** and **Placeholder**. See [Taxonomies](taxonomies.md).
 
-## Localization Set Content Picker field
+## Localization set content picker field
 
 Like the content picker, but it links to a content item in all its languages at once, so each translation of your item points to the matching translation of the picked item. Needs the **Content Localization** feature (`OrchardCore.ContentLocalization`). Settings: **Required**, **Allow multiple**, **Content Types**, **Hint**. See [Localization](localization.md).
 
@@ -229,7 +229,7 @@ Paste the full address of the video, such as `https://www.youtube.com/watch?v=ab
 
 Settings: **Required**, **Placeholder**, **Hint**, **Width** and **Height** of the video box.
 
-## Geo Point field
+## Geo point field
 
 A place on a map, given by its latitude and longitude, such as the address of a shop. Needs the **Spatial** feature (`OrchardCore.Spatial`), which also turns on Lucene search.
 
@@ -240,7 +240,7 @@ A place on a map, given by its latitude and longitude, such as the address of a 
 
 Settings: **Required**, **Hint**.
 
-## Content Fields Indexing (SQL)
+## Content fields indexing (SQL)
 
 The **Content Fields Indexing (SQL)** feature (`OrchardCore.ContentFields.Indexing.SQL`) copies the values of text, Boolean, number, date, date and time, time, link, HTML, multi text and content picker fields into database tables. **Content Fields Indexing (SQL) - User Picker** (`OrchardCore.ContentFields.Indexing.SQL.UserPicker`) does the same for user picker fields.
 

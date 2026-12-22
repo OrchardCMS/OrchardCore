@@ -184,7 +184,7 @@ The `place` value follows the format `Zone:Position`, where:
 
 Examples:
 
-| Place Value      | Zone    | Position                | Description                                              |
+| Place value      | Zone    | Position                | Description                                              |
 |------------------|---------|-------------------------|----------------------------------------------------------|
 | `Content`        | Content | *(empty, treated as 0)* | Places in Content zone at default position               |
 | `Content:5`      | Content | 5                       | Places in Content zone at position 5                     |
@@ -256,7 +256,7 @@ The placement info chosen for a shape is based on the following order:
 2. Active theme (This will be the active front end theme if you're viewing the front end, or the active admin theme if you're viewing the admin)
 3. Modules (Ordered by dependencies)
 
-### Placing Fields
+### Placing fields
 
 Fields have a custom differentiator as their shape is used in many places.  
 It is built using the `Part` it's contained in, and the name of the `Field`.  
@@ -285,7 +285,7 @@ For a field named `City` attached to an `Address` part:
 }
 ```
 
-### Field Display Modes
+### Field display modes
 
 The placement rules are stricter for non-standard display modes.
 
@@ -307,8 +307,8 @@ The placement rules are stricter for non-standard display modes.
 
 You can find information about shape differentiators in the [Templates documentation](../../modules/Templates/README.md#content-field-differentiator)
 
-## Related Articles
-- [Display Management](../DisplayManagement/README.md)
+## Related articles
+- [Display management](../DisplayManagement/README.md)
 
 ## Editor shape placement
 
@@ -336,7 +336,7 @@ To apply a position modifier, or column width modifier, apply the appropriate va
 
 Fields or Parts which do not have a grouping will fall into the default `Content` group when other fields apply a grouping.
 
-A single card is rendered as a card too. In the admin theme, cards render as fieldsets styled as Bootstrap cards, titled by a legend with the name of the card, and the shapes of the default `Content` group render as they are. See [Admin Theme Conventions](../../themes/admin-theme.md#cards).
+A single card is rendered as a card too. In the admin theme, cards render as fieldsets styled as Bootstrap cards, titled by a legend with the name of the card, and the shapes of the default `Content` group render as they are. See [Admin theme conventions](../../themes/admin-theme.md#cards).
 
 Display drivers declare the card of their editor shapes with the fluent API, naming it with a localization source, whose translation is its title: `.Location(l => l.Zone("Content", "1").Card(SettingsLocalizationSources.Cache, "10"))`. Card names written in placement files are translated with Data Localization. See [Translating tab and card names](#translating-tab-and-card-names).
 
@@ -590,7 +590,7 @@ A tab or card named with a string, such as `.Tab("Settings")` or `.Location("Con
 
 #### Names supplied by data
 
-The tab and card names of the `placement.json` files of the enabled modules and themes, of the placement rules stored by the Placements feature, and of the custom user settings tabs, are data. They are translated with [Data Localization](../DataLocalization/README.md), in the `Tabs and Cards` category, where they are listed for translation.
+The tab and card names of the `placement.json` files of the enabled modules and themes, of the placement rules stored by the Placements feature, and of the custom user settings tabs, are data. They are translated with [Data localization](../DataLocalization/README.md), in the `Tabs and Cards` category, where they are listed for translation.
 
 When such a name has a data translation, the group is shown with it, even when a driver names the same group with a source. Otherwise, the group is shown with the translation of its source, if a driver declares one, or else with its name. When the `OrchardCore.DataLocalization` feature is disabled, the names supplied by data aren't translated.
 
@@ -625,7 +625,7 @@ public sealed class DataLocalizationStartup : StartupBase
 }
 ```
 
-## Fluent Location API
+## Fluent location API
 
 When setting placement locations in display drivers, you can use the `PlacementLocationBuilder` fluent API as an alternative to manually constructing location strings. This makes the placement intent more explicit and reduces mistakes.
 

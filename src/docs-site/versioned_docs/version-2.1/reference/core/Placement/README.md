@@ -111,7 +111,7 @@ The placement info chosen for a shape is based on the following order:
 2. Active theme (This will be the active front end theme if you're viewing the front end, or the active admin theme if you're viewing the admin)
 3. Modules (Ordered by dependencies)
 
-### Placing Fields
+### Placing fields
 
 Fields have a custom differentiator as their shape is used in many places.  
 It is built using the `Part` it's contained in, and the name of the `Field`.  
@@ -235,7 +235,7 @@ Properties can be passed to a shape by adding attributes to the shape tag helper
 
 This is the same as `<shape type="MyShape" pro-foo="1" prop-bar="a" prop-content="@someHtmlContentVariable" />` where you'd have to construct `someHtmlContentVariable` separately. Of course, you can mix and match the different formats, for example, to only use `<add-property>` when you want to pass HTML content as property.
 
-### Date Time shapes
+### Date time shapes
 
 #### `DateTime`
 

@@ -10,7 +10,7 @@ packages:
   - OrchardCore.DisplayManagement
 ---
 
-# Display Management
+# Display management
 
 ## Shapes
 
@@ -146,7 +146,7 @@ When enabled, rendered shapes are wrapped with comments similar to the following
 
 The start comment contains the shape type and the binding that was used. Razor bindings report the `.cshtml` path, while Liquid bindings report a virtual `.liquid` source.
 
-### Date Time shapes
+### Date time shapes
 
 #### `DateTime`
 
@@ -198,5 +198,5 @@ Tag helper example:
 <duration timeSpan="@TimeSpan.FromSeconds(5)" />
 ```
 
-### Related Articles
+### Related articles
 - [Placement](../Placement/README.md)

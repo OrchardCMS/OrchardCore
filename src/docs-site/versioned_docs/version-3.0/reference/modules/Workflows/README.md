@@ -23,7 +23,7 @@ features:
 
 The Workflows module provides a way for users to visually implement business rules using flowchart diagrams.
 
-## General Concepts
+## General concepts
 
 A workflow is a collection of **activities** that are connected to each other. These connections are called **transitions**.  
 Activities and their transitions are stored in a **Workflow Definition**.
@@ -57,11 +57,11 @@ By connecting activities, you are effectively creating a program that can be exe
 
 When working with Orchard Workflows, you will encounter the following terms:
 
-### Workflow Definition
+### Workflow definition
 
 A document (as in a "document-DB" document) that contains all the necessary information about a workflow, such as its name, whether it's enabled or not, its set of activities and their transitions.
 
-### Workflow Instance
+### Workflow instance
 
 A document that represents an "instance" of a workflow definition. A workflow instance contains runtime-state of a workflow.  
 Whenever a workflow is started, a new workflow instance is created of a given workflow definition.
@@ -82,17 +82,17 @@ A specialized type of activity.
 Like tasks, events can perform actions, but typically all they do is halt the workflow, awaiting an event to happen before continuing on to the next activity.  
 When an event is configured as the starting activity of a workflow, that workflow is started when that event is triggered.
 
-### Workflow Editor
+### Workflow editor
 
 An editor that allows you to create and manage a workflow definition using a drag & drop visual interface.
 
-### Activity Editor
+### Activity editor
 
 Most activities expose settings that can be configured via the activity editor.  
 To configure an activity, you can either double-click an activity on the design surface of the workflow editor, or click an activity once to activate a small popup that provides various actions you can perform on an activity.  
 One of these actions is the *Edit* action.
 
-### Activity Picker
+### Activity picker
 
 When you are in the Workflow Editor, you use the Activity Picker to add activities to the design surface.  
 Open the activity picker by clicking **Add Task** or **Add Event** to add a task or event, respectively.
@@ -110,11 +110,11 @@ When the email was sent successfully, it yields "Done" as the outcome, and "Fail
 
 A transition is the connection between the outcome of one activity to another activity. Transitions are created using drag & drop operations in the workflow editor.
 
-### Workflow Manager
+### Workflow manager
 
 A service class that can execute workflows. When a workflow is executed, it takes care of creating a workflow instance which is then executed.
 
-### Workflow Execution Context
+### Workflow execution context
 
 When the Workflow Manager executes a workflow, it creates an object called the Workflow Execution Context. The Workflow Execution Context is a collection of all information relevant to workflow execution.  
 For example, it contains a reference to the workflow instance, workflow definition, correlation values, input, output and properties.  
@@ -142,7 +142,7 @@ When a workflow executes, each activity can set property values to the workflow 
 Each activity can set and access these properties, allowing a workflow to compute and retrieve information that can then be processed by other activities further down the chain.  
 This is analogous to a function setting local variables.
 
-## Workflow Execution
+## Workflow execution
 
 When a workflow executes, the **Workflow Manager** creates a **Workflow Instance** and a **Workflow Execution Context**.  
 A workflow instance maintains state about the execution, such as which activity to execute next and state that can be provided by individual activities.  
@@ -158,13 +158,13 @@ When a workflow executes without encountering any **blocking** activities (i.e. 
 When a workflow executes and encounters a blocking activity (such as an event), the workflow manager will *halt* execution and persist the workflow instance to the underlying persistence layer.  
 When the appropriate event is triggered (which could happen seconds, days, weeks or even years from now), the workflow manager will load the workflow instance from storage and resume execution.
 
-## Scripts and Expressions
+## Scripts and expressions
 
 Many activities have settings that can contain either **JavaScript** or **Liquid** syntax.  
 For example, activities such as **Correlate**, **For Each**, **For Loop**, **If / Else**, **Set Output**, **Set Property**, and **While Loop** provide a syntax selector in their editors.  
 Liquid-enabled fields allow you to enter Liquid markup, enabling access to system-wide variables and filters as well as variables from the **workflow execution context**.
 
-### JavaScript Functions
+### JavaScript functions
 
 The following JavaScript functions are available by default to any activity that supports script expressions:
 
@@ -183,7 +183,7 @@ The following JavaScript functions are available by default to any activity that
 | `setCorrelationId` | Set the correlation value of the workflow instance.                                                                                                                                                                                                                                              | `setCorrelationId(id:string): void`                                                      |
 | `signalUrl`        | Returns workflow trigger URL with a protected SAS token into which the specified signal name is encoded. Use this to generate URLs that can be shared with trusted parties to trigger the current workflow if it is blocked on the Signal activity that is configured with the same signal name. | `signalUrl(signal: string): string`                                                      |
 
-#### JavaScript Functions in HTTP activities
+#### JavaScript functions in HTTP activities
 
 The following JavaScript functions are available by default to any HTTP activity that supports script expressions:
 
@@ -197,7 +197,7 @@ The following JavaScript functions are available by default to any HTTP activity
 | `requestForm`            | Returns the value(s) of the form field name passed in as an argument.                                                                                                                                       | `requestForm(): String`<br/>`requestForm(name: String): String` or `Array`                                                          |
 | `deserializeRequestData` | Deserializes the request data automatically for requests that send JSON or form data. Returns the entire request data as a JSON object. Replaces deprecated queryStringAsJson and requestFormAsJson methods | `deserializeRequestData(): { "field1": [ "field1-value1", "field1-value2" ], "field2": [ "field2-value1", "field2-value2" ], ... }` |
 
-### Liquid Expressions
+### Liquid expressions
 
 The following Liquid tags, properties and filters are available by default to any activity that supports Liquid expressions:
 
@@ -215,7 +215,7 @@ Instead of using the indexer syntax on the three workflow dictionaries `Input`, 
 {{ Workflow.Input.ContentItem }}
 ```
 
-### Liquid Expressions and ContentItem Events
+### Liquid expressions and ContentItem events
 
 When handling content related events using a workflow, the content item in question is made available to the workflow via the `Input` dictionary.  
 For example, if you have a workflow that starts with the **Content Created Event** activity, you can send an email or make an HTTP request and reference the content item from liquid-enabled fields as follows:
@@ -270,7 +270,7 @@ The following activities are available with any default Orchard installation:
 | **User**                      | *     | *                                                                                   | * |
 | ValidateUser                  | Task  | Used to check if the user is logged in and has the specified role(s).               |
 
-## Developing Custom Activities
+## Developing custom activities
 
 Orchard is built to be extended, and the `Workflows` module is no different. When creating your own module, you can develop custom workflow activities.  
 Developing custom activities involve the following steps:
@@ -303,7 +303,7 @@ services.Configure<TemplateOptions>(o =>
 });
 ```
 
-### Activity Display Types
+### Activity display types
 
 An activity has the following display types:
 
@@ -458,7 +458,7 @@ Continuing with the `NotifyTask` example, we now need to create the following Ra
 - `NotifyTask.Fields.Thumbnail.cshtml`
 - `NotifyTask.Fields.Edit.cshtml`
 
-## Recipe Configuration
+## Recipe configuration
 
 Workflow trimming settings can be configured using the `Settings` recipe step:
 

@@ -50,10 +50,10 @@ The **Publish** button of a menu item only saves the item into a draft of the me
 | Type | Use it for |
 | --- | --- |
 | **Link menu item** | *Links to a custom URL.* Any address: a page of your site such as `~/about`, a section such as `~/blog`, or another website such as `https://example.com`. |
-| **Content menu item** | *Links to a Content URL.* A content item that you pick. The link follows the item if its address changes. |
+| **Content menu item** | *Links to a content URL.* A content item that you pick. The link follows the item if its address changes. |
 | **HTML menu item** | *Links to a custom URL with HTML.* Like a link, but the text can contain HTML, such as an icon. |
 
-#### Link Menu Item
+#### Link menu item
 
 | Field | What it does |
 | --- | --- |
@@ -62,7 +62,7 @@ The **Publish** button of a menu item only saves the item into a draft of the me
 | **Target** | Where the link opens. *Opens the linked document in the same frame as it was clicked (this is default).* or *Opens the linked document in a new window or tab.* are the usual choices. |
 | **Permissions** | Optional. See [Show a menu item only to some people](#show-a-menu-item-only-to-some-people). |
 
-#### Content Menu Item
+#### Content menu item
 
 | Field | What it does |
 | --- | --- |
@@ -70,7 +70,7 @@ The **Publish** button of a menu item only saves the item into a draft of the me
 | **Check content permissions** | Ticked: the item is shown only to visitors allowed to view the picked content item. This makes the menu slower to build, so leave it off unless you need it. |
 | **Selected Content Item** | Required. Pick the content item to link to. |
 
-#### Html Menu Item
+#### HTML menu item
 
 It has the same **Name**, **URL**, **Target** and **Permissions** fields as a link, plus **HTML**: the HTML shown instead of the name, inside the link. By default the HTML is cleaned to remove scripts; the **Sanitize HTML** setting of the **HTML menu item** part in the content type editor controls this.
 

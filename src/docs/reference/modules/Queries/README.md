@@ -150,7 +150,7 @@ For SQL and Lucene queries you can then define a custom field type name in their
 }
 ```
 
-## SQL Queries {#sql-queries-orchardcorequeriessql}
+## SQL queries {#sql-queries-orchardcorequeriessql}
 
 **Feature ID:** `OrchardCore.Queries.Sql`
 
@@ -202,7 +202,7 @@ The `query` filter allows you to pass in parameters to your parameterized querie
 {% assign fiveBlogPosts = Queries.ContentItems | query: contentType: "BlogPost", limit: 5 %}
 ```
 
-## Razor Helpers
+## Razor helpers
 
 The `QueryAsync` and `ContentQueryAsync` Orchard Helper extension methods (in the `OrchardCore.Queries` and `OrchardCore.ContentManagement` namespaces respectively) allow you to run queries directly from razor pages.
 
@@ -219,7 +219,7 @@ For example, to run a query called `RecentBlogPosts`, and display the results:
 
 > The Razor Helper is accessible on the `Orchard` property if the view is using Orchard Core's Razor base class, or by injecting `OrchardCore.IOrchardHelper` in all other cases.
 
-## Executing SQL Queries
+## Executing SQL queries
 
 ### RDBMS support
 
@@ -251,7 +251,7 @@ where Published = true and ContentType = 'BlogPost' and PublishedUtc > now()
 group by day(CreatedUtc), month(CreatedUtc), year(CreatedUtc)
 ```
 
-## SQL Parameters
+## SQL parameters
 
 Parameters can be provided when running queries.  
 Parameters are safe to use as they will always be parsed before being included in a query.  

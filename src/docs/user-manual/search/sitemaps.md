@@ -18,7 +18,7 @@ A sitemap is an XML file, such as `https://www.example.com/sitemap.xml`, that li
 
 :::warning[Set the base URL first]
 
-Sitemaps contain full addresses, so they need the site's address. If the sitemap screens show *The site settings 'Base URL' property is empty, but is required to generate sitemaps.*, open **Settings → General** and fill in **Base URL**, see [General settings](../settings/general.md).
+Sitemaps contain full addresses, so they need the site's address. If the sitemap screens show *The site settings 'Base url' property is empty, but is required to generate sitemaps.*, open **Settings → General** and fill in **Base URL**, see [General settings](../settings/general.md).
 
 :::
 
@@ -41,7 +41,7 @@ Sitemaps contain full addresses, so they need the site's address. If the sitemap
 
 1. Open **Tools → Search engine optimization → Sitemaps** and click **Manage sources** in the sitemap's row.
 2. Click **Add source**.
-3. In **Available sources**, click **Add** under **Sitemap Content types**.
+3. In **Available sources**, click **Add** under **Sitemap content types**.
 4. Choose which content types to list (see below).
 5. Click **Create**.
 
@@ -147,7 +147,7 @@ With **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitem
 
 ## Sitemaps for decoupled Razor Pages
 
-**Sitemaps for Decoupled Razor Pages** (`OrchardCore.Sitemaps.RazorPages`) is for sites whose pages a developer builds as Razor Pages. The developer sets up which content types map to which pages; those types then appear in the **Sitemap Content Types** source. It has no screen of its own.
+**Sitemaps for Decoupled Razor Pages** (`OrchardCore.Sitemaps.RazorPages`) is for sites whose pages a developer builds as Razor Pages. The developer sets up which content types map to which pages; those types then appear in the **Sitemap content types** source. It has no screen of its own.
 
 ## Copy sitemaps to another site
 

@@ -16,7 +16,7 @@ Go to **Tools → Features** in the admin (requires the `Manage features` permis
 
 Clicking a feature shows its details beside the list: its status, its id, its module, the features it depends on and the enabled features that depend on it, and links to its documentation and to the website of its author.
 
-Some features are marked as *always enabled* by their module and cannot be turned off. The [User Manual](../../../user-manual/getting-started/features.md) describes the screen.
+Some features are marked as *always enabled* by their module and cannot be turned off. The [user manual](../../../user-manual/getting-started/features.md) describes the screen.
 
 ## Documentation link
 

@@ -7,7 +7,7 @@ page_authors:
   - "Antoine Griffard"
 ---
 
-# How to change the Lockout configuration
+# How to change the lockout configuration
 
 The Lockout settings are set with the settings configured in ASP.NET Identity.  
 Those options are used to define, for example, the TimeSpan a user is locked out for when a lockout occurs or the number of failed access attempts allowed before a user is locked out.

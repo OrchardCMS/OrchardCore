@@ -15,7 +15,7 @@ packages:
 
 # Data
 
-## Configuring Databases
+## Configuring databases
 
 Most database configuration is handled automatically, but there are limited options which can affect the way the database works.
 

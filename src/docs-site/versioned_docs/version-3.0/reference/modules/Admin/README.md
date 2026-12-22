@@ -19,7 +19,7 @@ features:
 
 The Admin module provides an admin dashboard for your site.
 
-## Custom Admin prefix
+## Custom admin prefix
 
 If you want to specify another prefix in the URLs to access the admin section, you can change it by using this option in the `appsettings.json`:
 
@@ -31,7 +31,7 @@ If you want to specify another prefix in the URLs to access the admin section, y
     }
 ```
 
-## Customize Admin branding
+## Customize admin branding
 
 By default, OrchardCore logo and site name are displayed in the top navbar.
 
@@ -77,7 +77,7 @@ Here are samples using logo and favicon from media module.
 
 ::::
 
-## Navbar Shape
+## Navbar shape
 
 The navigation bar shape is available in two display types `Detail` for the frontend and `DetailAdmin` for the backend admin. The `Navbar` shape is composed and used `TheAdmin` and `TheTheme` themes. If you wish to compose and use the `Navbar` shape in other themes, you may create it using two steps
 
@@ -158,7 +158,7 @@ You can change it by overriding 'VisitSiteNavbarItem' shape, either from a [cust
 
 ::::
 
-## Admin Routes
+## Admin routes
 
 The `[Admin]` attribute has optional parameters for a custom route template and route name. It works just like the `[Route(template, name)]` attribute, except it prepends the configured admin prefix. You can apply it to the controller or the action; if both are specified then the action's template takes precedence. The route name can contain `{area}`, `{controller}`, and `{action}`, which are substituted during mapping so the names can be unique for each action. This means you don't have to define these admin routes in your module's `Startup` class anymore, but that option is still available and supported. Take a look at this example:
 
@@ -177,7 +177,7 @@ public sealed class PersonController : Controller
 
 In this example, (if the admin prefix remains the default "Admin") you can reach the Index action at `~/Admin/Person` (or by the route name `Person`), because its own action-level attribute took precedence. You can reach Create at `~/Admin/Person/Create` (route name `PersonCreate`) and Edit for the person whose identifier string is "john-doe" at `~/Admin/Person/john-doe` (route name `PersonEdit`).
 
-## Recipe Configuration
+## Recipe configuration
 
 The admin settings can be configured using the `Settings` recipe step:
 

@@ -16,7 +16,7 @@ Widgets are content items of a specific category (stereotype) that can be render
 The Widgets module provides a `Widget` stereotype and some templates to render it.  
 Widgets are used by different modules that need to render specialized pieces of content like Layers or Forms.
 
-## Creating custom Widgets
+## Creating custom widgets
 
 Many types of Widgets can be created and the default recipes do create some custom ones like `Paragraph`, `Blockquote`, and `MediaWidget` that you can
 use as examples.

@@ -34,7 +34,7 @@ Starting with Orchard Core version 3, the module provides a unified user interfa
 * View provider-specific options
 * Configure which data types to index (for example, content types, if applicable)
 
-## Indexing Content Items
+## Indexing content items
 
 While the infrastructure is generic, the module includes built-in support for Orchard Core content items via the `Content` category.
 
@@ -46,7 +46,7 @@ When enabled, content item indexing uses the append-only task log to track chang
 
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
 
-## Indexing Other Data (Custom Sources)
+## Indexing other data (custom sources)
 
 The indexing system supports **custom data sources** out of the box. You can index data from:
 
@@ -80,7 +80,7 @@ If you need UI integration, you can:
 
 ## Recipe steps
 
-### Create Index Profile step
+### Create index profile step
 
 Index profile can be created during recipe execution using the `IndexProfile` step.
 
@@ -118,7 +118,7 @@ To index Orchard Core content items, use the built-in `Content` category. This e
 
 :::
 
-### Reset Index Profile Step
+### Reset index profile step
 
 Restarts the indexing process from the beginning to update current content items.
 
@@ -151,7 +151,7 @@ To reset all indices:
 }
 ```
 
-### rebuild Index Step
+### rebuild index step
 
 Rebuilds the indexing process from the beginning to update current content items.
 

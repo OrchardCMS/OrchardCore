@@ -8,20 +8,20 @@ features:
   OrchardCore.UrlRewriting: URL Rewriting
 ---
 
-# URL Rewriting
+# URL rewriting
 
 The URL Rewriting feature allows you to configure URL rewrites and redirects for incoming HTTP requests, significantly improving your site's SEO and user experience. This feature enables you to control how URLs are presented to both users and search engines.
 
 Once enabled, you can manage your rewrite rules by navigating to **Configuration** >> **URL Rewriting**. The order of these rules is crucial, as they are processed sequentially based on their position. The first listed rule is evaluated first for matches. To facilitate this, the UI provides a drag-and-drop feature for easy sorting of the rules.
 
-## Available Rule Sources
+## Available rule sources
 
-| Rule Type         | Description                                                                                                                                                         | Example                                                    |
+| Rule type         | Description                                                                                                                                                         | Example                                                    |
 |-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
 | **Redirect Rule** | The **Redirect Rule** is utilized to send users from one URL to another, which is particularly beneficial for maintaining SEO integrity when URLs change.           | Permanently redirect users from `/about-us` to `/about`.   |
 | **Rewrite Rule**  | The **Rewrite Rule** allows you to modify the incoming request URL without changing the URL displayed in the browser's address bar, aiding in content organization. | Change requests for media files from `/img/` to `/media/`. |
 
-## Creating Additional Rule Sources
+## Creating additional rule sources
 
 To add a new rule source, implement the `IUrlRewriteRuleSource` interface. This implementation will allow you to register a new rule source and provide a mechanism to configure these rules.
 
@@ -44,7 +44,7 @@ In this example, `CustomRuleSource` represents your implementation of `IUrlRewri
 
 The recipe will be accessible only if the OrchardCore.Recipes.Core feature is enabled.
 
-### Recipe for Creating and Updating Rules
+### Recipe for creating and updating rules
 
 The `UrlRewriting` step allows you to create or update URL rewrite rules easily. The example below illustrates how to create a rule that permanently redirects users from `/about-us` to `/about`, along with another rule that serves all media files using the `/img/` prefix instead of `/media/`.
 
@@ -78,9 +78,9 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 }
 ```
 
-## Explanation of the Rule Properties
+## Explanation of the rule properties
 
-### Redirect Rule Properties
+### Redirect rule properties
 
 - **Id**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
 - **Name**: A descriptive name for the rule (e.g., "Redirect about-us to about").
@@ -96,7 +96,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
   - **TemporaryRedirect**: (HTTP 307) Similar to 302 but ensures that the request method remains unchanged (e.g., a POST request remains a POST).
   - **PermanentRedirect**: (HTTP 308) Indicates that the resource has been permanently moved to a new URL.
 
-### Rewrite Rule Properties
+### Rewrite rule properties
 
 - **Id**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
 - **Name**: A descriptive name for the rule (e.g., "Serve media URLs from img").

@@ -16,7 +16,7 @@ The media library holds the files your site uses: pictures, PDFs, office documen
 | | |
 | --- | --- |
 | **Menu** | **Media → Library** |
-| **Permission** | *Manage Media* (see [Who can see and change which folders](#who-can-see-and-change-which-folders)) |
+| **Permission** | *Manage media* (see [Who can see and change which folders](#who-can-see-and-change-which-folders)) |
 | **Feature** | **Media** (`OrchardCore.Media`) |
 
 ## Find your way around the library
@@ -210,7 +210,7 @@ The attached editor uploads files from your computer directly into the content i
 2. Wait for the uploads to finish.
 3. Save or publish the content item.
 
-When you save, the files are stored in a folder of their own for this content item, under the `mediafields` folder of the library. You need the *Manage Attached Media Fields Folder* permission to use this editor.
+When you save, the files are stored in a folder of their own for this content item, under the `mediafields` folder of the library. You need the *Manage attached media fields folder* permission to use this editor.
 
 ## Insert media in text
 
@@ -226,16 +226,16 @@ These permissions control the media library. Each one includes the ones below it
 
 | Permission | What it allows |
 | --- | --- |
-| *Manage All Media Folders* | Everything in every folder, including other people's personal folders and attached uploads. |
-| *Manage Media For Others* | Work in the shared folders and in every user's personal folder. |
-| *Manage Own Media* | Work in the shared folders and in your own personal folder. |
-| *Manage Media* | Open **Media → Library** and work in the shared folders. |
-| *Manage Attached Media Fields Folder* | Upload with the attached editor of media fields (the `mediafields` folder). Includes *Manage Media*. |
+| *Manage all media folders* | Everything in every folder, including other people's personal folders and attached uploads. |
+| *Manage media for others* | Work in the shared folders and in every user's personal folder. |
+| *Manage own media* | Work in the shared folders and in your own personal folder. |
+| *Manage media* | Open **Media → Library** and work in the shared folders. |
+| *Manage attached media fields folder* | Upload with the attached editor of media fields (the `mediafields` folder). Includes *Manage media*. |
 | *Upload media file extensions requiring additional permission* | Upload restricted file types such as `.svg`, `.js` or `.css`. Marked security critical. |
 
-By default, Administrators have all of them, Editors have *Manage Media*, *Manage Own Media* and the restricted upload permission, and Authors and Contributors have *Manage Own Media*. Change this in [Roles](../users/roles.md).
+By default, Administrators have all of them, Editors have *Manage media*, *Manage own media* and the restricted upload permission, and Authors and Contributors have *Manage own media*. Change this in [Roles](../users/roles.md).
 
-**Personal folders.** Everyone with *Manage Own Media* gets a personal folder inside `_Users`, created the first time they open the library. It is named after their user ID, not their user name.
+**Personal folders.** Everyone with *Manage own media* gets a personal folder inside `_Users`, created the first time they open the library. It is named after their user ID, not their user name.
 
 ### Restrict who can see files (Secure Media)
 

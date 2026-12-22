@@ -3,11 +3,11 @@ features:
   OrchardCore.Email.Azure: Azure Communication Services Email
 ---
 
-# Azure Communication Services Email
+# Azure Communication Services email
 
 This module adds Email providers for sending emails through [Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/concepts/email/email-overview).
 
-## **Azure Communication Services** Provider Configuration
+## **Azure Communication Services** provider configuration
 
 Enabling this module will introduce a new tab labeled **Azure Communication Services** within the email settings, allowing you to configure the service. To access these settings, navigate to **Settings → Communication → Email** and click on the **Azure Communication Services** tab. The following are the available settings
 
@@ -16,7 +16,7 @@ Enabling this module will introduce a new tab labeled **Azure Communication Serv
 | `DefaultSender`    | The email of the sender. This will override the `DefaultSender` setting in [`OrchardCore.Email`](../Email/README.md). |
 | `ConnectionString` | The ACS connection string that will be used to deliver the email.                                                     |
 
-## **Default Azure Communication Services** Provider Configuration
+## **Default Azure Communication Services** provider configuration
 
 You may configure the Default Azure Email Service provider by the configuration provider using the following settings:
 
@@ -45,7 +45,7 @@ Configuration of the **Default Azure Communication Services** provider is not po
 
 `AzureEmailOptions` is populated from tenant site settings, so custom services that need to observe admin changes without reloading the tenant should inject `IOptionsMonitor<AzureEmailOptions>` instead of `IOptions<AzureEmailOptions>`. The module registers a signal-backed `IOptionsChangeTokenSource<AzureEmailOptions>`, and when the Azure email settings are updated Orchard Core invalidates the relevant option monitors after the YesSql session commits successfully, allowing running nodes to rebuild the provider options from the committed settings.
 
-## Recipe Configuration
+## Recipe configuration
 
 Azure email settings can be configured using the `Settings` recipe step:
 

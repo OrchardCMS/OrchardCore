@@ -481,7 +481,7 @@ The content management views use these literal trail names. Their children obtai
 | `ContentsCreate` | The content item creation form. |
 | `ContentsEdit` | The content item editing form. When the content type is listable, the trail includes that type between **Manage content** and the edit title. The type links to the local `returnUrl` when the edit request includes one, and otherwise to the content items list filtered to that type. A `returnUrl` that is not a local URL is ignored. |
 
-## Extending Navigation
+## Extending navigation
 
 Navigation can be extended, through code, by implementing `INavigationProvider` and registering it in the extending module (or theme) `Startup.cs` file.
 
@@ -516,11 +516,11 @@ public sealed class MainMenu : INavigationProvider
 }
 ```  
 
-### Implementing `INavigationProvider` to Add Menu Items
+### Implementing `INavigationProvider` to add menu items
 
 As mentioned about, you can implement the `INavigationProvider` interface to add menu items to any menu in your application. Below are specific implementations to guide you:
 
-| **Class Name**            | **Description**                                                                    |
+| **Class name**            | **Description**                                                                    |
 |---------------------------|------------------------------------------------------------------------------------|
 | `NamedNavigationProvider` | Inherit from this class to add menu items to a menu with a specific name.          |
 | `AdminNavigationProvider` | Inherit from this class to add menu items that will only appear in the admin menu. |
@@ -535,7 +535,7 @@ Examples of extending the admin navigation can be found in various OrchardCore m
 
 At this time, the Admin Menu is the only navigation with code dynamically adding items in the OrchardCore git repository. However, as the example above shows, the pattern can be used to control any named navigation.
 
-## Pager Code examples
+## Pager code examples
 
 ::::tabs
 

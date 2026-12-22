@@ -22,7 +22,7 @@ features:
 
 # OpenID
 
-## OpenID Connect Module
+## OpenID Connect module
 
 `OrchardCore.OpenId` provides robust OpenID Connect functionality, enabling Orchard Core to act as an OpenID Connect server and client. The following features are available:
 
@@ -32,15 +32,15 @@ features:
 - **OpenID Connect Authorization Server**
 - **OpenID Connect Client Integration**
 
-## Core OpenID Connect Services
+## Core OpenID Connect services
 
 This feature provides the essential services that underpin all other OpenID Connect features within Orchard Core. It includes fundamental components needed for secure communication, token handling, and user authentication.
 
-## OpenID Connect Management UI
+## OpenID Connect management UI
 
 Adds a management interface to the Orchard Core admin dashboard, enabling users to manage OpenID Connect applications, define and modify scopes, and configure application permissions through a user-friendly UI.
 
-## OpenID Connect Authorization Server
+## OpenID Connect authorization server
 
 Allows Orchard Core to function as an OpenID Connect authorization server, also referred to as an identity provider (IdP). This feature enables authentication and the issuance of tokens, conforming to OpenID Connect and OAuth 2.0 standards.
 
@@ -57,7 +57,7 @@ Supported flows include:
 - [Client Credentials Grant](https://tools.ietf.org/html/rfc6749)
 - [Resource Owner Password Grant](https://tools.ietf.org/html/rfc6749)
 
-## OpenID Connect Token Validation
+## OpenID Connect token validation
 
 This feature is responsible for validating tokens issued either by Orchard Core's own OpenID Connect authorization server or by other trusted servers. It supports JSON Web Tokens (JWT) and OpenID Connect discovery, ensuring secure and reliable token validation across distributed applications.
 
@@ -68,7 +68,7 @@ Configuration can be set through the _OpenID Connect_ settings menu in the admin
 Available settings are:
 
 - Token Format:
-  - Data Protection: this format - enabled by default - uses non-standard opaque tokens encrypted by the ASP.NET Core Data Protection stack.
+  - Data protection: this format - enabled by default - uses non-standard opaque tokens encrypted by the ASP.NET Core Data Protection stack.
   - Json Web Token: this format uses signed JWT standard tokens. The tokens are encrypted by default but access token encryption can be turned off
 to allow third-party resource servers to use the JWT tokens produced by the Orchard OpenID server.
 - Authority: Orchard URL used by Orchard to act as an identity server.
@@ -116,7 +116,7 @@ A sample of OpenID Connect Settings recipe step:
 }
 ```
 
-### OpenID Connect Client Integration Configuration
+### OpenID Connect client integration configuration
 
 OpenID Connect apps can be set through OpenID Connect Apps menu in the admin dashboard (through the Management Interface feature)
 and also through a recipe step.
@@ -166,7 +166,7 @@ A sample of OpenID Connect App recipe step:
 }
 ```
 
-### OpenID Connect Scopes Configuration
+### OpenID Connect scopes configuration
 
 Scopes can be set through OpenID Connect Scopes menu in the admin dashboard (through the Management Interface feature) and also through a recipe step.
 
@@ -192,7 +192,7 @@ A sample of OpenID Connect Scope recipe step:
     }
 ```
 
-### Configuring Certificates
+### Configuring certificates
 
 #### Windows / IIS
 
@@ -259,7 +259,7 @@ Import-PfxCertificate -FilePath C:\securelocation\connect.example.com.pfx cert:\
 - `WinHttpCertCfg.exe` (grants Full Control)
     1. For example: `winhttpcertcfg -g -c LOCAL_MACHINE\My -s connect.example.com -a AppPoolIdentityName` <https://msdn.microsoft.com/en-us/library/windows/desktop/aa384088(v=vs.85).aspx>
 
-### Use the Certificate in Azure
+### Use the certificate in Azure
 
 To use the certificate on an Azure hosted site.
 
@@ -269,7 +269,7 @@ To use the certificate on an Azure hosted site.
     - Value: [Thumbprint of the certificate]
 3. Select the certificate under `CurrentUser` > `My` certificate store.
 
-## Token Validation
+## Token validation
 
 - Validates tokens issued by the Orchard OpenID server
   - Configure the validation feature to transparently use the server configuration of another tenant, which has the authorization server feature enabled.
@@ -293,13 +293,13 @@ A sample of Token Validation Settings recipe step:
     }
 ```
 
-## OIDC Client
+## OIDC client
 
 Authenticates users from an external OpenID Connect identity provider.
 If the site allows to register new users, a local user is linked and the external login is linked.
 If an "email" claim is received, and a local user is found, then the external login is linked to that account, after authenticating.
 
-### OpenId Configuration
+### OpenID configuration
 
 Configuration can be set through the _OpenID Connect_ settings menu in the admin dashboard and also through a recipe step.
 

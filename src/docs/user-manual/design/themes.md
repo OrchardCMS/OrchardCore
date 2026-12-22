@@ -13,7 +13,7 @@ A theme decides how pages look: the layout, colors, fonts, header, footer and wh
 | | |
 | --- | --- |
 | **Menu** | **Design → Themes** |
-| **Permission** | *Apply a Theme* |
+| **Permission** | *Apply a theme* |
 | **Feature** | **Themes** (`OrchardCore.Themes`) |
 
 ## See the installed themes
@@ -127,7 +127,7 @@ To copy the schemes to another site, add the **Admin schemes** step to a deploym
 
 ## Customize a theme's look
 
-Apart from the schemes of the admin, themes don't have a settings screen for colors or fonts. To change how a page or part of a page looks without changing the theme's files, use [Templates](templates-and-placements.md). A new theme, or deeper changes, need a developer; see the Technical Manual.
+Apart from the schemes of the admin, themes don't have a settings screen for colors or fonts. To change how a page or part of a page looks without changing the theme's files, use [Templates](templates-and-placements.md). A new theme, or deeper changes, need a developer; see the technical manual.
 
 ## Video
 

@@ -11,7 +11,7 @@ features:
   OrchardCore.AdminDashboard: Admin Dashboard
 ---
 
-# Admin Dashboard
+# Admin dashboard
 
 The `OrchardCore.AdminDashboard` module lets you compose the landing page of the admin area (`/admin`) from widgets. Each widget is a regular content item, so it can be edited, secured, versioned and localized like any other content.
 
@@ -34,7 +34,7 @@ Admin widgets are created using content items and can be secured like any other 
 
 Adding the `DashboardPart` to the type is optional: the module attaches it automatically to every type whose stereotype is `DashboardWidget`. `DashboardPart` is what stores the position and size of the widget.
 
-### Creating a New Widget
+### Creating a new widget
 
 To create a new widget of the recently created content type, perform the following steps:
 
@@ -57,7 +57,7 @@ The module ships with a few widget types you can use out of the box:
 
 You can create your own widget types at any time by adding a content type with the `DashboardWidget` stereotype.
 
-### Widget Configuration
+### Widget configuration
 
 Each widget has the following customizable settings, stored on the `DashboardPart`:
 

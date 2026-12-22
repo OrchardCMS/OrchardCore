@@ -32,7 +32,7 @@ To alter the presentation of a particular HTTP status code, you can easily creat
 
 We utilize a template named `HttpError` to structure the default output of the undefined error.
 
-## Utilizing the Templates Feature for Customizing Error Pages
+## Utilizing the templates feature for customizing error pages
 
 You can utilize the [Templates](../Templates/README.md) feature to modify the appearance of your error pages.
 

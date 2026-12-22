@@ -1,4 +1,4 @@
-# Create a Liquid Widget
+# Create a Liquid widget
 
 A Widget is a reusable content type which can be used by multiple features, such as `Layers` and `Flows` to add widgets to your content.
 
@@ -18,7 +18,7 @@ You will add a Liquid Widget to the Content Type Definitions and create a templa
 
 - A working Orchard Core CMS website.
 
-## Create the Liquid Widget
+## Create the Liquid widget
 
 - Navigate to the Orchard Core CMS admin area <https://localhost:5001/admin>
 
@@ -38,7 +38,7 @@ Your Widget can now be used from within the `Layers` module, by navigating to **
 
 Read on to learn how to customize the template.
 
-## Create a Liquid Widget template
+## Create a Liquid widget template
 
 By default this widget will use the standard Widget template.
 

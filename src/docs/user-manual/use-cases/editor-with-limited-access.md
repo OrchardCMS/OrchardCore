@@ -26,7 +26,7 @@ When it's done:
 | You need | Where or who |
 | --- | --- |
 | The features **Roles** (`OrchardCore.Roles`), **Users** (`OrchardCore.Users`) and **Content Types** (`OrchardCore.ContentTypes`) | On by default with the built-in recipes |
-| The permissions *Manage Roles*, *Manage security settings and all users* (or *Assign any role to users*) and *Edit content types.* | The **Administrator** role has them |
+| The permissions *Manage roles*, *Manage security settings and all users* (or *Assign any role to users*) and *Edit content types.* | The **Administrator** role has them |
 
 ## Understand the two kinds of content permissions
 
@@ -62,12 +62,12 @@ A group for the type appears in the role editor. See [Content types](../content/
     | Group | Permission | Why |
     | --- | --- | --- |
     | **Admin** | *Access admin panel* | To open the admin at all. |
-    | **Page Content Type - Page** | *List Page content items* | To see pages in **Content → Content Items**. Without a list permission, the **Content Items** menu is hidden. |
+    | **Page Content Type - Page** | *List Page content items* | To see pages in **Content → Content items**. Without a list permission, the **Content Items** menu is hidden. |
     | **Page Content Type - Page** | *Edit Page for others* | To create pages and edit every page, not only their own. |
     | **Page Content Type - Page** | *Publish or unpublish Page for others* | To publish. Leave it out if someone else must approve; see [Set up content approval](content-approval.md). |
     | **Page Content Type - Page** | *Preview Page by others* | To use **Preview**. |
     | **Page Content Type - Page** | *Delete Page for others* | Only if they may delete pages. |
-    | **Media** | *Manage Own Media* | To upload images and choose them in pages. |
+    | **Media** | *Manage own media* | To upload images and choose them in pages. |
 
 7. Click **Save** at the bottom.
 
@@ -101,7 +101,7 @@ Instead of typing a password, you can click **Generate password**, then **Copy p
 7. Sign out.
 8. Close the private window.
 
-The admin menu shows **Content → Content Items** (with **New** offering **Page**) and **Media**. **Design**, **Access control**, **Settings** and **Tools** aren't there. On a Blog recipe site, the **Blog** and **Main Menu** links at the top still show: that custom admin menu sets no permission on them.
+The admin menu shows **Content → Content items** (with **New** offering **Page**) and **Media**. **Design**, **Access control**, **Settings** and **Tools** aren't there. On a Blog recipe site, the **Blog** and **Main Menu** links at the top still show: that custom admin menu sets no permission on them.
 
 Other content types may still be listed in the content items list, because every signed-in user also has the **Authenticated** role, which can view all content by default. They show no **Edit** button, and opening their editor by address gives *You do not have access to this resource.*
 

@@ -9,7 +9,7 @@ The Flows module provides methods to display content items directly within anoth
 
 A good example of this would be a page with an FAQ section in it. A FAQ content type might have a question and an answer field, and the content editor can add new FAQs directly when editing the page.
 
-## Empty Flows and Bags
+## Empty flows and bags
 
 Flows and Bags that do not contain any content items will be displayed with a different shape name. For empty Flows, the shape name is `FlowPart_Empty`; for empty Bags, it's `BagPart_Empty`.
 
@@ -71,11 +71,11 @@ For example, to hide the `FlowPart` editor row on a `LandingPage` content type:
 
 `FlowPart_Edit` only targets the inner editor shape. Use `ContentPart_Edit` when you need to hide or move the whole editor row, including its wrapper, label, and description.
 
-## Blocks Editor
+## Blocks editor
 
-The blocks editor provides an alternative editor for FlowPart and BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content Type Settings for Block Pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
+The blocks editor provides an alternative editor for FlowPart and BagPart that uses a modal-based content type picker instead of the standard dropdown menu. Content types displayed in the picker can be organised with categories and thumbnails. See [Content type settings for block pickers](../ContentTypes/README.md#content-type-settings-for-block-pickers) for configuration details.
 
-### Enabling the Blocks Editor
+### Enabling the blocks editor
 
 To enable the blocks editor for a FlowPart or BagPart, set the **Editor** option to `Blocks` in the content type definition.
 

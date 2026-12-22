@@ -23,7 +23,7 @@ To learn more about ASP.NET Core `IConfiguration` visit <https://docs.microsoft.
 
 Note that while this documentation page explains configuration happening in the root web app project on the example of `OrchardCore.Cms.Web.csproj` if you use Orchard from NuGet packages in your own web app then same is available in that web app project too.
 
-## Config Sources
+## Config sources
 
 Orchard Core supports a hierarchy of Configuration Sources
 
@@ -40,7 +40,7 @@ The `IShellConfiguration` patterns in the `appsettings.json` examples below will
 
 :::
 
-### `IShellConfiguration` in the `OrchardCore.Cms.Web.csproj` Startup Project
+### `IShellConfiguration` in the `OrchardCore.Cms.Web.csproj` startup project
 
 Orchard Core stores all Configuration data under the `OrchardCore` section in `appsettings.json` files:
 
@@ -66,7 +66,7 @@ Each Orchard Core module has its own configuration section under the `OrchardCor
 
 See the `appsettings.json` file for more examples.
 
-### Tenant Pre-configuration
+### Tenant pre-configuration
 
 To pre configure the setup values for a tenant before it has been created you can specify a section named for the tenant,
 with a `State` value of `Uninitialized`
@@ -86,7 +86,7 @@ with a `State` value of `Uninitialized`
 
 The preconfigured tenant will then appear in the `Tenants` list in the admin, and these values will be used when the tenant is setup.
 
-### Tenant Post-configuration
+### Tenant post-configuration
 
 To configure the values for a tenant after it has been created you can specify a section named for the tenant,
 without having to provide a state value.
@@ -129,9 +129,9 @@ Notes on the above configuration:
 
 This way, the app can be easily moved between environments (like a staging and production one) by configuring the corresponding database's settings in the given environment. Tenants' shell settings won't contain this information, all tenants will use the same, global configuration.
 
-A related topic is [Shells Configuration Providers](../Shells/README.md). See especially the section about Database Shells Configuration Provider, on how to keep all shell configuration in the database.
+A related topic is [Shells configuration providers](../Shells/README.md). See especially the section about Database Shells Configuration Provider, on how to keep all shell configuration in the database.
 
-### `IOptions` Configuration
+### `IOptions` configuration
 
 You can also configure `IOptions` from code in the web project's `Startup` class as explained in the [ASP.NET documentation](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options).
 
@@ -177,17 +177,17 @@ On the admin there will be no indication that this override happened, and the va
 
 :::
 
-### `ORCHARD_APP_DATA` Environment Variable
+### `ORCHARD_APP_DATA` environment variable
 
 The location of the `App_Data` folder can be configured by setting the `ORCHARD_APP_DATA` environment variable.
 Paths can be relative to the application path (./App_Data), absolute (/path/from/root), or fully qualified (D:\Path\To\App_Data).
 If the folder does not exist the application will attempt to create it.
 
-### `IShellConfiguration` in the Global Tenant Configuration `App_Data/appsettings.json`
+### `IShellConfiguration` in the global tenant configuration `App_Data/appsettings.json`
 
 These settings can also be located in an `App_Data/appsettings.json` folder (not created by default), and any settings specified there will override settings from the `Startup` Project.
 
-### `IShellConfiguration` in the Individual Tenants Folder
+### `IShellConfiguration` in the individual tenants folder
 
 These settings are mutable and written during the setup for the Tenant. For this reason reading from Environment Name is not supported.
 Additionally these `appsettings.json` files do not need the `OrchardCore` section
@@ -200,7 +200,7 @@ Additionally these `appsettings.json` files do not need the `OrchardCore` sectio
 }
 ```
 
-### `IShellConfiguration` via Environment Variables
+### `IShellConfiguration` via environment variables
 
 Environment variables are also translated into `IShellConfiguration`, for example
 
@@ -238,7 +238,7 @@ Configurations with the same key that are loaded later take precedence over thos
 
 :::
 
-### Configuration during Deployment
+### Configuration during deployment
 
 Azure App Settings are supported as Environment Variables on a Windows Environment, or a Linux Environment.
 
@@ -259,4 +259,4 @@ If building with the nightly dev builds from the preview package feed, the CI/CD
 
 The `IShellConfiguration` values stored in the `App_Data` folder, and individual tenants `appsettings.json` files, can also be stored in alternate locations.
 
-Refer to the [Shells Section](../Shells/README.md) for more details on this.
+Refer to the [Shells section](../Shells/README.md) for more details on this.

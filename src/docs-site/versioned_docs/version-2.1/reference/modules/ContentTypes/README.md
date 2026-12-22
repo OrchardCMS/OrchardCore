@@ -12,9 +12,9 @@ features:
   OrchardCore.ContentTypes: Content Types
 ---
 
-# Content Types
+# Content types
 
-## View Components
+## View components
 
 ### `SelectContentTypes`
 
@@ -63,7 +63,7 @@ public sealed class Migrations : DataMigration
 }
 ```
 
-### Creating a new Content Type
+### Creating a new content type
 
 The following example creates a new Content Type named `Product`.
 
@@ -71,7 +71,7 @@ The following example creates a new Content Type named `Product`.
 await _contentDefinitionManager.AlterTypeDefinitionAsync("Product");
 ```
 
-### Changing the metadata of a Content Type
+### Changing the metadata of a content type
 
 To change specific properties of the content type, an argument can be used to configure it:
 
@@ -88,7 +88,7 @@ await _contentDefinitionManager.AlterTypeDefinitionAsync("Product", type => type
 );
 ```
 
-### Adding Content Parts to a type
+### Adding content parts to a type
 
 The following example adds the `TitlePart` content part to the `Product` type.
 
@@ -113,7 +113,7 @@ await _contentDefinitionManager.AlterTypeDefinitionAsync("Product", type => type
 
 For a list of all the settings each type can use, please refer to their respective documentation pages.
 
-### Adding Content Fields to a part
+### Adding content fields to a part
 
 Fields can not be attached directly to a Content Type. To add fields to a content type, create a part with the same name as the type, and add fields to this part.
 
@@ -136,7 +136,7 @@ await _contentDefinitionManager.AlterPartDefinitionAsync("Product", part => part
 
 When added to a part, fields can also have custom settings which for instance will define how the editor will behave, or validation rules. Also refer to their respective documentation pages for a list of possible settings.
 
-### Consuming Content Parts and Fields from CSharp
+### Consuming content parts and fields from CSharp
 
 It's possible to get strongly typed versions of Content Parts and Fields from the above type definitions.
 

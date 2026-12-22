@@ -7,7 +7,7 @@ features:
 
 The module will ensure HTTPS is used when accessing the website. You can force HTTPS on all pages, choose how HSTS is applied, and configure the HTTPS port.
 
-## Recipe Configuration
+## Recipe configuration
 
 HTTPS settings can be configured using the `Settings` recipe step:
 

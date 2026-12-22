@@ -65,9 +65,9 @@ These are all the widgets the Forms feature adds. Each one is a widget, so you a
 
 Below the fields, the Form's own **Flow** holds the widgets of the form.
 
-### Input, Text Area and Select
+### Input, text area and select
 
-These three share a **Content** tab and a **Visibility Settings** tab.
+These three share a **Content** tab and a **Visibility settings** tab.
 
 | Field | What it does |
 | --- | --- |
@@ -94,7 +94,7 @@ The **Select** widget adds:
 | **Editor** | **Dropdown** (a drop-down list), **Checkbox** (several choices can be ticked) or **Radio** (one choice among buttons). |
 | **Options** | The choices. Click **Add an option**, then type the **Option text** (what visitors see) and the **Value** (what is sent). Drag options to reorder them, mark one with **Set as default** to preselect it, or remove one. **Edit data** shows the options as text, to paste a long list at once. |
 
-### Label, Button, Validation and Validation Summary
+### Label, button, validation and validation summary
 
 | Widget | Fields |
 | --- | --- |
@@ -108,7 +108,7 @@ The **Select** widget adds:
 
 This example puts a contact form with a name, an email address and a message on a page. To receive the answers, you also need the workflow described in [Handle what visitors send](#handle-what-visitors-send).
 
-1. Open **Content → Content Items**, and create or edit a **Page**.
+1. Open **Content → Content items**, and create or edit a **Page**.
 2. In its **Flow**, click the **+** button (**Add widget**) and choose **Form**.
 3. In the Form widget, give it a **Title** such as *Contact form*. Leave **Method** on **POST** and **Anti forgery token** checked. Leave **Action** empty for now.
 4. Inside the Form widget's own Flow, click **Add widget** and choose **Validation Summary**, so visitors see what's wrong if they forget a field.
@@ -129,9 +129,9 @@ The form widgets don't check required fields by themselves. A field is required 
 
 ## Show or hide a field depending on another
 
-On the **Visibility Settings** tab of an **Input**, **Text Area** or **Select**, you can show a field only when it matters, for example a *Company name* field only when *I am writing for* is set to *A company*. The rules run in the visitor's browser, as they fill in the form.
+On the **Visibility settings** tab of an **Input**, **Text Area** or **Select**, you can show a field only when it matters, for example a *Company name* field only when *I am writing for* is set to *A company*. The rules run in the visitor's browser, as they fill in the form.
 
-1. Edit the field to show or hide and open its **Visibility Settings** tab.
+1. Edit the field to show or hide and open its **Visibility settings** tab.
 2. Set **Action** to **Conditionally show** or **Conditionally hide**. (**Always visible** turns the rules off.)
 3. Click **New Group**, then **New Rule**.
 4. In the rule, pick the other field in **Select Field**, a comparison in **Select Operator**, and type the **Value** to compare with. Check **Case sensitive** if upper and lower case matter.

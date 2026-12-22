@@ -21,7 +21,7 @@ Enabling the `Email` feature will add a new settings page under **Settings → C
 | **Default Azure Communication Service**          | The Default Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md). |
 
 
-## Adding Custom Providers
+## Adding custom providers
 
 The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface and then proceed to register it using one of the following approaches:
 
@@ -65,7 +65,7 @@ If your provider options are built from site settings or other tenant data that 
 
 For example, Orchard Core now refreshes the Azure email provider in-place by invalidating `AzureEmailOptions`, `EmailProviderOptions`, and `EmailOptions`, and the built-in email modules register signal-backed change token sources for those options types so the standard `IOptionsMonitor<TOptions>` can rebuild them from committed tenant state.
 
-## Sending Email Messages
+## Sending email messages
 
 An Email message can be sent by injecting `IEmailService` and invoking the `SendAsync` method. For instance:
 
@@ -102,7 +102,7 @@ public class TestController
 }
 ```
 
-## Testing Provider
+## Testing provider
 
 After configuring a provider, you may test it by visiting **Tools → Testing → Email test**.
 
@@ -129,7 +129,7 @@ This video sends email, SMS and notifications from your own module.
 <!-- video:email-sms-in-code -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WFYZg9GzPcE" title="Send Email, SMS and Notifications From Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-## Recipe Configuration
+## Recipe configuration
 
 Email settings can be configured using the `Settings` recipe step:
 

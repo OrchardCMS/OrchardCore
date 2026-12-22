@@ -12,7 +12,7 @@ Shortcodes are small pieces of code wrapped into \[brackets\] that can add some 
 
 Shortcodes can be implemented by enabling the Shortcode Templates feature or through code.
 
-## Shortcode Templates
+## Shortcode templates
 
 Shortcode templates with [Liquid](../Liquid/README.md) are created through the **Design → Shortcodes** menu.
 
@@ -27,7 +27,7 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Return Shortcode` | The Shortcode value to return from the Shortcode picker when selected. Defaults to Name. |
 | `Content`          | The Liquid template for your Shortcode.                                                  |
 
-### Template Arguments
+### Template arguments
 
 | Parameter | Description                                                                          |
 |-----------|--------------------------------------------------------------------------------------|
@@ -35,7 +35,7 @@ Shortcode templates are designed to be able to override a code based Shortcode o
 | `Content` | The inner content provided by the user, if any.                                      |
 | `Context` | The context made available to the Shortcode from the caller, e.g. an `HtmlBodyPart`. |
 
-### Example Shortcode Templates
+### Example shortcode templates
 
 #### `[display_text]`
 
@@ -72,7 +72,7 @@ The `ContentItem` `Context` is only available when the caller, i.e. an `HtmlBody
 
 ## Shortcodes via code
 
-### Shortcode Delegate
+### Shortcode delegate
 
 Shortcodes can be registered in code via a `ShortcodeDelegate` using the `AddShortcode` extension method.
 
@@ -129,7 +129,7 @@ services.AddShortcode<ImageShortcodeProvider>("image", describe => {
 });
 ```
 
-## Available Shortcodes
+## Available shortcodes
 
 ### `[image]`
 
@@ -202,7 +202,7 @@ For example, if the current locale is `en-CA` and you specified this shortcode: 
 You can disable this behavior by passing `false` as the second argument of the shortcode.
 `[locale en false]English Text[/locale]` would render nothing if the current culture is not exactly `en`.
 
-## Rendering Shortcodes
+## Rendering shortcodes
 
 Shortcodes are automatically rendered when using a `Shape` produced by a display driver that supports Shortcodes.
 

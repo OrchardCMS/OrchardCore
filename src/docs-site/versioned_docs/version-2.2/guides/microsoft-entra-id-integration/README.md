@@ -20,7 +20,7 @@ Follow the guide to [create a new Orchard Core CMS website](../../guides/create-
 
 An Azure Account with Microsoft Entra ID configured.
 
-## Login to OrchardCore Admin and enable the required Features
+## Login to OrchardCore admin and enable the required features
 
 Navigate to <https://localhost:5001/Admin/Features> and enable the Microsoft Entra ID Authentication and the Users Registration features
 
@@ -28,7 +28,7 @@ Navigate to <https://localhost:5001/Admin/Features> and enable the Microsoft Ent
 
 ![The Features page filtered on "Registration", with the Enable button of Users Registration circled](assets/enable-users-registration.jpg)
 
-## Login to Azure Portal to configure the Directory
+## Login to Azure Portal to configure the directory
 
 Create the Orchard Core roles you want to manage/assign as Security Groups at [Azure Portal](https://portal.azure.com/#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade/AllGroups). Copy the Object Id's as you will need it later to make the mapping.
 

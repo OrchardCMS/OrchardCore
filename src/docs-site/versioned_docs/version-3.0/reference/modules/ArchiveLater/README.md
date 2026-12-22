@@ -8,7 +8,7 @@ features:
   OrchardCore.ArchiveLater: Archive Later
 ---
 
-# Archive Later
+# Archive later
 
 The `OrchardCore.ArchiveLater` module adds the ability to schedule a published content item to be unpublished (archived) automatically at a future date and time.
 
@@ -31,4 +31,4 @@ Archiving here means the item is **unpublished** — it is removed from the publ
 
 :::
 
-See also [Publish Later](../PublishLater/README.md) for scheduling the opposite operation.
+See also [Publish later](../PublishLater/README.md) for scheduling the opposite operation.

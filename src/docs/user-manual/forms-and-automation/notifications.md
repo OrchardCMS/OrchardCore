@@ -89,7 +89,7 @@ The notification center itself can't be turned off.
 1. Make sure email (or SMS) sending works: set up a provider in **Settings → Communication → Email** (or **SMS**) and try **Tools → Testing → Email test** (or **SMS test**). See [Email](../settings/email.md) and [SMS](../settings/sms.md).
 2. Open **Tools → Features** and enable **Email notifications** or **SMS notifications** (category **Notifications**). See [Features](../getting-started/features.md).
 
-From then on, each notification is also sent by the methods each person keeps checked. The email uses the notification's **Subject**, and its HTML body when **Use HTML Body when possible** is checked (otherwise the text body). The text message is the notification's text body.
+From then on, each notification is also sent by the methods each person keeps checked. The email uses the notification's **Subject**, and its HTML body when **Use HTML body when possible** is checked (otherwise the text body). The text message is the notification's text body.
 
 ## Send notifications from a workflow
 
@@ -110,7 +110,7 @@ Both have the same message fields:
 | **Type** | Optional. The kind of notification, used by the **Type** filter of the notification center and by people's preferences, such as `Approval`. 64 characters at most. |
 | **Text body** | The plain-text message, used for SMS and for email without HTML. Liquid is allowed. |
 | **HTML body** | The formatted message for email. Liquid is allowed. |
-| **Use HTML Body when possible** | Sends the HTML body by email when there is one. |
+| **Use HTML body when possible** | Sends the HTML body by email when there is one. |
 
 The task follows **Done** when it sent the notifications, **Failed** when it couldn't, and **Failed: no user found** when nobody matched (an unknown user name, or a content item without an enabled owner).
 

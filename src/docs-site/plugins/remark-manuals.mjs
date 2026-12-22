@@ -6,28 +6,28 @@ import {toString} from 'mdast-util-to-string';
 import {listPages, locate, splitPage, titleOf} from './docs-files.mjs';
 
 /**
- * Links the User Manual and the Technical Manual to each other.
+ * Links the user manual and the technical manual to each other.
  *
- * Every User Manual page lists the Technical Manual pages it relates to in its front matter:
+ * Every user manual page lists the technical manual pages it relates to in its front matter:
  *
  *     technical_manual:
  *       - reference/modules/Users/README.md
  *
  * From that list, the plugin:
  *
- * - appends a "For developers and IT" box to the User Manual page, linking to those Technical Manual pages;
- * - adds a box to each of those Technical Manual pages, after its first paragraph, linking back to every User Manual page
- *   that lists it. A User Manual page opts out of these back-links with `backlink: false`; section landing pages and
+ * - appends a "For developers and IT" box to the user manual page, linking to those technical manual pages;
+ * - adds a box to each of those technical manual pages, after its first paragraph, linking back to every user manual page
+ *   that lists it. A user manual page opts out of these back-links with `backlink: false`; section landing pages and
  *   general pages always do;
- * - adds a "Missing a menu or a button?" line under the Menu / Permission / Feature table of User Manual pages.
+ * - adds a "Missing a menu or a button?" line under the Menu / Permission / Feature table of user manual pages.
  *
- * The links are only written once, in the User Manual front matter, so the two manuals never drift apart.
+ * The links are only written once, in the user manual front matter, so the two manuals never drift apart.
  */
 
 const USER_MANUAL = 'user-manual/';
 const ROLES_PAGE = 'user-manual/getting-started/roles-and-permissions.md';
 
-// General User Manual pages that would only add noise as back-links on technical pages.
+// General user manual pages that would only add noise as back-links on technical pages.
 const NO_BACKLINK = new Set([
   'user-manual/index.md',
   'user-manual/glossary.md',
@@ -37,7 +37,7 @@ const NO_BACKLINK = new Set([
   'user-manual/getting-started/features.md',
 ]);
 
-// Technical Manual page kinds, by path prefix, shown next to each link.
+// Technical manual page kinds, by path prefix, shown next to each link.
 const KINDS = [
   ['reference/modules/', 'module reference'],
   ['reference/', 'reference'],
@@ -124,7 +124,7 @@ export default function remarkManuals() {
           box(
             'info',
             'For developers and IT',
-            paragraph(text('The Technical Manual explains how to install, configure and extend what this page describes:')),
+            paragraph(text('The technical manual explains how to install, configure and extend what this page describes:')),
             {
               type: 'list',
               ordered: false,
@@ -156,7 +156,7 @@ export default function remarkManuals() {
     const node = box(
       'tip',
       'Using this from the admin screens?',
-      paragraph(text('The User Manual explains it step by step, without code: '), ...links, text('.')),
+      paragraph(text('The user manual explains it step by step, without code: '), ...links, text('.')),
     );
 
     // Keep the page heading and its first paragraph first.

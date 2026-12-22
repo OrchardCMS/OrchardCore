@@ -171,7 +171,7 @@ The site shows *The password has been changed successfully.* If the new password
 
 ## Change your email address
 
-The user menu shows **Change Email** when the administrator allows it and the **Users Change Email** feature (`OrchardCore.Users.ChangeEmail`) is on.
+The user menu shows **Change email** when the administrator allows it and the **Users Change Email** feature (`OrchardCore.Users.ChangeEmail`) is on.
 
 1. Open the user menu.
 2. Click **Change email**.

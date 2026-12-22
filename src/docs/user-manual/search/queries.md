@@ -14,13 +14,13 @@ A query is a saved question to the site's data, such as "the three latest blog p
 
 | | |
 | --- | --- |
-| **Menu** | **Search → Queries → All queries**; **Search → Queries → Run SQL Query**; **Search → Queries → Run Lucene Query**; **Search → Queries → Run Elasticsearch Query** |
-| **Permission** | *Manage queries* for **All queries**. *Manage SQL Queries* for SQL queries and **Run SQL Query**. *Manage Lucene Indexes* for **Run Lucene Query**. *Manage Elasticsearch Indexes* for **Run Elasticsearch Query**. Administrators and Editors have *Manage queries* and *Manage SQL Queries* by default. |
+| **Menu** | **Search → Queries → All queries**; **Search → Queries → Run SQL query**; **Search → Queries → Run Lucene query**; **Search → Queries → Run Elasticsearch query** |
+| **Permission** | *Manage queries* for **All queries**. *Manage SQL queries* for SQL queries and **Run SQL query**. *Manage Lucene indexes* for **Run Lucene query**. *Manage Elasticsearch indexes* for **Run Elasticsearch query**. Administrators and Editors have *Manage queries* and *Manage SQL queries* by default. |
 | **Feature** | **Queries** (`OrchardCore.Queries`), plus **SQL Queries** (`OrchardCore.Queries.Sql`), **Lucene** (`OrchardCore.Lucene`) or **Elasticsearch** (`OrchardCore.Elasticsearch`) for each kind of query |
 
 :::warning[SQL queries can read everything]
 
-A SQL query can read any table of the site's database. *Manage SQL Queries* is marked as a security-critical permission: give it only to people you trust with all the site's data.
+A SQL query can read any table of the site's database. *Manage SQL queries* is marked as a security-critical permission: give it only to people you trust with all the site's data.
 
 :::
 
@@ -53,7 +53,7 @@ Every query has these fields:
 | Field | What it does |
 | --- | --- |
 | **Name** | Required. The technical name templates and the API use to run the query, for example `RecentBlogPosts`. Use letters, digits and no spaces: a name with other characters shows *Name contains illegal characters*. It must be unique. |
-| **Schema** | Optional. Describes the results for the GraphQL API, as JSON. Leave it empty unless a developer gives you one. **See documentation** opens the Technical Manual. |
+| **Schema** | Optional. Describes the results for the GraphQL API, as JSON. Leave it empty unless a developer gives you one. **See documentation** opens the technical manual. |
 
 ### SQL query
 
@@ -68,7 +68,7 @@ For example, the **Blog** recipe adds a **RecentBlogPosts** query with **Return 
 SELECT DocumentId FROM ContentItemIndex WHERE ContentType='BlogPost' ORDER BY CreatedUtc DESC LIMIT @limit:3
 ```
 
-`@limit:3` is a parameter: whoever runs the query can pass a `limit` value, and `3` is used when they don't. The tables you can query are listed in the Technical Manual.
+`@limit:3` is a parameter: whoever runs the query can pass a `limit` value, and `3` is used when they don't. The tables you can query are listed in the technical manual.
 
 :::warning[Never put visitor input in the query text]
 
@@ -91,22 +91,22 @@ SQL queries are Liquid templates. The editor reminds you not to use Liquid outpu
 
 ## Try a SQL query
 
-**Run SQL Query** lets you try a SQL query on the live database before you save it.
+**Run SQL query** lets you try a SQL query on the live database before you save it.
 
 ![The Run SQL Query screen](images/run-sql-query.webp)
 
-1. Open **Search → Queries → Run SQL Query**.
+1. Open **Search → Queries → Run SQL query**.
 2. Type the query in **Template**. To start from an example, click the **click here** link in the hint, which fills in a query for all content items.
 3. If the query has parameters, type their values in **Parameters** as JSON, for example `{"limit": 5}`.
 4. Click **Query**.
 
-The screen shows the **Final SQL Query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
+The screen shows the **Final SQL query**, the query as the database runs it with the table prefix and the database's own syntax, the time it took (*Query executed in ... ms*) and the rows it returned. Click **Create** to save the query as a new SQL query. If the query has a mistake, the error is shown on the screen instead of results.
 
 ## Try a Lucene or Elasticsearch query
 
 ![The Run Lucene Query screen](images/run-lucene-query.webp)
 
-1. Open **Search → Queries → Run Lucene Query** or **Run Elasticsearch Query**. You can also choose **Query index** in an index's **Actions** menu in **Search → Indexes**.
+1. Open **Search → Queries → Run Lucene query** or **Run Elasticsearch query**. You can also choose **Query index** in an index's **Actions** menu in **Search → Indexes**.
 2. Pick the **Index**.
 3. Type the **Query**. The **Match All query** link in the hint fills in a query that returns every document of the index.
 4. Type values for any parameters in **Parameters**, as JSON.
@@ -120,10 +120,10 @@ Developers and template designers run saved queries by name from Liquid and Razo
 
 To let an application or a role run queries through the API, give the role one of these permissions in **Access control → Roles**, see [Roles](../users/roles.md):
 
-- *Execute Api - All queries* for every query.
+- *Execute API - all queries* for every query.
 - *Execute Api - Name*, where *Name* is the name of the query. There is one for each query.
 
-Roles with *Query Lucene Api* or *Query Elasticsearch Api* can also send searches to the Lucene or Elasticsearch API. Editors have these two by default.
+Roles with *Query Lucene API* or *Query Elasticsearch API* can also send searches to the Lucene or Elasticsearch API. Editors have these two by default.
 
 ## Copy queries to another site
 

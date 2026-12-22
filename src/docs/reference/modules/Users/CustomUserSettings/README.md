@@ -3,11 +3,11 @@ features:
   OrchardCore.Users.CustomUserSettings: Custom User Settings
 ---
 
-# Custom Users Settings
+# Custom users settings
 
 Custom Users Settings allow a site administrator to create a customized set of properties for a given user.  
 
-## Creating Custom User Settings
+## Creating custom user settings
 
 Custom User Settings are organized in sections, each section is represented by a Content Type with the `CustomUserSettings` stereotype. 
 
@@ -54,7 +54,7 @@ To adjust the placement, for example, to move the setting out of the tab, use th
 }
 ```
 
-## User Section Display Driver
+## User section display driver
 
 You may also extend the `User` properties by implementing a `SectionDisplayDriver<User, UserProfile>` where `User` is the type of entity to be edited,
 and `UserProfile` is the property to extend the `User` entity with.

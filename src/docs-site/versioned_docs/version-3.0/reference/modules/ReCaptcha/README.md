@@ -53,7 +53,7 @@ If you have a requirement to display the captcha in a specific language, you can
 If you have requirements that you have to protect against robots using another method than IP address,
 you can create your own implementation of the IDetectRobots interface and it will join the robot detectors.
 
-## Using with a form post with Content-Type = "application/json" from a javascript framework
+## Using with a form post with Content-Type = "application/json" from a JavaScript framework
 
 The ReCaptcha API uses the data-callback attribute to return the token generated when validating the ReCaptcha widget. This allows posting that token from an Angular or Vue.js form post. If you want to validate the ReCaptcha from the Workflow task, you will need to pass the token in the header of your request as "g-recaptcha-response".
 
@@ -83,7 +83,7 @@ Display for a reCaptcha challenge if the service is configured.
 
 ::::
 
-## Recipe Configuration
+## Recipe configuration
 
 reCAPTCHA settings can be configured using the `Settings` recipe step:
 
@@ -108,7 +108,7 @@ reCAPTCHA settings can be configured using the `Settings` recipe step:
 | `ReCaptchaScriptUri` | String | The URI for the reCAPTCHA JavaScript script. |
 | `ReCaptchaApiUri`    | String | The URI for the reCAPTCHA verification API.  |
 
-## ReCaptcha Settings Configuration
+## ReCaptcha settings configuration
 
 The `OrchardCore.ReCaptcha` module allows the user to use configuration values to override the settings configured from the admin area by calling the `ConfigureReCaptchaSettings()` extension method on `OrchardCoreBuilder` when initializing the app.
 

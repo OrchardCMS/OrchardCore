@@ -9,7 +9,7 @@ features:
   OrchardCore.ContentPreview: Content Preview
 ---
 
-# Content Preview
+# Content preview
 
 Content preview allows you to display the result that will be rendered on the frontend in a separate window, while you are editing a content item in the admin.
 
@@ -17,7 +17,7 @@ A `Preview` button is available in the action buttons when you create or edit a 
 
 ## CREDITS
 
-### JavaScript Cookie
+### JavaScript cookie
 
 <https://github.com/js-cookie/js-cookie>
 

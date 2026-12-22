@@ -6,7 +6,7 @@ page_authors:
   - "Zoltán Lehóczky"
 ---
 
-# Installing Localization Files
+# Installing localization files
 
 In this guide you will download and install community managed localization files to localize the Admin of Orchard Core CMS.
 

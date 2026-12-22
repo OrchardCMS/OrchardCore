@@ -1,4 +1,4 @@
-# Integrate Facebook Social Plugins
+# Integrate Facebook social plugins
 
 In order to integrate Social plugins from Facebook, you must enable and configure The `OrchardCore.Facebook.Widgets` module. You can learn more about [here](../../reference/modules/Facebook/README.md)
 
@@ -10,7 +10,7 @@ You will build a Blog and give the ability to your readers to share quotes using
 
 Follow the guide to [create a new Orchard Core CMS website](../../guides/create-cms-application/README.md)
 
-## Login to admin and enable Facebook Social Plugins Widgets Feature
+## Login to admin and enable Facebook social plugins widgets feature
 
 Navigate to <https://localhost:5001/admin> and enable the Facebook Social Plugins Widgets.
 
@@ -20,7 +20,7 @@ Create a new application at <https://developers.facebook.com/apps/> and copy the
 
 ![The Meta App settings, with the Application Identifier and Secret Key fields.](images/meta-app-settings.webp)
 
-## Add the Facebook Quote widget to Footer Layer
+## Add the Facebook quote widget to footer layer
 
 Navigate to <https://localhost:5001/OrchardCore.Layers/Admin/Index>. At the Footer Zone Press Add widget and Select `Facebook Quote` from the list.
 

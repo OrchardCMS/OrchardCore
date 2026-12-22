@@ -12,9 +12,9 @@ packages:
   - OrchardCore.Data.YesSql.Abstractions
 ---
 
-# Data Migrations
+# Data migrations
 
-## Configuring Data Migration
+## Configuring data migration
 
 Data Migration classes can be used to alter the content type definitions (like by adding new __types__, or configuring their __parts__ and __fields__),
 initializing recipes or creating indices.
@@ -104,8 +104,8 @@ public sealed class Migrations : DataMigration
 
 Please refer to separate sections for more details on data migrations:
 
-- [Data Migration of Content Types](../ContentTypes/README.md#migrations)
-- [Data Migration of Recipes](../Recipes/README.md#recipe-migrations)
+- [Data migration of content types](../ContentTypes/README.md#migrations)
+- [Data migration of recipes](../Recipes/README.md#recipe-migrations)
 
 ## Videos
 

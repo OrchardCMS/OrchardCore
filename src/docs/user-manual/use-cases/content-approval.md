@@ -34,7 +34,7 @@ When it's done:
 | --- | --- |
 | The features **Contents** and **Roles** (always on with the built-in recipes) | |
 | For notifications: **Workflows** (`OrchardCore.Workflows`) and **Notifications** (`OrchardCore.Notifications`). **Email Notifications** (`OrchardCore.Notifications.Email`) also sends them by email, once email is set up. | An administrator, in **Tools → Features** |
-| The permissions *Manage Roles*, *Manage security settings and all users* and, for the workflow, *Manage workflows* | The **Administrator** role has them |
+| The permissions *Manage roles*, *Manage security settings and all users* and, for the workflow, *Manage workflows* | The **Administrator** role has them |
 | Content types that are **Draftable**. **Page**, **Article** and **Blog Post** in the Blog recipe are. | See [Content types](../content/content-types.md) |
 
 :::warning[Draftable matters]
@@ -53,7 +53,7 @@ Orchard Core comes with roles that fit this process:
 | **Author** | Edit, preview, clone, delete and **publish** their own content | Publishes their own content without review: don't use it for writers who need review. |
 | **Editor** | Edit, preview, clone, delete, list and **publish** everyone's content | Reviews and publishes. |
 
-The **Contributor** role lacks one permission writers need: it can't list content, so the **Content → Content Items** menu is hidden from them. Add it:
+The **Contributor** role lacks one permission writers need: it can't list content, so the **Content → Content items** menu is hidden from them. Add it:
 
 1. Open **Access control → Roles**.
 2. Click **Edit** on **Contributor**.
@@ -74,7 +74,7 @@ Give reviewers the **Editor** role the same way. To limit reviewers or writers t
 
 ## How a contributor submits content
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. Click **New**.
 3. Choose a content type, such as **Article**.
 4. Write the content.
@@ -83,7 +83,7 @@ Give reviewers the **Editor** role the same way. To limit reviewers or writers t
 
 There's no **Publish** button for them. To change the item later:
 
-1. In **Content → Content Items**, choose **Owned by me** in the filter to find their own items.
+1. In **Content → Content items**, choose **Owned by me** in the filter to find their own items.
 2. Open the item from the list.
 3. Edit it.
 4. Click **Save draft** again.
@@ -92,7 +92,7 @@ A contributor can also edit their own published items, but their changes stay in
 
 ## How an editor reviews and publishes
 
-1. Open **Content → Content Items**.
+1. Open **Content → Content items**.
 2. In the search box's drop-down, choose **Only draft items**.
 3. Click **Edit** on an item.
 4. Click **Preview** to see it as visitors will.
@@ -123,7 +123,7 @@ A workflow can send reviewers a notification each time someone saves a draft.
 10. Check the **Issues** tab.
 11. Click **Publish**.
 
-**Content Save Draft Event** is the **Start** activity. The **URL** makes the notification open the item's editor. Reviewers see the notification in the bell icon of the admin's top bar and in the **Notification Center**. With **Email Notifications** on and email set up, people who chose email in their **Notification methods** get it by email too. See [Notifications](../forms-and-automation/notifications.md) and [Workflows](../forms-and-automation/workflows.md).
+**Content Save Draft Event** is the **Start** activity. The **URL** makes the notification open the item's editor. Reviewers see the notification in the bell icon of the admin's top bar and in the **Notification center**. With **Email Notifications** on and email set up, people who chose email in their **Notification methods** get it by email too. See [Notifications](../forms-and-automation/notifications.md) and [Workflows](../forms-and-automation/workflows.md).
 
 :::tip[Every draft, or only new items?]
 
@@ -139,7 +139,7 @@ A workflow can send reviewers a notification each time someone saves a draft.
 4. Click **Save draft**.
 5. Sign in as a reviewer (in another browser, or after signing out). The bell icon shows the notification.
 6. Click the notification to open the draft.
-7. In **Content → Content Items**, choose **Only draft items**: the article is listed.
+7. In **Content → Content items**, choose **Only draft items**: the article is listed.
 8. Click **Publish**.
 9. Check the article on the site.
 

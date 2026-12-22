@@ -100,7 +100,7 @@ Your installation can contain more recipes, added by developers or by other modu
 
 ## Set up a site without the setup screen
 
-Your IT team can set up sites automatically from configuration with the **Auto Setup** feature (`OrchardCore.AutoSetup`), without anyone filling in the setup screen. They choose the site name, recipe, database and super user in the configuration. See the Technical Manual.
+Your IT team can set up sites automatically from configuration with the **Auto Setup** feature (`OrchardCore.AutoSetup`), without anyone filling in the setup screen. They choose the site name, recipe, database and super user in the configuration. See the technical manual.
 
 ## Videos
 

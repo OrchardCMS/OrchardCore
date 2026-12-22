@@ -8,7 +8,7 @@ page_authors:
   - "Dean Marcussen"
 ---
 
-# Starter Recipes and Themes included with Orchard Core
+# Starter recipes and themes included with Orchard Core
 
 Orchard Core is available for use via two different NuGet meta packages.
 
@@ -44,7 +44,7 @@ Orchard Core Display Management techniques to render content.
 
 ## OrchardCore.Application.Cms.Core.Targets
 
-### Blank Recipe
+### Blank recipe
 
 The Blank recipe enables content management features, but does not set a current theme.
 You can use this recipe when starting Orchard Core in Decoupled Mode,
@@ -53,17 +53,17 @@ or when building your own theme.
 Alternatively you can start with another recipe,
 and change the active theme after setup.
 
-#### Blank Recipe Contents
+#### Blank recipe contents
 
 - Content management features
 - Activates `TheAdmin` theme
 
-### Headless Recipe
+### Headless recipe
 
 The Headless recipe is intended to get you started when using Orchard Core
 as an API, and Content Management System, with Administrator access to the host.
 
-#### Headless Recipe Contents
+#### Headless recipe contents
 
 - Content management features
 - Secure GraphQL API support
@@ -77,20 +77,20 @@ it suits your requirements.
 
 :::
 
-## Headless Recipe Video
+## Headless recipe video
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/dbABI1wECPg" title="Headless recipe - Orchard Core Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## OrchardCore.Application.Cms.Targets
 
-### TheBlogTheme and Blog Recipe
+### TheBlogTheme and blog recipe
 
 The Blog recipe sets up a range of content types, and widgets, the initial content,
 and sets the current theme to the TheBlogTheme.
 
 TheBlogTheme is based on the [Start Bootstrap Clean Blog Theme](https://startbootstrap.com/themes/clean-blog/)
 
-#### Blog Recipe Contents
+#### Blog recipe contents
 
 - Content management features
 - Blog related Content Types, and Widgets
@@ -98,37 +98,37 @@ TheBlogTheme is based on the [Start Bootstrap Clean Blog Theme](https://startboo
 - Liquid templates, in the TheBlogTheme source code
 - Bootstrap
 
-### Blog - Lucene Query Recipe
+### Blog - Lucene query recipe
 
 The Lucene Query recipe is an optional recipe in the TheBlogTheme.
 This recipe runs the Blog Lucene Search recipe and as an example,
 the recipe replaces the RecentBlogPosts SQL query with a Lucene query.
 
-#### Blog Lucene Query Recipe Contents
+#### Blog Lucene query recipe contents
 
 - Runs the Blog Lucene Search recipe
 - Replace RecentBlogPosts SQL query with Lucene
 
-### Blog - Lucene Search Recipe
+### Blog - Lucene search recipe
 
 The Lucene Search recipe is an optional recipe in the TheBlogTheme.
 This recipe enables the Lucene feature and creates Search setting, Lucene indices and permissions.
 
-#### Blog Lucene Search Recipe Contents
+#### Blog Lucene search recipe contents
 
 - Enables Lucene feature
 - Setup Lucene indices
 - Create the search settings
 - Search index permission
 
-### TheAgencyTheme and Agency Recipe
+### TheAgencyTheme and agency recipe
 
 The Agency recipe sets up a range of content types, and widgets, the initial content,
 and sets the current theme to TheAgencyTheme.
 
 TheAgencyTheme is based on the [Start Bootstrap Agency Theme](https://startbootstrap.com/themes/agency/)
 
-#### Agency Recipe Contents
+#### Agency recipe contents
 
 - Content management features
 - Agency related Content types, and widgets
@@ -136,14 +136,14 @@ TheAgencyTheme is based on the [Start Bootstrap Agency Theme](https://startboots
 - Liquid templates, in TheAgencyTheme source code, and Templates feature
 - Bootstrap
 
-### ComingSoon Recipe and TheComingSoonTheme
+### ComingSoon recipe and TheComingSoonTheme
 
 This recipe sets up a range of Content Types, and Widgets, and the initial content of TheComingSoonTheme.
 It also includes Email, Recaptcha, Forms, Workflows and User Registration Forms.
 
 TheComingSoon theme is based on the [Start Bootstrap Coming Soon Theme](https://startbootstrap.com/themes/coming-soon/)
 
-#### ComingSoon Recipe Contents
+#### ComingSoon recipe contents
 
 - Content management features
 - A Coming Soon landing page, using the the `FlowPart`, and form `Widgets`
@@ -151,14 +151,14 @@ TheComingSoon theme is based on the [Start Bootstrap Coming Soon Theme](https://
 - Liquid content templates stored in the database with the Templates features
 - Bootstrap
 
-### SaaS Recipe with TheTheme
+### SaaS recipe with TheTheme
 
 The Saas recipe includes a Software as a Service multi tenancy configuration.
 
 It configures the site to use TheTheme, and you are then able to create Tenants
 using any of the other recipes.
 
-#### Saas Recipe Contents
+#### SaaS recipe contents
 
 - Multi-tenancy feature
 - Razor home page and Layout with bootstrap and jQuery

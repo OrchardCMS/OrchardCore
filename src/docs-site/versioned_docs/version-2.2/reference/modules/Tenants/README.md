@@ -22,7 +22,7 @@ features:
 
 The `Tenants` module allows to manage tenants from the admin.
 
-## Static File Provider Feature
+## Static file provider feature
 
 This feature registers a file provider for each tenant in order to serve custom files per tenant, even if they have the same names.
 
@@ -31,7 +31,7 @@ Once enabled on a tenant, a folder `wwwroot` is created in the `App_Data\Sites\[
 Any static file that is placed in the content root folder of the website will be served
 first.
 
-## robots.txt for Tenants
+## robots.txt for tenants
 
 Static File Provider allows you to setup `robots.txt` per tenant.
 To create `robots.txt` for each tenant, Place `robots.txt` under `App_Data\Sites\[Tenant]\wwwroot` folder
@@ -42,7 +42,7 @@ E.g.
 
 `App_Data\Sites\Tenant2\wwwroot\robots.txt`
 
-## Feature Profiles
+## Feature profiles
 
 This feature allows the `Default` tenant to create Feature Profiles which can restrict the features available to a tenant with Feature Rules.
 
@@ -53,7 +53,7 @@ This feature allows the `Default` tenant to create Feature Profiles which can re
 3. Select _Add Feature Profile_.
 4. Add a _Name_ and a set of _Rules_.
 
-#### Rule Configuration
+#### Rule configuration
 
 Rules are a JSON array of Rule Expressions.
 
@@ -97,7 +97,7 @@ In this example we exclude all Features starting with `MyModules.Custom.`, and t
 
 Rules are processed in the order they are supplied, so reversing the order of the above will cause the last rule, i.e. the `Exclude` rule to be applied, negating the `Include` rule.
 
-#### Defining Feature Profiles in Recipes
+#### Defining feature profiles in recipes
 
 By using the `FeatureProfiles` recipe step, you can define profiles from recipes as well (don't forget to also enable the `OrchardCore.Tenants.FeatureProfiles` feature in the recipe too):
 
@@ -144,9 +144,9 @@ The _Feature Profile_ drop down will only be available if at least one Feature P
 
 A feature profile can also be set when creating a tenant via the web API.
 
-If you're using [Auto Setup](../AutoSetup/README.md), you can specify the `FeatureProfile` property for tenants as well; see the Auto Setup documentation for more information.
+If you're using [Auto setup](../AutoSetup/README.md), you can specify the `FeatureProfile` property for tenants as well; see the Auto Setup documentation for more information.
 
-## Tenant Removal
+## Tenant removal
 
 Allows removing a tenant if it is not yet set up or is in the disabled state. By default, this feature is not allowed.
 

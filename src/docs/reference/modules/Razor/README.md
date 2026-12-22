@@ -1,4 +1,4 @@
-# Razor Helpers
+# Razor helpers
 
 Many extensions methods are available in Razor with `@Orchard`.
 

@@ -20,13 +20,13 @@ Orchard Core consists of two different targets:
 
 It’s important to note the differences between the framework and the CMS. Some developers who want to develop SaaS applications will only be interested in the modular framework. Others who want to build administrable websites will focus on the CMS and build modules to enhance their sites or the whole ecosystem.
 
-## Building Software as a Service (SaaS) solutions with the Orchard Core Framework
+## Building software as a service (SaaS) solutions with the Orchard Core Framework
 
 It’s very important to understand the Orchard Core Framework is distributed independently from the CMS on nuget.org. We’ve made some sample applications on <https://github.com/OrchardCMS/OrchardCore.Samples> that will guide you on how to build **modular** and **multi-tenant** applications using just Orchard Core Framework without any of the CMS specific features.
 
 One of our goals is to enable community-based ecosystems of hosted applications which can be extended with modules, like e-commerce systems, blog engines and more. The Orchard Core Framework enables a modular environment that allows different teams to work on separate parts of an application and make components reusable across projects.
 
-## Building Website with Orchard Core CMS
+## Building website with Orchard Core CMS
 
 Orchard Core CMS is a complete rewrite of Orchard CMS on ASP.NET Core. It’s not just a port as we wanted to improve the performance drastically and align as close as possible to the development models of ASP.NET Core.
 
@@ -55,7 +55,7 @@ Orchard Core CMS is a complete rewrite of Orchard CMS on ASP.NET Core. It’s no
 
 :::tip
 
-Check out [the Reference of Built-in Modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
+Check out [the reference of built-in modules](reference/README.md) to see what kind of features Orchard Core provides built-in.
 
 :::
 
@@ -73,7 +73,7 @@ Orchard Core CMS supports all major site building strategies:
 
 The latest released version of Orchard Core is `2.1.9`. The release notes can be found under [Releases](releases/2.1.9.md).
 
-## Getting Started
+## Getting started
 
 - See [our getting started guide](getting-started/README.md) or [test drive Orchard Core](getting-started/test-drive-orchard-core.md).
 - Watch the [ASP.NET Community Standup video where Orchard Core was demonstrated](https://www.youtube.com/watch?v=HeDjv3blBjQ&t=2246s&list=PL1rZQsJPBU2StolNg0aqvQswETPcYnNKL&index=24).

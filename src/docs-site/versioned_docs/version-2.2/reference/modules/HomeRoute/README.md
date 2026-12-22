@@ -8,6 +8,6 @@ features:
   OrchardCore.HomeRoute: Home Route
 ---
 
-# Home Route
+# Home route
 
 Provides a way to set the route corresponding to the homepage (i.e. the URL "/") of the site. This module allows e.g. for content items to be promoted to the homepage.

@@ -22,7 +22,7 @@ Click on "Add Index" button.
 
 Options that are available on a `Lucene` Index:
 
-The *Index Name* is used for identifying your index.  
+The *Index name* is used for identifying your index.  
 It will create a folder in `/App_Data/Sites/{YourTenantName}/Lucene/{IndexName}` which will contain all the files created by `Lucene` when indexing.
 
 The second option is the *Analyzer Name* used for this Index.  

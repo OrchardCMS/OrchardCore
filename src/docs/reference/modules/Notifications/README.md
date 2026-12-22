@@ -42,7 +42,7 @@ Available Options and Their Definitions:
 | `AbsoluteCacheExpirationSeconds`       | Specifies the absolute maximum duration, in seconds, for which the top unread user notifications are cached when caching is enabled. A value of 0 does not disable caching but indicates that there is no fixed expiration time for the cache. You can set this value to define a maximum lifespan for the cached data before it is invalidated. |
 | `SlidingCacheExpirationSeconds`        | Gets or sets how long a cache entry can be inactive (e.g. not accessed) before it will be removed. This will not extend the entry lifetime beyond the absolute expiration (if set). To disable sliding expiration, you can set this value to 0.                                                                                                  |
 
-## Notification Methods
+## Notification methods
 
 There are many methods to send notifications to a user (e.g., Email, Web Push, Mobile Push, SMS, etc.). Any notification sent will be centralized in the notification center before being dispatched to users according to their specified preferences.
 
@@ -52,27 +52,27 @@ When multiple notification methods are enabled, the user can opt in/out of any m
 
 :::
 
-### Email Notifications
+### Email notifications
 
 The `Email Notifications` feature offers a means to inform users by dispatching notifications through email.
 
 :::note
 
-When using `Email Notifications` feature, you must also configure the [Email Service](../Email/README.md).
+When using `Email Notifications` feature, you must also configure the [Email service](../Email/README.md).
 
 :::
 
-### SMS Notifications
+### SMS notifications
 
 The `SMS Notifications` feature offers a means to inform users by dispatching notifications by phone via an SMS provider.
 
 :::note
 
-When using `SMS Notifications` feature, you must also configure the [SMS Services](../Sms/README.md).
+When using `SMS Notifications` feature, you must also configure the [SMS services](../Sms/README.md).
 
 :::
 
-## Adding Custom Notification Provider
+## Adding custom notification provider
 
 To add a new notification method like `Web Push`, `Mobile Push`, or `SMS`, you can simply implement the `INotificationMethodProvider` interface. Then, register your new implementation. For example, in the `Email Notifications` feature, we register the email notification provider like this:
 
@@ -659,7 +659,7 @@ Create `Views/Message.liquid` in your theme:
 
 :::
 
-:::tab[Admin Templates UI]
+:::tab[Admin templates UI]
 
 To customize the admin toast item from the dashboard:
 
@@ -724,7 +724,7 @@ Create `Views/NotifyMessages.liquid` in your theme:
 
 ::::
 
-### Admin Templates UI
+### Admin templates UI
 
 If you want to customize the full admin notification rendering from the dashboard instead of from a theme:
 
@@ -736,7 +736,7 @@ If you want to customize the full admin notification rendering from the dashboar
 
 Admin Templates affect only the admin UI. For the front-end, override the same shapes from your site theme.
 
-## Workflow Activities
+## Workflow activities
 
 When `OrchardCore.Workflows` feature is enabled, you'll see new activities that would allow you to notify users using workflows. Here are some of the available workflow tasks
 

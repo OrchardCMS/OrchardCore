@@ -8,7 +8,7 @@ packages:
   - OrchardCore.Logging.Serilog
 ---
 
-# Serilog Logging
+# Serilog logging
 
 `OrchardCore.Logging.Serilog` integrates [Serilog](https://serilog.net/) structured logging with OrchardCore.
 

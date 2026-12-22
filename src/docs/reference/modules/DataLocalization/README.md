@@ -3,7 +3,7 @@ features:
   OrchardCore.DataLocalization: Data Localization
 ---
 
-# Data Localization
+# Data localization
 
 This module provides a database-backed localization system for translating dynamic content that cannot be handled by static PO files, such as:
 
@@ -13,12 +13,12 @@ This module provides a database-backed localization system for translating dynam
 
 ## Features
 
-- **Translation Editor**: Vue3-based admin UI to edit translations per culture
-- **Statistics Dashboard**: Track translation progress by culture and category
-- **Per-Culture Permissions**: Assign translation rights to specific cultures
-- **Extensible Providers**: Add custom data sources via `ILocalizationDataProvider`
+- **Translation editor**: Vue3-based admin UI to edit translations per culture
+- **Statistics dashboard**: Track translation progress by culture and category
+- **Per-culture permissions**: Assign translation rights to specific cultures
+- **Extensible providers**: Add custom data sources via `ILocalizationDataProvider`
 
-## Getting Started
+## Getting started
 
 1. Enable the **Data Localization** feature in the admin under **Tools → Features**
 2. Navigate to **Settings → Localization → Dynamic translations** in the admin menu
@@ -69,16 +69,16 @@ ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true dotnet test test/OrchardCore.Tests/Orc
 
 ## Admin UI
 
-### Translation Editor
+### Translation editor
 
 The translation editor displays all translatable strings grouped by category:
 
-- **Culture Selector**: Choose which culture to edit translations for
+- **Culture selector**: Choose which culture to edit translations for
 - **Search**: Filter strings by original text or translation
-- **Category Filter**: Focus on a specific category
+- **Category filter**: Focus on a specific category
 - **Missing only**: Show only the strings that are shown untranslated in the culture
 - **Auto-save**: Toggle automatic saving (enabled by default, saves after 2 seconds of inactivity)
-- **Save Button**: Manually save all changes
+- **Save button**: Manually save all changes
 
 When the site has no translation of a string, its input shows, as a placeholder, the translation used instead: the default translation of the culture or, when the site falls back to parent cultures, the translation of a parent culture. Such a string counts as translated, in the editor and in the statistics. Clearing a translation of the site, or saving a blank one, brings the string back to it.
 
@@ -88,13 +88,13 @@ Each category is displayed as an accordion section showing:
 - An input field for the translated value
 - Translation progress indicators
 
-### Statistics Dashboard
+### Statistics dashboard
 
 The statistics dashboard shows translation completion progress:
 
 - **Overall progress**: Total translation progress across all cultures
-- **By Culture**: Progress bar and completion count for each supported culture
-- **By Category**: Detailed breakdown per category for a selected culture
+- **By culture**: Progress bar and completion count for each supported culture
+- **By category**: Detailed breakdown per category for a selected culture
 
 Progress bars are color-coded:
 
@@ -110,7 +110,7 @@ Progress bars are color-coded:
 | `ManageTranslations`           | Edit translations for all cultures                                          |
 | `ManageTranslations_{culture}` | Edit translations for a specific culture (e.g., `ManageTranslations_fr-FR`) |
 
-### Permission Hierarchy
+### Permission hierarchy
 
 ```
 ViewTranslations                      (Read-only access)
@@ -120,12 +120,12 @@ ManageTranslations                    (Full edit access - implies ViewTranslatio
 └── ManageTranslations_{culture}      (Dynamically generated per supported culture)
 ```
 
-### Default Role Assignments
+### Default role assignments
 
 - **Administrator**: `ManageTranslations` (full access)
 - **Editor**: `ViewTranslations` (read-only)
 
-### Assigning Culture-Specific Permissions
+### Assigning culture-specific permissions
 
 To allow a user to only edit translations for a specific culture:
 
@@ -133,49 +133,49 @@ To allow a user to only edit translations for a specific culture:
 2. Edit the desired role
 3. Under **Data Localization**, check the culture-specific permission (e.g., "Manage fr-FR translations")
 
-## Built-in Data Providers
+## Built-in data providers
 
 The module includes these built-in `ILocalizationDataProvider` implementations:
 
-### Admin Menu Provider
+### Admin menu provider
 
 Provides admin menu display names for translation.
 
 Admin menu providers, including content-type admin menu nodes, require both `OrchardCore.DataLocalization` and `OrchardCore.AdminMenu`. Content type and content field display names remain available for translation when `OrchardCore.Contents` and `OrchardCore.DataLocalization` are enabled, even if `OrchardCore.AdminMenu` is disabled.
 
 - **Context**: `Admin Menus` or `Admin Menus:{menuName}`
-- **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show all content types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content Localization](../ContentLocalization/README.md)
+- **Strings**: Names of the admin menus, and texts of their items at any level: links, placeholders, the content types of the **Content Types** items, including all of them when **Show all content types** is checked, and the parent items of the **Lists** items. The content items of the **Lists** items aren't listed and don't use the context of the menu, as their titles are content, see [Content localization](../ContentLocalization/README.md)
 - **Renaming a menu**: The `MenuName` of the items of a menu is set to the name of the menu each time it is saved, by the admin or by the `AdminMenu` recipe step. When the name changes, the translations of the site move from the context of the previous name to the one of the new name, or are copied when another menu still has the previous name. A translation that the new context already has is kept. The name of the menu itself is a new string to translate, in the `Admin Menus` context. The default translations of PO files don't follow a renamed menu, as their context holds the name that the recipe gives to it
 
-### Content Type Provider
+### Content type provider
 
 Provides the display names of content types and of their parts for translation.
 
 - **Context**: `Content Types`
 - **Strings**: Display names of all content types, and of the parts attached to them
 
-### Content Field Provider
+### Content field provider
 
 Provides content field display names for translation.
 
 - **Context**: `Content Fields:{fieldName}`
 - **Strings**: Display names of all content fields
 
-### Permissions Provider
+### Permissions provider
 
 Provides permission descriptions and categories for translation.
 
 - **Context**: `Permissions` or `Permissions:{groupName}`
 - **Strings**: The categories of the permissions, and the descriptions that are not templates and have no PO translation context. Descriptions created with `LocalizationSource.Create(description, typeof(DeclaringType))` are translated with PO files and are not listed. See [Declaring permissions](../Roles/README.md#declaring-permissions).
 
-### Search Provider
+### Search provider
 
 Provides search-related strings for translation.
 
 - **Context**: `Search`
 - **Strings**: Display names of all search-related items
 
-### Tabs and Cards Providers
+### Tabs and cards providers
 
 Provide the tab and card names that placement groups editor shapes into and that are supplied by data, whose captions are displayed translated. See [Translating tab and card names](../Placement/README.md#translating-tab-and-card-names).
 
@@ -184,7 +184,7 @@ Provide the tab and card names that placement groups editor shapes into and that
 
 A data translation of a name takes precedence over the PO translation of a driver that names the same group. A string that several providers list, such as a tab name set both by a placement file and by a stored placement rule, is shown once in the translation editor and counted once in the statistics.
 
-## Creating Custom Providers
+## Creating custom providers
 
 Implement `ILocalizationDataProvider` to add your own translatable strings:
 
@@ -217,7 +217,7 @@ public override void ConfigureServices(IServiceCollection services)
 
 The strings will automatically appear in the Translation Editor under your specified category.
 
-### Localization Key Guidelines
+### Localization key guidelines
 
 :::warning[Important]
 
@@ -227,7 +227,7 @@ The localization **key** (the `name` parameter in `DataLocalizedString`) should 
 
 When a translation does not exist for the current culture, `IDataLocalizer` returns the **key itself** as the displayed value. This means:
 
-| Key Type        | Example Key              | Displayed if untranslated | Result                   |
+| Key type        | Example key              | Displayed if untranslated | Result                   |
 |-----------------|--------------------------|---------------------------|--------------------------|
 | ✅ Display value | `"Welcome Message"`      | `Welcome Message`         | Good - readable          |
 | ❌ Technical ID  | `"welcome_msg_001"`      | `welcome_msg_001`         | Bad - confusing to users |
@@ -254,11 +254,11 @@ new DataLocalizedString("Menu Items", "User Settings", string.Empty)
 new DataLocalizedString("Menu Items", "menu.dashboard", string.Empty)
 ```
 
-## Recipe Step
+## Recipe step
 
 Import/export translations via recipes:
 
-### Import Translations
+### Import translations
 
 ```json
 {
@@ -275,13 +275,13 @@ Import/export translations via recipes:
 }
 ```
 
-### Deployment Step
+### Deployment step
 
 Use the **All Data Translations** deployment step to export all translations for backup or transfer between environments.
 
-## When to Use
+## When to use
 
-| Use Case                         | Recommended Approach                     |
+| Use case                         | Recommended approach                     |
 |----------------------------------|------------------------------------------|
 | Static UI strings in views/code  | PO files (`OrchardCore.Localization`)    |
 | Content type/field display names | Data Localization                        |
@@ -290,7 +290,7 @@ Use the **All Data Translations** deployment step to export all translations for
 | User-defined content             | `OrchardCore.ContentLocalization` module |
 | Database-stored dynamic strings  | Data Localization (with custom provider) |
 
-## API Reference
+## API reference
 
 ### ILocalizationDataProvider
 
@@ -345,7 +345,7 @@ Translations are cached by the `LocalizationManager`. When translations are upda
 
 - `OrchardCore.Localization` - Required for culture support and base localization infrastructure
 
-## Using IDataLocalizer in Views
+## Using IDataLocalizer in views
 
 To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 
@@ -357,7 +357,7 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 <p>@D["Manage HTTPS", "Permissions"]</p>
 ```
 
-### HTML Encoding
+### HTML encoding
 
 `DataLocalizedString` converts implicitly to `string`. When used with Razor's `@` syntax, the output is **automatically HTML-encoded**, making it safe against XSS attacks. Translated values should contain plain text only, not HTML markup.
 
@@ -383,7 +383,7 @@ To display translated dynamic strings in Razor views, inject `IDataLocalizer`:
 
 ## Liquid filters
 
-For more information on using data locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
+For more information on using data locaization filters in Liquid templates, see the [Liquid localization filters documentation](../Liquid/README.md#localization-filters).
 
 ## Video
 

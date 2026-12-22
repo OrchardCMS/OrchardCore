@@ -9,15 +9,15 @@ page_authors:
   - "jackli"
 ---
 
-# Content Management
+# Content management
 
 Orchard Core allows you to define your [content types](../../reference/glossary/README.md#content-type) and manage your [content items](../../reference/glossary/README.md#content-item) dynamically.
 
-## How to Create Content
+## How to create content
 
-- [Define your Content Types](../../reference/modules/ContentTypes/README.md)
-- [Add Content Parts](../../reference/modules/ContentParts/README.md)
-- [Add Content Fields](../../reference/modules/ContentFields/README.md)
-- [Preview your Content](../../reference/modules/ContentPreview/README.md)
-- [Use Widgets](../../reference/modules/Widgets/README.md)
-- [Layers and Zones](../../reference/modules/Layers/README.md)
+- [Define your content types](../../reference/modules/ContentTypes/README.md)
+- [Add content parts](../../reference/modules/ContentParts/README.md)
+- [Add content fields](../../reference/modules/ContentFields/README.md)
+- [Preview your content](../../reference/modules/ContentPreview/README.md)
+- [Use widgets](../../reference/modules/Widgets/README.md)
+- [Layers and zones](../../reference/modules/Layers/README.md)

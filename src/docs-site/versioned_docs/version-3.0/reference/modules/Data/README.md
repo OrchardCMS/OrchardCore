@@ -11,7 +11,7 @@ packages:
 
 # Data
 
-## Configuring Databases
+## Configuring databases
 
 Most database configuration is handled automatically, but there are limited options which can affect the way the database works.
 
@@ -91,7 +91,7 @@ The following database table settings, only used as presets before a given tenan
 | `DefaultTableNameSeparator` | Table name separator, one or multiple '_', "NULL" means no separator, defaults to '_'. |
 | `DefaultIdentityColumnSize` | Identity column size, 'Int32' or 'Int64', defaults to 'Int64'.                         |
 
-### Configuration Source (ex., `appsettings.json`)
+### Configuration source (ex., `appsettings.json`)
 
 ```json
 {
