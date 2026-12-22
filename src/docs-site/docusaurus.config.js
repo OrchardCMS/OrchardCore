@@ -219,7 +219,6 @@ const config = {
       },
       navbar: {
         title: 'Orchard Core Documentation',
-        hideOnScroll: true,
         logo: {
           alt: 'Orchard Core',
           src: 'img/logo.png',
