@@ -18,17 +18,18 @@ public class RateLimiterSourceOptions
     public IReadOnlyDictionary<string, RateLimiterSourceDescriptor> Sources => _sources;
 
     /// <summary>
-    /// Describes a limiter source from the static members of its class, if no source is registered with the same name.
+    /// Describes a limiter source from the static members of its class, replacing the description of a source
+    /// registered before it with the same name, as the last source registered with a name is the one that is resolved.
     /// </summary>
     /// <typeparam name="TSource">The class of the limiter source.</typeparam>
     /// <param name="sourceName">The technical name of the limiter source.</param>
     /// <returns>The options.</returns>
-    public RateLimiterSourceOptions TryAddSource<TSource>(string sourceName)
+    public RateLimiterSourceOptions AddSource<TSource>(string sourceName)
         where TSource : class, IRateLimiterSource, IRateLimiterSourceDescriptor
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 
-        _sources.TryAdd(sourceName, new RateLimiterSourceDescriptor(TSource.DisplayName, TSource.Description));
+        _sources[sourceName] = new RateLimiterSourceDescriptor(TSource.DisplayName, TSource.Description);
 
         return this;
     }
@@ -84,7 +85,7 @@ public static class RateLimiterSourceServiceCollectionExtensions
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 
-        services.Configure<RateLimiterSourceOptions>(options => options.TryAddSource<TSource>(sourceName));
+        services.Configure<RateLimiterSourceOptions>(options => options.AddSource<TSource>(sourceName));
 
         return services.AddKeyedSingleton<IRateLimiterSource, TSource>(sourceName);
     }

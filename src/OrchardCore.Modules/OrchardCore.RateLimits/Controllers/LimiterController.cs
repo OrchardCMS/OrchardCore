@@ -87,8 +87,8 @@ public sealed class LimiterController : Controller
 
         var model = new RateLimiterEditorViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].DisplayName).Value,
-            Description = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].Description).Value,
+            DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, source.Name),
+            Description = _limiterSourceOptions.GetDescription(_stringLocalizerFactory, source.Name),
             DocumentationUrl = GetLimiterDocumentationUrl(source.Name),
             Editor = await _displayManager.BuildEditorAsync(limiter, _updateModelAccessor.ModelUpdater, isNew: true),
         };
@@ -132,8 +132,8 @@ public sealed class LimiterController : Controller
 
         var model = new RateLimiterEditorViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].DisplayName).Value,
-            Description = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].Description).Value,
+            DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, source.Name),
+            Description = _limiterSourceOptions.GetDescription(_stringLocalizerFactory, source.Name),
             DocumentationUrl = GetLimiterDocumentationUrl(source.Name),
             Editor = await _displayManager.UpdateEditorAsync(limiter, _updateModelAccessor.ModelUpdater, isNew: true),
         };
@@ -174,8 +174,8 @@ public sealed class LimiterController : Controller
 
         var model = new RateLimiterEditorViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].DisplayName).Value,
-            Description = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].Description).Value,
+            DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, source.Name),
+            Description = _limiterSourceOptions.GetDescription(_stringLocalizerFactory, source.Name),
             DocumentationUrl = GetLimiterDocumentationUrl(source.Name),
             Editor = await _displayManager.BuildEditorAsync(limiter, _updateModelAccessor.ModelUpdater, isNew: false),
         };
@@ -206,8 +206,8 @@ public sealed class LimiterController : Controller
 
         var model = new RateLimiterEditorViewModel
         {
-            DisplayName = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].DisplayName).Value,
-            Description = _stringLocalizerFactory.Localize(_limiterSourceOptions.Sources[source.Name].Description).Value,
+            DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, source.Name),
+            Description = _limiterSourceOptions.GetDescription(_stringLocalizerFactory, source.Name),
             DocumentationUrl = GetLimiterDocumentationUrl(source.Name),
             Editor = await _displayManager.UpdateEditorAsync(originalLimiter, _updateModelAccessor.ModelUpdater, isNew: false),
         };

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Entities;
-using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Models;
@@ -15,15 +15,18 @@ namespace OrchardCore.RateLimits.Drivers;
 public sealed class SlidingWindowRateLimiterDisplayDriver : DisplayDriver<RateLimitLimiter>
 {
     private readonly IRateLimiterSource _source;
+    private readonly RateLimiterSourceOptions _limiterSourceOptions;
     private readonly IStringLocalizer S;
     private readonly IStringLocalizerFactory _stringLocalizerFactory;
 
     public SlidingWindowRateLimiterDisplayDriver(
         [FromKeyedServices(SlidingWindowRateLimiterSource.SourceName)] IRateLimiterSource source,
+        IOptions<RateLimiterSourceOptions> limiterSourceOptions,
         IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<SlidingWindowRateLimiterDisplayDriver> stringLocalizer)
     {
         _source = source;
+        _limiterSourceOptions = limiterSourceOptions.Value;
         _stringLocalizerFactory = stringLocalizerFactory;
         S = stringLocalizer;
     }
@@ -93,7 +96,7 @@ public sealed class SlidingWindowRateLimiterDisplayDriver : DisplayDriver<RateLi
             Initialize<RateLimiterSourceViewModel>("SlidingWindowRateLimiter_SummaryAdmin", model =>
             {
                 model.Name = _source.Name;
-                model.DisplayName = _stringLocalizerFactory.Localize(SlidingWindowRateLimiterSource.DisplayName).Value;
+                model.DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, _source.Name);
                 model.Description = _source.Describe(limiter);
             }).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Content:5"));
     }

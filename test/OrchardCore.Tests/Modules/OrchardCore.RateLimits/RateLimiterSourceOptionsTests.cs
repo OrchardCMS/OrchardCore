@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using OrchardCore.Localization;
 using OrchardCore.RateLimits.Core;
 using OrchardCore.RateLimits.Services;
 
@@ -32,5 +33,27 @@ public class RateLimiterSourceOptionsTests
         Assert.Equal(sourceType, descriptor.DisplayName.Type);
         Assert.False(string.IsNullOrEmpty(descriptor.Description.Value));
         Assert.Equal(sourceType, descriptor.Description.Type);
+    }
+
+    [Fact]
+    public void AddRateLimiterSource_SameNameTwice_DescribesTheResolvedSource()
+    {
+        // Arrange
+        var services = new ServiceCollection()
+            .AddOptions()
+            .AddSingleton<IStringLocalizerFactory, NullStringLocalizerFactory>()
+            .AddTransient(typeof(IStringLocalizer<>), typeof(StringLocalizer<>))
+            .AddRateLimiterSource<FixedWindowRateLimiterSource>("Shared")
+            .AddRateLimiterSource<TokenBucketRateLimiterSource>("Shared")
+            .BuildServiceProvider();
+
+        // Act
+        var source = services.GetRequiredKeyedService<IRateLimiterSource>("Shared");
+        var options = services.GetRequiredService<IOptions<RateLimiterSourceOptions>>().Value;
+
+        // Assert
+        Assert.IsType<TokenBucketRateLimiterSource>(source);
+        Assert.Same(TokenBucketRateLimiterSource.DisplayName, options.Sources["Shared"].DisplayName);
+        Assert.Same(TokenBucketRateLimiterSource.Description, options.Sources["Shared"].Description);
     }
 }

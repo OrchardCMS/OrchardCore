@@ -121,7 +121,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = _localizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
+            DisplayName = GetSourceDisplayName(id),
             Editor = await _rewriteRuleDisplayManager.BuildEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
@@ -157,7 +157,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = _localizerFactory.Localize(_ruleSourceOptions.Sources[id].DisplayName).Value,
+            DisplayName = GetSourceDisplayName(id),
             Editor = await _rewriteRuleDisplayManager.UpdateEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
@@ -297,5 +297,13 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    private string GetSourceDisplayName(string sourceName)
+    {
+        // A source registered in the service collection without 'AddRewriteRuleSource' isn't described.
+        return _ruleSourceOptions.Sources.TryGetValue(sourceName, out var descriptor)
+            ? _localizerFactory.Localize(descriptor.DisplayName).Value
+            : sourceName;
     }
 }

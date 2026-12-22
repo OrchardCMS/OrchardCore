@@ -9,7 +9,7 @@ public static class ServiceCollectionExtensions
     {
         ArgumentException.ThrowIfNullOrEmpty(sourceName);
 
-        services.Configure<UrlRewriteRuleSourceOptions>(options => options.TryAddSource<TSource>(sourceName));
+        services.Configure<UrlRewriteRuleSourceOptions>(options => options.AddSource<TSource>(sourceName));
 
         services.AddSingleton<TSource>();
         services.AddKeyedSingleton(typeof(IUrlRewriteRuleSource), sourceName, (sp, key) => sp.GetRequiredService<TSource>());

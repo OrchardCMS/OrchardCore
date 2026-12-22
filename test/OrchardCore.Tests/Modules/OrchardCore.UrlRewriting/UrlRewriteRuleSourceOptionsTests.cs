@@ -62,4 +62,24 @@ public class UrlRewriteRuleSourceOptionsTests
         // Act & Assert
         Assert.Null(services.GetKeyedRewriteRuleSource("Missing"));
     }
+
+    [Fact]
+    public void AddRewriteRuleSource_SameNameTwice_DescribesTheResolvedSource()
+    {
+        // Arrange
+        var services = new ServiceCollection()
+            .AddOptions()
+            .AddRewriteRuleSource<UrlRedirectRuleSource>("Shared")
+            .AddRewriteRuleSource<UrlRewriteRuleSource>("Shared")
+            .BuildServiceProvider();
+
+        // Act
+        var source = services.GetKeyedRewriteRuleSource("Shared");
+        var options = services.GetRequiredService<IOptions<UrlRewriteRuleSourceOptions>>().Value;
+
+        // Assert
+        Assert.IsType<UrlRewriteRuleSource>(source);
+        Assert.Same(UrlRewriteRuleSource.DisplayName, options.Sources["Shared"].DisplayName);
+        Assert.Same(UrlRewriteRuleSource.Description, options.Sources["Shared"].Description);
+    }
 }
