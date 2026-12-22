@@ -73,6 +73,25 @@ This is the recommended way to compose a site's enabled feature set as part of a
 
 A feature id that is not installed is skipped, in `enable` and in `disable`. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. A recipe can list a feature that only some applications include. The name in the warning is the recipe's name, or the recipe file name when the recipe has none. A feature that is installed but not available on the tenant, such as a feature limited to the default tenant, is skipped without a warning.
 
+## Enabling features from code
+
+`IShellFeaturesManager` enables and disables the features of the current tenant:
+
+```csharp
+await shellFeaturesManager.EnableFeaturesAsync("MyCompany.Reviews.Moderation");
+```
+
+This overload enables a feature only when all its dependencies are already enabled, including the ones declared with `EnabledByDependencyOnly`. Otherwise it enables nothing for that feature, and writes a warning to the log. To enable the missing dependencies too, pass the features with `force: true`:
+
+```csharp
+var features = (await shellFeaturesManager.GetAvailableFeaturesAsync())
+    .Where(feature => feature.Id == "MyCompany.Reviews.Moderation");
+
+await shellFeaturesManager.EnableFeaturesAsync(features, force: true);
+```
+
+In the same way, `DisableFeaturesAsync` disables a feature that other enabled features depend on only with `force: true`, which disables these features too.
+
 ## Videos
 
 This video shows how to enable and disable features.
