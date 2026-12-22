@@ -75,6 +75,8 @@ With the **OpenID Connect Secrets** feature on, the OpenID Connect server can al
 
 If a setting points to a secret while the **Secrets** feature is off, the settings screen warns you and asks you to turn the feature on or type a value.
 
+If the secret a setting uses was deleted, the list still shows its name, followed by *(not found)*, and the settings screen warns you that it no longer exists. Pick another secret, or pick **User-specified value** and type the value, then click **Save**.
+
 ## Move credentials from settings into secrets
 
 If you set up email, SMS or sign-in providers before using secrets, their credentials are stored with their settings. **Migrate secrets** moves them into secrets in one step.
