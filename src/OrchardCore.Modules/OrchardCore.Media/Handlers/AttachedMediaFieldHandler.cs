@@ -22,12 +22,39 @@ public class AttachedMediaFieldHandler : ContentFieldHandler<MediaField>
         {
             var mediaFieldNodePath = (field.Content.Node as JsonNode).GetPath();
 
-            var updatedPaths = await _attachedMediaFieldFileService.CopyFilesAsync(field.Paths, context.CloneContentItem);
+            var (updatedPaths, dropped) = await _attachedMediaFieldFileService.CopyContentItemFilesAsync(
+                field.Paths,
+                context.ContentItem,
+                context.CloneContentItem);
 
             var mediaFieldNode = (context.CloneContentItem.Content as JsonDynamicObject).SelectNode(mediaFieldNodePath);
 
-            // Update the paths to the new ones.
-            mediaFieldNode[nameof(MediaField.Paths)] = JArray.FromObject(updatedPaths);
+            // Update the paths to the new ones, without the paths of the files that the source content item doesn't own.
+            mediaFieldNode[nameof(MediaField.Paths)] = JArray.FromObject(updatedPaths.Where((_, i) => !dropped[i]).ToArray());
+
+            if (dropped.Contains(true))
+            {
+                // Keep the values that are stored for each path aligned with the remaining paths.
+                RemoveDroppedEntries(mediaFieldNode, nameof(MediaField.MediaTexts), dropped);
+                RemoveDroppedEntries(mediaFieldNode, "Anchors", dropped);
+                RemoveDroppedEntries(mediaFieldNode, "AttachedFileNames", dropped);
+            }
+        }
+    }
+
+    private static void RemoveDroppedEntries(JsonNode mediaFieldNode, string propertyName, bool[] dropped)
+    {
+        if (mediaFieldNode[propertyName] is not JsonArray values)
+        {
+            return;
+        }
+
+        for (var i = Math.Min(values.Count, dropped.Length) - 1; i >= 0; i--)
+        {
+            if (dropped[i])
+            {
+                values.RemoveAt(i);
+            }
         }
     }
 }

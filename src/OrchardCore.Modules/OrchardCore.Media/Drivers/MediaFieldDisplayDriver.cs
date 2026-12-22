@@ -98,7 +98,6 @@ public sealed class MediaFieldDisplayDriver : ContentFieldDisplayDriver<MediaFie
         {
             try
             {
-                field.SetAttachedFileNames(items.Where(i => !i.IsRemoved).Select(i => i.AttachedFileName).ToArray());
                 await _attachedMediaFieldFileService.HandleFilesOnFieldUpdateAsync(items, context.ContentPart.ContentItem);
             }
             catch (AggregateException e)
@@ -131,6 +130,9 @@ public sealed class MediaFieldDisplayDriver : ContentFieldDisplayDriver<MediaFie
                 context.Updater.ModelState.AddModelError(Prefix, nameof(model.Paths), S["{0}: There was an error handling the files.", context.PartFieldDefinition.DisplayName()]);
                 _logger.LogError(e, "Error handling attached media files for field '{Field}'", context.PartFieldDefinition.DisplayName());
             }
+
+            // Set after the files are handled, as the items with a rejected path are removed.
+            field.SetAttachedFileNames(items.Where(i => !i.IsRemoved).Select(i => i.AttachedFileName).ToArray());
         }
 
         field.Paths = items.Where(p => !p.IsRemoved).Select(p => p.Path).ToArray();
