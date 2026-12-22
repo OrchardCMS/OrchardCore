@@ -5,6 +5,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Microsoft Authentication",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Microsoft Authentication"
 )]

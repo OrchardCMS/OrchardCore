@@ -24,16 +24,16 @@ public class ShortcodesBreadcrumbTests
             await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
 
         var trail = Assert.Single(document.QuerySelectorAll("nav.oc-breadcrumb"));
-        Assert.Equal(["Shortcodes", "Create Shortcode"], trail.QuerySelectorAll(".breadcrumb-item").Select(node => node.TextContent));
+        Assert.Equal(["Shortcodes", "Create shortcode"], trail.QuerySelectorAll(".breadcrumb-item").Select(node => node.TextContent));
     }
 
     [Theory]
     [InlineData("Admin/Shortcodes", "breadcrumb-shortcodes", "Shortcodes", true)]
-    [InlineData("Admin/Shortcodes/Create", "breadcrumb-shortcodes-create", "Create Shortcode", true)]
-    [InlineData("Admin/Shortcodes/Edit/breadcrumb", "breadcrumb-shortcodes-edit", "Edit Shortcode", true)]
+    [InlineData("Admin/Shortcodes/Create", "breadcrumb-shortcodes-create", "Create shortcode", true)]
+    [InlineData("Admin/Shortcodes/Edit/breadcrumb", "breadcrumb-shortcodes-edit", "Edit shortcode", true)]
     [InlineData("Admin/Shortcodes", "breadcrumb-shortcodes", "Shortcodes", false)]
-    [InlineData("Admin/Shortcodes/Create", "breadcrumb-shortcodes-create", "Create Shortcode", false)]
-    [InlineData("Admin/Shortcodes/Edit/breadcrumb", "breadcrumb-shortcodes-edit", "Edit Shortcode", false)]
+    [InlineData("Admin/Shortcodes/Create", "breadcrumb-shortcodes-create", "Create shortcode", false)]
+    [InlineData("Admin/Shortcodes/Edit/breadcrumb", "breadcrumb-shortcodes-edit", "Edit shortcode", false)]
     public async Task Render_InlineTrail_PreservesTitlesAndRespectsBreadcrumbSetting(string path, string trailClass, string title, bool showBreadcrumb)
     {
         using var context = new SiteContext();

@@ -15,8 +15,10 @@ using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Entities;
 using OrchardCore.Extensions;
 using OrchardCore.Json;
+using OrchardCore.Localization;
 using OrchardCore.Security;
 using OrchardCore.Settings;
+using OrchardCore.Tests.Utilities;
 using YesSql;
 using YesSql.Provider.Sqlite;
 using YesSql.Serialization;
@@ -82,7 +84,8 @@ public class ContentQuickNavigationTests : IAsyncLifetime
     public ValueTask DisposeAsync()
     {
         _store?.Dispose();
-        File.Delete(_databasePath);
+        TestFileHelper.TryDelete(_databasePath);
+
         return ValueTask.CompletedTask;
     }
 
@@ -240,7 +243,8 @@ public class ContentQuickNavigationTests : IAsyncLifetime
     public async Task Settings_WithoutManageAdminSettingsPermission_DoesNotDisplayOrUpdate()
     {
         var driver = new ContentQuickNavigationSettingsDisplayDriver(
-            _httpContextAccessor.Object, _authorization.Object);
+            _httpContextAccessor.Object,
+            _authorization.Object);
         var settings = new ContentQuickNavigationSettings();
 
         Assert.Null(await driver.EditAsync(_site, settings, new BuildEditorContext(new Shape(), "admin", false, "", null, null, null)));

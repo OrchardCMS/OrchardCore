@@ -45,14 +45,13 @@ public sealed class OpenApiSettingsDisplayDriver : SiteDisplayDriver<OpenApiSett
 
         context.AddTenantReloadWarningWrapper();
 
-        return Initialize<OpenApiSettingsViewModel>("OpenApiSettings_Edit", model =>
-        {
-            model.IsSwaggerUIEnabled = _uiFeatures.Any(f => f is SwaggerUIFeature);
-            model.IsReDocUIEnabled = _uiFeatures.Any(f => f is ReDocUIFeature);
-            model.IsScalarUIEnabled = _uiFeatures.Any(f => f is ScalarUIFeature);
-            model.AllowAnonymousSchemaAccess = settings.AllowAnonymousSchemaAccess;
-        }).Location("Content")
-        .OnGroup(SettingsGroupId);
+        return Combine(
+            Initialize<OpenApiSettingsViewModel>("OpenApiSettings_Edit", model => PopulateViewModel(model, settings))
+                .Location(l => l.Zone("Content", "1").Card(OpenApiLocalizationSources.DocumentationUIs, "10"))
+                .OnGroup(SettingsGroupId),
+            Initialize<OpenApiSettingsViewModel>("OpenApiSettings_Edit__Schema", model => PopulateViewModel(model, settings))
+                .Location(l => l.Zone("Content", "2").Card(OpenApiLocalizationSources.SchemaAccess, "20"))
+                .OnGroup(SettingsGroupId));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, OpenApiSettings settings, UpdateEditorContext context)
@@ -73,5 +72,13 @@ public sealed class OpenApiSettingsDisplayDriver : SiteDisplayDriver<OpenApiSett
         _shellReleaseManager.RequestRelease();
 
         return await EditAsync(site, settings, context);
+    }
+
+    private void PopulateViewModel(OpenApiSettingsViewModel model, OpenApiSettings settings)
+    {
+        model.IsSwaggerUIEnabled = _uiFeatures.Any(f => f is SwaggerUIFeature);
+        model.IsReDocUIEnabled = _uiFeatures.Any(f => f is ReDocUIFeature);
+        model.IsScalarUIEnabled = _uiFeatures.Any(f => f is ScalarUIFeature);
+        model.AllowAnonymousSchemaAccess = settings.AllowAnonymousSchemaAccess;
     }
 }

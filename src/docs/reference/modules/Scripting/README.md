@@ -26,13 +26,28 @@ var globalMethods = _scriptingManager.GlobalMethodProviders.SelectMany(x => x.Ge
 // Create scope for the engine
 var scope = engine.CreateScope(globalMethods, serviceProvider, null, null);
 
-// Evaluate the given script. The engine is already the JavaScript one, so the
-// script is passed without the `js:` prefix, which only a directive carries.
-var date = engine.Evaluate(scope, "new Date().toISOString()");
+try
+{
+    // Evaluate the given script. The engine is already the JavaScript one, so the
+    // script is passed without the `js:` prefix, which only a directive carries.
+    var date = engine.Evaluate(scope, "new Date().toISOString()");
+}
+finally
+{
+    // A scope may hold resources the engine wants back. IScriptingScope is a marker interface, so the
+    // capability is discovered rather than required.
+    (scope as IDisposable)?.Dispose();
+}
 ```
 
 The `js:` prefix is used to describe in which language the code is written. Any module can provide
 a new scripting engine by implementing the `IScriptingEngine` interface.
+
+Release the scope when the evaluations that use it are done, and not before. The JavaScript engine reuses
+its engines between evaluations and only learns that an evaluation is over when its scope is disposed, so a
+scope that is never disposed simply keeps its engine to itself — correct, but it gives up the reuse. Dispose
+it in a `finally`, because a script that throws has still left its declarations behind. Using
+`IScriptingManager.Evaluate()` instead of talking to an engine directly does all of this for you.
 
 ### Customizing the scripting environment
 
@@ -102,9 +117,82 @@ The built-in `CancellationToken()` helper cannot serve this: it takes the token 
 
 ### Global methods are created on demand
 
-Every global is declared on the engine but is not built until a script reads the name. A recipe expression such as `[js:uuid()]` therefore only pays for `uuid`, not for every registered global, and a workflow expression such as `[js:input('Message')]` pays for `input` rather than for all nine globals a workflow supplies. This is not observable from script — the properties exist, they are non-enumerable, and the value a name resolves to is stable for the whole evaluation — but the `Func<IServiceProvider, Delegate>` you supply is invoked lazily, and not at all when the script does not use the method. Keep it free of side effects that the surrounding code depends on.
+Every global is declared on the engine but is not built until a script reads the name. A recipe expression such as `[js:uuid()]` therefore only pays for `uuid`, not for every registered global, and a workflow expression such as `[js:input('Message')]` pays for `input` rather than for every global a workflow supplies. This is not observable from script — the properties exist, they are non-enumerable, and the value a name resolves to is stable for the whole evaluation — but the `Func<IServiceProvider, Delegate>` you supply is invoked lazily, and not at all when the script does not use the method. Keep it free of side effects that the surrounding code depends on.
 
 That applies both to the globals contributed by registered `IGlobalMethodProvider` implementations and to the methods a caller passes to `IScriptingEngine.CreateScope()` for a single evaluation, such as a recipe's `variables()` or a workflow's `workflow()`. The two differ only in where the declaration is made — the registered ones on the shared engine options, the caller's on the engine itself — which is what keeps a caller-supplied method taking precedence over a registered global of the same name.
+
+### Engines are reused between evaluations
+
+A tenant keeps a small number of idle Jint engines and hands one to each scope instead of building an
+engine per evaluated expression. When a scope is disposed, the engine's global bindings are put back exactly
+as they were when it was built, and the engine becomes available to the next evaluation of the same tenant.
+
+What the reset undoes, so that no evaluation can observe the one before it:
+
+- the variables, functions and `globalThis` properties the script declared, and any global it overwrote;
+- top-level `let`, `const` and `class` declarations, which is what lets the same script run twice on one
+  engine;
+- the methods that were installed for that scope only, such as a recipe's `variables()` or a workflow's
+  `workflow()`;
+- the registered globals, which go back to their not-yet-created state, so the next evaluation builds them
+  from *its own* service provider — this is what keeps a request's services from reaching the next request;
+- the interop wrapper caches, so a property a script set on a wrapped CLR object does not reappear the next
+  time that object is wrapped;
+- any promise that was still pending, including one waiting on a CLR `Task`. It is dropped rather than
+  resumed, so a task that completes after the evaluation ended cannot write into the next one's globals.
+
+The services of the evaluation are detached as well. They travel on the engine, in the
+`Engine.Advanced.HostDefined` slot described above, which the reset does not cover, so the slot is cleared
+when the engine goes back to the pool, and a registered global read on an engine whose scope has ended
+fails instead of being built from a finished request's services.
+
+Execution constraints are unaffected: Jint rewinds a statement counter and a timeout deadline at the start
+of every evaluation, on a reused engine exactly as on a new one.
+
+!!! warning
+    **The reset is not an isolation boundary.** It reverts the global bindings; it does not revert what a
+    script did to the built-in prototypes (`Object.prototype.x = 1`, a frozen intrinsic), to
+    `Symbol.for`, or to an object graph reachable from a global it left in place. Engines are only ever
+    reused within one tenant, whose scripts are authored by its administrators and already run at a single
+    trust level — this is the same trust level as before, not a wider one. Do not use it to run scripts that
+    distrust each other.
+
+One thing to watch when writing a caller or a global method: **the value an evaluation returns must not
+depend on the engine still being in the state that produced it.** Results are converted to CLR values, which
+detaches objects, arrays and dates, but a script that returns a *function* hands back a delegate bound to the
+engine. Invoking it after the scope was disposed runs it against whatever that engine has since been reset —
+or re-rented — to.
+
+#### Sizing the pool
+
+```csharp
+services.Configure<JavaScriptEngineOptions>(options => options.EnginePoolSize = 16);
+```
+
+The default is `8`, and `0` turns reuse off and builds a new engine for every evaluation.
+
+This is **not** a concurrency limit. An evaluation that starts while every pooled engine is in use builds
+its own and lets it go afterwards, exactly as every evaluation did before pooling existed, so the value can
+never make an evaluation wait or fail. What it bounds is how many engines can hold *retained state*.
+
+A reused engine remembers the last object each member access and each call in the scripts it has run
+resolved against, which is part of what makes the next run of the same script fast. So a pooled engine can
+hold one such object per site in those scripts — a request's `HttpContext`, a workflow execution context, or
+the services of a finished request: a call such as `uuid()` remembers the function it called, and that
+function was built from the services of the request that called it. Detaching the services when the engine
+is returned stops a new global being built from them; it does not reach into a call that already holds one.
+
+The pool therefore lets go of that remembered state once it is a minute old: when the engine is returned
+after that, or, if the engine is sitting unused in the pool by then, from a background check that runs only
+while some idle engine still holds such state. A finished request's services, and the scoped services
+resolved from them, are reachable from a pooled engine for at most about two minutes. The cost is that the
+next run of each script on that engine is as slow as a first run, minus building the engine — at most once
+a minute per engine, which is why it is not done every time an engine is returned.
+
+Raise the pool size for a tenant that evaluates scripts on many concurrent requests — JavaScript layer rules
+are the usual case, because the rules evaluator holds its scope for the whole request rather than for one
+expression. Set it to `0` for a tenant whose global methods project large object graphs into script and must
+not have them outlive the request at all.
 
 ### Methods
 
@@ -216,3 +304,20 @@ The following JavaScript functions are available by default to any workflow acti
 | `signalUrl(signal: String): String`                                                               | Returns workflow trigger URL with a protected SAS token into which the specified signal name is encoded. Use this to generate URLs that can be shared with trusted parties to trigger the current workflow if it is blocked on the Signal activity that is configured with the same signal name. |
 | `setOutcome(outcome: String): void`                                                               | Adds the provided outcome to the list of outcomes of the current activity                                                                                                                                                                                                                        |
 | `createWorkflowToken(workflowTypeId: String, activityId: String, expiresInDays: Integer): String` | Generates a workflow SAS token for the specified workflowTypeid, activityId. You can also set the expiration date in number of days.                                                                                                                                                             |
+
+## Videos
+
+This video handles HTTP requests and calls web APIs from a workflow.
+
+<!-- video:workflows-http -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iJ1bmOI-bvg" title="HTTP Workflows: Handle Requests and Call Web APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses expressions, variables, branches and loops in a workflow.
+
+<!-- video:workflows-expressions-and-loops -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jcUHIQeiUR0" title="Workflows in Depth: Expressions, Variables, Branches and Loops" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses JavaScript in workflows and recipes.
+
+<!-- video:scripting-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/iQoWH7hFu9Y" title="Scripting: JavaScript in Workflows and Recipes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

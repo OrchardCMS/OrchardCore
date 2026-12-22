@@ -1,7 +1,9 @@
 {
   "name": "OpenApiGeneration",
   "displayName": "OpenApi Generation",
-  "description": "Enables all features that expose API endpoints for OpenApi schema generation and NSwag client generation. Also enables anonymous schema access (replacing any existing OpenApi settings) so NSwag can fetch swagger.json without authentication. The settings step must stay after the feature step: during tenant setup the settings handler is only registered once features are enabled, and a step with no handler is silently skipped.",
+  // The settings step must stay after the feature step: during tenant setup the settings handler is only registered once the
+  // features are enabled, and a step with no handler is skipped.
+  "description": "Turns on every feature that exposes API endpoints, and lets anyone read the OpenAPI document, so tools such as NSwag can generate API clients.",
   "author": "The Orchard Core Team",
   "website": "https://orchardcore.net",
   "version": "1.0.0",

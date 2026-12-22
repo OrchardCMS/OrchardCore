@@ -14,7 +14,7 @@ public sealed class UserTimeZoneDisplayDriver : SectionDisplayDriver<User, UserT
         return Initialize<UserTimeZoneViewModel>("UserTimeZone_Edit", model =>
         {
             model.TimeZoneId = userTimeZone.TimeZoneId;
-        }).Location("Content:2");
+        }).Location(l => l.Zone("Content", "2").Card(UsersLocalizationSources.RegionalSettings, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(User user, UserTimeZone userTimeZone, UpdateEditorContext context)

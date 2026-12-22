@@ -8,8 +8,11 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Routing;
+using OrchardCore.UrlRewriting.Endpoints.Rules;
 using OrchardCore.UrlRewriting.Models;
 using OrchardCore.UrlRewriting.ViewModels;
 
@@ -18,6 +21,8 @@ namespace OrchardCore.UrlRewriting.Controllers;
 [Admin("UrlRewriting/{action}/{id?}", "UrlRewriting{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
     private readonly IDisplayManager<RewriteRule> _rewriteRuleDisplayManager;
@@ -41,8 +46,10 @@ public sealed class AdminController : Controller
         IServiceProvider serviceProvider,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _rewriteRuleDisplayManager = rewriteRuleDisplayManager;
         _authorizationService = authorizationService;
         _notifier = notifier;
@@ -55,7 +62,8 @@ public sealed class AdminController : Controller
         H = htmlLocalizer;
     }
 
-    public async Task<IActionResult> Index(RewriteRuleOptions options)
+    public async Task<IActionResult> Index(
+        RewriteRuleOptions options)
     {
         if (!await _authorizationService.AuthorizeAsync(User, UrlRewritingPermissions.ManageUrlRewritingRules))
         {
@@ -66,24 +74,21 @@ public sealed class AdminController : Controller
 
         var model = new ListRewriteRuleViewModel
         {
-            Rules = [],
+            Rules = rules.ToList(),
             Options = options,
             SourceNames = _urlRewritingRuleSources.Select(x => x.TechnicalName),
         };
 
-        foreach (var rule in rules)
-        {
-            model.Rules.Add(new RewriteRuleEntry
-            {
-                Rule = rule,
-                Shape = await _rewriteRuleDisplayManager.BuildDisplayAsync(rule, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin),
-            });
-        }
-
         model.Options.BulkActions =
         [
-            new SelectListItem(S["Delete"], nameof(RewriteRuleAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(RewriteRuleAction.Remove)),
         ];
+
+        // The AdminList shape renders the rules with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<RewriteRule>
+        {
+            Source = model.Rules,
+        };
 
         return View(model);
     }
@@ -99,7 +104,7 @@ public sealed class AdminController : Controller
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }
@@ -135,7 +140,7 @@ public sealed class AdminController : Controller
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }

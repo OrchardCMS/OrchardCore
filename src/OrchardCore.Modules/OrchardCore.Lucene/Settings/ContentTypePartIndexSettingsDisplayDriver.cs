@@ -32,7 +32,7 @@ public sealed class ContentTypePartIndexSettingsDisplayDriver : ContentTypePartD
         return Initialize<LuceneContentIndexSettingsViewModel>("LuceneContentIndexSettings_Edit", model =>
         {
             model.LuceneContentIndexSettings = contentTypePartDefinition.GetSettings<LuceneContentIndexSettings>();
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(LuceneLocalizationSources.Indexing, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

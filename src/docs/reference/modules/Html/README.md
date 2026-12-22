@@ -17,8 +17,8 @@ The following properties are available on the `HtmlBodyPartViewModel` class:
 
 | Property           | Type                   | Description                                           |
 |--------------------|------------------------|-------------------------------------------------------|
-| `Body`             | `string`               | The content that was edited. It might contain tokens. |
-| `Html`             | `string`               | The HTML content once all tokens have been processed. |
+| `Body`             | `string`               | The exact authored HTML source.                        |
+| `Html`             | `string`               | The HTML after shortcodes and sanitization.            |
 | `ContentItem`      | `ContentItem`          | The content item of the part.                         |
 | `HtmlBodyPart`     | `HtmlBodyPart`         | The `HtmlBodyPart` instance.                          |
 | `TypePartSettings` | `HtmlBodyPartSettings` | The settings of the part.                             |
@@ -29,15 +29,15 @@ The following properties are available on `HtmlBodyPart`:
 
 | Name          | Type                                   | Description                                                                                                                                                          |
 |---------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Body`        | `string`                               | The HTML content in the body. It can contain Liquid tags so using it directly might result in unexpected results. Prefer rendering the `HtmlBodyPart` shape instead. |
+| `Body`        | `string`                               | The exact authored HTML source. Liquid syntax is not executed. |
 | `Content`     | The raw content of the part.           |
 | `ContentItem` | The content item containing this part. |
 
 ## Sanitization
 
-By default all HTML input is sanitized when the `HtmlBodyPart` is saved.
+By default, rendered HTML is sanitized after shortcodes are processed. The authored source is persisted unchanged.
 
-You can disable this by unchecking the `Sanitize HTML` setting, or further configuring the [HTML Sanitizer](../Sanitizer/README.md)
+You can disable final-output sanitization for trusted content by unchecking the `Sanitize HTML` setting, or further configure the [HTML Sanitizer](../Sanitizer/README.md).
 
 ## Editors
 
@@ -74,7 +74,7 @@ Sample content:
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 #### HTML Editor
@@ -97,5 +97,12 @@ Sample content:
 ### Overriding the predefined editors
 
 You can override the HTML editor for the `Default` editor by creating a shape file named  
-`HtmlBodyPart.Edit.cshtml`. The Wysiwyg editor is defined by using the file named  
+`HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
+
+## Video
+
+This video writes the body of a content item with the Html and Markdown editors.
+
+<!-- video:html-and-markdown-editors -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/3clJc4yscS0" title="Html and Markdown: Write the Body of Your Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
