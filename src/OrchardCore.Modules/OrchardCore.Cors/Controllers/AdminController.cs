@@ -143,7 +143,7 @@ public sealed class AdminController : Controller
             _releaseManager.RequestRelease();
         }
 
-        await _notifier.SuccessAsync(H["The CORS settings have updated successfully."]);
+        await _notifier.SuccessAsync(H["The CORS settings have been updated successfully."]);
 
         return View(model);
     }

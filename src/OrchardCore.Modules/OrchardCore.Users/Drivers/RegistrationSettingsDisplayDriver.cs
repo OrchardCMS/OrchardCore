@@ -5,6 +5,7 @@ using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Options;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
 
@@ -45,7 +46,7 @@ public sealed class RegistrationSettingsDisplayDriver : SiteDisplayDriver<Regist
             model.UsersMustValidateEmail = settings.UsersMustValidateEmail;
             model.UsersAreModerated = settings.UsersAreModerated;
             model.UseSiteTheme = settings.UseSiteTheme;
-        }).Location("Content:5#General")
+        }).Location(l => l.Zone("Content", "5").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.Registration, "10"))
         .OnGroup(SettingsGroupId);
     }
 

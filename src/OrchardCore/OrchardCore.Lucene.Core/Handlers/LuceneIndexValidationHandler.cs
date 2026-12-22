@@ -34,9 +34,9 @@ public sealed class LuceneIndexValidationHandler : IndexProfileHandlerBase
             return Task.CompletedTask;
         }
 
-        if (!LuceneIndexNameValidator.IsValid(profile.IndexName) || !LuceneIndexNameValidator.IsValid(profile.IndexFullName))
+        if (!LuceneIndexStore.IsValidIndexName(profile.IndexName) || !LuceneIndexStore.IsValidIndexName(profile.IndexFullName))
         {
-            context.Result.Fail(new ValidationResult(S["The Lucene index name must be a single file name without path separators or reserved filename characters."], [nameof(IndexProfile.IndexName)]));
+            context.Result.Fail(new ValidationResult(S["The Lucene index name can't be made of only dots and spaces."], [nameof(IndexProfile.IndexName)]));
         }
 
         var metadata = profile.GetOrCreate<LuceneIndexMetadata>();

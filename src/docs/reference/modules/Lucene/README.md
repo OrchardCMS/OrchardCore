@@ -52,6 +52,10 @@ Here is an example for creating a Lucene query from a Queries recipe step:
 
 ## Web APIs
 
+The Web APIs require the **Query Lucene API** permission, and the permission to query the index: **Query any index**, or **Query '{index}' index** for this index only. A request for an index that doesn't exist returns a `404 Not Found` response.
+
+The `content` endpoint only returns the content items that the user is allowed to view, and, for versions that aren't published, to preview.
+
 ### `api/lucene/content`
 
 Executes a query with the specified name and returns the corresponding content items.
@@ -365,6 +369,21 @@ Starting from OC version 1.5 the Lucene module will automatically map text field
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/9EgZ_J1npw4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6jJH9ntqi_A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video relates content items to each other and to users with the Content Picker and User Picker fields.
+
+<!-- video:content-picker-fields -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/6a2SSz2Ky60" title="Content Picker and User Picker Fields: Relate Content Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds full-text search with Lucene, with no external service.
+
+<!-- video:lucene-search -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/RLkyujWEYRY" title="Lucene: Full-Text Search With No External Service" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video searches from a saved Lucene or Elasticsearch query.
+
+<!-- video:queries-lucene-elasticsearch -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oXM2A97Hvio" title="Lucene and Elasticsearch Queries: Search From a Saved Query" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Remote content index definitions
 

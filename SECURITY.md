@@ -1,9 +1,8 @@
 # Security Policy
 
-## Supported Versions
+If you believe you have found a security vulnerability in Orchard Core please report it privately via
+[GitHub Security Advisories](https://github.com/OrchardCMS/OrchardCore/security/advisories/new).
 
-We primarily support the latest version only. For serious security issues, we'll patch several older versions too.
+Do not open a public issue, pull request, or discussion describing the vulnerability.
 
-## Reporting a Vulnerability
-
-Please report security issues privately, via email, to [contact@orchardcore.net](mailto:contact@orchardcore.net).
+We will acknowledge receipt within a reasonable time and coordinate a fix and disclosure timeline.

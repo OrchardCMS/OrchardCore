@@ -18,13 +18,21 @@ public sealed class DeploymentPackageService
         _options = options.Value;
     }
 
+    /// <summary>Gets whether a file has the extension of a deployment package, <c>.zip</c> or <c>.json</c>.</summary>
+    public static bool IsSupportedFile(string fileName)
+    {
+        var extension = Path.GetExtension(fileName);
+
+        return string.Equals(extension, ".zip", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(extension, ".json", StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>Stages ZIP or JSON input without taking ownership of the input stream.</summary>
     public async Task<StagedDeploymentPackage> StageAsync(Stream input, string fileName, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(input);
         var extension = Path.GetExtension(fileName);
-        if (!string.Equals(extension, ".zip", StringComparison.OrdinalIgnoreCase)
-            && !string.Equals(extension, ".json", StringComparison.OrdinalIgnoreCase))
+        if (!IsSupportedFile(fileName))
         {
             throw new InvalidDataException("Only ZIP and JSON deployment packages are supported.");
         }

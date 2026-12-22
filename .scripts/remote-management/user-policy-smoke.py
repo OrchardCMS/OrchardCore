@@ -110,6 +110,7 @@ with tempfile.TemporaryDirectory(prefix='user-policy-cli-', dir=state_path.paren
         'user-registration': {'usersMustValidateEmail': True, 'usersAreModerated': True},
         'user-password-reset': {'allowResetPassword': True},
         'user-change-email': {'allowChangeEmail': True},
+        'user-security': {'useSiteTheme': True},
         'user-two-factor': {'allowRememberClientTwoFactorAuthentication': True, 'numberOfRecoveryCodesToGenerate': 7},
         'user-authenticator-app': {'useEmailAsAuthenticatorDisplayName': True, 'tokenLength': 6},
         'user-external-login': {'useExternalProviderIfOnlyOneDefined': False, 'useScriptToSyncProperties': False},

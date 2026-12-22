@@ -4,6 +4,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Html.Models;
 using OrchardCore.Html.ViewModels;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Html.Settings;
 
@@ -16,7 +17,7 @@ public sealed class HtmlBodyPartSettingsDisplayDriver : ContentTypePartDefinitio
             var settings = contentTypePartDefinition.GetSettings<HtmlBodyPartSettings>();
 
             model.SanitizeHtml = settings.SanitizeHtml;
-        }).Location("Content:20");
+        }).Location(l => l.Zone("Content", "20").Card(CommonLocalizationSources.Settings, "20"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)

@@ -23,12 +23,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Lucene.AdminMenu"
-msgid "Run Lucene Query"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Lucene.AdminMenu"
-msgid "Search"
+msgid "Run Lucene query"
 msgstr ""
 
 #: Startup.cs
@@ -38,7 +33,7 @@ msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Lucene.ContentsStartup"
-msgid "Create an Lucene index based on site contents."
+msgid "Create a Lucene index based on site contents."
 msgstr ""
 
 #. Format arguments: {0}: ex.Message
@@ -60,7 +55,7 @@ msgstr ""
 
 #: Drivers/LuceneQueryDisplayDriver.cs
 msgctxt "OrchardCore.Lucene.Drivers.LuceneQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #: Shapes/LuceneContentPickerShapeProvider.cs
@@ -72,34 +67,58 @@ msgstr ""
 #: LuceneIndexPermissionHelper.cs
 #, csharp-format
 msgctxt "OrchardCore.Lucene.LuceneIndexPermissionHelper"
-msgid "Query Lucene {0} Index"
+msgid "Query Lucene {0} index"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Default query"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Editor"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Index settings"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Indexes"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Indexing"
 msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
+msgstr ""
+
+#. Card name.
+#: LuceneLocalizationSources.cs
+msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
+msgid "Query"
 msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: LuceneLocalizationSources.cs
 msgctxt "OrchardCore.Lucene.LuceneLocalizationSources"
-msgid "Reset Lucene Search Indices"
-msgstr ""
-
-#. Format arguments: {0}: indexName
-#: Recipes/LuceneIndexStep.cs
-#, csharp-format
-msgctxt "OrchardCore.Lucene.Recipes.LuceneIndexStep"
-msgid "Unable to create the Lucene index '{0}'."
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "An optional Json object containing the parameter values for this query."
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()
@@ -111,59 +130,22 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Index"
+msgid "Lucene query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Lucene Query"
+msgid "Run query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Parameters"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Run Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Save Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "Select an index"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "The Lucene index to search on"
+msgid "Save query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Lucene.Views.Admin.Query"
 msgid "The results displayed are coming from the stored fields in Lucene."
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "The search query uses the Elasticsearch format. Some documentation can be found here <a target=\"_blank\" href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html\">https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html</a>"
-msgstr ""
-
-#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Lucene", query = Model.MatchAllQuery, id = Model.Id }))
-#: Views/Admin/Query.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Lucene.Views.Admin.Query"
-msgid "You can use the <a href=\"{0}\">Match All query</a> to search all documents."
 msgstr ""
 
 #: Views/ContentPickerFieldLuceneEditorSettings.Edit.cshtml
@@ -193,7 +175,7 @@ msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexDeploymentStep.Fields.Summary"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
 msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Summary.cshtml
@@ -208,7 +190,7 @@ msgstr ""
 
 #: Views/Items/LuceneIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexDeploymentStep.Fields.Thumbnail"
-msgid "Lucene Search Indexes"
+msgid "Lucene search indexes"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Edit.cshtml
@@ -233,12 +215,12 @@ msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Lucene Search Indices"
+msgid "Rebuild Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -253,7 +235,7 @@ msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexResetDeploymentStep.Fields.Edit"
-msgid "The Lucene Search Indices to reset as part of the plan."
+msgid "The Lucene Search indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Summary.cshtml
@@ -268,12 +250,12 @@ msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Lucene Search Indices"
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Lucene.Views.Items.LuceneIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Lucene Search Indices"
+msgid "Reset Lucene search indices"
 msgstr ""
 
 #: Views/Items/LuceneIndexResetDeploymentStep.Fields.Thumbnail.cshtml
@@ -303,12 +285,12 @@ msgstr ""
 
 #: Views/LuceneContentIndexSettings.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneContentIndexSettings.Edit"
-msgid "Index settings"
+msgid "Keyword"
 msgstr ""
 
 #: Views/LuceneContentIndexSettings.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneContentIndexSettings.Edit"
-msgid "Keyword"
+msgid "Lucene"
 msgstr ""
 
 #: Views/LuceneContentIndexSettings.Edit.cshtml
@@ -318,7 +300,7 @@ msgstr ""
 
 #: Views/LuceneIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Query Index"
+msgid "Query index"
 msgstr ""
 
 #: Views/LuceneIndexProfile.Edit.cshtml
@@ -333,7 +315,7 @@ msgstr ""
 
 #: Views/LuceneIndexProfile.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneIndexProfile.Edit"
-msgid "Store Source Data"
+msgid "Store source data"
 msgstr ""
 
 #: Views/LuceneQuery.Buttons.SummaryAdmin.cshtml
@@ -358,7 +340,7 @@ msgstr ""
 
 #: Views/LuceneQuery.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneQuery.Edit"
-msgid "Return Content Items"
+msgid "Return content items"
 msgstr ""
 
 #: Views/LuceneQuery.Edit.cshtml
@@ -388,6 +370,48 @@ msgctxt "OrchardCore.Lucene.Views.LuceneQuery.SummaryAdmin"
 msgid "Source"
 msgstr ""
 
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "An optional JSON object containing the parameter values for this query."
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "Index"
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "Parameters"
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "Query"
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "Select an index"
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "The Lucene index to search on"
+msgstr ""
+
+#: Views/LuceneQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "The search query uses the Elasticsearch format. Some documentation can be found here <a target=\"_blank\" href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html\">https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html</a>"
+msgstr ""
+
+#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Lucene", query = Model.MatchAllQuery, id = Model.Id }))
+#: Views/LuceneQueryRunner.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Lucene.Views.LuceneQueryRunner.Edit"
+msgid "You can use the <a href=\"{0}\">Match All query</a> to search all documents."
+msgstr ""
+
 #: Views/LuceneQuerySettings.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneQuerySettings.Edit"
 msgid "Allow Lucene queries"
@@ -396,11 +420,6 @@ msgstr ""
 #: Views/LuceneQuerySettings.Edit.cshtml
 msgctxt "OrchardCore.Lucene.Views.LuceneQuerySettings.Edit"
 msgid "Check to allow Lucene queries."
-msgstr ""
-
-#: Views/LuceneQuerySettings.Edit.cshtml
-msgctxt "OrchardCore.Lucene.Views.LuceneQuerySettings.Edit"
-msgid "Default Query Settings"
 msgstr ""
 
 #: Views/LuceneQuerySettings.Edit.cshtml
@@ -442,5 +461,5 @@ msgstr ""
 #: GraphQL/LuceneQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Queries.Lucene.GraphQL.Queries.LuceneQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""

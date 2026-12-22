@@ -8,7 +8,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Cors.AdminMenu"
-msgid "Cross-Origin Resource Sharing"
+msgid "Cross-origin resource sharing"
 msgstr ""
 
 #: AdminMenu.cs
@@ -16,39 +16,31 @@ msgctxt "OrchardCore.Cors.AdminMenu"
 msgid "Security"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Cors.AdminMenu"
-msgid "Settings"
+#. Format arguments: {0}: string.Join(", ", policyWarnings)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Cors.Controllers.AdminController"
+msgid "Specifying AllowAnyOrigin and AllowCredentials is an insecure configuration and can result in cross-site request forgery. The CORS service returns an invalid CORS response when an app is configured with both methods.<br /><strong>Affected policies: {0} </strong><br />Refer to docs: <a href='https://learn.microsoft.com/en-us/aspnet/core/security/cors' target='_blank'>https://learn.microsoft.com/en-us/aspnet/core/security/cors</a>."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Cors.Controllers.AdminController"
-msgid "Provide a CORS policies array; use an empty array to remove policies."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Cors.Controllers.AdminController"
-msgid "Provide a valid CORS policies array."
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Cors.Controllers.AdminController"
-msgid "The CORS settings have updated successfully."
+msgid "The CORS settings have been updated successfully."
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Cors settings"
+msgid "CORS settings"
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.Cors.DeploymentStartup"
-msgid "Exports the Cors settings."
+msgid "Exports the CORS settings."
 msgstr ""
 
 #: Permissions.cs
 msgctxt "OrchardCore.Cors.Permissions"
-msgid "Managing Cors Settings"
+msgid "Managing CORS settings"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -103,7 +95,7 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with Allow Any Origin."
+msgid "Allows credentials to be transported in requests. This setting is not allowed in combination with 'Allow any origin'."
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -119,11 +111,6 @@ msgstr ""
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
 msgid "Allows requests with any method. This will bypass any methods that are configured below."
-msgstr ""
-
-#: Services/CorsJSLocalizer.cs
-msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Cancel"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -153,22 +140,12 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Default Policy"
-msgstr ""
-
-#: Services/CorsJSLocalizer.cs
-msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Delete"
+msgid "Default policy"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
 msgid "Details"
-msgstr ""
-
-#: Services/CorsJSLocalizer.cs
-msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Edit"
 msgstr ""
 
 #: Services/CorsJSLocalizer.cs
@@ -228,16 +205,6 @@ msgstr ""
 
 #: Services/CorsJSLocalizer.cs
 msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Save"
-msgstr ""
-
-#: Services/CorsJSLocalizer.cs
-msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
-msgid "Search"
-msgstr ""
-
-#: Services/CorsJSLocalizer.cs
-msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
 msgid "Set as default policy"
 msgstr ""
 
@@ -251,59 +218,9 @@ msgctxt "OrchardCore.Cors.Services.CorsJSLocalizer"
 msgid "The name of the policy."
 msgstr ""
 
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "A policy object is required."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Allowed headers must be nonempty HTTP header-name tokens."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Credentials cannot be combined with any origin, including a literal '*' allowed origin."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Exposed headers must be nonempty HTTP header-name tokens."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Methods must be nonempty HTTP tokens."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Origins must be absolute HTTP or HTTPS origins without user information, a path, a trailing slash, query or fragment; '*' is allowed only without credentials."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Policy names must be unique."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Provide a policies array; use an empty array to remove all tenant policies."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Provide a policy name of at most 256 characters without surrounding whitespace or control characters."
-msgstr ""
-
-#: Services/CorsService.cs
-msgctxt "OrchardCore.Cors.Services.CorsService"
-msgid "Select at most one default policy."
-msgstr ""
-
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Cors.Views.Admin.Index"
-msgid "CORS Settings"
+msgid "CORS settings"
 msgstr ""
 
 #: Views/Admin/Index.cshtml

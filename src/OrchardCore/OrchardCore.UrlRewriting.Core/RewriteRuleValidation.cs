@@ -9,28 +9,32 @@ internal static class RewriteRuleValidation
     internal static void Validate(RewriteValidateResult result, string pattern, string substitution,
         QueryStringPolicy queryStringPolicy, IStringLocalizer localizer, RedirectType? redirectType = null)
     {
-        if (string.IsNullOrWhiteSpace(pattern) || !PatternHelper.IsValidRegex(pattern))
+        // Both values are written as arguments of an Apache RewriteRule directive, one per line. A control character
+        // such as a line break would add another directive, and an unquoted space would add another argument, which the
+        // parser rejects.
+        if (string.IsNullOrWhiteSpace(pattern))
         {
-            result.Fail(new ValidationResult(localizer["A valid Match URL Pattern is required."], ["Pattern"]));
+            result.Fail(new ValidationResult(localizer["The match URL pattern is required."], ["Pattern"]));
         }
+        else if (pattern.Any(char.IsControl) || !PatternHelper.IsValidMatchPattern(pattern))
+        {
+            result.Fail(new ValidationResult(localizer["A valid match URL pattern is required."], ["Pattern"]));
+        }
+
         if (string.IsNullOrWhiteSpace(substitution))
         {
-            result.Fail(new ValidationResult(localizer["The Substitution URL Pattern is required."], ["SubstitutionPattern"]));
+            result.Fail(new ValidationResult(localizer["The substitution URL pattern is required."], ["SubstitutionPattern"]));
         }
-        // Both values are emitted as single, unquoted Apache RewriteRule arguments.
-        // Whitespace would create extra arguments or another directive.
-        if (pattern?.Any(char.IsWhiteSpace) == true || pattern?.Any(char.IsControl) == true)
+        else if (substitution.Any(char.IsControl) || !PatternHelper.IsValidSubstitutionPattern(substitution))
         {
-            result.Fail(new ValidationResult(localizer["Use escaped characters instead of literal whitespace or control characters in the match pattern."], ["Pattern"]));
+            result.Fail(new ValidationResult(localizer["A valid substitution URL pattern is required."], ["SubstitutionPattern"]));
         }
-        if (substitution?.Any(char.IsWhiteSpace) == true || substitution?.Any(char.IsControl) == true)
-        {
-            result.Fail(new ValidationResult(localizer["Use URL-encoded characters instead of literal whitespace or control characters in the substitution."], ["SubstitutionPattern"]));
-        }
+
         if (!Enum.IsDefined(queryStringPolicy))
         {
             result.Fail(new ValidationResult(localizer["Select a valid query string policy."], ["QueryStringPolicy"]));
         }
+
         if (redirectType.HasValue && !Enum.IsDefined(redirectType.Value))
         {
             result.Fail(new ValidationResult(localizer["Select a valid redirect status."], ["RedirectType"]));

@@ -149,7 +149,7 @@ public static class CopyMediaEndpoint
 
         if (await mediaFileStore.GetFileInfoAsync(newPath) != null)
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Cannot copy media because a file already exists with the same name"]), null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Cannot copy media because a file already exists with the same name."]), null);
         }
 
         await mediaFileStore.CopyFileAsync(oldPath, newPath);

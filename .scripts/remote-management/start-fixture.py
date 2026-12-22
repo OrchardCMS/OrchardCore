@@ -129,7 +129,7 @@ setup = {"ShellName": "Default", "SiteName": "CLI review", "SiteTimeZone": "UTC"
 for key, value in setup.items():
     env["OrchardCore__OrchardCore_AutoSetup__Tenants__0__" + key] = value
 log = (root / "host.log").open("w")
-host = subprocess.Popen(["dotnet", str(repo / "src/OrchardCore.Cms.Web/bin/Debug/net10.0/OrchardCore.Cms.Web.dll"), "--contentRoot", str(root), "--urls", listen_urls], env=env, stdout=log, stderr=log)
+host = subprocess.Popen(["dotnet", str(repo / "src/OrchardCore.Cms.Web/bin/Debug/net11.0/OrchardCore.Cms.Web.dll"), "--contentRoot", str(root), "--urls", listen_urls], env=env, stdout=log, stderr=log)
 state = {"url": url, "pid": host.pid, "root": str(root), "OC_CLIENT_ID": "cli-fixture", "OC_CLIENT_SECRET": secret,
          "OC_CONFIG_HOME": str(root / "cli"), "adminPassword": setup["AdminPassword"]}
 if certificate:

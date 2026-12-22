@@ -86,20 +86,20 @@ public class OpenApiExampleOperationTransformerTests
     {
         RequestBody = new OpenApiRequestBody
         {
-            Content = new Dictionary<string, OpenApiMediaType> { ["application/json"] = new() },
+            Content = new Dictionary<string, IOpenApiMediaType> { ["application/json"] = new OpenApiMediaType() },
         },
         Responses = new OpenApiResponses
         {
-            ["201"] = new OpenApiResponse { Content = new Dictionary<string, OpenApiMediaType> { ["application/json"] = new() } },
+            ["201"] = new OpenApiResponse { Content = new Dictionary<string, IOpenApiMediaType> { ["application/json"] = new OpenApiMediaType() } },
             ["200"] = new OpenApiResponse
             {
-                Content = new Dictionary<string, OpenApiMediaType>
+                Content = new Dictionary<string, IOpenApiMediaType>
                 {
-                    ["application/problem+json"] = new(),
-                    ["text/plain"] = new(),
+                    ["application/problem+json"] = new OpenApiMediaType(),
+                    ["text/plain"] = new OpenApiMediaType(),
                 },
             },
-            ["400"] = new OpenApiResponse { Content = new Dictionary<string, OpenApiMediaType> { ["application/problem+json"] = new() } },
+            ["400"] = new OpenApiResponse { Content = new Dictionary<string, IOpenApiMediaType> { ["application/problem+json"] = new OpenApiMediaType() } },
         },
     };
 

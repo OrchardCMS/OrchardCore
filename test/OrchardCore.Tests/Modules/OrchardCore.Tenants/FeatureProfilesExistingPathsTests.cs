@@ -1,3 +1,6 @@
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement;
+using OrchardCore.Localization;
 using System.Security.Claims;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
@@ -28,7 +31,8 @@ public class FeatureProfilesExistingPathsTests
         authorization.Setup(service => service.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync(AuthorizationResult.Success());
         var controller = new FeatureProfilesController(authorization.Object, manager, null, Options.Create(new PagerOptions()), null,
-            Mock.Of<IStringLocalizer<FeatureProfilesController>>(), Mock.Of<IHtmlLocalizer<FeatureProfilesController>>())
+            Mock.Of<IDisplayManager<FeatureProfileViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
+            Mock.Of<IStringLocalizer<FeatureProfilesController>>(), Mock.Of<IHtmlLocalizer<FeatureProfilesController>>(), new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };

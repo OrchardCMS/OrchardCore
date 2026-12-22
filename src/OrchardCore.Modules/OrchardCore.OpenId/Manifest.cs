@@ -5,6 +5,7 @@ using OrchardCore.OpenId;
     Name = "OpenID Connect",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/openid-server/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -12,6 +13,7 @@ using OrchardCore.OpenId;
     Id = OpenIdConstants.Features.Core,
     Name = "OpenID Connect Core Services",
     Description = "Provides the foundational services for all OpenID Connect features.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/analytics-and-social/",
     Category = "OpenID Connect",
     EnabledByDependencyOnly = true
 )]
@@ -20,6 +22,7 @@ using OrchardCore.OpenId;
     Id = OpenIdConstants.Features.Client,
     Name = "OpenID Connect Client Integration",
     Description = "Allows authentication of users through an external OpenID Connect authorization server (also known as an identity provider).",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/users/external-sign-in/",
     Category = "OpenID Connect",
     Dependencies =
     [

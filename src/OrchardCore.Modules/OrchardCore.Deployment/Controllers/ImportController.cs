@@ -10,6 +10,8 @@ using OrchardCore.Admin;
 using OrchardCore.Deployment.Services;
 using OrchardCore.Deployment.Core.Services;
 using OrchardCore.Deployment.ViewModels;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.FileStorage;
 using OrchardCore.Mvc.Utilities;
@@ -26,6 +28,9 @@ public sealed class ImportController : Controller
     private readonly ILogger _logger;
     private readonly FileCreationService _fileCreationService;
     private readonly DeploymentPackageService _packages;
+    private readonly IDisplayManager<ImportPackageViewModel> _packageDisplayManager;
+    private readonly IDisplayManager<ImportJsonViewModel> _jsonDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IHtmlLocalizer H;
     internal readonly IStringLocalizer S;
@@ -36,6 +41,9 @@ public sealed class ImportController : Controller
         IAuthorizationService authorizationService,
         FileCreationService fileCreationService,
         DeploymentPackageService packages,
+        IDisplayManager<ImportPackageViewModel> packageDisplayManager,
+        IDisplayManager<ImportJsonViewModel> jsonDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         ILogger<ImportController> logger,
         IHtmlLocalizer<ImportController> htmlLocalizer,
@@ -46,6 +54,9 @@ public sealed class ImportController : Controller
         _authorizationService = authorizationService;
         _fileCreationService = fileCreationService;
         _packages = packages;
+        _packageDisplayManager = packageDisplayManager;
+        _jsonDisplayManager = jsonDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _logger = logger;
         H = htmlLocalizer;
@@ -59,7 +70,11 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
-        return View();
+        var model = new ImportPackageViewModel();
+
+        model.Editor = await _packageDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -89,6 +104,13 @@ public sealed class ImportController : Controller
                     return RedirectToAction(nameof(Index));
                 }
 
+                if (!DeploymentPackageService.IsSupportedFile(importedPackage.FileName))
+                {
+                    await _notifier.ErrorAsync(H["Only zip or JSON files are supported."]);
+
+                    return RedirectToAction(nameof(Index));
+                }
+
                 using var package = await _packages.StageAsync(fileCreatingResult.Stream, importedPackage.FileName, HttpContext.RequestAborted);
                 await _deploymentManager.ImportDeploymentPackageAsync(package.FileProvider);
 
@@ -104,9 +126,8 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a deployment package.");
 
-                await _notifier.ErrorAsync(H["Unexpected error occurred while importing the deployment package."]);
+                await _notifier.ErrorAsync(H["An unexpected error occurred while importing the deployment package."]);
             }
-
         }
         else
         {
@@ -123,7 +144,11 @@ public sealed class ImportController : Controller
             return Forbid();
         }
 
-        return View();
+        var model = new ImportJsonViewModel();
+
+        model.Editor = await _jsonDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -133,6 +158,8 @@ public sealed class ImportController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _jsonDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (!model.Json.IsJson(JOptions.Document))
         {
@@ -159,9 +186,8 @@ public sealed class ImportController : Controller
             {
                 _logger.LogError(e, "Unable to import a recipe from JSON input.");
 
-                ModelState.AddModelError(string.Empty, S["Unexpected error occurred while importing the recipe."]);
+                ModelState.AddModelError(string.Empty, S["An unexpected error occurred while importing the recipe."]);
             }
-
         }
 
         return RedirectToAction(nameof(Json));

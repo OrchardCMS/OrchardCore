@@ -30,7 +30,7 @@ public sealed class DeploymentPlanDeploymentStepDriver : DisplayDriver<Deploymen
             model.IncludeAll = step.IncludeAll;
             model.DeploymentPlanNames = step.DeploymentPlanNames;
             model.AllDeploymentPlanNames = (await _deploymentPlanService.GetAllDeploymentPlanNamesAsync()).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(DeploymentLocalizationSources.DeploymentPlans, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(DeploymentPlanDeploymentStep step, UpdateEditorContext context)

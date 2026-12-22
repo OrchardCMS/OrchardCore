@@ -52,7 +52,7 @@ public sealed class UrlRewritingStep : NamedRecipeStepHandler
 
                 if (string.IsNullOrEmpty(sourceName))
                 {
-                    context.Errors.Add(S["Could not find rule source value. The rule will not be imported"]);
+                    context.Errors.Add(S["Could not find rule source value. The rule will not be imported."]);
 
                     continue;
                 }

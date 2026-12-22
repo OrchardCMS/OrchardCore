@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Mvc.ModelBinding;
@@ -10,6 +11,7 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Security.Options;
 using OrchardCore.Security.Settings;
 using OrchardCore.Security.ViewModels;
@@ -70,10 +72,10 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
         {
             currentSettings = _securitySettings;
 
-            await _notifier.InformationAsync(H["The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."]);
+            await _notifier.InformationAsync(H["The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."]);
         }
 
-        var contentSecurityPolicyShapeResult = Initialize<SecuritySettingsViewModel>("ContentSecurityPolicySettings_Edit", model =>
+        void PopulateContentSecurityPolicy(SecuritySettingsViewModel model)
         {
             model.FromConfiguration = currentSettings.FromConfiguration;
 
@@ -84,20 +86,27 @@ public sealed class SecuritySettingsDisplayDriver : SiteDisplayDriver<SecuritySe
 
             model.UpgradeInsecureRequests = currentSettings.ContentSecurityPolicy != null &&
                 currentSettings.ContentSecurityPolicy.ContainsKey(ContentSecurityPolicyValue.UpgradeInsecureRequests);
-        }).Location("Content:2#Content Security Policy;5")
-        .OnGroup(SettingsGroupId);
+        }
+
+        var contentSecurityPolicyShapeResult = Initialize<SecuritySettingsViewModel>("ContentSecurityPolicySettings_Edit", PopulateContentSecurityPolicy)
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.ContentSecurityPolicy, "5").Card(CommonLocalizationSources.General, "10"))
+            .OnGroup(SettingsGroupId);
+
+        var contentSecurityPolicyDirectivesShapeResult = Initialize<SecuritySettingsViewModel>("ContentSecurityPolicySettings_Edit__Directives", PopulateContentSecurityPolicy)
+            .Location(l => l.Zone("Content", "2.1").Tab(SecurityLocalizationSources.ContentSecurityPolicy, "5").Card(SecurityLocalizationSources.Directives, "20"))
+            .OnGroup(SettingsGroupId);
 
         var permissionsPolicyShapeResult = Initialize<SecuritySettingsViewModel>("PermissionsPolicySettings_Edit", model
             => model.PermissionsPolicy = currentSettings.PermissionsPolicy)
-            .Location("Content:2#Permissions Policy;10")
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.PermissionsPolicy, "10").Card(SecurityLocalizationSources.Features, "10"))
             .OnGroup(SettingsGroupId);
 
         var referrerPolicyShapeResult = Initialize<SecuritySettingsViewModel>("ReferrerPolicySettings_Edit", model
             => model.ReferrerPolicy = currentSettings.ReferrerPolicy)
-            .Location("Content:2#Referrer Policy;15")
+            .Location(l => l.Zone("Content", "2").Tab(SecurityLocalizationSources.ReferrerPolicy, "15").Card(SecurityLocalizationSources.Policy, "10"))
             .OnGroup(SettingsGroupId);
 
-        return Combine(contentSecurityPolicyShapeResult, permissionsPolicyShapeResult, referrerPolicyShapeResult);
+        return Combine(contentSecurityPolicyShapeResult, contentSecurityPolicyDirectivesShapeResult, permissionsPolicyShapeResult, referrerPolicyShapeResult);
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, SecuritySettings settings, UpdateEditorContext context)

@@ -40,7 +40,7 @@ public sealed class ResetPasswordSettingsDisplayDriver : SiteDisplayDriver<Reset
         {
             model.AllowResetPassword = settings.AllowResetPassword;
             model.UseSiteTheme = settings.UseSiteTheme;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(UsersLocalizationSources.PasswordReset, "10"))
         .OnGroup(SettingsGroupId);
     }
 

@@ -29,8 +29,7 @@ public sealed class SearchSettingsDisplayDriver : SiteDisplayDriver<SearchSettin
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
         IIndexProfileStore indexProfileStore,
-        IStringLocalizer<SearchSettingsDisplayDriver> localizer
-        )
+        IStringLocalizer<SearchSettingsDisplayDriver> localizer)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
@@ -58,7 +57,7 @@ public sealed class SearchSettingsDisplayDriver : SiteDisplayDriver<SearchSettin
             model.Indexes = (await _indexProfileStore.GetAllAsync())
                 .Select(index => new SelectListItem(index.Name, index.Name))
                 .ToArray();
-        }).Location("Content:2")
+        }).Location(l => l.Zone("Content", "2").Card(SearchLocalizationSources.SearchPage, "10"))
         .OnGroup(SettingsGroupId);
     }
 

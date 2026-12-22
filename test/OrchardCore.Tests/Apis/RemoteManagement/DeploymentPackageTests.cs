@@ -1,3 +1,5 @@
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement;
 using System.IO.Compression;
 using System.Text;
 using System.Security.Claims;
@@ -49,7 +51,8 @@ public class DeploymentPackageTests
                     if (scenario == "execution-failed") { throw new InvalidOperationException("Import failed"); }
                 });
             var controller = new ImportController(manager.Object, authorization.Object, new FileCreationService([handler.Object]),
-                packages, Mock.Of<INotifier>(), Mock.Of<ILogger<ImportController>>(), Mock.Of<IHtmlLocalizer<ImportController>>(),
+                packages, Mock.Of<IDisplayManager<ImportPackageViewModel>>(), Mock.Of<IDisplayManager<ImportJsonViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
+                Mock.Of<INotifier>(), Mock.Of<ILogger<ImportController>>(), Mock.Of<IHtmlLocalizer<ImportController>>(),
                 new StringLocalizer<ImportController>(new NullStringLocalizerFactory()))
             {
                 ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },

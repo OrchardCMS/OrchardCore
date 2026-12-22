@@ -69,7 +69,9 @@ public class RobotsSitemapManagementTests
         var patch = new JsonObject { ["allowAllAgents"] = true, ["disallowAdmin"] = true, ["additionalRules"] = "Disallow: /private" };
         Assert.True((await provider.UpdateAsync(patch)).Changed);
         Assert.False((await provider.UpdateAsync(patch)).Changed);
-        var output = await new SiteSettingsRobotsProvider(service.Object, Options.Create(new AdminOptions { AdminUrlPrefix = "custom-admin" })).GetContentAsync();
+        var robots = new RobotsBuilder();
+        await new SiteSettingsRobotsHandler(service.Object, Options.Create(new AdminOptions { AdminUrlPrefix = "custom-admin" })).BuildAsync(robots);
+        var output = robots.Build();
         Assert.Contains("User-agent: *", output);
         Assert.Contains("Disallow: /custom-admin", output);
         Assert.Contains("Disallow: /private", output);
@@ -91,7 +93,9 @@ public class RobotsSitemapManagementTests
         var provider = new SitemapsRobotsSettingsSectionProvider(service.Object);
         Assert.True((await provider.UpdateAsync(new JsonObject { ["includeSitemaps"] = true })).Changed);
         Assert.False((await provider.UpdateAsync(new JsonObject { ["includeSitemaps"] = true })).Changed);
-        Assert.Contains("https://example.test/map.xml", await new SitemapsRobotsProvider(maps.Manager, service.Object).GetContentAsync());
+        var robots = new RobotsBuilder();
+        await new SitemapsRobotsHandler(maps.Manager, service.Object).BuildAsync(robots);
+        Assert.Contains("https://example.test/map.xml", robots.Build());
     }
 
     [Fact]

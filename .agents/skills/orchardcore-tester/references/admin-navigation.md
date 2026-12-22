@@ -24,8 +24,8 @@ The admin sidebar follows this hierarchy:
 Dashboard
 Content
 ├── Content Items
-├── Content Types
-├── Content Definition
+├── Content types
+├── Content definition
 └── Taxonomies
 Media
 ├── Media Library

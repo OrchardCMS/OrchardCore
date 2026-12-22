@@ -20,12 +20,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Run Elasticsearch Query"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Elasticsearch.AdminMenu"
-msgid "Search"
+msgid "Run Elasticsearch query"
 msgstr ""
 
 #: Startup.cs
@@ -40,17 +35,17 @@ msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Custom Query"
+msgid "Custom query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Multi-Match Query (Default)"
+msgid "Multi-match query (default)"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchIndexProfileDisplayDriver"
-msgid "Query String Query"
+msgid "Query string query"
 msgstr ""
 
 #: Drivers/ElasticsearchIndexProfileDisplayDriver.cs
@@ -70,14 +65,14 @@ msgstr ""
 
 #: Drivers/ElasticsearchQueryDisplayDriver.cs
 msgctxt "OrchardCore.Elasticsearch.Drivers.ElasticsearchQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name
 #: GraphQL/ElasticsearchQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Elasticsearch.GraphQL.Queries.ElasticsearchQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""
 
 #: Views/Admin/IndexInfo.cshtml
@@ -99,7 +94,7 @@ msgstr ""
 
 #: Views/Admin/NotConfigured.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.NotConfigured"
-msgid "Elasticsearch is not configured"
+msgid "Elasticsearch is not configured."
 msgstr ""
 
 #. Format arguments: {0}: documentationUrl
@@ -111,12 +106,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "An optional Json object containing the parameter values for this query."
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Elasticsearch Query"
+msgid "Elasticsearch query"
 msgstr ""
 
 #. Format arguments: {0}: Model.Count.ToString(); {1}: Model.Elapsed.TotalMilliseconds.ToString()
@@ -128,42 +118,17 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Index"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
 msgid "NULL"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Parameters"
+msgid "Run query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Run Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Save Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "Select an index"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "The Elasticsearch index to search on"
+msgid "Save query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -174,18 +139,6 @@ msgstr ""
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
 msgid "The results displayed in this table are coming from the field(s) data."
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "The search query uses the Elasticsearch format. Some documentation can be found here <a target=\"_blank\" href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html\">https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html</a>"
-msgstr ""
-
-#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Elasticsearch", query = Model.MatchAllQuery, id = Model.Id }))
-#: Views/Admin/Query.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Elasticsearch.Views.Admin.Query"
-msgid "You can use the <a href=\"{0}\">Match all query</a> to search all documents."
 msgstr ""
 
 #: Views/ContentPickerFieldElasticEditorSettings.Edit.cshtml
@@ -205,7 +158,7 @@ msgstr ""
 
 #: Views/ElasticContentIndexSettings.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticContentIndexSettings.Edit"
-msgid "Elasticsearch Index settings"
+msgid "Elasticsearch"
 msgstr ""
 
 #: Views/ElasticContentIndexSettings.Edit.cshtml
@@ -235,7 +188,7 @@ msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticQuery.Edit"
-msgid "Return Content Items"
+msgid "Return content items"
 msgstr ""
 
 #: Views/ElasticQuery.Edit.cshtml
@@ -265,12 +218,12 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Index Info"
+msgid "Index info"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Query Index"
+msgid "Query index"
 msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
@@ -285,7 +238,49 @@ msgstr ""
 
 #: Views/ElasticsearchIndexProfile.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchIndexProfile.Edit"
-msgid "Store Source Data"
+msgid "Store source data"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "An optional JSON object containing the parameter values for this query."
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "Index"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "Parameters"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "Query"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "Select an index"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "The Elasticsearch index to search on"
+msgstr ""
+
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "The search query uses the Elasticsearch format. Some documentation can be found here <a target=\"_blank\" href=\"https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html\">https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html</a>"
+msgstr ""
+
+#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Elasticsearch", query = Model.MatchAllQuery, id = Model.Id }))
+#: Views/ElasticsearchQueryRunner.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQueryRunner.Edit"
+msgid "You can use the <a href=\"{0}\">Match all query</a> to search all documents."
 msgstr ""
 
 #. Format arguments: {0}: "{{ term }}"
@@ -293,11 +288,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQuerySettings.Edit"
 msgid "Create a custom Elasticsearch query to be utilized for each search request. Liquid is supported, so use the <code>{0}</code> template as a substitute for the user-provided search term."
-msgstr ""
-
-#: Views/ElasticsearchQuerySettings.Edit.cshtml
-msgctxt "OrchardCore.Elasticsearch.Views.ElasticsearchQuerySettings.Edit"
-msgid "Default Query Settings"
 msgstr ""
 
 #: Views/ElasticsearchQuerySettings.Edit.cshtml
@@ -342,7 +332,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Summary"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Summary.cshtml
@@ -352,7 +342,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexDeploymentStep.Fields.Thumbnail"
-msgid "Elasticsearch Search Indexes"
+msgid "Elasticsearch search indexes"
 msgstr ""
 
 #: Views/Items/ElasticIndexDeploymentStep.Fields.Thumbnail.cshtml
@@ -382,12 +372,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Summary"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexRebuildDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Elasticsearch Indices"
+msgid "Rebuild Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexRebuildDeploymentStep.Fields.Thumbnail.cshtml
@@ -402,7 +392,7 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Edit"
-msgid "The Elasticsearch Indices to reset as part of the plan."
+msgid "The Elasticsearch indices to reset as part of the plan."
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml
@@ -417,12 +407,12 @@ msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Summary"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Elasticsearch.Views.Items.ElasticIndexResetDeploymentStep.Fields.Thumbnail"
-msgid "Reset Elasticsearch Indices"
+msgid "Reset Elasticsearch indices"
 msgstr ""
 
 #: Views/Items/ElasticIndexResetDeploymentStep.Fields.Thumbnail.cshtml

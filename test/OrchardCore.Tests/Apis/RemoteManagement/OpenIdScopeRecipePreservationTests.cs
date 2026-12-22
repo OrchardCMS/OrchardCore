@@ -1,3 +1,4 @@
+using OrchardCore.DisplayManagement.ModelBinding;
 using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -67,7 +68,8 @@ public class OpenIdScopeRecipePreservationTests
                 var shellSettings = services.GetRequiredService<ShellSettings>();
                 var controller = new ScopeController(manager, services.GetRequiredService<IShapeFactory>(),
                     services.GetRequiredService<IOptions<PagerOptions>>(), services.GetRequiredService<IStringLocalizer<ScopeController>>(), services.GetRequiredService<IHtmlLocalizer<ScopeController>>(),
-                    authorization.Object, shellSettings)
+                    authorization.Object, shellSettings, Mock.Of<IDisplayManager<CreateOpenIdScopeViewModel>>(),
+                    Mock.Of<IDisplayManager<EditOpenIdScopeViewModel>>(), Mock.Of<IUpdateModelAccessor>())
                 {
                     Url = Mock.Of<IUrlHelper>(),
                     ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext { RequestServices = services } },

@@ -1,3 +1,5 @@
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.Environment.Shell;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
@@ -130,10 +132,10 @@ public class AuditTaskManagementTests
         Assert.Equal("*/10 * * * *", updated.Schedule);
         Assert.False((await service.UpdateAsync(name, configuration)).Changed);
         documents.Verify(value => value.UpdateAsync(document, It.IsAny<Func<BackgroundTaskDocument, Task>>()), Times.Once);
-        await Controller(task, manager).Enable(name);
+        await Controller(task, manager).Enable(name, returnUrl: null);
         Assert.True((await service.GetAsync(name)).Enable);
         Assert.False((await service.SetStatusAsync(name, true)).Changed);
-        await Controller(task, manager).Disable(name);
+        await Controller(task, manager).Disable(name, returnUrl: null);
         Assert.False((await service.GetAsync(name)).Enable);
         documents.Verify(value => value.UpdateAsync(document, It.IsAny<Func<BackgroundTaskDocument, Task>>()), Times.Exactly(3));
     }
@@ -248,8 +250,10 @@ public class AuditTaskManagementTests
     }
 
     private static BackgroundTaskController Controller(IBackgroundTask task, BackgroundTaskManager manager) =>
-        new(Authorization(), [task], manager, Options.Create(new PagerOptions()), Mock.Of<IShapeFactory>(),
-            Mock.Of<IHtmlLocalizer<BackgroundTaskController>>(), new StringLocalizer<BackgroundTaskController>(new NullStringLocalizerFactory()), Mock.Of<INotifier>())
+        new(Authorization(), [task], manager, [], new ShellSettings(), Options.Create(new PagerOptions()), Mock.Of<IShapeFactory>(),
+            Mock.Of<IDisplayManager<BackgroundTaskViewModel>>(), Mock.Of<IUpdateModelAccessor>(),
+            Mock.Of<IHtmlLocalizer<BackgroundTaskController>>(), new StringLocalizer<BackgroundTaskController>(new NullStringLocalizerFactory()), Mock.Of<INotifier>(),
+            new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };

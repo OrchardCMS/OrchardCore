@@ -4,6 +4,7 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment.Remote.Controllers;
 using OrchardCore.Deployment.Remote.Services;
 using OrchardCore.Deployment.Remote.ViewModels;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Navigation;
@@ -43,9 +44,11 @@ public class RemoteDeploymentValidationTests
         factory.Setup(value => value.Create(typeof(RemoteDeploymentValidation))).Returns(localizer.Object);
 
         var clients = new RemoteClientController(Mock.Of<IDataProtectionProvider>(value => value.CreateProtector(It.IsAny<string>()) == Mock.Of<IDataProtector>()), null, null,
-            Options.Create(new PagerOptions()), Mock.Of<IShapeFactory>(), Mock.Of<IStringLocalizer<RemoteClientController>>(), Mock.Of<IHtmlLocalizer<RemoteClientController>>(), factory.Object, Mock.Of<INotifier>());
+            Options.Create(new PagerOptions()), Mock.Of<IShapeFactory>(), Mock.Of<IStringLocalizer<RemoteClientController>>(), Mock.Of<IHtmlLocalizer<RemoteClientController>>(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<EditRemoteClientViewModel>>(), Mock.Of<IUpdateModelAccessor>(), factory.Object);
         var instances = new RemoteInstanceController(null, null, Options.Create(new PagerOptions()), Mock.Of<IShapeFactory>(),
-            Mock.Of<IStringLocalizer<RemoteInstanceController>>(), Mock.Of<IHtmlLocalizer<RemoteInstanceController>>(), factory.Object, Mock.Of<INotifier>());
+            Mock.Of<IStringLocalizer<RemoteInstanceController>>(), Mock.Of<IHtmlLocalizer<RemoteInstanceController>>(), Mock.Of<INotifier>(),
+            Mock.Of<IDisplayManager<EditRemoteInstanceViewModel>>(), Mock.Of<IUpdateModelAccessor>(), factory.Object);
 
         InvokeValidation(clients, new EditRemoteClientViewModel());
         InvokeValidation(instances, new EditRemoteInstanceViewModel());

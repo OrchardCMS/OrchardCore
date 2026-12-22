@@ -5,9 +5,9 @@
 `OrchardCore.OpenId` provides robust OpenID Connect functionality, enabling Orchard Core to act as an OpenID Connect server and client. The following features are available:
 
 - **OpenID Connect Core Services**
-- **OpenID Connect Authorization Server**
+- **OpenID Connect Authorization server**
 - **OpenID Connect Management UI**
-- **OpenID Connect Authorization Server**
+- **OpenID Connect Authorization server**
 - **OpenID Connect Client Integration**
 - **OpenID Connect Secrets**
 
@@ -444,6 +444,7 @@ Available settings are:
     - Use `id_token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_tokenExample>)
     - Use `id_token token` response type (example: <http://openid.net/specs/openid-connect-core-1_0.html#id_token-tokenExample>)
 - Client Secret: It is used with one of the 'confidential' flows, code or hybrid.
+- Pushed Authorization: Whether a pushed authorization request (PAR, see <https://datatracker.ietf.org/doc/html/rfc9126>) is sent before the user is redirected to the identity provider. `UseIfAvailable` (the default) uses PAR when the provider advertises a PAR endpoint, `Disable` never uses it, and `Require` fails the sign-in when the provider doesn't support it. Disable it when the provider's PAR endpoint doesn't work.
 
 A sample of OpenID Connect Client Settings recipe step:
 
@@ -458,7 +459,8 @@ A sample of OpenID Connect Client Settings recipe step:
       "Scopes": "email phone",
       "ResponseMode": "form_post",
       "ResponseType": "code id_token",
-      "ClientSecret": "secret"
+      "ClientSecret": "secret",
+      "PushedAuthorizationBehavior": "UseIfAvailable"
 }
 ```
 
@@ -645,3 +647,45 @@ separate management commands.
 Changing token endpoints, enabled flows or validation authority can invalidate the
 context used to make the change. Keep a working administrative recovery path and
 refresh Pomi's API/context configuration after such changes.
+
+## Videos
+
+This video makes Orchard Core an OpenID Connect identity provider.
+
+<!-- video:openid-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2LfHIp_oek4" title="OpenID Connect: Orchard Core as an Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets the flows, the endpoints and the keys of the OpenID Connect server.
+
+<!-- video:openid-server-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j2K9WDfZBNs" title="OpenID Connect Server: Flows, Endpoints and Keys" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds OpenID Connect applications and scopes.
+
+<!-- video:openid-applications-scopes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Pk4EjS09Atg" title="OpenID Connect Applications and Scopes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video signs in with another identity provider through the OpenID Connect client.
+
+<!-- video:openid-client -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/K1jIAxzrB3U" title="OpenID Connect Client: Sign In With Another Identity Provider" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video protects your APIs by validating OpenID Connect tokens.
+
+<!-- video:openid-token-validation -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7FoqN91h4fE" title="OpenID Connect Token Validation: Protect Your APIs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video keeps the signing and encryption keys of OpenID Connect as secrets.
+
+<!-- video:openid-secrets -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-jL4PsIxIfk" title="OpenID Connect Signing and Encryption Keys as Secrets" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video calls the Orchard Core API with the client credentials flow.
+
+<!-- video:openid-client-credentials-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zNSX-FCHeh4" title="Call the Orchard Core API With Client Credentials" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video serves content to any front end with a headless site.
+
+<!-- video:headless-front-end -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Kv9_JD4QIj8" title="Headless: Serve Content to Any Front End" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 
@@ -14,6 +15,8 @@ using System.Runtime.CompilerServices;
 // to COM components.  If you need to access a type in this assembly from
 // COM, set the ComVisible attribute to true on that type.
 [assembly: ComVisible(false)]
+[assembly: InternalsVisibleTo("OrchardCore.Tests")]
+
 [assembly: InternalsVisibleTo("OrchardCore.Tests")]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM

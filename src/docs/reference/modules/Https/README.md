@@ -45,3 +45,15 @@ OpenAPI, Pomi and MCP. It uses `ManageHttps` and shares validation with the admi
 editor. Updates require HTTPS and reload the tenant only when settings change.
 An explicit port must be between 1 and 65535; null restores automatic detection.
 The port selects the redirect destination and does not configure a TLS listener.
+
+## Videos
+
+This video requires secure connections with HTTPS.
+
+<!-- video:security-https -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/GuGGh5yTkD4" title="HTTPS: Require Secure Connections" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through a checklist for a live Orchard Core site.
+
+<!-- video:go-to-production -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nS5B2-u_T90" title="Go to Production: A Checklist for a Live Orchard Core Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

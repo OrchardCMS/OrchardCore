@@ -1,3 +1,5 @@
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement;
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
@@ -231,9 +233,9 @@ public class DeploymentPlanManagementTests : IDisposable
     }
 
     private DeploymentPlanController Admin(IDeploymentPlanService plans) => new(
-        Authorize(DeploymentPermissions.ManageDeploymentPlan), null, [], plans, Options.Create(new PagerOptions()), null,
+        Authorize(DeploymentPermissions.ManageDeploymentPlan), null, Mock.Of<IDisplayManager<CreateDeploymentPlanViewModel>>(), [], plans, Options.Create(new PagerOptions()), null,
         Mock.Of<IStringLocalizerFactory>(), new StringLocalizer<DeploymentPlanController>(new NullStringLocalizerFactory()), Mock.Of<IHtmlLocalizer<DeploymentPlanController>>(),
-        Mock.Of<INotifier>(), null)
+        Mock.Of<INotifier>(), Mock.Of<IUpdateModelAccessor>())
     {
         ControllerContext = new ControllerContext { HttpContext = Http() },
         Url = Mock.Of<IUrlHelper>(),

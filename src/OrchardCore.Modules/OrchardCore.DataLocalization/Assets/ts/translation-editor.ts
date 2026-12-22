@@ -8,7 +8,13 @@ interface TranslationString {
     context: string;
     key: string;
     value: string;
+    // The translation shown when the value is empty: a default translation or the translation of a parent culture.
+    defaultValue?: string | null;
 }
+
+const hasValue = (s: TranslationString) => !!s.value && s.value.trim() !== "";
+
+const isTranslated = (s: TranslationString) => hasValue(s) || !!s.defaultValue;
 
 interface TranslationSubGroup {
     name: string;
@@ -117,14 +123,16 @@ if (editorEl) {
                 let result = strings;
 
                 if (this.showMissingOnly) {
-                    result = result.filter((s: TranslationString) => !s.value || s.value.trim() === "");
+                    result = result.filter((s: TranslationString) => !isTranslated(s));
                 }
 
                 if (this.searchQuery) {
                     const query = this.searchQuery.toLowerCase();
                     result = result.filter(
                         (s: TranslationString) =>
-                            s.key.toLowerCase().includes(query) || (s.value && s.value.toLowerCase().includes(query)),
+                            s.key.toLowerCase().includes(query) ||
+                            (s.value && s.value.toLowerCase().includes(query)) ||
+                            (s.defaultValue && s.defaultValue.toLowerCase().includes(query)),
                     );
                 }
 
@@ -143,10 +151,10 @@ if (editorEl) {
                 return count;
             },
             getTotalTranslatedCount(provider: TranslationProvider) {
-                let count = (provider.strings || []).filter((s) => s.value && s.value.trim() !== "").length;
+                let count = (provider.strings || []).filter(isTranslated).length;
                 if (provider.subGroups) {
                     count += provider.subGroups.reduce(
-                        (sum, sg) => sum + (sg.strings || []).filter((s) => s.value && s.value.trim() !== "").length,
+                        (sum, sg) => sum + (sg.strings || []).filter(isTranslated).length,
                         0,
                     );
                 }

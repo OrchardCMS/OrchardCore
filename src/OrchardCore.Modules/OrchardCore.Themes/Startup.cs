@@ -35,6 +35,7 @@ public sealed class Startup : StartupBase
         services.AddNavigationProvider<AdminMenu>();
         services.AddScoped<IThemeService, ThemeService>();
         services.AddSingleton<IRemoteManagementCapabilityProvider, ThemesRemoteManagementCapabilityProvider>();
+        services.ConfigureOptions<ThemesCookieOptionsSetup>();
         services.AddScoped<ThemeTogglerService>();
         services.AddDeployment<ThemesDeploymentSource, ThemesDeploymentStep, ThemesDeploymentStepDriver>();
         services.AddSingleton<IDeploymentStepDefinition>(new EmptyDeploymentStepDefinition<ThemesDeploymentStep>(nameof(ThemesDeploymentStep)));

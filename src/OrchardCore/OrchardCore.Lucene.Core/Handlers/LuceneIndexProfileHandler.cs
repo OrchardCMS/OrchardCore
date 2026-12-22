@@ -1,5 +1,7 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Nodes;
 using Lucene.Net.Util;
+using Microsoft.Extensions.Localization;
 using OrchardCore.ContentManagement;
 using OrchardCore.Entities;
 using OrchardCore.Indexing.Core.Handlers;
@@ -11,6 +13,33 @@ namespace OrchardCore.Lucene.Core.Handlers;
 
 public sealed class LuceneIndexProfileHandler : IndexProfileHandlerBase
 {
+    internal readonly IStringLocalizer S;
+
+    public LuceneIndexProfileHandler(IStringLocalizer<LuceneIndexProfileHandler> stringLocalizer)
+    {
+        S = stringLocalizer;
+    }
+
+    public override Task ValidatingAsync(ValidatingContext<IndexProfile> context)
+    {
+        if (!CanHandle(context.Model))
+        {
+            return Task.CompletedTask;
+        }
+
+        // An empty name is already reported by the default handler.
+        if (!string.IsNullOrWhiteSpace(context.Model.IndexName) && !LuceneIndexStore.IsValidIndexName(context.Model.IndexName))
+        {
+            context.Result.Fail(new ValidationResult(S["The index name can't only contain dots and spaces, such as '.' or '..'."], [nameof(IndexProfile.IndexName)]));
+        }
+        else if (!string.IsNullOrWhiteSpace(context.Model.IndexFullName) && !LuceneIndexStore.IsValidIndexName(context.Model.IndexFullName))
+        {
+            context.Result.Fail(new ValidationResult(S["The index full name can't only contain dots and spaces, such as '.' or '..'."], [nameof(IndexProfile.IndexName)]));
+        }
+
+        return Task.CompletedTask;
+    }
+
     public override Task InitializingAsync(InitializingContext<IndexProfile> context)
         => PopulateAsync(context.Model, context.Data);
 

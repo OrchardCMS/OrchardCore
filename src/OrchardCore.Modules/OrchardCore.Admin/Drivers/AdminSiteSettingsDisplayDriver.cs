@@ -4,6 +4,7 @@ using OrchardCore.Admin.Models;
 using OrchardCore.Admin.ViewModels;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Environment.Options;
 using OrchardCore.Settings;
@@ -40,20 +41,16 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
             return null;
         }
 
-        return Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit", static (model, settings) =>
-        {
-            model.DisplayThemeToggler = settings.DisplayThemeToggler;
-            model.DisplayMenuFilter = settings.DisplayMenuFilter;
-            model.DisplayQuickNavigation = settings.DisplayQuickNavigation;
-            model.DisplayNewMenu = settings.DisplayNewMenu;
-            model.DisplayTitlesInTopbar = settings.DisplayTitlesInTopbar;
-            model.ShowBreadcrumb = settings.ShowBreadcrumb;
-            model.MenuBehavior = settings.MenuBehavior;
-            model.ListLayout = settings.ListLayout;
-            model.ActionsLayout = settings.ActionsLayout;
-            model.AllowUserListLayoutSelection = settings.AllowUserListLayoutSelection;
-        }, settings).Location("Content:3")
-        .OnGroup(SettingsGroupId);
+        return Combine(
+            Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit", PopulateViewModel, settings)
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Appearance, "10"))
+                .OnGroup(SettingsGroupId),
+            Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit__Navigation", PopulateViewModel, settings)
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Navigation, "20"))
+                .OnGroup(SettingsGroupId),
+            Initialize<AdminSettingsViewModel, AdminSettings>("AdminSettings_Edit__Lists", PopulateViewModel, settings)
+                .Location(l => l.Zone("Content", "3").Card(AdminLocalizationSources.Lists, "30"))
+                .OnGroup(SettingsGroupId));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, AdminSettings settings, UpdateEditorContext context)
@@ -97,6 +94,29 @@ public sealed class AdminSiteSettingsDisplayDriver : SiteDisplayDriver<AdminSett
         settings.ActionsLayout = actionsLayout;
         settings.AllowUserListLayoutSelection = model.AllowUserListLayoutSelection;
 
+        if (settings.SuccessNotificationDismissalSeconds != model.SuccessNotificationDismissalSeconds)
+        {
+            // Refreshes IOptionsMonitor<NotifierOptions> once this shell scope commits.
+            _optionsUpdateNotifier.RequestUpdate<NotifierOptions>();
+        }
+
+        settings.SuccessNotificationDismissalSeconds = model.SuccessNotificationDismissalSeconds;
+
         return await EditAsync(site, settings, context);
+    }
+
+    private static void PopulateViewModel(AdminSettingsViewModel model, AdminSettings settings)
+    {
+        model.DisplayThemeToggler = settings.DisplayThemeToggler;
+        model.DisplayMenuFilter = settings.DisplayMenuFilter;
+        model.DisplayQuickNavigation = settings.DisplayQuickNavigation;
+        model.DisplayNewMenu = settings.DisplayNewMenu;
+        model.DisplayTitlesInTopbar = settings.DisplayTitlesInTopbar;
+        model.ShowBreadcrumb = settings.ShowBreadcrumb;
+        model.MenuBehavior = settings.MenuBehavior;
+        model.ListLayout = settings.ListLayout;
+        model.ActionsLayout = settings.ActionsLayout;
+        model.AllowUserListLayoutSelection = settings.AllowUserListLayoutSelection;
+        model.SuccessNotificationDismissalSeconds = settings.SuccessNotificationDismissalSeconds;
     }
 }

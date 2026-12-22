@@ -10,6 +10,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Media.Core.Processing;
 using OrchardCore.Media.Models;
 using OrchardCore.Media.Services;
@@ -22,6 +23,8 @@ namespace OrchardCore.Media.Controllers;
 [Admin("MediaProfiles/{action}", "MediaProfiles.{action}")]
 public sealed class MediaProfilesController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
@@ -31,6 +34,8 @@ public sealed class MediaProfilesController : Controller
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IDisplayManager<MediaProfileViewModel> _displayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -42,10 +47,14 @@ public sealed class MediaProfilesController : Controller
         IOptions<PagerOptions> pagerOptions,
         INotifier notifier,
         IShapeFactory shapeFactory,
+        IDisplayManager<MediaProfileViewModel> displayManager,
+        IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<MediaProfilesController> stringLocalizer,
         IHtmlLocalizer<MediaProfilesController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _mediaProfilesManager = mediaProfilesManager;
         _management = new MediaProfileManagementService(mediaProfilesManager, mediaOptions);
@@ -53,6 +62,8 @@ public sealed class MediaProfilesController : Controller
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
         _shapeFactory = shapeFactory;
+        _displayManager = displayManager;
+        _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -103,7 +114,7 @@ public sealed class MediaProfilesController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the profiles with the configured layout (List, Grid, ...).
@@ -135,6 +146,8 @@ public sealed class MediaProfilesController : Controller
 
         BuildViewModel(model);
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -145,6 +158,10 @@ public sealed class MediaProfilesController : Controller
         {
             return Forbid();
         }
+
+        BuildViewModel(model);
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -159,8 +176,6 @@ public sealed class MediaProfilesController : Controller
         }
 
         // If we got this far, something failed, redisplay form
-        BuildViewModel(model);
-
         return View(model);
     }
 
@@ -199,6 +214,8 @@ public sealed class MediaProfilesController : Controller
 
         BuildViewModel(model);
 
+        model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -210,10 +227,18 @@ public sealed class MediaProfilesController : Controller
             return Forbid();
         }
 
+        BuildViewModel(model);
+
+        model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         if (ModelState.IsValid)
         {
             var result = await _management.SaveAsync(model.Name, MediaProfileManagementService.FromEditor(model, _mediaOptions), sourceName);
-            if (result.NotFound) { return NotFound(); }
+            if (result.NotFound)
+            {
+                return NotFound();
+            }
+
             AddErrors(result);
             if (ModelState.IsValid)
             {
@@ -223,9 +248,7 @@ public sealed class MediaProfilesController : Controller
             }
         }
 
-        // If we got this far, something failed, redisplay form
-        BuildViewModel(model);
-
+        // If we got this far, something failed, redisplay form.
         // If the name was changed or removed, prevent a 404 or a failure on the next post.
         model.Name = sourceName;
 
@@ -292,17 +315,36 @@ public sealed class MediaProfilesController : Controller
         {
             ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["A profile with the same name already exists."]);
         }
-        foreach (var error in result.Errors)
+
+        foreach (var key in result.Errors.Keys)
         {
-            var field = error.Key switch
+            switch (key)
             {
-                "width" => nameof(MediaProfileViewModel.SelectedWidth),
-                "height" => nameof(MediaProfileViewModel.SelectedHeight),
-                "mode" => nameof(MediaProfileViewModel.SelectedMode),
-                "format" => nameof(MediaProfileViewModel.SelectedFormat),
-                _ => error.Key,
-            };
-            ModelState.AddModelError(field, S["The media profile setting is invalid."]);
+                case "name":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["The name is mandatory, and can't be longer than 128 characters."]);
+                    break;
+                case "width":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedWidth), S["The width is not supported."]);
+                    break;
+                case "height":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedHeight), S["The height is not supported."]);
+                    break;
+                case "mode":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedMode), S["The resize mode is not supported."]);
+                    break;
+                case "format":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedFormat), S["The format is not supported."]);
+                    break;
+                case "quality":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.Quality), S["The quality must be between 0 and 100."]);
+                    break;
+                case "backgroundColor":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.BackgroundColor), S["The background color must be a hexadecimal color of 3 or 6 digits."]);
+                    break;
+                default:
+                    ModelState.AddModelError(string.Empty, S["The media profile setting is invalid."]);
+                    break;
+            }
         }
     }
 
@@ -314,16 +356,16 @@ public sealed class MediaProfilesController : Controller
         model.AvailableHeights.AddRange(_mediaOptions.SupportedSizes.Select(x => new SelectListItem() { Text = x.ToString(), Value = x.ToString() }));
         if (_mediaOptions.UseTokenizedQueryString)
         {
-            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
-            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom Size"], Value = "-1" });
+            model.AvailableWidths.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
+            model.AvailableHeights.Add(new SelectListItem() { Text = S["Custom size"], Value = "-1" });
         }
 
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (Max)"], Value = ((int)ResizeMode.Undefined).ToString() });
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Max"], Value = ((int)ResizeMode.Max).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Default (max)"], Value = ((int)ResizeMode.Undefined).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, keeping its aspect ratio.")["Max"], Value = ((int)ResizeMode.Max).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Crop"], Value = ((int)ResizeMode.Crop).ToString() });
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Pad"], Value = ((int)ResizeMode.Pad).ToString() });
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["BoxPad"], Value = ((int)ResizeMode.BoxPad).ToString() });
-        model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Min"], Value = ((int)ResizeMode.Min).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to fit within the size, padding the remaining area.")["Pad"], Value = ((int)ResizeMode.Pad).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Pads the image to the size without upscaling it.")["BoxPad"], Value = ((int)ResizeMode.BoxPad).ToString() });
+        model.AvailableResizeModes.Add(new SelectListItem() { Text = S.Note("Image resize mode of a media profile. Resizes the image to the smallest size that covers the size, keeping its aspect ratio.")["Min"], Value = ((int)ResizeMode.Min).ToString() });
         model.AvailableResizeModes.Add(new SelectListItem() { Text = S["Stretch"], Value = ((int)ResizeMode.Stretch).ToString() });
 
         model.AvailableFormats.Add(new SelectListItem() { Text = S["Default"], Value = ((int)Format.Undefined).ToString() });

@@ -11,10 +11,14 @@ msgctxt "OrchardCore.Indexing.AdminMenu"
 msgid "Indexes"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Indexing.AdminMenu"
-msgid "Search"
-msgstr ""
+#. Format arguments: {0}: count
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "1 index has been rebuilt successfully."
+msgid_plural "{0} indexes have been rebuilt successfully."
+msgstr[0] ""
+msgstr[1] ""
 
 #. Format arguments: {0}: count
 #: Controllers/AdminController.cs
@@ -29,10 +33,24 @@ msgstr[1] ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "1 index operation was queued."
-msgid_plural "{0} index operations were queued."
+msgid "1 index has been reset successfully."
+msgid_plural "{0} indexes have been reset successfully."
 msgstr[0] ""
 msgstr[1] ""
+
+#. Format arguments: {0}: count
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "1 index has been synchronized successfully."
+msgid_plural "{0} indexes have been synchronized successfully."
+msgstr[0] ""
+msgstr[1] ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "An error occurred while rebuilding the index."
+msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
@@ -41,12 +59,17 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "An index has been updated successfully."
+msgid "An index has been rebuilt successfully. The synchronizing process was triggered in the background."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "Delete"
+msgid "An index has been reset successfully. The synchronizing process was triggered in the background."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "An index has been updated successfully."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -58,19 +81,27 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index manager found to create index for provider '{0}'."
-msgstr ""
-
-#. Format arguments: {0}: indexProfile.ProviderName
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index manager found to delete index for provider '{0}'."
+msgid "No index manager found to rebuild index for provider '{0}'."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "No index were removed."
+msgid "No indexes were rebuilt."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "No indexes were removed."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "No indexes were reset."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Indexing.Controllers.AdminController"
+msgid "No indexes were synchronized."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -90,12 +121,12 @@ msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "The index operation was queued."
+msgid "The index was removed successfully."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Indexing.Controllers.AdminController"
-msgid "The index was removed successfully."
+msgid "The synchronizing process was triggered in the background."
 msgstr ""
 
 #. Format arguments: {0}: indexProfile.ProviderName
@@ -141,9 +172,47 @@ msgctxt "OrchardCore.Indexing.Drivers.ContentIndexProfileDisplayDriver"
 msgid "At least one content type must be selected."
 msgstr ""
 
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Create"
-msgid "Cancel"
+#: Drivers/IndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
+msgid "The index name is a required field."
+msgstr ""
+
+#: Drivers/IndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
+msgid "The index name must be less than 255 characters."
+msgstr ""
+
+#: Drivers/IndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
+msgid "The name is a required field."
+msgstr ""
+
+#: Drivers/IndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
+msgid "The name must be less than 255 characters."
+msgstr ""
+
+#: Drivers/IndexProfileDisplayDriver.cs
+msgctxt "OrchardCore.Indexing.Drivers.IndexProfileDisplayDriver"
+msgid "There is already another index with the same name."
+msgstr ""
+
+#. Card name.
+#: IndexingLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingLocalizationSources"
+msgid "Index profiles"
+msgstr ""
+
+#. Card name.
+#: IndexingLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingLocalizationSources"
+msgid "Indexed content"
+msgstr ""
+
+#. Card name.
+#: IndexingLocalizationSources.cs
+msgctxt "OrchardCore.Indexing.IndexingLocalizationSources"
+msgid "Indexes"
 msgstr ""
 
 #: Views/Admin/Create.cshtml
@@ -158,16 +227,6 @@ msgctxt "OrchardCore.Indexing.Views.Admin.Create"
 msgid "New '{0}' index"
 msgstr ""
 
-#: Views/Admin/Create.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Create"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Edit"
-msgid "Cancel"
-msgstr ""
-
 #. Format arguments: {0}: Model.DisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
@@ -180,19 +239,9 @@ msgctxt "OrchardCore.Indexing.Views.Admin.Edit"
 msgid "Indexes"
 msgstr ""
 
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Indexing.Views.Admin.Index"
 msgid "<strong>Nothing here!</strong> There are no indexes at the moment."
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Actions"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -202,12 +251,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Available Sources"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Cancel"
+msgid "Available sources"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -218,16 +262,6 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Indexing.Views.Admin.Index"
 msgid "Last modified"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Name"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Indexing.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -262,17 +296,12 @@ msgstr ""
 
 #: Views/ContentIndexMetadata.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.ContentIndexMetadata.Edit"
-msgid "Content types"
-msgstr ""
-
-#: Views/ContentIndexMetadata.Edit.cshtml
-msgctxt "OrchardCore.Indexing.Views.ContentIndexMetadata.Edit"
 msgid "Culture"
 msgstr ""
 
 #: Views/ContentIndexMetadata.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.ContentIndexMetadata.Edit"
-msgid "Index Latest version"
+msgid "Index latest version"
 msgstr ""
 
 #: Views/ContentIndexMetadata.Edit.cshtml
@@ -287,12 +316,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Force Delete"
-msgstr ""
-
-#: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "No"
+msgid "Force delete"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -302,7 +326,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Rebuild Index"
+msgid "Rebuild index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -312,7 +336,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Reset Index"
+msgid "Reset index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -322,7 +346,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Synchronize Index"
+msgid "Synchronize index"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -337,12 +361,7 @@ msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Yes"
-msgstr ""
-
-#: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
-msgid "Your index will be forcing to delete, which might alter some services during the process. Continue?"
+msgid "Your index will be forcibly deleted, which might alter some services during the process. Continue?"
 msgstr ""
 
 #: Views/IndexProfile.ActionsMenuItems.SummaryAdmin.cshtml
@@ -350,14 +369,11 @@ msgctxt "OrchardCore.Indexing.Views.IndexProfile.ActionsMenuItems.SummaryAdmin"
 msgid "Your index will be rebuilt, which might alter some services during the process. Continue?"
 msgstr ""
 
-#: Views/IndexProfile.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfile.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/IndexProfile.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfile.Buttons.SummaryAdmin"
-msgid "Edit"
+#. Format arguments: {0}: Model.Value.Name
+#: Views/IndexProfile.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Indexing.Views.IndexProfile.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
 #: Views/IndexProfile.DefaultMeta.SummaryAdmin.cshtml
@@ -387,12 +403,7 @@ msgstr ""
 
 #: Views/IndexProfileFields.Edit.cshtml
 msgctxt "OrchardCore.Indexing.Views.IndexProfileFields.Edit"
-msgid "Index Name"
-msgstr ""
-
-#: Views/IndexProfileFields.Edit.cshtml
-msgctxt "OrchardCore.Indexing.Views.IndexProfileFields.Edit"
-msgid "Name"
+msgid "Index name"
 msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Fields.Edit.cshtml
@@ -417,7 +428,7 @@ msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.IndexProfileDeploymentStep.Summary"
-msgid "Index Profiles"
+msgid "Index profiles"
 msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Summary.cshtml
@@ -432,7 +443,7 @@ msgstr ""
 
 #: Views/Items/IndexProfileDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.IndexProfileDeploymentStep.Thumbnail"
-msgid "Index Profiles"
+msgid "Index profiles"
 msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Edit.cshtml
@@ -457,17 +468,17 @@ msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Summary"
-msgid "Rebuild Indexes"
-msgstr ""
-
-#: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
-msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
-msgid "Rebuild Indexes"
+msgid "Rebuild indexes"
 msgstr ""
 
 #: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
 msgid "Rebuild all or specified indexes."
+msgstr ""
+
+#: Views/Items/RebuildIndexDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Indexing.Views.Items.RebuildIndexDeploymentStep.Fields.Thumbnail"
+msgid "Rebuild indexes"
 msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Edit.cshtml
@@ -492,15 +503,20 @@ msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Summary"
-msgid "Reset Indexes"
-msgstr ""
-
-#: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
-msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
-msgid "Reset Indexes"
+msgid "Reset indexes"
 msgstr ""
 
 #: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
 msgid "Reset all or specified indexes."
+msgstr ""
+
+#: Views/Items/ResetIndexDeploymentStep.Fields.Thumbnail.cshtml
+msgctxt "OrchardCore.Indexing.Views.Items.ResetIndexDeploymentStep.Fields.Thumbnail"
+msgid "Reset indexes"
+msgstr ""
+
+#: ContentIndexingBackgroundTask.cs
+msgctxt "OrchardCore.Search.Indexing.Core.ContentIndexingBackgroundTask"
+msgid "Indexes Content Updater"
 msgstr ""

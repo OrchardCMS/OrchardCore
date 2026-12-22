@@ -4,7 +4,7 @@ This module provides an Email provider for sending emails through the Simple Mai
 
 ## Simple Mail Transfer Protocol (SMTP) Settings
 
-To enable the `SMTP` provider, navigate to `Settings` → `Communication` → `Email`. Click on the `SMTP` tab, click the Enable checkbox, and provide your SMTP configuration. Then in the `Providers` tab, select SMTP as your default provider.
+To enable the `SMTP` provider, navigate to **Settings → Communication → Email**. Click on the `SMTP` tab, click the Enable checkbox, and provide your SMTP configuration. Then in the `Providers` tab, select SMTP as your default provider.
 
 Here are the available SMTP settings
 
@@ -155,6 +155,13 @@ SMTP email settings can be configured using the `Settings` recipe step:
 
 Copyright 2013-2019 Xamarin Inc
 Licensed under the MIT License
+
+## Video
+
+This video sets up an SMTP provider and sends a test email.
+
+<!-- video:email-smtp -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OquGRm3GiMA" title="Email: Configure SMTP and Send a Test Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Remote SMTP administration
 

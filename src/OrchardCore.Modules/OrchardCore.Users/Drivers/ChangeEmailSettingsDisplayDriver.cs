@@ -39,7 +39,7 @@ public sealed class ChangeEmailSettingsDisplayDriver : SiteDisplayDriver<ChangeE
         return Initialize<ChangeEmailSettings>("ChangeEmailSettings_Edit", model =>
         {
             model.AllowChangeEmail = settings.AllowChangeEmail;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(UsersLocalizationSources.EmailChange, "10"))
         .OnGroup(SettingsGroupId);
     }
 

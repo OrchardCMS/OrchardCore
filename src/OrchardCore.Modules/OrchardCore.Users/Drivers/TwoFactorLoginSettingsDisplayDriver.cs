@@ -5,6 +5,7 @@ using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
@@ -38,8 +39,7 @@ public sealed class TwoFactorLoginSettingsDisplayDriver : SiteDisplayDriver<TwoF
             model.NumberOfRecoveryCodesToGenerate = settings.NumberOfRecoveryCodesToGenerate;
             model.RequireTwoFactorAuthentication = settings.RequireTwoFactorAuthentication;
             model.AllowRememberClientTwoFactorAuthentication = settings.AllowRememberClientTwoFactorAuthentication;
-            model.UseSiteTheme = settings.UseSiteTheme;
-        }).Location("Content:5#Two-Factor Authentication")
+        }).Location(l => l.Zone("Content", "5").Tab(UsersLocalizationSources.TwoFactorAuthentication).Card(CommonLocalizationSources.General, "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
         .OnGroup(SettingsGroupId);
     }

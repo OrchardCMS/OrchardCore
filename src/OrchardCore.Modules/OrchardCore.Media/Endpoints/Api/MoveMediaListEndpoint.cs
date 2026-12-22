@@ -168,7 +168,7 @@ public static class MoveMediaListEndpoint
 
         if (filesOnError.Count > 0)
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Error when moving files. Maybe they already exist on the target folder? Files on error: {0}", string.Join(",", filesOnError)]), null, null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Error when moving files. Maybe they already exist in the target folder? Files on error: {0}", string.Join(",", filesOnError)]), null, null);
         }
 
         return (null, sourceFolder, targetFolder);

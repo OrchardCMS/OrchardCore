@@ -13,11 +13,6 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.ReCaptcha.AdminMenu"
-msgid "Settings"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReCaptcha.AdminMenu"
 msgid "reCaptcha"
 msgstr ""
 
@@ -29,6 +24,12 @@ msgstr ""
 #: Startup.cs
 msgctxt "OrchardCore.ReCaptcha.DeploymentStartup"
 msgid "ReCaptcha settings"
+msgstr ""
+
+#. Card name.
+#: ReCaptchaLocalizationSources.cs
+msgctxt "OrchardCore.ReCaptcha.ReCaptchaLocalizationSources"
+msgid "Keys"
 msgstr ""
 
 #: Views/Items/ReCaptchaPart.cshtml
@@ -72,32 +73,27 @@ msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Secret Key"
+msgid "Secret key"
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Site Key"
+msgid "Site key"
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google's reCaptcha Secret Key."
+msgid "Your Google reCAPTCHA secret key."
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google's reCaptcha Site Key."
+msgid "Your Google reCAPTCHA site key."
 msgstr ""
 
 #: Workflows/ValidateReCaptchaTask.cs
 msgctxt "OrchardCore.ReCaptcha.Workflows.ValidateReCaptchaTask"
 msgid "Captcha validation failed. Try again."
-msgstr ""
-
-#: Workflows/ValidateReCaptchaTask.cs
-msgctxt "OrchardCore.ReCaptcha.Workflows.ValidateReCaptchaTask"
-msgid "Done"
 msgstr ""
 
 #: Workflows/ValidateReCaptchaTask.cs

@@ -87,7 +87,6 @@ internal static class UserPolicySettingsEditor
         RequireTwoFactorAuthentication = settings.RequireTwoFactorAuthentication,
         AllowRememberClientTwoFactorAuthentication = settings.AllowRememberClientTwoFactorAuthentication,
         NumberOfRecoveryCodesToGenerate = settings.NumberOfRecoveryCodesToGenerate,
-        UseSiteTheme = settings.UseSiteTheme,
     };
 
     public static bool Apply(TwoFactorLoginSettings current, TwoFactorLoginSettings proposed)
@@ -95,11 +94,21 @@ internal static class UserPolicySettingsEditor
         if (proposed.NumberOfRecoveryCodesToGenerate < 1) { return false; }
         var changed = current.RequireTwoFactorAuthentication != proposed.RequireTwoFactorAuthentication
             || current.AllowRememberClientTwoFactorAuthentication != proposed.AllowRememberClientTwoFactorAuthentication
-            || current.NumberOfRecoveryCodesToGenerate != proposed.NumberOfRecoveryCodesToGenerate
-            || current.UseSiteTheme != proposed.UseSiteTheme;
+            || current.NumberOfRecoveryCodesToGenerate != proposed.NumberOfRecoveryCodesToGenerate;
         current.RequireTwoFactorAuthentication = proposed.RequireTwoFactorAuthentication;
         current.AllowRememberClientTwoFactorAuthentication = proposed.AllowRememberClientTwoFactorAuthentication;
         current.NumberOfRecoveryCodesToGenerate = proposed.NumberOfRecoveryCodesToGenerate;
+        return changed;
+    }
+
+    public static UserSecuritySettings Clone(UserSecuritySettings settings) => new()
+    {
+        UseSiteTheme = settings.UseSiteTheme,
+    };
+
+    public static bool Apply(UserSecuritySettings current, UserSecuritySettings proposed)
+    {
+        var changed = current.UseSiteTheme != proposed.UseSiteTheme;
         current.UseSiteTheme = proposed.UseSiteTheme;
         return changed;
     }

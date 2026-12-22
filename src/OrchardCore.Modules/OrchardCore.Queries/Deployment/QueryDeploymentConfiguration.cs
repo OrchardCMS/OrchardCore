@@ -11,7 +11,7 @@ internal static class QueryDeploymentConfiguration
         var query = string.IsNullOrWhiteSpace(queryName) ? null : await queries.GetQueryAsync(queryName);
         if (query is null || !query.ReturnContentItems)
         {
-            errors[nameof(QueryBasedContentDeploymentStep.QueryName)] = [LocalizationSource.Create<QueryBasedContentDeploymentStepDriver>("Your Query is not returning content items.").Value];
+            errors[nameof(QueryBasedContentDeploymentStep.QueryName)] = [LocalizationSource.Create<QueryBasedContentDeploymentStepDriver>("Your query is not returning content items.").Value];
         }
 
         if (parameters is not null)

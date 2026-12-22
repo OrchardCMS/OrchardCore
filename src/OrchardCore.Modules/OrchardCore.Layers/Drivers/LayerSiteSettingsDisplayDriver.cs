@@ -40,7 +40,7 @@ public sealed class LayerSiteSettingsDisplayDriver : SiteDisplayDriver<LayerSett
         return Initialize<LayerSettingsViewModel>("LayerSettings_Edit", model =>
         {
             model.Zones = string.Join(", ", settings.Zones);
-        }).Location("Content:3")
+        }).Location(l => l.Zone("Content", "3").Card(LayersLocalizationSources.Zones, "10"))
         .OnGroup(SettingsGroupId);
     }
 

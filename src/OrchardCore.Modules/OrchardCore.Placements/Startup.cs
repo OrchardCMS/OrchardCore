@@ -7,6 +7,7 @@ using OrchardCore.ContentTypes.Editors;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.Localization.Data;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Placements.Deployment;
@@ -38,6 +39,9 @@ public sealed class Startup : StartupBase
         // Builds the rows of the placements admin list.
         services.AddDisplayDriver<ShapePlacement, ShapePlacementDisplayDriver>();
 
+        // Builds the editor of the page creating and editing the placement rules of a shape.
+        services.AddDisplayDriver<EditShapePlacementViewModel, EditShapePlacementDisplayDriver>();
+
         // Shortcuts in settings
         services.AddScoped<IContentPartDefinitionDisplayDriver, PlacementContentPartDefinitionDriver>();
         services.AddScoped<IContentTypePartDefinitionDisplayDriver, PlacementContentTypePartDefinitionDriver>();
@@ -61,6 +65,15 @@ public class FileContentDefinitionStartup : StartupBase
     {
         services.RemoveAll<IPlacementStore>();
         services.AddScoped<IPlacementStore, FilePlacementsStore>();
+    }
+}
+
+[RequireFeatures("OrchardCore.DataLocalization")]
+public sealed class DataLocalizationStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<ILocalizationDataProvider, PlacementsLocalizationDataProvider>();
     }
 }
 

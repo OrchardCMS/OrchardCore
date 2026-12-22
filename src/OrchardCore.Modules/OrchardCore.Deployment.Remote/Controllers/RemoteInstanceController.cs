@@ -13,6 +13,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Routing;
 
@@ -21,12 +22,16 @@ namespace OrchardCore.Deployment.Remote.Controllers;
 [Admin("Deployment/RemoteInstance/{action}/{id?}", "DeploymentRemoteInstancesCreate{action}")]
 public sealed class RemoteInstanceController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IAuthorizationService _authorizationService;
     private readonly PagerOptions _pagerOptions;
     private readonly IShapeFactory _shapeFactory;
     private readonly INotifier _notifier;
+    private readonly IDisplayManager<EditRemoteInstanceViewModel> _editorDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly RemoteInstanceService _service;
 
     private readonly IStringLocalizer _validationLocalizer;
@@ -41,17 +46,21 @@ public sealed class RemoteInstanceController : Controller
         IShapeFactory shapeFactory,
         IStringLocalizer<RemoteInstanceController> stringLocalizer,
         IHtmlLocalizer<RemoteInstanceController> htmlLocalizer,
-        IStringLocalizerFactory stringLocalizerFactory,
-        INotifier notifier
-        )
+        INotifier notifier,
+        IDisplayManager<EditRemoteInstanceViewModel> editorDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
         S = stringLocalizer;
-        _validationLocalizer = stringLocalizerFactory.Create(typeof(RemoteDeploymentValidation));
+        _validationLocalizer = localizerFactory.Create(typeof(RemoteDeploymentValidation));
         H = htmlLocalizer;
         _notifier = notifier;
+        _editorDisplayManager = editorDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _service = service;
     }
 
@@ -95,7 +104,7 @@ public sealed class RemoteInstanceController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the rows with the configured layout (List, Grid, ...).
@@ -125,6 +134,8 @@ public sealed class RemoteInstanceController : Controller
 
         var model = new EditRemoteInstanceViewModel();
 
+        model.Editor = await _editorDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -135,6 +146,8 @@ public sealed class RemoteInstanceController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _editorDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -176,6 +189,8 @@ public sealed class RemoteInstanceController : Controller
             Url = remoteInstance.Url,
         };
 
+        model.Editor = await _editorDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -193,6 +208,8 @@ public sealed class RemoteInstanceController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _editorDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

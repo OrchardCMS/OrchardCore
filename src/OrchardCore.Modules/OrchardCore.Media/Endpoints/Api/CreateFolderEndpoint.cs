@@ -139,12 +139,12 @@ public static class CreateFolderEndpoint
 
         if (MediaEndpointHelpers.InvalidFolderNameCharacters.Any(invalidChar => name.Contains(invalidChar)))
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because the folder name contains invalid characters"]), null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because the folder name contains invalid characters."]), null);
         }
 
         if (MediaEndpointHelpers.IsSpecialFolder(options.Value, attachedMediaFieldFileService, path))
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder inside a system folder"]), null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder inside a system folder."]), null);
         }
 
         var newPath = mediaFileStore.Combine(path, name);
@@ -158,13 +158,13 @@ public static class CreateFolderEndpoint
         var mediaFolder = await mediaFileStore.GetDirectoryInfoAsync(newPath);
         if (mediaFolder != null)
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because a folder already exists with the same name"]), null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because a folder already exists with the same name."]), null);
         }
 
         var existingFile = await mediaFileStore.GetFileInfoAsync(newPath);
         if (existingFile != null)
         {
-            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because a file already exists with the same name"]), null);
+            return (httpContext.ApiValidationProblem(detail: localizer["Cannot create folder because a file already exists with the same name."]), null);
         }
 
         await mediaFileStore.TryCreateDirectoryAsync(newPath);

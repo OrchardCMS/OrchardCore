@@ -68,26 +68,16 @@ msgctxt "OrchardCore.Recipes.Commands.RecipesCommands"
 msgid "Recipe: {0}"
 msgstr ""
 
-#: Endpoints/Management/RecipeManagementEndpoints.cs
+#. Format arguments: {0}: recipe.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
 msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "Recipe execution not found."
-msgstr ""
-
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "Recipe not found."
+msgid "An unexpected error occurred while running the '{0}' recipe."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Recipes.Controllers.AdminController"
 msgid "Recipe was not found."
-msgstr ""
-
-#. Format arguments: {0}: reserved
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-#, csharp-format
-msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "The parameter '{0}' is provided by the site and can't be set."
 msgstr ""
 
 #. Format arguments: {0}: recipe.DisplayName; {1}: string.Join(' ', e.StepResult.Errors)
@@ -104,39 +94,6 @@ msgctxt "OrchardCore.Recipes.Controllers.AdminController"
 msgid "The recipe '{0}' has been run successfully."
 msgstr ""
 
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "The request ID must have 1 to 128 letters, digits, hyphens or underscores."
-msgstr ""
-
-#. Format arguments: {0}: recipe.DisplayName
-#: Controllers/AdminController.cs
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-#, csharp-format
-msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "Unexpected error occurred while running the '{0}' recipe."
-msgstr ""
-
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-msgctxt "OrchardCore.Recipes.Endpoints.Management.RecipeManagementEndpoints"
-msgid "Recipe execution failed."
-msgstr ""
-
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-msgctxt "OrchardCore.Recipes.Endpoints.Management.RecipeManagementEndpoints"
-msgid "The request ID already belongs to the execution of another recipe."
-msgstr ""
-
-#: Endpoints/Management/RecipeManagementEndpoints.cs
-msgctxt "OrchardCore.Recipes.Endpoints.Management.RecipeManagementEndpoints"
-msgid "This request has no outcome yet. Get the status of the execution, and use another request ID to execute the recipe again."
-msgstr ""
-
-#: RecipeSteps/CommandStepValidator.cs
-msgctxt "OrchardCore.Recipes.RecipeSteps.CommandStepValidator"
-msgid "The commands of this step aren't validated."
-msgstr ""
-
 #. Format arguments: {0}: recipe.Name
 #: RecipeSteps/RecipesStep.cs
 #, csharp-format
@@ -144,31 +101,14 @@ msgctxt "OrchardCore.Recipes.RecipeSteps.RecipesStep"
 msgid "No recipe named '{0}' was found."
 msgstr ""
 
-#: RecipeSteps/RecipesStepValidator.cs
-msgctxt "OrchardCore.Recipes.RecipeSteps.RecipesStepValidator"
-msgid "A recipes step requires a 'Values' array."
-msgstr ""
-
-#. Format arguments: {0}: recipe.Name
-#: RecipeSteps/RecipesStepValidator.cs
-#, csharp-format
-msgctxt "OrchardCore.Recipes.RecipeSteps.RecipesStepValidator"
-msgid "No recipe named '{0}' was found."
-msgstr ""
-
-#: RecipeSteps/RecipesStepValidator.cs
-msgctxt "OrchardCore.Recipes.RecipeSteps.RecipesStepValidator"
-msgid "The steps of the inner recipes aren't validated."
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.Index"
+msgid "Hide"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Name"
+msgid "Hide the details"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -178,27 +118,62 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Search"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Recipes.Views.Admin.Index"
-msgid "Tags"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Recipes.Views.Admin.Index"
 msgid "Your search returned no results."
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Author"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Categories"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Copied"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Copy the recipe name"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Shipped by"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Technical details"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "This recipe has no description."
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Version"
+msgstr ""
+
+#: Views/Admin/RecipeDetails.cshtml
+msgctxt "OrchardCore.Recipes.Views.Admin.RecipeDetails"
+msgid "Website"
 msgstr ""
 
 #: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
 msgid "Are you sure you want to run the recipe?"
-msgstr ""
-
-#: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
-msgid "No"
 msgstr ""
 
 #: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
@@ -211,11 +186,6 @@ msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
 msgid "Run"
 msgstr ""
 
-#: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
-msgid "Yes"
-msgstr ""
-
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
 msgid "Kind"
@@ -223,7 +193,7 @@ msgstr ""
 
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
-msgid "Setup Recipe"
+msgid "Setup recipe"
 msgstr ""
 
 #: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml

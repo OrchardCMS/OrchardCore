@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.DataProtection;
@@ -23,6 +24,8 @@ namespace OrchardCore.Deployment.Remote.Controllers;
 [Admin("Deployment/RemoteClient/{action}/{id?}", "DeploymentRemoteClient{action}")]
 public sealed class RemoteClientController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string _optionsSearch = "Options.Search";
 
     private readonly IDataProtector _dataProtector;
@@ -31,6 +34,8 @@ public sealed class RemoteClientController : Controller
     private readonly IShapeFactory _shapeFactory;
     private readonly RemoteClientService _remoteClientService;
     private readonly INotifier _notifier;
+    private readonly IDisplayManager<EditRemoteClientViewModel> _editorDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     private readonly IStringLocalizer _validationLocalizer;
 
@@ -45,17 +50,21 @@ public sealed class RemoteClientController : Controller
         IShapeFactory shapeFactory,
         IStringLocalizer<RemoteClientController> stringLocalizer,
         IHtmlLocalizer<RemoteClientController> htmlLocalizer,
-        IStringLocalizerFactory stringLocalizerFactory,
-        INotifier notifier
-        )
+        INotifier notifier,
+        IDisplayManager<EditRemoteClientViewModel> editorDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
         S = stringLocalizer;
-        _validationLocalizer = stringLocalizerFactory.Create(typeof(RemoteDeploymentValidation));
+        _validationLocalizer = localizerFactory.Create(typeof(RemoteDeploymentValidation));
         H = htmlLocalizer;
         _notifier = notifier;
+        _editorDisplayManager = editorDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _remoteClientService = remoteClientService;
         _dataProtector = dataProtectionProvider.CreateProtector("OrchardCore.Deployment").ToTimeLimitedDataProtector();
     }
@@ -102,7 +111,7 @@ public sealed class RemoteClientController : Controller
 
         model.Options.ContentsBulkAction =
         [
-            new SelectListItem(S["Delete"], nameof(ContentsBulkAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(ContentsBulkAction.Remove)),
         ];
 
         // The AdminList shape renders the rows with the configured layout (List, Grid, ...).
@@ -132,6 +141,8 @@ public sealed class RemoteClientController : Controller
 
         var model = new EditRemoteClientViewModel();
 
+        model.Editor = await _editorDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         return View(model);
     }
 
@@ -142,6 +153,8 @@ public sealed class RemoteClientController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _editorDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (ModelState.IsValid)
         {
@@ -181,6 +194,8 @@ public sealed class RemoteClientController : Controller
             ApiKey = Encoding.UTF8.GetString(_dataProtector.Unprotect(remoteClient.ProtectedApiKey)),
         };
 
+        model.Editor = await _editorDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         return View(model);
     }
 
@@ -198,6 +213,8 @@ public sealed class RemoteClientController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _editorDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {

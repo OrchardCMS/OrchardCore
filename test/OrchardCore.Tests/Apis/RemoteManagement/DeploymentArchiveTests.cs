@@ -127,7 +127,8 @@ public class DeploymentArchiveTests
             http.Response.Body = output;
             var controller = new ExportFileController(Authorize(true),
                 scope.ServiceProvider.GetRequiredService<global::YesSql.ISession>(),
-                scope.ServiceProvider.GetRequiredService<IDeploymentArchiveService>())
+                scope.ServiceProvider.GetRequiredService<IDeploymentArchiveService>(),
+                NullLogger<ExportFileController>.Instance, Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<ExportFileController>>())
             {
                 ControllerContext = new ControllerContext { HttpContext = http },
             };
@@ -152,7 +153,8 @@ public class DeploymentArchiveTests
     {
         var session = new Mock<global::YesSql.ISession>(MockBehavior.Strict);
         var archives = new Mock<IDeploymentArchiveService>(MockBehavior.Strict);
-        var controller = new ExportFileController(Authorize(false), session.Object, archives.Object)
+        var controller = new ExportFileController(Authorize(false), session.Object, archives.Object,
+            NullLogger<ExportFileController>.Instance, Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<ExportFileController>>())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };

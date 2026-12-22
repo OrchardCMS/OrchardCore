@@ -36,7 +36,7 @@ internal sealed class OpenApiExampleOperationTransformer : IOpenApiOperationTran
         return Task.CompletedTask;
     }
 
-    private static void SetExample(IDictionary<string, OpenApiMediaType> content, JsonNode example)
+    private static void SetExample(IDictionary<string, IOpenApiMediaType> content, JsonNode example)
     {
         if (content is null)
         {
@@ -45,10 +45,12 @@ internal sealed class OpenApiExampleOperationTransformer : IOpenApiOperationTran
 
         foreach (var (mediaType, description) in content)
         {
-            if (mediaType == "application/json" || mediaType.EndsWith("+json", StringComparison.OrdinalIgnoreCase))
+            // A reference to a shared media type has no example of its own.
+            if (description is OpenApiMediaType inline &&
+                (mediaType == "application/json" || mediaType.EndsWith("+json", StringComparison.OrdinalIgnoreCase)))
             {
                 // A node has a single parent, and the document can be generated many times.
-                description.Example = example.DeepClone();
+                inline.Example = example.DeepClone();
             }
         }
     }

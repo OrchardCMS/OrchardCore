@@ -54,7 +54,7 @@ public sealed class MicrosoftAccountSettingsDisplayDriver : SiteDisplayDriver<Mi
                 model.CallbackPath = settings.CallbackPath.Value;
             }
             model.SaveTokens = settings.SaveTokens;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(MicrosoftAuthenticationLocalizationSources.Application, "10"))
         .OnGroup(SettingsGroupId);
     }
 

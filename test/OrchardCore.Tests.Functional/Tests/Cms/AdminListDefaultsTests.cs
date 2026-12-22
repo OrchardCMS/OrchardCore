@@ -27,7 +27,7 @@ public sealed class AdminListDefaultsTests : CmsTestBase<AdminListDefaultsTestsF
             "options => options.map(option => option.value)"));
         var actionsSetting = page.GetByLabel("Actions layout", new() { Exact = true });
         await Assertions.Expect(actionsSetting).ToHaveValueAsync(string.Empty);
-        Assert.Equal(["", "Buttons", "Menu"], await actionsSetting.Locator("option").EvaluateAllAsync<string[]>(
+        Assert.Equal(["", "Buttons", "Menu", "SplitButton"], await actionsSetting.Locator("option").EvaluateAllAsync<string[]>(
             "options => options.map(option => option.value)"));
 
         await page.SetAdminListSettingsAsync("List", allowUserSelection: false, actionsLayout: "Buttons");

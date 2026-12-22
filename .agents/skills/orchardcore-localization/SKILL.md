@@ -56,7 +56,7 @@ S.Plural(count, "{0} book", "{0} books");
 
 ### Step 2b: Describe messages for translators
 
-Add a note for an ambiguous message and name format arguments; both are ignored at runtime and only written to the POT template:
+Add a note for an ambiguous message and name format arguments; both are ignored at runtime and only written to the POT template. Use them sparingly: only where a translator could not otherwise know what the message or a placeholder means, such as a word with several meanings or a format pattern that must not be translated literally. Don't add them to messages that are clear from their text and context. For example:
 
 ```csharp
 using static OrchardCore.Localization.LocalizationMetadata; // Arg(); Razor views inherit it from the base page.
@@ -69,13 +69,17 @@ Sources: `LocalizationSource.Create<Owner>("Hello {0}", note: "...")`, then `fac
 
 Liquid: `{{ "in {0} years" | t: years: time.years, note: "Relative date shown for future dates." }}`. Notes and names must be constants (`OCLOC010` otherwise).
 
+When a plural count is certainly bounded, name it with the `Arg(name, value, min, max)` overload (also a no-op), written as the gettext `range` flag: `H.Plural(Arg("hours", time.Hours, 0, 23), "1 hour ago", "{0} hours ago")`. Bounds must be constants with `0 <= min <= max` and a range only applies to a `Plural` count, not nested in another `Arg` (`OCLOC011` otherwise); different ranges for one message widen to their union. Only declare a range the code guarantees.
+
 ### Step 3: Reuse shared sources for strings declared without a localizer
 
 Strings declared before a localizer is available, such as deployment step categories and titles, are `LocalizationSource` instances translated at display time with `IStringLocalizerFactory.Localize()`. Don't declare them in the class that uses them:
 
-- Use `CommonLocalizationSources` (`OrchardCore.Abstractions`, namespace `OrchardCore.Localization`) for text that several projects use with the same meaning, such as `CommonLocalizationSources.ContentManagement`, or that is general to every module, such as `CommonLocalizationSources.Settings`. Look for an existing member before adding one. Add a member only when another project uses the text too; a module name or a category used by one project goes in that project's class.
+- Use `CommonLocalizationSources` (`OrchardCore.Abstractions`, namespace `OrchardCore.Localization`) for general-purpose text several modules can use with the same meaning, such as `CommonLocalizationSources.Settings`. Look for an existing member before adding one. Include representative uses in the XML summary and translator note to explain the shared meaning.
+- Keep feature-specific vocabulary in the project that owns the feature, even when other modules extend it. For example, workflow activities in different modules use `ActivityOutcomeLocalizationSources.Done` from `OrchardCore.Workflows.Abstractions`.
 - Declare the other strings in an `internal static class {Area}LocalizationSources` at the root of the module, for example `LuceneLocalizationSources`, with `LocalizationSource.Create("...", typeof({Area}LocalizationSources))`, which extraction tools can find.
 - Keep permission descriptions in their `*Permissions` class, and strings specific to a view in the view, with `T`.
+- Mark every instance property of type `LocalizationSource` with `[JsonIgnore]`, including overrides: a source is a static declaration, never serialized or deserialized. Static properties don't need it. The document, `JOptions`, MVC and SignalR serializers also remove these properties from their contract (`LocalizationSourceJsonModifier`, `options.IgnoreLocalizationSources()` for custom options). `LocalizationSourceSerializationTests` fails when one is missing.
 
 ```csharp
 [JsonIgnore] // Not inherited from the base property; LocalizationSource can't be serialized.

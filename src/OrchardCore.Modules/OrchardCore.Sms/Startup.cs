@@ -10,6 +10,7 @@ using OrchardCore.Settings;
 using OrchardCore.Sms.Activities;
 using OrchardCore.Sms.Drivers;
 using OrchardCore.Sms.Services;
+using OrchardCore.Sms.ViewModels;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Helpers;
 using OrchardCore.Workflows.Options;
@@ -42,6 +43,9 @@ public sealed class Startup : StartupBase
         services.AddScoped<ISiteSettingsSectionProvider, TwilioSettingsSectionProvider>();
         services.AddSiteDisplayDriver<SmsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
+
+        // Builds the editor of the test SMS page.
+        services.AddDisplayDriver<SmsTestViewModel, SmsTestDisplayDriver>();
     }
 }
 

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using OrchardCore.DataLocalization.Deployment;
 using OrchardCore.DataLocalization.Endpoints;
 using OrchardCore.DataLocalization.Liquid;
@@ -32,6 +33,7 @@ public class Startup : StartupBase
 
         services.AddScoped<TranslationsManager>();
         services.AddScoped<ITranslationsManager>(provider => provider.GetRequiredService<TranslationsManager>());
+        services.AddScoped<IDataTranslationStore>(sp => sp.GetRequiredService<TranslationsManager>());
         services.AddRecipeExecutionStep<TranslationsStep>();
 
         services.AddScoped<IDeploymentStepDefinition, TranslationsDeploymentStepDefinition>();
@@ -42,8 +44,11 @@ public class Startup : StartupBase
         services.AddScoped<IPermissionProvider, Permissions>();
         services.AddScoped<INavigationProvider, AdminMenu>();
 
-        services.AddDataLocalization();
-        services.AddSingleton<IDataTranslationProvider, DataTranslationProvider>();
+        // The Localization feature registers the data localizer with a provider without translations, which this one,
+        // holding the translations of the site, replaces whichever of the two startups runs first.
+        services.Replace(ServiceDescriptor.Singleton<IDataTranslationProvider, DataTranslationProvider>());
+
+        services.AddScoped<ILocalizationDataProvider, PlacementFileLocalizationDataProvider>();
     }
 
     /// <inheritdoc />

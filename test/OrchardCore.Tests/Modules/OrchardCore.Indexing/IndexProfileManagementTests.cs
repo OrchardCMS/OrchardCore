@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -199,7 +200,7 @@ public class IndexProfileManagementTests
         authorization.Setup(value => value.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync(AuthorizationResult.Success());
         return new AdminController(authorization.Object, null, profiles, management, null, null, Options.Create(new IndexingOptions()),
-            Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<AdminController>>(), Mock.Of<IStringLocalizer<AdminController>>())
+            Mock.Of<INotifier>(), Mock.Of<IHtmlLocalizer<AdminController>>(), Mock.Of<IStringLocalizer<AdminController>>(), new NullStringLocalizerFactory())
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() },
         };

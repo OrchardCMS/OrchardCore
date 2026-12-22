@@ -57,7 +57,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         {
             model.DefaultProvider = settings.DefaultProviderName ?? _emailOptions.CurrentValue.DefaultProviderName;
             model.Providers = await GetProviderOptionsAsync();
-        }).Location("Content:1#Providers")
+        }).Location(l => l.Zone("Content", "1").Tab(EmailLocalizationSources.Providers).Card(EmailLocalizationSources.DefaultProvider, "10"))
         .OnGroup(SettingsGroupId);
     }
 
@@ -77,6 +77,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         {
             context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultProvider), S["Select an enabled email provider."]);
         }
+
         if (context.Updater.ModelState.IsValid)
         {
             editor.Apply(settings, model.DefaultProvider);

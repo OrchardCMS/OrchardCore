@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -151,7 +152,7 @@ public class IndexMetadataUpdateTests
         var localizer = new Mock<IStringLocalizer<ContentIndexProfileHandler>>();
         localizer.Setup(value => value[It.IsAny<string>()]).Returns((string value) => new LocalizedString(value, value));
         return new DefaultIndexProfileManager(store,
-            [new ContentIndexProfileHandler(services, null, localizer.Object), new LuceneIndexProfileHandler(),
+            [new ContentIndexProfileHandler(services, null, localizer.Object), new LuceneIndexProfileHandler(new StringLocalizer<LuceneIndexProfileHandler>(new NullStringLocalizerFactory())),
                 new LuceneContentIndexProfileHandler(content.Object, [], NullLogger<LuceneContentIndexProfileHandler>.Instance)],
             NullLogger<DefaultIndexProfileManager>.Instance);
     }

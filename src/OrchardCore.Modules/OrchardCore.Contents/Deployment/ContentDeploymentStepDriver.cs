@@ -2,6 +2,7 @@ using OrchardCore.Contents.ViewModels;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Contents.Deployment;
 
@@ -18,11 +19,11 @@ public sealed class ContentDeploymentStepDriver : DisplayDriver<DeploymentStep, 
 
     public override IDisplayResult Edit(ContentDeploymentStep step, BuildEditorContext context)
     {
-        return Initialize<ContentDeploymentStepViewModel>("ContentDeploymentStep_Fields_Edit", model =>
-        {
-            model.ContentTypes = step.ContentTypes;
-            model.ExportAsSetupRecipe = step.ExportAsSetupRecipe;
-        }).Location("Content");
+        return Combine(
+            Initialize<ContentDeploymentStepViewModel>("ContentDeploymentStep_Fields_Edit", model => PopulateViewModel(step, model))
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.ContentTypes, "10")),
+            Initialize<ContentDeploymentStepViewModel>("ContentDeploymentStepExport_Fields_Edit", model => PopulateViewModel(step, model))
+                .Location(l => l.Zone("Content", "2").Card(ContentsLocalizationSources.Export, "20")));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentDeploymentStep step, UpdateEditorContext context)
@@ -33,5 +34,11 @@ public sealed class ContentDeploymentStepDriver : DisplayDriver<DeploymentStep, 
         ContentDeploymentStepEditor.Apply(step, model.ContentTypes, model.ExportAsSetupRecipe);
 
         return Edit(step, context);
+    }
+
+    private static void PopulateViewModel(ContentDeploymentStep step, ContentDeploymentStepViewModel model)
+    {
+        model.ContentTypes = step.ContentTypes;
+        model.ExportAsSetupRecipe = step.ExportAsSetupRecipe;
     }
 }

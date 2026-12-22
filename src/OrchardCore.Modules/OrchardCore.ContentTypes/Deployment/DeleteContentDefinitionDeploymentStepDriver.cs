@@ -22,7 +22,7 @@ public sealed class DeleteContentDefinitionDeploymentStepDriver : DisplayDriver<
         {
             model.ContentParts = string.Join(", ", step.ContentParts);
             model.ContentTypes = string.Join(", ", step.ContentTypes);
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(ContentTypesLocalizationSources.ContentDefinitions, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(DeleteContentDefinitionDeploymentStep step, UpdateEditorContext context)

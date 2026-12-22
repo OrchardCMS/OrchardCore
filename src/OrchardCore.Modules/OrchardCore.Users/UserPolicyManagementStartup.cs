@@ -80,6 +80,21 @@ public sealed class ChangeEmailSettingsManagementStartup : StartupBase
     }
 }
 
+/// <summary>Registers the feature-owned user-security management section.</summary>
+[Feature(UserConstants.Features.UserSecurity)]
+public sealed class UserSecuritySettingsManagementStartup : StartupBase
+{
+    /// <inheritdoc />
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<ISiteSettingsSectionProvider>(provider => new UserPolicySectionProvider<UserSecuritySettings>(
+            provider.GetRequiredService<ISiteService>(), "user-security", UserConstants.Features.UserSecurity,
+            [
+                UserPolicyField<UserSecuritySettings>.Boolean("useSiteTheme", settings => settings.UseSiteTheme, (settings, value) => settings.UseSiteTheme = value),
+            ], UserPolicySettingsEditor.Clone, UserPolicySettingsEditor.Apply));
+    }
+}
+
 /// <summary>Registers the feature-owned user-two-factor management section.</summary>
 [Feature("OrchardCore.Users.2FA")]
 public sealed class TwoFactorLoginSettingsManagementStartup : StartupBase
@@ -93,7 +108,6 @@ public sealed class TwoFactorLoginSettingsManagementStartup : StartupBase
                 UserPolicyField<TwoFactorLoginSettings>.Boolean("requireTwoFactorAuthentication", settings => settings.RequireTwoFactorAuthentication, (settings, value) => settings.RequireTwoFactorAuthentication = value),
                 UserPolicyField<TwoFactorLoginSettings>.Boolean("allowRememberClientTwoFactorAuthentication", settings => settings.AllowRememberClientTwoFactorAuthentication, (settings, value) => settings.AllowRememberClientTwoFactorAuthentication = value),
                 UserPolicyField<TwoFactorLoginSettings>.Integer("numberOfRecoveryCodesToGenerate", 1, int.MaxValue, settings => settings.NumberOfRecoveryCodesToGenerate, (settings, value) => settings.NumberOfRecoveryCodesToGenerate = value),
-                UserPolicyField<TwoFactorLoginSettings>.Boolean("useSiteTheme", settings => settings.UseSiteTheme, (settings, value) => settings.UseSiteTheme = value),
             ], UserPolicySettingsEditor.Clone, UserPolicySettingsEditor.Apply));
     }
 }

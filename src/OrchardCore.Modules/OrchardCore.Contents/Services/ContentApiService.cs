@@ -322,8 +322,9 @@ internal sealed class ContentApiService
 
             contentItem.Merge(model);
 
-            // The payload can add content whose edition requires more permissions, like Liquid.
-            if (!await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, contentItem))
+            // The payload can add content whose edition or publication requires more permissions, like Liquid.
+            if (!await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, contentItem)
+                || (publish && !await _authorizationService.AuthorizeAsync(user, CommonPermissions.PublishContent, contentItem)))
             {
                 await _session.CancelAsync();
                 return new ContentItem { ContentItemId = string.Empty };
@@ -375,8 +376,9 @@ internal sealed class ContentApiService
             var candidate = contentItem.Clone();
             candidate.Merge(model, s_updateJsonMergeSettings);
 
-            // The payload can add content whose edition requires more permissions, like Liquid.
-            if (!await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, candidate))
+            // The payload can add content whose edition or publication requires more permissions, like Liquid.
+            if (!await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, candidate)
+                || (publish && !await _authorizationService.AuthorizeAsync(user, CommonPermissions.PublishContent, candidate)))
             {
                 return new ContentItem { ContentItemId = string.Empty };
             }
@@ -413,6 +415,12 @@ internal sealed class ContentApiService
                 await _session.CancelAsync();
                 return contentItem;
             }
+        }
+
+        // The handlers trigger workflow content events, and a content task executed inline can add model errors.
+        if (!modelState.IsValid)
+        {
+            return contentItem;
         }
 
         if (publish)

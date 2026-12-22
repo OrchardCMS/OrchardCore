@@ -16,6 +16,13 @@ msgctxt "OrchardCore.Placements.AdminMenu"
 msgid "Placements"
 msgstr ""
 
+#. Format arguments: {0}: string.Join(", ", emptyNodesIndexes)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Placements.Controllers.AdminController"
+msgid "A valid placement must contain either <b>place</b>, <b>shape</b>, <b>wrappers</b> or <b>alternates</b>. Please correct the placements at positions: {0}."
+msgstr ""
+
 #. Format arguments: {0}: jsonException.Message
 #: Controllers/AdminController.cs
 #, csharp-format
@@ -28,23 +35,11 @@ msgctxt "OrchardCore.Placements.Controllers.AdminController"
 msgid "An error occurred while saving the placement."
 msgstr ""
 
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Delete"
-msgstr ""
-
-#. Format arguments: {0}: error.Key; {1}: message
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Placement error at {0}: {1}"
-msgstr ""
-
 #. Format arguments: {0}: viewModel.ShapeType
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Placement rules for \"{0}\" already exists. Please edit existing rule."
+msgid "Placement rules for \"{0}\" already exist. Please edit the existing rule."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -63,7 +58,12 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "The \"{0}\" placement have been saved."
+msgid "The \"{0}\" placement has been saved."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Placements.Controllers.AdminController"
+msgid "The shape type can't be empty."
 msgstr ""
 
 #: Permissions.cs
@@ -71,46 +71,16 @@ msgctxt "OrchardCore.Placements.Permissions"
 msgid "Manage placements"
 msgstr ""
 
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "A valid placement must contain place, shape, wrappers or alternates."
+#. Card name.
+#: PlacementsLocalizationSources.cs
+msgctxt "OrchardCore.Placements.PlacementsLocalizationSources"
+msgid "Placement"
 msgstr ""
 
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "Alternate and wrapper names cannot be empty."
-msgstr ""
-
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "Placement filters cannot be null."
-msgstr ""
-
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "Provide a placement rules array."
-msgstr ""
-
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "The Shape type can't be empty."
-msgstr ""
-
-#. Format arguments: {0}: filter.Key
-#: Services/PlacementsManager.cs
-#, csharp-format
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "The placement filter '{0}' is not registered by an enabled feature."
-msgstr ""
-
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "The shape type must have at most 256 characters without surrounding whitespace or control characters."
-msgstr ""
-
-#: Services/PlacementsManager.cs
-msgctxt "OrchardCore.Placements.Services.PlacementsManager"
-msgid "This placement filter requires a string or an array of strings."
+#. Card name.
+#: PlacementsLocalizationSources.cs
+msgctxt "OrchardCore.Placements.PlacementsLocalizationSources"
+msgid "Placements"
 msgstr ""
 
 #. Format arguments: {0}: displayName
@@ -199,62 +169,17 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Cancel"
+msgid "Create placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Create Placement"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Delete"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Edit Placement"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Placement rules"
+msgid "Edit placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
 msgid "Placements"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save actions"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Save and continue"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Shape type"
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "The type of the shape."
-msgstr ""
-
-#: Views/Admin/Edit.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Toggle Dropdown"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -269,22 +194,12 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Actions"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Add Placement"
+msgid "Add placement"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
 msgid "Placements"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -299,7 +214,7 @@ msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Items.PlacementsDeploymentStep.Edit"
-msgid "Placements"
+msgid "Adds all the placements to the plan."
 msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Summary.cshtml
@@ -314,7 +229,7 @@ msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Placements.Views.Items.PlacementsDeploymentStep.Thumbnail"
-msgid "All Placements"
+msgid "All placements"
 msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml
@@ -327,12 +242,24 @@ msgctxt "OrchardCore.Placements.Views.PlacementSettings"
 msgid "Edit placements"
 msgstr ""
 
-#: Views/ShapePlacement.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Placements.Views.ShapePlacement.Buttons.SummaryAdmin"
-msgid "Delete"
+#. Format arguments: {0}: Model.Value.ShapeType
+#: Views/ShapePlacement.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Placements.Views.ShapePlacement.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
-#: Views/ShapePlacement.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Placements.Views.ShapePlacement.Buttons.SummaryAdmin"
-msgid "Edit"
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "Placement rules"
+msgstr ""
+
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "Shape type"
+msgstr ""
+
+#: Views/ShapePlacementRules.Edit.cshtml
+msgctxt "OrchardCore.Placements.Views.ShapePlacementRules.Edit"
+msgid "The type of the shape."
 msgstr ""

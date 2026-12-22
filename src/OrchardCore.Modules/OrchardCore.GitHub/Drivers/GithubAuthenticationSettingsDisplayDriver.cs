@@ -54,7 +54,7 @@ public sealed class GitHubAuthenticationSettingsDisplayDriver : SiteDisplayDrive
                 model.CallbackUrl = settings.CallbackPath.Value;
             }
             model.SaveTokens = settings.SaveTokens;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(GitHubLocalizationSources.Application, "10"))
         .OnGroup(SettingsGroupId);
     }
 
