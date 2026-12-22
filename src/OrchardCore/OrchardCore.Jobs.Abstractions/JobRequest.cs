@@ -20,7 +20,8 @@ public sealed class JobRequest
 
     /// <summary>
     /// Gets or sets the key that prevents the same work from being queued twice. While a run of the job with this
-    /// key is queued, running or waiting, no other run is queued: that run is returned instead.
+    /// key is queued, running or waiting, no other run is queued: that run is returned instead. The child runs that a
+    /// previous attempt of the same parent run queued don't count, as they are canceled with that attempt.
     /// </summary>
     public string DeduplicationKey { get; set; }
 
@@ -65,7 +66,8 @@ public sealed class JobRequest
     /// Gets or sets a value indicating whether the run executes as the user of the request that queues it, as it
     /// would in that request: the services the job uses see that user as the current one, such as to set the owner
     /// of the content items it creates, or to tell who changed the data. The run executes without a user when the
-    /// request has none, or when that user doesn't exist anymore. A child run executes as the user of its parent run,
+    /// request has none, or when that user doesn't exist anymore or was disabled. Only the job executes as the user, not
+    /// what follows the run, such as an <see cref="IJobRunHandler"/>. A child run executes as the user of its parent run,
     /// unless this is set to <see langword="false"/>.
     /// </summary>
     public bool RunAsUser { get; set; }

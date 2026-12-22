@@ -1,4 +1,5 @@
 using OrchardCore.Jobs;
+using OrchardCore.Jobs.Models;
 using OrchardCore.Security.Permissions;
 using ISession = YesSql.ISession;
 
@@ -36,6 +37,33 @@ public sealed class TestJobState
     public int Concurrent;
     public int MaxConcurrent;
     public int Canceled;
+
+    /// <summary>
+    /// The name of the user the last execution saw as the current one.
+    /// </summary>
+    public string UserName;
+}
+
+/// <summary>
+/// Records the name of the user the handlers of the end of the runs see as the current one, by run.
+/// </summary>
+public sealed class TestJobRunHandler : IJobRunHandler
+{
+    public static readonly ConcurrentDictionary<string, string> UserNames = new(StringComparer.Ordinal);
+
+    private readonly IHttpContextAccessor _httpContextAccessor;
+
+    public TestJobRunHandler(IHttpContextAccessor httpContextAccessor)
+    {
+        _httpContextAccessor = httpContextAccessor;
+    }
+
+    public Task CompletedAsync(JobRun run)
+    {
+        UserNames[run.RunId] = _httpContextAccessor.HttpContext?.User?.Identity?.Name ?? string.Empty;
+
+        return Task.CompletedTask;
+    }
 }
 
 /// <summary>
@@ -52,6 +80,8 @@ public sealed class TestJob : IJob
 
     public const string ManualName = "TestManualJob";
 
+    public const string TransientManualName = "TestTransientManualJob";
+
     public const string RestrictedName = "TestRestrictedJob";
 
     public static readonly Permission RestrictedPermission = new("RunTestRestrictedJob");
@@ -64,6 +94,7 @@ public sealed class TestJob : IJob
     {
         var parameters = context.GetParameters<TestJobParameters>();
         var state = GetState(parameters.Key);
+        state.UserName = context.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext?.User?.Identity?.Name ?? string.Empty;
         var executions = Interlocked.Increment(ref state.Executions);
         var concurrent = Interlocked.Increment(ref state.Concurrent);
 

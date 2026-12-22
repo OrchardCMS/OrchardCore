@@ -106,6 +106,21 @@ internal static class JobRunStore
     }
 
     /// <summary>
+    /// Tells whether a run was queued by another attempt of the parent run of a child run. Such a run is canceled with
+    /// its attempt, so it doesn't do the work of the child run, even when both have the same deduplication key.
+    /// </summary>
+    /// <param name="run">The run to check.</param>
+    /// <param name="parentRunId">The parent run of the child run, or <see langword="null"/> when it has none.</param>
+    /// <param name="parentAttempt">The attempt of the parent run that queues the child run, or 0 when it is not known.</param>
+    public static bool IsOfAnotherAttempt(JobRun run, string parentRunId, int parentAttempt)
+    {
+        return !string.IsNullOrEmpty(parentRunId)
+            && run.ParentRunId == parentRunId
+            && parentAttempt != 0
+            && !IsOfAttempt(run, parentAttempt);
+    }
+
+    /// <summary>
     /// Lists the runs a run queued, and the ones they queued in turn, with a session. Each level is read in batches.
     /// </summary>
     public static async Task<IReadOnlyList<JobRun>> QueryDescendantsAsync(ISession session, string runId)

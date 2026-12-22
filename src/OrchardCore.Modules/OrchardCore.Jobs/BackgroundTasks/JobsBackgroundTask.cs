@@ -33,6 +33,10 @@ public sealed class JobsBackgroundTask : IBackgroundTask
     // A run this server claims to execute, but doesn't, was left by an earlier process with the same identifier.
     private static readonly TimeSpan _orphanedAfter = TimeSpan.FromMinutes(1);
 
+    // How long a run that is due waits for its job, when its feature was disabled. It is long enough for another
+    // server, on which the job is available, to execute the run, such as while a new version is being deployed.
+    private static readonly TimeSpan _unavailableAfter = TimeSpan.FromDays(1);
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var session = serviceProvider.GetRequiredService<ISession>();
@@ -75,8 +79,10 @@ public sealed class JobsBackgroundTask : IBackgroundTask
         // not the one of a running run, which starts the next run of its key when it ends. A job of which this server
         // already holds many runs is left out as well, so a long queue of its runs doesn't hide the runs of the others.
         var pendingCounts = dispatcher.GetPendingCounts();
-        var jobNames = jobOptions.Jobs.Keys
+        var registeredNames = jobOptions.Jobs.Keys
             .Select(name => JobRunIndexProvider.Truncate(name, JobRunIndex.MaxJobNameLength))
+            .ToArray();
+        var jobNames = registeredNames
             .Where(name => pendingCounts.GetValueOrDefault(name) < BatchSize)
             .ToArray();
 
@@ -89,34 +95,56 @@ public sealed class JobsBackgroundTask : IBackgroundTask
                 .ToArray();
 
             var dueBefore = now.AddMinutes(1);
-            var dispatched = 0;
-            var offset = 0;
-            int count;
+            var dueQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore && index.JobName.IsIn(jobNames)
+                && (index.RequiredNodeId == null || index.RequiredNodeId == nodeId), collection: JobRun.Collection);
 
-            // The runs this server already holds, which are still queued while they wait for a slot, don't count: the
-            // ones behind them are looked at too.
-            do
+            if (runningKeys.Length > 0)
             {
-                var dueQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc <= dueBefore && index.JobName.IsIn(jobNames)
-                    && (index.RequiredNodeId == null || index.RequiredNodeId == nodeId), collection: JobRun.Collection);
-
-                if (runningKeys.Length > 0)
-                {
-                    dueQuery = dueQuery.Where(index => index.ConcurrencyKey == null || index.ConcurrencyKey.IsNotIn(runningKeys));
-                }
-
-                var due = (await dueQuery
-                    .OrderBy(index => index.DueUtc)
-                    .ThenBy(index => index.DocumentId)
-                    .Skip(offset)
-                    .Take(BatchSize)
-                    .ListAsync(cancellationToken)).ToList();
-
-                dispatched += due.Count(run => dispatcher.Dispatch(run.RunId, run.DueUtc, run.JobName));
-                count = due.Count;
-                offset += count;
+                dueQuery = dueQuery.Where(index => index.ConcurrencyKey == null || index.ConcurrencyKey.IsNotIn(runningKeys));
             }
-            while (count == BatchSize && dispatched < BatchSize);
+
+            // The runs of these jobs that this server already holds are still queued while they wait for a slot. As many
+            // more runs are read, so the ones behind them are looked at too. They are read at once, and not by pages: the
+            // runs that start in the meantime aren't queued anymore, which would move the next page past some of them.
+            var heldCount = pendingCounts.Values.Where(count => count < BatchSize).Sum();
+            var due = await dueQuery
+                .OrderBy(index => index.DueUtc)
+                .ThenBy(index => index.DocumentId)
+                .Take(BatchSize + heldCount)
+                .ListAsync(cancellationToken);
+
+            var dispatched = 0;
+
+            foreach (var run in due)
+            {
+                if (dispatcher.Dispatch(run.RunId, run.DueUtc, run.JobName) && ++dispatched == BatchSize)
+                {
+                    break;
+                }
+            }
+        }
+
+        // A run whose job isn't registered anymore, such as when its feature was disabled, can't be executed by any
+        // server. It fails after a while, so it doesn't stay queued, nor hold up its parent run, forever.
+        var unavailableBefore = now - _unavailableAfter;
+        var unavailableQuery = session.QueryIndex<JobRunIndex>(index => index.Status == queued && index.DueUtc < unavailableBefore, collection: JobRun.Collection);
+
+        if (registeredNames.Length > 0)
+        {
+            unavailableQuery = unavailableQuery.Where(index => index.JobName.IsNotIn(registeredNames));
+        }
+
+        var unavailable = await unavailableQuery
+            .OrderBy(index => index.DueUtc)
+            .Take(BatchSize)
+            .ListAsync(cancellationToken);
+
+        foreach (var run in unavailable)
+        {
+            await FailQueuedAsync(
+                run.RunId,
+                "The job of the run is not available, such as when its feature is disabled.",
+                run => jobOptions.Find(run.JobName) is null && run.DueUtc < unavailableBefore);
         }
 
         // A run that only another server may execute, and that it didn't execute for a long time, fails when that
@@ -136,7 +164,10 @@ public sealed class JobsBackgroundTask : IBackgroundTask
 
             if (!isAlive)
             {
-                await FailPinnedAsync(run.RunId);
+                await FailQueuedAsync(
+                    run.RunId,
+                    "The server that had to execute the run stopped before executing it.",
+                    run => run.RequiredNodeId is not null && run.RequiredNodeId != nodeId && run.DueUtc < pinnedBefore);
             }
         }
 
@@ -263,13 +294,12 @@ public sealed class JobsBackgroundTask : IBackgroundTask
             }
         }
 
-        async Task FailPinnedAsync(string runId)
+        // Fails a queued run that no server can execute. The condition is checked again on the run as it is changed.
+        async Task FailQueuedAsync(string runId, string message, Func<JobRun, bool> condition)
         {
-            const string message = "The server that had to execute the run stopped before executing it.";
-
             var (run, outcome) = await JobRunStore.UpdateAsync(runId, run =>
             {
-                if (run.Status != JobRunStatus.Queued || run.RequiredNodeId is null || run.RequiredNodeId == nodeId || run.DueUtc >= pinnedBefore)
+                if (run.Status != JobRunStatus.Queued || !condition(run))
                 {
                     return false;
                 }

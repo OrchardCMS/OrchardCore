@@ -9,6 +9,7 @@ using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Modules;
 using OrchardCore.Users;
+using OrchardCore.Users.Models;
 using YesSql;
 using ISession = YesSql.ISession;
 
@@ -218,7 +219,8 @@ public sealed class JobRunExecutor
         return (null, released == JobRunUpdateOutcome.Saved ? _clock.UtcNow.AddSeconds(Random.Shared.Next(2, 15)) : null);
 
         // Among the runs of a job with the same deduplication key that didn't end, a single one executes: the one
-        // that already started, or the first one that was saved. Whichever server asks, the answer is the same.
+        // that already started, or the first one that was saved. Whichever server asks, the answer is the same. The
+        // child run that a previous attempt of the parent run queued doesn't count, as it ends with that attempt.
         async Task<bool> IsDuplicateAsync(ISession session, JobRun candidate)
         {
             var key = JobRunIndexProvider.ToKey(candidate.DeduplicationKey);
@@ -226,9 +228,11 @@ public sealed class JobRunExecutor
             var candidateId = candidate.RunId;
             var documentId = candidate.Id;
 
-            return await session.QueryIndex<JobRunIndex>(index => index.DeduplicationKey == key && index.JobName == jobName && index.RunId != candidateId
+            var others = await session.Query<JobRun, JobRunIndex>(index => index.DeduplicationKey == key && index.JobName == jobName && index.RunId != candidateId
                     && (index.Status == running || index.Status == waiting || (index.Status == queued && index.DocumentId < documentId)), collection: JobRun.Collection)
-                .FirstOrDefaultAsync() is not null;
+                .ListAsync();
+
+            return others.Any(other => !JobRunStore.IsOfAnotherAttempt(other, candidate.ParentRunId, candidate.ParentAttempt));
         }
 
         // Finds a run that didn't end, cancels the runs in progress with the same concurrency key, and was queued
@@ -302,47 +306,76 @@ public sealed class JobRunExecutor
 
     // Runs the job in a scope of its own, so what it saved is committed, and its deferred tasks are done, before the
     // run is recorded as succeeded. A commit that fails then fails the run.
-    private static Task ExecuteJobAsync(JobDescriptor descriptor, DefaultJobExecutionContext context, CancellationToken cancellationToken)
+    private static async Task ExecuteJobAsync(JobDescriptor descriptor, DefaultJobExecutionContext context, CancellationToken cancellationToken)
     {
-        return ShellScope.UsingChildScopeAsync(async scope =>
+        HttpContext userHttpContext = null;
+        ClaimsPrincipal previousUser = null;
+
+        try
         {
-            context.SetServiceProvider(scope.ServiceProvider);
-
-            // A run queued to execute as a user executes as that user, as it would in the request that queued it.
-            if (!string.IsNullOrEmpty(context.Run.RunAsUserId)
-                && scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext is { } httpContext
-                && await GetPrincipalAsync(scope.ServiceProvider, context.Run.RunAsUserId) is { } principal)
+            await ShellScope.UsingChildScopeAsync(async scope =>
             {
-                httpContext.User = principal;
-            }
+                context.SetServiceProvider(scope.ServiceProvider);
 
-            var job = (IJob)ActivatorUtilities.CreateInstance(scope.ServiceProvider, descriptor.JobType);
-
-            try
-            {
-                await job.ExecuteAsync(context, cancellationToken);
-            }
-            finally
-            {
-                if (job is IAsyncDisposable asyncDisposable)
+                // A run queued to execute as a user executes as that user, as it would in the request that queued it.
+                if (!string.IsNullOrEmpty(context.Run.RunAsUserId)
+                    && scope.ServiceProvider.GetRequiredService<IHttpContextAccessor>().HttpContext is { } httpContext)
                 {
-                    await asyncDisposable.DisposeAsync();
+                    if (await GetPrincipalAsync(scope.ServiceProvider, context.Run.RunAsUserId) is { } principal)
+                    {
+                        userHttpContext = httpContext;
+                        previousUser = httpContext.User;
+                        httpContext.User = principal;
+                    }
+                    else
+                    {
+                        context.LogWarning("The run executes without a user: the user it had to execute as doesn't exist anymore, or is disabled.");
+                    }
                 }
-                else if (job is IDisposable disposable)
+
+                var job = (IJob)ActivatorUtilities.CreateInstance(scope.ServiceProvider, descriptor.JobType);
+
+                try
                 {
-                    disposable.Dispose();
+                    await job.ExecuteAsync(context, cancellationToken);
                 }
+                finally
+                {
+                    if (job is IAsyncDisposable asyncDisposable)
+                    {
+                        await asyncDisposable.DisposeAsync();
+                    }
+                    else if (job is IDisposable disposable)
+                    {
+                        disposable.Dispose();
+                    }
+                }
+            });
+        }
+        finally
+        {
+            // Only the job executes as the user. What follows the run, such as the handlers that resume or start
+            // workflows, is not the work of that user.
+            if (userHttpContext is not null)
+            {
+                userHttpContext.User = previousUser;
             }
-        });
+        }
     }
 
-    // Builds the principal of a user, or returns null when the Users feature is disabled or the user doesn't exist.
+    // Builds the principal of a user, or returns null when the Users feature is disabled, or when the user doesn't exist
+    // or was disabled since the run was queued.
     private static async Task<ClaimsPrincipal> GetPrincipalAsync(IServiceProvider serviceProvider, string userId)
     {
         var userManager = serviceProvider.GetService<UserManager<IUser>>();
         var claimsPrincipalFactory = serviceProvider.GetService<IUserClaimsPrincipalFactory<IUser>>();
 
         if (userManager is null || claimsPrincipalFactory is null || await userManager.FindByIdAsync(userId) is not { } user)
+        {
+            return null;
+        }
+
+        if (user is User { IsEnabled: false })
         {
             return null;
         }

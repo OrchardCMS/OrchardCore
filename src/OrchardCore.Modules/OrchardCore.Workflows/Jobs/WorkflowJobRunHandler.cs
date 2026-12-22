@@ -1,13 +1,8 @@
-using System.Text.Json.Nodes;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Locking.Distributed;
 using OrchardCore.Modules;
-using OrchardCore.Workflows.Helpers;
-using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
 using OrchardCore.Workflows.Timers;
 
@@ -36,95 +31,48 @@ public sealed class WorkflowJobRunHandler : IJobRunHandler
     {
         ArgumentNullException.ThrowIfNull(run);
 
-        var input = new Dictionary<string, object> { [RunJobTask.RunKey] = ToDictionary(run) };
-
-        if (run.Properties[JobWorkflowKeys.WaitForCompletion] is JsonValue wait && wait.TryGetValue<bool>(out var waits) && waits &&
-            run.Properties[JobWorkflowKeys.WorkflowId]?.GetValue<string>() is { Length: > 0 } workflowId &&
-            run.Properties[JobWorkflowKeys.ActivityId]?.GetValue<string>() is { Length: > 0 } activityId)
+        if (WorkflowResumeJob.TryGetWaitingActivity(run, out var workflowId, out _))
         {
-            try
-            {
-                await ResumeWorkflowAsync(run, workflowId, activityId, input);
-            }
-            catch (Exception ex) when (!ex.IsFatal())
-            {
-                // The other workflows still get the event, such as when the one that waits was deleted.
-                _logger.LogError(ex, "The workflow '{WorkflowId}' couldn't be resumed when the job run '{RunId}' ended.", workflowId, run.RunId);
-            }
+            await ResumeWorkflowAsync(run, workflowId);
         }
 
         // The runs that only keep the workflows going don't trigger the event: a workflow that follows the runs of
         // every job would otherwise run for each of its own retries, and every minute with the timers.
-        if (run.JobName is WorkflowRetryJob.Name or WorkflowTimerJob.Name)
+        if (run.JobName is WorkflowRetryJob.Name or WorkflowResumeJob.Name or WorkflowTimerJob.Name)
         {
             return;
         }
 
         // The event is about a run, not about what a workflow instance is correlated to: it resumes every instance
         // that waits for it, whatever its correlation identifier.
-        await _workflowManager.TriggerEventAsync(nameof(JobRunCompletedEvent), input, correlationId: null, isAlwaysCorrelated: true);
+        await _workflowManager.TriggerEventAsync(nameof(JobRunCompletedEvent), WorkflowResumeJob.CreateInput(run), correlationId: null, isAlwaysCorrelated: true);
     }
 
-    // Resumes the activity that waits for the run. The runs of parallel branches of an instance can end at the same time
-    // on different servers: the instance is read, resumed and saved under its lock, in a scope of its own, so that the
-    // one that comes next starts from what the previous one saved.
-    private async Task ResumeWorkflowAsync(JobRun run, string workflowId, string activityId, Dictionary<string, object> input)
+    // The end of a run is only told once: when the workflow can't be resumed now, a run that is tried again resumes it.
+    private async Task ResumeWorkflowAsync(JobRun run, string workflowId)
     {
-        Workflow waiting = null;
-
-        await ShellScope.UsingChildScopeAsync(async scope =>
+        try
         {
-            waiting = await scope.ServiceProvider.GetRequiredService<IWorkflowStore>().GetAsync(workflowId);
-        });
-
-        if (FindActivity(waiting, activityId) is null)
-        {
-            return;
-        }
-
-        var (locker, locked) = await _distributedLock.TryAcquireWorkflowExclusiveLockAsync(waiting);
-
-        if (!locked)
-        {
-            _logger.LogError("The workflow '{WorkflowId}' wasn't resumed when the job run '{RunId}' ended: another process holds its lock.", workflowId, run.RunId);
-
-            return;
-        }
-
-        await using var acquiredLock = locker;
-
-        await ShellScope.UsingChildScopeAsync(async scope =>
-        {
-            var workflow = await scope.ServiceProvider.GetRequiredService<IWorkflowStore>().GetAsync(workflowId);
-
-            if (FindActivity(workflow, activityId) is { } activity)
+            if (await WorkflowResumeJob.TryResumeAsync(_distributedLock, run))
             {
-                await scope.ServiceProvider.GetRequiredService<IWorkflowManager>().ResumeWorkflowAsync(workflow, activity, input);
+                return;
             }
-        });
-    }
 
-    private static BlockingActivity FindActivity(Workflow workflow, string activityId)
-    {
-        return workflow?.BlockingActivities.FirstOrDefault(activity => activity.ActivityId == activityId);
-    }
-
-    private static Dictionary<string, object> ToDictionary(JobRun run)
-    {
-        return new(StringComparer.Ordinal)
+            _logger.LogWarning("The workflow '{WorkflowId}' wasn't resumed when the job run '{RunId}' ended: another process holds its lock. It is tried again.", workflowId, run.RunId);
+        }
+        catch (Exception ex) when (!ex.IsFatal())
         {
-            ["RunId"] = run.RunId,
-            ["JobName"] = run.JobName,
-            ["Title"] = run.Title,
-            ["Status"] = run.Status.ToString(),
-            ["Error"] = run.Error,
-            ["Superseded"] = run.Superseded,
-            ["Trigger"] = run.Trigger,
-            ["Attempt"] = run.Attempt,
-            ["StartedUtc"] = run.StartedUtc,
-            ["CompletedUtc"] = run.CompletedUtc,
-            ["Result"] = run.Result?.DeepClone(),
-            [JobWorkflowKeys.WorkflowTypeId] = run.Properties[JobWorkflowKeys.WorkflowTypeId]?.GetValue<string>(),
-        };
+            _logger.LogError(ex, "The workflow '{WorkflowId}' couldn't be resumed when the job run '{RunId}' ended. It is tried again.", workflowId, run.RunId);
+        }
+
+        try
+        {
+            await WorkflowResumeJob.QueueAsync(run);
+        }
+        catch (Exception ex) when (!ex.IsFatal())
+        {
+            // The other workflows still get the event.
+            _logger.LogError(ex, "The resumption of the workflow '{WorkflowId}', which waits for the job run '{RunId}', couldn't be queued.", workflowId, run.RunId);
+        }
     }
 }

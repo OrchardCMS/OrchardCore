@@ -32,6 +32,8 @@ Use **Filter by status** and **Filter by job** to find runs. Click **Details** t
 
 A running run stops within a few seconds. Only the runs of a job that can be run from the admin can be run again. A run that didn't end, or a child run whose parent run didn't end, can't be deleted. To act on several runs, check them, then pick the action in the **Actions** menu above the list.
 
+A run whose job is not available, such as when its feature is turned off, stays **Queued**, and fails after a day.
+
 ## Run a job now
 
 1. Open **Tools → Jobs → Jobs**.

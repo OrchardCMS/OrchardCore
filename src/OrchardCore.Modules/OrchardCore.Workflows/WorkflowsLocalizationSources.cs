@@ -26,6 +26,12 @@ internal static class WorkflowsLocalizationSources
     /// <summary>Gets the description of the job that retries a workflow instance.</summary>
     public static readonly LocalizationSource RetryJobDescription = LocalizationSource.Create("Retries the task of a workflow instance that faulted, when the delay of its retry policy is over.", typeof(WorkflowsLocalizationSources));
 
+    /// <summary>Gets the title of the job that resumes a workflow instance that waits for a job run.</summary>
+    public static readonly LocalizationSource ResumeJobTitle = LocalizationSource.Create("Workflow resumption", typeof(WorkflowsLocalizationSources));
+
+    /// <summary>Gets the description of the job that resumes a workflow instance that waits for a job run.</summary>
+    public static readonly LocalizationSource ResumeJobDescription = LocalizationSource.Create("Resumes a workflow instance that waits for a job run, when it couldn't be resumed as the run ended.", typeof(WorkflowsLocalizationSources));
+
     /// <summary>Gets the title of the job that runs a workflow.</summary>
     public static readonly LocalizationSource RunWorkflowJobTitle = LocalizationSource.Create("Run workflow", typeof(WorkflowsLocalizationSources));
 

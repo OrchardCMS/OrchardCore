@@ -10,6 +10,8 @@ using OrchardCore.Modules;
 using OrchardCore.Settings;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Modules.OrchardCore.DataPipelines;
+using OrchardCore.Users;
+using OrchardCore.Users.Models;
 using YesSql;
 using ISession = YesSql.ISession;
 
@@ -587,6 +589,79 @@ public sealed class JobsTests
     }
 
     [Fact]
+    public async Task EnqueueChild_SameDeduplicationKeyAsAChildOfAPreviousAttempt_QueuesItsOwn()
+    {
+        // Arrange: the child run of the first attempt of a run still executes on another server.
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+        const string parentRunId = "the-parent";
+
+        var previousId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = JobRunStatus.Running;
+            run.NodeId = "another-server";
+            run.HeartbeatUtc = DateTime.UtcNow;
+            run.DeduplicationKey = key;
+            run.ParentRunId = parentRunId;
+            run.ParentAttempt = 1;
+        });
+
+        // Act
+        var sameAttemptId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey() }, request => Configure(request, attempt: 1));
+        var nextAttemptId = await EnqueueAsync(context, new TestJobParameters { Key = NewKey() }, request => Configure(request, attempt: 2));
+
+        // Assert
+        Assert.Equal(previousId, sameAttemptId);
+        Assert.NotEqual(previousId, nextAttemptId);
+
+        // The server that takes the run doesn't remove it as a duplicate either.
+        var run = await WaitForRunAsync(context, nextAttemptId);
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+
+        void Configure(JobRequest request, int attempt)
+        {
+            request.DeduplicationKey = key;
+            request.ParentRunId = parentRunId;
+            request.ParentAttempt = attempt;
+        }
+    }
+
+    [Fact]
+    public async Task Execute_RunThatExecutesAsAUser_OnlyExecutesItsJobAsTheUser()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+        var user = await CreateUserAsync(context, isEnabled: true);
+
+        // Act
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = key }, request => request.Alter = run => run.RunAsUserId = user.UserId);
+        await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.Equal(user.UserName, TestJob.GetState(key).UserName);
+        Assert.Equal(string.Empty, await WaitForHandlerAsync(runId));
+    }
+
+    [Fact]
+    public async Task Execute_RunThatExecutesAsADisabledUser_ExecutesWithoutAUser()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var key = NewKey();
+        var user = await CreateUserAsync(context, isEnabled: false);
+
+        // Act
+        var runId = await EnqueueAsync(context, new TestJobParameters { Key = key }, request => request.Alter = run => run.RunAsUserId = user.UserId);
+        var run = await WaitForRunAsync(context, runId);
+
+        // Assert
+        Assert.True(run.Status == JobRunStatus.Succeeded, run.Error);
+        Assert.Equal(string.Empty, TestJob.GetState(key).UserName);
+        Assert.Contains(run.Log, entry => entry.Message.Contains("executes without a user", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task Enqueue_LongKeysThatDifferByTheirEnd_QueuesARunForEach()
     {
         // Arrange
@@ -701,6 +776,96 @@ public sealed class JobsTests
             CreatedUtc = dueUtc,
             DueUtc = dueUtc,
         };
+    }
+
+    [Fact]
+    public async Task BackgroundTask_ManyHeldRunsOfSeveralJobs_StartsTheRunsBehindThem()
+    {
+        // Arrange: this server holds more runs than the background task starts, of jobs that each hold fewer.
+        using var context = await CreateContextAsync();
+        var due = DateTime.UtcNow.AddMinutes(-10);
+        var blocked = new List<string>();
+
+        for (var i = 0; i < 60; i++)
+        {
+            blocked.Add(await CreateRunAsync(context, new TestJobParameters { Key = NewKey(), WaitForCancellation = true }, run =>
+            {
+                run.JobName = blocked.Count % 2 == 0 ? TestJob.Name : TestJob.ManualName;
+                run.DueUtc = due;
+            }));
+        }
+
+        await context.UsingTenantScopeAsync(scope =>
+        {
+            var dispatcher = scope.ServiceProvider.GetRequiredService<JobRunDispatcher>();
+
+            for (var i = 0; i < blocked.Count; i++)
+            {
+                dispatcher.Dispatch(blocked[i], jobName: i % 2 == 0 ? TestJob.Name : TestJob.ManualName);
+            }
+
+            return Task.CompletedTask;
+        });
+
+        var otherId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.JobName = TestJob.RestrictedName;
+            run.DueUtc = due.AddMinutes(5);
+        });
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => new JobsBackgroundTask().DoWorkAsync(scope.ServiceProvider, CancellationToken.None));
+        var other = await WaitForRunAsync(context, otherId);
+
+        // Assert
+        Assert.True(other.Status == JobRunStatus.Succeeded, other.Error);
+
+        // Don't leave the runs executing after the test.
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var jobManager = scope.ServiceProvider.GetRequiredService<IJobManager>();
+
+            foreach (var runId in blocked)
+            {
+                await jobManager.CancelAsync(runId);
+            }
+        });
+    }
+
+    [Fact]
+    public async Task BackgroundTask_RunOfAnUnavailableJob_FailsAfterAWhileWithItsParent()
+    {
+        // Arrange
+        using var context = await CreateContextAsync();
+        var parentId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.Status = JobRunStatus.Waiting;
+            run.Attempt = 1;
+        });
+        var oldId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.JobName = "UnavailableJob";
+            run.DueUtc = DateTime.UtcNow.AddDays(-2);
+            run.ParentRunId = parentId;
+            run.ParentAttempt = 1;
+        });
+        var recentId = await CreateRunAsync(context, new TestJobParameters { Key = NewKey() }, run =>
+        {
+            run.JobName = "UnavailableJob";
+            run.DueUtc = DateTime.UtcNow.AddHours(-2);
+        });
+
+        // Act
+        await context.UsingTenantScopeAsync(scope => new JobsBackgroundTask().DoWorkAsync(scope.ServiceProvider, CancellationToken.None));
+
+        // Assert
+        var old = await GetRunAsync(context, oldId);
+        Assert.Equal(JobRunStatus.Failed, old.Status);
+        Assert.Contains("not available", old.Error, StringComparison.Ordinal);
+        Assert.Equal(JobRunStatus.Failed, (await GetRunAsync(context, parentId)).Status);
+
+        // Another server may still have the job, such as while a new version is being deployed.
+        Assert.Equal(JobRunStatus.Queued, (await GetRunAsync(context, recentId)).Status);
     }
 
     [Fact]
@@ -1076,6 +1241,39 @@ public sealed class JobsTests
     }
 
     private static string NewKey() => Guid.NewGuid().ToString("n");
+
+    private static async Task<User> CreateUserAsync(SiteContext context, bool isEnabled)
+    {
+        var name = "u" + NewKey();
+        var user = new User { UserName = name, Email = $"{name}@example.com", IsEnabled = isEnabled };
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var result = await scope.ServiceProvider.GetRequiredService<UserManager<IUser>>().CreateAsync(user, "Password1!");
+
+            Assert.True(result.Succeeded, string.Join(", ", result.Errors.Select(error => error.Description)));
+        });
+
+        return user;
+    }
+
+    // The handlers are called once the end of the run is saved.
+    private static async Task<string> WaitForHandlerAsync(string runId)
+    {
+        var stopwatch = Stopwatch.StartNew();
+
+        while (stopwatch.Elapsed < TimeSpan.FromSeconds(30))
+        {
+            if (TestJobRunHandler.UserNames.TryGetValue(runId, out var userName))
+            {
+                return userName;
+            }
+
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+        }
+
+        throw new TimeoutException("The handlers of the end of the run weren't called.");
+    }
 
     private static Task SetSiteTimeZoneAsync(SiteContext context, string timeZoneId)
     {

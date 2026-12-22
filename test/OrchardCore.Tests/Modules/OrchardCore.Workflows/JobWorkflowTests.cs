@@ -1,14 +1,24 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Jobs;
+using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Locking;
+using OrchardCore.Locking.Distributed;
+using OrchardCore.Security.Permissions;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Modules.OrchardCore.Jobs;
+using OrchardCore.Workflows;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Events;
 using OrchardCore.Workflows.Jobs;
 using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
+using YesSql;
+using ISession = YesSql.ISession;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Workflows;
 
@@ -49,6 +59,82 @@ public sealed class JobWorkflowTests
         // Assert
         Assert.Equal(nameof(JobRunStatus.Failed), run["Status"]?.GetValue<string>());
         Assert.Equal("Test failure 1", run["Error"]?.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task RunJobTask_InstanceLockedWhenTheRunEnds_ResumesTheWorkflowLater()
+    {
+        // Arrange: an atomic workflow doesn't wait for long for the lock of its instance.
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+        var key = Guid.NewGuid().ToString("n");
+        var activity = RunActivity(TestJob.TransientManualName, key);
+        activity.Properties["Parameters"] = new JsonObject { ["Expression"] = $$"""{ "Key": "{{key}}", "DelayMilliseconds": 2000 }""" };
+        var workflowTypeId = await CreateWorkflowTypeAsync(context, activity);
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var store = scope.ServiceProvider.GetRequiredService<IWorkflowTypeStore>();
+            var workflowType = await store.GetAsync(workflowTypeId);
+            workflowType.LockTimeout = 100;
+            workflowType.LockExpiration = 60_000;
+            await store.SaveAsync(workflowType);
+        });
+
+        // Act: another process holds the instance when the run ends, and when it is tried again for the first time.
+        var workflowId = await StartWorkflowAsync(context, workflowTypeId, WorkflowStatus.Halted);
+        ILocker locker = null;
+        await context.UsingTenantScopeAsync(async scope => (locker, _) = await scope.ServiceProvider.GetRequiredService<IDistributedLock>()
+            .TryAcquireLockAsync($"WFI_{workflowId}_LOCK", TimeSpan.FromSeconds(5)));
+        Assert.NotNull(locker);
+
+        var resumption = await WaitForResumptionAsync(context, run => run.Attempt == 1 && run.Status == JobRunStatus.Queued);
+        Assert.Equal(WorkflowStatus.Halted, Assert.Single(await ListInstancesAsync(context, workflowTypeId)).Status);
+        await locker.DisposeAsync();
+
+        // Assert: the workflow gets the run as it ended, which was deleted in the meantime.
+        var run = await WaitForResumedRunAsync(context, workflowTypeId, workflowId);
+
+        Assert.Equal(workflowId, resumption.CorrelationId);
+        Assert.Equal(nameof(JobRunStatus.Succeeded), run["Status"]?.GetValue<string>());
+        Assert.Equal(1, run["Result"]?["Executions"]?.GetValue<int>());
+        Assert.Equal(1, TestJob.GetState(key).Executions);
+    }
+
+    [Theory]
+    [InlineData(TestJob.RestrictedName, null, false)]
+    [InlineData(TestJob.RestrictedName, TestJob.RestrictedName, true)]
+    [InlineData(TestJob.ManualName, null, true)]
+    public async Task RunJobTaskEditor_UserWithoutThePermissionOfTheJob_CanOnlyKeepIt(string jobName, string currentJobName, bool isValid)
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+
+        // Act
+        var (errors, jobs) = await UpdateRunJobTaskAsync(context, currentJobName, "{}", jobName, "{}", WorkflowsPermissions.ManageWorkflows);
+
+        // Assert
+        Assert.Equal(isValid, errors.Length == 0);
+        Assert.Contains(TestJob.ManualName, jobs);
+        Assert.Equal(currentJobName == TestJob.RestrictedName, jobs.Contains(TestJob.RestrictedName));
+    }
+
+    [Fact]
+    public async Task RunJobTaskEditor_UserWithoutThePermissionOfTheJob_CannotChangeItsParameters()
+    {
+        // Arrange
+        using var context = await JobsTestSite.CreateAsync("OrchardCore.Workflows");
+
+        // Act
+        var (denied, _) = await UpdateRunJobTaskAsync(context, TestJob.RestrictedName, "{}", TestJob.RestrictedName, "{ \"Key\": \"other\" }", WorkflowsPermissions.ManageWorkflows);
+        var (allowed, jobs) = await UpdateRunJobTaskAsync(context, TestJob.RestrictedName, "{}", TestJob.RestrictedName, "{ \"Key\": \"other\" }", WorkflowsPermissions.ManageWorkflows, TestJob.RestrictedPermission);
+
+        var (sameWithOtherLineEndings, _) = await UpdateRunJobTaskAsync(context, TestJob.RestrictedName, "{\n}", TestJob.RestrictedName, "{\r\n}", WorkflowsPermissions.ManageWorkflows);
+
+        // Assert
+        Assert.Empty(sameWithOtherLineEndings);
+        Assert.Contains("permission", Assert.Single(denied), StringComparison.Ordinal);
+        Assert.Empty(allowed);
+        Assert.Contains(TestJob.RestrictedName, jobs);
     }
 
     [Fact]
@@ -389,6 +475,82 @@ public sealed class JobWorkflowTests
                 ["Parameters"] = new JsonObject { ["Expression"] = $$"""{ "Key": "{{key}}", "FailCount": {{failCount}} }""" },
             },
         };
+    }
+
+    // Posts the editor of the task as a user with the given permissions, and returns its errors and the jobs it lists.
+    private static async Task<(string[] Errors, string[] Jobs)> UpdateRunJobTaskAsync(
+        SiteContext context,
+        string currentJobName,
+        string currentParameters,
+        string jobName,
+        string parameters,
+        params Permission[] permissions)
+    {
+        var modelState = new ModelStateDictionary();
+        var updater = new Mock<IUpdateModel>();
+        updater.SetupGet(model => model.ModelState).Returns(modelState);
+        updater.Setup(model => model.TryUpdateModelAsync(It.IsAny<RunJobTaskViewModel>(), It.IsAny<string>()))
+            .Callback<RunJobTaskViewModel, string>((model, _) =>
+            {
+                model.JobName = jobName;
+                model.Parameters = parameters;
+            })
+            .ReturnsAsync(true);
+
+        var permissionsKey = Guid.NewGuid().ToString("n");
+        SiteStartup.PermissionsContexts[permissionsKey] = new PermissionsContext { UsePermissionsContext = true, AuthorizedPermissions = permissions };
+        string[] jobs = [];
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            SiteContext.HttpContextAccessor.HttpContext.Request.Headers["PermissionsContext"] = permissionsKey;
+
+            var record = RunActivity(currentJobName, "unused");
+            record.Properties["Parameters"] = new JsonObject { ["Expression"] = currentParameters };
+
+            var activity = (await scope.ServiceProvider.GetRequiredService<IWorkflowManager>().CreateActivityExecutionContextAsync(record, record.Properties)).Activity;
+            var displayManager = scope.ServiceProvider.GetRequiredService<IActivityDisplayManager>();
+
+            var editor = await displayManager.BuildEditorAsync(activity, updater.Object, isNew: false, "", "");
+            jobs = FindModel(editor).Jobs.Select(job => job.Name).ToArray();
+
+            await displayManager.UpdateEditorAsync(activity, updater.Object, isNew: false, "", "");
+        });
+
+        return (modelState.Values.SelectMany(entry => entry.Errors).Select(error => error.ErrorMessage).ToArray(), jobs);
+
+        static RunJobTaskViewModel FindModel(object item)
+        {
+            return item switch
+            {
+                RunJobTaskViewModel model => model,
+                IShape shape => shape.Items.Cast<object>().Concat(shape.Properties.Values).Select(FindModel).FirstOrDefault(model => model is not null),
+                _ => null,
+            };
+        }
+    }
+
+    private static async Task<JobRun> WaitForResumptionAsync(SiteContext context, Func<JobRun, bool> until)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        var jobName = WorkflowResumeJob.Name;
+        JobRun run = null;
+
+        while (stopwatch.Elapsed < TimeSpan.FromSeconds(60))
+        {
+            await context.UsingTenantScopeAsync(async scope => run = await scope.ServiceProvider.GetRequiredService<ISession>()
+                .Query<JobRun, JobRunIndex>(index => index.JobName == jobName, collection: JobRun.Collection)
+                .FirstOrDefaultAsync());
+
+            if (run is not null && until(run))
+            {
+                return run;
+            }
+
+            await Task.Delay(100, TestContext.Current.CancellationToken);
+        }
+
+        throw new TimeoutException($"The resumption didn't reach the expected state; its status is {run?.Status}.");
     }
 
     private static async Task<string> StartWorkflowAsync(SiteContext context, string workflowTypeId, WorkflowStatus expectedStatus)

@@ -38,7 +38,7 @@ public sealed class ContentIndexingBackgroundTask : IBackgroundTask
 
         if (localIndexes.Count > 0)
         {
-            await indexingService.ProcessRecordsAsync(localIndexes.Select(indexProfile => indexProfile.Id).ToArray());
+            await indexingService.ProcessRecordsAsync(localIndexes.Select(indexProfile => indexProfile.Id).ToArray(), cancellationToken);
         }
     }
 

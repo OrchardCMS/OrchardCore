@@ -79,7 +79,10 @@ public sealed class JobManager : IJobManager
 
         if (!string.IsNullOrEmpty(request.DeduplicationKey))
         {
-            var existing = await FindActiveAsync(descriptor.Name, request.DeduplicationKey);
+            // The child run that a previous attempt of the parent run queued ends with that attempt: joining it would
+            // leave this attempt without its child run.
+            var existing = (await QueryActive(descriptor.Name, request.DeduplicationKey).ListAsync())
+                .FirstOrDefault(active => !JobRunStore.IsOfAnotherAttempt(active, request.ParentRunId, request.ParentAttempt));
 
             if (existing is not null)
             {
@@ -150,15 +153,19 @@ public sealed class JobManager : IJobManager
             return null;
         }
 
+        return await QueryActive(jobName, deduplicationKey).FirstOrDefaultAsync();
+    }
+
+    // The runs of a job with a deduplication key that didn't end.
+    private IQuery<JobRun, JobRunIndex> QueryActive(string jobName, string deduplicationKey)
+    {
         var name = JobRunIndexProvider.Truncate(jobName, JobRunIndex.MaxJobNameLength);
         var key = JobRunIndexProvider.ToKey(deduplicationKey);
         var queued = nameof(JobRunStatus.Queued);
         var running = nameof(JobRunStatus.Running);
         var waiting = nameof(JobRunStatus.Waiting);
 
-        return await _session
-            .Query<JobRun, JobRunIndex>(index => index.DeduplicationKey == key && index.JobName == name && (index.Status == queued || index.Status == running || index.Status == waiting), collection: JobRun.Collection)
-            .FirstOrDefaultAsync();
+        return _session.Query<JobRun, JobRunIndex>(index => index.DeduplicationKey == key && index.JobName == name && (index.Status == queued || index.Status == running || index.Status == waiting), collection: JobRun.Collection);
     }
 
     /// <inheritdoc />

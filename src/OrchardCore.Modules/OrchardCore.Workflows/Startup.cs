@@ -114,6 +114,20 @@ public sealed class Startup : StartupBase
             job.KeepSucceededRuns = false;
         });
 
+        // Resumes an instance that waits for a job run and couldn't be resumed as it ended. The attempts take more than an
+        // hour in all, so the instance is resumed even when another process holds it for a while.
+        services.AddJob<WorkflowResumeJob>(WorkflowResumeJob.Name, job =>
+        {
+            job.Title = WorkflowsLocalizationSources.ResumeJobTitle;
+            job.Description = WorkflowsLocalizationSources.ResumeJobDescription;
+            job.MaxAttempts = 10;
+            job.RetryDelay = TimeSpan.FromSeconds(10);
+            job.KeepSucceededRuns = false;
+
+            // Its parameters hold the result of the run the workflow waits for.
+            job.Permission = WorkflowsPermissions.ExecuteWorkflows;
+        });
+
         // Runs a workflow in the background, on a single server, at once or on a schedule.
         services.AddJob<RunWorkflowJob>(RunWorkflowJob.Name, job =>
         {
