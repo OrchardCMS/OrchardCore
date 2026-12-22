@@ -6,6 +6,7 @@ using OrchardCore.Indexing;
 using OrchardCore.Indexing.Core;
 using OrchardCore.Indexing.Jobs;
 using OrchardCore.Jobs;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Search.Indexing.Core;
@@ -17,11 +18,12 @@ namespace OrchardCore.Search.Indexing.Core;
 /// index, so that a single server updates them.
 /// </summary>
 [BackgroundTask(
-    Title = "Indexes Content Updater",
     Schedule = "* * * * *",
     Description = "Periodically synchronizes and updates all modified content items in the search indexes to ensure search results remain current.")]
 public sealed class ContentIndexingBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ContentIndexingBackgroundTask>("Indexes Content Updater");
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var indexProfileStore = serviceProvider.GetRequiredService<IIndexProfileStore>();

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Localization;
 using OrchardCore.OpenId.Services;
 
 namespace OrchardCore.OpenId.Tasks;
@@ -10,11 +11,12 @@ namespace OrchardCore.OpenId.Tasks;
 /// <see cref="OpenIdPruningJob"/>, once whatever the number of servers.
 /// </summary>
 [BackgroundTask(
-    Title = "OpenID Cleaner",
     Schedule = "*/30 * * * *",
     Description = "Removes the expired X.509 certificates of the OpenID features from the storage of the server.")]
 public sealed class OpenIdBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<OpenIdBackgroundTask>("OpenID Cleaner");
+
     private readonly ILogger _logger;
     private readonly IOpenIdServerService _serverService;
 

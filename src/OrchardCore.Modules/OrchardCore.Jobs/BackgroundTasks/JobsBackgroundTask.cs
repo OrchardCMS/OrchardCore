@@ -5,6 +5,7 @@ using OrchardCore.BackgroundTasks;
 using OrchardCore.Jobs.Indexes;
 using OrchardCore.Jobs.Models;
 using OrchardCore.Jobs.Services;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using YesSql;
 using YesSql.Services;
@@ -22,12 +23,13 @@ namespace OrchardCore.Jobs.BackgroundTasks;
 /// at once, one of them is ignored.
 /// </remarks>
 [BackgroundTask(
-    Title = "Jobs",
     Schedule = "* * * * *",
     IsRequired = true,
     Description = "Queues the runs of the job schedules that are due, starts the queued job runs, and cleans up the old ones.")]
 public sealed class JobsBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<JobsBackgroundTask>("Jobs");
+
     private const int BatchSize = 50;
 
     // A run this server claims to execute, but doesn't, was left by an earlier process with the same identifier.

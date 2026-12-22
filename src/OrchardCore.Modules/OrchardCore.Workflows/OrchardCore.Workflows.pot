@@ -211,6 +211,11 @@ msgctxt "OrchardCore.Workflows.AdminMenu"
 msgid "Workflows"
 msgstr ""
 
+#: BackgroundTasks/WorkflowRetryBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.BackgroundTasks.WorkflowRetryBackgroundTask"
+msgid "Workflow Retries"
+msgstr ""
+
 #. Format arguments: {0}: count
 #: Controllers/WorkflowController.cs
 #, csharp-format
@@ -751,6 +756,11 @@ msgstr ""
 #: Jobs/JobActivityDisplayDrivers.cs
 msgctxt "OrchardCore.Workflows.Jobs.RunJobTaskDisplayDriver"
 msgid "The job doesn't exist, such as when its feature is disabled, or can't be run from a workflow."
+msgstr ""
+
+#: Jobs/JobActivityDisplayDrivers.cs
+msgctxt "OrchardCore.Workflows.Jobs.RunJobTaskDisplayDriver"
+msgid "You don't have the permission to run this job."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
@@ -4880,6 +4890,11 @@ msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
 msgid "Properties"
 msgstr ""
 
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Resumes a workflow instance that waits for a job run, when it couldn't be resumed as the run ended."
+msgstr ""
+
 #. Card name.
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
@@ -4910,6 +4925,11 @@ msgstr ""
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
 msgid "Starts the workflows that begin with a timer event, and resumes the ones waiting on a timer that is due."
+msgstr ""
+
+#: WorkflowsLocalizationSources.cs
+msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
+msgid "Workflow resumption"
 msgstr ""
 
 #: WorkflowsLocalizationSources.cs

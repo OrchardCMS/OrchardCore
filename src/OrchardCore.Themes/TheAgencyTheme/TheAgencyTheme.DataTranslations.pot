@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: TheAgencyTheme.DataTranslations\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+msgctxt "data:Content Fields:Blockquote"
+msgid "Quote"
+msgstr ""
+
+msgctxt "data:Content Fields:Client"
+msgid "Logo"
+msgstr ""
+
+msgctxt "data:Content Fields:Client"
+msgid "Url"
+msgstr ""
+
+msgctxt "data:Content Fields:Image"
+msgid "Caption"
+msgstr ""
+
+msgctxt "data:Content Fields:Image"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Fields:Milestone"
+msgid "Date"
+msgstr ""
+
+msgctxt "data:Content Fields:Milestone"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Fields:Paragraph"
+msgid "Content"
+msgstr ""
+
+msgctxt "data:Content Fields:Project"
+msgid "Category"
+msgstr ""
+
+msgctxt "data:Content Fields:Project"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Fields:RawHtml"
+msgid "Content"
+msgstr ""
+
+msgctxt "data:Content Fields:Service"
+msgid "Icon Class"
+msgstr ""
+
+msgctxt "data:Content Fields:TeamMember"
+msgid "Facebook"
+msgstr ""
+
+msgctxt "data:Content Fields:TeamMember"
+msgid "LinkedIn"
+msgstr ""
+
+msgctxt "data:Content Fields:TeamMember"
+msgid "Occupation"
+msgstr ""
+
+msgctxt "data:Content Fields:TeamMember"
+msgid "Picture"
+msgstr ""
+
+msgctxt "data:Content Fields:TeamMember"
+msgid "Twitter"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Blockquote"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Client"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Container"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Html"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Image"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Landing Page"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Milestone"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Page"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Paragraph"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Project"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Service"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Team Member"
+msgstr ""

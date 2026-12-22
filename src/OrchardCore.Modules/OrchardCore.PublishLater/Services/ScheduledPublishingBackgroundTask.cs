@@ -3,6 +3,7 @@ using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.PublishLater.Indexes;
 using YesSql;
@@ -16,11 +17,12 @@ namespace OrchardCore.PublishLater.Services;
 /// a run is executed by a single server.
 /// </summary>
 [BackgroundTask(
-    Title = "Scheduled Content Items Publisher",
     Schedule = "* * * * *",
     Description = "Queues the publication of the content items whose scheduled publish date time arrived.")]
 public sealed class ScheduledPublishingBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ScheduledPublishingBackgroundTask>("Scheduled Content Items Publisher");
+
     // After a publication failed, the content item is tried again after this delay, not every minute.
     private static readonly TimeSpan _retryAfter = TimeSpan.FromHours(1);
 

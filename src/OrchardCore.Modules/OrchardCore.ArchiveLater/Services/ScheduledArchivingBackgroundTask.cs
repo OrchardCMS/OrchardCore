@@ -4,6 +4,7 @@ using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using YesSql;
 using YesSql.Services;
@@ -16,11 +17,12 @@ namespace OrchardCore.ArchiveLater.Services;
 /// run is executed by a single server.
 /// </summary>
 [BackgroundTask(
-    Title = "Content Items Archiver",
     Schedule = "* * * * *",
     Description = "Queues the archiving of the content items whose scheduled archive date time arrived.")]
 public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ScheduledArchivingBackgroundTask>("Content Items Archiver");
+
     // After an archiving failed, the content item is tried again after this delay, not every minute.
     private static readonly TimeSpan _retryAfter = TimeSpan.FromHours(1);
 

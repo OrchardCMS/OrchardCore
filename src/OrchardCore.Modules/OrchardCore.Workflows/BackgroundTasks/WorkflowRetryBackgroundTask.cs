@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Jobs;
 using OrchardCore.Jobs.Models;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Workflows.Jobs;
 using OrchardCore.Workflows.Services;
@@ -14,11 +15,12 @@ namespace OrchardCore.Workflows.BackgroundTasks;
 /// runs are what retries, and a run is executed by a single server.
 /// </summary>
 [BackgroundTask(
-    Title = "Workflow Retries",
     Schedule = "* * * * *",
     Description = "Queues the retry of the workflow tasks that faulted, when their retry policy's delay is over.")]
 public sealed class WorkflowRetryBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<WorkflowRetryBackgroundTask>("Workflow Retries");
+
     // The most instances queued in a run of the task; the others are queued in the next ones.
     private const int BatchSize = 50;
 

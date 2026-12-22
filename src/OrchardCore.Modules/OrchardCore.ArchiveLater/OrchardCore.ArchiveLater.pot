@@ -16,6 +16,11 @@ msgctxt "OrchardCore.ArchiveLater.ArchiveLaterLocalizationSources"
 msgid "Archives a content item whose scheduled archive date and time arrived."
 msgstr ""
 
+#: Services/ScheduledArchivingBackgroundTask.cs
+msgctxt "OrchardCore.ArchiveLater.Services.ScheduledArchivingBackgroundTask"
+msgid "Content Items Archiver"
+msgstr ""
+
 #: Views/ArchiveLaterPart.Edit.cshtml
 msgctxt "OrchardCore.ArchiveLater.Views.ArchiveLaterPart.Edit"
 msgid "Archive later"

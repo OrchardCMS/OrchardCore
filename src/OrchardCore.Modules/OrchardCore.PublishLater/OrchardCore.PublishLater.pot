@@ -16,6 +16,11 @@ msgctxt "OrchardCore.PublishLater.PublishLaterLocalizationSources"
 msgid "Publishes a content item whose scheduled publish date and time arrived."
 msgstr ""
 
+#: Services/ScheduledPublishingBackgroundTask.cs
+msgctxt "OrchardCore.PublishLater.Services.ScheduledPublishingBackgroundTask"
+msgid "Scheduled Content Items Publisher"
+msgstr ""
+
 #: Views/PublishLaterPart.Edit.cshtml
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
 msgid "Cancel publish later"

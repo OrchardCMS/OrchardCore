@@ -26,6 +26,11 @@ msgctxt "OrchardCore.Jobs.AdminMenu"
 msgid "Tools"
 msgstr ""
 
+#: BackgroundTasks/JobsBackgroundTask.cs
+msgctxt "OrchardCore.Jobs.BackgroundTasks.JobsBackgroundTask"
+msgid "Jobs"
+msgstr ""
+
 #: Controllers/JobController.cs
 msgctxt "OrchardCore.Jobs.Controllers.JobController"
 msgid "A run of the job was queued."

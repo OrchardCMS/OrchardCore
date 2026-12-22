@@ -55,7 +55,7 @@ With the [Jobs](../settings/jobs.md) feature on, the recipe runs in the backgrou
 
 Without the Jobs feature, you wait for the recipe. When it finishes, you see *The recipe '...' has been run successfully.* and the site reloads its configuration, so the next page can take a moment longer. If a step fails, you see *The recipe '...' failed to run due to the following errors: ...* followed by the errors; steps that ran before the error are not undone.
 
-In both cases, a feature or theme named in the recipe that this site does not have is left unchanged. The recipe still reports success, and the site log records a warning naming it and the recipe.
+In both cases, a step whose name the site does not recognize, for example because its feature is not enabled, is skipped, and a feature or theme named in the recipe that this site does not have is left unchanged. The recipe still reports success, and the site log records a warning naming the step, feature or theme and the recipe.
 
 ## Recipes that ship with Orchard Core
 
