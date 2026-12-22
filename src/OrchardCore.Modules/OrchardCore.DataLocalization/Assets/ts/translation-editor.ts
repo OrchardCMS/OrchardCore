@@ -47,7 +47,12 @@ interface TranslationMessages {
     oneChange: string;
     manyChanges: string;
     translation: string;
-    translationForCount: string;
+    pluralForm: string;
+}
+
+interface PluralForm {
+    description: string;
+    examples: number[];
 }
 
 interface EditorInstance {
@@ -55,7 +60,7 @@ interface EditorInstance {
     currentCulture: string;
     loadedCulture: string;
     providers: TranslationProvider[];
-    pluralFormExamples: number[];
+    pluralForms: PluralForm[];
     isReadOnly: boolean;
     saveUrl?: string;
     getStringsUrl?: string;
@@ -112,8 +117,11 @@ const readResponse = async (response: Response, fallbackMessage: string) => {
 if (editorEl) {
     const cultures = getDatasetJson<Culture[]>(editorEl, "cultures") ?? [];
     const providers = getDatasetJson<TranslationProvider[]>(editorEl, "providers") ?? [];
-    const pluralFormExamples = getDatasetJson<number[]>(editorEl, "pluralFormExamples") ?? [];
+    const pluralForms = getDatasetJson<PluralForm[]>(editorEl, "pluralForms") ?? [];
     const messages = getDatasetJson<TranslationMessages>(editorEl, "messages") ?? ({} as TranslationMessages);
+
+    const numberFormat = new Intl.NumberFormat(document.documentElement.lang || undefined);
+    const compactNumberFormat = new Intl.NumberFormat(document.documentElement.lang || undefined, { notation: "compact" });
 
     const getAntiForgeryToken = () => {
         const input = editorEl.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]');
@@ -137,7 +145,7 @@ if (editorEl) {
                 currentCulture: editorEl.dataset.currentCulture || "",
                 loadedCulture: editorEl.dataset.currentCulture || "",
                 providers,
-                pluralFormExamples,
+                pluralForms,
                 isReadOnly: editorEl.dataset.isReadOnly === "true",
                 saveUrl: editorEl.dataset.saveUrl,
                 getStringsUrl: editorEl.dataset.getStringsUrl,
@@ -239,10 +247,10 @@ if (editorEl) {
                     result = result.filter(
                         (s: TranslationString) =>
                             s.key.toLowerCase().includes(query) || (s.value && s.value.toLowerCase().includes(query)) ||
+                            s.fallback?.some(value => value?.toLowerCase().includes(query)) ||
                             (this.isUiLocalization && (
                                 s.context.toLowerCase().includes(query) || s.plural?.toLowerCase().includes(query) ||
                                 s.values?.some(value => value?.toLowerCase().includes(query)) ||
-                                s.fallback?.some(value => value?.toLowerCase().includes(query)) ||
                                 s.metadata?.some(value => value.toLowerCase().includes(query))
                             )),
                     );
@@ -301,19 +309,30 @@ if (editorEl) {
                 return count;
             },
             hasTranslation(this: EditorInstance, str: TranslationString) {
-                // UI entries without an override use the translation of the localization files.
-                return this.isUiLocalization
-                    ? this.hasOverride(str) || Boolean(str.fallback?.some(value => value?.length > 0))
-                    : Boolean(str.value?.trim());
+                // Entries without an override use the translation of the localization files, or of a parent culture.
+                return this.hasOverride(str) || Boolean(str.fallback?.some(value => value?.length > 0));
             },
             snapshotMissing(this: EditorInstance) {
                 this.missingEntries = new Set(this.getEntries().filter(str => !this.hasTranslation(str)));
             },
             hasOverride(this: EditorInstance, str: TranslationString) {
-                return Boolean(str.values?.every(value => value?.length > 0));
+                return str.values ? str.values.every(value => value?.length > 0) : Boolean(str.value?.trim());
             },
             getPlaceholder(this: EditorInstance, str: TranslationString, form: number) {
                 return str.fallback?.[form] || (form === 0 ? str.key : str.plural) || "";
+            },
+            getPluralFormLabel(this: EditorInstance, form: number) {
+                const example = this.pluralForms[form]?.examples[0];
+                return example === undefined ? String(form) : compactNumberFormat.format(example);
+            },
+            getPluralFormTitle(this: EditorInstance, form: number) {
+                const pluralForm = this.pluralForms[form];
+                if (!pluralForm?.examples.length) {
+                    return pluralForm?.description ?? "";
+                }
+
+                const examples = pluralForm.examples.map(example => numberFormat.format(example)).join(", ");
+                return messages.pluralForm.replace("{0}", pluralForm.description).replace("{1}", examples);
             },
             hasInvalidChanges(this: EditorInstance) {
                 return this.isUiLocalization && this.getEntries().some(str =>
@@ -428,7 +447,7 @@ if (editorEl) {
                     );
                     const data = await readResponse(response, messages.loadError);
                     this.providers = data.providers;
-                    this.pluralFormExamples = data.pluralFormExamples ?? [];
+                    this.pluralForms = data.pluralForms ?? [];
                     this.loadedCulture = this.currentCulture = data.culture;
                     this.isDirty = false;
                     this.editRevision = 0;

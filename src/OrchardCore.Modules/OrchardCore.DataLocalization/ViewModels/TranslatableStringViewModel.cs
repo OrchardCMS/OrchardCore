@@ -32,8 +32,8 @@ public class TranslatableStringViewModel
     public string[] Values { get; set; }
 
     /// <summary>
-    /// The translation forms of the localization files of the edited culture, used when no override exists.
-    /// Null when the localization files have no translation, and for dynamic data translations.
+    /// The translation forms used when no override exists: those of the localization files of the edited culture, or
+    /// of a parent culture. Null when the original string is shown.
     /// </summary>
     public string[] Fallback { get; set; }
 

@@ -43,25 +43,16 @@ internal sealed class UITranslationsManager : IUITranslationsManager
     }
 
     /// <inheritdoc />
-    public int[] GetPluralFormExamples(string culture)
-    {
-        var rule = _localizationManager.GetDictionary(CultureInfo.GetCultureInfo(culture)).PluralRule;
-        var examples = new Dictionary<int, int>();
-        // Powers of ten find forms selected only by large counts, e.g. 'many' for multiples of one million in French.
-        foreach (var count in new[] { 1, 2, 0 }.Concat(Enumerable.Range(3, 998))
-            .Concat([10_000, 100_000, 1_000_000, 10_000_000, 100_000_000, 1_000_000_000]))
-        {
-            examples.TryAdd(rule(count), count);
-        }
-
-        // Forms that no count in the range selects have no example.
-        return Enumerable.Range(0, examples.Keys.Max() + 1).Select(form => examples.GetValueOrDefault(form, -1)).ToArray();
-    }
+    public PluralRuleDescriptor GetPluralRule(string culture)
+        => DefaultPluralRuleProvider.TryGetRuleDescriptor(CultureInfo.GetCultureInfo(culture), out var descriptor)
+            ? descriptor
+            // Like the localization manager, which uses the English rule when no provider has one.
+            : DefaultPluralRuleProvider.Rules.First(rule => rule.Cultures.Contains("en"));
 
     /// <inheritdoc />
     public IReadOnlyDictionary<(string Context, string Key), string[]> GetFallbackTranslations(string culture)
     {
-        var examples = GetPluralFormExamples(culture);
+        var forms = GetPluralRule(culture).Forms;
         var dictionaries = new List<CultureDictionary>();
         // Like the localizer, falls back to the parent cultures.
         for (var value = CultureInfo.GetCultureInfo(culture); value != CultureInfo.InvariantCulture; value = value.Parent)
@@ -77,7 +68,7 @@ internal sealed class UITranslationsManager : IUITranslationsManager
                 continue;
             }
 
-            var values = dictionaries.Select(dictionary => GetFallback(dictionary, resource, examples)).FirstOrDefault(value => value != null);
+            var values = dictionaries.Select(dictionary => GetFallback(dictionary, resource, forms)).FirstOrDefault(value => value != null);
             if (values != null)
             {
                 result[(resource.Context, resource.Key)] = values;
@@ -87,7 +78,7 @@ internal sealed class UITranslationsManager : IUITranslationsManager
         return result;
     }
 
-    private static string[] GetFallback(CultureDictionary dictionary, UILocalizationResource resource, int[] examples)
+    private static string[] GetFallback(CultureDictionary dictionary, UILocalizationResource resource, IReadOnlyList<PluralFormDescriptor> forms)
     {
         // Like the localizer, falls back to the entry without context.
         foreach (var context in string.IsNullOrEmpty(resource.Context) ? [null] : new[] { resource.Context, null })
@@ -105,8 +96,8 @@ internal sealed class UITranslationsManager : IUITranslationsManager
 
             // Maps the forms of the localization file, which may have another plural rule, to the forms of the culture.
             var rule = dictionary.GetPluralRule(key);
-            var values = examples
-                .Select((count, form) => translations.ElementAtOrDefault(count < 0 ? form : rule(count)) ?? string.Empty)
+            var values = forms
+                .Select(form => translations.ElementAtOrDefault(form.Examples.Count == 0 ? form.Index : rule(form.Examples[0])) ?? string.Empty)
                 .ToArray();
 
             return values.All(string.IsNullOrEmpty) ? null : values;
@@ -123,7 +114,7 @@ internal sealed class UITranslationsManager : IUITranslationsManager
         var updates = translations.ToArray();
         var resources = _catalog.GetResources().GroupBy(resource => (resource.Context, resource.Key))
             .ToDictionary(group => group.Key, group => group.First());
-        var formCount = GetPluralFormExamples(culture).Length;
+        var formCount = GetPluralRule(culture).FormCount;
         var keys = new HashSet<(string Context, string Key)>();
         foreach (var update in updates)
         {

@@ -31,9 +31,9 @@ public class TranslationEditorViewModel
     public bool IsUILocalization { get; set; }
 
     /// <summary>
-    /// Example counts for each plural form of the selected UI culture.
+    /// The plural forms of the selected UI culture.
     /// </summary>
-    public int[] PluralFormExamples { get; set; }
+    public IList<PluralFormViewModel> PluralForms { get; set; } = [];
 
     /// <summary>
     /// The initial client-side search filter.

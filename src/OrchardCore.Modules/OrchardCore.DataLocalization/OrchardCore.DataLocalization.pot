@@ -299,11 +299,6 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
-msgid "Translation for count"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "Translation progress"
 msgstr ""
 
@@ -350,6 +345,13 @@ msgstr ""
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
 msgid "translated"
+msgstr ""
+
+#. Format arguments: {0}; {1}
+#: Views/Admin/Index.cshtml
+#, csharp-format
+msgctxt "OrchardCore.DataLocalization.Views.Admin.Index"
+msgid "{0} (for example {1})"
 msgstr ""
 
 #. Format arguments: {0}; {1}; {2}

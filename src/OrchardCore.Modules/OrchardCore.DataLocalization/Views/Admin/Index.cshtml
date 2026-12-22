@@ -4,7 +4,7 @@
 @{
     var culturesJson = JConvert.SerializeObject(Model.AllowedCultures, JOptions.CamelCase);
     var providersJson = JConvert.SerializeObject(Model.Providers, JOptions.CamelCase);
-    var pluralFormExamplesJson = JConvert.SerializeObject(Model.PluralFormExamples, JOptions.CamelCase);
+    var pluralFormsJson = JConvert.SerializeObject(Model.PluralForms, JOptions.CamelCase);
     var messagesJson = JConvert.SerializeObject(new
     {
         saved = T["Translations saved successfully."].Value,
@@ -20,7 +20,7 @@
         oneChange = T["1 unsaved change"].Value,
         manyChanges = T["{0} unsaved changes"].Value,
         translation = T["Translation"].Value,
-        translationForCount = T["Translation for count"].Value,
+        pluralForm = T["{0} (for example {1})"].Value,
     }, JOptions.CamelCase);
 }
 
@@ -55,7 +55,7 @@
      data-export-url="@Url.Action("Export", "UITranslations", new { area = "OrchardCore.DataLocalization" })"
      data-cultures="@culturesJson"
      data-providers="@providersJson"
-     data-plural-form-examples="@pluralFormExamplesJson"
+     data-plural-forms="@pluralFormsJson"
      data-messages="@messagesJson">
 
     @Html.AntiForgeryToken()
@@ -238,7 +238,7 @@
                                          :class="{ 'input-group input-group-sm': str.plural }">
                                         <label v-if="str.plural" class="input-group-text plural-form-label"
                                                :for="'translation-' + index + '-' + groupIndex + '-' + strIndex + '-' + form"
-                                               :title="messages.translationForCount + ' ' + pluralFormExamples[form]"><span class="visually-hidden">@T["Translation for count"] </span>{{ pluralFormExamples[form] }}</label>
+                                               :title="getPluralFormTitle(form)"><span class="visually-hidden">{{ getPluralFormTitle(form) }}</span><span aria-hidden="true">{{ getPluralFormLabel(form) }}</span></label>
                                         <textarea :id="'translation-' + index + '-' + groupIndex + '-' + strIndex + '-' + form"
                                                   class="form-control form-control-sm" rows="1" v-model="str.values[form]"
                                                   :aria-label="str.plural ? null : messages.translation"
@@ -253,7 +253,7 @@
                                            v-model="str.value"
                                            aria-label="@T["Translation"]"
                                            :disabled="isReadOnly || isLoading"
-                                           :placeholder="str.key"
+                                           :placeholder="getPlaceholder(str, 0)"
                                            @@input="onTranslationChange(str)" />
                                 }
                             </td>
@@ -273,8 +273,11 @@
                                     }
                                     else
                                     {
-                                        <span v-else-if="hasTranslation(str)" class="text-success" title="@T["Translated"]">
+                                        <span v-else-if="hasOverride(str)" class="text-success" title="@T["Translated"]">
                                             <i class="fa-solid fa-circle-check fa-fw" aria-hidden="true"></i><span class="visually-hidden">@T["Translated"]</span>
+                                        </span>
+                                        <span v-else-if="hasTranslation(str)" class="text-body-secondary" title="@T["Translated in the localization files"]">
+                                            <i class="fa-regular fa-circle-check fa-fw" aria-hidden="true"></i><span class="visually-hidden">@T["Translated in the localization files"]</span>
                                         </span>
                                     }
                                     <span v-else class="text-body-tertiary" title="@T["Missing"]">

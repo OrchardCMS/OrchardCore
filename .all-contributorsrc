@@ -3799,6 +3799,24 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "NginxL",
+      "name": "NginxL",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8777777?v=4",
+      "profile": "https://github.com/NginxL",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "Heek1",
+      "name": "Vlad",
+      "avatar_url": "https://avatars.githubusercontent.com/u/173942343?v=4",
+      "profile": "https://heek1.github.io/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "skipCi": true,

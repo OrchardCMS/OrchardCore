@@ -1,4 +1,5 @@
 using OrchardCore.DataLocalization.Models;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DataLocalization.Services;
 
@@ -12,13 +13,16 @@ public interface IUITranslationsManager
     /// <param name="culture">The configured culture.</param>
     Task<IReadOnlyList<UITranslation>> GetTranslationsAsync(string culture);
 
-    /// <summary>Gets an example count for each plural form, in the order of the culture's plural rule.</summary>
+    /// <summary>
+    /// Gets the Orchard Core plural rule of a culture, describing its forms and their example counts. It takes precedence
+    /// over the plural rules of the localization files, and cultures without a rule use the English one.
+    /// </summary>
     /// <param name="culture">The configured culture.</param>
-    int[] GetPluralFormExamples(string culture);
+    PluralRuleDescriptor GetPluralRule(string culture);
 
     /// <summary>
     /// Gets the translations of the localization files of a culture, ignoring overrides, as used when an entry has no override.
-    /// Plural entries have a value per plural form of the culture, see <see cref="GetPluralFormExamples(string)"/>.
+    /// Plural entries have a value per plural form of the culture, see <see cref="GetPluralRule(string)"/>.
     /// </summary>
     /// <param name="culture">The configured culture.</param>
     IReadOnlyDictionary<(string Context, string Key), string[]> GetFallbackTranslations(string culture);

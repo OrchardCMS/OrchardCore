@@ -22,17 +22,20 @@ public sealed class UITranslationsController : Controller
     private readonly IAuthorizationService _authorization;
     private readonly ILocalizationService _localization;
     private readonly IUITranslationsManager _manager;
+    private readonly IStringLocalizerFactory _localizerFactory;
     private readonly IStringLocalizer S;
 
     public UITranslationsController(
         IAuthorizationService authorization,
         ILocalizationService localization,
         IUITranslationsManager manager,
+        IStringLocalizerFactory localizerFactory,
         IStringLocalizer<UITranslationsController> localizer)
     {
         _authorization = authorization;
         _localization = localization;
         _manager = manager;
+        _localizerFactory = localizerFactory;
         S = localizer;
     }
 
@@ -63,7 +66,7 @@ public sealed class UITranslationsController : Controller
         }
 
         var model = await BuildModelAsync(cultures, culture);
-        return Ok(new { culture = model.CurrentCulture, providers = model.Providers, pluralFormExamples = model.PluralFormExamples });
+        return Ok(new { culture = model.CurrentCulture, providers = model.Providers, pluralForms = model.PluralForms });
     }
 
     [HttpPost]
@@ -157,7 +160,7 @@ public sealed class UITranslationsController : Controller
             });
         }
 
-        var pluralFormExamples = culture == null ? [] : _manager.GetPluralFormExamples(culture);
+        var pluralForms = culture == null ? [] : _manager.GetPluralRule(culture).Forms;
         var fallbacks = culture == null ? new Dictionary<(string, string), string[]>() : _manager.GetFallbackTranslations(culture);
         // A context/key can be extracted by several assemblies; edit it once and retain all metadata.
         var resources = _manager.GetResources().GroupBy(resource => (resource.Context, resource.Key)).Select(group => new
@@ -171,7 +174,11 @@ public sealed class UITranslationsController : Controller
             CurrentCulture = culture,
             AllowedCultures = allowedCultures,
             IsReadOnly = !allowedCultures.Any(value => value.Name == culture && value.CanEdit),
-            PluralFormExamples = pluralFormExamples,
+            PluralForms = pluralForms.Select(form => new PluralFormViewModel
+            {
+                Description = form.GetDescription(_localizerFactory),
+                Examples = form.Examples,
+            }).ToList(),
             Search = search,
             Providers = resources.GroupBy(item => item.Resource.AssemblyName).Select(assembly => new TranslatableStringGroupViewModel
             {
@@ -189,7 +196,7 @@ public sealed class UITranslationsController : Controller
                             .Where(metadata => metadata.StartsWith("#. Format arguments: ", StringComparison.Ordinal))
                             .Select(metadata => metadata["#. Format arguments: ".Length..]).ToArray(),
                         // Stored plural values can have fewer forms than the culture rule, e.g. after it gained a form.
-                        Values = Enumerable.Range(0, item.Resource.Plural == null ? 1 : pluralFormExamples.Length)
+                        Values = Enumerable.Range(0, item.Resource.Plural == null ? 1 : pluralForms.Count)
                             .Select(form => translatedValues.TryGetValue((item.Resource.Context, item.Resource.Key), out var values)
                                 ? values.ElementAtOrDefault(form) ?? string.Empty : string.Empty).ToArray(),
                         Fallback = fallbacks.GetValueOrDefault((item.Resource.Context, item.Resource.Key)),

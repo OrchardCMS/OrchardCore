@@ -168,19 +168,18 @@ public sealed class UILocalizationTests
 
 
     [Theory]
-    [InlineData("fr", new[] { 1, 2, 1_000_000 })]
-    [InlineData("es", new[] { 1, 2, 1_000_000 })]
-    [InlineData("ja", new[] { 1 })]
-    [InlineData("ru", new[] { 1, 2, 0 })]
-    [InlineData("ar", new[] { 0, 1, 2, 3, 11, 100 })]
-    public void GetPluralFormExamples_ConfiguredRuntimeRules_ReturnsRepresentativeCounts(string culture, int[] expected)
+    [InlineData("fr", 3)]
+    [InlineData("ja", 1)]
+    [InlineData("ar", 6)]
+    [InlineData("zxx", 2)]
+    public void GetPluralRule_Culture_ReturnsOrchardCoreRuleOrEnglishRule(string culture, int expected)
     {
         var (manager, _) = CreateManager();
-        Assert.Equal(expected, manager.GetPluralFormExamples(culture));
+        Assert.Equal(expected, manager.GetPluralRule(culture).FormCount);
     }
 
     [Fact]
-    public async Task GetPluralFormExamplesAndImport_OutdatedPoPluralFormsHeader_UseCultureRule()
+    public async Task GetPluralRuleAndImport_OutdatedPoPluralFormsHeader_UseCultureRule()
     {
         // Crowdin PO files use the older two-form French rule, Orchard's rule adds 'many' for millions.
         PluralizationRuleDelegate poRule = count => count > 1 ? 1 : 0;
@@ -202,7 +201,7 @@ public sealed class UILocalizationTests
 
             """;
 
-        Assert.Equal([1, 2, 1_000_000], manager.GetPluralFormExamples("fr"));
+        Assert.Contains(1_000_000, manager.GetPluralRule("fr").Forms[2].Examples);
         using var twoForms = new StringReader(header + "msgstr[0] \"One\"\nmsgstr[1] \"Other\"");
         await Assert.ThrowsAsync<ArgumentException>(() => manager.ImportAsync("fr", "po", twoForms));
         using var threeForms = new StringReader(header + "msgstr[0] \"One\"\nmsgstr[1] \"Other\"\nmsgstr[2] \"Many\"");

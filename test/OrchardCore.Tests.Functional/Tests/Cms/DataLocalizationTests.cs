@@ -298,10 +298,8 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         var plural = UIRow(page, source[0], source[1]);
         await Assertions.Expect(plural.Locator("textarea")).ToHaveCountAsync(6);
         await Assertions.Expect(plural.GetByText("Available placeholders:")).ToBeVisibleAsync();
-        await Assertions.Expect(plural.Locator("label.plural-form-label")).ToHaveTextAsync([
-            "Translation for count 0", "Translation for count 1", "Translation for count 2",
-            "Translation for count 3", "Translation for count 11", "Translation for count 100",
-        ]);
+        await Assertions.Expect(plural.Locator("label.plural-form-label span[aria-hidden]")).ToHaveTextAsync(["0", "1", "2", "3", "11", "100"]);
+        await Assertions.Expect(plural.Locator("label.plural-form-label").First).ToHaveAttributeAsync("title", "Exactly 0 (for example 0)");
         await editor.Locator("#auto-save-toggle").CheckAsync();
         var saves = 0;
         page.Request += CountSaves;
