@@ -5,6 +5,7 @@ using OrchardCore.BackgroundTasks;
 using OrchardCore.DataPipelines.Indexes;
 using OrchardCore.DataPipelines.Models;
 using OrchardCore.DataPipelines.Services;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using YesSql;
 
@@ -16,13 +17,14 @@ namespace OrchardCore.DataPipelines.BackgroundTasks;
 /// executes a run itself, so a long run doesn't hold up the other background tasks.
 /// </summary>
 [BackgroundTask(
-    Title = "Data pipeline runs",
     Schedule = "* * * * *",
     Description = "Starts queued data pipeline runs and cleans up old runs.",
     LockTimeout = 3_000,
     LockExpiration = 30_000)]
 public sealed class DataPipelineRunsBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<DataPipelineRunsBackgroundTask>("Data pipeline runs");
+
     private static readonly TimeSpan _queueDelay = TimeSpan.FromSeconds(20);
     private static readonly TimeSpan _staleAfter = TimeSpan.FromMinutes(10);
 
