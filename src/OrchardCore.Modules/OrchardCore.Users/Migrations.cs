@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.Data;
 using OrchardCore.Data.Migration;
 using OrchardCore.Entities;
+using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Settings;
 using OrchardCore.Users.Indexes;
@@ -95,7 +96,7 @@ public sealed class Migrations : DataMigration
         );
 
         // Shortcut other migration steps on new content definition schemas.
-        return 15;
+        return 16;
     }
 
     // This code can be removed in a later version.
@@ -341,5 +342,35 @@ public sealed class Migrations : DataMigration
         });
 
         return 15;
+    }
+
+    // The phone number of the users was edited without its own feature, and its setting was a login setting.
+    public static int UpdateFrom15()
+    {
+        ShellScope.AddDeferredTask(async scope =>
+        {
+            var siteService = scope.ServiceProvider.GetRequiredService<ISiteService>();
+
+            var site = await siteService.LoadSiteSettingsAsync();
+
+            if (site.Properties[nameof(LoginSettings)] is JsonObject loginSettings &&
+                loginSettings.TryGetPropertyValue(nameof(PhoneLoginSettings.AllowChangingPhoneNumber), out var allowChangingPhoneNumber))
+            {
+                site.Put(new PhoneLoginSettings
+                {
+                    AllowChangingPhoneNumber = allowChangingPhoneNumber?.GetValue<bool>() ?? true,
+                });
+
+                loginSettings.Remove(nameof(PhoneLoginSettings.AllowChangingPhoneNumber));
+
+                await siteService.UpdateSiteSettingsAsync(site);
+            }
+
+            var featuresManager = scope.ServiceProvider.GetRequiredService<IShellFeaturesManager>();
+
+            await featuresManager.EnableFeaturesAsync(UserConstants.Features.Phone);
+        });
+
+        return 16;
     }
 }

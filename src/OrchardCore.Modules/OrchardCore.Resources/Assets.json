@@ -15,6 +15,12 @@
     "tags": [ "admin", "resources", "js" ]
   },
   {
+    "action": "vite",
+    "name": "phone-input",
+    "source": "Assets/js/phone-input",
+    "tags": [ "resources", "js", "css" ]
+  },
+  {
     "action": "copy",
     "name": "bootstrap",
     "source": [

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Modules;
 using OrchardCore.Users.Drivers;
@@ -13,5 +14,15 @@ public sealed class PhoneStartup : StartupBase
     {
         services.AddDisplayDriver<User, UserPhoneNumberDisplayDriver>();
         services.AddSiteDisplayDriver<PhoneLoginSettingsDisplayDriver>();
+    }
+}
+
+[Feature(UserConstants.Features.Phone)]
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class PhoneDeploymentStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddSiteSettingsPropertyDeploymentStep<PhoneLoginSettings, PhoneDeploymentStartup>(S => S["Phone login settings"], S => S["Exports the phone login settings."]);
     }
 }

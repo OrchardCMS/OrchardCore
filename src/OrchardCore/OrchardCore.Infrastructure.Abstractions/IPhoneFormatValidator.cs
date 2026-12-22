@@ -7,19 +7,19 @@ namespace OrchardCore;
 /// </summary>
 /// <example>
 /// <code>
-/// // Validate a phone number with explicit region:
-/// var result = validator.Validate("+141****2671");
+/// // Validate a phone number with a country code:
+/// var result = validator.Validate("+14155552671");
 /// if (result.Succeeded)
 /// {
 ///     var phone = result.Value;
-///     Console.WriteLine(phone.E164Number);     // "+141****2671"
+///     Console.WriteLine(phone.E164Number);     // "+14155552671"
 ///     Console.WriteLine(phone.NationalNumber);  // "(415) 555-2671"
 ///     Console.WriteLine(phone.RegionCode);      // "US"
 ///     Console.WriteLine(phone.CountryCode);     // 1
 /// }
 ///
 /// // Validate with a default region for numbers without country code:
-/// var result = validator.Validate("4155552671", "US");
+/// result = validator.Validate("4155552671", "US");
 /// </code>
 /// </example>
 public interface IPhoneFormatValidator
@@ -41,7 +41,7 @@ public interface IPhoneFormatValidator
     /// <param name="defaultRegion">
     /// An optional ISO 3166-1 alpha-2 region code (e.g., "US", "GB", "FR") used as the default
     /// country when the phone number does not include a country code. When <see langword="null"/>,
-    /// the phone number must include the country code (e.g., "+141****2671").
+    /// the phone number must include the country code (e.g., "+14155552671").
     /// </param>
     /// <returns>
     /// A <see cref="Result{PhoneEntry}"/> containing the parsed <see cref="PhoneEntry"/> on success,

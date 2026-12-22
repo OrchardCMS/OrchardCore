@@ -1,83 +1,53 @@
-import type { Iti } from 'intl-tel-input';
-
-interface PhoneInputOptions {
-    el: HTMLElement;
-    input: HTMLInputElement;
-    iti: Iti;
-    hiddenInput?: HTMLInputElement | null;
-}
+import type { Iti } from "intl-tel-input";
 
 /**
- * Initializes a phone input UI with an input group, validation icons, and hidden input syncing.
- * Builds the DOM structure (input group, tel input wrapper, status icon) inside the given element,
- * then binds to the provided intl-tel-input instance for validation and formatting.
+ * Submits the phone number of an intl-tel-input in E.164 format, e.g. "+14155552671", and shows an icon with its status.
+ * A number typed without selecting a country is submitted as is: the server validates it with the region of the current culture.
  *
- * @param options.el - The container element with data-phone-* attributes.
- * @param options.iti - An initialized intl-tel-input instance.
- * @param options.hiddenInput - Optional hidden input to sync the E.164 number to.
+ * @param input - The input rendered by the `PhoneInput` shape, with its `data-phone-*` attributes.
+ * @param iti - The intl-tel-input instance of the input.
  */
-export default ({ el, input, iti, hiddenInput }: PhoneInputOptions) => {
-    const confirmed = el.dataset.phoneConfirmed === 'True';
-    const initialValue = el.dataset.phoneValue ?? '';
+export default (input: HTMLInputElement, iti: Iti) => {
+    // The visible input shows the national format, so a hidden input takes its name and submits the E.164 number.
+    const hiddenInput = document.createElement("input");
+    hiddenInput.type = "hidden";
+    hiddenInput.name = input.name;
+    hiddenInput.disabled = input.disabled;
+    input.removeAttribute("name");
+    input.after(hiddenInput);
 
-    // Both icons are overlaid inside the iti wrapper to avoid Bootstrap addon
-    // background/border-radius conflicts.
-    const itiWrapper = input.closest<HTMLElement>('.phone-input-iti-wrapper')
-        ?? input.parentElement!;
+    const icon = document.createElement("i");
+    icon.setAttribute("role", "img");
+    input.closest(".phone-input")?.append(icon);
 
-    // Status icon
-    const iconSpan = document.createElement('span');
-    iconSpan.className = 'phone-input-status-icon';
-    itiWrapper.appendChild(iconSpan);
+    const initialNumber = iti.getNumber();
+    const { phoneVerified, verifiedText, unverifiedText, validText, invalidText } = input.dataset;
 
-    function updateIcon() {
+    const setIcon = (iconClass: string, text?: string) => {
+        icon.className = `phone-input-icon fa-solid ${iconClass}`;
+        icon.title = text ?? "";
+        icon.setAttribute("aria-label", icon.title);
+    };
+
+    const update = () => {
         const number = iti.getNumber();
-        const hasValue = number.length > 0;
-        let iconClass: string;
-        let title: string;
-        let colorClass: string;
+        hiddenInput.value = number;
 
-        if (confirmed && !hasValue) {
-            iconClass = 'fa-solid fa-check-circle';
-            colorClass = 'text-success';
-            title = 'Verified';
-        } else if (hasValue && iti.isValidNumber()) {
-            iconClass = 'fa-solid fa-check';
-            colorClass = 'text-success';
-            title = 'Valid';
-        } else if (hasValue) {
-            iconClass = 'fa-solid fa-xmark';
-            colorClass = 'text-danger';
-            title = 'Invalid';
+        // Without a country, only the server can tell whether the number is valid.
+        icon.hidden = !number || !iti.getSelectedCountryData().iso2;
+
+        if (!iti.isValidNumberPrecise()) {
+            setIcon("fa-xmark text-danger", invalidText);
+        } else if (phoneVerified === "true" && number === initialNumber) {
+            setIcon("fa-check-circle text-success", verifiedText);
+        } else if (phoneVerified) {
+            setIcon("fa-circle-exclamation", unverifiedText);
         } else {
-            iconClass = 'fa-solid fa-circle-exclamation';
-            colorClass = '';
-            title = 'Unverified';
+            setIcon("fa-check text-success", validText);
         }
+    };
 
-        iconSpan.innerHTML = `<i class="${iconClass} ${colorClass}" title="${title}"></i>`;
-    }
-
-    function syncHiddenInput() {
-        if (hiddenInput) {
-            hiddenInput.value = iti.getNumber();
-        }
-    }
-
-    input.addEventListener('input', () => {
-        updateIcon();
-        syncHiddenInput();
-    });
-
-    input.addEventListener('countrychange', () => {
-        updateIcon();
-        syncHiddenInput();
-    });
-
-    if (initialValue) {
-        iti.setNumber(initialValue);
-    }
-
-    updateIcon();
-    syncHiddenInput();
+    input.addEventListener("input", update);
+    input.addEventListener("countrychange", update);
+    update();
 };

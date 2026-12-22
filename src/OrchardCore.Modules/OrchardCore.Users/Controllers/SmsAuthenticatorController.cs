@@ -104,7 +104,7 @@ public sealed class SmsAuthenticatorController : TwoFactorAuthenticationBaseCont
 
         if (canSetNewPhone)
         {
-            var validationResult = _phoneFormatValidator.Validate(model.PhoneNumber);
+            var validationResult = _phoneFormatValidator.ValidateWithCurrentRegion(model.PhoneNumber);
             if (!validationResult.Succeeded)
             {
                 foreach (var error in validationResult.Errors)

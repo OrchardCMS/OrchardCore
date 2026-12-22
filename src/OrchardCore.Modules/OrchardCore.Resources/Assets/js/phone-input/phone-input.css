@@ -1,36 +1,26 @@
-/* Outer wrapper: flex so the iti wrapper stretches to available width */
-.phone-input-group {
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-}
-
-/* The wrapper takes up available space and anchors the overlaid icons */
-.phone-input-group .phone-input-iti-wrapper {
+.phone-input {
     position: relative;
-    flex: 1 1 auto;
-    min-width: 0;
 }
 
-.phone-input-group .phone-input-iti-wrapper .iti {
+.phone-input .iti {
     width: 100%;
 }
 
-/* Reserve right-side space for the status icon */
-.phone-input-group .phone-input-iti-wrapper .iti input.form-control {
-    padding-right: 36px;
-    width: 100%;
+/* Reserve the space of the status icon. */
+.phone-input input.form-control {
+    padding-inline-end: 36px;
 }
 
-/* Status icon — overlaid on the right, no background or border */
-.phone-input-status-icon {
+.phone-input-icon {
     position: absolute;
-    right: 10px;
+    inset-inline-end: 12px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 5;
-    pointer-events: none;
-    line-height: 1;
+}
+
+.phone-input-icon[hidden] {
+    display: none;
 }
 
 /* Dark mode overrides for intl-tel-input */

@@ -20,7 +20,8 @@
 <form method="post">
     <div class="mb-3">
         <label asp-for="PhoneNumber" class="form-label">@T["Phone number"]</label>
-        @await DisplayAsync(await New.PhoneInput(Value: Model.PhoneNumber, InputName: Html.NameFor(m => m.PhoneNumber), Disabled: !Model.AllowChangingPhoneNumber))
+        @await DisplayAsync(await New.PhoneInput(InputId: Html.IdFor(m => m.PhoneNumber), InputName: Html.NameFor(m => m.PhoneNumber), Value: Html.ValueFor(m => m.PhoneNumber), Disabled: !Model.AllowChangingPhoneNumber))
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <div class="mb-3">
         <button type="submit" class="btn btn-primary">@T["Request code"]</button>

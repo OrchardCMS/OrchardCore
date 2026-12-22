@@ -34,18 +34,21 @@ public sealed class UserInformationDisplayDriver : DisplayDriver<User>
 
         var settings = await _siteService.GetSettingsAsync<LoginSettings>();
         var canEditUserInfo = await CanEditUserInfoAsync(user);
-
         return Combine(
             Initialize<EditUserNameViewModel>("UserName_Edit", model =>
             {
                 model.UserName = user.UserName;
+
                 model.AllowEditing = context.IsNew || (settings.AllowChangingUsername && canEditUserInfo);
+
             }).Location(l => l.Zone("Content", "1").Card(UsersLocalizationSources.Account, "10")),
 
             Initialize<EditUserEmailViewModel>("UserEmail_Edit", model =>
             {
                 model.Email = user.Email;
+
                 model.AllowEditing = context.IsNew || (settings.AllowChangingEmail && canEditUserInfo);
+
             }).Location(l => l.Zone("Content", "1.3").Card(UsersLocalizationSources.Account, "10"))
         );
     }
@@ -67,9 +70,11 @@ public sealed class UserInformationDisplayDriver : DisplayDriver<User>
         if (context.IsNew)
         {
             await context.Updater.TryUpdateModelAsync(userNameModel, Prefix);
+
             user.UserName = userNameModel.UserName;
 
             await context.Updater.TryUpdateModelAsync(emailModel, Prefix);
+
             user.Email = emailModel.Email;
         }
         else

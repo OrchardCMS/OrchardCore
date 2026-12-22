@@ -1,11 +1,8 @@
-using System.Globalization;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.Environment.Shell;
 using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
@@ -13,30 +10,23 @@ using OrchardCore.Users.ViewModels;
 
 namespace OrchardCore.Users.Drivers;
 
-public sealed class UserPhoneNumberDisplayDriver : DisplayDriver<User>
+internal sealed class UserPhoneNumberDisplayDriver : DisplayDriver<User>
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
     private readonly IPhoneFormatValidator _phoneFormatValidator;
     private readonly ISiteService _siteService;
-    private readonly IShellFeaturesManager _shellFeaturesManager;
-
-    internal readonly IStringLocalizer S;
 
     public UserPhoneNumberDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
         IPhoneFormatValidator phoneFormatValidator,
-        IStringLocalizer<UserPhoneNumberDisplayDriver> stringLocalizer,
-        ISiteService siteService,
-        IShellFeaturesManager shellFeaturesManager)
+        ISiteService siteService)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _phoneFormatValidator = phoneFormatValidator;
-        S = stringLocalizer;
         _siteService = siteService;
-        _shellFeaturesManager = shellFeaturesManager;
     }
 
     public override async Task<IDisplayResult> EditAsync(User user, BuildEditorContext context)
@@ -46,16 +36,13 @@ public sealed class UserPhoneNumberDisplayDriver : DisplayDriver<User>
             return null;
         }
 
-        var settings = await _siteService.GetSettingsAsync<PhoneLoginSettings>();
-        var canEditUserInfo = await CanEditUserInfoAsync(user);
-        var required = await IsPhoneRequiredAsync();
+        var allowEditing = await CanEditPhoneNumberAsync(user, context);
 
         return Initialize<EditUserPhoneNumberViewModel>("UserPhoneNumber_Edit", model =>
         {
             model.PhoneNumber = user.PhoneNumber;
             model.PhoneNumberConfirmed = user.PhoneNumberConfirmed;
-            model.AllowEditing = context.IsNew || (settings.AllowChangingPhoneNumber && canEditUserInfo);
-            model.Required = required;
+            model.AllowEditing = allowEditing;
         }).Location(l => l.Zone("Content", "1.3").Card(UsersLocalizationSources.Account, "10"));
     }
 
@@ -66,73 +53,27 @@ public sealed class UserPhoneNumberDisplayDriver : DisplayDriver<User>
             return null;
         }
 
-        var phoneNumberModel = new EditUserPhoneNumberViewModel();
-        var required = await IsPhoneRequiredAsync();
+        var model = new EditUserPhoneNumberViewModel();
 
-        if (context.IsNew)
+        if (await CanEditPhoneNumberAsync(user, context) && await context.Updater.TryUpdateModelAsync(model, Prefix))
         {
-            await context.Updater.TryUpdateModelAsync(phoneNumberModel, Prefix);
-
-            if (!string.IsNullOrEmpty(phoneNumberModel.PhoneNumber))
+            if (string.IsNullOrEmpty(model.PhoneNumber))
             {
-                var defaultRegion = !string.IsNullOrEmpty(phoneNumberModel.RegionCode)
-                    ? phoneNumberModel.RegionCode
-                    : new RegionInfo(Thread.CurrentThread.CurrentUICulture.Name).TwoLetterISORegionName;
-                var result = _phoneFormatValidator.Validate(phoneNumberModel.PhoneNumber, defaultRegion);
-                if (!result.Succeeded)
-                {
-                    foreach (var error in result.Errors)
-                    {
-                        context.Updater.ModelState.AddModelError(Prefix, nameof(phoneNumberModel.PhoneNumber), error.Message);
-                    }
-                }
-                else
-                {
-                    user.PhoneNumber = result.Value.E164Number;
-                }
-            }
-            else if (required)
-            {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(phoneNumberModel.PhoneNumber), S["A phone number is required."]);
+                user.PhoneNumber = model.PhoneNumber;
             }
             else
             {
-                user.PhoneNumber = phoneNumberModel.PhoneNumber;
-            }
-        }
-        else
-        {
-            var settings = await _siteService.GetSettingsAsync<PhoneLoginSettings>();
+                var result = _phoneFormatValidator.ValidateWithCurrentRegion(model.PhoneNumber);
 
-            if (await CanEditUserInfoAsync(user))
-            {
-                if (settings.AllowChangingPhoneNumber && await context.Updater.TryUpdateModelAsync(phoneNumberModel, Prefix))
+                if (result.Succeeded)
                 {
-                    if (!string.IsNullOrEmpty(phoneNumberModel.PhoneNumber))
+                    user.PhoneNumber = result.Value.E164Number;
+                }
+                else
+                {
+                    foreach (var error in result.Errors)
                     {
-                        var defaultRegion = !string.IsNullOrEmpty(phoneNumberModel.RegionCode)
-                            ? phoneNumberModel.RegionCode
-                            : new RegionInfo(Thread.CurrentThread.CurrentUICulture.Name).TwoLetterISORegionName;
-                        var result = _phoneFormatValidator.Validate(phoneNumberModel.PhoneNumber, defaultRegion);
-                        if (!result.Succeeded)
-                        {
-                            foreach (var error in result.Errors)
-                            {
-                                context.Updater.ModelState.AddModelError(Prefix, nameof(phoneNumberModel.PhoneNumber), error.Message);
-                            }
-                        }
-                        else
-                        {
-                            user.PhoneNumber = result.Value.E164Number;
-                        }
-                    }
-                    else if (required)
-                    {
-                        context.Updater.ModelState.AddModelError(Prefix, nameof(phoneNumberModel.PhoneNumber), S["A phone number is required."]);
-                    }
-                    else
-                    {
-                        user.PhoneNumber = phoneNumberModel.PhoneNumber;
+                        context.Updater.ModelState.AddModelError(Prefix, nameof(model.PhoneNumber), error.Message);
                     }
                 }
             }
@@ -141,12 +82,17 @@ public sealed class UserPhoneNumberDisplayDriver : DisplayDriver<User>
         return await EditAsync(user, context);
     }
 
-    private async Task<bool> IsPhoneRequiredAsync()
-        => await _shellFeaturesManager.IsFeatureEnabledAsync(UserConstants.Features.SmsAuthenticator);
-
-    private async Task<bool> CanEditUserInfoAsync(User user)
+    private async Task<bool> CanEditPhoneNumberAsync(User user, BuildEditorContext context)
     {
-        return !IsCurrentUser(user) || await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, UsersPermissions.EditOwnUser);
+        if (context.IsNew)
+        {
+            return true;
+        }
+
+        var settings = await _siteService.GetSettingsAsync<PhoneLoginSettings>();
+
+        return settings.AllowChangingPhoneNumber &&
+            (!IsCurrentUser(user) || await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, UsersPermissions.EditOwnUser));
     }
 
     private bool IsCurrentUser(User user)

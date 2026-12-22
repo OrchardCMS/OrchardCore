@@ -3,13 +3,13 @@ using Microsoft.AspNetCore.Http;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.Mvc.ModelBinding;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 using OrchardCore.Users.Models;
 
 namespace OrchardCore.Users.Drivers;
 
-public sealed class PhoneLoginSettingsDisplayDriver : SiteDisplayDriver<PhoneLoginSettings>
+internal sealed class PhoneLoginSettingsDisplayDriver : SiteDisplayDriver<PhoneLoginSettings>
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
@@ -25,14 +25,12 @@ public sealed class PhoneLoginSettingsDisplayDriver : SiteDisplayDriver<PhoneLog
     protected override string SettingsGroupId
         => LoginSettingsDisplayDriver.GroupId;
 
-    public override IDisplayResult Edit(ISite site, PhoneLoginSettings settings, BuildEditorContext c)
+    public override IDisplayResult Edit(ISite site, PhoneLoginSettings settings, BuildEditorContext context)
     {
-        return Initialize<PhoneLoginSettings>("PhoneLoginSettings_Edit", model =>
-        {
-            model.AllowChangingPhoneNumber = settings.AllowChangingPhoneNumber;
-        }).Location("Content:5#Phone")
-        .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
-        .OnGroup(SettingsGroupId);
+        return Initialize<PhoneLoginSettings>("PhoneLoginSettings_Edit", model => model.AllowChangingPhoneNumber = settings.AllowChangingPhoneNumber)
+            .Location(l => l.Zone("Content", "5.2").Tab(CommonLocalizationSources.General).Card(UsersLocalizationSources.AccountChanges, "20"))
+            .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext.User, UsersPermissions.ManageUsers), this)
+            .OnGroup(SettingsGroupId);
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, PhoneLoginSettings settings, UpdateEditorContext context)
@@ -44,6 +42,6 @@ public sealed class PhoneLoginSettingsDisplayDriver : SiteDisplayDriver<PhoneLog
 
         await context.Updater.TryUpdateModelAsync(settings, Prefix);
 
-        return Edit(site, settings, context);
+        return await EditAsync(site, settings, context);
     }
 }

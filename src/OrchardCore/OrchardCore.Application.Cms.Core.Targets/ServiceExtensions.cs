@@ -30,7 +30,7 @@ public static class ServiceExtensions
             .AddScripting()
 
             .AddTheming()
-            .AddGlobalFeatures("OrchardCore.Liquid.Core", "OrchardCore.CommonShapes")
+            .AddGlobalFeatures("OrchardCore.Liquid.Core")
             .AddCaching();
 
         // OrchardCoreBuilder is not available in OrchardCore.ResourceManagement as it has to

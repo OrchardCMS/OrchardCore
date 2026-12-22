@@ -1237,11 +1237,6 @@ msgctxt "OrchardCore.ContentFields.Views.NumericFieldSettings.Edit"
 msgid "Whether a value is required."
 msgstr ""
 
-#: Views/TextField-Advanced.DisplayOption.cshtml
-msgctxt "OrchardCore.ContentFields.Views.TextField-Advanced.DisplayOption"
-msgid "Advanced"
-msgstr ""
-
 #: Views/TextField-CodeMirror.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-CodeMirror.Option"
 msgid "Code mirror"
@@ -1275,6 +1270,11 @@ msgstr ""
 #: Views/TextField-Monaco.Option.cshtml
 msgctxt "OrchardCore.ContentFields.Views.TextField-Monaco.Option"
 msgid "Monaco editor"
+msgstr ""
+
+#: Views/TextField-PhoneNumber.Option.cshtml
+msgctxt "OrchardCore.ContentFields.Views.TextField-PhoneNumber.Option"
+msgid "Phone with country picker"
 msgstr ""
 
 #: Views/TextField-PredefinedList.Option.cshtml

@@ -2505,6 +2505,7 @@ __metadata:
     "@popperjs/core": "npm:2.11.8"
     bootstrap: "npm:5.3.8"
     fontawesome-iconpicker: "npm:3.2.0"
+    intl-tel-input: "npm:25.15.1"
   languageName: unknown
   linkType: soft
 
@@ -2654,14 +2655,6 @@ __metadata:
     oidc-client-ts: "npm:^3.1.0"
     vitest: "npm:4.1.12"
     vue: "npm:3.5.48"
-  languageName: unknown
-  linkType: soft
-
-"@orchardcore/commonshapes@workspace:src/OrchardCore.Modules/OrchardCore.CommonShapes/Assets":
-  version: 0.0.0-use.local
-  resolution: "@orchardcore/commonshapes@workspace:src/OrchardCore.Modules/OrchardCore.CommonShapes/Assets"
-  dependencies:
-    intl-tel-input: "npm:^25.3.1"
   languageName: unknown
   linkType: soft
 
@@ -9902,7 +9895,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"intl-tel-input@npm:^25.3.1":
+"intl-tel-input@npm:25.15.1":
   version: 25.15.1
   resolution: "intl-tel-input@npm:25.15.1"
   checksum: 10/36ee36c4373c85a7b16b15fa3eaaacb6c479f7820c1b44c3df0f1e209d27c492c0905bafbcc1438c8c7f4e9202eaedab7694d8f2d55fb3127efcc1a5bebd87cf

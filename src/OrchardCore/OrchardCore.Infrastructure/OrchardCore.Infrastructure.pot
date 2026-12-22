@@ -71,7 +71,7 @@ msgstr ""
 
 #: PhoneFormatValidator.cs
 msgctxt "OrchardCore.PhoneFormatValidator"
-msgid "The phone number has an invalid country code. Please include a valid country code (e.g., +1 for US)."
+msgid "The phone number has a missing or invalid country code. For example, use +1 for the United States."
 msgstr ""
 
 #. Format arguments: {0}: regionCode

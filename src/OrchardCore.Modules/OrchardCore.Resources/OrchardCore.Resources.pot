@@ -1,0 +1,27 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Resources\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: Views/PhoneInput.cshtml
+msgctxt "OrchardCore.Resources.Views.PhoneInput"
+msgid "Invalid"
+msgstr ""
+
+#: Views/PhoneInput.cshtml
+msgctxt "OrchardCore.Resources.Views.PhoneInput"
+msgid "Unverified"
+msgstr ""
+
+#: Views/PhoneInput.cshtml
+msgctxt "OrchardCore.Resources.Views.PhoneInput"
+msgid "Valid"
+msgstr ""
+
+#: Views/PhoneInput.cshtml
+msgctxt "OrchardCore.Resources.Views.PhoneInput"
+msgid "Verified"
+msgstr ""

@@ -18,6 +18,7 @@ The module contains the following features apart from the base feature:
 - Two-Factor Email Method: Allows users to two-factor authenticate using an email.
 - Two-Factor Authenticator App Method: Allows users to two-factor authenticate using any Authenticator App.
 - Passkeys: Allows users to log in with a passkey, and to use it as a two-factor authentication method. See [Passkeys](#passkeys).
+- Users Phone Number: Adds a phone number to each user. See [Phone Number](#phone-number-orchardcoreusersphone).
 - User Localization: Allows ability to configure user culture per user from admin UI.
 
 ### User Display Name Shape
@@ -150,6 +151,26 @@ When the [Rate Limits](../RateLimits/README.md) feature is enabled, the `Passkey
 ### Storage
 
 The passkeys are stored in the `Passkeys` property of the user document, which holds their public key and never a secret. The `UserByPasskeyIndex` index holds a hash of the credential identifier of each passkey, which `UserManager.FindByPasskeyIdAsync()` uses to make sure that a passkey is only registered once. The `UserStore` implements `IUserPasskeyStore<IUser>`, so the passkey methods of the ASP.NET Core Identity `UserManager<IUser>` are available whether the feature is enabled or not. The **All users** deployment step doesn't export the passkeys, which are bound to the domain of the site.
+
+## Phone Number (`OrchardCore.Users.Phone`)
+
+This feature adds the phone number to the editor of a user, with a [country picker](../Resources/README.md#phoneinput). It's enabled by the **Two-Factor SMS Method** feature.
+
+A phone number is validated by the `IPhoneFormatValidator` service, and saved in E.164 format, e.g. `+14155552671`. The default implementation uses [libphonenumber-csharp](https://github.com/twcclegg/libphonenumber-csharp). To validate phone numbers differently, register another implementation of its `Validate` method:
+
+```csharp
+public sealed class MyPhoneFormatValidator : IPhoneFormatValidator
+{
+    public Result<PhoneEntry> Validate(string phoneNumber, string defaultRegion = null)
+    {
+        // Return Result.Success(new PhoneEntry { E164Number = ... }), or the errors to show with Result.Failed<PhoneEntry>(...).
+    }
+}
+```
+
+- `Validate(phoneNumber)` only accepts a number with a country code.
+- `Validate(phoneNumber, "US")` also accepts a number without a country code, as a number of the given region.
+- `ValidateWithCurrentRegion(phoneNumber)` does the same with the region of the current UI culture, e.g. France for `fr` and `fr-FR`. Use it for a number typed by a user.
 
 ## User Localization
 
@@ -285,8 +306,7 @@ User module settings can be configured using the `Settings` recipe step:
         "AllowRememberMe": true,
         "UsePersistentAuthenticationCookie": false,
         "AllowChangingUsername": false,
-        "AllowChangingEmail": false,
-        "AllowChangingPhoneNumber": true
+        "AllowChangingEmail": false
       }
     }
   ]
@@ -301,6 +321,26 @@ User module settings can be configured using the `Settings` recipe step:
 | `UsePersistentAuthenticationCookie` | Boolean | Whether authentication cookies persist across browser sessions. When `AllowRememberMe` is enabled, this is the default value of the **Remember me** option. Default: `false`. |
 | `AllowChangingUsername`    | Boolean | Whether to allow users to change their username.                      |
 | `AllowChangingEmail`       | Boolean | Whether to allow users to change their email address.                 |
+
+### Phone Login Settings
+
+These settings apply when the `OrchardCore.Users.Phone` feature is enabled.
+
+```json
+{
+  "steps": [
+    {
+      "name": "settings",
+      "PhoneLoginSettings": {
+        "AllowChangingPhoneNumber": true
+      }
+    }
+  ]
+}
+```
+
+| Property                   | Type    | Description                                                          |
+|----------------------------|---------|----------------------------------------------------------------------|
 | `AllowChangingPhoneNumber` | Boolean | Whether to allow users to change their phone number. Default: `true`. |
 
 ### Registration Settings
