@@ -9,7 +9,8 @@ public sealed class MediaDeploymentStepDriver : DisplayDriver<DeploymentStep, Me
 {
     private readonly IMediaFileStore _mediaFileStore;
 
-    public MediaDeploymentStepDriver(IMediaFileStore mediaFileStore)
+    public MediaDeploymentStepDriver(
+        IMediaFileStore mediaFileStore)
     {
         _mediaFileStore = mediaFileStore;
     }
@@ -31,7 +32,7 @@ public sealed class MediaDeploymentStepDriver : DisplayDriver<DeploymentStep, Me
             model.FilePaths = step.FilePaths;
             model.DirectoryPaths = step.DirectoryPaths;
             model.Entries = await GetMediaStoreEntries().ToListAsync();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(MediaLocalizationSources.Media, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(MediaDeploymentStep step, UpdateEditorContext context)

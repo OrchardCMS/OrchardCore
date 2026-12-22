@@ -87,7 +87,9 @@ public sealed class CustomUserSettingsDisplayDriver : DisplayDriver<User>
                     var contentItem = await GetUserSettingsAsync(user, contentTypeDefinition, () => isNew = true);
                     model.Editor = await _contentItemDisplayManager.BuildEditorAsync(contentItem, context.Updater, isNew, context.GroupId, Prefix);
                 })
-                .Location($"Content:10#{contentTypeDefinition.DisplayName}")
+                // The tab is named after the settings type, a name supplied by data that
+                // CustomUserSettingsTabLocalizationDataProvider lists for data localization.
+                .Location(l => l.Zone("Content", "10").Tab(contentTypeDefinition.DisplayName).AsDataOwned())
                 .Differentiator($"CustomUserSettings-{contentTypeDefinition.Name}")
                 .RenderWhen(() => _authorizationService.AuthorizeAsync(userClaim, CustomUserSettingsPermissions.CreatePermissionForType(contentTypeDefinition))));
         }

@@ -13,7 +13,7 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Media.AmazonS3.AdminMenu"
-msgid "Amazon S3 Options"
+msgid "Amazon S3 options"
 msgstr ""
 
 #: AdminMenu.cs
@@ -21,14 +21,9 @@ msgctxt "OrchardCore.Media.AmazonS3.AdminMenu"
 msgid "Media"
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.Media.AmazonS3.AdminMenu"
-msgid "Settings"
-msgstr ""
-
 #: Permissions.cs
 msgctxt "OrchardCore.Media.AmazonS3.Permissions"
-msgid "View Amazon S3 Media Options"
+msgid "View Amazon S3 media options"
 msgstr ""
 
 #. Format arguments: {0}: _options.BucketName
@@ -50,17 +45,17 @@ msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.AmazonS3.Views.Admin.Options"
-msgid "Base Path"
+msgid "Base path"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.AmazonS3.Views.Admin.Options"
-msgid "Bucket Name"
+msgid "Bucket name"
 msgstr ""
 
 #: Views/Admin/Options.cshtml
 msgctxt "OrchardCore.Media.AmazonS3.Views.Admin.Options"
-msgid "Create Bucket"
+msgid "Create bucket"
 msgstr ""
 
 #: Views/Admin/Options.cshtml

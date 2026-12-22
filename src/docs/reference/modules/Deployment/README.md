@@ -10,11 +10,11 @@ A deployment plan is an ordered list of deployment steps. Each step contributes 
 
 To create and execute a plan:
 
-1. In the admin, go to **Tools** > **Deployments** > **Plans**.
-2. Select **Add Deployment Plan**, enter a name, and save the plan.
-3. Open the plan and select **Add Step**.
+1. In the admin, go to **Tools → Deployments → Plans**.
+2. Select **Add deployment plan**, enter a name, and save the plan.
+3. Open the plan and select **Add step**.
 4. Configure each step and arrange the steps in the order in which they should be added to the package.
-5. Select **Execute**, then select **File Download** to generate and download a `.zip` package.
+5. Select **Execute**, then select **File download** to generate and download a `.zip` package.
 
 The Deployment module provides these general-purpose steps:
 
@@ -30,15 +30,15 @@ The Deployment module provides these general-purpose steps:
 
 ## Import a package
 
-In the admin, go to **Tools** > **Deployments** and use one of these options:
+In the admin, go to **Tools → Deployments** and use one of these options:
 
-- **Package Import** accepts a `.zip` deployment package or a `.json` recipe file.
-- **JSON Import** accepts recipe JSON entered directly in the editor.
+- **Package import** accepts a `.zip` deployment package or a `.json` recipe file.
+- **JSON import** accepts recipe JSON entered directly in the editor.
 
 Importing a package executes its recipe immediately. The steps run in the order in which they appear in `Recipe.json`.
 
 !!! warning
-    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import Data** permission is security-critical and should be granted only to trusted roles.
+    Import only packages and JSON from trusted sources. Recipe steps can change site configuration, features, content definitions, and content. The **Import data** permission is security-critical and should be granted only to trusted roles.
 
 ## Create deployment plans from a recipe
 
@@ -130,7 +130,7 @@ public sealed class MyDeploymentStep : DeploymentStep
 The properties return static readonly fields, so the sources are not allocated for every step instance. They can be shared across tenants and cultures because they are translated only when they are shown with `IStringLocalizerFactory.Localize()`. The translation uses the class that declares the source as the context, so a PO file entry for the title above uses `msgctxt "MyModule.MyModuleLocalizationSources"`, and the categories use `msgctxt "OrchardCore.Localization.CommonLocalizationSources"`. These sources are not persisted with the deployment plan; they are always read from the step's type.
 
 !!! warning
-    Add `[JsonIgnore]` to the `Category` and `Title` overrides. `System.Text.Json` doesn't apply the attribute of the base property to an override, and a `LocalizationSource` can't be serialized, so saving a plan that contains the step fails without it. See [Sharing LocalizationSource instances](../Localize/README.md#sharing-localizationsource-instances).
+    Add `[JsonIgnore]` to the `Category` and `Title` overrides. `System.Text.Json` doesn't apply the attribute of the base property to an override. A `LocalizationSource` is a static declaration and is never serialized or deserialized: the serializer that saves the plans also removes these properties from its contract, and the attribute keeps them out of every other serializer. See [Deferring localization with LocalizationSource](../Localize/README.md#deferring-localization-with-localizationsource).
 
 The source processes the configured step and adds recipe steps or files to the `DeploymentPlanResult`. Register a custom execution destination by implementing `IDeploymentTargetProvider`.
 
@@ -141,3 +141,23 @@ To send packages directly to another Orchard Core site, see [Remote Deployment](
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wBWa28iHWHI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video moves configuration and content between sites with deployment.
+
+<!-- video:deployment-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FdvZOOeoi9A" title="Deployment: Move Configuration and Content Between Sites" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video chooses what to export with a deployment plan.
+
+<!-- video:deployment-plans -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IdScRa614tg" title="Deployment Plans: Choose What to Export" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video imports a package or JSON into a site.
+
+<!-- video:deployment-import -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8NVMg07NQwU" title="Import: Package and JSON Import" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a deployment step.
+
+<!-- video:deployment-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gVsqRULJGHc" title="Write a Deployment Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

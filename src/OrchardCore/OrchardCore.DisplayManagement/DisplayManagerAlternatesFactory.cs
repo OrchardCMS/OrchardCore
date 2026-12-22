@@ -20,7 +20,7 @@ internal static class DisplayManagerAlternatesFactory
         return s_editorCache.GetOrAdd(key, static k =>
         [
             $"{k.ModelTypeName}_Edit",
-            $"{k.ActualShapeType}__{k.ModelTypeName}"
+            $"{k.ActualShapeType}__{k.ModelTypeName}",
         ]);
     }
 

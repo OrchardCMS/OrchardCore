@@ -29,7 +29,7 @@ public class HttpRedirectTask : TaskActivity<HttpRedirectTask>, IActivityDescrip
         _expressionEvaluator = expressionEvaluator;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectTask>("Http Redirect Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectTask>("HTTP Redirect Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 
@@ -50,7 +50,7 @@ public class HttpRedirectTask : TaskActivity<HttpRedirectTask>, IActivityDescrip
     }
 
     public override IEnumerable<Outcome> GetPossibleOutcomes(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
-        => Outcome(S["Done"]);
+        => Outcome(_localizerFactory.Localize(ActivityOutcomeLocalizationSources.Done));
 
     public override async Task<ActivityExecutionResult> ExecuteAsync(WorkflowExecutionContext workflowContext, ActivityContext activityContext)
     {

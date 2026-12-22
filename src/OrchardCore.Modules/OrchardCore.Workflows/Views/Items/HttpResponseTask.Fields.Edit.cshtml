@@ -2,7 +2,7 @@
 @model HttpResponseTaskViewModel
 
 <div class="ocat-wrapper" asp-validation-class-for="HttpStatusCode">
-    <label asp-for="HttpStatusCode" class="ocat-label">@T["HTTP Status Code"]</label>
+    <label asp-for="HttpStatusCode" class="ocat-label">@T["HTTP status code"]</label>
     <div class="ocat-end">
         <input type="text" asp-for="HttpStatusCode" class="form-control" />
         <span asp-validation-for="HttpStatusCode"></span>
@@ -11,7 +11,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="ContentType">
-    <label asp-for="ContentType" class="ocat-label">@T["Content Type"]</label>
+    <label asp-for="ContentType" class="ocat-label">@T["Content type"]</label>
     <div class="ocat-end">
         <select asp-for="ContentType" class="form-select">
             <option>text/html</option>

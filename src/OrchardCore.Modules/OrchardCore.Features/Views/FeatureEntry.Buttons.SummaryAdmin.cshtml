@@ -1,4 +1,3 @@
-@using Microsoft.AspNetCore.Html
 @using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Features.Models
 
@@ -46,10 +45,11 @@ else
 
         if (feature.EnabledDependentFeatures.Any())
         {
-            var enabledDependentFeatures = new HtmlString($"<ul>{string.Join("", feature.EnabledDependentFeatures.Select(f => $"<li>{f.Name}</li>"))}</ul>");
+            // The confirmation dialog renders the message as text, keeping its line breaks.
+            var enabledDependentFeatures = $"\n{string.Join("\n", feature.EnabledDependentFeatures.Select(f => $"• {f.Name}"))}\n";
             confirmationMessage = T["Disabling the {0} feature will also disable the following dependent features:{1}Continue?", featureName, enabledDependentFeatures];
         }
 
-        <a id="btn-disable-@Html.GenerateIdFromName(featureId)" asp-action="Disable" asp-controller="Admin" asp-route-id="@featureId" asp-route-tenant="@entry.Tenant" class="btn btn-danger btn-sm" data-title="@T["Disable Feature"]" data-message="@confirmationMessage" data-ok-text="@T["Yes"]" data-cancel-text="@T["No"]" data-url-af="UnsafeUrl RemoveUrl">@T["Disable"]</a>
+        <a id="btn-disable-@Html.GenerateIdFromName(featureId)" asp-action="Disable" asp-controller="Admin" asp-route-id="@featureId" asp-route-tenant="@entry.Tenant" class="btn btn-danger btn-sm" data-title="@T["Disable feature"]" data-message="@confirmationMessage" data-ok-text="@Localize(CommonLocalizationSources.Yes)" data-cancel-text="@Localize(CommonLocalizationSources.No)" data-url-af="UnsafeUrl RemoveUrl">@T["Disable"]</a>
     }
 }

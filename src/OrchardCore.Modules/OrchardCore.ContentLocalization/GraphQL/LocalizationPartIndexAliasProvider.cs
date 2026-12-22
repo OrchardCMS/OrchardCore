@@ -12,7 +12,7 @@ public class LocalizationPartIndexAliasProvider : IIndexAliasProvider
             Alias = "localizationPart",
             Index = nameof(LocalizedContentItemIndex),
             IndexType = typeof(LocalizedContentItemIndex),
-        }
+        },
     ];
 
     public ValueTask<IEnumerable<IndexAlias>> GetAliasesAsync()

@@ -8,7 +8,7 @@ msgstr ""
 
 #: DeploymentPermissions.cs
 msgctxt "OrchardCore.Deployment.DeploymentPermissions"
-msgid "Export Data"
+msgid "Export data"
 msgstr ""
 
 #: DeploymentPermissions.cs
@@ -18,7 +18,7 @@ msgstr ""
 
 #: DeploymentPermissions.cs
 msgctxt "OrchardCore.Deployment.DeploymentPermissions"
-msgid "Import Data"
+msgid "Import data"
 msgstr ""
 
 #: DeploymentPermissions.cs

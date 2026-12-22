@@ -17,6 +17,6 @@ public class AllDataTranslationsDeploymentStepDriver : DisplayDriver<DeploymentS
 
     public override IDisplayResult Edit(AllDataTranslationsDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllDataTranslationsDeploymentStep_Edit", step).Location("Content");
+        return View("AllDataTranslationsDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(DataLocalizationLocalizationSources.DynamicDataTranslations, "10"));
     }
 }

@@ -57,6 +57,32 @@ Note: you need to add `@addTagHelper *, OrchardCore.Contents.TagHelpers` to your
     {% contentitem alias: "alias:main-menu", display_type: "Detail" %}
     ```
 
+#### Linking to a content item
+
+Use the `display-for` attribute on an anchor to link to the display page of a content item. If the content item has a preview URL, for example from `PreviewPart`, the link uses that URL instead.
+
+In Razor, add the tag helpers to your `_ViewImports.cshtml` file:
+
+```razor
+@addTagHelper *, OrchardCore.Contents.TagHelpers
+```
+
+The project file must also have a direct reference to `OrchardCore.Contents.TagHelpers`.
+
+=== "Razor"
+
+    ``` html
+    <a display-for="@Model.ContentItem">View content</a>
+    ```
+
+=== "Liquid"
+
+    ``` liquid
+    {% a display_for: Model.ContentItem %}View content{% enda %}
+    ```
+
+The `edit-for`, `admin-for`, `remove-for` and `create-for` attributes (`edit_for`, `admin_for`, `remove_for` and `create_for` in Liquid) link to the matching admin pages of the content item.
+
 #### Manipulating shape metadata
 
 It's possible to manipulate a shape's metadata by using the `metadata` tag helper as a child of the shape's tag helper. The metadata tag helper allows you to:
@@ -102,11 +128,17 @@ Properties can be passed to a shape by adding attributes to the shape tag helper
 
 This is the same as `<shape type="MyShape" prop-foo="1" prop-bar="a" prop-content="@someHtmlContentVariable" />` where you'd have to construct `someHtmlContentVariable` separately. Of course, you can mix and match the different formats, for example, to only use `<add-property>` when you want to pass HTML content as property.
 
+### Layout recovery during error handling
+
+If adding the view body or rendering the zones or the layout fails in `ThemeLayout`, the layout's zones and cached output are cleared and the original exception is rethrown. An error handler can then render with the same layout without reusing the failed body, partially rendered zones, or widgets. The layout shape, its metadata and alternates, and its non-shape properties are kept, while every `IShape`-valued property is treated as a zone and removed. Other scoped services, such as the page title builder, keep their state.
+
+Failures before `ThemeLayout` starts, failures while writing the rendered output, and successful request re-executions don't reset the layout. Only layouts deriving from `ZoneHolding`, such as the default `Layout` shape, are reset.
+
 ### Shape debug information
 
 You can instruct Orchard Core to write HTML comments around rendered shapes. This makes it easier to determine which Razor or Liquid template produced a specific fragment in the final page output.
 
-Enable it per site from **Settings** -> **Debugging** by checking **Write shape debug information**. The setting is disabled by default.
+Enable it per site from **Settings → Debugging** by checking **Write shape debug information**. The setting is disabled by default.
 
 When enabled, rendered shapes are wrapped with comments similar to the following:
 
@@ -195,3 +227,20 @@ Tag helper example:
 
 ### Related Articles
 - [Placement](../Placement/README.md)
+
+## Videos
+
+This video shows how Orchard Core builds a page from shapes.
+
+<!-- video:display-shapes -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/sslz8AD1bu8" title="Shapes: How Orchard Core Renders a Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video customizes the display of one content type or one content item with shape alternates.
+
+<!-- video:display-alternates -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NNNv1RErv2k" title="Shape Alternates: Customize the Display of One Type or One Item" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a content part with its display driver.
+
+<!-- video:content-part-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/HGpQ5-i4Dz4" title="Write a Content Part With a Display Driver" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

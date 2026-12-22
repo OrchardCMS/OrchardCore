@@ -6,14 +6,44 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Startup.cs
-msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
-msgid "Audit Trail Trimming settings"
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Event info"
+msgstr ""
+
+#. Tab and card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Events"
+msgstr ""
+
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Privacy"
+msgstr ""
+
+#. Tab name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Trimming"
+msgstr ""
+
+#. Card name.
+#: AuditTrailLocalizationSources.cs
+msgctxt "OrchardCore.AuditTrail.AuditTrailLocalizationSources"
+msgid "Trimming task"
 msgstr ""
 
 #: Startup.cs
 msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
-msgid "Audit Trail settings"
+msgid "Audit trail settings"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.AuditTrail.DeploymentStartup"
+msgid "Audit trail trimming settings"
 msgstr ""
 
 #: Startup.cs
@@ -28,17 +58,17 @@ msgstr ""
 
 #: Navigation/AuditTrailAdminMenu.cs
 msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
-msgid "Audit Trail"
-msgstr ""
-
-#: Navigation/AuditTrailAdminMenu.cs
-msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
-msgid "Settings"
+msgid "Audit trail"
 msgstr ""
 
 #: Navigation/AuditTrailAdminMenu.cs
 msgctxt "OrchardCore.AuditTrail.Navigation.AuditTrailAdminMenu"
 msgid "Tools"
+msgstr ""
+
+#: Services/AuditTrailBackgroundTask.cs
+msgctxt "OrchardCore.AuditTrail.Services.AuditTrailBackgroundTask"
+msgid "Audit Trail Events Purger"
 msgstr ""
 
 #: Services/DefaultAuditTrailAdminListQueryService.cs
@@ -128,22 +158,17 @@ msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit Trail"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/Admin/Display.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Display"
-msgid "Audit Trail Event"
+msgid "Audit trail event"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Admin.Index"
-msgid "Audit Trail"
-msgstr ""
-
-#: Views/AuditTrailAdminList.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminList"
-msgid "Actions"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/AuditTrailAdminList.cshtml
@@ -198,12 +223,12 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "A single value can be entered"
+msgid "A single value can be entered."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Available Filters"
+msgid "Available filters"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -237,7 +262,7 @@ msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Dates without a ISO 8601 UTC or time component will be parsed to the users timezone"
+msgid "Dates without an ISO 8601 UTC or time component will be parsed to the user's time zone."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -288,7 +313,7 @@ msgstr ""
 #: Views/AuditTrailAdminListSearch.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Matches dates greater than the current date minus one. {0} is also suported"
+msgid "Matches dates greater than the current date minus one. {0} is also supported."
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -306,11 +331,6 @@ msgstr ""
 #: Views/AuditTrailAdminListSearch.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
 msgid "No current filter applied"
-msgstr ""
-
-#: Views/AuditTrailAdminListSearch.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailAdminListSearch"
-msgid "Search"
 msgstr ""
 
 #: Views/AuditTrailAdminListSearch.cshtml
@@ -386,11 +406,6 @@ msgid_plural "{0} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: Views/AuditTrailEvent.SummaryAdmin.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEvent.SummaryAdmin"
-msgid "Actions"
-msgstr ""
-
 #: Views/AuditTrailEventActions.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventActions.SummaryAdmin"
 msgid "Details"
@@ -409,11 +424,6 @@ msgstr ""
 #: Views/AuditTrailEventDetail.DetailAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventDetail.DetailAdmin"
 msgid "Client IP address"
-msgstr ""
-
-#: Views/AuditTrailEventDetail.DetailAdmin.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventDetail.DetailAdmin"
-msgid "Event Info"
 msgstr ""
 
 #: Views/AuditTrailEventDetail.DetailAdmin.cshtml
@@ -438,42 +448,32 @@ msgstr ""
 
 #: Views/AuditTrailEventMeta.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventMeta.SummaryAdmin"
-msgid "Client IP Address"
+msgid "Client IP address"
 msgstr ""
 
 #: Views/AuditTrailEventMeta.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventMeta.SummaryAdmin"
-msgid "User Name"
+msgid "User name"
 msgstr ""
 
 #: Views/AuditTrailEventName.SummaryAdmin.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailEventName.SummaryAdmin"
-msgid "Event Name"
+msgid "Event name"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Allow client IP address"
+msgid "Audit trail"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit Trail"
-msgstr ""
-
-#: Views/AuditTrailSettings.Edit.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Audit Trail Settings"
+msgid "Audit trail settings"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
 msgid "Description"
-msgstr ""
-
-#: Views/AuditTrailSettings.Edit.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
-msgid "Enabled"
 msgstr ""
 
 #: Views/AuditTrailSettings.Edit.cshtml
@@ -491,8 +491,13 @@ msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
 msgid "Select all"
 msgstr ""
 
-#: Views/AuditTrailSettings.Edit.cshtml
-msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettings.Edit"
+#: Views/AuditTrailSettingsPrivacy.Edit.cshtml
+msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettingsPrivacy.Edit"
+msgid "Allow client IP address"
+msgstr ""
+
+#: Views/AuditTrailSettingsPrivacy.Edit.cshtml
+msgctxt "OrchardCore.AuditTrail.Views.AuditTrailSettingsPrivacy.Edit"
 msgid "Whether the client IP address is recorded."
 msgstr ""
 
@@ -553,12 +558,12 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-CorrelationId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-CorrelationId.Thumbnail"
-msgid "Filters on a correlation id."
+msgid "Filters on a correlation ID."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-CorrelationId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-CorrelationId.Thumbnail"
-msgid "Id"
+msgid "ID"
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Date.Thumbnail.cshtml
@@ -588,7 +593,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Event.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-Event.Thumbnail"
-msgid "Filters on the audit trail event, when a Correlation Id is used."
+msgid "Filters on the audit trail event, when a Correlation ID is used."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-Event.Thumbnail.cshtml
@@ -598,7 +603,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserId.Thumbnail"
-msgid "Filters by the id of a user."
+msgid "Filters by the ID of a user."
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
@@ -608,7 +613,7 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserId.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserId.Thumbnail"
-msgid "User Id"
+msgid "User ID"
 msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserName.Thumbnail.cshtml
@@ -628,5 +633,5 @@ msgstr ""
 
 #: Views/Items/AuditTrailAdminFilters-UserName.Thumbnail.cshtml
 msgctxt "OrchardCore.AuditTrail.Views.Items.AuditTrailAdminFilters-UserName.Thumbnail"
-msgid "User Name"
+msgid "User name"
 msgstr ""

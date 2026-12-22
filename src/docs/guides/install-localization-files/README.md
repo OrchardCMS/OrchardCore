@@ -38,7 +38,7 @@ The result should look like this:
 By default a new Orchard Core CMS website will only accept the default system culture. This step will configure it to accept French as an alternate language.
 
 - Open the Admin section of Orchard Core CMS by opening the browser on <https://localhost:5001/admin>.
-- In the __Settings__ > __Localization__ > __Cultures__ section, select `fr | French` then click __Add culture__.
+- In the **Settings → Localization → Cultures** section, select `fr | French` then click __Add culture__.
 - Click on __Save__, the site is reloaded.
 
 ## Enabling localization and testing the site
@@ -57,3 +57,10 @@ The `?culture=fr` is just one way to simulate that the current request should us
 ## Summary
 
 You just downloaded and enabled a new localization in Orchard Core CMS.
+
+## Video
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

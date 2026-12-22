@@ -8,7 +8,7 @@ public class RegisterViewModel
     public string UserName { get; set; }
 
     [Required(ErrorMessage = "Email is required.")]
-    [Email.EmailAddress(ErrorMessage = "Invalid Email.")]
+    [Email.EmailAddress(ErrorMessage = "Invalid email.")]
     public string Email { get; set; }
 
     [DataType(DataType.Password)]
