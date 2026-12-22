@@ -1,0 +1,1116 @@
+{
+  "technicalManual": [
+    {
+      "type": "doc",
+      "label": "About Orchard Core",
+      "id": "README"
+    },
+    {
+      "type": "category",
+      "label": "Getting started",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Create a CMS Web application",
+          "id": "getting-started/README"
+        },
+        {
+          "type": "doc",
+          "label": "Test drive Orchard Core",
+          "id": "getting-started/test-drive-orchard-core"
+        },
+        {
+          "type": "doc",
+          "label": "Configure Preview package source",
+          "id": "getting-started/preview-package-source"
+        },
+        {
+          "type": "doc",
+          "label": "Recipes and Starter Themes",
+          "id": "getting-started/starter-recipes"
+        },
+        {
+          "type": "doc",
+          "label": "Code Generation Templates",
+          "id": "getting-started/templates/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a Theme",
+          "id": "getting-started/theme"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Glossary",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Terms and Concepts",
+          "id": "glossary/README"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "How-to guides",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Follow the Guides",
+          "id": "guides/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a modular application",
+          "id": "guides/create-modular-application-mvc/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a website",
+          "id": "guides/create-cms-application/README"
+        },
+        {
+          "type": "doc",
+          "label": "Leverage CSPROJ meta information",
+          "id": "guides/leverage-csproj-meta-info/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a Decoupled CMS site",
+          "id": "guides/decoupled-cms/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a Decoupled CMS site with a .NET Blazor Application (Server Side)",
+          "id": "guides/create-blazor-cms/README"
+        },
+        {
+          "type": "link",
+          "label": "Create a webshop using the Commerce module",
+          "href": "https://commerce.orchardcore.net/en/latest/guides/create-webshop/"
+        },
+        {
+          "type": "doc",
+          "label": "Add an admin menu",
+          "id": "guides/add-admin-menu/README"
+        },
+        {
+          "type": "doc",
+          "label": "Implement Full Text search",
+          "id": "guides/implement-fulltext-search/README"
+        },
+        {
+          "type": "doc",
+          "label": "Install localization files",
+          "id": "guides/install-localization-files/README"
+        },
+        {
+          "type": "doc",
+          "label": "Integrate Facebook plugins",
+          "id": "guides/integrate-facebook-plugins/README"
+        },
+        {
+          "type": "doc",
+          "label": "Run code on startup",
+          "id": "guides/run-code-on-startup/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a custom admin theme",
+          "id": "guides/create-admin-theme/README"
+        },
+        {
+          "type": "doc",
+          "label": "Customize encoding settings",
+          "id": "guides/encoding-settings/README"
+        },
+        {
+          "type": "doc",
+          "label": "Understanding Content Definitions Stores",
+          "id": "guides/content-definitions/README"
+        },
+        {
+          "type": "doc",
+          "label": "Change password configuration",
+          "id": "guides/password-configuration/README"
+        },
+        {
+          "type": "doc",
+          "label": "Change lockout configuration",
+          "id": "guides/lockout-configuration/README"
+        },
+        {
+          "type": "doc",
+          "label": "Microsoft Entra ID (Azure AD) integration",
+          "id": "guides/microsoft-entra-id-integration/README"
+        },
+        {
+          "type": "doc",
+          "label": "Create a Liquid Widget",
+          "id": "guides/create-liquid-widget/README"
+        },
+        {
+          "type": "doc",
+          "label": "Query Content Items Based on Taxonomy",
+          "id": "guides/query-content-items-based-on-taxonomy/README"
+        },
+        {
+          "type": "category",
+          "label": "Contributing",
+          "items": [
+            {
+              "type": "doc",
+              "label": "Contributing to Orchard Core",
+              "id": "guides/contributing/README"
+            },
+            {
+              "type": "doc",
+              "label": "Opening and managing issues",
+              "id": "guides/contributing/managing-issues"
+            },
+            {
+              "type": "doc",
+              "label": "Contributing code",
+              "id": "guides/contributing/contributing-code"
+            },
+            {
+              "type": "doc",
+              "label": "Contributing documentation",
+              "id": "guides/contributing/contributing-documentation"
+            },
+            {
+              "type": "doc",
+              "label": "Reviewing pull requests",
+              "id": "guides/contributing/reviewing-pull-requests"
+            },
+            {
+              "type": "doc",
+              "label": "Benchmarking",
+              "id": "guides/contributing/benchmarking"
+            }
+          ]
+        },
+        {
+          "type": "doc",
+          "label": "Gulp pipeline",
+          "id": "guides/gulp-pipeline/README"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Key Topics",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Manage your Content",
+          "id": "topics/content-management/README"
+        },
+        {
+          "type": "doc",
+          "label": "Content Relationships",
+          "id": "topics/content-relationships/README"
+        },
+        {
+          "type": "doc",
+          "label": "Customize the Display",
+          "id": "topics/display/README"
+        },
+        {
+          "type": "doc",
+          "label": "Localize your site",
+          "id": "topics/localize/README"
+        },
+        {
+          "type": "doc",
+          "label": "Handle the Media",
+          "id": "topics/media/README"
+        },
+        {
+          "type": "doc",
+          "label": "Navigate between pages",
+          "id": "topics/navigation/README"
+        },
+        {
+          "type": "doc",
+          "label": "Query and Search data",
+          "id": "topics/search/README"
+        },
+        {
+          "type": "doc",
+          "label": "Secure your application",
+          "id": "topics/security/README"
+        },
+        {
+          "type": "doc",
+          "label": "Data",
+          "id": "topics/data/README"
+        },
+        {
+          "type": "doc",
+          "label": "Configuration",
+          "id": "topics/configuration/README"
+        },
+        {
+          "type": "doc",
+          "label": "Workflows",
+          "id": "topics/workflows/README"
+        },
+        {
+          "type": "doc",
+          "label": "Publishing a new release",
+          "id": "topics/publishing-releases/README"
+        },
+        {
+          "type": "doc",
+          "label": "Using Docker",
+          "id": "topics/docker/README"
+        },
+        {
+          "type": "doc",
+          "label": "Using local NuGet packages",
+          "id": "topics/local-nuget-packages/README"
+        },
+        {
+          "type": "doc",
+          "label": "Managing the Orchard Core Red Hat Ecosystem Catalog certification",
+          "id": "topics/red-hat-ecosystem-catalog-certification/README"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Reference",
+      "link": {
+        "type": "doc",
+        "id": "reference/README"
+      },
+      "items": [
+        {
+          "type": "category",
+          "label": "CMS Modules",
+          "items": [
+            {
+              "type": "doc",
+              "label": "Content Types",
+              "id": "reference/modules/ContentTypes/README"
+            },
+            {
+              "type": "category",
+              "label": "Content Parts",
+              "items": [
+                {
+                  "type": "doc",
+                  "label": "Add Parts to your Content",
+                  "id": "reference/modules/ContentParts/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Title",
+                  "id": "reference/modules/Title/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Autoroute",
+                  "id": "reference/modules/Autoroute/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Alias",
+                  "id": "reference/modules/Alias/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Html",
+                  "id": "reference/modules/Html/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Markdown",
+                  "id": "reference/modules/Markdown/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "List",
+                  "id": "reference/modules/Lists/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Flow",
+                  "id": "reference/modules/Flow/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Bag",
+                  "id": "reference/modules/Flow/BagPart"
+                },
+                {
+                  "type": "doc",
+                  "label": "Publish Later",
+                  "id": "reference/modules/PublishLater/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "SEO Meta",
+                  "id": "reference/modules/Seo/README"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "label": "Content Fields",
+              "id": "reference/modules/ContentFields/README"
+            },
+            {
+              "type": "doc",
+              "label": "Content Preview",
+              "id": "reference/modules/ContentPreview/README"
+            },
+            {
+              "type": "doc",
+              "label": "Content Localization",
+              "id": "reference/modules/ContentLocalization/README"
+            },
+            {
+              "type": "doc",
+              "label": "Layers",
+              "id": "reference/modules/Layers/README"
+            },
+            {
+              "type": "doc",
+              "label": "Widgets",
+              "id": "reference/modules/Widgets/README"
+            },
+            {
+              "type": "doc",
+              "label": "Forms",
+              "id": "reference/modules/Forms/README"
+            },
+            {
+              "type": "doc",
+              "label": "Templates",
+              "id": "reference/modules/Templates/README"
+            },
+            {
+              "type": "doc",
+              "label": "Placements",
+              "id": "reference/modules/Placements/README"
+            },
+            {
+              "type": "doc",
+              "label": "Themes",
+              "id": "reference/modules/Themes/README"
+            },
+            {
+              "type": "doc",
+              "label": "Liquid",
+              "id": "reference/modules/Liquid/README"
+            },
+            {
+              "type": "category",
+              "label": "Media",
+              "items": [
+                {
+                  "type": "doc",
+                  "label": "Media",
+                  "id": "reference/modules/Media/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Media Slugify",
+                  "id": "reference/modules/Media.Slugify/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Media Amazon S3",
+                  "id": "reference/modules/Media.AmazonS3/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Media Azure",
+                  "id": "reference/modules/Media.Azure/README"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "label": "ReCaptcha",
+              "id": "reference/modules/ReCaptcha/README"
+            },
+            {
+              "type": "doc",
+              "label": "Resources",
+              "id": "reference/modules/Resources/README"
+            },
+            {
+              "type": "doc",
+              "label": "Rules",
+              "id": "reference/modules/Rules/README"
+            },
+            {
+              "type": "category",
+              "label": "Search, Indexing, Querying",
+              "items": [
+                {
+                  "type": "doc",
+                  "label": "Azure AI Search",
+                  "id": "reference/modules/AzureAISearch/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Elasticsearch",
+                  "id": "reference/modules/Elasticsearch/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Indexing",
+                  "id": "reference/modules/Indexing/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Lucene",
+                  "id": "reference/modules/Lucene/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "SQL Indexing",
+                  "id": "reference/modules/SQLIndexing/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Queries",
+                  "id": "reference/modules/Queries/README"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "label": "Shortcodes",
+              "id": "reference/modules/Shortcodes/README"
+            },
+            {
+              "type": "doc",
+              "label": "Sitemaps",
+              "id": "reference/modules/Sitemaps/README"
+            },
+            {
+              "type": "doc",
+              "label": "SMS",
+              "id": "reference/modules/Sms/README"
+            },
+            {
+              "type": "doc",
+              "label": "Azure Communication SMS",
+              "id": "reference/modules/Sms.Azure/README"
+            },
+            {
+              "type": "doc",
+              "label": "Spatial",
+              "id": "reference/modules/Spatial/README"
+            },
+            {
+              "type": "doc",
+              "label": "XML-RPC",
+              "id": "reference/modules/XmlRpc/README"
+            },
+            {
+              "type": "doc",
+              "label": "Menu",
+              "id": "reference/modules/Menu/README"
+            },
+            {
+              "type": "doc",
+              "label": "Navigation",
+              "id": "reference/modules/Navigation/README"
+            },
+            {
+              "type": "doc",
+              "label": "Admin",
+              "id": "reference/modules/Admin/README"
+            },
+            {
+              "type": "doc",
+              "label": "Admin Dashboard",
+              "id": "reference/modules/AdminDashboard/README"
+            },
+            {
+              "type": "doc",
+              "label": "Admin Menu",
+              "id": "reference/modules/AdminMenu/README"
+            },
+            {
+              "type": "doc",
+              "label": "Taxonomies",
+              "id": "reference/modules/Taxonomies/README"
+            },
+            {
+              "type": "category",
+              "label": "Authentication",
+              "items": [
+                {
+                  "type": "doc",
+                  "label": "Microsoft",
+                  "id": "reference/modules/Microsoft.Authentication/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Facebook",
+                  "id": "reference/modules/Facebook/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "X (Twitter)",
+                  "id": "reference/modules/X/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "GitHub",
+                  "id": "reference/modules/GitHub/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Google",
+                  "id": "reference/modules/Google/README"
+                }
+              ]
+            },
+            {
+              "type": "category",
+              "label": "Users",
+              "items": [
+                {
+                  "type": "doc",
+                  "label": "Overview",
+                  "id": "reference/modules/Users/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Custom User Settings",
+                  "id": "reference/modules/Users/CustomUserSettings/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Notifications",
+                  "id": "reference/modules/Notifications/README"
+                },
+                {
+                  "type": "doc",
+                  "label": "Ticket store",
+                  "id": "reference/modules/Users/TicketStore"
+                }
+              ]
+            },
+            {
+              "type": "doc",
+              "label": "Home Route",
+              "id": "reference/modules/HomeRoute/README"
+            },
+            {
+              "type": "doc",
+              "label": "Feeds",
+              "id": "reference/modules/Feeds/README"
+            },
+            {
+              "type": "link",
+              "label": "Commerce",
+              "href": "https://commerce.orchardcore.net/en/latest"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Core Modules",
+          "items": [
+            {
+              "type": "doc",
+              "label": "Audit Trail",
+              "id": "reference/modules/AuditTrail/README"
+            },
+            {
+              "type": "doc",
+              "label": "Auto Setup",
+              "id": "reference/modules/AutoSetup/README"
+            },
+            {
+              "type": "doc",
+              "label": "Features",
+              "id": "reference/modules/Features/README"
+            },
+            {
+              "type": "doc",
+              "label": "Contents",
+              "id": "reference/modules/Contents/README"
+            },
+            {
+              "type": "doc",
+              "label": "Configuration",
+              "id": "reference/core/Configuration/README"
+            },
+            {
+              "type": "doc",
+              "label": "Cors",
+              "id": "reference/modules/Cors/README"
+            },
+            {
+              "type": "doc",
+              "label": "Custom Settings",
+              "id": "reference/modules/CustomSettings/README"
+            },
+            {
+              "type": "doc",
+              "label": "Deployment",
+              "id": "reference/modules/Deployment/README"
+            },
+            {
+              "type": "doc",
+              "label": "Placement",
+              "id": "reference/core/Placement/README"
+            },
+            {
+              "type": "doc",
+              "label": "Data",
+              "id": "reference/core/Data/README"
+            },
+            {
+              "type": "doc",
+              "label": "Data Migrations",
+              "id": "reference/modules/Migrations/README"
+            },
+            {
+              "type": "doc",
+              "label": "Diagnostics",
+              "id": "reference/modules/Diagnostics/README"
+            },
+            {
+              "type": "doc",
+              "label": "Dynamic Cache",
+              "id": "reference/modules/DynamicCache/README"
+            },
+            {
+              "type": "doc",
+              "label": "Email",
+              "id": "reference/modules/Email/README"
+            },
+            {
+              "type": "doc",
+              "label": "SMTP Provider",
+              "id": "reference/modules/Email.Smtp/README"
+            },
+            {
+              "type": "doc",
+              "label": "Azure Email Provider",
+              "id": "reference/modules/Email.Azure/README"
+            },
+            {
+              "type": "doc",
+              "label": "GraphQL",
+              "id": "reference/modules/Apis.GraphQL/README"
+            },
+            {
+              "type": "doc",
+              "label": "GraphQL queries",
+              "id": "reference/core/Apis.GraphQL.Abstractions/README"
+            },
+            {
+              "type": "doc",
+              "label": "Health Check",
+              "id": "reference/modules/HealthChecks/README"
+            },
+            {
+              "type": "doc",
+              "label": "HTTPS",
+              "id": "reference/modules/Https/README"
+            },
+            {
+              "type": "doc",
+              "label": "Key Vault (Azure)",
+              "id": "reference/core/KeyVault.Azure/README"
+            },
+            {
+              "type": "doc",
+              "label": "Localization",
+              "id": "reference/modules/Localize/README"
+            },
+            {
+              "type": "doc",
+              "label": "Logging Serilog",
+              "id": "reference/core/Logging.Serilog/README"
+            },
+            {
+              "type": "doc",
+              "label": "Mini Profiler",
+              "id": "reference/modules/MiniProfiler/README"
+            },
+            {
+              "type": "doc",
+              "label": "Modules",
+              "id": "reference/core/Modules/README"
+            },
+            {
+              "type": "doc",
+              "label": "OpenId",
+              "id": "reference/modules/OpenId/README"
+            },
+            {
+              "type": "doc",
+              "label": "Razor Helpers",
+              "id": "reference/core/Razor/README"
+            },
+            {
+              "type": "doc",
+              "label": "Recipes",
+              "id": "reference/modules/Recipes/README"
+            },
+            {
+              "type": "doc",
+              "label": "Redis",
+              "id": "reference/modules/Redis/README"
+            },
+            {
+              "type": "doc",
+              "label": "Remote Deployment",
+              "id": "reference/modules/Deployment.Remote/README"
+            },
+            {
+              "type": "doc",
+              "label": "Response Compression",
+              "id": "reference/modules/ResponseCompression/README"
+            },
+            {
+              "type": "doc",
+              "label": "Roles",
+              "id": "reference/modules/Roles/README"
+            },
+            {
+              "type": "doc",
+              "label": "Sanitizer",
+              "id": "reference/core/Sanitizer/README"
+            },
+            {
+              "type": "doc",
+              "label": "Scripting",
+              "id": "reference/modules/Scripting/README"
+            },
+            {
+              "type": "doc",
+              "label": "Security",
+              "id": "reference/modules/Security/README"
+            },
+            {
+              "type": "doc",
+              "label": "Setup",
+              "id": "reference/modules/Setup/README"
+            },
+            {
+              "type": "doc",
+              "label": "Shells",
+              "id": "reference/core/Shells/README"
+            },
+            {
+              "type": "doc",
+              "label": "Tenants",
+              "id": "reference/modules/Tenants/README"
+            },
+            {
+              "type": "doc",
+              "label": "Workflows",
+              "id": "reference/modules/Workflows/README"
+            },
+            {
+              "type": "doc",
+              "label": "DataProtection (Azure Storage)",
+              "id": "reference/modules/DataProtection.Azure/README"
+            },
+            {
+              "type": "doc",
+              "label": "Background Tasks",
+              "id": "reference/modules/BackgroundTasks/README"
+            },
+            {
+              "type": "doc",
+              "label": "URL Rewriting",
+              "id": "reference/modules/UrlRewriting/README"
+            },
+            {
+              "type": "doc",
+              "label": "Reverse Proxy",
+              "id": "reference/modules/ReverseProxy/README"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Resources",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Learning",
+          "id": "resources/README"
+        },
+        {
+          "type": "doc",
+          "label": "Tutorials",
+          "id": "resources/tutorials/README"
+        },
+        {
+          "type": "doc",
+          "label": "Development Tools",
+          "id": "resources/development-tools/README"
+        },
+        {
+          "type": "doc",
+          "label": "Meeting",
+          "id": "resources/meeting/README"
+        },
+        {
+          "type": "doc",
+          "label": "Branding",
+          "id": "resources/branding/README"
+        },
+        {
+          "type": "doc",
+          "label": "Libraries",
+          "id": "resources/libraries/README"
+        },
+        {
+          "type": "doc",
+          "label": "Owners",
+          "id": "resources/owners/README"
+        },
+        {
+          "type": "doc",
+          "label": "Workshops",
+          "id": "resources/workshops/README"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Releases",
+      "items": [
+        {
+          "type": "doc",
+          "label": "2.1.9",
+          "id": "releases/2.1.9"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.8",
+          "id": "releases/2.1.8"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.7",
+          "id": "releases/2.1.7"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.6",
+          "id": "releases/2.1.6"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.5",
+          "id": "releases/2.1.5"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.4",
+          "id": "releases/2.1.4"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.3",
+          "id": "releases/2.1.3"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.2",
+          "id": "releases/2.1.2"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.1",
+          "id": "releases/2.1.1"
+        },
+        {
+          "type": "doc",
+          "label": "2.1.0",
+          "id": "releases/2.1.0"
+        },
+        {
+          "type": "doc",
+          "label": "2.0.2",
+          "id": "releases/2.0.2"
+        },
+        {
+          "type": "doc",
+          "label": "2.0.1",
+          "id": "releases/2.0.1"
+        },
+        {
+          "type": "doc",
+          "label": "2.0.0",
+          "id": "releases/2.0.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.8.4",
+          "id": "releases/1.8.4"
+        },
+        {
+          "type": "doc",
+          "label": "1.8.3",
+          "id": "releases/1.8.3"
+        },
+        {
+          "type": "doc",
+          "label": "1.8.2",
+          "id": "releases/1.8.2"
+        },
+        {
+          "type": "doc",
+          "label": "1.8.1",
+          "id": "releases/1.8.1"
+        },
+        {
+          "type": "doc",
+          "label": "1.8.0",
+          "id": "releases/1.8.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.7.2",
+          "id": "releases/1.7.2"
+        },
+        {
+          "type": "doc",
+          "label": "1.7.1",
+          "id": "releases/1.7.1"
+        },
+        {
+          "type": "doc",
+          "label": "1.7.0",
+          "id": "releases/1.7.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.6.0",
+          "id": "releases/1.6.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.5.0",
+          "id": "releases/1.5.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.4.0",
+          "id": "releases/1.4.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.3.0",
+          "id": "releases/1.3.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.2.2",
+          "id": "releases/1.2.2"
+        },
+        {
+          "type": "doc",
+          "label": "1.2.1",
+          "id": "releases/1.2.1"
+        },
+        {
+          "type": "doc",
+          "label": "1.2.0",
+          "id": "releases/1.2.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.1.0",
+          "id": "releases/1.1.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0",
+          "id": "releases/1.0.0"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0-rc2",
+          "id": "releases/1.0.0-rc2"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0-rc1",
+          "id": "releases/1.0.0-rc1"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0-beta3",
+          "id": "releases/1.0.0-beta3"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0-beta2",
+          "id": "releases/1.0.0-beta2"
+        },
+        {
+          "type": "doc",
+          "label": "1.0.0-beta1",
+          "id": "releases/1.0.0-beta1"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Community",
+      "items": [
+        {
+          "type": "doc",
+          "label": "Overview",
+          "id": "community/README"
+        },
+        {
+          "type": "category",
+          "label": "Contributors",
+          "items": [
+            {
+              "type": "doc",
+              "label": "Our wonderful contributors",
+              "id": "community/contributors/README"
+            },
+            {
+              "type": "doc",
+              "label": "Contributors Map",
+              "id": "community/contributors/Map"
+            }
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Honorable Members",
+          "items": [
+            {
+              "type": "doc",
+              "label": "Jean-Thierry Kéchichian",
+              "id": "community/jean-thierry/README"
+            }
+          ]
+        },
+        {
+          "type": "doc",
+          "label": "Jean-Thierry Kéchichian Community Award",
+          "id": "community/jean-thierry-community-award/README"
+        }
+      ]
+    }
+  ]
+}
