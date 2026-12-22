@@ -35,6 +35,7 @@ public sealed class OpenIdClientSettingsStep : NamedRecipeStepHandler
         settings.SignedOutCallbackPath = model.SignedOutCallbackPath;
         settings.SignedOutRedirectUri = model.SignedOutRedirectUri;
         settings.StoreExternalTokens = model.StoreExternalTokens;
+        settings.PushedAuthorizationBehavior = model.PushedAuthorizationBehavior;
         settings.Parameters = model.Parameters;
 
         await _clientService.UpdateSettingsAsync(settings);
@@ -57,5 +58,6 @@ public sealed class OpenIdClientSettingsStepModel
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = OpenIdPushedAuthorizationBehavior.UseIfAvailable;
     public ParameterSetting[] Parameters { get; set; }
 }
