@@ -651,16 +651,6 @@
   },
   {
     "action": "copy",
-    "name": "jquery-3.4.1",
-    "source": "node_modules/jquery-3.4.1/dist/**",
-    "dest": "wwwroot/Vendor/jquery-3.4.1/",
-    "tags": [
-      "resources",
-      "js"
-    ]
-  },
-  {
-    "action": "copy",
     "name": "jquery-3.5.1",
     "source": "node_modules/jquery-3.5.1/dist/**",
     "dest": "wwwroot/Vendor/jquery-3.5.1/",

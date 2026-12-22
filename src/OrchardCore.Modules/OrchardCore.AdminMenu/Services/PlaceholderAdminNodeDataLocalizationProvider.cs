@@ -13,7 +13,7 @@ public class PlaceholderAdminNodeDataLocalizationProvider : AdminNodeDataLocaliz
     {
         var adminMenuList = await GetAdminMenusAsync();
 
-        return adminMenuList.SelectMany(m => m.MenuItems.OfType<PlaceholderAdminNode>()
+        return adminMenuList.SelectMany(m => GetNodes<PlaceholderAdminNode>(m)
             .Select(n => new DataLocalizedString(DataLocalizationContext.AdminMenu(m.Name), n.LinkText, string.Empty))
         );
     }

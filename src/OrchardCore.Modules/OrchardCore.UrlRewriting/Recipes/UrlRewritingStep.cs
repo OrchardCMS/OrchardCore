@@ -60,7 +60,7 @@ public sealed class UrlRewritingStep : NamedRecipeStepHandler
 
                 if (rule == null)
                 {
-                    context.Errors.Add(S["Unable to find a rule-source that can handle the source '{Source}'.", sourceName]);
+                    context.Errors.Add(S["Unable to find a rule-source that can handle the source '{0}'.", sourceName]);
 
                     continue;
                 }

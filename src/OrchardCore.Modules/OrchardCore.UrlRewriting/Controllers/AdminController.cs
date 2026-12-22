@@ -104,7 +104,7 @@ public sealed class AdminController : Controller
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }
@@ -140,7 +140,7 @@ public sealed class AdminController : Controller
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }

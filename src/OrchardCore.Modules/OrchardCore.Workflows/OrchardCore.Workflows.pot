@@ -211,6 +211,11 @@ msgctxt "OrchardCore.Workflows.AdminMenu"
 msgid "Workflows"
 msgstr ""
 
+#: BackgroundTasks/WorkflowRetryBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.BackgroundTasks.WorkflowRetryBackgroundTask"
+msgid "Workflow Retries"
+msgstr ""
+
 #. Format arguments: {0}: count
 #: Controllers/WorkflowController.cs
 #, csharp-format
@@ -2695,6 +2700,11 @@ msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
 msgid "{0}: {1}"
 msgstr ""
 
+#: Timers/TimerBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.Timers.TimerBackgroundTask"
+msgid "Timed Workflow Starter"
+msgstr ""
+
 #: Timers/TimerEvent.cs
 msgctxt "OrchardCore.Workflows.Timers.TimerEvent"
 msgid "The text TimerEvent."
@@ -2708,6 +2718,11 @@ msgstr ""
 #: Trimming/AdminMenu.cs
 msgctxt "OrchardCore.Workflows.Trimming.AdminMenu"
 msgid "Workflow trimming"
+msgstr ""
+
+#: Trimming/Services/WorkflowTrimmingBackgroundTask.cs
+msgctxt "OrchardCore.Workflows.Trimming.Services.WorkflowTrimmingBackgroundTask"
+msgid "Workflow Trimming Background Task"
 msgstr ""
 
 #: UserTasks/Activities/UserTaskEvent.cs
@@ -2897,14 +2912,18 @@ msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
 msgid "User actions"
 msgstr ""
 
+#. Format arguments: {0}: displayText
 #: Views/Content.UserTaskButton.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "and Publish"
+msgid "{0} and publish"
 msgstr ""
 
+#. Format arguments: {0}: displayText
 #: Views/Content.UserTaskButton.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "and Save"
+msgid "{0} and save"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Edit.cshtml

@@ -109,7 +109,7 @@ public sealed class BackgroundTaskController : Controller
             return new BackgroundTaskEntry()
             {
                 Name = defaultSettings.Name,
-                Title = defaultSettings.Title,
+                Title = GetLocalizedTitle(task, defaultSettings),
                 Description = settings.Description,
                 Enable = settings.Enable,
                 IsMonitored = _backgroundTaskMonitor is not null,
@@ -299,7 +299,7 @@ public sealed class BackgroundTaskController : Controller
         var model = new BackgroundTaskDetailsViewModel
         {
             Name = defaultSettings.Name,
-            Title = defaultSettings.Title,
+            Title = GetLocalizedTitle(task, defaultSettings),
             Description = settings.Description,
             Enable = settings.Enable,
             Schedule = settings.Schedule,
@@ -381,7 +381,7 @@ public sealed class BackgroundTaskController : Controller
         var model = new BackgroundTaskViewModel
         {
             Name = defaultSettings.Name,
-            Title = defaultSettings.Title,
+            Title = GetLocalizedTitle(task, defaultSettings),
             DefaultSchedule = defaultSettings.Schedule,
             Schedule = settings.Schedule,
             Description = settings.Description,
@@ -412,7 +412,7 @@ public sealed class BackgroundTaskController : Controller
         var defaultSettings = task.GetDefaultSettings();
 
         // The title and the default schedule are those of the task, the editor displays them again when the settings are invalid.
-        model.Title = defaultSettings.Title;
+        model.Title = GetLocalizedTitle(task, defaultSettings);
         model.DefaultSchedule = defaultSettings.Schedule;
 
         model.Editor = await _backgroundTaskDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
@@ -507,6 +507,16 @@ public sealed class BackgroundTaskController : Controller
         return RedirectToReturnUrlOrIndex(returnUrl);
     }
 
+    private string GetLocalizedTitle(IBackgroundTask task, BackgroundTaskSettings defaultSettings = null)
+    {
+        if (task.GetTitle() is { } titleSource)
+        {
+            return _localizerFactory.Localize(titleSource).Value;
+        }
+
+        return (defaultSettings ?? task.GetDefaultSettings()).Title;
+    }
+
     // A partial view renders the tasks without the layout, and doesn't consume the pending notifications.
     private IActionResult ViewOrRefresh(object model)
         => Request.Headers.ContainsKey(_refreshHeader) ? PartialView(model) : View(model);
@@ -558,7 +568,7 @@ public sealed class BackgroundTaskController : Controller
                 titlesByResult[result] = titles = [];
             }
 
-            titles.Add(task.GetDefaultSettings().Title);
+            titles.Add(GetLocalizedTitle(task));
         }
 
         // One notification per outcome, as the notifications are carried in a cookie across the redirect.
