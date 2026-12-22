@@ -75,11 +75,19 @@ msgid "Twitter"
 msgstr ""
 
 msgctxt "data:Content Types"
+msgid "About"
+msgstr ""
+
+msgctxt "data:Content Types"
 msgid "Blockquote"
 msgstr ""
 
 msgctxt "data:Content Types"
 msgid "Client"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Clients"
 msgstr ""
 
 msgctxt "data:Content Types"
@@ -111,11 +119,23 @@ msgid "Paragraph"
 msgstr ""
 
 msgctxt "data:Content Types"
+msgid "Portfolio"
+msgstr ""
+
+msgctxt "data:Content Types"
 msgid "Project"
 msgstr ""
 
 msgctxt "data:Content Types"
 msgid "Service"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Services"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "Team"
 msgstr ""
 
 msgctxt "data:Content Types"
