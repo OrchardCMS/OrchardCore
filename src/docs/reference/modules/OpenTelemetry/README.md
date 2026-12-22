@@ -57,7 +57,7 @@ Instead, the telemetry of every tenant is tagged with its name, so that it can b
 
 ### Trying it locally
 
-The `OrchardCore.AspireHost` project of the repository runs `OrchardCore.Cms.Web` with the [Aspire dashboard](https://learn.microsoft.com/dotnet/aspire/fundamentals/dashboard/overview), which shows its traces, metrics and structured logs. [Install the Aspire CLI](https://aspire.dev/get-started/install-cli/), then set the host as the startup project and run it, or run `dotnet run --project src/OrchardCore.AspireHost`. Open the dashboard from the link the host prints. The host configures the OTLP endpoint of the application, so nothing else is needed. It also starts a ClamAV container for the antivirus feature, which requires Docker or another container runtime.
+The `OrchardCore.AspireHost` project of the repository runs `OrchardCore.Cms.Web` with the [Aspire dashboard](https://learn.microsoft.com/dotnet/aspire/fundamentals/dashboard/overview), which shows its traces, metrics and structured logs. [Install the Aspire CLI](https://aspire.dev/get-started/install-cli/), then set the host as the startup project and run it, or run `dotnet run --project src/OrchardCore.AspireHost`. Open the dashboard from the link the host prints. The host configures the OTLP endpoint of the application, so nothing else is needed. See [Run with the Aspire host](../../../getting-started/aspire-host.md) for its prerequisites and how to add services to it.
 
 ### Sending it to Grafana
 
