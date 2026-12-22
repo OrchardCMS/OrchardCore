@@ -1,0 +1,83 @@
+# The Orchard Core docs, built with Douze: https://sebastienros.github.io/douze/
+#
+#   dotnet tool restore
+#   node scripts/prepare.mjs        writes _content and _data from ../docs and ../docs-site
+#   dotnet douze                    writes _site
+#   dotnet douze serve --port 3065  http://localhost:3065/en/latest/
+
+site:
+  url: https://docs.orchardcore.net
+
+markdown:
+  extensions: [gfm-pipetables, tasklists, attributes, autolinks, strikethrough, customcontainers]
+  aside:
+    # `tabs` and `tab` aren't notes: static/assets/site.js makes tabs of them. Douze has no other way to add a container.
+    tag: section
+    kinds: [note, tip, info, warning, danger, tabs, tab]
+
+steps:
+  site-data:
+    inputs: "_data/**/*.json"
+    uses: data
+    with: { scope: site }
+  # The docs have .yml files to download, so only these ones are data.
+  version-data:
+    inputs: "_content/en/*/_version.yml"
+    uses: data
+    with: { scope: folder, root: _content }
+  pages:
+    inputs: ["_content/**", "!_content/en/*/_version.yml"]
+    needs: [site-data, version-data]
+    uses: frontmatter
+  permalink:
+    needs: pages
+    uses: permalink
+    with: { root: _content }
+  collections:
+    needs: permalink
+    uses: collect
+  # A page for each address that moved, see _content/redirects.html.
+  redirects:
+    needs: [permalink, collections]
+    uses: paginate
+  render:
+    needs: redirects
+    uses: liquid
+  markdown:
+    needs: render
+    uses: markdown
+  headings:
+    needs: markdown
+    uses: headings
+    match: "en/**/index.html"
+    with: { anchors: true, levels: [2, 3] }
+  highlight:
+    needs: headings
+    uses: highlight
+    with:
+      themes: [github-light, github-dark]
+      aliases: { cshtml: razor, batch: bat, dotnet: bash }
+      # It takes some comments of .po files for a file name.
+      title-from-comment: false
+      stylesheet: assets/code.css
+  layout:
+    needs: highlight
+    uses: layout
+  links:
+    needs: layout
+    uses: links
+  check-links:
+    needs: links
+    uses: check-links
+  # One index per version, each with the manual of its pages.
+  search:
+    needs: links
+    match: "en/**/index.html"
+    uses: minisearch
+    group-by: "{{ data.version }}"
+    with:
+      output: "search/{group}"
+      fields: [manual]
+  write:
+    needs: [links, search]
+    uses: write
