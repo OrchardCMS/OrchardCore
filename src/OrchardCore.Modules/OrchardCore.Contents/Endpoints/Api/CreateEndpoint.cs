@@ -120,6 +120,12 @@ public static class CreateEndpoint
 
             contentItem.Merge(model, s_updateJsonMergeSettings);
 
+            // Merging a payload without an owner clears the owner, which isn't a request to change it.
+            if (model.Owner is null)
+            {
+                contentItem.Owner = owner;
+            }
+
             if (!string.Equals(owner, contentItem.Owner, StringComparison.Ordinal) &&
                 !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContentOwner, contentItem))
             {

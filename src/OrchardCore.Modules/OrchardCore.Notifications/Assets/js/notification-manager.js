@@ -104,7 +104,12 @@ window.notificationManager = function () {
                             var targetUrl = e.target.getAttribute('data-target-url');
 
                             if (targetUrl) {
-                                window.location.href = targetUrl;
+                                var url = new URL(targetUrl, document.baseURI);
+
+                                // Other schemes, such as 'javascript:', would run a script in the page.
+                                if (url.protocol === 'http:' || url.protocol === 'https:') {
+                                    window.location.assign(url.href);
+                                }
                             }
                         })
                         .catch(error => {

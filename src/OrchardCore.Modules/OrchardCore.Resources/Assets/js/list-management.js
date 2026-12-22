@@ -74,7 +74,7 @@
     }
 
     function attributeSelector(name, value) {
-        return '[' + name + '="' + value.replace(/"/g, '\\"') + '"]';
+        return '[' + name + '="' + CSS.escape(value) + '"]';
     }
 
     function hasValue(value) {
