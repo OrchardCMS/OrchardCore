@@ -19,6 +19,9 @@
   --oc-header-middle: #00776a;
   --oc-header-end: #007f72;
   --oc-header-shadow: rgba(0, 0, 0, 0.16);
+  --oc-footer-start: #005a4f;
+  --oc-footer-middle: #00695c;
+  --oc-footer-end: #007a6d;
   --oc-header-overlay: rgba(0, 0, 0, 0.2);
   --oc-header-overlay-strong: rgba(0, 0, 0, 0.3);
   --oc-on-accent: #fff;
@@ -84,6 +87,9 @@
   --oc-header-middle: #00695c;
   --oc-header-end: #00796b;
   --oc-header-shadow: rgba(0, 0, 0, 0.45);
+  --oc-footer-start: #00423a;
+  --oc-footer-middle: #005247;
+  --oc-footer-end: #00645a;
   --oc-ink: #fff;
   --oc-line: rgba(208, 219, 227, 0.12);
 
@@ -113,6 +119,12 @@
   width: 100%;
   max-width: var(--oc-site-width);
   margin-inline: auto;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: linear-gradient(100deg, var(--oc-footer-start) 0%, var(--oc-footer-middle) 45%, var(--oc-footer-end) 100%);
 }
 
 /* ---------- Accessibility ---------- */
@@ -207,13 +219,14 @@
   color: var(--oc-on-accent);
 }
 
-/* Abstract shapes behind the logo, fading out to the right. */
+/* Abstract shapes behind the logo, fading out to the right. They are faint enough for the text over them to keep a contrast of 4.5. */
 .navbar__inner::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
   width: min(32rem, 100%);
   border-radius: 0.75rem 0 0 0.75rem;
+  opacity: 0.65;
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 64' preserveAspectRatio='xMinYMid slice'%3E%3Ccircle cx='18' cy='-6' r='58' fill='%23fff' fill-opacity='.12'/%3E%3Ccircle cx='96' cy='78' r='46' fill='%23fff' fill-opacity='.08'/%3E%3Ccircle cx='188' cy='-18' r='40' fill='%23fff' fill-opacity='.06'/%3E%3Cpath d='M0 46C70 22 132 70 214 40S372 8 520 30' fill='none' stroke='%23fff' stroke-opacity='.18' stroke-width='1.5'/%3E%3Cpath d='M0 56C88 36 150 78 236 52S398 26 520 44' fill='none' stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E") left center / cover no-repeat;
   mask-image: linear-gradient(to right, #000 35%, transparent);
