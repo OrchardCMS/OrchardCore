@@ -140,3 +140,10 @@ A script that opens a connection should declare `depends-on="signalr"` so the cl
     });
 </script>
 ```
+
+## Video
+
+This video adds real-time updates with SignalR, and backplanes for several servers.
+
+<!-- video:signalr -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/G3O5Yx6s7N4" title="SignalR: Real-Time Updates and Backplanes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

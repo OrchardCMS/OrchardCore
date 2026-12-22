@@ -22,7 +22,7 @@ public sealed class HomepageConditionDisplayDriver : DisplayDriver<Condition, Ho
         {
             m.Value = condition.Value;
             m.Condition = condition;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Homepage, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(HomepageCondition condition, UpdateEditorContext context)

@@ -115,7 +115,7 @@ public sealed class SecretInputTagHelper : TagHelper
         var alert = new TagBuilder("div");
         alert.AddCssClass("alert alert-warning mt-2 mb-0");
         alert.Attributes["role"] = "alert";
-        alert.InnerHtml.Append(S["This setting references the secret '{0}', but the Secrets feature is not enabled. Enable it, or enter a value to keep in these settings.", model.Input.SecretName].Value);
+        alert.InnerHtml.Append(S["This setting references the secret '{0}', but the 'Secrets' feature is not enabled. Enable it, or enter a value to keep in these settings.", model.Input.SecretName].Value);
         container.InnerHtml.AppendHtml(alert);
 
         return container;

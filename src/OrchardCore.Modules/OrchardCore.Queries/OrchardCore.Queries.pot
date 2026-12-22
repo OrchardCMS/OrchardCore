@@ -8,22 +8,12 @@ msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Queries.AdminMenu"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: AdminMenu.cs
 msgctxt "OrchardCore.Queries.AdminMenu"
 msgid "Queries"
-msgstr ""
-
-#: AdminMenu.cs
-msgctxt "OrchardCore.Queries.AdminMenu"
-msgid "Search"
-msgstr ""
-
-#: Controllers/AdminController.cs
-msgctxt "OrchardCore.Queries.Controllers.AdminController"
-msgid "Delete"
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -58,12 +48,12 @@ msgstr ""
 
 #: Deployment/QueryBasedContentDeploymentStepDriver.cs
 msgctxt "OrchardCore.Queries.Deployment.QueryBasedContentDeploymentStepDriver"
-msgid "Your Query is not returning content items."
+msgid "Your query is not returning content items."
 msgstr ""
 
 #: Drivers/QueryDisplayDriver.cs
 msgctxt "OrchardCore.Queries.Drivers.QueryDisplayDriver"
-msgid "A query with the same name already exists"
+msgid "A query with the same name already exists."
 msgstr ""
 
 #: Drivers/QueryDisplayDriver.cs
@@ -81,9 +71,21 @@ msgctxt "OrchardCore.Queries.Drivers.QueryDisplayDriver"
 msgid "Name is required"
 msgstr ""
 
+#. Card name.
 #: QueriesLocalizationSources.cs
 msgctxt "OrchardCore.Queries.QueriesLocalizationSources"
-msgid "Queried Content Items"
+msgid "GraphQL"
+msgstr ""
+
+#: QueriesLocalizationSources.cs
+msgctxt "OrchardCore.Queries.QueriesLocalizationSources"
+msgid "Queried content items"
+msgstr ""
+
+#. Card name.
+#: QueriesLocalizationSources.cs
+msgctxt "OrchardCore.Queries.QueriesLocalizationSources"
+msgid "Query"
 msgstr ""
 
 #. Format arguments: {0}: name
@@ -112,12 +114,7 @@ msgstr ""
 
 #: Sql/AdminMenu.cs
 msgctxt "OrchardCore.Queries.Sql.AdminMenu"
-msgid "Run SQL Query"
-msgstr ""
-
-#: Sql/AdminMenu.cs
-msgctxt "OrchardCore.Queries.Sql.AdminMenu"
-msgid "Search"
+msgid "Run SQL query"
 msgstr ""
 
 #. Format arguments: {0}: e.Message
@@ -134,14 +131,14 @@ msgstr ""
 
 #: Sql/Drivers/SqlQueryDisplayDriver.cs
 msgctxt "OrchardCore.Queries.Sql.Drivers.SqlQueryDisplayDriver"
-msgid "The query field is required"
+msgid "The query field is required."
 msgstr ""
 
 #. Format arguments: {0}: query.Source; {1}: query.Name
 #: Sql/GraphQL/SqlQueryFieldTypeProvider.cs
 #, csharp-format
 msgctxt "OrchardCore.Queries.Sql.GraphQL.Queries.SqlQueryFieldTypeProvider"
-msgid "Represents the {0} Query : {1}"
+msgid "Represents the {0} query: {1}"
 msgstr ""
 
 #. Format arguments: {0}: Model.SourceName
@@ -175,42 +172,22 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Actions"
+msgid "Add query"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Add Query"
+msgid "Available query types"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Available Query Types"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Go to Features"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Name"
+msgid "Go to features"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Index"
 msgid "Queries"
-msgstr ""
-
-#: Views/Admin/Index.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Index"
-msgid "Search"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -230,22 +207,12 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "An optional Json object containing the parameter values for this query."
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Query"
 msgid "Create"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "Final SQL Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "Parameters"
+msgid "Final SQL query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -267,17 +234,7 @@ msgstr ""
 
 #: Views/Admin/Query.cshtml
 msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "SQL Query"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "Template"
-msgstr ""
-
-#: Views/Admin/Query.cshtml
-msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "The SQL query uses standard SQL92 syntax and is converted based on the actual database. Tables will be prefixed automatically."
+msgid "SQL query"
 msgstr ""
 
 #: Views/Admin/Query.cshtml
@@ -285,16 +242,9 @@ msgctxt "OrchardCore.Queries.Views.Admin.Query"
 msgid "The query as it will be executed by the SQL database."
 msgstr ""
 
-#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Queries", Query = matchAllQuery }))
-#: Views/Admin/Query.cshtml
-#, csharp-format
-msgctxt "OrchardCore.Queries.Views.Admin.Query"
-msgid "You can <a href=\"{0}\">click here</a> to query all content items."
-msgstr ""
-
 #: Views/Items/AllQueriesDeploymentStep.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Edit"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
@@ -304,12 +254,12 @@ msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Summary"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.AllQueriesDeploymentStep.Thumbnail"
-msgid "All Queries"
+msgid "All queries"
 msgstr ""
 
 #: Views/Items/AllQueriesDeploymentStep.Thumbnail.cshtml
@@ -324,12 +274,12 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Check if the data should be exported as a Setup recipe."
+msgid "Check if the data should be exported as a setup recipe."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Export As Setup recipe"
+msgid "Export as setup recipe"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -339,7 +289,7 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "Note: The Query must be configured to return Documents."
+msgid "Note: The query must be configured to return documents."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
@@ -354,22 +304,22 @@ msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Edit"
-msgid "The name of the Query which will be used to fetch content items."
+msgid "The name of the query which will be used to fetch content items."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Summary"
-msgid "Content Items fetched by a Query"
+msgid "Content items fetched by a query"
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Thumbnail"
-msgid "Exports all content items fetched by a Query."
+msgid "Exports all content items fetched by a query."
 msgstr ""
 
 #: Views/Items/QueryBasedContentDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Queries.Views.Items.QueryBasedContentDeploymentStep.Fields.Thumbnail"
-msgid "Queried Content Items"
+msgid "Queried content items"
 msgstr ""
 
 #: Views/Query-Sql.Link.cshtml
@@ -387,49 +337,26 @@ msgctxt "OrchardCore.Queries.Views.Query-Sql.Link"
 msgid "SQL"
 msgstr ""
 
-#: Views/Query.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Buttons.SummaryAdmin"
-msgid "Delete"
-msgstr ""
-
-#: Views/Query.Buttons.SummaryAdmin.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Buttons.SummaryAdmin"
-msgid "Edit"
-msgstr ""
-
-#: Views/Query.Fields.Buttons.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Buttons"
-msgid "Cancel"
-msgstr ""
-
-#: Views/Query.Fields.Buttons.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Buttons"
-msgid "Save"
-msgstr ""
-
-#: Views/Query.Fields.Edit.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
-msgid "Name"
-msgstr ""
-
-#: Views/Query.Fields.Edit.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
-msgid "Schema"
-msgstr ""
-
-#: Views/Query.Fields.Edit.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
-msgid "See documentation"
-msgstr ""
-
-#: Views/Query.Fields.Edit.cshtml
-msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
-msgid "The schema the GraphQL API will use to return results."
+#. Format arguments: {0}: Model.Name
+#: Views/Query.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Queries.Views.Query.Checkbox.SummaryAdmin"
+msgid "Select {0}"
 msgstr ""
 
 #: Views/Query.Fields.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
 msgid "The technical name of the query."
+msgstr ""
+
+#: Views/QuerySchema.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.QuerySchema.Edit"
+msgid "Schema"
+msgstr ""
+
+#: Views/QuerySchema.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.QuerySchema.Edit"
+msgid "The schema the GraphQL API will use to return results."
 msgstr ""
 
 #: Views/SqlQuery.Buttons.SummaryAdmin.cshtml
@@ -454,7 +381,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "Return Documents"
+msgid "Return documents"
 msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
@@ -469,7 +396,7 @@ msgstr ""
 
 #: Views/SqlQuery.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.Edit"
-msgid "When checked, the result has to be a list of document ids."
+msgid "When checked, the result has to be a list of document IDs."
 msgstr ""
 
 #: Views/SqlQuery.SummaryAdmin.cshtml
@@ -480,4 +407,31 @@ msgstr ""
 #: Views/SqlQuery.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Queries.Views.SqlQuery.SummaryAdmin"
 msgid "Source"
+msgstr ""
+
+#: Views/SqlQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
+msgid "An optional JSON object containing the parameter values for this query."
+msgstr ""
+
+#: Views/SqlQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
+msgid "Parameters"
+msgstr ""
+
+#: Views/SqlQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
+msgid "Template"
+msgstr ""
+
+#: Views/SqlQueryRunner.Edit.cshtml
+msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
+msgid "The SQL query uses standard SQL92 syntax and is converted based on the actual database. Tables will be prefixed automatically."
+msgstr ""
+
+#. Format arguments: {0}: Html.Raw(Url.Action("Query", "Admin", new { area = "OrchardCore.Queries", Query = matchAllQuery }))
+#: Views/SqlQueryRunner.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Queries.Views.SqlQueryRunner.Edit"
+msgid "You can <a href=\"{0}\">click here</a> to query all content items."
 msgstr ""

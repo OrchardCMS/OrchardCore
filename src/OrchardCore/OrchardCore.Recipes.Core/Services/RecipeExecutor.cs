@@ -116,7 +116,7 @@ public class RecipeExecutor : IRecipeExecutor
                             catch (Exception e)
                             {
                                 stepResult.IsSuccessful = false;
-                                stepResult.Errors = [S["Unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
+                                stepResult.Errors = [S["An unexpected error occurred while executing the '{0}' step.", stepResult.StepName]];
 
                                 // Because we can't do some async processing the in catch or finally
                                 // blocks, we store the exception to throw it later.
@@ -215,6 +215,18 @@ public class RecipeExecutor : IRecipeExecutor
             foreach (var recipeStepHandler in recipeStepHandlers)
             {
                 await recipeStepHandler.ExecuteAsync(recipeStep);
+            }
+
+            // A handler that does not target this step returns without marking it handled. The step is skipped
+            // and the recipe still succeeds; the warning is the signal that nothing processed it.
+            if (!recipeStep.IsHandled && _logger.IsEnabled(LogLevel.Warning))
+            {
+                // A deployment import builds the descriptor without a name, so the warning uses the recipe file name.
+                var recipeName = string.IsNullOrWhiteSpace(recipeStep.RecipeDescriptor.Name)
+                    ? recipeStep.RecipeDescriptor.RecipeFileInfo?.Name
+                    : recipeStep.RecipeDescriptor.Name;
+
+                _logger.LogWarning("No recipe step handler processed the '{StepName}' step of recipe '{RecipeName}'. The step was skipped.", recipeStep.Name, recipeName);
             }
 
             await _recipeEventHandlers.InvokeAsync((handler, recipeStep) => handler.RecipeStepExecutedAsync(recipeStep), recipeStep, _logger);

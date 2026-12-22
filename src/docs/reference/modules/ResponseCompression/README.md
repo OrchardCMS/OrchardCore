@@ -12,3 +12,10 @@ Prefer enabling compression at the reverse proxy or web server (IIS, Nginx, Kest
 
 !!! warning
     Compressing responses over HTTPS can expose the application to attacks such as [BREACH](https://learn.microsoft.com/aspnet/core/performance/response-compression#compression-with-secure-protocol). Enable this feature only if you understand and accept that risk for your dynamically generated, secured responses.
+
+## Video
+
+This video makes responses smaller with Gzip and Brotli.
+
+<!-- video:response-compression -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/EpXCkmH2K2E" title="Response Compression: Smaller Responses With Gzip and Brotli" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

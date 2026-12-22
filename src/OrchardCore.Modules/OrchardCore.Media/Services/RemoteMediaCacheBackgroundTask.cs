@@ -4,14 +4,17 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Media.Core;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Media.Services;
 
-[BackgroundTask(Title = "Remote Media Cache Cleaner", Schedule = "30 0 * * *", Description = "Remote media cache cleanup.")]
+[BackgroundTask(Schedule = "30 0 * * *", Description = "Remote media cache cleanup.")]
 public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<RemoteMediaCacheBackgroundTask>("Remote Media Cache Cleaner");
+
     private static readonly EnumerationOptions s_enumerationOptions = new() { RecurseSubdirectories = true };
 
     private readonly IMediaFileStore _mediaFileStore;
@@ -30,7 +33,7 @@ public sealed class RemoteMediaCacheBackgroundTask : IBackgroundTask
         _mediaFileStore = mediaFileStore;
 
         _cachePath = Path.Combine(
-            webHostEnvironment.WebRootPath,
+            webHostEnvironment.GetWebRootPathOrDefault(),
             shellSettings.Name,
             DefaultMediaFileStoreCacheFileProvider.AssetsCachePath);
 

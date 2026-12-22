@@ -6,6 +6,7 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Routes SignalR messages across application nodes through a tenant-qualified Redis backplane.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/settings/developer-tools/",
     Category = "Infrastructure"
 )]
 

@@ -16,7 +16,7 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 |-----------------|---------|---------------------------------------------------------------------------------------------------------------------------------------|
 | `name`          | string  | The unique internal name of the recipe. Used for identifying the recipe in code, including when executing it from other recipes.      |
 | `displayName`   | string  | The friendly name shown in the admin UI or during setup.                                                                              |
-| `description`   | string  | A short description of what the recipe does. Displayed in the admin and setup UIs.                                                    |
+| `description`   | string  | A short description of what the recipe does, in one or two sentences. Displayed in the admin and setup UIs.                           |
 | `author`        | string  | The name of the recipe creator or organization.                                                                                       |
 | `website`       | string  | URL to the website or documentation for the recipe.                                                                                   |
 | `version`       | string  | Semantic version (e.g., `1.0.0`) representing the recipe version.                                                                     |
@@ -24,6 +24,19 @@ A recipe is a `.recipe.json` file placed in a Recipes folder within your module 
 | `tags`          | array   | Keywords for categorizing the recipe in the UI (e.g., `["blog", "theme"]`).                                                           |
 | `variables`     | object  | Key-value pairs to define reusable values throughout the recipe.                                                                      |
 | `steps`         | array   | An ordered list of step objects that define the actions the recipe will perform. Each step has a `name` and step-specific parameters. |
+
+Keep the description short, a sentence or two saying what the recipe does: the admin shows it in the list of recipes. Describe what a user must do before or after running the recipe, such as the values to replace or the recipes to run first, on the documentation page of its module. A note for the maintainers of a recipe, such as why its steps are in a given order, can be a `//` comment, which recipe files accept:
+
+```json
+{
+  "name": "MediaApiStandalone",
+  "displayName": "Media API — Standalone external app",
+  // Re-declares the 'media_gallery' client with the callback addresses of the app added.
+  "description": "Lets the media gallery run as a standalone application on its own origin.",
+  "issetuprecipe": false,
+  "steps": []
+}
+```
 
 ### Example:
 
@@ -73,15 +86,17 @@ Environment variables are only available through `configuration` when they are p
 
 ---
 
+## Unknown steps
+
+Each step is offered to every recipe step handler. A handler processes the steps it targets and ignores the others. When no handler processes a step, the step is skipped and the recipe continues. The recipe still succeeds, and a warning is written to the log naming the step and the recipe. This reports a step name with a typo, and a step whose feature is not enabled.
+
+The warning uses the name of the recipe, or its file name when the recipe has no name or is a deployment import.
+
 ## Custom Recipes
 
-To create a new recipe step, implement the `IRecipeStepHandler` interface and its `ExecuteAsync` method:
+Extend `NamedRecipeStepHandler` and implement `HandleAsync` to create a recipe step. The base class runs the step when its name matches, ignoring case, and marks the step handled.
 
-```csharp
-public async Task ExecuteAsync(RecipeExecutionContext context)
-```
-
-Alternatively, you can extend `NamedRecipeStepHandler` and implement the required abstract method, providing additional functionality for named steps.
+A step can also be created by implementing `IRecipeStepHandler` and `ExecuteAsync` directly. Set `RecipeExecutionContext.IsHandled` to `true` when the step name is one this handler processes, so a step it does not target can be reported as skipped.
 
 ## Built-in Recipe Steps
 
@@ -102,6 +117,8 @@ Enables or disables features (modules/themes).
 !!! warning
     If you want to use your own theme (e.g., `YourTheme`), make sure to enable its feature; otherwise, the theme layout will not work after the recipe is executed.
 
+An id that is not an installed feature is skipped. The recipe still succeeds, and a warning is written to the log naming the feature and the recipe. The name in the warning is the recipe's name, or the recipe file name when the recipe has none. A feature that is installed but not available on the tenant, such as a feature limited to the default tenant, is skipped without a warning.
+
 ---
 
 ### `themes`
@@ -115,6 +132,8 @@ Sets the active frontend and admin themes.
   "site": "MyCustomTheme"
 }
 ```
+
+A value that is not an installed theme is not saved, and the current theme is left as it is. The recipe still succeeds, and a warning is written to the log naming the theme and the recipe.
 
 ---
 
@@ -583,3 +602,18 @@ Second migration adds another image:
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/A13Li0CblK8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/2c5pbXuJJb0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up and updates sites from a recipe file.
+
+<!-- video:recipes-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/nBSha86Fk8c" title="Recipes: Set Up and Update Sites From a File" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe with its steps, variables and content.
+
+<!-- video:recipes-write -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hVMj_NCehak" title="Write a Recipe: Steps, Variables and Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a recipe step.
+
+<!-- video:recipe-step-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7s9VnL0rDbI" title="Write a Recipe Step" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

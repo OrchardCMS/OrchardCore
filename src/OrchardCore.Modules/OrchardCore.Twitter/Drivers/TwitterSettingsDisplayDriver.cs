@@ -52,7 +52,7 @@ public sealed class TwitterSettingsDisplayDriver : SiteDisplayDriver<TwitterSett
             model.ConsumerSecret = SecretInputViewModel.Create(settings.ConsumerSecret, settings.ConsumerSecretSecretName);
             model.AccessToken = settings.AccessToken;
             model.AccessTokenSecret = SecretInputViewModel.Create(settings.AccessTokenSecret, settings.AccessTokenSecretSecretName);
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(TwitterLocalizationSources.ApiCredentials, "10"))
         .OnGroup(SettingsGroupId);
     }
 

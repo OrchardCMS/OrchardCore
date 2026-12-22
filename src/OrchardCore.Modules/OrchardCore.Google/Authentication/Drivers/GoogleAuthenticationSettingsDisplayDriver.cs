@@ -54,7 +54,7 @@ public sealed class GoogleAuthenticationSettingsDisplayDriver : SiteDisplayDrive
                 model.CallbackPath = settings.CallbackPath.Value;
             }
             model.SaveTokens = settings.SaveTokens;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(GoogleLocalizationSources.Application, "10"))
         .OnGroup(SettingsGroupId);
     }
 

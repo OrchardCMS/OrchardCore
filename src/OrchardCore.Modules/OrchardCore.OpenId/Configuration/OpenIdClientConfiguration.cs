@@ -117,6 +117,10 @@ public sealed class OpenIdClientConfiguration :
             PostLogoutRedirectUri = new Uri(settings.SignedOutCallbackPath ?? "signout-callback-oidc", UriKind.RelativeOrAbsolute),
             ProviderName = "OpenIdConnect",
             ProviderDisplayName = settings.DisplayName,
+
+            // Note: OpenIddict sends a pushed authorization request when the server exposes a PAR endpoint, unless
+            // it is disabled here. The "Require" behavior is enforced by OpenIdChallengeEventHandler.
+            DisablePushedAuthorizationRequests = settings.PushedAuthorizationBehavior is OpenIdPushedAuthorizationBehavior.Disable,
             Properties =
             {
                 [nameof(OpenIdClientSettings)] = settings,

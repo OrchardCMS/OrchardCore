@@ -24,6 +24,13 @@ public class OpenIdClientSettings
     public string ResponseType { get; set; }
     public string ResponseMode { get; set; }
     public bool StoreExternalTokens { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether a pushed authorization request (PAR) is sent to the identity provider.
+    /// Defaults to <see cref="OpenIdPushedAuthorizationBehavior.UseIfAvailable"/>.
+    /// </summary>
+    public OpenIdPushedAuthorizationBehavior PushedAuthorizationBehavior { get; set; } = OpenIdPushedAuthorizationBehavior.UseIfAvailable;
+
     public ParameterSetting[] Parameters { get; set; } = [];
 }
 

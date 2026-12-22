@@ -86,7 +86,7 @@ public sealed class TwilioSecretMigrationDisplayDriver : DisplayDriver<SecretMig
                 _dataProtectionProvider.CreateProtector(TwilioSmsProvider.ProtectorName),
                 settings.AuthToken,
                 model.SecretName,
-                S["Twilio: Auth token"],
+                S["Twilio: auth token"],
                 async secretName =>
                 {
                     settings.AuthTokenSecretName = secretName;

@@ -58,10 +58,17 @@ public static class PathExtensions
     }
 
     /// <summary>
-    /// Resolves relative segments in a path.
+    /// Resolves relative segments in a path. An empty path is returned unchanged.
     /// </summary>
     public static string ResolvePath(string path)
     {
+        ArgumentNullException.ThrowIfNull(path);
+        
+        if (path.Length == 0)
+        {
+            return path;
+        }
+
         var isWindows = OperatingSystem.IsWindows();
         
         // Normalize paths on Windows.
@@ -129,17 +136,18 @@ public static class PathExtensions
         }
 
         var builder = new StringBuilder();
-        foreach (var segment in pathSegments)
+        for (var i = 0; i < pathSegments.Count; i++)
         {
-            builder.Append(Path.DirectorySeparatorChar);
-            
-            // On Windows, prevent malformed/malicious paths, by removing everything before a directory path segment
-            // such as "C:" even if it's in the middle of the path.
-            if (isWindows && segment.Value?.Contains(':') == true)
+            var segment = pathSegments[i];
+
+            // On Windows, a first segment such as "C:" is the root of the path, which isn't preceded by a separator.
+            // A segment containing ':' anywhere else is kept in place, rather than rebasing the path onto another
+            // drive (e.g. "foo/D:/x" would otherwise resolve to "D:\x"), so that IsOutsideOfBasePath() rejects it.
+            if (i > 0 || !isWindows || segment.Value?.Contains(':') != true)
             {
-                builder.Clear();
+                builder.Append(Path.DirectorySeparatorChar);
             }
-            
+
             builder.Append(segment.Buffer, segment.Offset, segment.Length);
         }
 
@@ -159,9 +167,40 @@ public static class PathExtensions
     /// Returns <see langword="true"/> if the <paramref name="path"/> is outside of <paramref name="basePath"/>. If the
     /// <paramref name="path"/> is relative, it's first combined with the <paramref name="basePath"/>.
     /// </summary>
+    /// <remarks>
+    /// A path on another root than <paramref name="basePath"/>, e.g. another drive, is outside of it. On Windows, a
+    /// path containing ':' below <paramref name="basePath"/>, which would name a drive or an alternate data stream, is
+    /// also considered to be outside of it.
+    /// </remarks>
     public static bool IsOutsideOfBasePath(string basePath, string path)
     {
         var absolutePath = Path.IsPathFullyQualified(path) ? path : ResolvePath(Combine(basePath, path));
-        return Path.GetRelativePath(basePath, absolutePath).StartsWith(ParentDirectoryToken);
+        var relativePath = Path.GetRelativePath(basePath, absolutePath);
+
+        // Path.GetRelativePath() returns the path unchanged when its root differs from the base path's.
+        if (Path.IsPathRooted(relativePath) || !HaveSameRoot(basePath, absolutePath))
+        {
+            return true;
+        }
+
+        if (OperatingSystem.IsWindows() && relativePath.Contains(':'))
+        {
+            return true;
+        }
+
+        // Only a ".." segment leaves the base path: a name like "..hidden.jpg" is inside of it.
+        return relativePath == ParentDirectoryToken ||
+            (relativePath.StartsWith(ParentDirectoryToken, StringComparison.Ordinal) &&
+            Array.IndexOf(PathSeparators, relativePath[ParentDirectoryToken.Length]) >= 0);
+    }
+
+    private static bool HaveSameRoot(string basePath, string path)
+    {
+        var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+
+        return string.Equals(
+            Path.GetPathRoot(Path.GetFullPath(basePath)),
+            Path.GetPathRoot(Path.GetFullPath(path)),
+            comparison);
     }
 }

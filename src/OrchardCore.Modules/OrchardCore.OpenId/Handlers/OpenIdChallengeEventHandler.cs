@@ -15,9 +15,23 @@ internal sealed class OpenIdChallengeEventHandler : IOpenIddictClientHandler<Pro
 
     public ValueTask HandleAsync(ProcessChallengeContext context)
     {
-        // If the client registration is managed by Orchard, attach the custom parameters set by the user.
-        if (context.Registration.Properties.TryGetValue(nameof(OpenIdClientSettings), out var value) &&
-            value is OpenIdClientSettings settings && settings.Parameters is { Length: > 0 } parameters)
+        // The settings are only attached to the client registration managed by Orchard.
+        if (!context.Registration.Properties.TryGetValue(nameof(OpenIdClientSettings), out var value) ||
+            value is not OpenIdClientSettings settings)
+        {
+            return default;
+        }
+
+        // OpenIddict sends a regular authorization request when the server doesn't expose a
+        // PAR endpoint, so the challenge must be rejected here when the settings require one.
+        if (settings.PushedAuthorizationBehavior is OpenIdPushedAuthorizationBehavior.Require &&
+            context.Configuration.PushedAuthorizationEndpoint is null)
+        {
+            throw new InvalidOperationException("Pushed authorization is required by the OpenID client settings, but the identity provider doesn't advertise a pushed authorization endpoint.");
+        }
+
+        // Attach the custom parameters set by the user.
+        if (settings.Parameters is { Length: > 0 } parameters)
         {
             foreach (var parameter in parameters)
             {
