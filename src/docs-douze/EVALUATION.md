@@ -169,6 +169,10 @@ A low-risk way to find out is to use Douze for a smaller site first and compare 
 
 ## Try it
 
+Both sites have the same addresses, such as `/en/latest/`, `/en/latest/reference/modules/Resources/` and `/en/stable/`. Run each block from the root of the repository.
+
+Douze, at `http://localhost:3065/en/latest/`:
+
 ```powershell
 cd src/docs-douze
 dotnet tool restore
@@ -177,5 +181,16 @@ dotnet douze serve --port 3065
 ```
 
 `prepare.mjs` needs Node, but no npm packages. It reads the menu, versions and redirects of `src/docs-site`.
+
+Docusaurus with every version, at `http://localhost:3066/en/latest/`:
+
+```powershell
+cd src/docs-site
+npm ci
+npm run build
+npm run serve -- --port 3066 --no-open
+```
+
+To edit the current docs with live reload instead, replace the last two commands with `npm start -- --port 3066`.
 
 One docs mistake turned up on the way: the last table of `reference/modules/AutoSetup` has three columns but two in its separator row, so Docusaurus shows it as text in every version. Douze renders it.
