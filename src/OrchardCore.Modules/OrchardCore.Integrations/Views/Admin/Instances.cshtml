@@ -1,7 +1,7 @@
 @model IntegrationInstancesViewModel
 
 <zone Name="Title">
-    <breadcrumb name="IntegrationsInstances" title="@T["{0} Instances", Model.Provider.DisplayName]">
+    <breadcrumb name="IntegrationsInstances" title="@T["{0} instances", Model.Provider.DisplayName]">
         <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
     </breadcrumb>
 </zone>
@@ -24,7 +24,7 @@
                 @if (Model.Provider.AllowMultipleInstances)
                 {
                     <div class="col-auto">
-                        <a class="btn btn-secondary create" role="button" asp-action="Create" asp-route-providerName="@Model.Provider.Name">@T["Add Instance"]</a>
+                        <a class="btn btn-secondary create" role="button" asp-action="Create" asp-route-providerName="@Model.Provider.Name">@T["Add instance"]</a>
                     </div>
                 }
             </div>
@@ -39,7 +39,7 @@
     @* The integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
     <admin-list name="IntegrationInstances" context="Model.List"
                 bulk-actions="Model.Options.BulkActions"
-                empty-message="@T["<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add Instance</strong> to configure one."]">
+                empty-message="@T["<strong>Nothing here!</strong> This provider has no integration at the moment. Use <strong>Add instance</strong> to configure one."]">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             <admin-list-column type="Select" />

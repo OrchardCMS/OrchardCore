@@ -1,11 +1,11 @@
 @model IntegrationEditViewModel
 
 <zone Name="Title">
-    <breadcrumb name="IntegrationsCreate" title="@(Model.Provider.AllowMultipleInstances ? T["Add {0} Instance", Model.DisplayName] : T["Configure {0}", Model.DisplayName])">
+    <breadcrumb name="IntegrationsCreate" title="@(Model.Provider.AllowMultipleInstances ? T["Add {0} instance", Model.DisplayName] : T["Configure {0}", Model.DisplayName])">
         <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
         @if (Model.Provider.AllowMultipleInstances)
         {
-            <breadcrumb-item id="IntegrationsInstances" action="Instances" controller="Admin" area="OrchardCore.Integrations" route-providerName="@Model.Provider.Name" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["{0} Instances", Model.Provider.DisplayName]</breadcrumb-item>
+            <breadcrumb-item id="IntegrationsInstances" action="Instances" controller="Admin" area="OrchardCore.Integrations" route-providerName="@Model.Provider.Name" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["{0} instances", Model.Provider.DisplayName]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>

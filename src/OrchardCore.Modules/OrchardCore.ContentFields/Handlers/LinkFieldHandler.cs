@@ -61,13 +61,13 @@ public class LinkFieldHandler : ContentFieldHandler<LinkField>
         // Validate Url
         if (settings.Required && string.IsNullOrWhiteSpace(field.Url))
         {
-            context.Fail(S["The url is required for {0}.", context.ContentPartFieldDefinition.DisplayName()], nameof(field.Url));
+            context.Fail(S["The URL is required for {0}.", context.ContentPartFieldDefinition.DisplayName()], nameof(field.Url));
         }
         else if (!string.IsNullOrWhiteSpace(field.Url))
         {
             if (!Uri.IsWellFormedUriString(urlToValidate, UriKind.RelativeOrAbsolute))
             {
-                context.Fail(S["{0} is an invalid url.", field.Url], nameof(field.Url));
+                context.Fail(S["{0} is an invalid URL.", field.Url], nameof(field.Url));
             }
             else
             {
@@ -75,7 +75,7 @@ public class LinkFieldHandler : ContentFieldHandler<LinkField>
 
                 if (!string.Equals(link, _htmlSanitizerService.Sanitize(link), StringComparison.OrdinalIgnoreCase))
                 {
-                    context.Fail(S["{0} is an invalid url.", field.Url], nameof(field.Url));
+                    context.Fail(S["{0} is an invalid URL.", field.Url], nameof(field.Url));
                 }
             }
         }

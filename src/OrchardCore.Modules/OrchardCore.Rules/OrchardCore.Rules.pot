@@ -83,7 +83,7 @@ msgstr ""
 #. Card name.
 #: RulesLocalizationSources.cs
 msgctxt "OrchardCore.Rules.RulesLocalizationSources"
-msgid "Javascript"
+msgid "JavaScript"
 msgstr ""
 
 #. Card name.
@@ -95,7 +95,7 @@ msgstr ""
 #. Card name.
 #: RulesLocalizationSources.cs
 msgctxt "OrchardCore.Rules.RulesLocalizationSources"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Services/ConditionOperatorConfigureOptions.cs
@@ -150,7 +150,7 @@ msgstr ""
 
 #: Views/ConditionsModal.cshtml
 msgctxt "OrchardCore.Rules.Views.ConditionsModal"
-msgid "Available Rules"
+msgid "Available rules"
 msgstr ""
 
 #: Views/ConditionsModal.cshtml
@@ -280,7 +280,7 @@ msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.CultureCondition.Fields.Thumbnail"
-msgid "A culture condition evaluates the current ui culture against a value."
+msgid "A culture condition evaluates the current UI culture against a value."
 msgstr ""
 
 #: Views/Items/CultureCondition.Fields.Thumbnail.cshtml
@@ -370,17 +370,17 @@ msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Summary"
-msgid "Javascript condition"
+msgid "JavaScript condition"
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "A script condition written in javascript."
+msgid "A script condition written in JavaScript."
 msgstr ""
 
 #: Views/Items/JavascriptCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.JavascriptCondition.Fields.Thumbnail"
-msgid "Javascript condition"
+msgid "JavaScript condition"
 msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Edit.cshtml
@@ -410,7 +410,7 @@ msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.RoleCondition.Fields.Thumbnail"
-msgid "A role condition evaluates the current users roles against a value."
+msgid "A role condition evaluates the current user's roles against a value."
 msgstr ""
 
 #: Views/Items/RoleCondition.Fields.Thumbnail.cshtml
@@ -440,17 +440,17 @@ msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Summary.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Summary"
-msgid "Url"
+msgid "URL"
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "A url condition evaluates the current url against a value."
+msgid "A URL condition evaluates the current URL against a value."
 msgstr ""
 
 #: Views/Items/UrlCondition.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Rules.Views.Items.UrlCondition.Fields.Thumbnail"
-msgid "Url condition"
+msgid "URL condition"
 msgstr ""
 
 #: Views/Rule.Summary.cshtml

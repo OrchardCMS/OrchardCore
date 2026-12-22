@@ -33,20 +33,20 @@ public sealed class UrlRedirectRuleHandler : RewriteRuleHandlerBase
 
         if (string.IsNullOrWhiteSpace(metadata.Pattern))
         {
-            context.Result.Fail(new ValidationResult(S["The Match URL Pattern is required."], [nameof(UrlRedirectSourceMetadata.Pattern)]));
+            context.Result.Fail(new ValidationResult(S["The match URL pattern is required."], [nameof(UrlRedirectSourceMetadata.Pattern)]));
         }
         else if (!PatternHelper.IsValidMatchPattern(metadata.Pattern))
         {
-            context.Result.Fail(new ValidationResult(S["A valid Match URL Pattern is required."], [nameof(UrlRedirectSourceMetadata.Pattern)]));
+            context.Result.Fail(new ValidationResult(S["A valid match URL pattern is required."], [nameof(UrlRedirectSourceMetadata.Pattern)]));
         }
 
         if (string.IsNullOrWhiteSpace(metadata.SubstitutionPattern))
         {
-            context.Result.Fail(new ValidationResult(S["The Substitution URL Pattern is required."], [nameof(UrlRedirectSourceMetadata.SubstitutionPattern)]));
+            context.Result.Fail(new ValidationResult(S["The substitution URL pattern is required."], [nameof(UrlRedirectSourceMetadata.SubstitutionPattern)]));
         }
         else if (!PatternHelper.IsValidSubstitutionPattern(metadata.SubstitutionPattern))
         {
-            context.Result.Fail(new ValidationResult(S["A valid Substitution URL Pattern is required."], [nameof(UrlRedirectSourceMetadata.SubstitutionPattern)]));
+            context.Result.Fail(new ValidationResult(S["A valid substitution URL pattern is required."], [nameof(UrlRedirectSourceMetadata.SubstitutionPattern)]));
         }
 
         return Task.CompletedTask;

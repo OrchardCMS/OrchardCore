@@ -14,6 +14,10 @@ internal static class SeoLocalizationSources
     public static readonly LocalizationSource Rules = LocalizationSource.Create("Rules", typeof(SeoLocalizationSources),
         note: "Card name.");
 
+    /// <summary>The "Preview" card name, of the generated robots.txt file.</summary>
+    public static readonly LocalizationSource Preview = LocalizationSource.Create("Preview", typeof(SeoLocalizationSources),
+        note: "Card name, of the preview of the robots.txt file that the site serves.");
+
     /// <summary>The "Open Graph" card name.</summary>
     public static readonly LocalizationSource OpenGraph = LocalizationSource.Create("Open Graph", typeof(SeoLocalizationSources),
         note: "Card name, of the Open Graph protocol meta tags.");
@@ -22,7 +26,7 @@ internal static class SeoLocalizationSources
     public static readonly LocalizationSource Twitter = LocalizationSource.Create("Twitter", typeof(SeoLocalizationSources),
         note: "Card name, of the Twitter card meta tags.");
 
-    /// <summary>The "Google Schema" card name.</summary>
-    public static readonly LocalizationSource GoogleSchema = LocalizationSource.Create("Google Schema", typeof(SeoLocalizationSources),
+    /// <summary>The "Google schema" card name.</summary>
+    public static readonly LocalizationSource GoogleSchema = LocalizationSource.Create("Google schema", typeof(SeoLocalizationSources),
         note: "Card name, of the structured data for Google.");
 }

@@ -5,7 +5,7 @@
         <breadcrumb-item id="Integrations" action="Index" controller="Admin" area="OrchardCore.Integrations" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["Integrations"]</breadcrumb-item>
         @if (Model.HasInstances && Model.Provider is not null)
         {
-            <breadcrumb-item id="IntegrationsInstances" action="Instances" controller="Admin" area="OrchardCore.Integrations" route-providerName="@Model.Provider.Name" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["{0} Instances", Model.Provider.DisplayName]</breadcrumb-item>
+            <breadcrumb-item id="IntegrationsInstances" action="Instances" controller="Admin" area="OrchardCore.Integrations" route-providerName="@Model.Provider.Name" permission="@IntegrationPermissions.ManageIntegrations.Name">@T["{0} instances", Model.Provider.DisplayName]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>

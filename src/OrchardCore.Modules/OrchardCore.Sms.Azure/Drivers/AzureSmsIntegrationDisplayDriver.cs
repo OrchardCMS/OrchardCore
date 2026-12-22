@@ -48,7 +48,7 @@ internal sealed class AzureSmsIntegrationDisplayDriver : IntegrationProviderDisp
 
         if (string.IsNullOrEmpty(model.PhoneNumber))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.PhoneNumber), S["The phone number is a required."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.PhoneNumber), S["The phone number is required."]);
         }
         else if (!_phoneFormatValidator.IsValid(model.PhoneNumber))
         {

@@ -7,19 +7,19 @@ public class Permissions : IPermissionProvider
 {
     public static readonly Permission ViewUserAuditTrailEvents = new(
         nameof(ViewUserAuditTrailEvents),
-        LocalizationSource.Create<Permissions>("View Audit Trail events about users"),
+        LocalizationSource.Create<Permissions>("View audit trail events about users"),
         [],
         isSecurityCritical: true);
 
     public static readonly Permission ViewOwnUserAuditTrailEvents = new(
         nameof(ViewOwnUserAuditTrailEvents),
-        LocalizationSource.Create<Permissions>("View Audit Trail events about own user"),
+        LocalizationSource.Create<Permissions>("View audit trail events about own user"),
         [ViewUserAuditTrailEvents],
         isSecurityCritical: true);
 
     public static readonly Permission ManageUserAuditTrailSettings = new(
         nameof(ManageUserAuditTrailSettings),
-        LocalizationSource.Create<Permissions>("Manage Audit Trail settings for user events"),
+        LocalizationSource.Create<Permissions>("Manage audit trail settings for user events"),
         [],
         isSecurityCritical: true);
 

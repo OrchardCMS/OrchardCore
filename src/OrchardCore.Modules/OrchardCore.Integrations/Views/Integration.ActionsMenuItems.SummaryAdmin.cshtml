@@ -14,7 +14,7 @@
        asp-route-returnUrl="@returnUrl"
        asp-route-type="@type.Name"
        class="dropdown-item btn-sm"
-       data-url-af="UnsafeUrl">@(Model.Provider.Types.Count == 1 ? T["Set as Default"] : T["Set as Default for {0}", type.DisplayName?.Value ?? type.Name])</a>
+       data-url-af="UnsafeUrl">@(Model.Provider.Types.Count == 1 ? T["Set as default"] : T["Set as default for {0}", type.DisplayName?.Value ?? type.Name])</a>
 }
 
 @* The integrations defined in the configuration of the tenant can't be changed from the admin. *@
@@ -28,7 +28,7 @@
            asp-route-id="@Model.Integration.Id"
            asp-route-returnUrl="@returnUrl"
            class="dropdown-item btn-sm"
-           data-title="@T["Disable Integration"]"
+           data-title="@T["Disable integration"]"
            data-message="@(Model.IsDefault ? T["This integration is the default one of its type: another integration of the type is used instead until it's enabled again. Continue?"] : T["The integration will no longer be used until it's enabled again. Continue?"])"
            data-ok-text="@T["Yes"]"
            data-cancel-text="@T["No"]"

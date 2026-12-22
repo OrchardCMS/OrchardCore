@@ -91,7 +91,7 @@ public class ContentTypesAdminNodeNavigationBuilder : IAdminNodeNavigationBuilde
 
         foreach (var contentTypeDefinition in contentTypeDefinitions)
         {
-            if (!node.ShowAll && !node.ContentTypes.Any(entry => string.Equals(contentTypeDefinition.Name, entry.ContentTypeName, StringComparison.OrdinalIgnoreCase)))
+            if (!node.IncludesContentType(contentTypeDefinition))
             {
                 continue;
             }

@@ -30,7 +30,7 @@ internal static class WidgetAutorouteAlternatesFactory
             $"Widget__Slug__{encodedSlug}",
 
             // Widget_[DisplayType]__Slug__[Slug] e.g. Widget-Slug-example.Summary, Widget-Slug-blog-my-post.Summary
-            $"Widget_{key.DisplayType}__Slug__{encodedSlug}"
+            $"Widget_{key.DisplayType}__Slug__{encodedSlug}",
         ];
     }
 

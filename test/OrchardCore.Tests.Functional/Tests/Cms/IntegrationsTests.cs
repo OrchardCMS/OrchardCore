@@ -53,7 +53,7 @@ public sealed class IntegrationsTests : CmsTestBase, IClassFixture<CmsSetupFixtu
         await _page.EnableFeatureAsync(Tenant.Prefix, "OrchardCore.Email");
 
         var dialog = await _page.OpenConfigureIntegrationsDialogAsync(Tenant.Prefix);
-        await Assertions.Expect(dialog.Locator(".modal-title")).ToHaveTextAsync("Configure Integrations");
+        await Assertions.Expect(dialog.Locator(".modal-title")).ToHaveTextAsync("Configure integrations");
         await Assertions.Expect(dialog.ProviderCard("OrchardCore.Email.Smtp").Locator("[data-provider-enabled='false']")).ToHaveCountAsync(1);
 
         // Opening the editor doesn't enable the provider.

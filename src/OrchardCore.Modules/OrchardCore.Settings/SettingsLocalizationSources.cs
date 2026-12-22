@@ -10,12 +10,9 @@ namespace OrchardCore.Settings;
 /// </remarks>
 internal static class SettingsLocalizationSources
 {
-    /// <summary>Gets the "Site Settings" text.</summary>
-    public static readonly LocalizationSource SiteSettings = LocalizationSource.Create("Site Settings", typeof(SettingsLocalizationSources));
+    /// <summary>Gets the "Site settings" text.</summary>
+    public static readonly LocalizationSource SiteSettings = LocalizationSource.Create("Site settings", typeof(SettingsLocalizationSources));
 
-    /// <summary>The "Site settings" card name.</summary>
-    public static readonly LocalizationSource SiteSettingsCard = LocalizationSource.Create("Site settings", typeof(SettingsLocalizationSources),
-        note: "Card name.");
 
     /// <summary>The "Shapes" card name.</summary>
     public static readonly LocalizationSource Shapes = LocalizationSource.Create("Shapes", typeof(SettingsLocalizationSources),

@@ -6,7 +6,7 @@ using OrchardCore.Sms.Controllers;
 namespace OrchardCore.Sms;
 
 /// <summary>
-/// Adds the SMS Test page. The SMS integrations, and the default one, are managed from Tools > Integrations.
+/// Adds the SMS test page. The SMS integrations, and the default one, are managed from Tools > Integrations.
 /// </summary>
 public sealed class AdminMenu : AdminNavigationProvider
 {
@@ -22,7 +22,7 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(S["Tools"], tools => tools
                 .Add(S["Testing"], S["Testing"].PrefixPosition(), testing => testing
-                    .Add(S["SMS Test"], S["SMS Test"].PrefixPosition(), sms => sms
+                    .Add(S["SMS test"], S["SMS test"].PrefixPosition(), sms => sms
                         .AddClass("smstest")
                         .Id("smstest")
                         .Action(nameof(AdminController.Test), typeof(AdminController).ControllerName(), "OrchardCore.Sms")

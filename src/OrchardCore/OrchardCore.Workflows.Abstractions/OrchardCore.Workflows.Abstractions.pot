@@ -114,6 +114,41 @@ msgstr ""
 
 #: Helpers/WorkflowValueMembers.cs
 msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the activity that faulted."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the content item."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the instance that faulted."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the user who owns it."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the user."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of the version of the content item."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
+msgid "The ID of this version of the content item."
+msgstr ""
+
+#: Helpers/WorkflowValueMembers.cs
+msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
 msgid "The body of the response."
 msgstr ""
 
@@ -155,41 +190,6 @@ msgstr ""
 #: Helpers/WorkflowValueMembers.cs
 msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
 msgid "The headers of the response, by name."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the activity that faulted."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the content item."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the instance that faulted."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the user who owns it."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the user."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of the version of the content item."
-msgstr ""
-
-#: Helpers/WorkflowValueMembers.cs
-msgctxt "OrchardCore.Workflows.Helpers.WorkflowValueMembers"
-msgid "The id of this version of the content item."
 msgstr ""
 
 #: Helpers/WorkflowValueMembers.cs

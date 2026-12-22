@@ -44,7 +44,7 @@ public abstract class OperatorNode : Node
             ">=" => Expression.GreaterThanOrEqual(context.Member, constant),
             "<" => Expression.LessThan(context.Member, constant),
             "<=" => Expression.LessThanOrEqual(context.Member, constant),
-            _ => null
+            _ => null,
         };
     }
 }

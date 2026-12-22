@@ -8,7 +8,7 @@ msgstr ""
 
 #: ReCaptchaPermissions.cs
 msgctxt "OrchardCore.ReCaptcha.ReCaptchaPermissions"
-msgid "Manage ReCaptcha Settings"
+msgid "Manage ReCaptcha settings"
 msgstr ""
 
 #: Services/ReCaptchaService.cs

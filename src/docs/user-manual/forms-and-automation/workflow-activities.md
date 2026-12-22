@@ -24,13 +24,13 @@ This page lists every activity of the workflow designer. The **Activities** list
 | Activity | What it does |
 | --- | --- |
 | **Catch Workflow Fault Event** | Starts when another workflow faults, to notify someone or log it. |
-| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON Expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
+| **Timer Event** | Starts (or resumes) on a schedule written as a **CRON expression**, such as `0 7 * * 1` for every Monday at 7:00. The schedule is in UTC unless you check **Use site time zone**. The timer is checked once a minute. Needs **Timer Workflows Activities**. |
 
 ## Content
 
 | Activity | What it does |
 | --- | --- |
-| **Content Created Event**, **Content Updated Event**, **Content Save Draft Event**, **Content Published Event**, **Content Unpublished Event**, **Content Versioned Event**, **Content Deleted Event** | Start when a content item is created, updated, saved as a draft, published, unpublished, versioned or deleted. **Content Types** limits them to some types; empty means every type. |
+| **Content Created Event**, **Content Updated Event**, **Content Save Draft Event**, **Content Published Event**, **Content Unpublished Event**, **Content Versioned Event**, **Content Deleted Event** | Start when a content item is created, updated, saved as a draft, published, unpublished, versioned or deleted. **Content types** limits them to some types; empty means every type. |
 | **Create Content Task**, **Retrieve Content Task**, **Update Content Task**, **Publish Content Task**, **Unpublish Content Task**, **Delete Content Task** | Create, load, change, publish, unpublish or delete a content item. |
 | **User Task Event** | Pauses the workflow until someone clicks a button on the content item's editor. You list the **Actions** (such as `Approve, Reject`), and optionally the **Roles** allowed to use them; each action becomes an outcome and a button such as **Approve and Save**. |
 
@@ -42,9 +42,9 @@ This page lists every activity of the workflow designer. The **Activities** list
 | **Fork Task** | Splits the workflow into parallel branches, one outcome per name in **Forks**. |
 | **Join Task** | Joins branches back together, waiting for all of them (**WaitAll**) or the first one (**WaitAny**); outcome **Joined**. |
 | **For Each Task** | Repeats the **Iterate** outcome for each item of a list, then **Done**. |
-| **For Loop Task** | Repeats **Iterate** from a start value to an end value, then **Done**. |
+| **For Loop Task** | Repeats **Iterate** from **From** to **To** by **Step**, storing each value in **Looping variable**, then **Done**; includes **To** while **Include end value** is checked (checked by default), or stops before **To** when cleared. |
 | **While Loop Task** | Repeats **Iterate** while a condition is true, then **Done**. |
-| **Script Task** | Runs a JavaScript **Script** that picks one of its **Available Outcomes**. |
+| **Script Task** | Runs a JavaScript **Script** that picks one of its **Available outcomes**. |
 | **Liquid Task** | Evaluates a Liquid template and keeps the result as the last result. |
 
 ## Data
@@ -60,19 +60,19 @@ Most need **HTTP Workflows Activities**.
 
 | Activity | What it does |
 | --- | --- |
-| **Http Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP Method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token Life Span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form Location Key**. Anyone who has the URL can start the workflow, so keep it private. |
-| **Http Request Filter Event** | Runs when a request of the site matches its **HTTP Method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
+| **HTTP Request Event** | Starts when someone calls its secret **URL**, such as a form or another service (a webhook). Settings: **HTTP method**, **URL** (**Regenerate**, **Copy**), **Validate Antiforgery Token** (keep it checked for forms, uncheck it for other services), **Token life span** (days the URL works, 0 for ever; click **Regenerate** after changing it) and **Form location key**. Anyone who has the URL can start the workflow, so keep it private. |
+| **HTTP Request Filter Event** | Runs when a request of the site matches its **HTTP method**, **Controller**, **Action** and **Area** (technical names your developer can give you), before the page runs; outcome **Matched**. |
 | **Signal Event** | Resumes a waiting workflow when a signal with its **Name** is triggered, for example from a link the workflow emailed (made with the Liquid `signal_url` filter). |
-| **Http Request Task** | Calls a URL on another server, such as a web API. |
-| **Http Response Task** | Writes the response sent back to the caller. |
-| **Http Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
-| **Http Redirect To Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
+| **HTTP Request Task** | Calls a URL on another server, such as a web API. |
+| **HTTP Response Task** | Writes the response sent back to the caller. |
+| **HTTP Redirect Task** | Sends the visitor to another page (**Location**); check **Permanent** for a 301 redirect. |
+| **HTTP Redirect to Form Location Task** | Sends the visitor back to the page of the form they sent. Provided by **Forms**. |
 
 ## Messaging
 
 | Activity | What it does |
 | --- | --- |
-| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **Html**), **Text Body** and **HTML Body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
+| **Email Task** | Its card on the canvas reads **Send Email**. Sends an email: **From**, **Sender**, **ReplyTo**, **Recipients**, **Cc**, **Bcc**, **Subject**, **Format** (**All**, **Text** or **HTML**), **Text body** and **HTML body**. Outcomes **Done** and **Failed**. Needs **Email**; see [Email](../settings/email.md). |
 | **SMS Task** | Its card on the canvas reads **Send SMS**. Sends a text message. Needs **SMS**; see [SMS](../settings/sms.md). |
 
 ## Meta
@@ -94,13 +94,13 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 
 | Activity | What it does |
 | --- | --- |
-| **Started By Workflow Event** | Starts this workflow when another one runs it with **Execute Workflow Task**. |
+| **Started by Workflow Event** | Starts this workflow when another one runs it with **Execute Workflow Task**. |
 | **Execute Workflow Task** | Runs a workflow marked **Usable as an activity**, passes it inputs and gets its outputs. |
 | **Set Variable Task** | Stores a value in a **Variable**. |
 | **Set Property Task** | Stores a value in a property of the workflow. |
 | **Set Output Task** | Stores a value in the workflow's output. |
 | **Correlate Task** | Ties the instance to a value, such as a content item id, so events about that item resume it. |
-| **Log Task** | Writes a line (**Text**) at a **Log Level** in the site's log. |
+| **Log Task** | Writes a line (**Text**) at a **Log level** in the site's log. |
 
 ## Session
 
@@ -124,13 +124,13 @@ Both are described in [Notifications](notifications.md#send-notifications-from-a
 
 | Activity | What it does |
 | --- | --- |
-| **Notify Task** | Shows a message bar (the kind that confirms a save) to the person whose action ran the workflow, with a **Notification Type** and a **Message**. It doesn't send anything; for that, see [Notifications](notifications.md). |
+| **Notify Task** | Shows a message bar (the kind that confirms a save) to the person whose action ran the workflow, with a **Notification type** and a **Message**. It doesn't send anything; for that, see [Notifications](notifications.md). |
 
 ## User
 
 | Activity | What it does |
 | --- | --- |
-| **User Created Event**, **User Updated Event**, **User Deleted Event**, **User Enabled Event**, **User Disabled Event**, **User Confirmed Event**, **User Loggedin Event**, **User Loggedout Event** | Start when a user account is created, updated, deleted, enabled, disabled, confirms their email, signs in or signs out. |
+| **User Created Event**, **User Updated Event**, **User Deleted Event**, **User Enabled Event**, **User Disabled Event**, **User Confirmed Event**, **User Logged In Event**, **User Logged Out Event** | Start when a user account is created, updated, deleted, enabled, disabled, confirms their email, signs in or signs out. |
 | **Register User Task** | Creates a user account from form fields. Also needs **Email**. |
 | **Validate User Task** | Checks that the current visitor is signed in and has the given roles. |
 | **Assign User Role Task** | Adds a role to a user. |

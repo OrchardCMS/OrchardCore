@@ -10,11 +10,11 @@ namespace OrchardCore.Templates;
 /// </remarks>
 internal static class TemplatesLocalizationSources
 {
-    /// <summary>Gets the "All Admin Templates" text.</summary>
-    public static readonly LocalizationSource AllAdminTemplates = LocalizationSource.Create("All Admin Templates", typeof(TemplatesLocalizationSources));
+    /// <summary>Gets the "All admin templates" text.</summary>
+    public static readonly LocalizationSource AllAdminTemplates = LocalizationSource.Create("All admin templates", typeof(TemplatesLocalizationSources));
 
-    /// <summary>Gets the "All Templates" text.</summary>
-    public static readonly LocalizationSource AllTemplates = LocalizationSource.Create("All Templates", typeof(TemplatesLocalizationSources));
+    /// <summary>Gets the "All templates" text.</summary>
+    public static readonly LocalizationSource AllTemplates = LocalizationSource.Create("All templates", typeof(TemplatesLocalizationSources));
 
     /// <summary>The "Admin templates" card name.</summary>
     public static readonly LocalizationSource AdminTemplates = LocalizationSource.Create("Admin templates", typeof(TemplatesLocalizationSources),

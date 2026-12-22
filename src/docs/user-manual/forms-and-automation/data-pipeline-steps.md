@@ -12,7 +12,7 @@ This page lists every step of the data pipeline designer, by category, with its 
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Data Pipelines → Pipelines**, then the **Steps** toolbox of the designer |
+| **Menu** | **Tools → Data pipelines → Pipelines**, then the **Steps** toolbox of the designer |
 | **Permission** | *Manage data pipelines* |
 | **Feature** | **Data Pipelines** (`OrchardCore.DataPipelines`), **Data Pipelines - FTP** (`OrchardCore.DataPipelines.Ftp`), **Data Pipelines - SFTP** (`OrchardCore.DataPipelines.Sftp`) |
 
@@ -46,7 +46,7 @@ The **Filter rows** and **Add calculated fields** editors list the input fields 
 
 | Step | What it does and its key settings |
 | --- | --- |
-| **Create a file** | Writes the rows to a file. **Format** (required): **CSV (comma separated values) (.csv)**, **Excel workbook (.xlsx)**, **JSON (.json)**, **JSON Lines (.jsonl)**. **File name** without the extension (default `{PipelineName}-{Date:yyyyMMdd-HHmmss}`). **Start with a row of column names**, **Name the columns with the labels of the fields**, **CSV delimiter** (type `tab` for tabs), **Indent the JSON**. For a workbook, connect several steps to the input to write each one to its own worksheet, and name them in **Worksheet names**, one per line. |
+| **Create a file** | Writes the rows to a file. **Format** (required): **CSV (comma-separated values) (.csv)**, **Excel workbook (.xlsx)**, **JSON (.json)**, **JSON Lines (.jsonl)**. **File name** without the extension (default `{PipelineName}-{Date:yyyyMMdd-HHmmss}`). **Start with a row of column names**, **Name the columns with the labels of the fields**, **CSV delimiter** (type `tab` for tabs), **Indent the JSON**. For a workbook, connect several steps to the input to write each one to its own worksheet, and name them in **Worksheet names**, one per line. |
 | **Zip files** | Compresses every file it receives into one archive. **Archive name** without `.zip`. |
 
 ## Destinations
@@ -57,9 +57,9 @@ The **Filter rows** and **Add calculated fields** editors list the input fields 
 | **Share a download link** | Emails users of the site a secure link to download each file. **Recipients** (required, user names or emails of site users, separated by commas), **Days the link works** (required, 1 to 365, default 7), **Maximum downloads** (0 for no limit), **Email subject**, **Message**. The link works only for its recipients, once signed in. See [Shared links](shared-links.md). |
 | **Send by email** | Sends one email with every file attached, through the site's email settings (see [Email](../settings/email.md)). **To** (required), **Cc**, **Bcc** (separated by commas or semicolons), **Subject**, **Body**, **The body is HTML**, **Send the email when there are no files to attach**, **Maximum size (MB)** (default 10; larger attachments fail the step). |
 | **Send to a web API** | Sends each file in its own request. **URL** (required), **Method** (POST or PUT), **Body** (**A form with the file (multipart/form-data)** with its **Form field**, or **The content of the file**), **Headers**, **Authentication** (**None**, **Basic (user name and password)**, **Bearer token**, **API key in a header**), **Timeout (seconds)** (default 100). A response other than 2xx fails the step. |
-| **Upload to an FTP server** | Needs **Data Pipelines - FTP**. **Host** (required), **Port** (21, or 990 for implicit TLS), **Encryption** (**Explicit TLS (FTPES)**, **Implicit TLS (FTPS)**, **None (plain FTP)**), **Validate the certificate of the server**, **User name** (required), **Password**, **Remote folder** (created if missing), **Replace existing files**, **Timeout (seconds)** (default 30). |
-| **Upload to an SFTP server** | Needs **Data Pipelines - SFTP**. **Host** (required), **Port** (default 22), **User name** (required), **Password**, **Private key** and its **Passphrase**, **Host key fingerprint**, **Remote folder** (created if missing), **Replace existing files**, **Timeout (seconds)** (default 30). |
-| **Save content items** | Creates or updates content items of a **Content type** (required) from rows. **Rows**: **Update the item a row matches, or create one**, **Create items; skip the rows that match one**, or **Update the items rows match; reject the others**. **Match on**: **Content item id** or **Display text**, and the field of the rows to compare. **Values** (required): each **Part or field** of the items and the **Field of the rows** that sets it. **Publish the items** (otherwise drafts), **Items per save** (default 100). Rows that can't be saved go to the **Rejected** output with the reason in an **Error** field. The publisher must be allowed to edit, and publish, items of this type. |
+| **Upload to an FTP server** | Needs **Data pipelines - FTP**. **Host** (required), **Port** (21, or 990 for implicit TLS), **Encryption** (**Explicit TLS (FTPES)**, **Implicit TLS (FTPS)**, **None (plain FTP)**), **Validate the certificate of the server**, **User name** (required), **Password**, **Remote folder** (created if missing), **Replace existing files**, **Timeout (seconds)** (default 30). |
+| **Upload to an SFTP server** | Needs **Data pipelines - SFTP**. **Host** (required), **Port** (default 22), **User name** (required), **Password**, **Private key** and its **Passphrase**, **Host key fingerprint**, **Remote folder** (created if missing), **Replace existing files**, **Timeout (seconds)** (default 30). |
+| **Save content items** | Creates or updates content items of a **Content type** (required) from rows. **Rows**: **Update the item a row matches, or create one**, **Create items; skip the rows that match one**, or **Update the items rows match; reject the others**. **Match on**: **Content item ID** or **Display text**, and the field of the rows to compare. **Values** (required): each **Part or field** of the items and the **Field of the rows** that sets it. **Publish the items** (otherwise drafts), **Items per save** (default 100). Rows that can't be saved go to the **Rejected** output with the reason in an **Error** field. The publisher must be allowed to edit, and publish, items of this type. |
 
 ## Passwords, keys and tokens
 

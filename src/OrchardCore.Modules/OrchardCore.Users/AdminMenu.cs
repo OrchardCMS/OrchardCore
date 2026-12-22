@@ -28,7 +28,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(S["Access Control"], NavigationConstants.AdminMenuAccessControlPosition, accessControl => accessControl
+            .Add(S["Access control"], NavigationConstants.AdminMenuAccessControlPosition, accessControl => accessControl
                 .AddClass("accessControl")
                 .Id("accessControl")
                 .Add(S["Users"], S["Users"].PrefixPosition(), users => users
@@ -43,7 +43,7 @@ public sealed class AdminMenu : AdminNavigationProvider
 
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
-                    .Add(S["User Login"], S["User Login"].PrefixPosition(), login => login
+                    .Add(S["User login"], S["User login"].PrefixPosition(), login => login
                         .Permission(UsersPermissions.ManageUsers)
                         .Action("Index", "Admin", s_routeValues)
                         .LocalNav()

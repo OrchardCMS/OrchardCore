@@ -68,6 +68,13 @@ msgctxt "OrchardCore.Recipes.Commands.RecipesCommands"
 msgid "Recipe: {0}"
 msgstr ""
 
+#. Format arguments: {0}: recipe.DisplayName
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Recipes.Controllers.AdminController"
+msgid "An unexpected error occurred while running the '{0}' recipe."
+msgstr ""
+
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Recipes.Controllers.AdminController"
 msgid "Recipe was not found."
@@ -85,13 +92,6 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Recipes.Controllers.AdminController"
 msgid "The recipe '{0}' has been run successfully."
-msgstr ""
-
-#. Format arguments: {0}: recipe.DisplayName
-#: Controllers/AdminController.cs
-#, csharp-format
-msgctxt "OrchardCore.Recipes.Controllers.AdminController"
-msgid "Unexpected error occurred while running the '{0}' recipe."
 msgstr ""
 
 #. Format arguments: {0}: recipe.Name
@@ -184,4 +184,19 @@ msgstr ""
 #: Views/RecipeEntry.Buttons.SummaryAdmin.cshtml
 msgctxt "OrchardCore.Recipes.Views.RecipeEntry.Buttons.SummaryAdmin"
 msgid "Run"
+msgstr ""
+
+#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
+msgid "Kind"
+msgstr ""
+
+#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
+msgid "Setup recipe"
+msgstr ""
+
+#: Views/RecipeEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Recipes.Views.RecipeEntry.DefaultTags.SummaryAdmin"
+msgid "Tag"
 msgstr ""

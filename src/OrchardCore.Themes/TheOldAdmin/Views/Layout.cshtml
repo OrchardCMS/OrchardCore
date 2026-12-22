@@ -10,7 +10,7 @@
 @inject IUpdateModelAccessor UpdateModelAccessor
 @{
     var adminSettings = Site.GetOrCreate<AdminSettings>();
-    var actionsLayout = AdminListOptions.CurrentValue.DefaultActionsLayout == AdminListActionsLayout.Menu ? "menu" : "buttons";
+    var actionsLayout = AdminListOptions.CurrentValue.DefaultActionsLayout is AdminListActionsLayout.Menu or AdminListActionsLayout.SplitButton ? "menu" : "buttons";
 
     // Branding and Navbar are pre-rendered to allow resource injection.
     var brandingHtml = await DisplayAsync(await New.AdminBranding());

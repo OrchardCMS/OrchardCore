@@ -4,7 +4,7 @@ This module sends SMS messages through the SMS integrations of the site, and pro
 
 ## SMS Settings
 
-Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Sms` integration type, so that SMS services are configured from **Tools → Integrations**. The SMS feature has no settings page: the default SMS provider, used when a message doesn't select one, is chosen on **Tools → Integrations** with **Set as Default**, and kept in `SmsSettings.DefaultProviderName`. The providers are:
+Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Sms` integration type, so that SMS services are configured from **Tools → Integrations**. The SMS feature has no settings page: the default SMS provider, used when a message doesn't select one, is chosen on **Tools → Integrations** with **Set as default**, and kept in `SmsSettings.DefaultProviderName`. The providers are:
 
 | Provider | Description |
 |----------|-------------|
@@ -12,7 +12,7 @@ Enabling the `SMS` feature enables the [Integrations](../Integrations/README.md)
 | `Log`    | This particular provider is exclusively meant for debugging purposes and should never be used in a production environment. It permits the message to be written to the logs. It is only available in the `Development` environment. |
 
 !!! note
-    The first SMS integration that is enabled becomes the default provider. Choose another one with **Set as Default** on **Tools → Integrations**. The **Settings → Communication → SMS** page was removed in 4.0; the **Tools → Testing → SMS Test** page is kept.
+    The first SMS integration that is enabled becomes the default provider. Choose another one with **Set as default** on **Tools → Integrations**. The **Settings → Communication → SMS** page was removed in 4.0; the **Tools → Testing → SMS test** page is kept.
 
 ## Twilio integrations (`OrchardCore.Sms.Twilio`)
 

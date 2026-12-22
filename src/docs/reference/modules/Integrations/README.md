@@ -168,10 +168,10 @@ Register it in the startup of the UI feature of the provider, not in the provide
 
 ## The admin screens
 
-**Tools → Integrations** lists one row per provider that has integrations, the integrations of the configuration included, with its types, its state or its number of instances, and a **Default** badge when one of its integrations is the default integration of a type. The search box and the **Type** filter of the toolbar filter the providers. **Configure Integrations** opens a dialog listing the available providers by type, with a **Configure** button each, which leads to `integrations/configure/{providerName}`:
+**Tools → Integrations** lists one row per provider that has integrations, the integrations of the configuration included, with its types, its state or its number of instances, and a **Default** badge when one of its integrations is the default integration of a type. The search box and the **Type** filter of the toolbar filter the providers. **Configure integrations** opens a dialog listing the available providers by type, with a **Configure** button each, which leads to `integrations/configure/{providerName}`:
 
-- A provider with a single integration opens its editor: the integration it has, or a new one. The row of such a provider has a **Configure** button and, in its actions, **Set as Default**, **Enable** or **Disable**, and **Delete**.
-- A provider with several integrations opens its **{Provider} Instances** page, `integrations/provider/{providerName}`, an admin list of its integrations, created from the admin or defined in the configuration (read-only), with **Add Instance**, and per instance **Edit**, **Set as Default**, **Enable** or **Disable**, **Delete**, a **Default** badge and bulk actions. The row of such a provider has a **Manage** button.
+- A provider with a single integration opens its editor: the integration it has, or a new one. The row of such a provider has a **Configure** button and, in its actions, **Set as default**, **Enable** or **Disable**, and **Delete**.
+- A provider with several integrations opens its **{Provider} instances** page, `integrations/provider/{providerName}`, an admin list of its integrations, created from the admin or defined in the configuration (read-only), with **Add instance**, and per instance **Edit**, **Set as default**, **Enable** or **Disable**, **Delete**, a **Default** badge and bulk actions. The row of such a provider has a **Manage** button.
 
 Showing an editor enables nothing. When an integration is saved, from the editor or by enabling it, the provider feature is enabled if it isn't yet, which reloads the tenant at the end of the request: it's the only reload. The passwords and tokens entered before a validation error of a new integration are kept, protected, until the form is submitted again.
 
@@ -209,13 +209,13 @@ The Email and SMS features refresh their provider options with an `IIntegrationH
 
 ### The default integration of a type
 
-A type whose integrations have a default one, used when nothing selects an integration, registers an `IDefaultIntegrationStore`. There is one default integration per type, chosen among every integration of every provider of the type. The **Integrations** page then shows a **Default** badge on the row of the provider holding it, and on its instance, and a **Set as Default** action on the other enabled integrations: on the row of a provider with a single integration, and on each instance of a provider with several ones. The consuming feature owns the default: the Email and SMS features keep it in `EmailSettings.DefaultProviderName` and `SmsSettings.DefaultProviderName`, which no settings page edits anymore:
+A type whose integrations have a default one, used when nothing selects an integration, registers an `IDefaultIntegrationStore`. There is one default integration per type, chosen among every integration of every provider of the type. The **Integrations** page then shows a **Default** badge on the row of the provider holding it, and on its instance, and a **Set as default** action on the other enabled integrations: on the row of a provider with a single integration, and on each instance of a provider with several ones. The consuming feature owns the default: the Email and SMS features keep it in `EmailSettings.DefaultProviderName` and `SmsSettings.DefaultProviderName`, which no settings page edits anymore:
 
 ```csharp
 services.AddScoped<IDefaultIntegrationStore, EmailDefaultIntegrationStore>();
 ```
 
-An integration of a provider of several types can be the default one of each type separately: the list shows a badge and a **Set as Default for {type}** action per type. `GetDefaultIdAsync()` returns the integration actually used, including a fallback when the site settings select none, and `SetDefaultIdAsync()` changes it. When the default email or SMS integration is disabled or deleted, the last enabled provider of the type is used.
+An integration of a provider of several types can be the default one of each type separately: the list shows a badge and a **Set as default for {type}** action per type. `GetDefaultIdAsync()` returns the integration actually used, including a fallback when the site settings select none, and `SetDefaultIdAsync()` changes it. When the default email or SMS integration is disabled or deleted, the last enabled provider of the type is used.
 
 ### Provider features
 
@@ -345,7 +345,7 @@ The step needs the **Integrations** feature: enable a feature consuming integrat
 
 ## Deployment
 
-The **All Integrations** deployment step exports the integrations created from the admin and by recipes, with their settings, as an `Integrations` recipe step. The integrations of the configuration aren't exported. Credentials are exported as they are stored: protected with the keys of the source tenant, or as references to secrets, so that integrations moved to another environment are best configured with secrets.
+The **All integrations** deployment step exports the integrations created from the admin and by recipes, with their settings, as an `Integrations` recipe step. The integrations of the configuration aren't exported. Credentials are exported as they are stored: protected with the keys of the source tenant, or as references to secrets, so that integrations moved to another environment are best configured with secrets.
 
 ## Permissions
 
@@ -355,7 +355,7 @@ The **All Integrations** deployment step exports the integrations created from t
 
 ## Migrating from settings to integrations
 
-The SMTP, Azure Communication Services Email, Twilio and Azure Communication Services SMS providers used to be configured in the site settings, under **Settings → Communication → Email** and **Settings → Communication → SMS**, and Google reCAPTCHA under **Settings → Security → reCaptcha**. These settings pages were removed: the integrations and the default integration of each type are managed from **Tools → Integrations**, and the **Email Test** and **SMS Test** pages are kept. When a site is upgraded:
+The SMTP, Azure Communication Services Email, Twilio and Azure Communication Services SMS providers used to be configured in the site settings, under **Settings → Communication → Email** and **Settings → Communication → SMS**, and Google reCAPTCHA under **Settings → Security → reCaptcha**. These settings pages were removed: the integrations and the default integration of each type are managed from **Tools → Integrations**, and the **Email test** and **SMS test** pages are kept. When a site is upgraded:
 
 1. The **Email** and **SMS** features enable the **Integrations** feature, which they depend on.
 2. The SMS feature enables the **Twilio** provider (`OrchardCore.Sms.Twilio`), which used to be part of it, when Twilio settings exist.

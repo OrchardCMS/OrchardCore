@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="col-auto">
-                    <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalAddIntegration">@T["Configure Integrations"]</button>
+                    <button type="button" class="btn btn-secondary create" data-bs-toggle="modal" data-bs-target="#modalAddIntegration">@T["Configure integrations"]</button>
                 </div>
             </div>
         </div>
@@ -27,7 +27,7 @@
     @* The providers that have integrations, the toolbar and the pager are rendered by the AdminList shape using the configured layout (List, Grid, ...). *@
     <admin-list name="Integrations" context="Model.List"
                 show-select-all="false"
-                empty-message="@T["<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure Integrations</strong> to connect an external service."]">
+                empty-message="@T["<strong>Nothing here!</strong> There are no integrations at the moment. Use <strong>Configure integrations</strong> to connect an external service."]">
         <admin-list-list item-css-class="list-group-item" />
         <admin-list-grid>
             <admin-list-column name="Name" position="20" title="@T["Provider"]" />
@@ -47,7 +47,7 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="add-integration-title">@T["Configure Integrations"]</h5>
+                <h5 class="modal-title" id="add-integration-title">@T["Configure integrations"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
             </div>
             <div class="modal-body">

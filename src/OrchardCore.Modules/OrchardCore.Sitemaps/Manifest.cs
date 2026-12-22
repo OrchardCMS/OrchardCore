@@ -25,7 +25,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Provides decoupled razor pages support for dynamic sitemap generation.",
     Dependencies =
     [
-        "OrchardCore.Sitemaps"
+        "OrchardCore.Sitemaps",
     ],
     Category = "Content Management"
 )]
@@ -36,7 +36,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Cleanup sitemap cache files through a background task.",
     Dependencies =
     [
-        "OrchardCore.Sitemaps"
+        "OrchardCore.Sitemaps",
     ],
     Category = "Content Management"
 )]

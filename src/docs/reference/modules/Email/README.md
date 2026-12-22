@@ -5,18 +5,18 @@ This module provides the infrastructure necessary to send emails using multiple 
 
 ## Settings
 
-Enabling the `Email` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Email` integration type, so that email services are configured from **Tools → Integrations**. The email feature has no settings page: the default email provider, used when an email doesn't select one, is chosen on **Tools → Integrations** with **Set as Default**, and kept in `EmailSettings.DefaultProviderName`. The providers are:
+Enabling the `Email` feature enables the [Integrations](../Integrations/README.md) feature and exposes the `Email` integration type, so that email services are configured from **Tools → Integrations**. The email feature has no settings page: the default email provider, used when an email doesn't select one, is chosen on **Tools → Integrations** with **Set as default**, and kept in `EmailSettings.DefaultProviderName`. The providers are:
 
 | Provider | Description |
 |----------|-------------|
 | An email integration | Each enabled email integration, such as an SMTP server or an Azure Communication Services resource, is a provider keyed by the identifier of the integration and named after it. See the [SMTP provider](../Email.Smtp/README.md) and the [Azure provider](../Email.Azure/README.md). |
-| **Simple Mail Transfer Protocol (Default SMTP)** | The `DefaultSMTP` provider, set in the configuration, such as the `appsettings.json` file or environment variables, once the SMTP provider is enabled. See the [SMTP provider documentation](../Email.Smtp/README.md). |
+| **Simple mail transfer protocol (default SMTP)** | The `DefaultSMTP` provider, set in the configuration, such as the `appsettings.json` file or environment variables, once the SMTP provider is enabled. See the [SMTP provider documentation](../Email.Smtp/README.md). |
 | **Default Azure Communication Service** | The `DefaultAzure` provider, set in the configuration once the Azure provider is enabled. See the [Azure provider documentation](../Email.Azure/README.md). |
 
 The first email integration that is enabled becomes the default provider. When no default is selected, or the selected one is disabled, an enabled provider is used, such as a provider set in the configuration.
 
 !!! note
-    The **Settings → Communication → Email** page was removed in 4.0: the default email integration is chosen on **Tools → Integrations**, which uses the `IDefaultIntegrationStore` of the Email feature. The **Tools → Testing → Email Test** page is kept.
+    The **Settings → Communication → Email** page was removed in 4.0: the default email integration is chosen on **Tools → Integrations**, which uses the `IDefaultIntegrationStore` of the Email feature. The **Tools → Testing → Email test** page is kept.
 
 ## Adding Custom Providers
 
@@ -108,7 +108,7 @@ public class TestController
 
 ## Testing Provider
 
-After configuring a provider, you may test it by visiting **Tools → Testing → Email Test**.
+After configuring a provider, you may test it by visiting **Tools → Testing → Email test**.
 
 ## Events
 

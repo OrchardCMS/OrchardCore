@@ -129,7 +129,7 @@ public sealed class SeoMetaPartDisplayDriver : ContentPartDisplayDriver<SeoMetaP
         part.GoogleSchema = googleSchemaModel.GoogleSchema;
         if (!string.IsNullOrWhiteSpace(googleSchemaModel.GoogleSchema) && !googleSchemaModel.GoogleSchema.IsJson())
         {
-            context.Updater.ModelState.AddModelError(Prefix, S["The google schema is written in an incorrect format."]);
+            context.Updater.ModelState.AddModelError(Prefix, S["The Google schema is written in an incorrect format."]);
         }
 
         return Edit(part, context);

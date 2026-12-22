@@ -353,7 +353,7 @@ msgstr ""
 
 #: Controllers/WorkflowDesignerController.cs
 msgctxt "OrchardCore.Workflows.Controllers.WorkflowDesignerController"
-msgid "Only a published workflow that starts with Started by Workflow runs with inputs."
+msgid "Only a published workflow that starts with 'Started by Workflow' runs with inputs."
 msgstr ""
 
 #: Controllers/WorkflowDesignerController.cs
@@ -414,7 +414,7 @@ msgstr[1] ""
 
 #: Controllers/WorkflowTypeController.cs
 msgctxt "OrchardCore.Workflows.Controllers.WorkflowTypeController"
-msgid "Workflow Types"
+msgid "Workflow types"
 msgstr ""
 
 #. Format arguments: {0}: workflowType.Name
@@ -482,7 +482,7 @@ msgstr ""
 
 #: Drivers/LiquidTaskDisplayDriver.cs
 msgctxt "OrchardCore.Workflows.Drivers.LiquidTaskDisplayDriver"
-msgid "Expression is required field."
+msgid "Expression is a required field."
 msgstr ""
 
 #: Drivers/SetOutputTaskDisplayDriver.cs
@@ -507,7 +507,7 @@ msgstr ""
 
 #: Events/StartedByWorkflowEvent.cs
 msgctxt "OrchardCore.Workflows.Events.StartedByWorkflowEvent"
-msgid "Started By Workflow Event"
+msgid "Started by Workflow Event"
 msgstr ""
 
 #: Events/WorkflowFaultEvent.cs
@@ -571,12 +571,12 @@ msgstr ""
 
 #: Http/Activities/HttpRedirectTask.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRedirectTask"
-msgid "Http Redirect Task"
+msgid "HTTP Redirect Task"
 msgstr ""
 
 #: Http/Activities/HttpRequestEvent.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRequestEvent"
-msgid "Http Request Event"
+msgid "HTTP Request Event"
 msgstr ""
 
 #: Http/Activities/HttpRequestEvent.cs
@@ -586,7 +586,7 @@ msgstr ""
 
 #: Http/Activities/HttpRequestFilterEvent.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRequestFilterEvent"
-msgid "Http Request Filter Event"
+msgid "HTTP Request Filter Event"
 msgstr ""
 
 #: Http/Activities/HttpRequestFilterEvent.cs
@@ -596,7 +596,7 @@ msgstr ""
 
 #: Http/Activities/HttpRequestTask.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRequestTask"
-msgid "Http Request Task"
+msgid "HTTP Request Task"
 msgstr ""
 
 #: Http/Activities/HttpRequestTask.cs
@@ -636,12 +636,12 @@ msgstr ""
 
 #: Http/Activities/HttpRequestTask.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpRequestTask"
-msgid "Unhandled Http Status"
+msgid "Unhandled HTTP status"
 msgstr ""
 
 #: Http/Activities/HttpResponseTask.cs
 msgctxt "OrchardCore.Workflows.Http.Activities.HttpResponseTask"
-msgid "Http Response Task"
+msgid "HTTP Response Task"
 msgstr ""
 
 #: Http/Activities/SignalEvent.cs
@@ -706,12 +706,12 @@ msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
-msgid "Returns a new unique id."
+msgid "Returns a new unique ID."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
-msgid "Returns the id of the workflow instance."
+msgid "Returns the ID of the workflow instance."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
@@ -731,12 +731,17 @@ msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
-msgid "Sets the correlation id of the instance."
+msgid "Sets the correlation ID of the instance."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
 msgid "The HTTP method, for example GET."
+msgstr ""
+
+#: Services/DefaultWorkflowGlobalValueProvider.cs
+msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
+msgid "The ID of the super user."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
@@ -822,11 +827,6 @@ msgstr ""
 #: Services/DefaultWorkflowGlobalValueProvider.cs
 msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
 msgid "The hosting environment."
-msgstr ""
-
-#: Services/DefaultWorkflowGlobalValueProvider.cs
-msgctxt "OrchardCore.Workflows.Services.DefaultWorkflowGlobalValueProvider"
-msgid "The id of the super user."
 msgstr ""
 
 #: Services/DefaultWorkflowGlobalValueProvider.cs
@@ -1131,7 +1131,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "Add variables in the Variables tab to store the values this activity produces."
+msgid "Add variables in the 'Variables' tab to store the values this activity produces."
 msgstr ""
 
 #. Format arguments: {0}
@@ -1303,7 +1303,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "Correlation id"
+msgid "Correlation ID"
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -1631,7 +1631,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "No data was recorded for this run: the activity changed nothing, or the workflow doesn't record activity data (see Record activity data in its settings)."
+msgid "No data was recorded for this run: the activity changed nothing, or the workflow doesn't record activity data (see 'Record activity data' in its settings)."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2035,6 +2035,11 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
+msgid "The ID this instance is correlated with, for example a content item ID."
+msgstr ""
+
+#: Services/WorkflowsDesignerJSLocalizer.cs
+msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
 msgid "The activities couldn't be loaded."
 msgstr ""
 
@@ -2101,11 +2106,6 @@ msgstr ""
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
 msgid "The form couldn't be loaded."
-msgstr ""
-
-#: Services/WorkflowsDesignerJSLocalizer.cs
-msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "The id this instance is correlated with, for example a content item id."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2208,7 +2208,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "The workflow can't be published"
+msgid "The workflow can't be published."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2255,7 +2255,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "The workflow is disabled. Enable it on the Workflow tab, and publish, to run it."
+msgid "The workflow is disabled. Enable it on the 'Workflow' tab, and publish, to run it."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2347,7 +2347,7 @@ msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
 msgctxt "OrchardCore.Workflows.Services.WorkflowsDesignerJSLocalizer"
-msgid "To run it here, publish a workflow that starts with Started by Workflow or with an HTTP Request event. Other events start the workflow when what they wait for happens."
+msgid "To run it here, publish a workflow that starts with 'Started by Workflow' or with an 'HTTP Request' event. Other events start the workflow when what they wait for happens."
 msgstr ""
 
 #: Services/WorkflowsDesignerJSLocalizer.cs
@@ -2707,7 +2707,7 @@ msgstr ""
 
 #: Trimming/AdminMenu.cs
 msgctxt "OrchardCore.Workflows.Trimming.AdminMenu"
-msgid "Workflow Trimming"
+msgid "Workflow trimming"
 msgstr ""
 
 #: UserTasks/Activities/UserTaskEvent.cs
@@ -2827,7 +2827,7 @@ msgstr ""
 
 #: Views/ActivityRetryPolicy.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.ActivityRetryPolicy.Edit"
-msgid "A faulted workflow stops at the task, and can be retried from it. The Failed outcome lets the workflow go on, for example to notify someone; the error is the task's last result."
+msgid "A faulted workflow stops at the task, and can be retried from it. The 'Failed' outcome lets the workflow go on, for example to notify someone; the error is the task's last result."
 msgstr ""
 
 #: Views/ActivityRetryPolicy.Edit.cshtml
@@ -2894,7 +2894,7 @@ msgstr ""
 
 #: Views/Content.UserTaskButton.cshtml
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "User Actions"
+msgid "User actions"
 msgstr ""
 
 #: Views/Content.UserTaskButton.cshtml
@@ -2914,22 +2914,22 @@ msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Summary"
-msgid "Adds all Workflow types"
+msgid "Adds all Workflow types."
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Summary.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Summary"
-msgid "All Workflow Types"
+msgid "All workflow types"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Thumbnail"
-msgid "All Workflows"
+msgid "All workflows"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.AllWorkflowTypeDeploymentStep.Fields.Thumbnail"
-msgid "Exports all the Workflows of the system."
+msgid "Exports all the workflows of the system."
 msgstr ""
 
 #: Views/Items/CommitTransactionTask.Fields.Design.cshtml
@@ -3055,7 +3055,7 @@ msgstr ""
 
 #: Views/Items/ForEachTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForEachTask.Fields.Edit"
-msgid "Looping Variable"
+msgid "Looping variable"
 msgstr ""
 
 #: Views/Items/ForEachTask.Fields.Edit.cshtml
@@ -3087,7 +3087,19 @@ msgstr ""
 #: Views/Items/ForLoopTask.Fields.Design.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Design"
-msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em>"
+msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (exclusive)"
+msgstr ""
+
+#. Format arguments: {0}: Model.Activity.LoopVariableName; {1}: fromExpression; {2}: toExpression
+#: Views/Items/ForLoopTask.Fields.Design.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Design"
+msgid "Iterate <em>{0}</em> from <em>{1}</em> to <em>{2}</em> (inclusive)"
+msgstr ""
+
+#: Views/Items/ForLoopTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
+msgid "Check to include the end value in the loop (inclusive upper bound). Leave unchecked to stop before the end value."
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
@@ -3097,7 +3109,12 @@ msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
-msgid "Looping Variable"
+msgid "Include end value"
+msgstr ""
+
+#: Views/Items/ForLoopTask.Fields.Edit.cshtml
+msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
+msgid "Looping variable"
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
@@ -3107,7 +3124,7 @@ msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ForLoopTask.Fields.Edit"
-msgid "The end value, which isn't included."
+msgid "The end value."
 msgstr ""
 
 #: Views/Items/ForLoopTask.Fields.Edit.cshtml
@@ -3229,7 +3246,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Form Location Key"
+msgid "Form location key"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3239,7 +3256,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3249,7 +3266,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Number of days to expire the token. 0 for the token to never expire"
+msgid "Number of days to expire the token. 0 for the token to never expire."
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3269,7 +3286,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Token Life Span"
+msgid "Token life span"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
@@ -3284,12 +3301,12 @@ msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Edit"
-msgid "Validate Antiforgery Token"
+msgid "Validate antiforgery token"
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestEvent.Fields.Thumbnail"
-msgid "Executes when a HTTP request comes in that matches a given path."
+msgid "Executes when an HTTP request comes in that matches a given path."
 msgstr ""
 
 #: Views/Items/HttpRequestEvent.Fields.Thumbnail.cshtml
@@ -3319,7 +3336,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestFilterEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestFilterEvent.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestFilterEvent.Fields.Edit.cshtml
@@ -3376,17 +3393,17 @@ msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "Content Type"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "HTTP Method"
+msgid "HTTP method"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Edit"
-msgid "HTTP Response Codes"
+msgid "HTTP response codes"
 msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Edit.cshtml
@@ -3431,7 +3448,7 @@ msgstr ""
 
 #: Views/Items/HttpRequestTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpRequestTask.Fields.Thumbnail"
-msgid "Perform a HTTP request to a given URL."
+msgid "Perform an HTTP request to a given URL."
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Design.cshtml
@@ -3446,12 +3463,12 @@ msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Edit"
-msgid "Content Type"
+msgid "Content type"
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Edit"
-msgid "HTTP Status Code"
+msgid "HTTP status code"
 msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Edit.cshtml
@@ -3486,7 +3503,7 @@ msgstr ""
 
 #: Views/Items/HttpResponseTask.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.HttpResponseTask.Fields.Thumbnail"
-msgid "Write a HTTP response."
+msgid "Write an HTTP response."
 msgstr ""
 
 #. Format arguments: {0}: expression
@@ -3538,7 +3555,7 @@ msgstr ""
 
 #: Views/Items/JoinTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.JoinTask.Fields.Edit"
-msgid "Controls whether the Join task should wait for all or any inbound activity to be completed."
+msgid "Controls whether the 'Join' task should wait for all or any inbound activity to be completed."
 msgstr ""
 
 #: Views/Items/JoinTask.Fields.Edit.cshtml
@@ -3590,7 +3607,7 @@ msgstr ""
 
 #: Views/Items/LogTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.LogTask.Fields.Edit"
-msgid "Log Level"
+msgid "Log level"
 msgstr ""
 
 #: Views/Items/LogTask.Fields.Edit.cshtml
@@ -3644,7 +3661,7 @@ msgstr ""
 
 #: Views/Items/NotifyTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.NotifyTask.Fields.Edit"
-msgid "Notification Type"
+msgid "Notification type"
 msgstr ""
 
 #: Views/Items/NotifyTask.Fields.Edit.cshtml
@@ -3679,7 +3696,7 @@ msgstr ""
 
 #: Views/Items/ScriptTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.ScriptTask.Fields.Edit"
-msgid "Available Outcomes"
+msgid "Available outcomes"
 msgstr ""
 
 #: Views/Items/ScriptTask.Fields.Edit.cshtml
@@ -3780,7 +3797,7 @@ msgstr ""
 
 #: Views/Items/SetVariableTask.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.SetVariableTask.Fields.Edit"
-msgid "The variable to set. A variable declared in the Variables tab gets the value converted to its type; another name sets the workflow property of that name."
+msgid "The variable to set. A variable declared in the 'Variables' tab gets the value converted to its type; another name sets the workflow property of that name."
 msgstr ""
 
 #: Views/Items/SetVariableTask.Fields.Edit.cshtml
@@ -3832,17 +3849,17 @@ msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Design.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.StartedByWorkflowEvent.Fields.Design"
-msgid "Started By Workflow"
+msgid "Started by Workflow"
 msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.StartedByWorkflowEvent.Fields.Thumbnail"
-msgid "Started By Workflow"
+msgid "Started by Workflow"
 msgstr ""
 
 #: Views/Items/StartedByWorkflowEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.StartedByWorkflowEvent.Fields.Thumbnail"
-msgid "Starts this workflow when another workflow runs it with the Execute Workflow task."
+msgid "Starts this workflow when another workflow runs it with the 'Execute Workflow' task."
 msgstr ""
 
 #. Format arguments: {0}: Model.Activity.CronExpression
@@ -3859,7 +3876,7 @@ msgstr ""
 
 #: Views/Items/TimerEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.TimerEvent.Fields.Edit"
-msgid "CRON Expression"
+msgid "CRON expression"
 msgstr ""
 
 #: Views/Items/TimerEvent.Fields.Edit.cshtml
@@ -3933,7 +3950,7 @@ msgstr ""
 
 #: Views/Items/UserTaskEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.UserTaskEvent.Fields.Thumbnail"
-msgid "Halt the workflow until the user executed an action on a content item."
+msgid "Halt the workflow until the user executes an action on a content item."
 msgstr ""
 
 #: Views/Items/UserTaskEvent.Fields.Thumbnail.cshtml
@@ -3980,87 +3997,87 @@ msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "Check the captured workflow error information and return a Boolean value. If it is true, it will be processed by the current workflow. Javascript syntax."
+msgid "Check the captured workflow error information and return a Boolean value. If it is true, it will be processed by the current workflow. JavaScript syntax."
 msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "Trigger Condition"
+msgid "Trigger condition"
 msgstr ""
 
 #. Format arguments: {0}: WorkflowFaultModel.WorkflowFaultInputKey
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "You can use input('{0}') to get error information, contains the following attributes："
+msgid "You can use input('{0}') to get error information, which contains the following attributes:"
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityId)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Activity Id."
+msgid "{0}: Activity ID."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityTypeName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Activity Type Name."
+msgid "{0}: Activity Type Name."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.FaultMessage)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Contains error messages manually raised by workflow activity."
+msgid "{0}: Contains error messages manually raised by workflow activity."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ExceptionDetails)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Exception Details."
+msgid "{0}: Exception Details."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ErrorMessage)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Exception Information Summary."
+msgid "{0}: Exception Information Summary."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ExecutedActivityCount)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Executed activity count."
+msgid "{0}: Executed activity count."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.ActivityDisplayName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：The name of the activity."
+msgid "{0}: The name of the activity."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.WorkflowId)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Workflow Id."
+msgid "{0}: Workflow ID."
 msgstr ""
 
 #. Format arguments: {0}: nameof(WorkflowFaultModel.WorkflowName)
 #: Views/Items/WorkflowFaultEvent.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Edit"
-msgid "{0}：Workflow name."
+msgid "{0}: Workflow name."
 msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Thumbnail.cshtml
 msgctxt "OrchardCore.Workflows.Views.Items.WorkflowFaultEvent.Fields.Thumbnail"
-msgid "Trigger and capture exception information when exception occurs in any other workflow."
+msgid "Trigger and capture exception information when an exception occurs in any other workflow."
 msgstr ""
 
 #: Views/Items/WorkflowFaultEvent.Fields.Thumbnail.cshtml
@@ -4100,7 +4117,7 @@ msgstr ""
 
 #: Views/Workflow/Details.cshtml
 msgctxt "OrchardCore.Workflows.Views.Workflow.Details"
-msgid "Fault Message"
+msgid "Fault message"
 msgstr ""
 
 #: Views/Workflow/Details.cshtml
@@ -4390,17 +4407,17 @@ msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Clone Workflow"
+msgid "Clone workflow"
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Invalid lock expiration value in the advanced tab"
+msgid "Invalid lock expiration value in the advanced tab."
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Clone"
-msgid "Invalid lock timeout value in the advanced tab"
+msgid "Invalid lock timeout value in the advanced tab."
 msgstr ""
 
 #: Views/WorkflowType/Clone.cshtml
@@ -4420,12 +4437,12 @@ msgstr ""
 
 #: Views/WorkflowType/Create.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Create"
-msgid "Create Workflow"
+msgid "Create and open the designer"
 msgstr ""
 
 #: Views/WorkflowType/Create.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Create"
-msgid "Create and open the designer"
+msgid "Create workflow"
 msgstr ""
 
 #: Views/WorkflowType/Create.cshtml
@@ -4440,7 +4457,7 @@ msgstr ""
 
 #: Views/WorkflowType/Index.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowType.Index"
-msgid "Create Workflow"
+msgid "Create workflow"
 msgstr ""
 
 #: Views/WorkflowType/Index.cshtml
@@ -4509,7 +4526,7 @@ msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowTypeExecution.Edit"
-msgid "Check to let other workflows run this one with the Execute Workflow task. Its variables marked as inputs and outputs are what they pass and get back."
+msgid "Check to let other workflows run this one with the 'Execute Workflow' task. Its variables marked as inputs and outputs are what they pass and get back."
 msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
@@ -4524,7 +4541,7 @@ msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowTypeExecution.Edit"
-msgid "Follow every transition to run several branches from one outcome without a Fork activity. With the first transition only, the other transitions of an outcome are ignored."
+msgid "Follow every transition to run several branches from one outcome without a 'Fork' activity. With the first transition only, the other transitions of an outcome are ignored."
 msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
@@ -4554,7 +4571,7 @@ msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowTypeExecution.Edit"
-msgid "The defaults suit most workflows. You can change these settings later, on the designer's Workflow tab."
+msgid "The defaults suit most workflows. You can change these settings later, on the designer's 'Workflow' tab."
 msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
@@ -4569,7 +4586,7 @@ msgstr ""
 
 #: Views/WorkflowTypeExecution.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.WorkflowTypeExecution.Edit"
-msgid "With one at a time, an event doesn't start an instance while another instance waits. With one per correlated item, it doesn't start one while an instance for the same item waits, such as the same content item or user, when the event starting it has a correlation id."
+msgid "With one at a time, an event doesn't start an instance while another instance waits. With one per correlated item, it doesn't start one while an instance for the same item waits, such as the same content item or user, when the event starting it has a correlation ID."
 msgstr ""
 
 #: Views/WorkflowTypeGeneral.Edit.cshtml
@@ -4641,7 +4658,7 @@ msgstr ""
 
 #: WorkflowsLocalizationSources.cs
 msgctxt "OrchardCore.Workflows.WorkflowsLocalizationSources"
-msgid "All Workflow Types"
+msgid "All workflow types"
 msgstr ""
 
 #. Card name.

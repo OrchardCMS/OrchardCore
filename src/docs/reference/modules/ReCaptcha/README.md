@@ -4,7 +4,7 @@ The OrchardCore.ReCaptcha module can be used to prevent robots from abusing your
 
 ## Configuration
 
-Google reCAPTCHA is an [integration](../Integrations/README.md) provider of the `Captcha` type, with a single integration. Create an account with Google to get a site key and a secret key (<https://developers.google.com/recaptcha/>), then configure the **Google reCAPTCHA** integration from **Tools → Integrations**: **Configure Integrations**, then **Configure** under **Google reCAPTCHA**. See [Security](../../../user-manual/settings/security.md#protect-sign-in-and-forms-with-recaptcha) in the User Manual.
+Google reCAPTCHA is an [integration](../Integrations/README.md) provider of the `Captcha` type, with a single integration. Create an account with Google to get a site key and a secret key (<https://developers.google.com/recaptcha/>), then configure the **Google reCAPTCHA** integration from **Tools → Integrations**: **Configure integrations**, then **Configure** under **Google reCAPTCHA**. See [Security](../../../user-manual/settings/security.md#protect-sign-in-and-forms-with-recaptcha) in the User Manual.
 
 The module has these features:
 

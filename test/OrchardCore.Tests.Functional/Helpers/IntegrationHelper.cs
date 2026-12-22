@@ -6,12 +6,12 @@ namespace OrchardCore.Tests.Functional.Helpers;
 public static class IntegrationHelper
 {
     /// <summary>
-    /// Opens the "Configure Integrations" dialog of the Integrations page.
+    /// Opens the "Configure integrations" dialog of the Integrations page.
     /// </summary>
     public static async Task<ILocator> OpenConfigureIntegrationsDialogAsync(this IPage page, string prefix)
     {
         await page.GotoAsync($"{prefix}/Admin/integrations");
-        await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Configure Integrations" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Configure integrations" }).ClickAsync();
 
         var dialog = page.Locator("#modalAddIntegration");
         await Assertions.Expect(dialog).ToBeVisibleAsync();
@@ -20,7 +20,7 @@ public static class IntegrationHelper
     }
 
     /// <summary>
-    /// Gets the card of a provider in the "Configure Integrations" dialog.
+    /// Gets the card of a provider in the "Configure integrations" dialog.
     /// </summary>
     public static ILocator ProviderCard(this ILocator dialog, string providerName)
         => dialog.Locator("[data-integration-provider]").Filter(new LocatorFilterOptions
@@ -29,7 +29,7 @@ public static class IntegrationHelper
         });
 
     /// <summary>
-    /// Configures a provider from the "Configure Integrations" dialog, which opens the editor of its integration or the
+    /// Configures a provider from the "Configure integrations" dialog, which opens the editor of its integration or the
     /// list of its integrations, without enabling the provider.
     /// </summary>
     public static async Task ConfigureIntegrationAsync(this IPage page, string prefix, string providerName)
@@ -53,7 +53,7 @@ public static class IntegrationHelper
 
         if (page.Url.Contains("/integrations/provider/", StringComparison.OrdinalIgnoreCase))
         {
-            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add Instance", Exact = true }).ClickAsync();
+            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Add instance", Exact = true }).ClickAsync();
         }
 
         await page.WaitForURLAsync(new Regex($"/integrations/create/{Regex.Escape(providerName)}$"));

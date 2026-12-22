@@ -23,21 +23,21 @@ The **Integrations** page lists one row per service that has integrations. The r
 
 ## Before you start
 
-The **Configure Integrations** dialog only shows the services of the features that are turned on: turn on **Email** to connect an email service, and **SMS** to connect a text message service (see [Features](../getting-started/features.md#turn-features-on-or-off)). Captcha services are always listed. You don't need to turn on a feature for each service: opening the screen of a service changes nothing, and the site turns the service on when you save its first integration.
+The **Configure integrations** dialog only shows the services of the features that are turned on: turn on **Email** to connect an email service, and **SMS** to connect a text message service (see [Features](../getting-started/features.md#turn-features-on-or-off)). Captcha services are always listed. You don't need to turn on a feature for each service: opening the screen of a service changes nothing, and the site turns the service on when you save its first integration.
 
 Get the connection details, such as server names, accounts, keys and passwords, from whoever runs the service.
 
 ## Add an integration
 
-1. Open **Tools → Integrations** and click **Configure Integrations**.
+1. Open **Tools → Integrations** and click **Configure integrations**.
 2. Find the service in the list. Click a kind of service on the left, such as **Email** or **SMS**, to show only its services, or type in **Search providers** to filter them. **All** shows the services of every kind again. A service that already has integrations says **Configured**, or how many instances it has.
 3. Click **Configure** under the service.
-4. For a service with a single integration, its form opens: the form of the integration it already has, or a new one. For a service with instances, such as SMTP, the page of its instances opens: click **Add Instance**.
+4. For a service with a single integration, its form opens: the form of the integration it already has, or a new one. For a service with instances, such as SMTP, the page of its instances opens: click **Add instance**.
 5. Type a **Name** for the integration. It is how you find it later.
 6. Fill in the settings of the service. Each service has its own, described on its page: [Email](../settings/email.md), [SMS](../settings/sms.md) and [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha).
 7. Click **Save**.
 
-![The Configure Integrations dialog, with the kinds of services on the left, and the email and SMS services grouped by kind, each with a Configure button and SMTP and Twilio marked as already configured](images/add-integration.webp)
+![The Configure integrations dialog, with the kinds of services on the left, and the email and SMS services grouped by kind, each with a Configure button and SMTP and Twilio marked as already configured](images/add-integration.webp)
 
 The first email integration you turn on becomes the site's default email integration, and the first SMS integration its default SMS integration. If you save with a mistake, such as a phone number that isn't valid, fix it and save again: the passwords and tokens you typed are kept.
 
@@ -54,9 +54,9 @@ A service that can have several integrations, such as SMTP, has a page listing t
 1. Open **Tools → Integrations**.
 2. Click **Manage** on the row of the service, or click its name.
 
-![The SMTP Instances page, listing the Primary SMTP instance, enabled and the default one, and the disabled Newsletter SMTP instance, with Add Instance in the toolbar](images/smtp-instances.webp)
+![The SMTP instances page, listing the Primary SMTP instance, enabled and the default one, and the disabled Newsletter SMTP instance, with Add instance in the toolbar](images/smtp-instances.webp)
 
-On this page, **Add Instance** adds an integration, and the actions of each instance are **Edit**, **Set as Default**, **Disable** (or **Enable**) and **Delete**. To turn several instances on or off at once, or to delete them, tick them, then choose **Enable**, **Disable** or **Delete** in the bulk actions list.
+On this page, **Add instance** adds an integration, and the actions of each instance are **Edit**, **Set as default**, **Disable** (or **Enable**) and **Delete**. To turn several instances on or off at once, or to delete them, tick them, then choose **Enable**, **Disable** or **Delete** in the bulk actions list.
 
 ## Find an integration
 
@@ -89,9 +89,9 @@ A turned-off integration isn't used to send anything. If it was the default emai
 Each kind of service that needs one, such as **Email** and **SMS**, has a default integration, used when nothing else selects one. The **Integrations** page shows it with a **Default** badge, on the row of its service and on its instance.
 
 1. Open **Tools → Integrations**.
-2. For a service with a single integration, open the actions of its row and click **Set as Default**. For a service with instances, click **Manage** on its row, then open the actions of the instance and click **Set as Default**.
+2. For a service with a single integration, open the actions of its row and click **Set as default**. For a service with instances, click **Manage** on its row, then open the actions of the instance and click **Set as default**.
 
-The default is chosen among every integration of the kind, whatever its service. An integration of a service of several kinds can be the default of each kind separately: its actions show **Set as Default for Email**, **Set as Default for SMS**, and its badges say which kinds it is the default of. Only an enabled integration can be the default.
+The default is chosen among every integration of the kind, whatever its service. An integration of a service of several kinds can be the default of each kind separately: its actions show **Set as default for Email**, **Set as default for SMS**, and its badges say which kinds it is the default of. Only an enabled integration can be the default.
 
 ## When an integration says Provider off
 
@@ -106,7 +106,7 @@ The settings of the integration are deleted with it. If it was the default email
 
 ## Integrations set up by your IT team
 
-Your IT team can set up integrations in the site's configuration. They are listed with a **Configuration** badge, and you can open them with **View**, but you can't change, turn off or delete them here: ask your IT team. You can still make one the default integration of its kind with **Set as Default**. A service with a single integration set up this way can't get another one from the admin.
+Your IT team can set up integrations in the site's configuration. They are listed with a **Configuration** badge, and you can open them with **View**, but you can't change, turn off or delete them here: ask your IT team. You can still make one the default integration of its kind with **Set as default**. A service with a single integration set up this way can't get another one from the admin.
 
 ## Keep passwords in secrets
 
@@ -117,4 +117,4 @@ When the **Secrets** feature is on, passwords, tokens, keys and connection strin
 - [Email](../settings/email.md): set up an email integration and send a test email.
 - [SMS](../settings/sms.md): set up an SMS integration and send a test SMS.
 - [Security](../settings/security.md#protect-sign-in-and-forms-with-recaptcha): set up the Google reCAPTCHA integration.
-- [Import and export](import-and-export.md): the **All Integrations** step copies the integrations, with their settings, to another site.
+- [Import and export](import-and-export.md): the **All integrations** step copies the integrations, with their settings, to another site.

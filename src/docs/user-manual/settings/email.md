@@ -14,8 +14,8 @@ The site sends email for many tasks: password reset links, registration confirma
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Integrations** (email services and the default one), **Tools → Testing → Email Test** |
-| **Permission** | *Manage integrations* to configure email services and choose the default one, *Manage Email Settings* to send a test (the Administrator role has both by default) |
+| **Menu** | **Tools → Integrations** (email services and the default one), **Tools → Testing → Email test** |
+| **Permission** | *Manage integrations* to configure email services and choose the default one, *Manage email settings* to send a test (the Administrator role has both by default) |
 | **Feature** | **Email** (`OrchardCore.Email`). The **SMTP** and **Azure Communication Services Email** services are turned on when you save their first integration. |
 
 ## Before you start
@@ -30,9 +30,9 @@ Get the connection details from whoever runs your email service:
 
 SMTP can have several integrations, called instances: each one is a mail server.
 
-1. Open **Tools → Integrations** and click **Configure Integrations**.
-2. Under **Email**, click **Configure** under **SMTP**. The **SMTP Instances** page opens.
-3. Click **Add Instance**.
+1. Open **Tools → Integrations** and click **Configure integrations**.
+2. Under **Email**, click **Configure** under **SMTP**. The **SMTP instances** page opens.
+3. Click **Add instance**.
 4. Type a **Name**, such as *Company mail server*.
 5. Type the **Sender email address**.
 6. Leave **Delivery method** on **Network**, then fill in the **Network delivery** card (see the table below).
@@ -51,24 +51,24 @@ If the site has no default email integration yet, this one becomes the default. 
 | **Port number** | The mail server's port. The default is 25. Your provider tells you which port to use (often 587 or 465). |
 | **Proxy host name** | Optional. A proxy server to connect through. |
 | **Proxy port number** | Optional. The port of that proxy server. |
-| **Auto Select Encryption method** | Lets the site pick the encryption from the port number. While it is checked, **Encryption method to use** can't be changed. |
+| **Auto select encryption method** | Lets the site pick the encryption from the port number. While it is checked, **Encryption method to use** can't be changed. |
 | **Encryption method to use** | **None** (an insecure connection), **SSL/TLS** (a secure connection from the start), or **STARTTLS** (an insecure connection that is then upgraded to a secure one). |
 | **Require credentials** | Check it when the mail server needs a sign-in. |
 | **Use Windows authentication** | Shown under **Require credentials**. Signs in to the mail server with the identity the site runs under, instead of a user name and password. Your IT team tells you when to use it. |
 | **User name** | The user name for the mail server. |
 | **Password** | The password for the mail server. It is stored encrypted, and it is never shown again: leave it blank to keep the current one. You can also keep it in a [secret](secrets.md) (see below). |
 | **Pickup directory location** | For **Specified pickup directory** only. The folder for the email files: `/` for the site's default folder, or a subfolder such as `/Outbound`. Your IT team sets the base folder; emails always stay inside it. |
-| **Ignore Invalid SSL Certificate** | Sends email even when the mail server's security certificate isn't valid. Use it only for testing, never on a live site. |
+| **Ignore invalid SSL certificate** | Sends email even when the mail server's security certificate isn't valid. Use it only for testing, never on a live site. |
 
 ## Add an Azure Communication Services integration
 
 Azure Communication Services Email has a single integration.
 
-1. Open **Tools → Integrations** and click **Configure Integrations**.
+1. Open **Tools → Integrations** and click **Configure integrations**.
 2. Under **Email**, click **Configure** under **Azure Communication Services Email**.
 3. Type a **Name**.
 4. Type the **Sender email address**.
-5. Paste the **Connection String** of your Azure resource, or pick a [secret](secrets.md) that holds it.
+5. Paste the **Connection string** of your Azure resource, or pick a [secret](secrets.md) that holds it.
 6. Click **Save**.
 
 | Field | What it does |
@@ -76,13 +76,13 @@ Azure Communication Services Email has a single integration.
 | **Name** | Required. The name of the integration, shown in the list of providers. |
 | **Enabled** | Clear it to stop using this service while keeping its settings. |
 | **Sender email address** | Required. The address emails come from. It must be a valid email address that your Azure resource is allowed to send from. |
-| **Connection String** | Required the first time. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
+| **Connection string** | Required the first time. The connection string from the Azure portal. It is stored encrypted and never shown again: leave it blank to keep the current one. |
 
 If the site has no default email integration yet, this one becomes the default.
 
 ## Keep a password or connection string in a secret
 
-When the **Secrets** feature is on, the **Password** of an SMTP integration and the **Connection String** of an Azure integration have a list above the box that says where the value is kept:
+When the **Secrets** feature is on, the **Password** of an SMTP integration and the **Connection string** of an Azure integration have a list above the box that says where the value is kept:
 
 - **User-specified value**: you type the value, and it is stored, encrypted, with these settings.
 - **Use a secret**: you pick a secret from the list. Click the reload button next to the list after you create one, or click **New secret** to create it in a new browser tab. The value stored with the settings is removed once you save with a secret selected.
@@ -94,15 +94,15 @@ Keeping credentials in secrets lets you change a password in one place, and lets
 When more than one email integration is on, the site sends with the default one, shown with a **Default** badge on **Tools → Integrations**.
 
 1. Open **Tools → Integrations**.
-2. For **Azure Communication Services Email**, open the actions of its row and click **Set as Default**. For an SMTP server, click **Manage** on the **SMTP** row, then open the actions of the server and click **Set as Default**.
+2. For **Azure Communication Services Email**, open the actions of its row and click **Set as default**. For an SMTP server, click **Manage** on the **SMTP** row, then open the actions of the server and click **Set as default**.
 
-Only an enabled integration can be the default. Until you choose one, the first email integration you turned on is used. Mail servers set up by your IT team in the site configuration, such as **Simple Mail Transfer Protocol (Default SMTP)**, are used when the site has no email integration.
+Only an enabled integration can be the default. Until you choose one, the first email integration you turned on is used. Mail servers set up by your IT team in the site configuration, such as **Simple mail transfer protocol (default SMTP)**, are used when the site has no email integration.
 
 ## Send a test email
 
 ![The Email Test screen](images/email-test.webp)
 
-1. Open **Tools → Testing → Email Test**.
+1. Open **Tools → Testing → Email test**.
 2. Pick the **Provider** to test. The default email integration is selected for you.
 3. Fill in **To**, **Subject** and **Body**. The other fields are optional.
 4. Click **Send**.
@@ -113,7 +113,7 @@ Only an enabled integration can be the default. Until you choose one, the first 
 | **To** | Required. The address that receives the test. |
 | **Sender** | Optional. Useful when the author of the email is different from the address that sends it. |
 | **Cc**, **Bcc** | Optional. Copy and blind copy addresses. |
-| **Reply To** | Optional. The address replies go to. |
+| **Reply to** | Optional. The address replies go to. |
 | **Subject** | Required. The subject line. |
 | **Body** | Required. The text of the email, sent as plain text. |
 
@@ -123,7 +123,7 @@ When it works, you see *Message sent successfully.* Otherwise the screen shows t
 
 - [Login and registration](../users/login-and-registration.md): password reset, email confirmation and changing an email address.
 - The **Two-Factor Email Method** feature sends sign-in codes by email.
-- [Notifications](../forms-and-automation/notifications.md): the **Email Notifications** feature sends notifications to users by email.
+- [Notifications](../forms-and-automation/notifications.md): the **Email notifications** feature sends notifications to users by email.
 - [Workflow activities](../forms-and-automation/workflow-activities.md#messaging): the **Send Email** task.
 
 !!! example "See it in practice"

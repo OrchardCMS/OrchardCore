@@ -15,7 +15,7 @@
 }
 
 <zone Name="Title">
-    <breadcrumb name="DynamicTranslations" title="@T["Dynamic Translations"]" />
+    <breadcrumb name="DynamicTranslations" title="@T["Dynamic translations"]" />
 </zone>
 
 @if (Model.IsReadOnly)
@@ -54,7 +54,7 @@
                     <label class="ocat-label" for="filter-select">@T["Category"]</label>
                     <div class="ocat-end">
                         <select id="filter-select" class="form-select" v-model="categoryFilter">
-                            <option value="">@T["All Categories"]</option>
+                            <option value="">@T["All categories"]</option>
                             <option v-for="provider in providers" :key="provider.name" :value="provider.name">
                                 {{ provider.name }}
                             </option>
@@ -125,7 +125,7 @@
                                 <input type="text" class="form-control" :id="'translation-' + index + '-' + strIndex"
                                        v-model="str.value"
                                        :disabled="isReadOnly"
-                                       :placeholder="str.key"
+                                       :placeholder="str.defaultValue || str.key"
                                        @@input="onTranslationChange(str)" />
                             </td>
                         </tr>
@@ -154,7 +154,7 @@
                                     <input type="text" class="form-control form-control-sm" :id="'translation-' + index + '-' + subGroupIndex + '-' + strIndex"
                                            v-model="str.value"
                                            :disabled="isReadOnly"
-                                           :placeholder="str.key"
+                                           :placeholder="str.defaultValue || str.key"
                                            @@input="onTranslationChange(str)" />
                                 </td>
                             </tr>

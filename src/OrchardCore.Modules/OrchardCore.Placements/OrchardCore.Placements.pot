@@ -39,7 +39,7 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "Placement rules for \"{0}\" already exists. Please edit existing rule."
+msgid "Placement rules for \"{0}\" already exist. Please edit the existing rule."
 msgstr ""
 
 #: Controllers/AdminController.cs
@@ -58,12 +58,12 @@ msgstr ""
 #: Controllers/AdminController.cs
 #, csharp-format
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "The \"{0}\" placement have been saved."
+msgid "The \"{0}\" placement has been saved."
 msgstr ""
 
 #: Controllers/AdminController.cs
 msgctxt "OrchardCore.Placements.Controllers.AdminController"
-msgid "The Shape type can't be empty."
+msgid "The shape type can't be empty."
 msgstr ""
 
 #: Permissions.cs
@@ -169,12 +169,12 @@ msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Create Placement"
+msgid "Create placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Edit"
-msgid "Edit Placement"
+msgid "Edit placement"
 msgstr ""
 
 #: Views/Admin/Edit.cshtml
@@ -194,7 +194,7 @@ msgstr ""
 
 #: Views/Admin/Index.cshtml
 msgctxt "OrchardCore.Placements.Views.Admin.Index"
-msgid "Add Placement"
+msgid "Add placement"
 msgstr ""
 
 #: Views/Admin/Index.cshtml
@@ -229,7 +229,7 @@ msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml
 msgctxt "OrchardCore.Placements.Views.Items.PlacementsDeploymentStep.Thumbnail"
-msgid "All Placements"
+msgid "All placements"
 msgstr ""
 
 #: Views/Items/PlacementsDeploymentStep.Thumbnail.cshtml

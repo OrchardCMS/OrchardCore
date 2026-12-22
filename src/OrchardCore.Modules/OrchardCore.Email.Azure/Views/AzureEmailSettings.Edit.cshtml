@@ -12,7 +12,7 @@
 </div>
 
 <div class="ocat-wrapper" asp-validation-class-for="ConnectionString">
-    <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection String"]</label>
+    <label asp-for="ConnectionString" class="ocat-label ocat-label-required">@T["Connection string"]</label>
     <div class="ocat-end">
         <secret-input asp-for="ConnectionString" secret-name="@Model.ConnectionStringSecretName" placeholder="@T["Azure connection string"].Value" />
         <span asp-validation-for="ConnectionString"></span>

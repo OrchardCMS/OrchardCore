@@ -27,7 +27,7 @@ Results are paged using the site's configured page size, with "previous"/"next" 
 
 ## Settings
 
-Configure the search experience under **Search → Settings → Site Search** in the admin (requires the `Manage Search Settings` permission).
+Configure the search experience under **Search → Settings → Site search** in the admin (requires the `Manage Search Settings` permission).
 
 | Setting               | Description                                                                                  |
 |-----------------------|----------------------------------------------------------------------------------------------|
@@ -35,7 +35,7 @@ Configure the search experience under **Search → Settings → Site Search** in
 | `PageTitle`           | The title displayed on the search results page.                                              |
 | `Placeholder`         | The placeholder text shown in the search input box.                                          |
 
-These settings can be exported and imported through a deployment plan using the **Search Settings** deployment step.
+These settings can be exported and imported through a deployment plan using the **Search settings** deployment step.
 
 ## Permissions
 
