@@ -5,19 +5,17 @@ const deliveryMethod = document.querySelector<HTMLSelectElement>("select[id$='De
 const autoSelectEncryption = document.querySelector<HTMLInputElement>("input[id$='AutoSelectEncryption']");
 const encryptionMethod = document.querySelector<HTMLSelectElement>("select[id$='EncryptionMethod']");
 
-const showSelectedCollapse = () => {
-    const option = deliveryMethod?.selectedOptions?.[0];
-    const target = option?.dataset.bsTarget;
+// The options of each delivery method are in a card of their own, the fieldset with a legend holding them.
+const getContainer = (section: HTMLElement) => {
+    const card = section.closest<HTMLElement>("fieldset");
 
-    if (!target) {
-        return;
-    }
+    return card?.querySelector(":scope > legend") ? card : section;
+};
 
-    const collapseElement = document.querySelector<HTMLElement>(target);
-
-    if (collapseElement) {
-        bootstrap.Collapse.getOrCreateInstance(collapseElement).show();
-    }
+const showSelectedDeliveryMethod = () => {
+    document.querySelectorAll<HTMLElement>("[data-smtp-delivery-method]").forEach((section) => {
+        getContainer(section).classList.toggle("d-none", section.dataset.smtpDeliveryMethod !== deliveryMethod?.value);
+    });
 };
 
 const showEncryptionMethod = () => {
@@ -26,8 +24,8 @@ const showEncryptionMethod = () => {
     }
 };
 
-deliveryMethod?.addEventListener("change", showSelectedCollapse);
-showSelectedCollapse();
+deliveryMethod?.addEventListener("change", showSelectedDeliveryMethod);
+showSelectedDeliveryMethod();
 
 autoSelectEncryption?.addEventListener("change", showEncryptionMethod);
 showEncryptionMethod();

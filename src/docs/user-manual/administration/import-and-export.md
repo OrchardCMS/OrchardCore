@@ -85,7 +85,7 @@ The steps offered depend on the features turned on in your site; each feature ad
 | **All feature profiles** | Every tenant feature profile. |
 | **All rate limit policies** | Every rate limit policy. |
 | **Secrets** | Every secret. Without an **Encryption key**, only the names and details of the secrets are exported; with one, their values are exported encrypted, and the target site needs the same key to read them. |
-| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **ReCaptcha settings**, **Google Analytics settings**, **Microsoft Entra ID settings**, **OpenID server settings** and others. |
+| **... settings** | One step for each settings page, for example **Admin settings**, **Audit Trail settings**, **CORS settings**, **Culture settings**, **Login settings**, **Registration settings**, **Reset password settings**, **Security settings**, **Reverse proxy settings**, **Google Analytics settings**, **Microsoft Entra ID settings**, **OpenID server settings** and others. |
 
 ### Search, languages, workflows and data
 

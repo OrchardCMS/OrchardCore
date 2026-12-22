@@ -51,6 +51,37 @@ public class FeatureInfo : IFeatureInfo
         bool defaultTenantOnly,
         bool isAlwaysEnabled,
         bool enabledByDependencyOnly)
+        : this(
+            id,
+            name,
+            priority,
+            category,
+            description,
+            extension,
+            dependencies,
+            before,
+            after,
+            defaultTenantOnly,
+            isAlwaysEnabled,
+            enabledByDependencyOnly,
+            enabledWithDependencies: false)
+    {
+    }
+
+    public FeatureInfo(
+        string id,
+        string name,
+        int priority,
+        string category,
+        string description,
+        IExtensionInfo extension,
+        string[] dependencies,
+        string[] before,
+        string[] after,
+        bool defaultTenantOnly,
+        bool isAlwaysEnabled,
+        bool enabledByDependencyOnly,
+        bool enabledWithDependencies)
     {
         Id = id;
         Name = name;
@@ -64,6 +95,7 @@ public class FeatureInfo : IFeatureInfo
         DefaultTenantOnly = defaultTenantOnly;
         IsAlwaysEnabled = isAlwaysEnabled;
         EnabledByDependencyOnly = enabledByDependencyOnly;
+        EnabledWithDependencies = enabledWithDependencies;
     }
 
     public string Id { get; }
@@ -78,4 +110,5 @@ public class FeatureInfo : IFeatureInfo
     public string[] After { get; }
     public bool IsAlwaysEnabled { get; }
     public bool EnabledByDependencyOnly { get; }
+    public bool EnabledWithDependencies { get; }
 }

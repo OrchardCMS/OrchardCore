@@ -222,6 +222,7 @@ nav:
       - Administration:
           - user-manual/administration/index.md
           - Features: user-manual/getting-started/features.md
+          - Integrations: user-manual/administration/integrations.md
           - Set up a site: user-manual/getting-started/setting-up-a-site.md
           - Tenants: user-manual/administration/tenants.md
           - Recipes: user-manual/administration/recipes.md
@@ -401,6 +402,7 @@ nav:
                   - Data Migrations: reference/modules/Migrations/README.md
                   - Diagnostics: reference/modules/Diagnostics/README.md
                   - Dynamic Cache: reference/modules/DynamicCache/README.md
+                  - Integrations: reference/modules/Integrations/README.md
                   - Email: reference/modules/Email/README.md
                   - SMTP Provider: reference/modules/Email.Smtp/README.md
                   - Azure Email Provider: reference/modules/Email.Azure/README.md

@@ -124,7 +124,9 @@ public sealed class FeatureAttributeTargetAnalyzer : DiagnosticAnalyzer
         var assemblyAttributes = assembly.GetAttributes();
 
         var explicitFeatureIds = assemblyAttributes
-            .Where(attribute => SymbolEqualityComparer.Default.Equals(attribute.AttributeClass, manifestFeatureAttributeType))
+            // Attributes deriving from the feature attribute, such as 'IntegrationProvider', declare features too.
+            .Where(attribute => IsSameOrDerivedFrom(attribute.AttributeClass, manifestFeatureAttributeType)
+                && !IsSameOrDerivedFrom(attribute.AttributeClass, moduleAttributeType))
             .Select(attribute => GetStringArgument(attribute, constructorIndex: 0, namedArgumentName: "Id"))
             .Where(static id => !string.IsNullOrWhiteSpace(id))
             .Select(static id => id!)

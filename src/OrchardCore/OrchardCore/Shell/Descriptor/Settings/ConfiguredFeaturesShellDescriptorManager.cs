@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using OrchardCore.Environment.Extensions;
+using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Environment.Shell.Descriptor.Models;
 
@@ -35,19 +36,27 @@ public class ConfiguredFeaturesShellDescriptorManager : IShellDescriptorManager
 
             var features = _alwaysEnabledFeatures
                 .Concat(configuredFeatures.Features.Select(id => new ShellFeature(id) { AlwaysEnabled = true }))
-                .Distinct();
+                .Distinct()
+                .ToArray();
 
-            var featureIds = features.Select(sf => sf.Id);
+            IEnumerable<string> featureIds = features.Select(sf => sf.Id).ToArray();
 
             var missingDependencies = (await _extensionManager.LoadFeaturesAsync(featureIds))
                 .Select(entry => entry.Id)
                 .Except(featureIds)
+                .Select(id => new ShellFeature(id))
+                .ToArray();
+
+            // The features declared with 'EnabledWithDependencies' are enabled when all their dependencies are.
+            var enabledWithDependencies = _extensionManager
+                .GetFeaturesEnabledWithDependencies(featureIds.Concat(missingDependencies.Select(feature => feature.Id)))
                 .Select(id => new ShellFeature(id));
 
             _shellDescriptor = new ShellDescriptor
             {
                 Features = features
                     .Concat(missingDependencies)
+                    .Concat(enabledWithDependencies)
                     .ToList(),
             };
         }

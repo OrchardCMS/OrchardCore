@@ -1,0 +1,6 @@
+@model IntegrationSummaryViewModel
+
+<div class="form-check">
+    <input type="checkbox" class="form-check-input" value="@Model.Integration.Id" name="itemIds" id="itemIds-@Model.Integration.Id" disabled="@Model.Integration.IsReadOnly">
+    <label class="form-check-label" for="itemIds-@Model.Integration.Id">&nbsp;<span class="visually-hidden">@T["Select {0}", Model.Integration.Name]</span></label>
+</div>

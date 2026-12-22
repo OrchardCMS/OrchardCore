@@ -6,30 +6,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReCaptcha.AdminMenu"
-msgid "Security"
+#: Drivers/ReCaptchaIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaIntegrationDisplayDriver"
+msgid "The secret key is required."
 msgstr ""
 
-#: AdminMenu.cs
-msgctxt "OrchardCore.ReCaptcha.AdminMenu"
-msgid "reCaptcha"
-msgstr ""
-
-#: Startup.cs
-msgctxt "OrchardCore.ReCaptcha.DeploymentStartup"
-msgid "Exports the ReCaptcha settings."
-msgstr ""
-
-#: Startup.cs
-msgctxt "OrchardCore.ReCaptcha.DeploymentStartup"
-msgid "ReCaptcha settings"
+#: Drivers/ReCaptchaIntegrationDisplayDriver.cs
+msgctxt "OrchardCore.ReCaptcha.Drivers.ReCaptchaIntegrationDisplayDriver"
+msgid "The site key is required."
 msgstr ""
 
 #. Card name.
 #: ReCaptchaLocalizationSources.cs
 msgctxt "OrchardCore.ReCaptcha.ReCaptchaLocalizationSources"
 msgid "Keys"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.ReCaptcha.UIStartup"
+msgid "Captcha"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.ReCaptcha.UIStartup"
+msgid "Secret key"
+msgstr ""
+
+#: Startup.cs
+msgctxt "OrchardCore.ReCaptcha.UIStartup"
+msgid "Services that protect the forms of the site, such as the login and registration forms, against robots."
 msgstr ""
 
 #: Views/Items/ReCaptchaPart.cshtml
@@ -41,14 +46,14 @@ msgstr ""
 #: Views/Items/ReCaptchaPart.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ReCaptcha.Views.Items.ReCaptchaPart.Fields.Edit"
-msgid "<a {0}>ReCaptcha settings</a> are configured."
+msgid "The <a {0}>Google reCAPTCHA integration</a> is configured."
 msgstr ""
 
 #. Format arguments: {0}: hyperLinkAttributes
 #: Views/Items/ReCaptchaPart.Fields.Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.ReCaptcha.Views.Items.ReCaptchaPart.Fields.Edit"
-msgid "<a {0}>ReCaptcha settings</a> are not configured. The captcha will not be displayed."
+msgid "The <a {0}>Google reCAPTCHA integration</a> isn't configured. The captcha will not be displayed."
 msgstr ""
 
 #: Views/Items/ValidateReCaptchaTask.Fields.Design.cshtml
@@ -68,7 +73,7 @@ msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Get your reCaptcha at"
+msgid "Get your reCAPTCHA keys at"
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
@@ -83,12 +88,12 @@ msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google reCAPTCHA secret key."
+msgid "The secret key of your Google reCAPTCHA keys, used to verify the answers."
 msgstr ""
 
 #: Views/ReCaptchaSettings.Edit.cshtml
 msgctxt "OrchardCore.ReCaptcha.Views.ReCaptchaSettings.Edit"
-msgid "Your Google reCAPTCHA site key."
+msgid "The site key of your Google reCAPTCHA keys, used to render the reCAPTCHA widget."
 msgstr ""
 
 #: Workflows/ValidateReCaptchaTask.cs

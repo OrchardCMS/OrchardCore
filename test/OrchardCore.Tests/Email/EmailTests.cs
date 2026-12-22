@@ -285,7 +285,7 @@ public class EmailTests
         return content;
     }
 
-    private static SmtpEmailProvider CreateSmtpService(SmtpOptions smtpOptions)
+    private static TestSmtpEmailProvider CreateSmtpService(SmtpOptions smtpOptions)
     {
         var options = new Mock<IOptionsMonitor<SmtpOptions>>();
         options.Setup(o => o.CurrentValue)
@@ -298,7 +298,7 @@ public class EmailTests
         emailValidator.Setup(x => x.Validate(It.IsAny<string>()))
             .Returns(true);
 
-        var smtp = new SmtpEmailProvider(options.Object, emailValidator.Object, logger.Object, localizer.Object);
+        var smtp = new TestSmtpEmailProvider(options.Object, emailValidator.Object, logger.Object, localizer.Object);
 
         return smtp;
     }
