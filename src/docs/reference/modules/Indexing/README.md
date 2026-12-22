@@ -28,6 +28,12 @@ When enabled, content item indexing uses the append-only task log to track chang
 * Implement custom search pipelines
 * Integrate with analytics, auditing, or event-driven workflows
 
+Each content index stores its own cursor, the id of the last task it processed. Catching up, for example with the **Indexing Worker** feature (`OrchardCore.Indexing.Worker`), processes the tasks that follow the cursor in order:
+
+* The content items that belong in the index are added or updated.
+* The documents of the other content items are removed, for example those of the content items that were deleted, unpublished or whose culture changed. An index of the latest versions keeps the content items that were unpublished.
+* When documents can't be removed, the cursor stays before their tasks, so the next run processes these tasks again.
+
 This event-log-style system encourages loose coupling between the indexing infrastructure and content consumers.
 
 ## Indexing Other Data (Custom Sources)
@@ -56,6 +62,8 @@ services.AddIndexingSource<CustomSourceIndexManager, CustomSourceDocumentIndexMa
         o.Description = S["Creates an index for a custom data source using the selected provider."];
     });
 ```
+
+To index your source from its own indexing tasks, inherit from `NamedIndexingService` and pass it the name of the category. For each task, `GetBuildDocumentIndexAsync` returns the context to build the document of the record. When it returns `null`, or when `ShouldTrackDocumentAsync` returns `false`, the document whose id is the `RecordId` of the task is removed from the index. Use the record id as the document id, so that deleted records are removed.
 
 If you need UI integration, you can:
 
@@ -103,7 +111,7 @@ Here is a sample step:
 
 Restarts the indexing process from the beginning to update current content items.
 
-Existing entries in the index are preserved; new or updated items are added as needed. The re-indexing operation runs asynchronously in the background, ensuring the index is populated without blocking other operations.
+Existing entries in the index are preserved; new or updated items are added as needed, and the items that were deleted or unpublished are removed. The re-indexing operation runs asynchronously in the background, ensuring the index is populated without blocking other operations.
 
 ```json
 {

@@ -149,6 +149,11 @@ public abstract class NamedIndexingService
                 return;
             }
 
+            // The indexes with changes that failed. The next batches are processed too, but the last task id of these indexes
+            // doesn't move forward, so that the next run processes the tasks of these changes again.
+            var failedDeletionIndexIds = new HashSet<string>();
+            var failedUpdateIndexIds = new HashSet<string>();
+
             while (true)
             {
                 List<RecordIndexingTask> currentBatch = null;
@@ -164,8 +169,9 @@ public abstract class NamedIndexingService
                         break;
                     }
 
-                    // Group all DocumentIndex by index to batch update them.
-                    var updatedDocumentsByIndex = tracker.Values.ToDictionary(x => x.IndexProfile.Id, b => new List<DocumentIndex>());
+                    // Group the documents by index to batch update them, then by record. The tasks are sorted, so only the
+                    // last one of a record counts. A record without a document has to be removed from the index.
+                    var documentsByIndex = tracker.Values.ToDictionary(x => x.IndexProfile.Id, _ => new Dictionary<string, DocumentIndex>());
 
                     await BeforeProcessingTasksAsync(currentBatch, tracker.Values);
 
@@ -173,26 +179,14 @@ public abstract class NamedIndexingService
                     {
                         foreach (var task in currentBatch)
                         {
-                            if (task.Id < entry.LastTaskId)
+                            if (task.Id <= entry.LastTaskId)
                             {
                                 continue;
                             }
 
                             try
                             {
-                                var buildIndexContext = await GetBuildDocumentIndexAsync(entry, task);
-
-                                if (buildIndexContext is null)
-                                {
-                                    continue;
-                                }
-
-                                await _documentIndexHandlers.InvokeAsync(x => x.BuildIndexAsync(buildIndexContext), Logger);
-
-                                if (await ShouldTrackDocumentAsync(buildIndexContext, entry, task))
-                                {
-                                    updatedDocumentsByIndex[entry.IndexProfile.Id].Add(buildIndexContext.DocumentIndex);
-                                }
+                                documentsByIndex[entry.IndexProfile.Id][task.RecordId] = await BuildDocumentAsync(entry, task);
                             }
                             catch (Exception ex)
                             {
@@ -205,22 +199,44 @@ public abstract class NamedIndexingService
                     lastTaskId = currentBatch.Last().Id;
                     batchProcessedSuccessfully = true;
 
-                    foreach (var indexEntry in updatedDocumentsByIndex)
+                    foreach (var (indexId, documents) in documentsByIndex)
                     {
-                        if (indexEntry.Value.Count == 0)
+                        if (documents.Count == 0)
                         {
                             continue;
                         }
 
-                        var trackerEntry = tracker[indexEntry.Key];
+                        var trackerEntry = tracker[indexId];
 
                         try
                         {
-                            // AddOrUpdateDocumentsAsync is an upsert operation that handles both adding new documents
-                            // and updating existing ones. Implementations should handle any necessary deletions internally.
-                            if (await trackerEntry.DocumentIndexManager.AddOrUpdateDocumentsAsync(trackerEntry.IndexProfile, indexEntry.Value))
+                            var removedDocumentIds = documents.Where(x => x.Value is null).Select(x => x.Key).ToArray();
+
+                            if (removedDocumentIds.Length > 0 && !await DeleteDocumentsAsync(trackerEntry, removedDocumentIds))
                             {
-                                // We know none of the previous batches failed to update this index.
+                                failedDeletionIndexIds.Add(indexId);
+                            }
+
+                            var updatedDocuments = documents.Values.Where(x => x is not null).ToArray();
+
+                            if (updatedDocuments.Length > 0)
+                            {
+                                failedUpdateIndexIds.Add(indexId);
+
+                                // AddOrUpdateDocumentsAsync is an upsert operation that handles both adding new documents
+                                // and updating existing ones. Implementations should handle any necessary deletions internally.
+                                if (!await trackerEntry.DocumentIndexManager.AddOrUpdateDocumentsAsync(trackerEntry.IndexProfile, updatedDocuments))
+                                {
+                                    continue;
+                                }
+
+                                // The provider accepts updates, so it rejected the documents of the previous batches that
+                                // failed, if any, and would reject them again. Don't process these batches in each run.
+                                failedUpdateIndexIds.Remove(indexId);
+                            }
+
+                            if (!failedDeletionIndexIds.Contains(indexId) && !failedUpdateIndexIds.Contains(indexId))
+                            {
                                 await trackerEntry.DocumentIndexManager.SetLastTaskIdAsync(trackerEntry.IndexProfile, lastTaskId);
                             }
                         }
@@ -240,6 +256,9 @@ public abstract class NamedIndexingService
                     if (!batchProcessedSuccessfully && currentBatch != null && currentBatch.Count > 0)
                     {
                         lastTaskId = currentBatch.Last().Id;
+
+                        // The batch can contain deletions, which would never be processed if the last task id moved past them.
+                        failedDeletionIndexIds.UnionWith(tracker.Values.Where(x => x.LastTaskId < lastTaskId).Select(x => x.IndexProfile.Id));
                     }
                     else if (currentBatch == null || currentBatch.Count == 0)
                     {
@@ -258,8 +277,58 @@ public abstract class NamedIndexingService
         }
     }
 
+    private async Task<DocumentIndex> BuildDocumentAsync(IndexProfileEntryContext entry, RecordIndexingTask task)
+    {
+        var buildIndexContext = await GetBuildDocumentIndexAsync(entry, task);
+
+        if (buildIndexContext is null)
+        {
+            return null;
+        }
+
+        await _documentIndexHandlers.InvokeAsync(x => x.BuildIndexAsync(buildIndexContext), Logger);
+
+        return await ShouldTrackDocumentAsync(buildIndexContext, entry, task)
+            ? buildIndexContext.DocumentIndex
+            : null;
+    }
+
+    private async Task<bool> DeleteDocumentsAsync(IndexProfileEntryContext entry, string[] documentIds)
+    {
+        try
+        {
+            return await entry.DocumentIndexManager.DeleteDocumentsAsync(entry.IndexProfile, documentIds);
+        }
+        catch (Exception ex)
+        {
+            // Log the error but still add or update the other documents of the batch
+            Logger.LogError(ex, "Error deleting documents from index {IndexName}.", entry.IndexProfile.Name);
+
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Gets the context to build the document of the record of a task.
+    /// </summary>
+    /// <param name="entry">The index to update.</param>
+    /// <param name="task">The task to process.</param>
+    /// <returns>
+    /// The context to build the document, or <see langword="null"/> when the record doesn't belong in the index, for example
+    /// because it was deleted. The document whose id is <see cref="RecordIndexingTask.RecordId"/> is then removed from the index.
+    /// </returns>
     protected abstract Task<BuildDocumentIndexContext> GetBuildDocumentIndexAsync(IndexProfileEntryContext entry, RecordIndexingTask task);
 
+    /// <summary>
+    /// Returns whether a document that was built belongs in the index.
+    /// </summary>
+    /// <param name="buildIndexContext">The context that built the document.</param>
+    /// <param name="entry">The index to update.</param>
+    /// <param name="task">The task to process.</param>
+    /// <returns>
+    /// <see langword="true"/> to add or update the document, or <see langword="false"/> to remove the document whose id is
+    /// <see cref="RecordIndexingTask.RecordId"/> from the index.
+    /// </returns>
     protected virtual ValueTask<bool> ShouldTrackDocumentAsync(BuildDocumentIndexContext buildIndexContext, IndexProfileEntryContext entry, RecordIndexingTask task)
         => ValueTask.FromResult(true);
 
