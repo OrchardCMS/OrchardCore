@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
@@ -7,6 +9,7 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Models;
 using OrchardCore.Lists.Services;
 using OrchardCore.Lists.ViewModels;
@@ -20,6 +23,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
     private readonly IContainerService _containerService;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IShapeFactory _shapeFactory;
+    private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly PagerOptions _pagerOptions;
 
     public ListPartDisplayDriver(
@@ -27,12 +31,14 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
         IContainerService containerService,
         IUpdateModelAccessor updateModelAccessor,
         IShapeFactory shapeFactory,
+        IHttpContextAccessor httpContextAccessor,
         IOptions<PagerOptions> pagerOptions)
     {
         _contentDefinitionManager = contentDefinitionManager;
         _containerService = containerService;
         _updateModelAccessor = updateModelAccessor;
         _shapeFactory = shapeFactory;
+        _httpContextAccessor = httpContextAccessor;
         _pagerOptions = pagerOptions.Value;
     }
 
@@ -50,13 +56,28 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
     {
         var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
 
+        // When the content type has several list parts, the 'partName' query string value selects the one to display in the admin,
+        // and the one to filter and page. Without it, the admin displays the first page of every list, one after the other.
+        var listParts = context.TypePartDefinition.ContentTypeDefinition.GetListParts();
+        var hasSeveralLists = listParts.Length > 1;
+        var partName = hasSeveralLists ? context.TypePartDefinition.Name : null;
+        var selectedPartName = hasSeveralLists ? _httpContextAccessor.HttpContext?.Request.Query["partName"].ToString() : null;
+        var hasSelection = hasSeveralLists && listParts.Any(part => part.Name == selectedPartName);
+        var isSelected = partName == selectedPartName;
+        var isRendered = !hasSelection || isSelected;
+        var index = hasSelection ? 0 : Array.FindIndex(listParts, part => part.Name == partName);
+        var position = index > 0 ? $"10.{index}." : string.Empty;
+
         return Combine(
-            InitializeDisplayListPartDisplayShape(listPart, context),
-            InitializeDisplayListPartDetailAdminShape(listPart, context),
-            InitializeDisplayListPartNavigationAdminShape(listPart, context, settings),
-            InitializeDisplayListPartDetailAdminSearchPanelShape(),
-            InitializeDisplayListPartHeaderAdminShape(listPart, settings),
-            InitializeDisplayListPartSummaryAdminShape(listPart)
+            InitializeDisplayListPartDisplayShape(listPart, context, partName, isSelected),
+            InitializeDisplayListPartDetailAdminShape(listPart, context, partName, isSelected, position)
+                .RenderWhen(static (isRendered) => Task.FromResult(isRendered), isRendered),
+            InitializeDisplayListPartNavigationAdminShape(listPart, context, settings, hasSeveralLists, position)
+                .RenderWhen(static (isRendered) => Task.FromResult(isRendered), isRendered),
+            InitializeDisplayListPartDetailAdminSearchPanelShape(partName)
+                .RenderWhen(static (isSelected) => Task.FromResult(isSelected), isSelected),
+            InitializeDisplayListPartHeaderAdminShape(listPart, settings, hasSelection ? isSelected && settings.ShowHeader : IsFirstWithHeader(context.TypePartDefinition)),
+            InitializeDisplayListPartSummaryAdminShape(listPart, context, settings, hasSeveralLists)
         );
     }
 
@@ -68,7 +89,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
             model.ContainedContentTypeDefinitions = (await GetContainedContentTypesAsync(settings)).ToArray();
             model.EnableOrdering = settings.EnableOrdering;
         }).Location("Content:1")
-        .RenderWhen(() => Task.FromResult(!context.IsNew && settings.ShowHeader));
+        .RenderWhen(() => Task.FromResult(!context.IsNew && IsFirstWithHeader(context.TypePartDefinition)));
     }
 
     private ShapeResult InitializeEditListPartNavigationAdmin(ListPart part, BuildPartEditorContext context, ListPartSettings settings)
@@ -76,6 +97,8 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
         return Initialize<ListPartNavigationAdminViewModel>("ListPartNavigationAdmin", async model =>
         {
             model.Container = part.ContentItem;
+            model.TypePartDefinition = context.TypePartDefinition;
+            model.HasSeveralLists = context.TypePartDefinition.ContentTypeDefinition.GetListParts().Length > 1;
             model.ContainedContentTypeDefinitions = (await GetContainedContentTypesAsync(settings)).ToArray();
             model.EnableOrdering = settings.EnableOrdering;
             model.ContainerContentTypeDefinition = context.TypePartDefinition.ContentTypeDefinition;
@@ -84,27 +107,21 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
         .RenderWhen(static (context) => Task.FromResult(!context.IsNew), context);
     }
 
-    private ShapeResult InitializeDisplayListPartSummaryAdminShape(ListPart listPart)
+    private ShapeResult InitializeDisplayListPartSummaryAdminShape(ListPart listPart, BuildPartDisplayContext context, ListPartSettings settings, bool hasSeveralLists)
     {
         return Initialize<ListPartSummaryAdminViewModel>("ListPartSummaryAdmin", async model =>
         {
-            var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(listPart.ContentItem.ContentType);
-
-            var listPartSettings = contentTypeDefinition.Parts
-                .FirstOrDefault(part => part.Name == nameof(ListPart))
-                ?.GetSettings<ListPartSettings>();
-
             model.ContentItem = listPart.ContentItem;
-            model.ContainedContentTypes = listPartSettings?.ContainedContentTypes ?? Array.Empty<string>();
-            model.ContainedContentTypeDefinitions = listPartSettings is null
-                ? []
-                : (await GetContainedContentTypesAsync(listPartSettings)).ToArray();
+            model.ContainedContentTypes = settings.ContainedContentTypes ?? [];
+            model.ContainedContentTypeDefinitions = (await GetContainedContentTypesAsync(settings)).ToArray();
+            model.TypePartDefinition = context.TypePartDefinition;
+            model.HasSeveralLists = hasSeveralLists;
         })
         .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:4")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:4");
     }
 
-    private ShapeResult InitializeDisplayListPartHeaderAdminShape(ListPart listPart, ListPartSettings settings)
+    private ShapeResult InitializeDisplayListPartHeaderAdminShape(ListPart listPart, ListPartSettings settings, bool isRendered)
     {
         return Initialize<ListPartHeaderAdminViewModel>("ListPartHeaderAdmin", async model =>
         {
@@ -112,21 +129,23 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
             model.ContainedContentTypeDefinitions = (await GetContainedContentTypesAsync(settings)).ToArray();
             model.EnableOrdering = settings.EnableOrdering;
         }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:1")
-        .RenderWhen(static (settings) => Task.FromResult(settings.ShowHeader), settings);
+        .RenderWhen(static (isRendered) => Task.FromResult(isRendered), isRendered);
     }
 
-    private ShapeResult InitializeDisplayListPartNavigationAdminShape(ListPart listPart, BuildPartDisplayContext context, ListPartSettings settings)
+    private ShapeResult InitializeDisplayListPartNavigationAdminShape(ListPart listPart, BuildPartDisplayContext context, ListPartSettings settings, bool hasSeveralLists, string position)
     {
         return Initialize<ListPartNavigationAdminViewModel>("ListPartNavigationAdmin", async model =>
         {
             model.ContainedContentTypeDefinitions = (await GetContainedContentTypesAsync(settings)).ToArray();
             model.Container = listPart.ContentItem;
+            model.TypePartDefinition = context.TypePartDefinition;
+            model.HasSeveralLists = hasSeveralLists;
             model.EnableOrdering = settings.EnableOrdering;
             model.ContainerContentTypeDefinition = context.TypePartDefinition.ContentTypeDefinition;
-        }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:1.5");
+        }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, $"Content:{position}1.5");
     }
 
-    private ShapeResult InitializeDisplayListPartDetailAdminSearchPanelShape()
+    private ShapeResult InitializeDisplayListPartDetailAdminSearchPanelShape(string partName)
     {
         return Initialize<ListPartViewModel>("ListPartDetailAdminSearchPanel", async model =>
         {
@@ -134,20 +153,24 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
             await _updateModelAccessor.ModelUpdater.TryUpdateModelAsync(listPartFilterViewModel, Prefix);
 
             model.ListPartFilterViewModel = listPartFilterViewModel;
-
+            model.PartName = partName;
         }).Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:5");
     }
 
-
-    private ShapeResult InitializeDisplayListPartDetailAdminShape(ListPart listPart, BuildPartDisplayContext context)
+    private ShapeResult InitializeDisplayListPartDetailAdminShape(ListPart listPart, BuildPartDisplayContext context, string partName, bool isSelected, string position)
     {
         return Initialize("ListPartDetailAdmin", (Func<ListPartViewModel, ValueTask>)(async model =>
         {
             var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
-            var containedItemOptions = new ContainedItemOptions();
+            var containedItemOptions = new ContainedItemOptions().ForListPart(context.TypePartDefinition);
             var listPartFilterViewModel = new ListPartFilterViewModel();
 
-            await _updateModelAccessor.ModelUpdater.TryUpdateModelAsync(listPartFilterViewModel, Prefix);
+
+            if (isSelected)
+            {
+                await _updateModelAccessor.ModelUpdater.TryUpdateModelAsync(listPartFilterViewModel, Prefix);
+            }
+
             containedItemOptions.DisplayText = listPartFilterViewModel.DisplayText;
             containedItemOptions.Status = listPartFilterViewModel.Status;
 
@@ -156,10 +179,11 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
             model.ContainedContentTypeDefinitions = await GetContainedContentTypesAsync(settings);
             model.Context = context;
             model.EnableOrdering = settings.EnableOrdering;
+            model.PartName = partName;
 
             if (settings.ShowFullPager)
             {
-                var pager = await GetPagerAsync(context);
+                var pager = await GetPagerAsync(context, isSelected);
 
                 model.ContentItems = (await _containerService.QueryContainedItemsAsync(
                     listPart.ContentItem.ContentItemId,
@@ -169,11 +193,11 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
 
                 var totalItemCount = await _containerService.GetItemCountAsync(listPart.ContentItem.ContentItemId, containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount);
+                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount, GetRouteValues(partName));
             }
             else
             {
-                var pagerSlim = await GetPagerSlimAsync(context);
+                var pagerSlim = await GetPagerSlimAsync(context, isSelected);
 
                 model.ContentItems = (await _containerService.QueryContainedItemsAsync(
                     listPart.ContentItem.ContentItemId,
@@ -181,10 +205,10 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                     pagerSlim,
                     containedItemOptions)).ToArray();
 
-                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim);
+                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim, GetUrlParams(partName));
             }
 
-            model.IsOrdering = model.EnableOrdering && model.ContentItems.Count() > 1
+            model.IsOrdering = isSelected && model.EnableOrdering && model.ContentItems.Count() > 1
                 && listPartFilterViewModel.Status == ContentsStatus.Latest
                 && string.IsNullOrEmpty(listPartFilterViewModel.DisplayText);
 
@@ -204,23 +228,24 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                 ShowToolbar = false,
             };
         }))
-        .Location(OrchardCoreConstants.DisplayType.DetailAdmin, "Content:10");
+        .Location(OrchardCoreConstants.DisplayType.DetailAdmin, $"Content:{position}10");
     }
 
-    private ShapeResult InitializeDisplayListPartDisplayShape(ListPart listPart, BuildPartDisplayContext context)
+    private ShapeResult InitializeDisplayListPartDisplayShape(ListPart listPart, BuildPartDisplayContext context, string partName, bool isSelected)
     {
         return Initialize<ListPartViewModel>(GetDisplayShapeType(context), async model =>
         {
             var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
-            var containedItemOptions = new ContainedItemOptions();
+            var containedItemOptions = new ContainedItemOptions().ForListPart(context.TypePartDefinition);
 
             model.ContainedContentTypeDefinitions = await GetContainedContentTypesAsync(settings);
             model.Context = context;
             model.ListPart = listPart;
+            model.PartName = partName;
 
             if (settings.ShowFullPager)
             {
-                var pager = await GetPagerAsync(context);
+                var pager = await GetPagerAsync(context, isSelected);
 
                 model.ContentItems = await _containerService.QueryContainedItemsAsync(
                     listPart.ContentItem.ContentItemId,
@@ -231,11 +256,11 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                 containedItemOptions.Status = ContentsStatus.Published;
                 var totalItemCount = await _containerService.GetItemCountAsync(listPart.ContentItem.ContentItemId, containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount);
+                model.Pager = await _shapeFactory.PagerAsync(pager, totalItemCount, GetRouteValues(partName));
             }
             else
             {
-                var pagerSlim = await GetPagerSlimAsync(context);
+                var pagerSlim = await GetPagerSlimAsync(context, isSelected);
 
                 model.ContentItems = await _containerService.QueryContainedItemsAsync(
                     listPart.ContentItem.ContentItemId,
@@ -243,33 +268,51 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
                     pagerSlim,
                     containedItemOptions);
 
-                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim);
+                model.Pager = await _shapeFactory.PagerSlimAsync(pagerSlim, GetUrlParams(partName));
             }
         })
         .Location(OrchardCoreConstants.DisplayType.Detail, "Content:10");
     }
 
-    private async Task<PagerSlim> GetPagerSlimAsync(BuildPartDisplayContext context)
+    private async Task<PagerSlim> GetPagerSlimAsync(BuildPartDisplayContext context, bool isSelected)
     {
         var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
         var pagerParameters = new PagerSlimParameters();
-        await context.Updater.TryUpdateModelAsync(pagerParameters);
+
+        if (isSelected)
+        {
+            await context.Updater.TryUpdateModelAsync(pagerParameters);
+        }
 
         var pageSize = _pagerOptions.GetPageSize(pagerParameters.PageSize, settings.PageSize);
 
         return new PagerSlim(pagerParameters.Before, pagerParameters.After, pageSize);
     }
 
-    private async Task<Pager> GetPagerAsync(BuildPartDisplayContext context)
+    private async Task<Pager> GetPagerAsync(BuildPartDisplayContext context, bool isSelected)
     {
         var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
         var pagerParameters = new PagerParameters();
-        await context.Updater.TryUpdateModelAsync(pagerParameters);
+
+        if (isSelected)
+        {
+            await context.Updater.TryUpdateModelAsync(pagerParameters);
+        }
 
         var pageSize = _pagerOptions.GetPageSize(pagerParameters.PageSize, settings.PageSize);
 
         return new Pager(pagerParameters.Page, pageSize, pageSize);
     }
+
+    // The header displays the container, so it's rendered once when several lists are displayed.
+    private static bool IsFirstWithHeader(ContentTypePartDefinition listPart)
+        => listPart.ContentTypeDefinition.GetListParts().FirstOrDefault(part => part.GetSettings<ListPartSettings>().ShowHeader)?.Name == listPart.Name;
+
+    private static RouteValueDictionary GetRouteValues(string partName)
+        => partName == null ? null : new RouteValueDictionary { ["partName"] = partName };
+
+    private static Dictionary<string, string> GetUrlParams(string partName)
+        => partName == null ? null : new Dictionary<string, string> { ["partName"] = partName };
 
     private async Task<IEnumerable<ContentTypeDefinition>> GetContainedContentTypesAsync(ListPartSettings settings)
     {

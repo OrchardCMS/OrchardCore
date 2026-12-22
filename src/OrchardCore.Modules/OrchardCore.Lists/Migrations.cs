@@ -28,6 +28,7 @@ public sealed class Migrations : DataMigration
             .Column<string>("DisplayText", column => column.WithLength(ContainedPartIndex.MaxDisplayTextSize))
             .Column<int>("Order")
             .Column<string>("ListContentType")
+            .Column<string>("ListPartName")
             .Column<bool>("Published")
             .Column<bool>("Latest")
 
@@ -47,7 +48,7 @@ public sealed class Migrations : DataMigration
         );
 
         // Shortcut other migration steps on new content definition schemas.
-        return 4;
+        return 5;
     }
 
     // Migrate PartSettings. This only needs to run on old content definition schemas.
@@ -112,5 +113,15 @@ public sealed class Migrations : DataMigration
         );
 
         return 4;
+    }
+
+    // This code can be removed in a later version.
+    public async Task<int> UpdateFrom4Async()
+    {
+        await SchemaBuilder.AlterIndexTableAsync<ContainedPartIndex>(table => table
+            .AddColumn<string>("ListPartName")
+        );
+
+        return 5;
     }
 }

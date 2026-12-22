@@ -2,7 +2,9 @@ using System.Linq.Expressions;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Records;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
 using OrchardCore.Navigation;
@@ -71,7 +73,7 @@ public class ContainerService : IContainerService
         }
     }
 
-    public async Task SetInitialOrder(string contentType)
+    public async Task SetInitialOrder(string contentType, ContentTypePartDefinition listPart = null)
     {
         // Set initial order for published and drafts if they have never been published.
         var contanerContentItemsQuery = _session.QueryIndex<ContentItemIndex>(x => x.ContentType == contentType && (x.Published || x.Latest));
@@ -89,6 +91,11 @@ public class ContainerService : IContainerService
             .With<ContainedPartIndex>(x => x.ListContentItemId.IsIn(containerContentItemIds))
             .With<ContentItemIndex>(ci => ci.Latest || ci.Published)
             .OrderByDescending(x => x.CreatedUtc);
+
+        if (listPart != null)
+        {
+            ApplyListPartFilter(new ContainedItemOptions().ForListPart(listPart), containedItemsQuery);
+        }
 
         // Load items so that loading handlers are invoked.
         var contentItemGroups = (await containedItemsQuery.ListAsync(_contentManager)).ToLookup(l => l.TryGet<ContainedPart>(out var cp) ? cp.ListContentItemId : null);
@@ -395,6 +402,8 @@ public class ContainerService : IContainerService
 
     private void ApplyContainedItemOptionsFilter(ContainedItemOptions containedItemOptions, IQuery<ContentItem> query)
     {
+        ApplyListPartFilter(containedItemOptions, query);
+
         if (!string.IsNullOrEmpty(containedItemOptions.DisplayText))
         {
             query.With<ContentItemIndex>(i => i.DisplayText.Contains(containedItemOptions.DisplayText));
@@ -422,6 +431,25 @@ public class ContainerService : IContainerService
                 break;
             default:
                 throw new NotSupportedException("Unknown status filter.");
+        }
+    }
+
+    private static void ApplyListPartFilter(ContainedItemOptions containedItemOptions, IQuery<ContentItem> query)
+    {
+        var listPartName = containedItemOptions.ListPartName;
+
+        if (string.IsNullOrEmpty(listPartName))
+        {
+            return;
+        }
+
+        if (containedItemOptions.IsDefaultListPart)
+        {
+            query.With<ContainedPartIndex>(x => x.ListPartName == listPartName || x.ListPartName == null || x.ListPartName == "");
+        }
+        else
+        {
+            query.With<ContainedPartIndex>(x => x.ListPartName == listPartName);
         }
     }
 

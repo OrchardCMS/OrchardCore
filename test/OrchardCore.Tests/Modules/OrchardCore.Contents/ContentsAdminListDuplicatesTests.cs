@@ -85,6 +85,7 @@ public class ContentsAdminListDuplicatesTests : IAsyncLifetime
                 .Column<string>("DisplayText", column => column.WithLength(ContainedPartIndex.MaxDisplayTextSize))
                 .Column<int>("Order")
                 .Column<string>("ListContentType")
+                .Column<string>("ListPartName")
                 .Column<bool>("Published")
                 .Column<bool>("Latest"));
             await session.SaveChangesAsync(TestContext.Current.CancellationToken);

@@ -18,6 +18,12 @@ public sealed class ListPartFeedDisplayDriver : ContentPartDisplayDriver<ListPar
 
     public override IDisplayResult Edit(ListPart part, BuildPartEditorContext context)
     {
+        // The container has a single feed, for all its lists, whose options are stored in the list part that isn't named.
+        if (context.TypePartDefinition.Name != nameof(ListPart))
+        {
+            return null;
+        }
+
         return Initialize<ListFeedEditViewModel>("ListPartFeed_Edit", m =>
         {
             m.DisableRssFeed = part.ContentItem.Content.ListPart.DisableRssFeed ?? false;
@@ -29,6 +35,11 @@ public sealed class ListPartFeedDisplayDriver : ContentPartDisplayDriver<ListPar
 
     public override async Task<IDisplayResult> UpdateAsync(ListPart part, UpdatePartEditorContext context)
     {
+        if (context.TypePartDefinition.Name != nameof(ListPart))
+        {
+            return null;
+        }
+
         var model = new ListFeedEditViewModel
         {
             ContentItem = part.ContentItem,

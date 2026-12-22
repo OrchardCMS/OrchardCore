@@ -10,9 +10,10 @@ public class ListPartFeedHandler : ContentPartHandler<ListPart>
     {
         return context.ForAsync<FeedMetadata>(feedMetadata =>
         {
-            // Enable the feed if the value is not defined. This is handy to migrate the old feeds
-            feedMetadata.DisableRssFeed = part.Content.DisableRssFeed ?? false;
-            feedMetadata.FeedProxyUrl = part.Content.FeedProxyUrl;
+            // Keep the current values, which enable the feed by default, if they are not defined. This is handy to migrate
+            // the old feeds, and for the named list parts, which don't have feed options.
+            feedMetadata.DisableRssFeed = part.Content.DisableRssFeed ?? feedMetadata.DisableRssFeed;
+            feedMetadata.FeedProxyUrl = part.Content.FeedProxyUrl ?? feedMetadata.FeedProxyUrl;
 
             return Task.CompletedTask;
         });

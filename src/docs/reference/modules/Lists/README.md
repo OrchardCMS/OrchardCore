@@ -48,6 +48,26 @@ the `List` layout and hides its layout selector, even when the site's default or
 `Grid`. Drag a row's handle to change its order; the change is persisted immediately. Searching or filtering
 the list disables drag ordering and allows the normal admin list layout selection.
 
+### Several lists on a content type
+
+When the `ListPart` part definition is **Reusable**, a content type can have several lists, added as named parts. A contained item
+belongs to a single list, recorded in the properties of its `ContainedPart`:
+
+| Property            | Description                                                                 |
+|---------------------|-----------------------------------------------------------------------------|
+| `ListContentItemId` | The content item id of the container.                                       |
+| `ListContentType`   | The content type of the container.                                          |
+| `ListPartName`      | The name of the list part, `ListPart` for the one that isn't a named part.  |
+| `Order`             | The position of the item in the list.                                       |
+
+An item without a `ListPartName`, for instance one created by a recipe or the content API, belongs to the default list part of the
+container: the one that isn't a named part, or else the first one.
+
+To query the items of a single list with `IContainerService`, set `ListPartName` on the `ContainedItemOptions`, and `IsDefaultListPart`
+when it's the default one. The `partName` query string value selects the list to filter and page, on the site and in the admin.
+
+The Orchard helpers, the Liquid filters, the GraphQL `contentItems` field and the RSS feed return the items of all the lists of the container.
+
 ### Template
 
 The following example is used to render the items of a `ListPart` and customize the pager.  

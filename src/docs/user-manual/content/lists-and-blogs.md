@@ -83,9 +83,23 @@ Use the buttons of each row, exactly as in the content items list: **Edit**, **V
 
 Usually you also untick **Creatable** and **Listable** on the contained type, so its items are created and found only through their list, as the Blog recipe does. To give contained items addresses under the list, use the **Autoroute** container options; see [URLs and homepage](urls-and-homepage.md).
 
+## Hold several lists in a content type
+
+A content type can hold several lists, each with its own items and settings, for example the articles and the news of a magazine.
+
+1. Open **Design → Content definition → Content parts** and click **Edit** on **List**.
+2. Tick **Reusable** and click **Save**.
+3. Open **Design → Content definition → Content types** and click **Edit** on the type that holds the lists.
+4. Add a **List** part for each list, see [Add a named part](content-types.md#add-a-named-part), and fill in its settings.
+
+The row of the content item then has a **List ... items** button for each list. Click it to see, search, filter and reorder the items of
+that list only. When you click the title of the content item instead, the screen shows all the lists, one after the other.
+
+An item belongs to the list you created it from. The items that existed before you added other lists stay in the first list, or in the **List** part that has no name of its own.
+
 ## RSS feed of a list
 
-When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy Url** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy Url** shows the address of the list's feed. See [Feeds](../search/feeds.md).
+When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy Url** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy Url** shows the address of the list's feed. A content item has a single feed, with the items of all its lists, and the feed options are only offered for a **List** part that has no name of its own. See [Feeds](../search/feeds.md).
 
 ## Add lists to the admin menu
 

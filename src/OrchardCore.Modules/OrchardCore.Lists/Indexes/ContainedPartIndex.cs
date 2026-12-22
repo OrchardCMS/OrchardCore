@@ -16,6 +16,8 @@ public class ContainedPartIndex : MapIndex
 
     public string ListContentType { get; set; }
 
+    public string ListPartName { get; set; }
+
     public bool Published { get; set; }
 
     public bool Latest { get; set; }
@@ -48,6 +50,7 @@ public class ContainedPartIndexProvider : IndexProvider<ContentItem>
                     ContentItemId = contentItem.ContentItemId,
                     ListContentType = containedPart.ListContentType,
                     ListContentItemId = containedPart.ListContentItemId,
+                    ListPartName = containedPart.ListPartName,
                     Order = containedPart.Order,
                     Published = contentItem.Published,
                     Latest = contentItem.Latest,

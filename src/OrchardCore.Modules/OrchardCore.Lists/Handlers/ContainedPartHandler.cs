@@ -4,6 +4,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Models;
 using OrchardCore.Lists.Services;
 
@@ -73,19 +74,11 @@ public class ContainedPartHandler : ContentHandlerBase
 
             foreach (var typeDefinition in typeDefinitions)
             {
-                var listPartDefinition = typeDefinition.Parts.FirstOrDefault(p =>
-                    string.Equals(p.PartDefinition.Name, nameof(ListPart), StringComparison.Ordinal));
-
-                if (listPartDefinition == null)
+                foreach (var listPartDefinition in typeDefinition.GetListParts())
                 {
-                    continue;
-                }
+                    var settings = listPartDefinition.GetSettings<ListPartSettings>();
 
-                var settings = listPartDefinition.GetSettings<ListPartSettings>();
-
-                if (settings.ContainedContentTypes != null)
-                {
-                    foreach (var containedContentType in settings.ContainedContentTypes)
+                    foreach (var containedContentType in settings.ContainedContentTypes ?? [])
                     {
                         if (string.IsNullOrEmpty(containedContentType))
                         {
@@ -116,7 +109,7 @@ public class ContainedPartHandler : ContentHandlerBase
             {
                 var contentDefinitionManager = _serviceProvider.GetRequiredService<IContentDefinitionManager>();
                 var contentTypeDefinition = await contentDefinitionManager.GetTypeDefinitionAsync(listContentItem.ContentType);
-                var contentTypePartDefinition = contentTypeDefinition.Parts.FirstOrDefault(x => string.Equals(x.PartDefinition.Name, "ListPart", StringComparison.Ordinal));
+                var contentTypePartDefinition = contentTypeDefinition.GetListPart(containedPart.ListPartName);
                 var settings = contentTypePartDefinition.GetSettings<ListPartSettings>();
                 if (settings.EnableOrdering)
                 {

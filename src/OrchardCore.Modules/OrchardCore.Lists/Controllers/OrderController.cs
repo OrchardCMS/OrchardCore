@@ -2,7 +2,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.Contents;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Models;
 using OrchardCore.Lists.Services;
 using OrchardCore.Navigation;
@@ -13,19 +15,25 @@ namespace OrchardCore.Lists.Controllers;
 public sealed class OrderController : Controller
 {
     private readonly IContainerService _containerService;
+    private readonly IContentManager _contentManager;
+    private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly IAuthorizationService _authorizationService;
 
     public OrderController(
         IContainerService containerService,
+        IContentManager contentManager,
+        IContentDefinitionManager contentDefinitionManager,
         IAuthorizationService authorizationService)
     {
         _containerService = containerService;
+        _contentManager = contentManager;
+        _contentDefinitionManager = contentDefinitionManager;
         _authorizationService = authorizationService;
     }
 
     [HttpPost]
     [Admin("Lists/Order/{containerId?}", "ListOrder")]
-    public async Task<IActionResult> UpdateContentItemOrders(string containerId, int oldIndex, int newIndex, PagerSlimParameters pagerSlimParameters, int pageSize)
+    public async Task<IActionResult> UpdateContentItemOrders(string containerId, int oldIndex, int newIndex, PagerSlimParameters pagerSlimParameters, int pageSize, string partName = null)
     {
         var pager = new PagerSlim(pagerSlimParameters, pageSize);
         // Reverse pager as it represents the next page(s), rather than current page
@@ -53,12 +61,34 @@ public sealed class OrderController : Controller
             pager.Before = afterValue.ToString();
         }
 
+        var options = new ContainedItemOptions { Status = ContentsStatus.Latest };
+
+        if (!string.IsNullOrEmpty(partName))
+        {
+            var container = await _contentManager.GetAsync(containerId, VersionOptions.Latest);
+
+            if (container == null)
+            {
+                return NotFound();
+            }
+
+            var definition = await _contentDefinitionManager.GetTypeDefinitionAsync(container.ContentType);
+            var listPart = definition?.GetListPart(partName);
+
+            if (listPart == null)
+            {
+                return NotFound();
+            }
+
+            options.ForListPart(listPart);
+        }
+
         // Include draft items.
         var pageOfContentItems = (await _containerService.QueryContainedItemsAsync(
             containerId,
             true,
             pager,
-            new ContainedItemOptions { Status = ContentsStatus.Latest }))
+            options))
             .ToList();
 
         if (pageOfContentItems == null || pageOfContentItems.Count == 0)
