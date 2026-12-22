@@ -51,6 +51,27 @@ public sealed class DataTranslationsTemplateTests
         [(ContentTypesDataLocalizationContext.ContentType, "Menu")] = "OrchardCore.Menu",
         [(ContentTypesDataLocalizationContext.ContentType, "Re Captcha")] = "OrchardCore.ReCaptcha",
         [(ContentTypesDataLocalizationContext.ContentType, "Taxonomy")] = "OrchardCore.Taxonomies",
+
+        // The display names of the parts, which are listed with the ones of the content types.
+        [(ContentTypesDataLocalizationContext.ContentType, "Alias")] = "OrchardCore.Alias",
+        [(ContentTypesDataLocalizationContext.ContentType, "Autoroute")] = "OrchardCore.Autoroute",
+        [(ContentTypesDataLocalizationContext.ContentType, "Bag")] = "OrchardCore.Flows",
+        [(ContentTypesDataLocalizationContext.ContentType, "Flow")] = "OrchardCore.Flows",
+        [(ContentTypesDataLocalizationContext.ContentType, "FormElement")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "FormElementLabel")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "FormElementValidation")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "FormInputElement")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "FormInputElementVisibility")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "TextArea")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "ValidationSummary")] = "OrchardCore.Forms",
+        [(ContentTypesDataLocalizationContext.ContentType, "HtmlBody")] = "OrchardCore.Html",
+        [(ContentTypesDataLocalizationContext.ContentType, "List")] = "OrchardCore.Lists",
+        [(ContentTypesDataLocalizationContext.ContentType, "MarkdownBody")] = "OrchardCore.Markdown",
+        [(ContentTypesDataLocalizationContext.ContentType, "LinkMenuItem")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "MenuItemPermission")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "MenuItemsList")] = "OrchardCore.Menu",
+        [(ContentTypesDataLocalizationContext.ContentType, "ReCaptcha")] = "OrchardCore.ReCaptcha",
+        [(ContentTypesDataLocalizationContext.ContentType, "Title")] = "OrchardCore.Title",
     };
 
     [Fact]
@@ -190,6 +211,17 @@ public sealed class DataTranslationsTemplateTests
         foreach (var contentType in GetSteps(recipe, "ContentDefinition", "ContentTypes"))
         {
             yield return (ContentTypesDataLocalizationContext.ContentType, (string)contentType["DisplayName"] ?? (string)contentType["Name"]);
+
+            // The names that the content type gives to its parts. The default ones come from the modules of the parts.
+            foreach (var part in contentType["ContentTypePartDefinitionRecords"]?.AsArray() ?? [])
+            {
+                var displayName = (string)part["Settings"]?["ContentTypePartSettings"]?["DisplayName"];
+
+                if (!string.IsNullOrEmpty(displayName))
+                {
+                    yield return (ContentTypesDataLocalizationContext.ContentType, displayName);
+                }
+            }
         }
 
         foreach (var contentPart in GetSteps(recipe, "ContentDefinition", "ContentParts"))

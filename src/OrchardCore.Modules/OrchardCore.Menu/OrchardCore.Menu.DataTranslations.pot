@@ -23,5 +23,17 @@ msgid "Link Menu Item"
 msgstr ""
 
 msgctxt "data:Content Types"
+msgid "LinkMenuItem"
+msgstr ""
+
+msgctxt "data:Content Types"
 msgid "Menu"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "MenuItemPermission"
+msgstr ""
+
+msgctxt "data:Content Types"
+msgid "MenuItemsList"
 msgstr ""
