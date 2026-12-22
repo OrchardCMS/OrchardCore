@@ -82,7 +82,7 @@
                             @if (Model.IsUILocalization)
                             {
                                 <li>
-                                    <a class="dropdown-item" :href="exportUrl + '?culture=' + encodeURIComponent(loadedCulture)"
+                                    <a class="dropdown-item" :href="exportUrl + '?translationCulture=' + encodeURIComponent(loadedCulture)"
                                        :class="{ disabled: isDirty || isLoading || isSaving }" :aria-disabled="isDirty || isLoading || isSaving"
                                        @@click="(isDirty || isLoading || isSaving) && $event.preventDefault()">
                                         <i class="fa-solid fa-file-export fa-fw me-1" aria-hidden="true"></i>@T["Export overrides"]

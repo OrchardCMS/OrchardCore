@@ -443,7 +443,7 @@ if (editorEl) {
 
                 try {
                     const response = await fetch(
-                        `${this.getStringsUrl}?culture=${encodeURIComponent(culture)}`,
+                        `${this.getStringsUrl}?translationCulture=${encodeURIComponent(culture)}`,
                     );
                     const data = await readResponse(response, messages.loadError);
                     this.providers = data.providers;
@@ -484,7 +484,7 @@ if (editorEl) {
                 this.isSaving = true;
                 this.isImporting = true;
                 const form = new FormData();
-                form.append("culture", this.loadedCulture);
+                form.append("translationCulture", this.loadedCulture);
                 form.append("file", this.importFile);
                 form.append("__RequestVerificationToken", getAntiForgeryToken());
                 try {

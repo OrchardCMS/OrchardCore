@@ -165,7 +165,7 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         page.PageError += (_, error) => consoleErrors.Add(error);
         await page.GotoAndAssertOkAsync("/Admin/Localization/UI/Index");
         Assert.Contains("\"fr\"", await page.Locator("#translation-editor").GetAttributeAsync("data-cultures"), StringComparison.Ordinal);
-        await page.GotoAndAssertOkAsync("/Admin/Localization/UI/Index?culture=fr&ui-culture=fr&search=UI%20Translations");
+        await page.GotoAndAssertOkAsync("/Admin/Localization/UI/Index?translationCulture=fr&culture=fr&ui-culture=fr&search=UI%20Translations");
         var editor = page.Locator("#translation-editor");
         await Assertions.Expect(editor).ToHaveAttributeAsync("data-ui-localization", "true");
         await Assertions.Expect(editor.Locator("#auto-save-toggle")).ToBeCheckedAsync();
@@ -210,7 +210,7 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         await Assertions.Expect(row.Locator("textarea")).ToHaveValueAsync(text);
 
         var previousErrors = consoleErrors.Count;
-        await page.RouteAsync("**/Localization/UI/GetStrings?culture=fr", route => route.FulfillAsync(new()
+        await page.RouteAsync("**/Localization/UI/GetStrings?translationCulture=fr", route => route.FulfillAsync(new()
         {
             Status = 500,
             ContentType = "application/json",
@@ -224,7 +224,7 @@ public sealed class DataLocalizationTests : CmsTestBase<DataLocalizationTestsFix
         Assert.Contains(reloadErrors, error => error.StartsWith("Load error:", StringComparison.Ordinal));
         Assert.All(reloadErrors, error => Assert.True(error.StartsWith("Load error:", StringComparison.Ordinal) || error.Contains("500", StringComparison.Ordinal)));
         consoleErrors.RemoveRange(previousErrors, consoleErrors.Count - previousErrors);
-        await page.UnrouteAsync("**/Localization/UI/GetStrings?culture=fr");
+        await page.UnrouteAsync("**/Localization/UI/GetStrings?translationCulture=fr");
         await page.ReloadAsync();
         await Assertions.Expect(row.Locator("textarea")).ToHaveValueAsync(text);
         await Assertions.Expect(row.Locator("textarea")).Not.ToBeDisabledAsync();

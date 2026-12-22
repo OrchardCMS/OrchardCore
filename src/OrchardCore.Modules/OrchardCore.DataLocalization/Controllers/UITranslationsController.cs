@@ -40,8 +40,9 @@ public sealed class UITranslationsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Index(string culture, string search)
+    public async Task<IActionResult> Index(string translationCulture, string search)
     {
+        var culture = translationCulture;
         var cultures = await GetAllowedCulturesAsync();
         if (cultures.Length == 0)
         {
@@ -57,8 +58,9 @@ public sealed class UITranslationsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetStrings(string culture)
+    public async Task<IActionResult> GetStrings(string translationCulture)
     {
+        var culture = translationCulture;
         var cultures = await GetAllowedCulturesAsync();
         if (!cultures.Contains(culture, StringComparer.OrdinalIgnoreCase))
         {
@@ -98,8 +100,9 @@ public sealed class UITranslationsController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(4 * 1024 * 1024)]
-    public async Task<IActionResult> Import(string culture, IFormFile file)
+    public async Task<IActionResult> Import(string translationCulture, IFormFile file)
     {
+        var culture = translationCulture;
         if (!await CanEditAsync(culture))
         {
             return Forbid();
@@ -124,8 +127,9 @@ public sealed class UITranslationsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Export(string culture, string format = "po")
+    public async Task<IActionResult> Export(string translationCulture, string format = "po")
     {
+        var culture = translationCulture;
         if (!(await GetAllowedCulturesAsync()).Contains(culture, StringComparer.OrdinalIgnoreCase))
         {
             return Forbid();

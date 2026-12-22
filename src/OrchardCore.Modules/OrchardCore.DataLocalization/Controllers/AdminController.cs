@@ -44,8 +44,9 @@ public class AdminController : Controller
         S = stringLocalizer;
     }
 
-    public async Task<IActionResult> Index(string culture = null)
+    public async Task<IActionResult> Index(string translationCulture = null)
     {
+        var culture = translationCulture;
         if (!await HasAnyTranslationPermissionAsync())
         {
             return Forbid();
@@ -94,8 +95,9 @@ public class AdminController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetStrings(string culture)
+    public async Task<IActionResult> GetStrings(string translationCulture)
     {
+        var culture = translationCulture;
         if (!await _authorizationService.AuthorizeAsync(User, DataLocalizationPermissions.ViewDynamicTranslations))
         {
             return Forbid();

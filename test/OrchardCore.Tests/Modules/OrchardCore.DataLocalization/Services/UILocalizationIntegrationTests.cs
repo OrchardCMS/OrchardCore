@@ -123,7 +123,7 @@ public sealed class UILocalizationIntegrationTests
         Assert.Null(page.QuerySelector("img[onerror]"));
         editor = page.QuerySelector("#translation-editor");
         Assert.Equal(untrusted, GetEntries(editor).Single(entry => entry.Context == sourceContext && entry.Key == translation.Key).Values[0]);
-        var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
+        var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         Assert.Contains("msgctxt \"" + sourceContext + "\"", export, StringComparison.Ordinal);
         Assert.Contains("msgstr \"" + untrusted + "\"", export, StringComparison.Ordinal);
 
@@ -137,7 +137,7 @@ public sealed class UILocalizationIntegrationTests
         page = await GetPageAsync(context, "Admin/Localization/UI/Index?search=UI%20Translations", "fr");
         Assert.Equal("UI translations", page.QuerySelector("h1").TextContent);
         using var upload = new MultipartFormDataContent();
-        upload.Add(new StringContent("fr"), "culture");
+        upload.Add(new StringContent("fr"), "translationCulture");
         upload.Add(new StringContent(page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value")), "__RequestVerificationToken");
         upload.Add(new ByteArrayContent(Encoding.UTF8.GetBytes(export)), "file", "overrides.po");
         using var imported = await context.Client.PostAsync("Admin/Localization/UI/Import", upload, TestContext.Current.CancellationToken);
@@ -163,11 +163,11 @@ public sealed class UILocalizationIntegrationTests
             new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = ["Unauthorized"] },
         ], token);
         AssertAccessDenied(response);
-        using var export = await context.Client.GetAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
+        using var export = await context.Client.GetAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         export.EnsureSuccessStatusCode();
 
         using var upload = new MultipartFormDataContent();
-        upload.Add(new StringContent("fr"), "culture");
+        upload.Add(new StringContent("fr"), "translationCulture");
         upload.Add(new StringContent(token), "__RequestVerificationToken");
         upload.Add(new ByteArrayContent(Encoding.UTF8.GetBytes("msgid \"Hello\"\nmsgstr \"Unauthorized\"")), "file", "overrides.po");
         using var imported = await context.Client.PostAsync("Admin/Localization/UI/Import", upload, TestContext.Current.CancellationToken);
@@ -190,20 +190,20 @@ public sealed class UILocalizationIntegrationTests
         Assert.Equal("fr", Assert.Single(cultures).Name);
         Assert.NotNull(page.QuerySelector("input[type=file]"));
 
-        using var ownExport = await context.Client.GetAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
+        using var ownExport = await context.Client.GetAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         ownExport.EnsureSuccessStatusCode();
-        using var otherExport = await context.Client.GetAsync("Admin/Localization/UI/Export?culture=ru", TestContext.Current.CancellationToken);
+        using var otherExport = await context.Client.GetAsync("Admin/Localization/UI/Export?translationCulture=ru", TestContext.Current.CancellationToken);
         AssertAccessDenied(otherExport);
-        using var otherIndex = await context.Client.GetAsync("Admin/Localization/UI/Index?culture=ru", TestContext.Current.CancellationToken);
+        using var otherIndex = await context.Client.GetAsync("Admin/Localization/UI/Index?translationCulture=ru", TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.BadRequest, otherIndex.StatusCode);
 
-        using var otherStrings = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?culture=ru", TestContext.Current.CancellationToken);
+        using var otherStrings = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?translationCulture=ru", TestContext.Current.CancellationToken);
         AssertAccessDenied(otherStrings);
         using var saved = await SaveAsync(context, "FR", [
             new UITranslation { Context = "OrchardCore.DataLocalization.UILocalizationAdminMenu", Key = "UI translations", Values = ["Authorized French override"] },
         ], page.QuerySelector("input[name=__RequestVerificationToken]").GetAttribute("value"));
         Assert.Equal(HttpStatusCode.OK, saved.StatusCode);
-        var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
+        var export = await context.Client.GetStringAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         Assert.Contains("Authorized French override", export, StringComparison.Ordinal);
     }
 
@@ -230,14 +230,14 @@ public sealed class UILocalizationIntegrationTests
             saved.EnsureSuccessStatusCode();
         }
 
-        using var stringsResponse = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?culture=fr", TestContext.Current.CancellationToken);
+        using var stringsResponse = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?translationCulture=fr", TestContext.Current.CancellationToken);
         stringsResponse.EnsureSuccessStatusCode();
         using var strings = JsonDocument.Parse(await stringsResponse.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
         var entries = GetEntries(strings.RootElement.GetProperty("providers").GetRawText());
         Assert.Equal("Keep this", entries.Single(entry => entry.Context == menuContext && entry.Key == first.Key).Values[0]);
         Assert.Equal("Independent context", entries.Single(entry => entry.Context == second.Context && entry.Key == second.Key).Values[0]);
 
-        using var arabicResponse = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?culture=ar", TestContext.Current.CancellationToken);
+        using var arabicResponse = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?translationCulture=ar", TestContext.Current.CancellationToken);
         arabicResponse.EnsureSuccessStatusCode();
         using var arabic = JsonDocument.Parse(await arabicResponse.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
         var plural = GetEntries(arabic.RootElement.GetProperty("providers").GetRawText()).First(entry => entry.Plural != null);
@@ -245,9 +245,26 @@ public sealed class UILocalizationIntegrationTests
         first.Values = ["Should not be saved"];
         using var invalid = await SaveAsync(context, "fr", [first, new UITranslation { Context = "Unknown", Key = "Invalid", Values = ["Invalid"] }], token);
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
-        var exported = await context.Client.GetStringAsync("Admin/Localization/UI/Export?culture=fr", TestContext.Current.CancellationToken);
+        var exported = await context.Client.GetStringAsync("Admin/Localization/UI/Export?translationCulture=fr", TestContext.Current.CancellationToken);
         Assert.Contains("Keep this", exported, StringComparison.Ordinal);
         Assert.DoesNotContain("Should not be saved", exported, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task GetStrings_TranslationCulture_KeepsTheAdminCulture()
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+        await TenantLocalizationTestHelper.EnableLocalizationAsync(context, ["en", "fr"], "OrchardCore.DataLocalization.UI");
+
+        using var response = await context.Client.GetAsync("Admin/Localization/UI/GetStrings?translationCulture=fr", TestContext.Current.CancellationToken);
+        response.EnsureSuccessStatusCode();
+        using var strings = JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        Assert.Equal("fr", strings.RootElement.GetProperty("culture").GetString());
+        var descriptions = strings.RootElement.GetProperty("pluralForms").EnumerateArray()
+            .Select(form => form.GetProperty("description").GetString()).ToArray();
+        Assert.Equal(3, descriptions.Length);
+        Assert.Contains(descriptions, description => description.Contains("1,000,000", StringComparison.Ordinal));
     }
 
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
@@ -282,7 +299,7 @@ public sealed class UILocalizationIntegrationTests
     private static async Task<IHtmlDocument> GetPageAsync(SiteContext context, string path, string culture)
     {
         var separator = path.Contains('?') ? '&' : '?';
-        using var response = await context.Client.GetAsync($"{path}{separator}culture={culture}&ui-culture={culture}", TestContext.Current.CancellationToken);
+        using var response = await context.Client.GetAsync($"{path}{separator}translationCulture={culture}&culture={culture}&ui-culture={culture}", TestContext.Current.CancellationToken);
         response.EnsureSuccessStatusCode();
         var cookies = CookiesHelper.ExtractCookies(response);
         if (cookies.Count > 0)
