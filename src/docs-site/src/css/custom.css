@@ -3,8 +3,7 @@
  * The tokens below hold its colors and radii, for the light and dark modes: the rules and components use them, never
  * one-off values.
  */
-@import '@fontsource-variable/roboto';
-@import '@fontsource-variable/roboto-mono';
+@import '@fontsource-variable/inter';
 
 :root {
   --oc-teal: #00897b;
@@ -22,6 +21,8 @@
   --oc-header-overlay: rgba(0, 0, 0, 0.2);
   --oc-header-overlay-strong: rgba(0, 0, 0, 0.3);
   --oc-on-accent: #fff;
+  --oc-ink: #21323c;
+  --oc-line: #d0dbe3;
   --oc-radius: 0.5rem;
   --oc-radius-small: 0.3rem;
 
@@ -33,9 +34,11 @@
   --ifm-color-primary-lighter: #008b7b;
   --ifm-color-primary-lightest: #009d8b;
 
-  --ifm-font-family-base: 'Roboto Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ifm-font-family-monospace: 'Roboto Mono Variable', SFMono-Regular, Menlo, Consolas, monospace;
-  --ifm-code-font-size: 88%;
+  --ifm-font-family-base: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-color-base: #3d4753;
+  --ifm-font-color-secondary: #5f6675;
+  --ifm-heading-color: var(--oc-ink);
+  --ifm-code-font-size: 92%;
   --ifm-code-border-radius: var(--oc-radius-small);
   --ifm-pre-border-radius: var(--oc-radius);
   --ifm-global-radius: var(--oc-radius);
@@ -45,10 +48,8 @@
   --ifm-background-color: #fff;
   --ifm-navbar-background-color: var(--ifm-background-color);
   --ifm-navbar-shadow: none;
-  --ifm-heading-font-weight: 600;
-  --ifm-h1-font-size: 2.25rem;
-  --ifm-h2-font-size: 1.6rem;
-  --ifm-h3-font-size: 1.25rem;
+  --ifm-heading-font-weight: 700;
+  --ifm-link-hover-decoration: none;
   --ifm-table-border-color: var(--oc-table-border);
   --ifm-table-stripe-background: var(--oc-teal-softer);
   --ifm-footer-background-color: var(--oc-teal-strong);
@@ -56,8 +57,12 @@
   --ifm-footer-link-color: var(--oc-on-accent);
   --ifm-footer-link-hover-color: var(--oc-on-accent);
   --ifm-footer-title-color: var(--oc-on-accent);
+  --ifm-menu-color: #4a5563;
   --ifm-menu-color-active: var(--oc-teal-text);
   --ifm-menu-color-background-active: var(--oc-teal-soft);
+  --ifm-menu-color-background-hover: rgba(33, 50, 60, 0.05);
+  --ifm-menu-link-padding-vertical: 0.45rem;
+  --ifm-menu-link-padding-horizontal: 0.8rem;
   --ifm-alert-border-left-width: 1px;
   --ifm-alert-border-width: 1px;
   --ifm-alert-shadow: none;
@@ -77,6 +82,8 @@
   --oc-header-middle: #00695c;
   --oc-header-end: #00796b;
   --oc-header-shadow: rgba(0, 0, 0, 0.45);
+  --oc-ink: #fff;
+  --oc-line: rgba(208, 219, 227, 0.12);
 
   --ifm-color-primary: #4db6ac;
   --ifm-color-primary-dark: #42a79d;
@@ -88,6 +95,10 @@
 
   --ifm-background-color: #1a1d23;
   --ifm-background-surface-color: #22262e;
+  --ifm-font-color-base: #d6dee5;
+  --ifm-font-color-secondary: #9aa6b2;
+  --ifm-menu-color: #b9c6d0;
+  --ifm-menu-color-background-hover: rgba(208, 219, 227, 0.06);
   --ifm-navbar-background-color: var(--ifm-background-color);
   --docusaurus-highlighted-code-line-bg: rgba(77, 182, 172, 0.2);
 }
@@ -133,11 +144,13 @@
 
 .navbar__title {
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .navbar__inner .navbar__link {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   font-weight: 500;
+  white-space: nowrap;
   opacity: 0.88;
 }
 
@@ -147,7 +160,6 @@
 }
 
 .navbar__inner .navbar__item.navbar__link--active {
-  font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.45rem;
@@ -270,14 +282,12 @@
 
 .markdown h1:first-child,
 .markdown > header > h1 {
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
-.markdown > h2 {
-  padding-bottom: 0.25em;
-  border-bottom: 2px solid var(--oc-teal-soft);
-  color: var(--oc-teal-text);
+.markdown h2 {
+  letter-spacing: -0.015em;
 }
 
 .markdown li::marker {
@@ -313,13 +323,12 @@
 
 .markdown table thead tr,
 .markdown table th {
-  background-color: var(--oc-teal);
-  color: var(--oc-on-accent);
+  background-color: var(--oc-teal-soft);
+  color: var(--oc-ink);
 }
 
-[data-theme='dark'] .markdown table thead tr,
-[data-theme='dark'] .markdown table th {
-  background-color: #00796b;
+.markdown table th {
+  font-weight: 600;
 }
 
 /* A column written without an alignment starts on the left, like its cells. */
@@ -509,16 +518,131 @@
 /* ---------- Sidebar and table of contents ---------- */
 
 .theme-doc-sidebar-menu {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
+.theme-doc-sidebar-menu .menu__link {
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
+  margin-top: 0.2rem;
+}
+
+/* Top-level sections read as headings. */
 .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  color: var(--ifm-heading-color);
   font-weight: 600;
+}
+
+/* Small chevrons: Infima draws them 2rem wide. The last one opens the table of contents on small screens. */
+.menu .menu__link--sublist-caret::after,
+.menu .menu__caret::before,
+.theme-doc-toc-mobile > button::after {
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+  background-size: 1.1rem 1.1rem;
+  opacity: 0.55;
+}
+
+/* The buttons that hide and show the menu. Their drawing has no viewBox, so it's scaled. */
+[class*='collapseSidebarButtonIcon'],
+[class*='expandButtonIcon'] {
+  scale: 0.65;
+}
+
+.theme-doc-sidebar-menu .menu__caret {
+  padding: 0 0.5rem;
+}
+
+/* The pages of a nested section hang off a thin line. */
+.theme-doc-sidebar-menu .menu__list .menu__list {
+  margin: 0.2rem 0 0.4rem 1.35rem;
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--oc-line);
+}
+
+/* The icons of the top-level entries: Lucide icons, set by icon() in sidebars.mjs. */
+.oc-menu-icon > .menu__link,
+.oc-menu-icon > .menu__list-item-collapsible > .menu__link {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.oc-menu-icon > .menu__link::before,
+.oc-menu-icon > .menu__list-item-collapsible > .menu__link::before {
+  content: '';
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  background-color: currentColor;
+  mask: var(--oc-menu-icon) center / contain no-repeat;
+  opacity: 0.8;
+}
+
+.oc-menu-icon > .menu__list-item-collapsible > .menu__link--sublist-caret::after {
+  margin-left: auto;
+}
+
+.oc-menu-icon--door-open { --oc-menu-icon: url('./icons/door-open.svg'); }
+.oc-menu-icon--rocket { --oc-menu-icon: url('./icons/rocket.svg'); }
+.oc-menu-icon--lightbulb { --oc-menu-icon: url('./icons/lightbulb.svg'); }
+.oc-menu-icon--file-pen-line { --oc-menu-icon: url('./icons/file-pen-line.svg'); }
+.oc-menu-icon--folder-tree { --oc-menu-icon: url('./icons/folder-tree.svg'); }
+.oc-menu-icon--search { --oc-menu-icon: url('./icons/search.svg'); }
+.oc-menu-icon--palette { --oc-menu-icon: url('./icons/palette.svg'); }
+.oc-menu-icon--workflow { --oc-menu-icon: url('./icons/workflow.svg'); }
+.oc-menu-icon--users { --oc-menu-icon: url('./icons/users.svg'); }
+.oc-menu-icon--sliders-horizontal { --oc-menu-icon: url('./icons/sliders-horizontal.svg'); }
+.oc-menu-icon--wrench { --oc-menu-icon: url('./icons/wrench.svg'); }
+.oc-menu-icon--life-buoy { --oc-menu-icon: url('./icons/life-buoy.svg'); }
+.oc-menu-icon--book-a { --oc-menu-icon: url('./icons/book-a.svg'); }
+.oc-menu-icon--compass { --oc-menu-icon: url('./icons/compass.svg'); }
+.oc-menu-icon--layers { --oc-menu-icon: url('./icons/layers.svg'); }
+.oc-menu-icon--code-xml { --oc-menu-icon: url('./icons/code-xml.svg'); }
+.oc-menu-icon--history { --oc-menu-icon: url('./icons/history.svg'); }
+.oc-menu-icon--git-pull-request { --oc-menu-icon: url('./icons/git-pull-request.svg'); }
+.oc-menu-icon--messages-square { --oc-menu-icon: url('./icons/messages-square.svg'); }
+.oc-menu-icon--bookmark { --oc-menu-icon: url('./icons/bookmark.svg'); }
+
+.table-of-contents__link {
+  color: var(--ifm-font-color-secondary);
 }
 
 .theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist),
 .table-of-contents__link--active {
   font-weight: 600;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Breadcrumbs ---------- */
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.25rem;
+}
+
+.breadcrumbs__item,
+.breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.breadcrumbs__link {
+  line-height: 1.4;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  background: var(--ifm-menu-color-background-active);
+  color: var(--oc-teal-text);
+  font-weight: 500;
 }
 
 /* The version is shown by the version menu. */

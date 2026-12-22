@@ -3,7 +3,8 @@
     {
       "type": "doc",
       "label": "About Orchard Core",
-      "id": "README"
+      "id": "README",
+      "className": "oc-menu-icon oc-menu-icon--door-open"
     },
     {
       "type": "category",
@@ -49,7 +50,8 @@
           "label": "External Resources",
           "id": "getting-started/external-resources"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--rocket"
     },
     {
       "type": "category",
@@ -191,7 +193,8 @@
           "label": "Lucene Query Syntax",
           "id": "guides/lucene-query-syntax/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--compass"
     },
     {
       "type": "category",
@@ -277,7 +280,8 @@
           "label": "Source Generators",
           "id": "topics/source-generators/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--layers"
     },
     {
       "type": "category",
@@ -901,7 +905,8 @@
           "label": "Glossary",
           "id": "reference/glossary/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--code-xml"
     },
     {
       "type": "category",
@@ -1102,7 +1107,8 @@
           "label": "1.0.0-beta1",
           "id": "releases/1.0.0-beta1"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--history"
     },
     {
       "type": "category",
@@ -1153,7 +1159,8 @@
           "label": "Developer Meetings",
           "id": "contributing/meetings"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--git-pull-request"
     },
     {
       "type": "category",
@@ -1190,7 +1197,8 @@
           "label": "Jean-Thierry Kéchichian Community Award",
           "id": "community/jean-thierry-community-award/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--messages-square"
     }
   ]
 }

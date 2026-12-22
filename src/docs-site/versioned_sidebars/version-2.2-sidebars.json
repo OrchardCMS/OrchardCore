@@ -3,7 +3,8 @@
     {
       "type": "doc",
       "label": "About Orchard Core",
-      "id": "README"
+      "id": "README",
+      "className": "oc-menu-icon oc-menu-icon--door-open"
     },
     {
       "type": "category",
@@ -39,7 +40,8 @@
           "label": "Create a Theme",
           "id": "getting-started/theme"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--rocket"
     },
     {
       "type": "category",
@@ -50,7 +52,8 @@
           "label": "Terms and Concepts",
           "id": "glossary/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--book-a"
     },
     {
       "type": "category",
@@ -197,7 +200,8 @@
           "label": "Gulp pipeline",
           "id": "guides/gulp-pipeline/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--compass"
     },
     {
       "type": "category",
@@ -278,7 +282,8 @@
           "label": "Managing the Orchard Core Red Hat Ecosystem Catalog certification",
           "id": "topics/red-hat-ecosystem-catalog-certification/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--layers"
     },
     {
       "type": "category",
@@ -840,7 +845,8 @@
             }
           ]
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--code-xml"
     },
     {
       "type": "category",
@@ -886,7 +892,8 @@
           "label": "Workshops",
           "id": "resources/workshops/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--bookmark"
     },
     {
       "type": "category",
@@ -1077,7 +1084,8 @@
           "label": "1.0.0-beta1",
           "id": "releases/1.0.0-beta1"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--history"
     },
     {
       "type": "category",
@@ -1120,7 +1128,8 @@
           "label": "Jean-Thierry Kéchichian Community Award",
           "id": "community/jean-thierry-community-award/README"
         }
-      ]
+      ],
+      "className": "oc-menu-icon oc-menu-icon--messages-square"
     }
   ]
 }

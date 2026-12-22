@@ -192,7 +192,7 @@ When you change the theme, or the HTML of a page such as the cards on the home p
 6. No badges or pills unless they carry a status the reader acts on.
 7. No row of stat cards at the top of a page.
 8. No cards inside cards, and don't wrap every section in a card.
-9. No icon in front of every heading or list item.
+9. No icon in front of every heading or list item. In the menu, only the top-level entries have one.
 10. No glassmorphism, heavy blur, glow or colored shadows.
 11. No labels, captions or helper text that restate the obvious.
 12. No grid of identical cards for content that isn't a collection.

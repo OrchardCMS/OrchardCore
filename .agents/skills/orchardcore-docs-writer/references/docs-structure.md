@@ -44,6 +44,8 @@ link('Commerce', 'https://commerce.orchardcore.net/en/latest'), // another site
 section('Getting started', 'user-manual/getting-started/index', [ /* items */ ]), // the landing page is optional
 ```
 
+Top-level entries only are wrapped in `icon('rocket', section(...))`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/src/css/icons`; to add one, copy its SVG there and add its `.oc-menu-icon--<name>` rule to `src/css/custom.css`.
+
 `npm run check`, which every build runs, reports the pages that aren't in it.
 
 ## Module header convention

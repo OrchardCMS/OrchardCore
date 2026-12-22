@@ -22,17 +22,20 @@ const section = (label, landingPage, items) =>
     ? {type: 'category', label, items: landingPage}
     : {type: 'category', label, link: {type: 'doc', id: landingPage}, items};
 
+/** Shows an icon before a top-level entry: a file of src/css/icons, which src/css/custom.css lists. */
+const icon = (name, entry) => ({...entry, className: `oc-menu-icon oc-menu-icon--${name}`});
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   userManual: [
-    page('Start here', 'user-manual/index'),
-    section('Getting started', 'user-manual/getting-started/index', [
+    icon('door-open', page('Start here', 'user-manual/index')),
+    icon('rocket', section('Getting started', 'user-manual/getting-started/index', [
       page('Training paths', 'user-manual/getting-started/training-paths'),
       page('Find your way around', 'user-manual/getting-started/finding-your-way'),
       page('Sign in and manage your profile', 'user-manual/getting-started/signing-in'),
       page('Roles and permissions', 'user-manual/getting-started/roles-and-permissions'),
-    ]),
-    section('Use cases', 'user-manual/use-cases/index', [
+    ])),
+    icon('lightbulb', section('Use cases', 'user-manual/use-cases/index', [
       page('Build a blog', 'user-manual/use-cases/build-a-blog'),
       page('Add a contact form', 'user-manual/use-cases/contact-form'),
       page('Build a landing page', 'user-manual/use-cases/landing-page-with-widgets'),
@@ -41,8 +44,8 @@ const sidebars = {
       page('Set up content approval', 'user-manual/use-cases/content-approval'),
       page('Give an editor limited access', 'user-manual/use-cases/editor-with-limited-access'),
       page('Copy content between sites', 'user-manual/use-cases/copy-content-between-sites'),
-    ]),
-    section('Write and publish', 'user-manual/content/index', [
+    ])),
+    icon('file-pen-line', section('Write and publish', 'user-manual/content/index', [
       page('Content items', 'user-manual/content/content-items'),
       page('Edit text', 'user-manual/content/editing-text'),
       page('Fields', 'user-manual/content/fields'),
@@ -51,28 +54,28 @@ const sidebars = {
       page('Schedule publishing', 'user-manual/content/scheduling'),
       page('Translate content', 'user-manual/content/localization'),
       page('Media library', 'user-manual/media/media-library'),
-    ]),
-    section('Organize content', 'user-manual/organize/index', [
+    ])),
+    icon('folder-tree', section('Organize content', 'user-manual/organize/index', [
       page('Lists and blogs', 'user-manual/content/lists-and-blogs'),
       page('Taxonomies', 'user-manual/content/taxonomies'),
       page('Flows and bags', 'user-manual/content/flows-and-bags'),
       page('Menus', 'user-manual/design/menus'),
-    ]),
-    section('Search and discovery', 'user-manual/search/index', [
+    ])),
+    icon('search', section('Search and discovery', 'user-manual/search/index', [
       page('Site search and indexes', 'user-manual/search/site-search'),
       page('Queries', 'user-manual/search/queries'),
       page('SEO', 'user-manual/content/seo'),
       page('Sitemaps', 'user-manual/search/sitemaps'),
       page('RSS feeds', 'user-manual/search/feeds'),
-    ]),
-    section('Design', 'user-manual/design/index', [
+    ])),
+    icon('palette', section('Design', 'user-manual/design/index', [
       page('Themes', 'user-manual/design/themes'),
       page('Content types', 'user-manual/content/content-types'),
       page('Widgets and layers', 'user-manual/design/widgets-and-layers'),
       page('Templates and placements', 'user-manual/design/templates-and-placements'),
       page('Shortcodes', 'user-manual/design/shortcodes'),
-    ]),
-    section('Forms and automation', 'user-manual/forms-and-automation/index', [
+    ])),
+    icon('workflow', section('Forms and automation', 'user-manual/forms-and-automation/index', [
       page('Forms', 'user-manual/forms-and-automation/forms'),
       page('Workflows', 'user-manual/forms-and-automation/workflows'),
       page('Workflow activities', 'user-manual/forms-and-automation/workflow-activities'),
@@ -81,16 +84,16 @@ const sidebars = {
       page('Data pipeline steps', 'user-manual/forms-and-automation/data-pipeline-steps'),
       page('Shared links', 'user-manual/forms-and-automation/shared-links'),
       page('Data sources', 'user-manual/forms-and-automation/data-sources'),
-    ]),
-    section('Users and access', 'user-manual/users/index', [
+    ])),
+    icon('users', section('Users and access', 'user-manual/users/index', [
       page('Users', 'user-manual/users/users'),
       page('Manage roles', 'user-manual/users/roles'),
       page('Login and registration', 'user-manual/users/login-and-registration'),
       page('External sign-in', 'user-manual/users/external-sign-in'),
       page('Custom user settings', 'user-manual/users/custom-user-settings'),
       page('OpenID Connect server', 'user-manual/users/openid-server'),
-    ]),
-    section('Site settings', 'user-manual/settings/index', [
+    ])),
+    icon('sliders-horizontal', section('Site settings', 'user-manual/settings/index', [
       page('General settings', 'user-manual/settings/general'),
       page('Email', 'user-manual/settings/email'),
       page('SMS', 'user-manual/settings/sms'),
@@ -98,8 +101,8 @@ const sidebars = {
       page('Custom settings', 'user-manual/settings/custom-settings'),
       page('Security', 'user-manual/settings/security'),
       page('Analytics and social', 'user-manual/settings/analytics-and-social'),
-    ]),
-    section('Administration', 'user-manual/administration/index', [
+    ])),
+    icon('wrench', section('Administration', 'user-manual/administration/index', [
       page('Features', 'user-manual/getting-started/features'),
       page('Set up a site', 'user-manual/getting-started/setting-up-a-site'),
       page('Tenants', 'user-manual/administration/tenants'),
@@ -113,13 +116,13 @@ const sidebars = {
       page('Admin menus', 'user-manual/design/admin-menu'),
       page('Admin dashboard', 'user-manual/design/dashboard'),
       page('Developer tools', 'user-manual/settings/developer-tools'),
-    ]),
-    page('Troubleshooting', 'user-manual/troubleshooting'),
-    page('Glossary', 'user-manual/glossary'),
+    ])),
+    icon('life-buoy', page('Troubleshooting', 'user-manual/troubleshooting')),
+    icon('book-a', page('Glossary', 'user-manual/glossary')),
   ],
   technicalManual: [
-    page('Start here', 'technical-manual/index'),
-    section('Getting started', [
+    icon('door-open', page('Start here', 'technical-manual/index')),
+    icon('rocket', section('Getting started', [
       page('AI Quick Start', 'getting-started/ai-quick-start'),
       page('Development Tools', 'getting-started/development-tools'),
       page('Create a CMS Web application', 'getting-started/README'),
@@ -129,8 +132,8 @@ const sidebars = {
       page('Code Generation Templates', 'getting-started/templates/README'),
       page('Create a Theme', 'getting-started/theme'),
       page('External Resources', 'getting-started/external-resources'),
-    ]),
-    section('Guides', [
+    ])),
+    icon('compass', section('Guides', [
       page('Follow the Guides', 'guides/README'),
       page('Create a modular application', 'guides/create-modular-application-mvc/README'),
       page('Create a website', 'guides/create-cms-application/README'),
@@ -160,8 +163,8 @@ const sidebars = {
       ]),
       page('Lucene Query Syntax', 'guides/lucene-query-syntax/README'),
       page('Upgrading the .NET SDK Version', 'guides/upgrading-sdk-version/README'),
-    ]),
-    section('Key topics', [
+    ])),
+    icon('layers', section('Key topics', [
       page('Manage your Content', 'topics/content-management/README'),
       page('Content Relationships', 'topics/content-relationships/README'),
       section('Customize the Display', [
@@ -195,8 +198,8 @@ const sidebars = {
       page('Using local NuGet packages', 'topics/local-nuget-packages/README'),
       page('Managing the Orchard Core Red Hat Ecosystem Catalog certification', 'topics/red-hat-ecosystem-catalog-certification/README'),
       page('Source Generators', 'topics/source-generators/README'),
-    ]),
-    section('Reference', [
+    ])),
+    icon('code-xml', section('Reference', [
       section('Modules', [
         page('Overview', 'reference/README'),
         section('CMS Modules', [
@@ -340,8 +343,8 @@ const sidebars = {
       page('Branding', 'reference/branding/README'),
       page('Libraries', 'reference/libraries/README'),
       page('Glossary', 'reference/glossary/README'),
-    ]),
-    section('Release Notes', [
+    ])),
+    icon('history', section('Release Notes', [
       page('3.0.1', 'releases/3.0.1'),
       page('3.0.0', 'releases/3.0.0'),
       page('2.2.1', 'releases/2.2.1'),
@@ -381,8 +384,8 @@ const sidebars = {
       page('1.0.0-beta3', 'releases/1.0.0-beta3'),
       page('1.0.0-beta2', 'releases/1.0.0-beta2'),
       page('1.0.0-beta1', 'releases/1.0.0-beta1'),
-    ]),
-    section('Contributing', [
+    ])),
+    icon('git-pull-request', section('Contributing', [
       page('Overview', 'contributing/README'),
       page('Opening and managing issues', 'contributing/managing-issues'),
       page('Contributing code', 'contributing/contributing-code'),
@@ -393,8 +396,8 @@ const sidebars = {
       page('Benchmarking', 'contributing/benchmarking'),
       page('Contributing to orchardcore.net', 'contributing/contributing-to-orchardcore-net'),
       page('Developer Meetings', 'contributing/meetings'),
-    ]),
-    section('Community', [
+    ])),
+    icon('messages-square', section('Community', [
       page('Contributors', 'community/contributors/README'),
       page('Contributors Map', 'community/contributors/Map'),
       page('Feature Owners', 'community/owners/README'),
@@ -402,7 +405,7 @@ const sidebars = {
         page('Jean-Thierry Kéchichian', 'community/jean-thierry/README'),
       ]),
       page('Jean-Thierry Kéchichian Community Award', 'community/jean-thierry-community-award/README'),
-    ]),
+    ])),
   ],
 };
 
