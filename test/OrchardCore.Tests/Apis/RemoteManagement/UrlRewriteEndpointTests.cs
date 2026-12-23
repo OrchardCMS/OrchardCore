@@ -7,6 +7,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Entities;
+using OrchardCore.Localization;
 using OrchardCore.UrlRewriting.Models;
 using Microsoft.AspNetCore.Mvc;
 using RewriteAdminController = OrchardCore.UrlRewriting.Controllers.AdminController;
@@ -16,6 +17,7 @@ using OrchardCore.Security.Permissions;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.UrlRewriting;
 using OrchardCore.UrlRewriting.Endpoints.Management;
+using OrchardCore.UrlRewriting.Services;
 
 namespace OrchardCore.Tests.Apis.RemoteManagement;
 
@@ -166,7 +168,7 @@ public class UrlRewriteEndpointTests : IDisposable
         {
             await RewriteManagementEndpoints.ListAsync(Http(), auth, manager),
             await RewriteManagementEndpoints.GetAsync(Http(), auth, manager, "id"),
-            await RewriteManagementEndpoints.SourcesAsync(Http(), auth, []),
+            await RewriteManagementEndpoints.SourcesAsync(Http(), auth, Options.Create(new UrlRewriteRuleSourceOptions()), new NullStringLocalizerFactory()),
             await RewriteManagementEndpoints.ValidateAsync(Http(), auth, manager, Definition("id", "/target")),
             await RewriteManagementEndpoints.CreateAsync(Http(), auth, manager, Definition("id", "/target")),
             await RewriteManagementEndpoints.UpdateAsync(Http(), auth, manager, "id", Definition("id", "/target")),
@@ -176,6 +178,23 @@ public class UrlRewriteEndpointTests : IDisposable
         {
             Assert.Equal(403, Status(result));
         }
+    }
+
+    [Fact]
+    public async Task ListSources_RegisteredSources_DescribesThemByName()
+    {
+        var options = new UrlRewriteRuleSourceOptions()
+            .AddSource<UrlRewriteRuleSource>(UrlRewriteRuleSource.SourceName)
+            .AddSource<UrlRedirectRuleSource>(UrlRedirectRuleSource.SourceName)
+            .AddSource<UrlRedirectRuleSource>("Custom");
+
+        var result = await RewriteManagementEndpoints.SourcesAsync(Http(), Authorized(), Options.Create(options), new NullStringLocalizerFactory());
+
+        var sources = Assert.IsType<Ok<RewriteSourceResponse[]>>(result).Value;
+        Assert.Equal(["Custom", "Redirect", "Rewrite"], sources.Select(source => source.Name));
+        Assert.Equal(["URL redirect rule", "URL redirect rule", "URL rewrite rule"], sources.Select(source => source.Description));
+        Assert.Equal([false, true, true], sources.Select(source => source.IsWritable));
+        Assert.Equal("Rewrite", sources[2].DisplayName);
     }
 
     private static RewriteDefinition Definition(string id, string substitution) => new()

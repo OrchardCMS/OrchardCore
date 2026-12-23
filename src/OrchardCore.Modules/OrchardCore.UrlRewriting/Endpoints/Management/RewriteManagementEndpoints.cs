@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
+using OrchardCore.Localization;
 using OrchardCore.RemoteManagement;
 using OrchardCore.UrlRewriting.Models;
 
@@ -80,11 +83,14 @@ internal static class RewriteManagementEndpoints
     }
 
     internal static async Task<IResult> SourcesAsync(HttpContext context, IAuthorizationService authorization,
-        [FromServices] IEnumerable<IUrlRewriteRuleSource> sources) => !await AuthorizedAsync(context, authorization)
-        ? context.ApiForbidProblem() : TypedResults.Ok(sources.Select(source => new RewriteSourceResponse
+        [FromServices] IOptions<UrlRewriteRuleSourceOptions> sources, [FromServices] IStringLocalizerFactory localizerFactory)
+        => !await AuthorizedAsync(context, authorization)
+        ? context.ApiForbidProblem() : TypedResults.Ok(sources.Value.Sources.Select(source => new RewriteSourceResponse
         {
-            Name = source.TechnicalName, DisplayName = source.DisplayName.Value, Description = source.Description.Value,
-            IsWritable = RewriteDefinitionMapper.Supported(source.TechnicalName),
+            Name = source.Key,
+            DisplayName = localizerFactory.Localize(source.Value.DisplayName).Value,
+            Description = localizerFactory.Localize(source.Value.Description).Value,
+            IsWritable = RewriteDefinitionMapper.Supported(source.Key),
         }).OrderBy(source => source.Name, StringComparer.Ordinal).ToArray());
 
     internal static async Task<IResult> ValidateAsync(HttpContext context, IAuthorizationService authorization,

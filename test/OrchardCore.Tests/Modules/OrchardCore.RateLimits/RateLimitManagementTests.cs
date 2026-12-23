@@ -210,8 +210,8 @@ public class RateLimitManagementTests
             {
                 model.PermitLimit = 1; model.WindowSeconds = 1; model.QueueLimit = -1;
             }).ReturnsAsync(true);
-        var driver = new FixedWindowRateLimiterDisplayDriver(null,
-            new StringLocalizer<FixedWindowRateLimiterDisplayDriver>(new NullStringLocalizerFactory()));
+        var driver = new FixedWindowRateLimiterDisplayDriver(null, Options.Create(new RateLimiterSourceOptions()),
+            new NullStringLocalizerFactory(), new StringLocalizer<FixedWindowRateLimiterDisplayDriver>(new NullStringLocalizerFactory()));
         await driver.UpdateAsync(new RateLimitLimiter { Source = "FixedWindow" },
             new UpdateEditorContext(new Shape(), "", false, "", Mock.Of<IShapeFactory>(), Mock.Of<IZoneHolding>(), updater.Object));
         Assert.False(state.IsValid);

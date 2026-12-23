@@ -5,6 +5,12 @@ namespace OrchardCore.Deployment.Services;
 
 internal static class DeploymentStepIdentities
 {
+    // Steps of disabled features share a placeholder type, so they are told apart by the type and the name stored with them.
+    internal static bool IsSameKind(DeploymentStep left, DeploymentStep right) =>
+        left.GetType() == right.GetType()
+        && (left is not UnknownDeploymentStep unknownLeft || right is not UnknownDeploymentStep unknownRight
+            || (unknownLeft.TypeDiscriminator == unknownRight.TypeDiscriminator && unknownLeft.Name == unknownRight.Name));
+
     // Reserve every supplied ID before generating or reusing any missing one.
     internal static bool EnsureUnique(IReadOnlyList<DeploymentStep> steps, IReadOnlyList<DeploymentStep> previous = null)
     {
@@ -25,8 +31,7 @@ internal static class DeploymentStepIdentities
             if (previous is not null && index < previous.Count)
             {
                 var prior = previous[index];
-                if (prior.GetType() == step.GetType() && prior.Name == step.Name
-                    && !string.IsNullOrWhiteSpace(prior.Id) && reserved.Add(prior.Id))
+                if (IsSameKind(prior, step) && !string.IsNullOrWhiteSpace(prior.Id) && reserved.Add(prior.Id))
                 {
                     id = prior.Id;
                 }

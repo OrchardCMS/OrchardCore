@@ -62,7 +62,7 @@ public sealed class RewriteRulesManager : IRewriteRulesManager
 
         if (validatingContext.Result.Succeeded)
         {
-            var source = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(rule.Source);
+            var source = _serviceProvider.GetKeyedRewriteRuleSource(rule.Source);
             if (source is null)
             {
                 validatingContext.Result.Fail(new ValidationResult(S["The rule source is not available."], [nameof(rule.Source)]));
@@ -102,7 +102,7 @@ public sealed class RewriteRulesManager : IRewriteRulesManager
     {
         ArgumentException.ThrowIfNullOrEmpty(source);
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(source);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(source);
 
         if (ruleSource == null)
         {

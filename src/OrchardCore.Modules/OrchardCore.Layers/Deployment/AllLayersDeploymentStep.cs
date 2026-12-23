@@ -7,12 +7,11 @@ namespace OrchardCore.Layers.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllLayersDeploymentStep : DeploymentStep
+public class AllLayersDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "AllLayers";
+    public static string Name => "AllLayers";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Content;
+    public static LocalizationSource Category => CommonLocalizationSources.Content;
 
     /// <summary>
     /// Gets or sets the exact names of the layers. With names, the layer settings of the site are left out to export. All of them are exported when it is <see langword="null"/> or empty.

@@ -599,7 +599,7 @@ msgctxt "OrchardCore.Deployment.Views.Items.RecipeFileDeploymentStepMetadata.Fie
 msgid "WebSite"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: stepName
 #: Views/Items/UnknownDeploymentStep.Fields.Summary.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Deployment.Views.Items.UnknownDeploymentStep.Fields.Summary"

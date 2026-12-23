@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using OrchardCore.Deployment;
 using OrchardCore.Deployment.Recipes;
+using OrchardCore.Deployment.Services;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Deployment.Steps;
 using OrchardCore.Environment.Shell;
@@ -174,7 +175,6 @@ public class DeploymentPlanServiceTests
             var plan = Assert.Single(await scope.ServiceProvider.GetRequiredService<IDeploymentPlanService>().GetDeploymentPlansAsync("Recipe plan"));
             var step = Assert.IsType<CustomFileDeploymentStep>(Assert.Single(plan.DeploymentSteps));
             Assert.Equal("file", step.Id);
-            Assert.Equal(new CustomFileDeploymentStep().Name, step.Name);
             Assert.Equal("folder/readme.txt", step.FileName);
             Assert.Equal("sample", step.FileContent);
         });
@@ -241,6 +241,21 @@ public class DeploymentPlanServiceTests
             var plan = Assert.Single(await service.GetDeploymentPlansAsync("Existing export"));
             Assert.Equal("recipe-file", Assert.Single(plan.DeploymentSteps).Id);
         });
+    }
+
+    [Theory]
+    [InlineData("DisabledStep", null, "DisabledStep", null, true)]
+    [InlineData("DisabledStep", null, "OtherDisabledStep", null, false)]
+    [InlineData(null, "Disabled", null, "OtherDisabled", false)]
+    public void EnsureUnique_StepsOfDisabledFeatures_ReuseTheIdOfTheSameKindOnly(
+        string priorType, string priorName, string type, string name, bool isReused)
+    {
+        var prior = new UnknownDeploymentStep { Id = "prior", TypeDiscriminator = priorType, Name = priorName };
+        var step = new UnknownDeploymentStep { TypeDiscriminator = type, Name = name };
+
+        Assert.True(DeploymentStepIdentities.EnsureUnique([step], [prior]));
+
+        Assert.Equal(isReused, step.Id == prior.Id);
     }
 
     private static async Task<SiteContext> CreateContextAsync()

@@ -29,8 +29,6 @@ public sealed class DeploymentPlanDeploymentSource
             return;
         }
 
-        var deploymentStepFactories = _deploymentStepFactories.ToDictionary(f => f.Name);
-
         var deploymentPlans = step.IncludeAll
             ? (await _deploymentPlanService.GetAllDeploymentPlansAsync()).ToArray()
             : (await _deploymentPlanService.GetDeploymentPlansAsync(step.DeploymentPlanNames)).ToArray();
@@ -42,7 +40,7 @@ public sealed class DeploymentPlanDeploymentSource
                          Steps = (from step in plan.DeploymentSteps
                                   select new
                                   {
-                                      Type = DeploymentStepTypeResolver.Resolve(step, deploymentStepFactories),
+                                      Type = DeploymentStepTypeResolver.Resolve(step, _deploymentStepFactories),
                                       Step = step,
                                   }).ToArray(),
                      }).ToArray();

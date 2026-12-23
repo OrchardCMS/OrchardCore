@@ -29,8 +29,7 @@ public class UrlRewriteManagementTests
             .ConfigureServices(services =>
             {
                 services.AddRouting();
-                services.Configure<RewriteOptions>(options => new UrlRewriteRuleSource(
-                    new StringLocalizer<UrlRewriteRuleSource>(new NullStringLocalizerFactory())).Configure(options, rule));
+                services.Configure<RewriteOptions>(options => new UrlRewriteRuleSource().Configure(options, rule));
             })
             .Configure(app =>
             {
@@ -50,17 +49,15 @@ public class UrlRewriteManagementTests
     [Fact]
     public async Task ManagerValidation_ConstructsTheRegisteredRuntimeSource()
     {
-        var source = new Mock<IUrlRewriteRuleSource>();
-        source.Setup(value => value.Configure(It.IsAny<global::Microsoft.AspNetCore.Rewrite.RewriteOptions>(), It.IsAny<RewriteRule>()))
-            .Throws(new FormatException("Invalid runtime expression"));
-        using var services = new ServiceCollection().AddKeyedSingleton("Test", source.Object).BuildServiceProvider();
+        var source = new InvalidRuleSource();
+        using var services = new ServiceCollection().AddKeyedSingleton(typeof(IUrlRewriteRuleSource), "Test", source).BuildServiceProvider();
         var manager = new RewriteRulesManager(Mock.Of<IRewriteRulesStore>(), [], services,
             NullLogger<RewriteRulesManager>.Instance,
             new StringLocalizer<RewriteRulesManager>(new NullStringLocalizerFactory()), Mock.Of<IShellReleaseManager>());
         var result = await manager.ValidateAsync(new RewriteRule { Id = "test", Name = "Test", Source = "Test" });
         Assert.False(result.Succeeded);
         Assert.Single(result.Errors);
-        source.Verify(value => value.Configure(It.IsAny<global::Microsoft.AspNetCore.Rewrite.RewriteOptions>(), It.IsAny<RewriteRule>()), Times.Once);
+        Assert.Equal(1, source.ConfigureCount);
     }
 
     [Fact]
@@ -138,5 +135,22 @@ public class UrlRewriteManagementTests
         var rule = new RewriteRule { Source = UrlRewriteRuleSource.SourceName };
         var handler = new UrlRewriteRuleHandler(new StringLocalizer<UrlRewriteRuleHandler>(new NullStringLocalizerFactory()));
         await handler.InitializingAsync(new InitializingRewriteRuleContext(rule, null));
+    }
+
+    private sealed class InvalidRuleSource : IUrlRewriteRuleSource
+    {
+        public static LocalizationSource DisplayName => UrlRewriteRuleSource.DisplayName;
+
+        public static LocalizationSource Description => UrlRewriteRuleSource.Description;
+
+        public string TechnicalName => "Test";
+
+        public int ConfigureCount { get; private set; }
+
+        public void Configure(RewriteOptions options, RewriteRule rule)
+        {
+            ConfigureCount++;
+            throw new FormatException("Invalid runtime expression");
+        }
     }
 }

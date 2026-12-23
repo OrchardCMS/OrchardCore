@@ -144,8 +144,8 @@ public class DeploymentPlanManagementTests : IDisposable
             Assert.True(Assert.Single(registry.List(), item => item.Type == nameof(JsonRecipeDeploymentStep)).CanConfigure);
             var factory = new global::OrchardCore.Settings.Deployment.SiteSettingsPropertyDeploymentStepFactory<global::OrchardCore.Search.Models.SearchSettings>();
             var step = factory.Create();
-            Assert.Equal(factory.Name, DeploymentStepTypeResolver.Resolve(step, new Dictionary<string, IDeploymentStepFactory> { [factory.Name] = factory }));
-            Assert.Equal(nameof(JsonRecipeDeploymentStep), DeploymentStepTypeResolver.Resolve(new JsonRecipeDeploymentStep(), new Dictionary<string, IDeploymentStepFactory>()));
+            Assert.Equal(factory.Name, DeploymentStepTypeResolver.Resolve(step, [factory]));
+            Assert.Equal(nameof(JsonRecipeDeploymentStep), DeploymentStepTypeResolver.Resolve(new JsonRecipeDeploymentStep(), []));
             return Task.CompletedTask;
         });
     }

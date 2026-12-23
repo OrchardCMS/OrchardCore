@@ -26,10 +26,10 @@ internal sealed class DeploymentStepRegistry
     {
         var type = Resolve(step);
         return _definitions.TryGetValue(type, out var definition) && _factories.TryGetValue(type, out var factory)
-            && factory.Create().GetType() == step.GetType() ? definition : null;
+            && factory.StepType == step.GetType() ? definition : null;
     }
 
-    internal string Resolve(DeploymentStep step) => DeploymentStepTypeResolver.Resolve(step, _factories);
+    internal string Resolve(DeploymentStep step) => DeploymentStepTypeResolver.Resolve(step, _factories.Values);
 }
 
 /// <summary>Describes a registered deployment step without inspecting its persisted configuration.</summary>

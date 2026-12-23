@@ -7,12 +7,11 @@ namespace OrchardCore.Queries.Deployment;
 /// <summary>
 /// Adds all queries to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllQueriesDeploymentStep : DeploymentStep
+public class AllQueriesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "AllQueries";
+    public static string Name => "AllQueries";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     /// <summary>
     /// Gets or sets the exact names of the queries to export. All of them are exported when it is <see langword="null"/> or empty.

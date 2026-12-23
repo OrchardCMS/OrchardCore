@@ -3,12 +3,14 @@ namespace OrchardCore.Deployment;
 /// <summary>Resolves the factory identity used by deployment recipes and management contracts.</summary>
 public static class DeploymentStepTypeResolver
 {
-    /// <summary>Uses a registered step name for generic settings steps, otherwise its concrete type name.</summary>
-    public static string Resolve(DeploymentStep step, IReadOnlyDictionary<string, IDeploymentStepFactory> factories)
+    /// <summary>Gets the name of the factory that creates the type of the step, otherwise the name of that type. They differ for generic steps, such as the site settings steps.</summary>
+    public static string Resolve(DeploymentStep step, IEnumerable<IDeploymentStepFactory> factories)
     {
         ArgumentNullException.ThrowIfNull(step);
         ArgumentNullException.ThrowIfNull(factories);
-        return step.Name is not null && factories.TryGetValue(step.Name, out var factory)
-            ? factory.Name : step.GetType().Name;
+
+        var stepType = step.GetType();
+
+        return factories.FirstOrDefault(factory => factory.StepType == stepType)?.Name ?? stepType.Name;
     }
 }

@@ -4,12 +4,11 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Shortcodes.Deployment;
 
-public class AllShortcodeTemplatesDeploymentStep : DeploymentStep
+public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "AllShortcodeTemplates";
+    public static string Name => "AllShortcodeTemplates";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Content;
+    public static LocalizationSource Category => CommonLocalizationSources.Content;
 
     /// <summary>
     /// Gets or sets the exact names of the shortcode templates to export. All of them are exported when it is <see langword="null"/> or empty.

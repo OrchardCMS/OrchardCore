@@ -69,10 +69,7 @@ public sealed class DeploymentPlansRecipeStep : NamedRecipeStepHandler
                 }
                 try
                 {
-                    var template = factory.Create();
-                    var value = (DeploymentStep)step.Step.ToObject(template.GetType(), _jsonSerializerOptions);
-                    value.Name = template.Name;
-                    candidate.DeploymentSteps.Add(value);
+                    candidate.DeploymentSteps.Add((DeploymentStep)step.Step.ToObject(factory.StepType, _jsonSerializerOptions));
                 }
                 catch (JsonException)
                 {

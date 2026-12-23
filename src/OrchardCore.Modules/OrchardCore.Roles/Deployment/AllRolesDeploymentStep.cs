@@ -7,12 +7,11 @@ namespace OrchardCore.Roles.Deployment;
 /// <summary>
 /// Adds roles to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllRolesDeploymentStep : DeploymentStep
+public class AllRolesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "AllRoles";
+    public static string Name => "AllRoles";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Security;
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 
     /// <summary>
     /// Gets or sets the exact names of the roles to export. All of them are exported when it is <see langword="null"/> or empty.

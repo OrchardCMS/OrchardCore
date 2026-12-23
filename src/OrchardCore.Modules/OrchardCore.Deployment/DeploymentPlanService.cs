@@ -171,7 +171,7 @@ public class DeploymentPlanService : IDeploymentPlanService
         var index = plan.DeploymentSteps.FindIndex(candidate => string.Equals(candidate.Id, step.Id, StringComparison.OrdinalIgnoreCase));
         if (index < 0) { return new() { Error = DeploymentStepManagementError.NotFound }; }
         var current = plan.DeploymentSteps[index];
-        if (current.GetType() != step.GetType() || current.Name != step.Name)
+        if (!DeploymentStepIdentities.IsSameKind(current, step))
         {
             return new() { Error = DeploymentStepManagementError.InvalidStep };
         }

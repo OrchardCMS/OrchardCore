@@ -263,10 +263,10 @@ public class AdminControllerTests
             Mock.Of<IUpdateModelAccessor>(),
             Mock.Of<INotifier>(),
             policyStore,
-            new ServiceCollection().BuildServiceProvider(),
             shellReleaseManager,
             new EmptyEndpointDataSource(),
             Options.Create(new RateLimitsOptions()),
+            Options.Create(new RateLimiterSourceOptions()),
             new StringLocalizer<AdminController>(new NullStringLocalizerFactory()),
             Mock.Of<IHtmlLocalizer<AdminController>>(),
             new NullStringLocalizerFactory())
