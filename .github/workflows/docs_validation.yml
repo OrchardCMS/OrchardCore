@@ -35,12 +35,8 @@ jobs:
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: '.node-version'
-        cache: npm
-        cache-dependency-path: src/docs-site/package-lock.json
 
-    - name: Install Dependencies
-      run: npm ci
-      working-directory: src/docs-site
+    - uses: ./.github/actions/setup-dotnet
 
     # Fails on broken links and anchors, and on pages that are missing from the navigation.
     - name: Build Documentation

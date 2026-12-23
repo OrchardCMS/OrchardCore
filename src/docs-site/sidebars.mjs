@@ -1,7 +1,7 @@
 // @ts-check
 
 /**
- * The navigation of the docs. The site has two manuals, each with its own sidebar and navbar tab:
+ * The navigation of the docs. The site has two manuals, each with its own menu and tab:
  *
  * - userManual: the pages under src/docs/user-manual/, for the people who work in the admin;
  * - technicalManual: every other page, for developers and IT.
@@ -10,7 +10,7 @@
  * Pages are named by their path relative to src/docs, without the extension.
  */
 
-/** A page: the label shown in the sidebar and the path of the page. */
+/** A page: the label shown in the menu and the path of the page. */
 const page = (label, id) => ({type: 'doc', label, id});
 
 /** A link to another site. */
@@ -22,10 +22,9 @@ const section = (label, landingPage, items) =>
     ? {type: 'category', label, items: landingPage}
     : {type: 'category', label, link: {type: 'doc', id: landingPage}, items};
 
-/** Shows an icon before a top-level entry: a file of src/css/icons, which src/css/custom.css lists. */
+/** Shows an icon before a top-level entry: a file of static/assets/icons. */
 const icon = (name, entry) => ({...entry, className: `oc-menu-icon oc-menu-icon--${name}`});
 
-/** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   userManual: [
     icon('door-open', page('Start here', 'user-manual/index')),

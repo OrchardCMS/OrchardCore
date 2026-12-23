@@ -1,2 +1,0 @@
-# _includes/doc.html matches lines of the generated HTML, which end with LF.
-* text=auto eol=lf

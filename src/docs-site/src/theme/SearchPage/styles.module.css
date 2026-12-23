@@ -1,8 +1,0 @@
-.slot {
-  display: flex;
-  align-items: center;
-}
-
-.slot :global(#context-selector) {
-  display: none;
-}

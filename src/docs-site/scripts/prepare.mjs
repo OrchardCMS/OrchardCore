@@ -1,10 +1,11 @@
 /**
- * Writes the source of the Douze site: `node scripts/prepare.mjs [--versions latest,3.0] [--watch]`.
+ * Writes the source of the site for Douze: `node scripts/prepare.mjs [--versions latest,3.0] [--serve] [--port 3000]`.
  *
- * It copies the docs, `../docs` and the older versions of `../docs-site/versioned_docs`, to `_content/en/<version>/`, and
- * the navigation, versions and redirects to `_data/`. Both folders are generated: nothing in `src/docs` is changed.
+ * It copies the docs, `../docs` and the older versions in `versioned_docs`, to `_content/en/<version>/`, and the
+ * navigation, versions and redirects to `_data/`. Both folders are generated: nothing in `src/docs` is changed.
+ * `--serve` also starts the preview, and updates it when a page changes.
  *
- * What it changes in a page is what a real move to Douze has to change, or to get from Douze, and `_report.json` counts it:
+ * What it changes in a page, counted in `_report.json`:
  *
  * - README.md is named index.md, since Douze has no other name for the index of a folder;
  * - images and files are linked by their address, since Douze only rewrites the links to .md files;
@@ -13,34 +14,29 @@
  * - what comes from the other pages or from Git (links between the manuals, authors, dates) is added to the front matter.
  */
 import {Buffer} from 'node:buffer';
+import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import process from 'node:process';
 import {parseArgs} from 'node:util';
-import {listFiles, splitPage} from '../../docs-site/plugins/docs-files.mjs';
-import {readHistory} from '../../docs-site/plugins/git-authors.mjs';
-import currentSidebars from '../../docs-site/sidebars.mjs';
-import {foldersOf} from '../../docs-site/versions.config.mjs';
+import currentSidebars from '../sidebars.mjs';
+import {aliasesOf, folderOf, releases} from '../versions.config.mjs';
+import {DOCS_DIR as DOCS, SITE_DIR as SITE, listFiles, splitPage} from './docs-files.mjs';
+import {readHistory} from './git-authors.mjs';
 
-const {values: options} = parseArgs({options: {versions: {type: 'string'}, watch: {type: 'boolean'}}});
-const HERE = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const DOCS = path.join(HERE, '../docs');
-const SITE = path.join(HERE, '../docs-site');
-const CONTENT = path.join(HERE, '_content');
-const DATA = path.join(HERE, '_data');
+const {values: options} = parseArgs({options: {versions: {type: 'string'}, serve: {type: 'boolean'}, port: {type: 'string', default: '3000'}}});
+const CONTENT = path.join(SITE, '_content');
+const DATA = path.join(SITE, '_data');
 const ASSETS = /\.(ai|gif|html|jpe?g|pdf|png|stl|svg|ttf|txt|webp|yml|3mf)$/i;
-/** The other addresses of a version, such as /en/3.0/ for /en/stable/. */
-const aliasesOf = (version) => foldersOf(version).slice(1).map((folder) => folder.slice('en/'.length));
-const LATEST = {name: 'latest', label: 'Latest (preview)', folder: 'latest', source: DOCS, redirects: 'current', aliases: aliasesOf('current')};
+const LATEST = {name: 'latest', label: 'Latest (preview)', folder: 'latest', source: DOCS, redirects: 'current', aliases: aliasesOf('latest')};
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
-const releases = readJson(path.join(SITE, 'versions.json'));
 const allVersions = [
   LATEST,
   ...releases.map((name, index) => ({
     name,
     label: index === 0 ? `${name} (stable)` : name,
-    folder: index === 0 ? 'stable' : name,
+    folder: folderOf(name),
     source: path.join(SITE, 'versioned_docs', `version-${name}`),
     redirects: name,
     stable: index === 0,
@@ -169,7 +165,7 @@ function convert(version, info, page, text, authors) {
   };
 
   // The All Contributors bot links a contribution without a page to an anchor that doesn't exist, and the portraits
-  // repeat the names next to them. Same changes as ../docs-site/plugins/rehype-contributors.mjs.
+  // repeat the names next to them.
   const source =
     page === 'community/contributors/README.md'
       ? body
@@ -423,19 +419,19 @@ write(
   }))),
 );
 write(path.join(DATA, 'redirects.json'), JSON.stringify(redirects));
-fs.cpSync(path.join(HERE, 'static'), CONTENT, {recursive: true});
+fs.cpSync(path.join(SITE, 'static'), CONTENT, {recursive: true});
 write(
   path.join(CONTENT, 'llms.txt'),
   fs.readFileSync(path.join(DOCS, 'llms.txt'), 'utf8').replace(/\]\((?!https?:|#)/g, '](https://github.com/OrchardCMS/OrchardCore/blob/main/src/docs/'),
 );
-fs.writeFileSync(path.join(HERE, '_report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(SITE, '_report.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report));
 
-if (options.watch) {
+if (options.serve) {
   // One page at a time: titles and links between the manuals of other pages are only updated by a full run.
   const info = readVersion(LATEST);
   const history = await readHistory(DOCS);
-  console.log('Watching src/docs.');
+  spawn('dotnet', ['douze', 'serve', '--port', options.port], {cwd: SITE, stdio: 'inherit'}).on('exit', (code) => process.exit(code ?? 0));
   fs.watch(DOCS, {recursive: true}, (_, name) => {
     const page = name?.replaceAll('\\', '/');
 

@@ -7,7 +7,7 @@ description: Authors OrchardCore documentation — User Manual pages for people 
 
 This skill guides you through writing OrchardCore documentation following project conventions.
 
-The docs site is built with **Docusaurus**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/sidebars.mjs`: the build fails for a page that isn't there.
+The docs site is built with **Douze**. The pages live under `src/docs/`; the site (configuration, navigation, theme, older versions) is in `src/docs-site/`. The navigation is **explicit** in `src/docs-site/sidebars.mjs`: the build fails for a page that isn't there.
 
 ## Two manuals
 
@@ -53,7 +53,7 @@ Short introduction.
 
 - Quote labels exactly as they appear on screen (everything is in sentence case, except the names of workflow activities and events, see `src/docs/contributing/writing-ui-text.md`).
 - Sentence-case task headings; one action per step; **Click** buttons, **Choose** from lists, **Tick**/**Clear** checkboxes, **Type** text.
-- `technical_manual` paths are relative to `src/docs/`. The plugin `src/docs-site/plugins/remark-manuals.mjs` turns them into the boxes linking the two manuals; never write those boxes by hand.
+- `technical_manual` paths are relative to `src/docs/`. The script `src/docs-site/scripts/prepare.mjs` turns them into the boxes linking the two manuals; never write those boxes by hand.
 - Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, under the job it belongs to, with the page title as label. A new feature also needs its row in `user-manual/getting-started/features.md`.
 - When a label, menu path or feature is renamed or removed, search `src/docs/user-manual/` for the old text and fix every page.
 
@@ -106,12 +106,12 @@ section('Core Modules', [
 
 ### Step 3: Build / preview
 
-In `src/docs-site` (Node.js 22+):
+In `src/docs-site` (Node.js 22+ and the .NET SDK of `global.json`):
 
 ```bash
-npm ci          # first time
-npm start       # preview of the current docs, updated as you save
-npm run build   # static site; DOCS_VERSIONS=current leaves out the older versions
+npm start               # preview of the current docs, updated as you save
+npm run build:latest    # static site with the current docs only
+npm run build           # static site with every version
 ```
 
 ## Workflow B: document a new module
@@ -185,7 +185,7 @@ Screenshots follow the specification in `AGENTS.md` (Screenshots) and `src/docs/
 
 ## Docs theme
 
-The docs theme lives in `src/docs-site/src/`: `css/custom.css`, `components/`, and `theme/` (overrides of Docusaurus components). `custom.css` holds its tokens: every color and radius is a `--oc-*` or `--ifm-*` custom property defined there for the light and dark modes, and the rules and components use the tokens.
+The docs theme lives in `src/docs-site/_includes/` (the Liquid layouts) and `src/docs-site/static/assets/` (`site.css`, `site.js`, icons and fonts). `site.css` holds its tokens: every color and radius is a custom property defined at its top for the light and dark modes, and the rules use the tokens.
 
 When you change the theme, or the HTML of a page such as the cards on the home page, avoid the habits that make a design look generated:
 
@@ -203,7 +203,7 @@ When you change the theme, or the HTML of a page such as the cards on the home p
 12. No grid of identical cards for content that isn't a collection.
 13. Sentence case headings, and no ALL-CAPS eyebrow or label above a section.
 14. No hover effect that moves the layout (scale or shift).
-15. Colors, type and radii come from the tokens in `custom.css`, never one-off values or inline styles.
+15. Colors, type and radii come from the tokens in `site.css`, never one-off values or inline styles.
 16. No fake live indicators, such as pulsing dots, for things that aren't real-time.
 
 Check the result at phone and desktop widths, in light and dark mode.
@@ -226,9 +226,9 @@ Add a redirect so old links survive, in `src/docs-site/redirects.json` under `cu
 
 | Item | Value |
 |------|-------|
-| Generator | Docusaurus |
+| Generator | Douze |
 | Site | `src/docs-site` |
-| Config | `src/docs-site/docusaurus.config.js` |
+| Config | `src/docs-site/douze.yml` |
 | Navigation | `src/docs-site/sidebars.mjs` |
 | Pages | `src/docs` |
 | Serve | `npm start` |

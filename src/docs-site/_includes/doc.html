@@ -6,13 +6,13 @@ layout: base.html
 {%- assign around = nav[version].pages[manual] | nav_prev_next: url -%}
 {%- for v in versions -%}{%- if v.name == version -%}{%- assign current = v -%}{%- endif -%}{%- if v.stable -%}{%- assign stable = v -%}{%- endif -%}{%- endfor -%}
 {%- comment -%} The table of a label and a value, such as Menu / Permission / Feature: its headers are in the first column. {%- endcomment -%}
-{%- capture empty_head %}<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-{% endcapture -%}
+{%- comment -%} The generated HTML has LF line endings, whatever those of this file are. {%- endcomment -%}
+{%- assign newline = "%0A" | url_decode -%}
+{%- assign empty_head = "<thead>|<tr>|<th></th>|<th></th>|</tr>|</thead>|" | replace: "|", newline -%}
+{%- assign row_start = "<tr>|<td>" | replace: "|", newline -%}
+{%- assign row_header = "<tr>|<th scope='row'>" | replace: "|", newline -%}
+{%- assign cell_end = "</td>|<td>" | replace: "|", newline -%}
+{%- assign header_end = "</th>|<td>" | replace: "|", newline -%}
 {%- assign body = content -%}
 {%- if body contains empty_head -%}
   {%- assign tables = body | split: empty_head -%}
@@ -22,11 +22,7 @@ layout: base.html
       {%- assign rows = table | split: "</table>" -%}
       {%- assign facts = rows | first -%}
       {%- assign rest = table | remove_first: facts -%}
-      {{ facts | replace: "<tr>
-<td>", '<tr>
-<th scope="row">' | replace: "</td>
-<td>", "</th>
-<td>" | raw }}
+      {{ facts | replace: row_start, row_header | replace: cell_end, header_end | raw }}
       {%- if forloop.index == 2 and manual == "user" and facts contains "<strong>Permission</strong>" and oc.source != "src/docs/user-manual/getting-started/roles-and-permissions.md" -%}
       </table>
 <p class="access-note" data-search-ignore>Missing a menu or a button? It depends on the features turned on for your site and on your role's permissions: see <a href="{{ current.path }}user-manual/getting-started/roles-and-permissions/">Roles and permissions</a>.</p>

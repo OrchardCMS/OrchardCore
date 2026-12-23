@@ -12,10 +12,12 @@ build:
       # The authors and the last update of each page come from the Git history.
       - git fetch --unshallow || true
     install:
-      - npm --prefix src/docs-site ci
+      # Read the Docs has no .NET, so this installs the SDK of global.json with the script of Microsoft.
+      - curl -sSfL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+      - bash /tmp/dotnet-install.sh --jsonfile global.json --install-dir "$HOME/.dotnet"
     build:
       html:
         - node src/docs-site/scripts/check-hosting.mjs
-        - npm --prefix src/docs-site run build
+        - PATH="$HOME/.dotnet:$PATH" DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 npm --prefix src/docs-site run build
         - mkdir -p "$READTHEDOCS_OUTPUT/html"
-        - cp -r src/docs-site/build/. "$READTHEDOCS_OUTPUT/html/"
+        - cp -r src/docs-site/_site/. "$READTHEDOCS_OUTPUT/html/"

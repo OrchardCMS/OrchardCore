@@ -1,11 +1,11 @@
 /**
- * Checks what Docusaurus doesn't: `npm run check`, also run by every build. Broken links and anchors, and pages of the
+ * Checks what Douze doesn't: `npm run check`, also run by every build. Broken links and anchors, and pages of the
  * navigation that don't exist, are reported by the build itself.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sidebars from '../sidebars.mjs';
-import {DOCS_DIR, SITE_DIR, listPages} from '../plugins/docs-files.mjs';
+import {DOCS_DIR, SITE_DIR, listPages} from './docs-files.mjs';
 
 // Pages that are left out of the navigation on purpose.
 const NOT_IN_NAVIGATION = [/^README$/, /^samples\//, /^development\//, /^releases\/4\.0\.0$/];

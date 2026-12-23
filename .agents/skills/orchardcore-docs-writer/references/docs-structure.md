@@ -2,21 +2,21 @@
 
 ## Toolchain
 
-- **Docusaurus**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
-- `docusaurus.config.js`: the configuration. `versions.config.mjs`: the versions and their addresses. `redirects.json`: the pages that moved.
+- **Douze**, in `src/docs-site`. The pages are outside of it, in `src/docs`.
+- `douze.yml`: the steps of the build. `versions.config.mjs`: the versions and their addresses. `redirects.json`: the pages that moved.
 - `sidebars.mjs`: the navigation, with one list per manual.
-- `plugins/`: the Markdown plugins (tabs, heading ids, links between the manuals, authors).
-- `src/css/custom.css`, `src/components/`, `src/theme/`: the theme.
+- `scripts/prepare.mjs`: copies the pages of every version to `_content`, with the heading ids, links between the manuals, authors and dates.
+- `_includes/`, `static/assets/`: the theme.
 - `versioned_docs/`, `versioned_sidebars/`, `versions.json`: the docs of released versions.
 
-Commands, in `src/docs-site` (Node.js 22+):
+Commands, in `src/docs-site` (Node.js 22+ and the .NET SDK of `global.json`):
 
 ```bash
-npm ci
-npm start         # local preview of the current docs
-npm run build     # static output in build/, with every version
-npm run serve     # shows the static output
-npm run check     # navigation, redirects and leftover MkDocs syntax
+npm start               # local preview of the current docs
+npm run build           # static output in _site/, with every version
+npm run build:latest    # the same, with the current docs only
+npm run serve           # shows the versions that were built last
+npm run check           # navigation, redirects and leftover MkDocs syntax
 ```
 
 ## Directory map (`src/docs/`)
@@ -44,7 +44,7 @@ link('Commerce', 'https://commerce.orchardcore.net/en/latest'), // another site
 section('Getting started', 'user-manual/getting-started/index', [ /* items */ ]), // the landing page is optional
 ```
 
-Top-level entries only are wrapped in `icon('rocket', section(...))`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/src/css/icons`; to add one, copy its SVG there and add its `.oc-menu-icon--<name>` rule to `src/css/custom.css`.
+Top-level entries only are wrapped in `icon('rocket', section(...))`. The name is a [Lucide](https://lucide.dev) icon in `src/docs-site/static/assets/icons`; to add one, copy its SVG there and add its `.icon--<name>` and `.oc-menu-icon--<name>` rules to `static/assets/site.css`.
 
 `npm run check`, which every build runs, reports the pages that aren't in it.
 

@@ -2,7 +2,7 @@
 
 First of all, thank you for thinking about contributing to the docs! This is especially valuable while you're still new to Orchard because your experiences and revelations can help other newcomers a lot. Be sure to check out [the general contribution docs](README.md) first.
 
-The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [Docusaurus](https://docusaurus.io/) and served from [Read the Docs](https://readthedocs.org/projects/orchardcore/). The pages are Markdown files under `src/docs`, and the site that shows them (its configuration, navigation, theme and older versions) is under `src/docs-site`.
+The [Orchard Core documentation site](https://docs.orchardcore.net/) is built with [Douze](https://sebastienros.github.io/douze/) and served from [Read the Docs](https://readthedocs.org/projects/orchardcore/). The pages are Markdown files under `src/docs`, and the site that shows them (its configuration, navigation, theme and older versions) is under `src/docs-site`.
 
 :::info
 
@@ -78,7 +78,7 @@ Every person who signs in has a user account. This page explains how to add and 
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
 - Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
-- List the related technical manual pages in `technical_manual`, as paths relative to `src/docs/`. A plugin of the site (`src/docs-site/plugins/remark-manuals.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those technical manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
+- List the related technical manual pages in `technical_manual`, as paths relative to `src/docs/`. A script of the site (`src/docs-site/scripts/prepare.mjs`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those technical manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
 - Add the page to the `userManual` list of `src/docs-site/sidebars.mjs`, in the section that matches the job, and use the page title as its label.
 
@@ -208,7 +208,7 @@ Tabs show the same thing for several languages or platforms. Choosing a tab choo
 
 ### Cards
 
-A list in a `<div class="oc-cards">` shows a card for each item, for the landing page of a manual. A title that is a link makes the whole card clickable. The icon is one of `src/docs-site/src/css/icons`:
+A list in a `<div class="oc-cards">` shows a card for each item, for the landing page of a manual. A title that is a link makes the whole card clickable. The icon is one of `src/docs-site/static/assets/icons`:
 
 ```markdown
 <div class="oc-cards">
@@ -239,12 +239,11 @@ Link to another page by its file, such as `[Placement](../Placement/README.md#fo
 
 You can get the full docs.orchardcore.net experience locally too. If you are looking to contribute a substantial amount of docs then please do run the site locally to make sure what you write will actually look like it should.
 
-1. Install [Node.js](https://nodejs.org/) 22 or later.
+1. Install [Node.js](https://nodejs.org/) 22 or later, and the .NET SDK that Orchard Core needs.
 2. Open a command line in the `src/docs-site` folder of your clone of the repository.
-3. Run `npm ci` to install the dependencies.
-4. Run `npm start` to start the site. It opens in your browser, and shows your changes as you save them. It has the current docs only, without search or older versions.
+3. Run `npm start`, and open `http://localhost:3000/en/latest/`. The site shows your changes as you save them. It has the current docs only, without the older versions. Start it again after you add a page or change the navigation.
 
-Before you push, run `npm run build`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request. Set the `DOCS_VERSIONS` environment variable to `current` to leave out the older versions, which is much faster. `npm run serve` shows the built site, with search.
+Before you push, run `npm run build`: it fails on broken links, missing images and pages that aren't in the navigation, like the check of your pull request. `npm run build:latest` leaves out the older versions, which is faster. `npm run serve` shows every version that was built last.
 
 ## Versions
 

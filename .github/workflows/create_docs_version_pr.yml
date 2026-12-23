@@ -54,13 +54,9 @@ jobs:
       if: steps.resolve.outputs.version
       with:
         node-version-file: '.node-version'
-        cache: npm
-        cache-dependency-path: src/docs-site/package-lock.json
 
-    - name: Install Dependencies
+    - uses: ./.github/actions/setup-dotnet
       if: steps.resolve.outputs.version
-      run: npm ci
-      working-directory: src/docs-site
 
     - name: Copy the documentation of the release
       if: steps.resolve.outputs.version

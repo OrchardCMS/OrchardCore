@@ -1,9 +1,9 @@
 # The Orchard Core docs, built with Douze: https://sebastienros.github.io/douze/
 #
-#   dotnet tool restore
-#   node scripts/prepare.mjs        writes _content and _data from ../docs and ../docs-site
-#   dotnet douze                    writes _site
-#   dotnet douze serve --port 3065  http://localhost:3065/en/latest/
+#   npm start      previews the current docs and updates as you edit them
+#   npm run build  writes every version to _site
+#
+# Both run scripts/prepare.mjs first, which writes _content and _data from ../docs, versioned_docs and sidebars.mjs.
 
 site:
   url: https://docs.orchardcore.net

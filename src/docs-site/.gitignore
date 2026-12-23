@@ -1,8 +1,7 @@
-/node_modules
-/.docusaurus
-/build
-
-# The repository ignores these for its other projects. This one installs with npm, and patches a package.
-!/package-lock.json
-!/patches/
-!/patches/*.patch
+# Written by scripts/prepare.mjs.
+_content/
+_data/
+_report.json
+# Written by Douze.
+_site/
+.douze/

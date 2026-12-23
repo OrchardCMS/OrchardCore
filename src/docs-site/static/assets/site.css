@@ -1,4 +1,4 @@
-/* The Orchard Core docs theme for Douze. The tokens are those of ../docs-site/src/css/custom.css. */
+/* The Orchard Core docs theme. Every color and radius is a custom property, defined here for the light and dark modes. */
 @font-face { font-family: Inter; font-style: normal; font-display: swap; font-weight: 100 900; src: url(inter-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: Inter; font-style: normal; font-display: swap; font-weight: 100 900; src: url(inter-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
@@ -66,7 +66,7 @@ summary { cursor: pointer; }
 /* Header */
 .header { position: sticky; top: 0; z-index: 5; padding: 0.6rem 0.75rem; background: var(--bg); }
 .header__bar { position: relative; isolation: isolate; display: flex; align-items: center; gap: 1rem; height: calc(var(--header-height) - 1.2rem); max-width: 104.5rem; margin: 0 auto; padding: 0 0.9rem; border-radius: 0.75rem; background: var(--header); color: #fff; box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.16); }
-/* The same pattern as the header of the Docusaurus site. At full strength, its shapes take the text under a contrast of 4.5. */
+/* A faint pattern. At full strength, its shapes take the text under a contrast of 4.5. */
 .header__bar::before { content: ''; opacity: 0.65; position: absolute; inset: 0 auto 0 0; width: min(32rem, 100%); border-radius: 0.75rem 0 0 0.75rem; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 64' preserveAspectRatio='xMinYMid slice'%3E%3Ccircle cx='18' cy='-6' r='58' fill='%23fff' fill-opacity='.12'/%3E%3Ccircle cx='96' cy='78' r='46' fill='%23fff' fill-opacity='.08'/%3E%3Ccircle cx='188' cy='-18' r='40' fill='%23fff' fill-opacity='.06'/%3E%3Cpath d='M0 46C70 22 132 70 214 40S372 8 520 30' fill='none' stroke='%23fff' stroke-opacity='.18' stroke-width='1.5'/%3E%3Cpath d='M0 56C88 36 150 78 236 52S398 26 520 44' fill='none' stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E") left center / cover no-repeat; mask-image: linear-gradient(to right, #000 35%, transparent); }
 .header__bar > * { position: relative; }
 .header :focus-visible { outline-color: #fff; }

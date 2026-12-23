@@ -12,9 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
-import yaml from 'js-yaml';
-import {readHistory} from '../plugins/git-authors.mjs';
-import {SITE_DIR, listPages, splitPage} from '../plugins/docs-files.mjs';
+import {SITE_DIR, listPages, splitPage} from './docs-files.mjs';
+import {readHistory} from './git-authors.mjs';
 
 const {values: options, positionals} = parseArgs({options: {from: {type: 'string'}}, allowPositionals: true});
 const [version] = positionals;
@@ -54,7 +53,8 @@ for (const page of listPages(target)) {
   }
 
   const {front, body} = splitPage(fs.readFileSync(file, 'utf8'));
-  const details = yaml.dump({last_update: {date}, page_authors: authors}).replace(/'(\d{4}-\d\d-\d\d)'/, '$1');
+  const names = authors.length > 0 ? `page_authors:\n${authors.map((name) => `  - ${JSON.stringify(name)}\n`).join('')}` : '';
+  const details = `last_update:\n  date: ${date}\n${names}`;
   fs.writeFileSync(file, `---\n${front ? `${front}\n` : ''}${details}---\n\n${body.replace(/^\n+/, '')}`);
 }
 
