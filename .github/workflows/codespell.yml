@@ -1,10 +1,24 @@
-name: Codespell
+name: Validating Spelling
+
 on:
-  pull_request:
+  # Run it on main and release pushes too, in case we merge from a branch that's not up-to-date with the target branch
+  # and breaks something after merge (or if we push to main).
   push:
-    branches:
-      - main
+    branches: [ main, release/** ]
+  pull_request:
+
+concurrency:
+  group: ${{ github.head_ref || github.run_id }}-codespell
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   codespell:
     name: Codespell
-    uses: Lombiq/GitHub-Actions/.github/workflows/codespell.yml@dev
+    runs-on: ubuntu-26.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    # The files and words to ignore are configured in .codespellrc.
+    - uses: codespell-project/actions-codespell@e3258cca84ce02b0bb36a3d41f2c18f719a0cc1a # v2.4.3

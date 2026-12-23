@@ -16,7 +16,7 @@ public class ContentItemTests
         var jsonStr = """
          {
             "NullValueDateTimeFieldTest": {
-                "Value": null
+                "Value": null 
             }
         }
         """;

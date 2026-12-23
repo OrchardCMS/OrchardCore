@@ -5,7 +5,7 @@ namespace OrchardCore.Scripting.JavaScript;
 
 /// <summary>
 /// Keeps a bounded set of idle Jint engines so that consecutive evaluations of the same tenant can share
-/// one, instead of paying for a new engine — and for re-declaring every registered global on it — per
+/// one, instead of paying for a new engine — and for redeclaring every registered global on it — per
 /// evaluated expression.
 /// </summary>
 /// <remarks>

@@ -210,7 +210,7 @@ public sealed class WorkflowExecutionContext : IDisposable
     public Stack<ExecutedActivity> ExecutedActivities { get; set; }
 
     /// <summary>
-    /// Gets a cancellation token that gets signaled when the workflow is canceled.
+    /// Gets a cancellation token that gets signaled when the workflow is cancelled.
     /// </summary>
     public CancellationToken CancellationToken => _cancellationTokenSource.Token;
 

@@ -41,7 +41,7 @@ public class BlogPostTests
             .CreateContentItem("BlogPost", builder =>
             {
                 builder
-                    .DisplayText = "Some sort of blogpost!";
+                    .DisplayText = "Some sorta blogpost!";
 
                 builder
                     .Weld(new AutoroutePart
@@ -60,7 +60,7 @@ public class BlogPostTests
             .CreateContentItem("BlogPost", builder =>
             {
                 builder
-                    .DisplayText = "Some sort of other blogpost!";
+                    .DisplayText = "Some sorta other blogpost!";
 
                 builder
                     .Weld(new AutoroutePart
@@ -88,7 +88,7 @@ public class BlogPostTests
             });
 
         Assert.Equal(
-            "Some sort of blogpost!",
+            "Some sorta blogpost!",
             result["data"]["blogPost"][0]["displayText"].ToString());
     }
 
@@ -121,7 +121,7 @@ public class BlogPostTests
             .CreateContentItem("BlogPost", builder =>
             {
                 builder
-                    .DisplayText = "Some sort of blogpost!";
+                    .DisplayText = "Some sorta blogpost!";
 
                 builder
                     .Weld("BlogPost", new ContentPart());

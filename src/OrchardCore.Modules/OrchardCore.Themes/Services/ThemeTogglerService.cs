@@ -41,6 +41,6 @@ public class ThemeTogglerService
             return "auto";
         }
 
-        return "lite"; /* codespell:ignore */
+        return "lite";
     }
 }

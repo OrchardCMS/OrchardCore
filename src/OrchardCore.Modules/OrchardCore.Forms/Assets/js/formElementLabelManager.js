@@ -1,5 +1,5 @@
 window.formElementLabelManager = function () {
-    const initialize = (wrapper) => {
+    const initilize = (wrapper) => {
         var selectMenus = wrapper.getElementsByClassName('field-label-option-select-menu');
 
         for (let i = 0; i < selectMenus.length; i++) {
@@ -19,10 +19,10 @@ window.formElementLabelManager = function () {
     };
 
     return {
-        initialize: initialize
+        initilize: initilize
     };
 }();
 
 document.addEventListener('DOMContentLoaded', function () {
-    window.formElementLabelManager.initialize(document);
+    window.formElementLabelManager.initilize(document);
 });

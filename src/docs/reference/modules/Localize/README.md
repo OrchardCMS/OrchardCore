@@ -489,7 +489,7 @@ The `Description` of a form is the untranslated English text shown in the tables
 | `msgstr[0]` | Exactly 0 or 1 | 0, 1 |
 | `msgstr[1]` | All remaining counts | 2, 3, 4, 5 |
 
-**2 forms:** `af`, `an`, `anp`, `asa`, `ast`, `az`, `bal`, `bem`, `bez`, `bg`, `brx`, `ce`, `cgg`, `chr`, `ckb`, `da`, `de`, `dv`, `ee`, `el`, `en`, `eo`, `et`, `eu`, `fi`, `fo`, `fur`, `fy`, `gsw`, `ha`, `haw`, `hne`, `hu`, `ia`, `ie`, `io`, `jgo`, `ji`, `jmc`, `ka`, `kaj`, `kcg`, `kk`, `kkj`, `kl`, `ks`, `ksb`, `ku`, `ky`, `lb`, `lg`, `lij`, `mai`, `mas`, `mgo`, `ml`, `mn`, `mni`, `mr`, `nah`, `nap`, `nb`, `nd`, `ne`, `nl`, `nn`, `nnh`, `no`, `nr`, `ny`, `nyn`, `om`, `or`, `os`, `pap`, `pms`, `ps`, `rm`, `rof`, `rw`, `rwk`, `saq`, `sc`, `sco`, `sd`, `sdh`, `seh`, `sn`, `so`, `son`, `sq`, `ss`, `ssy`, `st`, `sv`, `sw`, `syr`, `ta`, `te`, `teo`, `tig`, `tk`, `tn`, `tr`, `ts`, `ug`, `ur`, `uz`, `ve`, `vo`, `vun`, `wae`, `xh`, `xog`, `yi`
+**2 forms:** `af`, `an`, `anp`, `asa`, `ast`, `az`, `bal`, `bem`, `bez`, `bg`, `brx`, `ce`, `cgg`, `chr`, `ckb`, `da`, `de`, `dv`, `ee`, `el`, `en`, `eo`, `et`, `eu`, `fi`, `fo`, `fur`, `fy`, `gsw`, `ha`, `haw`, `hne`, `hu`, `ia`, `ie`, `io`, `jgo`, `ji`, `jmc`, `ka`, `kaj`, `kcg`, `kk`, `kkj`, `kl`, `ks`, `ksb`, `ku`, `ky`, `lb`, `lg`, `lij`, `mai`, `mas`, `mgo`, `ml`, `mn`, `mni`, `mr`, `nah`, `nap`, `nb`, `nd`, `ne`, `nl`, `nn`, `nnh`, `no`, `nr`, `ny`, `nyn`, `om`, `or`, `os`, `pap`, `pms`, `ps`, `rm`, `rof`, `rw`, `rwk`, `saq`, `sc`, `sco`, `sd`, `sdh`, `seh`, `sn`, `so`, `son`, `sq`, `ss`, `ssy`, `st`, `sv`, `sw`, `syr`, `ta`, `te`, `teo`, `tig`, `tk`, `tn`, `tr`, `ts`, `ug`, `ur`, `uz`, `ve`, `vo`, `vun`, `wae`, `xh`, `xog`, `yi` <!-- codespell:ignore fo,nd,seh,te -->
 
 | Translation | Condition | Examples |
 | --- | --- | --- |

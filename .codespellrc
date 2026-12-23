@@ -1,5 +1,7 @@
 [codespell]
-builtin = clear,code,en-GB_to_en-US,informal,names,rare
-ignore-regex = (<thead|<\/thead>|Ik wil een taart|Ik Wil Een Taart|lets|Lets)
-ignore-words-list = Deque, referer, Referer, ShouldBe, uint
-skip = *.min.js,*.min.css,*.map,*/bin/*,*/obj/*,*/node_modules/*,*/Vendor/*,*/wwwroot/Scripts/*,*/wwwroot/Styles/*,*/Localization/*,*.ai,*.pdf,*/package-lock.json,yarn.lock,*/docs/releases/*,*/dist/*,*.svg,*.json,*/OrchardCore.Resources/Assets/trumbowyg/*,*/OrchardCore.DataLocalization/Services/*,*/OrchardCore.Localization.Core/*,*/README.md,*/ArgsUtility.cs,*/OrchardCore.DisplayManagement/Arguments.cs,*/TheBlogTheme/src/pug/about.pug,*/src/services/__tests__/*,*/media-gallery/tsconfig.app.tsbuildinfo,*/external-login-settings.ts
+# Identifiers, placeholder text, and words of other languages used in tests that aren't misspellings. "initilize" is a
+# function of the "formElementLabelManager" script that custom code can call.
+ignore-words-list = caf,ColumnN,fixe,FromT,IIF,initilize,nome,NotIn,optin,Optin,optio
+# Binary, generated and third-party files, translations, names of contributors, and the release notes of past versions,
+# which quote the titles of pull requests.
+skip = *.ai,*.pdf,*.svg,*.map,*.min.*,*.po,*.pot,yarn.lock,*/bin/*,*/obj/*,*/node_modules/*,*/wwwroot/*,*/Assets/Vendor/*,*/Assets/trumbowyg/*,*/IStandaloneEditorConstructionOptions.json,*/docs/community/contributors/*,*/docs/releases/[1-3].*,*/OrchardCore.Tests/Localization/*
