@@ -108,12 +108,38 @@ public static class CreateEndpoint
         {
             if (!await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContent, contentItem))
             {
+                // Getting the item with 'DraftRequired' may have created a new draft version.
+                await session.CancelAsync();
+
                 return httpContext.ChallengeOrForbid("Api");
             }
 
+            var owner = contentItem.Owner;
+
             contentItem.Merge(model, _updateJsonMergeSettings);
 
+            // Merging a payload without an owner clears the owner, which isn't a request to change it.
+            if (model.Owner is null)
+            {
+                contentItem.Owner = owner;
+            }
+
+            if (!string.Equals(owner, contentItem.Owner, StringComparison.Ordinal) &&
+                !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContentOwner, contentItem))
+            {
+                await session.CancelAsync();
+
+                return httpContext.ChallengeOrForbid("Api");
+            }
+
             if (!await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.EditContent, contentItem))
+            {
+                await session.CancelAsync();
+
+                return httpContext.ChallengeOrForbid("Api");
+            }
+
+            if (!draft && !await authorizationService.AuthorizeAsync(httpContext.User, CommonPermissions.PublishContent, contentItem))
             {
                 await session.CancelAsync();
 
