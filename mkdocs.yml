@@ -70,6 +70,7 @@ not_in_nav: |
   development/
   releases/3.0.0.md
   releases/4.0.0.md
+  releases/5.0.0.md
   llms.txt
 
 # Links the User Manual and the Technical Manual to each other, from the `technical_manual` front matter of User Manual pages.
