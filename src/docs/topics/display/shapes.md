@@ -49,6 +49,8 @@ The same operation in Liquid uses `shape_new` and `shape_render`:
 {{ "Car" | shape_new: brand: "Toyota", color: "Blue" | shape_render }}
 ```
 
+### Render a shape outside of a view
+
 From a service, create the shape in the same way, and inject `IShapeRenderer` to render it:
 
 ```csharp
