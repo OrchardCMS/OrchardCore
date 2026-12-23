@@ -1,7 +1,4 @@
-using System.Text.Encodings.Web;
-using Microsoft.AspNetCore.Html;
-using Microsoft.AspNetCore.Mvc.Localization;
-using Microsoft.Extensions.Localization;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Localization;
 using OrchardCore.Modules;
@@ -12,42 +9,34 @@ public class DateTimeShapesTests
 {
     private static readonly DateTime _utc = new(2026, 1, 1, 10, 0, 0, DateTimeKind.Utc);
 
-    [Fact]
-    public void TimeSpanShouldRenderTextOnlyByDefault()
+    [Theory]
+    [InlineData(3, "3 days ago")]
+    [InlineData(-3, "in 3 days")]
+    public void TimeSpan_UtcDate_RendersRelativeTextInTimeTag(int days, string expectedText)
     {
         var shapes = CreateShapes();
 
-        var result = Render(shapes.TimeSpan(_utc, _utc.AddDays(3), TimeTag: false));
+        var result = Render(shapes.TimeSpan(_utc, _utc.AddDays(days)));
 
-        Assert.Equal("3 days ago", result);
+        Assert.Equal($"<time datetime=\"2026-01-01 10:00:00Z\">{expectedText}</time>", result);
     }
 
     [Fact]
-    public void TimeSpanShouldRenderTimeTagWhenRequested()
-    {
-        var shapes = CreateShapes();
-
-        var result = Render(shapes.TimeSpan(_utc, _utc.AddDays(3), TimeTag: true));
-
-        Assert.Equal("<time datetime=\"2026-01-01 10:00:00Z\">3 days ago</time>", result);
-    }
-
-    [Fact]
-    public async Task DateTimeShouldRenderLocalTextAndUtcTimeTagWhenRequested()
+    public async Task DateTime_LocalTimeZone_RendersLocalTextInTimeTagWithUtcDate()
     {
         var shapes = CreateShapes(TimeSpan.FromHours(2));
 
-        var result = Render(await shapes.DateTime(null, _utc, "yyyy-MM-dd HH'h'mm", TimeTag: true));
+        var result = Render(await shapes.DateTime(CreateHtmlHelper(), _utc, "yyyy-MM-dd HH'h'mm"));
 
         Assert.Equal("<time datetime=\"2026-01-01 10:00:00Z\">2026-01-01 12h00</time>", result);
     }
 
     [Fact]
-    public async Task DateTimeShouldEncodeTextInsideTimeTag()
+    public async Task DateTime_FormatWithHtml_EncodesText()
     {
         var shapes = CreateShapes();
 
-        var result = Render(await shapes.DateTime(null, _utc, "'<b>'yyyy", TimeTag: true));
+        var result = Render(await shapes.DateTime(CreateHtmlHelper(), _utc, "'<b>'yyyy"));
 
         Assert.Equal("<time datetime=\"2026-01-01 10:00:00Z\">&lt;b&gt;2026</time>", result);
     }
@@ -72,6 +61,19 @@ public class DateTimeShapesTests
             Mock.Of<IStringLocalizer<DateTimeShapes>>(),
             htmlLocalizer.Object,
             localClock.Object);
+    }
+
+    private static IHtmlHelper CreateHtmlHelper()
+    {
+        var htmlHelper = new Mock<IHtmlHelper>();
+        htmlHelper
+            .Setup(helper => helper.Encode(It.IsAny<string>()))
+            .Returns((string value) => HtmlEncoder.Default.Encode(value));
+        htmlHelper
+            .Setup(helper => helper.Raw(It.IsAny<string>()))
+            .Returns((string value) => new HtmlString(value));
+
+        return htmlHelper.Object;
     }
 
     private static string Render(IHtmlContent content)

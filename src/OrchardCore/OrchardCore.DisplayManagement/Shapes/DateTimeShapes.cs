@@ -12,9 +12,6 @@ namespace OrchardCore.DisplayManagement.Shapes;
 [Feature(Application.DefaultFeatureId)]
 public class DateTimeShapes : IShapeAttributeProvider
 {
-    private const string TimeTagName = "time";
-    private const string DateTimeAttributeName = "datetime";
-
     private readonly IClock _clock;
     private readonly ILocalClock _localClock;
     protected readonly IStringLocalizer S;
@@ -34,19 +31,13 @@ public class DateTimeShapes : IShapeAttributeProvider
     }
 
     [Shape]
-    public IHtmlContent TimeSpan(DateTime? Utc, DateTime? Origin, bool TimeTag)
+    public IHtmlContent TimeSpan(DateTime? Utc, DateTime? Origin)
     {
         Utc ??= _clock.UtcNow;
         Origin ??= _clock.UtcNow;
 
-        var text = GetRelativeTime(Origin.Value - Utc.Value);
-
-        if (!TimeTag)
-        {
-            return text;
-        }
-
-        return CreateTimeTag(Utc.Value, text);
+        // The text refers to a point in time, e.g. '3 days ago', so the machine-readable value is this date and not a duration.
+        return CreateTimeTag(Utc.Value.ToString("u", CultureInfo.InvariantCulture), GetRelativeTime(Origin.Value - Utc.Value));
     }
 
     private LocalizedHtmlString GetRelativeTime(TimeSpan time)
@@ -127,29 +118,22 @@ public class DateTimeShapes : IShapeAttributeProvider
     }
 
     [Shape]
-    public async Task<IHtmlContent> DateTime(IHtmlHelper Html, DateTime? Utc, string Format, bool TimeTag)
+    public async Task<IHtmlContent> DateTime(IHtmlHelper Html, DateTime? Utc, string Format)
     {
         Utc ??= _clock.UtcNow;
         var zonedTime = await _localClock.ConvertToLocalAsync(Utc.Value);
         Format ??= S["dddd, MMMM d, yyyy h:mm:ss tt"].Value;
 
-        var text = zonedTime.ToString(Format, CultureInfo.CurrentUICulture);
+        var text = Html.Raw(Html.Encode(zonedTime.ToString(Format, CultureInfo.CurrentUICulture)));
 
-        if (!TimeTag)
-        {
-            return Html.Raw(Html.Encode(text));
-        }
-
-        return CreateTimeTag(Utc.Value, new HtmlContentBuilder().Append(text));
+        return CreateTimeTag(zonedTime.ToString("u", CultureInfo.InvariantCulture), text);
     }
 
-    private static TagBuilder CreateTimeTag(DateTime utc, IHtmlContent content)
+    private static TagBuilder CreateTimeTag(string dateTime, IHtmlContent text)
     {
-        var tag = new TagBuilder(TimeTagName);
-
-        // The "u" universal sortable format (e.g. "2026-01-01 10:00:00Z") is a valid HTML datetime value.
-        tag.Attributes[DateTimeAttributeName] = System.DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToString("u", CultureInfo.InvariantCulture);
-        tag.InnerHtml.AppendHtml(content);
+        var tag = new TagBuilder("time");
+        tag.Attributes["datetime"] = dateTime;
+        tag.InnerHtml.AppendHtml(text);
 
         return tag;
     }

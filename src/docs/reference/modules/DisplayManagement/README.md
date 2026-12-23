@@ -177,28 +177,26 @@ dotnet-counters monitor --name OrchardCore.Cms.Web --counters OrchardCore.Displa
 
 #### `DateTime`
 
-Renders a `Date` and `Time` value using the TimeZone of the request.
+Renders a `Date` and `Time` value using the TimeZone of the request, in a `<time>` element whose `datetime` attribute is the UTC date and time.
 
 | Parameter | Type        | Description                                                                                                                                                                                                   |
 |-----------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Utc`     | `DateTime?` | The date and time to render. If not specified, the current time will be used.                                                                                                                                 |
 | `Format`  | `string`    | The .NET format string. If not specified the long format `dddd, MMMM d, yyyy h:mm:ss tt` will be used. The accepted format can be found at <https://msdn.microsoft.com/en-us/library/8kb3ddd4(v=vs.110).aspx> |
-| `TimeTag` | `bool`      | When `true`, wraps the value in an HTML `<time>` element whose `datetime` attribute holds `Utc` in the universal sortable format. Defaults to `false`. |
 
 Tag helper example:
 
 ```html
-<datetime utc="@contentItem.CreatedUtc" />
-<datetime utc="@contentItem.CreatedUtc" format="MMMM d, yyyy" time-tag="true" />
+<datetime utc="@contentItem.CreatedUtc" format="MMMM d, yyyy" />
 ```
 
 Liquid example:
 
 ```liquid
-{{ "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: "MMMM d, yyyy", time_tag: true | shape_render }}
+{{ "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: "MMMM d, yyyy" | shape_render }}
 ```
 
-Result with `TimeTag` enabled:
+Result:
 
 ```html
 <time datetime="2019-04-30 12:30:00Z">April 30, 2019</time>
@@ -206,13 +204,12 @@ Result with `TimeTag` enabled:
 
 #### `TimeSpan`
 
-Renders a relative textual representation of a `Date` and `Time` interval.
+Renders a relative textual representation of a `Date` and `Time` interval, in a `<time>` element whose `datetime` attribute is the `Utc` date and time.
 
 | Parameter | Type        | Description                                                                 |
 |-----------|-------------|-----------------------------------------------------------------------------|
 | `Utc`     | `DateTime?` | The initial date and time. If not specified, the current time will be used. |
 | `Origin`  | `DateTime?` | The current date and time. If not specified, the current time will be used. |
-| `TimeTag` | `bool`      | When `true`, wraps the value in an HTML `<time>` element whose `datetime` attribute holds `Utc`. Defaults to `false`. |
 
 Tag helper example:
 
@@ -222,14 +219,27 @@ Tag helper example:
 
 Result:
 
-```text
-3 days ago
-```
-
-With `time-tag="true"` (or `time_tag: true` in Liquid):
-
 ```html
 <time datetime="2019-04-27 12:30:00Z">3 days ago</time>
+```
+
+#### Rendering a date as text
+
+The `DateTime` and `TimeSpan` shapes render an HTML element, so don't use them where only text is allowed, such as in an attribute, a `<title>` or an `<option>`. Convert the date to the time zone of the request and format it instead.
+
+Razor example:
+
+```html
+@using System.Globalization
+@inject OrchardCore.Modules.ILocalClock LocalClock
+
+<span title="@((await LocalClock.ConvertToLocalAsync(createdUtc)).ToString("g", CultureInfo.CurrentUICulture))">...</span>
+```
+
+Liquid example:
+
+```liquid
+<span title="{{ Model.ContentItem.CreatedUtc | local | date: "%c" }}">...</span>
 ```
 
 #### `Duration`

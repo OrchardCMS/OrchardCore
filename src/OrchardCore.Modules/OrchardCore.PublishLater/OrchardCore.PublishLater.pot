@@ -21,7 +21,7 @@ msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
 msgid "Publish later"
 msgstr ""
 
-#. Format arguments: {0}: await DisplayAsync(await New.DateTime(Utc: Model.ScheduledPublishUtc, Format: "g"))
+#. Format arguments: {0}: scheduledDate
 #: Views/PublishLaterPart.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.SummaryAdmin"
