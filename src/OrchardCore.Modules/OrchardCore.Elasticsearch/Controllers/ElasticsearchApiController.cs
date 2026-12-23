@@ -1,7 +1,11 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using OrchardCore.ContentManagement;
+using OrchardCore.Contents;
 using OrchardCore.Entities;
+using OrchardCore.Indexing;
+using OrchardCore.Indexing.Core;
 using OrchardCore.Queries;
 using OrchardCore.Elasticsearch.Core.Services;
 using OrchardCore.Elasticsearch.Models;
@@ -16,13 +20,16 @@ public sealed class ElasticsearchApiController : ControllerBase
 {
     private readonly IAuthorizationService _authorizationService;
     private readonly IQueryManager _queryManager;
+    private readonly IIndexProfileStore _indexProfileStore;
 
     public ElasticsearchApiController(
         IAuthorizationService authorizationService,
-        IQueryManager queryManager)
+        IQueryManager queryManager,
+        IIndexProfileStore indexProfileStore)
     {
         _authorizationService = authorizationService;
         _queryManager = queryManager;
+        _indexProfileStore = indexProfileStore;
     }
 
     [HttpGet]
@@ -34,7 +41,16 @@ public sealed class ElasticsearchApiController : ControllerBase
             return this.ChallengeOrForbid("Api");
         }
 
+        var indexResult = await AuthorizeIndexAsync(queryModel.IndexName, "Api");
+
+        if (indexResult is not null)
+        {
+            return indexResult;
+        }
+
         var result = await ElasticQueryApiAsync(queryModel, returnContentItems: true);
+
+        result.Items = await FilterAuthorizedContentItemsAsync(result.Items);
 
         return new ObjectResult(result);
     }
@@ -48,7 +64,16 @@ public sealed class ElasticsearchApiController : ControllerBase
             return this.ChallengeOrForbid();
         }
 
+        var indexResult = await AuthorizeIndexAsync(queryModel.IndexName);
+
+        if (indexResult is not null)
+        {
+            return indexResult;
+        }
+
         var result = await ElasticQueryApiAsync(queryModel, returnContentItems: true);
+
+        result.Items = await FilterAuthorizedContentItemsAsync(result.Items);
 
         return new ObjectResult(result);
     }
@@ -60,6 +85,13 @@ public sealed class ElasticsearchApiController : ControllerBase
         if (!await _authorizationService.AuthorizeAsync(User, ElasticsearchPermissions.QueryElasticApi))
         {
             return this.ChallengeOrForbid();
+        }
+
+        var indexResult = await AuthorizeIndexAsync(queryModel.IndexName);
+
+        if (indexResult is not null)
+        {
+            return indexResult;
         }
 
         var result = await ElasticQueryApiAsync(queryModel);
@@ -74,6 +106,13 @@ public sealed class ElasticsearchApiController : ControllerBase
         if (!await _authorizationService.AuthorizeAsync(User, ElasticsearchPermissions.QueryElasticApi))
         {
             return this.ChallengeOrForbid("Api");
+        }
+
+        var indexResult = await AuthorizeIndexAsync(queryModel.IndexName, "Api");
+
+        if (indexResult is not null)
+        {
+            return indexResult;
         }
 
         var result = await ElasticQueryApiAsync(queryModel);
@@ -99,5 +138,57 @@ public sealed class ElasticsearchApiController : ControllerBase
         var result = await _queryManager.ExecuteQueryAsync(elasticQuery, queryParameters);
 
         return result;
+    }
+
+    private async Task<IActionResult> AuthorizeIndexAsync(string indexName, params string[] authenticationSchemes)
+    {
+        var indexProfile = !string.IsNullOrEmpty(indexName)
+            ? await _indexProfileStore.FindByNameAsync(indexName)
+            : null;
+
+        if (indexProfile is null || indexProfile.ProviderName != ElasticsearchConstants.ProviderName)
+        {
+            return NotFound();
+        }
+
+        if (!await _authorizationService.AuthorizeAsync(User, IndexingPermissions.QuerySearchIndex, indexProfile))
+        {
+            return this.ChallengeOrForbid(authenticationSchemes);
+        }
+
+        return null;
+    }
+
+    private async Task<List<object>> FilterAuthorizedContentItemsAsync(IEnumerable<object> items)
+    {
+        var authorizedItems = new List<object>();
+
+        if (items is null)
+        {
+            return authorizedItems;
+        }
+
+        foreach (var item in items)
+        {
+            if (item is not ContentItem contentItem)
+            {
+                continue;
+            }
+
+            if (!await _authorizationService.AuthorizeAsync(User, CommonPermissions.ViewContent, contentItem))
+            {
+                continue;
+            }
+
+            // A version which isn't published can only be returned to users allowed to preview it.
+            if (!contentItem.Published && !await _authorizationService.AuthorizeAsync(User, CommonPermissions.PreviewContent, contentItem))
+            {
+                continue;
+            }
+
+            authorizedItems.Add(contentItem);
+        }
+
+        return authorizedItems;
     }
 }
