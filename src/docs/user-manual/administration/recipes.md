@@ -27,7 +27,7 @@ Open **Tools → Recipes**. The recipes are grouped under a header with the name
 
 ![The Recipes list](images/recipes.webp)
 
-The page lists the recipes of every module and theme of your installation, even when the feature or theme isn't turned on. It doesn't list setup recipes, nor recipes marked as hidden.
+Most recipes are listed even when the feature or theme that ships them isn't turned on. Some, such as the recipes of **Admin Dashboard**, **Menu** and **Media**, are listed only while their feature is turned on. If a recipe is missing, turn its feature on in **Tools → Features**, see [Features](../getting-started/features.md). The page doesn't list setup recipes, nor recipes marked as hidden.
 
 ## See the details of a recipe
 
@@ -59,7 +59,7 @@ Your list may contain more, from other modules. These come with Orchard Core:
 
 | Group | Recipe | What it does |
 | --- | --- | --- |
-| **Admin** | **Admin Dashboard Widget Sample** | Adds a sample widget to the admin dashboard, see [Dashboard](../design/dashboard.md). |
+| **Admin Dashboard** | **Admin Dashboard Widget Sample** | Adds a sample widget to the admin dashboard, see [Dashboard](../design/dashboard.md). |
 | **Menu** | **Add Permissions to Menus** | Adds the menu item permission part to the **Link menu item** and **HTML menu item** content types, so a menu item can be shown only to people with a given permission. Use it when your menu items don't offer that option, see [Menus](../design/menus.md). |
 | **The Blog Theme** | **Blog - Lucene Search** | Turns on **Search** and **Lucene**, creates a Lucene index named **Search** for the blog's content types, makes it the default search index, builds it, and lets anonymous visitors search it. See [Site search](../search/site-search.md). |
 | **The Blog Theme** | **Blog - Lucene query** | Runs **Blog - Lucene Search**, then replaces the blog's **RecentBlogPosts** query with a Lucene query. See [Queries](../search/queries.md). |
@@ -70,8 +70,8 @@ Your list may contain more, from other modules. These come with Orchard Core:
 | **Workflows** | **Workflow Variables Samples** | Adds sample workflows that show how workflow variables work, see [Workflows](../forms-and-automation/workflows.md). |
 | **OpenApi** | **OpenAPI Documentation — Bearer/PKCE** | For developers. Sets up the OpenID Connect server so the API documentation pages can call the API. |
 | **OpenApi** | **OpenApi Generation** | For developers. Turns on every feature that has an API and allows reading the API description without signing in. |
-| **Secure Media** | **Media API — Bearer/PKCE** | For developers. Sets up the OpenID Connect server for the media library's API. |
-| **Secure Media** | **Media API — Standalone external app** and **Media API — Standalone external app (localhost dev)** | For developers. Let a separate media gallery application call the media API from another address. |
+| **Media** | **Media API — Bearer/PKCE** | For developers. Sets up the OpenID Connect server for the media library's API. |
+| **Media** | **Media API — Standalone external app** and **Media API — Standalone external app (localhost dev)** | For developers. Let a separate media gallery application call the media API from another address. |
 
 The **Blog** recipes are meant for sites set up with the **Blog** recipe, which has the blog content types and the **RecentBlogPosts** query.
 

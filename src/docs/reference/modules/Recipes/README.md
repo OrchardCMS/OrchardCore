@@ -77,12 +77,13 @@ public sealed class SamplesStartup : StartupBase
 }
 ```
 
-A registered recipe is only available to the tenants where the feature registering it is enabled. For instance, the `MenuAddPermissions` recipe of the `OrchardCore.Menu` module is only listed on the **Configuration** > **Recipes** admin page of the tenants where the Menu feature is enabled, and grouped under this feature.
+A registered recipe is only available to the tenants where the feature registering it is enabled. For instance, the `MenuAddPermissions` recipe of the `OrchardCore.Menu` module is only listed on the **Tools → Recipes** admin page of the tenants where the Menu feature is enabled, and grouped under this feature.
 
 - The file must not be located directly in the `Recipes` folder of the extension, since this folder is scanned regardless of the enabled features (see [Recipes Folders](#recipes-folders)). Put it in a sub folder instead, e.g. `Recipes/Samples/`. A registered recipe found directly in the `Recipes` folder is ignored, and a warning is logged.
 - `AddRecipe(path, extensionId)` registers a recipe file of another extension, which is then available while the calling feature is enabled. This allows a feature to expose the setup recipes of a theme, for instance.
 - When the application registers a recipe outside of a feature startup, for instance on the host service collection, the path is relative to the content root of the application.
 - A missing or invalid recipe file is ignored, and the error is logged.
+- A `recipes` step only finds a registered recipe when its feature is enabled before the step runs. Otherwise, the step fails with a *No recipe named '...' was found.* error. Enable the feature with a `feature` step placed before it.
 
 ### Setup Recipes
 
@@ -109,7 +110,6 @@ The `OrchardCore.Recipes.Default` feature provides the recipes that are only ava
 The `.recipe.json` files located directly in the `Recipes` folder of a module or theme, or in the `Recipes` folder of the application content root, are still found by convention. These recipes are available to every tenant, regardless of the features enabled on it, and every setup recipe found this way is offered when setting up any tenant.
 
 This convention is kept for backward compatibility. Prefer registering your recipes with `AddRecipe()`, so that their availability depends on your features. To migrate a recipe, move its file to a sub folder, e.g. from `Recipes/blog.recipe.json` to `Recipes/Setup/blog.recipe.json`, and register it from the startup of the feature it belongs to, or from a setup feature for a setup recipe.
-
 
 ## Recipe Helpers
 
