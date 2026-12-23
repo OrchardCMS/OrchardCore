@@ -1,4 +1,6 @@
 [codespell]
+# Language codes in the documentation, such as `te` and `fo`.
+ignore-regex = `[a-z]{2,3}`
 # Identifiers, placeholder text, and words of other languages used in tests that aren't misspellings. "initilize" is a
 # function of the "formElementLabelManager" script that custom code can call.
 ignore-words-list = caf,ColumnN,fixe,FromT,IIF,initilize,nome,NotIn,optin,Optin,optio
