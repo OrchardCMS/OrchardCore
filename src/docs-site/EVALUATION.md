@@ -1,8 +1,8 @@
 # Docusaurus or Douze for the Orchard Core docs
 
-**Recommendation: use Docusaurus for docs.orchardcore.net now, and look at Douze again when it has a stable release.** Both tools can publish the whole site with every must-have; this folder proves it for Douze. Douze is the better engine: a clean build of four versions takes 22 seconds instead of 107, uses a quarter of the memory, and its pages are 4 to 8 times lighter. Docusaurus wins on what matters most for a public site that has to run for years: it has been public since 2017, has a large community and gives us versions, menus, redirects and tabs that we would otherwise own ourselves. Douze has been public for two months, says it has no stable release yet, and depends on one person. The decision is close on technical merit and clear on risk.
+**Recommendation: use Docusaurus for docs.orchardcore.net now, and look at Douze again when it has a stable release.** Both tools can publish the whole site with every must-have; this branch proves it for Douze. Douze is the better engine: a clean build of four versions takes 22 seconds instead of 107, uses a quarter of the memory, and its pages are 4 to 8 times lighter. Docusaurus wins on what matters most for a public site that has to run for years: it has been public since 2017, has a large community and gives us versions, menus, redirects and tabs that we would otherwise own ourselves. Douze has been public for two months, says it has no stable release yet, and depends on one person. The decision is close on technical merit and clear on risk.
 
-Measured on 22 December 2026 with Docusaurus 3.10.2 and Douze 0.5.5.
+Measured on 22 December 2026 with Docusaurus 3.10.2 and Douze 0.5.5, before the Douze site replaced the Docusaurus one in `src/docs-site`. The Docusaurus site is in the `ma/docs-docusaurus` branch.
 
 ## What was compared
 
@@ -171,26 +171,23 @@ A low-risk way to find out is to use Douze for a smaller site first and compare 
 
 Both sites have the same addresses, such as `/en/latest/`, `/en/latest/reference/modules/Resources/` and `/en/stable/`. Run each block from the root of the repository.
 
-Douze, at `http://localhost:3065/en/latest/`:
+Douze with every version, in this branch, at `http://localhost:3000/en/latest/`:
 
 ```powershell
-cd src/docs-douze
-dotnet tool restore
-node scripts/prepare.mjs
-dotnet douze serve --port 3065
+cd src/docs-site
+npm run build
+npm run serve
 ```
 
-`prepare.mjs` needs Node, but no npm packages. It reads the menu, versions and redirects of `src/docs-site`.
+`npm start` previews the current docs only, with live updates.
 
-Docusaurus with every version, at `http://localhost:3066/en/latest/`:
+Docusaurus with every version, in the `ma/docs-docusaurus` branch, at the same address:
 
 ```powershell
 cd src/docs-site
 npm ci
 npm run build
-npm run serve -- --port 3066 --no-open
+npm run serve -- --no-open
 ```
-
-To edit the current docs with live reload instead, replace the last two commands with `npm start -- --port 3066`.
 
 One docs mistake turned up on the way: the last table of `reference/modules/AutoSetup` has three columns but two in its separator row, so Docusaurus shows it as text in every version. Douze renders it.
