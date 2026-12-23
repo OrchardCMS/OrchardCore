@@ -1,3 +1,4 @@
+@using OrchardCore.Localization
 @using OrchardCore.UrlRewriting.ViewModels
 
 @inherits OrchardCore.DisplayManagement.Razor.RazorPage<TModel>
@@ -7,3 +8,5 @@
 @addTagHelper *, OrchardCore.Navigation.Core
 @addTagHelper *, OrchardCore.ResourceManagement
 @using OrchardCore.UrlRewriting
+
+@addTagHelper *, OrchardCore.Admin.Abstractions

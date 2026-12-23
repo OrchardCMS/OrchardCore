@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -63,7 +64,7 @@ public sealed class ReverseProxySettingsDisplayDriver : SiteDisplayDriver<Revers
         {
             currentSettings = _reverseProxySettings;
 
-            await _notifier.InformationAsync(H["The current settings are coming from configuration sources, saving the settings will affect the AdminSettings not the configuration."]);
+            await _notifier.InformationAsync(H["The current settings come from configuration sources. Saving the settings will affect the AdminSettings, not the configuration."]);
         }
 
         return Initialize<ReverseProxySettingsViewModel>("ReverseProxySettings_Edit", model =>
@@ -71,7 +72,7 @@ public sealed class ReverseProxySettingsDisplayDriver : SiteDisplayDriver<Revers
             model.EnableXForwardedFor = currentSettings.ForwardedHeaders.HasFlag(ForwardedHeaders.XForwardedFor);
             model.EnableXForwardedHost = currentSettings.ForwardedHeaders.HasFlag(ForwardedHeaders.XForwardedHost);
             model.EnableXForwardedProto = currentSettings.ForwardedHeaders.HasFlag(ForwardedHeaders.XForwardedProto);
-        }).Location("Content:2")
+        }).Location(l => l.Zone("Content", "2").Card(ReverseProxyLocalizationSources.ForwardedHeaders, "10"))
         .OnGroup(SettingsGroupId);
     }
 

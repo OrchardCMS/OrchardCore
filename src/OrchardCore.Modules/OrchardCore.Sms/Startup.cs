@@ -4,11 +4,15 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Notifications;
+using OrchardCore.Secrets;
 using OrchardCore.Security.Permissions;
 using OrchardCore.Sms.Activities;
 using OrchardCore.Sms.Drivers;
 using OrchardCore.Sms.Services;
+using OrchardCore.Sms.ViewModels;
+using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Helpers;
+using OrchardCore.Workflows.Options;
 
 namespace OrchardCore.Sms;
 
@@ -36,6 +40,18 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<SmsPermissionProvider>();
         services.AddSiteDisplayDriver<SmsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
+
+        // Builds the editor of the test SMS page.
+        services.AddDisplayDriver<SmsTestViewModel, SmsTestDisplayDriver>();
+    }
+}
+
+[RequireFeatures("OrchardCore.Secrets")]
+public sealed class SecretsStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddDisplayDriver<SecretMigration, TwilioSecretMigrationDisplayDriver>();
     }
 }
 
@@ -53,6 +69,8 @@ public sealed class WorkflowsStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        services.Configure<WorkflowOptions>(options => options.CategoryIcons[ActivityCategoryLocalizationSources.Messaging.Value] = "fa-solid fa-envelope");
+
         services.AddActivity<SmsTask, SmsTaskDisplayDriver>();
     }
 }

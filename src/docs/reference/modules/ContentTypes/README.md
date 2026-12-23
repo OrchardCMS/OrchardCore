@@ -1,5 +1,9 @@
 # Content Types (`OrchardCore.ContentTypes`)
 
+## Changing a content type's stereotype
+
+You can change a stereotype and any visible settings in the same save. For example, clear **Creatable** when assigning the `CustomUserSettings` stereotype to remove the **Create New** action for that type. When you remove a stereotype, any settings it hid keep their saved values. Reopen the type to edit the settings that are visible again.
+
 ## View Components
 
 ### `SelectContentTypes`
@@ -15,11 +19,18 @@ The editor returns the selection as a `string[]` on the model.
 | `selectedContentTypes`  | `string[]` | The list of content types that should be marked as selected when rendering the editor. |
 | `htmlName`              | `string`   | The name of the model property to bind the result to.                                  |
 | `stereotype` (optional) | `string`   | A stereotype name to filter the list of content types available to select.             |
+| `displayMode` (optional) | `string`  | `Picker` renders a searchable list that shows the selected content types as tags, instead of checkboxes. |
 
 #### Sample
 
 ```csharp
 @await Component.InvokeAsync("SelectContentTypes", new { selectedContentTypes = Model.ContainedContentTypes, htmlName = Html.NameFor(m => m.ContainedContentTypes) })
+```
+
+The editors of the workflow content events use the picker:
+
+```csharp
+@await Component.InvokeAsync("SelectContentTypes", new { selectedContentTypes = Model.SelectedContentTypeNames, htmlName = Html.NameFor(m => m.SelectedContentTypeNames), displayMode = "Picker" })
 ```
 
 ## Migrations
@@ -379,7 +390,7 @@ Content types can be configured with a category and thumbnail for use in block p
 
 Content types can be organized into categories. To set a category:
 
-1. Navigate to **Design** → **Content Definition** → **Content Types**
+1. Navigate to **Design → Content definition → Content types**
 2. Edit the content type
 3. In the **Content Type Settings** section, set the **Category** field
 
@@ -397,7 +408,7 @@ Content types with the same category are grouped together in the picker's sideba
 
 Content types can display a thumbnail image in block pickers. To set a thumbnail:
 
-1. Navigate to **Design** → **Content Definition** → **Content Types**
+1. Navigate to **Design → Content definition → Content types**
 2. Edit the content type
 3. In the **Content Type Settings** section, set the **Thumbnail Path** field to an image path (e.g., `/media/thumbnails/my-widget.png`)
 
@@ -431,3 +442,33 @@ These defaults are applied to content types that do not have an explicit categor
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NDUjn5_KdEM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/bayT58i7DVY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+This video explains how content types model the content of your site.
+
+<!-- video:content-types-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-wPGXu8ERwU" title="Content Types: Model the Content of Your Site" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates a content type and adds parts and fields to it.
+
+<!-- video:content-types-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/7OLZiWph0vs" title="Content Types: Create a Type and Add Parts and Fields" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video goes through the settings of a content type: Creatable, Listable, Draftable and more.
+
+<!-- video:content-types-settings -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OAoSBQ8vurM" title="Content Type Settings: Creatable, Listable, Draftable and More" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates a reusable content part: a group of fields that several content types share.
+
+<!-- video:content-parts-reusable -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/W1Kl3Lekkvg" title="Content Parts: Create Reusable Groups of Fields" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video defines content types in code, with migrations and recipes.
+
+<!-- video:content-definitions-in-code -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/NvF7c7HLinc" title="Content Definitions in Code: Migrations and Recipes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a product catalog with content types, categories and search.
+
+<!-- video:build-a-product-catalog -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

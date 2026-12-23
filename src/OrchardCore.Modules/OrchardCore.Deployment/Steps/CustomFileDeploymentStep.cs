@@ -6,17 +6,13 @@ namespace OrchardCore.Deployment.Steps;
 /// <summary>
 /// Adds a custom file to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class CustomFileDeploymentStep : DeploymentStep
+public class CustomFileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<CustomFileDeploymentStep>("Deployment");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<CustomFileDeploymentStep>("Custom File");
+    public static string Name => nameof(CustomFileDeploymentStep);
 
-    public CustomFileDeploymentStep()
-    {
-        Name = nameof(CustomFileDeploymentStep);
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.CustomFile;
 
     [Required]
     public string FileName { get; set; }

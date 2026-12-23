@@ -19,4 +19,10 @@ public class TranslatableStringViewModel
     /// The translated value for the current culture, or empty if not translated.
     /// </summary>
     public string Value { get; set; }
+
+    /// <summary>
+    /// The translation shown when <see cref="Value"/> is empty: the default translation of the culture, otherwise the
+    /// translation of a parent culture, or <c>null</c> when the original string is shown.
+    /// </summary>
+    public string DefaultValue { get; set; }
 }

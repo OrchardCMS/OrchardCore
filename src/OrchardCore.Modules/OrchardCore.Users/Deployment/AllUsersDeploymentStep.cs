@@ -6,13 +6,9 @@ namespace OrchardCore.Users.Deployment;
 /// <summary>
 /// Adds users to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllUsersDeploymentStep : DeploymentStep
+public class AllUsersDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllUsersDeploymentStep>("Security");
+    public static string Name => "AllUsers";
 
-    public AllUsersDeploymentStep()
-    {
-        Name = "AllUsers";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

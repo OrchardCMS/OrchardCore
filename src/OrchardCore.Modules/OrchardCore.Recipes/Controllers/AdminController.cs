@@ -10,6 +10,7 @@ using OrchardCore.Environment.Shell;
 using OrchardCore.Modules;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Recipes.Services;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Recipes.ViewModels;
 
 namespace OrchardCore.Recipes.Controllers;
@@ -57,7 +58,8 @@ public sealed class AdminController : Controller
     }
 
     [Admin("Recipes", "Recipes")]
-    public async Task<ActionResult> Index()
+    public async Task<ActionResult> Index(
+        [FromServices] IShapeFactory shapeFactory)
     {
         if (!await _authorizationService.AuthorizeAsync(User, RecipePermissions.ManageRecipes))
         {
@@ -67,19 +69,56 @@ public sealed class AdminController : Controller
         var features = await _shellFeaturesManager.GetAvailableFeaturesAsync();
         var recipes = await GetRecipesAsync(features);
 
-        var model = recipes.Select(recipe => new RecipeViewModel
+        var entries = recipes.Select(recipe => CreateEntry(recipe, features)).ToArray();
+
+        var model = new RecipesIndexViewModel();
+
+        // The groups share one layout, so the page offers it once, beside its search bar, and its lists do not
+        // carry a selector of their own.
+        model.LayoutSelector = await shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
+        {
+            ListName = RecipesAdminList.Name,
+        }));
+
+        // The page keeps one list per feature, and every list follows the configured layout.
+        foreach (var group in entries.GroupBy(entry => entry.Feature).OrderBy(group => group.Key))
+        {
+            model.Groups.Add(new RecipeGroupViewModel
+            {
+                Feature = group.Key,
+                FilterValue = group.Key + " " + string.Join(' ', group.Select(entry => entry.DisplayName)),
+                List = new AdminListContext<RecipeEntry>
+                {
+                    Source = group.OrderBy(entry => entry.DisplayName).ToArray(),
+                    ShowLayoutSelector = false,
+                },
+            });
+        }
+
+        return View(model);
+    }
+
+    internal static RecipeEntry CreateEntry(RecipeDescriptor recipe, IEnumerable<IFeatureInfo> features)
+    {
+        return new RecipeEntry
         {
             Name = recipe.Name,
             DisplayName = recipe.DisplayName,
             FileName = recipe.RecipeFileInfo.Name,
             BasePath = recipe.BasePath,
             Tags = recipe.Tags,
+            Categories = recipe.Categories,
             IsSetupRecipe = recipe.IsSetupRecipe,
             Feature = GetFeature(recipe, features)?.Name ?? "Application",
             Description = recipe.Description,
-        }).ToArray();
+            Author = recipe.Author,
+            Version = recipe.Version,
 
-        return View(model);
+            // Only an absolute web address is rendered as a link, so a recipe can't run a script from the admin.
+            WebSite = Uri.TryCreate(recipe.WebSite, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp)
+                ? uri.AbsoluteUri
+                : null,
+        };
     }
 
     [HttpPost]
@@ -124,7 +163,7 @@ public sealed class AdminController : Controller
         {
             _logger.LogError(e, "Unable to import a recipe file.");
 
-            await _notifier.ErrorAsync(H["Unexpected error occurred while running the '{0}' recipe.", recipe.DisplayName]);
+            await _notifier.ErrorAsync(H["An unexpected error occurred while running the '{0}' recipe.", recipe.DisplayName]);
         }
 
         return RedirectToAction(nameof(Index));

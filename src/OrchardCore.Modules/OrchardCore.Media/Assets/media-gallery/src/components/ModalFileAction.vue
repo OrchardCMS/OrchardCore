@@ -27,8 +27,8 @@
     </div>
     <div class="tw:w-full">
       <template v-if="action == FileAction.Rename">
-        <label class="tw:block tw:font-bold tw:text-lg tw:mb-2">{{ t.Filename }}</label>
-        <input @keyup.enter="onPressEnter" class="p-inputtext tw:w-full" type="text" name="rename"
+        <label for="file-action-rename" class="tw:block tw:font-bold tw:text-lg tw:mb-2">{{ t.Filename }}</label>
+        <input id="file-action-rename" @keyup.enter="onPressEnter" class="p-inputtext tw:w-full" type="text" name="rename"
           v-model="fileActionEntry.inputValue" />
       </template>
       <template v-if="action == FileAction.Copy">
@@ -85,7 +85,7 @@ const props = defineProps({
 
 const fileActionEntry = ref<IConfirmFileEntry>({ file: props.fileItem, inputValue: props.fileItem.name });
 
-// If we copy or move a file the inital folder selected should be empty
+// If we copy or move a file the initial folder selected should be empty
 if (props.action == FileAction.Move || props.action == FileAction.Copy) {
   fileActionEntry.value.inputValue = "";
 }

@@ -40,6 +40,7 @@ public class GoogleAuthenticationService : IGoogleAuthenticationService
         {
             aspect.ClientID = settings.ClientID;
             aspect.ClientSecret = settings.ClientSecret;
+            aspect.ClientSecretSecretName = settings.ClientSecretSecretName;
             aspect.CallbackPath = settings.CallbackPath;
         });
 
@@ -54,15 +55,15 @@ public class GoogleAuthenticationService : IGoogleAuthenticationService
 
         if (string.IsNullOrEmpty(settings.ClientID))
         {
-            results.Add(new ValidationResult(S["The Client ID is required."], new[]
+            results.Add(new ValidationResult(S["The client ID is required."], new[]
             {
                 nameof(settings.ClientID),
             }));
         }
 
-        if (string.IsNullOrEmpty(settings.ClientSecret))
+        if (string.IsNullOrWhiteSpace(settings.ClientSecretSecretName) && string.IsNullOrWhiteSpace(settings.ClientSecret))
         {
-            results.Add(new ValidationResult(S["The Client Secret is required."], new[]
+            results.Add(new ValidationResult(S["The client secret is required."], new[]
             {
                 nameof(settings.ClientSecret),
             }));

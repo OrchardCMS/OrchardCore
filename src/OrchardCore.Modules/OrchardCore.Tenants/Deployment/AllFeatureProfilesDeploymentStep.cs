@@ -3,13 +3,9 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Tenants.Deployment;
 
-public class AllFeatureProfilesDeploymentStep : DeploymentStep
+public class AllFeatureProfilesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllFeatureProfilesDeploymentStep>("Infrastructure");
+    public static string Name => "AllFeatureProfiles";
 
-    public AllFeatureProfilesDeploymentStep()
-    {
-        Name = "AllFeatureProfiles";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Infrastructure;
 }

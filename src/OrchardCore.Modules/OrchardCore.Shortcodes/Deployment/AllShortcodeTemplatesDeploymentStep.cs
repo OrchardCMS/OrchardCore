@@ -3,13 +3,9 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Shortcodes.Deployment;
 
-public class AllShortcodeTemplatesDeploymentStep : DeploymentStep
+public class AllShortcodeTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<AllShortcodeTemplatesDeploymentStep>("Content");
+    public static string Name => "AllShortcodeTemplates";
 
-    public AllShortcodeTemplatesDeploymentStep()
-    {
-        Name = "AllShortcodeTemplates";
-        Category = s_category;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Content;
 }

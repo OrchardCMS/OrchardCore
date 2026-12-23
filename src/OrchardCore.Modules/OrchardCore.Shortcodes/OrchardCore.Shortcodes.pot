@@ -1,0 +1,257 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Shortcodes\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Shortcodes.AdminMenu"
+msgid "Design"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Shortcodes.AdminMenu"
+msgid "Shortcodes"
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "A template with the same name already exists."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "Shortcode template deleted successfully."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "Shortcode templates successfully removed."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "The name contains invalid characters."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "The name is mandatory."
+msgstr ""
+
+#: Controllers/AdminController.cs
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "The template content is mandatory."
+msgstr ""
+
+#. Format arguments: {0}: string.Join(" ", errors)
+#: Controllers/AdminController.cs
+#, csharp-format
+msgctxt "OrchardCore.Shortcodes.Controllers.AdminController"
+msgid "The template doesn't contain a valid Liquid expression. Details: {0}"
+msgstr ""
+
+#. Card name.
+#: ShortcodesLocalizationSources.cs
+msgctxt "OrchardCore.Shortcodes.ShortcodesLocalizationSources"
+msgid "Shortcode templates"
+msgstr ""
+
+#. Card name.
+#: ShortcodesLocalizationSources.cs
+msgctxt "OrchardCore.Shortcodes.ShortcodesLocalizationSources"
+msgid "Template"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Create"
+msgid "Create shortcode"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Create"
+msgid "Shortcodes"
+msgstr ""
+
+#: Views/Admin/Create.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Create"
+msgid "and continue"
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Edit"
+msgid "Edit shortcode"
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Edit"
+msgid "Shortcodes"
+msgstr ""
+
+#: Views/Admin/Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Edit"
+msgid "and continue"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
+msgid "<strong>Nothing here!</strong> There are no shortcode templates for the moment."
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
+msgid "Add shortcode template"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
+msgid "Categories"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
+msgid "Shortcodes"
+msgstr ""
+
+#: Views/Admin/Index.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Admin.Index"
+msgid "selected"
+msgstr ""
+
+#: Views/Items/AllShortcodeTemplatesDeploymentStep.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Edit"
+msgid "Adds all the shortcode templates to the plan."
+msgstr ""
+
+#: Views/Items/AllShortcodeTemplatesDeploymentStep.Summary.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Summary"
+msgid "Adds all shortcode templates to the plan."
+msgstr ""
+
+#: Views/Items/AllShortcodeTemplatesDeploymentStep.Summary.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Summary"
+msgid "All shortcode templates"
+msgstr ""
+
+#: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Thumbnail"
+msgid "All shortcode templates"
+msgstr ""
+
+#: Views/Items/AllShortcodeTemplatesDeploymentStep.Thumbnail.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.Items.AllShortcodeTemplatesDeploymentStep.Thumbnail"
+msgid "Exports all shortcode templates."
+msgstr ""
+
+#: Views/ShortcodeDescriptor-Button-Actions.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeDescriptor-Button-Actions.SummaryAdmin"
+msgid "Add"
+msgstr ""
+
+#: Views/ShortcodeModal.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeModal"
+msgid "Available shortcodes"
+msgstr ""
+
+#: Views/ShortcodeModal.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeModal"
+msgid "Filter"
+msgstr ""
+
+#: Views/ShortcodeTemplateContent.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateContent.Edit"
+msgid "Content"
+msgstr ""
+
+#: Views/ShortcodeTemplateContent.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateContent.Edit"
+msgid "The Liquid template."
+msgstr ""
+
+#: Views/ShortcodeTemplateCreateContent.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateCreateContent.Edit"
+msgid "Content"
+msgstr ""
+
+#: Views/ShortcodeTemplateCreateContent.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateCreateContent.Edit"
+msgid "The Shortcode Liquid template."
+msgstr ""
+
+#. Format arguments: {0}: Model.Value.Name
+#: Views/ShortcodeTemplateEntry.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateEntry.Checkbox.SummaryAdmin"
+msgid "Select {0}"
+msgstr ""
+
+#: Views/ShortcodeTemplateEntry.DefaultTags.SummaryAdmin.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateEntry.DefaultTags.SummaryAdmin"
+msgid "Category"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Add the category: {0}"
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Categories"
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Default shortcode value"
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Example usage of the shortcode."
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Hint"
+msgstr ""
+
+#. Format arguments: {0}: "{0}"
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "No categories match {0}"
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "The categories for this shortcode."
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "The default value of the shortcode when selected. Defaults to [name]."
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "The hint for the shortcode."
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "The name of the shortcode."
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Type to search"
+msgstr ""
+
+#: Views/ShortcodeTemplateGeneral.Edit.cshtml
+msgctxt "OrchardCore.Shortcodes.Views.ShortcodeTemplateGeneral.Edit"
+msgid "Usage"
+msgstr ""

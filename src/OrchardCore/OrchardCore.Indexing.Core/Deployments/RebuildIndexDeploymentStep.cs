@@ -4,17 +4,13 @@ using OrchardCore.Localization;
 
 namespace OrchardCore.Indexing.Core.Deployments;
 
-public sealed class RebuildIndexDeploymentStep : DeploymentStep
+public sealed class RebuildIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<RebuildIndexDeploymentStep>("Indexing");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<RebuildIndexDeploymentStep>("Rebuild Indexes");
+    public static string Name => RebuildIndexStep.Key;
 
-    public RebuildIndexDeploymentStep()
-    {
-        Name = RebuildIndexStep.Key;
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => IndexingLocalizationSources.Indexing;
+
+    public static LocalizationSource Title => IndexingLocalizationSources.RebuildIndexes;
 
     public bool IncludeAll { get; set; }
 

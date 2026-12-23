@@ -3,14 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Features.Models;
 using OrchardCore.Features.Services;
 using OrchardCore.Features.ViewModels;
+using OrchardCore.Modules;
 using OrchardCore.Routing;
 
 namespace OrchardCore.Features.Controllers;
@@ -22,7 +24,6 @@ public sealed class AdminController : Controller
     private readonly ShellSettings _shellSettings;
     private readonly IExtensionManager _extensionManager;
     private readonly IShellFeaturesManager _shellFeaturesManager;
-    private readonly AdminOptions _adminOptions;
     private readonly INotifier _notifier;
 
     internal readonly IStringLocalizer S;
@@ -34,7 +35,6 @@ public sealed class AdminController : Controller
         ShellSettings shellSettings,
         IExtensionManager extensionManager,
         IShellFeaturesManager shellFeaturesManager,
-        IOptions<AdminOptions> adminOptions,
         INotifier notifier,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer)
@@ -44,14 +44,15 @@ public sealed class AdminController : Controller
         _shellSettings = shellSettings;
         _extensionManager = extensionManager;
         _shellFeaturesManager = shellFeaturesManager;
-        _adminOptions = adminOptions.Value;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
 
     [Admin("Features/{tenant?}", "Features")]
-    public async Task<ActionResult> Features(string tenant)
+    public async Task<ActionResult> Features(
+        string tenant,
+        [FromServices] IShapeFactory shapeFactory)
     {
         if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
         {
@@ -73,107 +74,154 @@ public sealed class AdminController : Controller
             viewModel.Features = await featureService.GetModuleFeaturesAsync();
         });
 
-        return View(viewModel);
-    }
+        viewModel.Tenant = viewModel.IsProxy ? tenant : null;
 
-    [HttpPost]
-    [FormValueRequired("submit.BulkAction")]
-    public async Task<ActionResult> Features(BulkActionViewModel model, bool? force, string tenant)
-    {
-        if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
+        // The categories share one layout, so the page offers it once, beside its filters, and its lists do not
+        // carry a selector of their own.
+        viewModel.LayoutSelector = await shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
         {
-            return Forbid();
-        }
+            ListName = FeaturesAdminList.Name,
+        }));
 
-        if (model.FeatureIds == null || model.FeatureIds.Length == 0)
+        // The page keeps one list per category, and every list follows the configured layout.
+        foreach (var group in viewModel.Features.GroupBy(feature => feature.Descriptor.Category).OrderBy(group => group.Key))
         {
-            ModelState.AddModelError(nameof(BulkActionViewModel.FeatureIds), S["Please select one or more features."]);
-        }
+            var category = group.Key ?? S["Uncategorized"].Value;
+            var entries = group.OrderBy(feature => feature.Descriptor.Name)
+                .Select(feature => CreateEntry(viewModel, feature, category, viewModel.Tenant)).ToArray();
 
-        if (ModelState.IsValid)
-        {
-            await ExecuteAsync(tenant, async (featureService, settings, isProxy) =>
+            viewModel.Groups.Add(new FeatureGroupViewModel
             {
-                var availableFeatures = await featureService.GetAvailableFeatures(model.FeatureIds);
-
-                await featureService.EnableOrDisableFeaturesAsync(availableFeatures, model.BulkAction, force, async (features, isEnabled) => await NotifyAsync(features.ToArray(), isEnabled));
+                Category = category,
+                List = new AdminListContext<FeatureEntry>
+                {
+                    Source = entries,
+                    ShowLayoutSelector = false,
+                },
             });
         }
 
-        return RedirectToAction(nameof(Features));
+        return View(viewModel);
+    }
+
+    internal static FeatureEntry CreateEntry(FeaturesViewModel viewModel, ModuleFeature feature, string category, string tenant)
+    {
+        var descriptor = feature.Descriptor;
+        var isAlwaysEnabled = feature.IsAlwaysEnabled;
+
+        if (viewModel.IsProxy && descriptor.Id == FeaturesConstants.FeatureId)
+        {
+            isAlwaysEnabled = false;
+        }
+
+        // The features this one depends on, whether it declares them itself or reaches them through a dependency.
+        var dependencies = feature.FeatureDependencies
+            .Select(dependency => viewModel.Features.FirstOrDefault(f => f.Descriptor.Id == dependency.Id))
+            .Where(f => f != null)
+            .OrderBy(f => f.Descriptor.Name)
+            .Select(f => f.Descriptor)
+            .ToList();
+
+        var missingDependencies = feature.FeatureDependencies
+            .Where(dependency => !viewModel.Features.Any(f => f.Descriptor.Id == dependency.Id))
+            .ToList();
+
+        // The links are declared by the manifest of the feature, or of its module for all of its features.
+        var moduleInfo = descriptor.Extension?.Manifest?.ModuleInfo;
+        var featureInfo = moduleInfo?.Features.FirstOrDefault(f => f.Id == descriptor.Id);
+
+        return new FeatureEntry
+        {
+            Feature = feature,
+            Tenant = tenant,
+            IsAlwaysEnabled = isAlwaysEnabled,
+            CanDisable = !descriptor.EnabledByDependencyOnly && !isAlwaysEnabled && category != "Core" && descriptor.Name != Application.ModuleName,
+            CanEnable = !descriptor.EnabledByDependencyOnly && missingDependencies.Count == 0 && descriptor.Id != "OrchardCore.Setup" && descriptor.Id != "OrchardCore.AutoSetup",
+            DirectDependencies = dependencies.Where(dependency => descriptor.Dependencies.Contains(dependency.Id)).ToList(),
+            IndirectDependencies = dependencies.Where(dependency => !descriptor.Dependencies.Contains(dependency.Id)).ToList(),
+            MissingDependencies = missingDependencies.ToList(),
+            EnabledDependents = (feature.EnabledDependentFeatures ?? []).OrderBy(f => f.Name).ToList(),
+            DocumentationUrl = GetLink(featureInfo?.DocumentationUrl, moduleInfo?.DocumentationUrl),
+        };
     }
 
     [HttpPost]
-    [Admin("Features/{id}/Disable/{tenant?}", "FeaturesDisable")]
-    public async Task<IActionResult> Disable(string id, string tenant)
+    [ActionName(nameof(Features))]
+    [FormValueRequired("submit.Save")]
+    public async Task<ActionResult> Save(SaveFeaturesViewModel model, string tenant)
     {
         if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
         {
             return Forbid();
         }
 
-        var found = false;
+        var enableIds = model.EnableIds ?? [];
+        var disableIds = model.DisableIds ?? [];
 
         await ExecuteAsync(tenant, async (featureService, settings, isProxy) =>
         {
-            var feature = await featureService.GetAvailableFeature(id);
-
-            if (feature == null)
+            var viewModel = new FeaturesViewModel
             {
+                IsProxy = isProxy,
+                Features = await featureService.GetModuleFeaturesAsync(),
+            };
+
+            // Only the switches that could be turned are applied, and only when the feature is not already in the
+            // requested state, e.g. when the page was loaded before another change.
+            var entries = viewModel.Features
+                .Where(feature => enableIds.Contains(feature.Descriptor.Id) || disableIds.Contains(feature.Descriptor.Id))
+                .Select(feature => CreateEntry(viewModel, feature, feature.Descriptor.Category ?? S["Uncategorized"].Value, null))
+                .ToArray();
+
+            var featuresToDisable = entries
+                .Where(entry => entry.CanDisable && entry.Feature.IsEnabled && disableIds.Contains(entry.Feature.Descriptor.Id))
+                .Select(entry => entry.Feature.Descriptor)
+                .ToArray();
+
+            var featuresToEnable = entries
+                .Where(entry => entry.CanEnable && !entry.Feature.IsEnabled && enableIds.Contains(entry.Feature.Descriptor.Id))
+                .Select(entry => entry.Feature.Descriptor)
+                .ToArray();
+
+            if (featuresToDisable.Length == 0 && featuresToEnable.Length == 0)
+            {
+                await _notifier.InformationAsync(H["There were no changes to apply."]);
+
                 return;
             }
 
-            found = true;
+            var (disabled, enabled) = await featureService.UpdateFeaturesAsync(featuresToDisable, featuresToEnable);
 
-            if (!isProxy && id == FeaturesConstants.FeatureId)
-            {
-                await _notifier.ErrorAsync(H["This feature is always enabled and cannot be disabled."]);
+            // The features enabled on demand follow the others, and are not worth a mention.
+            var disabledFeatures = disabled.Where(feature => !feature.EnabledByDependencyOnly).ToArray();
+            var enabledFeatures = enabled.Where(feature => !feature.EnabledByDependencyOnly).ToArray();
 
-                return;
-            }
-
-            await featureService.EnableOrDisableFeaturesAsync(new[] { feature }, FeaturesBulkAction.Disable, true, async (features, isEnabled) => await NotifyAsync(features.ToArray(), isEnabled));
+            await NotifyAsync(enabledFeatures.Where(feature => !disabledFeatures.Contains(feature)).ToArray(), true);
+            await NotifyAsync(disabledFeatures.Where(feature => !enabledFeatures.Contains(feature)).ToArray(), false);
         });
 
-        if (!found)
+        if (!string.IsNullOrWhiteSpace(tenant) &&
+            _shellHost.TryGetSettings(tenant, out var settings) &&
+            settings.Name != _shellSettings.Name)
         {
-            return NotFound();
+            return RedirectToAction(nameof(Features), new { tenant });
         }
 
-        return Redirect(GetNextUrl(tenant, id));
+        return RedirectToAction(nameof(Features), new { tenant = (string)null });
     }
 
-    [HttpPost]
-    [Admin("Features/{id}/Enable/{tenant?}", "FeaturesEnable")]
-    public async Task<IActionResult> Enable(string id, string tenant)
+    private static string GetLink(params string[] urls)
     {
-        if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
+        // Only absolute links to a web page are rendered, so a manifest can't run a script from the admin.
+        foreach (var url in urls)
         {
-            return Forbid();
-        }
-
-        var found = false;
-
-        await ExecuteAsync(tenant, async (featureService, settings, isProxy) =>
-        {
-            var feature = await featureService.GetAvailableFeature(id);
-
-            if (feature == null)
+            if (Uri.TryCreate(url, UriKind.Absolute, out var uri) && (uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp))
             {
-                return;
+                return uri.AbsoluteUri;
             }
-
-            found = true;
-
-            await featureService.EnableOrDisableFeaturesAsync(new[] { feature }, FeaturesBulkAction.Enable, true, async (features, isEnabled) => await NotifyAsync(features.ToArray(), isEnabled));
-        });
-
-        if (!found)
-        {
-            return NotFound();
         }
 
-        return Redirect(GetNextUrl(tenant, id));
+        return null;
     }
 
     private async Task ExecuteAsync(string tenant, Func<FeatureService, ShellSettings, bool, Task> action)
@@ -205,34 +253,13 @@ public sealed class AdminController : Controller
         await action(new FeatureService(_shellFeaturesManager, _extensionManager), _shellSettings, false);
     }
 
-    private string GetNextUrl(string tenant, string featureId)
+    private async ValueTask NotifyAsync(IFeatureInfo[] features, bool enabled)
     {
-        // Generating routes can fail while the tenant is recycled as routes can use services.
-        // It could be fixed by waiting for the next request or the end of the current one
-        // to actually release the tenant. Right now we render the url before recycling the tenant.
-
-        ShellSettings settings = null;
-
-        if (!string.IsNullOrWhiteSpace(tenant))
+        if (features.Length == 0)
         {
-            _shellHost.TryGetSettings(tenant, out settings);
+            return;
         }
 
-        if (settings != null && settings.Name != _shellSettings.Name)
-        {
-            return Url.Action(nameof(Features), new { tenant });
-        }
-
-        if (!settings.IsDefaultShell() && featureId == FeaturesConstants.FeatureId)
-        {
-            return Url.Content("~/" + _adminOptions.AdminUrlPrefix);
-        }
-
-        return Url.Action(nameof(Features));
-    }
-
-    private async ValueTask NotifyAsync(IFeatureInfo[] features, bool enabled = true)
-    {
         if (enabled)
         {
             await _notifier.SuccessAsync(H.Plural(features.Length, "The feature {1} was enabled.", "The following features were enabled: {1}.", string.Join(", ", features.Select(f => f.Name ?? f.Id))));

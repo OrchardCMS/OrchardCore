@@ -2,12 +2,15 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OpenIddict.Abstractions;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell.Descriptor.Models;
 using OrchardCore.Modules;
@@ -31,6 +34,9 @@ public sealed class ApplicationController : Controller
     private readonly IOpenIdScopeManager _scopeManager;
     private readonly INotifier _notifier;
     private readonly ShellDescriptor _shellDescriptor;
+    private readonly IDisplayManager<CreateOpenIdApplicationViewModel> _createDisplayManager;
+    private readonly IDisplayManager<EditOpenIdApplicationViewModel> _editDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -44,7 +50,10 @@ public sealed class ApplicationController : Controller
         IOpenIdScopeManager scopeManager,
         IHtmlLocalizer<ApplicationController> htmlLocalizer,
         INotifier notifier,
-        ShellDescriptor shellDescriptor)
+        ShellDescriptor shellDescriptor,
+        IDisplayManager<CreateOpenIdApplicationViewModel> createDisplayManager,
+        IDisplayManager<EditOpenIdApplicationViewModel> editDisplayManager,
+        IUpdateModelAccessor updateModelAccessor)
     {
         _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
@@ -55,10 +64,15 @@ public sealed class ApplicationController : Controller
         _scopeManager = scopeManager;
         _notifier = notifier;
         _shellDescriptor = shellDescriptor;
+        _createDisplayManager = createDisplayManager;
+        _editDisplayManager = editDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
     }
 
     [Admin("OpenId/Application", "OpenIdApplication")]
-    public async Task<ActionResult> Index(PagerParameters pagerParameters)
+    public async Task<ActionResult> Index(
+        PagerParameters pagerParameters,
+        string searchText)
     {
         if (!await _authorizationService.AuthorizeAsync(User, OpenIdPermissions.ManageApplications))
         {
@@ -66,11 +80,12 @@ public sealed class ApplicationController : Controller
         }
 
         var pager = new Pager(pagerParameters, _pagerOptions);
-        var count = await _applicationManager.CountAsync();
 
+        // The manager can only page, not filter, so the search runs over the whole set before paging, the
+        // same way the placements list does. The number of applications a tenant registers is small.
         var applications = new List<OpenIdApplicationEntry>();
 
-        await foreach (var application in _applicationManager.ListAsync(pager.PageSize, pager.GetStartIndex()))
+        await foreach (var application in _applicationManager.ListAsync(null, null))
         {
             applications.Add(new OpenIdApplicationEntry
             {
@@ -79,12 +94,40 @@ public sealed class ApplicationController : Controller
             });
         }
 
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            applications = applications
+                .Where(x => x.DisplayName != null && x.DisplayName.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        var count = applications.Count;
+
+        // Maintain the search when generating page links.
+        RouteData routeData = null;
+
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            routeData = new RouteData();
+            routeData.Values[nameof(searchText)] = searchText;
+        }
+
         var model = new OpenIdApplicationsIndexViewModel
         {
-            Pager = await _shapeFactory.PagerAsync(pager, (int)count),
+            SearchText = searchText,
+            Pager = await _shapeFactory.PagerAsync(pager, count, routeData),
             Applications = applications.OrderBy(x => x.DisplayName)
             .ThenBy(x => x.Id)
+            .Skip(pager.GetStartIndex())
+            .Take(pager.PageSize)
             .ToArray(),
+        };
+
+        // The AdminList shape renders the applications with the configured layout (List, Grid, ...).
+        model.List = new AdminListContext<OpenIdApplicationEntry>
+        {
+            Source = model.Applications,
+            Pager = model.Pager,
         };
 
         return View(model);
@@ -124,6 +167,8 @@ public sealed class ApplicationController : Controller
             });
         }
 
+        model.Editor = await _createDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         ViewData[nameof(OpenIdServerSettings)] = await GetServerSettingsAsync();
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
@@ -136,6 +181,8 @@ public sealed class ApplicationController : Controller
         {
             return Forbid();
         }
+
+        model.Editor = await _createDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
 
         if (!string.IsNullOrEmpty(model.ClientSecret) &&
              string.Equals(model.Type, OpenIddictConstants.ClientTypes.Public, StringComparison.OrdinalIgnoreCase))
@@ -278,6 +325,8 @@ public sealed class ApplicationController : Controller
             });
         }
 
+        model.Editor = await _editDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ViewData[nameof(OpenIdServerSettings)] = await GetServerSettingsAsync();
         ViewData["ReturnUrl"] = returnUrl;
         return View(model);
@@ -296,6 +345,8 @@ public sealed class ApplicationController : Controller
         {
             return NotFound();
         }
+
+        model.Editor = await _editDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         // If the application was a public client and is now a confidential client, ensure a client secret was provided.
         if (string.IsNullOrEmpty(model.ClientSecret) &&

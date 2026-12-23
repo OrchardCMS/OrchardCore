@@ -1,3 +1,4 @@
+@using OrchardCore.Localization
 @inherits OrchardCore.DisplayManagement.Razor.RazorPage<TModel>
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 @addTagHelper *, OrchardCore.DisplayManagement
@@ -16,3 +17,5 @@
 @using OrchardCore.Users.TimeZone.ViewModels
 @using OrchardCore.Workflows.Helpers
 @using OrchardCore.Users.Deployment
+
+@addTagHelper *, OrchardCore.Admin.Abstractions

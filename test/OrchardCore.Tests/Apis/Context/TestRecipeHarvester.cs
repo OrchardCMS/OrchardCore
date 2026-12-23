@@ -17,7 +17,7 @@ public class TestRecipeHarvester : IRecipeHarvester
         [
             "Apis/Context/Recipes/minimal.recipe.json",
             "Apis/Lucene/Recipes/luceneQueryTest.json",
-            "Apis/GraphQL/ContentManagement/Recipes/DynamicContentTypeQueryTest.json"
+            "Apis/GraphQL/ContentManagement/Recipes/DynamicContentTypeQueryTest.json",
         ]);
 
     private async Task<IEnumerable<RecipeDescriptor>> HarvestRecipesAsync(string[] paths)

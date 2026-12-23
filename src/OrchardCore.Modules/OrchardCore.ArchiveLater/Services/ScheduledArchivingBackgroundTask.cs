@@ -5,17 +5,19 @@ using OrchardCore.ArchiveLater.Models;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement;
 using OrchardCore.Entities;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using YesSql;
 
 namespace OrchardCore.ArchiveLater.Services;
 
 [BackgroundTask(
-    Title = "Content Items Archiver",
     Schedule = "* * * * *",
     Description = "Archives content items when their scheduled archive date time arrives.")]
 public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ScheduledArchivingBackgroundTask>("Content Items Archiver");
+
     private readonly ILogger _logger;
     private readonly IClock _clock;
 
@@ -32,7 +34,7 @@ public sealed class ScheduledArchivingBackgroundTask : IBackgroundTask
             .QueryIndex<ArchiveLaterPartIndex>(index => index.Latest && index.Published && index.ScheduledArchiveDateTimeUtc < _clock.UtcNow)
             .ListAsync(cancellationToken);
 
-        if (!itemsToArchive.Any())
+        if (itemsToArchive.Count == 0)
         {
             return;
         }

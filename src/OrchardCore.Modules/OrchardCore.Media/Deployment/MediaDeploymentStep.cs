@@ -6,17 +6,13 @@ namespace OrchardCore.Media.Deployment;
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class MediaDeploymentStep : DeploymentStep
+public class MediaDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    private static readonly LocalizationSource s_category = LocalizationSource.Create<MediaDeploymentStep>("Content Management");
-    private static readonly LocalizationSource s_title = LocalizationSource.Create<MediaDeploymentStep>("Media");
+    public static string Name => "Media";
 
-    public MediaDeploymentStep()
-    {
-        Name = "Media";
-        Category = s_category;
-        Title = s_title;
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => MediaLocalizationSources.Media;
 
     public bool IncludeAll { get; set; } = true;
 
