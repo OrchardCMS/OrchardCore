@@ -106,6 +106,18 @@ A sample of OpenID Connect Settings recipe step:
 }
 ```
 
+The step also reads the values from a nested `OpenIdServerSettings` object, which is the format of the plans exported with the **OpenID server settings** deployment step:
+
+```json
+{
+      "name": "OpenIdServerSettings",
+      "OpenIdServerSettings": {
+        "EnableTokenEndpoint": true,
+        "AllowClientCredentialsFlow": true
+      }
+}
+```
+
 ### OpenID Connect Client Integration Configuration
 
 OpenID Connect apps can be set through OpenID Connect Apps menu in the admin dashboard (through the Management Interface feature)
@@ -281,6 +293,18 @@ A sample of Token Validation Settings recipe step:
       "name": "OpenIdValidationSettings",
       "Audience": "my_recipient",
       "Authority": "https://idp.domain.com"
+    }
+```
+
+The step also reads the values from a nested `OpenIdValidationSettings` object, which is the format of the plans exported with the **OpenID validation settings** deployment step:
+
+```json
+    {
+      "name": "OpenIdValidationSettings",
+      "OpenIdValidationSettings": {
+        "Audience": "my_recipient",
+        "Authority": "https://idp.domain.com"
+      }
     }
 ```
 
