@@ -9,6 +9,7 @@ using OrchardCore.Tests.Modules.OrchardCore.Workflows.Expressions;
 using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Helpers;
 using OrchardCore.Workflows.Http.Activities;
+using OrchardCore.Workflows.Http.Models;
 using OrchardCore.Workflows.Models;
 using OrchardCore.Workflows.Services;
 using ISession = YesSql.ISession;
@@ -23,7 +24,7 @@ public sealed class ActivityOutputsTests
         { new LiquidTask(Mock.Of<IWorkflowExpressionEvaluator>(), new NullStringLocalizerFactory(), new PassThroughStringLocalizer<LiquidTask>()), "Result:string" },
         { new SetPropertyTask(TestExpressions.CreateManager(), new NullStringLocalizerFactory(), new PassThroughStringLocalizer<SetPropertyTask>()), "Value:any" },
         {
-            new HttpRequestTask(Mock.Of<IWorkflowExpressionEvaluator>(), UrlEncoder.Default, Mock.Of<IHttpClientFactory>(), new NullStringLocalizerFactory(), new PassThroughStringLocalizer<HttpRequestTask>()),
+            new HttpRequestTask(Mock.Of<IWorkflowExpressionEvaluator>(), UrlEncoder.Default, Mock.Of<IHttpClientFactory>(), Options.Create(new HttpRequestTaskOptions()), new NullStringLocalizerFactory(), new PassThroughStringLocalizer<HttpRequestTask>()),
             "Body:string,StatusCode:number,Response:object"
         },
         {

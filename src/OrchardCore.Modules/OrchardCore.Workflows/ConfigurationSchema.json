@@ -48,6 +48,21 @@
                   "minimum": 0
                 }
               }
+            },
+            "HttpRequestTask": {
+              "type": "object",
+              "description": "Configures the 'HTTP Request' task of the workflows.",
+              "properties": {
+                "AllowedHosts": {
+                  "type": "array",
+                  "description": "The hosts that the task can send requests to, including by following a redirect. An entry is a host name or an IP address, optionally followed by a port, without which every port is allowed. '*.example.com' allows the subdomains of 'example.com', but not 'example.com' itself. A request to another host isn't sent, and fails the task. When it isn't set or is empty, the hosts aren't restricted.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": [],
+                  "examples": [ [ "api.example.com", "*.example.org", "localhost:5001" ] ]
+                }
+              }
             }
           }
         },
