@@ -90,6 +90,22 @@ The Microsoft Entra ID can be set during recipes using the settings step. Here i
 }
 ```
 
+The step also reads the values from a nested `AzureADSettings` object, which is the format of the plans exported with the **Microsoft Entra ID settings** deployment step:
+
+```json
+{
+  "name": "AzureADSettings",
+  "AzureADSettings": {
+    "AppId": "86eb5541-ba2b-4255-9344-54eb73cec375",
+    "TenantId": "4cc363b6-5254-4b8c-bc1b-e951a5fc85ac",
+    "DisplayName": "Orchard Core AD App",
+    "CallbackPath": "/signin-oidc"
+  }
+}
+```
+
+In the same way, the `MicrosoftAccountSettings` recipe step reads the `AppId`, `AppSecret` and `CallbackPath` values from the step itself, or from a nested `MicrosoftAccountSettings` object as exported with the **Microsoft Account settings** deployment step.
+
 ## User Registration
 
 - Enable the `OrchardCore.Users.Registration` feature when you want local site registration in addition to Microsoft Account or Microsoft Entra ID authentication.

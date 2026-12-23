@@ -21,7 +21,9 @@ public sealed class AzureADSettingsStep : NamedRecipeStepHandler
 
     protected override async Task HandleAsync(RecipeExecutionContext context)
     {
-        var model = context.Step.ToObject<AzureADSettingsStepModel>();
+        // Deployment plans export the settings in a nested object, while other recipes set them on the step itself.
+        var step = context.Step[nameof(AzureADSettings)] as JsonObject ?? context.Step;
+        var model = step.ToObject<AzureADSettingsStepModel>();
         var settings = await _azureADService.LoadSettingsAsync();
 
         settings.AppId = model.AppId;
