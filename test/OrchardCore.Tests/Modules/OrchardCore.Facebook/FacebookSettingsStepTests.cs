@@ -93,6 +93,23 @@ public class FacebookSettingsStepTests
         Assert.Equal("my_secret_name", settings.AppSecretSecretName);
     }
 
+    [Fact]
+    public async Task ExecuteAsync_VersionOmitted_UsesDefaultVersion()
+    {
+        // Arrange
+        var step = new JsonObject
+        {
+            ["name"] = "FacebookCoreSettings",
+            ["AppId"] = "my_app",
+        };
+
+        // Act
+        var settings = await ExecuteStepAsync(step);
+
+        // Assert
+        Assert.Equal(new FacebookSettings().Version, settings.Version);
+    }
+
     private static async Task<FacebookSettings> ExecuteStepAsync(JsonObject step, FacebookSettings currentSettings = null)
     {
         var site = new SiteSettings();

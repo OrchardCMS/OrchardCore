@@ -33,7 +33,7 @@ public sealed class FacebookSettingsStep : NamedRecipeStepHandler
         settings.SdkJs = model.SdkJs ?? "sdk.js";
         settings.FBInit = model.FBInit;
         settings.FBInitParams = model.FBInitParams;
-        settings.Version = model.Version ?? "3.2";
+        settings.Version = model.Version ?? "v3.2";
 
         // Keep the current value when the recipe doesn't provide one.
         settings.AppSecretSecretName = model.AppSecretSecretName ?? settings.AppSecretSecretName;
