@@ -13,7 +13,9 @@ using OrchardCore.ContentManagement.Metadata.Settings;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement.Views;
 using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.FileStorage;
 using OrchardCore.FileStorage.FileSystem;
@@ -24,6 +26,7 @@ using OrchardCore.Media.Fields;
 using OrchardCore.Media.Handlers;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.ViewModels;
+using OrchardCore.Tests.Apis.Context;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Media;
 
@@ -604,12 +607,233 @@ public class AttachedMediaFieldFileServiceTests
             Times.Exactly(expectedWarnings));
     }
 
-    private static async Task UpdateFieldAsync(
+    [Fact]
+    public async Task UpdateAsync_FormSubmittedAgainAfterValidationErrors_MovesTheUploadWithoutLeavingCopies()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var tempFolder = testContext.CreateService().GetMediaFieldsTempSubFolder();
+        var tempPath = await testContext.CreateAttachedFileAsync(tempFolder, "upload.png");
+
+        // The content item is another one each time the form of a new content item is submitted.
+        foreach (var contentItemId in new[] { "first", "second" })
+        {
+            var renderedPaths = await SubmitAsync(testContext, contentItemId, [tempPath], isValid: false);
+
+            Assert.Equal(new[] { tempPath }, renderedPaths);
+            Assert.Equal(new[] { tempPath }, testContext.GetAllFiles());
+            Assert.Null(await testContext.FileStore.GetDirectoryInfoAsync("mediafields/Page/" + contentItemId));
+        }
+
+        var path = Assert.Single(await SubmitAsync(testContext, "third", [tempPath], isValid: true));
+
+        Assert.StartsWith("mediafields/Page/third/", path, StringComparison.Ordinal);
+        Assert.Equal(new[] { path }, testContext.GetAllFiles());
+
+        // A copy needs free storage for the whole file, which a move doesn't.
+        Assert.Equal(0, testContext.FileStore.CopyCount);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_SameFileInTwoFields_KeepsTheUploadOfEachField()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var tempFolder = testContext.CreateService().GetMediaFieldsTempSubFolder();
+        string[][] fields =
+        [
+            [await testContext.CreateAttachedFileAsync(tempFolder, "1-logo.png")],
+            [await testContext.CreateAttachedFileAsync(tempFolder, "2-logo.png")],
+        ];
+
+        foreach (var isValid in new[] { false, true })
+        {
+            // The fields of a content item are updated in the same request, and only then rendered if the form isn't valid.
+            var service = testContext.CreateService();
+            var modelState = new ModelStateDictionary();
+            var contentItem = new ContentItem { ContentType = "Page", ContentItemId = isValid ? "second" : "first" };
+            var mediaFields = new[] { new MediaField(), new MediaField() };
+            var editors = new List<ShapeResult>();
+
+            for (var i = 0; i < fields.Length; i++)
+            {
+                editors.Add(await UpdateFieldAsync(service, mediaFields[i], contentItem, fields[i], modelState));
+            }
+
+            if (!isValid)
+            {
+                modelState.AddModelError("Title", "The title is required.");
+            }
+
+            for (var i = 0; i < fields.Length; i++)
+            {
+                fields[i] = isValid ? mediaFields[i].Paths : await RenderAsync(editors[i]);
+
+                Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(Assert.Single(fields[i])));
+            }
+        }
+
+        Assert.All(fields, paths => Assert.StartsWith("mediafields/Page/second/", paths[0], StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task Edit_NestedEditorBuiltAgainAfterValidationError_RendersTheTemporaryPath()
+    {
+        // A container such as 'BagPart' updates the editors of its content items, then builds them again to render them.
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "nested" };
+        var field = new MediaField();
+        var modelState = new ModelStateDictionary();
+
+        await UpdateFieldAsync(service, field, contentItem, [tempPath], modelState);
+        modelState.AddModelError("Title", "The title is required.");
+
+        var updateContext = CreateUpdateContext(contentItem, [], modelState);
+        var editor = (ShapeResult)CreateDriver(service).Edit(field, updateContext);
+        await editor.Location("Content").ApplyAsync(updateContext);
+
+        Assert.Equal(new[] { tempPath }, await RenderAsync(editor));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(tempPath));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task UpdateAsync_FormNotRendered_MovesTheUploadBackOnlyWhenInvalid(bool isValid)
+    {
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var tempPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+        var field = new MediaField();
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var modelState = new ModelStateDictionary();
+
+            await UpdateFieldAsync(service, field, new ContentItem { ContentType = "Page", ContentItemId = "page" }, [tempPath], modelState);
+
+            if (!isValid)
+            {
+                modelState.AddModelError("Title", "The title is required.");
+            }
+        });
+
+        Assert.Equal(new[] { isValid ? field.Paths[0] : tempPath }, testContext.GetAllFiles());
+    }
+
+    [Fact]
+    public async Task UpdateAsync_MoveFails_KeepsEveryUpload()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var tempFolder = testContext.CreateService().GetMediaFieldsTempSubFolder();
+        string[] tempPaths =
+        [
+            await testContext.CreateAttachedFileAsync(tempFolder, "first.png"),
+            await testContext.CreateAttachedFileAsync(tempFolder, "second.pdf"),
+        ];
+
+        testContext.FileStore.FailMove = path => path == tempPaths[1];
+
+        // The error is added by the driver.
+        var renderedPaths = await SubmitAsync(testContext, "first", tempPaths, isValid: true, expectValid: false);
+
+        Assert.Equal(tempPaths, renderedPaths);
+        Assert.Equal(tempPaths, testContext.GetAllFiles());
+
+        testContext.FileStore.FailMove = null;
+
+        var paths = await SubmitAsync(testContext, "second", renderedPaths, isValid: true);
+
+        Assert.Equal(2, paths.Length);
+        Assert.Equal(paths.Order(), testContext.GetAllFiles());
+    }
+
+    [Fact]
+    public async Task UpdateAsync_FileUploadedByAnotherUser_IsRejected()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var otherFolder = testContext.CreateService(userFolder: "other").GetMediaFieldsTempSubFolder();
+        var otherPath = await testContext.CreateAttachedFileAsync(otherFolder, "secret.pdf");
+        var field = new MediaField();
+
+        await UpdateFieldAsync(testContext.CreateService(), field, new ContentItem { ContentType = "Page", ContentItemId = "page" }, [otherPath], new ModelStateDictionary());
+
+        Assert.Empty(field.Paths);
+        Assert.Equal(new[] { otherPath }, testContext.GetAllFiles());
+    }
+
+    // Submits the form of a new content item in its own request, and returns the saved paths, or the ones of the editor that is rendered
+    // again when the form isn't valid.
+    private static async Task<string[]> SubmitAsync(
+        AttachedMediaFixture testContext,
+        string contentItemId,
+        string[] submittedPaths,
+        bool isValid,
+        bool? expectValid = null)
+    {
+        var modelState = new ModelStateDictionary();
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = contentItemId };
+        var field = new MediaField();
+        var editor = await UpdateFieldAsync(testContext.CreateService(), field, contentItem, submittedPaths, modelState);
+
+        if (!isValid)
+        {
+            modelState.AddModelError("Title", "The title is required.");
+        }
+
+        Assert.Equal(expectValid ?? isValid, modelState.IsValid);
+
+        return modelState.IsValid ? field.Paths : await RenderAsync(editor);
+    }
+
+    private static async Task<string[]> RenderAsync(ShapeResult editor)
+    {
+        foreach (var processing in editor.Shape.Metadata.ProcessingAsync)
+        {
+            await processing(editor.Shape);
+        }
+
+        var model = Assert.IsAssignableFrom<EditMediaFieldViewModel>(editor.Shape);
+
+        return JConvert.DeserializeObject<List<EditMediaFieldItemInfo>>(model.Paths, JOptions.CamelCase).Select(item => item.Path).ToArray();
+    }
+
+    private static async Task<ShapeResult> UpdateFieldAsync(
         AttachedMediaFieldFileService service,
         MediaField field,
         ContentItem contentItem,
         string[] submittedPaths,
         ModelStateDictionary modelState)
+    {
+        var context = CreateUpdateContext(contentItem, submittedPaths, modelState);
+        var editor = Assert.IsType<ShapeResult>(await CreateDriver(service).UpdateAsync(field, context));
+
+        // A shape without a location isn't built.
+        await editor.Location("Content").ApplyAsync(context);
+
+        return editor;
+    }
+
+    private static MediaFieldDisplayDriver CreateDriver(AttachedMediaFieldFileService service)
+    {
+        var localizer = new Mock<IStringLocalizer<MediaFieldDisplayDriver>>();
+        localizer
+            .Setup(l => l[It.IsAny<string>(), It.IsAny<object[]>()])
+            .Returns<string, object[]>((name, _) => new LocalizedString(name, name));
+
+        return new MediaFieldDisplayDriver(service, localizer.Object, NullLogger<MediaFieldDisplayDriver>.Instance);
+    }
+
+    private static UpdateFieldEditorContext CreateUpdateContext(ContentItem contentItem, string[] submittedPaths, ModelStateDictionary modelState)
     {
         var updater = new Mock<IUpdateModel>();
         updater.Setup(u => u.ModelState).Returns(modelState);
@@ -619,16 +843,14 @@ public class AttachedMediaFieldFileServiceTests
                 model.Paths = JConvert.SerializeObject(submittedPaths.Select(path => new EditMediaFieldItemInfo { Path = path }), JOptions.CamelCase))
             .ReturnsAsync(true);
 
-        var part = new ContentPart { ContentItem = contentItem };
-        var driver = new MediaFieldDisplayDriver(service, Mock.Of<IStringLocalizer<MediaFieldDisplayDriver>>(), NullLogger<MediaFieldDisplayDriver>.Instance);
         var definition = CreateAttachedFieldDefinition();
         definition.PartDefinition = new ContentPartDefinition("Page");
 
-        await driver.UpdateAsync(field, new UpdateFieldEditorContext(
-            part,
+        return new UpdateFieldEditorContext(
+            new ContentPart { ContentItem = contentItem },
             new ContentTypePartDefinition("Page", definition.PartDefinition, []),
             definition,
-            new UpdateEditorContext(Mock.Of<IShape>(), string.Empty, true, string.Empty, Mock.Of<IShapeFactory>(), Mock.Of<IZoneHolding>(), updater.Object)));
+            new UpdateEditorContext(null, string.Empty, true, string.Empty, new TestShapeFactory(), Mock.Of<IZoneHolding>(), updater.Object));
     }
 
     private static ContentPartFieldDefinition CreateAttachedFieldDefinition()
@@ -661,9 +883,9 @@ public class AttachedMediaFieldFileServiceTests
     {
         private readonly string _root;
 
-        public IMediaFileStore FileStore { get; private init; }
+        public TestMediaFileStore FileStore { get; private init; }
 
-        private AttachedMediaFixture(string root, IMediaFileStore fileStore)
+        private AttachedMediaFixture(string root, TestMediaFileStore fileStore)
         {
             _root = root;
             FileStore = fileStore;
@@ -673,15 +895,12 @@ public class AttachedMediaFieldFileServiceTests
         {
             var root = Directory.CreateTempSubdirectory("attached-media-field-tests").FullName;
 
-            var store = new DefaultMediaFileStore(
-                new FileSystemStore(root, NullLogger<FileSystemStore>.Instance),
-                "/media", "", [], [],
-                NullLogger<DefaultMediaFileStore>.Instance);
+            var store = new TestMediaFileStore(root);
 
             return Task.FromResult(new AttachedMediaFixture(root, store));
         }
 
-        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null)
+        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null, string userFolder = "me")
         {
             var httpContext = new DefaultHttpContext();
             var httpContextAccessor = new Mock<IHttpContextAccessor>();
@@ -689,7 +908,7 @@ public class AttachedMediaFieldFileServiceTests
 
             var userAssetFolderNameProvider = new Mock<IUserAssetFolderNameProvider>();
             userAssetFolderNameProvider.Setup(p => p.GetUserAssetFolderName(It.IsAny<ClaimsPrincipal>()))
-                .Returns("me");
+                .Returns(userFolder);
 
             return new AttachedMediaFieldFileService(
                 FileStore,
@@ -706,9 +925,63 @@ public class AttachedMediaFieldFileServiceTests
             return await FileStore.CreateFileFromStreamAsync(path, stream);
         }
 
+        public string[] GetAllFiles()
+        {
+            return Directory.GetFiles(_root, "*", SearchOption.AllDirectories)
+                .Select(path => Path.GetRelativePath(_root, path).Replace('\\', '/'))
+                .Order()
+                .ToArray();
+        }
+
         public void Dispose()
         {
             Directory.Delete(_root, recursive: true);
+        }
+    }
+
+    private sealed class TestShapeFactory : IShapeFactory
+    {
+        public dynamic New => this;
+
+        public ValueTask<IShape> CreateAsync(
+            string shapeType,
+            Func<ValueTask<IShape>> shapeFactory,
+            Action<ShapeCreatingContext> creating,
+            Action<ShapeCreatedContext> created)
+        {
+            return shapeFactory();
+        }
+    }
+
+    private sealed class TestMediaFileStore : DefaultMediaFileStore
+    {
+        public TestMediaFileStore(string root)
+            : base(
+                new FileSystemStore(root, NullLogger<FileSystemStore>.Instance),
+                "/media", "", [], [],
+                NullLogger<DefaultMediaFileStore>.Instance)
+        {
+        }
+
+        public Func<string, bool> FailMove { get; set; }
+
+        public int CopyCount { get; private set; }
+
+        public override Task MoveFileAsync(string oldPath, string newPath)
+        {
+            if (FailMove?.Invoke(oldPath) == true)
+            {
+                throw new FileStoreException($"Cannot move file '{oldPath}'.");
+            }
+
+            return base.MoveFileAsync(oldPath, newPath);
+        }
+
+        public override Task CopyFileAsync(string srcPath, string dstPath)
+        {
+            CopyCount++;
+
+            return base.CopyFileAsync(srcPath, dstPath);
         }
     }
 }
