@@ -58,6 +58,25 @@ public class JavascriptConditionDisplayDriverTests
     }
 
     [Fact]
+    public async Task UpdateAsync_WhenScriptExceedsTheTimeout_AddsValidationError()
+    {
+        var (driver, notifier) = CreateDriver(timeout: TimeSpan.FromMilliseconds(100));
+        var condition = new JavascriptCondition
+        {
+            ConditionId = "1",
+            Script = "return false;",
+        };
+
+        var context = CreateUpdateContext("while (true) { }");
+
+        await driver.UpdateAsync(condition, context);
+
+        Assert.False(context.Updater.ModelState.IsValid);
+        notifier.Verify(n => n.AddAsync(NotifyType.Error, It.IsAny<LocalizedHtmlString>()), Times.Once());
+        Assert.Equal("return false;", condition.Script);
+    }
+
+    [Fact]
     public async Task UpdateAsync_WhenScriptIsValid_UpdatesTheCondition()
     {
         var (driver, notifier) = CreateDriver();
@@ -79,12 +98,17 @@ public class JavascriptConditionDisplayDriverTests
     private static UpdateEditorContext CreateUpdateContext(string script)
         => new(null, null, false, string.Empty, null, null, new StubUpdater(script));
 
-    private static (JavascriptConditionDisplayDriver Driver, Mock<INotifier> Notifier) CreateDriver()
+    private static (JavascriptConditionDisplayDriver Driver, Mock<INotifier> Notifier) CreateDriver(TimeSpan? timeout = null)
     {
         var services = new ServiceCollection()
             .AddMemoryCache()
             .AddScripting()
             .AddJavaScriptEngine();
+
+        if (timeout.HasValue)
+        {
+            services.Configure<JavaScriptEngineOptions>(options => options.TimeoutInterval = timeout.Value);
+        }
 
         var serviceProvider = services.BuildServiceProvider();
 

@@ -99,6 +99,8 @@ For the **JavaScript condition**, the script can use `isHomepage()`, `isAuthenti
 url('/blog*') && isAnonymous()
 ```
 
+The script runs once when you save the condition. If it fails, or runs for more than 30 seconds, an error message is shown and the script isn't saved.
+
 ## Add a widget to a zone
 
 1. On **Design → Widgets**, find the zone.
