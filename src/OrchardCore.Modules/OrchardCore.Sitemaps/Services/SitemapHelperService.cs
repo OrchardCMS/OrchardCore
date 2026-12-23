@@ -108,4 +108,12 @@ public class SitemapHelperService : ISitemapHelperService
         return true;
     }
 
+    /// <summary>
+    /// Returns <see langword="true"/> if a sitemap that already has the given name can be imported. Unlike
+    /// <see cref="IsValidName(string)"/>, it accepts the characters that are only invalid in a file name on some platforms, as these
+    /// names could be used before they were validated, and the cache ignores the names it can't use.
+    /// </summary>
+    internal static bool IsImportableName(string name)
+        => string.IsNullOrEmpty(name) ||
+            (!name.Contains("..", StringComparison.Ordinal) && !name.Any(character => character is '/' or '\\' || char.IsControl(character)));
 }

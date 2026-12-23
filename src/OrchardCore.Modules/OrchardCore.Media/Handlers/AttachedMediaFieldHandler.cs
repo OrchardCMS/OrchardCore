@@ -25,7 +25,8 @@ public class AttachedMediaFieldHandler : ContentFieldHandler<MediaField>
             var (updatedPaths, dropped) = await _attachedMediaFieldFileService.CopyContentItemFilesAsync(
                 field.Paths,
                 context.ContentItem,
-                context.CloneContentItem);
+                context.CloneContentItem,
+                keepLibraryPaths: true);
 
             var mediaFieldNode = (context.CloneContentItem.Content as JsonDynamicObject).SelectNode(mediaFieldNodePath);
 

@@ -63,15 +63,27 @@ public class AttachedMediaFieldFileService
     /// Copies the files to a folder specific for the content item.
     /// </summary>
     /// <remarks>
-    /// Only the files that are already in the folder of <paramref name="contentItem"/> are kept, any other path is dropped.
+    /// The files are copied wherever they are, so the caller has to make sure that <paramref name="paths"/> can be trusted. To clone
+    /// a content item, use <see cref="CopyFilesAsync(string[], ContentItem, ContentItem)"/>, which only copies the files that the
+    /// source content item owns.
     /// </remarks>
     /// <param name="paths">The paths of the files to copy.</param>
     /// <param name="contentItem">The content item to which the files belong.</param>
     /// <returns>The updated paths of the copied files.</returns>
-    [Obsolete("Use CopyFilesAsync(string[], ContentItem, ContentItem) instead, which copies the files of the source content item. This overload only keeps the files that are already in the folder of the content item.")]
-    public Task<string[]> CopyFilesAsync(string[] paths, ContentItem contentItem)
+    public async Task<string[]> CopyFilesAsync(string[] paths, ContentItem contentItem)
     {
-        return CopyFilesAsync(paths, contentItem, contentItem);
+        var updatedPaths = (string[])paths.Clone();
+        var targetDir = GetContentItemFolder(contentItem);
+
+        for (var i = 0; i < paths.Length; i++)
+        {
+            if (!string.IsNullOrEmpty(paths[i]))
+            {
+                updatedPaths[i] = await CopyFileAsync(paths[i], targetDir);
+            }
+        }
+
+        return updatedPaths;
     }
 
     /// <summary>
@@ -98,7 +110,17 @@ public class AttachedMediaFieldFileService
     /// <returns>
     /// The updated paths, with the same length as <paramref name="paths"/>, and for each of them whether it was dropped.
     /// </returns>
-    internal async Task<(string[] Paths, bool[] Dropped)> CopyContentItemFilesAsync(string[] paths, ContentItem sourceContentItem, ContentItem cloneContentItem)
+    /// <param name="paths">The paths of the files to copy.</param>
+    /// <param name="sourceContentItem">The content item to which the files belong.</param>
+    /// <param name="cloneContentItem">The content item to which the files are copied.</param>
+    /// <param name="keepLibraryPaths">
+    /// Whether a path outside of the attached media folder is kept as is, without copying the file, instead of being dropped.
+    /// </param>
+    internal async Task<(string[] Paths, bool[] Dropped)> CopyContentItemFilesAsync(
+        string[] paths,
+        ContentItem sourceContentItem,
+        ContentItem cloneContentItem,
+        bool keepLibraryPaths = false)
     {
         ArgumentNullException.ThrowIfNull(sourceContentItem);
         ArgumentNullException.ThrowIfNull(cloneContentItem);
@@ -108,6 +130,7 @@ public class AttachedMediaFieldFileService
         var updatedPaths = (string[])paths.Clone();
         var dropped = new bool[paths.Length];
         var sourceFolder = EnsureTrailingSlash(GetContentItemFolder(sourceContentItem));
+        var mediaFieldsFolder = EnsureTrailingSlash(MediaFieldsFolder);
         var targetDir = GetContentItemFolder(cloneContentItem);
 
         for (var i = 0; i < paths.Length; i++)
@@ -122,6 +145,11 @@ public class AttachedMediaFieldFileService
             // The stored paths are otherwise untrusted: only copy a file that belongs to the source content item.
             if (!path.StartsWith(sourceFolder, StringComparison.Ordinal))
             {
+                if (keepLibraryPaths && !path.StartsWith(mediaFieldsFolder, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
                 _logger.LogWarning(
                     "Dropped the path '{Path}' while cloning an attached media field: the path is outside the folder '{SourceFolder}' of the source content item.",
                     path,
@@ -132,26 +160,34 @@ public class AttachedMediaFieldFileService
                 continue;
             }
 
-            var sourceFileInfo = await _fileStore.GetFileInfoAsync(path);
-            if (sourceFileInfo == null)
-            {
-                // File not found — keep the reference so the user can see which files are missing.
-                continue;
-            }
+            var updatedPath = await CopyFileAsync(path, targetDir);
 
-            var finalFilePath = _fileStore.Combine(targetDir, sourceFileInfo.Name);
-
-            await _fileStore.TryCreateDirectoryAsync(targetDir);
-
-            if (await _fileStore.GetFileInfoAsync(finalFilePath) is null)
-            {
-                await _fileStore.CopyFileAsync(path, finalFilePath);
-            }
-
-            updatedPaths[i] = finalFilePath;
+            // When the file isn't found, keep the reference as it was stored.
+            updatedPaths[i] = updatedPath == path ? paths[i] : updatedPath;
         }
 
         return (updatedPaths, dropped);
+    }
+
+    private async Task<string> CopyFileAsync(string path, string targetDir)
+    {
+        var sourceFileInfo = await _fileStore.GetFileInfoAsync(path);
+        if (sourceFileInfo == null)
+        {
+            // File not found — keep the reference so the user can see which files are missing.
+            return path;
+        }
+
+        var finalFilePath = _fileStore.Combine(targetDir, sourceFileInfo.Name);
+
+        await _fileStore.TryCreateDirectoryAsync(targetDir);
+
+        if (await _fileStore.GetFileInfoAsync(finalFilePath) is null)
+        {
+            await _fileStore.CopyFileAsync(path, finalFilePath);
+        }
+
+        return finalFilePath;
     }
 
     /// <summary>
@@ -210,18 +246,50 @@ public class AttachedMediaFieldFileService
     /// </summary>
     public async Task HandleFilesOnFieldUpdateAsync(List<EditMediaFieldItemInfo> items, ContentItem contentItem)
     {
+        await HandleFilesOnFieldUpdateAsync(items, contentItem, storedPaths: [], keepUploads: false);
+    }
+
+    /// <summary>
+    /// Moves uploaded files to a folder specific for the content item.
+    /// </summary>
+    /// <param name="items">The submitted items.</param>
+    /// <param name="contentItem">The content item to which the files belong.</param>
+    /// <param name="storedPaths">
+    /// The paths that the field already has. They are kept even if their file doesn't belong to the content item, e.g. the paths of the
+    /// media library in a field whose editor was changed to 'Attached'. Their files are neither moved nor copied.
+    /// </param>
+    /// <param name="keepUploads">
+    /// Whether to keep a copy of the uploaded files in the temporary folder of the user, named after their content. A content item that
+    /// can't be created because of a validation error gets another identifier when the form is submitted again, and its files are then
+    /// restored from this copy, as a file in the folder of another content item can't be trusted.
+    /// </param>
+    /// <returns>The paths of the uploaded files that were kept, to delete once the content item is saved.</returns>
+    internal async Task<IReadOnlyCollection<string>> HandleFilesOnFieldUpdateAsync(
+        List<EditMediaFieldItemInfo> items,
+        ContentItem contentItem,
+        string[] storedPaths,
+        bool keepUploads)
+    {
         ArgumentNullException.ThrowIfNull(items);
 
         if (_httpContextAccessor.HttpContext?.Features.Get<ContentPreviewFeature>()?.Previewing == true)
         {
-            return;
+            return [];
         }
 
         await EnsureGlobalDirectoriesAsync();
 
         await RemoveTemporaryAsync(items);
 
-        await MoveNewFilesToContentItemDirAndUpdatePathsAsync(items, contentItem);
+        return await MoveNewFilesToContentItemDirAndUpdatePathsAsync(items, contentItem, storedPaths ?? [], keepUploads);
+    }
+
+    internal async Task DeleteUploadsAsync(IEnumerable<string> paths)
+    {
+        foreach (var path in paths)
+        {
+            await _fileStore.TryDeleteFileAsync(path);
+        }
     }
 
     /// <summary>
@@ -263,8 +331,21 @@ public class AttachedMediaFieldFileService
     }
 
     // Newly added files
-    private async Task MoveNewFilesToContentItemDirAndUpdatePathsAsync(List<EditMediaFieldItemInfo> items, ContentItem contentItem)
+    private async Task<IReadOnlyCollection<string>> MoveNewFilesToContentItemDirAndUpdatePathsAsync(
+        List<EditMediaFieldItemInfo> items,
+        ContentItem contentItem,
+        string[] storedPaths,
+        bool keepUploads)
     {
+        var keptUploads = new HashSet<string>(StringComparer.Ordinal);
+        var resolvedStoredPaths = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (var storedPath in storedPaths.Where(path => !string.IsNullOrEmpty(path)))
+        {
+            resolvedStoredPaths.Add(await _fileStore.ResolveAuthorizedPathAsync(storedPath));
+        }
+
+        var mediaFieldsFolder = EnsureTrailingSlash(MediaFieldsFolder);
         var ownTempFolder = EnsureTrailingSlash(GetMediaFieldsTempSubFolder());
         var contentItemFolder = EnsureTrailingSlash(GetContentItemFolder(contentItem));
 
@@ -283,15 +364,34 @@ public class AttachedMediaFieldFileService
             if (!path.StartsWith(ownTempFolder, StringComparison.Ordinal)
                 && !path.StartsWith(contentItemFolder, StringComparison.Ordinal))
             {
-                _logger.LogWarning(
-                    "Rejected an attempt to move a file at '{Path}' via an attached media field: the path is outside both the current user's own temporary upload folder '{OwnTempFolder}' and the target content item's own folder '{ContentItemFolder}'.",
-                    path,
-                    ownTempFolder,
-                    contentItemFolder);
+                // Already in the field, so it isn't a path supplied by the client.
+                if (resolvedStoredPaths.Contains(path))
+                {
+                    continue;
+                }
 
-                items.Remove(item);
+                // The file may have been uploaded by a previous submission of the same form, which had a validation error. Only the copy
+                // in the temporary folder of the current user is used, never the file at the supplied path.
+                var keptUpload = keepUploads && path.StartsWith(mediaFieldsFolder, StringComparison.Ordinal)
+                    ? ownTempFolder + path[(path.LastIndexOf('/') + 1)..]
+                    : null;
 
-                continue;
+                if (keptUpload is not null && await _fileStore.GetFileInfoAsync(keptUpload) is not null)
+                {
+                    path = keptUpload;
+                }
+                else
+                {
+                    _logger.LogWarning(
+                        "Rejected an attempt to move a file at '{Path}' via an attached media field: the path is outside both the current user's own temporary upload folder '{OwnTempFolder}' and the target content item's own folder '{ContentItemFolder}'.",
+                        path,
+                        ownTempFolder,
+                        contentItemFolder);
+
+                    items.Remove(item);
+
+                    continue;
+                }
             }
 
             var fileInfo = await _fileStore.GetFileInfoAsync(path);
@@ -313,7 +413,30 @@ public class AttachedMediaFieldFileService
             var previousDirPath = fileInfo.DirectoryPath;
 
             // finalFileName is a hash of the file. We preserve disk space by reusing the file.
-            if (await _fileStore.GetFileInfoAsync(finalFilePath) == null)
+            if (keepUploads && path.StartsWith(ownTempFolder, StringComparison.Ordinal))
+            {
+                var keptUpload = ownTempFolder + finalFileName;
+
+                if (!string.Equals(path, keptUpload, StringComparison.Ordinal))
+                {
+                    if (await _fileStore.GetFileInfoAsync(keptUpload) == null)
+                    {
+                        await _fileStore.MoveFileAsync(path, keptUpload);
+                    }
+                    else
+                    {
+                        await _fileStore.TryDeleteFileAsync(path);
+                    }
+                }
+
+                if (await _fileStore.GetFileInfoAsync(finalFilePath) == null)
+                {
+                    await _fileStore.CopyFileAsync(keptUpload, finalFilePath);
+                }
+
+                keptUploads.Add(keptUpload);
+            }
+            else if (await _fileStore.GetFileInfoAsync(finalFilePath) == null)
             {
                 await _fileStore.MoveFileAsync(path, finalFilePath);
             }
@@ -323,6 +446,7 @@ public class AttachedMediaFieldFileService
             await DeleteDirIfEmptyAsync(previousDirPath);
         }
 
+        return keptUploads;
     }
 
     private async Task<string> GetFileHashAsync(string filePath)

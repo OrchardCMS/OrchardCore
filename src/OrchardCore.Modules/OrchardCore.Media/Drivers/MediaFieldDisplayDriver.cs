@@ -5,6 +5,7 @@ using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Environment.Shell.Scope;
 using OrchardCore.Media.Fields;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.Settings;
@@ -98,7 +99,21 @@ public sealed class MediaFieldDisplayDriver : ContentFieldDisplayDriver<MediaFie
         {
             try
             {
-                await _attachedMediaFieldFileService.HandleFilesOnFieldUpdateAsync(items, context.ContentPart.ContentItem);
+                var keptUploads = await _attachedMediaFieldFileService.HandleFilesOnFieldUpdateAsync(
+                    items,
+                    context.ContentPart.ContentItem,
+                    storedPaths: field.Paths,
+                    keepUploads: true);
+
+                if (keptUploads.Count > 0)
+                {
+                    var modelState = context.Updater.ModelState;
+
+                    // Whether the form is valid is only known at the end of the request, once all the drivers have run.
+                    ShellScope.RegisterBeforeDispose(_ => modelState.IsValid
+                        ? _attachedMediaFieldFileService.DeleteUploadsAsync(keptUploads)
+                        : Task.CompletedTask);
+                }
             }
             catch (AggregateException e)
             {

@@ -1,17 +1,25 @@
+using System.Linq.Expressions;
 using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.ContentManagement.Metadata.Settings;
+using OrchardCore.ContentManagement.Display.Models;
+using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Handlers;
+using OrchardCore.DisplayManagement.ModelBinding;
+using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.FileStorage;
 using OrchardCore.FileStorage.FileSystem;
 using OrchardCore.Media;
 using OrchardCore.Media.Core;
+using OrchardCore.Media.Drivers;
 using OrchardCore.Media.Fields;
 using OrchardCore.Media.Handlers;
 using OrchardCore.Media.Services;
@@ -354,6 +362,165 @@ public class AttachedMediaFieldFileServiceTests
         Assert.Null(await testContext.FileStore.GetFileInfoAsync(testContext.FileStore.Combine(service.GetContentItemFolder(clone), "secret.pdf")));
     }
 
+    [Fact]
+    public async Task ClonedAsync_LibraryPath_IsKeptWithoutCopyingTheFile()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var libraryPath = await testContext.CreateAttachedFileAsync("library", "photo.png");
+        var ownPath = await testContext.CreateAttachedFileAsync(service.GetContentItemFolder(new ContentItem { ContentType = "Page", ContentItemId = "source" }), "own.pdf");
+
+        var source = CreatePageWithAttachment("source", [libraryPath, ownPath]);
+        var clone = CreatePageWithAttachment("clone", [libraryPath, ownPath]);
+
+        var context = new CloneContentFieldContext(source, clone)
+        {
+            ContentPartFieldDefinition = CreateAttachedFieldDefinition(),
+        };
+
+        await new AttachedMediaFieldHandler(service).ClonedAsync(context, source.Get<ContentPart>("Page").Get<MediaField>("Attachment"));
+
+        var clonedField = clone.Get<ContentPart>("Page").Get<MediaField>("Attachment");
+        Assert.Equal(new[] { libraryPath, testContext.FileStore.Combine(service.GetContentItemFolder(clone), "own.pdf") }, clonedField.Paths);
+        Assert.Equal(2, clonedField.MediaTexts.Length);
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(testContext.FileStore.Combine(service.GetContentItemFolder(clone), "photo.png")));
+    }
+
+    [Fact]
+    public async Task CopyFilesAsync_CloneOnly_CopiesTheFilesToTheClone()
+    {
+        // The overload of 3.0.1, to which modules pass the clone.
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var cloneContentItem = new ContentItem { ContentType = "Page", ContentItemId = "clone" };
+        var service = testContext.CreateService();
+        var sourcePath = await testContext.CreateAttachedFileAsync(service.GetContentItemFolder(new ContentItem { ContentType = "Page", ContentItemId = "source" }), "own.pdf");
+
+        var paths = await service.CopyFilesAsync([sourcePath, "", "missing.pdf"], cloneContentItem);
+
+        var clonedPath = testContext.FileStore.Combine(service.GetContentItemFolder(cloneContentItem), "own.pdf");
+        Assert.Equal(new[] { clonedPath, "", "missing.pdf" }, paths);
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(clonedPath));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(sourcePath));
+    }
+
+    [Fact]
+    public async Task UpdateAsync_StoredLibraryPath_IsKept()
+    {
+        // The editor of the field was changed to 'Attached' after the path was stored.
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var libraryPath = await testContext.CreateAttachedFileAsync("library", "photo.png");
+        var foreignPath = await testContext.CreateAttachedFileAsync("library", "other.png");
+        var contentItem = new ContentItem { ContentType = "Page", ContentItemId = "page" };
+        var field = new MediaField { Paths = [libraryPath] };
+
+        await UpdateFieldAsync(service, field, contentItem, [libraryPath, foreignPath], new ModelStateDictionary());
+
+        Assert.Equal(new[] { libraryPath }, field.Paths);
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(libraryPath));
+    }
+
+    [Fact]
+    public async Task UpdateAsync_FormSubmittedAgainAfterValidationError_KeepsTheUpload()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var path = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+
+        // The content item is another one each time the form of a new content item is submitted.
+        foreach (var contentItemId in new[] { "first", "second", "third" })
+        {
+            var contentItem = new ContentItem { ContentType = "Page", ContentItemId = contentItemId };
+            var field = new MediaField();
+
+            await UpdateFieldAsync(service, field, contentItem, [path], new ModelStateDictionary());
+
+            path = Assert.Single(field.Paths);
+            Assert.StartsWith(service.GetContentItemFolder(contentItem) + "/", path, StringComparison.Ordinal);
+            Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(path));
+        }
+    }
+
+    [Fact]
+    public async Task HandleFilesOnFieldUpdateAsync_FileUploadedByAnotherUser_IsRejected()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var victimItems = new List<EditMediaFieldItemInfo>();
+        var victimService = testContext.CreateService(userFolder: "victim");
+        victimItems.Add(new() { Path = await testContext.CreateAttachedFileAsync(victimService.GetMediaFieldsTempSubFolder(), "secret.pdf"), IsNew = true });
+        await victimService.HandleFilesOnFieldUpdateAsync(victimItems, new ContentItem { ContentType = "Page", ContentItemId = "victim" }, [], keepUploads: true);
+
+        var victimPath = Assert.Single(victimItems).Path;
+        var items = new List<EditMediaFieldItemInfo> { new() { Path = victimPath } };
+
+        var service = testContext.CreateService(userFolder: "attacker");
+        await service.HandleFilesOnFieldUpdateAsync(items, new ContentItem { ContentType = "Page", ContentItemId = "attacker" }, [], keepUploads: true);
+
+        Assert.Empty(items);
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(victimPath));
+    }
+
+    [Fact]
+    public async Task DeleteUploadsAsync_KeptUploads_LeavesOnlyTheAttachedFile()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var tempFolder = service.GetMediaFieldsTempSubFolder();
+        var items = new List<EditMediaFieldItemInfo>
+        {
+            new() { Path = await testContext.CreateAttachedFileAsync(tempFolder, "upload.png"), IsNew = true },
+            new() { Path = await testContext.CreateAttachedFileAsync(tempFolder, "same-content.png"), IsNew = true },
+        };
+
+        var keptUploads = await service.HandleFilesOnFieldUpdateAsync(items, new ContentItem { ContentType = "Page", ContentItemId = "page" }, [], keepUploads: true);
+        Assert.Single(keptUploads);
+
+        await service.DeleteUploadsAsync(keptUploads);
+
+        Assert.Empty(await testContext.FileStore.GetDirectoryContentAsync(tempFolder).ToListAsync(TestContext.Current.CancellationToken));
+        Assert.All(items, item => Assert.StartsWith("mediafields/Page/page/", item.Path, StringComparison.Ordinal));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(items[0].Path));
+    }
+
+    private static async Task UpdateFieldAsync(
+        AttachedMediaFieldFileService service,
+        MediaField field,
+        ContentItem contentItem,
+        string[] submittedPaths,
+        ModelStateDictionary modelState)
+    {
+        var updater = new Mock<IUpdateModel>();
+        updater.Setup(u => u.ModelState).Returns(modelState);
+        updater
+            .Setup(u => u.TryUpdateModelAsync(It.IsAny<EditMediaFieldViewModel>(), It.IsAny<string>(), It.IsAny<Expression<Func<EditMediaFieldViewModel, object>>[]>()))
+            .Callback<EditMediaFieldViewModel, string, Expression<Func<EditMediaFieldViewModel, object>>[]>((model, _, _) =>
+                model.Paths = JConvert.SerializeObject(submittedPaths.Select(path => new EditMediaFieldItemInfo { Path = path }), JOptions.CamelCase))
+            .ReturnsAsync(true);
+
+        var part = new ContentPart { ContentItem = contentItem };
+        var driver = new MediaFieldDisplayDriver(service, Mock.Of<IStringLocalizer<MediaFieldDisplayDriver>>(), NullLogger<MediaFieldDisplayDriver>.Instance);
+        var definition = CreateAttachedFieldDefinition();
+        definition.PartDefinition = new ContentPartDefinition("Page");
+
+        await driver.UpdateAsync(field, new UpdateFieldEditorContext(
+            part,
+            new ContentTypePartDefinition("Page", definition.PartDefinition, []),
+            definition,
+            new UpdateEditorContext(Mock.Of<IShape>(), string.Empty, true, string.Empty, Mock.Of<IShapeFactory>(), Mock.Of<IZoneHolding>(), updater.Object)));
+    }
+
+    private static ContentPartFieldDefinition CreateAttachedFieldDefinition()
+        => new(
+            new ContentFieldDefinition(nameof(MediaField)),
+            "Attachment",
+            new JsonObject { [nameof(ContentPartFieldSettings)] = new JsonObject { [nameof(ContentPartFieldSettings.Editor)] = "Attached" } });
+
     private static ContentItem CreatePageWithAttachment(string contentItemId, string[] paths)
     {
         var json = new JsonObject
@@ -398,7 +565,7 @@ public class AttachedMediaFieldFileServiceTests
             return Task.FromResult(new AttachedMediaFixture(root, store));
         }
 
-        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null)
+        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null, string userFolder = "me")
         {
             var httpContext = new DefaultHttpContext();
             var httpContextAccessor = new Mock<IHttpContextAccessor>();
@@ -406,7 +573,7 @@ public class AttachedMediaFieldFileServiceTests
 
             var userAssetFolderNameProvider = new Mock<IUserAssetFolderNameProvider>();
             userAssetFolderNameProvider.Setup(p => p.GetUserAssetFolderName(It.IsAny<ClaimsPrincipal>()))
-                .Returns("me");
+                .Returns(userFolder);
 
             return new AttachedMediaFieldFileService(
                 FileStore,
