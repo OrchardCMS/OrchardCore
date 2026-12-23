@@ -424,68 +424,184 @@ public class AttachedMediaFieldFileServiceTests
     }
 
     [Fact]
-    public async Task UpdateAsync_FormSubmittedAgainAfterValidationError_KeepsTheUpload()
+    public async Task UpdateAsync_StoredPathOutsideMediaRoot_DoesNotPreventSaving()
     {
         using var testContext = await AttachedMediaFixture.CreateAsync();
 
         var service = testContext.CreateService();
-        var path = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+        var libraryPath = await testContext.CreateAttachedFileAsync("library", "photo.png");
+        var modelState = new ModelStateDictionary();
+        var field = new MediaField { Paths = ["../../old/file.pdf", libraryPath] };
+
+        // The user removed the path that can't be resolved.
+        await UpdateFieldAsync(service, field, new ContentItem { ContentType = "Page", ContentItemId = "page" }, [libraryPath], modelState);
+
+        Assert.True(modelState.IsValid);
+        Assert.Equal(new[] { libraryPath }, field.Paths);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task UpdateAsync_FormSubmittedAgainAfterValidationErrors_KeepsOnlyTheSavedFile(bool isRendered)
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var uploadPath = await testContext.CreateAttachedFileAsync(testContext.CreateService().GetMediaFieldsTempSubFolder(), "upload.png");
 
         // The content item is another one each time the form of a new content item is submitted.
         foreach (var contentItemId in new[] { "first", "second", "third" })
         {
-            var contentItem = new ContentItem { ContentType = "Page", ContentItemId = contentItemId };
-            var field = new MediaField();
+            var service = testContext.CreateService();
+            var attachedPath = Assert.Single(await UpdateFieldAsync(service, contentItemId, uploadPath));
 
-            await UpdateFieldAsync(service, field, contentItem, [path], new ModelStateDictionary());
+            Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(attachedPath));
 
-            path = Assert.Single(field.Paths);
-            Assert.StartsWith(service.GetContentItemFolder(contentItem) + "/", path, StringComparison.Ordinal);
-            Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(path));
+            if (isRendered)
+            {
+                Assert.Equal(uploadPath, await service.RestoreUploadAsync(attachedPath, isValid: false));
+            }
+
+            await service.RestoreUploadsAsync();
+
+            Assert.Null(await testContext.FileStore.GetDirectoryInfoAsync("mediafields/Page/" + contentItemId));
+            Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(uploadPath));
         }
+
+        var savedPath = Assert.Single(await UpdateFieldAsync(testContext.CreateService(), "saved", uploadPath));
+
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(savedPath));
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(uploadPath));
     }
 
     [Fact]
-    public async Task HandleFilesOnFieldUpdateAsync_FileUploadedByAnotherUser_IsRejected()
+    public async Task UpdateAsync_SameFileInAnotherForm_KeepsTheUploadOfTheOtherForm()
     {
         using var testContext = await AttachedMediaFixture.CreateAsync();
 
-        var victimItems = new List<EditMediaFieldItemInfo>();
-        var victimService = testContext.CreateService(userFolder: "victim");
-        victimItems.Add(new() { Path = await testContext.CreateAttachedFileAsync(victimService.GetMediaFieldsTempSubFolder(), "secret.pdf"), IsNew = true });
-        await victimService.HandleFilesOnFieldUpdateAsync(victimItems, new ContentItem { ContentType = "Page", ContentItemId = "victim" }, [], keepUploads: true);
+        var tempFolder = testContext.CreateService().GetMediaFieldsTempSubFolder();
+        var firstUpload = await testContext.CreateAttachedFileAsync(tempFolder, "1-logo.png");
+        var secondUpload = await testContext.CreateAttachedFileAsync(tempFolder, "2-logo.png");
 
-        var victimPath = Assert.Single(victimItems).Path;
-        var items = new List<EditMediaFieldItemInfo> { new() { Path = victimPath } };
+        // The first form has a validation error, and the second one is saved.
+        var firstService = testContext.CreateService();
+        await UpdateFieldAsync(firstService, "first", firstUpload);
+        await firstService.RestoreUploadsAsync();
+        await UpdateFieldAsync(testContext.CreateService(), "second", secondUpload);
 
-        var service = testContext.CreateService(userFolder: "attacker");
-        await service.HandleFilesOnFieldUpdateAsync(items, new ContentItem { ContentType = "Page", ContentItemId = "attacker" }, [], keepUploads: true);
-
-        Assert.Empty(items);
-        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(victimPath));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(firstUpload));
+        Assert.Null(await testContext.FileStore.GetFileInfoAsync(secondUpload));
     }
 
     [Fact]
-    public async Task DeleteUploadsAsync_KeptUploads_LeavesOnlyTheAttachedFile()
+    public async Task UpdateAsync_SameFileTwiceInTheForm_KeepsBothItemsAfterValidationError()
     {
         using var testContext = await AttachedMediaFixture.CreateAsync();
 
         var service = testContext.CreateService();
         var tempFolder = service.GetMediaFieldsTempSubFolder();
-        var items = new List<EditMediaFieldItemInfo>
+        var paths = await UpdateFieldAsync(
+            service,
+            "first",
+            await testContext.CreateAttachedFileAsync(tempFolder, "1.png"),
+            await testContext.CreateAttachedFileAsync(tempFolder, "2.png"));
+
+        var renderedPaths = new List<string>();
+
+        foreach (var path in paths)
         {
-            new() { Path = await testContext.CreateAttachedFileAsync(tempFolder, "upload.png"), IsNew = true },
-            new() { Path = await testContext.CreateAttachedFileAsync(tempFolder, "same-content.png"), IsNew = true },
-        };
+            renderedPaths.Add(await service.RestoreUploadAsync(path, isValid: false));
+        }
 
-        var keptUploads = await service.HandleFilesOnFieldUpdateAsync(items, new ContentItem { ContentType = "Page", ContentItemId = "page" }, [], keepUploads: true);
-        Assert.Single(keptUploads);
+        var savedPaths = await UpdateFieldAsync(testContext.CreateService(), "saved", [.. renderedPaths]);
 
-        await service.DeleteUploadsAsync(keptUploads);
+        Assert.Equal(2, savedPaths.Length);
 
-        Assert.Empty(await testContext.FileStore.GetDirectoryContentAsync(tempFolder).ToListAsync(TestContext.Current.CancellationToken));
-        Assert.All(items, item => Assert.StartsWith("mediafields/Page/page/", item.Path, StringComparison.Ordinal));
-        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(items[0].Path));
+        foreach (var path in savedPaths)
+        {
+            Assert.StartsWith("mediafields/Page/saved/", path, StringComparison.Ordinal);
+            Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(path));
+        }
+    }
+
+    [Fact]
+    public async Task RestoreUploadsAsync_FileAlreadyAttached_IsKept()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var tempFolder = testContext.CreateService().GetMediaFieldsTempSubFolder();
+        var attachedPath = Assert.Single(await UpdateFieldAsync(testContext.CreateService(), "page", await testContext.CreateAttachedFileAsync(tempFolder, "1.png")));
+
+        // The same file is uploaded again to the saved content item.
+        var service = testContext.CreateService();
+        await UpdateFieldAsync(service, "page", await testContext.CreateAttachedFileAsync(tempFolder, "2.png"));
+        await service.RestoreUploadsAsync();
+
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(attachedPath));
+    }
+
+    [Fact]
+    public async Task RestoreUploadAsync_ValidForm_KeepsTheAttachedFile()
+    {
+        // E.g. publishing the content item was cancelled by a handler, which doesn't add a model error.
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var uploadPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+        var attachedPath = Assert.Single(await UpdateFieldAsync(service, "page", uploadPath));
+
+        Assert.Equal(uploadPath, await service.RestoreUploadAsync(attachedPath, isValid: true));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(uploadPath));
+        Assert.NotNull(await testContext.FileStore.GetFileInfoAsync(attachedPath));
+    }
+
+    [Fact]
+    public async Task RestoreUploadsAsync_FileStoreError_DoesNotThrow()
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var service = testContext.CreateService();
+        var uploadPath = await testContext.CreateAttachedFileAsync(service.GetMediaFieldsTempSubFolder(), "upload.png");
+        var attachedPath = Assert.Single(await UpdateFieldAsync(service, "page", uploadPath));
+
+        // The file can't be moved back as it doesn't exist anymore.
+        Assert.True(await testContext.FileStore.TryDeleteFileAsync(attachedPath));
+        await service.RestoreUploadsAsync();
+
+        Assert.Null(await service.RestoreUploadAsync(attachedPath, isValid: false));
+    }
+
+    private static async Task<string[]> UpdateFieldAsync(AttachedMediaFieldFileService service, string contentItemId, params string[] submittedPaths)
+    {
+        var field = new MediaField();
+
+        await UpdateFieldAsync(service, field, new ContentItem { ContentType = "Page", ContentItemId = contentItemId }, submittedPaths, new ModelStateDictionary());
+
+        return field.Paths;
+    }
+
+    [Theory]
+    [InlineData("mediafields/Page/source", 1)]
+    [InlineData("mediafields/Page/clone", 0)]
+    [InlineData("library", 0)]
+    public async Task CopyFilesAsync_CloneOnly_LogsWarningForTheFilesOfAnotherContentItem(string folder, int expectedWarnings)
+    {
+        using var testContext = await AttachedMediaFixture.CreateAsync();
+
+        var logger = new Mock<ILogger<AttachedMediaFieldFileService>>();
+        var service = testContext.CreateService(logger.Object);
+        var path = await testContext.CreateAttachedFileAsync(folder, "own.pdf");
+
+        await service.CopyFilesAsync([path], new ContentItem { ContentType = "Page", ContentItemId = "clone" });
+
+        logger.Verify(
+            l => l.Log(
+                LogLevel.Warning,
+                It.IsAny<EventId>(),
+                It.IsAny<It.IsAnyType>(),
+                null,
+                It.IsAny<Func<It.IsAnyType, Exception, string>>()),
+            Times.Exactly(expectedWarnings));
     }
 
     private static async Task UpdateFieldAsync(
@@ -565,7 +681,7 @@ public class AttachedMediaFieldFileServiceTests
             return Task.FromResult(new AttachedMediaFixture(root, store));
         }
 
-        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null, string userFolder = "me")
+        public AttachedMediaFieldFileService CreateService(ILogger<AttachedMediaFieldFileService> logger = null)
         {
             var httpContext = new DefaultHttpContext();
             var httpContextAccessor = new Mock<IHttpContextAccessor>();
@@ -573,7 +689,7 @@ public class AttachedMediaFieldFileServiceTests
 
             var userAssetFolderNameProvider = new Mock<IUserAssetFolderNameProvider>();
             userAssetFolderNameProvider.Setup(p => p.GetUserAssetFolderName(It.IsAny<ClaimsPrincipal>()))
-                .Returns(userFolder);
+                .Returns("me");
 
             return new AttachedMediaFieldFileService(
                 FileStore,
