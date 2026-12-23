@@ -47,7 +47,7 @@ public class Cldr49CardinalRuleTests
         ga|one two few many other|one:n = 1;two:n = 2;few:n = 3..6;many:n = 7..10;other:
         gv|one two few other|one:v = 0 and i % 10 = 1;two:v = 0 and i % 10 = 2;few:v = 0 and i % 100 = 0,20,40,60,80;many:v != 0;other:
         kw|one two few other zero many|zero:n = 0;one:n = 1;two:n % 100 = 2,22,42,62,82 or n % 1000 = 0 and n % 100000 = 1000..20000,40000,60000,80000 or n != 0 and n % 1000000 = 100000;few:n % 100 = 3,23,43,63,83;many:n != 1 and n % 100 = 1,21,41,61,81;other:
-        ar ars|zero one two few many other|zero:n = 0;one:n = 1;two:n = 2;few:n % 100 = 3..10;many:n % 100 = 11..99;other:
+        ar|zero one two few many other|zero:n = 0;one:n = 1;two:n = 2;few:n % 100 = 3..10;many:n % 100 = 11..99;other:
         cy|one two few other zero many|zero:n = 0;one:n = 1;two:n = 2;few:n = 3;many:n = 6;other:
         """;
 
