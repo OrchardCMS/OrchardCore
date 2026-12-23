@@ -425,7 +425,7 @@ CLDR category names do not prescribe gettext numeric indexes. Orchard Core prese
 | `mt` | `one`, `few`, `many`, `other`, `two` |
 | `ga` | `one`, `two`, `few`, `many`, `other` |
 | `cy`, `kw` | `one`, `two`, `few`, `other`, `zero`, `many` |
-| `ar`, `ars` | `zero`, `one`, `two`, `few`, `many`, `other` |
+| `ar` | `zero`, `one`, `two`, `few`, `many`, `other` |
 
 The listed CLDR legacy codes (`in`, `iw`, `ji`, `jw`, `mo`, `sh`, `tl`) have explicit registrations too. This is not a general CLDR locale-alias resolver: other aliases depend on .NET culture normalization or a custom provider.
 
@@ -708,7 +708,7 @@ The `Description` of a form is the untranslated English text shown in the tables
 | `msgstr[2]` | Ends in 00, 20, 40, 60 or 80 | 0, 20, 40, 60 |
 | `msgstr[3]` | All remaining counts | 3, 10, 13, 19 |
 
-**6 forms:** `ar`, `ars`
+**6 forms:** `ar`
 
 | Translation | Condition | Examples |
 | --- | --- | --- |
