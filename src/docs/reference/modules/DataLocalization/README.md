@@ -170,6 +170,13 @@ Provides search-related strings for translation.
 - **Context**: `Search`
 - **Strings**: Display names of all search-related items
 
+### User Task Actions Provider
+
+Provides the actions of the **User Task Event** activities of the workflows. They are displayed as the buttons of the content item editor, such as **Approve and save**, and as the outcomes of the activity in the workflow editor. Requires `OrchardCore.Workflows`, `OrchardCore.Contents` and `OrchardCore.Roles`.
+
+- **Context**: `User Task Actions`
+- **Strings**: The actions of all the **User Task Event** activities of the workflow types
+
 ### Tabs and Cards Providers
 
 Provide the tab and card names that placement groups editor shapes into and that are supplied by data, whose captions are displayed translated. See [Translating tab and card names](../Placement/README.md#translating-tab-and-card-names).

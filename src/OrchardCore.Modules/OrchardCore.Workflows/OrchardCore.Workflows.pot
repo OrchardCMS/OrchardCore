@@ -2902,14 +2902,18 @@ msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
 msgid "User actions"
 msgstr ""
 
+#. Format arguments: {0}: displayText
 #: Views/Content.UserTaskButton.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "and Publish"
+msgid "{0} and publish"
 msgstr ""
 
+#. Format arguments: {0}: displayText
 #: Views/Content.UserTaskButton.cshtml
+#, csharp-format
 msgctxt "OrchardCore.Workflows.Views.Content.UserTaskButton"
-msgid "and Save"
+msgid "{0} and save"
 msgstr ""
 
 #: Views/Items/AllWorkflowTypeDeploymentStep.Fields.Edit.cshtml

@@ -199,7 +199,7 @@ public sealed class DeploymentPlanController : Controller
                 DeploymentStep = step,
                 Type = factory.Name,
             };
-            var category = _stringLocalizerFactory.Localize(step.Category)?.Value ?? string.Empty;
+            var category = _stringLocalizerFactory.Localize(factory.Category)?.Value ?? string.Empty;
 
             thumbnails.Add(new DisplayDeploymentPlanThumbnailViewModel
             {

@@ -2905,7 +2905,6 @@ __metadata:
     codemirror: "npm:5.65.7"
     fontawesome-iconpicker: "npm:3.2.0"
     jquery: "npm:3.7.1"
-    jquery-3.4.1: "npm:jquery@3.4.1"
     jquery-3.5.1: "npm:jquery@3.5.1"
     jquery-3.6.0: "npm:jquery@3.6.0"
     jquery-resizable-dom: "npm:0.35.0"
@@ -6133,18 +6132,6 @@ __metadata:
     "@vue/shared": "npm:3.5.48"
     csstype: "npm:^3.2.4"
   checksum: 10/55d9b34621b297b0a09d24e5923cad02521902485690e5ecc3e82d8673bb7e3ff1d8656327ae10b2000707c0db99d8bebf1b04b13e9512d708588f3f3d1594c8
-  languageName: node
-  linkType: hard
-
-"@vue/server-renderer@npm:3.5.13":
-  version: 3.5.13
-  resolution: "@vue/server-renderer@npm:3.5.13"
-  dependencies:
-    "@vue/compiler-ssr": "npm:3.5.13"
-    "@vue/shared": "npm:3.5.13"
-  peerDependencies:
-    vue: 3.5.13
-  checksum: 10/1da86b265dfc74336fd4212e4b3033c9cf069d024cf9823846e77edab976ec58f3a0b6bd0dbf2449620939811f4959c74a8c3a6ae65392429351d68925d73307
   languageName: node
   linkType: hard
 
@@ -10390,13 +10377,6 @@ __metadata:
   bin:
     jiti: lib/jiti-cli.mjs
   checksum: 10/6d75a8dbd61dbee031aa0937fabb748ff8ddf370b971958cc704f5cf26b4c5bdc9dcd0563059b2627a2bd41d946fa0bc64f912fdc8981ca7945a9d63c74ad0f9
-  languageName: node
-  linkType: hard
-
-"jquery-3.4.1@npm:jquery@3.4.1":
-  version: 3.4.1
-  resolution: "jquery@npm:3.4.1"
-  checksum: 10/c40dcf94f6d1427b8d28b8f6b9d32f368b01e77cc24095c66c02de146faf0e633ef7c7f5d5815c52367b400f32d7c7f9c87e66d372488ffdd3276b4aeb6e0cef
   languageName: node
   linkType: hard
 

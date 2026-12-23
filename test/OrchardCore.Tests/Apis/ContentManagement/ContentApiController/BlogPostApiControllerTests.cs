@@ -396,6 +396,31 @@ public class BlogPostApiControllerTests
         Assert.Equal("another-user-id", draftContentItem.Owner);
     }
 
+    [Fact]
+    public async Task Create_ExistingContentItemWithoutOwnerInPayload_KeepsOwner()
+    {
+        using var context = new BlogPostApiControllerContext()
+            .WithPermissionsContext(CreatePermissionsContext());
+
+        await context.InitializeAsync();
+
+        var owner = context.BlogPost.Owner;
+        Assert.False(string.IsNullOrEmpty(owner));
+
+        // Act
+        var response = await context.Client.PostAsJsonAsync("api/content?draft=true", new
+        {
+            context.BlogPost.ContentItemId,
+            context.BlogPost.ContentType,
+            DisplayText = "Partial update",
+        });
+        var draftContentItem = await response.Content.ReadAsAsync<ContentItem>();
+
+        // Test
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(owner, draftContentItem.Owner);
+    }
+
     private static PermissionsContext CreatePermissionsContext(params Permission[] permissions)
     {
         return new PermissionsContext
