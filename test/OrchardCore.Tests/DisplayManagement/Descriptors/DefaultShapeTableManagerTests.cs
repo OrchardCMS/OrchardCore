@@ -674,6 +674,73 @@ public class DefaultShapeTableManagerTests : IDisposable
         }
     }
 
+    [Fact]
+    public async Task GetShapeTable_FeatureWithoutShapes_IsHarvestedOnceUnlessItIsTheApplication()
+    {
+        // Arrange
+        var hostEnvironment = new StubHostingEnvironment { ApplicationName = $"Application-{Guid.NewGuid():N}" };
+        var moduleId = $"EmptyModule-{Guid.NewGuid():N}";
+        var otherModuleId = $"OtherModule-{Guid.NewGuid():N}";
+
+        // Act
+        var firstTenant = await HarvestAsync(hostEnvironment.ApplicationName, moduleId);
+        var secondTenant = await HarvestAsync(hostEnvironment.ApplicationName, moduleId, otherModuleId);
+        var thirdTenant = await HarvestAsync(hostEnvironment.ApplicationName, moduleId, otherModuleId);
+
+        // Assert
+        Assert.Equal([hostEnvironment.ApplicationName, moduleId], firstTenant);
+        Assert.Equal([hostEnvironment.ApplicationName, otherModuleId], secondTenant);
+        Assert.Equal([hostEnvironment.ApplicationName], thirdTenant);
+
+        async Task<IEnumerable<string>> HarvestAsync(params string[] extensionIds)
+        {
+            var features = extensionIds
+                .Select(id => new TestModuleExtensionInfo(id) { Id = id })
+                .Select(extension => (IFeatureInfo)new FeatureInfo(extension.Id, extension))
+                .ToArray();
+
+            var harvester = new EmptyHarvester(features);
+
+            var services = new ServiceCollection();
+            services.AddLogging();
+            services.AddSingleton<IHostEnvironment>(hostEnvironment);
+            services.AddSingleton<IExtensionManager>(new TestExtensionManager(features));
+            services.AddSingleton<IShellFeaturesManager, TestShellFeaturesManager>();
+            services.AddSingleton<ITypeFeatureProvider, TypeFeatureProvider>();
+            services.AddSingleton<ILocalLock, LocalLock>();
+            services.AddSingleton<IShapeTableProvider>(harvester);
+            services.AddScoped<IShapeTableManager, DefaultShapeTableManager>();
+            services.AddKeyedSingleton<IDictionary<string, Task<ShapeTable>>>(nameof(DefaultShapeTableManager),
+                new ConcurrentDictionary<string, Task<ShapeTable>>());
+
+            using var serviceProvider = services.BuildServiceProvider();
+            serviceProvider.GetRequiredService<ITypeFeatureProvider>().TryAdd(typeof(EmptyHarvester), features[0]);
+
+            await serviceProvider.GetRequiredService<IShapeTableManager>().GetShapeTableAsync(null);
+
+            return harvester.HarvestedFeatureIds;
+        }
+    }
+
+    private sealed class EmptyHarvester : IShapeTableHarvester
+    {
+        private readonly IFeatureInfo[] _features;
+
+        public EmptyHarvester(IFeatureInfo[] features)
+        {
+            _features = features;
+        }
+
+        public List<string> HarvestedFeatureIds { get; } = [];
+
+        public ValueTask DiscoverAsync(ShapeTableBuilder builder)
+        {
+            HarvestedFeatureIds.AddRange(_features.Select(feature => feature.Id).Except(builder.ExcludedFeatureIds));
+
+            return ValueTask.CompletedTask;
+        }
+    }
+
     // New test shape provider that can be registered in multiple features
     public class TestMultiFeatureShapeProvider : IShapeTableProvider
     {
