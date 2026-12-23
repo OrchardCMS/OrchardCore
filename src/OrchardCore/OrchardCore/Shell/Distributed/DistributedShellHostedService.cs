@@ -745,32 +745,11 @@ internal sealed class DistributedShellHostedService : BackgroundService
         {
             var signal = scope.ServiceProvider.GetRequiredService<ISignal>();
 
-            // Only invalidate the local options, the other instances keep in sync on their own.
-            if (signal is Signal localSignal)
-            {
-                AggregateException exception = null;
-                for (var i = 0; i < OptionsUpdateSignal.AllKeySignalCount; i++)
-                {
-                    try
-                    {
-                        localSignal.SignalToken(OptionsUpdateSignal.AllKey);
-                    }
-                    catch (AggregateException ex)
-                    {
-                        // Options that can't be rebuilt should not prevent the other ones from being up to date.
-                        exception = ex;
-                    }
-                }
-
-                if (exception is not null)
-                {
-                    _logger.LogError(exception, "Some options of the tenant '{TenantName}' can't be refreshed.", name);
-                }
-
-                return Task.CompletedTask;
-            }
-
-            return OptionsUpdateSignal.SignalAllAsync(signal);
+            // Only invalidate the local options, the other instances keep in sync on their own. A distributed signal
+            // only publishes the keys signaled through 'ISignal', not through the base class.
+            return signal is Signal localSignal
+                ? OptionsUpdateSignal.SignalAllAsync(localSignal.SignalTokenAsync)
+                : OptionsUpdateSignal.SignalAllAsync(signal);
         });
     }
 

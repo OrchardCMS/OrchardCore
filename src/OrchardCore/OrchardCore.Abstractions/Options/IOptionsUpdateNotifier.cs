@@ -11,6 +11,8 @@ public interface IOptionsUpdateNotifier
 {
     /// <summary>
     /// Queues an update notification for the specified options instance.
+    /// The options are invalidated in the order they were first requested, so request the update of an options type before
+    /// the update of the ones that are built from it.
     /// The options type must have a corresponding <see cref="IOptionsChangeTokenSource{TOptions}"/>
     /// registration that listens to Orchard Core's update signal for the invalidation to be observed.
     /// </summary>

@@ -19,7 +19,6 @@ public sealed class DefaultOptionsUpdateNotifier : IOptionsUpdateNotifier
 {
     private readonly IDocumentStore _documentStore;
     private readonly List<OptionsUpdateRequest> _pendingUpdates = [];
-    private readonly HashSet<OptionsUpdateRequest> _requestedUpdates = [];
 
     private bool _commitRegistered;
     private bool _commitSucceeded;
@@ -39,7 +38,7 @@ public sealed class DefaultOptionsUpdateNotifier : IOptionsUpdateNotifier
 
         var request = new OptionsUpdateRequest(typeof(TOptions), name ?? Microsoft.Extensions.Options.Options.DefaultName);
 
-        if (_requestedUpdates.Add(request))
+        if (!_pendingUpdates.Contains(request))
         {
             _pendingUpdates.Add(request);
         }
@@ -98,7 +97,6 @@ public sealed class DefaultOptionsUpdateNotifier : IOptionsUpdateNotifier
             finally
             {
                 _pendingUpdates.Clear();
-                _requestedUpdates.Clear();
                 _commitRegistered = false;
                 _commitSucceeded = false;
                 _deferredTaskAdded = false;

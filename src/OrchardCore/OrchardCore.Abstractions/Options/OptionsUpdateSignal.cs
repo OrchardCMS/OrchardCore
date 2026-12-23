@@ -26,24 +26,33 @@ public static class OptionsUpdateSignal
     /// more level of options built from up to date options, e.g. settings, then the options of an authentication
     /// handler built from them, then the authentication options built from the handler options.
     /// </remarks>
-    public const int AllKeySignalCount = 4;
+    internal const int AllKeySignalCount = 4;
 
     /// <summary>
     /// Invalidates every signal-backed options instance, whatever its type and name, including the options
     /// built from other signal-backed options.
     /// </summary>
     /// <param name="signal">The Orchard Core signal service.</param>
-    public static async Task SignalAllAsync(ISignal signal)
+    public static Task SignalAllAsync(ISignal signal)
     {
         ArgumentNullException.ThrowIfNull(signal);
 
+        return SignalAllAsync(signal.SignalTokenAsync);
+    }
+
+    /// <summary>
+    /// Invalidates every signal-backed options instance with the provided delegate, e.g. to only signal them locally.
+    /// </summary>
+    /// <param name="signalTokenAsync">The delegate signaling a key.</param>
+    internal static async Task SignalAllAsync(Func<string, Task> signalTokenAsync)
+    {
         Exception exception = null;
 
         for (var i = 0; i < AllKeySignalCount; i++)
         {
             try
             {
-                await signal.SignalTokenAsync(AllKey);
+                await signalTokenAsync(AllKey);
             }
             catch (AggregateException ex)
             {

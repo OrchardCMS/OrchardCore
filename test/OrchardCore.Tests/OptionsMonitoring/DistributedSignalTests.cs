@@ -57,6 +57,20 @@ public class DistributedSignalTests
         Assert.Equal(["Key"], messageBus.PublishedMessages);
     }
 
+    [Fact]
+    public async Task SignalTokenAsync_ThroughBaseClass_OnlySignalsLocally()
+    {
+        var messageBus = new TestMessageBus();
+        Signal signal = new DistributedSignal(messageBus);
+
+        var token = signal.GetToken("Key");
+        await signal.SignalTokenAsync("Key");
+
+        // An instance refreshing its options after an update of another one should not signal it back.
+        Assert.True(token.HasChanged);
+        Assert.Empty(messageBus.PublishedMessages);
+    }
+
     private sealed class TestMessageBus : IMessageBus
     {
         private Action<string, string> _handler;

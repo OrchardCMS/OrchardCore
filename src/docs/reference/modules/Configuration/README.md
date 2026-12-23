@@ -426,7 +426,7 @@ _optionsUpdateNotifier.RequestUpdate<GoogleOptions>(GoogleDefaults.Authenticatio
 In multi-node environments, the other nodes refresh the options of the tenant as follows:
 
 - With the Distributed Tenants feature (`OrchardCore.Tenants.Distributed`), the same feature that keeps the tenants in sync when they are released or reloaded, each node invalidates all the signal-backed options of the tenant once the document identifiers it may have cached have expired, i.e. after the `Documents:SynchronizationLatency` (1 second by default). This ensures that the options are rebuilt from the committed tenant state.
-- With a distributed `ISignal` implementation, such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md), each node also invalidates the options as soon as it receives the signal.
+- With a distributed `ISignal` implementation, such as the Redis Bus feature from [`OrchardCore.Redis`](../Redis/README.md), each node also invalidates the options as soon as it receives the signal. Use it in addition to the Distributed Tenants feature, not instead of it: a node that receives the signal before its cached document identifiers have expired rebuilds the options from the previous values, and only refreshes them again with the Distributed Tenants feature.
 
 ### `ORCHARD_APP_DATA` Environment Variable
 

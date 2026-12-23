@@ -20,9 +20,10 @@ public class DistributedOptionsSyncTests
     public async Task OptionsUpdated_OnAnotherInstance_RefreshesOptionsAfterSynchronizationLatency()
     {
         var distributedCache = new SharedDistributedCache();
+        var synchronizationLatency = TimeSpan.FromSeconds(3);
 
-        var origin = new Instance(distributedCache, TimeSpan.FromSeconds(3));
-        var other = new Instance(distributedCache, TimeSpan.FromSeconds(3));
+        var origin = new Instance(distributedCache, synchronizationLatency);
+        var other = new Instance(distributedCache, synchronizationLatency);
 
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
@@ -33,18 +34,16 @@ public class DistributedOptionsSyncTests
             var originVersion = origin.Monitor.CurrentValue.Version;
             var otherVersion = other.Monitor.CurrentValue.Version;
 
+            var timestamp = TimeProvider.System.GetTimestamp();
             await origin.ShellOptionsEvents.InvokeUpdatedAsync(TenantName);
-
-            // The document identifiers cached by the other instance may not be expired yet.
-            await Task.Delay(TimeSpan.FromSeconds(2), cts.Token);
-
-            Assert.Equal(otherVersion, other.Monitor.CurrentValue.Version);
 
             while (other.Monitor.CurrentValue.Version == otherVersion)
             {
                 await Task.Delay(100, cts.Token);
             }
 
+            // The options are not refreshed while the other instance may still cache the previous document identifiers.
+            Assert.True(TimeProvider.System.GetElapsedTime(timestamp) >= synchronizationLatency);
             Assert.False(other.TenantContext.Released);
 
             // The instance that updated the options is not refreshed again.
