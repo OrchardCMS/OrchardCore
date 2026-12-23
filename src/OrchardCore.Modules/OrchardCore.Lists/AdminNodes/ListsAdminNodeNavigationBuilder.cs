@@ -96,7 +96,7 @@ public class ListsAdminNodeNavigationBuilder : IAdminNodeNavigationBuilder
             {
                 listTypeMenu.Add(new LocalizedString(ci.DisplayText, ci.DisplayText), itemBuilder =>
                 {
-                    itemBuilder.Id($"{_node.UniqueId}-{ci.ContentItemId}");
+                    itemBuilder.Id($"{_node.UniqueId}_{ci.ContentItemId}");
                     // The menu name is the context that the texts of the items of the menu are translated with. It is not
                     // set here, as the title of a content item is content, which may be the same text as another item.
                     itemBuilder.Action(cim.AdminRouteValues["Action"] as string, cim.AdminRouteValues["Controller"] as string, cim.AdminRouteValues);
