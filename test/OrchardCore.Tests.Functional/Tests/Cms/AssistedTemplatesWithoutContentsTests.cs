@@ -8,8 +8,8 @@ public sealed class AssistedTemplatesWithoutContentsTests : CmsTestBase, IClassF
 {
     public AssistedTemplatesWithoutContentsTests(CmsSetupFixture fixture) : base(fixture) { }
 
-    // The SaaS recipe doesn't enable the Contents feature.
-    protected override string RecipeName => "SaaS";
+    // This recipe enables the features of the SaaS recipe, so not the Contents feature.
+    protected override string RecipeName => "SaasTenant";
 
     [Fact]
     public async Task AssistedTemplates_ContentsDisabled_ListsTemplateSources()
