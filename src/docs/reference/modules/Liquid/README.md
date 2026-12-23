@@ -776,8 +776,8 @@ Renders a shape.
 
 ### `shape_stringify`
 
-Converts a shape to its string representation. Unlike `shape_render`, the result of this filter will
-be encoded if rendered in the output.
+Converts a shape to its string representation, for instance to use it in another filter. The result
+contains the HTML of the shape and isn't encoded if rendered in the output.
 
 Input
 
@@ -788,8 +788,8 @@ Input
 
 Output
 
-```text
-Monday, September 11, 2017 3:29:26 PM
+```html
+<time datetime="2017-09-11 22:29:26Z">Monday, September 11, 2017 3:29:26 PM</time>
 ```
 
 ### `shape_properties`
