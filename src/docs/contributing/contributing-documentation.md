@@ -26,7 +26,7 @@ The documentation has two manuals, for two kinds of readers. Before you write, d
 Both manuals describe the current code, not memory or older docs. Before you write or change a page:
 
 - Take menu paths from the module's `AdminMenu.cs` and button and field labels from its Razor views (the text in `T["..."]`), and copy them exactly, case included.
-- Write a menu path as one bold run with an arrow between the labels, like **Settings → Security → User Login**: never `>`, `->` or italics, and never one bold run per label.
+- Write a menu path as one bold run with an arrow between the labels, like **Settings → Security → User login**: never `>`, `->` or italics, and never one bold run per label.
 - Take permission names from the module's permission provider: the role editor shows each permission's description, so write the description.
 - Take feature names and ids from the module's `Manifest.cs`, as shown in **Tools → Features**.
 - Check defaults, required fields and behavior in the drivers, controllers and settings classes, and on a locally running site when in doubt.
@@ -59,19 +59,19 @@ Every person who signs in has a user account. This page explains how to add and 
 
 | | |
 | --- | --- |
-| **Menu** | **Access Control > Users** |
+| **Menu** | **Access control > Users** |
 | **Permission** | *Manage security settings and all users* |
 | **Feature** | **Users** (`OrchardCore.Users`) |
 
 ## Add a user
 
-1. Open **Access Control > Users** and click **Add User**.
+1. Open **Access control > Users** and click **Add user**.
 2. Type the **User name** and the **Email**.
 3. Click **Save**.
 ```
 
 - Use task headings that start with a verb, such as "Add a user", in sentence case.
-- Write one action per step, and bold the exact labels shown on screen. Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
+- Write one action per step, and bold the exact labels shown on screen, with the casing described in [Writing UI text](writing-ui-text.md). Use **Click** for buttons, **Choose** for lists and menus, **Tick** and **Clear** for checkboxes, and **Type** for text.
 - List the related Technical Manual pages in `technical_manual`, as paths relative to `src/docs/`. A build hook (`.scripts/docs/manuals.py`) adds a "For developers and IT" box to the page, a box linking back to it at the top of each of those Technical Manual pages, and a short line about missing menus under the Menu / Permission / Feature table. Don't write these boxes yourself.
 - Show the main screens, following the [Screenshots](#screenshots) specification.
 - Add the page to the `User Manual` section of the `nav` in `mkdocs.yml`, in the section that matches the job, and use the page title as its nav title.
@@ -98,7 +98,7 @@ Do the following if you're adding docs for a newly developed extension, or if yo
 
 ## Screenshots
 
-User Manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.py` takes them all:
+User Manual pages show the screens they describe. Every screenshot follows the same specification, so they look the same on every page, and `.scripts/docs/screenshots.cs` takes them all:
 
 | | |
 | --- | --- |
@@ -111,8 +111,8 @@ User Manual pages show the screens they describe. Every screenshot follows the s
 To add or retake screenshots:
 
 1. Run a local site set up with the Blog recipe (see [Running the documentation site locally](#running-the-documentation-site-locally) for the docs themselves).
-2. Add the screen to `SHOTS` in `.scripts/docs/screenshots.py`: the image file and the address of the screen.
-3. Run `pip install playwright pillow`, then `python .scripts/docs/screenshots.py --url <site address> --password <admin password>`. Add `--only <name>` to take only the shots whose file contains that name.
+2. Add the screen to `shots` in `.scripts/docs/screenshots.cs`: the image file and the address of the screen.
+3. Run `dotnet run .scripts/docs/screenshots.cs -- --url <site address> --password <admin password>` from the root of the repository. It only needs the .NET SDK. Add `--only <name>` to take only the shots whose file contains that name. The script uses Microsoft Edge: add `--browser chrome` to use Google Chrome, or `--browser chromium` to download and use the Chromium of Playwright.
 4. Add the image to the page with `![Alt text](images/<name>.webp)`, and commit it.
 
 When a change alters a screen that has a screenshot, retake it in the same pull request.

@@ -23,7 +23,7 @@ public sealed class TermEditorTests : CmsTestBase<TermEditorTestsFixture>, IClas
     private static async Task AssertTermEditorActionsAsync(IPage page)
     {
         var actionBar = page.Locator(".action-bar-bottom");
-        await Assertions.Expect(actionBar.GetByRole(AriaRole.Button, new() { Name = "Save Term" })).ToBeVisibleAsync();
+        await Assertions.Expect(actionBar.GetByRole(AriaRole.Button, new() { Name = "Save term" })).ToBeVisibleAsync();
         await Assertions.Expect(actionBar.Locator("a.cancel")).ToBeVisibleAsync();
         await Assertions.Expect(actionBar.Locator("button.publish, button.draft, .btn-danger")).ToHaveCountAsync(0);
     }
@@ -45,7 +45,7 @@ public sealed class TermEditorTests : CmsTestBase<TermEditorTestsFixture>, IClas
         await Assertions.Expect(page.GetByText(DraftWarning)).ToHaveCountAsync(0);
 
         await page.Locator("input[name='TitlePart.Title']").FillAsync("Mars");
-        await page.Locator(".action-bar-bottom").GetByRole(AriaRole.Button, new() { Name = "Save Term" }).ClickAsync();
+        await page.Locator(".action-bar-bottom").GetByRole(AriaRole.Button, new() { Name = "Save term" }).ClickAsync();
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
         // Back in the taxonomy editor, which lists the new term.

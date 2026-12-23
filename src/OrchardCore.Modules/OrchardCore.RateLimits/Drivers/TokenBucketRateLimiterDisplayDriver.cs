@@ -2,6 +2,7 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Entities;
@@ -16,13 +17,19 @@ namespace OrchardCore.RateLimits.Drivers;
 public sealed class TokenBucketRateLimiterDisplayDriver : DisplayDriver<RateLimitLimiter>
 {
     private readonly IRateLimiterSource _source;
+    private readonly RateLimiterSourceOptions _limiterSourceOptions;
     private readonly IStringLocalizer S;
+    private readonly IStringLocalizerFactory _stringLocalizerFactory;
 
     public TokenBucketRateLimiterDisplayDriver(
         [FromKeyedServices(TokenBucketRateLimiterSource.SourceName)] IRateLimiterSource source,
+        IOptions<RateLimiterSourceOptions> limiterSourceOptions,
+        IStringLocalizerFactory stringLocalizerFactory,
         IStringLocalizer<TokenBucketRateLimiterDisplayDriver> stringLocalizer)
     {
         _source = source;
+        _limiterSourceOptions = limiterSourceOptions.Value;
+        _stringLocalizerFactory = stringLocalizerFactory;
         S = stringLocalizer;
     }
 
@@ -42,7 +49,7 @@ public sealed class TokenBucketRateLimiterDisplayDriver : DisplayDriver<RateLimi
             model.ReplenishmentPeriodSeconds = data.ReplenishmentPeriodSeconds;
             model.QueueProcessingOrder = data.QueueProcessingOrder;
             model.QueueProcessingOrders = GetQueueProcessingOrders();
-        }).Location(l => l.Zone("Content", "5").Card(S["Limits"], "10"));
+        }).Location(l => l.Zone("Content", "5").Card(RateLimitsLocalizationSources.Limits, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(RateLimitLimiter limiter, UpdateEditorContext context)
@@ -97,7 +104,7 @@ public sealed class TokenBucketRateLimiterDisplayDriver : DisplayDriver<RateLimi
             Initialize<RateLimiterSourceViewModel>("TokenBucketRateLimiter_SummaryAdmin", model =>
             {
                 model.Name = _source.Name;
-                model.DisplayName = _source.DisplayName.Value;
+                model.DisplayName = _limiterSourceOptions.GetDisplayName(_stringLocalizerFactory, _source.Name);
                 model.Description = _source.Describe(limiter);
             }).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Content:5"));
     }

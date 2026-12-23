@@ -15,7 +15,7 @@ public sealed class AdminMenu : AdminNavigationProvider
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
         builder
-            .Add(S["Access Control"], accessControl => accessControl
+            .Add(S["Access control"], accessControl => accessControl
                 .Add(S["Roles"], S["Roles"].PrefixPosition(), roles => roles
                     .AddClass("roles")
                     .Id("roles")

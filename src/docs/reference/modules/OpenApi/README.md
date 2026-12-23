@@ -39,14 +39,15 @@ If the silent request can't complete because interaction is required — the adm
 
 Run the **OpenAPI Documentation — Bearer/PKCE** recipe (Tools → Recipes). It:
 
-- enables the **OpenApi**, **OpenID Authorization Server**, **OpenID Token Validation**, and **OpenID Management** features;
+- enables the **OpenApi**, **OpenID Authorization server**, **OpenID Token validation**, and **OpenID Management** features;
 - turns on the authorization-code flow with **PKCE required** and enables local (same-tenant) token validation for the `"Api"` scheme;
 - registers a **public** (secret-less) OpenID application with client ID `openapi`, whose redirect URI points at the module's silent-renew page (`/OrchardCore.OpenApi/openapi-oidc-silent.html`).
 
 Before running it, adjust two things to your environment:
 
-1. Replace the `https://localhost:5001` host in `RedirectUris`/`PostLogoutRedirectUris` with your tenant's real origin. The redirect URI path must match exactly, including any tenant URL prefix.
-2. Make sure the users who will use "Try it out" have **roles granting the relevant API permissions** — the `roles` scope carries them into the access token, and the API's permission checks evaluate them.
+1. Replace the `https://localhost:5001` host in `RedirectUris`/`PostLogoutRedirectUris` of the `openapi` application with your tenant's real origin. Keep the path `/OrchardCore.OpenApi/openapi-oidc-silent.html`: the redirect URI must match exactly, including any tenant URL prefix.
+2. If the recipe doesn't run on the `Default` tenant, replace `Default` in the `OpenIdValidationSettings` step with the name of your tenant. The token validation needs exactly one of `Tenant` or `Authority`: with neither, the `"Api"` scheme isn't registered and every bearer call returns `401`.
+3. Make sure the users who will use "Try it out" have **roles granting the relevant API permissions** — the `roles` scope carries them into the access token, and the API's permission checks evaluate them.
 
 > **Note:** Client Credentials and Password grant are intentionally not supported by these JavaScript-based documentation UIs — both require a client secret to be embedded in browser-delivered code, which cannot be kept confidential. Authorization code + PKCE with a public client is the recommended flow for browser-based clients per the OAuth 2.0 Security Best Current Practice.
 
@@ -74,7 +75,7 @@ yarn build   # refreshes the bundled JS against the regenerated TypeScript clien
 
 It boots the CMS in-process on an ephemeral port, provisions the Default tenant via `OrchardCore.AutoSetup` with the `OpenApiGenerationSetup` recipe (the same feature set as the `OpenApiGeneration` recipe), captures `swagger.json`, and shells out to the NSwag CLI (the same prerequisite as the manual path below). Generation is deterministic: operations are sorted by route path + HTTP verb, so regenerating without API changes produces byte-identical clients.
 
-The manual procedure below remains useful when you want to regenerate against a real running dev server or inspect `swagger.json` interactively.
+The manual procedure below remains useful when you want to regenerate against a real running dev server or inspect `swagger.json` interactively. On a running site, the **OpenApi Generation** recipe (Tools → Recipes) turns on every feature exposing API endpoints and replaces the OpenApi settings so that anonymous visitors can read `swagger.json`, as NSwag needs. Run it on development sites only.
 
 ### Prerequisites
 
@@ -362,7 +363,7 @@ The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines fo
 
 ### `401 Unauthorized` on "Try it out" Requests
 
-- **Run the OpenApiPkce recipe**: The most common cause is that the silent-auth client is not provisioned, or the **OpenID Token Validation** feature is disabled — without it the API cannot validate Bearer tokens. The recipe sets up both; see [API Authentication](#api-authentication).
+- **Run the OpenApiPkce recipe**: The most common cause is that the silent-auth client is not provisioned, or the **OpenID Token validation** feature is disabled — without it the API cannot validate Bearer tokens. The recipe sets up both; see [API Authentication](#api-authentication).
 - **Redirect URI mismatch**: The registered redirect URI must exactly match your tenant's origin plus `/OrchardCore.OpenApi/openapi-oidc-silent.html` (including any tenant URL prefix). A mismatch makes the silent sign-in fail — check the browser console for `[openapi-ui]` errors.
 - **Missing roles**: A token is acquired but the endpoint returns `401`/`403` — verify the signed-in user has roles granting the API permissions being exercised; the `roles` scope carries them into the token.
 - **Stale token after re-setup**: If the site was set up again while a documentation tab stayed open, the first rejected request triggers one automatic silent re-sign-in and retry; at worst, reload the page.
@@ -386,3 +387,10 @@ The `SeverityLevel` enum (`@bloom/services/notifications/interfaces`) defines fo
 - Run `yarn build` to rebuild all assets.
 - Check for type mismatches in your components.
 - Verify imports use the correct path to `OpenApiClient.ts`.
+
+## Video
+
+This video documents your APIs with Swagger, ReDoc and Scalar.
+
+<!-- video:openapi-docs -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Lg82OCVQEfA" title="OpenAPI: Document Your APIs With Swagger, ReDoc and Scalar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,12 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.Localization;
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.Modules.FileProviders;
+using OrchardCore.Seo.ViewModels;
 using OrchardCore.Settings;
 
 namespace OrchardCore.Seo.Drivers;
@@ -15,11 +12,7 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
 {
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
-    private readonly IStaticFileProvider _staticFileProvider;
-    private readonly INotifier _notifier;
-
-    internal readonly IHtmlLocalizer H;
-    internal readonly IStringLocalizer S;
+    private readonly IRobotsFileService _robotsFileService;
 
     protected override string SettingsGroupId
         => SeoConstants.RobotsSettingsGroupId;
@@ -27,18 +20,11 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
     public RobotsSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IStaticFileProvider staticFileProvider,
-        INotifier notifier,
-        IHtmlLocalizer<RobotsSettingsDisplayDriver> htmlLocalizer,
-        IStringLocalizer<RobotsSettingsDisplayDriver> stringLocalizer)
+        IRobotsFileService robotsFileService)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
-        _staticFileProvider = staticFileProvider;
-        _notifier = notifier;
-
-        H = htmlLocalizer;
-        S = stringLocalizer;
+        _robotsFileService = robotsFileService;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, RobotsSettings settings, BuildEditorContext context)
@@ -50,20 +36,22 @@ public sealed class RobotsSettingsDisplayDriver : SiteDisplayDriver<RobotsSettin
             return null;
         }
 
-        return Initialize<RobotsSettings>("RobotsSettings_Edit", async model =>
-        {
-            var fileInfo = _staticFileProvider.GetFileInfo(SeoConstants.RobotsFileName);
-
-            if (fileInfo.Exists)
+        return Combine(
+            Initialize<RobotsSettings>("RobotsSettings_Edit", model =>
             {
-                await _notifier.WarningAsync(H["A physical {0} file is found for the current site. Until removed, the settings below will have no effect.", SeoConstants.RobotsFileName]);
-            }
+                model.AllowAllAgents = settings.AllowAllAgents;
+                model.DisallowAdmin = settings.DisallowAdmin;
+                model.AdditionalRules = settings.AdditionalRules;
+            }).Location(l => l.Zone("Content", "5").Card(SeoLocalizationSources.Rules, "10"))
+            .OnGroup(SettingsGroupId),
+            Initialize<RobotsFilePreviewViewModel>("RobotsFilePreview_Edit", async model =>
+            {
+                var robotsFile = await _robotsFileService.GetAsync();
 
-            model.AllowAllAgents = settings.AllowAllAgents;
-            model.DisallowAdmin = settings.DisallowAdmin;
-            model.AdditionalRules = settings.AdditionalRules;
-        }).Location(l => l.Zone("Content", "5").Card(S["Rules"], "10"))
-        .OnGroup(SettingsGroupId);
+                model.IsStaticFile = robotsFile.IsStaticFile;
+                model.Content = await robotsFile.ReadContentAsync(_httpContextAccessor.HttpContext?.RequestAborted ?? default);
+            }).Location(l => l.Zone("Content", "10").Card(SeoLocalizationSources.Preview, "100"))
+            .OnGroup(SettingsGroupId));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ISite site, RobotsSettings settings, UpdateEditorContext context)

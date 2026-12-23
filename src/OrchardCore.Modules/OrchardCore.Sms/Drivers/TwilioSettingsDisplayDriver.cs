@@ -64,7 +64,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
             model.PhoneNumber = settings.PhoneNumber;
             model.AccountSID = settings.AccountSID;
             model.AuthToken = SecretInputViewModel.Create(settings.AuthToken, settings.AuthTokenSecretName);
-        }).Location(l => l.Zone("Content", "5").Tab(S["Twilio"]).Card(S["Twilio provider"], "10"))
+        }).Location(l => l.Zone("Content", "5").Tab(SmsLocalizationSources.Twilio).Card(SmsLocalizationSources.TwilioProvider, "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, SmsPermissions.ManageSmsSettings), this)
         .OnGroup(SettingsGroupId);
     }
@@ -88,7 +88,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
         {
             if (hasChanges && smsSettings.DefaultProviderName == TwilioSmsProvider.TechnicalName)
             {
-                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disable and will remain disabled until you designate a new default provider."]);
+                await _notifier.WarningAsync(H["You have successfully disabled the default SMS provider. The SMS service is now disabled and will remain disabled until you designate a new default provider."]);
 
                 smsSettings.DefaultProviderName = null;
 
@@ -129,7 +129,7 @@ public sealed class TwilioSettingsDisplayDriver : SiteDisplayDriver<TwilioSettin
             {
                 if (string.IsNullOrEmpty(authToken.ProtectedValue) && string.IsNullOrEmpty(authToken.SecretName))
                 {
-                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["Auth Token required a value."]);
+                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.AuthToken), S["The auth token requires a value."]);
                 }
                 else
                 {

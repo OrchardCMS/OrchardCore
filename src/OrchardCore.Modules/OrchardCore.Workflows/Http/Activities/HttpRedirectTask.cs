@@ -29,7 +29,7 @@ public class HttpRedirectTask : TaskActivity<HttpRedirectTask>, IActivityDescrip
         _expressionEvaluator = expressionEvaluator;
     }
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectTask>("Http Redirect Task");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<HttpRedirectTask>("HTTP Redirect Task");
 
     public static LocalizationSource CategoryName => ActivityCategoryLocalizationSources.Http;
 

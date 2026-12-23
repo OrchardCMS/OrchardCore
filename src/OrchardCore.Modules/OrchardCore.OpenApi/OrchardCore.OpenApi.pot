@@ -11,13 +11,15 @@ msgctxt "OrchardCore.OpenApi.AdminMenu"
 msgid "OpenApi"
 msgstr ""
 
-#: Drivers/OpenApiSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenApi.Drivers.OpenApiSettingsDisplayDriver"
+#. Card name.
+#: OpenApiLocalizationSources.cs
+msgctxt "OrchardCore.OpenApi.OpenApiLocalizationSources"
 msgid "Documentation UIs"
 msgstr ""
 
-#: Drivers/OpenApiSettingsDisplayDriver.cs
-msgctxt "OrchardCore.OpenApi.Drivers.OpenApiSettingsDisplayDriver"
+#. Card name.
+#: OpenApiLocalizationSources.cs
+msgctxt "OrchardCore.OpenApi.OpenApiLocalizationSources"
 msgid "Schema access"
 msgstr ""
 
@@ -33,7 +35,7 @@ msgstr ""
 
 #: Views/OpenApiSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenApi.Views.OpenApiSettings.Edit"
-msgid "Enable or disable API documentation UIs via the Features page."
+msgid "Enable or disable API documentation UIs via the 'Features' page."
 msgstr ""
 
 #: Views/OpenApiSettings.Edit.cshtml

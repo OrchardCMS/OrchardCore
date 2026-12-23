@@ -35,7 +35,7 @@ public sealed class AuthenticatorAppLoginSettingsDisplayDriver : SiteDisplayDriv
         {
             model.UseEmailAsAuthenticatorDisplayName = settings.UseEmailAsAuthenticatorDisplayName;
             model.TokenLength = settings.TokenLength;
-        }).Location(l => l.Zone("Content", "12").Tab("Two-Factor Authentication").Card(S["Authenticator app"], "40"))
+        }).Location(l => l.Zone("Content", "12").Tab(UsersLocalizationSources.TwoFactorAuthentication).Card(UsersLocalizationSources.AuthenticatorApp, "40"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, UsersPermissions.ManageUsers), this)
         .OnGroup(SettingsGroupId);
     }

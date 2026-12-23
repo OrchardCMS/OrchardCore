@@ -38,10 +38,6 @@ internal static class MediaFileStorePathHelper
     }
 
     /// <summary>
-    /// Resolves and sanitizes a media path, collapsing any path-traversal segments (e.g. <c>..</c>)
-    /// against the actual file store so that the returned path can be safely used in authorization checks.
-    /// </summary>
-    /// <summary>
     /// Resolves a media path, reusing the result if the same path was already resolved during this request.
     /// </summary>
     public static async Task<string> ResolveAuthorizedPathAsync(
@@ -70,13 +66,29 @@ internal static class MediaFileStorePathHelper
         return resolved;
     }
 
+    /// <summary>
+    /// Resolves and sanitizes a media path, collapsing any path-traversal segments (e.g. <c>..</c>)
+    /// against the actual file store so that the returned path can be safely used in authorization checks.
+    /// </summary>
+    /// <remarks>
+    /// The path is never unescaped: it must be the literal path that the file store operation uses, so that the
+    /// authorized path and the path that is read or written are the same. A percent sequence such as <c>%2e%2e</c>
+    /// is part of a file or folder name. A path without a relative, empty or aliased segment is only normalized,
+    /// without calling the file store.
+    /// </remarks>
     public static async Task<string> ResolveAuthorizedPathAsync(this IMediaFileStore fileStore, string path)
     {
-        path = fileStore.NormalizePath(Uri.UnescapeDataString(path));
+        path = fileStore.NormalizePath(path);
 
         if (string.IsNullOrEmpty(path))
         {
             return string.Empty;
+        }
+
+        // Resolving a path costs up to a few calls to the file store, which are remote calls on a cloud storage.
+        if (!RequiresResolution(path))
+        {
+            return path;
         }
 
         var file = await fileStore.GetFileInfoAsync(path);
@@ -105,6 +117,25 @@ internal static class MediaFileStorePathHelper
     /// the more conservative outcome.
     /// </remarks>
     private const int MaxProbedAncestors = 16;
+
+    /// <summary>
+    /// Checks whether a normalized path has a segment that a file store may not resolve to its literal value: an empty
+    /// segment, <c>.</c> or <c>..</c>, or a segment ending with a dot or a white space, which Windows trims.
+    /// </summary>
+    private static bool RequiresResolution(string path)
+    {
+        foreach (var segment in path.Split('/'))
+        {
+            if (string.IsNullOrWhiteSpace(segment) ||
+                segment.EndsWith('.') ||
+                char.IsWhiteSpace(segment[^1]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static async Task<string> ResolveNonExistingPathAsync(IMediaFileStore fileStore, string path)
     {

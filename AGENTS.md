@@ -184,9 +184,9 @@ Every video of Orchard Core (documentation, pull requests, walkthroughs) follows
 
 Every screenshot in the docs follows one specification, so they look the same on every page:
 
-- **Taken by the script.** Add the screen to `SHOTS` in `.scripts/docs/screenshots.py` and run it against a local site; never take or edit a screenshot by hand.
+- **Taken by the script.** Add the screen to `shots` in `.scripts/docs/screenshots.cs` and run it against a local site with `dotnet run .scripts/docs/screenshots.cs -- --url <site address> --password <admin password>`; never take or edit a screenshot by hand.
 - **Window:** 1280x800 at a device scale of 1, the whole browser window with the admin menu, light mode with the Gray admin scheme, `en-US`. A long editor or form may capture the whole page, cut at 1600 pixels.
-- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `SHOTS` describe. No personal data, real credentials or secrets on screen.
+- **Site:** set up with the Blog recipe, with **Display titles in top bar** checked and the **Menu** actions layout in **Settings → Admin**, signed in as `admin`, with the features the page describes turned on and sample data so lists aren't empty. A guide that sets up a site of its own (another recipe, several steps) is taken in a tenant, or on a second site with `--site`, as the comments of its shots in `shots` describe. No personal data, real credentials or secrets on screen.
 - **State:** the admin menu as on a fresh visit (the script clears the menu the admin theme remembers), nothing focused or hovered, no open dropdown unless the page is about it.
 - **File:** WebP at quality 82, under 150 KB, named in lowercase kebab case after the screen (`create-tenant.webp`), in the `images` folder next to the page that shows it.
 - **On the page:** right after the paragraph that introduces the screen, at most one per task, with alt text that says which screen it is and what it shows. No arrows, highlights, crops or annotations.
@@ -262,6 +262,23 @@ For detailed patterns including Content Parts, Content Part Drivers, Content Fie
 - Local variables: `camelCase`
 - Constants: `PascalCase`
 
+### UI Text Casing
+
+Every localized string (`S["..."]`, `T["..."]`, `H["..."]`, `LocalizationSource.Create(...)`, Razor views, Liquid templates) follows one of two casings, chosen by where the text is displayed. The full standard is the docs page `src/docs/contributing/writing-ui-text.md`.
+
+| Casing | Use it for |
+|---|---|
+| **Title Case** (first and last word and every other word capitalized, except *a, an, the, and, but, or, nor, as, at, by, for, from, in, of, on, to, with, vs*) | Names of workflow activities and events, the only strings left in Title Case |
+| **Sentence case** (only the first word, proper nouns, product names and acronyms capitalized) | Admin menu items, breadcrumb items, page titles and headings (including modal and dialog titles), buttons, links and dropdown actions, field, checkbox and radio labels, select options, tab names and card titles, table column headers, tooltips, placeholders, hints, descriptions, messages, validation errors and permission descriptions |
+
+- Keep the casing of acronyms and product names in both casings: `URL`, `API`, `HTML`, `JSON`, `ID`, `SQL`, `OpenID Connect`, `JavaScript`, `Elasticsearch`. Write "API key" and "Client ID", never "Api key" or "Client Id".
+- When a text names another part of the screen (a menu, tab, button, page, card, field, option, outcome or feature), write its exact on-screen text in single quotes, as `Display 'New' menu` or `Enable it on the 'Workflow' tab`, so a word like *New* isn't read as ordinary text. Quote only a name that appears on screen; a generic noun stays lowercase and unquoted (`the admin menu`, `the display name can't be empty`), and capitalizing it mid-sentence is wrong.
+- A whole sentence (hint, description, message) is always in sentence case and ends with a period. Labels, buttons, menu items and titles don't end with a period.
+- A menu item, its breadcrumb and the title of the page it opens use the same words.
+- Write "and", never an ampersand: `Save and configure`, not `Save & Configure` or `Save &amp; configure`. A product or proper name that contains one (`Q&A`) is the only exception.
+- Leave placeholders (`{0}`) and HTML in place.
+- Quote labels in the docs exactly as they appear on screen, e.g. **Add widget**, never "Add Widget". When you change the casing of a string, update the docs, tests and Playwright selectors that quote it, and regenerate the `.pot` files.
+
 ### Configuration Sections
 
 - Name configuration sections without the redundant `OrchardCore_` prefix, and group them by service with a nested section per provider, e.g. `_shellConfiguration.GetSection("Email:Smtp")` for the `OrchardCore:Email:Smtp` section, next to `OrchardCore:Email:Azure`.
@@ -315,7 +332,7 @@ The documentation site has two manuals, and both must stay accurate as the code 
 - **Don't move or rename existing pages.** Their URLs are public; add a `redirect_maps` entry in `mkdocs.yml` when a move can't be avoided.
 - Describe the current behavior, without "new", "now" or version wording; changes between versions go in the release notes.
 - **Changing the docs theme** (`src/docs/theme/`, `src/docs/assets/`)? Take colors and radii from the tokens in `assets/css/theme.css`, and follow the design rules in the `orchardcore-docs-writer` skill: no thick colored borders for emphasis, no emoji, icons or ALL-CAPS labels on every item, no hover effects that move the layout.
-- **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.py`, never by hand.
+- **Screenshots** follow the specification in [Screenshots](#screenshots): taken by `.scripts/docs/screenshots.cs`, never by hand.
 - Build the docs before pushing (`pip install -r src/docs/requirements.txt`, then `python -m mkdocs build`) and fix every warning: broken links and anchors are reported there.
 
 ### Translation Templates
@@ -329,6 +346,7 @@ dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true
 - Build the whole solution, not a single project: moving a string between projects changes the templates of both.
 - Regenerate after merging the base branch too, since strings merged from either side can leave a template out of date.
 - The `Localization` CI job runs the same build in Release and fails when a `.pot` file changes, so run it before pushing.
+- When a change adds, renames or removes a content type, a content field or an admin menu item that a setup recipe creates, or another data string a fresh site lists in Data Localization, regenerate the `<Project>.DataTranslations.pot` templates of the default translations of data strings, each in the module or theme whose recipes or migrations create them: run `dotnet test test/OrchardCore.Tests/OrchardCore.Tests.csproj --filter-method "*.Templates_SetupRecipes_ListTheirDataStrings"` with `ORCHARDCORE_UPDATE_DATA_TRANSLATIONS=true`, and commit the templates. Add the strings that the migrations or the content parts of a module create to `s_moduleStrings` in the test. The same test fails in CI when a template is out of date.
 
 ## Database Patterns
 
@@ -555,13 +573,14 @@ public sealed class AdminMenu : AdminNavigationProvider
 ## Pull Request Guidelines
 
 1. Follow existing code style and conventions
-2. Include unit tests for new functionality
-3. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
-4. Run asset build if modifying CSS/JS: `yarn build`
-5. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
-6. Ensure all tests pass: `dotnet test`
-7. Link related GitHub issues using `Fixes #IssueId`
-8. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
+2. Write UI text in the casing of the place it is displayed (see [UI Text Casing](#ui-text-casing))
+3. Include unit tests for new functionality
+4. Update the canonical documentation page when adding or changing user-facing features, public APIs, configuration, stereotypes, or extension points, and keep the docs aligned with the shipped code and behavior: the User Manual for admin screens, menus, labels, settings, permissions and features, and the Technical Manual for configuration, APIs and extension points (see [User Manual and Technical Manual](#user-manual-and-technical-manual))
+5. Run asset build if modifying CSS/JS: `yarn build`
+6. Regenerate the translation templates if localized strings changed: `dotnet build OrchardCore.slnx -p:UpdateLocalizationCatalogs=true` (see [Translation Templates](#translation-templates))
+7. Ensure all tests pass: `dotnet test`
+8. Link related GitHub issues using `Fixes #IssueId`
+9. Add release notes for significant changes in `src/docs/releases/`, but do not rely on release notes as the only documentation for a feature; release notes describe what changed, while the canonical docs describe the current behavior without transitional or versioned wording
 
 ## Useful Commands
 

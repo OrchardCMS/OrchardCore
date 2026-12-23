@@ -7,8 +7,8 @@
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Security" asp-fragment="two-factor">@T["Security"]</a></li>
-        <li class="breadcrumb-item"><a asp-action="Index" asp-controller="AuthenticatorApp">@T["Configure Authenticator App"]</a></li>
-        <li class="breadcrumb-item active" aria-current="page">@RenderTitleSegments(T["Reset Authenticator App"])</li>
+        <li class="breadcrumb-item"><a asp-action="Index" asp-controller="AuthenticatorApp">@T["Configure authenticator app"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@RenderTitleSegments(T["Reset authenticator app"])</li>
     </ol>
 </nav>
 
@@ -21,7 +21,7 @@
 else
 {
     <div class="alert alert-warning" role="alert">
-        <p><strong>@T["If you reset your authenticator key your authenticator app will not work until you reconfigure it."]</strong></p>
+        <p><strong>@T["If you reset your authenticator key, your authenticator app will not work until you reconfigure it."]</strong></p>
         @if (Model.WillDisableTwoFactor)
         {
             <p>@T["This process disables the two-factor authentication for your account."]</p>

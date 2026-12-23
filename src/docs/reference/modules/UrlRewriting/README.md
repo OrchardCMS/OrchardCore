@@ -2,7 +2,7 @@
 
 The URL Rewriting feature allows you to configure URL rewrites and redirects for incoming HTTP requests, significantly improving your site's SEO and user experience. This feature enables you to control how URLs are presented to both users and search engines.
 
-Once enabled, you can manage your rewrite rules by navigating to **Tools → URL Rewriting**. The order of these rules is crucial, as they are processed sequentially based on their position. The first listed rule is evaluated first for matches. To facilitate this, the UI provides a drag-and-drop feature for easy sorting of the rules.
+Once enabled, you can manage your rewrite rules by navigating to **Tools → URL rewriting**. The order of these rules is crucial, as they are processed sequentially based on their position. The first listed rule is evaluated first for matches. To facilitate this, the UI provides a drag-and-drop feature for easy sorting of the rules.
 
 ## Available Rule Sources
 
@@ -13,7 +13,27 @@ Once enabled, you can manage your rewrite rules by navigating to **Tools → URL
 
 ## Creating Additional Rule Sources
 
-To add a new rule source, implement the `IUrlRewriteRuleSource` interface. This implementation will allow you to register a new rule source and provide a mechanism to configure these rules.
+To add a new rule source, implement the `IUrlRewriteRuleSource` interface. It configures the rewrite options from the rules, and declares the static `DisplayName` and `Description` of the source. They are `LocalizationSource` values, translated when they are shown, so the sources can be listed without creating them:
+
+```csharp
+public sealed class CustomRuleSource : IUrlRewriteRuleSource
+{
+    public const string SourceName = "Custom";
+
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<CustomRuleSource>("Custom");
+
+    public static LocalizationSource Description { get; } = LocalizationSource.Create<CustomRuleSource>("A custom rule");
+
+    public string TechnicalName => SourceName;
+
+    public void Configure(RewriteOptions options, RewriteRule rule)
+    {
+        // ...
+    }
+}
+```
+
+The rule source is a singleton, so it doesn't depend on the culture of the request. C# doesn't accept an interface with static abstract members as a type argument, so resolve a registered source with `serviceProvider.GetKeyedRewriteRuleSource(name)`, not `GetKeyedService<IUrlRewriteRuleSource>(name)`.
 
 After implementing your rule source, register it in the service collection using the following method:
 
@@ -72,7 +92,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Redirect Rule Properties
 
-- **Id**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
+- **ID**: A unique identifier for the redirect rule. If the specified ID matches an existing rule, that rule will be updated with the provided properties. To create a new rule, leave the ID property empty or specify a unique value that does not match any existing rule.
 - **Name**: A descriptive name for the rule (e.g., "Redirect about-us to about").
 - **Pattern**: The URL pattern to match (e.g., `^/about-us$` for an exact match).
 - **SubstitutionPattern**: The target URL to which the redirect will occur (e.g., `/about`).
@@ -88,7 +108,7 @@ The `UrlRewriting` step allows you to create or update URL rewrite rules easily.
 
 ### Rewrite Rule Properties
 
-- **Id**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
+- **ID**: A unique identifier for the rewrite rule. If the specified ID matches an existing rule, that rule will be updated. To create a new rule, leave the ID empty.
 - **Name**: A descriptive name for the rule (e.g., "Serve media URLs from img").
 - **Pattern**: The URL pattern to match (e.g., `^/img/(.*)$` matches any URL starting with `/img/`).
 - **SubstitutionPattern**: The target URL for the rewrite (e.g., `/media/$1`, where `$1` captures the matched portion of the original URL).

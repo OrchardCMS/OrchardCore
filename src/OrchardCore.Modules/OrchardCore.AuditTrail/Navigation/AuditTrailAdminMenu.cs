@@ -35,7 +35,7 @@ public sealed class AuditTrailAdminMenu : AdminNavigationProvider
     {
         builder
             .Add(S["Tools"], tools => tools
-                .Add(S["Audit Trail"], S["Audit Trail"].PrefixPosition(), configuration => configuration
+                .Add(S["Audit trail"], S["Audit trail"].PrefixPosition(), configuration => configuration
                     .AddClass("audittrail")
                     .Id("audittrail")
                     .Action(nameof(AdminController.Index), "Admin", s_routeValues)
@@ -44,7 +44,7 @@ public sealed class AuditTrailAdminMenu : AdminNavigationProvider
                 )
             )
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
-                .Add(S["Audit Trail"], S["Audit Trail"].PrefixPosition(), auditTrail => auditTrail
+                .Add(S["Audit trail"], S["Audit trail"].PrefixPosition(), auditTrail => auditTrail
                     .AddClass("audittrail")
                     .Id("audittrailSettings")
                     .Action("Index", "Admin", s_settingsRouteValues)

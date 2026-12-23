@@ -12,7 +12,7 @@ A **taxonomy** is a list of words used to classify content: *Categories* (*News*
 
 | | |
 | --- | --- |
-| **Menu** | **Content → Content Items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy Filters** |
+| **Menu** | **Content → Content Items** (taxonomies are content items of the **Taxonomy** type), **Settings → Taxonomy filters** |
 | **Permission** | *Manage taxonomies* (add, edit, delete terms; settings) and the usual content permissions on the **Taxonomy** type |
 | **Feature** | **Taxonomies** (`OrchardCore.Taxonomies`), **Taxonomies Contents List Filters** (`OrchardCore.Taxonomies.ContentsAdminList`) |
 
@@ -22,7 +22,7 @@ A site set up with the **Blog** recipe already has two taxonomies, **Tags** and 
 
 Each term is a small content item. Before you create a taxonomy, you need a content type for its terms (the Blog recipe has **Tag** and **Category**).
 
-1. Open **Design → Content Definition → Content Types** and click **Create new type**, for example *Region*.
+1. Open **Design → Content definition → Content types** and click **Create new type**, for example *Region*.
 2. Add the **Title** part, and the **Autoroute** part if each term should have its own page on the site.
 3. On the type, untick **Creatable** and **Listable**: terms are created only inside their taxonomy.
 4. Click **Save**.
@@ -33,7 +33,7 @@ To give each term a page, open the **Autoroute** part settings on the term type 
 
 1. Open **Content → Content Items**, click **New** (or the create button) and choose **Taxonomy**.
 2. Type the **Title**, for example *Regions*.
-3. Pick the **Term Content Type**, for example **Region**. This field is required. Only content types without a stereotype are offered.
+3. Pick the **Term content type**, for example **Region**. This field is required. Only content types without a stereotype are offered.
 4. Tick **Route contained items** if the terms should have their own pages (the term type also needs **Autoroute**).
 5. Click **Publish**.
 
@@ -48,7 +48,7 @@ The taxonomy also has an **Alias** and a **Permalink**, both generated from the 
 
 1. Open the taxonomy's editor (**Content → Content Items**, then **Edit** on the taxonomy).
 2. Click **Add ...** (for example **Add Region**) above the list of terms.
-3. Fill in the term's editor (**New ...**), at least its **Title**, and click **Save Term**.
+3. Fill in the term's editor (**New ...**), at least its **Title**, and click **Save term**.
 4. You are back in the taxonomy editor. Click **Publish** on the taxonomy to make the new terms live.
 
 To add a child term, click **Add** on the row of the parent term instead.
@@ -60,16 +60,16 @@ To add a child term, click **Add** on the row of the parent term instead.
 
 Each term row has three buttons:
 
-- **Edit** opens the term's editor, where **Save Term** saves your changes in the taxonomy.
+- **Edit** opens the term's editor, where **Save term** saves your changes in the taxonomy.
 - **Add** adds a child term under it.
 - **Delete** removes the term and its child terms, after you confirm.
 
-To reorder terms or change their parent, drag a term up, down, or to the right under another term in the tree. Then click **Publish** (or **Save Draft**) on the taxonomy. If you leave the page without saving, the screen warns you that you reordered the taxonomy.
+To reorder terms or change their parent, drag a term up, down, or to the right under another term in the tree. Then click **Publish** (or **Save draft**) on the taxonomy. If you leave the page without saving, the screen warns you that you reordered the taxonomy.
 
 ## Add a Taxonomy field to a content type
 
-1. Open **Design → Content Definition → Content Types** and click **Edit** on the type, for example **Article**.
-2. Click **Add Field**, type a **Display Name** (for example *Region*), pick **Taxonomy Field** and click **Save & Configure**.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type, for example **Article**.
+2. Click **Add field**, type a **Display name** (for example *Region*), pick **Taxonomy Field** and click **Save and configure**.
 3. Fill in the settings below and click **Save**.
 
 | Setting | What it does |
@@ -103,7 +103,7 @@ When the taxonomy has **Route contained items** ticked and the term type has an 
 
 With the **Taxonomies Contents List Filters** feature on, you can filter **Content → Content Items** by term.
 
-1. Open **Settings → Taxonomy Filters**.
+1. Open **Settings → Taxonomy filters**.
 2. Under **Taxonomies**, tick the taxonomies to offer as filters, for example **Tags** and **Categories**.
 3. Click **Save**.
 

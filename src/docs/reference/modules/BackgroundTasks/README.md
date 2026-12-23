@@ -4,7 +4,7 @@ This module provides tools to manage background tasks. This includes an admin UI
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xgHO128P1bU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-After enabling the feature, you'll be able to manage background tasks under Tools → Background Tasks. This includes the following:
+After enabling the feature, you'll be able to manage background tasks under Tools → Background tasks. This includes the following:
 
 - Enable or disable a task.
 - Change the schedule of the task, i.e. how frequently it runs, with [cron expressions](https://en.wikipedia.org/wiki/Cron#Cron_expression). A schedule that is not a valid cron expression is rejected.
@@ -18,7 +18,7 @@ Each task of the list shows badges next to its title telling whether it is runni
 
 The next run of a task is shown as **due** when its scheduled time passed and the background service didn't start it yet, and as **never** when its schedule never occurs, like `0 0 31 2 *` on February 31, or is not a valid cron expression. Such a schedule only prevents this task from running on schedule, it can still be run on demand and the other tasks are not affected.
 
-The title of a task is the `Title` of its `[BackgroundTask]` attribute. A task that doesn't define one is shown with a title built from the name of its type, for instance **Chunk File Upload** for `ChunkFileUploadBackgroundTask`.
+The title of a task is the static `Title` its class declares, translated in the culture of the user, see [Declaring the Title of a Task](#declaring-the-title-of-a-task).
 
 Clicking the title of a task, or the **Details** item of its **Actions** menu, opens a page with:
 
@@ -32,6 +32,28 @@ The list and the details page stay up to date while they are visible: they check
 
 !!! note
     The execution state is kept in memory by the background service of each server, it is not stored in the database. It reflects the runs of the server handling the request since the application started, so it is reset when the application restarts, and in a web farm each server shows the runs it executed itself, so these pages [require session affinity](#running-in-a-web-farm).
+
+## Declaring the Title of a Task
+
+Declare the title shown in the admin as the static `Title` member of `IBackgroundTask`, a `LocalizationSource` whose context is the class of the task:
+
+```csharp
+[BackgroundTask(Schedule = "0 0 * * *", Description = "Deletes the expired reports.")]
+public sealed class ReportCleanupBackgroundTask : IBackgroundTask
+{
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ReportCleanupBackgroundTask>("Report cleanup");
+
+    public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
+    {
+        // ...
+        return Task.CompletedTask;
+    }
+}
+```
+
+The title is extracted to the [translation template](../Localize/README.md) of the project, and translated each time it is displayed.
+
+The member is optional. A task that doesn't declare it is shown with the `Title` of its `[BackgroundTask]` attribute, which is not translated, or else with a title built from the name of its type, for instance **Report Cleanup** for `ReportCleanupBackgroundTask`.
 
 ## Running a Task on Demand
 
@@ -125,6 +147,21 @@ public sealed class MyService
 
 The name of a task is the full name of its type, as returned by the `GetTaskName()` extension method of `IBackgroundTask`.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Rx11bdawew0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows, schedules and runs background tasks.
+
+<!-- video:background-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/u5KFn7BaXKk" title="Background Tasks: See, Schedule and Run Them" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video writes a background task, with its schedule, locks and monitoring.
+
+<!-- video:background-tasks-developer -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Qht_XWdKHLc" title="Write a Background Task: Schedules, Locks and Monitoring" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video uses Redis for the distributed cache, locks, message bus and data protection.
+
+<!-- video:redis -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/sKssHcovFW8" title="Redis: Distributed Cache, Locks, Bus and Data Protection" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

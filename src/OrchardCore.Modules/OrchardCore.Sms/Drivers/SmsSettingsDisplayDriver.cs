@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
@@ -16,8 +15,6 @@ public sealed class SmsSettingsDisplayDriver : SiteDisplayDriver<SmsSettings>
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IAuthorizationService _authorizationService;
 
-    internal readonly IStringLocalizer S;
-
     private readonly IOptionsMonitor<SmsProviderOptions> _smsProviderOptions;
 
     protected override string SettingsGroupId
@@ -26,13 +23,11 @@ public sealed class SmsSettingsDisplayDriver : SiteDisplayDriver<SmsSettings>
     public SmsSettingsDisplayDriver(
         IHttpContextAccessor httpContextAccessor,
         IAuthorizationService authorizationService,
-        IOptionsMonitor<SmsProviderOptions> smsProviders,
-        IStringLocalizer<SmsSettingsDisplayDriver> stringLocalizer)
+        IOptionsMonitor<SmsProviderOptions> smsProviders)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
         _smsProviderOptions = smsProviders;
-        S = stringLocalizer;
     }
 
     public override IDisplayResult Edit(ISite site, SmsSettings settings, BuildEditorContext context)
@@ -45,7 +40,7 @@ public sealed class SmsSettingsDisplayDriver : SiteDisplayDriver<SmsSettings>
             .OrderBy(item => item.Text)
             .ToArray();
 
-        }).Location(l => l.Zone("Content", "1").Tab(S["Providers"]).Card(S["Default provider"], "10"))
+        }).Location(l => l.Zone("Content", "1").Tab(SmsLocalizationSources.Providers).Card(SmsLocalizationSources.DefaultProvider, "10"))
         .RenderWhen(static (driver) => driver._authorizationService.AuthorizeAsync(driver._httpContextAccessor.HttpContext?.User, SmsPermissions.ManageSmsSettings), this)
         .OnGroup(SettingsGroupId);
 

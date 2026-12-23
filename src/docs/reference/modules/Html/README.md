@@ -74,7 +74,7 @@ Sample content:
 @{
     string currentEditor = Model.Editor;
 }
-<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["Wysiwyg editor"]</option>
+<option value="Wysiwyg" selected="@(currentEditor == "Wysiwyg")">@T["WYSIWYG editor"]</option>
 ```
 
 #### HTML Editor
@@ -97,7 +97,7 @@ Sample content:
 ### Overriding the predefined editors
 
 You can override the HTML editor for the `Default` editor by creating a shape file named  
-`HtmlBodyPart.Edit.cshtml`. The Wysiwyg editor is defined by using the file named  
+`HtmlBodyPart.Edit.cshtml`. The WYSIWYG editor is defined by using the file named  
 `HtmlBodyPart-Wysiwyg.Edit.cshtml`.
 
 ## Video

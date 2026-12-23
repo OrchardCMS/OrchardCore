@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.Contents.VersionPruning.Models;
 using OrchardCore.Contents.VersionPruning.Services;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Settings;
 
@@ -10,13 +11,14 @@ namespace OrchardCore.Contents.VersionPruning.Tasks;
 
 [BackgroundTask(
     Schedule = "0 0 * * *",
-    Title = "Content Version Pruning Background Task",
     Description = "Regularly deletes old non-latest, non-published content item versions.",
     Enable = false,
     LockTimeout = 3_000,
     LockExpiration = 30_000)]
 public sealed class ContentVersionPruningBackgroundTask : IBackgroundTask
 {
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<ContentVersionPruningBackgroundTask>("Content Version Pruning Background Task");
+
     public async Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         var siteService = serviceProvider.GetRequiredService<ISiteService>();

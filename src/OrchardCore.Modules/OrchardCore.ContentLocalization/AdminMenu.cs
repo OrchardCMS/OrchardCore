@@ -35,14 +35,14 @@ public sealed class AdminMenu : AdminNavigationProvider
         builder
             .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Localization"], S["Localization"].PrefixPosition(), localization => localization
-                    .Add(S["Content Culture"], S["Content Culture"].PrefixPosition(), provider => provider
+                    .Add(S["Content culture"], S["Content culture"].PrefixPosition(), provider => provider
                         .AddClass("contentrequestcultureprovider")
                         .Id("contentrequestcultureprovider")
                         .Action("Index", "Admin", s_providersRouteValues)
                         .Permission(ContentLocalizationPermissions.ManageContentCulturePicker)
                         .LocalNav()
                     )
-                    .Add(S["Content Culture Picker"], S["Content Culture Picker"].PrefixPosition(), picker => picker
+                    .Add(S["Content culture picker"], S["Content culture picker"].PrefixPosition(), picker => picker
                         .AddClass("contentculturepicker")
                         .Id("contentculturepicker")
                         .Action("Index", "Admin", s_pickerRouteValues)

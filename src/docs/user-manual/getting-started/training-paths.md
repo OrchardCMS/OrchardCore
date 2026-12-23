@@ -76,7 +76,7 @@ Then read the [Build a blog](../use-cases/build-a-blog.md) and [Run a multilingu
 - build a page from a few widgets in its flow, and reorder them;
 - translate a page into a second language and find both versions in the list;
 - fill in the SEO of a page;
-- find the last change to a page in the audit trail and restore the version before it (the **Audit Trail** feature must be on, with the page's content type selected in its settings).
+- find the last change to a page in the audit trail and restore the version before it (the **Audit trail** feature must be on, with the page's content type selected in its settings).
 
 ## Site builder
 

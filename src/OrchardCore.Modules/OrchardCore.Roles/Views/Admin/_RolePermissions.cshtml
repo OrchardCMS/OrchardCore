@@ -70,7 +70,7 @@ else
                 </legend>
 
                 <div class="card">
-                <table class="table mb-0">
+                <table class="table table-hover mb-0">
                     <thead>
                         <tr>
                             <th class="col-10">@T["Permission"]</th>
@@ -130,7 +130,7 @@ else
                                     @if (permission.IsSecurityCritical)
                                     {
                                         <div class="float-end">
-                                            <span class="badge text-bg-danger" data-bs-toggle="tooltip" data-bs-html="true" title="@T["This permission could allow a user to elevate their other permissions. Grant it with extreme consideration."]">@T["Security Critical"]</span>
+                                            <span class="badge text-bg-danger" data-bs-toggle="tooltip" data-bs-html="true" title="@T["This permission could allow a user to elevate their other permissions. Grant it with extreme consideration."]">@T["Security critical"]</span>
                                         </div>
                                     }
                                 </td>

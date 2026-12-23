@@ -8,5 +8,7 @@ public class ForLoopTaskViewModel
 
     public WorkflowExpressionInput Step { get; set; } = new();
 
+    public bool UpperBoundInclusive { get; set; }
+
     public string LoopVariableName { get; set; }
 }

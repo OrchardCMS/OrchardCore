@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
 using OrchardCore.ContentManagement.Records;
 using OrchardCore.Lists.Indexes;
@@ -35,7 +36,10 @@ public class ListQueryObjectType : ObjectGraphType<ListPart>
                 var dataLoader = accessor.Context.GetOrAddCollectionBatchLoader<string, ContentItem>("ContainedPublishedContentItems",
                    x => LoadPublishedContentItemsForListAsync(x, session, g.GetArgument<int>("skip"), g.GetArgument<int>("first")));
 
-                return await dataLoader.LoadAsync(g.Source.ContentItem.ContentItemId).GetResultAsync();
+                var contentItems = await dataLoader.LoadAsync(g.Source.ContentItem.ContentItemId).GetResultAsync();
+
+                // Filter after loading, since the cache of the data loader is shared by all the users.
+                return await g.FilterViewableContentItemsAsync(contentItems);
             });
     }
 

@@ -10,20 +10,31 @@ Enabling the `Email` feature will add a new settings page under **Settings → C
 
 | Provider                                         | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 |--------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Simple Mail Transfer Protocol (SMTP)**         | The SMTP provider utilizes the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, edit the `SMTP` tab in the email settings. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                                                                                        |
-| **Simple Mail Transfer Protocol (Default SMTP)** | The Default SMTP provider utilization of the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                   |
+| **Simple mail transfer protocol (SMTP)**         | The SMTP provider utilizes the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, edit the `SMTP` tab in the email settings. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                                                                                        |
+| **Simple mail transfer protocol (default SMTP)** | The Default SMTP provider utilization of the SMTP protocol for sending email messages. This provider is a component of the `OrchardCore.Email.Smtp` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the SMTP provider, refer to the [SMTP provider documentation](../Email.Smtp/README.md).                                                   |
 | **Azure Communication Service**                  | The Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, edit the `Azure` tab in the email settings. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md).                                                               |
 | **Default Azure Communication Service**          | The Default Azure Communication Service provider utilizes the Azure Communication Services for sending email messages. This provider is a component of the `OrchardCore.Email.Azure` feature. To activate it, utilize the configuration provider, such as the `appsettings.json` file or environment variables. For detailed information on configuring the Azure Communication provider, refer to the [Azure provider documentation](../Email.Azure/README.md). |
 
 
 ## Adding Custom Providers
 
-The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface and then proceed to register it using one of the following approaches:
+The `OrchardCore.Email` module provides you with the capability to integrate additional providers for dispatching email messages. To achieve this, you can easily create an implementation of the `IEmailProvider` interface, which also implements `IEmailProviderDescriptor` to declare the static `DisplayName` of the provider, and then proceed to register it using one of the following approaches:
 
 If your provider does not require any settings, you may register it using the `AddEmailProvider<>` extension. For instance:
 
 ```csharp
 services.AddEmailProvider<YourCustomImplementation>("A technical name for your implementation")
+```
+
+The display name is a `LocalizationSource` declared as a static member of the provider, so the providers can be listed in the admin without creating them:
+
+```csharp
+public class YourCustomImplementation : IEmailProvider, IEmailProviderDescriptor
+{
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<YourCustomImplementation>("Your custom provider");
+
+    // ...
+}
 ```
 
 However, if you have a complex provider like the included SMTP one, you may implement `IConfigureOptions<EmailProviderOptions>` and register it using the `AddEmailProviderOptionsConfiguration<>` extension. For instance:
@@ -46,10 +57,8 @@ public class SmtpProviderOptionsConfigurations : IConfigureOptions<EmailProvider
 
     public void Configure(EmailProviderOptions options)
     {
-        var typeOptions = new EmailProviderTypeOptions(typeof(SmtpEmailProvider))
-        {
-            IsEnabled = _smtpOptions.IsEnabled
-        };
+        var typeOptions = EmailProviderTypeOptions.Create<SmtpEmailProvider>();
+        typeOptions.IsEnabled = _smtpOptions.IsEnabled;
 
         options.TryAddProvider(SmtpEmailProvider.TechnicalName, typeOptions);
     }
@@ -99,13 +108,13 @@ public class TestController
 
 ## Testing Provider
 
-After configuring a provider, you may test it by visiting **Tools → Testing → Email Test**.
+After configuring a provider, you may test it by visiting **Tools → Testing → Email test**.
 
 ## Events
 
 You can easily monitor various events triggered during the message-sending process by either implementing the `IEmailServiceEvents` or inheriting from `EmailServiceEventsBase` base class, then registering your service.
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FmgZHpFHCcg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
@@ -113,6 +122,16 @@ This video sends an email when content is published.
 
 <!-- video:workflows-send-email-on-publish -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1VGSI2vwPqg" title="Workflows: Send an Email When Content Is Published" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up an SMTP provider and sends a test email.
+
+<!-- video:email-smtp -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OquGRm3GiMA" title="Email: Configure SMTP and Send a Test Email" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends email, SMS and notifications from your own module.
+
+<!-- video:email-sms-in-code -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WFYZg9GzPcE" title="Send Email, SMS and Notifications From Your Module" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 

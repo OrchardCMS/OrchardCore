@@ -10,15 +10,15 @@ namespace OrchardCore.Indexing.Core;
 /// </remarks>
 internal static class IndexingLocalizationSources
 {
-    /// <summary>Gets the "Index Profiles" text.</summary>
-    public static readonly LocalizationSource IndexProfiles = LocalizationSource.Create("Index Profiles", typeof(IndexingLocalizationSources));
+    /// <summary>Gets the "Index profiles" text.</summary>
+    public static readonly LocalizationSource IndexProfiles = LocalizationSource.Create("Index profiles", typeof(IndexingLocalizationSources));
 
     /// <summary>Gets the "Indexing" text.</summary>
     public static readonly LocalizationSource Indexing = LocalizationSource.Create("Indexing", typeof(IndexingLocalizationSources));
 
-    /// <summary>Gets the "Rebuild Indexes" text.</summary>
-    public static readonly LocalizationSource RebuildIndexes = LocalizationSource.Create("Rebuild Indexes", typeof(IndexingLocalizationSources));
+    /// <summary>Gets the "Rebuild indexes" text.</summary>
+    public static readonly LocalizationSource RebuildIndexes = LocalizationSource.Create("Rebuild indexes", typeof(IndexingLocalizationSources));
 
-    /// <summary>Gets the "Reset Indexes" text.</summary>
-    public static readonly LocalizationSource ResetIndexes = LocalizationSource.Create("Reset Indexes", typeof(IndexingLocalizationSources));
+    /// <summary>Gets the "Reset indexes" text.</summary>
+    public static readonly LocalizationSource ResetIndexes = LocalizationSource.Create("Reset indexes", typeof(IndexingLocalizationSources));
 }

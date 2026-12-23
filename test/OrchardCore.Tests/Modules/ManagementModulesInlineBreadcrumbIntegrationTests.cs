@@ -23,14 +23,14 @@ namespace OrchardCore.Tests.Modules;
 public class ManagementModulesInlineBreadcrumbIntegrationTests
 {
     [Theory]
-    [InlineData("OrchardCore.AuditTrail", "Admin/AuditTrail", "breadcrumb-audit-trail", "Audit Trail", null, null)]
-    [InlineData("OrchardCore.BackgroundTasks", "Admin/BackgroundTasks", "breadcrumb-background-tasks", "Background Tasks", null, null)]
-    [InlineData("OrchardCore.DataLocalization", "Admin/DataLocalization/Statistics", "breadcrumb-dynamic-translations-statistics", "Statistics", "Dynamic Translations", "Admin/DataLocalization/Index")]
-    [InlineData("OrchardCore.Media", "Admin/MediaProfiles/Create", "breadcrumb-media-profiles-create", "Create Media Profile", "Media Profiles", "Admin/MediaProfiles")]
+    [InlineData("OrchardCore.AuditTrail", "Admin/AuditTrail", "breadcrumb-audit-trail", "Audit trail", null, null)]
+    [InlineData("OrchardCore.BackgroundTasks", "Admin/BackgroundTasks", "breadcrumb-background-tasks", "Background tasks", null, null)]
+    [InlineData("OrchardCore.DataLocalization", "Admin/DataLocalization/Statistics", "breadcrumb-dynamic-translations-statistics", "Statistics", "Dynamic translations", "Admin/DataLocalization/Index")]
+    [InlineData("OrchardCore.Media", "Admin/MediaProfiles/Create", "breadcrumb-media-profiles-create", "Create media profile", "Media profiles", "Admin/MediaProfiles")]
     [InlineData("OrchardCore.OpenId.Management", "Admin/OpenId/Scope/Create", "breadcrumb-open-id-scopes-create", "Create a new scope", "Scopes", "Admin/OpenId/Scope")]
-    [InlineData("OrchardCore.Placements", "Admin/Placements/Create", "breadcrumb-placements-edit", "Create Placement", "Placements", "Admin/Placements")]
-    [InlineData("OrchardCore.Placements", "Admin/Placements/Edit/BreadcrumbTest", "breadcrumb-placements-edit", "Edit Placement", "Placements", "Admin/Placements")]
-    [InlineData("OrchardCore.Users", "Admin/Users/Create", "breadcrumb-users-create", "Create User", "Users", "Admin/Users/Index")]
+    [InlineData("OrchardCore.Placements", "Admin/Placements/Create", "breadcrumb-placements-edit", "Create placement", "Placements", "Admin/Placements")]
+    [InlineData("OrchardCore.Placements", "Admin/Placements/Edit/BreadcrumbTest", "breadcrumb-placements-edit", "Edit placement", "Placements", "Admin/Placements")]
+    [InlineData("OrchardCore.Users", "Admin/Users/Create", "breadcrumb-users-create", "Create user", "Users", "Admin/Users/Index")]
     public async Task Render_ConvertedPage_PreservesTrailAndTenantRelativeParent(
         string feature,
         string path,
@@ -69,7 +69,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
             Assert.True(result.Succeeded, string.Join(", ", result.Errors.Select(error => error.Description)));
         });
 
-        var title = action == "Display" ? roleName : $"{action} '{roleName}' Role";
+        var title = action == "Display" ? roleName : $"{action} '{roleName}' role";
         var path = $"Admin/Roles/{action}/{Uri.EscapeDataString(roleName)}";
         using var document = new HtmlParser().ParseDocument(await GetPageAsync(context, path));
 
@@ -103,7 +103,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
             }
         });
 
-        var parentText = adminTemplates ? "Admin Templates" : "Templates";
+        var parentText = adminTemplates ? "Admin templates" : "Templates";
         var parentPath = adminTemplates ? "Admin/Templates/Admin" : "Admin/Templates";
         var query = $"?adminTemplates={adminTemplates}";
 
@@ -111,10 +111,10 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
         AssertBreadcrumb(context, list, "breadcrumb-templates", parentText, showBreadcrumb);
 
         using var create = new HtmlParser().ParseDocument(await GetPageAsync(context, "Admin/Templates/Create" + query));
-        AssertBreadcrumb(context, create, "breadcrumb-templates-create", "Create Template", showBreadcrumb, parentText, parentPath);
+        AssertBreadcrumb(context, create, "breadcrumb-templates-create", "Create template", showBreadcrumb, parentText, parentPath);
 
         using var edit = new HtmlParser().ParseDocument(await GetPageAsync(context, "Admin/Templates/Edit/BreadcrumbTest" + query));
-        AssertBreadcrumb(context, edit, "breadcrumb-templates-edit", adminTemplates ? "Edit Admin Template" : "Edit Template", showBreadcrumb, parentText, parentPath);
+        AssertBreadcrumb(context, edit, "breadcrumb-templates-edit", adminTemplates ? "Edit admin template" : "Edit template", showBreadcrumb, parentText, parentPath);
     }
 
     [Theory]
@@ -148,9 +148,9 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
             context,
             document,
             "breadcrumb-templates-create",
-            "Create Template",
+            "Create template",
             showBreadcrumb: true,
-            "Admin Templates",
+            "Admin templates",
             "Admin/Templates/Admin",
             parentLinkEnabled: canManageTemplates);
     }
@@ -184,7 +184,7 @@ public class ManagementModulesInlineBreadcrumbIntegrationTests
         using var document = new HtmlParser().ParseDocument(
             await GetPageAsync(context, $"Admin/UrlRewriting/Edit/{ruleId}"));
 
-        AssertBreadcrumb(context, document, "breadcrumb-url-rewriting-edit", $"Edit '{ruleName}' rule", showBreadcrumb, "URL Rewriting Rules", "Admin/UrlRewriting/Index");
+        AssertBreadcrumb(context, document, "breadcrumb-url-rewriting-edit", $"Edit '{ruleName}' rule", showBreadcrumb, "URL rewriting rules", "Admin/UrlRewriting/Index");
         Assert.Empty(document.QuerySelectorAll("breadcrumb-test"));
     }
 

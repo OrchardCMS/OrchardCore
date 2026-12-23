@@ -7,11 +7,11 @@ technical_manual:
 
 # Background tasks
 
-Background tasks are jobs the site runs on its own, on a schedule, without anyone opening a page: publishing content scheduled for later, cleaning up old audit trail events, abandoned uploads and old content versions, refreshing search indexes, running timed workflows. The features you turn on add their own tasks. **Tools → Background Tasks** shows them all, tells you when each one last ran and whether it worked, and lets you run, pause or reschedule them.
+Background tasks are jobs the site runs on its own, on a schedule, without anyone opening a page: publishing content scheduled for later, cleaning up old audit trail events, abandoned uploads and old content versions, refreshing search indexes, running timed workflows. The features you turn on add their own tasks. **Tools → Background tasks** shows them all, tells you when each one last ran and whether it worked, and lets you run, pause or reschedule them.
 
 | | |
 | --- | --- |
-| **Menu** | **Tools → Background Tasks** |
+| **Menu** | **Tools → Background tasks** |
 | **Permission** | *Manage background tasks* (the Administrator role has it by default) |
 | **Feature** | **Background Tasks** (`OrchardCore.BackgroundTasks`) |
 
@@ -19,7 +19,7 @@ Background tasks are jobs the site runs on its own, on a schedule, without anyon
 
 ![The Background Tasks list](images/background-tasks.webp)
 
-Open **Tools → Background Tasks**. Each row shows:
+Open **Tools → Background tasks**. Each row shows:
 
 - The task's title and description.
 - **Enabled** or **Disabled**.
@@ -75,8 +75,8 @@ You see *The task has been updated.* The **Next run** in the list follows the ne
 | --- | --- |
 | **Title** | The name shown in the list. |
 | **Description** | The description shown in the list. |
-| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Click **Reset Schedule** to go back to the task's default schedule. |
-| **Use Tenant Pipeline** | For developers. Prepares the site's routes before the task runs, so the task can build page addresses. Leave it as it is. |
+| **Schedule** | When the task runs, as a cron expression (see below). It must be valid, otherwise you see *The schedule must be a valid cron expression.* Click **Reset schedule** to go back to the task's default schedule. |
+| **Use tenant pipeline** | For developers. Prepares the site's routes before the task runs, so the task can build page addresses. Leave it as it is. |
 
 On the **Advanced** tab:
 
@@ -89,7 +89,7 @@ The lock matters only on a site that runs on several servers with a shared lock 
 
 ### Write a cron schedule
 
-A cron expression has five parts, separated by spaces: minute, hour, day of the month, month, and day of the week. `*` means "every". The times follow the site's **Default Time Zone** in [General settings](general.md).
+A cron expression has five parts, separated by spaces: minute, hour, day of the month, month, and day of the week. `*` means "every". The times follow the site's **Default time zone** in [General settings](general.md).
 
 | Schedule | Runs |
 | --- | --- |
@@ -99,3 +99,10 @@ A cron expression has five parts, separated by spaces: minute, hour, day of the 
 | `0 0 * * *` | Every day at midnight. |
 | `30 2 * * 1` | Every Monday at 2:30 in the morning. |
 | `0 6 1 * *` | On the first day of every month at 6:00. |
+
+## Video
+
+This video shows, schedules and runs background tasks.
+
+<!-- video:background-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/u5KFn7BaXKk" title="Background Tasks: See, Schedule and Run Them" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

@@ -1,4 +1,3 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Layers.ViewModels;
@@ -12,29 +11,19 @@ namespace OrchardCore.Layers.Drivers;
 /// </summary>
 internal sealed class LayerEditDisplayDriver : DisplayDriver<LayerEditViewModel>
 {
-    private readonly IStringLocalizerFactory _localizerFactory;
-
-    internal readonly IStringLocalizer S;
-
-    public LayerEditDisplayDriver(IStringLocalizer<LayerEditDisplayDriver> stringLocalizer, IStringLocalizerFactory localizerFactory)
-    {
-        _localizerFactory = localizerFactory;
-        S = stringLocalizer;
-    }
-
     public override IDisplayResult Edit(LayerEditViewModel model, BuildEditorContext context)
     {
         var results = new List<IDisplayResult>
         {
             Initialize<LayerEditViewModel>("LayerGeneral_Edit", m => Populate(model, m, context.IsNew))
-                .Location(l => l.Zone("Content", "1").Card(_localizerFactory.Localize(CommonLocalizationSources.General), "10")),
+                .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
         };
 
         // The rules of an existing layer, with the button adding one: the shape of its rule, built by the controller.
         if (model.LayerRule is not null)
         {
             results.Add(Initialize<LayerEditViewModel>("LayerRules_Edit", m => Populate(model, m, context.IsNew))
-                .Location(l => l.Zone("Content", "2").Card(S["Rules"], "20")));
+                .Location(l => l.Zone("Content", "2").Card(LayersLocalizationSources.Rules, "20")));
         }
 
         return Combine(results);

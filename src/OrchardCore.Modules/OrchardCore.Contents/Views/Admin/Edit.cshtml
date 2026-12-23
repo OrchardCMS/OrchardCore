@@ -37,7 +37,7 @@
 
 <zone Name="Title">
     <breadcrumb name="ContentsEdit" title="@T["Edit {0}", localizedTypeDisplayName]">
-        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="" link-enabled="@canList">@T["Manage Content"]</breadcrumb-item>
+        <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="" link-enabled="@canList">@T["Manage content"]</breadcrumb-item>
         @if (isListable && hasReturnUrl)
         {
             <breadcrumb-item id="ContentType" url="@returnUrl">@localizedTypeDisplayName</breadcrumb-item>

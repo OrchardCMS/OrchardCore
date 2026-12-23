@@ -6,14 +6,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-OrchardCore-Catalog-Schema: 1\n"
 
-#: Views/PublishLaterPart.Edit.cshtml
-msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
-msgid "Cancel Publish Later"
+#: Services/ScheduledPublishingBackgroundTask.cs
+msgctxt "OrchardCore.PublishLater.Services.ScheduledPublishingBackgroundTask"
+msgid "Scheduled Content Items Publisher"
 msgstr ""
 
 #: Views/PublishLaterPart.Edit.cshtml
 msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
-msgid "Publish Later"
+msgid "Cancel publish later"
+msgstr ""
+
+#: Views/PublishLaterPart.Edit.cshtml
+msgctxt "OrchardCore.PublishLater.Views.PublishLaterPart.Edit"
+msgid "Publish later"
 msgstr ""
 
 #. Format arguments: {0}: await DisplayAsync(await New.DateTime(Utc: Model.ScheduledPublishUtc, Format: "g"))
