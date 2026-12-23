@@ -82,7 +82,7 @@ msgstr ""
 #: Handlers/ContentLocalizationFeatureEventHandler.cs
 #, csharp-format
 msgctxt "OrchardCore.ContentLocalization.Handlers.ContentLocalizationFeatureEventHandler"
-msgid "To localize content, add the 'Localization' part to the <a href=\"{0}\">content types</a> you want to localize."
+msgid "To localize content, add the 'Localization' part to the <a href=\"{0}\" class=\"text-reset text-decoration-underline\">content types</a> you want to localize."
 msgstr ""
 
 #: Handlers/ContentLocalizationFeatureEventHandler.cs

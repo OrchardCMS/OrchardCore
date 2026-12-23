@@ -42,6 +42,6 @@ internal sealed class ContentLocalizationFeatureEventHandler : FeatureEventHandl
 
         await notifier.InformationAsync(contentTypesUrl is null
             ? H["To localize content, add the 'Localization' part to the content types you want to localize."]
-            : H["To localize content, add the 'Localization' part to the <a href=\"{0}\">content types</a> you want to localize.", contentTypesUrl]);
+            : H["To localize content, add the 'Localization' part to the <a href=\"{0}\" class=\"text-reset text-decoration-underline\">content types</a> you want to localize.", contentTypesUrl]);
     }
 }
