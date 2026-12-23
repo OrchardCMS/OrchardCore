@@ -35,6 +35,9 @@ public sealed class FacebookSettingsStep : NamedRecipeStepHandler
         settings.FBInitParams = model.FBInitParams;
         settings.Version = model.Version ?? "3.2";
 
+        // Keep the current value when the recipe doesn't provide one.
+        settings.AppSecretSecretName = model.AppSecretSecretName ?? settings.AppSecretSecretName;
+
         await _facebookService.UpdateSettingsAsync(settings);
     }
 }
@@ -43,6 +46,7 @@ public sealed class FacebookCoreSettingsStepModel
 {
     public string AppId { get; set; }
     public string AppSecret { get; set; }
+    public string AppSecretSecretName { get; set; }
     public string SdkJs { get; set; }
     public bool FBInit { get; set; }
     public string FBInitParams { get; set; }
