@@ -275,6 +275,7 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **Data Localization** (`OrchardCore.DataLocalization`) | Lets you translate names people typed into the site, such as content type and field names, in **Settings → Localization → Dynamic translations**. | [Translate content](../content/localization.md) |
 | **Localization** (`OrchardCore.Localization`) | Lets you choose the languages (cultures) of the site in **Settings → Localization → Cultures**, and shows the admin translated into them. | [Translate content](../content/localization.md) |
 | **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) | Makes sitemaps link each page to its translations, so search engines know they are the same page in other languages. | [Sitemaps](../search/sitemaps.md) |
+| **UI Localization Overrides** (`OrchardCore.DataLocalization.UI`) | Lets you change the translations of the texts of the admin and the site, such as buttons, menus and messages, in **Settings → Localization → UI translations**. | [Translate content](../content/localization.md) |
 
 ### Meta
 

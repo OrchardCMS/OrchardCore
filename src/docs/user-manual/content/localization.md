@@ -1,6 +1,6 @@
 ---
 title: Translate content
-description: Make a multilingual site - choose its cultures, translate content items, add a language picker, and translate the names shown in the admin.
+description: Make a multilingual site - choose its cultures, translate content items, add a language picker, and translate the names and texts shown in the admin.
 technical_manual:
   - reference/modules/Localize/README.md
   - reference/modules/ContentLocalization/README.md
@@ -16,9 +16,9 @@ This page covers every localization screen. For a step-by-step walkthrough, see 
 
 | | |
 | --- | --- |
-| **Menu** | **Settings → Localization → Cultures**, **Settings → Localization → Content culture**, **Settings → Localization → Content culture picker**, **Settings → Localization → Dynamic translations** |
+| **Menu** | **Settings → Localization → Cultures**, **Settings → Localization → Content culture**, **Settings → Localization → Content culture picker**, **Settings → Localization → Dynamic translations**, **Settings → Localization → UI translations** |
 | **Permission** | *Manage supported culture*; *Localize content for others*, *Localize own content*; *Manage ContentCulturePicker settings*; *View dynamic translations and statistics*, *Manage all dynamic translations*, *Manage ... translations* (one per culture) |
-| **Feature** | **Localization** (`OrchardCore.Localization`), **Content Localization** (`OrchardCore.ContentLocalization`), **Content Culture Picker** (`OrchardCore.ContentLocalization.ContentCulturePicker`), **Admin Culture Picker** (`OrchardCore.Localization.AdminCulturePicker`), **Content Language Header** (`OrchardCore.Localization.ContentLanguageHeader`), **Data Localization** (`OrchardCore.DataLocalization`), **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) |
+| **Feature** | **Localization** (`OrchardCore.Localization`), **Content Localization** (`OrchardCore.ContentLocalization`), **Content Culture Picker** (`OrchardCore.ContentLocalization.ContentCulturePicker`), **Admin Culture Picker** (`OrchardCore.Localization.AdminCulturePicker`), **Content Language Header** (`OrchardCore.Localization.ContentLanguageHeader`), **Data Localization** (`OrchardCore.DataLocalization`), **UI Localization Overrides** (`OrchardCore.DataLocalization.UI`), **Localized Content Item Sitemaps** (`OrchardCore.ContentLocalization.Sitemaps`) |
 
 ## Choose the site's cultures
 
@@ -123,7 +123,7 @@ Orchard Core comes with translations of the names that its setup recipes create,
 2. Pick the **Culture** to translate into.
 3. Optionally pick a **Category** (such as the content types or the fields), type in **Search translations**, or tick **Missing only** to show only texts without a translation.
 4. Type the translation in the **Translation** column, next to the **Original** text.
-5. Click **Save**. **Auto-save** is ticked when the page opens: your changes are then saved two seconds after you stop typing. An **Unsaved changes** badge shows when there is something to save, and switching to another culture asks before discarding it.
+5. Click **Save**. **Auto-save** is ticked when the page opens: your changes are then saved two seconds after you stop typing. The bar at the bottom of the page shows how many changes are unsaved, and switching to another culture asks before discarding them.
 
 When the site has no translation of a text, its **Translation** box shows in gray the translation used instead: the one that comes with Orchard Core, or the translation of the parent culture, such as `fr` for `fr-FR`. Type a translation to replace it, or clear yours to go back to it. **Missing only** hides these texts.
 
@@ -133,11 +133,39 @@ Each category shows how many strings it has and how many are translated, countin
 
 In **Dynamic translations**, click **Actions → Statistics**. The page shows the **Overall progress**, the **Progress by culture** (with a button to edit each culture's translations), and the **Progress by category** for a culture you pick. Click **Edit translations** to go back.
 
-### Data Localization permissions
+## Change the texts of the admin and the site
+
+**UI translations** changes the translations of the texts in the code of Orchard Core, its modules and its themes, such as buttons, menus, hints and messages, and translates the ones that have no translation yet. Your translations, called overrides, are stored in the site and replace the ones of the translation packages for one culture. Turn on the **UI Localization Overrides** feature to use it.
+
+1. Open **Settings → Localization → UI translations**.
+2. Pick the **Culture** to translate into.
+3. Find the text: pick an **Assembly** (the module, theme or library the text belongs to), type in **Search translations**, or turn on **Missing only** to show only texts without a translation.
+4. Type the translation in the **Translation** column, next to the **Original** text. The text in gray is the translation used when you leave the box empty.
+5. Click **Save**. **Auto-save** is on when the page opens: your changes are then saved two seconds after you stop typing.
+
+Some texts need more care:
+
+- **Placeholders** such as `{0}` are replaced by a value when the text is shown. Keep them in your translation, at the place where the value belongs. **Available placeholders** lists them, with what they stand for when it is known.
+- **Plural texts** have one box per plural form of the culture, labeled with an example number. Fill all of them, or none.
+- **HTML** isn't supported: your translation is plain text, so tags such as `<strong>` are shown as they are typed.
+
+To go back to the translation of Orchard Core, click **Restore fallback** at the end of the row, then **Save**.
+
+### Copy your translations to another site
+
+1. In **UI translations**, pick the **Culture** and click **Actions → Export overrides**. Your browser downloads a PO file with the overrides of that culture.
+2. On the other site, open **UI translations**, pick the same **Culture**, and click **Actions → Import overrides…**.
+3. Choose the **PO file**, up to 2 MB, and click **Import**.
+
+The import adds the translations of the file to the overrides of the site, and replaces the ones of the same texts. A text without a translation in the file loses its override. When one entry of the file isn't valid, such as a text that the site doesn't have, nothing is imported.
+
+## Data Localization permissions
+
+These permissions apply to both **Dynamic translations** and **UI translations**.
 
 | Permission | What it allows |
 | --- | --- |
-| *View dynamic translations and statistics* | See the translations and statistics without changing them. Given to **Editor** by default. The page then says you have read-only access. |
+| *View dynamic translations and statistics* | See the translations and statistics, and export the UI translations, without changing them. Given to **Editor** by default. The page then says you have read-only access. |
 | *Manage all dynamic translations* | Translate into every culture. Given to **Administrator** by default. |
 | *Manage ... translations* | One permission per supported culture, for example *Manage French (France) translations*: translate into that culture only. |
 | *Manage dynamic localizations* | An older permission kept for existing roles. |
