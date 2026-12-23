@@ -151,15 +151,40 @@ public class RecipeRegistrationTests
         using var context = new SiteContext();
         await context.InitializeAsync();
 
-        Exception exception = null;
+        // Act
+        // The 'recipes' step fails with a 'No recipe named' error if the registered recipe is not found.
+        var exception = await ExecuteStepsAsync(context, """{ "name": "recipes", "Values": [ { "executionid": "test", "name": "MenuAddPermissions" } ] }""");
+
+        // Assert
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public async Task RecipesStep_RecipeOfDisabledFeature_NeedsTheFeatureToBeEnabledBefore()
+    {
+        // Arrange
+        const string recipesStep = """{ "name": "recipes", "Values": [ { "executionid": "test", "name": "dashboard-widgets-samples" } ] }""";
+
+        using var context = new SiteContext();
+        await context.InitializeAsync();
 
         // Act
+        var disabledException = await ExecuteStepsAsync(context, recipesStep);
+        var enabledException = await ExecuteStepsAsync(context, """{ "name": "feature", "enable": [ "OrchardCore.AdminDashboard" ] }, """ + recipesStep);
+
+        // Assert
+        Assert.IsType<RecipeExecutionException>(disabledException);
+        Assert.Null(enabledException);
+    }
+
+    private static async Task<Exception> ExecuteStepsAsync(SiteContext context, string steps)
+    {
+        Exception exception = null;
+
         await context.UsingTenantScopeAsync(async scope =>
         {
             var recipeExecutor = scope.ServiceProvider.GetRequiredService<IRecipeExecutor>();
 
-            // A recipe whose 'recipes' step runs the registered 'MenuAddPermissions' recipe, the step failing with
-            // a 'No recipe named' error if the registered recipe is not found.
             var recipe = new RecipeDescriptor
             {
                 Name = "RunRegisteredRecipe",
@@ -167,15 +192,14 @@ public class RecipeRegistrationTests
                 BasePath = string.Empty,
                 RecipeFileInfo = new InMemoryFileInfo(
                     "run-registered.recipe.json",
-                    """{ "name": "RunRegisteredRecipe", "steps": [ { "name": "recipes", "Values": [ { "executionid": "test", "name": "MenuAddPermissions" } ] } ] }"""),
+                    $$"""{ "name": "RunRegisteredRecipe", "steps": [ {{steps}} ] }"""),
             };
 
             exception = await Record.ExceptionAsync(() =>
                 recipeExecutor.ExecuteAsync(Guid.NewGuid().ToString("n"), recipe, new Dictionary<string, object>(), CancellationToken.None));
         });
 
-        // Assert
-        Assert.Null(exception);
+        return exception;
     }
 
     private static async Task<RecipeDescriptor[]> HarvestRecipesAsync(SiteContext context)
