@@ -1,21 +1,22 @@
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Email.Smtp.Services;
 
-public class SmtpEmailProvider : SmtpEmailProviderBase
+public class SmtpEmailProvider : SmtpEmailProviderBase<SmtpOptions>, IEmailProviderDescriptor
 {
     public const string TechnicalName = "SMTP";
 
     public SmtpEmailProvider(
-        IOptions<SmtpOptions> options,
+        IOptionsMonitor<SmtpOptions> options,
         IEmailAddressValidator emailAddressValidator,
         ILogger<SmtpEmailProvider> logger,
         IStringLocalizer<SmtpEmailProvider> stringLocalizer)
-        : base(options.Value, emailAddressValidator, logger, stringLocalizer)
+        : base(options, emailAddressValidator, logger, stringLocalizer)
     {
     }
 
-    public override LocalizedString DisplayName => S["Simple Mail Transfer Protocol (SMTP)"];
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<SmtpEmailProvider>("Simple mail transfer protocol (SMTP)");
 }

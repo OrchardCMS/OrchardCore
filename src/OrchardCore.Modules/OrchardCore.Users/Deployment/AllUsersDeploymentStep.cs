@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Users.Deployment;
 
 /// <summary>
 /// Adds users to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllUsersDeploymentStep : DeploymentStep
+public class AllUsersDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllUsersDeploymentStep()
-    {
-        Name = "AllUsers";
-    }
+    public static string Name => "AllUsers";
 
-    public AllUsersDeploymentStep(IStringLocalizer<AllUsersDeploymentStep> S)
-        : this()
-    {
-        Category = S["Security"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Security;
 }

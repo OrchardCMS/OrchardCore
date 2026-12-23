@@ -2,6 +2,29 @@
 
 This module provides Content Management services.
 
+## Content Quick Navigation
+
+Enable **Content Quick Navigation** (`OrchardCore.Contents.QuickNavigation`) from **Tools → Features** to add recently updated content items to the [admin quick navigation palette](../Admin/README.md#quick-navigation). This feature is opt-in and depends on `OrchardCore.Contents` and `OrchardCore.Admin`.
+
+The `ContentItemNavigationSource` contributes the **50 most recently updated content items** by default. Each destination uses the item's full display text and opens its **Edit** view. Only items that the current user can edit are displayed, using the same content-item authorization as the edit page.
+
+Configure **Recent content items in quick navigation** under **Settings → Admin**. The count must be at least 1 and defaults to 50. This field appears only while the feature is enabled and requires the **Manage admin settings** permission. Quick navigation itself must also be enabled in the Admin settings.
+
+The source queries the latest content item versions, ordered by `ModifiedUtc` descending and then by content item ID for consistent ordering. This includes drafts and unpublished items, but not removed items or older versions. The limit is applied before filtering out items the user cannot edit or whose display text is empty, so fewer destinations may be displayed. Content translations remain separate content items with their own display text; the **Content** breadcrumb is localized for the current UI culture.
+
+The source queries recent items and refreshes its contribution on each palette load rather than caching content objects or rendered results. Updates, removals, permission changes, and count changes are reflected on the next palette open. The JSON response is not cached by the browser, and the source performs no queries when the feature is disabled.
+
+The count can also be configured through a `settings` recipe step:
+
+```json
+{
+  "name": "settings",
+  "ContentQuickNavigationSettings": {
+    "MaxItems": 50
+  }
+}
+```
+
 ## Content Life Cycle
 
 The content life cycle is managed through different content item versions. In Orchard Core, the content item could be:
@@ -187,11 +210,16 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 
 #### POST /api/content
 
+Creates a content item, or updates the content item with the same `contentItemId`, and publishes it unless `draft` is `true`.
+
+Creating a content item requires the permissions to edit and to publish it. Updating a content item requires the permission to edit it, the permission to publish it unless `draft` is `true`, and the permission to edit its owner when the payload changes the `owner`. A payload without an `owner` keeps the current one.
+
 ##### Parameters
 
-| Name | Located in | Description                          | Required | Schema |
-|------|------------|--------------------------------------|----------|--------|
-|      | payload    | The content item model to be updated | Yes      | Json   |
+| Name  | Located in | Description                                                         | Required | Schema  |
+|-------|------------|---------------------------------------------------------------------|----------|---------|
+|       | payload    | The content item model to be updated                                | Yes      | Json    |
+| draft | query      | Saves a draft instead of publishing the content item (`false` by default). | No       | boolean |
 
 ##### Body payload example
 
@@ -213,7 +241,7 @@ It is usually better to **create a dedicated user for performing API calls**, ma
 }
 ```
 
-> This payload example model was obtained using the GraphiQL panel available in the Admin: _Configuration_ → _GraphiQL_. In this [video](https://www.youtube.com/watch?v=8SbW3TLNhF0) you can find an overview of how to use GraphiQL. 
+> This payload example model was obtained using the GraphiQL panel available in the Admin: **Tools → GraphiQL**. In this [video](https://www.youtube.com/watch?v=8SbW3TLNhF0) you can find an overview of how to use GraphiQL. 
 
 ##### Responses
 
@@ -261,7 +289,7 @@ We can also query a specific `BlogPost` content item using the `blogPost` query.
 
 ```graphql
 query {
-  blosPost(where: {
+  blogPost(where: {
     contentItemId: "417qsjrgv97e74wvp149h4da53"
   }) {
     contentItemId
@@ -405,7 +433,7 @@ Query all `BlogPost` content items whose creation date is less than a specific d
 ```graphql
 query {
   blogPost(where: {
-    creationgUtc_lt: "2011-11-13T07:45:00"
+    createdUtc_lt: "2011-11-13T07:45:00"
   }) {
     contentItemId
     displayText
@@ -582,6 +610,90 @@ Now, when a user searches for a product's serial number in the administration UI
 
 The `UseExactMatch` option in the `ContentsAdminListFilterOptions` class modifies the default search behavior by enclosing searched terms within quotation marks, creating an exact match search by default, this unless if the search text explicitly uses 'OR' or 'AND' operators.
 
+## Filters and Duplicate Items in the Admin UI
+
+`ContentItemIndex` has a single record per content item version, which its index provider declares with YesSql's `SingleRecordPerDocument()`. A query that only joins indexes declaring it doesn't need to remove the content items it would return several times, so it doesn't group its matches by document. The content items admin list, sorted by modified date as it is by default, then reads the matches in the order of the `IDX_ContentItemIndex_ModifiedUtc` or `IDX_ContentItemIndex_ContentType_ModifiedUtc` index, and stops as soon as the page is full. `ContainedPartIndex` and `LocalizedContentItemIndex` have the same declaration, so filtering the list on a list or a culture keeps it.
+
+A search text keeps the grouping, with YesSql's `NoIndexOptimizations()`: a text can't seek, and without it the database could walk the index of the order looking for the few items containing the text, all of it when none does. The content pickers do the same when searching.
+
+An index can have several records per document, for example `TaxonomyIndex` has one per term. When a filter joins such an index, or any index that doesn't declare a single record per document, YesSql groups the matches by document to return each content item once, and a page reads every match.
+
+A filter that joins an index of your own keeps the list from stopping early, unless its index provider declares a single record per document:
+
+```csharp
+public sealed class ProductIndexProvider : IndexProvider<ContentItem>
+{
+    public override void Describe(DescribeContext<ContentItem> context)
+    {
+        context.For<ProductIndex>()
+            .ExclusiveToDocumentType()
+            .SingleRecordPerDocument()
+            .Map(contentItem => contentItem.TryGet<ProductPart>(out var part)
+                ? new ProductIndex { SerialNumber = part.SerialNumber }
+                : null);
+    }
+}
+```
+
+Saving a document whose map returns several records then throws. `ExclusiveToDocumentType()` declares that only content items have records in the index, so that the count of the list reads the index tables without joining the `Document` table. Both declarations change every query on the index, not only the admin list, and YesSql can't verify the records that are already in the table. See the YesSql documentation of these methods before adding them to an existing index.
+
+## Documenting Filters in the Admin UI
+
+The content items admin list has a **Filters** dropdown next to the search box. Its **Filter syntax** entry opens the **Available filters** dialog, which lists every filter a user can type into the search box (`text:`, `type:`, `status:`, `sort:`, …) as a compact grid of cards.
+
+Each card is a shape rendered with the `Thumbnail` display type of the `ContentOptionsViewModel`. The cards are provided by display drivers, so a module can add its own card without replacing any existing view. This only documents a filter for the end user; the filter itself still has to be implemented with an `IContentsAdminListFilterProvider` (see [Full-Text Search for Admin UI](#full-text-search-for-admin-ui) above).
+
+### Registering a filter card
+
+Implement a `DisplayDriver<ContentOptionsViewModel>` and return a `View` result placed in the `Content` zone of the `Thumbnail` display type. The position after `Content:` controls the order the card appears in.
+
+```csharp
+public sealed class ProductContentsAdminListDisplayDriver : DisplayDriver<ContentOptionsViewModel>
+{
+    public override IDisplayResult Display(ContentOptionsViewModel model, BuildDisplayContext context)
+    {
+        // The first argument is the shape type; the second is the display type/position.
+        return View("ContentsAdminFilters_Thumbnail__Product", model)
+            .Location("Thumbnail", "Content:35");
+    }
+}
+```
+
+Register the driver in your module's `Startup`:
+
+```csharp
+services.AddDisplayDriver<ContentOptionsViewModel, ProductContentsAdminListDisplayDriver>();
+```
+
+### The card template
+
+The shape name `ContentsAdminFilters_Thumbnail__Product` resolves to a Razor view named `ContentsAdminFilters-Product.Thumbnail.cshtml` placed under `Views/Items/`. Each card is automatically wrapped in a Bootstrap card and laid out in the responsive grid, so the template only supplies the card's inner content: a title with its capability icons on the first line, the filter token below it, and a short description.
+
+```html
+@model ShapeViewModel<ContentOptionsViewModel>
+@{
+    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "product");
+}
+
+<div class="d-flex justify-content-between align-items-center gap-2">
+    <h6 class="card-title fw-semibold mb-0">@T["Product"]</h6>
+    <span class="text-primary text-nowrap">
+        <i class="fa-solid fa-sm fa-bars" title="@T["Supports logical operators and groups"]" aria-hidden="true"></i>
+    </span>
+</div>
+<div class="mt-1"><code class="small text-nowrap">@(term?.ToString() ?? "product:...")</code></div>
+<p class="card-text small text-body-secondary mt-1 mb-0">@T["Filters on a product serial number."]</p>
+```
+
+The capability icons next to the title summarize what the filter accepts. Use the same icons the built-in filters use so the shared legend at the bottom of the dialog stays accurate:
+
+| Icon | Font Awesome class | Meaning |
+|------|--------------------|---------|
+| ✓ | `fa-check` | **Default** term &mdash; may be entered with or without the term name. |
+| − | `fa-minus` | **Single** &mdash; accepts a single value. |
+| ☰ | `fa-bars` | **Multiple** &mdash; supports logical operators (`AND`, `OR`, `NOT`) and groups. |
+
+The same pattern is used by the [users admin list](../Users/README.md#documenting-filters-in-the-admin-ui) (`UserIndexOptions`) and the audit trail admin list (`AuditTrailIndexOptions`); provide a `DisplayDriver<UserIndexOptions>` or `DisplayDriver<AuditTrailIndexOptions>` and matching `UsersAdminFilters-*.Thumbnail.cshtml` / `AuditTrailAdminFilters-*.Thumbnail.cshtml` views to extend those dialogs.
 
 ## Content Version Pruning
 
@@ -591,7 +703,7 @@ The latest draft and the published version of an item are **never** deleted; onl
 
 ### Settings
 
-Enable the feature, then configure it under **Configuration** → **Settings** → **Content Version Pruning** (requires the `Manage Content Version Pruning settings` permission, granted to the `Administrator` role by default).
+Enable the feature, then configure it under **Settings → Content version pruning** (requires the `Manage Content Version Pruning settings` permission, granted to the `Administrator` role by default).
 
 | Setting                              | Default | Description                                                                                                                                  |
 |--------------------------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------|
@@ -602,7 +714,7 @@ Enable the feature, then configure it under **Configuration** → **Settings** �
 
 ### How it works
 
-A background task — *Content Version Pruning Background Task* — runs on a daily schedule (`0 0 * * *`). It is **disabled by default**; enable it under **Configuration** → **Tasks** → **Background Tasks** in addition to enabling the feature and selecting content types. When it runs, it:
+A background task — *Content Version Pruning Background Task* — runs on a daily schedule (`0 0 * * *`). It is **disabled by default**; enable it under **Tools → Background tasks** in addition to enabling the feature and selecting content types. When it runs, it:
 
 1. Skips entirely if the **Disable** setting is on, or if no content types are selected.
 2. Computes a retention threshold of `now - RetentionDays`.
@@ -618,3 +730,63 @@ Deletions are flushed in batches to keep the unit of work bounded, and a failure
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/j6xuupq9FYY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wbTEUl_N0Lk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video takes a tour of the admin: its menu, its search and its main screens.
+
+<!-- video:admin-tour -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hQPLynQAPeY" title="The Admin: Find Your Way Around Orchard Core" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates, edits and publishes a content item.
+
+<!-- video:contents-create-edit-publish -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/gQgMKIZpCNY" title="Content Items: Create, Edit and Publish" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video searches and filters the content items list, and acts on several items at once.
+
+<!-- video:contents-list-search-filter -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/c6qgnS49bKQ" title="Content Items List: Search, Filter and Act on Many Items" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video shows how drafts and versions let you change content without changing the live page.
+
+<!-- video:contents-drafts-versions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wy2nPHfp2qE" title="Drafts and Versions: Change Content Without Losing the Live Page" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets up Content Version Pruning to remove old versions automatically.
+
+<!-- video:content-version-pruning -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0c7PkSaO4Q4" title="Content Version Pruning: Remove Old Versions Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sends an email when content is published.
+
+<!-- video:workflows-send-email-on-publish -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/1VGSI2vwPqg" title="Workflows: Send an Email When Content Is Published" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates, updates and publishes content automatically with a workflow.
+
+<!-- video:workflows-content-tasks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/d8eJUVHGMHI" title="Workflows: Create, Update and Publish Content Automatically" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video sets content permissions by content type and by owner.
+
+<!-- video:roles-content-permissions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/dm2dLVWDg08" title="Content Permissions: By Content Type and by Owner" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video calls the Orchard Core API with the client credentials flow.
+
+<!-- video:openid-client-credentials-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zNSX-FCHeh4" title="Call the Orchard Core API With Client Credentials" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video exports content from the content list: download it, add it to a plan or send it.
+
+<!-- video:deployment-content-actions -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/WifB7PNJ8v4" title="Export Content From the List: Download, Add to Plan, Send" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video reads and writes content items over HTTP with the content API.
+
+<!-- video:content-rest-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/N9im9vzBmE8" title="Content API: Read and Write Content Items Over HTTP" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a members area with registration, roles and members-only pages.
+
+<!-- video:build-a-members-area -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/zkYk-F01wQg" title="Build a Members Area: Registration, Roles and Members-Only Pages" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

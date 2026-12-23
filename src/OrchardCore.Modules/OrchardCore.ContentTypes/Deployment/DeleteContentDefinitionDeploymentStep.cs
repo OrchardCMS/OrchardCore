@@ -1,23 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.ContentTypes.Deployment;
 
 /// <summary>
 /// Deletes selected content definitions to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeleteContentDefinitionDeploymentStep : DeploymentStep
+public class DeleteContentDefinitionDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public DeleteContentDefinitionDeploymentStep()
-    {
-        Name = "DeleteContentDefinition";
-    }
+    public static string Name => "DeleteContentDefinition";
 
-    public DeleteContentDefinitionDeploymentStep(IStringLocalizer<DeleteContentDefinitionDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 
     public string[] ContentTypes { get; set; } = [];
 

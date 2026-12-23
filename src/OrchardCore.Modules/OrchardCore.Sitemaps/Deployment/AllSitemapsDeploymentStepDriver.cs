@@ -17,6 +17,6 @@ public sealed class AllSitemapsDeploymentStepDriver : DisplayDriver<DeploymentSt
 
     public override IDisplayResult Edit(AllSitemapsDeploymentStep step, BuildEditorContext context)
     {
-        return View("AllSitemapsDeploymentStep_Edit", step).Location("Content");
+        return View("AllSitemapsDeploymentStep_Edit", step).Location(l => l.Zone("Content").Card(SitemapsLocalizationSources.Sitemaps, "10"));
     }
 }

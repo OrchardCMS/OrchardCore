@@ -10,12 +10,14 @@ namespace OrchardCore.Users.Filters;
 
 public sealed class TwoFactorAuthenticationAuthorizationFilter : IAsyncAuthorizationFilter
 {
-    private static readonly string[] _allowedControllerNames =
+    private static readonly string[] s_allowedControllerNames =
     [
         typeof(EmailConfirmationController).ControllerName(),
         typeof(TwoFactorAuthenticationController).ControllerName(),
         typeof(AuthenticatorAppController).ControllerName(),
         typeof(SmsAuthenticatorController).ControllerName(),
+        typeof(PasskeyController).ControllerName(),
+        typeof(SecurityController).ControllerName(),
     ];
 
     private readonly UserOptions _userOptions;
@@ -51,13 +53,13 @@ public sealed class TwoFactorAuthenticationAuthorizationFilter : IAsyncAuthoriza
         {
             var controllerName = routeValues["controller"]?.ToString();
 
-            if (controllerName != null && _allowedControllerNames.Contains(controllerName, StringComparer.OrdinalIgnoreCase))
+            if (controllerName != null && s_allowedControllerNames.Contains(controllerName, StringComparer.OrdinalIgnoreCase))
             {
                 return;
             }
         }
 
-        if (context.HttpContext.User.HasClaim(claim => claim.Type == UserConstants.TwoFactorAuthenticationClaimType))
+        if (context.HttpContext.User.IsTwoFactorSetupPending())
         {
             var user = await _userManager.GetUserAsync(context.HttpContext.User);
 
@@ -68,7 +70,7 @@ public sealed class TwoFactorAuthenticationAuthorizationFilter : IAsyncAuthoriza
 
             if (await _twoFactorHandlerCoordinator.IsRequiredAsync(user))
             {
-                context.Result = new RedirectResult("~/" + _userOptions.TwoFactorAuthenticationPath);
+                context.Result = new RedirectResult("~/" + _userOptions.SecurityPath);
             }
         }
     }

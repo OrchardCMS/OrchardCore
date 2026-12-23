@@ -263,6 +263,8 @@ A SQL query is actually a Liquid template. This allows your queries to be shaped
 Do not inject user-provided values directly with Liquid output expressions (`{{ ... }}`), as this can lead to SQL injection.  
 Use SQL parameters (`@name` or `@name:default`) for all user-provided values, and only use Liquid templates to change the shape of the query.
 
+The admin editor validates SQL syntax when saving queries without Liquid syntax and displays parse errors with their line and column. Queries that contain Liquid syntax are validated after the template is rendered when they are executed.
+
 Unsafe example:
 
 ```liquid
@@ -332,6 +334,21 @@ The following JavaScript functions are available with this module.
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/JYES1i6BdWs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/IYKEeYxeNck" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video saves search and database queries to reuse them.
+
+<!-- video:queries-overview -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/wmHNPx2ksnM" title="Queries: Save and Reuse Search and Database Queries" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video searches from a saved Lucene or Elasticsearch query.
+
+<!-- video:queries-lucene-elasticsearch -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/oXM2A97Hvio" title="Lucene and Elasticsearch Queries: Search From a Saved Query" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video runs saved queries in Liquid, in Razor and from the API.
+
+<!-- video:queries-in-templates-and-api -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/yVYgTTSOdbA" title="Queries in Liquid, Razor and the API" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Breaking changes
 

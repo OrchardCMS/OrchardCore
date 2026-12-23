@@ -13,7 +13,8 @@ public class QueryStringQueryProvider : ILuceneQueryProvider
             return null;
         }
 
-        var queryString = query["query"]?.Value<string>();
+        var queryString = query["query"]?.Value<string>()
+            ?? throw new ArgumentException("The query_string query requires a [query] property.", nameof(query));
         var defaultField = query["default_field"]?.Value<string>() ?? "";
 
         var queryParser = new QueryParser(context.DefaultVersion, defaultField, context.DefaultAnalyzer);

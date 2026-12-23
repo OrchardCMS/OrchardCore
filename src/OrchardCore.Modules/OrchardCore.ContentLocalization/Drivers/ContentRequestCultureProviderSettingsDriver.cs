@@ -4,6 +4,7 @@ using OrchardCore.ContentLocalization.Models;
 using OrchardCore.DisplayManagement.Entities;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 
 namespace OrchardCore.ContentLocalization.Drivers;
@@ -38,7 +39,7 @@ public sealed class ContentRequestCultureProviderSettingsDriver : SiteDisplayDri
         return Initialize<ContentRequestCultureProviderSettings>("ContentRequestCultureProviderSettings_Edit", model =>
         {
             model.SetCookie = settings.SetCookie;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(CommonLocalizationSources.General, "10"))
         .OnGroup(SettingsGroupId);
     }
 

@@ -1,17 +1,17 @@
 using Fluid;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.AspNetCore.SignalR;
 using Microsoft.AspNetCore.StaticFiles;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using OrchardCore.Admin;
 using OrchardCore.BackgroundTasks;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
@@ -22,14 +22,13 @@ using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Liquid.Tags;
 using OrchardCore.Environment.Shell;
-using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.FileStorage;
 using OrchardCore.FileStorage.FileSystem;
 using OrchardCore.Indexing;
 using OrchardCore.Liquid;
 using OrchardCore.Localization;
-using OrchardCore.Media.Controllers;
 using OrchardCore.Media.Core;
+using OrchardCore.Media.Core.Helpers;
 using OrchardCore.Media.Deployment;
 using OrchardCore.Media.Drivers;
 using OrchardCore.Media.Endpoints.Api;
@@ -40,6 +39,7 @@ using OrchardCore.Media.Handlers;
 using OrchardCore.Media.Hubs;
 using OrchardCore.Media.Indexing;
 using OrchardCore.Media.Liquid;
+using OrchardCore.Media.Middleware;
 using OrchardCore.Media.Processing;
 using OrchardCore.Media.Recipes;
 using OrchardCore.Media.Services;
@@ -49,15 +49,14 @@ using OrchardCore.Media.TagHelpers;
 using OrchardCore.Media.ViewModels;
 using OrchardCore.Modules;
 using OrchardCore.Modules.FileProviders;
-using OrchardCore.Settings;
 using OrchardCore.Navigation;
+using OrchardCore.RateLimits;
 using OrchardCore.Recipes;
 using OrchardCore.Security.Permissions;
+using OrchardCore.Settings;
 using OrchardCore.Shortcodes;
-using OrchardCore.Media.Middleware;
 using tusdotnet;
 using tusdotnet.Models;
-using tusdotnet.Models.Configuration;
 
 namespace OrchardCore.Media;
 
@@ -79,12 +78,9 @@ public sealed class Startup : StartupBase
         services.AddSingleton<IBackgroundTask, RemoteMediaCacheBackgroundTask>();
 
         services
-            .Configure<TemplateOptions>(o =>
+            .Configure<TemplateOptionsBuilder>(o =>
             {
-                o.MemberAccessStrategy.Register<DisplayMediaFieldViewModel>();
-                o.MemberAccessStrategy.Register<Anchor>();
-
-                o.Filters.AddFilter("img_tag", MediaFilters.ImgTag);
+                o.AddFilter("img_tag", MediaFilters.ImgTag);
             })
             .AddLiquidFilter<AssetUrlFilter>("asset_url")
             .AddLiquidFilter<ResizeUrlFilter>("resize_url");
@@ -92,11 +88,13 @@ public sealed class Startup : StartupBase
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
 
         services.AddTransient<IConfigureOptions<MediaOptions>, MediaOptionsConfiguration>();
+        services.AddSingleton<IValidateOptions<MediaOptions>, MediaOptionsValidator>();
 
         // Builds the "MediaApi" authorization policy from MediaApiSettings (cookie default / bearer).
         services.AddTransient<IConfigureOptions<AuthorizationOptions>, MediaApiAuthorizationOptionsConfiguration>();
         services.AddSiteDisplayDriver<MediaApiSettingsDisplayDriver>();
         services.TryAddTransient<FileCreationService>();
+        services.AddTransient<FileSizeHelper>();
 
         services.AddSingleton<IMediaFileProvider>(serviceProvider =>
         {
@@ -124,6 +122,7 @@ public sealed class Startup : StartupBase
             var shellSettings = serviceProvider.GetRequiredService<ShellSettings>();
             var mediaOptions = serviceProvider.GetRequiredService<IOptions<MediaOptions>>().Value;
             var mediaEventHandlers = serviceProvider.GetServices<IMediaEventHandler>();
+            var fileSizeHelper = serviceProvider.GetService<FileSizeHelper>();
             var mediaCreatingEventHandlers =
                 serviceProvider.GetServices<IMediaCreatingEventHandler>();
             var fileSystemStoreLogger = serviceProvider.GetRequiredService<
@@ -162,6 +161,7 @@ public sealed class Startup : StartupBase
                 mediaOptions.CdnBaseUrl,
                 mediaEventHandlers,
                 mediaCreatingEventHandlers,
+                fileSizeHelper,
                 defaultMediaFileStoreLogger
             );
         });
@@ -214,8 +214,17 @@ public sealed class Startup : StartupBase
         services.AddTagHelpers<ImageResizeTagHelper>();
         services.AddTagHelpers<AnchorTagHelper>();
 
+        // Builds the Media options page.
+        services.AddDisplayDriver<MediaOptionsViewModel, MediaOptionsDisplayDriver>();
+
         // Media Profiles
         services.AddScoped<MediaProfilesManager>();
+
+        // Builds the rows of the media profiles admin list.
+        services.AddDisplayDriver<MediaProfileEntry, MediaProfileEntryDisplayDriver>();
+
+        // Builds the editor of the pages creating and editing a media profile.
+        services.AddDisplayDriver<MediaProfileViewModel, MediaProfileDisplayDriver>();
         services.AddScoped<IMediaProfileService, MediaProfileService>();
         services.AddRecipeExecutionStep<MediaProfileStep>();
 
@@ -224,6 +233,7 @@ public sealed class Startup : StartupBase
 
         services.AddScoped<IUserAssetFolderNameProvider, DefaultUserAssetFolderNameProvider>();
         services.AddChunkFileUploadServices();
+
     }
 
     public override void Configure(
@@ -271,18 +281,44 @@ public sealed class Startup : StartupBase
 
     }
 
-    private static string GetMediaPath(
+    internal static string GetMediaPath(
         ShellOptions shellOptions,
         ShellSettings shellSettings,
         string assetsPath
     )
     {
-        return PathExtensions.Combine(
+        assetsPath = assetsPath?.TrimEnd(PathExtensions.PathSeparators);
+
+        if (!MediaFileStorePathHelper.IsValidRelativePath(assetsPath))
+        {
+            throw new ArgumentException("The media assets path must be a relative subdirectory of the tenant's data directory.", nameof(assetsPath));
+        }
+
+        // The tenant name is a path segment too. It is validated when a tenant is created, but not every
+        // code path that can create one is guaranteed to do so, so don't trust it to stay in its container.
+        var tenantsPath = Path.GetFullPath(Path.Combine(
             shellOptions.ShellsApplicationDataPath,
-            shellOptions.ShellsContainerName,
-            shellSettings.Name,
-            assetsPath
-        );
+            shellOptions.ShellsContainerName
+        ));
+
+        var tenantPath = Path.GetFullPath(Path.Combine(tenantsPath, shellSettings.Name ?? string.Empty));
+
+        if (!MediaFileStorePathHelper.IsWithinDirectory(tenantsPath, tenantPath))
+        {
+            throw new ArgumentException("The tenant name must resolve to a subdirectory of the tenants directory.", nameof(shellSettings));
+        }
+
+        var mediaPath = Path.GetFullPath(Path.Combine(
+            tenantPath,
+            assetsPath.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar)
+        ));
+
+        if (!MediaFileStorePathHelper.IsWithinDirectory(tenantPath, mediaPath))
+        {
+            throw new ArgumentException("The media assets path must be a relative subdirectory of the tenant's data directory.", nameof(assetsPath));
+        }
+
+        return mediaPath;
     }
 }
 
@@ -305,6 +341,15 @@ public sealed class MediaSlugifyStartup : StartupBase
 
         // Media Name Normalizer
         services.AddScoped<IMediaNameNormalizerService, SlugifyMediaNameNormalizerService>();
+    }
+}
+
+[RequireFeatures("OrchardCore.RateLimits")]
+public sealed class RateLimitsStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddTransient<IConfigureOptions<RateLimitsOptions>, MediaRateLimitsOptionsConfiguration>();
     }
 }
 
@@ -412,6 +457,16 @@ public sealed class SecureMediaStartup : StartupBase
     }
 }
 
+// This startup is required to ensure that the SecureMediaFeatureEventHandler is registered all the time.
+[RequiredStartup]
+public sealed class FeatureEventHandlerStartup : StartupBase
+{
+    public override void ConfigureServices(IServiceCollection services)
+    {
+        services.AddScoped<IFeatureEventHandler, SecureMediaFeatureEventHandler>();
+    }
+}
+
 [Feature("OrchardCore.Media.Tus")]
 public sealed class MediaTusStartup : StartupBase
 {
@@ -491,8 +546,8 @@ public sealed class MediaTusStartup : StartupBase
                     .GetSettings<MediaApiSettings>();
 
                 var authenticationScheme = mediaApiSettings.AuthenticationScheme == MediaApiAuthenticationScheme.Bearer
-                    ? MediaApiConstants.ApiScheme
-                    : MediaApiConstants.CookieScheme;
+                    ? OrchardCoreConstants.AuthenticationSchemes.Api
+                    : IdentityConstants.ApplicationScheme;
 
                 var authenticateResult = await httpContext.AuthenticateAsync(authenticationScheme);
                 if (!authenticateResult.Succeeded)
@@ -515,12 +570,20 @@ public sealed class MediaTusStartup : StartupBase
                     httpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
                     return null;
                 }
+                var canUploadRestrictedMedia = await authService.AuthorizeAsync(
+                    httpContext.User,
+                    MediaPermissions.UploadRestrictedMedia
+                );
 
                 var store =
                     httpContext.RequestServices.GetRequiredService<DistributedMediaTusStore>();
                 var mediaOptions = httpContext.RequestServices.GetRequiredService<
                     IOptions<MediaOptions>
                 >();
+                var mediaFileStore =
+                    httpContext.RequestServices.GetRequiredService<IMediaFileStore>();
+                var mediaNameNormalizerService =
+                    httpContext.RequestServices.GetService<IMediaNameNormalizerService>();
                 var fileLockProvider =
                     httpContext.RequestServices.GetRequiredService<DistributedFileLockProvider>();
 
@@ -546,14 +609,14 @@ public sealed class MediaTusStartup : StartupBase
                             }
 
                             var fileName = fileNameMeta.GetString(System.Text.Encoding.UTF8);
+                            if (mediaNameNormalizerService != null)
+                            {
+                                fileName = mediaNameNormalizerService.NormalizeFileName(fileName);
+                            }
+                            fileName = MediaEndpointHelpers.GetFileName(mediaFileStore, fileName);
                             var extension = Path.GetExtension(fileName);
 
-                            if (
-                                !mediaOptions.Value.AllowedFileExtensions.Contains(
-                                    extension,
-                                    StringComparer.OrdinalIgnoreCase
-                                )
-                            )
+                            if (!mediaOptions.Value.IsFileExtensionAllowed(extension, canUploadRestrictedMedia))
                             {
                                 ctx.FailRequest($"File extension not allowed: {extension}");
                                 return;
@@ -595,12 +658,11 @@ public sealed class MediaTusStartup : StartupBase
                                 : string.Empty;
 
                             // Normalize file name if the service is available.
-                            var nameNormalizer =
-                                httpContext.RequestServices.GetService<IMediaNameNormalizerService>();
-                            if (nameNormalizer != null)
+                            if (mediaNameNormalizerService != null)
                             {
-                                fileName = nameNormalizer.NormalizeFileName(fileName);
+                                fileName = mediaNameNormalizerService.NormalizeFileName(fileName);
                             }
+                            fileName = MediaEndpointHelpers.GetFileName(mediaFileStore, fileName);
 
                             var metadataStore =
                                 httpContext.RequestServices.GetRequiredService<DistributedTusUploadMetadataStore>();
@@ -630,8 +692,22 @@ public sealed class MediaTusStartup : StartupBase
                                 return;
                             }
 
-                            var mediaFileStore =
-                                httpContext.RequestServices.GetRequiredService<IMediaFileStore>();
+                            if (
+                                !await authService.AuthorizeAsync(
+                                    httpContext.User,
+                                    MediaPermissions.ManageMediaFolder,
+                                    (object)entry.DestinationPath
+                                )
+                                || !mediaOptions.Value.IsFileExtensionAllowed(
+                                    Path.GetExtension(entry.FileName),
+                                    canUploadRestrictedMedia
+                                )
+                            )
+                            {
+                                httpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
+                                return;
+                            }
+
                             var mediaFilePath = await GetAvailableMediaFilePathAsync(
                                 mediaFileStore,
                                 entry.DestinationPath,
@@ -693,12 +769,8 @@ public sealed class MediaTusStartup : StartupBase
 [Feature("OrchardCore.Media.SignalR")]
 public sealed class MediaSignalRStartup : StartupBase
 {
-    // Run the access-token promotion middleware before UseAuthentication (Authentication == -150).
-    public override int Order => OrchardCoreConstants.ConfigureOrder.Authentication - 10;
-
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSignalR();
         services.AddSingleton<IMediaEventHandler, MediaSignalREventHandler>();
     }
 
@@ -707,88 +779,6 @@ public sealed class MediaSignalRStartup : StartupBase
         IEndpointRouteBuilder routes,
         IServiceProvider serviceProvider)
     {
-        // The MediaHub uses the bearer "Api" scheme. SignalR sends the access token as an
-        // "access_token" query-string parameter for the WebSocket/SSE transports (which can't set
-        // request headers), so promote it to the Authorization header for the hub before
-        // authentication runs, allowing the "Api" scheme to validate it as usual.
-        app.Use(async (context, next) =>
-        {
-            if (context.Request.Path.StartsWithSegments("/hubs/media") &&
-                string.IsNullOrEmpty(context.Request.Headers.Authorization) &&
-                context.Request.Query.TryGetValue("access_token", out var accessToken))
-            {
-                context.Request.Headers.Authorization = $"Bearer {accessToken}";
-            }
-
-            await next();
-        });
-
         routes.MapHub<MediaHub>("/hubs/media");
-    }
-}
-
-[Feature("OrchardCore.Media.SignalR.Azure")]
-public sealed class MediaSignalRAzureStartup : StartupBase
-{
-    private readonly IShellConfiguration _configuration;
-    private readonly ILogger _logger;
-
-    public MediaSignalRAzureStartup(
-        IShellConfiguration configuration,
-        ILogger<MediaSignalRAzureStartup> logger)
-    {
-        _configuration = configuration;
-        _logger = logger;
-    }
-
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        var connectionString = _configuration
-            .GetSection("OrchardCore_Media_SignalR")
-            .GetValue<string>("ConnectionString");
-
-        if (!string.IsNullOrEmpty(connectionString))
-        {
-            _logger.LogInformation("Azure SignalR Service is enabled for media real-time updates.");
-            services.AddSignalR().AddAzureSignalR(connectionString);
-        }
-        else
-        {
-            _logger.LogWarning(
-                "OrchardCore.Media.SignalR.Azure feature is enabled but 'OrchardCore_Media_SignalR:ConnectionString' is not configured.");
-        }
-    }
-}
-
-[Feature("OrchardCore.Media.SignalR.Redis")]
-public sealed class MediaSignalRRedisStartup : StartupBase
-{
-    private readonly IShellConfiguration _configuration;
-    private readonly ILogger _logger;
-
-    public MediaSignalRRedisStartup(
-        IShellConfiguration configuration,
-        ILogger<MediaSignalRRedisStartup> logger)
-    {
-        _configuration = configuration;
-        _logger = logger;
-    }
-
-    public override void ConfigureServices(IServiceCollection services)
-    {
-        var connectionString = _configuration
-            .GetSection("OrchardCore_Redis")
-            .GetValue<string>("Configuration");
-
-        if (!string.IsNullOrEmpty(connectionString))
-        {
-            _logger.LogInformation("Redis backplane is enabled for media SignalR.");
-            services.AddSignalR().AddStackExchangeRedis(connectionString);
-        }
-        else
-        {
-            _logger.LogWarning(
-                "OrchardCore.Media.SignalR.Redis feature is enabled but 'OrchardCore_Redis:Configuration' is not configured.");
-        }
     }
 }

@@ -1,12 +1,15 @@
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
 using OrchardCore.Navigation;
 
 namespace OrchardCore.Twitter;
 
 public sealed class AdminMenuSignIn : AdminNavigationProvider
 {
-    private static readonly RouteValueDictionary _routeValues = new()
+    private readonly IStringLocalizerFactory _localizerFactory;
+
+    private static readonly RouteValueDictionary s_routeValues = new()
     {
         { "area", "OrchardCore.Settings" },
         { "groupId", TwitterConstants.Features.Signin },
@@ -14,39 +17,22 @@ public sealed class AdminMenuSignIn : AdminNavigationProvider
 
     internal readonly IStringLocalizer S;
 
-    public AdminMenuSignIn(IStringLocalizer<AdminMenuSignIn> stringLocalizer)
+    public AdminMenuSignIn(IStringLocalizer<AdminMenuSignIn> stringLocalizer, IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         S = stringLocalizer;
     }
 
     protected override ValueTask BuildAsync(NavigationBuilder builder)
     {
-        if (NavigationHelper.UseLegacyFormat())
-        {
-            builder
-           .Add(S["Security"], security => security
-               .Add(S["Authentication"], authentication => authentication
-
-               .Add(S["Sign In with X (Twitter)"], S["Sign In with X (Twitter)"].PrefixPosition(), twitter => twitter
-                   .AddClass("twitter")
-                   .Id("twitter")
-                   .Action("Index", "Admin", _routeValues)
-                   .Permission(Permissions.ManageTwitterSignin)
-                   .LocalNav())
-               )
-           );
-
-            return ValueTask.CompletedTask;
-        }
-
         builder
-            .Add(S["Settings"], settings => settings
+            .Add(_localizerFactory.Localize(CommonLocalizationSources.Settings), settings => settings
                 .Add(S["Security"], S["Security"].PrefixPosition(), security => security
                     .Add(S["Authentication"], S["Authentication"].PrefixPosition(), authentication => authentication
-                        .Add(S["Sign In with X (Twitter)"], S["Sign In with X (Twitter)"].PrefixPosition(), twitter => twitter
+                        .Add(S["Sign in with X (Twitter)"], S["Sign in with X (Twitter)"].PrefixPosition(), twitter => twitter
                             .AddClass("twitter")
                             .Id("twitter")
-                            .Action("Index", "Admin", _routeValues)
+                            .Action("Index", "Admin", s_routeValues)
                             .Permission(Permissions.ManageTwitterSignin)
                             .LocalNav()
                         )

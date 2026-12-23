@@ -13,7 +13,10 @@ public static class DockerHelper
         + "AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;"
         + "BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;";
 
-    private static bool _dockerStarted;
+    private const int _startAttempts = 4;
+
+    private static bool s_startAttempted;
+    private static bool s_containersStarted;
 
     /// <summary>
     /// Starts Redis and Azurite Docker containers if Docker is available,
@@ -25,12 +28,20 @@ public static class DockerHelper
     /// </summary>
     public static void TryStartDockerServices()
     {
-        if (_dockerStarted)
+        if (s_startAttempted)
         {
             return;
         }
 
-        _dockerStarted = true;
+        s_startAttempted = true;
+
+        // Runs that exercise no Redis/Azurite-backed test (e.g. the MVC suite) opt out, so the
+        // containers don't compete with the host for runner resources while it boots.
+        if (System.Environment.GetEnvironmentVariable("ORCHARD_TEST_DOCKER_SERVICES") == "false")
+        {
+            Log("Docker services disabled via ORCHARD_TEST_DOCKER_SERVICES — skipping container startup.");
+            return;
+        }
 
         if (!IsDockerAvailable())
         {
@@ -41,42 +52,49 @@ public static class DockerHelper
         // Redis
         if (
             string.IsNullOrEmpty(
-                System.Environment.GetEnvironmentVariable("OrchardCore__OrchardCore_Redis__Configuration")
+                System.Environment.GetEnvironmentVariable("OrchardCore__Redis__Configuration")
             )
         )
         {
-            RemoveContainer(_redisContainerName);
-            RunDocker($"run -d --name {_redisContainerName} -p 6379:6379 redis:7");
-            System.Environment.SetEnvironmentVariable(
-                "OrchardCore__OrchardCore_Redis__Configuration",
-                "localhost:6379"
-            );
-            Log($"Started Docker container '{_redisContainerName}' (Redis).");
+            if (StartContainer(_redisContainerName, "run -d --name " + _redisContainerName + " -p 6379:6379 redis:7"))
+            {
+                System.Environment.SetEnvironmentVariable(
+                    "OrchardCore__Redis__Configuration",
+                    "localhost:6379"
+                );
+                Log($"Started Docker container '{_redisContainerName}' (Redis).");
+            }
         }
 
         // Azurite
         if (
             string.IsNullOrEmpty(
                 System.Environment.GetEnvironmentVariable(
-                    "OrchardCore__OrchardCore_Media_Azure__ConnectionString"
+                    "OrchardCore__Media__Azure__ConnectionString"
                 )
             )
         )
         {
-            RemoveContainer(_azuriteContainerName);
-            RunDocker(
-                $"run -d --name {_azuriteContainerName} -p 10000:10000 -p 10001:10001 -p 10002:10002 mcr.microsoft.com/azure-storage/azurite azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --loose --skipApiVersionCheck"
-            );
-            System.Environment.SetEnvironmentVariable(
-                "OrchardCore__OrchardCore_Media_Azure__ConnectionString",
-                _azuriteConnectionString
-            );
-            System.Environment.SetEnvironmentVariable(
-                "OrchardCore__OrchardCore_Media_Azure__ContainerName",
-                "oc-media-tests"
-            );
-            Log($"Started Docker container '{_azuriteContainerName}' (Azurite).");
+            if (
+                StartContainer(
+                    _azuriteContainerName,
+                    $"run -d --name {_azuriteContainerName} -p 10000:10000 -p 10001:10001 -p 10002:10002 mcr.microsoft.com/azure-storage/azurite azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --loose --skipApiVersionCheck"
+                )
+            )
+            {
+                System.Environment.SetEnvironmentVariable(
+                    "OrchardCore__Media__Azure__ConnectionString",
+                    _azuriteConnectionString
+                );
+                System.Environment.SetEnvironmentVariable(
+                    "OrchardCore__Media__Azure__ContainerName",
+                    "oc-media-tests"
+                );
+                Log($"Started Docker container '{_azuriteContainerName}' (Azurite).");
+            }
         }
+
+        s_containersStarted = true;
 
         // Remove containers when the test process exits.
         AppDomain.CurrentDomain.ProcessExit += (_, _) => StopDockerServices();
@@ -87,7 +105,7 @@ public static class DockerHelper
     /// </summary>
     public static void StopDockerServices()
     {
-        if (!_dockerStarted)
+        if (!s_containersStarted)
         {
             return;
         }
@@ -95,6 +113,39 @@ public static class DockerHelper
         RemoveContainer(_redisContainerName);
         RemoveContainer(_azuriteContainerName);
         Log("Docker test containers removed.");
+    }
+
+    /// <summary>
+    /// Runs the given <c>docker run</c> command, replacing any stale container with the same name.
+    /// Image pulls fail now and then on shared CI runners (e.g. Docker Hub answering 429 Too Many Requests),
+    /// so the command is retried before giving up. When the container can't be started, the test run
+    /// goes on without it, as when Docker isn't available, and the tests that need it are skipped
+    /// instead of failing against a service that doesn't exist.
+    /// </summary>
+    private static bool StartContainer(string name, string runArguments)
+    {
+        for (var attempt = 1; attempt <= _startAttempts; attempt++)
+        {
+            RemoveContainer(name);
+
+            var (exitCode, _, _) = RunDocker(runArguments);
+            if (exitCode == 0)
+            {
+                return true;
+            }
+
+            if (attempt < _startAttempts)
+            {
+                var delay = TimeSpan.FromSeconds(10 * attempt);
+                Log($"Docker container '{name}' failed to start (attempt {attempt} of {_startAttempts}), retrying in {delay.TotalSeconds:0}s.");
+                Thread.Sleep(delay);
+            }
+        }
+
+        RemoveContainer(name);
+        Log($"Docker container '{name}' could not be started — the tests that need it are skipped.");
+
+        return false;
     }
 
     private static bool IsDockerAvailable()

@@ -39,7 +39,7 @@ public class SecureMediaMiddleware
             if (!(context.User.Identity?.IsAuthenticated ?? false))
             {
                 // Allow bearer (API) authentication too.
-                var authenticateResult = await authenticationService.AuthenticateAsync(context, "Api");
+                var authenticateResult = await authenticationService.AuthenticateAsync(context, OrchardCoreConstants.AuthenticationSchemes.Api);
 
                 if (authenticateResult.Succeeded)
                 {
@@ -47,7 +47,8 @@ public class SecureMediaMiddleware
                 }
             }
 
-            if (await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)subPath.ToString()))
+            // The unescaped value is authorized, as it is the path that the media file store serves, see MediaFileStoreResolverMiddleware.
+            if (await authorizationService.AuthorizeAsync(context.User, MediaPermissions.ViewMedia, (object)(subPath.Value ?? string.Empty)))
             {
                 await next(context);
             }

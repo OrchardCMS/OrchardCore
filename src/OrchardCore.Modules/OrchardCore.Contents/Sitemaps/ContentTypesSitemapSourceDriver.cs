@@ -1,5 +1,6 @@
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
+using OrchardCore.Localization;
 using OrchardCore.Sitemaps.Models;
 using OrchardCore.Sitemaps.Services;
 
@@ -9,7 +10,8 @@ public sealed class ContentTypesSitemapSourceDriver : DisplayDriver<SitemapSourc
 {
     private readonly IRouteableContentTypeCoordinator _routeableContentTypeCoordinator;
 
-    public ContentTypesSitemapSourceDriver(IRouteableContentTypeCoordinator routeableContentTypeCoordinator)
+    public ContentTypesSitemapSourceDriver(
+        IRouteableContentTypeCoordinator routeableContentTypeCoordinator)
     {
         _routeableContentTypeCoordinator = routeableContentTypeCoordinator;
     }
@@ -69,7 +71,7 @@ public sealed class ContentTypesSitemapSourceDriver : DisplayDriver<SitemapSourc
             model.LimitedContentTypes = limitedEntries;
             model.LimitedContentType = limitedCtd is null ? contentTypeDefinitions.FirstOrDefault()?.Name : limitedCtd.Name;
             model.SitemapSource = sitemapSource;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(CommonLocalizationSources.ContentTypes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypesSitemapSource sitemap, UpdateEditorContext context)

@@ -6,9 +6,11 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Description = "Creates an admin section for the site.",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/getting-started/finding-your-way/",
     Category = "Infrastructure",
     Dependencies =
     [
-        "OrchardCore.Settings"
+        "OrchardCore.Resources",
+        "OrchardCore.Settings",
     ]
 )]

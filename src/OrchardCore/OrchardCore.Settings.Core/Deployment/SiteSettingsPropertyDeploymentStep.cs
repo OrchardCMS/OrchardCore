@@ -1,21 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Settings.Deployment;
 
 /// <summary>
 /// Adds a site setting from the properties dictionary to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class SiteSettingsPropertyDeploymentStep<TModel> : DeploymentStep where TModel : class, new()
+public class SiteSettingsPropertyDeploymentStep<TModel> : DeploymentStep, IDeploymentStepDescriptor where TModel : class, new()
 {
-    public SiteSettingsPropertyDeploymentStep()
-    {
-        Name = typeof(TModel).Name + "_SiteSettingsPropertyDeploymentStep";
-    }
+    private static readonly string s_name = typeof(TModel).Name + "_SiteSettingsPropertyDeploymentStep";
 
-    public SiteSettingsPropertyDeploymentStep(IStringLocalizer<SiteSettingsPropertyDeploymentStep<TModel>> S)
-        : this()
-    {
-        Category = S["Configuration"];
-    }
+    public static string Name => s_name;
+
+    public static LocalizationSource Category => CommonLocalizationSources.Configuration;
 }

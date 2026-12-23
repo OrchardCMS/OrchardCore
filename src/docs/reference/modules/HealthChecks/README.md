@@ -9,7 +9,7 @@ Enable and configure it independently for every tenant that needs to be monitore
 
 ## Enable the feature
 
-Enable **Health Checks** from **Tools** > **Features** in the tenant's administration area, or enable `OrchardCore.HealthChecks` from a recipe:
+Enable **Health Checks** from **Tools → Features** in the tenant's administration area, or enable `OrchardCore.HealthChecks` from a recipe:
 
 ```json
 {
@@ -49,13 +49,15 @@ curl --include https://example.com/health/live
 
 ## Configuration
 
-Configure the endpoint through the tenant-aware `OrchardCore_HealthChecks` configuration section:
+Configure the endpoint through the tenant-aware `OrchardCore:HealthChecks` configuration section:
 
 ```json
 {
-  "OrchardCore_HealthChecks": {
-    "Url": "/health/live",
-    "ShowDetails": false
+  "OrchardCore": {
+    "HealthChecks": {
+      "Url": "/health/live",
+      "ShowDetails": false
+    }
   }
 }
 ```
@@ -68,14 +70,14 @@ Configure the endpoint through the tenant-aware `OrchardCore_HealthChecks` confi
 The same settings can be supplied through environment variables:
 
 ```text
-OrchardCore__OrchardCore_HealthChecks__Url=/health/live
-OrchardCore__OrchardCore_HealthChecks__ShowDetails=false
+OrchardCore__HealthChecks__Url=/health/live
+OrchardCore__HealthChecks__ShowDetails=false
 ```
 
 To target a named tenant, include its shell name:
 
 ```text
-OrchardCore__CustomerA__OrchardCore_HealthChecks__Url=/health/ready
+OrchardCore__CustomerA__HealthChecks__Url=/health/ready
 ```
 
 See [Configuration](../Configuration/README.md#ishellconfiguration-via-environment-variables) for configuration sources and tenant-specific environment variable patterns.
@@ -222,3 +224,10 @@ If an application needs separate liveness and readiness semantics, add appropria
 | The response is `Healthy` but lists no checks | The feature provides the endpoint but no check implementation. Enable a feature that contributes a check or register a custom `IHealthCheck`. |
 | A custom check is missing | Confirm that its feature is enabled in the same tenant and that its startup registration loads only after or together with `OrchardCore.HealthChecks`. |
 | Configuration changes have no effect | Reload the tenant or restart the application so the tenant pipeline and endpoint are rebuilt. |
+
+## Video
+
+This video lets your host know that the site is up.
+
+<!-- video:health-checks -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ObVvtPI39Zg" title="Health Checks: Let Your Host Know the Site Is Up" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
