@@ -36,7 +36,7 @@ public sealed class GoogleAnalyticsSettingsDisplayDriver : SiteDisplayDriver<Goo
         return Initialize<GoogleAnalyticsSettingsViewModel>("GoogleAnalyticsSettings_Edit", model =>
         {
             model.TrackingID = settings.TrackingID;
-        }).Location("Content:5")
+        }).Location(l => l.Zone("Content", "5").Card(GoogleLocalizationSources.Tracking, "10"))
         .OnGroup(SettingsGroupId);
     }
 

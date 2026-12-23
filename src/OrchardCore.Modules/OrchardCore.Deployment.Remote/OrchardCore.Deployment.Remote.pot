@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: OrchardCore.Deployment.Remote\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-OrchardCore-Catalog-Schema: 1\n"
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
+msgid "Deployments"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
+msgid "Remote clients"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
+msgid "Remote instances"
+msgstr ""
+
+#: AdminMenu.cs
+msgctxt "OrchardCore.Deployment.Remote.AdminMenu"
+msgid "Tools"
+msgstr ""
+
+#. Format arguments: {0}: response.ReasonPhrase; {1}: response.StatusCode
+#: Controllers/ExportRemoteInstanceController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceController"
+msgid "An error occurred while sending the deployment to the remote instance: \"{0} ({1})\""
+msgstr ""
+
+#: Controllers/ExportRemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ExportRemoteInstanceController"
+msgid "Deployment executed successfully."
+msgstr ""
+
+#: Controllers/ImportRemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
+msgid "An unexpected error occurred while executing a deployment plan."
+msgstr ""
+
+#. Format arguments: {0}: string.Join(' ', e.StepResult.Errors)
+#: Controllers/ImportRemoteInstanceController.cs
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Remote.Controllers.ImportRemoteInstanceController"
+msgid "The deployment plan failed with the following errors: {0}"
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "Remote client created successfully."
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "Remote client deleted successfully."
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "Remote client updated successfully."
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "Remote clients successfully removed."
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "The API key is mandatory."
+msgstr ""
+
+#: Controllers/RemoteClientController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteClientController"
+msgid "The client name is mandatory."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "Remote instance created successfully."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "Remote instance deleted successfully."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "Remote instance updated successfully."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "Remote instances successfully removed."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The API key is mandatory."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The URL is invalid."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The URL is mandatory."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The client name is mandatory."
+msgstr ""
+
+#: Controllers/RemoteInstanceController.cs
+msgctxt "OrchardCore.Deployment.Remote.Controllers.RemoteInstanceController"
+msgid "The name is mandatory."
+msgstr ""
+
+#. Card name.
+#: DeploymentRemoteLocalizationSources.cs
+msgctxt "OrchardCore.Deployment.Remote.DeploymentRemoteLocalizationSources"
+msgid "Credentials"
+msgstr ""
+
+#. Format arguments: {0}: Model.Value.ClientName
+#: Views/RemoteClient.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Checkbox.SummaryAdmin"
+msgid "Select {0}"
+msgstr ""
+
+#: Views/RemoteClient/Create.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Create"
+msgid "Create"
+msgstr ""
+
+#: Views/RemoteClient/Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
+msgid "Edit remote client"
+msgstr ""
+
+#: Views/RemoteClient/Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Edit"
+msgid "Remote clients"
+msgstr ""
+
+#: Views/RemoteClient/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
+msgid "<strong>Nothing here!</strong> There are no remote clients for the moment."
+msgstr ""
+
+#: Views/RemoteClient/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
+msgid "Add remote client"
+msgstr ""
+
+#: Views/RemoteClient/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
+msgid "Client name"
+msgstr ""
+
+#: Views/RemoteClient/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
+msgid "Remote clients"
+msgstr ""
+
+#: Views/RemoteClient/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClient.Index"
+msgid "selected"
+msgstr ""
+
+#: Views/RemoteClientCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
+msgid "API key"
+msgstr ""
+
+#: Views/RemoteClientCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteClientCredentials.Edit"
+msgid "Client name"
+msgstr ""
+
+#. Format arguments: {0}: Model.Value.Name
+#: Views/RemoteInstance.Checkbox.SummaryAdmin.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Checkbox.SummaryAdmin"
+msgid "Select {0}"
+msgstr ""
+
+#: Views/RemoteInstance/Create.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
+msgid "Create"
+msgstr ""
+
+#: Views/RemoteInstance/Create.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
+msgid "Create remote instance"
+msgstr ""
+
+#: Views/RemoteInstance/Create.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Create"
+msgid "Remote instances"
+msgstr ""
+
+#: Views/RemoteInstance/Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
+msgid "Edit remote instance"
+msgstr ""
+
+#: Views/RemoteInstance/Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Edit"
+msgid "Remote instances"
+msgstr ""
+
+#: Views/RemoteInstance/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
+msgid "<strong>Nothing here!</strong> There are no remote instances for the moment."
+msgstr ""
+
+#: Views/RemoteInstance/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
+msgid "Add remote instance"
+msgstr ""
+
+#: Views/RemoteInstance/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
+msgid "Remote instances"
+msgstr ""
+
+#: Views/RemoteInstance/Index.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstance.Index"
+msgid "selected"
+msgstr ""
+
+#: Views/RemoteInstanceCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
+msgid "API key"
+msgstr ""
+
+#: Views/RemoteInstanceCredentials.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceCredentials.Edit"
+msgid "Client name"
+msgstr ""
+
+#: Views/RemoteInstanceGeneral.Edit.cshtml
+msgctxt "OrchardCore.Deployment.Remote.Views.RemoteInstanceGeneral.Edit"
+msgid "URL"
+msgstr ""
+
+#: Services/RemoteInstanceDeploymentTargetProvider.cs
+msgctxt "OrchardCore.Deployment.RemoteInstanceDeploymentTargetProvider"
+msgid "Sends the deployment plan to a remote instance."
+msgstr ""

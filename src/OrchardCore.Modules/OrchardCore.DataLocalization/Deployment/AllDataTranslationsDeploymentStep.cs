@@ -1,18 +1,11 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.DataLocalization.Deployment;
 
-public class AllDataTranslationsDeploymentStep : DeploymentStep
+public class AllDataTranslationsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllDataTranslationsDeploymentStep()
-    {
-        Name = "AllDataTranslations";
-    }
+    public static string Name => "AllDataTranslations";
 
-    public AllDataTranslationsDeploymentStep(IStringLocalizer<AllDataTranslationsDeploymentStep> S)
-        : this()
-    {
-        Category = S["Internationalization"];
-    }
+    public static LocalizationSource Category => DataLocalizationLocalizationSources.Internationalization;
 }

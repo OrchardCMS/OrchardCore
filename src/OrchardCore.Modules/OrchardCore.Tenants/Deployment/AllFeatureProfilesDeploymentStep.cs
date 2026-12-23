@@ -1,18 +1,11 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Tenants.Deployment;
 
-public class AllFeatureProfilesDeploymentStep : DeploymentStep
+public class AllFeatureProfilesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllFeatureProfilesDeploymentStep()
-    {
-        Name = "AllFeatureProfiles";
-    }
+    public static string Name => "AllFeatureProfiles";
 
-    public AllFeatureProfilesDeploymentStep(IStringLocalizer<AllFeatureProfilesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Infrastructure"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Infrastructure;
 }

@@ -1,23 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Media.Deployment;
 
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class MediaDeploymentStep : DeploymentStep
+public class MediaDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public MediaDeploymentStep()
-    {
-        Name = "Media";
-    }
+    public static string Name => "Media";
 
-    public MediaDeploymentStep(IStringLocalizer<MediaDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => MediaLocalizationSources.Media;
 
     public bool IncludeAll { get; set; } = true;
 

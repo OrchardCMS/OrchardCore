@@ -1,4 +1,3 @@
-using System.Net;
 using System.Net.Mime;
 using Azure;
 using Azure.Storage.Blobs;
@@ -36,7 +35,7 @@ namespace OrchardCore.FileStorage.AzureBlob;
 /// </remarks>
 public class BlobFileStore : IFileStore
 {
-    private static readonly byte[] MarkerFileContent = "This is a directory marker file used by Orchard Core."u8.ToArray();
+    private static readonly byte[] s_markerFileContent = "This is a directory marker file used by Orchard Core."u8.ToArray();
     private const string DirectoryMarkerFileName = "OrchardCore.Media.txt";
 
     private readonly BlobStorageOptions _options;
@@ -305,7 +304,7 @@ public class BlobFileStore : IFileStore
                 continue;
             }
 
-            var itemName = Path.GetFileName(WebUtility.UrlDecode(blob.Blob.Name)).Trim('/');
+            var itemName = Path.GetFileName(blob.Blob.Name).Trim('/');
 
             // Gen2 (HNS) empty directories are returned as a blob at exactly the directory's path
             // (nothing exists beneath them to be grouped into a prefix), identified by this metadata flag.
@@ -387,7 +386,7 @@ public class BlobFileStore : IFileStore
         var flatPage = _blobContainer.GetBlobsAsync(BlobTraits.Metadata, BlobStates.None, prefix, CancellationToken.None);
         await foreach (var blob in flatPage)
         {
-            var name = WebUtility.UrlDecode(blob.Name);
+            var name = blob.Name;
 
             // A flat blob listing does not return a folder hierarchy.
             // We can infer a hierarchy by examining the paths returned for the file contents
@@ -721,7 +720,7 @@ public class BlobFileStore : IFileStore
         var placeholderBlob = GetBlobReference(this.Combine(path, DirectoryMarkerFileName));
 
         // Create a directory marker file to make this directory appear when listing directories.
-        using var stream = new MemoryStream(MarkerFileContent);
+        using var stream = new MemoryStream(s_markerFileContent);
 
         await placeholderBlob.UploadAsync(stream);
     }

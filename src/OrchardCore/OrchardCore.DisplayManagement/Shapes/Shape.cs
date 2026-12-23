@@ -11,7 +11,10 @@ public class Shape : Composite, IShape, IPositioned, IEnumerable<object>
 {
     private bool _sorted;
 
-    public ShapeMetadata Metadata { get; } = new ShapeMetadata();
+    private ShapeMetadata _metadata;
+
+    // Allocated on first use, as some shapes like the zones placeholders never use their metadata.
+    public ShapeMetadata Metadata => _metadata ??= new ShapeMetadata();
 
     public string Id { get; set; }
     public string TagName { get; set; }
@@ -31,7 +34,7 @@ public class Shape : Composite, IShape, IPositioned, IEnumerable<object>
 
             if (!_sorted && _items.Count > 0)
             {
-                _items = _items.OrderBy(x => x, FlatPositionComparer.Instance).ToList();
+                _items.SortByPosition();
                 _sorted = true;
             }
 
@@ -131,7 +134,7 @@ public class Shape : Composite, IShape, IPositioned, IEnumerable<object>
 
         if (!_sorted && _items.Count > 0)
         {
-            _items = _items.OrderBy(x => x, FlatPositionComparer.Instance).ToList();
+            _items.SortByPosition();
             _sorted = true;
         }
 
@@ -147,7 +150,7 @@ public class Shape : Composite, IShape, IPositioned, IEnumerable<object>
 
         if (!_sorted && _items.Count > 0)
         {
-            _items = _items.OrderBy(x => x, FlatPositionComparer.Instance).ToList();
+            _items.SortByPosition();
             _sorted = true;
         }
 
@@ -168,7 +171,7 @@ public class Shape : Composite, IShape, IPositioned, IEnumerable<object>
 
     public override bool TryInvokeMember(InvokeMemberBinder binder, object[] args, out object result)
     {
-        // In case AddAsync() is called on a dynamic object, to prevent Composite from seing it as a property assignment.
+        // In case AddAsync() is called on a dynamic object, to prevent Composite from seeing it as a property assignment.
         if (binder.Name == "AddAsync")
         {
             result =

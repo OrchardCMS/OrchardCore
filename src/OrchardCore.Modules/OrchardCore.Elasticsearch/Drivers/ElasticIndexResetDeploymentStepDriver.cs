@@ -31,7 +31,7 @@ public sealed class ElasticIndexResetDeploymentStepDriver : DisplayDriver<Deploy
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.Indices;
             model.AllIndexNames = (await _store.GetByProviderAsync(ElasticsearchConstants.ProviderName)).Select(x => x.IndexName).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(ElasticsearchLocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ElasticsearchIndexResetDeploymentStep resetIndexStep, UpdateEditorContext context)

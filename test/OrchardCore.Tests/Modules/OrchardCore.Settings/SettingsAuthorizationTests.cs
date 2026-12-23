@@ -13,6 +13,7 @@ using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Email;
+using OrchardCore.Environment.Options;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Localization;
 using OrchardCore.Security;
@@ -185,13 +186,13 @@ public class SettingsAuthorizationTests
             CreateHttpContextAccessor(),
             CreateAuthorizationService(SettingsPermissions.ManageGeneralSettings, granted),
             Mock.Of<IShellReleaseManager>(),
-            Mock.Of<IStringLocalizer<DefaultSiteSettingsDisplayDriver>>());
+            new StringLocalizer<DefaultSiteSettingsDisplayDriver>(new NullStringLocalizerFactory()));
 
     private static DebugSettingsDisplayDriver CreateDebugDriver(bool granted)
         => new(
             CreateHttpContextAccessor(),
             CreateAuthorizationService(SettingsPermissions.ManageDebuggingSettings, granted),
-            Mock.Of<IShellReleaseManager>());
+            Mock.Of<IOptionsUpdateNotifier>());
 
     private static HttpContextAccessor CreateHttpContextAccessor()
         => new HttpContextAccessor

@@ -19,9 +19,9 @@ public sealed class UserService : IUserService
     private readonly SignInManager<IUser> _signInManager;
     private readonly UserManager<IUser> _userManager;
     private readonly IdentityOptions _identityOptions;
+    private readonly IOptionsMonitor<RegistrationOptions> _registrationOptions;
     private readonly IEnumerable<IPasswordRecoveryFormEvents> _passwordRecoveryFormEvents;
     private readonly IEnumerable<IRegistrationFormEvents> _registrationFormEvents;
-    private readonly RegistrationOptions _registrationOptions;
     private readonly ISiteService _siteService;
     private readonly IEnumerable<IUserEventHandler> _handlers;
     private readonly PasswordTimingNormalizationService _timingNormalization;
@@ -35,7 +35,7 @@ public sealed class UserService : IUserService
         IOptions<IdentityOptions> identityOptions,
         IEnumerable<IPasswordRecoveryFormEvents> passwordRecoveryFormEvents,
         IEnumerable<IRegistrationFormEvents> registrationFormEvents,
-        IOptions<RegistrationOptions> registrationOptions,
+        IOptionsMonitor<RegistrationOptions> registrationOptions,
         ISiteService siteService,
         IEnumerable<IUserEventHandler> handlers,
         PasswordTimingNormalizationService timingNormalization,
@@ -45,9 +45,9 @@ public sealed class UserService : IUserService
         _signInManager = signInManager;
         _userManager = userManager;
         _identityOptions = identityOptions.Value;
+        _registrationOptions = registrationOptions;
         _passwordRecoveryFormEvents = passwordRecoveryFormEvents;
         _registrationFormEvents = registrationFormEvents;
-        _registrationOptions = registrationOptions.Value;
         _siteService = siteService;
         _handlers = handlers;
         _timingNormalization = timingNormalization;
@@ -85,7 +85,7 @@ public sealed class UserService : IUserService
             // username enumeration via timing analysis.
             _timingNormalization.NormalizeResponseTime();
 
-            reportError(string.Empty, S["The specified username/password couple is invalid."]);
+            reportError(string.Empty, S["The specified username/password combination is invalid."]);
             return null;
         }
 
@@ -108,7 +108,7 @@ public sealed class UserService : IUserService
         }
         else if (!result.Succeeded)
         {
-            reportError(string.Empty, S["The specified username/password couple is invalid."]);
+            reportError(string.Empty, S["The specified username/password combination is invalid."]);
             return null;
         }
 
@@ -313,7 +313,7 @@ public sealed class UserService : IUserService
                     reportError("Password", S["Passwords must have at least one uppercase character ('A'-'Z')."]);
                     break;
                 case "PasswordRequiresNonAlphanumeric":
-                    reportError("Password", S["Passwords must have at least one non letter or digit character."]);
+                    reportError("Password", S["Passwords must have at least one non-letter or digit character."]);
                     break;
                 case "PasswordTooShort":
                     reportError("Password", S["Passwords must be at least {0} characters.", _identityOptions.Password.RequiredLength]);
@@ -329,7 +329,7 @@ public sealed class UserService : IUserService
 
                 // User name.
                 case "InvalidUserName":
-                    reportError("UserName", S["User name '{0}' is invalid, can only contain letters or digits.", user.UserName]);
+                    reportError("UserName", S["User name '{0}' is invalid and can only contain letters or digits.", user.UserName]);
                     break;
                 case "DuplicateUserName":
                     reportError("UserName", S["User name '{0}' is already used.", user.UserName]);
@@ -354,14 +354,28 @@ public sealed class UserService : IUserService
 
     public async Task<IUser> RegisterAsync(RegisterUserForm model, Action<string, string> reportError)
     {
-        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) => report(key, message)), reportError, _logger);
+        var registrationOptions = _registrationOptions.CurrentValue;
+
+        var hasValidationErrors = false;
+
+        await _registrationFormEvents.InvokeAsync((e, report) => e.RegistrationValidationAsync((key, message) =>
+        {
+            hasValidationErrors = true;
+            report(key, message);
+        }), reportError, _logger);
+
+        // A registration rejected by a validation handler must not create the user.
+        if (hasValidationErrors)
+        {
+            return null;
+        }
 
         var user = await CreateUserAsync(new User
         {
             UserName = model.UserName,
             Email = model.Email,
-            EmailConfirmed = !_registrationOptions.UsersMustValidateEmail,
-            IsEnabled = !_registrationOptions.UsersAreModerated,
+            EmailConfirmed = !registrationOptions.UsersMustValidateEmail,
+            IsEnabled = !registrationOptions.UsersAreModerated,
         }, model.Password, reportError);
 
         if (user == null)

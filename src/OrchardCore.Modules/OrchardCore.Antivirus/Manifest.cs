@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "ClamAV Antivirus Scanner",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 

@@ -13,6 +13,7 @@ using OrchardCore.Abstractions.Setup;
 using OrchardCore.Data;
 using OrchardCore.Email;
 using OrchardCore.Environment.Shell;
+using OrchardCore.FileStorage;
 using OrchardCore.Environment.Shell.Removing;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.ModelBinding;
@@ -44,6 +45,7 @@ public sealed class TenantApiController : ControllerBase
     private readonly Dictionary<string, DatabaseProvider> _databaseProviderLookup;
     private readonly ITenantValidator _tenantValidator;
     private readonly TenantDatabasePatternResolver _tenantDatabasePatternResolver;
+    private readonly ITempDirectoryProvider _tempDirectoryProvider;
     private readonly ILogger _logger;
 
     internal readonly IStringLocalizer S;
@@ -63,6 +65,7 @@ public sealed class TenantApiController : ControllerBase
         IEnumerable<DatabaseProvider> databaseProviders,
         ITenantValidator tenantValidator,
         TenantDatabasePatternResolver tenantDatabasePatternResolver,
+        ITempDirectoryProvider tempDirectoryProvider,
         IStringLocalizer<TenantApiController> stringLocalizer,
         ILogger<TenantApiController> logger)
     {
@@ -80,6 +83,7 @@ public sealed class TenantApiController : ControllerBase
         _databaseProviderLookup = databaseProviders.ToDictionary(provider => provider.Value, StringComparer.OrdinalIgnoreCase);
         _tenantValidator = tenantValidator;
         _tenantDatabasePatternResolver = tenantDatabasePatternResolver;
+        _tempDirectoryProvider = tempDirectoryProvider;
         S = stringLocalizer;
         _logger = logger;
     }
@@ -253,7 +257,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!shellSettings.IsRunning())
         {
-            return BadRequest(S["You can only disable a Running tenant."]);
+            return BadRequest(S["You can only disable a running tenant."]);
         }
 
         await _shellHost.UpdateShellSettingsAsync(shellSettings.AsDisabled());
@@ -283,7 +287,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!shellSettings.IsDisabled())
         {
-            return BadRequest(S["You can only enable a Disabled tenant."]);
+            return BadRequest(S["You can only enable a disabled tenant."]);
         }
 
         await _shellHost.UpdateShellSettingsAsync(shellSettings.AsRunning());
@@ -350,7 +354,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!string.IsNullOrEmpty(model.UserName) && model.UserName.Any(c => !_identityOptions.User.AllowedUserNameCharacters.Contains(c)))
         {
-            ModelState.AddModelError(nameof(model.UserName), S["User name '{0}' is invalid, can only contain letters or digits.", model.UserName]);
+            ModelState.AddModelError(nameof(model.UserName), S["User name '{0}' is invalid and can only contain letters or digits.", model.UserName]);
         }
 
         // Only add additional error if attribute validation has passed.
@@ -376,7 +380,7 @@ public sealed class TenantApiController : ControllerBase
 
         if (!shellSettings.IsUninitialized())
         {
-            return BadRequest(S["The tenant can't be setup."]);
+            return BadRequest(S["The tenant can't be set up."]);
         }
 
         var databaseProvider = shellSettings["DatabaseProvider"];
@@ -478,7 +482,7 @@ public sealed class TenantApiController : ControllerBase
                 return BadRequest(S["Either a 'recipe' file or 'RecipeName' is required."]);
             }
 
-            var tempFilename = PathExtensions.GetTempFileName();
+            var tempFilename = _tempDirectoryProvider.GetTempFileName();
 
             await System.IO.File.WriteAllTextAsync(tempFilename, model.Recipe);
 

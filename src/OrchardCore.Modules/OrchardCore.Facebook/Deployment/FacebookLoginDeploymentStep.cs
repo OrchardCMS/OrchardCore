@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Facebook.Deployment;
 
 /// <summary>
 /// Adds Facebook Login settings to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class FacebookLoginDeploymentStep : DeploymentStep
+public class FacebookLoginDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public FacebookLoginDeploymentStep()
-    {
-        Name = "Facebook Login";
-    }
+    public static string Name => "Facebook Login";
 
-    public FacebookLoginDeploymentStep(IStringLocalizer<FacebookLoginDeploymentStep> S)
-        : this()
-    {
-        Category = S["Meta"];
-    }
+    public static LocalizationSource Category => FacebookLocalizationSources.Meta;
 }

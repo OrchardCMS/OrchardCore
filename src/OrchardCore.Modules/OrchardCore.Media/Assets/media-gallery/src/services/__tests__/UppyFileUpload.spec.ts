@@ -8,6 +8,7 @@ const {
   mockGetFile,
   mockSetFileMeta,
   mockSetMeta,
+  mockSetFileState,
   mockUpload,
   mockClear,
   mockAddFiles,
@@ -24,6 +25,7 @@ const {
   const mockGetFile = vi.fn();
   const mockSetFileMeta = vi.fn();
   const mockSetMeta = vi.fn();
+  const mockSetFileState = vi.fn();
   const mockUpload = vi.fn(() => Promise.resolve());
   const mockClear = vi.fn();
   const mockAddFiles = vi.fn();
@@ -47,6 +49,7 @@ const {
     getFile: mockGetFile,
     setFileMeta: mockSetFileMeta,
     setMeta: mockSetMeta,
+    setFileState: mockSetFileState,
     upload: mockUpload,
     clear: mockClear,
     addFiles: mockAddFiles,
@@ -64,6 +67,7 @@ const {
     mockGetFile,
     mockSetFileMeta,
     mockSetMeta,
+    mockSetFileState,
     mockUpload,
     mockClear,
     mockAddFiles,
@@ -333,6 +337,9 @@ describe("UppyFileUpload", () => {
       });
 
       it("should register AfterDirSelected handler", async () => {
+        const mockXhrPlugin = { setOptions: vi.fn() };
+        mockGetPlugin.mockImplementation((name: string) => (name === "XHRUpload" ? mockXhrPlugin : null));
+
         const wrapper = await mountWithFileUpload(xhrModel);
 
         eventBus.emit("AfterDirSelected", {
@@ -341,6 +348,9 @@ describe("UppyFileUpload", () => {
           filePath: "/Documents",
           isDirectory: true,
         });
+
+        // The handler refreshes the XHR upload endpoint for the new folder.
+        expect(mockXhrPlugin.setOptions).toHaveBeenCalledWith(expect.objectContaining({ endpoint: expect.any(String) }));
 
         wrapper.unmount();
       });
@@ -562,14 +572,16 @@ describe("UppyFileUpload", () => {
     });
 
     describe("files-added handler", () => {
-      it("should set meta with destinationPath in XHR mode", async () => {
+      it("should pin each file's XHR upload endpoint to the folder selected at add time", async () => {
         const wrapper = await mountWithFileUpload(xhrModel);
 
         await emitUppyEventAsync("files-added", [
           { id: "f1", name: "newfile.jpg" },
         ]);
 
-        expect(mockSetMeta).toHaveBeenCalledWith({ destinationPath: "/Images" });
+        expect(mockSetFileState).toHaveBeenCalledWith("f1", {
+          xhrUpload: { endpoint: expect.stringContaining("path=%2FImages") },
+        });
         wrapper.unmount();
       });
 
@@ -1190,18 +1202,71 @@ describe("UppyFileUpload", () => {
         wrapper.unmount();
       });
 
+      it("should NOT add a completed file to fileItems if the user switched folders mid-upload (issue #14317)", async () => {
+        globals.setFileItems([]);
+        globals.setAssetsStore([]);
+
+        // File added while /Images is selected (see beforeEach) -> destination pinned to /Images.
+        const wrapper = await mountWithFileUpload(tusModel);
+        await emitUppyEventAsync("files-added", [{ id: "f1", name: "photo.jpg" }]);
+
+        // User switches to /Docs before the upload finishes.
+        globals.setSelectedDirectory({
+          name: "Docs",
+          directoryPath: "/Docs",
+          filePath: "/Docs",
+          isDirectory: true,
+        });
+
+        // Server confirms the file was uploaded to its original destination, /Images.
+        global.fetch = vi.fn().mockResolvedValue({
+          ok: true,
+          json: () => Promise.resolve({
+            name: "photo.jpg",
+            directoryPath: "/Images",
+            filePath: "/Images/photo.jpg",
+            size: 999,
+          }),
+        });
+
+        await emitUppyEventAsync("upload-success",
+          { id: "f1", name: "photo.jpg" },
+          { uploadURL: "http://localhost/tus/xyz" },
+        );
+
+        // The currently-visible folder (/Docs) must NOT gain a file that was never
+        // uploaded there — that's the bug: it would show until a refresh silently
+        // removed it again.
+        expect(globals.fileItems.value.some((f) => f.filePath === "/Images/photo.jpg")).toBe(false);
+        wrapper.unmount();
+      });
+
       it("should skip when file is null", async () => {
+        global.fetch = vi.fn();
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         const wrapper = await mountWithFileUpload(tusModel);
 
         await emitUppyEventAsync("upload-success", null, { uploadURL: "http://localhost/tus/abc" });
+
+        expect(global.fetch).not.toHaveBeenCalled();
+        expect(successSpy).not.toHaveBeenCalled();
 
         wrapper.unmount();
       });
 
       it("should skip when response has no uploadURL", async () => {
+        global.fetch = vi.fn();
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         const wrapper = await mountWithFileUpload(tusModel);
 
         await emitUppyEventAsync("upload-success", { id: "f1", name: "file.jpg" }, {});
+
+        expect(global.fetch).not.toHaveBeenCalled();
+        expect(successSpy).not.toHaveBeenCalled();
 
         wrapper.unmount();
       });
@@ -1289,10 +1354,18 @@ describe("UppyFileUpload", () => {
 
         const wrapper = await mountWithFileUpload(tusModel);
 
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         await emitUppyEventAsync("upload-success",
           { id: "f4", name: "orphan.jpg" },
           { uploadURL: "http://localhost/tus/orphan" },
         );
+
+        expect(global.fetch).toHaveBeenCalledWith("http://localhost/tus/fileinfo/orphan", expect.anything());
+        // There is no placeholder to update, so the store stays empty, but the upload is still reported.
+        expect(globals.assetsStore.value).toEqual([]);
+        expect(successSpy).toHaveBeenCalledWith({ name: "orphan.jpg", resumed: false });
 
         wrapper.unmount();
       });
@@ -1337,8 +1410,8 @@ describe("UppyFileUpload", () => {
       it("should handle upload event with empty fileIDs", async () => {
         const wrapper = await mountWithFileUpload(tusModel);
 
-        emitUppyEvent("upload", "upload-1", []);
-        emitUppyEvent("upload", "upload-1", undefined);
+        expect(() => emitUppyEvent("upload", "upload-1", [])).not.toThrow();
+        expect(() => emitUppyEvent("upload", "upload-1", undefined)).not.toThrow();
 
         wrapper.unmount();
       });
@@ -1456,6 +1529,56 @@ describe("UppyFileUpload", () => {
         wrapper.unmount();
       });
 
+      it("should NOT add a completed file to fileItems if the user switched folders mid-upload (issue #14317)", async () => {
+        globals.setFileItems([]);
+        globals.setAssetsStore([]);
+
+        const wrapper = await mountWithFileUpload(xhrModel);
+
+        // File added while /Images is selected (see beforeEach).
+        await emitUppyEventAsync("files-added", [{ id: "f1", name: "photo.jpg" }]);
+
+        // User switches to /Docs before the upload completes.
+        globals.setSelectedDirectory({
+          name: "Docs",
+          directoryPath: "/Docs",
+          filePath: "/Docs",
+          isDirectory: true,
+        });
+
+        // Server confirms the file landed in its original destination, /Images.
+        emitUppyEvent("complete", {
+          successful: [
+            {
+              name: "photo.jpg",
+              response: {
+                body: {
+                  files: [
+                    {
+                      name: "photo.jpg",
+                      directoryPath: "/Images",
+                      filePath: "/Images/photo.jpg",
+                      size: 999,
+                      lastModifiedUtc: "2024-11-01T00:00:00Z",
+                      url: "/media/Images/photo.jpg",
+                      mime: "image/jpeg",
+                    },
+                  ],
+                },
+              },
+            },
+          ],
+          failed: [],
+        });
+
+        // The currently-visible folder (/Docs) must NOT gain a file that was never
+        // uploaded there — that's the bug: it would show until a refresh silently
+        // removed it again.
+        expect(globals.fileItems.value.some((f) => f.filePath === "/Images/photo.jpg")).toBe(false);
+
+        wrapper.unmount();
+      });
+
       it("should handle failed uploads", async () => {
         let errorData: any = null; // eslint-disable-line @typescript-eslint/no-explicit-any
         eventBus.on("UploadError", (data) => {
@@ -1506,6 +1629,9 @@ describe("UppyFileUpload", () => {
       });
 
       it("should handle successful upload with no server files array", async () => {
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         const wrapper = await mountWithFileUpload(xhrModel);
 
         emitUppyEvent("complete", {
@@ -1518,10 +1644,16 @@ describe("UppyFileUpload", () => {
           failed: [],
         });
 
+        // Without a files array in the response, the upload is reported as successful as is.
+        expect(successSpy).toHaveBeenCalledWith({ name: "noresponse.jpg" });
+
         wrapper.unmount();
       });
 
       it("should handle successful upload with no response body", async () => {
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         const wrapper = await mountWithFileUpload(xhrModel);
 
         emitUppyEvent("complete", {
@@ -1534,10 +1666,16 @@ describe("UppyFileUpload", () => {
           failed: [],
         });
 
+        // Without a files array in the response, the upload is reported as successful as is.
+        expect(successSpy).toHaveBeenCalledWith({ name: "nobody.jpg" });
+
         wrapper.unmount();
       });
 
       it("should handle successful upload with no response", async () => {
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
+
         const wrapper = await mountWithFileUpload(xhrModel);
 
         emitUppyEvent("complete", {
@@ -1547,11 +1685,17 @@ describe("UppyFileUpload", () => {
           failed: [],
         });
 
+        // Without a files array in the response, the upload is reported as successful as is.
+        expect(successSpy).toHaveBeenCalledWith({ name: "noresp.jpg" });
+
         wrapper.unmount();
       });
 
       it("should handle case where placeholder is not found in assetsStore", async () => {
         globals.setAssetsStore([]);
+
+        const successSpy = vi.fn();
+        eventBus.on("UploadSuccess", successSpy);
 
         const wrapper = await mountWithFileUpload(xhrModel);
 
@@ -1575,6 +1719,10 @@ describe("UppyFileUpload", () => {
           ],
           failed: [],
         });
+
+        // There is no placeholder to update, so the store stays empty, but the upload is still reported.
+        expect(globals.assetsStore.value).toEqual([]);
+        expect(successSpy).toHaveBeenCalledWith({ name: "orphan.jpg" });
 
         wrapper.unmount();
       });

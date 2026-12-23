@@ -1,21 +1,14 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Queries.Deployment;
 
 /// <summary>
 /// Adds all queries to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllQueriesDeploymentStep : DeploymentStep
+public class AllQueriesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllQueriesDeploymentStep()
-    {
-        Name = "AllQueries";
-    }
+    public static string Name => "AllQueries";
 
-    public AllQueriesDeploymentStep(IStringLocalizer<AllQueriesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
 }

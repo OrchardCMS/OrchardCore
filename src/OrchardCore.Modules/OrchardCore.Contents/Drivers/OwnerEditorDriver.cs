@@ -78,7 +78,7 @@ public sealed class OwnerEditorDriver : ContentPartDisplayDriver<CommonPart>
 
             if (string.IsNullOrWhiteSpace(model.OwnerName))
             {
-                context.Updater.ModelState.AddModelError(Prefix, nameof(model.OwnerName), S["A value is required for Owner."]);
+                context.Updater.ModelState.AddModelError(Prefix, nameof(model.OwnerName), S["A value is required for the owner."]);
             }
             else
             {
@@ -86,7 +86,7 @@ public sealed class OwnerEditorDriver : ContentPartDisplayDriver<CommonPart>
 
                 if (newOwner == null)
                 {
-                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.OwnerName), S["Invalid username provided for Owner."]);
+                    context.Updater.ModelState.AddModelError(Prefix, nameof(model.OwnerName), S["Invalid username provided for the owner."]);
                 }
                 else
                 {

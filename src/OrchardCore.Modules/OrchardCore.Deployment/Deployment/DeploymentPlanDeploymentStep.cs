@@ -1,22 +1,17 @@
-using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Deployment.Deployment;
 
 /// <summary>
 /// Adds deployment plans to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class DeploymentPlanDeploymentStep : DeploymentStep
+public class DeploymentPlanDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public DeploymentPlanDeploymentStep()
-    {
-        Name = "DeploymentPlan";
-    }
+    public static string Name => "DeploymentPlan";
 
-    public DeploymentPlanDeploymentStep(IStringLocalizer<DeploymentPlanDeploymentStep> S)
-        : this()
-    {
-        Category = S["Deployment"];
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.DeploymentPlans;
 
     public bool IncludeAll { get; set; } = true;
 

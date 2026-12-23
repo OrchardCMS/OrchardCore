@@ -59,9 +59,10 @@ public class ListsAdminNodeNavigationBuilder : IAdminNodeNavigationBuilder
             await builder.AddAsync(new LocalizedString(_contentType.DisplayName, _contentType.DisplayName), async listTypeMenu =>
             {
                 listTypeMenu.Id(_node.UniqueId);
+                listTypeMenu.MenuName(_node.MenuName);
                 AddPrefixToClasses(_node.IconForParentLink).ForEach(c => listTypeMenu.AddClass(c));
-                listTypeMenu.Permission(ContentTypePermissionsHelper.CreateDynamicPermission(
-                    ContentTypePermissionsHelper.PermissionTemplates[CommonPermissions.EditContent.Name], _contentType));
+                listTypeMenu.Permission(ContentTypePermissionsHelper.CreateDynamicPermissionOf(
+                    CommonPermissions.EditContent, _contentType));
                 await AddContentItemsAsync(listTypeMenu);
             });
         }
@@ -96,7 +97,8 @@ public class ListsAdminNodeNavigationBuilder : IAdminNodeNavigationBuilder
                 listTypeMenu.Add(new LocalizedString(ci.DisplayText, ci.DisplayText), itemBuilder =>
                 {
                     itemBuilder.Id($"{_node.UniqueId}-{ci.ContentItemId}");
-                    itemBuilder.MenuName(_node.MenuName);
+                    // The menu name is the context that the texts of the items of the menu are translated with. It is not
+                    // set here, as the title of a content item is content, which may be the same text as another item.
                     itemBuilder.Action(cim.AdminRouteValues["Action"] as string, cim.AdminRouteValues["Controller"] as string, cim.AdminRouteValues);
                     itemBuilder.Resource(ci);
                     itemBuilder.Priority(_node.Priority);
@@ -104,8 +106,8 @@ public class ListsAdminNodeNavigationBuilder : IAdminNodeNavigationBuilder
                     itemBuilder.LocalNav();
                     AddPrefixToClasses(_node.IconForContentItems).ToList().ForEach(c => itemBuilder.AddClass(c));
 
-                    itemBuilder.Permission(ContentTypePermissionsHelper.CreateDynamicPermission(
-                    ContentTypePermissionsHelper.PermissionTemplates[CommonPermissions.EditContent.Name], _contentType));
+                    itemBuilder.Permission(ContentTypePermissionsHelper.CreateDynamicPermissionOf(
+                        CommonPermissions.EditContent, _contentType));
                 });
             }
         }

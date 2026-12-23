@@ -1,4 +1,4 @@
-import strenght from "@orchardcore/bloom/components/password-strength";
+import strength from "@orchardcore/bloom/components/password-strength";
 
 // Show or hide the connection string or table prefix section when the database provider is selected
 const toggleConnectionStringAndPrefix = () => {
@@ -118,7 +118,7 @@ const init = () => {
 
     // Refresh the recipe description
     document.querySelectorAll("#recipes div a").forEach(function (element) {
-        element.addEventListener("click", function () {
+        element.addEventListener("click", function (this: Element) {
             refreshDescription(this);
         });
     });
@@ -137,7 +137,7 @@ const init = () => {
     };
 
     if (passwordElement) {
-        strenght(passwordElement, options);
+        strength(passwordElement, options);
     }
 
     if (passwordElement) {

@@ -8,7 +8,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="deployment-plans-title">@T["Available Deployment Plans"]</h5>
+                    <h5 class="modal-title" id="deployment-plans-title">@T["Available deployment plans"]</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -31,65 +31,11 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">@Localize(CommonLocalizationSources.Cancel)</button>
                 </div>
             </div>
         </div>
     </div>
 </zone>
 
-<script at="Foot">
-    function onDocumentReady(callback) {
-        if (document.readyState !== 'loading') {
-            callback();
-        } else {
-            document.addEventListener('DOMContentLoaded', callback);
-        }
-    }
-
-    onDocumentReady(function () {
-        document.getElementById('modalAddToDeploymentPlanContentsBulkActionsDeploymentPlan')?.addEventListener('show.bs.modal', function () {
-            var itemIds = document.querySelectorAll("input[type='checkbox'][name='itemIds']:checked");
-            if (itemIds.length > 1) {
-                document.querySelectorAll('.add-to-deployment-plan-bulk-actions').forEach(function (button) {
-                    button.addEventListener('click', function () {
-                        var targetButton = this;
-                        var magicToken = document.querySelector("input[name=__RequestVerificationToken]");
-                        var hrefParts = targetButton.dataset.targetUrl.split("?");
-                        var deployForm = document.createElement("form");
-                        deployForm.action = hrefParts[0];
-                        deployForm.method = "POST";
-
-                        if (magicToken) {
-                            deployForm.appendChild(magicToken.cloneNode(true));
-                        }
-
-                        if (hrefParts.length > 1) {
-                            var queryParts = hrefParts[1].split("&");
-                            for (var i = 0; i < queryParts.length; i++) {
-                                var queryPartKVP = queryParts[i].split("=");
-                                //trusting hrefs in the page here
-                                var input = document.createElement("input");
-                                input.type = "hidden";
-                                input.name = decodeURIComponent(queryPartKVP[0]);
-                                input.value = decodeURIComponent(queryPartKVP[1]);
-                                deployForm.appendChild(input);
-                            }
-                        }
-
-                        for (var i = 0; i < itemIds.length; i++) {
-                            var itemInput = document.createElement("input");
-                            itemInput.type = "hidden";
-                            itemInput.name = "itemIds[" + i + "]";
-                            itemInput.value = itemIds[i].value;
-                            deployForm.appendChild(itemInput);
-                        }
-
-                        document.body.appendChild(deployForm);
-                        deployForm.submit();
-                    }, { once: true });
-                });
-            }
-        });
-    });
-</script>
+<script asp-src="~/OrchardCore.Contents/Scripts/deployment-modals/add-to-deployment-plan-bulk.min.js" debug-src="~/OrchardCore.Contents/Scripts/deployment-modals/add-to-deployment-plan-bulk.js" at="Foot" type="module"></script>

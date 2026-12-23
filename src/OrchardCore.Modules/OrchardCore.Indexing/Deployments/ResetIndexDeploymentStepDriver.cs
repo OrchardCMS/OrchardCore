@@ -31,7 +31,7 @@ public sealed class ResetIndexDeploymentStepDriver
             model.IncludeAll = step.IncludeAll;
             model.IndexNames = step.IndexNames;
             model.AllIndexNames = (await _store.GetAllAsync()).Select(x => x.Name).ToArray();
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(IndexingLocalizationSources.Indexes, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ResetIndexDeploymentStep step, UpdateEditorContext context)
