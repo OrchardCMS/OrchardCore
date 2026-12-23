@@ -148,6 +148,14 @@ public class SetupService : ISetupService
             _logger.LogInformation("Running setup for tenant '{TenantName}'.", context.ShellSettings?.Name);
         }
 
+        // Fail before creating the database, otherwise the tenant can't be set up again with another recipe.
+        if (context.Recipe is null)
+        {
+            context.Errors.Add(string.Empty, S["The setup recipe was not found."]);
+
+            return null;
+        }
+
         // Features to enable for Setup.
         string[] coreFeatures =
         [
