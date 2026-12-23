@@ -48,8 +48,9 @@ public sealed class Startup : StartupBase
     }
 }
 
+// This startup is required to ensure that the ContentLocalizationFeatureEventHandler is registered all the time.
 [RequiredStartup]
-public sealed class RequiredStartup : StartupBase
+public sealed class FeatureEventHandlerStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {

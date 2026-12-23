@@ -78,6 +78,18 @@ msgctxt "OrchardCore.ContentLocalization.GraphQL.LocalizationQueryObjectType"
 msgid "The localizations of the content item."
 msgstr ""
 
+#. Format arguments: {0}: contentTypesUrl
+#: Handlers/ContentLocalizationFeatureEventHandler.cs
+#, csharp-format
+msgctxt "OrchardCore.ContentLocalization.Handlers.ContentLocalizationFeatureEventHandler"
+msgid "To localize content, add the 'Localization' part to the <a href=\"{0}\">content types</a> you want to localize."
+msgstr ""
+
+#: Handlers/ContentLocalizationFeatureEventHandler.cs
+msgctxt "OrchardCore.ContentLocalization.Handlers.ContentLocalizationFeatureEventHandler"
+msgid "To localize content, add the 'Localization' part to the content types you want to localize."
+msgstr ""
+
 #: Views/ContentCulturePickerSettings.Edit.cshtml
 msgctxt "OrchardCore.ContentLocalization.Views.ContentCulturePickerSettings.Edit"
 msgid "Homepage redirect "

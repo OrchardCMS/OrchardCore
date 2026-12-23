@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Extensions.Features;
@@ -13,7 +15,7 @@ internal sealed class ContentLocalizationFeatureEventHandler : FeatureEventHandl
 
     public override Task EnablingAsync(IFeatureInfo feature)
     {
-        if (feature.Id == ContentLocalizationConstants.Features.ContentLocalization)
+        if (feature.Id == "OrchardCore.ContentLocalization")
         {
             return NotifyContentLocalizationFeatureEnabledAsync();
         }
@@ -24,14 +26,22 @@ internal sealed class ContentLocalizationFeatureEventHandler : FeatureEventHandl
     private async Task NotifyContentLocalizationFeatureEnabledAsync()
     {
         var notifier = ShellScope.Services.GetService<INotifier>();
+        var httpContext = ShellScope.Services.GetService<IHttpContextAccessor>()?.HttpContext;
 
-        if (notifier is null)
+        // A notification is only displayed by the response of a request.
+        if (notifier is null || httpContext is null)
         {
             return;
         }
 
         H ??= ShellScope.Services.GetRequiredService<IHtmlLocalizer<ContentLocalizationFeatureEventHandler>>();
 
-        await notifier.InformationAsync(H["Please add the <strong>LocalizationPart</strong> to your content types, so they can be localized."]);
+        // The page doesn't exist yet when the 'OrchardCore.ContentTypes' feature is being enabled as a dependency.
+        var contentTypesUrl = ShellScope.Services.GetRequiredService<LinkGenerator>()
+            .GetPathByAction(httpContext, "List", "Admin", new { area = "OrchardCore.ContentTypes" });
+
+        await notifier.InformationAsync(contentTypesUrl is null
+            ? H["To localize content, add the 'Localization' part to the content types you want to localize."]
+            : H["To localize content, add the 'Localization' part to the <a href=\"{0}\">content types</a> you want to localize.", contentTypesUrl]);
     }
 }

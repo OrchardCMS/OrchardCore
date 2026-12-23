@@ -1,4 +1,3 @@
-using OrchardCore.ContentLocalization;
 using OrchardCore.Modules.Manifest;
 
 [assembly: Module(
@@ -12,7 +11,7 @@ using OrchardCore.Modules.Manifest;
 )]
 
 [assembly: Feature(
-    Id = ContentLocalizationConstants.Features.ContentLocalization,
+    Id = "OrchardCore.ContentLocalization",
     Name = "Content Localization",
     Description = "Provides a part that allows to localize content items.",
     Dependencies = ["OrchardCore.ContentTypes", "OrchardCore.Localization"],
@@ -23,7 +22,7 @@ using OrchardCore.Modules.Manifest;
     Id = "OrchardCore.ContentLocalization.ContentCulturePicker",
     Name = "Content Culture Picker",
     Description = "Provides a culture picker shape for the frontend.",
-    Dependencies = [ContentLocalizationConstants.Features.ContentLocalization, "OrchardCore.Autoroute"],
+    Dependencies = ["OrchardCore.ContentLocalization", "OrchardCore.Autoroute"],
     Category = "Internationalization"
 )]
 
@@ -32,6 +31,6 @@ using OrchardCore.Modules.Manifest;
     Name = "Localized Content Item Sitemaps",
     Description = "Provides support for localized content item sitemaps.",
     DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/search/sitemaps/",
-    Dependencies = [ContentLocalizationConstants.Features.ContentLocalization, "OrchardCore.Sitemaps"],
+    Dependencies = ["OrchardCore.ContentLocalization", "OrchardCore.Sitemaps"],
     Category = "Internationalization"
 )]
