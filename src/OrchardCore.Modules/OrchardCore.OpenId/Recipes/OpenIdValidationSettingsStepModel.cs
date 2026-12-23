@@ -1,8 +1,14 @@
-using OrchardCore.OpenId.Settings;
-
 namespace OrchardCore.OpenId.Recipes;
 
-public sealed class OpenIdValidationSettingsStepModel
+public class OpenIdValidationSettingsStepModel
 {
-    public OpenIdValidationSettings OpenIdValidationSettings { get; set; } = new OpenIdValidationSettings();
+    public string MetadataAddress { get; set; }
+
+    public string Audience { get; set; }
+
+    public string Authority { get; set; }
+
+    public bool DisableTokenTypeValidation { get; set; }
+
+    public string Tenant { get; set; }
 }

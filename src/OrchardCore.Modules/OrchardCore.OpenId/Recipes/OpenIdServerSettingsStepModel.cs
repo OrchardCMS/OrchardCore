@@ -3,12 +3,7 @@ using static OrchardCore.OpenId.Settings.OpenIdServerSettings;
 
 namespace OrchardCore.OpenId.Recipes;
 
-public sealed class OpenIdServerSettingsStepModel
-{
-    public OpenIdServerSettingsRecipeModel OpenIdServerSettings { get; set; } = new OpenIdServerSettingsRecipeModel();
-}
-
-public sealed class OpenIdServerSettingsRecipeModel
+public class OpenIdServerSettingsStepModel
 {
     public TokenFormat AccessTokenFormat { get; set; } = TokenFormat.DataProtection;
     [Url]

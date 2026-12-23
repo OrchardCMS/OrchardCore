@@ -20,7 +20,7 @@ public sealed class OpenIdServerDeploymentSource
     {
         var settings = await _openIdServerService.GetSettingsAsync();
 
-        var settingsModel = new OpenIdServerSettingsRecipeModel
+        var settingsModel = new OpenIdServerSettingsStepModel
         {
             AccessTokenFormat = settings.AccessTokenFormat,
             Authority = settings.Authority?.AbsoluteUri,

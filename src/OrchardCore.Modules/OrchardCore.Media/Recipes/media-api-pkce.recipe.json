@@ -30,20 +30,16 @@
     },
     {
       "name": "OpenIdServerSettings",
-      "OpenIdServerSettings": {
-        "EnableTokenEndpoint": true,
-        "EnableAuthorizationEndpoint": true,
-        "EnableLogoutEndpoint": true,
-        "EnableUserInfoEndpoint": true,
-        "AllowAuthorizationCodeFlow": true,
-        "RequireProofKeyForCodeExchange": true
-      }
+      "EnableTokenEndpoint": true,
+      "EnableAuthorizationEndpoint": true,
+      "EnableLogoutEndpoint": true,
+      "EnableUserInfoEndpoint": true,
+      "AllowAuthorizationCodeFlow": true,
+      "RequireProofKeyForCodeExchange": true
     },
     {
       "name": "OpenIdValidationSettings",
-      "OpenIdValidationSettings": {
-        "Tenant": "Default"
-      }
+      "Tenant": "Default"
     },
     {
       "name": "OpenIdApplication",
