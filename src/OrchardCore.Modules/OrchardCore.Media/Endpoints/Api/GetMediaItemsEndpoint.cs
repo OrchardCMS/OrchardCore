@@ -69,7 +69,7 @@ public static class GetMediaItemsEndpoint
 
         var allowed = new List<FileStoreEntryDto>();
 
-        if (path.Length == 0 && !await MediaEndpointHelpers.CanListRootFilesAsync(authorizationService, httpContext))
+        if (path.Length == 0 && !await MediaEndpointHelpers.CanListRootFilesAsync(authorizationService, httpContext.User, httpContext.RequestServices))
         {
             return TypedResults.Ok(allowed);
         }

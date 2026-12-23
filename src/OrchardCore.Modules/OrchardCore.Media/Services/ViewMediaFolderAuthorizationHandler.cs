@@ -62,27 +62,18 @@ public sealed class ViewMediaFolderAuthorizationHandler : AuthorizationHandler<P
             return;
         }
 
-        var pathCache = _serviceProvider.GetService<MediaPathResolutionCache>();
-
-        path = await _fileStore.ResolveAuthorizedPathAsync(path, pathCache);
+        path = await _fileStore.ResolveAuthorizedPathAsync(path);
 
         // Permissions are only set for the root
         // media fields we will check sub folders too.
         var i = path.IndexOf(PathSeparator);
         var folderPath = i >= 0 ? path[..i] : path;
 
-        // The probe below only exists to tell a new directory apart from a file in the root. When the
-        // caller enumerated this path from the store, it is known to be an existing directory, so the
-        // question cannot arise — and skipping it saves a round-trip for every folder in a listing.
-        var isKnownDirectory = pathCache?.IsExistingDirectory(path) == true;
-
-        var directory = isKnownDirectory ? null : await _fileStore.GetDirectoryInfoAsync(folderPath);
-
-        // Whether the path turned out to be a file lying directly in the media root, rather than the
-        // root itself. Both end up as an empty path below, but they are not the same grant.
+        // Whether the path is a file in the root folder, and not the root folder itself. Both end up as an empty path below.
         var isRootFile = false;
 
-        if (!isKnownDirectory && directory is null && path.IndexOf(PathSeparator, folderPath.Length) < 0)
+        // Only an entry of the root folder can be a file, so the file store isn't called for a deeper path.
+        if (i < 0 && path.Length > 0 && await _fileStore.GetDirectoryInfoAsync(folderPath) is null)
         {
             // This could be a new directory, or a new or existing file in the root folder. As we cannot directly determine
             // whether a file is uploaded or a new directory is created, we will check against the list of allowed extensions.
@@ -90,7 +81,7 @@ public sealed class ViewMediaFolderAuthorizationHandler : AuthorizationHandler<P
             // Note: The file path is currently not authorized during upload, only the folder is checked. Therefore checking 
             // the file extensions is not actually required, but let's leave this in case we add an authorization call later.
             if (await _fileStore.GetFileInfoAsync(folderPath) is not null ||
-               _mediaOptions.AllowedFileExtensions.Any(ext => path.EndsWith(ext, StringComparison.OrdinalIgnoreCase)))
+               _mediaOptions.IsFileExtensionAllowed(Path.GetExtension(path), hasAdditionalPermission: true))
             {
                 path = string.Empty;
                 isRootFile = true;
@@ -99,9 +90,8 @@ public sealed class ViewMediaFolderAuthorizationHandler : AuthorizationHandler<P
 
         if (IsAuthorizedFolder("/", path))
         {
-            // A file lying in the media root is content that no folder permission covers, so it takes the
-            // root permission itself. The root container is merely the way down to the folders below it,
-            // so any folder grant is enough to look inside it.
+            // A file in the root folder belongs to no other folder, so it requires the permission of the root folder. Any folder
+            // permission is enough to open the root folder itself, which is the way to the folders below it.
             await AuthorizeAsync(context, requirement, isRootFile
                 ? MediaPermissions.ViewRootMedia
                 : await GetViewRootMediaPermissionAsync());

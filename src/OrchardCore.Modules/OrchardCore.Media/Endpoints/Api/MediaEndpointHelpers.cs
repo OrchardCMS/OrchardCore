@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
@@ -22,17 +21,7 @@ namespace OrchardCore.Media.Endpoints.Api;
 /// </summary>
 internal static class MediaEndpointHelpers
 {
-    /// <summary>
-    /// Characters a folder name may not contain.
-    /// </summary>
-    /// <remarks>
-    /// '%' is rejected because authorization resolves paths through <see cref="Uri.UnescapeDataString(string)"/>
-    /// to neutralize percent-encoded traversal such as <c>%2e%2e</c>. A folder literally named
-    /// <c>100%20off</c> would therefore be authorized as <c>100 off</c> — a different folder, with
-    /// different permissions. Rather than drop the traversal defence, the ambiguity is removed at the
-    /// source: a name that survives decoding unchanged cannot be misread.
-    /// </remarks>
-    public static readonly char[] InvalidFolderNameCharacters = ['\\', '/', '%'];
+    public static readonly char[] InvalidFolderNameCharacters = ['\\', '/'];
 
     private static readonly char[] s_extensionSeparator = [' ', ','];
 
@@ -78,8 +67,7 @@ internal static class MediaEndpointHelpers
     public static async Task<DirectoryTreeNodeDto> ToDtoAsync(
         IAuthorizationService authorizationService,
         ClaimsPrincipal user,
-        DirectoryTreeNode node,
-        MediaPathResolutionCache pathCache = null)
+        DirectoryTreeNode node)
     {
         var filteredChildren = new List<DirectoryTreeNodeDto>();
 
@@ -87,17 +75,13 @@ internal static class MediaEndpointHelpers
         {
             foreach (var child in node.Children)
             {
-                // The path came from the cached directory tree, which was built by enumerating the
-                // store, so it needs no resolving.
-                pathCache?.MarkExistingDirectory(child.Path);
-
                 // Only include sub-folders the user is permitted to access.
                 if (!await authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMediaFolder, (object)child.Path))
                 {
                     continue;
                 }
 
-                filteredChildren.Add(await ToDtoAsync(authorizationService, user, child, pathCache));
+                filteredChildren.Add(await ToDtoAsync(authorizationService, user, child));
             }
         }
 
@@ -115,35 +99,10 @@ internal static class MediaEndpointHelpers
         IMediaFileStore mediaFileStore,
         IAuthorizationService authorizationService,
         ClaimsPrincipal user,
-        string path,
-        MediaPathResolutionCache pathCache = null,
-        MediaDirectoryTreeCache treeCache = null,
-        bool everyFolderIsVisible = false)
+        string path)
     {
-        if (treeCache is not null)
-        {
-            // The cached tree is permission-agnostic, so it can only answer where permissions cannot
-            // change the answer. "No sub-directories at all" is one such case — there is nothing to be
-            // denied — and it is the common one for leaf folders.
-            var hasAny = await treeCache.TryGetHasChildrenAsync(path);
-
-            if (hasAny == false)
-            {
-                return false;
-            }
-
-            // When the caller may see every folder, the tree's answer is exact.
-            if (hasAny == true && everyFolderIsVisible)
-            {
-                return true;
-            }
-        }
-
         await foreach (var entry in mediaFileStore.GetDirectoriesAsync(path))
         {
-            // Enumerated by the store, so already canonical.
-            pathCache?.MarkExistingDirectory(entry.Path);
-
             if (await authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMediaFolder, (object)entry.Path))
             {
                 return true;
@@ -157,17 +116,12 @@ internal static class MediaEndpointHelpers
         IMediaFileStore mediaFileStore,
         IAuthorizationService authorizationService,
         ClaimsPrincipal user,
-        string path,
-        MediaPathResolutionCache pathCache = null,
-        MediaDirectoryTreeCache treeCache = null)
+        string path)
     {
         var folders = new List<FileStoreEntryDto>();
 
         await foreach (var entry in mediaFileStore.GetDirectoriesAsync(path))
         {
-            // Enumerated by the store, so already canonical.
-            pathCache?.MarkExistingDirectory(entry.Path);
-
             // Only include folders the user is permitted to access.
             if (!await authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMediaFolder, (object)entry.Path))
             {
@@ -177,16 +131,10 @@ internal static class MediaEndpointHelpers
             folders.Add(CreateFolderResult(entry));
         }
 
-        // Resolved once for the whole listing rather than per folder: a caller holding the global
-        // permissions is not subject to per-folder restrictions, so the cached tree's answer is exact
-        // and no folder has to be probed.
-        var everyFolderIsVisible = await CanSeeEveryFolderAsync(authorizationService, user);
-
         // Check HasChildren concurrently, considering only accessible sub-folders.
         var hasChildrenTasks = folders.Select(async folder =>
         {
-            folder.HasChildren = await HasSubDirectoriesAsync(
-                mediaFileStore, authorizationService, user, folder.DirectoryPath, pathCache, treeCache, everyFolderIsVisible);
+            folder.HasChildren = await HasSubDirectoriesAsync(mediaFileStore, authorizationService, user, folder.DirectoryPath);
         });
         await Task.WhenAll(hasChildrenTasks);
 
@@ -194,24 +142,18 @@ internal static class MediaEndpointHelpers
     }
 
     /// <summary>
-    /// Whether every media folder is visible to <paramref name="user"/>, making a permission-agnostic
-    /// answer about sub-directories exact for them.
-    /// </summary>
-    private static async Task<bool> CanSeeEveryFolderAsync(IAuthorizationService authorizationService, ClaimsPrincipal user)
-        => await authorizationService.AuthorizeAsync(user, MediaPermissions.ManageMedia)
-        && await authorizationService.AuthorizeAsync(user, MediaPermissions.ViewMedia);
-
-    /// <summary>
-    /// Whether files stored directly in the media root may be listed for the current user.
+    /// Checks whether the user can list the files stored directly in the root folder.
     /// </summary>
     /// <remarks>
-    /// Holding any first-level folder permission is enough to open the root and reach the folders below
-    /// it, but the root's own files belong to no folder and are covered by <c>ViewRootMediaContent</c>
-    /// alone. Without Secure Media that permission does not exist, so the root behaves like any folder.
+    /// With Secure Media, any folder permission is enough to open the root folder and reach the folders below it, but
+    /// its own files require the <see cref="MediaPermissions.ViewRootMedia"/> permission.
     /// </remarks>
-    public static async Task<bool> CanListRootFilesAsync(IAuthorizationService authorizationService, HttpContext httpContext)
-        => !httpContext.RequestServices.IsSecureMediaEnabled()
-        || await authorizationService.AuthorizeAsync(httpContext.User, MediaPermissions.ViewRootMedia);
+    public static async Task<bool> CanListRootFilesAsync(
+        IAuthorizationService authorizationService,
+        ClaimsPrincipal user,
+        IServiceProvider serviceProvider)
+        => !serviceProvider.IsSecureMediaEnabled() ||
+            await authorizationService.AuthorizeAsync(user, MediaPermissions.ViewRootMedia);
 
     public static async Task<List<FileStoreEntryDto>> GetDirectoryFilesAsync(
         IMediaFileStore mediaFileStore,
@@ -231,7 +173,7 @@ internal static class MediaEndpointHelpers
             canUploadRestrictedMedia);
         var files = new List<FileStoreEntryDto>();
 
-        if (path.Length == 0 && !await CanListRootFilesAsync(authorizationService, httpContext))
+        if (path.Length == 0 && !await CanListRootFilesAsync(authorizationService, httpContext.User, httpContext.RequestServices))
         {
             return files;
         }

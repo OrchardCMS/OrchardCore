@@ -407,6 +407,7 @@ public class ViewMediaFolderAuthorizationHandlerTests
     [InlineData("filename.png")]
     [InlineData("/filename.png")]
     [InlineData("non-existing.png")]
+    [InlineData("non-existing.svg")]
     public async Task SecureFolderPermissionDoesNotGrantRootFiles(string resource)
     {
         // Arrange
@@ -443,6 +444,30 @@ public class ViewMediaFolderAuthorizationHandlerTests
 
         // Assert
         Assert.True(context.HasSucceeded);
+    }
+
+    [Theory]
+    [InlineData("folder/subfolder")]
+    [InlineData("folder/filename.png")]
+    [InlineData("_users/user-folder/subfolder")]
+    public async Task HandleAsync_PathBelowRootFolder_DoesNotCallFileStore(string resource)
+    {
+        // Arrange
+        var mediaFileStore = new Mock<IMediaFileStore>();
+        var handler = CreateHandler(mockMediaFileStore: mediaFileStore);
+        var context = PermissionHandlerHelper.CreateTestAuthorizationHandlerContext(
+            MediaPermissions.ViewMedia,
+            ["ViewMediaContent_folder", "ViewOwnMediaContent"],
+            authenticated: true,
+            resource);
+
+        // Act
+        await handler.HandleAsync(context);
+
+        // Assert
+        Assert.True(context.HasSucceeded);
+        mediaFileStore.Verify(fs => fs.GetDirectoryInfoAsync(It.IsAny<string>()), Times.Never);
+        mediaFileStore.Verify(fs => fs.GetFileInfoAsync(It.IsAny<string>()), Times.Never);
     }
 
     [Theory]
@@ -513,12 +538,14 @@ public class ViewMediaFolderAuthorizationHandlerTests
         Assert.NotNull(authorizationService);
     }
 
-    private static ViewMediaFolderAuthorizationHandler CreateHandler(bool withSecureMediaPermissions = false)
+    private static ViewMediaFolderAuthorizationHandler CreateHandler(
+        bool withSecureMediaPermissions = false,
+        Mock<IMediaFileStore> mockMediaFileStore = null)
     {
         var defaultHttpContext = new DefaultHttpContext();
         var httpContextAccessor = Mock.Of<IHttpContextAccessor>(hca => hca.HttpContext == defaultHttpContext);
 
-        var mockMediaFileStore = new Mock<IMediaFileStore>();
+        mockMediaFileStore ??= new Mock<IMediaFileStore>();
 
         var fileMap = new Dictionary<string, string>(StringComparer.Ordinal)
         {
