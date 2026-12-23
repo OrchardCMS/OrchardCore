@@ -1,6 +1,11 @@
 # Docusaurus or Douze for the Orchard Core docs
 
-**Recommendation: use Docusaurus for docs.orchardcore.net now, and look at Douze again when it has a stable release.** Both tools can publish the whole site with every must-have; this branch proves it for Douze. Douze is the better engine: a clean build of four versions takes 22 seconds instead of 107, uses a quarter of the memory, and its pages are 4 to 8 times lighter. Docusaurus wins on what matters most for a public site that has to run for years: it has been public since 2017, has a large community and gives us versions, menus, redirects and tabs that we would otherwise own ourselves. Douze has been public for two months, says it has no stable release yet, and depends on one person. The decision is close on technical merit and clear on risk.
+**Recommendation: Douze is the better fit for docs.orchardcore.net if the team accepts a tool without a stable release. If not, use Docusaurus.** Both tools can publish the whole site with every must-have; this branch proves it for Douze.
+
+- **For Douze:** a clean build of four versions takes 22 seconds instead of 107 and a quarter of the memory, its pages are 4 to 8 times lighter, and it uses Liquid, YAML and .NET, which the team knows, instead of React and about 1,400 npm packages. The versions, tabs, redirects and theme it lacks are written, and take less code than what the Docusaurus site needed.
+- **For Docusaurus:** it has been public since 2017 and has a large community, and it maintains the versions, menus and tabs for us. Douze has been public for two months, has no stable release and depends on one person.
+
+An earlier version of this page recommended Docusaurus. It gave too much weight to what isn't built into Douze, since that work is done, and the build on Linux was still open. Two conditions remain before the site goes live with Douze: a build on Read the Docs that works, and the agreement of the author of Douze to support this use.
 
 Measured on 22 December 2026 with Docusaurus 3.10.2 and Douze 0.5.5, before the Douze site replaced the Docusaurus one in `src/docs-site`. The Docusaurus site is in the `ma/docs-docusaurus` branch.
 
@@ -96,7 +101,7 @@ Still open:
 
 | Gap | Work to close it |
 |---|---|
-| A build on Linux and on Read the Docs was not tried (Docker wasn't running here) | Small, but do it first |
+| The build on Read the Docs was not tried. On Linux, GitHub Actions builds every version in 9 seconds | Small, but do it first |
 | Search puts release notes above the right page for "manage roles" and "add a content type" | Small: weights, or leaving the release notes out |
 | The search box has no arrow-key selection | Small: Douze's own search UI has it |
 | Editing runs through the script, which only watches pages; a new page or menu entry needs a new run | Medium: move the pages, see below |
@@ -125,7 +130,7 @@ Going from Douze to Docusaurus later would cost about the same. The pages stay p
 
 | Host | Docusaurus | Douze |
 |---|---|---|
-| Read the Docs | Set up in the branch. The URL scheme has to be "Single version without translations"; not tried on the real project | Should work, but Read the Docs has no .NET option, so the build must download the Linux executable. Not tried |
+| Read the Docs | Set up in the branch. The URL scheme has to be "Single version without translations"; not tried on the real project | Should work, but Read the Docs has no .NET option, so `.readthedocs.yml` installs the SDK first. Not tried |
 | GitHub Pages | Fits: 408 MB of 1 GB | Fits: 311 MB. Douze has a recipe |
 | Azure Static Web Apps | Over the 250 MB of the free plan, under the 500 MB of the standard plan | The same |
 | Cloudflare Pages | Fits: under 20,000 files | Fits |
@@ -147,21 +152,15 @@ The output is a folder of files in both cases, so hosting doesn't decide anythin
 - If it stopped, a pinned executable would keep building our site, probably for years, with no npm packages going out of date. We couldn't easily fix it ourselves.
 - Its quality is good for its age: 842 tests, thorough docs, and no blocking bug in this evaluation.
 
-## What would change the recommendation
-
-Any two of these would make Douze the better choice:
+## What would lower the risk of Douze
 
 - a stable 1.0 release with a compatibility promise;
 - a second maintainer, or a move to the OrchardCMS organization;
-- versions, tabs and a docs theme that ship with Douze or as a shared starter, so we don't own them;
-- Docusaurus hitting the Read the Docs memory or time limit;
-- the maintainers deciding that nobody wants to keep React and npm in this repository.
-
-A low-risk way to find out is to use Douze for a smaller site first and compare again after its 1.0.
+- versions, tabs and a docs theme that ship with Douze or as a shared starter, so we don't own them.
 
 ## Not verified
 
-- Builds of either site on Read the Docs or on Linux.
+- Builds of either site on Read the Docs.
 - Timings on an idle machine.
 - Screen readers; axe-core finds only part of the accessibility problems.
 - Firefox and Safari; everything ran in Chrome.
