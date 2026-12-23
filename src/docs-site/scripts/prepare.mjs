@@ -65,6 +65,18 @@ const douzeSlug = (text) => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/g
 
 const ENTITIES = {'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'"};
 
+/** Removes the HTML tags of a text, also those that are only whole once another one is removed. */
+function withoutTags(text) {
+  let previous;
+
+  do {
+    previous = text;
+    text = text.replace(/<\/?[a-z][^>]*>/gi, '');
+  } while (text !== previous);
+
+  return text;
+}
+
 /** The text of a heading, without its Markdown. */
 function plain(markdown) {
   return markdown
@@ -72,10 +84,9 @@ function plain(markdown) {
     .map((part) =>
       part.startsWith('`')
         ? part.replace(/^`+|`+$/g, '')
-        : part
+        : withoutTags(part
             .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-            .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-            .replace(/<\/?[a-z][^>]*>/gi, '')
+            .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'))
             .replace(/\\([\\`*_{}[\]()#+.!<>|-])/g, '$1')
             .replace(/(\*\*|\*|~~)/g, '')
             .replace(/&\w+;|&#39;/g, (entity) => ENTITIES[entity] ?? entity),
