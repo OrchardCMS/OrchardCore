@@ -1,23 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Templates.Deployment;
 
 /// <summary>
 /// Adds templates to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AllTemplatesDeploymentStep : DeploymentStep
+public class AllTemplatesDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AllTemplatesDeploymentStep()
-    {
-        Name = "AllTemplates";
-    }
+    public static string Name => "AllTemplates";
 
-    public AllTemplatesDeploymentStep(IStringLocalizer<AllTemplatesDeploymentStep> S)
-        : this()
-    {
-        Category = S["Development"];
-        Title = S["All Templates"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Development;
+
+    public static LocalizationSource Title => TemplatesLocalizationSources.AllTemplates;
+
     public bool ExportAsFiles { get; set; }
 }

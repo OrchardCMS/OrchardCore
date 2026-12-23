@@ -1,24 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Contents.Deployment;
 
 /// <summary>
 /// Adds all content items of a specific type to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class ContentDeploymentStep : DeploymentStep
+public class ContentDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ContentDeploymentStep()
-    {
-        Name = "ContentDeploymentStep";
-    }
+    public static string Name => "ContentDeploymentStep";
 
-    public ContentDeploymentStep(IStringLocalizer<ContentDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-        Title = S["Content Types"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => CommonLocalizationSources.ContentTypes;
 
     public string[] ContentTypes { get; set; }
     public bool ExportAsSetupRecipe { get; set; }

@@ -1,23 +1,17 @@
-using Microsoft.Extensions.Localization;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Deployment.Steps;
 
 /// <summary>
 /// Adds a Recipe file to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class RecipeFileDeploymentStep : DeploymentStep
+public class RecipeFileDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public RecipeFileDeploymentStep()
-    {
-        Name = nameof(RecipeFileDeploymentStep);
-    }
+    public static string Name => nameof(RecipeFileDeploymentStep);
 
-    public RecipeFileDeploymentStep(IStringLocalizer<RecipeFileDeploymentStep> S)
-        : this()
-    {
-        Category = S["Deployment"];
-        Title = S["Recipe File"];
-    }
+    public static LocalizationSource Category => DeploymentLocalizationSources.Deployment;
+
+    public static LocalizationSource Title => DeploymentLocalizationSources.RecipeFile;
 
     public string RecipeName { get; set; }
 

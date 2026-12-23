@@ -1,22 +1,16 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.AdminMenu.Deployment;
 
 /// <summary>
 /// Adds all admin menus to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class AdminMenuDeploymentStep : DeploymentStep
+public class AdminMenuDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public AdminMenuDeploymentStep()
-    {
-        Name = "AdminMenu";
-    }
+    public static string Name => "AdminMenu";
 
-    public AdminMenuDeploymentStep(IStringLocalizer<AdminMenuDeploymentStep> S)
-        : this()
-    {
-        Category = S["Content Management"];
-        Title = S["Admin Menus"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.ContentManagement;
+
+    public static LocalizationSource Title => AdminMenuLocalizationSources.AdminMenus;
 }

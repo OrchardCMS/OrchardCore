@@ -1,24 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Lucene.Deployment;
 
 /// <summary>
 /// Adds reset Lucene index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class LuceneIndexResetDeploymentStep : DeploymentStep
+public class LuceneIndexResetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public LuceneIndexResetDeploymentStep()
-    {
-        Name = "LuceneIndexReset";
-    }
+    public static string Name => "LuceneIndexReset";
 
-    public LuceneIndexResetDeploymentStep(IStringLocalizer<LuceneIndexResetDeploymentStep> S)
-        : this()
-    {
-        Category = S["Search"];
-        Title = S["Reset Lucene Search Indices"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => LuceneLocalizationSources.ResetLuceneSearchIndices;
 
     public bool IncludeAll { get; set; } = true;
 

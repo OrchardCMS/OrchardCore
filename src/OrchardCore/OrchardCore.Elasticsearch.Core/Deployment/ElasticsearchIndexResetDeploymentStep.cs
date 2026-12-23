@@ -1,24 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Elasticsearch.Core.Deployment;
 
 /// <summary>
 /// Adds reset Elasticsearch index task to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexResetDeploymentStep : DeploymentStep
+public sealed class ElasticsearchIndexResetDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ElasticsearchIndexResetDeploymentStep()
-    {
-        Name = "ElasticIndexReset";
-    }
+    public static string Name => "ElasticIndexReset";
 
-    public ElasticsearchIndexResetDeploymentStep(IStringLocalizer<ElasticsearchIndexResetDeploymentStep> S)
-        : this()
-    {
-        Category = S["Search"];
-        Title = S["Reset Elasticsearch Indices"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => ElasticsearchLocalizationSources.ResetElasticsearchIndices;
 
     public bool IncludeAll { get; set; } = true;
 

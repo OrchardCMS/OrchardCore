@@ -1,21 +1,15 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.CustomSettings.Deployment;
 
-public class CustomSettingsDeploymentStep : DeploymentStep
+public class CustomSettingsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public CustomSettingsDeploymentStep()
-    {
-        Name = "CustomSettings";
-    }
+    public static string Name => "CustomSettings";
 
-    public CustomSettingsDeploymentStep(IStringLocalizer<CustomSettingsDeploymentStep> S)
-        : this()
-    {
-        Category = S["Settings"];
-        Title = S["Custom Settings"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Settings;
+
+    public static LocalizationSource Title => CustomSettingsLocalizationSources.CustomSettings;
 
     public bool IncludeAll { get; set; } = true;
 

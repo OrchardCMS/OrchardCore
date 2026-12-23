@@ -38,7 +38,7 @@ public sealed class LiquidTaskDisplayDriver : ActivityDisplayDriver<LiquidTask, 
 
         if (string.IsNullOrWhiteSpace(model.Expression))
         {
-            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Expression), S["Expression is required field."]);
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.Expression), S["Expression is a required field."]);
         }
         else if (!_templateManager.Validate(model.Expression, out var errors))
         {

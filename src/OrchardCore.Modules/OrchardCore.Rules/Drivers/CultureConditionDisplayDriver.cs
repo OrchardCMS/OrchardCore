@@ -34,7 +34,7 @@ public sealed class CultureConditionDisplayDriver : DisplayDriver<Condition, Cul
                 }
                 m.Value = condition.Value;
                 m.Condition = condition;
-            }).Location("Content");
+            }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Culture, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(CultureCondition condition, UpdateEditorContext context)
