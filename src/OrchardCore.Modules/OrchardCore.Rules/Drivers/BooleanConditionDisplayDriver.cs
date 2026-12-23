@@ -22,7 +22,7 @@ public sealed class BooleanConditionDisplayDriver : DisplayDriver<Condition, Boo
         {
             m.Value = condition.Value;
             m.Condition = condition;
-        }).Location("Content");
+        }).Location(l => l.Zone("Content").Card(RulesLocalizationSources.Boolean, "10"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(BooleanCondition condition, UpdateEditorContext context)

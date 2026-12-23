@@ -23,7 +23,7 @@ public sealed class ContentTypePartIndexSettingsDisplayDriver : ContentTypePartD
 
     public override async Task<IDisplayResult> EditAsync(ContentTypePartDefinition contentTypePartDefinition, BuildEditorContext context)
     {
-        if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, AzureAISearchPermissions.ManageAzureAISearchISettings))
+        if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, AzureAISearchPermissions.ManageAzureAISearchSettings))
         {
             return null;
         }
@@ -31,12 +31,12 @@ public sealed class ContentTypePartIndexSettingsDisplayDriver : ContentTypePartD
         return Initialize<AzureAISearchContentIndexSettings>("AzureAISearchContentIndexSettings_Edit", model =>
         {
             model.Included = contentTypePartDefinition.GetSettings<AzureAISearchContentIndexSettings>().Included;
-        }).Location("Content:10");
+        }).Location(l => l.Zone("Content", "10").Card(AzureAILocalizationSources.Indexing, "40"));
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition contentTypePartDefinition, UpdateTypePartEditorContext context)
     {
-        if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, AzureAISearchPermissions.ManageAzureAISearchISettings))
+        if (!await _authorizationService.AuthorizeAsync(_httpContextAccessor.HttpContext.User, AzureAISearchPermissions.ManageAzureAISearchSettings))
         {
             return null;
         }

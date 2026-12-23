@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using OrchardCore.Admin;
 using OrchardCore.Data.Migration;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
@@ -15,6 +16,7 @@ using OrchardCore.RateLimits.Migrations;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.Recipes;
 using OrchardCore.RateLimits.Services;
+using OrchardCore.RateLimits.ViewModels;
 using OrchardCore.Recipes;
 using OrchardCore.Security.Permissions;
 
@@ -31,20 +33,24 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<RateLimitLimiter, RateLimitLimiterDisplayDriver>();
         services.AddDisplayDriver<RateLimitPolicy, RateLimitPolicyDisplayDriver>();
 
-        services.AddKeyedSingleton<IRateLimiterSource, FixedWindowRateLimiterSource>(FixedWindowRateLimiterSource.SourceName)
+        // Builds the editor of a policy.
+        services.AddDisplayDriver<RateLimitPolicyEditViewModel, RateLimitPolicyEditDisplayDriver>();
+
+        services.AddRateLimiterSource<FixedWindowRateLimiterSource>(FixedWindowRateLimiterSource.SourceName)
             .AddDisplayDriver<RateLimitLimiter, FixedWindowRateLimiterDisplayDriver>();
 
-        services.AddKeyedSingleton<IRateLimiterSource, SlidingWindowRateLimiterSource>(SlidingWindowRateLimiterSource.SourceName)
+        services.AddRateLimiterSource<SlidingWindowRateLimiterSource>(SlidingWindowRateLimiterSource.SourceName)
             .AddDisplayDriver<RateLimitLimiter, SlidingWindowRateLimiterDisplayDriver>();
 
-        services.AddKeyedSingleton<IRateLimiterSource, ConcurrencyRateLimiterSource>(ConcurrencyRateLimiterSource.SourceName)
+        services.AddRateLimiterSource<ConcurrencyRateLimiterSource>(ConcurrencyRateLimiterSource.SourceName)
             .AddDisplayDriver<RateLimitLimiter, ConcurrencyRateLimiterDisplayDriver>();
 
-        services.AddKeyedSingleton<IRateLimiterSource, TokenBucketRateLimiterSource>(TokenBucketRateLimiterSource.SourceName)
+        services.AddRateLimiterSource<TokenBucketRateLimiterSource>(TokenBucketRateLimiterSource.SourceName)
             .AddDisplayDriver<RateLimitLimiter, TokenBucketRateLimiterDisplayDriver>();
 
         services.AddNavigationProvider<AdminMenu>();
         services.AddPermissionProvider<Permissions>();
+
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

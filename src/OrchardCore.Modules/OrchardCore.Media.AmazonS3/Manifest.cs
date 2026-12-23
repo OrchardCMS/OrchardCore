@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Amazon S3 Media",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/media/media-settings/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -13,7 +14,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Enables support for storing media files in Amazon S3.",
     Dependencies =
     [
-        "OrchardCore.Media.Cache"
+        "OrchardCore.Media.Cache",
     ],
     Category = "Hosting"
 )]
@@ -25,7 +26,7 @@ using OrchardCore.Modules.Manifest;
     Dependencies =
     [
         "OrchardCore.Media",
-        "OrchardCore.Media.AmazonS3"
+        "OrchardCore.Media.AmazonS3",
     ],
     Category = "Hosting"
 )]
@@ -36,7 +37,7 @@ using OrchardCore.Modules.Manifest;
     Description = "Obsolete legacy feature ID kept for backwards compatibility. Enables OrchardCore.Media.AmazonS3.ImageCache automatically.",
     Dependencies =
     [
-        "OrchardCore.Media.AmazonS3.ImageCache"
+        "OrchardCore.Media.AmazonS3.ImageCache",
     ],
     Category = "Hosting"
 )]

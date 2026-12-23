@@ -11,63 +11,28 @@
     var partName = Model.PartFieldDefinition.PartDefinition.Name;
     var fieldName = Model.PartFieldDefinition.Name;
     var editUrl = Url.RouteUrl(new { area = "OrchardCore.Contents", controller = "Admin", action = "Edit", contentItemId = "contentItemId", returnUrl = FullRequestPath });
-    var viewUrl = Url.RouteUrl(new { area = "OrchardCore.Contents", controller = "Admin", action = "Display", contentItemId = "contentItemId" });
     var searchUrl = Url.RouteUrl(new { area = "OrchardCore.ContentFields", controller = "ContentPickerAdmin", action = "SearchContentItems", part = partName, field = fieldName });
-    var vueElementId = $"ContentPicker_{partName}_{fieldName}_{Guid.NewGuid().ToString("n")}";
     var multiple = settings.Multiple.ToString().ToLowerInvariant();
+    var placeholder = string.IsNullOrEmpty(settings.Placeholder) ? T["Type to search"].Value : settings.Placeholder;
     string localizedFieldName = D[Model.PartFieldDefinition.DisplayName(), DataLocalizationContext.ContentField(Model.PartFieldDefinition.PartDefinition.Name)];
 }
 
-<script asp-name="vue-multiselect-wrapper" at="Foot"></script>
-<style asp-name="vue-multiselect" version="2" at="Foot"></style>
+<style asp-name="bootstrap-select" at="Head"></style>
+<script asp-name="bootstrap-select" at="Foot"></script>
+<script asp-name="Sortable" at="Foot"></script>
 
 <div class="@($"ocat-wrapper field-wrapper field-wrapper-{Model.PartFieldDefinition.PartDefinition.Name.HtmlClassify()}-{Model.PartFieldDefinition.Name.HtmlClassify()}" + (Model.PartFieldDefinition.IsNamedPart() ? $" field-wrapper-{Model.PartFieldDefinition.ContentTypePartDefinition.Name.HtmlClassify()}-{Model.PartFieldDefinition.Name.HtmlClassify()}" : string.Empty))" id="@Html.IdFor(x => x.ContentItemIds)_FieldWrapper">
-    <label asp-for="ContentItemIds" class="ocat-label @(settings.Required ? "ocat-label-required" : "")">@localizedFieldName</label>
+    <label for="@Html.IdFor(x => x.ContentItemIds)_Search" class="ocat-label @(settings.Required ? "ocat-label-required" : "")">@localizedFieldName</label>
     <div class="ocat-end">
-        <div id="@vueElementId" class="vue-multiselect" data-part="@partName" data-field="@fieldName" data-editor-type="ContentPicker" data-selected-items="@selectedItems" data-edit-url="@editUrl" data-view-url="@viewUrl" data-search-url="@searchUrl" data-multiple="@multiple">
-
-            <ul class="mb-1 list-group w-100 content-picker-default__list" v-show="arrayOfItems.length" v-cloak>
-                <draggable v-model="arrayOfItems">
-                    <li v-for="(item, i) in arrayOfItems"
-                        class="cursor-move list-group-item content-picker-default__list-item d-flex align-items-start justify-content-between"
-                        :key="item.id">
-                        <div class="align-items-center align-self-center">
-                            <a v-if="item.isClickable" :href="url(item)" target="_blank">
-                                <span>{{ item.displayText }}</span> <span v-show="!item.hasPublished" class="text-muted small">(@T["Not published"])</span>
-                            </a>
-                            <span v-else>
-                                <span>{{ item.displayText }}</span> <span v-show="!item.hasPublished" class="text-muted small">(@T["Not published"])</span>
-                            </span>
-                        </div>
-                        <div class="btn-group btn-group-sm align-items-center" role="group">
-                            <button v-on:click="remove(item)" type="button" class="btn btn-secondary content-picker-default__list-item__delete"><i class="fa-solid fa-trash fa-sm" aria-hidden="true"></i></button>
-                        </div>
-                    </li>
-                </draggable>
-            </ul>
-
-            <div class="w-100">
-                <input asp-for="ContentItemIds" type="hidden" v-model="selectedIds" />
-                <vue-multiselect v-model="value" :options="options" track-by="id"
-                                 label="displayText" placeholder="@(string.IsNullOrEmpty(settings.Placeholder) ? T["Type to search"] : settings.Placeholder)"
-                                 @@search-change="asyncFind" @@select="onSelect"
-                                 :searchable="true" :close-on-select="true" :reset-after="true"
-                                 :show-labels="true" :hide-selected="@multiple"
-                                 :disabled="isDisabled"
-                                 select-label="@T["Select"]" deselect-label="@T["Remove"]">
-                    <template slot="option" slot-scope="props">
-                        <div v-cloak><span>{{ props.option.displayText }}</span><span class="small ms-2" v-show="!props.option.hasPublished">(@T["Not published"])</span></div>
-                    </template>
-                    <template slot="noResult">
-                        @T["No result found"]
-                    </template>
-                </vue-multiselect>
-                @if (!string.IsNullOrEmpty(settings.Hint))
-                {
-                    @await DisplayAsync(await New.Hint_Admin(Hint: settings.Hint))
-                }
-            </div>
+        <div class="remote-picker" data-remote-picker data-search-url="@searchUrl" data-multiple="@multiple" data-selected-items="@selectedItems" data-values-input="@Html.IdFor(x => x.ContentItemIds)" data-status-field="hasPublished" data-status-text="@T["Not published"]" data-edit-url="@editUrl" data-remove-text="@Localize(CommonLocalizationSources.Remove)">
+            <input type="hidden" asp-for="ContentItemIds" />
+            <select id="@Html.IdFor(x => x.ContentItemIds)_Search" data-remote-picker-search placeholder="@placeholder" data-live-search-placeholder="@Localize(CommonLocalizationSources.Commands.Search)" data-none-results-text="@T["No results match {0}", "{0}"]"></select>
         </div>
+        @if (!string.IsNullOrEmpty(settings.Hint))
+        {
+            <span class="hint">@settings.Hint</span>
+        }
+        <span asp-validation-for="ContentItemIds"></span>
     </div>
 </div>
-<script at="Foot" depends-on="vue-multiselect-wrapper">initVueMultiselect(document.querySelector("#@vueElementId"))</script>
+<script asp-src="~/OrchardCore.ContentFields/Scripts/picker-fields/picker-fields.min.js" debug-src="~/OrchardCore.ContentFields/Scripts/picker-fields/picker-fields.js" at="Foot" depends-on="bootstrap-select, Sortable" type="module"></script>

@@ -1,23 +1,18 @@
-using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Localization;
 
 namespace OrchardCore.Elasticsearch.Core.Deployment;
 
 /// <summary>
 /// Adds layers to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep
+public sealed class ElasticsearchIndexDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public ElasticsearchIndexDeploymentStep()
-    {
-        Name = "ElasticIndexSettings";
-    }
+    public static string Name => "ElasticIndexSettings";
 
-    public ElasticsearchIndexDeploymentStep(IStringLocalizer<ElasticsearchIndexDeploymentStep> S)
-        : this()
-    {
-        Category = S["Search"];
-    }
+    public static LocalizationSource Category => CommonLocalizationSources.Search;
+
+    public static LocalizationSource Title => ElasticsearchLocalizationSources.ElasticsearchSearchIndexes;
 
     public bool IncludeAll { get; set; } = true;
 

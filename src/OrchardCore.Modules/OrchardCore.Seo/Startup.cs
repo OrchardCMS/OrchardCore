@@ -8,6 +8,7 @@ using OrchardCore.ContentTypes.Editors;
 using OrchardCore.Data.Migration;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Indexing;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Security.Permissions;
@@ -24,6 +25,7 @@ public sealed class Startup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddDataMigration<Migrations>();
+        services.AddScoped<IJSLocalizer, SeoJSLocalizer>();
 
         services.AddContentPart<SeoMetaPart>()
             .UseDisplayDriver<SeoMetaPartDisplayDriver>()
@@ -39,7 +41,8 @@ public sealed class Startup : StartupBase
         services.AddPermissionProvider<SeoPermissionProvider>();
         services.AddSiteDisplayDriver<RobotsSettingsDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
-        services.AddTransient<IRobotsProvider, SiteSettingsRobotsProvider>();
+        services.AddTransient<IRobotsHandler, SiteSettingsRobotsHandler>();
+        services.AddScoped<IRobotsFileService, RobotsFileService>();
     }
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
