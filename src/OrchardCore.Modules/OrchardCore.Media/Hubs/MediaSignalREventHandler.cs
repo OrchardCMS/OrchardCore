@@ -1,79 +1,62 @@
 using Microsoft.AspNetCore.SignalR;
 using OrchardCore.Media.Events;
+using OrchardCore.Media.Realtime;
 
 namespace OrchardCore.Media.Hubs;
 
 public class MediaSignalREventHandler : IMediaEventHandler
 {
     private readonly IHubContext<MediaHub> _hubContext;
+    private readonly MediaChangeEventFactory _eventFactory;
 
-    public MediaSignalREventHandler(IHubContext<MediaHub> hubContext)
+    public MediaSignalREventHandler(IHubContext<MediaHub> hubContext, MediaChangeEventFactory eventFactory)
     {
         _hubContext = hubContext;
+        _eventFactory = eventFactory;
     }
 
     public Task MediaDeletedFileAsync(MediaDeletedContext context)
-        => _hubContext.Clients.Group(FolderGroup(context.Path)).SendAsync("MediaChanged", new
-        {
-            action = "fileDeleted",
-            path = context.Path,
-        });
+        => SendAsync("fileDeleted", context.Path);
 
     public Task MediaDeletedDirectoryAsync(MediaDeletedContext context)
-        => _hubContext.Clients.Group(FolderGroup(context.Path)).SendAsync("MediaChanged", new
-        {
-            action = "directoryDeleted",
-            path = context.Path,
-        });
+        => SendAsync("directoryDeleted", context.Path);
 
-    public Task MediaMovedAsync(MediaMoveContext context)
+    public async Task MediaMovedAsync(MediaMoveContext context)
     {
-        var oldGroup = FolderGroup(context.OldPath);
-        var newGroup = FolderGroup(context.NewPath);
-        var payload = new { action = "fileMoved", path = context.OldPath, newPath = context.NewPath };
-
-        // If both paths share the same parent directory, avoid sending a duplicate notification.
-        if (oldGroup == newGroup)
+        if (GetParentFolderPath(context.OldPath) == GetParentFolderPath(context.NewPath))
         {
-            return _hubContext.Clients.Group(oldGroup).SendAsync("MediaChanged", payload);
+            await SendAsync("fileMoved", context.OldPath, context.NewPath, includeItem: true);
+
+            return;
         }
 
-        return _hubContext.Clients.Groups(oldGroup, newGroup).SendAsync("MediaChanged", payload);
+        // The viewers of a folder are only authorized for that folder, so a file moved to another folder is a deletion for the
+        // viewers of its former folder, and a new file for the viewers of the other one.
+        await SendAsync("fileDeleted", context.OldPath);
+        await SendAsync("fileUploaded", context.NewPath, includeItem: true);
     }
 
     public Task MediaCreatedDirectoryAsync(MediaCreatedContext context)
-        => _hubContext.Clients.Group(FolderGroup(context.Path)).SendAsync("MediaChanged", new
-        {
-            action = "directoryCreated",
-            path = context.Path,
-        });
+        => SendAsync("directoryCreated", context.Path);
 
     public Task MediaCreatedFileAsync(MediaCreatedContext context)
-        => _hubContext.Clients.Group(FolderGroup(context.Path)).SendAsync("MediaChanged", new
-        {
-            action = "fileUploaded",
-            path = context.Path,
-        });
+        => SendAsync("fileUploaded", context.Path, includeItem: true);
 
+    // Copying a file only changes the folder of the copy.
     public Task MediaCopiedFileAsync(MediaMoveContext context)
+        => SendAsync("fileCopied", context.NewPath, includeItem: true);
+
+    private async Task SendAsync(string action, string path, string newPath = null, bool includeItem = false)
     {
-        var oldGroup = FolderGroup(context.OldPath);
-        var newGroup = FolderGroup(context.NewPath);
-        var payload = new { action = "fileCopied", path = context.OldPath, newPath = context.NewPath };
+        // The entry is resolved once here, so that the clients update their list without loading the folder again.
+        var message = await _eventFactory.CreateAsync(action, path, newPath, includeItem);
 
-        if (oldGroup == newGroup)
-        {
-            return _hubContext.Clients.Group(oldGroup).SendAsync("MediaChanged", payload);
-        }
-
-        return _hubContext.Clients.Groups(oldGroup, newGroup).SendAsync("MediaChanged", payload);
+        // Clients subscribe to the folder they are viewing, so an event is sent to the group of the parent folder, e.g. a file
+        // at "/folder/img.jpg" notifies the viewers of "/folder".
+        await _hubContext.Clients
+            .Group(MediaHub.GetFolderGroupName(GetParentFolderPath(path)))
+            .SendAsync("MediaChanged", message);
     }
-
-    // Returns the SignalR group name for the parent directory of the supplied path.
-    // Clients subscribe to the directory they are viewing, so file/directory events must be
-    // routed to the parent's group (e.g. a file at "/folder/img.jpg" notifies "/folder" viewers).
-    private static string FolderGroup(string path)
-        => MediaHub.GetFolderGroupName(GetParentFolderPath(path));
 
     private static string GetParentFolderPath(string path)
     {

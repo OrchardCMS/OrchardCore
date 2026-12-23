@@ -99,40 +99,36 @@ internal static class MediaFileStorePathHelper
     private static async Task<string> ResolveNonExistingPathAsync(IMediaFileStore fileStore, string path)
     {
         var separator = fileStore.Combine("a", "b").Contains('/') ? '/' : '\\';
-        var segments = path.Split(separator, StringSplitOptions.RemoveEmptyEntries);
+        var segments = CollapseSegments(path.Split(separator, StringSplitOptions.RemoveEmptyEntries));
+        var resolvedPath = string.Empty;
 
-        if (segments.Length == 0)
+        // The existing folders are resolved from the root, stopping at the first missing one since nothing exists below it. The
+        // path comes from the caller, so the number of calls to the file store must depend on the depth of the existing folders
+        // and not on the number of segments of the path.
+        for (var i = 0; i < segments.Count; i++)
         {
-            return string.Empty;
-        }
-
-        for (var i = segments.Length; i >= 0; i--)
-        {
-            var ancestorPath = string.Join(separator, segments[..i]);
-            var ancestor = await fileStore.GetDirectoryInfoAsync(ancestorPath);
-            if (ancestor is null)
+            var folder = await fileStore.GetDirectoryInfoAsync(Join(resolvedPath, segments[i], separator));
+            if (folder is null)
             {
-                continue;
+                return Join(resolvedPath, string.Join(separator, segments.Skip(i)), separator);
             }
 
-            return CollapseSegments(fileStore.NormalizePath(ancestor.Path), segments[i..], separator);
+            resolvedPath = fileStore.NormalizePath(folder.Path);
         }
 
-        return CollapseSegments(string.Empty, segments, separator);
+        return resolvedPath;
     }
 
-    private static string CollapseSegments(string basePath, IReadOnlyList<string> extraSegments, char separator)
+    private static string Join(string basePath, string path, char separator)
+        => string.IsNullOrEmpty(basePath) ? path : basePath + separator + path;
+
+    private static List<string> CollapseSegments(IEnumerable<string> segments)
     {
         var resolvedSegments = new List<string>();
 
-        if (!string.IsNullOrEmpty(basePath))
+        foreach (var segment in segments)
         {
-            resolvedSegments.AddRange(basePath.Split(separator, StringSplitOptions.RemoveEmptyEntries));
-        }
-
-        foreach (var segment in extraSegments)
-        {
-            if (string.IsNullOrEmpty(segment) || segment == ".")
+            if (segment == ".")
             {
                 continue;
             }
@@ -150,6 +146,6 @@ internal static class MediaFileStorePathHelper
             resolvedSegments.Add(segment);
         }
 
-        return string.Join(separator, resolvedSegments);
+        return resolvedSegments;
     }
 }

@@ -68,8 +68,12 @@ public sealed class ViewMediaFolderAuthorizationHandler : AuthorizationHandler<P
         // media fields we will check sub folders too.
         var i = path.IndexOf(PathSeparator);
         var folderPath = i >= 0 ? path[..i] : path;
-        var directory = await _fileStore.GetDirectoryInfoAsync(folderPath);
-        if (directory is null && path.IndexOf(PathSeparator, folderPath.Length) < 0)
+
+        // Whether the path is a file in the root folder, and not the root folder itself. Both end up as an empty path below.
+        var isRootFile = false;
+
+        // Only an entry of the root folder can be a file, so the file store isn't called for a deeper path.
+        if (i < 0 && path.Length > 0 && await _fileStore.GetDirectoryInfoAsync(folderPath) is null)
         {
             // This could be a new directory, or a new or existing file in the root folder. As we cannot directly determine
             // whether a file is uploaded or a new directory is created, we will check against the list of allowed extensions.
@@ -80,12 +84,17 @@ public sealed class ViewMediaFolderAuthorizationHandler : AuthorizationHandler<P
                _mediaOptions.IsFileExtensionAllowed(Path.GetExtension(path), hasAdditionalPermission: true))
             {
                 path = string.Empty;
+                isRootFile = true;
             }
         }
 
         if (IsAuthorizedFolder("/", path))
         {
-            await AuthorizeAsync(context, requirement, await GetViewRootMediaPermissionAsync());
+            // A file in the root folder belongs to no other folder, so it requires the permission of the root folder. Any folder
+            // permission is enough to open the root folder itself, which is the way to the folders below it.
+            await AuthorizeAsync(context, requirement, isRootFile
+                ? MediaPermissions.ViewRootMedia
+                : await GetViewRootMediaPermissionAsync());
 
             return;
         }

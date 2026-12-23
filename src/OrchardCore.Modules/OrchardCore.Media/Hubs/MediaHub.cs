@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
+using OrchardCore.Media.Endpoints.Api;
 
 namespace OrchardCore.Media.Hubs;
 
@@ -7,10 +8,12 @@ namespace OrchardCore.Media.Hubs;
 public sealed class MediaHub : Hub
 {
     private readonly IAuthorizationService _authorizationService;
+    private readonly IServiceProvider _serviceProvider;
 
-    public MediaHub(IAuthorizationService authorizationService)
+    public MediaHub(IAuthorizationService authorizationService, IServiceProvider serviceProvider)
     {
         _authorizationService = authorizationService;
+        _serviceProvider = serviceProvider;
     }
 
     /// <summary>
@@ -22,6 +25,13 @@ public sealed class MediaHub : Hub
     public async Task SubscribePath(string path)
     {
         if (!await _authorizationService.AuthorizeAsync(Context.User, MediaPermissions.ManageMediaFolder, (object)path))
+        {
+            return;
+        }
+
+        // The viewers of the root folder receive its files, and being able to open it isn't enough to list them.
+        if (string.IsNullOrEmpty(path) &&
+            !await MediaEndpointHelpers.CanListRootFilesAsync(_authorizationService, Context.User, _serviceProvider))
         {
             return;
         }

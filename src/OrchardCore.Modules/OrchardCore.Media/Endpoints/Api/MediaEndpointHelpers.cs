@@ -141,8 +141,23 @@ internal static class MediaEndpointHelpers
         return folders;
     }
 
+    /// <summary>
+    /// Checks whether the user can list the files stored directly in the root folder.
+    /// </summary>
+    /// <remarks>
+    /// With Secure Media, any folder permission is enough to open the root folder and reach the folders below it, but
+    /// its own files require the <see cref="MediaPermissions.ViewRootMedia"/> permission.
+    /// </remarks>
+    public static async Task<bool> CanListRootFilesAsync(
+        IAuthorizationService authorizationService,
+        ClaimsPrincipal user,
+        IServiceProvider serviceProvider)
+        => !serviceProvider.IsSecureMediaEnabled() ||
+            await authorizationService.AuthorizeAsync(user, MediaPermissions.ViewRootMedia);
+
     public static async Task<List<FileStoreEntryDto>> GetDirectoryFilesAsync(
         IMediaFileStore mediaFileStore,
+        IAuthorizationService authorizationService,
         HttpContext httpContext,
         IContentTypeProvider contentTypeProvider,
         IFileVersionProvider fileVersionProvider,
@@ -158,6 +173,11 @@ internal static class MediaEndpointHelpers
             canUploadRestrictedMedia);
         var files = new List<FileStoreEntryDto>();
 
+        if (path.Length == 0 && !await CanListRootFilesAsync(authorizationService, httpContext.User, httpContext.RequestServices))
+        {
+            return files;
+        }
+
         await foreach (var entry in mediaFileStore.GetFilesAsync(path))
         {
             if (!filterByExtensions || allowedExtensions.Contains(Path.GetExtension(entry.Path)))
@@ -167,44 +187,6 @@ internal static class MediaEndpointHelpers
         }
 
         return files;
-    }
-
-    public static async Task CollectAllItemsRecursiveAsync(
-        IMediaFileStore mediaFileStore,
-        IAuthorizationService authorizationService,
-        HttpContext httpContext,
-        IContentTypeProvider contentTypeProvider,
-        IFileVersionProvider fileVersionProvider,
-        string path,
-        HashSet<string> allowedExtensions,
-        bool filterByExtensions,
-        List<FileStoreEntryDto> allItems)
-    {
-        var subFolders = new List<IFileStoreEntry>();
-
-        await foreach (var entry in mediaFileStore.GetDirectoryContentAsync(path))
-        {
-            if (entry.IsDirectory)
-            {
-                // Only include and recurse into folders the user is permitted to access.
-                if (!await authorizationService.AuthorizeAsync(httpContext.User, MediaPermissions.ManageMediaFolder, (object)entry.Path))
-                {
-                    continue;
-                }
-
-                allItems.Add(CreateFolderResult(entry));
-                subFolders.Add(entry);
-            }
-            else if (!filterByExtensions || allowedExtensions.Contains(Path.GetExtension(entry.Path)))
-            {
-                allItems.Add(CreateFileResult(entry, httpContext, contentTypeProvider, fileVersionProvider, mediaFileStore));
-            }
-        }
-
-        foreach (var folder in subFolders)
-        {
-            await CollectAllItemsRecursiveAsync(mediaFileStore, authorizationService, httpContext, contentTypeProvider, fileVersionProvider, folder.Path, allowedExtensions, filterByExtensions, allItems);
-        }
     }
 
     public static bool IsSpecialFolder(MediaOptions mediaOptions, AttachedMediaFieldFileService attachedMediaFieldFileService, string path)

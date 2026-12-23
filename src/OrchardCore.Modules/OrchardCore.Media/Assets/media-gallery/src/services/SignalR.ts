@@ -2,6 +2,7 @@ import SignalRApp from "@bloom/services/signalr/signalr-app";
 import { signalRReceivedData } from "@bloom/services/signalr/eventbus";
 import { HubConnectionState } from "@microsoft/signalr";
 import { getCurrentScope, onScopeDispose, watch } from "vue";
+import { applyMediaChange, type IMediaChangedMessage } from "./applyMediaChange";
 import { useFileLibraryManager } from "./FileLibraryManager";
 import { useGlobals } from "./Globals";
 import { getAccessToken, isAuthConfigured } from "./media-gallery-auth";
@@ -64,6 +65,12 @@ export function useSignalR() {
   if (app.connection) {
     app.connection.on("MediaChanged", async (message: unknown) => {
       console.debug("MediaChanged event received", message);
+
+      // The event has what is needed to update the list, so the folder is only loaded again when it can't be applied.
+      if (applyMediaChange(message as IMediaChangedMessage)) {
+        return;
+      }
+
       await loadDirectoryFiles(selectedDirectory.value?.directoryPath ?? "", true);
     });
 

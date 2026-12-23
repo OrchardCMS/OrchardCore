@@ -41,6 +41,7 @@ using OrchardCore.Media.Indexing;
 using OrchardCore.Media.Liquid;
 using OrchardCore.Media.Middleware;
 using OrchardCore.Media.Processing;
+using OrchardCore.Media.Realtime;
 using OrchardCore.Media.Recipes;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.Settings;
@@ -250,7 +251,6 @@ public sealed class Startup : StartupBase
             .AddGetDirectoryContentEndpoint()
             .AddGetMediaItemEndpoint()
             .AddGetMediaFieldItemsEndpoint()
-            .AddGetAllMediaItemsEndpoint()
             .AddCopyMediaEndpoint()
             .AddDeleteFolderEndpoint()
             .AddDeleteMediaEndpoint()
@@ -771,6 +771,7 @@ public sealed class MediaSignalRStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
+        services.AddSingleton<MediaChangeEventFactory>();
         services.AddSingleton<IMediaEventHandler, MediaSignalREventHandler>();
     }
 
