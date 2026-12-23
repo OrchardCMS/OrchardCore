@@ -1,0 +1,49 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementViewModel
+@{
+    var checks = new[]
+    {
+        (Label: T["Server endpoints"], IsConfigured: Model.Status.ServerEndpointsConfigured),
+        (Label: T["Authorization code flow"], IsConfigured: Model.Status.AuthorizationCodeFlowConfigured),
+        (Label: T["Client credentials flow"], IsConfigured: Model.Status.ClientCredentialsFlowConfigured),
+        (Label: T["Refresh token flow"], IsConfigured: Model.Status.RefreshFlowConfigured),
+        (Label: T["Token validation for this tenant"], IsConfigured: Model.Status.ValidationConfigured),
+        (Label: T["Remote management scope"], IsConfigured: Model.Status.ManagementScopeConfigured),
+    };
+}
+
+@if (Model.Status.IsReady)
+{
+    <div class="alert alert-success" role="status">@T["This tenant is ready to accept authenticated remote management connections."]</div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">@T["Authentication is not fully configured. Review the requirements below, then select 'Configure remote management'."]</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">@T["Requirement"]</th>
+            <th scope="col">@Localize(CommonLocalizationSources.Status)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var check in checks)
+        {
+            <tr>
+                <td>@check.Label</td>
+                <td>
+                    @if (check.IsConfigured)
+                    {
+                        <span class="text-success"><i class="fa-solid fa-check" aria-hidden="true"></i> @T["Configured"]</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger"><i class="fa-solid fa-xmark" aria-hidden="true"></i> @T["Action required"]</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<span class="hint">@T["Only the settings remote management requires are added or repaired. The other OpenID Connect settings are kept."]</span>

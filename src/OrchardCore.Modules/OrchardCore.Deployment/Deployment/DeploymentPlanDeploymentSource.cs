@@ -40,7 +40,7 @@ public sealed class DeploymentPlanDeploymentSource
                          Steps = (from step in plan.DeploymentSteps
                                   select new
                                   {
-                                      Type = GetStepType(_deploymentStepFactories, step),
+                                      Type = DeploymentStepTypeResolver.Resolve(step, _deploymentStepFactories),
                                       Step = step,
                                   }).ToArray(),
                      }).ToArray();
@@ -53,16 +53,4 @@ public sealed class DeploymentPlanDeploymentSource
         });
     }
 
-    /// <summary>
-    /// A Site Settings Step is generic and its type name is not the <see cref="IDeploymentStepFactory.Name"/>, so its 'Type' is
-    /// determined through the factory of its type. A normal step uses the name of its type.
-    /// </summary>
-    private static string GetStepType(IEnumerable<IDeploymentStepFactory> deploymentStepFactories, DeploymentStep step)
-    {
-        var stepType = step.GetType();
-
-        var deploymentStepFactory = deploymentStepFactories.FirstOrDefault(f => f.StepType == stepType);
-
-        return deploymentStepFactory?.Name ?? stepType.Name;
-    }
 }

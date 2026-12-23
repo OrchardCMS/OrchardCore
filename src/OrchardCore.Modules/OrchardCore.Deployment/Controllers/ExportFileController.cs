@@ -1,19 +1,13 @@
-using System.IO.Compression;
 using System.Net.Mime;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.Logging;
 using OrchardCore.Admin;
-using OrchardCore.Deployment.Core.Mvc;
-using OrchardCore.Deployment.Core.Services;
 using OrchardCore.Deployment.Services;
-using OrchardCore.Deployment.Steps;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.FileStorage;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Mvc.Utilities;
-using OrchardCore.Recipes.Models;
 using YesSql;
 
 namespace OrchardCore.Deployment.Controllers;
@@ -21,34 +15,31 @@ namespace OrchardCore.Deployment.Controllers;
 [Admin("DeploymentPlan/ExportFile/{action}/{id?}", "DeploymentPlanExportFile{action}")]
 public sealed class ExportFileController : Controller
 {
-    private readonly IDeploymentManager _deploymentManager;
+    private readonly IDeploymentArchiveService _archives;
     private readonly IAuthorizationService _authorizationService;
     private readonly ISession _session;
-    private readonly ITempDirectoryProvider _tempDirectoryProvider;
     private readonly ILogger<ExportFileController> _logger;
     private readonly INotifier _notifier;
     private readonly IHtmlLocalizer<ExportFileController> H;
 
+    /// <summary>Creates the admin download action with shared archive generation.</summary>
     public ExportFileController(
         IAuthorizationService authorizationService,
         ISession session,
-        IDeploymentManager deploymentManager,
-        ITempDirectoryProvider tempDirectoryProvider,
+        IDeploymentArchiveService archives,
         ILogger<ExportFileController> logger,
         INotifier notifier,
         IHtmlLocalizer<ExportFileController> htmlLocalizer)
     {
         _authorizationService = authorizationService;
-        _deploymentManager = deploymentManager;
+        _archives = archives;
         _session = session;
-        _tempDirectoryProvider = tempDirectoryProvider;
         _logger = logger;
         _notifier = notifier;
         H = htmlLocalizer;
     }
 
     [HttpPost]
-    [DeleteFileResultFilter]
     public async Task<IActionResult> Execute(long id)
     {
         if (!await _authorizationService.AuthorizeAsync(User, DeploymentPermissions.Export))
@@ -63,48 +54,25 @@ public sealed class ExportFileController : Controller
             return NotFound();
         }
 
-        string archiveFileName;
         var filename = deploymentPlan.Name.ToSafeName() + ".zip";
 
-        using (var fileBuilder = new TemporaryFileBuilder(_tempDirectoryProvider.GetRootDirectory()))
+        try
         {
-            archiveFileName = fileBuilder.Folder + ".zip";
+            var recipeDescriptor = DeploymentRecipeMetadata.Create(deploymentPlan);
+            var archive = await _archives.CreateAsync(deploymentPlan, recipeDescriptor, HttpContext.RequestAborted);
 
-            var recipeDescriptor = new RecipeDescriptor();
-            var recipeFileDeploymentStep = deploymentPlan.DeploymentSteps.OfType<RecipeFileDeploymentStep>().FirstOrDefault();
-
-            if (recipeFileDeploymentStep != null)
-            {
-                recipeDescriptor.Name = recipeFileDeploymentStep.RecipeName;
-                recipeDescriptor.DisplayName = recipeFileDeploymentStep.DisplayName;
-                recipeDescriptor.Description = recipeFileDeploymentStep.Description;
-                recipeDescriptor.Author = recipeFileDeploymentStep.Author;
-                recipeDescriptor.WebSite = recipeFileDeploymentStep.WebSite;
-                recipeDescriptor.Version = recipeFileDeploymentStep.Version;
-                recipeDescriptor.IsSetupRecipe = recipeFileDeploymentStep.IsSetupRecipe;
-                recipeDescriptor.Categories = (recipeFileDeploymentStep.Categories ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
-                recipeDescriptor.Tags = (recipeFileDeploymentStep.Tags ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries);
-            }
-
-            var deploymentPlanResult = new DeploymentPlanResult(fileBuilder, recipeDescriptor);
-
-            try
-            {
-                await _deploymentManager.ExecuteDeploymentPlanAsync(deploymentPlan, deploymentPlanResult);
-                await ZipFile.CreateFromDirectoryAsync(fileBuilder.Folder, archiveFileName, HttpContext.RequestAborted);
-            }
-            catch (Exception exception)
-            {
-                _logger.LogError(exception, "An error occurred while trying execute deployment plan and save it to file.");
-                await _notifier.ErrorAsync(
-                    H["An error has occurred while exporting to file. Please try again or check the application logs."]);
-                return RedirectToAction(
-                    nameof(DeploymentPlanController.Display),
-                    typeof(DeploymentPlanController).ControllerName(),
-                    new { id });
-            }
+            return new FileStreamResult(archive, MediaTypeNames.Application.Zip) { FileDownloadName = filename };
         }
+        catch (Exception exception)
+        {
+            _logger.LogError(exception, "An error occurred while trying execute deployment plan and save it to file.");
+            await _notifier.ErrorAsync(
+                H["An error has occurred while exporting to file. Please try again or check the application logs."]);
 
-        return new PhysicalFileResult(archiveFileName, MediaTypeNames.Application.Zip) { FileDownloadName = filename };
+            return RedirectToAction(
+                nameof(DeploymentPlanController.Display),
+                typeof(DeploymentPlanController).ControllerName(),
+                new { id });
+        }
     }
 }

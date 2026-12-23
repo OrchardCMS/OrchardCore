@@ -1,0 +1,13 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementViewModel
+
+<zone Name="Title">
+    <breadcrumb name="RemoteManagement" title="@T["Remote management"]" />
+</zone>
+
+<form asp-action="Configure" method="post" class="no-multisubmit">
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <button class="btn btn-primary" type="submit">@(Model.Status.IsReady ? T["Repair remote management"] : T["Configure remote management"])</button>
+    </div>
+</form>

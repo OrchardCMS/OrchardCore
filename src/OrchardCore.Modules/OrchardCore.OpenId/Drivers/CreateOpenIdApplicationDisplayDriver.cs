@@ -33,10 +33,12 @@ internal sealed class CreateOpenIdApplicationDisplayDriver : DisplayDriver<Creat
     {
         await context.Updater.TryUpdateModelAsync(model, Prefix,
             m => m.DisplayName,
+            m => m.ApplicationType,
             m => m.Type,
             m => m.ClientId,
             m => m.ClientSecret,
             m => m.AllowAuthorizationCodeFlow,
+            m => m.AllowDeviceAuthorizationFlow,
             m => m.AllowImplicitFlow,
             m => m.AllowHybridFlow,
             m => m.AllowPasswordFlow,
@@ -66,6 +68,7 @@ internal sealed class CreateOpenIdApplicationDisplayDriver : DisplayDriver<Creat
         model.DisplayName = source.DisplayName;
         model.RedirectUris = source.RedirectUris;
         model.PostLogoutRedirectUris = source.PostLogoutRedirectUris;
+        model.ApplicationType = source.ApplicationType;
         model.Type = source.Type;
         model.ConsentType = source.ConsentType;
         model.ClientSecret = source.ClientSecret;
@@ -75,6 +78,7 @@ internal sealed class CreateOpenIdApplicationDisplayDriver : DisplayDriver<Creat
         model.AllowClientCredentialsFlow = source.AllowClientCredentialsFlow;
         model.AllowAuthorizationCodeFlow = source.AllowAuthorizationCodeFlow;
         model.AllowRefreshTokenFlow = source.AllowRefreshTokenFlow;
+        model.AllowDeviceAuthorizationFlow = source.AllowDeviceAuthorizationFlow;
         model.AllowHybridFlow = source.AllowHybridFlow;
         model.AllowImplicitFlow = source.AllowImplicitFlow;
         model.AllowLogoutEndpoint = source.AllowLogoutEndpoint;

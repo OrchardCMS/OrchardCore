@@ -1,0 +1,12 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementCliViewModel
+
+@if (Model.IsConfigured)
+{
+    <div class="alert alert-success" role="status">@T["The Pomi client and the device authorization flow are configured."]</div>
+}
+else
+{
+    <div class="alert alert-warning" role="alert">@T["The Pomi client or the device authorization flow needs configuration."]</div>
+}
+
+<p>@T["This configures the shared remote management authentication, the {0} public native application, its loopback callback, and the device authorization flow. Unrelated settings are kept.", OrchardCore.RemoteManagement.RemoteManagementConstants.CliClientId]</p>

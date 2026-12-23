@@ -52,6 +52,7 @@
     <PackageVersion Include="Microsoft.OpenApi" Version="3.11.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.HangDump" Version="2.5.3" />
     <PackageVersion Include="MimeKit" Version="5.1.1" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.2.0" />
     <PackageVersion Include="MiniProfiler.AspNetCore.Mvc" Version="4.5.4" />
     <PackageVersion Include="Moq" Version="4.21.0" />
     <PackageVersion Include="ncrontab" Version="3.4.0" />
@@ -70,6 +71,7 @@
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
     <PackageVersion Include="OrchardCore.Translations.All" Version="[4.0.0-preview-20146]" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
+    <PackageVersion Include="QRCoder" Version="1.8.0" />
     <PackageVersion Include="Scalar.AspNetCore" Version="3.5.2" />
     <PackageVersion Include="Shortcodes" Version="1.4.0" />
     <PackageVersion Include="SSH.NET" Version="2026.0.1" />
@@ -80,6 +82,7 @@
     <PackageVersion Include="Swashbuckle.AspNetCore.ReDoc" Version="11.0.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerGen" Version="11.0.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+    <PackageVersion Include="System.CommandLine" Version="2.0.11" />
     <PackageVersion Include="Testcontainers" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.Azurite" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.LocalStack" Version="4.17.0" />
@@ -89,6 +92,7 @@
     <PackageVersion Include="YesSql.Core" Version="6.3.0" />
     <PackageVersion Include="YesSql.Filters.Abstractions" Version="6.3.0" />
     <PackageVersion Include="YesSql.Filters.Query" Version="6.3.0" />
+    <PackageVersion Include="ZXing.Net" Version="0.16.11" />
     <PackageVersion Include="ZString" Version="2.6.0" />
   </ItemGroup>
   <!-- Microsoft.CodeAnalysis packages must be equal to or lower than the version supported by the Roslyn 

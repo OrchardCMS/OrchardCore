@@ -59,17 +59,7 @@ msgstr ""
 
 #: Controllers/ApplicationController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
-msgid "No client secret can be set for public applications."
-msgstr ""
-
-#: Controllers/ApplicationController.cs
-msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
 msgid "OpenID Connect settings are not properly configured."
-msgstr ""
-
-#: Controllers/ApplicationController.cs
-msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
-msgid "Setting a new client secret is required."
 msgstr ""
 
 #: Controllers/ApplicationController.cs
@@ -79,12 +69,48 @@ msgstr ""
 
 #: Controllers/ApplicationController.cs
 msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
-msgid "The client secret is required for confidential applications."
+msgid "There are no registered services to provide roles."
 msgstr ""
 
-#: Controllers/ApplicationController.cs
-msgctxt "OrchardCore.OpenId.Controllers.ApplicationController"
-msgid "There are no registered services to provide roles."
+#: Controllers/RemoteManagementCliController.cs
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementCliController"
+msgid "Pomi CLI authentication was configured successfully."
+msgstr ""
+
+#. Format arguments: {0}: exception.Message
+#: Controllers/RemoteManagementCliController.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementCliController"
+msgid "Remote management could not be configured: {0}"
+msgstr ""
+
+#: Controllers/RemoteManagementController.cs
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementController"
+msgid "Remote management authentication was configured successfully."
+msgstr ""
+
+#. Format arguments: {0}: exception.Message
+#: Controllers/RemoteManagementController.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementController"
+msgid "Remote management could not be configured: {0}"
+msgstr ""
+
+#: Controllers/RemoteManagementMcpController.cs
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementMcpController"
+msgid "MCP authentication is configured. Compatible clients can register automatically when connecting."
+msgstr ""
+
+#: Controllers/RemoteManagementMcpController.cs
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementMcpController"
+msgid "MCP client authentication was configured successfully."
+msgstr ""
+
+#. Format arguments: {0}: exception.Message
+#: Controllers/RemoteManagementMcpController.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Controllers.RemoteManagementMcpController"
+msgid "Remote management could not be configured: {0}"
 msgstr ""
 
 #: Controllers/ScopeController.cs
@@ -149,6 +175,26 @@ msgctxt "OrchardCore.OpenId.ManagementAdminMenu"
 msgid "Scopes"
 msgstr ""
 
+#: OpenIdApplicationSettings.cs
+msgctxt "OrchardCore.OpenId.OpenIdApplicationExtensions"
+msgid "Native applications must be public clients."
+msgstr ""
+
+#: OpenIdApplicationSettings.cs
+msgctxt "OrchardCore.OpenId.OpenIdApplicationExtensions"
+msgid "No client secret can be set for public applications."
+msgstr ""
+
+#: OpenIdApplicationSettings.cs
+msgctxt "OrchardCore.OpenId.OpenIdApplicationExtensions"
+msgid "Setting a new client secret is required."
+msgstr ""
+
+#: OpenIdApplicationSettings.cs
+msgctxt "OrchardCore.OpenId.OpenIdApplicationExtensions"
+msgid "The client secret is required for confidential applications."
+msgstr ""
+
 #. Card name.
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
@@ -164,6 +210,12 @@ msgstr ""
 #. Card name.
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Authentication"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "Authorization"
 msgstr ""
 
@@ -171,6 +223,18 @@ msgstr ""
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "Certificates"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Client application"
+msgstr ""
+
+#. Card name.
+#: OpenIdLocalizationSources.cs
+msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
+msgid "Client applications"
 msgstr ""
 
 #. Card name.
@@ -224,6 +288,23 @@ msgstr ""
 #: OpenIdLocalizationSources.cs
 msgctxt "OrchardCore.OpenId.OpenIdLocalizationSources"
 msgid "OpenID Connect"
+msgstr ""
+
+#: RemoteManagementAdminMenu.cs
+msgctxt "OrchardCore.OpenId.RemoteManagementAdminMenu"
+msgid "Remote management"
+msgstr ""
+
+#: RemoteManagementAdminMenu.cs
+msgctxt "OrchardCore.OpenId.RemoteManagementAdminMenu"
+msgid "Settings"
+msgstr ""
+
+#. Format arguments: {0}: configurationUrl
+#: RemoteManagementFeatureEventHandler.cs
+#, csharp-format
+msgctxt "OrchardCore.OpenId.RemoteManagementFeatureEventHandler"
+msgid "The 'Remote Management' feature is enabled. <a href=\"{0}\">Review and configure authentication</a> before connecting remote clients."
 msgstr ""
 
 #: Services/OpenIdClientService.cs
@@ -365,6 +446,16 @@ msgstr ""
 
 #: Services/OpenIdServerService.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdServerService"
+msgid "The device authorization flow cannot be enabled when the device authorization, end-user verification and token endpoints are disabled."
+msgstr ""
+
+#: Services/OpenIdServerService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdServerService"
+msgid "The end-user verification endpoint can only be enabled when the device authorization endpoint is enabled."
+msgstr ""
+
+#: Services/OpenIdServerService.cs
+msgctxt "OrchardCore.OpenId.Services.OpenIdServerService"
 msgid "The hybrid flow cannot be enabled when the authorization and token endpoints are disabled."
 msgstr ""
 
@@ -390,7 +481,7 @@ msgstr ""
 
 #: Services/OpenIdServerService.cs
 msgctxt "OrchardCore.OpenId.Services.OpenIdServerService"
-msgid "The refresh token flow can only be enabled if the password, authorization code or hybrid flows are enabled."
+msgid "The refresh token flow can only be enabled if the password, authorization code, device authorization or hybrid flows are enabled."
 msgstr ""
 
 #: Services/OpenIdServerService.cs
@@ -486,14 +577,31 @@ msgstr ""
 
 #: Views/Access/Authorize.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
-msgid "Authorization"
+msgid "Allow access"
 msgstr ""
 
-#. Format arguments: {0}: Model.ApplicationName; {1}: Model.Scope
+#. Format arguments: {0}: Model.ApplicationName
 #: Views/Access/Authorize.cshtml
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
-msgid "Do you want to grant <strong>{0}</strong> access to your data? (scopes requested: {1})"
+msgid "Authorize {0}"
+msgstr ""
+
+#: Views/Access/Authorize.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
+msgid "Cancel"
+msgstr ""
+
+#: Views/Access/Authorize.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
+msgid "Review the requested access. Only continue if you started this sign-in request."
+msgstr ""
+
+#. Format arguments: {0}: Model.UnverifiedClientHost
+#: Views/Access/Authorize.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.Access.Authorize"
+msgid "This application registered itself, so its name is not verified. If you allow access, it receives your access to this site at <strong>{0}</strong>."
 msgstr ""
 
 #: Views/Access/Error.cshtml
@@ -509,6 +617,63 @@ msgstr ""
 #: Views/Access/Logout.cshtml
 msgctxt "OrchardCore.OpenId.Views.Access.Logout"
 msgid "Log out"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Allow access"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Cancel"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Check that this code matches the one in your application:"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Continue"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Device authorization"
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "Enter the user code shown by the client application."
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "If the codes do not match or you did not start this request, select 'Cancel'."
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "The device is authorized. You can close this page and return to it."
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "The request was cancelled. The device did not receive access."
+msgstr ""
+
+#: Views/Access/Verify.cshtml
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "User code"
+msgstr ""
+
+#. Format arguments: {0}: Model.ApplicationName
+#: Views/Access/Verify.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.Access.Verify"
+msgid "{0} is requesting access to your account."
 msgstr ""
 
 #: Views/Application/Create.cshtml
@@ -653,6 +818,11 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
+msgid "Allow device authorization flow"
+msgstr ""
+
+#: Views/CreateOpenIdApplicationFlows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
 msgid "Allow hybrid flow"
 msgstr ""
 
@@ -683,6 +853,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
 msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Client Credentials Flow."
+msgstr ""
+
+#. Format arguments: {0}: "https://datatracker.ietf.org/doc/html/rfc8628"
+#: Views/CreateOpenIdApplicationFlows.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationFlows.Edit"
+msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Device Authorization Grant."
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#HybridFlowAuth"
@@ -720,6 +897,11 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
+msgid "Application type"
+msgstr ""
+
+#: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
 msgid "Click here to copy the value"
 msgstr ""
 
@@ -745,6 +927,11 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
+msgid "Client type"
+msgstr ""
+
+#: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
 msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legitimate client can exchange an authorization code or get a refresh token."
 msgstr ""
 
@@ -760,12 +947,22 @@ msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
+msgid "Native application"
+msgstr ""
+
+#: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
+msgid "Native applications can use loopback redirect URIs with an ephemeral port."
+msgstr ""
+
+#: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
 msgid "Public client"
 msgstr ""
 
 #: Views/CreateOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.CreateOpenIdApplicationGeneral.Edit"
-msgid "Type"
+msgid "Web application"
 msgstr ""
 
 #. Format arguments: {0}: OpenIdConstants.Prefixes.Tenant
@@ -887,6 +1084,11 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationFlows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
+msgid "Allow device authorization flow"
+msgstr ""
+
+#: Views/EditOpenIdApplicationFlows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
 msgid "Allow hybrid flow"
 msgstr ""
 
@@ -917,6 +1119,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
 msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Client Credentials Flow."
+msgstr ""
+
+#. Format arguments: {0}: "https://datatracker.ietf.org/doc/html/rfc8628"
+#: Views/EditOpenIdApplicationFlows.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationFlows.Edit"
+msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Device Authorization Grant."
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#HybridFlowAuth"
@@ -964,6 +1173,11 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
+msgid "Application type"
+msgstr ""
+
+#: Views/EditOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
 msgid "Click here to copy the value"
 msgstr ""
 
@@ -989,6 +1203,11 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
+msgid "Client type"
+msgstr ""
+
+#: Views/EditOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
 msgid "Confidential applications MUST send their client secret when communicating with the token and revocation endpoints. This guarantees that only the legitimate client can exchange an authorization code or get a refresh token."
 msgstr ""
 
@@ -1004,12 +1223,22 @@ msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
+msgid "Native application"
+msgstr ""
+
+#: Views/EditOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
+msgid "Native applications can use loopback redirect URIs with an ephemeral port."
+msgstr ""
+
+#: Views/EditOpenIdApplicationGeneral.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
 msgid "Public client"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.EditOpenIdApplicationGeneral.Edit"
-msgid "Type"
+msgid "Web application"
 msgstr ""
 
 #: Views/EditOpenIdApplicationGeneral.Edit.cshtml
@@ -1354,6 +1583,56 @@ msgctxt "OrchardCore.OpenId.Views.OpenIdClientSettings.Edit"
 msgid "User-friendly display name of the identity provider"
 msgstr ""
 
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Additional access"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Email address"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Manage this Orchard Core tenant"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Phone number"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Postal address"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Profile information"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Requested access"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Role membership"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Stay signed in"
+msgstr ""
+
+#: Views/OpenIdConsentScopes.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdConsentScopes"
+msgid "Your identity"
+msgstr ""
+
 #: Views/OpenIdSecretSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdSecretSettings.Edit"
 msgid "Encryption key secret"
@@ -1531,6 +1810,11 @@ msgstr ""
 
 #: Views/OpenIdServerSettings-Flows.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
+msgid "Allow device authorization flow"
+msgstr ""
+
+#: Views/OpenIdServerSettings-Flows.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
 msgid "Allow hybrid flow"
 msgstr ""
 
@@ -1561,6 +1845,13 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
 msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Client Credentials Flow."
+msgstr ""
+
+#. Format arguments: {0}: "https://datatracker.ietf.org/doc/html/rfc8628"
+#: Views/OpenIdServerSettings-Flows.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings-Flows.Edit"
+msgid "Click <a href=\"{0}\" target=\"_blank\">here</a> for more information about the Device Authorization Grant."
 msgstr ""
 
 #. Format arguments: {0}: "http://openid.net/specs/openid-connect-core-1_0.html#HybridFlowAuth"
@@ -1618,7 +1909,17 @@ msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
 msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
+msgid "Enable device authorization endpoint"
+msgstr ""
+
+#: Views/OpenIdServerSettings.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
 msgid "Enable end session endpoint"
+msgstr ""
+
+#: Views/OpenIdServerSettings.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.OpenIdServerSettings.Edit"
+msgid "Enable end-user verification endpoint"
 msgstr ""
 
 #: Views/OpenIdServerSettings.Edit.cshtml
@@ -1711,6 +2012,268 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.OpenId.Views.OpenIdValidationSettings.Edit"
 msgid "Token type validation can be disabled to accept JWT tokens from servers that do not support the '{0}' type header."
+msgstr ""
+
+#: Views/RemoteManagement/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagement.Index"
+msgid "Configure remote management"
+msgstr ""
+
+#: Views/RemoteManagement/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagement.Index"
+msgid "Remote management"
+msgstr ""
+
+#: Views/RemoteManagement/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagement.Index"
+msgid "Repair remote management"
+msgstr ""
+
+#: Views/RemoteManagementCli/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCli.Index"
+msgid "Configure CLI authentication"
+msgstr ""
+
+#: Views/RemoteManagementCli/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCli.Index"
+msgid "Pomi CLI authentication"
+msgstr ""
+
+#: Views/RemoteManagementCli/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCli.Index"
+msgid "Remote management"
+msgstr ""
+
+#: Views/RemoteManagementCli/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCli.Index"
+msgid "Repair CLI authentication"
+msgstr ""
+
+#: Views/RemoteManagementCliStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCliStatus.Edit"
+msgid "The Pomi client and the device authorization flow are configured."
+msgstr ""
+
+#: Views/RemoteManagementCliStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCliStatus.Edit"
+msgid "The Pomi client or the device authorization flow needs configuration."
+msgstr ""
+
+#. Format arguments: {0}: OrchardCore.RemoteManagement.RemoteManagementConstants.CliClientId
+#: Views/RemoteManagementCliStatus.Edit.cshtml
+#, csharp-format
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementCliStatus.Edit"
+msgid "This configures the shared remote management authentication, the {0} public native application, its loopback callback, and the device authorization flow. Unrelated settings are kept."
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "Configure MCP authentication"
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "Configure Pomi CLI"
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "Connects assistants and other tools that support the Model Context Protocol."
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "MCP clients"
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "Pomi CLI"
+msgstr ""
+
+#: Views/RemoteManagementClients.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementClients.Edit"
+msgid "Registers the application the Pomi command line signs in with."
+msgstr ""
+
+#: Views/RemoteManagementMcp/Client.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Client"
+msgid "Edit MCP client"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Client.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Client"
+msgid "MCP authentication"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Client.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Client"
+msgid "Register MCP client"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Client.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Client"
+msgid "Remote management"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Client.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Client"
+msgid "Update MCP client"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Index"
+msgid "Configure MCP authentication"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Index"
+msgid "MCP authentication"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Index"
+msgid "Register a client manually"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Index"
+msgid "Remote management"
+msgstr ""
+
+#: Views/RemoteManagementMcp/Index.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcp.Index"
+msgid "Repair MCP authentication"
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "Callback URLs"
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "Client identifier"
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "One exact URL per line, as supplied by your MCP client. HTTPS is required except for local loopback HTTP callbacks. Saving replaces the callback URLs registered for this application."
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "The OAuth application of this MCP client is configured."
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "This configures the shared remote management authentication and creates a public application using the authorization code flow, PKCE, explicit consent, and the remote management scope. The signed-in user still needs the permissions of each operation."
+msgstr ""
+
+#: Views/RemoteManagementMcpClient.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpClient.Edit"
+msgid "Use this identifier when configuring OAuth in your MCP client. Choose a separate identifier for each client application."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "Automatic client registration is disabled by the host. Register each client with 'Register a client manually'."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "Clients that support OAuth dynamic client registration need no callback URL here: each one creates its own public OpenID application. Registration does not grant access: users must sign in, allow access, and have the required permissions."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "Configure the authentication once, then connect using only the MCP endpoint."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "MCP authentication is ready. Compatible clients register automatically and open the sign-in and consent flow."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "MCP endpoint"
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "Manage OpenID applications"
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "Start the connection from your MCP client to sign in. The endpoint is not a page to open in a browser."
+msgstr ""
+
+#: Views/RemoteManagementMcpStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementMcpStatus.Edit"
+msgid "The names of the applications registered automatically are supplied by the clients and are not verified identities. Review the application and the requested permissions before allowing access."
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Action required"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Authentication is not fully configured. Review the requirements below, then select 'Configure remote management'."
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Authorization code flow"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Client credentials flow"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Configured"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Only the settings remote management requires are added or repaired. The other OpenID Connect settings are kept."
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Refresh token flow"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Remote management scope"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Requirement"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Server endpoints"
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "This tenant is ready to accept authenticated remote management connections."
+msgstr ""
+
+#: Views/RemoteManagementStatus.Edit.cshtml
+msgctxt "OrchardCore.OpenId.Views.RemoteManagementStatus.Edit"
+msgid "Token validation for this tenant"
 msgstr ""
 
 #: Views/Scope/Create.cshtml

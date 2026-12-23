@@ -10,6 +10,7 @@ using Microsoft.Extensions.Logging;
 using OrchardCore.Apis.GraphQL;
 using OrchardCore.Apis.GraphQL.Resolvers;
 using OrchardCore.ContentManagement.GraphQL.Queries;
+using OrchardCore.Queries.Sql.Models;
 
 namespace OrchardCore.Queries.Sql.GraphQL.Queries;
 

@@ -1,0 +1,19 @@
+@using OrchardCore.RemoteManagement
+@model OrchardCore.OpenId.ViewModels.RemoteManagementMcpViewModel
+
+<zone Name="Title">
+    <breadcrumb name="RemoteManagementMcpClient" title="@(Model.IsConfigured ? T["Edit MCP client"] : T["Register MCP client"])">
+        <breadcrumb-item id="RemoteManagement" action="Index" controller="RemoteManagement" area="OrchardCore.OpenId" permission="@RemoteManagementPermissions.ManageRemoteManagementConfiguration.Name">@T["Remote management"]</breadcrumb-item>
+        <breadcrumb-item id="RemoteManagementMcp" action="Index" controller="RemoteManagementMcp" area="OrchardCore.OpenId" permission="@RemoteManagementPermissions.ManageRemoteManagementConfiguration.Name">@T["MCP authentication"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<div asp-validation-summary="ModelOnly"></div>
+<form asp-action="Configure" method="post" class="no-multisubmit">
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        <button class="btn btn-primary save" type="submit">@(Model.IsConfigured ? T["Update MCP client"] : T["Register MCP client"])</button>
+    </div>
+</form>

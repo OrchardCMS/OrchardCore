@@ -13,6 +13,18 @@ internal static class OpenIdLocalizationSources
     /// <summary>Gets the "OpenID Connect" text.</summary>
     public static readonly LocalizationSource OpenIdConnect = LocalizationSource.Create("OpenID Connect", typeof(OpenIdLocalizationSources));
 
+    /// <summary>The "Authentication" card name.</summary>
+    public static readonly LocalizationSource Authentication = LocalizationSource.Create("Authentication", typeof(OpenIdLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Client applications" card name.</summary>
+    public static readonly LocalizationSource ClientApplications = LocalizationSource.Create("Client applications", typeof(OpenIdLocalizationSources),
+        note: "Card name.");
+
+    /// <summary>The "Client application" card name.</summary>
+    public static readonly LocalizationSource ClientApplication = LocalizationSource.Create("Client application", typeof(OpenIdLocalizationSources),
+        note: "Card name.");
+
     /// <summary>The "Flows" card name.</summary>
     public static readonly LocalizationSource Flows = LocalizationSource.Create("Flows", typeof(OpenIdLocalizationSources),
         note: "Card name.");

@@ -1,5 +1,7 @@
 using Fluid;
 using Fluid.Values;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Admin;
 using OrchardCore.Deployment;
@@ -8,6 +10,8 @@ using OrchardCore.Liquid;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Recipes;
+using OrchardCore.RemoteManagement;
+using OrchardCore.Shortcodes.Endpoints.Management;
 using OrchardCore.Security.Permissions;
 using OrchardCore.Shortcodes.Deployment;
 using OrchardCore.Shortcodes.Drivers;
@@ -65,6 +69,7 @@ public sealed class ShortcodeTemplatesStartup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddScoped<ShortcodeTemplatesManager>();
+        services.AddSingleton<IRemoteManagementCapabilityProvider, ShortcodeTemplatesRemoteManagementCapabilityProvider>();
 
         // Builds the rows of the shortcode templates admin list.
         services.AddDisplayDriver<ShortcodeTemplateEntry, ShortcodeTemplateEntryDisplayDriver>();
@@ -79,6 +84,11 @@ public sealed class ShortcodeTemplatesStartup : StartupBase
         services.AddScoped<Sc.IShortcodeProvider, TemplateShortcodeProvider>();
         services.AddScoped<IShortcodeDescriptorProvider, ShortcodeTemplatesDescriptorProvider>();
 
+    }
+
+    public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
+    {
+        routes.AddShortcodeTemplateManagementEndpoints();
     }
 }
 
@@ -110,5 +120,11 @@ public sealed class ShortcodeTemplatesDeploymentStartup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddDeployment<AllShortcodeTemplatesDeploymentSource, AllShortcodeTemplatesDeploymentStep, AllShortcodeTemplatesDeploymentStepDriver>();
+        services.AddSingleton<IDeploymentStepDefinition>(new EmptyDeploymentStepDefinition<AllShortcodeTemplatesDeploymentStep>(nameof(AllShortcodeTemplatesDeploymentStep)));
+    }
+
+    public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
+    {
+        routes.AddShortcodeTemplateExportEndpoints();
     }
 }

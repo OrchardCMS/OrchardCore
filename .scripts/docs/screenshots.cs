@@ -190,6 +190,8 @@ Shot[] shots =
     new("administration/images/tenants.webp", "/Admin/Tenants"),
     new("administration/images/create-tenant.webp", "/Admin/Tenants/Create"),
     new("administration/images/feature-profiles.webp", "/Admin/TenantFeatureProfiles"),
+    // Needs the 'Remote Management CLI' feature, with remote management and the command line client enabled.
+    new("administration/images/remote-management.webp", "/Admin/RemoteManagement"),
     // Technical Manual: Secrets. Needs a secret to list and edit.
     new("../reference/modules/Secrets/images/features-secrets.webp", "/Admin/Features")
     {

@@ -102,7 +102,7 @@ public sealed class FeatureStep : NamedRecipeStepHandler
         return string.Empty;
     }
 
-    private sealed class FeatureStepModel
+    internal sealed class FeatureStepModel
     {
         public string Name { get; set; }
         public string[] Disable { get; set; }

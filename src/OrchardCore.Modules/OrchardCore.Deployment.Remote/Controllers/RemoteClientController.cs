@@ -37,6 +37,8 @@ public sealed class RemoteClientController : Controller
     private readonly IDisplayManager<EditRemoteClientViewModel> _editorDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
+    private readonly IStringLocalizer _validationLocalizer;
+
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
 
@@ -50,8 +52,7 @@ public sealed class RemoteClientController : Controller
         IHtmlLocalizer<RemoteClientController> htmlLocalizer,
         INotifier notifier,
         IDisplayManager<EditRemoteClientViewModel> editorDisplayManager,
-        IUpdateModelAccessor updateModelAccessor
-        ,
+        IUpdateModelAccessor updateModelAccessor,
         IStringLocalizerFactory localizerFactory)
     {
         _localizerFactory = localizerFactory;
@@ -59,6 +60,7 @@ public sealed class RemoteClientController : Controller
         _pagerOptions = pagerOptions.Value;
         _shapeFactory = shapeFactory;
         S = stringLocalizer;
+        _validationLocalizer = localizerFactory.Create(typeof(RemoteDeploymentValidation));
         H = htmlLocalizer;
         _notifier = notifier;
         _editorDisplayManager = editorDisplayManager;
@@ -289,14 +291,14 @@ public sealed class RemoteClientController : Controller
 
     private void ValidateViewModel(EditRemoteClientViewModel model)
     {
-        if (string.IsNullOrWhiteSpace(model.ClientName))
+        foreach (var (field, errors) in RemoteDeploymentValidation.Client(model.ClientName, model.ApiKey))
         {
-            ModelState.AddModelError(nameof(EditRemoteClientViewModel.ClientName), S["The client name is mandatory."]);
-        }
-
-        if (string.IsNullOrWhiteSpace(model.ApiKey))
-        {
-            ModelState.AddModelError(nameof(EditRemoteClientViewModel.ApiKey), S["The API key is mandatory."]);
+            foreach (var error in errors)
+            {
+#pragma warning disable OCLOC104 // The messages are declared in RemoteDeploymentValidation.
+                ModelState.AddModelError(field, _validationLocalizer[error]);
+#pragma warning restore OCLOC104
+            }
         }
     }
 }

@@ -10,6 +10,7 @@ using OrchardCore.Email.Services;
 using OrchardCore.Email.ViewModels;
 using OrchardCore.Environment.Options;
 using OrchardCore.Localization;
+using OrchardCore.Mvc.ModelBinding;
 using OrchardCore.Settings;
 
 namespace OrchardCore.Email.Drivers;
@@ -23,6 +24,8 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
     private readonly IOptionsUpdateNotifier _optionsUpdateNotifier;
     private readonly IOptionsMonitor<EmailProviderOptions> _emailProviders;
 
+    internal readonly IStringLocalizer S;
+
     protected override string SettingsGroupId
         => EmailSettings.GroupId;
 
@@ -32,7 +35,8 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         IOptionsMonitor<EmailProviderOptions> emailProviders,
         IOptionsMonitor<EmailOptions> emailOptions,
         IStringLocalizerFactory stringLocalizerFactory,
-        IOptionsUpdateNotifier optionsUpdateNotifier)
+        IOptionsUpdateNotifier optionsUpdateNotifier,
+        IStringLocalizer<EmailSettingsDisplayDriver> stringLocalizer)
     {
         _httpContextAccessor = httpContextAccessor;
         _authorizationService = authorizationService;
@@ -40,6 +44,7 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
         _stringLocalizerFactory = stringLocalizerFactory;
         _emailProviders = emailProviders;
         _optionsUpdateNotifier = optionsUpdateNotifier;
+        S = stringLocalizer;
     }
 
     public override async Task<IDisplayResult> EditAsync(ISite site, EmailSettings settings, BuildEditorContext context)
@@ -68,11 +73,15 @@ public sealed class EmailSettingsDisplayDriver : SiteDisplayDriver<EmailSettings
 
         await context.Updater.TryUpdateModelAsync(model, Prefix);
 
-        if (settings.DefaultProviderName != model.DefaultProvider)
+        var editor = new EmailSettingsEditor(_emailProviders, _optionsUpdateNotifier);
+        if (!editor.IsAvailable(model.DefaultProvider))
         {
-            settings.DefaultProviderName = model.DefaultProvider;
+            context.Updater.ModelState.AddModelError(Prefix, nameof(model.DefaultProvider), S["Select an enabled email provider."]);
+        }
 
-            _optionsUpdateNotifier.RequestUpdate<EmailOptions>();
+        if (context.Updater.ModelState.IsValid)
+        {
+            editor.Apply(settings, model.DefaultProvider);
         }
 
         return await EditAsync(site, settings, context);

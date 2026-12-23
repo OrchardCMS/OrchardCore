@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
@@ -9,6 +11,7 @@ using OrchardCore.Data.Migration;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Layers.Deployment;
+using OrchardCore.Layers.Endpoints.Management;
 using OrchardCore.Layers.Drivers;
 using OrchardCore.Layers.Handlers;
 using OrchardCore.Layers.Indexes;
@@ -20,8 +23,10 @@ using OrchardCore.Liquid;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Recipes;
+using OrchardCore.RemoteManagement;
 using OrchardCore.Scripting;
 using OrchardCore.Security.Permissions;
+using OrchardCore.Settings;
 
 namespace OrchardCore.Layers;
 
@@ -37,6 +42,7 @@ public sealed class Startup : StartupBase
         });
 
         services.AddSiteDisplayDriver<LayerSiteSettingsDisplayDriver>();
+        services.AddScoped<ISiteSettingsSectionProvider, LayerSettingsSectionProvider>();
         services.AddContentPart<LayerMetadata>();
         services.AddScoped<IContentDisplayDriver, LayerMetadataWelder>();
 
@@ -47,13 +53,31 @@ public sealed class Startup : StartupBase
         services.AddDisplayDriver<LayerEditViewModel, LayerEditDisplayDriver>();
         services.AddNavigationProvider<AdminMenu>();
         services.AddScoped<ILayerService, LayerService>();
+        services.AddScoped<ILayerWidgetService, LayerWidgetService>();
+        services.AddSingleton<IRemoteManagementCapabilityProvider, LayersRemoteManagementCapabilityProvider>();
         services.AddScoped<IContentHandler, LayerMetadataHandler>();
         services.AddIndexProvider<LayerMetadataIndexProvider>();
         services.AddDataMigration<Migrations>();
         services.AddPermissionProvider<Permissions>();
         services.AddRecipeExecutionStep<LayerStep>();
         services.AddDeployment<AllLayersDeploymentSource, AllLayersDeploymentStep, AllLayersDeploymentStepDriver>();
+        services.AddSingleton<IDeploymentStepDefinition>(new EmptyDeploymentStepDefinition<AllLayersDeploymentStep>(nameof(AllLayersDeploymentStep)));
         services.AddSingleton<IGlobalMethodProvider, DefaultLayersMethodProvider>();
 
+    }
+
+    public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
+    {
+        routes.AddLayerManagementEndpoints();
+        routes.AddLayerWidgetEndpoints();
+    }
+}
+
+[RequireFeatures("OrchardCore.Deployment")]
+public sealed class ExportStartup : StartupBase
+{
+    public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
+    {
+        routes.AddLayerExportEndpoints();
     }
 }

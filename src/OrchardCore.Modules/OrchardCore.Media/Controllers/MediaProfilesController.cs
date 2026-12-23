@@ -29,6 +29,7 @@ public sealed class MediaProfilesController : Controller
 
     private readonly IAuthorizationService _authorizationService;
     private readonly MediaProfilesManager _mediaProfilesManager;
+    private readonly MediaProfileManagementService _management;
     private readonly MediaOptions _mediaOptions;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
@@ -56,6 +57,7 @@ public sealed class MediaProfilesController : Controller
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _mediaProfilesManager = mediaProfilesManager;
+        _management = new MediaProfileManagementService(mediaProfilesManager, mediaOptions);
         _mediaOptions = mediaOptions.Value;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
@@ -163,47 +165,13 @@ public sealed class MediaProfilesController : Controller
 
         if (ModelState.IsValid)
         {
-            if (string.IsNullOrWhiteSpace(model.Name))
+            var result = await _management.SaveAsync(model.Name, MediaProfileManagementService.FromEditor(model, _mediaOptions));
+            AddErrors(result);
+            if (ModelState.IsValid)
             {
-                ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["The name is mandatory."]);
-            }
-            else
-            {
-                var mediaProfilesDocument = await _mediaProfilesManager.GetMediaProfilesDocumentAsync();
-
-                if (mediaProfilesDocument.MediaProfiles.ContainsKey(model.Name))
-                {
-                    ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["A profile with the same name already exists."]);
-                }
-            }
-        }
-
-        if (ModelState.IsValid)
-        {
-            var isCustomWidth = model.SelectedWidth != 0 && Array.BinarySearch(_mediaOptions.SupportedSizes, model.SelectedWidth) < 0;
-            var isCustomHeight = model.SelectedHeight != 0 && Array.BinarySearch(_mediaOptions.SupportedSizes, model.SelectedHeight) < 0;
-
-            var mediaProfile = new MediaProfile
-            {
-                Hint = model.Hint,
-                Width = isCustomWidth ? model.CustomWidth : model.SelectedWidth,
-                Height = isCustomHeight ? model.CustomHeight : model.SelectedHeight,
-                Mode = model.SelectedMode,
-                Format = model.SelectedFormat,
-                Quality = model.Quality,
-                BackgroundColor = model.BackgroundColor,
-                AutoOrient = model.AutoOrient,
-            };
-
-            await _mediaProfilesManager.UpdateMediaProfileAsync(model.Name, mediaProfile);
-
-            if (submit == "SaveAndContinue")
-            {
-                return RedirectToAction(nameof(Edit), new { name = model.Name });
-            }
-            else
-            {
-                return RedirectToAction(nameof(Index));
+                return submit == "SaveAndContinue"
+                    ? RedirectToAction(nameof(Edit), new { name = result.Name })
+                    : RedirectToAction(nameof(Index));
             }
         }
 
@@ -259,49 +227,24 @@ public sealed class MediaProfilesController : Controller
             return Forbid();
         }
 
-        var mediaProfilesDocument = await _mediaProfilesManager.LoadMediaProfilesDocumentAsync();
-
-        if (!mediaProfilesDocument.MediaProfiles.ContainsKey(sourceName))
-        {
-            return NotFound();
-        }
-
         BuildViewModel(model);
 
         model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
         if (ModelState.IsValid)
         {
-            if (string.IsNullOrWhiteSpace(model.Name))
+            var result = await _management.SaveAsync(model.Name, MediaProfileManagementService.FromEditor(model, _mediaOptions), sourceName);
+            if (result.NotFound)
             {
-                ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["The name is mandatory."]);
+                return NotFound();
             }
-        }
 
-        if (ModelState.IsValid)
-        {
-            var isCustomWidth = Array.BinarySearch(_mediaOptions.SupportedSizes, model.SelectedWidth) < 0;
-            var isCustomHeight = Array.BinarySearch(_mediaOptions.SupportedSizes, model.SelectedHeight) < 0;
-
-            var mediaProfile = new MediaProfile
+            AddErrors(result);
+            if (ModelState.IsValid)
             {
-                Hint = model.Hint,
-                Width = isCustomWidth ? model.CustomWidth : model.SelectedWidth,
-                Height = isCustomHeight ? model.CustomHeight : model.SelectedHeight,
-                Mode = model.SelectedMode,
-                Format = model.SelectedFormat,
-                Quality = model.Quality,
-                BackgroundColor = model.BackgroundColor,
-                AutoOrient = model.AutoOrient,
-            };
-
-            await _mediaProfilesManager.RemoveMediaProfileAsync(sourceName);
-
-            await _mediaProfilesManager.UpdateMediaProfileAsync(model.Name, mediaProfile);
-
-            if (submit != "SaveAndContinue")
-            {
-                return RedirectToAction(nameof(Index));
+                return submit == "SaveAndContinue"
+                    ? RedirectToAction(nameof(Edit), new { name = result.Name })
+                    : RedirectToAction(nameof(Index));
             }
         }
 
@@ -346,7 +289,7 @@ public sealed class MediaProfilesController : Controller
         if (itemIds?.Any() == true)
         {
             var mediaProfilesDocument = await _mediaProfilesManager.LoadMediaProfilesDocumentAsync();
-            var checkedContentItems = mediaProfilesDocument.MediaProfiles.Where(x => itemIds.Contains(x.Key));
+            var checkedContentItems = mediaProfilesDocument.MediaProfiles.Where(x => itemIds.Contains(x.Key)).ToArray();
             switch (options.BulkAction)
             {
                 case ContentsBulkAction.None:
@@ -364,6 +307,45 @@ public sealed class MediaProfilesController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    private void AddErrors(MediaProfileMutationResult result)
+    {
+        if (result.Conflict)
+        {
+            ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["A profile with the same name already exists."]);
+        }
+
+        foreach (var key in result.Errors.Keys)
+        {
+            switch (key)
+            {
+                case "name":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.Name), S["The name is mandatory, and can't be longer than 128 characters."]);
+                    break;
+                case "width":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedWidth), S["The width is not supported."]);
+                    break;
+                case "height":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedHeight), S["The height is not supported."]);
+                    break;
+                case "mode":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedMode), S["The resize mode is not supported."]);
+                    break;
+                case "format":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.SelectedFormat), S["The format is not supported."]);
+                    break;
+                case "quality":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.Quality), S["The quality must be between 0 and 100."]);
+                    break;
+                case "backgroundColor":
+                    ModelState.AddModelError(nameof(MediaProfileViewModel.BackgroundColor), S["The background color must be a hexadecimal color of 3 or 6 digits."]);
+                    break;
+                default:
+                    ModelState.AddModelError(string.Empty, S["The media profile setting is invalid."]);
+                    break;
+            }
+        }
     }
 
     private void BuildViewModel(MediaProfileViewModel model)

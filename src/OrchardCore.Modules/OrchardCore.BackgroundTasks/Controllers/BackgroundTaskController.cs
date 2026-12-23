@@ -38,6 +38,7 @@ public sealed class BackgroundTaskController : Controller
 
     private readonly IAuthorizationService _authorizationService;
     private readonly IEnumerable<IBackgroundTask> _backgroundTasks;
+    private readonly BackgroundTaskManagementService _management;
     private readonly BackgroundTaskManager _backgroundTaskManager;
     private readonly IBackgroundTaskMonitor _backgroundTaskMonitor;
     private readonly ShellSettings _shellSettings;
@@ -68,6 +69,7 @@ public sealed class BackgroundTaskController : Controller
         _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _backgroundTasks = backgroundTasks;
+        _management = new BackgroundTaskManagementService(backgroundTasks, backgroundTaskManager);
         _backgroundTaskManager = backgroundTaskManager;
 
         // The monitor is registered at the host level with the background service, which may not be registered.
@@ -237,29 +239,23 @@ public sealed class BackgroundTaskController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        var document = await _backgroundTaskManager.LoadDocumentAsync();
-
-        foreach (var name in taskNames)
+        var invalidSettings = false;
+        if (options.BulkAction is BackgroundTaskBulkAction.Enable or BackgroundTaskBulkAction.Disable)
         {
-            var task = _backgroundTasks.GetTaskByName(name);
-            if (task == null)
+            foreach (var name in taskNames.Distinct(StringComparer.Ordinal))
             {
-                continue;
+                var result = await _management.SetStatusAsync(name, options.BulkAction == BackgroundTaskBulkAction.Enable);
+                if (result.Errors.Count > 0)
+                {
+                    invalidSettings = true;
+                }
             }
+        }
 
-            if (!document.Settings.TryGetValue(name, out var settings))
-            {
-                settings = task.GetDefaultSettings();
-            }
-
-            settings.Enable = options.BulkAction switch
-            {
-                BackgroundTaskBulkAction.Enable => true,
-                BackgroundTaskBulkAction.Disable => false,
-                _ => settings.Enable,
-            };
-
-            await _backgroundTaskManager.UpdateAsync(name, settings);
+        if (invalidSettings)
+        {
+            await _notifier.WarningAsync(H["Some tasks have invalid settings and could not be enabled."]);
+            return RedirectToAction(nameof(Index));
         }
 
         switch (options.BulkAction)
@@ -370,13 +366,8 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
-        var document = await _backgroundTaskManager.GetDocumentAsync();
-
         var defaultSettings = task.GetDefaultSettings();
-        if (!document.Settings.TryGetValue(name, out var settings))
-        {
-            settings = defaultSettings;
-        }
+        var settings = await _management.GetAsync(name);
 
         var model = new BackgroundTaskViewModel
         {
@@ -417,29 +408,29 @@ public sealed class BackgroundTaskController : Controller
 
         model.Editor = await _backgroundTaskDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
 
-        // An empty schedule is bound as null, it would otherwise be stored as the default schedule of the settings.
-        var schedule = model.Schedule?.Trim() ?? string.Empty;
-        if (CrontabSchedule.TryParse(schedule) is null)
+        var input = new BackgroundTaskConfiguration
         {
-            ModelState.AddModelError(nameof(BackgroundTaskViewModel.Schedule), S["The schedule must be a valid cron expression."]);
+            Schedule = model.Schedule,
+            Description = model.Description,
+            LockTimeout = model.LockTimeout,
+            LockExpiration = model.LockExpiration,
+            UsePipeline = model.UsePipeline,
+        };
+
+        foreach (var error in BackgroundTaskManagementService.Validate(input))
+        {
+            ModelState.AddModelError(error.Key, error.Key switch
+            {
+                "schedule" => S["The schedule must be a valid cron expression."],
+                "lockTimeout" => S["The lock timeout can't be negative."],
+                "lockExpiration" => S["The lock expiration can't be negative."],
+                _ => S["The task setting is invalid."],
+            });
         }
 
         if (ModelState.IsValid)
         {
-            var document = await _backgroundTaskManager.LoadDocumentAsync();
-            if (!document.Settings.TryGetValue(model.Name, out var settings))
-            {
-                settings = defaultSettings;
-            }
-
-            settings.Title = defaultSettings.Title;
-            settings.Schedule = schedule;
-            settings.Description = model.Description;
-            settings.LockTimeout = model.LockTimeout;
-            settings.LockExpiration = model.LockExpiration;
-            settings.UsePipeline = model.UsePipeline;
-
-            await _backgroundTaskManager.UpdateAsync(model.Name, settings);
+            await _management.UpdateAsync(model.Name, input);
 
             await _notifier.SuccessAsync(H["The task has been updated."]);
 
@@ -463,15 +454,12 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
-        var document = await _backgroundTaskManager.LoadDocumentAsync();
-        if (!document.Settings.TryGetValue(name, out var settings))
+        var result = await _management.SetStatusAsync(name, true);
+        if (result.Errors.Count > 0)
         {
-            settings = task.GetDefaultSettings();
+            await _notifier.WarningAsync(H["The task has invalid settings and could not be enabled."]);
+            return RedirectToAction(nameof(Edit), new { name });
         }
-
-        settings.Enable = true;
-
-        await _backgroundTaskManager.UpdateAsync(name, settings);
 
         await _notifier.SuccessAsync(H["The task has been enabled."]);
 
@@ -492,15 +480,12 @@ public sealed class BackgroundTaskController : Controller
             return NotFound();
         }
 
-        var document = await _backgroundTaskManager.LoadDocumentAsync();
-        if (!document.Settings.TryGetValue(name, out var settings))
+        var result = await _management.SetStatusAsync(name, false);
+        if (result.Errors.Count > 0)
         {
-            settings = task.GetDefaultSettings();
+            await _notifier.WarningAsync(H["The task has invalid settings and could not be enabled."]);
+            return RedirectToAction(nameof(Edit), new { name });
         }
-
-        settings.Enable = false;
-
-        await _backgroundTaskManager.UpdateAsync(name, settings);
 
         await _notifier.SuccessAsync(H["The task has been disabled."]);
 

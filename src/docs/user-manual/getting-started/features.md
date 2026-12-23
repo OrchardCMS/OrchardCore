@@ -97,6 +97,9 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **OpenApi ReDoc UI** (`OrchardCore.OpenApi.ReDocUI`) | Shows a read-only reference of the site's web APIs at the /redoc page, for signed-in people with permission. | [Developer tools](../settings/developer-tools.md) |
 | **OpenApi Scalar UI** (`OrchardCore.OpenApi.ScalarUI`) | Shows a modern, interactive reference of the site's web APIs at the /scalar/v1 page, for signed-in people with permission. | [Developer tools](../settings/developer-tools.md) |
 | **OpenApi Swagger UI** (`OrchardCore.OpenApi.SwaggerUI`) | Shows an interactive explorer at the /swagger page where signed-in people with permission can try each web API call from the browser. | [Developer tools](../settings/developer-tools.md) |
+| **Remote Management** (`OrchardCore.RemoteManagement`) | Lets programs manage the site through its web APIs, with the permissions of the person who signed in. Turned on automatically with the two features below. | [Remote management](../administration/remote-management.md) |
+| **Remote Management CLI** (`OrchardCore.RemoteManagement.Cli`) | Lets your developer or IT team manage the site from their computer with Pomi, the Orchard Core command line. | [Remote management](../administration/remote-management.md) |
+| **Remote Management MCP** (`OrchardCore.RemoteManagement.Mcp`) | Lets AI assistants and other tools that support the Model Context Protocol manage the site. | [Remote management](../administration/remote-management.md) |
 
 ### Communication
 
@@ -316,6 +319,9 @@ Find the feature by the name shown in **Tools → Features**. The categories are
 | **OpenID Connect Client Integration** (`OrchardCore.OpenId.Client`) | Lets people sign in to the site through your organization's own identity provider, or any other OpenID Connect service. | [External sign-in](../users/external-sign-in.md) |
 | **OpenID Connect Core Services** (`OrchardCore.OpenId`) | Turned on automatically when another OpenID Connect feature needs it. Provides their shared services; no screen of its own. | [OpenID Connect server](../users/openid-server.md) |
 | **OpenID Connect Management UI** (`OrchardCore.OpenId.Management`) | Adds the screens to manage the applications and scopes allowed to use the site's sign-in service, under **Access Control → OpenID Connect**. | [OpenID Connect server](../users/openid-server.md) |
+| **OpenID Connect Remote Management CLI Configuration** (`OrchardCore.OpenId.RemoteManagement.Cli`) | Turned on automatically with Remote Management CLI. Lets people sign in with the Pomi command line. | [Remote management](../administration/remote-management.md) |
+| **OpenID Connect Remote Management Configuration** (`OrchardCore.OpenId.RemoteManagement`) | Turned on automatically with Remote Management. Adds the page that checks and configures its sign-in, **Settings → Remote management**. | [Remote management](../administration/remote-management.md) |
+| **OpenID Connect Remote Management MCP Configuration** (`OrchardCore.OpenId.RemoteManagement.Mcp`) | Turned on automatically with Remote Management MCP. Lets people sign in with MCP clients, such as an AI assistant. | [Remote management](../administration/remote-management.md) |
 | **OpenID Connect Secrets** (`OrchardCore.OpenId.Secrets`) | Lets the site's sign-in service use signing and encryption keys kept in the site's secrets. | [OpenID Connect server](../users/openid-server.md), [Secrets](../settings/secrets.md) |
 | **OpenID Connect Token Validation** (`OrchardCore.OpenId.Validation`) | Lets the site accept access tokens from its own sign-in service or another trusted one, set in **Settings → OpenID Connect → Token Validation**. | [OpenID Connect server](../users/openid-server.md) |
 

@@ -37,7 +37,7 @@ public class PlacementProviderTests
         var store = new Mock<IPlacementStore>();
         store.Setup(placementStore => placementStore.GetPlacementsAsync()).ReturnsAsync(document);
 
-        var provider = new PlacementProvider(new PlacementsManager(store.Object), []);
+        var provider = new PlacementProvider(new PlacementsManager(store.Object, [], Mock.Of<IStringLocalizer<PlacementsManager>>()), []);
         var resolver = await provider.BuildPlacementInfoResolverAsync(Mock.Of<IBuildShapeContext>());
 
         return resolver.ResolvePlacement(new ShapePlacementContext("TextField", "Edit", differentiator: string.Empty, zoneShape: null));

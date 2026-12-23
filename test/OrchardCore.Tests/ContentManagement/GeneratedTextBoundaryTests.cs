@@ -83,7 +83,7 @@ public class GeneratedTextBoundaryTests
         var handler = new AutoroutePartHandler(
             Mock.Of<IAutorouteEntries>(), Options.Create(new AutorouteOptions()),
             Templates(prefix + element + "more"), Definitions(nameof(AutoroutePart)),
-            Mock.Of<ISiteService>(), Mock.Of<ITagCache>(), Session<AutoroutePartIndex>(), services,
+            Mock.Of<IHomeRouteService>(), Mock.Of<ITagCache>(), Session<AutoroutePartIndex>(), services,
             Mock.Of<IStringLocalizer<AutoroutePartHandler>>());
 
         await handler.CreatedAsync(new CreateContentContext(item), part);

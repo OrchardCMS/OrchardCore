@@ -10,8 +10,19 @@
     </div>
 </div>
 
+<div class="ocat-wrapper" asp-validation-class-for="ApplicationType">
+    <label asp-for="ApplicationType" class="ocat-label">@T["Application type"]</label>
+    <div class="ocat-end">
+        <select asp-for="ApplicationType" class="form-select">
+            <option value="@OpenIddictConstants.ApplicationTypes.Web">@T["Web application"]</option>
+            <option value="@OpenIddictConstants.ApplicationTypes.Native">@T["Native application"]</option>
+        </select>
+        <div class="hint">@T["Native applications can use loopback redirect URIs with an ephemeral port."]</div>
+    </div>
+</div>
+
 <div class="ocat-wrapper" asp-validation-class-for="Type">
-    <label asp-for="Type" class="ocat-label">@T["Type"]</label>
+    <label asp-for="Type" class="ocat-label">@T["Client type"]</label>
     <div class="ocat-end">
         <select asp-for="Type" class="form-select" data-openid-field="Type">
             <option value="@OpenIddictConstants.ClientTypes.Confidential" data-is-confidential="true">@T["Confidential client"]</option>

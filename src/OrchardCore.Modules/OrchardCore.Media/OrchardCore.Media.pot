@@ -132,7 +132,42 @@ msgstr ""
 
 #: Controllers/MediaProfilesController.cs
 msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
-msgid "The name is mandatory."
+msgid "The background color must be a hexadecimal color of 3 or 6 digits."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The format is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The height is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The media profile setting is invalid."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The name is mandatory, and can't be longer than 128 characters."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The quality must be between 0 and 100."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The resize mode is not supported."
+msgstr ""
+
+#: Controllers/MediaProfilesController.cs
+msgctxt "OrchardCore.Media.Controllers.MediaProfilesController"
+msgid "The width is not supported."
 msgstr ""
 
 #: Controllers/MediaProfilesController.cs
@@ -148,6 +183,11 @@ msgstr ""
 #: Drivers/MediaApiSettingsDisplayDriver.cs
 msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
 msgid "Cookie (default)"
+msgstr ""
+
+#: Drivers/MediaApiSettingsDisplayDriver.cs
+msgctxt "OrchardCore.Media.Drivers.MediaApiSettingsDisplayDriver"
+msgid "Select 'Cookie' or 'Bearer' as the authentication scheme."
 msgstr ""
 
 #. Format arguments: {0}: context.PartFieldDefinition.DisplayName()
@@ -187,7 +227,22 @@ msgstr ""
 
 #: Endpoints/Api/UploadMediaEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "A file name is required."
+msgstr ""
+
+#: Endpoints/Api/UploadMediaEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
 msgid "A file with this name already exists in the current folder."
+msgstr ""
+
+#: Endpoints/Api/CreateFolderEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "A folder name is required."
+msgstr ""
+
+#: Endpoints/Api/UploadMediaEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "An error occurred while uploading the file."
 msgstr ""
 
 #: Endpoints/Api/CopyMediaEndpoint.cs
@@ -242,6 +297,28 @@ msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
 msgid "Error when moving files. Maybe they already exist in the target folder? Files on error: {0}"
 msgstr ""
 
+#: Endpoints/Api/MoveMediaListEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "Media names must not contain directory paths."
+msgstr ""
+
+#. Format arguments: {0}: mediaOptions.MaxFileSize
+#: Endpoints/Api/UploadMediaEndpoint.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "The file exceeds the maximum allowed size of {0} bytes."
+msgstr ""
+
+#: Endpoints/Api/UploadMediaEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "The file name must not contain a directory path."
+msgstr ""
+
+#: Endpoints/Api/UploadMediaEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "The normalized file name must not contain a directory path."
+msgstr ""
+
 #. Format arguments: {0}: extension, newExtension
 #: Endpoints/Api/CopyMediaEndpoint.cs
 #: Endpoints/Api/MoveMediaEndpoint.cs
@@ -254,6 +331,11 @@ msgstr ""
 #: Endpoints/Api/GetPermittedStorageEndpoint.cs
 msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
 msgid "Unspecified"
+msgstr ""
+
+#: Endpoints/Api/UploadMediaEndpoint.cs
+msgctxt "OrchardCore.Media.Endpoints.Api.MediaApiEndpoints"
+msgid "You do not have permission to manage this media path."
 msgstr ""
 
 #. Format arguments: {0}: rolesUrl
@@ -463,6 +545,46 @@ msgstr ""
 #, csharp-format
 msgctxt "OrchardCore.Media.Recipes.MediaStep"
 msgid "Media target path must be a relative file path without traversal segments: '{0}'"
+msgstr ""
+
+#: Recipes/MediaStepValidator.cs
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "A media step requires a 'Files' array."
+msgstr ""
+
+#. Format arguments: {0}: file.TargetPath
+#: Recipes/MediaStepValidator.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "File extension not allowed: '{0}'"
+msgstr ""
+
+#. Format arguments: {0}: file.TargetPath
+#: Recipes/MediaStepValidator.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "Media target path must be a relative file path without traversal segments: '{0}'"
+msgstr ""
+
+#. Format arguments: {0}: file.TargetPath
+#: Recipes/MediaStepValidator.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "The URL of '{0}' isn't fetched. The step silently skips the file if the request fails."
+msgstr ""
+
+#. Format arguments: {0}: file.SourcePath
+#: Recipes/MediaStepValidator.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "The file '{0}' doesn't exist in the recipe's files."
+msgstr ""
+
+#. Format arguments: {0}: file.TargetPath
+#: Recipes/MediaStepValidator.cs
+#, csharp-format
+msgctxt "OrchardCore.Media.Recipes.MediaStepValidator"
+msgid "The file '{0}' has no 'Base64', 'SourcePath' or 'SourceUrl'. The step would skip it."
 msgstr ""
 
 #. Format arguments: {0}
@@ -1347,7 +1469,7 @@ msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
-msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Examples of valid values: 'white', 'ffff00', 'ffff0080', '128,64,32' and '128,64,32,80'."
+msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Enter a hexadecimal color of 3 or 6 digits, for example 'ff0' or 'ffff00'."
 msgstr ""
 
 #: Views/MediaProfileCreateImageProcessing.Edit.cshtml
@@ -1439,7 +1561,7 @@ msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml
 msgctxt "OrchardCore.Media.Views.MediaProfileImageProcessing.Edit"
-msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Examples of valid values: 'white', 'ffff00', 'ffff0080', '128,64,32' and '128,64,32,16'."
+msgid "Select the background color for the processed image. An empty value means a bgcolor command will not be applied. Enter a hexadecimal color of 3 or 6 digits, for example 'ff0' or 'ffff00'."
 msgstr ""
 
 #: Views/MediaProfileImageProcessing.Edit.cshtml

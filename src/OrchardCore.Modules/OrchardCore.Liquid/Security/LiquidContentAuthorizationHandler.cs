@@ -22,6 +22,10 @@ internal sealed class LiquidContentAuthorizationHandler : AuthorizationHandler<P
         CommonPermissions.PublishOwnContent.Name,
     };
 
+    // The permissions of the custom settings and custom user settings types, checked with their content item when
+    // they are updated through the management API. The admin checks each of their Liquid editors instead.
+    private static readonly string[] s_settingsPermissionPrefixes = ["ManageCustomSettings_", "ManageOwnCustomUserSettings_"];
+
     private readonly IServiceProvider _serviceProvider;
 
     public LiquidContentAuthorizationHandler(IServiceProvider serviceProvider)
@@ -33,7 +37,8 @@ internal sealed class LiquidContentAuthorizationHandler : AuthorizationHandler<P
         AuthorizationHandlerContext context,
         PermissionRequirement requirement)
     {
-        if (!s_mutationPermissions.Contains(requirement.Permission.Name))
+        if (!s_mutationPermissions.Contains(requirement.Permission.Name) &&
+            !(context.Resource is ContentItem && s_settingsPermissionPrefixes.Any(prefix => requirement.Permission.Name.StartsWith(prefix, StringComparison.Ordinal))))
         {
             return;
         }

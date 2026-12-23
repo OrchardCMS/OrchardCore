@@ -123,6 +123,14 @@
                   "FeatureProfile": {
                     "type": "string",
                     "description": "The name of the feature profile applied to the tenant. Only applicable when the 'Feature Profiles' feature is used."
+                  },
+                  "RemoteManagementClientId": {
+                    "type": "string",
+                    "description": "The client ID of an application created after the setup to manage the tenant without a user, e.g. from a script or a pipeline. Must be provided with 'RemoteManagementClientSecret', and enables remote management for the tenant."
+                  },
+                  "RemoteManagementClientSecret": {
+                    "type": "string",
+                    "description": "The secret of the application of 'RemoteManagementClientId'. This is a sensitive value that should be provided from environment variables or user secrets rather than committed in an appsettings file."
                   }
                 }
               }

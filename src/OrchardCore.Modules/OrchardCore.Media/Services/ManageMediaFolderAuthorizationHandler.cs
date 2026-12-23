@@ -54,16 +54,22 @@ public sealed class ManageMediaFolderAuthorizationHandler : AuthorizationHandler
 
         var path = await _fileStore.ResolveAuthorizedPathAsync(resourcePath);
 
-        var userOwnFolder = EnsureTrailingSlash(
-            _fileStore.Combine(_usersFolder, _userAssetFolderNameProvider.GetUserAssetFolderName(context.User)));
-
-        var permission = MediaPermissions.ManageMedia;
-
         // The reserved folders are matched without regard to case, as a case-insensitive file system resolves a path such as
         // '_USERS/...' or 'MediaFields/...' to the same folder, while keeping the casing of the request. The own folder of the user
-        // is matched with its exact casing, so that a differently cased path is handled as the folder of another user.
-        var isOwnFolder = IsAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal) ||
-            IsDescendantOfAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal);
+        // is matched with its exact casing, so that a differently cased path is handled as the folder of another user. The token of
+        // an application may have no user folder: an absent name must not turn the whole users folder into the caller's own folder.
+        var userFolderName = _userAssetFolderNameProvider.GetUserAssetFolderName(context.User);
+        var isOwnFolder = false;
+
+        if (!string.IsNullOrEmpty(userFolderName))
+        {
+            var userOwnFolder = EnsureTrailingSlash(_fileStore.Combine(_usersFolder, userFolderName));
+
+            isOwnFolder = IsAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal) ||
+                IsDescendantOfAuthorizedFolder(userOwnFolder, path, StringComparison.Ordinal);
+        }
+
+        var permission = MediaPermissions.ManageMedia;
 
         // Handle attached media field folder.
         if (IsAuthorizedFolder(_mediaFieldsFolder, path, StringComparison.OrdinalIgnoreCase) ||

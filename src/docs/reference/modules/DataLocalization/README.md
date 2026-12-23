@@ -390,3 +390,13 @@ This video translates content type names and other site data.
 
 <!-- video:data-localization -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/E3XMB-lN80Q" title="Dynamic Translations: Translate Type Names and Other Site Data" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Remote management API
+
+The [Localization API](../../api/localization/README.md) exposes culture settings,
+registered JavaScript UI strings, and database-backed dynamic translations through
+OpenAPI. The `pomi localization` command group exposes culture and settings
+management only; UI strings and dynamic translations remain HTTP API operations.
+These operations use the existing culture and translation permissions. See the API page for a CLI walkthrough, feature
+requirements, culture selection, and the distinction between PO catalogs and
+dynamic translations.

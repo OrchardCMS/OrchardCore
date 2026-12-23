@@ -24,6 +24,9 @@ using OrchardCore.Sitemaps.Models;
 using OrchardCore.Sitemaps.Recipes;
 using OrchardCore.Sitemaps.Routing;
 using OrchardCore.Sitemaps.Services;
+using OrchardCore.Sitemaps.Endpoints;
+using OrchardCore.RemoteManagement;
+using OrchardCore.Settings;
 using OrchardCore.Sitemaps.ViewModels;
 
 namespace OrchardCore.Sitemaps;
@@ -63,6 +66,9 @@ public sealed class Startup : StartupBase
 
         services.AddSingleton<SitemapEntries>();
         services.AddSingleton<ISitemapManager, SitemapManager>();
+        services.AddScoped<SitemapManagementService>();
+        services.AddScoped<SitemapSourceManagementService>();
+        services.AddScoped<IRemoteManagementCapabilityProvider, SitemapsCapabilityProvider>();
         services.AddSingleton<IShellRouteValuesAddressScheme, SitemapValuesAddressScheme>();
         services.AddSingleton<SitemapRouteTransformer>();
 
@@ -105,6 +111,8 @@ public sealed class Startup : StartupBase
 
     public override void Configure(IApplicationBuilder app, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)
     {
+        routes.AddSitemapEndpoints();
+        routes.AddSitemapSourceEndpoints();
         routes.MapDynamicControllerRoute<SitemapRouteTransformer>("/{**sitemap}");
     }
 }
@@ -134,6 +142,7 @@ public sealed class SitemapsDeploymentStartup : StartupBase
     public override void ConfigureServices(IServiceCollection services)
     {
         services.AddDeployment<AllSitemapsDeploymentSource, AllSitemapsDeploymentStep, AllSitemapsDeploymentStepDriver>();
+        services.AddSingleton<IDeploymentStepDefinition>(new EmptyDeploymentStepDefinition<AllSitemapsDeploymentStep>(nameof(AllSitemapsDeploymentStep)));
     }
 }
 
@@ -144,5 +153,6 @@ public sealed class SeoStartup : StartupBase
     {
         services.AddTransient<IRobotsHandler, SitemapsRobotsHandler>();
         services.AddSiteDisplayDriver<SitemapsRobotsSettingsDisplayDriver>();
+        services.AddScoped<ISiteSettingsSectionProvider, SitemapsRobotsSettingsSectionProvider>();
     }
 }

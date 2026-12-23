@@ -1,0 +1,25 @@
+@using OrchardCore.RemoteManagement
+@model OrchardCore.OpenId.ViewModels.RemoteManagementMcpAuthenticationViewModel
+
+<zone Name="Title">
+    <breadcrumb name="RemoteManagementMcp" title="@T["MCP authentication"]">
+        <breadcrumb-item id="RemoteManagement" action="Index" controller="RemoteManagement" area="OrchardCore.OpenId" permission="@RemoteManagementPermissions.ManageRemoteManagementConfiguration.Name">@T["Remote management"]</breadcrumb-item>
+    </breadcrumb>
+</zone>
+
+<form asp-action="ConfigureAutomatic" method="post" class="no-multisubmit">
+    @await DisplayAsync(Model.Editor)
+
+    <div class="action-bar-bottom">
+        <a class="btn btn-secondary cancel" role="button" asp-controller="RemoteManagement" asp-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>
+        @if (Model.AllowDynamicClientRegistration)
+        {
+            <a class="btn btn-secondary action-bar-secondary" role="button" asp-action="Client">@T["Register a client manually"]</a>
+            <button class="btn btn-primary" type="submit">@(Model.IsReady ? T["Repair MCP authentication"] : T["Configure MCP authentication"])</button>
+        }
+        else
+        {
+            <a class="btn btn-primary" role="button" asp-action="Client">@T["Register a client manually"]</a>
+        }
+    </div>
+</form>

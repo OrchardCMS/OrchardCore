@@ -1,5 +1,9 @@
 # Content Types (`OrchardCore.ContentTypes`)
 
+## API reference
+
+See the [Content definitions management API](../../api/content-definitions/README.md) for OpenAPI operations that manage content types, content parts, and content fields.
+
 ## Changing a content type's stereotype
 
 You can change a stereotype and any visible settings in the same save. For example, clear **Creatable** when assigning the `CustomUserSettings` stereotype to remove the **Create New** action for that type. When you remove a stereotype, any settings it hid keep their saved values. Reopen the type to edit the settings that are visible again.
@@ -472,3 +476,18 @@ This video builds a product catalog with content types, categories and search.
 
 <!-- video:build-a-product-catalog -->
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/8SKaGmirXX4" title="Build a Product Catalog: Types, Categories and Search" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+## Deployment step configuration
+
+When deployment is enabled, the content-definition export, replacement and deletion
+steps expose explicit configuration through the deployment plan API, Pomi and MCP.
+Use the deployment step schema to discover the available properties.
+
+Export and replacement accept `includeAll`, `contentTypes` and `contentParts`.
+Selected names must exist on the source tenant. Enabling `includeAll` clears the
+individual selections, using the same normalization as the administration editor.
+Deletion accepts `contentTypes` and `contentParts`; these names may exist only on
+the destination tenant. Deletion does not support `includeAll`.
+
+Names are arrays of non-empty strings. Omitted properties retain their current
+values, empty arrays clear selections, and invalid patches leave the step unchanged.

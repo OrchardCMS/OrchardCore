@@ -1,0 +1,23 @@
+@model OrchardCore.OpenId.ViewModels.RemoteManagementViewModel
+
+@if (Model.IsCliEnabled)
+{
+    <div class="ocat-wrapper">
+        <span class="ocat-label">@T["Pomi CLI"]</span>
+        <div class="ocat-end">
+            <a class="btn btn-secondary btn-sm" asp-controller="RemoteManagementCli" asp-action="Index" asp-area="OrchardCore.OpenId">@T["Configure Pomi CLI"]</a>
+            <span class="hint">@T["Registers the application the Pomi command line signs in with."]</span>
+        </div>
+    </div>
+}
+
+@if (Model.IsMcpEnabled)
+{
+    <div class="ocat-wrapper">
+        <span class="ocat-label">@T["MCP clients"]</span>
+        <div class="ocat-end">
+            <a class="btn btn-secondary btn-sm" asp-controller="RemoteManagementMcp" asp-action="Index" asp-area="OrchardCore.OpenId">@T["Configure MCP authentication"]</a>
+            <span class="hint">@T["Connects assistants and other tools that support the Model Context Protocol."]</span>
+        </div>
+    </div>
+}
