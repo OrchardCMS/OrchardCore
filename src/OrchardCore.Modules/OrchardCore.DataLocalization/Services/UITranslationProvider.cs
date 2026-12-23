@@ -21,6 +21,12 @@ internal sealed class UITranslationProvider : ITranslationOverrideProvider
     /// <inheritdoc />
     public CultureDictionary ApplyTranslations(CultureDictionary dictionary)
     {
+        if (ShellScope.Current == null)
+        {
+            // The document can't be loaded outside of a shell scope, where localizers can still be used.
+            return dictionary;
+        }
+
         var document = ShellScope.Get<UITranslationsDocument>(typeof(UITranslationProvider));
         if (document == null)
         {

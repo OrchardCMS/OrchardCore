@@ -47,7 +47,14 @@ internal sealed class UILocalizationCatalog
 
             foreach (var reference in assembly.GetReferencedAssemblies())
             {
-                queue.Enqueue(Assembly.Load(reference));
+                try
+                {
+                    queue.Enqueue(Assembly.Load(reference));
+                }
+                catch (Exception exception) when (exception is FileNotFoundException or FileLoadException or BadImageFormatException)
+                {
+                    // Libraries can reference assemblies that aren't deployed with the application.
+                }
             }
         }
 

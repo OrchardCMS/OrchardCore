@@ -1,5 +1,8 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Options;
 using OrchardCore.DataLocalization.Models;
 using OrchardCore.Documents;
 using OrchardCore.Localization;
@@ -7,7 +10,7 @@ using OrchardCore.Localization;
 namespace OrchardCore.DataLocalization.Services;
 
 /// <summary>Manages catalog-validated UI overrides using Orchard's versioned document storage.</summary>
-internal sealed class UITranslationsManager : IUITranslationsManager
+internal sealed partial class UITranslationsManager : IUITranslationsManager
 {
     // Add a format here to support it for import and export.
     private static readonly IUITranslationsFormat[] _formats = [new PortableObjectFormat()];
@@ -17,19 +20,22 @@ internal sealed class UITranslationsManager : IUITranslationsManager
     private readonly ILocalizationService _localization;
     private readonly ILocalizationManager _localizationManager;
     private readonly UITranslationProvider _translationProvider;
+    private readonly bool _fallBackToParentCultures;
 
     public UITranslationsManager(
         IDocumentManager<UITranslationsDocument> documents,
         UILocalizationCatalog catalog,
         ILocalizationService localization,
         ILocalizationManager localizationManager,
-        UITranslationProvider translationProvider)
+        UITranslationProvider translationProvider,
+        IOptions<RequestLocalizationOptions> requestLocalizationOptions)
     {
         _documents = documents;
         _catalog = catalog;
         _localization = localization;
         _localizationManager = localizationManager;
         _translationProvider = translationProvider;
+        _fallBackToParentCultures = requestLocalizationOptions.Value.FallBackToParentUICultures;
     }
 
     /// <inheritdoc />
@@ -53,11 +59,16 @@ internal sealed class UITranslationsManager : IUITranslationsManager
     public IReadOnlyDictionary<(string Context, string Key), string[]> GetFallbackTranslations(string culture)
     {
         var forms = GetPluralRule(culture).Forms;
-        var dictionaries = new List<CultureDictionary>();
-        // Like the localizer, falls back to the parent cultures.
-        for (var value = CultureInfo.GetCultureInfo(culture); value != CultureInfo.InvariantCulture; value = value.Parent)
+        var cultureInfo = CultureInfo.GetCultureInfo(culture);
+        var dictionaries = new List<CultureDictionary>
         {
-            dictionaries.Add(_translationProvider.GetFallback(_localizationManager.GetDictionary(value)));
+            _translationProvider.GetFallback(_localizationManager.GetDictionary(cultureInfo)),
+        };
+
+        // Like the localizer, falls back to the parent cultures when enabled, including their overrides.
+        for (var value = cultureInfo.Parent; _fallBackToParentCultures && value != CultureInfo.InvariantCulture; value = value.Parent)
+        {
+            dictionaries.Add(_localizationManager.GetDictionary(value));
         }
 
         var result = new Dictionary<(string Context, string Key), string[]>();
@@ -140,22 +151,36 @@ internal sealed class UITranslationsManager : IUITranslationsManager
                 throw new ArgumentException("Supply every required plural form, or remove the entire override.", nameof(translations));
             }
 
+            // Braces are also the interpolation delimiters of client templates, such as the Vue templates in Razor views.
+            if (update.Values.Any(value => value.Contains("{{", StringComparison.Ordinal)) &&
+                !resource.Key.Contains("{{", StringComparison.Ordinal) && resource.Plural?.Contains("{{", StringComparison.Ordinal) != true)
+            {
+                throw new ArgumentException("The translation can't contain '{{', as the source doesn't.", nameof(translations));
+            }
+
             // Localizers format every string that is a valid format, even without arguments (e.g. HTML localizers).
             var keyArgumentCount = GetArgumentCount(resource.Key);
             var pluralArgumentCount = resource.Plural == null ? 0 : GetArgumentCount(resource.Plural);
             if (keyArgumentCount != null && pluralArgumentCount != null)
             {
                 var argumentCount = Math.Max(keyArgumentCount.Value, pluralArgumentCount.Value);
+                var sourceFormats = GetArgumentFormats(resource.Key).Concat(GetArgumentFormats(resource.Plural)).ToHashSet(StringComparer.Ordinal);
                 foreach (var value in update.Values)
                 {
                     if (GetArgumentCount(value) is not { } valueArgumentCount)
                     {
-                        throw new ArgumentException("The translation is not a valid format string. Escape braces as '{{' and '}}'.", nameof(translations));
+                        throw new ArgumentException("The translation is not a valid format string.", nameof(translations));
                     }
 
                     if (valueArgumentCount > argumentCount)
                     {
                         throw new ArgumentException("The translation references a format argument not present in the source.", nameof(translations));
+                    }
+
+                    // Another format can be invalid for the type of the argument, or produce a very long text, when it's rendered.
+                    if (!GetArgumentFormats(value).All(sourceFormats.Contains))
+                    {
+                        throw new ArgumentException("The translation uses an alignment or a format specifier not present in the source.", nameof(translations));
                     }
                 }
             }
@@ -226,6 +251,13 @@ internal sealed class UITranslationsManager : IUITranslationsManager
             return null;
         }
     }
+
+    // The placeholders with an alignment or a format specifier, e.g. '{0,10}' or '{0:N1}'.
+    private static IEnumerable<string> GetArgumentFormats(string format)
+        => string.IsNullOrEmpty(format) ? [] : ArgumentFormatRegex().Matches(format).Select(match => match.Value);
+
+    [GeneratedRegex(@"\{\d+\s*[,:][^{}]*\}")]
+    private static partial Regex ArgumentFormatRegex();
 
     private async Task<string> ValidateCultureAsync(string culture)
     {

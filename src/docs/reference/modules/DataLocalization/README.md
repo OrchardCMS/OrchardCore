@@ -56,7 +56,9 @@ from dynamic data translations and do not change the `d` Liquid filter.
 
 The feature uses the existing localization manager and localizers, so string, HTML, Razor,
 DataAnnotations and Liquid `t` localization share the overrides. Overrides are **plain text**:
-HTML localizers encode translation text and continue encoding format arguments. This does not
+HTML localizers encode translation text when it's rendered as HTML content, and continue encoding
+format arguments. The `Value` of a `LocalizedHtmlString` isn't encoded, like the one of a `LocalizedString`,
+so encode it when you write it to the page yourself, and never render it with `Html.Raw()`. This does not
 change the existing HTML behavior of trusted deployed PO translations. Composite-format
 translations cannot introduce arguments absent from the extracted source.
 
@@ -88,9 +90,11 @@ entry removes its override. All entries are validated before any changes are sto
 unknown identifiers/contexts, mismatched plural sources, duplicate entries, fuzzy entries,
 malformed fields, invalid format strings and incomplete plural translations reject the
 entire import. Imports are limited to 2 MB.
-When the source text is a valid format string, every translation must be one too, using only
-the placeholders of the source, because localizers format it even without arguments: escape
-literal braces as `{{` and `}}`. The same validation applies to the editor.
+When the source text is a valid format string, every translation must be one too, because
+localizers format it even without arguments. It can only use the placeholders of the source,
+without an alignment or a format specifier that the source doesn't have (e.g. `{0:N1}`), and
+can only contain `{{` when the source does, since client templates such as Vue would evaluate
+it. The same validation applies to the editor.
 **Actions → Import overrides…** opens a dialog to select the PO file.
 Import uses the same editor's notifications and reloads the selected culture in place after
 success; pending edits prompt before import. Export is unavailable while there are unsaved
@@ -183,7 +187,7 @@ expands every section with matches. The section's table lists, per row:
 - An input for the translated value, or one per plural form
 - A status icon (translated, missing or unsaved) and, for UI translations, **Restore fallback**
 
-When the site has no translation of a string, its input shows, as a placeholder, the translation used instead: the default translation of the culture or, when the site falls back to parent cultures, the translation of a parent culture. Such a string counts as translated, in the editor and in the statistics. Clearing a translation of the site, or saving a blank one, brings the string back to it. For UI translations, the placeholders show the translation of the PO files of the edited culture.
+When the site has no translation of a string, its input shows, as a placeholder, the translation used instead: the default translation of the culture or, when the site falls back to parent cultures, the translation of a parent culture. Such a string counts as translated, in the editor and in the statistics. Clearing a translation of the site, or saving a blank one, brings the string back to it. For UI translations, the placeholders show the translation of the PO files of the edited culture or, when the site falls back to parent cultures, the translation of a parent culture, including its overrides.
 
 ### Statistics Dashboard
 

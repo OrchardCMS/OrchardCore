@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Reflection;
 using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Html;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using OrchardCore.DataLocalization.Models;
@@ -34,6 +36,14 @@ public sealed class UILocalizationTests
         updated.Translations["fr"] = [new UITranslation { Context = "Context", Key = "Hello", Values = ["Updated"] }];
         Assert.Equal("Updated", provider.ApplyTranslations(fallback, updated)[key]);
         Assert.Same(fallback, provider.ApplyTranslations(fallback, new UITranslationsDocument()));
+    }
+
+    [Fact]
+    public void ApplyTranslations_OutsideOfAShellScope_ReturnsFallback()
+    {
+        var fallback = new CultureDictionary("fr", count => count == 1 ? 0 : 1);
+
+        Assert.Same(fallback, new UITranslationProvider().ApplyTranslations(fallback));
     }
 
     [Fact]
@@ -106,17 +116,38 @@ public sealed class UILocalizationTests
         Assert.Equal("<script>x</script>", localizer["Hello", "x"].Value);
         Assert.Equal("Other context", other["Hello"].Value);
         Assert.Equal("Missing", localizer["Missing"].Value);
+        // Razor renders localized strings as 'IHtmlContent'.
         using var writer = new StringWriter();
-        html["Hello", "<img>"].WriteTo(writer, HtmlEncoder.Default);
+        ((IHtmlContent)html["Hello", "<img>"]).WriteTo(writer, HtmlEncoder.Default);
         Assert.Equal("&lt;script&gt;&lt;img&gt;&lt;/script&gt;", writer.ToString());
         writer.GetStringBuilder().Clear();
-        html["PO HTML"].WriteTo(writer, HtmlEncoder.Default);
+        ((IHtmlContent)html["PO HTML"]).WriteTo(writer, HtmlEncoder.Default);
         Assert.Equal("<strong>Trusted PO</strong>", writer.ToString());
         writer.GetStringBuilder().Clear();
-        html.Plural(2, "{0} item", "{0} items").WriteTo(writer, HtmlEncoder.Default);
+        ((IHtmlContent)html.Plural(2, "{0} item", "{0} items")).WriteTo(writer, HtmlEncoder.Default);
         Assert.Equal("&lt;b&gt;2 articles&lt;/b&gt;", writer.ToString());
         dictionaries["fr-FR"].MergeTranslations([new CultureDictionaryRecord("Hello", "Context", ["Exact PO"])]);
         Assert.Equal("Exact PO", localizer["Hello"].Value);
+    }
+
+    [Fact]
+    public void HtmlLocalizer_PlainTextOverride_EncodesContentAndKeepsValue()
+    {
+        var dictionary = new CultureDictionary("fr", count => count > 1 ? 1 : 0);
+        dictionary.MergeTranslations([new CultureDictionaryRecord("Hello", "Context", ["L'été <b>"])]);
+        dictionary.PlainTextTranslations.Add(CultureDictionaryRecord.GetKey("Hello", "Context"));
+        var manager = new Mock<ILocalizationManager>();
+        manager.Setup(value => value.GetDictionary(It.IsAny<CultureInfo>())).Returns(dictionary);
+        var html = new PortableObjectHtmlLocalizer(new PortableObjectStringLocalizer("Context", manager.Object, false, NullLogger.Instance));
+        using var scope = CultureScope.Create("fr");
+
+        var localized = html["Hello"];
+
+        // Views use the value as a string, e.g. in an attribute or in JSON, which encodes it.
+        Assert.Equal("L'été <b>", localized.Value);
+        using var writer = new StringWriter();
+        new HtmlContentBuilder().AppendHtml(localized).WriteTo(writer, HtmlEncoder.Default);
+        Assert.Equal("L&#x27;&#xE9;t&#xE9; &lt;b&gt;", writer.ToString());
     }
 
     [Fact]
@@ -166,6 +197,13 @@ public sealed class UILocalizationTests
             resource.Context == "OrchardCore.DataLocalization.Controllers.UITranslationsController");
     }
 
+    [Fact]
+    public void Discover_ReferenceToAMissingAssembly_SkipsTheReference()
+    {
+        var resources = UILocalizationCatalog.Discover([new MissingReferenceAssembly(), typeof(UITranslationsManager).Assembly]);
+
+        Assert.Contains(resources, resource => resource.AssemblyName == "OrchardCore.DataLocalization");
+    }
 
     [Theory]
     [InlineData("fr", 3)]
@@ -221,7 +259,7 @@ public sealed class UILocalizationTests
             ]));
         var overrides = new UITranslationsDocument();
         overrides.Translations["fr"] = [Singular(value: "Salut")];
-        var (manager, _) = CreateManager(overrides, po.Object);
+        var (manager, _) = CreateManager(overrides, true, po.Object);
 
         var fallbacks = manager.GetFallbackTranslations("fr");
 
@@ -229,6 +267,19 @@ public sealed class UILocalizationTests
         // The 'many' form of Orchard's French rule maps to the 'other' form of the two-form PO rule.
         Assert.Equal(["{0} article", "{0} articles", "{0} articles"], fallbacks[("Context", "{0} item")]);
         Assert.Empty(CreateManager().Manager.GetFallbackTranslations("fr"));
+    }
+
+    [Theory]
+    [InlineData(true, "Salut")]
+    [InlineData(false, null)]
+    public void GetFallbackTranslations_ParentCultureOverride_ReturnedWhenFallingBackToParentCultures(bool fallBackToParentCultures, string expected)
+    {
+        var overrides = new UITranslationsDocument();
+        overrides.Translations["fr"] = [Singular(value: "Salut")];
+        overrides.Translations["fr-CA"] = [Singular(value: "Bonjour")];
+        var (manager, _) = CreateManager(overrides, fallBackToParentCultures);
+
+        Assert.Equal(expected, manager.GetFallbackTranslations("fr-CA").GetValueOrDefault(("Context", "Hello"))?[0]);
     }
 
     [Fact]
@@ -303,7 +354,15 @@ public sealed class UILocalizationTests
     [InlineData("{0} item", "{0} only", true)]
     [InlineData("{0} item", "{1} invalid", false)]
     [InlineData("{0} item", "{", false)]
-    [InlineData("Hello", "{{Bonjour}}", true)]
+    [InlineData("{0} item", "{0:N0} article", false)]
+    [InlineData("{0} item", "{0,900000} article", false)]
+    [InlineData("{0} item", "{0:Q} article", false)]
+    [InlineData("{0:N1} s", "{0:N1} seconde", true)]
+    [InlineData("{0:N1} s", "{0:N2} seconde", false)]
+    [InlineData("Hello", "{{Bonjour}}", false)]
+    [InlineData("Hello", "{{{{ constructor }}}}", false)]
+    [InlineData("Literal {", "{{ constructor }}", false)]
+    [InlineData("Use {{ name }}", "Utiliser {{ name }}", true)]
     [InlineData("Hello", "{0}", false)]
     [InlineData("Hello", "Bonjour {", false)]
     [InlineData("Literal {", "Littéral {", true)]
@@ -330,14 +389,16 @@ public sealed class UILocalizationTests
 
     private static (UITranslationsManager Manager, Mock<IDocumentManager<UITranslationsDocument>> Documents) CreateManager(
         params ITranslationProvider[] translationProviders)
-        => CreateManager(null, translationProviders);
+        => CreateManager(null, true, translationProviders);
 
     private static (UITranslationsManager Manager, Mock<IDocumentManager<UITranslationsDocument>> Documents) CreateManager(
-        UITranslationsDocument overrides, params ITranslationProvider[] translationProviders)
+        UITranslationsDocument overrides, bool fallBackToParentCultures, params ITranslationProvider[] translationProviders)
     {
         var singular = new UILocalizationResource { Context = "Context", Key = "Hello" };
         var plural = new UILocalizationResource { Context = "Context", Key = "{0} item", Plural = "{0} items" };
         var literal = new UILocalizationResource { Context = "Context", Key = "Literal {" };
+        var format = new UILocalizationResource { Context = "Context", Key = "{0:N1} s" };
+        var braces = new UILocalizationResource { Context = "Context", Key = "Use {{ name }}" };
         plural.Metadata.Add("#, csharp-format");
         var localization = new Mock<ILocalizationService>();
         localization.Setup(value => value.GetSupportedCulturesAsync()).ReturnsAsync(["fr", "ja", "ar", "ru"]);
@@ -347,6 +408,18 @@ public sealed class UILocalizationTests
         overrideProvider.Setup(value => value.ApplyTranslations(It.IsAny<CultureDictionary>()))
             .Returns<CultureDictionary>(dictionary => provider.ApplyTranslations(dictionary, overrides ?? new UITranslationsDocument()));
         var localizationManager = new LocalizationManager([new DefaultPluralRuleProvider()], translationProviders, new MemoryCache(new MemoryCacheOptions()), [overrideProvider.Object]);
-        return (new UITranslationsManager(documents.Object, new UILocalizationCatalog([singular, plural, literal]), localization.Object, localizationManager, provider), documents);
+        var options = Options.Create(new RequestLocalizationOptions { FallBackToParentUICultures = fallBackToParentCultures });
+        return (new UITranslationsManager(documents.Object, new UILocalizationCatalog([singular, plural, literal, format, braces]), localization.Object, localizationManager, provider, options), documents);
+    }
+
+    private sealed class MissingReferenceAssembly : Assembly
+    {
+        public override string FullName => GetName().FullName;
+
+        public override AssemblyName GetName() => new("Library");
+
+        public override Stream GetManifestResourceStream(string name) => null;
+
+        public override AssemblyName[] GetReferencedAssemblies() => [new("OrchardCore.NotDeployed")];
     }
 }

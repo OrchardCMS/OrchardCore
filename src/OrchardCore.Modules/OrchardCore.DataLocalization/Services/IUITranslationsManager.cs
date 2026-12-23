@@ -21,7 +21,8 @@ public interface IUITranslationsManager
     PluralRuleDescriptor GetPluralRule(string culture);
 
     /// <summary>
-    /// Gets the translations of the localization files of a culture, ignoring overrides, as used when an entry has no override.
+    /// Gets the translations used when an entry of a culture has no override: those of the localization files of the culture,
+    /// or, when the site falls back to parent cultures, those of a parent culture, including its overrides.
     /// Plural entries have a value per plural form of the culture, see <see cref="GetPluralRule(string)"/>.
     /// </summary>
     /// <param name="culture">The configured culture.</param>
