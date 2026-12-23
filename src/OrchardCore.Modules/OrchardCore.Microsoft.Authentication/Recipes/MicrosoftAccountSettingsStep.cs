@@ -30,6 +30,10 @@ public sealed class MicrosoftAccountSettingsStep : NamedRecipeStepHandler
         settings.AppSecret = model.AppSecret;
         settings.CallbackPath = model.CallbackPath;
 
+        // Keep the current values when the recipe doesn't provide them.
+        settings.AppSecretSecretName = model.AppSecretSecretName ?? settings.AppSecretSecretName;
+        settings.SaveTokens = model.SaveTokens ?? settings.SaveTokens;
+
         await _microsoftAccountService.UpdateSettingsAsync(settings);
     }
 }
@@ -38,5 +42,7 @@ public sealed class MicrosoftAccountSettingsStepModel
 {
     public string AppId { get; set; }
     public string AppSecret { get; set; }
+    public string AppSecretSecretName { get; set; }
     public string CallbackPath { get; set; }
+    public bool? SaveTokens { get; set; }
 }

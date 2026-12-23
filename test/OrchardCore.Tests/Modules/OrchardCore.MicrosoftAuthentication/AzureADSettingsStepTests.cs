@@ -1,10 +1,13 @@
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Entities;
 using OrchardCore.Microsoft.Authentication.Deployment;
 using OrchardCore.Microsoft.Authentication.Recipes;
 using OrchardCore.Microsoft.Authentication.Services;
 using OrchardCore.Microsoft.Authentication.Settings;
 using OrchardCore.Recipes.Models;
+using OrchardCore.Settings;
 using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.MicrosoftAuthentication;
@@ -23,6 +26,7 @@ public class AzureADSettingsStepTests
             ["TenantId"] = "my_tenant",
             ["DisplayName"] = "My Company account",
             ["CallbackPath"] = "/signin-entra",
+            ["SaveTokens"] = true,
         };
 
         var step = nested ? new JsonObject { [nameof(AzureADSettings)] = values } : values;
@@ -36,6 +40,7 @@ public class AzureADSettingsStepTests
         Assert.Equal("my_tenant", settings.TenantId);
         Assert.Equal("My Company account", settings.DisplayName);
         Assert.Equal("/signin-entra", settings.CallbackPath);
+        Assert.True(settings.SaveTokens);
     }
 
     [Fact]
@@ -48,6 +53,7 @@ public class AzureADSettingsStepTests
             TenantId = "my_tenant",
             DisplayName = "My Company account",
             CallbackPath = "/signin-entra",
+            SaveTokens = true,
         };
 
         var azureADService = new Mock<IAzureADService>();
@@ -72,26 +78,70 @@ public class AzureADSettingsStepTests
         Assert.Equal(settings.TenantId, updatedSettings.TenantId);
         Assert.Equal(settings.DisplayName, updatedSettings.DisplayName);
         Assert.Equal(settings.CallbackPath, updatedSettings.CallbackPath);
+        Assert.Equal(settings.SaveTokens, updatedSettings.SaveTokens);
     }
 
-    private static async Task<AzureADSettings> ExecuteStepAsync(JsonObject step)
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ExecuteAsync_SaveTokensProvided_ReplacesCurrentValue(bool saveTokens)
     {
-        var settings = new AzureADSettings();
+        // Arrange
+        var currentSettings = new AzureADSettings { SaveTokens = !saveTokens };
+        var step = new JsonObject
+        {
+            ["name"] = nameof(AzureADSettings),
+            ["SaveTokens"] = saveTokens,
+        };
 
-        var azureADService = new Mock<IAzureADService>();
-        azureADService
-            .Setup(m => m.LoadSettingsAsync())
-            .ReturnsAsync(settings);
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
 
-        await new AzureADSettingsStep(azureADService.Object).ExecuteAsync(new RecipeExecutionContext
+        // Assert
+        Assert.Equal(saveTokens, settings.SaveTokens);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_SaveTokensOmitted_KeepsCurrentValue()
+    {
+        // Arrange
+        var currentSettings = new AzureADSettings { SaveTokens = true };
+        var step = new JsonObject
+        {
+            ["name"] = nameof(AzureADSettings),
+            ["AppId"] = "my_app",
+        };
+
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
+
+        // Assert
+        Assert.Equal("my_app", settings.AppId);
+        Assert.True(settings.SaveTokens);
+    }
+
+    private static async Task<AzureADSettings> ExecuteStepAsync(JsonObject step, AzureADSettings currentSettings = null)
+    {
+        var site = new SiteSettings();
+        site.Put(currentSettings ?? new AzureADSettings());
+
+        var siteService = new Mock<ISiteService>();
+        siteService
+            .Setup(m => m.LoadSiteSettingsAsync())
+            .ReturnsAsync(site);
+
+        // Use the actual service, since it copies the properties to the site settings.
+        var azureADService = new AzureADService(siteService.Object, Mock.Of<IStringLocalizer<AzureADService>>());
+
+        await new AzureADSettingsStep(azureADService).ExecuteAsync(new RecipeExecutionContext
         {
             RecipeDescriptor = new RecipeDescriptor(),
             Name = step["name"].GetValue<string>(),
             Step = step,
         });
 
-        azureADService.Verify(m => m.UpdateSettingsAsync(settings), Times.Once);
+        siteService.Verify(m => m.UpdateSiteSettingsAsync(site), Times.Once);
 
-        return settings;
+        return await azureADService.LoadSettingsAsync();
     }
 }

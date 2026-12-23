@@ -31,6 +31,9 @@ public sealed class AzureADSettingsStep : NamedRecipeStepHandler
         settings.DisplayName = model.DisplayName;
         settings.CallbackPath = model.CallbackPath;
 
+        // Keep the current value when the recipe doesn't provide one.
+        settings.SaveTokens = model.SaveTokens ?? settings.SaveTokens;
+
         await _azureADService.UpdateSettingsAsync(settings);
     }
 }
@@ -41,4 +44,5 @@ public sealed class AzureADSettingsStepModel
     public string AppId { get; set; }
     public string TenantId { get; set; }
     public string CallbackPath { get; set; }
+    public bool? SaveTokens { get; set; }
 }

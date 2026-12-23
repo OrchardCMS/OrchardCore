@@ -1,10 +1,13 @@
 using System.Text.Json.Nodes;
+using Microsoft.Extensions.Localization;
 using OrchardCore.Deployment;
+using OrchardCore.Entities;
 using OrchardCore.Microsoft.Authentication.Deployment;
 using OrchardCore.Microsoft.Authentication.Recipes;
 using OrchardCore.Microsoft.Authentication.Services;
 using OrchardCore.Microsoft.Authentication.Settings;
 using OrchardCore.Recipes.Models;
+using OrchardCore.Settings;
 using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.MicrosoftAuthentication;
@@ -21,7 +24,9 @@ public class MicrosoftAccountSettingsStepTests
         {
             ["AppId"] = "my_app",
             ["AppSecret"] = "my_protected_secret",
+            ["AppSecretSecretName"] = "my_secret_name",
             ["CallbackPath"] = "/signin-account",
+            ["SaveTokens"] = true,
         };
 
         var step = nested ? new JsonObject { [nameof(MicrosoftAccountSettings)] = values } : values;
@@ -33,7 +38,9 @@ public class MicrosoftAccountSettingsStepTests
         // Assert
         Assert.Equal("my_app", settings.AppId);
         Assert.Equal("my_protected_secret", settings.AppSecret);
+        Assert.Equal("my_secret_name", settings.AppSecretSecretName);
         Assert.Equal("/signin-account", settings.CallbackPath);
+        Assert.True(settings.SaveTokens);
     }
 
     [Fact]
@@ -44,7 +51,9 @@ public class MicrosoftAccountSettingsStepTests
         {
             AppId = "my_app",
             AppSecret = "my_protected_secret",
+            AppSecretSecretName = "my_secret_name",
             CallbackPath = "/signin-account",
+            SaveTokens = true,
         };
 
         var microsoftAccountService = new Mock<IMicrosoftAccountService>();
@@ -67,27 +76,98 @@ public class MicrosoftAccountSettingsStepTests
         // Assert
         Assert.Equal(settings.AppId, updatedSettings.AppId);
         Assert.Equal(settings.AppSecret, updatedSettings.AppSecret);
+        Assert.Equal(settings.AppSecretSecretName, updatedSettings.AppSecretSecretName);
         Assert.Equal(settings.CallbackPath, updatedSettings.CallbackPath);
+        Assert.Equal(settings.SaveTokens, updatedSettings.SaveTokens);
     }
 
-    private static async Task<MicrosoftAccountSettings> ExecuteStepAsync(JsonObject step)
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ExecuteAsync_SaveTokensProvided_ReplacesCurrentValue(bool saveTokens)
     {
-        var settings = new MicrosoftAccountSettings();
+        // Arrange
+        var currentSettings = new MicrosoftAccountSettings { SaveTokens = !saveTokens };
+        var step = new JsonObject
+        {
+            ["name"] = nameof(MicrosoftAccountSettings),
+            ["SaveTokens"] = saveTokens,
+        };
 
-        var microsoftAccountService = new Mock<IMicrosoftAccountService>();
-        microsoftAccountService
-            .Setup(m => m.LoadSettingsAsync())
-            .ReturnsAsync(settings);
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
 
-        await new MicrosoftAccountSettingsStep(microsoftAccountService.Object).ExecuteAsync(new RecipeExecutionContext
+        // Assert
+        Assert.Equal(saveTokens, settings.SaveTokens);
+    }
+
+    [Theory]
+    [InlineData("other_secret_name")]
+    [InlineData("")]
+    public async Task ExecuteAsync_AppSecretSecretNameProvided_ReplacesCurrentValue(string secretName)
+    {
+        // Arrange
+        var currentSettings = new MicrosoftAccountSettings { AppSecretSecretName = "my_secret_name" };
+        var step = new JsonObject
+        {
+            ["name"] = nameof(MicrosoftAccountSettings),
+            ["AppSecretSecretName"] = secretName,
+        };
+
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
+
+        // Assert
+        Assert.Equal(secretName, settings.AppSecretSecretName);
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_SaveTokensAndAppSecretSecretNameOmitted_KeepsCurrentValues()
+    {
+        // Arrange
+        var currentSettings = new MicrosoftAccountSettings
+        {
+            AppSecretSecretName = "my_secret_name",
+            SaveTokens = true,
+        };
+
+        var step = new JsonObject
+        {
+            ["name"] = nameof(MicrosoftAccountSettings),
+            ["AppId"] = "my_app",
+        };
+
+        // Act
+        var settings = await ExecuteStepAsync(step, currentSettings);
+
+        // Assert
+        Assert.Equal("my_app", settings.AppId);
+        Assert.Equal("my_secret_name", settings.AppSecretSecretName);
+        Assert.True(settings.SaveTokens);
+    }
+
+    private static async Task<MicrosoftAccountSettings> ExecuteStepAsync(JsonObject step, MicrosoftAccountSettings currentSettings = null)
+    {
+        var site = new SiteSettings();
+        site.Put(currentSettings ?? new MicrosoftAccountSettings());
+
+        var siteService = new Mock<ISiteService>();
+        siteService
+            .Setup(m => m.LoadSiteSettingsAsync())
+            .ReturnsAsync(site);
+
+        // Use the actual service, since it copies the properties to the site settings.
+        var microsoftAccountService = new MicrosoftAccountService(siteService.Object, Mock.Of<IStringLocalizer<MicrosoftAccountService>>());
+
+        await new MicrosoftAccountSettingsStep(microsoftAccountService).ExecuteAsync(new RecipeExecutionContext
         {
             RecipeDescriptor = new RecipeDescriptor(),
             Name = step["name"].GetValue<string>(),
             Step = step,
         });
 
-        microsoftAccountService.Verify(m => m.UpdateSettingsAsync(settings), Times.Once);
+        siteService.Verify(m => m.UpdateSiteSettingsAsync(site), Times.Once);
 
-        return settings;
+        return await microsoftAccountService.LoadSettingsAsync();
     }
 }

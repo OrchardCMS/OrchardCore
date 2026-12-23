@@ -86,7 +86,8 @@ The Microsoft Entra ID can be set during recipes using the settings step. Here i
 "appId": "86eb5541-ba2b-4255-9344-54eb73cec375",
 "tenantId": "4cc363b6-5254-4b8c-bc1b-e951a5fc85ac",
 "displayName": "Orchard Core AD App",
-"callbackPath": "/signin-oidc"
+"callbackPath": "/signin-oidc",
+"saveTokens": false
 }
 ```
 
@@ -99,12 +100,17 @@ The step also reads the values from a nested `AzureADSettings` object, which is 
     "AppId": "86eb5541-ba2b-4255-9344-54eb73cec375",
     "TenantId": "4cc363b6-5254-4b8c-bc1b-e951a5fc85ac",
     "DisplayName": "Orchard Core AD App",
-    "CallbackPath": "/signin-oidc"
+    "CallbackPath": "/signin-oidc",
+    "SaveTokens": false
   }
 }
 ```
 
-In the same way, the `MicrosoftAccountSettings` recipe step reads the `AppId`, `AppSecret` and `CallbackPath` values from the step itself, or from a nested `MicrosoftAccountSettings` object as exported with the **Microsoft Account settings** deployment step.
+In the same way, the `MicrosoftAccountSettings` recipe step reads the `AppId`, `AppSecret`, `AppSecretSecretName`, `CallbackPath` and `SaveTokens` values from the step itself, or from a nested `MicrosoftAccountSettings` object as exported with the **Microsoft Account settings** deployment step.
+
+`AppSecretSecretName` is the name of the secret of the [Secrets](../Secrets/README.md) module that contains the app secret. It takes precedence over `AppSecret`. The plan only contains the name of the secret, so the secret itself must also exist in the site that imports the plan, see the [Secrets deployment step](../Secrets/README.md#deployment-step).
+
+Both steps keep the current value of `SaveTokens` when it's omitted, and the `MicrosoftAccountSettings` step does the same for `AppSecretSecretName`. To stop using a secret of the Secrets module and use `AppSecret` instead, set `AppSecretSecretName` to an empty string.
 
 ## User Registration
 
