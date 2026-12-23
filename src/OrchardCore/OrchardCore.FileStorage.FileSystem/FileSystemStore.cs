@@ -24,7 +24,10 @@ public class FileSystemStore : IFileStore
 
             if (fileInfo.Exists)
             {
-                return Task.FromResult<IFileStoreEntry>(new FileSystemStoreEntry(path, fileInfo));
+                var fileRelativePath = physicalPath[_fileSystemPath.Length..];
+                var filePath = this.NormalizePath(fileRelativePath);
+
+                return Task.FromResult<IFileStoreEntry>(new FileSystemStoreEntry(filePath, fileInfo));
             }
 
             return Task.FromResult<IFileStoreEntry>(null);
@@ -45,7 +48,10 @@ public class FileSystemStore : IFileStore
 
             if (directoryInfo.Exists)
             {
-                return Task.FromResult<IFileStoreEntry>(new FileSystemStoreEntry(path, directoryInfo));
+                var directoryRelativePath = physicalPath[_fileSystemPath.Length..];
+                var directoryPath = this.NormalizePath(directoryRelativePath);
+
+                return Task.FromResult<IFileStoreEntry>(new FileSystemStoreEntry(directoryPath, directoryInfo));
             }
 
             return Task.FromResult<IFileStoreEntry>(null);
@@ -358,10 +364,11 @@ public class FileSystemStore : IFileStore
 
             var physicalPath = string.IsNullOrEmpty(path) ? _fileSystemPath : Path.GetFullPath(Path.Combine(_fileSystemPath, path));
 
-            // Verify that the resulting path is inside the root file system path.
-            var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            // Verify that the resulting path is inside the root file system path. An ordinal comparison is
+            // used on every platform, because ignoring case is the permissive direction and the operating
+            // system is not a reliable proxy for the case sensitivity of the file system.
             var rootPrefix = Path.EndsInDirectorySeparator(_fileSystemPath) ? _fileSystemPath : _fileSystemPath + Path.DirectorySeparatorChar;
-            var pathIsAllowed = physicalPath.Equals(_fileSystemPath, comparison) || physicalPath.StartsWith(rootPrefix, comparison);
+            var pathIsAllowed = physicalPath.Equals(_fileSystemPath, StringComparison.Ordinal) || physicalPath.StartsWith(rootPrefix, StringComparison.Ordinal);
             if (!pathIsAllowed)
             {
                 throw new FileStoreException($"The path '{path}' resolves to a physical path outside the file system store root.");

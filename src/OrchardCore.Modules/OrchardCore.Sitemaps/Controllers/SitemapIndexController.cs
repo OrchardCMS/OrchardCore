@@ -164,6 +164,8 @@ public sealed class SitemapIndexController : Controller
 
         sitemap.SitemapSources.Add(indexSource);
 
+        ValidateName(model.Name);
+
         if (ModelState.IsValid)
         {
             await _sitemapService.ValidatePathAsync(model.Path, _updateModelAccessor.ModelUpdater);
@@ -253,6 +255,8 @@ public sealed class SitemapIndexController : Controller
         var indexSource = sitemap.SitemapSources.FirstOrDefault() as SitemapIndexSource;
 
         model.SitemapIndexSource = indexSource;
+
+        ValidateName(model.Name);
 
         if (ModelState.IsValid)
         {
@@ -358,5 +362,13 @@ public sealed class SitemapIndexController : Controller
         }
 
         return RedirectToAction(nameof(List));
+    }
+
+    private void ValidateName(string name)
+    {
+        if (!SitemapHelperService.IsValidName(name))
+        {
+            ModelState.AddModelError(nameof(SitemapType.Name), S["The name can't contain '..' or any of the following characters: {0}.", string.Join(' ', SitemapHelperService.InvalidCharactersForName)]);
+        }
     }
 }

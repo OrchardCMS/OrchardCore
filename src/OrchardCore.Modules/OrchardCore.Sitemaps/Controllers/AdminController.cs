@@ -184,6 +184,8 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
+        ValidateName(model.Name);
+
         if (ModelState.IsValid)
         {
             if (string.IsNullOrEmpty(model.Path))
@@ -252,6 +254,8 @@ public sealed class AdminController : Controller
         {
             return NotFound();
         }
+
+        ValidateName(model.Name);
 
         if (ModelState.IsValid)
         {
@@ -356,5 +360,13 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(List));
+    }
+
+    private void ValidateName(string name)
+    {
+        if (!SitemapHelperService.IsValidName(name))
+        {
+            ModelState.AddModelError(nameof(SitemapType.Name), S["The name can't contain '..' or any of the following characters: {0}.", string.Join(' ', SitemapHelperService.InvalidCharactersForName)]);
+        }
     }
 }

@@ -396,7 +396,7 @@ public sealed class AdminController : Controller
 
         foreach (var path in paths)
         {
-            if (!await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageAttachedMediaFieldsFolder, (object)path))
+            if (!await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageMediaFolder, (object)path))
             {
                 return Forbid();
             }
@@ -439,6 +439,15 @@ public sealed class AdminController : Controller
         {
             var sourcePath = _mediaFileStore.Combine(sourceFolder, name);
             var targetPath = _mediaFileStore.Combine(targetFolder, name);
+
+            if (!await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageMediaFolder, (object)sourcePath)
+                || !await _authorizationService.AuthorizeAsync(User, MediaPermissions.ManageMediaFolder, (object)targetPath))
+            {
+                filesOnError.Add(sourcePath);
+
+                continue;
+            }
+
             try
             {
                 await _mediaFileStore.MoveFileAsync(sourcePath, targetPath);
