@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import registerTrumbowygMediaPaste, {
     dataUrlToFile,
@@ -9,13 +9,15 @@ import registerTrumbowygMediaPaste, {
     type UploadedMediaFile,
 } from "../trumbowyg-media-paste";
 
-// The specs run the real jQuery and Trumbowyg. Their files are evaluated again for each test, so that every test
-// starts with a fresh $.trumbowyg and can choose the load order of the plugins.
-const require = createRequire(import.meta.url);
+// The specs run the jQuery and Trumbowyg files that OrchardCore.Resources ships, so bloom doesn't depend on them.
+// They are evaluated again for each test, so that every test starts with a fresh $.trumbowyg and can choose the load
+// order of the plugins.
+const resources = path.resolve(import.meta.dirname, "../../../../src/OrchardCore.Modules/OrchardCore.Resources");
+const readResource = (file: string) => readFileSync(path.join(resources, file), "utf8");
 const sources = {
-    jquery: readFileSync(require.resolve("jquery/dist/jquery.js"), "utf8"),
-    trumbowyg: readFileSync(require.resolve("trumbowyg/dist/trumbowyg.js"), "utf8"),
-    pasteImage: readFileSync(require.resolve("trumbowyg/dist/plugins/pasteimage/trumbowyg.pasteimage.js"), "utf8"),
+    jquery: readResource("wwwroot/Scripts/jquery.js"),
+    trumbowyg: readResource("wwwroot/Scripts/trumbowyg/trumbowyg.js"),
+    pasteImage: readResource("Assets/trumbowyg/plugins/pasteimage/trumbowyg.pasteimage.js"),
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
