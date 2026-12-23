@@ -1,13 +1,12 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Themes.Models
 
-@model ShapeViewModel<ThemeEntry>
+@model ThemeEntry
 
-@if (string.IsNullOrEmpty(Model.Value.Extension.Manifest.Description))
+@if (string.IsNullOrEmpty(Model.Extension.Manifest.Description))
 {
     return;
 }
 
 <p class="text-muted mb-2">
-    @Model.Value.Extension.Manifest.Description
+    @Model.Extension.Manifest.Description
 </p>

@@ -1,35 +1,13 @@
-@using OrchardCore.DisplayManagement
+@model NavigationItemViewModel
 @using OrchardCore.Localization
 @using OrchardCore.Navigation
 @{
-    // The shape is used through its static type, as it is rendered for each menu item, falling back to
-    // dynamic accesses for shapes that are not navigation items.
-    var shape = (IShape)Model;
-    var navigationItem = shape as NavigationItemViewModel;
+    var li = Tag(Shape, "li");
 
-    TagBuilder li = Tag(shape, "li");
-
-    var level = navigationItem?.Level ?? (int)Model.Level;
-    var hasItems = navigationItem?.HasItems ?? (bool)Model.HasItems;
-    var isSelected = navigationItem?.Selected ?? (bool)Model.Selected;
-
-    // A group is a first level item holding children. Nothing is expanded when the menu is
-    // rendered, the script restores what the user last left open.
-    var isGroup = level == 1 && hasItems;
-
-    // Morphing the shape to keep Model untouched.
-    shape.Metadata.Alternates.Clear();
-    shape.Metadata.Type = "NavigationItemLink";
-
-    if (shape.Id != null)
-    {
-        shape.Metadata.Alternates.Add("NavigationItemLink_Id__" + shape.Id);
-    }
-
-    // Extract classes that are not icons from 'Model.Classes'.
+    // Extract classes that are not icons from 'Shape.Classes'.
     string notIconClasses = null;
 
-    foreach (var className in shape.Classes)
+    foreach (var className in Shape.Classes)
     {
         if (!className.StartsWith(NavigationConstants.CssClassPrefix, StringComparison.OrdinalIgnoreCase))
         {
@@ -48,23 +26,19 @@
         li.Attributes.Remove("class");
     }
 
-    if (isSelected)
+    if (Model.Selected)
     {
         li.AddCssClass("active");
 
         // Only the deepest selected item represents the current page. Its ancestors are
         // marked as active too, but they must not be highlighted the same way.
-        var hasSelectedChild = ((IEnumerable<object>)Model)
-            .OfType<NavigationItemViewModel>()
-            .Any(child => child.Selected);
-
-        if (!hasSelectedChild)
+        if (!Shape.Items.Any(item => item.Model is NavigationItemViewModel { Selected: true }))
         {
             li.AddCssClass("current");
         }
     }
 
-    if (level == 1)
+    if (Model.Level == 1)
     {
         li.AddCssClass("nav-group");
     }
@@ -73,8 +47,11 @@
     var figCaption = new TagBuilder("figcaption");
     figCaption.AddCssClass("nav-item-row");
 
-    // Render sub-items (MenuItem).
-    if (hasItems)
+    // The sub-items.
+    TagBuilder ul = null;
+    TagBuilder toggle = null;
+
+    if (Shape.HasItems)
     {
         li.AddCssClass("has-items");
 
@@ -85,54 +62,41 @@
             li.Attributes["id"] = null;
         }
 
-        var targetId = "m" + (navigationItem is not null ? navigationItem.Hash : (string)Model.Hash);
+        var targetId = "m" + Model.Hash;
+        var text = Model.Text.ToString();
 
-        var ul = new TagBuilder("ul");
+        // Nothing is expanded when the menu is rendered, the script restores what the user last left open.
+        ul = new TagBuilder("ul");
         ul.Attributes["id"] = targetId;
-        ul.Attributes["data-title"] = navigationItem is not null ? navigationItem.Text.ToString() : Model.Text.ToString();
+        ul.Attributes["data-title"] = text;
         ul.AddCssClass("collapse");
 
-        if (isGroup)
+        // A group is a first level item holding children.
+        if (Model.Level == 1)
         {
             ul.AddCssClass("nav-group-items");
         }
 
-        foreach (var item in shape.Items)
-        {
-            ul.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        figCaption.InnerHtml.AppendHtml(await DisplayAsync(shape));
-
         // When the item links to a real page, the label navigates and a dedicated button
         // toggles its children, so both actions stay available.
-        var href = navigationItem is not null ? navigationItem.Href : Model.Href?.ToString();
-
-        if (!string.IsNullOrEmpty(href) && href != "#")
+        if (!string.IsNullOrEmpty(Model.Href) && Model.Href != "#")
         {
-            var toggle = new TagBuilder("button");
+            toggle = new TagBuilder("button");
             toggle.Attributes["type"] = "button";
             toggle.Attributes["data-bs-toggle"] = "collapse";
             toggle.Attributes["data-bs-target"] = "#" + targetId;
             toggle.Attributes["aria-controls"] = targetId;
             toggle.Attributes["aria-expanded"] = "false";
-            toggle.Attributes["aria-label"] = T.GetString("Toggle {0}", navigationItem is not null ? navigationItem.Text.ToString() : Model.Text.ToString());
+            toggle.Attributes["aria-label"] = T.GetString("Toggle {0}", text);
             toggle.AddCssClass("nav-toggle");
-            toggle.InnerHtml.AppendHtml(Html.Raw("<i class=\"fa-solid fa-chevron-" + (Orchard.CultureDir() == LanguageDirection.LTR ? "right" : "left") + " chevron\" aria-hidden=\"true\"></i>"));
-
-            figCaption.InnerHtml.AppendHtml(toggle);
+            toggle.InnerHtml.AppendHtml("<i class=\"fa-solid fa-chevron-" + (Orchard.CultureDir() == LanguageDirection.LTR ? "right" : "left") + " chevron\" aria-hidden=\"true\"></i>");
         }
-
-        figure.InnerHtml.AppendHtml(figCaption);
-        figure.InnerHtml.AppendHtml(ul);
     }
-    else
-    {
-        figCaption.InnerHtml.AppendHtml(await DisplayAsync(shape));
-        figure.InnerHtml.AppendHtml(figCaption);
-    }
-
-    li.InnerHtml.AppendHtml(figure);
 }
 
-@li
+@li.RenderStartTag()@figure.RenderStartTag()@figCaption.RenderStartTag()@await DisplayAsAsync(Shape, "NavigationItemLink")@toggle@figCaption.RenderEndTag()
+@if (ul is not null)
+{
+    @ul.RenderStartTag()@await DisplayItemsAsync()@ul.RenderEndTag()
+}
+@figure.RenderEndTag()@li.RenderEndTag()

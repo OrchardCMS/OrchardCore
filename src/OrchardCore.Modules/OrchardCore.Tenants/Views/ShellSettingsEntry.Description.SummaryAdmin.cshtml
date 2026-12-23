@@ -1,10 +1,9 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Tenants.ViewModels
 
-@model ShapeViewModel<ShellSettingsEntry>
+@model ShellSettingsEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
 }
 
 @if (!string.IsNullOrEmpty(entry.Description) || !string.IsNullOrEmpty(entry.ShellSettings.RequestUrlHost))

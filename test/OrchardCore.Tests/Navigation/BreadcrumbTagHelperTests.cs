@@ -265,7 +265,7 @@ public class BreadcrumbTagHelperTests
         if (showBreadcrumb)
         {
             string[] expectedTexts = hasProvider ? ["Not the title", expectedTitle] : [expectedTitle];
-            Assert.Equal(expectedTexts, display.Shape.Items.Cast<BreadcrumbItemViewModel>().Select(node => node.Text));
+            Assert.Equal(expectedTexts, display.Nodes.Select(node => node.Text));
         }
         else
         {
@@ -399,7 +399,7 @@ public class BreadcrumbTagHelperTests
         Assert.Equal(showBreadcrumb ? 1 : 0, calls);
         if (showBreadcrumb)
         {
-            AssertCurrentNode(Assert.Single(display.Shape.Items.Cast<BreadcrumbItemViewModel>()), expectedTitle);
+            AssertCurrentNode(Assert.Single(display.Nodes), expectedTitle);
         }
         else
         {
@@ -483,9 +483,9 @@ public class BreadcrumbTagHelperTests
 
         var output = await RenderAsync(helper);
 
-        var current = Assert.Single(display.Shape.Items.Cast<BreadcrumbItemViewModel>());
+        var current = Assert.Single(display.Nodes);
         AssertCurrentNode(current, title);
-        Assert.Equal(title, display.Shape.GetProperty<string>("Title"));
+        Assert.Equal(title, display.Breadcrumb.Title);
         Assert.Equal(title, GetTitle(titleBuilder));
         Assert.Equal("rendered trail", output.Content.GetContent());
         VerifyNoLinkServicesResolved(services);
@@ -581,9 +581,9 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper(), "Records &lt;list&gt; &amp; literal &amp;amp;"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Records <list> & literal &amp;", title], nodes.Select(node => node.Text));
-        Assert.Equal(title, display.Shape.GetProperty<string>("Title"));
+        Assert.Equal(title, display.Breadcrumb.Title);
         Assert.Equal(encodedTitle, GetTitle(titleBuilder));
         Assert.Equal(hasProvider ? 1 : 0, calls);
         AssertCurrentNode(nodes[^1], title);
@@ -629,12 +629,12 @@ public class BreadcrumbTagHelperTests
         await helper.ProcessAsync(tagContext, output);
 
         Assert.Equal(1, calls);
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Parent", "Provider ancestor", "Title"], nodes.Select(node => node.Text));
         Assert.Equal(["/parent", "/provider", null], nodes.Select(node => node.Href));
         AssertCurrentNode(nodes[^1], "Title");
         Assert.Equal("Title", GetTitle(titleBuilder));
-        Assert.Equal(isAdmin ? "h1" : null, display.Shape.GetProperty<string>("Heading"));
+        Assert.Equal(isAdmin ? "h1" : null, display.Breadcrumb.Heading);
         services.Verify(value => value.GetService(typeof(IEnumerable<IBreadcrumbProvider>)), Times.Once);
         siteService.Verify(value => value.GetSiteSettingsAsync(), isAdmin ? Times.Once() : Times.Never());
         VerifyNoLinkServicesResolved(services);
@@ -688,18 +688,18 @@ public class BreadcrumbTagHelperTests
 
         var output = await RenderItemsAsync(helper, (parent, "Records &amp; More"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Records & More", "Edit <Record>"], nodes.Select(node => node.Text));
         Assert.Equal("/tenant/records/42", nodes[0].Href);
         Assert.False(nodes[0].IsCurrent);
         AssertCurrentNode(nodes[1], "Edit <Record>");
-        Assert.Equal("RecordsEdit", nodes[0].Name);
+        Assert.Equal("RecordsEdit", nodes[0].Breadcrumb.Name);
         Assert.Equal("Records", nodes[0].Item.Id);
         Assert.Same(resource, nodes[0].Item.Resource);
         Assert.Equal("Edit &lt;Record&gt;", GetTitle(titleBuilder));
-        Assert.Equal("Edit <Record>", display.Shape.GetProperty<string>("Title"));
-        Assert.Equal(isAdmin ? "h1" : null, display.Shape.GetProperty<string>("Heading"));
-        Assert.Equal(isAdmin ? "DetailAdmin" : "Detail", display.Shape.Metadata.DisplayType);
+        Assert.Equal("Edit <Record>", display.Breadcrumb.Title);
+        Assert.Equal(isAdmin ? "h1" : null, display.Breadcrumb.Heading);
+        Assert.Equal(isAdmin ? "DetailAdmin" : "Detail", display.Shape.DisplayType);
         Assert.Equal("rendered trail", output.Content.GetContent());
         permissions.Verify(value => value.FindByNameAsync(permission.Name), Times.Once);
         authorization.VerifyAll();
@@ -732,7 +732,7 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper { Action = "Index", PermissionName = permission.Name, LinkEnabled = linkEnabled }, "Records"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Records", "Edit"], nodes.Select(node => node.Text));
         Assert.All(nodes, node => Assert.Null(node.Href));
         AssertCurrentNode(nodes[^1], "Edit");
@@ -759,8 +759,8 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper { Url = url }, "Records"));
 
-        Assert.Equal(expected, display.Shape.Items.Cast<BreadcrumbItemViewModel>().First().Href);
-        AssertCurrentNode(display.Shape.Items.Cast<BreadcrumbItemViewModel>().Last(), "Title");
+        Assert.Equal(expected, display.Nodes.First().Href);
+        AssertCurrentNode(display.Nodes.Last(), "Title");
         VerifyNoLinkServicesResolved(services);
     }
 
@@ -777,7 +777,7 @@ public class BreadcrumbTagHelperTests
             (new BreadcrumbItemTagHelper { Url = "/first" }, "First"),
             (new BreadcrumbItemTagHelper { Url = "/second" }, "Second"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["First", "Second", "Title"], nodes.Select(node => node.Text));
         Assert.Equal([0, 1, 2], nodes.Select(node => node.Level));
         Assert.All(nodes.Take(2), node =>
@@ -807,10 +807,10 @@ public class BreadcrumbTagHelperTests
 
         var output = await RenderItemsAsync(helper);
 
-        Assert.Equal(expectedHeading, display.Shape.GetProperty<string>("Heading"));
-        Assert.Equal("Title", display.Shape.GetProperty<string>("Title"));
+        Assert.Equal(expectedHeading, display.Breadcrumb.Heading);
+        Assert.Equal("Title", display.Breadcrumb.Title);
         Assert.Equal(expectedPageTitle, GetTitle(titleBuilder));
-        AssertCurrentNode(Assert.Single(display.Shape.Items.Cast<BreadcrumbItemViewModel>()), "Title");
+        AssertCurrentNode(Assert.Single(display.Nodes), "Title");
         Assert.Equal("rendered trail", output.Content.GetContent());
     }
 
@@ -832,14 +832,14 @@ public class BreadcrumbTagHelperTests
 
         await RenderItemsAsync(helper, (new BreadcrumbItemTagHelper { Id = "Records" }, "Records"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         var current = nodes[^1];
         AssertCurrentNode(current, "Title");
-        Assert.Equal(helper.Name, current.Name);
-        Assert.Same(display.Shape, current.Breadcrumb);
+        Assert.Equal(helper.Name, display.Breadcrumb.Name);
+        Assert.Same(display.Breadcrumb, current.Breadcrumb);
         Assert.Equal([0, 1], nodes.Select(node => node.Level));
-        Assert.Equal(expectedDisplayType, display.Shape.Metadata.DisplayType);
-        Assert.All(nodes, node => Assert.Equal(expectedDisplayType, node.Metadata.DisplayType));
+        Assert.Equal(expectedDisplayType, display.Shape.DisplayType);
+        Assert.All(display.Shape.Items, item => Assert.Equal(expectedDisplayType, item.DisplayType));
         Assert.Equal(
             [
                 $"BreadcrumbItem__{helper.Name}",
@@ -850,7 +850,7 @@ public class BreadcrumbTagHelperTests
                 $"BreadcrumbItem_{expectedDisplayType}__Title",
                 $"BreadcrumbItem_{expectedDisplayType}__{helper.Name}__Title",
             ],
-            BreadcrumbAlternatesFactory.GetBreadcrumbItemAlternates(current.Name, current.Item.Id, current.Metadata.DisplayType));
+            BreadcrumbAlternatesFactory.GetBreadcrumbItemAlternates(current.Breadcrumb.Name, current.Item.Id, expectedDisplayType));
     }
 
     [Fact]
@@ -903,13 +903,13 @@ public class BreadcrumbTagHelperTests
         Assert.Same(helper.ViewContext, firstContext.ViewContext);
         Assert.Equal("Explicit &lt;record&gt; &amp; title", GetTitle(titleBuilder));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Injected <ancestor> & text", "Parent", "Root", "Explicit <record> & title"], nodes.Select(node => node.Text));
         Assert.Equal([null, "/changed-parent", "/root", null], nodes.Select(node => node.Href));
         Assert.Equal([0, 1, 2, 3], nodes.Select(node => node.Level));
         Assert.Equal([false, false, false, true], nodes.Select(node => node.IsCurrent));
         AssertCurrentNode(nodes[^1], "Explicit <record> & title");
-        Assert.Equal("Explicit <record> & title", display.Shape.GetProperty<string>("Title"));
+        Assert.Equal("Explicit <record> & title", display.Breadcrumb.Title);
 
         VerifyNoLinkServicesResolved(services);
     }
@@ -940,7 +940,7 @@ public class BreadcrumbTagHelperTests
 
         if (showBreadcrumb)
         {
-            var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+            var nodes = display.Nodes.ToArray();
             Assert.Equal(["Records", "Provider <ancestor>", "Title"], nodes.Select(node => node.Text));
             Assert.Equal(["/records", "/provider", null], nodes.Select(node => node.Href));
             Assert.Equal([false, false, true], nodes.Select(node => node.IsCurrent));
@@ -979,7 +979,7 @@ public class BreadcrumbTagHelperTests
 
         await RenderItemsAsync(helper);
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Title", "Title"], nodes.Select(node => node.Text));
         Assert.Equal([ancestorId, "Title"], nodes.Select(node => node.Item.Id));
         Assert.False(nodes[0].IsCurrent);
@@ -1064,7 +1064,7 @@ public class BreadcrumbTagHelperTests
         Assert.Equal("Title", GetTitle(titleBuilder));
         if (showBreadcrumb)
         {
-            var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+            var nodes = display.Nodes.ToArray();
             Assert.Equal(["Records & More", "Other", "Title"], nodes.Select(node => node.Text));
             AssertCurrentNode(nodes[^1], "Title");
         }
@@ -1097,8 +1097,8 @@ public class BreadcrumbTagHelperTests
         var output = await RenderAsync(helper, "Removed");
 
         Assert.Equal("Title", GetTitle(titleBuilder));
-        AssertCurrentNode(Assert.Single(display.Shape.Items.Cast<BreadcrumbItemViewModel>()), "Title");
-        Assert.Equal("Title", display.Shape.GetProperty<string>("Title"));
+        AssertCurrentNode(Assert.Single(display.Nodes), "Title");
+        Assert.Equal("Title", display.Breadcrumb.Title);
         Assert.Equal("rendered trail", output.Content.GetContent());
         VerifyNoLinkServicesResolved(services);
     }
@@ -1127,10 +1127,10 @@ public class BreadcrumbTagHelperTests
 
         Assert.Empty(GetTitle(titleBuilder));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Second", "Not the title", ""], nodes.Select(node => node.Text));
         AssertCurrentNode(nodes[^1], "");
-        Assert.Equal("", display.Shape.GetProperty<string>("Title"));
+        Assert.Equal("", display.Breadcrumb.Title);
     }
 
     [Fact]
@@ -1158,7 +1158,7 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper { Url = "/records", PermissionName = "Unknown" }, "Records"));
 
-        Assert.Equal("/records", display.Shape.Items.Cast<BreadcrumbItemViewModel>().First().Href);
+        Assert.Equal("/records", display.Nodes.First().Href);
         permissions.VerifyAll();
         services.Verify(value => value.GetService(typeof(IAuthorizationService)), Times.Never);
     }
@@ -1189,7 +1189,7 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper { Url = "/records", PermissionName = "OriginalPermission" }, "Records"));
 
-        Assert.Equal("/records", display.Shape.Items.Cast<BreadcrumbItemViewModel>().First().Href);
+        Assert.Equal("/records", display.Nodes.First().Href);
         permissions.Verify(value => value.FindByNameAsync(permission.Name), Times.Once);
         permissions.VerifyNoOtherCalls();
         authorization.VerifyAll();
@@ -1205,7 +1205,7 @@ public class BreadcrumbTagHelperTests
         await RenderItemsAsync(helper,
             (new BreadcrumbItemTagHelper { PermissionName = "NeverResolve" }, "Records"));
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         Assert.Equal(["Records", "Title"], nodes.Select(node => node.Text));
         Assert.All(nodes, node => Assert.Null(node.Href));
         VerifyNoLinkServicesResolved(services);
@@ -1230,7 +1230,7 @@ public class BreadcrumbTagHelperTests
 
         await RenderItemsAsync(helper);
 
-        var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+        var nodes = display.Nodes.ToArray();
         string[] expectedTexts = isAdmin ? ["Dashboard", "Records"] : ["Records"];
         Assert.Equal(expectedTexts, nodes.Select(node => node.Text));
         if (isAdmin)
@@ -1272,7 +1272,7 @@ public class BreadcrumbTagHelperTests
 
         if (showBreadcrumb)
         {
-            var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+            var nodes = display.Nodes.ToArray();
             Assert.Equal(["Dashboard", title], nodes.Select(node => node.Text));
             Assert.Equal("Dashboard", nodes[0].Item.Id);
             Assert.Equal("/Backend", nodes[0].Href);
@@ -1315,7 +1315,7 @@ public class BreadcrumbTagHelperTests
 
         if (showBreadcrumb)
         {
-            var nodes = display.Shape.Items.Cast<BreadcrumbItemViewModel>().ToArray();
+            var nodes = display.Nodes.ToArray();
             Assert.Equal(["My Dashboard", "Title"], nodes.Select(node => node.Text));
             Assert.False(nodes[0].IsCurrent);
             AssertCurrentNode(nodes[^1], "Title");
@@ -1356,9 +1356,9 @@ public class BreadcrumbTagHelperTests
 
         if (showBreadcrumb)
         {
-            var current = Assert.Single(display.Shape.Items.Cast<BreadcrumbItemViewModel>());
+            var current = Assert.Single(display.Nodes);
             AssertCurrentNode(current, "My workspace & reports");
-            Assert.Equal("Dashboard", current.Name);
+            Assert.Equal("Dashboard", current.Breadcrumb.Name);
         }
         else
         {
@@ -1512,15 +1512,15 @@ public class BreadcrumbTagHelperTests
     }
 
     private static void AssertNormalizedTitle(
-        TagHelperOutput output, CapturingDisplayHelper display, PageTitleBuilder titleBuilder,
+        TagHelperOutput output, CapturingShapeRenderer display, PageTitleBuilder titleBuilder,
         bool showBreadcrumb, string title, string encodedTitle)
     {
         Assert.Equal(encodedTitle, GetTitle(titleBuilder));
         if (showBreadcrumb)
         {
-            Assert.Equal(title, display.Shape.GetProperty<string>("Title"));
-            Assert.Equal("h1", display.Shape.GetProperty<string>("Heading"));
-            AssertCurrentNode(display.Shape.Items.Cast<BreadcrumbItemViewModel>().Last(), title);
+            Assert.Equal(title, display.Breadcrumb.Title);
+            Assert.Equal("h1", display.Breadcrumb.Heading);
+            AssertCurrentNode(display.Nodes.Last(), title);
             Assert.Equal("rendered trail", output.Content.GetContent());
         }
         else
@@ -1541,11 +1541,10 @@ public class BreadcrumbTagHelperTests
             localizer.Object);
     }
 
-    private static CapturingDisplayHelper ConfigureRendering(Mock<IServiceProvider> services)
+    private static CapturingShapeRenderer ConfigureRendering(Mock<IServiceProvider> services)
     {
-        services.Setup(value => value.GetService(typeof(IShapeFactory))).Returns(new TestShapeFactory());
-        var display = new CapturingDisplayHelper();
-        services.Setup(value => value.GetService(typeof(IDisplayHelper))).Returns(display);
+        var display = new CapturingShapeRenderer();
+        services.Setup(value => value.GetService(typeof(IShapeRenderer))).Returns(display);
 
         return display;
     }
@@ -1572,31 +1571,21 @@ public class BreadcrumbTagHelperTests
         public ValueTask BuildBreadcrumbAsync(BreadcrumbContext context) => ValueTask.CompletedTask;
     }
 
-    private sealed class CapturingDisplayHelper : IDisplayHelper
+    private sealed class CapturingShapeRenderer : IShapeRenderer
     {
-        public IShape Shape { get; private set; }
+        public Shape Shape { get; private set; }
 
-        public Task<IHtmlContent> ShapeExecuteAsync(IShape shape)
+        public BreadcrumbViewModel Breadcrumb => Shape.GetModel<BreadcrumbViewModel>();
+
+        public IEnumerable<BreadcrumbItemViewModel> Nodes => Shape.Items.Select(item => item.GetModel<BreadcrumbItemViewModel>());
+
+        public ValueTask RenderAsync(Shape shape, TextWriter output) => throw new NotSupportedException();
+
+        public ValueTask<IHtmlContent> CaptureAsync(Shape shape)
         {
             Shape = shape;
 
-            return Task.FromResult<IHtmlContent>(new HtmlString("rendered trail"));
-        }
-    }
-
-    private sealed class TestShapeFactory : IShapeFactory
-    {
-        public dynamic New => throw new NotSupportedException();
-
-        public async ValueTask<IShape> CreateAsync(
-            string shapeType, Func<ValueTask<IShape>> shapeFactory,
-            Action<ShapeCreatingContext> creating, Action<ShapeCreatedContext> created)
-        {
-            var shape = await shapeFactory();
-            shape.Metadata.Type = shapeType;
-            created?.Invoke(new ShapeCreatedContext { Shape = shape });
-
-            return shape;
+            return ValueTask.FromResult<IHtmlContent>(new HtmlString("rendered trail"));
         }
     }
 }

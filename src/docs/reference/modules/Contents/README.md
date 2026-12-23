@@ -126,7 +126,7 @@ Well known properties include
 - Strings
 - JTokens
 - Content Items (from the `Model.ContentItem` property)
-- Shapes (from the `Model.Content` property)
+- Shapes (from the `Shape` property, or one of its zones)
 - Objects that can serialize to json.
 
 !!! note
@@ -152,16 +152,16 @@ The following methods are available from the Razor helper.
 
 The `ConsoleLog` extension method can be used to dump data from well known properties, or objects serializable to json, to the browser console.
 
-`@Orchard.ConsoleLog(Model.Content as object)` noting that we cast to an object, as extension methods do not support dynamic dispatching.
+`@Orchard.ConsoleLog(Shape.GetZone("Content"))` dumps the shapes of a zone.
 
-`@Orchard.ConsoleLog(Model.ContentItem as object)` noting that we cast to an object, as extension methods do not support dynamic dispatching.
+`@Orchard.ConsoleLog(Model.ContentItem)` dumps a content item, in a template that declares its model, such as `ContentItemViewModel`.
 
 Well known properties include
 
 - Strings
 - JTokens
 - Content Items (from the `Model.ContentItem` property)
-- Shapes (from the `Model.Content` property)
+- Shapes (from the `Shape` property, or one of its zones)
 - Objects that can serialize to json.
 
 !!! note
@@ -670,9 +670,9 @@ services.AddDisplayDriver<ContentOptionsViewModel, ProductContentsAdminListDispl
 The shape name `ContentsAdminFilters_Thumbnail__Product` resolves to a Razor view named `ContentsAdminFilters-Product.Thumbnail.cshtml` placed under `Views/Items/`. Each card is automatically wrapped in a Bootstrap card and laid out in the responsive grid, so the template only supplies the card's inner content: a title with its capability icons on the first line, the filter token below it, and a short description.
 
 ```html
-@model ShapeViewModel<ContentOptionsViewModel>
+@model ContentOptionsViewModel
 @{
-    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "product");
+    var term = Model.FilterResult.FirstOrDefault(x => x.TermName == "product");
 }
 
 <div class="d-flex justify-content-between align-items-center gap-2">

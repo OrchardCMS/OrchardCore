@@ -1,6 +1,6 @@
-@model ShapeViewModel<ContentOptionsViewModel>
+@model ContentOptionsViewModel
 @{
-    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "text");
+    var term = Model.FilterResult.FirstOrDefault(x => x.TermName == "text");
 }
 
 <div class="d-flex justify-content-between align-items-center gap-2">

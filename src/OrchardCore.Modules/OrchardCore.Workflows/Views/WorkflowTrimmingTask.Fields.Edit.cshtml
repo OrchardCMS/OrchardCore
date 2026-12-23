@@ -1,4 +1,5 @@
 @using OrchardCore.Workflows.Trimming.ViewModels
+@using OrchardCore.DisplayManagement.ViewModels
 @model WorkflowTrimmingViewModel
 
 <div class="ocat-wrapper">
@@ -16,7 +17,7 @@
     <div class="ocat-end">
         <div class="form-control">
             @(Model.LastRunUtc.HasValue
-                ? await DisplayAsync(await New.DateTime(Utc: Model.LastRunUtc.Value, Format: "g"))
+                ? await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.LastRunUtc.Value, Format = "g" }))
                 : T["Never"])
         </div>
         <span class="hint">@T["The last time the background trimming task was run."]</span>

@@ -1,18 +1,10 @@
-﻿@using Microsoft.AspNetCore.Html
+﻿@model OrchardCore.Navigation.PagerLinkViewModel
+@using Microsoft.AspNetCore.Html
 
 @{
-    Model.Metadata.Alternates.Clear();
-    Model.Metadata.Type = "Pager_Link";
-    var value = new HtmlContentBuilder();
-    value.AppendHtml("<i class=\"fa-solid fa-angles-left\"></i>");
-    Model.Value = value;
+    Model.Value = new HtmlString("<i class=\"fa-solid fa-angles-left\"></i>");
 
-    var parentTag = Model.Tag as TagBuilder;
-
-    if (parentTag != null)
-    {
-        parentTag.MergeAttribute("title", T["Go to first page."].Value);
-    }
+    Model.Tag?.MergeAttribute("title", T["Go to first page."].Value);
 }
 
-@await DisplayAsync(Model)
+@await DisplayAsAsync(Shape, "Pager_Link")

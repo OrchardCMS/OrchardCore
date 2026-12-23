@@ -1,3 +1,5 @@
+using OrchardCore.DisplayManagement;
+
 namespace OrchardCore.RateLimits.ViewModels;
 
 public class RateLimiterEditorViewModel
@@ -8,5 +10,5 @@ public class RateLimiterEditorViewModel
 
     public string DocumentationUrl { get; set; }
 
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 }

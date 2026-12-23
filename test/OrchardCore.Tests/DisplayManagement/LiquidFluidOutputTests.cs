@@ -1,6 +1,7 @@
 using System.Text.Encodings.Web;
 using Fluid;
 using Microsoft.AspNetCore.Html;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Liquid;
 using OrchardCore.Liquid;
 

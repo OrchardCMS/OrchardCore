@@ -1,6 +1,3 @@
-using Microsoft.AspNetCore.Html;
-using OrchardCore.DisplayManagement.Zones;
-
 namespace OrchardCore.DisplayManagement.Theming;
 
 /// <summary>
@@ -13,69 +10,48 @@ namespace OrchardCore.DisplayManagement.Theming;
 /// 4- <see cref="ThemingViewsFeatureProvider"/> has registered <see cref="ThemeLayout"/> for this special filename.
 /// 5- <see cref="ThemeLayout"/> evaluates the Body of the view, and renders a Layout shape with this Body in the Content zone.
 /// </summary>
-public class ThemeLayout : Razor.RazorPage<dynamic>
+public class ThemeLayout : Razor.RazorPage<object>
 {
     public override async Task ExecuteAsync()
     {
         // The View's body is rendered.
         var body = RenderLayoutBody();
 
-        if (ThemeLayout != null)
-        {
-            IHtmlContent content;
-            try
-            {
-                content = await RenderThemeLayoutAsync(body);
-            }
-            catch
-            {
-                // Let an error handler render with the same layout, without the failed body and zones.
-                if (ThemeLayout is ZoneHolding zoneHolding)
-                {
-                    zoneHolding.ResetZones();
-                }
-
-                throw;
-            }
-
-            // Finally we render the Layout Shape's HTML to the page's output.
-            Write(content);
-        }
-        else
+        if (ThemeLayout is not { } layout)
         {
             Write(body);
+
+            return;
+        }
+
+        try
+        {
+            // Then is added to the Content zone of the Layout shape.
+            await RenderZoneAsync(layout.GetOrAddZone("Content").Add(body));
+
+            // The zones are rendered before the layout, so that the resources they need are known when the layout
+            // renders the head of the page. Rendering a zone can create other ones.
+            for (var i = 0; i < layout.Zones.Count; i++)
+            {
+                await RenderZoneAsync(layout.Zones[i]);
+            }
+
+            await DisplayAsync(layout);
+        }
+        catch
+        {
+            // Let an error handler render with the same layout, without the failed body and zones.
+            layout.ClearZones();
+
+            throw;
         }
     }
 
-    private async Task<IHtmlContent> RenderThemeLayoutAsync(IHtmlContent body)
+    private async ValueTask RenderZoneAsync(Shape zone)
     {
-        // Then is added to the Content zone of the Layout shape.
-        await ThemeLayout.Zones["Content"].AddAsync(body);
-
-        // Pre-render all shapes and replace the zone content with it.
-        ThemeLayout.Zones["Content"] = PositionWrapper.TryWrap(await DisplayAsync(ThemeLayout.Zones["Content"]), "") as IShape;
-
-        // Render each layout zone.
-        foreach (var zone in ThemeLayout.Properties.ToArray())
+        if (zone.HasItems)
         {
-            if (zone.Value is IShape shape)
-            {
-                // Check if the shape is null or empty.
-                if (shape.IsNullOrEmpty())
-                {
-                    continue;
-                }
-
-                // Check if the shape is pre-rendered.
-                if (shape is IHtmlContent)
-                {
-                    continue;
-                }
-
-                ThemeLayout.Zones[zone.Key] = PositionWrapper.TryWrap(await DisplayAsync(shape), "") as IShape;
-            }
+            zone.Content ??= await CaptureAsync(zone);
         }
-
-        return await DisplayAsync(ThemeLayout);
     }
 }

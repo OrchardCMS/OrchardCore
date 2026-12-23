@@ -28,8 +28,8 @@ public sealed class ExportContentToDeploymentTargetContentsAdminListDisplayDrive
             if (exportContentToDeploymentTargetSettings.ExportContentToDeploymentTargetPlanId != 0)
             {
                 return Combine(
-                    Dynamic("ExportContentToDeploymentTarget__Button__ContentsBulkActions").Location("BulkActions", "Content:30"),
-                    Dynamic("ExportContentToDeploymentTarget_Modal__ContentsBulkActionsDeploymentTarget").Location("BulkActions", "Content:30")
+                    View("ExportContentToDeploymentTarget__Button__ContentsBulkActions").Location("BulkActions", "Content:30"),
+                    View("ExportContentToDeploymentTarget_Modal__ContentsBulkActionsDeploymentTarget").Location("BulkActions", "Content:30")
                 );
             }
         }

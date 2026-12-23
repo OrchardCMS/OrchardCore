@@ -1,3 +1,4 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 @using Microsoft.AspNetCore.Html
 @using OrchardCore.ContentManagement
 @using OrchardCore.Forms.Models
@@ -5,13 +6,13 @@
 @using OrchardCore.Workflows
 
 @{
-    var contentItem = (ContentItem)Model.ContentItem;
+    var contentItem = Model.ContentItem;
     if (!contentItem.TryGet<FormPart>(out var formPart))
     {
         return;
     }
     string encType = formPart.Method == "POST" ? formPart.EncType : string.Empty;
-    var formContentTypeClassName = "form-" + ((string)Model.ContentItem.ContentType).HtmlClassify();
+    var formContentTypeClassName = "form-" + Model.ContentItem.ContentType.HtmlClassify();
 
     var elementId = contentItem.TryGet<FormElementPart>(out var formElementPart) ? formElementPart.Id : null;
     string formId = string.IsNullOrWhiteSpace(elementId) ? $"form_{Model.ContentItem.ContentItemId}" : elementId;
@@ -29,5 +30,5 @@
         <input type="hidden" name="@WorkflowConstants.FormLocationKeyInputName" value="@ViewContext.HttpContext.Request.Path" />
     }
 
-    @await DisplayAsync((IHtmlContent)Model.Metadata.ChildContent)
+    @await DisplayChildContentAsync()
 </form>

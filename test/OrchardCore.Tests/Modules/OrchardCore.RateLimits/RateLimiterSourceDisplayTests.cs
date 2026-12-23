@@ -3,14 +3,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.DisplayManagement.Zones;
-using OrchardCore.Environment.Extensions;
 using OrchardCore.Localization;
 using OrchardCore.RateLimits.Controllers;
 using OrchardCore.RateLimits.Core;
@@ -18,7 +13,6 @@ using OrchardCore.RateLimits.Drivers;
 using OrchardCore.RateLimits.Models;
 using OrchardCore.RateLimits.Services;
 using OrchardCore.RateLimits.ViewModels;
-using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.RateLimits;
 
@@ -77,36 +71,26 @@ public class RateLimiterSourceDisplayTests
             .BuildServiceProvider();
 
         var driver = (IDisplayDriver<RateLimitLimiter>)ActivatorUtilities.CreateInstance(services, driverType);
-        var shapeFactory = services.GetRequiredService<IShapeFactory>();
-        var row = new ZoneHolding(() => shapeFactory.CreateAsync("ContentZone"));
-        var context = new BuildDisplayContext(row, "SummaryAdmin", "", shapeFactory, null, null);
+        var row = new Shape("RateLimitLimiter_SummaryAdmin") { ZoneType = "ContentZone" };
+        var context = new BuildDisplayContext(row, "SummaryAdmin", "", null, null);
 
         // Act
         var result = await driver.BuildDisplayAsync(new RateLimitLimiter { Source = sourceName }, context);
         await result.ApplyAsync(context);
 
         // Assert
-        var model = Assert.IsAssignableFrom<RateLimiterSourceViewModel>(Assert.Single(row.Zones["Content"].Items));
+        var model = Assert.IsType<RateLimiterSourceViewModel>(Assert.Single(row.GetZone("Content").Items).Model);
         Assert.Equal("Custom source", model.DisplayName);
         Assert.Equal("Described by the custom source.", model.Description);
     }
 
     private static IServiceCollection CreateServices()
     {
-        var shapeTable = new ShapeTable(
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase));
-
         return new ServiceCollection()
             .AddOptions()
             .AddSingleton<ILoggerFactory, NullLoggerFactory>()
             .AddSingleton<IStringLocalizerFactory, NullStringLocalizerFactory>()
-            .AddTransient(typeof(IStringLocalizer<>), typeof(StringLocalizer<>))
-            .AddSingleton<IThemeManager, ThemeManager>()
-            .AddSingleton<IExtensionManager, StubExtensionManager>()
-            .AddSingleton(shapeTable)
-            .AddSingleton<IShapeTableManager, TestShapeTableManager>()
-            .AddSingleton<IShapeFactory, DefaultShapeFactory>();
+            .AddTransient(typeof(IStringLocalizer<>), typeof(StringLocalizer<>));
     }
 
     private static LimiterController CreateController(IServiceProvider services)

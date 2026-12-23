@@ -14,16 +14,16 @@ internal sealed class RateLimitPolicyEditDisplayDriver : DisplayDriver<RateLimit
     {
         var results = new List<IDisplayResult>
         {
-            Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyGeneral_Edit", m => Populate(model, m))
+            View("RateLimitPolicyGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyTarget_Edit", m => Populate(model, m))
+            View("RateLimitPolicyTarget_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(RateLimitsLocalizationSources.Target, "20")),
         };
 
         // The limiters are added to a policy once it is created.
         if (!context.IsNew)
         {
-            results.Add(Initialize<RateLimitPolicyEditViewModel>("RateLimitPolicyLimiters_Edit", m => Populate(model, m))
+            results.Add(View("RateLimitPolicyLimiters_Edit", model)
                 .Location(l => l.Zone("Content", "3").Card(RateLimitsLocalizationSources.Limiters, "30")));
         }
 
@@ -47,26 +47,5 @@ internal sealed class RateLimitPolicyEditDisplayDriver : DisplayDriver<RateLimit
     protected override void BuildPrefix(RateLimitPolicyEditViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(RateLimitPolicyEditViewModel source, RateLimitPolicyEditViewModel model)
-    {
-        model.PolicyId = source.PolicyId;
-        model.Policy = source.Policy;
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.Scope = source.Scope;
-        model.Path = source.Path;
-        model.GroupName = source.GroupName;
-        model.IsEnabled = source.IsEnabled;
-        model.InitialIsEnabled = source.InitialIsEnabled;
-        model.Status = source.Status;
-        model.EnabledUtc = source.EnabledUtc;
-        model.Limiters = source.Limiters;
-        model.LimiterSources = source.LimiterSources;
-        model.PolicyScopes = source.PolicyScopes;
-        model.AvailableGroups = source.AvailableGroups;
-        model.AreLimiterChangesAllowed = source.AreLimiterChangesAllowed;
-        model.PublishedPolicyLimiterMessage = source.PublishedPolicyLimiterMessage;
     }
 }

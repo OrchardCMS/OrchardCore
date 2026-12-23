@@ -1,10 +1,9 @@
-@model dynamic
-
+@model MenuItemThumbnailViewModel
 <div class="card h-100">
     <div class="card-body">
-        @if (Model.Content != null)
+        @if (HasZone("Content"))
         {
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         }
         else
         {

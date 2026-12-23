@@ -1,7 +1,6 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Media.ViewModels
 
-@model ShapeViewModel<MediaProfileEntry>
+@model MediaProfileEntry
 
 @* Plain link, like the title of a content item in the Manage Content list. *@
-<a asp-action="Edit" asp-controller="MediaProfiles" asp-route-name="@Model.Value.Name">@Model.Value.Name</a>
+<a asp-action="Edit" asp-controller="MediaProfiles" asp-route-name="@Model.Name">@Model.Name</a>

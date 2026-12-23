@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using OrchardCore.Admin;
 using OrchardCore.ContentTypes.Editors;
 using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement;
@@ -16,7 +15,6 @@ using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Templates.Settings;
 using OrchardCore.Templates.Models;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
-using OrchardCore.DisplayManagement.Implementation;
 
 namespace OrchardCore.Templates;
 
@@ -26,7 +24,7 @@ public sealed class Startup : StartupBase
     {
         services.AddResourceConfiguration<ResourceManagementOptionsConfiguration>();
 
-        services.AddScoped<IShapeBindingResolver, TemplatesShapeBindingResolver>();
+        services.AddScoped<IShapeTemplateSource, LocalShapeTemplateSource>();
         services.AddScoped<PreviewTemplatesProvider>();
         services.AddScoped<TemplatesManager>();
         services.AddScoped<TemplateOverridesManager>();
@@ -57,7 +55,7 @@ public sealed class AdminTemplatesStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddScoped<IShapeBindingResolver, AdminTemplatesShapeBindingResolver>();
+        services.AddScoped<IShapeTemplateSource, LocalAdminShapeTemplateSource>();
         services.AddScoped<AdminPreviewTemplatesProvider>();
         services.AddNavigationProvider<AdminTemplatesAdminMenu>();
         services.AddRecipeExecutionStep<AdminTemplateStep>();
@@ -93,7 +91,7 @@ public sealed class ShapeTracingStartup : StartupBase
 
         // Inspects the shapes a content item renders, from the templates lists and the actions of the content items.
         services.AddScoped<ShapeInspector>();
-        services.AddScoped<IShapeDisplayEvents>(serviceProvider => serviceProvider.GetRequiredService<ShapeInspector>());
+        services.AddScoped<IShapeRenderFilter>(serviceProvider => serviceProvider.GetRequiredService<ShapeInspector>());
         services.AddScoped<TemplateInspectionService>();
         services.AddScoped<IContentDisplayDriver, TemplateInspectorContentDisplayDriver>();
     }

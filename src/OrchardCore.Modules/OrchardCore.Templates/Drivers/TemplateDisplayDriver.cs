@@ -13,9 +13,9 @@ internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
     public override IDisplayResult Edit(TemplateViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<TemplateViewModel>("TemplateGeneral_Edit", m => Populate(model, m))
+            View("TemplateGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<TemplateViewModel>("TemplateContent_Edit", m => Populate(model, m))
+            View("TemplateContent_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(TemplatesLocalizationSources.Template, "20")));
     }
 
@@ -30,13 +30,5 @@ internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
     protected override void BuildPrefix(TemplateViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(TemplateViewModel source, TemplateViewModel model)
-    {
-        model.AdminTemplates = source.AdminTemplates;
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.Content = source.Content;
     }
 }

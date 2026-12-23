@@ -1,62 +1,110 @@
-using System.Reflection;
-using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Html;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Descriptors.ShapeAttributeStrategy;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.Environment.Extensions;
+using OrchardCore.Environment.Extensions.Features;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.DisplayManagement.Descriptors;
 
 public class ShapeAttributeBindingStrategyTests
 {
     [Fact]
-    public async Task StaticShapeMethodsDoNotResolveTheirProviderInstance_Default_Succeeds()
+    public async Task DiscoverAsync_InstanceMethod_RendersWithTheProviderOfTheScope()
     {
-        var methodInfo = typeof(StaticShapeProvider).GetMethod(nameof(StaticShapeProvider.StaticShape));
-        var occurrence = new ShapeAttributeOccurrence(new ShapeAttribute(), methodInfo, typeof(StaticShapeProvider));
-        var createDelegateMethod = typeof(ShapeAttributeBindingStrategy).GetMethod("CreateDelegate", BindingFlags.NonPublic | BindingFlags.Static);
+        using var renderer = await CreateRendererAsync(
+            new GreetingShapes("discovered"),
+            services => services.AddScoped(_ => new GreetingShapes("scoped")));
 
-        var binding = (Func<DisplayContext, Task<IHtmlContent>>)createDelegateMethod.Invoke(null, [occurrence]);
-        var serviceProvider = new ThrowingServiceProvider();
+        Assert.Equal("scoped: World", await renderer.RenderAsync(new Shape("Greeting", "World")));
+    }
 
-        var result = await binding(new DisplayContext
+    [Fact]
+    public async Task DiscoverAsync_StaticMethod_DoesNotResolveTheProvider()
+    {
+        // The provider isn't registered in the services of the renderer.
+        using var renderer = await CreateRendererAsync(new GreetingShapes("discovered"));
+
+        Assert.Equal("<span>static</span>", await renderer.RenderAsync(new Shape("StaticShape")));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => renderer.RenderAsync(new Shape("Greeting", "World")));
+    }
+
+    [Fact]
+    public async Task DiscoverAsync_ShapeTypeOfTheAttribute_IsUsedInsteadOfTheMethodName()
+    {
+        using var renderer = await CreateRendererAsync(new GreetingShapes("discovered"));
+
+        Assert.Equal("renamed", await renderer.RenderAsync(new Shape("Greeting__Renamed")));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => renderer.RenderAsync(new Shape(nameof(GreetingShapes.Renamed))));
+    }
+
+    [Fact]
+    public async Task DiscoverAsync_OtherSignature_ThrowsWithTheExpectedOne()
+    {
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => CreateRendererAsync(new InvalidShapes()));
+
+        Assert.Contains($"{typeof(InvalidShapes).FullName}.{nameof(InvalidShapes.Invalid)}", exception.Message);
+        Assert.Contains($"ValueTask {nameof(InvalidShapes.Invalid)}(ShapeRenderContext context)", exception.Message);
+    }
+
+    private static async Task<TestShapeRenderer> CreateRendererAsync(IShapeAttributeProvider provider, Action<IServiceCollection> configure = null)
+    {
+        var feature = Mock.Of<IFeatureInfo>();
+        var typeFeatureProvider = new Mock<ITypeFeatureProvider>();
+        typeFeatureProvider.Setup(x => x.GetFeaturesForDependency(It.IsAny<Type>())).Returns([feature]);
+
+        var builder = new ShapeTableBuilder(feature);
+        await new ShapeAttributeBindingStrategy(typeFeatureProvider.Object, [provider]).DiscoverAsync(builder);
+
+        var services = new ServiceCollection();
+        configure?.Invoke(services);
+
+        var renderer = new TestShapeRenderer { Services = services.BuildServiceProvider() };
+
+        foreach (var alteration in builder.BuildAlterations())
         {
-            ServiceProvider = serviceProvider,
-            Value = new Shape(),
-        });
+            var descriptor = new ShapeDescriptor { ShapeType = alteration.ShapeType };
+            alteration.Alter(descriptor);
 
-        Assert.Equal("<span>static</span>", ToHtmlString(result));
-        Assert.Equal(0, serviceProvider.ShapeProviderRequests);
-    }
-
-    private static string ToHtmlString(IHtmlContent content)
-    {
-        using var writer = new StringWriter();
-        content.WriteTo(writer, HtmlEncoder.Default);
-        return writer.ToString();
-    }
-
-    private sealed class StaticShapeProvider : IShapeAttributeProvider
-    {
-        [global::OrchardCore.DisplayManagement.Shape]
-        public static HtmlString StaticShape() => new HtmlString("<span>static</span>");
-    }
-
-    private sealed class ThrowingServiceProvider : IServiceProvider
-    {
-        public int ShapeProviderRequests { get; private set; }
-
-        public object GetService(Type serviceType)
-        {
-            if (serviceType == typeof(StaticShapeProvider))
+            foreach (var (name, binding) in descriptor.Bindings)
             {
-                ShapeProviderRequests++;
-                throw new InvalidOperationException("Static shape providers should not be resolved.");
+                renderer.AddTemplate(name, binding.RenderAsync, binding.BindingSource);
             }
-
-            return null;
         }
+
+        return renderer;
+    }
+
+    private sealed class GreetingShapes : IShapeAttributeProvider
+    {
+        private readonly string _greeting;
+
+        public GreetingShapes(string greeting)
+        {
+            _greeting = greeting;
+        }
+
+        [Shape]
+        public ValueTask Greeting(ShapeRenderContext context) => WriteAsync(context, $"{_greeting}: {context.GetModel<string>()}");
+
+        [Shape]
+        public static ValueTask StaticShape(ShapeRenderContext context) => WriteAsync(context, "<span>static</span>");
+
+        [Shape("Greeting__Renamed")]
+        public static ValueTask Renamed(ShapeRenderContext context) => WriteAsync(context, "renamed");
+
+        private static ValueTask WriteAsync(ShapeRenderContext context, string html)
+        {
+            context.Write(new HtmlString(html));
+
+            return ValueTask.CompletedTask;
+        }
+    }
+
+    private sealed class InvalidShapes : IShapeAttributeProvider
+    {
+        [Shape]
+        public static string Invalid(string name) => name;
     }
 }

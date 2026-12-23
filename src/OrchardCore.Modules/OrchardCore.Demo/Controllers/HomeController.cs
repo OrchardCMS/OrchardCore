@@ -24,7 +24,6 @@ public sealed class HomeController : Controller
     public HomeController(
         ITestDependency testDependency,
         IContentManager contentManager,
-        IShapeFactory shapeFactory,
         ISession session,
         ILogger<HomeController> logger,
         ITagCache tagCache,
@@ -33,13 +32,10 @@ public sealed class HomeController : Controller
         _session = session;
         _testDependency = testDependency;
         _contentManager = contentManager;
-        Shape = shapeFactory;
         _logger = logger;
         _tagCache = tagCache;
         _contentDisplay = contentDisplay;
     }
-
-    private dynamic Shape { get; set; }
 
     public ActionResult Index()
     {
@@ -107,7 +103,7 @@ public sealed class HomeController : Controller
             return NotFound();
         }
 
-        var shape = await Shape.Foo(Line: testPart.Line);
+        var shape = new Shape("Foo", testPart);
 
         return View(shape);
     }

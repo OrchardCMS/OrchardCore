@@ -12,34 +12,38 @@ public class ShapeCacheTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var expressions = new NamedExpressionList(arguments.Item2);
 
-            var metadata = shape.Metadata;
-
             if (expressions.HasNamed("cache_id"))
             {
-                metadata.Cache((await expressions["cache_id"].EvaluateAsync(context)).ToStringValue(context));
+                shape.Cache((await expressions["cache_id"].EvaluateAsync(context)).ToStringValue(context));
+            }
+
+            // The other arguments change the settings of a shape that is already cached.
+            if (shape.CacheContext is not { } cache)
+            {
+                return Completion.Normal;
             }
 
             if (expressions.HasNamed("cache_context"))
             {
                 var contexts = (await expressions["cache_context"].EvaluateAsync(context)).ToStringValue(context).Split(s_separators, StringSplitOptions.RemoveEmptyEntries);
-                metadata.Cache().AddContext(contexts);
+                cache.AddContext(contexts);
             }
 
             if (expressions.HasNamed("cache_tag"))
             {
                 var tags = (await expressions["cache_tag"].EvaluateAsync(context)).ToStringValue(context).Split(s_separators, StringSplitOptions.RemoveEmptyEntries);
-                metadata.Cache().AddTag(tags);
+                cache.AddTag(tags);
             }
 
             if (expressions.HasNamed("cache_fixed_duration"))
             {
                 if (TimeSpan.TryParse((await expressions["cache_fixed_duration"].EvaluateAsync(context)).ToStringValue(context), out var timespan))
                 {
-                    metadata.Cache().WithExpiryAfter(timespan);
+                    cache.WithExpiryAfter(timespan);
                 }
             }
 
@@ -47,7 +51,7 @@ public class ShapeCacheTag
             {
                 if (TimeSpan.TryParse((await expressions["cache_sliding_duration"].EvaluateAsync(context)).ToStringValue(context), out var timespan))
                 {
-                    metadata.Cache().WithExpirySliding(timespan);
+                    cache.WithExpirySliding(timespan);
                 }
             }
         }

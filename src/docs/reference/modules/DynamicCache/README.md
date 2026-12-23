@@ -25,8 +25,8 @@ Layout (not cached)
 
 When this page is rendered for the first time, all shapes will be evaluated. Any blocks of markup that have been identified as cacheable will be stored in the `IDynamicCache` service.
 
-On subsequent requests, if a cacheable section has already been cached (and the cache entry is still valid) then it won't be processed (`Processing` event in
-the `ShapeMetadata`). The markup will be retrieved from the cache and returned as part of the response.
+On subsequent requests, if a cacheable section has already been cached (and the cache entry is still valid) then it won't be processed: neither its template nor the
+[displaying handlers](../../../topics/display/shapes.md#use-hooks-carefully) of the shape run. The markup will be retrieved from the cache and returned as part of the response.
 
 ## Invalidating cached sections
 
@@ -104,7 +104,7 @@ Cached sections can be configured to encompass a shape, or they can be explicitl
 
 ### Caching a shape
 
-`ShapeMetadata.Cache(string cacheId)`
+`Shape.Cache(string cacheId)`
 
 When called on a shape instance, marks the shape as being cached. Returns a `CacheContext` object.
 
@@ -114,13 +114,12 @@ Example: `myShape.Cache("myshape")`
 
 | Method                            | Description                                                                    |
 |-----------------------------------|--------------------------------------------------------------------------------|
-| `WithDuration(Timespan)`          | Cache the shape for the specified amount of time.                              |
-| `WithSlidingExpiration(Timespan)` | Cache the shape for a specific amount of time with a sliding window.           |
+| `WithExpiryAfter(TimeSpan)`       | Caches the shape for the specified amount of time.                             |
+| `WithExpirySliding(TimeSpan)`     | Caches the shape for a specific amount of time with a sliding window.          |
+| `WithExpiryOn(DateTimeOffset)`    | Caches the shape until a date and time.                                        |
 | `AddContext(params string[])`     | Varies the cached content on the specified context values.                     |
 | `RemoveContext(string)`           | Removes the specified context.                                                 |
-| `AddDependency(params string[])`  | Defines the context values that will invalidate the cache entry.               |
-| `RemoveDependency(string)`        | Removes the specified dependency.                                              |
-| `AddTag(string)`                  | Adds a tag to the cache entry to that it can be invalidated by this tag value. |
+| `AddTag(params string[])`         | Adds tags to the cache entry, so that it can be invalidated by any of them.    |
 | `RemoveTag(string)`               | Removes the specified tag.                                                     |
 
 `ShapeResult.Cache(string cacheId, Action<CacheContext> cache = null)`
@@ -130,10 +129,7 @@ When called on a `ShapeResult` instance, sets the caching properties of the shap
 Example: A use case for this method would be in a [Notification Module](../Notifications/README.md), to cache unread user notifications. For more information, see the [NotificationNavbarDisplayDriver](
 https://github.com/OrchardCMS/OrchardCore/blob/bf11088ecc45210369ef75a596072661ab45ea0c/src/OrchardCore.Modules/OrchardCore.Notifications/Drivers/NotificationNavbarDisplayDriver.cs#L60-L80).
 
-!!! note
-    `AddDependency` differs from `AddContext` in that it doesn't store multiple values for each context,
-    but invalidates the cached shape content when the value of the context varies.
-    Internally they share the same implementation, as the physical cache key will contain the dependency context value.
+Load the data that only the template needs with `ShapeResult.Displaying()`, so that it isn't loaded when the shape is found in the cache.
 
 #### Shape Tag Helper Attributes
 
@@ -154,7 +150,7 @@ For example, to cache the menu shape in a liquid template, you would use this ma
 
 To cache a content item shape in a liquid template, you could use this markup:
 
-`{% contentitem alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu" %}`
+`{% contentitem handle: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu" %}`
 
 ### Liquid cache block
 

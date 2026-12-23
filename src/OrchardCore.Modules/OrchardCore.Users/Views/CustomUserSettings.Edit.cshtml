@@ -1,17 +1,17 @@
 <div class="edit-container">
     <div class="edit-body">
         <div class="edit-item-primary">
-            @if (Model.Content != null)
+            @if (HasZone("Content"))
             {
                 <div class="edit-item-content">
-                    @await DisplayAsync(Model.Content)
+                    @await DisplayZoneAsync("Content")
                 </div>
             }
         </div>
         <div class="edit-item-parts">
-            @if (Model.Parts != null)
+            @if (HasZone("Parts"))
             {
-                @await DisplayAsync(Model.Parts)
+                @await DisplayZoneAsync("Parts")
             }
         </div>
     </div>

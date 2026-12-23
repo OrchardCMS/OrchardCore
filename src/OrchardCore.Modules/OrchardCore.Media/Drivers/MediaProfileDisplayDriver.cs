@@ -16,9 +16,9 @@ internal sealed class MediaProfileDisplayDriver : DisplayDriver<MediaProfileView
         var shapePrefix = context.IsNew ? "MediaProfileCreate" : "MediaProfile";
 
         return Combine(
-            Initialize<MediaProfileViewModel>($"{shapePrefix}General_Edit", m => Populate(model, m))
+            View($"{shapePrefix}General_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<MediaProfileViewModel>($"{shapePrefix}ImageProcessing_Edit", m => Populate(model, m))
+            View($"{shapePrefix}ImageProcessing_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(MediaLocalizationSources.ImageProcessing, "20")));
     }
 
@@ -44,24 +44,5 @@ internal sealed class MediaProfileDisplayDriver : DisplayDriver<MediaProfileView
     protected override void BuildPrefix(MediaProfileViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(MediaProfileViewModel source, MediaProfileViewModel model)
-    {
-        model.Name = source.Name;
-        model.Hint = source.Hint;
-        model.SelectedWidth = source.SelectedWidth;
-        model.CustomWidth = source.CustomWidth;
-        model.SelectedHeight = source.SelectedHeight;
-        model.CustomHeight = source.CustomHeight;
-        model.SelectedMode = source.SelectedMode;
-        model.SelectedFormat = source.SelectedFormat;
-        model.Quality = source.Quality;
-        model.BackgroundColor = source.BackgroundColor;
-        model.AutoOrient = source.AutoOrient;
-        model.AvailableWidths = source.AvailableWidths;
-        model.AvailableHeights = source.AvailableHeights;
-        model.AvailableResizeModes = source.AvailableResizeModes;
-        model.AvailableFormats = source.AvailableFormats;
     }
 }

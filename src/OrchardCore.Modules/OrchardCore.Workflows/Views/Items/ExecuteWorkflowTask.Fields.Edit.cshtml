@@ -30,7 +30,7 @@
     var index = i;
     var input = Model.Inputs[index];
     var hint = string.IsNullOrEmpty(input.Description) ? T["The value of the {0} input ({1}).", input.Name, input.TypeName].Value : input.Description;
-    var inputEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Inputs[index].Value, editor =>
+    var inputEditor = Html.CreateWorkflowExpressionEditor(m => m.Inputs[index].Value, editor =>
     {
         editor.Label = input.Name;
         editor.Hint = hint;

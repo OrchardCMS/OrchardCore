@@ -7,34 +7,15 @@ namespace OrchardCore.DisplayManagement.Liquid.Filters;
 
 public class NewShapeFilter : ILiquidFilter
 {
-    private readonly IShapeFactory _shapeFactory;
-
-    public NewShapeFilter(IShapeFactory shapeFactory)
-    {
-        _shapeFactory = shapeFactory;
-    }
-
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext ctx)
     {
-        static async ValueTask<FluidValue> Awaited(ValueTask<IShape> task, TemplateOptions options)
-        {
-            return FluidValue.Create(await task, options);
-        }
-
-        var type = input.ToStringValue(ctx);
-        var properties = new Dictionary<string, object>(arguments.Count);
+        var shapeArguments = new ShapeArguments();
 
         foreach (var name in arguments.Names)
         {
-            properties.Add(name.ToPascalCaseUnderscore(), arguments[name].ToObjectValue(ctx));
+            shapeArguments[name.ToPascalCaseUnderscore()] = arguments[name].ToObjectValue(ctx);
         }
 
-        var task = _shapeFactory.CreateAsync(type, Arguments.From(properties));
-        if (!task.IsCompletedSuccessfully)
-        {
-            return Awaited(task, ctx.Options);
-        }
-
-        return ValueTask.FromResult<FluidValue>(FluidValue.Create(task.Result, ctx.Options));
+        return ValueTask.FromResult<FluidValue>(ObjectValue.Create(new Shape(input.ToStringValue(ctx), shapeArguments)));
     }
 }

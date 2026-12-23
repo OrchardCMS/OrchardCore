@@ -7,9 +7,12 @@ public class ClearWrappersTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
-        shape?.Metadata.Wrappers.Clear();
+        if (shape is not null)
+        {
+            shape.Wrappers = AlternateSet.Empty;
+        }
 
         output.SuppressOutput();
 

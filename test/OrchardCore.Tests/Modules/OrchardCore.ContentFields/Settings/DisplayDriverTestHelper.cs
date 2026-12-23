@@ -4,7 +4,6 @@ using OrchardCore.ContentTypes.Editors;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Localization;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.ContentFields.Settings;
@@ -25,22 +24,24 @@ public class DisplayDriverTestHelper
             .Build();
     }
 
-    public static Task<ShapeResult> GetShapeResultAsync(IContentPartFieldDefinitionDisplayDriver driver, IShapeFactory factory, ContentPartDefinition contentDefinition)
-        => GetShapeResultAsync(factory, contentDefinition, driver);
+    public static Task<ShapeResult> GetShapeResultAsync(IContentPartFieldDefinitionDisplayDriver driver, ContentPartDefinition contentDefinition)
+        => GetShapeResultAsync(contentDefinition, driver);
 
-    public static Task<ShapeResult> GetShapeResultAsync<TDriver>(IShapeFactory factory, ContentPartDefinition contentDefinition)
+    public static Task<ShapeResult> GetShapeResultAsync<TDriver>(ContentPartDefinition contentDefinition)
         where TDriver : IContentPartFieldDefinitionDisplayDriver
-        => GetShapeResultAsync(factory, contentDefinition, ActivatorUtilities.CreateInstance<TDriver>(_services));
+        => GetShapeResultAsync(contentDefinition, ActivatorUtilities.CreateInstance<TDriver>(_services));
 
-    public static async Task<ShapeResult> GetShapeResultAsync(IShapeFactory factory, ContentPartDefinition contentDefinition, IContentPartFieldDefinitionDisplayDriver driver)
+    public static async Task<ShapeResult> GetShapeResultAsync(ContentPartDefinition contentDefinition, IContentPartFieldDefinitionDisplayDriver driver)
     {
         var partFieldDefinition = contentDefinition.Fields.First();
 
-        var partFieldDefinitionShape = await factory.CreateAsync("ContentPartFieldDefinition_Edit", () =>
-            ValueTask.FromResult<IShape>(new ZoneHolding(() => factory.CreateAsync("ContentZone"))));
-        partFieldDefinitionShape.Properties["ContentField"] = partFieldDefinition;
-
-        var editorContext = new BuildEditorContext(partFieldDefinitionShape, "", false, "", factory, null, null);
+        var editorContext = new BuildEditorContext(
+            new Shape("ContentPartFieldDefinition_Edit", partFieldDefinition),
+            groupId: "",
+            isNew: false,
+            htmlFieldPrefix: "",
+            layout: null,
+            updater: null);
 
         var result = await driver.BuildEditorAsync(partFieldDefinition, editorContext);
         await result.ApplyAsync(editorContext);

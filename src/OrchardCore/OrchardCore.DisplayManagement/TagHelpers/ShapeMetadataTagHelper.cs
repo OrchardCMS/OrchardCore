@@ -9,11 +9,11 @@ public class ShapeMetadataTagHelper : TagHelper
 
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
         if (shape != null && output.Attributes.ContainsName("display-type"))
         {
-            shape.Metadata.DisplayType = Convert.ToString(output.Attributes["display-type"].Value);
+            shape.DisplayType = Convert.ToString(output.Attributes["display-type"].Value);
         }
 
         await output.GetChildContentAsync();

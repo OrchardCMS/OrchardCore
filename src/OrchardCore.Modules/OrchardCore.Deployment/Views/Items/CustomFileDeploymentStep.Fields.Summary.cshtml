@@ -1,8 +1,8 @@
-@model ShapeViewModel<CustomFileDeploymentStep>
+@model CustomFileDeploymentStep
 
 @{
-    string fileName = Model.Value.FileName;
-    string fileContent = Model.Value.FileContent;
+    string fileName = Model.FileName;
+    string fileContent = Model.FileContent;
 }
 
 <h5>@T["Custom file"]</h5>

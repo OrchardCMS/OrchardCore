@@ -1,11 +1,11 @@
-@model ShapeViewModel<ContentItemDeploymentStep>
+@model ContentItemDeploymentStep
 @inject OrchardCore.ContentManagement.IContentManager ContentManager
 
 @{
     ContentItem contentItem = null;
-    if (!string.IsNullOrEmpty(Model.Value.ContentItemId))
+    if (!string.IsNullOrEmpty(Model.ContentItemId))
     {
-        contentItem = await ContentManager.GetAsync(Model.Value.ContentItemId);
+        contentItem = await ContentManager.GetAsync(Model.ContentItemId);
     }
 }
 

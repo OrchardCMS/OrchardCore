@@ -1,25 +1,25 @@
 @using OrchardCore
 @using OrchardCore.BackgroundTasks.ViewModels
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Modules
+@using OrchardCore.DisplayManagement.ViewModels
 
 @inject IClock Clock
 
-@model ShapeViewModel<BackgroundTaskEntry>
+@model BackgroundTaskEntry
 
 @{
-    var state = Model.Value.State;
+    var state = Model.State;
 
     // Whether the task is enabled comes from its settings, which the background service only picks up on its next polling.
-    var nextStartTime = Model.Value.Enable ? state?.NextStartTime : null;
+    var nextStartTime = Model.Enable ? state?.NextStartTime : null;
 
     // In the grid, the header of the column already names the value.
-    var showLabel = Model.Metadata.DisplayType != OrchardCoreConstants.DisplayType.SummaryAdminGrid;
+    var showLabel = Shape.DisplayType != OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 }
 
 @if (state is not null)
 {
-    <span class="badge ta-badge fw-normal" data-next-run title="@(nextStartTime is null ? null : await DisplayAsync(await New.DateTime(Utc: nextStartTime.Value, Format: "G")))">
+    <span class="badge ta-badge fw-normal" data-next-run title="@(nextStartTime is null ? null : await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = nextStartTime.Value, Format = "G" })))">
         <i class="fa-regular fa-clock text-secondary" aria-hidden="true"></i>
         @if (showLabel)
         {
@@ -32,9 +32,9 @@
         }
         else if (nextStartTime is not null)
         {
-            @await DisplayAsync(await New.TimeSpan(Utc: nextStartTime.Value))
+            @await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = nextStartTime.Value }))
         }
-        else if (Model.Value.Enable)
+        else if (Model.Enable)
         {
             @T["never"]
         }

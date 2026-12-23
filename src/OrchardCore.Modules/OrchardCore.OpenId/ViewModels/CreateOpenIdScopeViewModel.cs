@@ -20,5 +20,5 @@ public class CreateOpenIdScopeViewModel
     /// Gets or sets the editor of a new scope, built by the display drivers of <see cref="CreateOpenIdScopeViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

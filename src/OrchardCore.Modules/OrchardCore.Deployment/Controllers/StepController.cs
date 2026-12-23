@@ -73,8 +73,6 @@ public sealed class StepController : Controller
             Editor = await _displayManager.BuildEditorAsync(step, updater: _updateModelAccessor.ModelUpdater, isNew: true, string.Empty, string.Empty),
         };
 
-        model.Editor.DeploymentStep = step;
-
         return View(model);
     }
 
@@ -101,7 +99,6 @@ public sealed class StepController : Controller
         }
 
         var editor = await _displayManager.UpdateEditorAsync(step, updater: _updateModelAccessor.ModelUpdater, isNew: true, string.Empty, string.Empty);
-        editor.Properties["DeploymentStep"] = step;
 
         if (ModelState.IsValid)
         {
@@ -150,8 +147,6 @@ public sealed class StepController : Controller
             Editor = await _displayManager.BuildEditorAsync(step, updater: _updateModelAccessor.ModelUpdater, isNew: false, "", ""),
         };
 
-        model.Editor.DeploymentStep = step;
-
         return View(model);
     }
 
@@ -190,8 +185,6 @@ public sealed class StepController : Controller
         await _notifier.ErrorAsync(H["The deployment plan step has validation errors."]);
         model.DeploymentStep = step;
         model.Editor = editor;
-        model.Editor.DeploymentStep = step;
-
         // If we got this far, something failed, redisplay form
         return View(model);
     }

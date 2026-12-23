@@ -9,7 +9,7 @@
 @using YesSql
 
 
-@await Html.PartialAsync("Header", Model)
+@await Html.PartialAsync("Header", Model.Title)
 
 <h2>Hello from @ViewContext.RouteData.Values["page"]</h2>
 

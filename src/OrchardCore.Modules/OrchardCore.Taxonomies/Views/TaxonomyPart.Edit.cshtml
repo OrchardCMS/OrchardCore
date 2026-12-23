@@ -59,9 +59,7 @@
             @foreach (var menuItem in taxonomyItems)
             {
                 var termShape = await ContentItemDisplayManager.BuildDisplayAsync(menuItem, updater, "TermAdmin");
-                termShape.Properties["TaxonomyPart"] = Model.TaxonomyPart;
-                termShape.Properties["Index"] = index++;
-                termShape.Properties["Depth"] = 0;
+                termShape.Model = new TermAdminViewModel(menuItem) { TaxonomyPart = Model.TaxonomyPart, Index = $"{index++}" };
                 @await DisplayAsync(termShape)
             }
         </ol>

@@ -1,8 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Workflows.ViewModels
+@using OrchardCore.DisplayManagement.ViewModels
 
-@model ShapeViewModel<WorkflowEntry>
+@model WorkflowEntry
 
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Created"]">
-    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.TimeSpan(Utc: Model.Value.Workflow.CreatedUtc))
+    <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.Workflow.CreatedUtc }))
 </span>

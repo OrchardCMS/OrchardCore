@@ -11,7 +11,7 @@ public class AdminIndexViewModel
     public ContentOptions Options { get; set; } = new ContentOptions();
 
     [BindNever]
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 }
 
 public class ContentOptions

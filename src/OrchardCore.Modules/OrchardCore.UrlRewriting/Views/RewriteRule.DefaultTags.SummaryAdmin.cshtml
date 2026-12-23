@@ -1,8 +1,7 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.UrlRewriting.Models
 
-@model ShapeViewModel<RewriteRule>
+@model RewriteRule
 
 <span class="badge ta-badge bg-warning-subtle fw-normal" data-bs-toggle="tooltip" title="@T["Source"]">
-    <i class="text-secondary me-1" aria-hidden="true"></i>@Model.Value.Source
+    <i class="text-secondary me-1" aria-hidden="true"></i>@Model.Source
 </span>

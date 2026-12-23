@@ -23,7 +23,7 @@ public class TwoFactorAuthenticationViewModel
     public bool CanDisableTwoFactor { get; set; }
 
     [BindNever]
-    public IList<IShape> AuthenticationMethods { get; } = [];
+    public IList<Shape> AuthenticationMethods { get; } = [];
 
     [BindNever]
     public IUser User { get; set; }

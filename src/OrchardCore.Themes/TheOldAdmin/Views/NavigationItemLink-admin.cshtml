@@ -1,34 +1,13 @@
-@using OrchardCore.DisplayManagement
+@model NavigationItemViewModel
 @using OrchardCore.Localization
 @using OrchardCore.Navigation
 @{
-    // The shape is used through its static type, as it is rendered for each menu item, falling back to
-    // dynamic accesses for shapes that are not navigation items.
-    var shape = (IShape)Model;
-    var navigationItem = shape as NavigationItemViewModel;
-
-    // Morphing the shape to keep Model untouched.
-    shape.Metadata.Alternates.Clear();
-    shape.Metadata.Type = "NavigationItemText";
-
-    if (shape.Id != null)
-    {
-        shape.Metadata.Alternates.Add("NavigationItemText_Id__" + shape.Id);
-    }
-
-    var level = navigationItem?.Level ?? (int)Model.Level;
-    var hasItems = navigationItem?.HasItems ?? (bool)Model.HasItems;
-    var href = navigationItem is not null ? navigationItem.Href : Model.Href?.ToString();
-
     // When an item has children but no page of its own, the whole row toggles those children.
-    var isToggleOnlyItem = hasItems && (string.IsNullOrEmpty(href) || href == "#");
+    var isToggleOnlyItem = Shape.HasItems && (string.IsNullOrEmpty(Model.Href) || Model.Href == "#");
 
-    var hash = navigationItem is not null ? navigationItem.Hash : (string)Model.Hash;
-    var target = navigationItem is not null ? navigationItem.Target : (string)Model.Target;
-
-    TagBuilder tag = Tag(shape, isToggleOnlyItem ? "button" : "a");
+    var tag = Tag(Shape, isToggleOnlyItem ? "button" : "a");
     tag.Attributes["id"] = null;
-    tag.Attributes["data-admin-hash"] = hash;
+    tag.Attributes["data-admin-hash"] = Model.Hash;
 
     if (isToggleOnlyItem)
     {
@@ -36,18 +15,18 @@
     }
     else
     {
-        tag.Attributes["href"] = navigationItem is not null ? navigationItem.Href : (string)Model.Href;
+        tag.Attributes["href"] = Model.Href;
     }
 
-    if (!string.IsNullOrEmpty(target))
+    if (!string.IsNullOrEmpty(Model.Target))
     {
-        tag.Attributes["target"] = target;
+        tag.Attributes["target"] = Model.Target;
     }
 
-    // Extract classes that are not icons from 'Model.Classes'.
+    // Extract classes that are not icons from 'Shape.Classes'.
     string notIconClasses = null;
 
-    foreach (var className in shape.Classes)
+    foreach (var className in Shape.Classes)
     {
         if (!className.StartsWith(NavigationConstants.CssClassPrefix, StringComparison.OrdinalIgnoreCase))
         {
@@ -68,14 +47,14 @@
 
     tag.AddCssClass("item-label");
 
-    if (level == 1 && hasItems)
+    if (Model.Level == 1 && Shape.HasItems)
     {
         tag.AddCssClass("nav-group-label");
     }
 
     if (isToggleOnlyItem)
     {
-        var targetId = "m" + hash;
+        var targetId = "m" + Model.Hash;
 
         tag.Attributes["data-bs-toggle"] = "collapse";
         tag.Attributes["data-bs-target"] = "#" + targetId;
@@ -84,15 +63,12 @@
         // Nothing is expanded when the menu is rendered, the script restores what the
         // user last left open.
         tag.Attributes["aria-expanded"] = "false";
-        tag.TagRenderMode = TagRenderMode.Normal;
-    }
-
-    tag.InnerHtml.AppendHtml(await DisplayAsync(shape));
-
-    if (isToggleOnlyItem)
-    {
-        tag.InnerHtml.AppendHtml(Html.Raw("<span class=\"collapse-icon\"><i class=\"fa-solid fa-chevron-" + (Orchard.CultureDir() == LanguageDirection.LTR ? "right" : "left") + " chevron\" aria-hidden=\"true\"></i></span>"));
     }
 }
 
-@tag
+@tag.RenderStartTag()@await DisplayAsAsync(Shape, "NavigationItemText")
+@if (isToggleOnlyItem)
+{
+    <span class="collapse-icon"><i class="fa-solid fa-chevron-@(Orchard.CultureDir() == LanguageDirection.LTR ? "right" : "left") chevron" aria-hidden="true"></i></span>
+}
+@tag.RenderEndTag()

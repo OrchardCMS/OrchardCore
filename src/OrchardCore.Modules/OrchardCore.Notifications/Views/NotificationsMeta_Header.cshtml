@@ -1,5 +1,6 @@
 @model NotificationViewModel
 
 @using System.Globalization
+@using OrchardCore.DisplayManagement.ViewModels
 
-<time class="notification-meta-item" datetime="@Model.Notification.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture)" title="@await DisplayAsync(await New.DateTime(Utc: Model.Notification.CreatedUtc, Format: "g"))">@await DisplayAsync(await New.Timespan(Utc: Model.Notification.CreatedUtc))</time>
+<time class="notification-meta-item" datetime="@Model.Notification.CreatedUtc.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture)" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.Notification.CreatedUtc, Format = "g" }))">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.Notification.CreatedUtc }))</time>

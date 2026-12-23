@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.AzureAI.Deployment
 
-@model ShapeViewModel<AzureAISearchIndexResetDeploymentStep>
+@model AzureAISearchIndexResetDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indices = Model.Value.Indices;
+    var includeAll = Model.IncludeAll;
+    var indices = Model.Indices;
 }
 
 <h5>@T["Reset Azure AI Search indices"]</h5>

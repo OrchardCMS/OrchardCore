@@ -1,5 +1,6 @@
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Lists.Models;
 
@@ -9,10 +10,7 @@ public sealed class ListPartFeedDisplayDriver : ContentPartDisplayDriver<ListPar
 {
     public override IDisplayResult Display(ListPart listPart, BuildPartDisplayContext context)
     {
-        return Dynamic("ListPartFeed", static (shape, listPart) =>
-        {
-            shape.ContentItem = listPart.ContentItem;
-        }, listPart)
+        return View("ListPartFeed", new ContentItemViewModel(listPart.ContentItem))
         .Location(OrchardCoreConstants.DisplayType.Detail, "Content");
     }
 

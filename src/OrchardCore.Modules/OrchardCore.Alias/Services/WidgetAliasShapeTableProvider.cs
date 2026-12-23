@@ -1,6 +1,6 @@
 using OrchardCore.Alias.Models;
 using OrchardCore.ContentManagement;
-using OrchardCore.DisplayManagement;
+using OrchardCore.ContentManagement.Display;
 using OrchardCore.DisplayManagement.Descriptors;
 
 namespace OrchardCore.Alias.Services;
@@ -10,21 +10,13 @@ public sealed class WidgetAliasShapeTableProvider : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Widget")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var shape = displaying.Shape;
-                var contentItem = shape.GetProperty<ContentItem>("ContentItem");
+                var shape = context.Shape;
 
-                if (contentItem is not null && contentItem.TryGet<AliasPart>(out var aliasPart))
+                if (shape.GetContentItem()?.TryGet<AliasPart>(out var aliasPart) == true)
                 {
-                    var displayType = displaying.Shape.Metadata.DisplayType;
-
-                    // Get cached alternates and add them efficiently
-                    var cachedAlternates = WidgetAliasAlternatesFactory.GetAlternates(
-                        aliasPart.Alias,
-                        displayType);
-
-                    displaying.Shape.Metadata.Alternates.AddRange(cachedAlternates);
+                    shape.AddAlternates(WidgetAliasAlternatesFactory.GetAlternates(aliasPart.Alias, shape.DisplayType));
                 }
             });
 

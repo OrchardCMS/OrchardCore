@@ -1,5 +1,5 @@
 using OrchardCore.ContentManagement;
-using OrchardCore.DisplayManagement;
+using OrchardCore.ContentManagement.Display;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Utilities;
 using OrchardCore.Forms.Models;
@@ -13,11 +13,11 @@ public class FormShapeTableProvider : IShapeTableProvider
         builder.Describe("Widget__Form")
             .OnDisplaying(context =>
             {
-                if (context.Shape.TryGetProperty<ContentItem>("ContentItem", out var contentItem)
+                if (context.Shape.GetContentItem() is { } contentItem
                     && contentItem.TryGet<FormElementPart>(out var elementPart)
                     && !string.IsNullOrEmpty(elementPart.Id))
                 {
-                    context.Shape.Metadata.Alternates.Add($"Widget__{contentItem.ContentType}_{elementPart.Id.EncodeAlternateElement()}");
+                    context.Shape.AddAlternate($"Widget__{contentItem.ContentType}_{elementPart.Id.EncodeAlternateElement()}");
                 }
             });
 

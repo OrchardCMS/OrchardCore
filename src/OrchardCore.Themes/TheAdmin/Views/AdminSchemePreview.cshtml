@@ -1,15 +1,13 @@
+@model string
 @*
     The preview of a scheme of TheAdmin in its editor: a small admin page, in the light and the dark mode. It carries the
-    scheme attribute set to the preview's id, whose rules the editor (admin-scheme-editor.js) fetches as the fields change.
+    scheme attribute set to the preview's id, the model of the shape, whose rules the editor (admin-scheme-editor.js)
+    fetches as the fields change.
 *@
-@{
-    string schemeId = Model.SchemeId;
-}
-
 <div class="ta-scheme-previews">
     @foreach (var mode in new[] { "light", "dark" })
     {
-        <div class="ta-scheme-preview" data-ta-scheme="@schemeId" data-bs-theme="@mode" role="img" aria-label="@(mode == "light" ? T["Preview in light mode"] : T["Preview in dark mode"])">
+        <div class="ta-scheme-preview" data-ta-scheme="@Model" data-bs-theme="@mode" role="img" aria-label="@(mode == "light" ? T["Preview in light mode"] : T["Preview in dark mode"])">
             <div class="ta-scheme-preview-menu">
                 <div class="ta-scheme-preview-brand">@T["Site"]</div>
                 <div>@T["Content"]</div>

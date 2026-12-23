@@ -11,7 +11,7 @@ public class LayersIndexViewModel
     public string[] Zones { get; set; }
 
     [BindNever]
-    public Dictionary<string, List<dynamic>> Widgets { get; set; } = [];
+    public Dictionary<string, List<Shape>> Widgets { get; set; } = [];
 
     [BindNever]
     public List<Layer> Layers { get; set; }

@@ -8,10 +8,7 @@
     <ul class="dropdown-menu dropdown-menu-end">
         @{
             var bulkActions = await ContentOptionsDisplayManager.BuildDisplayAsync(Model, null, "BulkActions");
-            if (bulkActions.TryGetProperty<IShape>("Content", out var content))
-            {
-                @await DisplayAsync(content)
-            }
+            @await DisplayAsync(bulkActions.GetZone("Content"))
         }
     </ul>
 </div>

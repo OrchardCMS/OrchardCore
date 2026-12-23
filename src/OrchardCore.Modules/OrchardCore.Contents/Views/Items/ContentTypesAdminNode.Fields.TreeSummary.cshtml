@@ -1,4 +1,4 @@
-@model ShapeViewModel<ContentTypesAdminNode>
+@model ContentTypesAdminNode
 @using OrchardCore.ContentTypes
 @using OrchardCore.Localization.Data
 
@@ -8,12 +8,12 @@
 @{
     var contentTypes = await ContentDefinitionManager.ListTypeDefinitionsAsync();
 
-    var selectedContentTypes = contentTypes.Where(Model.Value.IncludesContentType);
+    var selectedContentTypes = contentTypes.Where(Model.IncludesContentType);
 }
 
-<div class="@(Model.Value.Enabled ? "" : "disabled")">
+<div class="@(Model.Enabled ? "" : "disabled")">
 
-    @if (Model.Value.ShowAll)
+    @if (Model.ShowAll)
     {
         <span class="badge text-bg-success">@T["Show all content types"]</span>
     }

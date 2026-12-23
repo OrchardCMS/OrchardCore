@@ -18,7 +18,7 @@ internal sealed class AddReusablePartDisplayDriver : DisplayDriver<AddReusablePa
             return null;
         }
 
-        return Initialize<AddReusablePartViewModel>("AddReusablePartGeneral_Edit", m => Populate(model, m))
+        return View("AddReusablePartGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -33,15 +33,5 @@ internal sealed class AddReusablePartDisplayDriver : DisplayDriver<AddReusablePa
     protected override void BuildPrefix(AddReusablePartViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(AddReusablePartViewModel source, AddReusablePartViewModel model)
-    {
-        model.Type = source.Type;
-        model.DisplayName = source.DisplayName;
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.PartSelections = source.PartSelections;
-        model.SelectedPartName = source.SelectedPartName;
     }
 }

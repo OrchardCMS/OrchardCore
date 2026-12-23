@@ -1,7 +1,6 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Sitemaps.ViewModels
 
-@model ShapeViewModel<SitemapIndexListEntry>
+@model SitemapIndexListEntry
 
 @* Plain link, like the title of a content item in the Manage Content list. *@
-<a class="@(Model.Value.Enabled ? string.Empty : "text-muted")" asp-action="Edit" asp-controller="SitemapIndex" asp-route-sitemapId="@Model.Value.SitemapId">@Model.Value.Name</a>
+<a class="@(Model.Enabled ? string.Empty : "text-muted")" asp-action="Edit" asp-controller="SitemapIndex" asp-route-sitemapId="@Model.SitemapId">@Model.Name</a>

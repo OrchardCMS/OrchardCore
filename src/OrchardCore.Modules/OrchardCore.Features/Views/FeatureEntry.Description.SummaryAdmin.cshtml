@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Features.Models
 
-@model ShapeViewModel<FeatureEntry>
+@model FeatureEntry
 
-@if (!string.IsNullOrEmpty(Model.Value.Feature.Descriptor.Description))
+@if (!string.IsNullOrEmpty(Model.Feature.Descriptor.Description))
 {
-    <div class="admin-list-secondary text-break">@Model.Value.Feature.Descriptor.Description</div>
+    <div class="admin-list-secondary text-break">@Model.Feature.Descriptor.Description</div>
 }

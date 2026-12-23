@@ -10,7 +10,6 @@ using OrchardCore.Admin;
 using OrchardCore.BackgroundTasks.Services;
 using OrchardCore.BackgroundTasks.ViewModels;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
@@ -43,7 +42,6 @@ public sealed class BackgroundTaskController : Controller
     private readonly ShellSettings _shellSettings;
     private readonly PagerOptions _pagerOptions;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<BackgroundTaskViewModel> _backgroundTaskDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
@@ -57,7 +55,6 @@ public sealed class BackgroundTaskController : Controller
         IEnumerable<IBackgroundTaskMonitor> backgroundTaskMonitors,
         ShellSettings shellSettings,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IDisplayManager<BackgroundTaskViewModel> backgroundTaskDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         IHtmlLocalizer<BackgroundTaskController> htmlLocalizer,
@@ -75,7 +72,6 @@ public sealed class BackgroundTaskController : Controller
         _shellSettings = shellSettings;
         _pagerOptions = pagerOptions.Value;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _backgroundTaskDisplayManager = backgroundTaskDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
@@ -178,7 +174,7 @@ public sealed class BackgroundTaskController : Controller
         }
 
         var pager = new Pager(pagerParameters, _pagerOptions);
-        var pagerShape = await _shapeFactory.PagerAsync(pager, taskItems.Count, routeData);
+        var pagerShape = pager.CreateShape(taskItems.Count, routeData);
 
         var model = new BackgroundTaskIndexViewModel
         {
@@ -189,10 +185,7 @@ public sealed class BackgroundTaskController : Controller
         };
 
         // The status filter renders at the end of the toolbar, next to the bulk actions.
-        var filters = await _shapeFactory.CreateAsync("BackgroundTasksFilters", Arguments.From(new
-        {
-            Options = options,
-        }));
+        var filters = new Shape("BackgroundTasksFilters", options);
 
         // The AdminList shape renders the tasks with the configured layout (List, Grid, ...).
         model.List = new AdminListContext<BackgroundTaskEntry>

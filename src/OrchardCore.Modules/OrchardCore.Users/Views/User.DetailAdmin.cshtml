@@ -9,19 +9,19 @@
 
 <article>
     <header>
-        @await DisplayAsync(Model.Header)
-        @if (Model.Meta != null)
+        @await DisplayZoneAsync("Header")
+        @if (HasZone("Meta"))
         {
             <div class="metadata">
-                @await DisplayAsync(Model.Meta)
+                @await DisplayZoneAsync("Meta")
             </div>
         }
     </header>
-    @await DisplayAsync(Model.Content)
-    @if (Model.Footer != null)
+    @await DisplayZoneAsync("Content")
+    @if (HasZone("Footer"))
     {
         <footer>
-            @await DisplayAsync(Model.Footer)
+            @await DisplayZoneAsync("Footer")
         </footer>
     }
 </article>

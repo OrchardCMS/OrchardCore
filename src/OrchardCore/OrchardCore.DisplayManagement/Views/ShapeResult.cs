@@ -1,19 +1,19 @@
 using Microsoft.Extensions.Primitives;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Cache;
 
 namespace OrchardCore.DisplayManagement.Views;
 
 #nullable enable
 
+/// <summary>
+/// A shape added by a driver, which is only created when its placement doesn't hide it.
+/// </summary>
 public class ShapeResult : IDisplayResult
 {
-    private readonly string _shapeType;
-    private readonly Func<IBuildShapeContext, ValueTask<IShape>>? _shapeBuilder;
-    private readonly Func<IShape, ValueTask>? _initializingAsync;
+    private protected readonly string ShapeType;
+    private readonly Func<IBuildShapeContext, ValueTask<Shape?>>? _shapeBuilder;
 
     private PlacementInfo? _defaultLocation;
     private string? _name;
@@ -28,8 +28,8 @@ public class ShapeResult : IDisplayResult
     private PlacementInfo? _secondLocation;
 
     private Action<CacheContext>? _cache;
-    private Action<ShapeDisplayContext>? _displaying;
-    private Func<IShape, Task>? _processingAsync;
+    private AlternateSet? _alternates;
+    private List<Func<Shape, ValueTask>>? _displaying;
     private Func<object?, object?, Task<bool>>? _renderPredicateInvoker;
     private object? _renderPredicateDelegate;
     private object? _renderPredicateState;
@@ -37,56 +37,35 @@ public class ShapeResult : IDisplayResult
     /// <summary>
     /// Creates a new instance of <see cref="ShapeResult"/>.
     /// </summary>
-    /// <param name="shapeType">The Shape type used for the created Shape.</param>
-    /// <param name="shapeBuilder">A delegate that creates the shape instance.</param>
-    public ShapeResult(string shapeType, Func<IBuildShapeContext, ValueTask<IShape>> shapeBuilder)
-        : this(shapeType, shapeBuilder, null)
+    /// <param name="shapeType">The type of the shape, which is used to find its placement before it is created.</param>
+    /// <param name="shapeBuilder">
+    /// Creates the shape, or returns <see langword="null"/> to not display anything.
+    /// </param>
+    public ShapeResult(string shapeType, Func<IBuildShapeContext, ValueTask<Shape?>> shapeBuilder)
+        : this(shapeType)
     {
-    }
+        ArgumentNullException.ThrowIfNull(shapeBuilder);
 
-    /// <summary>
-    /// Creates a new instance of <see cref="ShapeResult"/>.
-    /// </summary>
-    /// <param name="shapeType">The Shape type used for the created Shape.</param>
-    /// <param name="shapeBuilder">A delegate that creates the shape instance.</param>
-    /// <param name="initializing">A delegate that is executed after the shape is created.</param>
-    public ShapeResult(string shapeType, Func<IBuildShapeContext, ValueTask<IShape>> shapeBuilder, Func<IShape, ValueTask>? initializing)
-    {
-        // The shape type is necessary before the shape is created as it will drive the placement
-        // resolution which itself can prevent the shape from being created.
-        _shapeType = shapeType;
         _shapeBuilder = shapeBuilder;
-        _initializingAsync = initializing;
     }
 
-    /// <summary>
-    /// Creates a new instance of <see cref="ShapeResult"/> for use by derived classes.
-    /// Derived classes must override <see cref="BuildShapeAsync"/> to provide a shape builder.
-    /// </summary>
-    protected ShapeResult(string shapeType)
+    private protected ShapeResult(string shapeType)
     {
-        _shapeType = shapeType;
+        ArgumentException.ThrowIfNullOrEmpty(shapeType);
+
+        ShapeType = shapeType;
     }
 
     /// <summary>
-    /// Creates a new <see cref="ShapeResult"/> with typed builder state to avoid boxing.
+    /// Creates a new <see cref="ShapeResult"/> with a delegate and the provided state, which avoids a closure.
     /// </summary>
-    public static ShapeResult Create<TBuilderState>(
-        string shapeType,
-        Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> builder,
-        TBuilderState builderState)
-        => new TypedShapeResult<TBuilderState>(shapeType, builder, builderState);
-
-    /// <summary>
-    /// Creates a new <see cref="ShapeResult"/> with typed builder and initializer state to avoid boxing.
-    /// </summary>
-    public static ShapeResult Create<TBuilderState, TInitState>(
-        string shapeType,
-        Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> builder,
-        TBuilderState builderState,
-        Func<IShape, TInitState, ValueTask>? initializer,
-        TInitState initState)
-        => new TypedShapeResult<TBuilderState, TInitState>(shapeType, builder, builderState, initializer, initState);
+    /// <param name="shapeType">The type of the shape, which is used to find its placement before it is created.</param>
+    /// <param name="shapeBuilder">
+    /// Creates the shape from its type and the state, or returns <see langword="null"/> to not display anything.
+    /// </param>
+    /// <param name="state">The state given to the delegate.</param>
+    public static ShapeResult Create<TState>(string shapeType, Func<string, TState, ValueTask<Shape?>> shapeBuilder, TState state)
+        => new ShapeResult<TState>(shapeType, shapeBuilder, state);
 
     public Task ApplyAsync(BuildDisplayContext context)
     {
@@ -198,36 +177,55 @@ public class ShapeResult : IDisplayResult
     }
 
     /// <summary>
-    /// Sets the delegate to be executed when the shape is being displayed.
+    /// Adds alternates to the shape, with a higher priority than the ones of its placement.
     /// </summary>
-    public ShapeResult Displaying(Action<ShapeDisplayContext> displaying)
+    public ShapeResult Alternates(AlternateSet alternates)
+    {
+        ArgumentNullException.ThrowIfNull(alternates);
+
+        _alternates = _alternates is null ? alternates : _alternates.AddRange(alternates);
+
+        return this;
+    }
+
+    /// <summary>
+    /// Adds a delegate that is executed when the shape is about to be rendered, before its template is selected, for
+    /// instance to add alternates. It isn't executed when the rendered shape is found in the cache.
+    /// </summary>
+    public ShapeResult Displaying(Action<Shape> displaying)
     {
         ArgumentNullException.ThrowIfNull(displaying);
 
-        _displaying = displaying;
+        return Displaying(shape =>
+        {
+            displaying(shape);
+
+            return ValueTask.CompletedTask;
+        });
+    }
+
+    /// <summary>
+    /// Adds an asynchronous delegate that is executed when the shape is about to be rendered, before its template is
+    /// selected. It isn't executed when the rendered shape is found in the cache.
+    /// </summary>
+    public ShapeResult Displaying(Func<Shape, ValueTask> displaying)
+    {
+        ArgumentNullException.ThrowIfNull(displaying);
+
+        (_displaying ??= []).Add(displaying);
+
         return this;
     }
 
     /// <summary>
-    /// Sets the delegate to be executed when the shape is rendered (not cached).
+    /// Adds an asynchronous delegate that completes the model of the shape when it is about to be rendered, for
+    /// instance to load data that isn't needed when the rendered shape is found in the cache.
     /// </summary>
-    public ShapeResult Processing(Func<IShape, Task> processing)
+    public ShapeResult Displaying<TModel>(Func<TModel, ValueTask> displaying)
     {
-        ArgumentNullException.ThrowIfNull(processing);
+        ArgumentNullException.ThrowIfNull(displaying);
 
-        _processingAsync = processing;
-        return this;
-    }
-
-    /// <summary>
-    /// Sets the delegate to be executed when the shape is rendered (not cached).
-    /// </summary>
-    public ShapeResult Processing<T>(Func<T, Task> processing)
-    {
-        ArgumentNullException.ThrowIfNull(processing);
-
-        _processingAsync = (shape) => processing((T)shape);
-        return this;
+        return Displaying(shape => displaying(shape.GetModel<TModel>()));
     }
 
     /// <summary>
@@ -331,19 +329,12 @@ public class ShapeResult : IDisplayResult
         return this;
     }
 
-    public IShape? Shape { get; private set; }
-
     /// <summary>
-    /// Builds the shape asynchronously. Override in derived classes to provide a typed shape builder.
+    /// The shape, once it is created.
     /// </summary>
-    protected virtual ValueTask<IShape> BuildShapeAsync(IBuildShapeContext ctx)
-        => _shapeBuilder!(ctx);
+    public Shape? Shape { get; private set; }
 
-    /// <summary>
-    /// Initializes the shape after it has been built. Override in derived classes to provide typed initialization.
-    /// </summary>
-    protected virtual ValueTask InitializeShapeAsync(IShape shape)
-        => _initializingAsync?.Invoke(shape) ?? ValueTask.CompletedTask;
+    private protected virtual ValueTask<Shape?> BuildShapeAsync(IBuildShapeContext context) => _shapeBuilder!(context);
 
     private Task ApplyImplementationAsync(BuildShapeContext context, string displayType)
     {
@@ -354,7 +345,7 @@ public class ShapeResult : IDisplayResult
         }
 
         // Look into specific implementations of placements (like placement.json files and IShapePlacementProviders).
-        var placement = context.FindPlacement(_shapeType, _differentiator, displayType, context);
+        var placement = context.FindPlacement(ShapeType, _differentiator, displayType, context);
 
         // Look for mapped display type locations.
         if (_otherLocations != null)
@@ -438,166 +429,140 @@ public class ShapeResult : IDisplayResult
         {
             var renderPredicateTask = _renderPredicateInvoker(_renderPredicateDelegate, _renderPredicateState);
 
-            if (renderPredicateTask.IsCompletedSuccessfully)
+            if (!renderPredicateTask.IsCompletedSuccessfully)
             {
-                if (!renderPredicateTask.Result)
-                {
-                    return Task.CompletedTask;
-                }
-
-                // Predicate evaluated synchronously and returned true, continue without task.
-                return BuildAndAddShapeAsync(context, displayType, placement, renderPredicateTask: null);
+                return AwaitedPredicateAsync(renderPredicateTask, context, displayType, placement);
             }
 
-            // Predicate needs async evaluation, pass task to be awaited later.
-            return BuildAndAddShapeAsync(context, displayType, placement, renderPredicateTask);
+            if (!renderPredicateTask.Result)
+            {
+                return Task.CompletedTask;
+            }
         }
 
-        return BuildAndAddShapeAsync(context, displayType, placement, renderPredicateTask: null);
+        return BuildAndAddShapeAsync(context, displayType, placement);
     }
 
-    private async Task BuildAndAddShapeAsync(BuildShapeContext context, string displayType, PlacementInfo placement, Task<bool>? renderPredicateTask)
+    private async Task AwaitedPredicateAsync(Task<bool> renderPredicateTask, BuildShapeContext context, string displayType, PlacementInfo placement)
     {
-        if (renderPredicateTask != null && !await renderPredicateTask)
+        if (await renderPredicateTask)
+        {
+            await BuildAndAddShapeAsync(context, displayType, placement);
+        }
+    }
+
+    private Task BuildAndAddShapeAsync(BuildShapeContext context, string displayType, PlacementInfo placement)
+    {
+        var task = BuildShapeAsync(context);
+
+        if (task.IsCompletedSuccessfully)
+        {
+            AddShape(task.Result, context, displayType, placement);
+
+            return Task.CompletedTask;
+        }
+
+        return AwaitedAsync(task, context, displayType, placement);
+
+        async Task AwaitedAsync(ValueTask<Shape?> task, BuildShapeContext context, string displayType, PlacementInfo placement)
+            => AddShape(await task, context, displayType, placement);
+    }
+
+    private void AddShape(Shape? shape, BuildShapeContext context, string displayType, PlacementInfo placement)
+    {
+        // The driver has nothing to display.
+        if (shape is null)
         {
             return;
         }
 
-        var newShape = Shape = await BuildShapeAsync(context);
+        Shape = shape;
 
-        // Ignore it if the driver returned a null shape.
-        if (newShape == null)
+        shape.Prefix = _prefix;
+        shape.Name = _name ?? _differentiator ?? ShapeType;
+        shape.Differentiator = _differentiator ?? ShapeType;
+        shape.DisplayType = displayType;
+
+        if (placement.Source is not null)
         {
-            return;
+            shape.PlacementSource = placement.Source;
         }
 
-        var newShapeMetadata = newShape.Metadata;
-        newShapeMetadata.Prefix = _prefix;
-        newShapeMetadata.Name = _name ?? _differentiator ?? _shapeType;
-        newShapeMetadata.Differentiator = _differentiator ?? _shapeType;
-        newShapeMetadata.DisplayType = displayType;
-        newShapeMetadata.PlacementSource = placement.Source;
-        newShapeMetadata.TabGrouping = placement.Tab;
-        newShapeMetadata.CardGrouping = placement.Card;
-        newShapeMetadata.ColumnGrouping = placement.Column;
-        newShapeMetadata.Type = _shapeType;
-
-        // Invoke the initialization code first when all Displaying events are invoked.
-        // These Displaying methods are used to create alternates for instance, so the
-        // Shape needs to have required properties available first.
-
-        await InitializeShapeAsync(Shape);
-
-        if (_displaying != null)
+        if (placement.Tab.HasValue)
         {
-            newShapeMetadata.OnDisplaying(_displaying);
+            shape.Tab = placement.Tab;
         }
 
-        if (_processingAsync != null)
+        if (placement.Card.HasValue)
         {
-            newShapeMetadata.OnProcessing(_processingAsync);
+            shape.Card = placement.Card;
         }
 
-        // Apply cache settings
-        if (!string.IsNullOrEmpty(_cacheId) && _cache != null)
+        if (placement.Column.HasValue)
         {
-            _cache(newShapeMetadata.Cache(_cacheId));
+            shape.Column = placement.Column;
+        }
+
+        if (_displaying is not null)
+        {
+            shape.OnDisplaying(_displaying);
+        }
+
+        if (!string.IsNullOrEmpty(_cacheId) && _cache is not null)
+        {
+            _cache(shape.Cache(_cacheId));
         }
 
         // If a specific shape is provided, remove all previous alternates and wrappers.
         if (!string.IsNullOrEmpty(placement.ShapeType))
         {
-            newShapeMetadata.Type = placement.ShapeType;
-            newShapeMetadata.Alternates.Clear();
-            newShapeMetadata.Wrappers.Clear();
+            shape.Type = placement.ShapeType;
+            shape.Alternates = AlternateSet.Empty;
+            shape.Wrappers = AlternateSet.Empty;
         }
 
-        if (placement.Alternates != null && placement.Alternates.Length > 0)
+        if (placement.Alternates is { Length: > 0 } alternates)
         {
-            newShapeMetadata.Alternates.AddRange(placement.Alternates);
+            shape.AddAlternates([.. alternates]);
         }
 
-        if (placement.Wrappers != null && placement.Wrappers.Length > 0)
+        if (_alternates is not null)
         {
-            newShapeMetadata.Wrappers.AddRange(placement.Wrappers);
+            shape.AddAlternates(_alternates);
         }
 
-        var parentShape = context.Shape;
-
-        if (placement.IsLayoutZone())
+        if (placement.Wrappers is { Length: > 0 } wrappers)
         {
-            parentShape = context.Layout;
+            shape.Wrappers = shape.Wrappers.AddRange([.. wrappers]);
         }
 
-        var position = placement.Position;
-        var zones = placement.Zones;
+        var parent = placement.IsLayoutZone() ? context.Layout : context.Shape;
 
-        foreach (var zone in zones)
+        if (parent is null)
         {
-            if (parentShape == null)
-            {
-                break;
-            }
-
-            if (parentShape is IZoneHolding layout)
-            {
-                // parentShape is a ZoneHolding.
-                parentShape = layout.Zones[zone];
-            }
-            else
-            {
-                // try to access it as a member.
-                parentShape = parentShape.GetProperty<IShape>(zone);
-            }
+            return;
         }
 
-        if (parentShape != null)
+        foreach (var zone in placement.Zones)
         {
-            await parentShape.AddAsync(newShape, position);
+            parent = parent.GetOrAddZone(zone);
         }
+
+        parent.Add(shape, placement.Position);
     }
+}
 
-    private sealed class TypedShapeResult<TBuilderState> : ShapeResult
+internal sealed class ShapeResult<TState> : ShapeResult
+{
+    private readonly Func<string, TState, ValueTask<Shape?>> _shapeBuilder;
+    private readonly TState _state;
+
+    public ShapeResult(string shapeType, Func<string, TState, ValueTask<Shape?>> shapeBuilder, TState state)
+        : base(shapeType)
     {
-        private readonly Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> _builder;
-        private readonly TBuilderState _builderState;
-
-        public TypedShapeResult(string shapeType, Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> builder, TBuilderState builderState)
-            : base(shapeType)
-        {
-            _builder = builder;
-            _builderState = builderState;
-        }
-
-        protected override ValueTask<IShape> BuildShapeAsync(IBuildShapeContext ctx)
-            => _builder(ctx, _builderState);
+        _shapeBuilder = shapeBuilder;
+        _state = state;
     }
 
-    private sealed class TypedShapeResult<TBuilderState, TInitState> : ShapeResult
-    {
-        private readonly Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> _builder;
-        private readonly TBuilderState _builderState;
-        private readonly Func<IShape, TInitState, ValueTask>? _initializer;
-        private readonly TInitState _initState;
-
-        public TypedShapeResult(
-            string shapeType,
-            Func<IBuildShapeContext, TBuilderState, ValueTask<IShape>> builder,
-            TBuilderState builderState,
-            Func<IShape, TInitState, ValueTask>? initializer,
-            TInitState initState)
-            : base(shapeType)
-        {
-            _builder = builder;
-            _builderState = builderState;
-            _initializer = initializer;
-            _initState = initState;
-        }
-
-        protected override ValueTask<IShape> BuildShapeAsync(IBuildShapeContext ctx)
-            => _builder(ctx, _builderState);
-
-        protected override ValueTask InitializeShapeAsync(IShape shape)
-            => _initializer?.Invoke(shape, _initState) ?? ValueTask.CompletedTask;
-    }
+    private protected override ValueTask<Shape?> BuildShapeAsync(IBuildShapeContext context) => _shapeBuilder(ShapeType, _state);
 }

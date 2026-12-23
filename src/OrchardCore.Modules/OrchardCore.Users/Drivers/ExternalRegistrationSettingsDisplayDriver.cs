@@ -34,10 +34,10 @@ public sealed class ExternalRegistrationSettingsDisplayDriver : SiteDisplayDrive
         }
 
         return Combine(
-            Initialize<ExternalRegistrationSettings>("ExternalRegistrationSettings_Edit", model => PopulateViewModel(settings, model))
+            View("ExternalRegistrationSettings_Edit", settings)
                 .Location(l => l.Zone("Content", "5").Tab(UsersLocalizationSources.ExternalAuthentication, "5").Card(UsersLocalizationSources.Registration, "10"))
                 .OnGroup(SettingsGroupId),
-            Initialize<ExternalRegistrationSettings>("ExternalRegistrationSettings_Edit__Script", model => PopulateViewModel(settings, model))
+            View("ExternalRegistrationSettings_Edit__Script", settings)
                 .Location(l => l.Zone("Content", "5.1").Tab(UsersLocalizationSources.ExternalAuthentication, "5").Card(UsersLocalizationSources.UserNameGeneration, "20"))
                 .OnGroup(SettingsGroupId)
         );
@@ -55,15 +55,5 @@ public sealed class ExternalRegistrationSettingsDisplayDriver : SiteDisplayDrive
         await context.Updater.TryUpdateModelAsync(settings, Prefix);
 
         return await EditAsync(site, settings, context);
-    }
-
-    private static void PopulateViewModel(ExternalRegistrationSettings settings, ExternalRegistrationSettings model)
-    {
-        model.DisableNewRegistrations = settings.DisableNewRegistrations;
-        model.NoPassword = settings.NoPassword;
-        model.NoUsername = settings.NoUsername;
-        model.NoEmail = settings.NoEmail;
-        model.UseScriptToGenerateUsername = settings.UseScriptToGenerateUsername;
-        model.GenerateUsernameScript = settings.GenerateUsernameScript;
     }
 }

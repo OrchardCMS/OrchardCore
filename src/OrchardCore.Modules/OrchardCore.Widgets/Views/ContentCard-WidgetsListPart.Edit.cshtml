@@ -1,3 +1,4 @@
+@model ContentCardViewModel
 @using OrchardCore.ContentManagement.Metadata.Settings
 @using OrchardCore.ContentTypes
 @using OrchardCore.Localization
@@ -7,14 +8,14 @@
 @inject IDataLocalizer D
 
 @{
-    var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync((string)Model.ContentItem.ContentType);
+    var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.ContentItem.ContentType);
     var contentType = D[contentTypeDefinition?.DisplayName, DataLocalizationContext.ContentType];
     var widgetContentTypes = (await ContentDefinitionManager.ListTypeDefinitionsAsync()).Where(t => t.GetStereotype() == "Widget");
 }
 
 <div class="widget widget-editor card@(Model.Inline ? " collapsed" : string.Empty)">
     <div class="widget-editor-header card-header text-muted py-1 ps-2 pe-1">
-        @if (Model.CanMove != false)
+        @if (Model.CanMove)
         {
             <div class="widget-editor-handle"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i></div>
         }
@@ -23,7 +24,7 @@
         @contentType
         <div class="btn-widget-metadata border border-info w-100 my-2">
             <div class="btn-group">
-                @if (Model.CanInsert != false)
+                @if (Model.CanInsert)
                 {
                     <button type="button" title="@T["Insert widget"]" class="btn btn-primary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                         <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -52,7 +53,7 @@
         </div>
 
         <div class="btn-group btn-group-sm float-sm-end" role="group">
-            @if (Model.CanDelete != false)
+            @if (Model.CanDelete)
             {
                 <button type="button" class="btn btn-danger widget-list-delete" data-title="@Localize(CommonLocalizationSources.Delete)" data-message="@T["Are you sure you want to remove this item?"]"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
             }
@@ -60,13 +61,13 @@
     </div>
     <div class="widget-editor-body card-body">
         <div class="w-100">
-            @if (Model.ContentEditor != null)
+            @if (Model.ContentEditor is not null)
             {
                 @await DisplayAsync(Model.ContentEditor)
             }
         </div>
     </div>
-    @if (Model.Footer != null)
+    @if (Model.Footer is not null)
     {
         <div class="widget-editor-footer card-footer text-muted py-1 px-2">
             @await DisplayAsync(Model.Footer)

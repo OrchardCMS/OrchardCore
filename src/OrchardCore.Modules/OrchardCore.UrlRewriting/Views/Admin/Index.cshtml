@@ -74,9 +74,8 @@
                         <div class="row row-cols-1 row-cols-md-3 g-2">
                             @foreach (var source in Model.SourceNames)
                             {
-                                OrchardCore.DisplayManagement.IShape shape = await New.RewriteRule_Link(Name: source);
-                                shape.Metadata.Alternates.Add("RewriteRule_Link__" + source);
-                                shape.Properties["Source"] = source;
+                                var shape = new Shape("RewriteRule_Link", source);
+                                shape.AddAlternate("RewriteRule_Link__" + source);
 
                                 @await DisplayAsync(shape)
                             }

@@ -2,9 +2,7 @@ using OrchardCore.Admin;
 using OrchardCore.Localization;
 using OrchardCore.Data;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Removing;
@@ -51,8 +49,7 @@ public class AdminControllerTests
         Assert.Equal("Zeta description", entry.Description);
         Assert.Same(entry, Assert.Single(model.List.Source.Cast<ShellSettingsEntry>()));
 
-        var pager = Assert.IsAssignableFrom<IShape>((object)model.Pager);
-        Assert.Equal(3, pager.Properties["TotalItemCount"]);
+        Assert.Equal(3, model.Pager.GetModel<PagerViewModel>().TotalItemCount);
     }
 
     private static ShellSettings CreateSettings(string name, string description, bool running)
@@ -90,7 +87,6 @@ public class AdminControllerTests
             Options.Create(new TenantsOptions()),
             null,
             NullLogger<AdminController>.Instance,
-            new TestShapeFactory(),
             Mock.Of<IDisplayManager<EditTenantViewModel>>(),
             Mock.Of<IUpdateModelAccessor>(),
             Mock.Of<IStringLocalizer<AdminController>>(),
@@ -115,28 +111,5 @@ public class AdminControllerTests
             .ReturnsAsync(AuthorizationResult.Success());
 
         return authorizationService;
-    }
-
-    private sealed class TestShapeFactory : IShapeFactory
-    {
-        public dynamic New => this;
-
-        public async ValueTask<IShape> CreateAsync(
-            string shapeType,
-            Func<ValueTask<IShape>> shapeFactory,
-            Action<ShapeCreatingContext> creating,
-            Action<ShapeCreatedContext> created)
-        {
-            var shape = await shapeFactory();
-
-            created?.Invoke(new ShapeCreatedContext
-            {
-                Shape = shape,
-                ShapeFactory = this,
-                ShapeType = shapeType,
-            });
-
-            return shape;
-        }
     }
 }

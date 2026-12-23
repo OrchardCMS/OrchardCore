@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Descriptors;
@@ -10,14 +9,8 @@ using OrchardCore.Mvc.Utilities;
 namespace OrchardCore.DisplayManagement.Shapes;
 
 [Feature(Application.DefaultFeatureId)]
-public class GroupShapes : IShapeAttributeProvider
+public sealed class GroupShapes : IShapeAttributeProvider
 {
-    /// <summary>
-    /// The property set on the shapes of the cards of a tab that is rendered in a tab pane, so that a theme can draw
-    /// them without a frame of their own: the tab pane already frames them.
-    /// </summary>
-    public const string InTabPaneProperty = "InTabPane";
-
     private readonly IStringLocalizerFactory _localizerFactory;
     private readonly IDataLocalizer _dataLocalizer;
 
@@ -28,45 +21,42 @@ public class GroupShapes : IShapeAttributeProvider
     }
 
     [Shape]
-    public IHtmlContent AdminTabs(IShape shape)
+    public ValueTask AdminTabs(ShapeRenderContext context)
     {
-        var tabsGrouping = shape.GetProperty<IList<IGrouping<string, object>>>("Tabs");
-        if (tabsGrouping == null)
-        {
-            return HtmlString.Empty;
-        }
+        var model = context.GetModel<GroupingsViewModel>();
+        var tabs = model.Groupings;
 
-        var tabs = tabsGrouping.ToArray();
         if (tabs.Length == 0)
         {
-            return HtmlString.Empty;
+            return ValueTask.CompletedTask;
         }
 
-        var tagBuilder = shape.GetTagBuilder("ul");
-        var identifier = shape.GetProperty<string>("Identifier");
+        var tagBuilder = context.Shape.GetTagBuilder("ul");
+
         tagBuilder.AddCssClass("nav nav-tabs flex-column flex-md-row");
         tagBuilder.Attributes["role"] = "tablist";
 
-        var tabIndex = 0;
-        foreach (var tab in tabs)
+        for (var i = 0; i < tabs.Length; i++)
         {
             var linkTag = new TagBuilder("li");
+
             linkTag.AddCssClass("nav-item");
 
-            if (tabIndex != tabs.Length - 1)
+            if (i != tabs.Length - 1)
             {
                 linkTag.AddCssClass("pe-md-2");
             }
 
             var aTag = new TagBuilder("a");
+
             aTag.AddCssClass("nav-item nav-link");
 
-            if (tabIndex == 0)
+            if (i == 0)
             {
                 aTag.AddCssClass("active");
             }
 
-            var tabId = $"tab-{tab.Key}-{identifier}".HtmlClassify();
+            var tabId = GetTabId(tabs[i].Key, model.Identifier);
 
             aTag.Attributes["href"] = '#' + tabId;
             aTag.Attributes["data-bs-toggle"] = "tab";
@@ -75,26 +65,22 @@ public class GroupShapes : IShapeAttributeProvider
             aTag.Attributes["aria-selected"] = "false";
 
             // The name stays the identifier of the tab, only its caption is translated.
-            aTag.InnerHtml.Append(TabAndCardNames.GetTabCaption(tab, _localizerFactory, _dataLocalizer));
+            aTag.InnerHtml.Append(TabAndCardNames.GetTabCaption(tabs[i], _localizerFactory, _dataLocalizer));
 
             linkTag.InnerHtml.AppendHtml(aTag);
             tagBuilder.InnerHtml.AppendHtml(linkTag);
-            tabIndex++;
         }
 
-        return tagBuilder;
+        context.Write(tagBuilder);
+
+        return ValueTask.CompletedTask;
     }
 
     [Shape]
-    public async Task<IHtmlContent> Card(IDisplayHelper displayAsync, GroupingViewModel shape)
+    public async ValueTask Card(ShapeRenderContext context)
     {
-        var tagBuilder = shape.GetTagBuilder("div");
-        tagBuilder.AddCssClass("card-body");
-        shape.Metadata.Alternates.Clear();
-        shape.Metadata.Type = "ColumnGrouping";
-
-        tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync(shape));
-        var cardIdPrefix = $"card-{shape.Identifier}-{shape.Grouping.Key}".HtmlClassify();
+        var model = context.GetModel<GroupingViewModel>();
+        var cardIdPrefix = $"card-{model.Identifier}-{model.Grouping.Key}".HtmlClassify();
 
         var cardTag = new TagBuilder("div");
         cardTag.AddCssClass("card mb-2");
@@ -105,9 +91,10 @@ public class GroupShapes : IShapeAttributeProvider
 
         var headerTitleTag = new TagBuilder("h5");
         headerTitleTag.AddCssClass("float-start mb-0 mt-1");
-        headerTitleTag.InnerHtml.Append(TabAndCardNames.GetCardCaption(shape.Grouping, _localizerFactory, _dataLocalizer));
+        headerTitleTag.InnerHtml.Append(TabAndCardNames.GetCardCaption(model.Grouping, _localizerFactory, _dataLocalizer));
 
         var buttonTag = new TagBuilder("button");
+
         buttonTag.AddCssClass("btn btn-link btn-block text-start float-end");
         buttonTag.Attributes["type"] = "button";
         buttonTag.Attributes["data-bs-toggle"] = "collapse";
@@ -117,128 +104,92 @@ public class GroupShapes : IShapeAttributeProvider
 
         var buttonIconTag = new TagBuilder("i");
         buttonIconTag.AddCssClass("fa-solid fa-angle-down");
-
         buttonTag.InnerHtml.AppendHtml(buttonIconTag);
 
         headerArrowTag.InnerHtml.AppendHtml(headerTitleTag);
         headerArrowTag.InnerHtml.AppendHtml(buttonTag);
 
-        var bodyTag = new TagBuilder("div");
-        bodyTag.AddCssClass("collapse show");
-        bodyTag.Attributes["id"] = $"collapse-{cardIdPrefix}";
+        var collapseTag = new TagBuilder("div");
+        collapseTag.AddCssClass("collapse show");
+        collapseTag.Attributes["id"] = $"collapse-{cardIdPrefix}";
 
-        bodyTag.InnerHtml.AppendHtml(tagBuilder);
-        cardTag.InnerHtml.AppendHtml(headerArrowTag);
-        cardTag.InnerHtml.AppendHtml(bodyTag);
+        var bodyTag = context.Shape.GetTagBuilder("div");
+        bodyTag.AddCssClass("card-body");
 
-        return cardTag;
+        context.Write(cardTag.RenderStartTag());
+        context.Write(headerArrowTag);
+        context.Write(collapseTag.RenderStartTag());
+        context.Write(bodyTag.RenderStartTag());
+
+        await context.RenderAsync(context.Shape.WithType("ColumnGrouping"));
+
+        context.Write(bodyTag.RenderEndTag());
+        context.Write(collapseTag.RenderEndTag());
+        context.Write(cardTag.RenderEndTag());
     }
 
     [Shape]
-    public static async Task<IHtmlContent> CardContainer(IDisplayHelper displayAsync, GroupViewModel shape)
-    {
-        var tagBuilder = shape.GetTagBuilder("div");
-        tagBuilder.AddCssClass("mb-3");
-
-        foreach (var card in shape.Items.OfType<IShape>())
-        {
-            tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync(card));
-        }
-
-        return tagBuilder;
-    }
+    public static ValueTask CardContainer(ShapeRenderContext context) => RenderItemsAsync(context, "mb-3");
 
     [Shape]
-    public static async Task<IHtmlContent> Column(IDisplayHelper displayAsync, GroupViewModel shape)
-    {
-        var tagBuilder = shape.GetTagBuilder("div");
-        foreach (var column in shape.Items)
-        {
-            tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync((IShape)column));
-        }
-
-        return tagBuilder;
-    }
+    public static ValueTask Column(ShapeRenderContext context) => RenderItemsAsync(context, cssClass: null);
 
     [Shape]
-    public static async Task<IHtmlContent> ColumnContainer(IDisplayHelper displayAsync, GroupViewModel shape)
-    {
-        var tagBuilder = shape.GetTagBuilder("div");
-        tagBuilder.AddCssClass("row");
-
-        foreach (var column in shape.Items)
-        {
-            tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync((IShape)column));
-        }
-
-        return tagBuilder;
-    }
+    public static ValueTask ColumnContainer(ShapeRenderContext context) => RenderItemsAsync(context, "row");
 
     [Shape]
-    public static async Task<IHtmlContent> Tab(IDisplayHelper displayAsync, GroupingViewModel shape)
+    public static async ValueTask Tab(ShapeRenderContext context)
     {
-        var tagBuilder = shape.GetTagBuilder("div");
-        tagBuilder.Attributes["id"] = $"tab-{shape.Grouping.Key}-{shape.Identifier}".HtmlClassify();
+        var model = context.GetModel<GroupingViewModel>();
+        var tagBuilder = context.Shape.GetTagBuilder("div");
+
+        tagBuilder.Attributes["id"] = GetTabId(model.Grouping.Key, model.Identifier);
         tagBuilder.AddCssClass("tab-pane fade");
 
         // Lets the cards of the tab know that a tab pane frames them (see the Card shape of the admin theme).
-        shape.Properties[GroupShapes.InTabPaneProperty] = true;
+        model.InTabPane = true;
 
-        // Morphing this shape to a grouping shape to keep Model untouched.
-        shape.Metadata.Alternates.Clear();
-        shape.Metadata.Type = "CardGrouping";
-
-        tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync(shape));
-
-        return tagBuilder;
+        context.Write(tagBuilder.RenderStartTag());
+        await context.RenderAsync(context.Shape.WithType("CardGrouping"));
+        context.Write(tagBuilder.RenderEndTag());
     }
 
     [Shape]
-    public static async Task<IHtmlContent> TabContainer(IDisplayHelper displayAsync, GroupingsViewModel shape, IShapeFactory shapeFactory)
+    public static async ValueTask TabContainer(ShapeRenderContext context)
     {
-        var localNavigation = await shapeFactory.CreateAsync("LocalNavigation", Arguments.From(new LocalNavigationArguments
-        {
-            Identifier = shape.Identifier,
-            Tabs = shape.Groupings,
-        }));
+        await context.RenderAsync(new Shape("LocalNavigation", context.Shape.Model));
 
-        var htmlContentBuilder = new HtmlContentBuilder();
-        htmlContentBuilder.AppendHtml(await displayAsync.ShapeExecuteAsync(localNavigation));
+        var tagBuilder = context.Shape.GetTagBuilder("div");
 
-        var tagBuilder = shape.GetTagBuilder("div");
         tagBuilder.AddCssClass("tab-content");
 
-        htmlContentBuilder.AppendHtml(tagBuilder);
-
-        var first = true;
-        foreach (var tab in shape.Items.OfType<IShape>())
+        if (context.Shape.HasItems)
         {
-            if (first)
-            {
-                first = false;
-                tab.Classes.Add("show active");
-            }
-
-            tagBuilder.InnerHtml.AppendHtml(await displayAsync.ShapeExecuteAsync(tab));
+            context.Shape.Items[0].Classes.Add("show active");
         }
 
-        return htmlContentBuilder;
+        context.Write(tagBuilder.RenderStartTag());
+        await context.RenderItemsAsync();
+        context.Write(tagBuilder.RenderEndTag());
     }
 
     [Shape]
-    public static Task<IHtmlContent> LocalNavigation(IDisplayHelper displayAsync, IShape shape)
+    public static ValueTask LocalNavigation(ShapeRenderContext context)
+        => context.RenderAsync(context.Shape.WithType("AdminTabs"));
+
+    private static async ValueTask RenderItemsAsync(ShapeRenderContext context, string cssClass)
     {
-        // Morphing this shape to keep Model untouched.
-        shape.Metadata.Alternates.Clear();
-        shape.Metadata.Type = "AdminTabs";
+        var tagBuilder = context.Shape.GetTagBuilder("div");
 
-        return displayAsync.ShapeExecuteAsync(shape);
+        if (cssClass is not null)
+        {
+            tagBuilder.AddCssClass(cssClass);
+        }
+
+        context.Write(tagBuilder.RenderStartTag());
+        await context.RenderItemsAsync();
+        context.Write(tagBuilder.RenderEndTag());
     }
-}
 
-[GenerateArguments]
-internal sealed partial class LocalNavigationArguments
-{
-    public string Identifier { get; set; }
-    public IGrouping<string, object>[] Tabs { get; set; }
+    private static string GetTabId(string name, string identifier) => $"tab-{name}-{identifier}".HtmlClassify();
 }

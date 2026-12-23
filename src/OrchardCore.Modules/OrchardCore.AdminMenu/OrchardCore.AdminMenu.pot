@@ -121,7 +121,7 @@ msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Buttons.SummaryAdmin"
 msgid "Edit nodes"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.AdminMenu.Name
+#. Format arguments: {0}: Model.AdminMenu.Name
 #: Views/AdminMenuEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.AdminMenu.Views.AdminMenuEntry.Checkbox.SummaryAdmin"

@@ -2,14 +2,15 @@ using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using Microsoft.Extensions.Options;
 using Moq;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DynamicCache;
 using OrchardCore.DynamicCache.EventHandlers;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Telemetry;
 using OrchardCore.Tests.Apis.Context;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.Telemetry;
 
@@ -22,9 +23,8 @@ public class ShapeTelemetryTests
         var activities = new ConcurrentQueue<Activity>();
         using var listener = ListenToOrchardCore(activities);
 
-        var metadata = new ShapeMetadata { Type = shapeType };
         var binding = new ShapeBinding { BindingName = shapeType, BindingSource = "Views/SlowShape.cshtml" };
-        ShapeTelemetry.RecordSlow(metadata, binding, TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(100));
+        ShapeTelemetry.RecordSlow(shapeType, binding, TimeSpan.FromMilliseconds(200), TimeSpan.FromMilliseconds(100));
 
         var activity = Assert.Single(activities, activity => activity.GetTagItem(OrchardCoreTelemetryConstants.Attributes.ShapeType) as string == shapeType);
         Assert.Equal($"Render shape {shapeType}", activity.DisplayName);
@@ -39,7 +39,7 @@ public class ShapeTelemetryTests
         var activities = new ConcurrentQueue<Activity>();
         using var listener = ListenToOrchardCore(activities);
 
-        ShapeTelemetry.RecordSlow(new ShapeMetadata { Type = shapeType }, binding: null, TimeSpan.FromMilliseconds(1), TimeSpan.FromSeconds(1));
+        ShapeTelemetry.RecordSlow(shapeType, binding: null, TimeSpan.FromMilliseconds(1), TimeSpan.FromSeconds(1));
 
         Assert.DoesNotContain(activities, activity => activity.GetTagItem(OrchardCoreTelemetryConstants.Attributes.ShapeType) as string == shapeType);
     }
@@ -47,7 +47,7 @@ public class ShapeTelemetryTests
     [Theory]
     [InlineData(true, "hit")]
     [InlineData(false, "miss")]
-    public async Task DynamicCacheShapeDisplayEvents_CachedShape_CountsLookup(bool found, string result)
+    public async Task DynamicCacheShapeRenderFilter_CachedShape_CountsLookup(bool found, string result)
     {
         var shapeType = $"CachedShape{Guid.NewGuid():n}";
         var lookups = new ConcurrentQueue<(string ShapeType, string Result)>();
@@ -75,17 +75,17 @@ public class ShapeTelemetryTests
             .Setup(service => service.GetCachedValueAsync(It.IsAny<CacheContext>()))
             .ReturnsAsync(found ? "<p>Cached</p>" : null);
 
-        var events = new DynamicCacheShapeDisplayEvents(
+        using var renderer = new TestShapeRenderer();
+        renderer.AddFilter(new DynamicCacheShapeRenderFilter(
             cacheService.Object,
             Mock.Of<ICacheScopeManager>(),
             HtmlEncoder.Default,
-            Options.Create(new CacheOptions()));
+            Options.Create(new CacheOptions())));
 
-        var shape = new Shape();
-        shape.Metadata.Type = shapeType;
-        shape.Metadata.Cache("cached-shape");
+        var shape = new Shape(shapeType);
+        shape.Cache("cached-shape");
 
-        await events.DisplayingAsync(new ShapeDisplayContext { Shape = shape });
+        await renderer.AddTemplate(shapeType, "rendered").RenderAsync(shape);
 
         Assert.Contains((shapeType, result), lookups);
     }

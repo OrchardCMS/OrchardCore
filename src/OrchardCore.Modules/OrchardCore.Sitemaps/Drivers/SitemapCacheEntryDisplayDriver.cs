@@ -1,4 +1,4 @@
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Sitemaps.Models;

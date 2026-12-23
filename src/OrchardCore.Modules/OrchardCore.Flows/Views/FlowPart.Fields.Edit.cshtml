@@ -1,3 +1,4 @@
-<input type="hidden" name="@Model.CardShape.PrefixesName" value="@Model.CardShape.PrefixValue" />
-<input type="hidden" name="@Model.CardShape.ContentTypesName" value="@Model.CardShape.ContentItem.ContentType" />
-<input type="hidden" name="@Model.CardShape.ContentItemsName" value="@Model.CardShape.ContentItem.ContentItemId" />
+@model ContentCardViewModel
+<input type="hidden" name="@Model.PrefixesName" value="@Model.PrefixValue" />
+<input type="hidden" name="@Model.ContentTypesName" value="@Model.ContentItem.ContentType" />
+<input type="hidden" name="@Model.ContentItemsName" value="@Model.ContentItem.ContentItemId" />

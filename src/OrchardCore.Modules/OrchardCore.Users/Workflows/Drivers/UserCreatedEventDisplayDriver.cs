@@ -11,16 +11,8 @@ public sealed class UserCreatedEventDisplayDriver : ActivityDisplayDriver<UserCr
     public override Task<IDisplayResult> DisplayAsync(UserCreatedEvent activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Factory("UserCreatedEvent_Fields_Thumbnail", static (UserCreatedEvent a) => new UserCreatedEventViewModel(a), activity).Location("Thumbnail", "Content"),
-            Factory("UserCreatedEvent_Fields_Design", static (ctx, activity) =>
-            {
-                var shape = new UserCreatedEventViewModel
-                {
-                    Activity = activity,
-                };
-
-                return shape;
-            }, activity).Location("Design", "Content")
+            View("UserCreatedEvent_Fields_Thumbnail", new UserCreatedEventViewModel(activity)).Location("Thumbnail", "Content"),
+            View("UserCreatedEvent_Fields_Design", new UserCreatedEventViewModel(activity)).Location("Design", "Content")
         );
     }
 }

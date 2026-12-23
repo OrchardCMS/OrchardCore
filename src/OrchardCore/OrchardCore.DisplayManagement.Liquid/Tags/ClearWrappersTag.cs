@@ -10,9 +10,9 @@ public class ClearWrappers
     {
         var objectValue = (await expression.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
-            shape.Metadata.Wrappers.Clear();
+            shape.Wrappers = AlternateSet.Empty;
         }
 
         return Completion.Normal;

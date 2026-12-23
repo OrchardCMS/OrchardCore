@@ -5,10 +5,7 @@ using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display;
 using OrchardCore.Contents.Services;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Lists.Models;
 using OrchardCore.Lists.Services;
 
@@ -25,12 +22,7 @@ public class AdminListRowBuilderTests
         var updater = Mock.Of<IUpdateModel>();
         var display = new Mock<IAdminListItemDisplayManager<string>>();
         display.Setup(manager => manager.BuildDisplayAsync(It.IsAny<string>(), updater, "SummaryAdminGrid"))
-            .ReturnsAsync((string model, IUpdateModel _, string _) =>
-            {
-                var shape = new Shape();
-                shape.Properties["Model"] = model;
-                return shape;
-            });
+            .ReturnsAsync((string model, IUpdateModel _, string _) => new Shape("Test", model));
         using var services = new ServiceCollection()
             .AddSingleton(display.Object)
             .AddSingleton(Mock.Of<IUpdateModelAccessor>(accessor => accessor.ModelUpdater == updater))
@@ -39,7 +31,7 @@ public class AdminListRowBuilderTests
         var rows = await new AdminListRowBuilder(services)
             .BuildAsync(items, null, "SummaryAdminGrid", TestContext.Current.CancellationToken);
 
-        Assert.Equal(items, rows.Select(row => row.GetProperty<string>("Model")));
+        Assert.Equal(items, rows.Select(row => row.GetModel<string>()));
         display.Verify(manager => manager.BuildDisplayAsync(It.IsAny<string>(), updater, "SummaryAdminGrid"), Times.Exactly(count));
     }
 
@@ -50,7 +42,7 @@ public class AdminListRowBuilderTests
     {
         var items = Enumerable.Repeat("item", count).ToArray();
         var context = new AdminListContext<object> { Source = items };
-        var row = new Shape();
+        var row = new Shape("Test");
         var display = new Mock<IAdminListItemDisplayManager<object>>();
         display.Setup(manager => manager.BuildDisplayAsync("item", It.IsAny<IUpdateModel>(), "SummaryAdmin"))
             .ReturnsAsync(row);
@@ -105,7 +97,7 @@ public class AdminListRowBuilderTests
             .ReturnsAsync(() =>
             {
                 cancellation.Cancel();
-                return new Shape();
+                return new Shape("Test");
             });
         using var services = new ServiceCollection()
             .AddSingleton(display.Object)
@@ -124,7 +116,7 @@ public class AdminListRowBuilderTests
     public async Task BuildDisplayAsync_DefaultAdapter_ForwardsToGenericDisplayManager()
     {
         var updater = Mock.Of<IUpdateModel>();
-        var row = new Shape();
+        var row = new Shape("Test");
         var display = new Mock<IDisplayManager<string>>();
         display.Setup(manager => manager.BuildDisplayAsync("item", updater, "SummaryAdminGrid", It.IsAny<string>()))
             .ReturnsAsync(row);
@@ -138,7 +130,7 @@ public class AdminListRowBuilderTests
     {
         var item = new ContentItem();
         var updater = Mock.Of<IUpdateModel>();
-        var row = new Shape();
+        var row = new Shape("Test");
         var display = new Mock<IContentItemDisplayManager>();
         display.Setup(manager => manager.BuildDisplayAsync(item, updater, "SummaryAdminGrid", It.IsAny<string>()))
             .ReturnsAsync(row);
@@ -161,28 +153,23 @@ public class AdminListRowBuilderTests
             GroupId = "Group",
             Updater = updater,
         };
-        var row = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
-        row.Zones["Checkbox"] = new Shape();
-        row.Zones["Select"] = new Shape();
-        var sortable = new Shape();
-        var factory = new Mock<IShapeFactory> { CallBase = true };
-        factory.Setup(value => value.CreateAsync("ListPart_Sortable", It.IsAny<Func<ValueTask<IShape>>>(),
-                It.IsAny<Action<ShapeCreatingContext>>(), It.IsAny<Action<ShapeCreatedContext>>()))
-            .ReturnsAsync(sortable);
+        var row = new Shape("Content");
+        row.GetOrAddZone("Checkbox").Add(new Shape("Test"));
+        row.GetOrAddZone("Select").Add(new Shape("Test"));
         var display = new Mock<IContentItemDisplayManager>();
         display.Setup(value => value.BuildDisplayAsync(entry.ContentItem, updater, displayType, "Group"))
             .ReturnsAsync(row);
 
-        var result = await new ListPartAdminListDisplayManager(display.Object, factory.Object)
+        var result = await new ListPartAdminListDisplayManager(display.Object)
             .BuildDisplayAsync(entry, Mock.Of<IUpdateModel>(), displayType);
 
         Assert.Same(row, result);
-        Assert.False(row.Zones.IsNotEmpty("Checkbox"));
-        Assert.False(row.Zones.IsNotEmpty("Select"));
-        Assert.Equal(enableOrdering, row.Zones.IsNotEmpty("Selectors"));
+        Assert.False(row.HasZone("Checkbox"));
+        Assert.False(row.HasZone("Select"));
+        Assert.Equal(enableOrdering, row.HasZone("Selectors"));
         if (enableOrdering)
         {
-            Assert.Same(sortable, Assert.Single(row.Zones["Selectors"].Items));
+            Assert.Equal("ListPart_Sortable", Assert.Single(row.GetZone("Selectors").Items).Type);
         }
 
         display.Verify(value => value.BuildDisplayAsync(entry.ContentItem, updater, displayType, "Group"), Times.Once);

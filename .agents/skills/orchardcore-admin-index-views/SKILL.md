@@ -100,13 +100,10 @@ same structure, so the lists look alike:
         <div class="title d-flex align-items-center">
             @* Checkbox, then <div class="summary d-flex flex-column flex-md-row list-item-search-text"> with Content, Tags, Meta *@
         </div>
-        @if (Model.Description != null)
-        {
-            @await DisplayAsync(Model.Description)
-        }
+        @await DisplayZoneAsync("Description")
     </div>
     <div class="col-auto d-flex justify-content-end ps-2">
-        @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
+        @await DisplayAsync(Shape.CreateAdminListActions())
     </div>
 </div>
 ```
@@ -116,7 +113,7 @@ same structure, so the lists look alike:
 | `Content` | The title, a plain link to the edit page | A heading (`<h5>`) |
 | `Tags`, `Meta` | `<span class="badge ta-badge fw-normal">` per fact, leading icon, `title` tooltip | Plain text or a `<span class="hint">` |
 | `Description` | `<div class="admin-list-secondary">`, its own line under the title | A second full-width row running under the actions |
-| `Actions`, `ActionsMenu` | Through `AdminListActions` (`CreateAdminListActionsAsync`), so the Buttons/Menu setting applies | A hand-written button group, or `ActionsMenu` items wrapped in `<li>` |
+| `Actions`, `ActionsMenu` | Through `AdminListActions` (`Shape.CreateAdminListActions()`), so the Buttons/Menu setting applies | A hand-written button group, or `ActionsMenu` items wrapped in `<li>` |
 
 ### 3. Supply the items from the controller
 

@@ -1,6 +1,7 @@
 using Fluid;
 using Fluid.Values;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.ContentManagement.Display;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Shortcodes.Services;
 using Shortcodes;
 
@@ -17,18 +18,11 @@ public class ShortcodeFilter : ILiquidFilter
 
     public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context)
     {
-        var shortcodeContext = new Context();
-
-        // Retrieve the 'ContentItem' from the ambient liquid scope.
-        var model = context.GetValue("Model").ToObjectValue(context);
-        if (model is Shape shape && shape.Properties.TryGetValue("ContentItem", out var contentItem))
+        var shortcodeContext = new Context
         {
-            shortcodeContext["ContentItem"] = contentItem;
-        }
-        else
-        {
-            shortcodeContext["ContentItem"] = null;
-        }
+            // Retrieve the 'ContentItem' from the ambient liquid scope.
+            ["ContentItem"] = (context.GetValue("Model").ToObjectValue(context) as Shape)?.GetContentItem(),
+        };
 
         return StringValue.Create(await _shortcodeService.ProcessAsync(input.ToStringValue(context), shortcodeContext));
     }

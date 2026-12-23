@@ -17,18 +17,19 @@ public class AdminListTagHelperTests
     {
         string[] items = ["item"];
         var data = new AdminListContext<string> { Source = items };
-        var display = new Mock<IDisplayHelper>();
-        display.Setup(value => value.ShapeExecuteAsync(It.IsAny<IShape>())).Returns((IShape value) =>
+        var display = new Mock<IShapeRenderer>();
+        display.Setup(value => value.CaptureAsync(It.IsAny<Shape>())).Returns((Shape value) =>
         {
-            Assert.Equal(AdminListConstants.ShapeType, value.Metadata.Type);
-            Assert.Equal("Items", value.GetProperty<string>("Name"));
-            Assert.Same(items, value.GetProperty<System.Collections.IEnumerable>("Source"));
-            Assert.Equal(typeof(string), value.GetProperty<Type>("ItemType"));
-            Assert.Single(value.GetProperty<AdminListColumnCollection>("Columns"));
-            Assert.Equal("rows", value.GetProperty<IDictionary<string, string>>("RowsAttributes")["id"]);
-            return Task.FromResult<IHtmlContent>(HtmlString.Empty);
+            var list = value.GetModel<AdminListViewModel>();
+            Assert.Equal(AdminListConstants.ShapeType, value.Type);
+            Assert.Equal("Items", list.Name);
+            Assert.Same(items, list.Source);
+            Assert.Equal(typeof(string), list.ItemType);
+            Assert.Single(list.Columns);
+            Assert.Equal("rows", list.RowsAttributes["id"]);
+            return ValueTask.FromResult<IHtmlContent>(HtmlString.Empty);
         });
-        var helper = new AdminListTagHelper(display.Object, new AdminListTestShapeFactory())
+        var helper = new AdminListTagHelper(display.Object)
         {
             Context = data,
             Name = "Items",
@@ -43,7 +44,7 @@ public class AdminListTagHelperTests
 
         await helper.ProcessAsync(context, output);
 
-        display.Verify(value => value.ShapeExecuteAsync(It.IsAny<IShape>()), Times.Once);
+        display.Verify(value => value.CaptureAsync(It.IsAny<Shape>()), Times.Once);
     }
 
     [Theory]
@@ -52,9 +53,8 @@ public class AdminListTagHelperTests
     [InlineData(" ")]
     public async Task ProcessAsync_InvalidName_Throws(string name)
     {
-        var factory = new Mock<IShapeFactory>();
-        var display = new Mock<IDisplayHelper>();
-        var helper = new AdminListTagHelper(display.Object, factory.Object)
+        var display = new Mock<IShapeRenderer>();
+        var helper = new AdminListTagHelper(display.Object)
         {
             Name = name,
             Context = new AdminListContext<string> { Source = [] },
@@ -63,21 +63,18 @@ public class AdminListTagHelperTests
         await Assert.ThrowsAnyAsync<ArgumentException>(() =>
             helper.ProcessAsync(CreateContext("admin-list"), CreateOutput("admin-list")));
 
-        factory.VerifyNoOtherCalls();
         display.VerifyNoOtherCalls();
     }
 
     [Fact]
     public async Task ProcessAsync_NullContext_Throws()
     {
-        var factory = new Mock<IShapeFactory>();
-        var display = new Mock<IDisplayHelper>();
-        var helper = new AdminListTagHelper(display.Object, factory.Object) { Name = "Items" };
+        var display = new Mock<IShapeRenderer>();
+        var helper = new AdminListTagHelper(display.Object) { Name = "Items" };
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
             helper.ProcessAsync(CreateContext("admin-list"), CreateOutput("admin-list")));
 
-        factory.VerifyNoOtherCalls();
         display.VerifyNoOtherCalls();
     }
 
@@ -90,21 +87,22 @@ public class AdminListTagHelperTests
             Columns = [new() { Name = "Existing" }],
         };
         var context = CreateContext("admin-list");
-        var display = new Mock<IDisplayHelper>();
-        display.Setup(helper => helper.ShapeExecuteAsync(It.IsAny<IShape>())).Returns((IShape value) =>
+        var display = new Mock<IShapeRenderer>();
+        display.Setup(helper => helper.CaptureAsync(It.IsAny<Shape>())).Returns((Shape value) =>
         {
-            Assert.Equal(false, value.Properties["ShowToolbar"]);
-            Assert.Equal(false, value.Properties["ShowLayoutSelector"]);
-            Assert.Equal("list-row", value.GetProperty<AdminListLayoutOptions>("ListOptions").ItemCssClass);
-            Assert.Equal("grid-row", value.GetProperty<AdminListLayoutOptions>("GridOptions").ItemCssClass);
-            var columns = value.GetProperty<AdminListColumnCollection>("Columns");
+            var list = value.GetModel<AdminListViewModel>();
+            Assert.False(list.ShowToolbar);
+            Assert.False(list.ShowLayoutSelector);
+            Assert.Equal("list-row", list.ListOptions.ItemCssClass);
+            Assert.Equal("grid-row", list.GridOptions.ItemCssClass);
+            var columns = Assert.IsType<AdminListColumnCollection>(list.Columns);
             Assert.Equal(["Existing", "Select", "Name", "Actions"], columns.Select(column => column.Name));
             Assert.Equal("Name & <value>", columns["Name"].Title.Value);
             Assert.Equal("10", columns["Select"].Position);
             Assert.Equal("end", columns["Actions"].Position);
             Assert.Equal(["Actions", "ActionsMenu"], columns["Actions"].Zones);
-            Assert.Null(value.GetProperty("Layout"));
-            return Task.FromResult<IHtmlContent>(new HtmlString("<div>Rendered shape</div>"));
+            Assert.Null(list.Layout);
+            return ValueTask.FromResult<IHtmlContent>(new HtmlString("<div>Rendered shape</div>"));
         });
 
         var helper = CreateHelper(display.Object, data);
@@ -126,7 +124,7 @@ public class AdminListTagHelperTests
         Assert.Null(output.TagName);
         Assert.Empty(output.Attributes);
         Assert.Equal("<div>Rendered shape</div>", output.Content.GetContent());
-        display.Verify(value => value.ShapeExecuteAsync(It.IsAny<IShape>()), Times.Once);
+        display.Verify(value => value.CaptureAsync(It.IsAny<Shape>()), Times.Once);
     }
 
     [Theory]
@@ -150,14 +148,14 @@ public class AdminListTagHelperTests
     {
         var options = new AdminListLayoutOptions { ItemCssClass = "existing-row", RowsCssClass = "existing-rows" };
         var context = CreateContext("admin-list");
-        var display = new Mock<IDisplayHelper>();
-        display.Setup(helper => helper.ShapeExecuteAsync(It.IsAny<IShape>())).ReturnsAsync(HtmlString.Empty);
+        var display = new Mock<IShapeRenderer>();
+        display.Setup(helper => helper.CaptureAsync(It.IsAny<Shape>())).ReturnsAsync(HtmlString.Empty);
         var helper = CreateHelper(display.Object, new AdminListContext { GridOptions = options });
         var output = CreateOutput("admin-list", () => RenderLayoutAsync("admin-list-grid", context.Items, null, null));
 
         await helper.ProcessAsync(context, output);
 
-        Assert.Same(options, ((IShape)context.Items[typeof(AdminListTagHelper)]).Properties["GridOptions"]);
+        Assert.Same(options, ((AdminListViewModel)context.Items[typeof(AdminListTagHelper)]).GridOptions);
         Assert.Equal("existing-row", options.ItemCssClass);
         Assert.Equal("existing-rows", options.RowsCssClass);
     }
@@ -245,7 +243,6 @@ public class AdminListTagHelperTests
         {
             SiteContext.HttpContextAccessor.HttpContext.SetEndpoint(
                 new Endpoint(_ => Task.CompletedTask, new EndpointMetadataCollection(), "Admin list rendering"));
-            var factory = scope.ServiceProvider.GetRequiredService<IShapeFactory>();
             var listContext = new AdminListContext<ContentItem>
             {
                 Source = [new ContentItem { ContentType = "BlogPost", DisplayText = "Item" }],
@@ -256,7 +253,7 @@ public class AdminListTagHelperTests
                 ItemCssClass = "legacy-list-row",
             };
             var context = CreateContext("admin-list");
-            var helper = new AdminListTagHelper(scope.ServiceProvider.GetRequiredService<IDisplayHelper>(), factory)
+            var helper = new AdminListTagHelper(scope.ServiceProvider.GetRequiredService<IShapeRenderer>())
             {
                 Name = "TagHelperTest",
                 Context = listContext,
@@ -272,12 +269,12 @@ public class AdminListTagHelperTests
             });
 
             await helper.ProcessAsync(context, output);
-            var list = (IShape)context.Items[typeof(AdminListTagHelper)];
+            var list = (AdminListViewModel)context.Items[typeof(AdminListTagHelper)];
             var html = output.Content.GetContent();
             var selected = layout.ToString().ToLowerInvariant();
             var other = layout == AdminListLayout.Grid ? "list" : "grid";
             using var document = new HtmlParser().ParseDocument(html);
-            Assert.Equal(layout, list.GetProperty<AdminListLayout>("Layout"));
+            Assert.Equal(layout, list.Layout);
             Assert.Single(document.QuerySelectorAll($".only-{selected}-row"));
             Assert.Single(document.QuerySelectorAll($".only-{selected}-rows.existing-rows"));
             Assert.Contains($"only-{selected}-rows existing-rows", html);
@@ -293,8 +290,8 @@ public class AdminListTagHelperTests
         });
     }
 
-    private static AdminListTagHelper CreateHelper(IDisplayHelper display = null, AdminListContext data = null)
-        => new(display ?? Mock.Of<IDisplayHelper>(), new AdminListTestShapeFactory())
+    private static AdminListTagHelper CreateHelper(IShapeRenderer display = null, AdminListContext data = null)
+        => new(display ?? Mock.Of<IShapeRenderer>())
         {
             Name = "Items",
             Context = data ?? new AdminListContext(),

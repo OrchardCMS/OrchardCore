@@ -1,9 +1,8 @@
 @using OrchardCore.ContentTypes.Models
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<ContentPartEntry>
+@model ContentPartEntry
 
-@if (!string.IsNullOrWhiteSpace(Model.Value.Description))
+@if (!string.IsNullOrWhiteSpace(Model.Description))
 {
-    <div class="admin-list-secondary list-item-search-text">@Model.Value.Description</div>
+    <div class="admin-list-secondary list-item-search-text">@Model.Description</div>
 }

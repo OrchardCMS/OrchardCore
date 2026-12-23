@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Secrets.ViewModels;
 
@@ -10,7 +11,7 @@ public class SecretMigrationViewModel
     public IList<string> AvailableStores { get; set; } = [];
 
     [BindNever]
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 
     [BindNever]
     public IList<SecretMigrationResult> Results { get; set; } = [];

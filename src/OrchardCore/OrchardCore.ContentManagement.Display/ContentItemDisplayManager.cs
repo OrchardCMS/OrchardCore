@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.ContentManagement.Handlers;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Metadata.Models;
@@ -22,27 +23,24 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
 {
     private readonly IEnumerable<IContentDisplayHandler> _handlers;
     private readonly IContentDefinitionManager _contentDefinitionManager;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILayoutAccessor _layoutAccessor;
     private readonly ILogger _logger;
 
     public ContentItemDisplayManager(
         IEnumerable<IContentDisplayHandler> handlers,
         IContentDefinitionManager contentDefinitionManager,
-        IShapeFactory shapeFactory,
         IEnumerable<IShapePlacementProvider> placementProviders,
         ILogger<ContentItemDisplayManager> logger,
         ILayoutAccessor layoutAccessor
-        ) : base(shapeFactory, placementProviders)
+        ) : base(placementProviders)
     {
         _handlers = handlers;
         _contentDefinitionManager = contentDefinitionManager;
-        _shapeFactory = shapeFactory;
         _layoutAccessor = layoutAccessor;
         _logger = logger;
     }
 
-    public async Task<IShape> BuildDisplayAsync(ContentItem contentItem, IUpdateModel updater, string displayType, string groupId)
+    public async Task<Shape> BuildDisplayAsync(ContentItem contentItem, IUpdateModel updater, string displayType, string groupId)
     {
         ArgumentNullException.ThrowIfNull(contentItem);
 
@@ -50,14 +48,7 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
             ?? throw new NullReferenceException($"Content Type {contentItem.ContentType} does not exist.");
 
         var actualDisplayType = string.IsNullOrEmpty(displayType) ? OrchardCoreConstants.DisplayType.Detail : displayType;
-        var hasStereotype = contentTypeDefinition.TryGetStereotype(out var stereotype);
-
-        var actualShapeType = "Content";
-
-        if (hasStereotype)
-        {
-            actualShapeType = contentTypeDefinition.GetStereotype();
-        }
+        var actualShapeType = contentTypeDefinition.TryGetStereotype(out var stereotype) ? stereotype : "Content";
 
         // [DisplayType] is only added for the ones different than Detail
         if (actualDisplayType != OrchardCoreConstants.DisplayType.Detail)
@@ -65,29 +56,19 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
             actualShapeType = actualShapeType + "_" + actualDisplayType;
         }
 
-        var itemShape = await CreateContentShapeAsync(actualShapeType);
-        itemShape.Properties["ContentItem"] = contentItem;
-        itemShape.Properties["Stereotype"] = stereotype;
-
-        var metadata = itemShape.Metadata;
-        metadata.DisplayType = actualDisplayType;
-
-        // Get cached alternates and add them efficiently
-        var cachedAlternates = ContentItemAlternatesFactory.GetDisplayAlternates(
+        var itemShape = CreateContentShape(actualShapeType, new ContentItemViewModel(contentItem) { Stereotype = stereotype });
+        itemShape.DisplayType = actualDisplayType;
+        itemShape.Alternates = ContentItemAlternatesFactory.GetDisplayAlternates(
             stereotype,
-            hasStereotype,
             actualDisplayType,
             actualShapeType,
             contentItem.ContentType);
-
-        metadata.Alternates.AddRange(cachedAlternates);
 
         var context = new BuildDisplayContext(
             itemShape,
             actualDisplayType,
             groupId,
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 
@@ -98,41 +79,21 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
         return context.Shape;
     }
 
-    public async Task<IShape> BuildEditorAsync(ContentItem contentItem, IUpdateModel updater, bool isNew, string groupId, string htmlFieldPrefix)
+    public async Task<Shape> BuildEditorAsync(ContentItem contentItem, IUpdateModel updater, bool isNew, string groupId, string htmlFieldPrefix)
     {
         ArgumentNullException.ThrowIfNull(contentItem);
 
         var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType)
             ?? throw new NullReferenceException($"Content Type {contentItem.ContentType} does not exist.");
 
-        var hasStereotype = contentTypeDefinition.TryGetStereotype(out var stereotype);
-        var actualShapeType = "Content_Edit";
-
-        if (hasStereotype)
-        {
-            actualShapeType = stereotype + "_Edit";
-        }
-
-        var itemShape = await CreateContentShapeAsync(actualShapeType);
-        itemShape.Properties["ContentItem"] = contentItem;
-        itemShape.Properties["Stereotype"] = stereotype;
-
-        // Get cached alternates and add them efficiently
-        var cachedAlternates = ContentItemAlternatesFactory.GetEditorAlternates(
-            stereotype,
-            hasStereotype,
-            actualShapeType,
-            contentItem.ContentType);
-
-        itemShape.Metadata.Alternates.AddRange(cachedAlternates);
+        var itemShape = CreateEditorShape(contentItem, contentTypeDefinition);
 
         var context = new BuildEditorContext(
             itemShape,
             groupId,
             isNew,
             htmlFieldPrefix,
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 
@@ -143,41 +104,21 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
         return context.Shape;
     }
 
-    public async Task<IShape> UpdateEditorAsync(ContentItem contentItem, IUpdateModel updater, bool isNew, string groupId, string htmlFieldPrefix)
+    public async Task<Shape> UpdateEditorAsync(ContentItem contentItem, IUpdateModel updater, bool isNew, string groupId, string htmlFieldPrefix)
     {
         ArgumentNullException.ThrowIfNull(contentItem);
 
         var contentTypeDefinition = await _contentDefinitionManager.LoadTypeDefinitionAsync(contentItem.ContentType)
             ?? throw new NullReferenceException($"Content Type {contentItem.ContentType} does not exist.");
 
-        var hasStereotype = contentTypeDefinition.TryGetStereotype(out var stereotype);
-        var actualShapeType = "Content_Edit";
-
-        if (hasStereotype)
-        {
-            actualShapeType = stereotype + "_Edit";
-        }
-
-        var itemShape = await CreateContentShapeAsync(actualShapeType);
-        itemShape.Properties["ContentItem"] = contentItem;
-        itemShape.Properties["Stereotype"] = stereotype;
-
-        // Get cached alternates and add them efficiently
-        var cachedAlternates = ContentItemAlternatesFactory.GetEditorAlternates(
-            stereotype,
-            hasStereotype,
-            actualShapeType,
-            contentItem.ContentType);
-
-        itemShape.Metadata.Alternates.AddRange(cachedAlternates);
+        var itemShape = CreateEditorShape(contentItem, contentTypeDefinition);
 
         var context = new UpdateEditorContext(
             itemShape,
             groupId,
             isNew,
             htmlFieldPrefix,
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 
@@ -188,5 +129,15 @@ public class ContentItemDisplayManager : BaseDisplayManager, IContentItemDisplay
         await _handlers.InvokeAsync((handler, contentItem, context) => handler.UpdateEditorAsync(contentItem, context), contentItem, context, _logger);
 
         return context.Shape;
+    }
+
+    private static Shape CreateEditorShape(ContentItem contentItem, ContentTypeDefinition contentTypeDefinition)
+    {
+        var shapeType = contentTypeDefinition.TryGetStereotype(out var stereotype) ? stereotype + "_Edit" : "Content_Edit";
+
+        var shape = CreateContentShape(shapeType, new ContentItemViewModel(contentItem) { Stereotype = stereotype });
+        shape.Alternates = ContentItemAlternatesFactory.GetEditorAlternates(stereotype, shapeType, contentItem.ContentType);
+
+        return shape;
     }
 }

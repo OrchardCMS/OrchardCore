@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Localization;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Tenants.Services;
 using OrchardCore.Tenants.Workflows.Activities;
@@ -29,7 +29,7 @@ public class CreateTenantTaskDisplayDriverTests
 
         var activity = CreateActivity();
         var driver = new CreateTenantTaskDisplayDriver();
-        var context = new UpdateEditorContext(new Shape(), string.Empty, false, string.Empty, null, null, updater.Object);
+        var context = new UpdateEditorContext(new Shape("Test"), string.Empty, false, string.Empty, null, updater.Object);
 
         // Act
         await driver.UpdateAsync(activity, context);

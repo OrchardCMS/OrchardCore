@@ -504,7 +504,7 @@ msgctxt "OrchardCore.Contents.Views.AuditTrailContent.Display"
 msgid "Manage content"
 msgstr ""
 
-#. Format arguments: {0}: contentItem.ContentType; {1}: contentItem.DisplayText; {2}: versionNumber
+#. Format arguments: {0}: contentItem.ContentType; {1}: contentItem.DisplayText; {2}: Model.VersionNumber
 #: Views/AuditTrailContent/Display.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Contents.Views.AuditTrailContent.Display"

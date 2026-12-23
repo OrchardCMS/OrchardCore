@@ -4,6 +4,7 @@ using Fluid.Values;
 using Microsoft.AspNetCore.Html;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Liquid;
 
 namespace OrchardCore.Liquid.Services;

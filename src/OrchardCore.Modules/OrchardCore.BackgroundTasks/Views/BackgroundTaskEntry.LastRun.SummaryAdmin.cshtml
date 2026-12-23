@@ -1,17 +1,17 @@
 @using OrchardCore
 @using OrchardCore.BackgroundTasks.ViewModels
-@using OrchardCore.DisplayManagement.Views
+@using OrchardCore.DisplayManagement.ViewModels
 
-@model ShapeViewModel<BackgroundTaskEntry>
+@model BackgroundTaskEntry
 
 @{
-    var lastRun = Model.Value.State?.LastRun;
+    var lastRun = Model.State?.LastRun;
 
     // In the grid, the header of the column already names the value.
-    var showLabel = Model.Metadata.DisplayType != OrchardCoreConstants.DisplayType.SummaryAdminGrid;
+    var showLabel = Shape.DisplayType != OrchardCoreConstants.DisplayType.SummaryAdminGrid;
 }
 
-@if (Model.Value.State is not null)
+@if (Model.State is not null)
 {
     if (lastRun is null)
     {
@@ -33,14 +33,14 @@
             _ => ("ta-badge", "fa-circle-stop"),
         };
 
-        <span class="badge fw-normal @badgeClasses" data-last-run data-run-result="@lastRun.Result" title="@await DisplayAsync(await New.DateTime(Utc: lastRun.StartTime, Format: "G"))">
+        <span class="badge fw-normal @badgeClasses" data-last-run data-run-result="@lastRun.Result" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = lastRun.StartTime, Format = "G" }))">
             <i class="fa-solid @icon" aria-hidden="true"></i>
             @if (showLabel)
             {
                 <span class="fw-bold">@T["Last run"]</span>
             }
             <span class="visually-hidden"><partial name="_BackgroundTaskRunResult" model="lastRun.Result" /></span>
-            @await DisplayAsync(await New.TimeSpan(Utc: lastRun.StartTime))
+            @await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = lastRun.StartTime }))
             &middot; <partial name="_BackgroundTaskDuration" model="lastRun.Duration" />
         </span>
     }

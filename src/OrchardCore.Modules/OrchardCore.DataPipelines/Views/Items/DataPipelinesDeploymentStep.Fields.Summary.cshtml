@@ -1,14 +1,14 @@
-@model ShapeViewModel<OrchardCore.DataPipelines.Deployment.DataPipelinesDeploymentStep>
+@model OrchardCore.DataPipelines.Deployment.DataPipelinesDeploymentStep
 
 <h5>@T["Data pipelines"]</h5>
 
 <span class="hint">
-    @if (Model.Value.IncludeAll)
+    @if (Model.IncludeAll)
     {
         @T["Adds every data pipeline, without its secrets."]
     }
     else
     {
-        @T.Plural(Model.Value.PipelineIds.Length, "Adds 1 data pipeline, without its secrets.", "Adds {0} data pipelines, without their secrets.")
+        @T.Plural(Model.PipelineIds.Length, "Adds 1 data pipeline, without its secrets.", "Adds {0} data pipelines, without their secrets.")
     }
 </span>

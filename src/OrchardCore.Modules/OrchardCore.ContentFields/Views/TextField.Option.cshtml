@@ -1,4 +1,2 @@
-@{
-    string currentEditor = Model.Editor;
-}
-<option value="" selected="@string.IsNullOrEmpty(currentEditor)">@Localize(CommonLocalizationSources.StandardEditor)</option>
+@model string
+<option value="" selected="@string.IsNullOrEmpty(Model)">@Localize(CommonLocalizationSources.StandardEditor)</option>

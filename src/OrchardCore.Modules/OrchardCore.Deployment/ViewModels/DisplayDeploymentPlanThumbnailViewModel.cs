@@ -8,7 +8,7 @@ public class DisplayDeploymentPlanThumbnailViewModel
 
     public string CategoryId { get; set; }
 
-    public IShape Thumbnail { get; set; }
+    public Shape Thumbnail { get; set; }
 
     public string Type { get; set; }
 }

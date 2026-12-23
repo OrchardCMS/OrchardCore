@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Layers.Models
 
-@model ShapeViewModel<Layer>
+@model Layer
 
-@if (!string.IsNullOrEmpty(Model.Value.Description))
+@if (!string.IsNullOrEmpty(Model.Description))
 {
-    <div class="admin-list-secondary">@Model.Value.Description</div>
+    <div class="admin-list-secondary">@Model.Description</div>
 }

@@ -1,25 +1,24 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Workflows.ViewModels
 
-@model ShapeViewModel<WorkflowTypeEntry>
+@model WorkflowTypeEntry
 
-@if (!Model.Value.WorkflowType.IsEnabled)
+@if (!Model.WorkflowType.IsEnabled)
 {
     <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Localize(CommonLocalizationSources.Status)">
         <i class="fa-solid fa-power-off text-danger" aria-hidden="true"></i> @Localize(CommonLocalizationSources.DisabledState)
     </span>
 }
 
-@if (Model.Value.WorkflowType.IsMissingStartActivity())
+@if (Model.WorkflowType.IsMissingStartActivity())
 {
     <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Localize(CommonLocalizationSources.Status)">
         <i class="fa-solid fa-triangle-exclamation text-warning" aria-hidden="true"></i> @T["No startup task"]
     </span>
 }
 
-@if (Model.Value.HasInstances)
+@if (Model.HasInstances)
 {
-    <a asp-action="Index" asp-controller="Workflow" asp-route-workflowtypeid="@Model.Value.WorkflowType.Id" class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Instances"]">
+    <a asp-action="Index" asp-controller="Workflow" asp-route-workflowtypeid="@Model.WorkflowType.Id" class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Instances"]">
         <i class="fa-solid fa-list-ol text-secondary" aria-hidden="true"></i> @T["Instances"]
     </a>
 }

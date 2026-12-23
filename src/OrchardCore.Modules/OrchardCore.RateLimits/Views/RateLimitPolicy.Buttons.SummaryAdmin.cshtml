@@ -1,6 +1,5 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.RateLimits.Models
 
-@model ShapeViewModel<RateLimitPolicy>
+@model RateLimitPolicy
 
-<a asp-action="Edit" asp-controller="Admin" asp-route-policyId="@Model.Value.PolicyId" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
+<a asp-action="Edit" asp-controller="Admin" asp-route-policyId="@Model.PolicyId" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>

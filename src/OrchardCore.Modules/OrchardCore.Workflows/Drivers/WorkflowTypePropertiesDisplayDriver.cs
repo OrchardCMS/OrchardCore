@@ -18,13 +18,13 @@ internal sealed class WorkflowTypePropertiesDisplayDriver : DisplayDriver<Workfl
         var tabs = model.Page == WorkflowTypePropertiesPage.Clone;
 
         return Combine(
-            Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeGeneral_Edit", m => Populate(model, m))
+            View("WorkflowTypeGeneral_Edit", model)
                 .Location(l => InTab(l.Zone("Content", "1"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(CommonLocalizationSources.General, "10")),
-            Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeExecution_Edit", m => Populate(model, m))
+            View("WorkflowTypeExecution_Edit", model)
                 .Location(l => InTab(l.Zone("Content", "2"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(WorkflowsLocalizationSources.Execution, "20")),
-            Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeHistory_Edit", m => Populate(model, m))
+            View("WorkflowTypeHistory_Edit", model)
                 .Location(l => InTab(l.Zone("Content", "3"), tabs, WorkflowsLocalizationSources.Properties, "10").Card(WorkflowsLocalizationSources.History, "30")),
-            Initialize<WorkflowTypePropertiesViewModel>("WorkflowTypeLocking_Edit", m => Populate(model, m))
+            View("WorkflowTypeLocking_Edit", model)
                 .Location(l => InTab(l.Zone("Content", "4"), tabs, WorkflowsLocalizationSources.Advanced, "20").Card(WorkflowsLocalizationSources.Locking, "40")));
     }
 
@@ -59,23 +59,5 @@ internal sealed class WorkflowTypePropertiesDisplayDriver : DisplayDriver<Workfl
         }
 
         return location.Tab(tab, tabPosition);
-    }
-
-    private static void Populate(WorkflowTypePropertiesViewModel source, WorkflowTypePropertiesViewModel model)
-    {
-        model.Id = source.Id;
-        model.Name = source.Name;
-        model.IsEnabled = source.IsEnabled;
-        model.IsSingleton = source.IsSingleton;
-        model.IsSingletonPerCorrelation = source.IsSingletonPerCorrelation;
-        model.LockTimeout = source.LockTimeout;
-        model.LockExpiration = source.LockExpiration;
-        model.DeleteFinishedWorkflows = source.DeleteFinishedWorkflows;
-        model.IsActivity = source.IsActivity;
-        model.BranchingMode = source.BranchingMode;
-        model.FaultOnScriptErrors = source.FaultOnScriptErrors;
-        model.RecordActivityData = source.RecordActivityData;
-        model.ReturnUrl = source.ReturnUrl;
-        model.Page = source.Page;
     }
 }

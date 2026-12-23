@@ -7,7 +7,7 @@ public class AddClassTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
         shape?.Classes.Add(Convert.ToString(output.Attributes["name"].Value));
 

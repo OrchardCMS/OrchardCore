@@ -21,11 +21,11 @@
 
     <input type="hidden" asp-for="Name" />
 
-    @if (Model.Editor.Shortcuts != null)
+    @if (Model.Editor.HasZone("Shortcuts"))
     {
         <div class="ocat-wrapper">
             <div class="ocat-end-offset">
-                @await DisplayAsync(Model.Editor.Shortcuts)
+                @await DisplayAsync(Model.Editor.GetZone("Shortcuts"))
             </div>
         </div>
     }

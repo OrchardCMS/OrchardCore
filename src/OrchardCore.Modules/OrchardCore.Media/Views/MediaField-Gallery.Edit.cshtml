@@ -36,7 +36,7 @@
     <div class="ocat-end" data-for="@Html.IdFor(m => m.Paths)" role="group" aria-labelledby="@Html.IdFor(m => m.Paths)_Label">
         @if (!string.IsNullOrWhiteSpace(settings.Hint))
         {
-            @await DisplayAsync(await New.Hint_Admin(Hint: settings.Hint))
+            @await DisplayAsync(new Shape("Hint_Admin", settings.Hint))
         }
 
         <div id="@fieldId"

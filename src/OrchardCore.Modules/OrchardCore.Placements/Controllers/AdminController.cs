@@ -14,7 +14,6 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors.ShapePlacementStrategy;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Navigation;
 using OrchardCore.Placements.Services;
 using OrchardCore.Placements.Models;
@@ -34,7 +33,6 @@ public sealed class AdminController : Controller
     private readonly IAuthorizationService _authorizationService;
     private readonly PlacementsManager _placementsManager;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
     private readonly IDisplayManager<EditShapePlacementViewModel> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
@@ -50,7 +48,6 @@ public sealed class AdminController : Controller
         IStringLocalizer<AdminController> stringLocalizer,
         INotifier notifier,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IDisplayManager<EditShapePlacementViewModel> displayManager,
         IUpdateModelAccessor updateModelAccessor,
         IStringLocalizerFactory localizerFactory)
@@ -60,7 +57,6 @@ public sealed class AdminController : Controller
         _authorizationService = authorizationService;
         _placementsManager = placementsManager;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
         _displayManager = displayManager;
         _updateModelAccessor = updateModelAccessor;
@@ -107,7 +103,7 @@ public sealed class AdminController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new ListShapePlacementsViewModel
         {

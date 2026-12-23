@@ -1,3 +1,4 @@
+@using OrchardCore.DisplayManagement.ViewModels
 @model SharedLinksViewModel
 
 <zone Name="Title">
@@ -71,7 +72,7 @@
                             {
                                 <span class="badge ta-badge fw-normal" title="@T["Shared by"]"><i class="fa-solid fa-share-nodes text-secondary" aria-hidden="true"></i> @link.SourceName</span>
                             }
-                            <span class="badge ta-badge fw-normal" title="@T["Shared"]"><i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(await New.Timespan(Utc: link.CreatedUtc))</span>
+                            <span class="badge ta-badge fw-normal" title="@T["Shared"]"><i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> @await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = link.CreatedUtc }))</span>
                             <span class="badge ta-badge fw-normal" title="@T["Uses"]">
                                 <i class="fa-solid fa-arrow-pointer text-secondary" aria-hidden="true"></i>
                                 @if (link.MaxUses > 0)

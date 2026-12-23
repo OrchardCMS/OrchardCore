@@ -17,8 +17,8 @@ public class AddPropertyTagHelper : TagHelper
         }
 
         var content = await output.GetChildContentAsync(useCachedResult: false);
-        var shape = (IShape)context.Items[typeof(IShape)];
-        shape.Properties[Name.Trim()] = output.Attributes.ContainsName("value")
+        var shape = (Shape)context.Items[typeof(Shape)];
+        shape.Arguments[Name.Trim()] = output.Attributes.ContainsName("value")
             ? output.Attributes["value"].Value
             : new HtmlString(content.GetContent());
 

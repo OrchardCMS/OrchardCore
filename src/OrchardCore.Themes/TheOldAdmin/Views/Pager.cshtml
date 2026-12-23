@@ -1,8 +1,3 @@
-@{
-    Model.Metadata.Alternates.Clear();
-    Model.Metadata.Type = "Pager_Links";
-}
-
 <nav aria-label="@T["Listing pages"]">
-    @await DisplayAsync(Model)
+    @await DisplayAsAsync(Shape, "Pager_Links")
 </nav>

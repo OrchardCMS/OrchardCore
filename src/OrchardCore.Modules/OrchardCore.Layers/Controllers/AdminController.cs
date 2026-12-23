@@ -18,6 +18,7 @@ using OrchardCore.Layers.Services;
 using OrchardCore.Layers.ViewModels;
 using OrchardCore.Rules;
 using OrchardCore.Rules.Services;
+using OrchardCore.Rules.ViewModels;
 using OrchardCore.Settings;
 using YesSql;
 
@@ -41,7 +42,6 @@ public sealed class AdminController : Controller
     private readonly IConditionIdGenerator _conditionIdGenerator;
     private readonly IEnumerable<IConditionFactory> _conditionFactories;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILogger _logger;
 
     internal readonly IStringLocalizer S;
@@ -65,7 +65,6 @@ public sealed class AdminController : Controller
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         ILogger<AdminController> logger)
     {
         _contentDefinitionManager = contentDefinitionManager;
@@ -83,7 +82,6 @@ public sealed class AdminController : Controller
         _conditionIdGenerator = conditionIdGenerator;
         _conditionFactories = conditionFactories;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
         _logger = logger;
@@ -110,7 +108,7 @@ public sealed class AdminController : Controller
         foreach (var widget in widgets.OrderBy(x => x.Position))
         {
             var zone = widget.Zone;
-            List<dynamic> list;
+            List<Shape> list;
             if (!model.Widgets.TryGetValue(zone, out list))
             {
                 model.Widgets.Add(zone, list = []);
@@ -120,13 +118,10 @@ public sealed class AdminController : Controller
             {
                 var widgetSummary = await _contentItemDisplayManager.BuildDisplayAsync(widget.ContentItem, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.SummaryAdmin);
 
-                if (widgetSummary.TryGetProperty<IShape>("Type", out var typeZone) &&
-                    typeZone.Items.OfType<IShape>().FirstOrDefault(shape => shape.Metadata.Type == "ContentsType_SummaryAdmin") is { } typeShape)
-                {
-                    typeShape.Metadata.Alternates.Add("ContentsType_SummaryAdmin_NoLink");
-                }
+                widgetSummary.GetZone("Type")?.Items.FirstOrDefault(shape => shape.Type == "ContentsType_SummaryAdmin")
+                    ?.AddAlternate("ContentsType_SummaryAdmin_NoLink");
 
-                widgetSummary.Properties["Checkbox"] = null;
+                widgetSummary.RemoveZone("Checkbox");
 
                 list.Add(widgetSummary);
             }
@@ -142,7 +137,7 @@ public sealed class AdminController : Controller
         model.List = new AdminListContext<Layer>
         {
             Source = model.Layers,
-            Actions = await _shapeFactory.CreateAsync("LayersCreateButton"),
+            Actions = new Shape("LayersCreateButton"),
         };
 
         return View(model);
@@ -214,15 +209,16 @@ public sealed class AdminController : Controller
         }
 
         var rule = await _ruleDisplayManager.BuildDisplayAsync(layer.LayerRule, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Summary);
-        rule.Properties["ConditionId"] = layer.LayerRule.ConditionId;
 
-        var thumbnails = new Dictionary<string, dynamic>();
+        var thumbnails = new Dictionary<string, Shape>();
         foreach (var factory in _conditionFactories)
         {
             var condition = factory.Create();
             var thumbnail = await _conditionDisplayManager.BuildDisplayAsync(condition, _updateModelAccessor.ModelUpdater, OrchardCoreConstants.DisplayType.Thumbnail);
-            thumbnail.Properties["Condition"] = condition;
-            thumbnail.Properties["TargetUrl"] = Url.ActionLink("Create", "LayerRule", new { name, type = factory.Name });
+            thumbnail.Model = new ConditionThumbnailViewModel(condition)
+            {
+                TargetUrl = Url.ActionLink("Create", "LayerRule", new { name, type = factory.Name }),
+            };
             thumbnails.Add(factory.Name, thumbnail);
         }
 

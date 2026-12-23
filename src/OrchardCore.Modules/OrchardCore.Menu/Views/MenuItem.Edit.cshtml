@@ -3,32 +3,32 @@
 <div class="edit-container">
     <div class="edit-body">
         <div class="edit-item-primary">
-            @if (Model.Content != null)
+            @if (HasZone("Content"))
             {
                 <div class="edit-item-content">
-                    @await DisplayAsync(Model.Content)
+                    @await DisplayZoneAsync("Content")
                 </div>
             }
         </div>
         <div class="edit-item-parts">
-            @if (Model.Parts != null)
+            @if (HasZone("Parts"))
             {
-                @await DisplayAsync(Model.Parts)
+                @await DisplayZoneAsync("Parts")
             }
         </div>
 
-        @if (Model.Actions != null)
+        @if (HasZone("Actions"))
         {
             <div class="edit-item-actions action-bar-bottom">
-                @await DisplayAsync(Model.Actions)
+                @await DisplayZoneAsync("Actions")
             </div>
         }
     </div>
-    @if (Model.Sidebar != null)
+    @if (HasZone("Sidebar"))
     {
         <div class="edit-sidebar-handler"></div>
         <div class="edit-sidebar group">
-            @await DisplayAsync(Model.Sidebar)
+            @await DisplayZoneAsync("Sidebar")
         </div>
     }
 </div>

@@ -12,7 +12,7 @@ internal sealed class SmsTestDisplayDriver : DisplayDriver<SmsTestViewModel>
 {
     public override IDisplayResult Edit(SmsTestViewModel model, BuildEditorContext context)
     {
-        return Initialize<SmsTestViewModel>("SmsTestGeneral_Edit", m => Populate(model, m))
+        return View("SmsTestGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -27,12 +27,5 @@ internal sealed class SmsTestDisplayDriver : DisplayDriver<SmsTestViewModel>
     protected override void BuildPrefix(SmsTestViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(SmsTestViewModel source, SmsTestViewModel model)
-    {
-        model.Provider = source.Provider;
-        model.PhoneNumber = source.PhoneNumber;
-        model.Providers = source.Providers;
     }
 }

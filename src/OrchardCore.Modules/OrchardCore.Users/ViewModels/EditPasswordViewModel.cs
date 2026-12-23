@@ -25,5 +25,5 @@ public class EditPasswordViewModel
     /// Gets or sets the editor of the new password of a user, built by the display drivers of <see cref="EditPasswordViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

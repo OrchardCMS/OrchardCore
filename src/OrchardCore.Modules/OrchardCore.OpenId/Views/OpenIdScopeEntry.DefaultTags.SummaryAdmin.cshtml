@@ -1,8 +1,7 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.OpenId.ViewModels
 
-@model ShapeViewModel<OpenIdScopeEntry>
+@model OpenIdScopeEntry
 
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Localize(CommonLocalizationSources.TechnicalNames.Name)">
-    <i class="fa-solid fa-key text-secondary" aria-hidden="true"></i> @Model.Value.Name
+    <i class="fa-solid fa-key text-secondary" aria-hidden="true"></i> @Model.Name
 </span>

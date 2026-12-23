@@ -8,8 +8,8 @@ namespace OrchardCore.ReCaptcha.TagHelpers;
 [HtmlTargetElement("captcha", Attributes = "language,onload", TagStructure = TagStructure.WithoutEndTag)]
 public sealed class ReCaptchaTagHelper : BaseShapeTagHelper
 {
-    public ReCaptchaTagHelper(IShapeFactory shapeFactory, IDisplayHelper displayHelper)
-        : base(shapeFactory, displayHelper)
+    public ReCaptchaTagHelper(IShapeRenderer shapeRenderer)
+        : base(shapeRenderer)
     {
         Type = "ReCaptcha";
     }

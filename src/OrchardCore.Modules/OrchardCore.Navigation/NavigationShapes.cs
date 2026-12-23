@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
@@ -12,85 +10,59 @@ public class NavigationShapes : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Navigation")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(async context =>
             {
-                var menu = displaying.Shape;
-                var menuName = menu.GetProperty<string>("MenuName");
+                var menu = context.Shape;
+                var menuName = menu.GetModel<NavigationViewModel>().MenuName;
 
                 menu.Classes.Add("menu-" + menuName.HtmlClassify());
                 menu.Classes.Add("menu");
-                menu.Metadata.Alternates.AddRange(NavigationAlternatesFactory.GetNavigationAlternates(menuName));
-            })
-            .OnProcessing(async context =>
-            {
-                var menu = context.Shape;
-                var menuName = menu.GetProperty<string>("MenuName");
+                menu.AddAlternates(NavigationAlternatesFactory.GetNavigationAlternates(menuName));
 
-                // Menu population is executed when processing the shape so that its value
-                // can be cached. IShapeDisplayEvents is called before the ShapeDescriptor
-                // events and thus this code can be cached.
-
-                if (menu.HasItems())
+                if (menu.HasItems)
                 {
                     return;
                 }
 
-                var viewContextAccessor = context.ServiceProvider.GetRequiredService<ViewContextAccessor>();
-                var viewContext = viewContextAccessor.ViewContext;
-                var navigationManagers = context.ServiceProvider.GetServices<INavigationManager>();
-                var shapeFactory = context.ServiceProvider.GetRequiredService<IShapeFactory>();
-                var httpContextAccessor = context.ServiceProvider.GetRequiredService<IHttpContextAccessor>();
+                // The menu is populated when it is about to be rendered, so this doesn't run when it is found in the cache.
+                var viewContext = context.ServiceProvider.GetRequiredService<ViewContextAccessor>().ViewContext;
 
-                foreach (var navigationManager in navigationManagers)
+                foreach (var navigationManager in context.ServiceProvider.GetServices<INavigationManager>())
                 {
                     var menuItems = await navigationManager.BuildMenuAsync(menuName, viewContext);
-                    var httpContext = httpContextAccessor.HttpContext;
 
-                    if (httpContext != null)
-                    {
-                        // adding query string parameters
-                        var route = menu.GetProperty<RouteData>("RouteData");
-                        var routeData = new RouteValueDictionary(route.Values);
-                        var query = httpContext.Request.Query;
-
-                        if (query != null)
-                        {
-                            foreach (var pair in query)
-                            {
-                                if (pair.Key != null && !routeData.ContainsKey(pair.Key))
-                                {
-                                    routeData[pair.Key] = pair.Value;
-                                }
-                            }
-                        }
-                    }
-
-                    await NavigationHelper.PopulateMenuAsync(shapeFactory, menu, menu, menuItems, viewContext);
+                    NavigationHelper.PopulateMenu(menu, menuItems, viewContext);
                 }
             });
 
         builder.Describe("NavigationItem")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var menuItem = displaying.Shape;
-                var menu = menuItem is NavigationItemViewModel navigationItem ? navigationItem.Menu : menuItem.GetProperty<IShape>(nameof(NavigationItemViewModel.Menu));
-                var menuName = menu.GetProperty<string>("MenuName");
-                var level = menuItem is NavigationItemViewModel typedNavigationItem ? typedNavigationItem.Level : menuItem.GetProperty<int>(nameof(NavigationItemViewModel.Level));
+                var item = context.Shape.GetModel<NavigationItemViewModel>();
 
-                menuItem.Metadata.Alternates.AddRange(NavigationAlternatesFactory.GetNavigationItemAlternates(menuName, level));
+                context.Shape.AddAlternates(NavigationAlternatesFactory.GetNavigationItemAlternates(item.Menu?.MenuName, item.Level));
             });
 
         builder.Describe("NavigationItemLink")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var menuItem = displaying.Shape;
-                var menu = menuItem is NavigationItemViewModel navigationItem ? navigationItem.Menu : menuItem.GetProperty<IShape>(nameof(NavigationItemViewModel.Menu));
-                var menuName = menu.GetProperty<string>("MenuName");
-                var level = menuItem is NavigationItemViewModel typedNavigationItem ? typedNavigationItem.Level : menuItem.GetProperty<int>(nameof(NavigationItemViewModel.Level));
+                var item = context.Shape.GetModel<NavigationItemViewModel>();
 
+                // NavigationItemLink__level__[level] e.g. NavigationItemLink-level-2
                 // NavigationItemLink__[MenuName] e.g. NavigationItemLink-Main-Menu
                 // NavigationItemLink__[MenuName]__level__[level] e.g. NavigationItemLink-Main-Menu-level-2
-                menuItem.Metadata.Alternates.AddRange(NavigationAlternatesFactory.GetNavigationItemLinkAlternates(menuName, level));
+                // NavigationItemLink_Id__[Id] e.g. NavigationItemLink-contents.Id
+                context.Shape.AddAlternates(NavigationAlternatesFactory.GetNavigationItemLinkAlternates(item.Menu?.MenuName, item.Level, context.Shape.Id));
+            });
+
+        builder.Describe("NavigationItemText")
+            .OnDisplaying(context =>
+            {
+                // NavigationItemText_Id__[Id] e.g. NavigationItemText-contents.Id
+                if (!string.IsNullOrEmpty(context.Shape.Id))
+                {
+                    context.Shape.AddAlternates(NavigationAlternatesFactory.GetNavigationItemTextAlternates(context.Shape.Id));
+                }
             });
 
         return ValueTask.CompletedTask;

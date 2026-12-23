@@ -1,5 +1,4 @@
 @model EditFieldViewModel
-@using OrchardCore.DisplayManagement
 
 <div class="ocat-limited-wrapper">
     <label asp-for="DisplayName" class="ocat-label ocat-label-required">@T["Display name"]</label>
@@ -25,9 +24,7 @@
             <select asp-for="Editor" class="form-select" data-field-editor-select>
                 @foreach (var editorShape in Model.EditorShapes)
                 {
-                    var shape = await Factory.CreateAsync(editorShape);
-                    shape.Properties["Editor"] = Model.Editor;
-                    @await DisplayAsync(shape)
+                    @await DisplayAsync(new Shape(editorShape, Model.Editor))
                 }
             </select>
         </div>
@@ -42,9 +39,7 @@
             <select asp-for="DisplayMode" class="form-select" data-field-display-select>
                 @foreach (var displayShape in Model.DisplayShapes)
                 {
-                    var shape = await Factory.CreateAsync(displayShape);
-                    shape.Properties["DisplayMode"] = Model.DisplayMode;
-                    @await DisplayAsync(shape)
+                    @await DisplayAsync(new Shape(displayShape, Model.DisplayMode))
                 }
             </select>
         </div>

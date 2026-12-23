@@ -1,7 +1,6 @@
 @using OrchardCore.Deployment.ViewModels
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<DeploymentPlanEntry>
+@model DeploymentPlanEntry
 
 @* Plain link, like the title of a content item in the Manage Content list. *@
-<a asp-action="Display" asp-controller="DeploymentPlan" asp-route-id="@Model.Value.DeploymentPlan.Id">@Model.Value.DeploymentPlan.Name</a>
+<a asp-action="Display" asp-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlan.Id">@Model.DeploymentPlan.Name</a>

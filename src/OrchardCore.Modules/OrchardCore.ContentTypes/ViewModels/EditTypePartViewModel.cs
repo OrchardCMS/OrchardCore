@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentTypes.ViewModels;
 
@@ -21,7 +22,7 @@ public class EditTypePartViewModel
     public ContentTypePartDefinition TypePartDefinition { get; set; }
 
     [BindNever]
-    public dynamic Shape { get; set; }
+    public Shape Shape { get; set; }
 
     /// <summary>
     /// The editor name of the part.

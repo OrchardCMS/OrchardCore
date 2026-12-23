@@ -1,23 +1,23 @@
 <div class="row mx-0 border-bottom">
     <div class="col-auto d-flex align-items-center">
-        @if (Model.Icon != null)
+        @if (HasZone("Icon"))
         {
-            @await DisplayAsync(Model.Icon)
+            @await DisplayZoneAsync("Icon")
         }
     </div>
 
     <div class="col p-3">
-        @if (Model.Content != null)
+        @if (HasZone("Content"))
         {
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         }
     </div>
 
     <div class="col-auto d-flex align-items-center">
 
-        @if (Model.Actions != null)
+        @if (HasZone("Actions"))
         {
-            @await DisplayAsync(Model.Actions)
+            @await DisplayZoneAsync("Actions")
         }
     </div>
 </div>

@@ -1,60 +1,60 @@
 <div class="card theme-card w-100">
 
-    @if (Model.Thumbnail != null)
+    @if (HasZone("Thumbnail"))
     {
-        @await DisplayAsync(Model.Thumbnail)
+        @await DisplayZoneAsync("Thumbnail")
     }
 
     <div class="card-body">
 
-        @if (Model.Header != null)
+        @if (HasZone("Header"))
         {
-            @await DisplayAsync(Model.Header)
+            @await DisplayZoneAsync("Header")
         }
 
-        @if (Model.Content != null || Model.Attributes != null)
+        @if (HasZone("Content") || Shape.Attributes != null)
         {
-            @if (Model.Content != null)
+            @if (HasZone("Content"))
             {
-                @await DisplayAsync(Model.Content)
+                @await DisplayZoneAsync("Content")
             }
 
-            @if (Model.Tags != null)
+            @if (HasZone("Tags"))
             {
                 <ul class="list-group list-group-flush">
-                    @await DisplayAsync(Model.Tags)
+                    @await DisplayZoneAsync("Tags")
                 </ul>
             }
         }
 
     </div>
 
-    @if (Model.FooterStart != null || Model.FooterEnd != null || Model.FooterBelow != null)
+    @if (HasZone("FooterStart") || HasZone("FooterEnd") || HasZone("FooterBelow"))
     {
         <div class="card-footer">
 
-            @if (Model.FooterStart != null || Model.FooterEnd != null)
+            @if (HasZone("FooterStart") || HasZone("FooterEnd"))
             {
                 <div class="d-flex justify-content-between align-items-center gap-2">
 
                     <div class="d-inline-flex">
-                        @if (Model.FooterStart != null)
+                        @if (HasZone("FooterStart"))
                         {
-                            @await DisplayAsync(Model.FooterStart)
+                            @await DisplayZoneAsync("FooterStart")
                         }
                     </div>
                     <div class="d-inline-flex align-items-center gap-1">
-                        @if (Model.FooterEnd != null)
+                        @if (HasZone("FooterEnd"))
                         {
-                            @await DisplayAsync(Model.FooterEnd)
+                            @await DisplayZoneAsync("FooterEnd")
                         }
                     </div>
                 </div>
             }
 
-            @if (Model.FooterBelow != null)
+            @if (HasZone("FooterBelow"))
             {
-                @await DisplayAsync(Model.FooterBelow)
+                @await DisplayZoneAsync("FooterBelow")
             }
         </div>
     }

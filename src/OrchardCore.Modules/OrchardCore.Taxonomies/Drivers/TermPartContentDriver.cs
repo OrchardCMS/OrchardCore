@@ -5,7 +5,6 @@ using Microsoft.Extensions.Options;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Routing;
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Views;
@@ -66,7 +65,7 @@ public sealed class TermPartContentDriver : ContentDisplayDriver
                 routeValues[_autorouteOptions.JsonPathKey] = jsonPath;
             }
 
-            m.Pager = await context.ShapeFactory.PagerAsync(pager, totalItemCount, routeValues);
+            m.Pager = pager.CreateShape(totalItemCount, routeValues);
         }).Location(OrchardCoreConstants.DisplayType.Detail, "Content:5");
     }
 

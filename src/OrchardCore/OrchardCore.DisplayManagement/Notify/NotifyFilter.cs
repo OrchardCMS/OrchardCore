@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.DisplayManagement.Layout;
+using OrchardCore.DisplayManagement.ViewModels;
 
 namespace OrchardCore.DisplayManagement.Notify;
 
@@ -18,7 +19,6 @@ public sealed class NotifyFilter : IActionFilter, IAsyncResultFilter, IPageFilte
     public const string CookiePrefix = DisplayManagementCookieOptions.DefaultNotify;
 
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILayoutAccessor _layoutAccessor;
     private readonly IDataProtectionProvider _dataProtectionProvider;
     private readonly HtmlEncoder _htmlEncoder;
@@ -31,7 +31,6 @@ public sealed class NotifyFilter : IActionFilter, IAsyncResultFilter, IPageFilte
 
     public NotifyFilter(
         INotifier notifier,
-        IShapeFactory shapeFactory,
         ILayoutAccessor layoutAccessor,
         IDataProtectionProvider dataProtectionProvider,
         HtmlEncoder htmlEncoder,
@@ -40,7 +39,6 @@ public sealed class NotifyFilter : IActionFilter, IAsyncResultFilter, IPageFilte
         ILogger<NotifyFilter> logger)
     {
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _layoutAccessor = layoutAccessor;
         _dataProtectionProvider = dataProtectionProvider;
         _htmlEncoder = htmlEncoder;
@@ -152,21 +150,15 @@ public sealed class NotifyFilter : IActionFilter, IAsyncResultFilter, IPageFilte
         return OnResultExecutionAsyncCore(filterContext, next);
     }
 
-    private async Task OnResultExecutionAsyncCore(ResultExecutingContext filterContext, ResultExecutionDelegate next)
+    private Task<ResultExecutedContext> OnResultExecutionAsyncCore(ResultExecutingContext filterContext, ResultExecutionDelegate next)
     {
-        var layout = await _layoutAccessor.GetLayoutAsync();
-
-        var messagesZone = layout.Zones["Messages"];
-
-        if (messagesZone is IShape zone)
-        {
-            // Also retrieve the actual zone in case it was only a temporary empty zone created on demand.
-            await zone.AddAsync(await _shapeFactory.CreateAsync("NotifyMessages", new { Entries = _existingEntries }));
-        }
+        _layoutAccessor.Layout
+            .GetOrAddZone("Messages")
+            .Add(new Shape("NotifyMessages", new NotifyMessagesViewModel { Entries = _existingEntries }));
 
         DeleteCookies(filterContext);
 
-        await next();
+        return next();
     }
 
     private void DeleteCookies(ResultExecutingContext filterContext)

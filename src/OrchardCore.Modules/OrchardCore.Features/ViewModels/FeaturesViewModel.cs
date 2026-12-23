@@ -30,7 +30,7 @@ public class FeaturesViewModel
     /// itself. The page carries it in the bar holding its filters: its categories share one layout, so a
     /// selector on each of them would offer the same thing twenty times over.
     /// </summary>
-    public IShape LayoutSelector { get; set; }
+    public Shape LayoutSelector { get; set; }
 }
 
 public class FeatureGroupViewModel

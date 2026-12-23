@@ -1,15 +1,10 @@
-@model dynamic
-@if ((bool)Model.HasItems)
+@model TermViewModel
+@if (Shape.HasItems)
 {
-    TagBuilder tag = Tag(Model, "ul");
+    var tag = Tag(Shape, "ul");
     tag.AddCssClass("list-group");
 
-    foreach (var item in Model.Items)
-    {
-        tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-    }
-
-    @tag
+    @tag.RenderStartTag()@await DisplayItemsAsync()@tag.RenderEndTag()
 }
 else
 {

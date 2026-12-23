@@ -72,7 +72,6 @@ public sealed class AdminController : Controller, IUpdateModel
     [Admin("Contents/ContentItems/{contentTypeId?}", "ListContentItems")]
     public async Task<IActionResult> List(
         [FromServices] IOptions<PagerOptions> pagerOptions,
-        [FromServices] IShapeFactory shapeFactory,
         [FromServices] IContentsAdminListQueryService contentsAdminListQueryService,
         [ModelBinder(BinderType = typeof(ContentItemFilterEngineModelBinder), Name = "q")] QueryFilterResult<ContentItem> queryFilterResult,
         ContentOptionsViewModel options,
@@ -256,7 +255,7 @@ public sealed class AdminController : Controller, IUpdateModel
             totalItemCount = Math.Min(pager.GetStartIndex() + contentItemsCount, maxPagedCount);
         }
 
-        var pagerShape = await shapeFactory.PagerAsync(pager, totalItemCount, options.RouteValues);
+        var pagerShape = pager.CreateShape(totalItemCount, options.RouteValues);
 
         // Populate options pager summary values.
         var startIndex = (pager.Page - 1) * pager.PageSize + 1;
@@ -287,14 +286,13 @@ public sealed class AdminController : Controller, IUpdateModel
             list.Data[ContentsAdminList.StereotypesKey] = stereotypes;
         }
 
-
-        var shapeViewModel = await shapeFactory.CreateAsync<ListContentsViewModel>("ContentsAdminList", viewModel =>
+        var shapeViewModel = new Shape("ContentsAdminList", new ListContentsViewModel
         {
-            viewModel.ContentItems = pageOfContentItems.ToList();
-            viewModel.Pager = pagerShape;
-            viewModel.Options = options;
-            viewModel.Header = header;
-            viewModel.List = list;
+            ContentItems = pageOfContentItems.ToList(),
+            Pager = pagerShape,
+            Options = options,
+            Header = header,
+            List = list,
         });
 
         if (TempData.TryGetValue(nameof(ModelState), out var modelStateJson) && modelStateJson is string)

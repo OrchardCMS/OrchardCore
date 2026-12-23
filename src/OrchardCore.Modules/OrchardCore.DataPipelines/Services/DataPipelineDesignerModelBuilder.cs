@@ -1,7 +1,7 @@
-using System.Globalization;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DataPipelines.Models;
 using OrchardCore.DataPipelines.Steps;
+using OrchardCore.DataPipelines.ViewModels;
 using OrchardCore.DataPipelines.ViewModels.Designer;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
@@ -32,8 +32,7 @@ public sealed class DataPipelineDesignerModelBuilder
     private readonly IDataPipelineStepTypeManager _stepTypeManager;
     private readonly IDisplayManager<DataPipelineStep> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeHtmlRenderer _shapeHtmlRenderer;
-    private readonly IShapeFactory _shapeFactory;
+    private readonly IShapeRenderer _shapeRenderer;
     private readonly IStringLocalizerFactory _localizerFactory;
     private readonly Dictionary<string, string> _icons = new(StringComparer.Ordinal);
     private readonly IStringLocalizer S;
@@ -42,16 +41,14 @@ public sealed class DataPipelineDesignerModelBuilder
         IDataPipelineStepTypeManager stepTypeManager,
         IDisplayManager<DataPipelineStep> displayManager,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeHtmlRenderer shapeHtmlRenderer,
-        IShapeFactory shapeFactory,
+        IShapeRenderer shapeRenderer,
         IStringLocalizerFactory localizerFactory,
         IStringLocalizer<DataPipelineDesignerModelBuilder> localizer)
     {
         _stepTypeManager = stepTypeManager;
         _displayManager = displayManager;
         _updateModelAccessor = updateModelAccessor;
-        _shapeHtmlRenderer = shapeHtmlRenderer;
-        _shapeFactory = shapeFactory;
+        _shapeRenderer = shapeRenderer;
         _localizerFactory = localizerFactory;
         S = localizer;
     }
@@ -144,7 +141,7 @@ public sealed class DataPipelineDesignerModelBuilder
             Y = step.Y,
             Inputs = stepType.GetInputs(step).Select(DesignerPort.From).ToList(),
             Outputs = stepType.GetOutputs(step).Select(DesignerPort.From).ToList(),
-            DesignHtml = await _shapeHtmlRenderer.RenderZoneAsync(shape, "Content"),
+            DesignHtml = await _shapeRenderer.RenderToStringAsync(shape.GetZone("Content")),
         };
     }
 
@@ -281,15 +278,15 @@ public sealed class DataPipelineDesignerModelBuilder
             return html;
         }
 
-        var shape = await _shapeFactory.CreateAsync(StepIconShapeType, Arguments.From(new
+        var shape = new Shape(StepIconShapeType, new DataPipelineStepIconViewModel
         {
             StepType = descriptor.Name,
-            descriptor.Category,
-        }));
+            Category = descriptor.Category,
+        });
 
-        shape.Metadata.Alternates.Add($"{StepIconShapeType}__{descriptor.Name}");
+        shape.AddAlternate($"{StepIconShapeType}__{descriptor.Name}");
 
-        html = await _shapeHtmlRenderer.RenderAsync(shape);
+        html = await _shapeRenderer.RenderToStringAsync(shape);
         _icons[descriptor.Name] = html;
 
         return html;

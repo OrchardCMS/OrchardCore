@@ -1,13 +1,13 @@
+@model OrchardCore.Menu.ViewModels.MenuItemViewModel
 @using OrchardCore.ContentManagement
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     if (!contentItem.TryGet<HtmlMenuItemPart>(out var htmlMenuItemPart))
     {
         return;
     }
-    int level = (int)Model.Level;
 
-    TagBuilder tag = Tag(Model, "a");
+    var tag = Tag(Shape, "a");
 
     var url = htmlMenuItemPart.Url;
     if (url.StartsWith('/'))
@@ -29,7 +29,7 @@
 
     tag.InnerHtml.AppendHtml(Html.Raw(htmlMenuItemPart.Html));
 
-    if (Model.Level == 0 && Model.HasItems)
+    if (Model.Level == 0 && Shape.HasItems)
     {
         tag.InnerHtml.AppendHtml("<b class=\"caret\"></b>");
     }

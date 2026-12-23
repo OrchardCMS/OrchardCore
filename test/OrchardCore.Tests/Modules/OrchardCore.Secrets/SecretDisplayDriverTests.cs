@@ -64,7 +64,7 @@ public class SecretDisplayDriverTests
     }
 
     private static UpdateEditorContext Context(IUpdateModel updater) =>
-        new(Mock.Of<IShape>(), string.Empty, false, string.Empty, null, null, updater);
+        new(new Shape("Test"), string.Empty, false, string.Empty, null, updater);
 
     private static Mock<IUpdateModel> CreateUpdater<T>(T posted) where T : class
     {

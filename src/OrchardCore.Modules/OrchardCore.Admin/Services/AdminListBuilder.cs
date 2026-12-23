@@ -1,9 +1,8 @@
-using System.Collections;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin.Models;
 using OrchardCore.DisplayManagement;
+using OrchardCore.Navigation;
 
 namespace OrchardCore.Admin.Services;
 
@@ -11,7 +10,6 @@ internal sealed class AdminListBuilder
 {
     private readonly AdminListLayoutResolver _layoutResolver;
     private readonly IAdminListColumnsBuilder _columnsBuilder;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IOptionsMonitor<AdminListOptions> _options;
     private readonly ILogger _logger;
     private readonly AdminListRowBuilder _rowBuilder;
@@ -19,55 +17,52 @@ internal sealed class AdminListBuilder
     public AdminListBuilder(
         AdminListLayoutResolver layoutResolver,
         IAdminListColumnsBuilder columnsBuilder,
-        IShapeFactory shapeFactory,
         IOptionsMonitor<AdminListOptions> options,
         ILogger<AdminListBuilder> logger,
         AdminListRowBuilder rowBuilder)
     {
         _layoutResolver = layoutResolver;
         _columnsBuilder = columnsBuilder;
-        _shapeFactory = shapeFactory;
         _options = options;
         _logger = logger;
         _rowBuilder = rowBuilder;
     }
 
-    public async Task BuildAsync(IShape shape, CancellationToken cancellationToken = default)
+    public async Task BuildAsync(AdminListViewModel list, CancellationToken cancellationToken = default)
     {
-        ArgumentNullException.ThrowIfNull(shape);
+        ArgumentNullException.ThrowIfNull(list);
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (shape.GetProperty<bool>("AdminListInitialized"))
+        // The list is already built.
+        if (list.Rows is not null)
         {
             return;
         }
 
-        var name = shape.GetProperty<string>("Name");
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(list.Name);
 
-        var requestedLayout = shape.GetProperty<AdminListLayout?>("Layout");
+        var requestedLayout = list.Layout;
         if (requestedLayout.HasValue && !Enum.IsDefined(requestedLayout.Value))
         {
-            throw new ArgumentOutOfRangeException(nameof(shape), requestedLayout, "An admin list layout must be List or Grid.");
+            throw new ArgumentOutOfRangeException(nameof(list), requestedLayout, "An admin list layout must be List or Grid.");
         }
 
         var layout = requestedLayout ?? AdminListLayout.List;
         var resolvesLayout = !requestedLayout.HasValue;
         var allowUserSelection = _options.CurrentValue.AllowUserSelection;
-        var showLayoutSelector = shape.GetProperty("ShowLayoutSelector", true);
         AdminListColumnsContext columns = null;
 
         async Task<AdminListColumnsContext> BuildColumnsAsync()
         {
             var result = await _columnsBuilder.BuildColumnsAsync(
-                name,
-                shape.GetProperty<IEnumerable<AdminListColumn>>("Columns") ?? [],
-                shape.GetProperty<IReadOnlyDictionary<string, object>>("Data"),
+                list.Name,
+                list.Columns ?? [],
+                list.Data,
                 cancellationToken);
 
             if (result.Columns.Count == 0)
             {
-                _logger.LogWarning("No columns were declared for the '{ListName}' admin list, so it can only be rendered with the '{Layout}' layout.", name, AdminListLayout.List);
+                _logger.LogWarning("No columns were declared for the '{ListName}' admin list, so it can only be rendered with the '{Layout}' layout.", list.Name, AdminListLayout.List);
             }
 
             return result;
@@ -79,18 +74,18 @@ internal sealed class AdminListBuilder
             {
                 columns = await BuildColumnsAsync();
                 layout = columns.Columns.Count > 0
-                    ? _layoutResolver.GetLayout(name)
+                    ? _layoutResolver.GetLayout(list.Name)
                     : AdminListLayout.List;
             }
             else
             {
-                layout = _layoutResolver.GetLayout(name);
+                layout = _layoutResolver.GetLayout(list.Name);
             }
         }
 
         var isList = layout == AdminListLayout.List;
 
-        if (columns == null && (!isList || (allowUserSelection && showLayoutSelector)))
+        if (columns == null && (!isList || (allowUserSelection && list.ShowLayoutSelector)))
         {
             columns = await BuildColumnsAsync();
         }
@@ -106,56 +101,49 @@ internal sealed class AdminListBuilder
         var displayType = isList
             ? OrchardCoreConstants.DisplayType.SummaryAdmin
             : OrchardCoreConstants.DisplayType.SummaryAdminGrid;
-        var source = shape.GetProperty<IEnumerable>("Source");
-        var rows = source != null
-            ? (await _rowBuilder.BuildAsync(source, shape.GetProperty<Type>("ItemType"), displayType, cancellationToken)).ToArray()
+
+        list.Layout = layout;
+        list.Rows = list.Source is not null
+            ? await _rowBuilder.BuildAsync(list.Source, list.ItemType, displayType, cancellationToken)
             : [];
+        list.ShowLayoutSelector &= hasColumns;
 
-        var properties = shape.Properties;
-        properties["Layout"] = layout;
-        properties["DisplayType"] = displayType;
-        properties["Rows"] = rows;
-        properties["ShowLayoutSelector"] = showLayoutSelector && hasColumns;
-
-        if (columns != null)
+        if (columns is not null)
         {
-            properties["Columns"] = columns.Columns;
+            list.Columns = columns.Columns;
         }
 
-        if (shape.GetProperty<IShape>("Toolbar") == null &&
-            shape.GetProperty<IShape>("Header") == null &&
-            shape.GetProperty("ShowToolbar", true))
+        if (list.Toolbar is null && list.Header is null && list.ShowToolbar)
         {
-            properties["Toolbar"] = await CreateToolbarAsync(shape, rows.Length);
+            list.Toolbar = CreateToolbar(list);
         }
-
-        properties["AdminListInitialized"] = true;
     }
 
-    private async Task<IShape> CreateToolbarAsync(IShape list, int itemsCount)
+    private static Shape CreateToolbar(AdminListViewModel list)
     {
+        var itemsCount = list.Rows.Count;
         var totalItemCount = itemsCount;
         var firstIndex = 0;
 
-        if (list.GetProperty<IShape>("Pager") is { } pager && pager.TryGetProperty<int>("TotalItemCount", out var pagerTotal))
+        if (list.Pager?.Model is PagerViewModel pager)
         {
-            totalItemCount = pagerTotal;
+            totalItemCount = (int)pager.TotalItemCount;
 
-            if (pager.TryGetProperty<int>("Page", out var page) && page > 1 && pager.TryGetProperty<int>("PageSize", out var pageSize))
+            if (pager.Page > 1)
             {
-                firstIndex = (page - 1) * pageSize;
+                firstIndex = (pager.Page - 1) * pager.PageSize;
             }
         }
 
-        return await _shapeFactory.CreateAsync(AdminListConstants.ToolbarShapeType, Arguments.From(new
+        return new Shape(AdminListConstants.ToolbarShapeType, new AdminListToolbarViewModel
         {
             ItemsCount = itemsCount,
             TotalItemCount = totalItemCount,
             StartIndex = itemsCount > 0 ? firstIndex + 1 : 0,
             EndIndex = firstIndex + itemsCount,
-            ShowSelectAll = list.GetProperty("ShowSelectAll", true),
-            BulkActions = list.GetProperty<IList<SelectListItem>>("BulkActions"),
-            Actions = list.GetProperty<IShape>("ToolbarActions"),
-        }));
+            ShowSelectAll = list.ShowSelectAll,
+            BulkActions = list.BulkActions,
+            Actions = list.ToolbarActions,
+        });
     }
 }

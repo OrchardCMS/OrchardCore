@@ -1,23 +1,23 @@
-<div class="@string.Join(" ", Model.Classes.ToArray())">
-    @if (Model.Header != null || Model.Meta != null)
+<div class="@string.Join(" ", Shape.Classes.ToArray())">
+    @if (HasZone("Header") || HasZone("Meta"))
     {
         <div class="widget-header">
-            @await DisplayAsync(Model.Header)
-            @if (Model.Meta != null)
+            @await DisplayZoneAsync("Header")
+            @if (HasZone("Meta"))
             {
                 <div class="widget-metadata">
-                    @await DisplayAsync(Model.Meta)
+                    @await DisplayZoneAsync("Meta")
                 </div>
             }
         </div>
     }
     <div class="widget-body">
-        @await DisplayAsync(Model.Content)
+        @await DisplayZoneAsync("Content")
     </div>
-    @if (Model.Footer != null)
+    @if (HasZone("Footer"))
     {
         <div class="widget-footer">
-            @await DisplayAsync(Model.Footer)
+            @await DisplayZoneAsync("Footer")
         </div>
     }
 </div>

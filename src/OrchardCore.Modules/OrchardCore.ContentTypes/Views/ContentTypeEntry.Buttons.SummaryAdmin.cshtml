@@ -1,14 +1,13 @@
 @using OrchardCore.ContentManagement.Metadata.Settings
 @using OrchardCore.ContentTypes.Models
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Localization.Data
 
 @inject IDataLocalizer D
 
-@model ShapeViewModel<ContentTypeEntry>
+@model ContentTypeEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
     var settings = entry.TypeDefinition.GetSettings<ContentTypeSettings>();
     var contentSettings = entry.TypeDefinition.GetSettings<ContentSettings>();
     string localizedDisplayName = D[entry.DisplayName, "Content Types"];

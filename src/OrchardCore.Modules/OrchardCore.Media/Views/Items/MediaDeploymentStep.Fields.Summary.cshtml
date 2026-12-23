@@ -1,9 +1,9 @@
-@model ShapeViewModel<MediaDeploymentStep>
+@model MediaDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var filePaths = Model.Value.FilePaths ?? Array.Empty<string>();
-    var directoryPaths = Model.Value.DirectoryPaths ?? Array.Empty<string>();
+    var includeAll = Model.IncludeAll;
+    var filePaths = Model.FilePaths ?? Array.Empty<string>();
+    var directoryPaths = Model.DirectoryPaths ?? Array.Empty<string>();
 }
 
 <h5>@T["Media"]</h5>

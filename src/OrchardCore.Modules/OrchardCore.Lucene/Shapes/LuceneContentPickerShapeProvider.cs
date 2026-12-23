@@ -1,8 +1,7 @@
-using Microsoft.AspNetCore.Html;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.Lucene;
 
@@ -17,14 +16,21 @@ public sealed class LuceneContentPickerShapeProvider : IShapeAttributeProvider
 
     [Shape]
 #pragma warning disable CA1707 // Remove the underscores from member name
-    public IHtmlContent ContentPickerField_Option__Lucene(dynamic shape)
+    public ValueTask ContentPickerField_Option__Lucene(ShapeRenderContext context)
 #pragma warning restore CA1707
     {
-        var selected = shape.Editor == "Lucene";
-        if (selected)
+        // The model is the selected editor.
+        var option = new TagBuilder("option");
+        option.MergeAttribute("value", "Lucene");
+
+        if (context.GetModel<string>() == "Lucene")
         {
-            return new HtmlString($"<option value=\"Lucene\" selected=\"selected\">{S["Lucene"]}</option>");
+            option.MergeAttribute("selected", "selected");
         }
-        return new HtmlString($"<option value=\"Lucene\">{S["Lucene"]}</option>");
+
+        option.InnerHtml.Append(S["Lucene"]);
+        context.Write(option);
+
+        return ValueTask.CompletedTask;
     }
 }

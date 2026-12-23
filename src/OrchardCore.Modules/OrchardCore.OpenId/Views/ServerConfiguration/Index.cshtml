@@ -1,4 +1,4 @@
-@model dynamic
+@model Shape
 
 <zone Name="Title">
     <breadcrumb name="OpenIdServerConfiguration" title="@T["Configure OpenID Connect server settings"]" />
@@ -11,7 +11,7 @@
         @T["The website might be restarted upon saving the settings, potentially leading to temporary unresponsiveness during the process."]
     </p>
 
-    @await DisplayAsync(Model.Content)
+    @await DisplayAsync(Model.GetZone("Content"))
 
     <div class="action-bar-bottom">
         <button class="btn btn-primary" type="submit">@Localize(CommonLocalizationSources.Save)</button>

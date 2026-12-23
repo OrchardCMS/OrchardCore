@@ -10,89 +10,61 @@ namespace OrchardCore.Navigation;
 public static class NavigationHelper
 {
     /// <summary>
-    /// Populates the menu shapes.
+    /// Adds the shapes of the menu items to the shape of a menu, and selects the ones of the current page.
     /// </summary>
-    /// <param name="shapeFactory">The shape factory.</param>
-    /// <param name="parentShape">The menu parent shape.</param>
-    /// <param name="menu">The menu shape.</param>
-    /// <param name="menuItems">The current level to populate.</param>
+    /// <param name="menu">The <c>Navigation</c> shape.</param>
+    /// <param name="menuItems">The menu items of the first level.</param>
     /// <param name="viewContext">The current <see cref="ViewContext"/>.</param>
-    public static async Task PopulateMenuAsync(IShapeFactory shapeFactory, IShape parentShape, IShape menu, IEnumerable<MenuItem> menuItems, ViewContext viewContext)
+    public static void PopulateMenu(Shape menu, IEnumerable<MenuItem> menuItems, ViewContext viewContext)
     {
-        await PopulateMenuLevelAsync(shapeFactory, parentShape, menu, menuItems, viewContext);
-        ApplySelection(parentShape);
+        PopulateMenuLevel(menu, menu.GetModel<NavigationViewModel>(), parent: null, menuItems, viewContext);
+        ApplySelection(menu);
     }
 
-    /// <summary>
-    /// Populates the menu shapes for the level recursively.
-    /// </summary>
-    /// <param name="shapeFactory">The shape factory.</param>
-    /// <param name="parentShape">The menu parent shape.</param>
-    /// <param name="menu">The menu shape.</param>
-    /// <param name="menuItems">The current level to populate.</param>
-    /// <param name="viewContext">The current <see cref="ViewContext"/>.</param>
-    public static async Task PopulateMenuLevelAsync(IShapeFactory shapeFactory, IShape parentShape, IShape menu, IEnumerable<MenuItem> menuItems, ViewContext viewContext)
+    private static void PopulateMenuLevel(Shape parentShape, NavigationViewModel menu, NavigationItemViewModel parent, IEnumerable<MenuItem> menuItems, ViewContext viewContext)
     {
         foreach (var menuItem in menuItems)
         {
-            var menuItemShape = await BuildMenuItemShapeAsync(shapeFactory, parentShape, menu, menuItem, viewContext);
-
-            if (menuItem.Items != null && menuItem.Items.Count > 0)
+            var model = new NavigationItemViewModel
             {
-                await PopulateMenuLevelAsync(shapeFactory, menuItemShape, menu, menuItem.Items, viewContext);
+                Text = menuItem.Text,
+                Href = menuItem.Href,
+                Target = menuItem.Target,
+                Url = menuItem.Url,
+                LinkToFirstChild = menuItem.LinkToFirstChild,
+                RouteValues = menuItem.RouteValues,
+                Item = menuItem,
+                Menu = menu,
+                Parent = parent,
+                Level = (parent?.Level ?? 0) + 1,
+                Priority = menuItem.Priority,
+                Local = menuItem.LocalNav,
+                Hash = ComputeStableHash(parent?.Hash, menuItem.Text.Value),
+            };
+
+            MarkAsSelectedIfMatchesPath(menuItem, model, viewContext);
+
+            var shape = new Shape("NavigationItem", model) { Id = menuItem.Id };
+
+            foreach (var className in menuItem.Classes)
+            {
+                shape.Classes.Add(className);
             }
 
-            await parentShape.AddAsync(menuItemShape, menuItem.Position);
+            if (menuItem.Items is { Count: > 0 })
+            {
+                PopulateMenuLevel(shape, menu, model, menuItem.Items, viewContext);
+            }
+
+            parentShape.Add(shape, menuItem.Position);
         }
     }
 
-    /// <summary>
-    /// Builds a menu item shape.
-    /// </summary>
-    /// <param name="shapeFactory">The shape factory.</param>
-    /// <param name="parentShape">The parent shape.</param>
-    /// <param name="menu">The menu shape.</param>
-    /// <param name="menuItem">The menu item to build the shape for.</param>
-    /// <param name="viewContext">The current <see cref="ViewContext"/>.</param>
-    /// <returns>The menu item shape.</returns>
-    private static async Task<NavigationItemViewModel> BuildMenuItemShapeAsync(IShapeFactory shapeFactory, IShape parentShape, IShape menu, MenuItem menuItem, ViewContext viewContext)
-    {
-        var menuItemShape = (NavigationItemViewModel)await shapeFactory.CreateAsync<NavigationItemViewModel, (MenuItem, IShape, IShape)>("NavigationItem", static (shape, state) =>
-        {
-            var (menuItem, parentShape, menu) = state;
-            shape.Text = menuItem.Text;
-            shape.Href = menuItem.Href;
-            shape.Target = menuItem.Target;
-            shape.Url = menuItem.Url;
-            shape.LinkToFirstChild = menuItem.LinkToFirstChild;
-            shape.RouteValues = menuItem.RouteValues;
-            shape.Item = menuItem;
-            shape.Menu = menu;
-            shape.Parent = parentShape;
-            shape.Level = GetLevel(parentShape) + 1;
-            shape.Priority = menuItem.Priority;
-            shape.Local = menuItem.LocalNav;
-            shape.Hash = ComputeStableHash(GetHash(parentShape), menuItem.Text.Value);
-            shape.Score = 0;
-        }, (menuItem, parentShape, menu));
-
-        menuItemShape.Id = menuItem.Id;
-
-        MarkAsSelectedIfMatchesPath(menuItem, menuItemShape, viewContext);
-
-        foreach (var className in menuItem.Classes)
-        {
-            menuItemShape.Classes.Add(className);
-        }
-
-        return menuItemShape;
-    }
-
-    internal static void MarkAsSelectedIfMatchesPath(MenuItem menuItem, NavigationItemViewModel menuItemShape, ViewContext viewContext)
+    internal static void MarkAsSelectedIfMatchesPath(MenuItem menuItem, NavigationItemViewModel item, ViewContext viewContext)
     {
         if (string.IsNullOrEmpty(menuItem.Href) || menuItem.Href[0] != '/')
         {
-            menuItemShape.Selected = false;
+            item.Selected = false;
             return;
         }
 
@@ -126,22 +98,22 @@ public static class NavigationHelper
         {
             // Score by matching leading segments so routes with more shared context
             // (like a specific content item id) outrank broader ancestors.
-            menuItemShape.Score += matchingSegmentCount * 2;
+            item.Score += matchingSegmentCount * 2;
 
             // Slightly favor complete href prefix matches over partial overlap.
             if (matchingSegmentCount == hrefSegmentCount)
             {
-                menuItemShape.Score += 1;
+                item.Score += 1;
 
                 // Exact path match gets a small additional boost.
                 if (hrefSegmentCount == requestSegmentCount)
                 {
-                    menuItemShape.Score += 1;
+                    item.Score += 1;
                 }
             }
         }
 
-        menuItemShape.Selected = menuItemShape.Score > 0;
+        item.Selected = item.Score > 0;
     }
 
     internal static string RemovePathBase(string path, PathString pathBase)
@@ -263,19 +235,14 @@ public static class NavigationHelper
     /// Ensures only one menuitem (and its ancestors) are marked as selected for the menu.
     /// </summary>
     /// <param name="parentShape">The menu shape.</param>
-    internal static void ApplySelection(IShape parentShape)
+    internal static void ApplySelection(Shape parentShape)
     {
-        var selectedItem = GetHighestPrioritySelectedMenuItem(parentShape);
+        var ancestor = GetHighestPrioritySelectedMenuItem(parentShape)?.Parent;
 
-        if (selectedItem != null)
+        while (ancestor is not null)
         {
-            var ancestor = selectedItem.Parent;
-
-            while (ancestor is NavigationItemViewModel ancestorItem)
-            {
-                ancestorItem.Selected = true;
-                ancestor = ancestorItem.Parent;
-            }
+            ancestor.Selected = true;
+            ancestor = ancestor.Parent;
         }
     }
 
@@ -283,19 +250,19 @@ public static class NavigationHelper
     /// Traverses the menu and returns the selected item with the highest priority.
     /// </summary>
     /// <param name="parentShape">The menu shape.</param>
-    /// <returns>The selected menu item shape.</returns>
-    private static NavigationItemViewModel GetHighestPrioritySelectedMenuItem(IShape parentShape)
+    /// <returns>The model of the selected menu item.</returns>
+    private static NavigationItemViewModel GetHighestPrioritySelectedMenuItem(Shape parentShape)
     {
         NavigationItemViewModel result = null;
 
-        var tempStack = new Stack<IShape>([parentShape]);
+        var tempStack = new Stack<Shape>([parentShape]);
 
         while (tempStack.Count > 0)
         {
             // evaluate first
             var shape = tempStack.Pop();
 
-            if (shape is NavigationItemViewModel item && item.Selected)
+            if (shape.Model is NavigationItemViewModel { Selected: true } item)
             {
                 if (result == null) // found the first one
                 {
@@ -321,7 +288,7 @@ public static class NavigationHelper
             }
 
             // add children to the stack to be evaluated too
-            foreach (var child in shape.Items.OfType<IShape>())
+            foreach (var child in shape.Items)
             {
                 tempStack.Push(child);
             }
@@ -350,10 +317,4 @@ public static class NavigationHelper
 
         return hash.GetCurrentHashAsUInt32().ToString(CultureInfo.InvariantCulture);
     }
-
-    private static int GetLevel(IShape shape)
-        => shape is NavigationItemViewModel menuItemShape ? menuItemShape.Level : shape.GetProperty<int>(nameof(NavigationItemViewModel.Level));
-
-    private static string GetHash(IShape shape)
-        => shape is NavigationItemViewModel menuItemShape ? menuItemShape.Hash : shape.GetProperty<string>(nameof(NavigationItemViewModel.Hash));
 }

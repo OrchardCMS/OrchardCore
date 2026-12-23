@@ -1,4 +1,4 @@
-@model dynamic
+@model OrchardCore.RateLimits.ViewModels.RateLimitLimiterLinkViewModel
 
 <div class="col">
     <div class="card h-100">
@@ -9,7 +9,7 @@
         <div class="card-footer d-flex justify-content-between align-items-center gap-2 flex-wrap">
             <a class="seedoc" href="@Model.Source.DocumentationUrl" target="_blank">@T["Learn more"]</a>
 
-            @if (Model.AreLimiterChangesAllowed as bool? ?? true)
+            @if (Model.AreLimiterChangesAllowed)
             {
                 <a class="btn btn-primary btn-sm"
                    asp-action="Create"
@@ -19,7 +19,7 @@
             }
             else
             {
-                <button type="button" class="btn btn-primary btn-sm" disabled title="@(Model.PublishedPolicyLimiterMessage as string)">@T["Add"]</button>
+                <button type="button" class="btn btn-primary btn-sm" disabled title="@Model.PublishedPolicyLimiterMessage">@T["Add"]</button>
             }
         </div>
     </div>

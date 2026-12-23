@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Shortcodes.ViewModels
 
-@model ShapeViewModel<ShortcodeTemplateEntry>
+@model ShortcodeTemplateEntry
 
-@if (!string.IsNullOrWhiteSpace(Model.Value.ShortcodeTemplate?.Hint))
+@if (!string.IsNullOrWhiteSpace(Model.ShortcodeTemplate?.Hint))
 {
-    <div class="admin-list-secondary">@Model.Value.ShortcodeTemplate.Hint</div>
+    <div class="admin-list-secondary">@Model.ShortcodeTemplate.Hint</div>
 }

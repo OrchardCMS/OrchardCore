@@ -1,3 +1,4 @@
+@model TermEditViewModel
 @using OrchardCore.ContentManagement
 @using OrchardCore.ContentManagement.Metadata
 @using OrchardCore.Mvc.Utilities
@@ -7,37 +8,35 @@
 @inject IDataLocalizer D
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
     var typeDisplayName = contentTypeDefinition?.DisplayName ?? contentItem.ContentType.CamelFriendly();
     string localizedTypeDisplayName = D[typeDisplayName, "Content Types"];
-    string taxonomyContentItemId = Model.TaxonomyContentItemId;
-    string taxonomyDisplayText = Model.TaxonomyDisplayText;
 }
 
 <zone Name="Title">
     <breadcrumb name="TaxonomiesEdit" title="@T["Edit {0}", localizedTypeDisplayName]">
         <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="">@T["Manage content"]</breadcrumb-item>
-        @if (!string.IsNullOrEmpty(taxonomyContentItemId))
+        @if (!string.IsNullOrEmpty(Model.TaxonomyContentItemId))
         {
-            <breadcrumb-item id="Taxonomy" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@taxonomyContentItemId">@T["Edit {0}", taxonomyDisplayText]</breadcrumb-item>
+            <breadcrumb-item id="Taxonomy" action="Edit" controller="Admin" area="OrchardCore.Contents" route-contentItemId="@Model.TaxonomyContentItemId">@T["Edit {0}", Model.TaxonomyDisplayText]</breadcrumb-item>
         }
     </breadcrumb>
 </zone>
 
 <form asp-action="Edit" asp-route-returnUrl="@Context.Request.Query["ReturnUrl"]" method="post" enctype="multipart/form-data" class="no-multisubmit">
     @Html.ValidationSummary()
-    @if (Model.IsTaxonomyDraft == true)
+    @if (Model.IsTaxonomyDraft)
     {
         <div class="ocat-wrapper">
             <div class="ocat-end-offset">
                 <div class="alert alert-warning" role="alert">
-                    @T["You are editing a draft of the <strong>{0}</strong> taxonomy. Visitors won't see your changes until the taxonomy is published.", taxonomyDisplayText]
+                    @T["You are editing a draft of the <strong>{0}</strong> taxonomy. Visitors won't see your changes until the taxonomy is published.", Model.TaxonomyDisplayText]
                 </div>
             </div>
         </div>
     }
-    @await DisplayAsync(Model)
+    @await DisplayAsync(Model.Editor)
 
     <input type="hidden" name="TaxonomyContentItemId" value="@Model.TaxonomyContentItemId" />
     <input type="hidden" name="TaxonomyItemId" value="@Model.TaxonomyItemId" />

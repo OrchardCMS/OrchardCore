@@ -13,18 +13,15 @@ namespace OrchardCore.Admin.TagHelpers;
 [HtmlTargetElement("admin-list", Attributes = "context")]
 public sealed class AdminListTagHelper : TagHelper
 {
-    private readonly IDisplayHelper _displayHelper;
-    private readonly IShapeFactory _shapeFactory;
+    private readonly IShapeRenderer _shapeRenderer;
 
     /// <summary>
     /// Creates a helper that renders through the standard shape pipeline.
     /// </summary>
-    /// <param name="displayHelper">The shape display helper.</param>
-    /// <param name="shapeFactory">The shape factory.</param>
-    public AdminListTagHelper(IDisplayHelper displayHelper, IShapeFactory shapeFactory)
+    /// <param name="shapeRenderer">The shape renderer.</param>
+    public AdminListTagHelper(IShapeRenderer shapeRenderer)
     {
-        _displayHelper = displayHelper;
-        _shapeFactory = shapeFactory;
+        _shapeRenderer = shapeRenderer;
     }
 
     /// <summary>
@@ -85,93 +82,41 @@ public sealed class AdminListTagHelper : TagHelper
         ArgumentException.ThrowIfNullOrWhiteSpace(Name);
         ArgumentNullException.ThrowIfNull(Context);
 
-        var shape = await _shapeFactory.CreateAsync(AdminListConstants.ShapeType, Arguments.From(new
-        {
-            Name,
-            Context.Source,
-            Context.ItemType,
-            Context.Columns,
-            Context.Data,
-            Context.Layout,
-            Context.ShowLayoutSelector,
-            Context.ShowToolbar,
-            Context.ShowSelectAll,
-            Context.BulkActions,
-            Context.ToolbarActions,
-            Context.Header,
-            Context.Toolbar,
-            Context.Search,
-            Context.Actions,
-            Context.Pager,
-            Context.PageSize,
-            Context.RowsAttributes,
-            Context.ItemCssClass,
-            Context.ListOptions,
-            Context.GridOptions,
-            Context.EmptyMessage,
-        }));
+        var list = new AdminListViewModel(Context) { Name = Name };
 
-        if (ShowToolbar.HasValue)
-        {
-            shape.Properties[nameof(ShowToolbar)] = ShowToolbar.Value;
-        }
-
-        if (ShowSelectAll.HasValue)
-        {
-            shape.Properties[nameof(ShowSelectAll)] = ShowSelectAll.Value;
-        }
-
-        if (ShowLayoutSelector.HasValue)
-        {
-            shape.Properties[nameof(ShowLayoutSelector)] = ShowLayoutSelector.Value;
-        }
-
-        if (Layout != null)
-        {
-            shape.Properties[nameof(Layout)] = Layout;
-        }
-
-        if (ItemCssClass != null)
-        {
-            shape.Properties[nameof(ItemCssClass)] = ItemCssClass;
-        }
-
-        if (EmptyMessage != null)
-        {
-            shape.Properties[nameof(EmptyMessage)] = EmptyMessage;
-        }
-
-        if (BulkActions != null)
-        {
-            shape.Properties[nameof(BulkActions)] = BulkActions;
-        }
+        list.ShowToolbar = ShowToolbar ?? list.ShowToolbar;
+        list.ShowSelectAll = ShowSelectAll ?? list.ShowSelectAll;
+        list.ShowLayoutSelector = ShowLayoutSelector ?? list.ShowLayoutSelector;
+        list.Layout = Layout ?? list.Layout;
+        list.ItemCssClass = ItemCssClass ?? list.ItemCssClass;
+        list.EmptyMessage = EmptyMessage ?? list.EmptyMessage;
+        list.BulkActions = BulkActions ?? list.BulkActions;
 
         if (RowsAttributes.Count > 0)
         {
-            var attributes = new Dictionary<string, string>(shape.GetProperty<IDictionary<string, string>>(nameof(RowsAttributes))
-                ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
+            var attributes = new Dictionary<string, string>(list.RowsAttributes ?? new Dictionary<string, string>(), StringComparer.OrdinalIgnoreCase);
             foreach (var attribute in RowsAttributes)
             {
                 attributes[attribute.Key] = attribute.Value;
             }
 
-            shape.Properties[nameof(RowsAttributes)] = attributes;
+            list.RowsAttributes = attributes;
         }
 
         var columns = new AdminListColumnCollection();
-        foreach (var column in shape.GetProperty<IEnumerable<AdminListColumn>>("Columns") ?? [])
+        foreach (var column in list.Columns ?? [])
         {
             columns.Add(column);
         }
 
-        context.Items[typeof(AdminListTagHelper)] = shape;
+        context.Items[typeof(AdminListTagHelper)] = list;
         context.Items[typeof(AdminListColumnTagHelper)] = columns;
-        context.Items[typeof(AdminListLayoutTagHelper)] = new HashSet<string>(StringComparer.Ordinal);
+        context.Items[typeof(AdminListLayoutTagHelper)] = new HashSet<AdminListLayout>();
         await output.GetChildContentAsync();
-        shape.Properties["Columns"] = columns;
+        list.Columns = columns;
 
         output.TagName = null;
         output.Attributes.Clear();
-        output.Content.SetHtmlContent(await _displayHelper.ShapeExecuteAsync(shape));
+        output.Content.SetHtmlContent(await _shapeRenderer.CaptureAsync(new Shape(AdminListConstants.ShapeType, list)));
     }
 }

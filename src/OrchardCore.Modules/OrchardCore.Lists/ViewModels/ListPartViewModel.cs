@@ -2,6 +2,7 @@ using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.Models;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Lists.Models;
 
 namespace OrchardCore.Lists.ViewModels;
@@ -13,7 +14,7 @@ public class ListPartViewModel
     public IEnumerable<ContentItem> ContentItems { get; set; }
     public IEnumerable<ContentTypeDefinition> ContainedContentTypeDefinitions { get; set; }
     public BuildPartDisplayContext Context { get; set; }
-    public dynamic Pager { get; set; }
+    public Shape Pager { get; set; }
     public bool EnableOrdering { get; set; }
 
     /// <summary>

@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentTypes.ViewModels;
 
@@ -31,5 +32,5 @@ public class EditTypeViewModel
     public ContentTypeDefinition TypeDefinition { get; set; }
 
     [BindNever]
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 }

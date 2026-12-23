@@ -1,11 +1,11 @@
 using OrchardCore.ContentManagement;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Infrastructure.Html;
 using OrchardCore.Menu;
 using OrchardCore.Menu.Models;
+using OrchardCore.Menu.ViewModels;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Menu;
 
@@ -28,9 +28,7 @@ public class LinkMenuItemSecurityTests
             DisplayText = "Link title",
         };
         contentItem.Weld(new LinkMenuItemPart { Url = url, Target = "_blank" });
-        var shape = new Shape();
-        shape.Properties["ContentItem"] = contentItem;
-        shape.Properties["Level"] = 0;
+        var menuItem = new MenuItemViewModel { ContentItem = contentItem, Menu = new MenuViewModel() };
 
         using var services = new ServiceCollection()
             .AddOptions()
@@ -44,13 +42,13 @@ public class LinkMenuItemSecurityTests
             alteration.Alter(descriptor);
         }
 
-        var context = new ShapeDisplayContext { Shape = shape, ServiceProvider = services };
-        foreach (var displaying in descriptor.DisplayingAsync)
+        var context = new ShapeDisplayContext(new Shape("MenuItemLink", menuItem), services);
+        foreach (var displaying in descriptor.Displaying)
         {
             await displaying(context);
         }
 
-        var renderedItem = Assert.IsType<ContentItem>(shape.Properties["ContentItem"]);
+        var renderedItem = menuItem.ContentItem;
         Assert.True(renderedItem.TryGet<LinkMenuItemPart>(out var renderedPart));
         Assert.Equal(expectedUrl, renderedPart.Url);
         Assert.Equal("_blank", renderedPart.Target);

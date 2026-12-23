@@ -1,11 +1,10 @@
 @using OrchardCore.Admin.Models
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.ModelBinding
 
 @inject IDisplayManager<Navbar> DisplayManager
 @inject IUpdateModelAccessor UpdateModelAccessor
 @{
-    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
+    var navbar = await CaptureAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
 }
 <!DOCTYPE html>
 <html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()" data-admin-theme="AdminThemeSample">

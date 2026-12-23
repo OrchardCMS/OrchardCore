@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using OrchardCore.Admin;
+using OrchardCore.Admin.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Extensions;
@@ -51,8 +52,7 @@ public sealed class AdminController : Controller
 
     [Admin("Features/{tenant?}", "Features")]
     public async Task<ActionResult> Features(
-        string tenant,
-        [FromServices] IShapeFactory shapeFactory)
+        string tenant)
     {
         if (!await _authorizationService.AuthorizeAsync(User, FeaturesPermissions.ManageFeatures))
         {
@@ -78,10 +78,10 @@ public sealed class AdminController : Controller
 
         // The categories share one layout, so the page offers it once, beside its filters, and its lists do not
         // carry a selector of their own.
-        viewModel.LayoutSelector = await shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
+        viewModel.LayoutSelector = new Shape(AdminListConstants.LayoutSelectorShapeType, new AdminListLayoutSelectorViewModel
         {
             ListName = FeaturesAdminList.Name,
-        }));
+        });
 
         // The page keeps one list per category, and every list follows the configured layout.
         foreach (var group in viewModel.Features.GroupBy(feature => feature.Descriptor.Category).OrderBy(group => group.Key))

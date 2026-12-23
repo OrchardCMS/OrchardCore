@@ -647,7 +647,7 @@ msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.ActionsMenuItems.SummaryAd
 msgid "Enable policy"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/RateLimitPolicy.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.RateLimits.Views.RateLimitPolicy.Checkbox.SummaryAdmin"

@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Indexing.Core.Deployments
 
-@model ShapeViewModel<ResetIndexDeploymentStep>
+@model ResetIndexDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indexNames = Model.Value.IndexNames;
+    var includeAll = Model.IncludeAll;
+    var indexNames = Model.IndexNames;
 }
 
 <h5>@T["Reset indexes"]</h5>

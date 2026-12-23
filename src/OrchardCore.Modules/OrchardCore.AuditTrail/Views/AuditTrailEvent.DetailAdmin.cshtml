@@ -1,6 +1,6 @@
-@if (Model.Content != null)
+@if (HasZone("Content"))
 {
     <div id="accordion">
-        @await DisplayAsync(Model.Content)
+        @await DisplayZoneAsync("Content")
     </div>
 }

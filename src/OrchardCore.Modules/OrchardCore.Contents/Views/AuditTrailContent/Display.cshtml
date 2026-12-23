@@ -1,4 +1,4 @@
-@model IShape
+@model OrchardCore.Contents.AuditTrail.ViewModels.AuditTrailContentDisplayViewModel
 @using OrchardCore.ContentManagement
 @using OrchardCore.ContentManagement.Metadata.Models
 @inject IAuthorizationService AuthorizationService
@@ -6,8 +6,7 @@
 @inject IContentManager ContentManager
 
 @{
-    var contentItem = Model.GetProperty<ContentItem>("ContentItem");
-    var versionNumber = Model.GetProperty<int>("VersionNumber");
+    var contentItem = Model.ContentItem;
     var canList = false;
 
     if (User is not null)
@@ -21,12 +20,12 @@
 <script asp-src="~/OrchardCore.Contents/Scripts/audittrail-disabledcontent.min.js" debug-src="~/OrchardCore.Contents/Scripts/audittrail-disabledcontent.js" at="Foot"></script>
 
 <zone Name="Title">
-    <breadcrumb name="ContentsDisplay" title="@T["{0} {1} - Version {2}", contentItem.ContentType, contentItem.DisplayText, versionNumber]">
+    <breadcrumb name="ContentsDisplay" title="@T["{0} {1} - Version {2}", contentItem.ContentType, contentItem.DisplayText, Model.VersionNumber]">
         <breadcrumb-item id="Contents" action="List" controller="Admin" area="OrchardCore.Contents" route-contentTypeId="" link-enabled="@canList">@T["Manage content"]</breadcrumb-item>
     </breadcrumb>
 </zone>
 
 <div class="disabledContent__wrapper">
-    @await DisplayAsync(Model)
+    @await DisplayAsync(Model.Editor)
     <div class="disabledContent__overlay"></div>
 </div>

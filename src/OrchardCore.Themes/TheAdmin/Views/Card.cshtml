@@ -1,13 +1,10 @@
 @model OrchardCore.DisplayManagement.ViewModels.GroupingViewModel
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.Descriptors
-@using OrchardCore.DisplayManagement.Shapes
 @using OrchardCore.DisplayManagement.ViewModels
 @using Microsoft.Extensions.Localization
 @using OrchardCore.Localization.Data
 @using OrchardCore.Mvc.Utilities
 
-@inject IShapeFactory ShapeFactory
 @inject IStringLocalizerFactory LocalizerFactory
 @inject IDataLocalizer D
 
@@ -23,14 +20,14 @@
     var caption = TabAndCardNames.GetCardCaption(Model.Grouping, LocalizerFactory, D);
 
     // The columns of the shapes placed in this card, e.g. with a "Content:5%Server|Left" placement.
-    var columns = await ShapeFactory.CreateAsync<GroupingViewModel>("ColumnGrouping", m =>
+    var columns = new Shape("ColumnGrouping", new GroupingViewModel
     {
-        m.Identifier = Model.Identifier;
-        m.Grouping = Model.Grouping;
+        Identifier = Model.Identifier,
+        Grouping = Model.Grouping,
     });
 
     // A card whose shapes render nothing is not shown.
-    var content = await DisplayAsync(columns);
+    var content = await CaptureAsync(columns);
 
     using var writer = new System.IO.StringWriter();
     content.WriteTo(writer, System.Text.Encodings.Web.HtmlEncoder.Default);
@@ -44,7 +41,7 @@
     // In a tab pane, which already frames them, the groups of fields are fieldsets titled by their legends. A tab placed
     // alone is no tab pane: it has no frame, so its groups are cards. A group holding a table, e.g. the events of the
     // audit trail, stays a card.
-    var inTab = Model.Properties.ContainsKey(GroupShapes.InTabPaneProperty) &&
+    var inTab = Model.InTabPane &&
         !html.Contains("<table", StringComparison.OrdinalIgnoreCase);
 }
 

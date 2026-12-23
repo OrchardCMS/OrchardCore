@@ -79,7 +79,7 @@ public sealed class TemplateInspectionService
                     var shape = await services.GetRequiredService<IContentItemDisplayManager>()
                         .BuildDisplayAsync(contentItem, services.GetRequiredService<IUpdateModelAccessor>().ModelUpdater, displayType);
 
-                    await services.GetRequiredService<IShapeHtmlRenderer>().RenderAsync(shape);
+                    await services.GetRequiredService<IShapeRenderer>().CaptureAsync(shape);
                 }
                 catch (Exception ex) when (!ex.IsFatal())
                 {

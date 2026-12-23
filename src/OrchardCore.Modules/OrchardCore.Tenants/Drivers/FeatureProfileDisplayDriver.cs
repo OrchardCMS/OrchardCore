@@ -12,7 +12,7 @@ internal sealed class FeatureProfileDisplayDriver : DisplayDriver<FeatureProfile
 {
     public override IDisplayResult Edit(FeatureProfileViewModel model, BuildEditorContext context)
     {
-        return Initialize<FeatureProfileViewModel>("FeatureProfileGeneral_Edit", m => Populate(model, m))
+        return View("FeatureProfileGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -27,12 +27,5 @@ internal sealed class FeatureProfileDisplayDriver : DisplayDriver<FeatureProfile
     protected override void BuildPrefix(FeatureProfileViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(FeatureProfileViewModel source, FeatureProfileViewModel model)
-    {
-        model.Id = source.Id;
-        model.Name = source.Name;
-        model.FeatureRules = source.FeatureRules;
     }
 }

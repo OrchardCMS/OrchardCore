@@ -18,7 +18,7 @@
     var typeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.PartFieldDefinition.PartDefinition.Name);
 
     // The settings of the field are only rendered when the field has settings.
-    bool hasContent = Model.Shape.Content != null;
+    bool hasContent = Model.Shape.HasZone("Content");
 }
 
 <zone Name="Title">
@@ -39,29 +39,29 @@
 <form asp-action="EditField" asp-route-returnUrl="@ViewData["returnUrl"]">
     @Html.ValidationSummary()
 
-    @if (Model.Shape.Shortcuts != null)
+    @if (Model.Shape.HasZone("Shortcuts"))
     {
         <div class="ocat-wrapper">
             <div class="ocat-end-offset">
-                @await DisplayAsync(Model.Shape.Shortcuts)
+                @await DisplayAsync(Model.Shape.GetZone("Shortcuts"))
             </div>
         </div>
     }
 
     @* The common settings of the field, in the "General" card of the header zone. The settings of the other modules are cards of the zones rendered below. *@
-    @await DisplayAsync(Model.Shape.Header)
+    @await DisplayAsync(Model.Shape.GetZone("Header"))
 
     @if (hasContent)
     {
         @* The settings of the selected editor follow its selection, before the settings of the field. *@
         <div id="field-editor-container" style="display: none">
-            @await DisplayAsync(Model.Shape.Editor)
+            @await DisplayAsync(Model.Shape.GetZone("Editor"))
         </div>
 
-        @await DisplayAsync(Model.Shape.Content)
+        @await DisplayAsync(Model.Shape.GetZone("Content"))
 
         <div id="field-display-container" style="display: none">
-            @await DisplayAsync(Model.Shape.DisplayMode)
+            @await DisplayAsync(Model.Shape.GetZone("DisplayMode"))
         </div>
     }
 

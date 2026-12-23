@@ -6,8 +6,8 @@ namespace OrchardCore.DisplayManagement.TagHelpers;
 [HtmlTargetElement("UserDisplayName")]
 public sealed class UserDisplayNameTagHelper : BaseShapeTagHelper
 {
-    public UserDisplayNameTagHelper(IShapeFactory shapeFactory, IDisplayHelper displayHelper)
-        : base(shapeFactory, displayHelper)
+    public UserDisplayNameTagHelper(IShapeRenderer shapeRenderer)
+        : base(shapeRenderer)
     {
         Type = "UserDisplayName";
     }

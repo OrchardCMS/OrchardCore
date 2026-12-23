@@ -1,44 +1,31 @@
+@model OrchardCore.Navigation.BreadcrumbViewModel
 @{
     // The trail is rendered in the Breadcrumbs zone, which the layout renders right above the Title zone this shape is
     // rendered in. The trail then sits above the title, and stays above the content when the admin shows titles in the
     // fixed height top bar, which has no room for it. A trail rendered without a heading does not carry the title, so
     // it stays where it is.
-    string heading = Model.Heading;
-    string title = Model.Title;
-    bool showTrail = Model.ShowTrail;
-    var inBreadcrumbsZone = !string.IsNullOrEmpty(heading);
+    var inBreadcrumbsZone = !string.IsNullOrEmpty(Model.Heading);
 
-    TagBuilder nav = null;
+    var nav = Tag(Shape, "nav");
+    nav.Attributes["aria-label"] = T["Breadcrumb"].Value;
+}
 
-    if (showTrail)
+@if (Model.ShowTrail)
+{
+    @if (inBreadcrumbsZone)
     {
-        var list = new TagBuilder("ol");
-        list.AddCssClass("breadcrumb");
-
-        foreach (var item in Model)
-        {
-            list.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        nav = Tag(Model, "nav");
-        nav.Attributes["aria-label"] = T["Breadcrumb"].Value;
-        nav.InnerHtml.AppendHtml(list);
+        <zone Name="Breadcrumbs">@nav.RenderStartTag()<ol class="breadcrumb">@await DisplayItemsAsync()</ol>@nav.RenderEndTag()</zone>
+    }
+    else
+    {
+        @nav.RenderStartTag()<ol class="breadcrumb">@await DisplayItemsAsync()</ol>@nav.RenderEndTag()
     }
 }
-
-@if (inBreadcrumbsZone && nav is not null)
+@if (inBreadcrumbsZone && !string.IsNullOrEmpty(Model.Title))
 {
-    <zone Name="Breadcrumbs">@nav</zone>
-}
-else
-{
-    @nav
-}
-@if (!string.IsNullOrEmpty(heading) && !string.IsNullOrEmpty(title))
-{
-    TagBuilder titleTag = new(heading);
+    TagBuilder titleTag = new(Model.Heading);
     titleTag.AddCssClass("oc-breadcrumb-title");
-    titleTag.InnerHtml.Append(title);
+    titleTag.InnerHtml.Append(Model.Title);
 
     @titleTag
 }

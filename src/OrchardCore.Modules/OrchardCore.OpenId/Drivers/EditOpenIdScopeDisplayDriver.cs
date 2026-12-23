@@ -12,7 +12,7 @@ internal sealed class EditOpenIdScopeDisplayDriver : DisplayDriver<EditOpenIdSco
 {
     public override IDisplayResult Edit(EditOpenIdScopeViewModel model, BuildEditorContext context)
     {
-        return Initialize<EditOpenIdScopeViewModel>("EditOpenIdScopeGeneral_Edit", m => Populate(model, m))
+        return View("EditOpenIdScopeGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -27,14 +27,5 @@ internal sealed class EditOpenIdScopeDisplayDriver : DisplayDriver<EditOpenIdSco
     protected override void BuildPrefix(EditOpenIdScopeViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(EditOpenIdScopeViewModel source, EditOpenIdScopeViewModel model)
-    {
-        model.Id = source.Id;
-        model.DisplayName = source.DisplayName;
-        model.Name = source.Name;
-        model.Description = source.Description;
-        model.Resources = source.Resources;
     }
 }

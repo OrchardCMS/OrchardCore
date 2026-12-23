@@ -1,5 +1,3 @@
-using System.Text.Encodings.Web;
-using Cysharp.Text;
 using GraphQL;
 using GraphQL.Types;
 using Microsoft.Extensions.DependencyInjection;
@@ -91,14 +89,9 @@ public sealed class ContentItemType : ObjectGraphType<ContentItem>
         var updateModelAccessor = serviceProvider.GetRequiredService<IUpdateModelAccessor>();
         var model = await displayManager.BuildDisplayAsync(context.Source, updateModelAccessor.ModelUpdater);
 
-        var displayHelper = serviceProvider.GetRequiredService<IDisplayHelper>();
-        var htmlEncoder = serviceProvider.GetRequiredService<HtmlEncoder>();
+        var shapeRenderer = serviceProvider.GetRequiredService<IShapeRenderer>();
 
-        using var sw = new ZStringWriter();
-        var htmlContent = await displayHelper.ShapeExecuteAsync(model);
-        htmlContent.WriteTo(sw, htmlEncoder);
-
-        return sw.ToString();
+        return await shapeRenderer.RenderToStringAsync(model);
     }
 
     public override void Initialize(ISchema schema)

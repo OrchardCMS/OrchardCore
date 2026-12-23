@@ -1,8 +1,6 @@
-using OrchardCore.DisplayManagement.Views;
-
 namespace OrchardCore.Notifications.ViewModels;
 
-public class NotificationViewModel : ShapeViewModel
+public class NotificationViewModel
 {
     public Notification Notification { get; set; }
 

@@ -4,6 +4,7 @@ using AngleSharp.Html.Dom;
 using Fluid;
 using Fluid.Ast;
 using Fluid.Values;
+using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Liquid;
 using OrchardCore.Liquid;
 using OrchardCore.ResourceManagement;

@@ -15,5 +15,5 @@ public class CreateRoleViewModel
     /// Gets or sets the editor of a new role, built by the display drivers of <see cref="CreateRoleViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

@@ -6,10 +6,8 @@ using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.DisplayManagement.Views;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Localization;
 using OrchardCore.Scripting;
@@ -187,14 +185,12 @@ public sealed class ExpressionActivitiesTests
         }
 
         var driver = CreateForLoopDisplayDriver();
-        var shapeFactory = CreateShapeFactory();
-        var rootShape = new ZoneHolding(() => shapeFactory.CreateAsync("ContentZone"));
-        var editorContext = new BuildEditorContext(rootShape, string.Empty, isNew: false, string.Empty, shapeFactory, null, null);
+        var editorContext = new BuildEditorContext(new Shape("Activity_Edit"), string.Empty, isNew: false, string.Empty, null, null);
 
         var result = await ((IDisplayDriver<IActivity>)driver).BuildEditorAsync(task, editorContext);
         await result.ApplyAsync(editorContext);
 
-        var viewModel = Assert.IsAssignableFrom<ForLoopTaskViewModel>(((ShapeResult)result).Shape);
+        var viewModel = ((ShapeResult)result).Shape.GetModel<ForLoopTaskViewModel>();
         Assert.Equal(expected, viewModel.UpperBoundInclusive);
     }
 
@@ -223,7 +219,7 @@ public sealed class ExpressionActivitiesTests
             .ReturnsAsync(true);
 
         var driver = CreateForLoopDisplayDriver();
-        var updateContext = new UpdateEditorContext(new Shape(), string.Empty, isNew: false, string.Empty, null, null, updater.Object);
+        var updateContext = new UpdateEditorContext(new Shape("Test"), string.Empty, isNew: false, string.Empty, null, updater.Object);
 
         await driver.UpdateAsync(task, updateContext);
 
@@ -430,24 +426,6 @@ public sealed class ExpressionActivitiesTests
             new PassThroughStringLocalizer<WorkflowExpressionInputValidator>());
 
         return new ForLoopTaskDisplayDriver(validator, Localizer<ForLoopTaskDisplayDriver>());
-    }
-
-    private static IShapeFactory CreateShapeFactory()
-    {
-        var shapeTable = new ShapeTable(
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase));
-
-        var services = new ServiceCollection()
-            .AddScoped<ILoggerFactory, NullLoggerFactory>()
-            .AddScoped<IThemeManager, ThemeManager>()
-            .AddScoped<IShapeFactory, DefaultShapeFactory>()
-            .AddScoped<IExtensionManager, StubExtensionManager>()
-            .AddScoped<IShapeTableManager, TestShapeTableManager>()
-            .AddSingleton(shapeTable)
-            .BuildServiceProvider();
-
-        return services.GetRequiredService<IShapeFactory>();
     }
 
     private IWorkflowExpressionManager CreateManager()

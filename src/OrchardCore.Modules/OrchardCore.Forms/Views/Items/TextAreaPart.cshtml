@@ -1,15 +1,15 @@
 @using OrchardCore.Forms.Models
-@model ShapeViewModel<TextAreaPart>
+@model TextAreaPart
 @{
-    if (!Model.Value.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
-        !Model.Value.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
+    if (!Model.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
+        !Model.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
     {
         return;
     }
     var elementId = formElementPart.Id;
     var fieldName = formInputElementPart.Name;
     var fieldId = !string.IsNullOrEmpty(elementId) ? elementId : !string.IsNullOrEmpty(fieldName) ? Html.GenerateIdFromName(fieldName) : default(string);
-    var fieldValue = Model.Value.DefaultValue?.Trim();
+    var fieldValue = Model.DefaultValue?.Trim();
     var fieldClass = "form-control";
 
     if (ViewData.ModelState.TryGetValue(fieldName, out var fieldEntry))
@@ -21,4 +21,4 @@
         }
     }
 }
-<textarea id="@fieldId" name="@fieldName" class="@fieldClass" placeholder="@Model.Value.Placeholder" rows="@(Model.Value.Rows.HasValue ? Model.Value.Rows : null)">@fieldValue</textarea>
+<textarea id="@fieldId" name="@fieldName" class="@fieldClass" placeholder="@Model.Placeholder" rows="@(Model.Rows.HasValue ? Model.Rows : null)">@fieldValue</textarea>

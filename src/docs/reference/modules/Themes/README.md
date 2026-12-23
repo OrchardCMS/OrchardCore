@@ -151,7 +151,9 @@ Changing how the title is rendered for every content items would mean creating o
 
 #### TitlePart.cshtml
 
-```html
+```cshtml
+@model OrchardCore.Title.ViewModels.TitlePartViewModel
+
 <h1>@Model.Title</h1>
 ```
 
@@ -181,7 +183,9 @@ To create a link for this field we can create these templates:
 
 #### `Project-Url.cshtml`
 
-```razor
+```cshtml
+@model OrchardCore.ContentFields.ViewModels.DisplayTextFieldViewModel
+
 <a href="@Model.Text">External url</a>
 ```
 

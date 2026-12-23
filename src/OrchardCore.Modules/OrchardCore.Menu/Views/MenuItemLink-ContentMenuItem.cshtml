@@ -1,3 +1,4 @@
+@model MenuItemViewModel
 @using Microsoft.AspNetCore.Authorization
 @using OrchardCore.Contents
 
@@ -6,7 +7,7 @@
 @inject IOptions<AutorouteOptions> AutorouteOptions
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
 
     if (!contentItem.TryGet<ContentMenuItemPart>(out var menuItemPart))
     {
@@ -21,7 +22,7 @@
 
     var linkUrl = Url.RouteUrl(routeValues);
 
-    TagBuilder tag = Tag(Model, "a");
+    var tag = Tag(Shape, "a");
 
     tag.Attributes["href"] = linkUrl;
 

@@ -60,8 +60,8 @@
                     <div class="row row-cols-1 row-cols-md-3 g-2">
                         @foreach (var source in Model.QuerySourceNames)
                         {
-                            OrchardCore.DisplayManagement.IShape shape = await New.Query_Link(Name: source);
-                            shape.Metadata.Alternates.Add("Query_Link__" + source);
+                            var shape = new Shape("Query_Link", source);
+                            shape.AddAlternate("Query_Link__" + source);
 
                             @await DisplayAsync(shape)
                         }

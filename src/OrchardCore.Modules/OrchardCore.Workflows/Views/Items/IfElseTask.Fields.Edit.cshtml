@@ -2,7 +2,7 @@
 @model IfElseTaskViewModel
 
 @{
-    var conditionEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Condition, editor =>
+    var conditionEditor = Html.CreateWorkflowExpressionEditor(m => m.Condition, editor =>
     {
         editor.Label = T["Condition"].Value;
         editor.Hint = T["An expression that evaluates to true or false."].Value;

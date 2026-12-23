@@ -7,6 +7,7 @@ using OrchardCore.AuditTrail.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display;
 using OrchardCore.Contents.AuditTrail.Models;
+using OrchardCore.Contents.AuditTrail.ViewModels;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Entities;
@@ -77,11 +78,12 @@ public sealed class AuditTrailContentController : Controller
             auditTrailPart.ShowComment = true;
         }
 
-        var model = await _contentItemDisplayManager.BuildEditorAsync(contentItem, _updateModelAccessor.ModelUpdater, false);
-
-        model.Properties["VersionNumber"] = auditTrailContentEvent.VersionNumber;
-
-        return View(model);
+        return View(new AuditTrailContentDisplayViewModel
+        {
+            ContentItem = contentItem,
+            VersionNumber = auditTrailContentEvent.VersionNumber,
+            Editor = await _contentItemDisplayManager.BuildEditorAsync(contentItem, _updateModelAccessor.ModelUpdater, false),
+        });
     }
 
     [HttpPost]

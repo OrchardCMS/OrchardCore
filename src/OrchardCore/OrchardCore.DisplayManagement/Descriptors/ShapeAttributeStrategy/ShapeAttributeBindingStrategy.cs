@@ -1,19 +1,14 @@
-using System.Diagnostics;
-using System.Linq.Expressions;
 using System.Reflection;
-using Microsoft.AspNetCore.Html;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.AspNetCore.Mvc.Routing;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.DependencyInjection;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.Environment.Extensions;
 
 namespace OrchardCore.DisplayManagement.Descriptors.ShapeAttributeStrategy;
 
 public class ShapeAttributeBindingStrategy : ShapeTableProvider, IShapeTableHarvester
 {
+    private static readonly MethodInfo s_createInstanceDelegate = typeof(ShapeAttributeBindingStrategy)
+        .GetMethod(nameof(CreateInstanceDelegate), BindingFlags.NonPublic | BindingFlags.Static);
+
     private readonly ITypeFeatureProvider _typeFeatureProvider;
     private readonly IEnumerable<IShapeAttributeProvider> _shapeProviders;
 
@@ -60,224 +55,37 @@ public class ShapeAttributeBindingStrategy : ShapeTableProvider, IShapeTableHarv
         return ValueTask.CompletedTask;
     }
 
-    [DebuggerStepThrough]
-    private static Func<DisplayContext, Task<IHtmlContent>> CreateDelegate(ShapeAttributeOccurrence attributeOccurrence)
+    private static Func<ShapeRenderContext, ValueTask> CreateDelegate(ShapeAttributeOccurrence occurrence)
     {
-        var type = attributeOccurrence.ServiceType;
-        var methodInfo = attributeOccurrence.MethodInfo;
-        var parameters = methodInfo.GetParameters();
+        var method = occurrence.MethodInfo;
+        var parameters = method.GetParameters();
 
-        // Create an array of lambdas that will generate the value of each parameter. This prevents from having to test each name and type on every invocation.
-        var argumentBuilders = parameters.Select(parameter => BindParameter(parameter)).ToArray();
-
-        var methodWrapper = CreateMethodWrapper(type, methodInfo);
-
-        Func<object, DisplayContext, Task<IHtmlContent>> action;
-
-        if (methodInfo.ReturnType == typeof(Task<IHtmlContent>))
+        if (parameters.Length != 1 || parameters[0].ParameterType != typeof(ShapeRenderContext) || method.ReturnType != typeof(ValueTask))
         {
-            action = (s, d) =>
-            {
-                var arguments = argumentBuilders.Length > 0 ? new object[argumentBuilders.Length] : [];
-                for (var i = 0; i < arguments.Length; i++)
-                {
-                    arguments[i] = argumentBuilders[i](d);
-                }
-
-                return (Task<IHtmlContent>)methodWrapper(s, arguments);
-            };
-        }
-        else if (attributeOccurrence.MethodInfo.ReturnType == typeof(IHtmlContent))
-        {
-            action = (s, d) =>
-            {
-                var arguments = argumentBuilders.Length > 0 ? new object[argumentBuilders.Length] : [];
-                for (var i = 0; i < arguments.Length; i++)
-                {
-                    arguments[i] = argumentBuilders[i](d);
-                }
-
-                return Task.FromResult((IHtmlContent)methodWrapper(s, arguments));
-            };
-        }
-        else if (attributeOccurrence.MethodInfo.ReturnType != typeof(void))
-        {
-            action = (s, d) =>
-            {
-                var arguments = argumentBuilders.Length > 0 ? new object[argumentBuilders.Length] : [];
-                for (var i = 0; i < arguments.Length; i++)
-                {
-                    arguments[i] = argumentBuilders[i](d);
-                }
-
-                return Task.FromResult(CoerceHtmlContent(methodWrapper(s, arguments)));
-            };
-        }
-        else
-        {
-            action = (s, d) => null;
+            throw new InvalidOperationException(
+                $"The method '{method.DeclaringType.FullName}.{method.Name}' has a '[Shape]' attribute, so its signature must be " +
+                $"'{nameof(ValueTask)} {method.Name}({nameof(ShapeRenderContext)} context)'.");
         }
 
-        return context =>
+        if (method.IsStatic)
         {
-            object serviceInstance = null;
+            return method.CreateDelegate<Func<ShapeRenderContext, ValueTask>>();
+        }
 
-            if (!methodInfo.IsStatic)
-            {
-                serviceInstance = context.ServiceProvider.GetService(attributeOccurrence.ServiceType);
-            }
+        // An open delegate, called with the provider of the scope that renders the shape.
+        var render = (Func<object, ShapeRenderContext, ValueTask>)s_createInstanceDelegate
+            .MakeGenericMethod(method.DeclaringType)
+            .Invoke(null, [method]);
 
-            return action(serviceInstance, context);
-        };
+        var serviceType = occurrence.ServiceType;
+
+        return context => render(context.Services.GetRequiredService(serviceType), context);
     }
 
-    private static Func<object, object[], object> CreateMethodWrapper(Type type, MethodInfo method)
+    private static Func<object, ShapeRenderContext, ValueTask> CreateInstanceDelegate<TProvider>(MethodInfo method)
     {
-        CreateParamsExpressions(method, out var argsExp, out var paramsExps);
+        var render = method.CreateDelegate<Func<TProvider, ShapeRenderContext, ValueTask>>();
 
-        var targetExp = Expression.Parameter(typeof(object), "target");
-        var castTargetExp = Expression.Convert(targetExp, type);
-
-        LambdaExpression lambdaExp;
-
-        if (method.ReturnType != typeof(void))
-        {
-            var resultExp = Expression.Convert(Expression.Call(method.IsStatic ? null : castTargetExp, method, paramsExps), typeof(object));
-            lambdaExp = Expression.Lambda(resultExp, targetExp, argsExp);
-        }
-        else
-        {
-            var constExp = Expression.Constant(null, typeof(object));
-            var blockExp = Expression.Block(Expression.Call(method.IsStatic ? null : castTargetExp, method, paramsExps), constExp);
-            lambdaExp = Expression.Lambda(blockExp, targetExp, argsExp);
-        }
-
-        var lambda = lambdaExp.Compile();
-        return (Func<object, object[], object>)lambda;
-    }
-
-    private static void CreateParamsExpressions(MethodInfo method, out ParameterExpression argsExp, out Expression[] paramsExps)
-    {
-        var parameters = method.GetParameters().Select(x => x.ParameterType).ToArray();
-
-        argsExp = Expression.Parameter(typeof(object[]), "args");
-        paramsExps = new Expression[parameters.Length];
-
-        for (var i = 0; i < parameters.Length; i++)
-        {
-            var constExp = Expression.Constant(i, typeof(int));
-            var argExp = Expression.ArrayIndex(argsExp, constExp);
-            paramsExps[i] = Expression.Convert(argExp, parameters[i]);
-        }
-    }
-
-    private static IHtmlContent CoerceHtmlContent(object invoke)
-    {
-        if (invoke == null)
-        {
-            return HtmlString.Empty;
-        }
-
-        if (invoke is IHtmlContent htmlContent)
-        {
-            return htmlContent;
-        }
-
-        return new HtmlString(invoke.ToString());
-    }
-
-    private static Func<DisplayContext, object> BindParameter(ParameterInfo parameter)
-    {
-        if (string.Equals(parameter.Name, "Shape", StringComparison.OrdinalIgnoreCase))
-        {
-            return d => d.Value;
-        }
-
-        if (string.Equals(parameter.Name, "DisplayAsync", StringComparison.OrdinalIgnoreCase))
-        {
-            return d => d.DisplayHelper;
-        }
-
-        if (string.Equals(parameter.Name, "New", StringComparison.OrdinalIgnoreCase))
-        {
-            return d => d.ServiceProvider.GetService<IShapeFactory>();
-        }
-
-        if (string.Equals(parameter.Name, "ShapeFactory", StringComparison.OrdinalIgnoreCase))
-        {
-            return d => d.ServiceProvider.GetService<IShapeFactory>();
-        }
-
-        if (string.Equals(parameter.Name, "Html", StringComparison.OrdinalIgnoreCase))
-        {
-            return d =>
-            {
-                var viewContextAccessor = d.ServiceProvider.GetRequiredService<ViewContextAccessor>();
-                var viewContext = viewContextAccessor.ViewContext;
-
-                return MakeHtmlHelper(viewContext, viewContext.ViewData);
-            };
-        }
-
-        if (string.Equals(parameter.Name, "DisplayContext", StringComparison.OrdinalIgnoreCase))
-        {
-            return d => d;
-        }
-
-        if (string.Equals(parameter.Name, "Url", StringComparison.OrdinalIgnoreCase) && typeof(IUrlHelper).IsAssignableFrom(parameter.ParameterType))
-        {
-            return d =>
-            {
-                var viewContextAccessor = d.ServiceProvider.GetRequiredService<ViewContextAccessor>();
-                var viewContext = viewContextAccessor.ViewContext;
-
-                var urlHelperFactory = d.ServiceProvider.GetService<IUrlHelperFactory>();
-                return urlHelperFactory.GetUrlHelper(viewContext);
-            };
-        }
-
-        // pre-calculate the default value 
-        var defaultValue = parameter.ParameterType.IsValueType ? Activator.CreateInstance(parameter.ParameterType) : null;
-
-        var isDateTimeType =
-            parameter.ParameterType == typeof(DateTime) ||
-            parameter.ParameterType == typeof(DateTime?) ||
-            parameter.ParameterType == typeof(DateTimeOffset) ||
-            parameter.ParameterType == typeof(DateTimeOffset?);
-
-        return d =>
-        {
-            if (!d.Value.Properties.TryGetValue(parameter.Name, out var result) || result == null)
-            {
-                return defaultValue;
-            }
-
-            if (parameter.ParameterType.IsAssignableFrom(result.GetType()))
-            {
-                return result;
-            }
-
-            // Specific implementation for DateTimes
-            if (result.GetType() == typeof(string) && isDateTimeType)
-            {
-                return DateTime.Parse((string)result);
-            }
-
-            return Convert.ChangeType(result, parameter.ParameterType);
-        };
-    }
-
-    private static IHtmlHelper MakeHtmlHelper(ViewContext viewContext, ViewDataDictionary viewData)
-    {
-        var newHelper = viewContext.HttpContext.RequestServices.GetRequiredService<IHtmlHelper>();
-
-        var contextable = newHelper as IViewContextAware;
-        if (contextable != null)
-        {
-            var newViewContext = new ViewContext(viewContext, viewContext.View, viewData, viewContext.Writer);
-            contextable.Contextualize(newViewContext);
-        }
-
-        return newHelper;
+        return (provider, context) => render((TProvider)provider, context);
     }
 }

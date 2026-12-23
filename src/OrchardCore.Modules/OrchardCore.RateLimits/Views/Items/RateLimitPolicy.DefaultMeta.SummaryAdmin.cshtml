@@ -1,18 +1,19 @@
+@model OrchardCore.RateLimits.Models.RateLimitPolicy
 @using System.Globalization
-@model dynamic
+@using OrchardCore.DisplayManagement.ViewModels
 
 @{
-    var enabledUtc = ((DateTime?)Model.Value.EnabledUtc)?.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
+    var enabledUtc = Model.EnabledUtc?.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
 }
 
-@if (Model.Value.EnabledUtc is not null)
+@if (Model.EnabledUtc is not null)
 {
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: Model.Value.EnabledUtc, Format: "g"))">
-        <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@enabledUtc">@await DisplayAsync(await New.Timespan(Utc: Model.Value.EnabledUtc))</time>
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.EnabledUtc, Format = "g" }))">
+        <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@enabledUtc">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.EnabledUtc }))</time>
     </span>
 }
 
-@if (!string.IsNullOrEmpty(Model.Value.Author))
+@if (!string.IsNullOrEmpty(Model.Author))
 {
-    <user-display-name user-name="@(Model.Value.Author)" title="@T["Author"]" display-type="@Model.Metadata.DisplayType" cache-id="user-display-name-author" />
+    <user-display-name user-name="@(Model.Author)" title="@T["Author"]" display-type="@Shape.DisplayType" cache-id="user-display-name-author" />
 }

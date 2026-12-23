@@ -3,8 +3,6 @@ using OrchardCore.Admin.Models;
 using OrchardCore.Admin.Services;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Extensions.Features;
 
 namespace OrchardCore.Tests.Modules.OrchardCore.Admin;
@@ -12,284 +10,212 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Admin;
 public class AdminListShapeTableProviderTests
 {
     [Fact]
-    public async Task AdminList_AddsLayoutAndNameAlternates_MostSpecificLast()
+    public async Task DisplayingAsync_AdminList_AddsLayoutAndNameAlternatesMostSpecificLast()
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ShapeType;
-        shape.Properties["Name"] = "Contents";
-        shape.Properties["Layout"] = AdminListLayout.Grid;
+        var shape = CreateList("Contents", AdminListLayout.Grid);
 
-        await DisplayAsync(AdminListConstants.ShapeType, shape);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(
-            ["AdminList__Grid", "AdminList__Contents", "AdminList__Contents__Grid"],
-            shape.Metadata.Alternates.ToArray());
+        Assert.Equal(["AdminList__Grid", "AdminList__Contents", "AdminList__Contents__Grid"], shape.Alternates);
     }
 
     [Fact]
-    public async Task AdminList_DefaultsToListLayout_WhenLayoutIsMissing()
+    public async Task DisplayingAsync_AdminListWithoutLayout_DefaultsToListLayout()
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ShapeType;
+        var shape = CreateList(name: null, layout: null);
 
-        await DisplayAsync(AdminListConstants.ShapeType, shape);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(["AdminList__List"], shape.Metadata.Alternates.ToArray());
+        Assert.Equal(["AdminList__List"], shape.Alternates);
     }
 
     [Fact]
-    public async Task AdminListActions_AddsLayoutAndListAlternates()
+    public async Task DisplayingAsync_ListLayout_NamesTheListOnItsRows()
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-        shape.Properties["ListName"] = "Contents";
-        shape.Properties["Layout"] = AdminListActionsLayout.Menu;
+        var row = new Shape("Content_SummaryAdmin");
+        var shape = CreateList("Contents", AdminListLayout.List);
+        shape.GetModel<AdminListViewModel>().Rows = [row];
 
-        await DisplayAsync(AdminListConstants.ActionsShapeType, shape);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(
-            ["AdminListActions__Menu", "AdminListActions__Contents", "AdminListActions__Contents__Menu"],
-            shape.Metadata.Alternates.ToArray());
+        Assert.Equal("Contents", row.Arguments[AdminListConstants.ListNameArgument]);
+    }
+
+    [Theory]
+    [InlineData(AdminListConstants.ToolbarShapeType)]
+    [InlineData(AdminListConstants.SearchShapeType)]
+    public async Task DisplayingAsync_AdminList_AddsTheAlternatesOfItsToolbarAndSearch(string shapeType)
+    {
+        var region = new Shape(shapeType);
+        var shape = CreateList("Contents", AdminListLayout.Grid);
+        var list = shape.GetModel<AdminListViewModel>();
+
+        if (shapeType == AdminListConstants.ToolbarShapeType)
+        {
+            list.Toolbar = region;
+        }
+        else
+        {
+            list.Search = region;
+        }
+
+        await DisplayingAsync(shape);
+
+        Assert.Equal([$"{shapeType}__Grid", $"{shapeType}__Contents", $"{shapeType}__Contents__Grid"], region.Alternates);
     }
 
     [Fact]
-    public async Task AdminListActions_DefaultsToButtons_WithoutLayoutOrServices()
+    public async Task DisplayingAsync_AdminListWithoutName_OnlyAddsTheLayoutAlternateOfItsToolbar()
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
+        var toolbar = new Shape(AdminListConstants.ToolbarShapeType);
+        var shape = CreateList(name: null, AdminListLayout.List);
+        shape.GetModel<AdminListViewModel>().Toolbar = toolbar;
 
-        await DisplayAsync(AdminListConstants.ActionsShapeType, shape);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(AdminListActionsLayout.Buttons, shape.Properties["Layout"]);
-        Assert.Equal(["AdminListActions__Buttons"], shape.Metadata.Alternates.ToArray());
+        Assert.Equal(["AdminListToolbar__List"], toolbar.Alternates);
     }
 
     [Fact]
-    public async Task AdminList_StampsItsNameOnEveryPartOfTheList()
+    public async Task DisplayingAsync_AdminListWithACustomToolbar_KeepsItsAlternates()
     {
-        var toolbar = new Shape();
-        var search = new Shape();
-        var pager = new Shape();
-        var row = new Shape();
-        var namedRow = new Shape();
-        namedRow.Properties["ListName"] = "SomethingElse";
+        var toolbar = new Shape("CustomToolbar");
+        var shape = CreateList("Contents", AdminListLayout.Grid);
+        shape.GetModel<AdminListViewModel>().Toolbar = toolbar;
 
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ShapeType;
-        shape.Properties["Name"] = "Contents";
-        shape.Properties["Layout"] = AdminListLayout.Grid;
-        shape.Properties["Toolbar"] = toolbar;
-        shape.Properties["Search"] = search;
-        shape.Properties["Pager"] = pager;
-        shape.Properties["Rows"] = new List<IShape> { row, namedRow };
+        await DisplayingAsync(shape);
 
-        await DisplayAsync(AdminListConstants.ShapeType, shape);
-
-        Assert.Equal("Contents", toolbar.Properties["ListName"]);
-        Assert.Equal("Contents", search.Properties["ListName"]);
-        Assert.Equal("Contents", pager.Properties["ListName"]);
-        Assert.Equal("Contents", row.Properties["ListName"]);
-
-        // The layout rendering the list is stamped as well, so a part can be overridden for one layout.
-        Assert.Equal("Grid", toolbar.Properties["ListLayout"]);
-        Assert.Equal("Grid", search.Properties["ListLayout"]);
-        Assert.Equal("Grid", row.Properties["ListLayout"]);
-
-        // A part that already names a list keeps it, e.g. a list rendered inside another one.
-        Assert.Equal("SomethingElse", namedRow.Properties["ListName"]);
+        Assert.Empty(toolbar.Alternates);
     }
 
     [Fact]
-    public async Task AdminListToolbarAndSearch_AddTheLayoutAndListAlternates()
+    public async Task DisplayingAsync_AdminListActions_AddsLayoutAndListAlternates()
     {
-        var toolbar = new Shape();
-        toolbar.Metadata.Type = AdminListConstants.ToolbarShapeType;
-        toolbar.Properties["ListName"] = "Contents";
-        toolbar.Properties["ListLayout"] = AdminListLayout.Grid;
+        var shape = new Shape(AdminListConstants.ActionsShapeType, new AdminListActionsViewModel
+        {
+            ListName = "Contents",
+            Layout = AdminListActionsLayout.Menu,
+        });
 
-        await DisplayAsync(AdminListConstants.ToolbarShapeType, toolbar);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(
-            ["AdminListToolbar__Grid", "AdminListToolbar__Contents", "AdminListToolbar__Contents__Grid"],
-            toolbar.Metadata.Alternates.ToArray());
-
-        var search = new Shape();
-        search.Metadata.Type = AdminListConstants.SearchShapeType;
-        search.Properties["ListName"] = "Contents";
-        search.Properties["ListLayout"] = AdminListLayout.Grid;
-
-        await DisplayAsync(AdminListConstants.SearchShapeType, search);
-
-        Assert.Equal(
-            ["AdminListSearch__Grid", "AdminListSearch__Contents", "AdminListSearch__Contents__Grid"],
-            search.Metadata.Alternates.ToArray());
+        Assert.Equal(["AdminListActions__Menu", "AdminListActions__Contents", "AdminListActions__Contents__Menu"], shape.Alternates);
     }
 
     [Fact]
-    public async Task AdminListToolbar_AddsTheLayoutAlternate_WithoutAList()
+    public async Task DisplayingAsync_AdminListActionsWithoutLayoutOrServices_DefaultsToButtons()
     {
-        var toolbar = new Shape();
-        toolbar.Metadata.Type = AdminListConstants.ToolbarShapeType;
-        toolbar.Properties["ListLayout"] = AdminListLayout.List;
+        var shape = new Shape(AdminListConstants.ActionsShapeType, new AdminListActionsViewModel());
 
-        await DisplayAsync(AdminListConstants.ToolbarShapeType, toolbar);
+        await DisplayingAsync(shape);
 
-        Assert.Equal(["AdminListToolbar__List"], toolbar.Metadata.Alternates.ToArray());
+        Assert.Equal(AdminListActionsLayout.Buttons, shape.GetModel<AdminListActionsViewModel>().Layout);
+        Assert.Equal(["AdminListActions__Buttons"], shape.Alternates);
     }
 
     [Fact]
-    public async Task AdminListActions_TakesTheListNameFromItsRow()
+    public async Task DisplayingAsync_AdminListActionsWithoutLayout_UsesTheConfiguredOne()
     {
-        // A row template renders the actions without naming the list, which the row carries.
-        var row = new Shape();
-        row.Properties["ListName"] = "Contents";
+        var shape = new Shape(AdminListConstants.ActionsShapeType, new AdminListActionsViewModel());
+        using var services = CreateServices(new AdminListOptions { DefaultActionsLayout = AdminListActionsLayout.Menu });
 
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-        shape.Properties["Row"] = row;
-        shape.Properties["Layout"] = AdminListActionsLayout.Menu;
+        await DisplayingAsync(shape, services);
 
-        await DisplayAsync(AdminListConstants.ActionsShapeType, shape);
-
-        Assert.Equal(
-            ["AdminListActions__Menu", "AdminListActions__Contents", "AdminListActions__Contents__Menu"],
-            shape.Metadata.Alternates.ToArray());
-    }
-
-    [Fact]
-    public async Task AdminListCell_AddsColumnAndListAlternates()
-    {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.CellShapeType;
-        shape.Properties["ListName"] = "Contents";
-        shape.Properties["Column"] = new AdminListColumn { Name = "Actions" };
-
-        await DisplayAsync(AdminListConstants.CellShapeType, shape);
-
-        Assert.Equal(
-            ["AdminListCell__Actions", "AdminListCell__Contents__Actions"],
-            shape.Metadata.Alternates.ToArray());
-    }
-
-    [Fact]
-    public async Task AdminListCell_AddsNoAlternates_WithoutColumn()
-    {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.CellShapeType;
-
-        await DisplayAsync(AdminListConstants.CellShapeType, shape);
-
-        Assert.Empty(shape.Metadata.Alternates);
-    }
-
-    [Fact]
-    public async Task AdminListActions_WithoutLayout_UsesTheConfiguredActionsLayout()
-    {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-
-        using var services = new ServiceCollection()
-            .AddSingleton(Mock.Of<IOptionsMonitor<AdminListOptions>>(m => m.CurrentValue == new AdminListOptions { DefaultActionsLayout = AdminListActionsLayout.Menu }))
-            .BuildServiceProvider();
-
-        await DisplayAsync(AdminListConstants.ActionsShapeType, shape, services);
-
-        Assert.Equal(AdminListActionsLayout.Menu, shape.Properties["Layout"]);
-        Assert.Equal(["AdminListActions__Menu"], shape.Metadata.Alternates.ToArray());
+        Assert.Equal(AdminListActionsLayout.Menu, shape.GetModel<AdminListActionsViewModel>().Layout);
+        Assert.Equal(["AdminListActions__Menu"], shape.Alternates);
     }
 
     [Theory]
     [InlineData(AdminListActionsLayout.Buttons)]
     [InlineData(AdminListActionsLayout.Menu)]
     [InlineData(AdminListActionsLayout.SplitButton)]
-    public async Task AdminListActions_ExplicitLayout_OverridesConfiguration(AdminListActionsLayout layout)
+    public async Task DisplayingAsync_AdminListActionsWithLayout_OverridesTheConfiguredOne(AdminListActionsLayout layout)
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-        shape.Properties["Layout"] = layout;
-        using var services = new ServiceCollection()
-            .AddSingleton(Mock.Of<IOptionsMonitor<AdminListOptions>>(monitor => monitor.CurrentValue ==
-                new AdminListOptions { DefaultActionsLayout = AdminListActionsLayout.Menu }))
-            .BuildServiceProvider();
+        var shape = new Shape(AdminListConstants.ActionsShapeType, new AdminListActionsViewModel { Layout = layout });
+        using var services = CreateServices(new AdminListOptions { DefaultActionsLayout = AdminListActionsLayout.Menu });
 
-        await DisplayAsync(AdminListConstants.ActionsShapeType, shape, services);
+        await DisplayingAsync(shape, services);
 
-        Assert.Equal(layout, shape.Properties["Layout"]);
-        Assert.Equal([$"AdminListActions__{layout}"], shape.Metadata.Alternates.ToArray());
+        Assert.Equal(layout, shape.GetModel<AdminListActionsViewModel>().Layout);
+        Assert.Equal([$"AdminListActions__{layout}"], shape.Alternates);
     }
 
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task AdminListActions_UndefinedLayout_Throws(bool explicitLayout)
+    public async Task DisplayingAsync_AdminListActionsWithUndefinedLayout_Throws(bool explicitLayout)
     {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-        if (explicitLayout)
+        var shape = new Shape(AdminListConstants.ActionsShapeType, new AdminListActionsViewModel
         {
-            shape.Properties["Layout"] = (AdminListActionsLayout)42;
-        }
+            Layout = explicitLayout ? (AdminListActionsLayout)42 : null,
+        });
+        using var services = CreateServices(new AdminListOptions { DefaultActionsLayout = (AdminListActionsLayout)42 });
 
-        using var services = new ServiceCollection()
-            .AddSingleton(Mock.Of<IOptionsMonitor<AdminListOptions>>(monitor => monitor.CurrentValue ==
-                new AdminListOptions { DefaultActionsLayout = (AdminListActionsLayout)42 }))
-            .BuildServiceProvider();
-
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            DisplayAsync(AdminListConstants.ActionsShapeType, shape, services));
-    }
-
-    [Theory]
-    [InlineData("Buttons")]
-    [InlineData("Icons")]
-    [InlineData(42)]
-    public async Task AdminListActions_NonEnumLayout_ThrowsInsteadOfUsingDefault(object layout)
-    {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ActionsShapeType;
-        shape.Properties["Layout"] = layout;
-
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            DisplayAsync(AdminListConstants.ActionsShapeType, shape));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => DisplayingAsync(shape, services));
     }
 
     [Fact]
-    public async Task AdminList_SiteLetsUsersChoose_OffersTheOtherLayouts()
+    public async Task DisplayingAsync_AdminListCell_AddsColumnAndListAlternates()
     {
-        var shape = CreateNamedList();
+        var shape = new Shape(AdminListConstants.CellShapeType, new AdminListCellViewModel
+        {
+            ListName = "Contents",
+            Column = new AdminListColumn { Name = "Actions" },
+        });
+
+        await DisplayingAsync(shape);
+
+        Assert.Equal(["AdminListCell__Actions", "AdminListCell__Contents__Actions"], shape.Alternates);
+    }
+
+    [Fact]
+    public async Task DisplayingAsync_AdminListCellWithoutColumn_AddsNoAlternates()
+    {
+        var shape = new Shape(AdminListConstants.CellShapeType, new AdminListCellViewModel());
+
+        await DisplayingAsync(shape);
+
+        Assert.Empty(shape.Alternates);
+    }
+
+    [Fact]
+    public async Task DisplayingAsync_SiteLetsUsersChoose_OffersTheOtherLayouts()
+    {
+        var shape = CreateList("Contents", AdminListLayout.Grid);
 
         using var services = CreateSelectorServices();
-        await DisplayAsync(AdminListConstants.ShapeType, shape, services);
+        await DisplayingAsync(shape, services);
 
-        var selector = Assert.IsAssignableFrom<IShape>(shape.Properties["LayoutSelector"]);
-        await DisplayAsync(AdminListConstants.LayoutSelectorShapeType, (Shape)selector, services);
-        Assert.Equal("Contents", selector.Properties["ListName"]);
-        Assert.Equal(AdminListLayout.Grid, selector.Properties["Current"]);
-        Assert.Equal("/Admin/Contents?layout=List", selector.Properties["ListUrl"]);
-        Assert.Equal("/Admin/Contents?layout=Grid", selector.Properties["GridUrl"]);
-        Assert.Equal(true, selector.Properties["ShowSelector"]);
+        var selector = shape.GetModel<AdminListViewModel>().LayoutSelector;
+        await DisplayingAsync(selector, services);
+
+        var model = selector.GetModel<AdminListLayoutSelectorViewModel>();
+        Assert.Equal("Contents", model.ListName);
+        Assert.Equal(AdminListLayout.Grid, model.Current);
+        Assert.Equal("/Admin/Contents?layout=List", model.ListUrl);
+        Assert.Equal("/Admin/Contents?layout=Grid", model.GridUrl);
+        Assert.True(model.ShowSelector);
     }
 
     [Fact]
-    public async Task AdminList_PageTurnsTheSelectorOff_OffersNoLayout()
+    public async Task DisplayingAsync_PageTurnsTheSelectorOff_OffersNoLayout()
     {
-        var shape = CreateNamedList();
-        shape.Properties["ShowLayoutSelector"] = false;
+        var shape = CreateList("Contents", AdminListLayout.Grid);
+        shape.GetModel<AdminListViewModel>().ShowLayoutSelector = false;
 
-        await DisplayAsync(AdminListConstants.ShapeType, shape, CreateSelectorServices());
+        using var services = CreateSelectorServices();
+        await DisplayingAsync(shape, services);
 
-        Assert.False(shape.Properties.ContainsKey("LayoutSelector"));
+        Assert.Null(shape.GetModel<AdminListViewModel>().LayoutSelector);
     }
 
-    private static Shape CreateNamedList()
-    {
-        var shape = new Shape();
-        shape.Metadata.Type = AdminListConstants.ShapeType;
-        shape.Properties["Name"] = "Contents";
-        shape.Properties["Layout"] = AdminListLayout.Grid;
+    private static Shape CreateList(string name, AdminListLayout? layout)
+        => new(AdminListConstants.ShapeType, new AdminListViewModel(new AdminListContext()) { Name = name, Layout = layout });
 
-        return shape;
-    }
+    private static ServiceProvider CreateServices(AdminListOptions options)
+        => new ServiceCollection()
+            .AddSingleton(Mock.Of<IOptionsMonitor<AdminListOptions>>(monitor => monitor.CurrentValue == options))
+            .BuildServiceProvider();
 
     private static ServiceProvider CreateSelectorServices()
     {
@@ -303,54 +229,26 @@ public class AdminListShapeTableProviderTests
             .AddSingleton(Options.Create(new AdminCookieOptions { ListLayout = AdminCookieOptions.DefaultListLayout }))
             .AddSingleton<AdminListLayoutPreference>()
             .AddSingleton<AdminListLayoutResolver>()
-            .AddSingleton<IShapeFactory, TestShapeFactory>()
             .BuildServiceProvider();
     }
 
-    private static async Task DisplayAsync(string shapeType, Shape shape, IServiceProvider services = null)
+    private static async Task DisplayingAsync(Shape shape, IServiceProvider services = null)
     {
-        var feature = new Mock<IFeatureInfo>();
-        feature.Setup(f => f.Id).Returns("OrchardCore.Admin");
-
-        var builder = new ShapeTableBuilder(feature.Object);
+        var builder = new ShapeTableBuilder(Mock.Of<IFeatureInfo>(feature => feature.Id == "OrchardCore.Admin"));
         await new AdminListShapeTableProvider().DiscoverAsync(builder);
 
-        var descriptor = new ShapeDescriptor { ShapeType = shapeType };
+        var descriptor = new ShapeDescriptor { ShapeType = shape.Type };
 
-        foreach (var alteration in builder.BuildAlterations().Where(a => a.ShapeType == shapeType))
+        foreach (var alteration in builder.BuildAlterations().Where(alteration => alteration.ShapeType == shape.Type))
         {
             alteration.Alter(descriptor);
         }
 
-        var context = new ShapeDisplayContext { Shape = shape, ServiceProvider = services };
+        var context = new ShapeDisplayContext(shape, services);
 
-        foreach (var displaying in descriptor.DisplayingAsync)
+        foreach (var displaying in descriptor.Displaying)
         {
             await displaying(context);
-        }
-    }
-
-    private sealed class TestShapeFactory : IShapeFactory
-    {
-        public dynamic New => this;
-
-        public async ValueTask<IShape> CreateAsync(
-            string shapeType,
-            Func<ValueTask<IShape>> shapeFactory,
-            Action<ShapeCreatingContext> creating,
-            Action<ShapeCreatedContext> created)
-        {
-            var shape = await shapeFactory();
-            shape.Metadata.Type = shapeType;
-
-            created?.Invoke(new ShapeCreatedContext
-            {
-                Shape = shape,
-                ShapeFactory = this,
-                ShapeType = shapeType,
-            });
-
-            return shape;
         }
     }
 }

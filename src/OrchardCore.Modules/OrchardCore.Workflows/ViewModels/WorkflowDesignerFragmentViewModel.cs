@@ -11,7 +11,7 @@ public sealed class WorkflowDesignerFragmentViewModel
     /// <summary>
     /// The editor shape to render.
     /// </summary>
-    public IShape Shape { get; init; }
+    public Shape Shape { get; init; }
 
     /// <summary>
     /// The document identifier of the workflow type, exposed as <c>data-workflow-type-id</c>.

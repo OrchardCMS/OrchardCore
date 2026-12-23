@@ -46,6 +46,13 @@ msgctxt "TheOldAdmin.Views.Navigation-admin"
 msgid "Filter the admin menu"
 msgstr ""
 
+#. Format arguments: {0}: text
+#: Views/NavigationItem-admin.cshtml
+#, csharp-format
+msgctxt "TheOldAdmin.Views.NavigationItem-admin"
+msgid "Toggle {0}"
+msgstr ""
+
 #: Views/Pager.cshtml
 msgctxt "TheOldAdmin.Views.Pager"
 msgid "Listing pages"

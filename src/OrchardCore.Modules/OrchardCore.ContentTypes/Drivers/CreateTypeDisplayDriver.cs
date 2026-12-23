@@ -12,7 +12,7 @@ internal sealed class CreateTypeDisplayDriver : DisplayDriver<CreateTypeViewMode
 {
     public override IDisplayResult Edit(CreateTypeViewModel model, BuildEditorContext context)
     {
-        return Initialize<CreateTypeViewModel>("CreateTypeGeneral_Edit", m => Populate(model, m))
+        return View("CreateTypeGeneral_Edit", model)
             .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10"));
     }
 
@@ -27,11 +27,5 @@ internal sealed class CreateTypeDisplayDriver : DisplayDriver<CreateTypeViewMode
     protected override void BuildPrefix(CreateTypeViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(CreateTypeViewModel source, CreateTypeViewModel model)
-    {
-        model.DisplayName = source.DisplayName;
-        model.Name = source.Name;
     }
 }

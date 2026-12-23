@@ -52,5 +52,5 @@ public class RateLimitPolicyEditViewModel
     /// Gets or sets the editor of the policy, built by the display drivers of <see cref="RateLimitPolicyEditViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

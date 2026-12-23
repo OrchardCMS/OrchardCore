@@ -1,3 +1,4 @@
+@using OrchardCore.DisplayManagement.ViewModels
 @model AuditTrailEventViewModel
 
 <table class="table table-sm table-hover mb-0">
@@ -20,7 +21,7 @@
         </tr>
         <tr>
             <th>@T["Triggered at timestamp"]</th>
-            <td>@await DisplayAsync(await New.DateTime(Utc: Model.AuditTrailEvent.CreatedUtc, Format: "g"))</td>
+            <td>@await DisplayAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.AuditTrailEvent.CreatedUtc, Format = "g" }))</td>
         </tr>
         <tr>
             <th>@T["Client IP address"]</th>

@@ -1,15 +1,15 @@
-@model ShapeViewModel<ListsAdminNode>
+@model ListsAdminNode
 @using OrchardCore.Localization.Data
 @using OrchardCore.ContentTypes
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
 @inject IDataLocalizer D
 
 @{
-    var displayName = Model.Value.ContentType;
+    var displayName = Model.ContentType;
 
-    if (!string.IsNullOrEmpty(Model.Value.ContentType))
+    if (!string.IsNullOrEmpty(Model.ContentType))
     {
-        var definition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.Value.ContentType);
+        var definition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.ContentType);
 
         if (definition != null)
         {
@@ -18,7 +18,7 @@
     }
 }
 
-<div class="@(Model.Value.Enabled ? "" : "disabled")">
+<div class="@(Model.Enabled ? "" : "disabled")">
     <span>@displayName</span>
     <span class="text-muted dashed">@T["Lists"]</span>
 </div>

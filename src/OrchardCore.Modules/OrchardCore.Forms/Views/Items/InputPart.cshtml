@@ -1,21 +1,21 @@
 @using OrchardCore.Forms.Models
-@model ShapeViewModel<InputPart>
+@model InputPart
 @{
-    if (!Model.Value.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
-        !Model.Value.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
+    if (!Model.ContentItem.TryGet<FormElementPart>(out var formElementPart) ||
+        !Model.ContentItem.TryGet<FormInputElementPart>(out var formInputElementPart))
     {
         return;
     }
     var elementId = formElementPart.Id;
     var fieldName = formInputElementPart.Name;
     var fieldId = !string.IsNullOrEmpty(elementId) ? elementId : !string.IsNullOrEmpty(fieldName) ? Html.GenerateIdFromName(fieldName) : default(string);
-    var fieldValue = Model.Value.DefaultValue;
-    var fieldClass = Model.Value.Type == "checkbox" ? "form-check-input" : "form-control";
+    var fieldValue = Model.DefaultValue;
+    var fieldClass = Model.Type == "checkbox" ? "form-check-input" : "form-control";
     var isChecked = false;
 
     if (ViewData.ModelState.TryGetValue(fieldName, out var fieldEntry))
     {
-        if (Model.Value.Type == "checkbox")
+        if (Model.Type == "checkbox")
         {
             // Unlike other input controls, a checkbox's value is only included in the
             // submitted data if the checkbox is currently checked. If it is, then the
@@ -37,4 +37,4 @@
     }
 }
 
-<input id="@fieldId" name="@fieldName" type="@Model.Value.Type" class="@fieldClass" value="@fieldValue" placeholder="@Model.Value.Placeholder" @(isChecked ? "checked" : string.Empty) />
+<input id="@fieldId" name="@fieldName" type="@Model.Type" class="@fieldClass" value="@fieldValue" placeholder="@Model.Placeholder" @(isChecked ? "checked" : string.Empty) />

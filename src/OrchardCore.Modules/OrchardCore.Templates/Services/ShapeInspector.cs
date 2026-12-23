@@ -1,4 +1,4 @@
-using OrchardCore.DisplayManagement.Implementation;
+using OrchardCore.DisplayManagement;
 using OrchardCore.Templates.Models;
 
 namespace OrchardCore.Templates.Services;
@@ -7,10 +7,10 @@ namespace OrchardCore.Templates.Services;
 /// Records the shapes rendered while it is recording, with their alternates, to show which templates render a content item.
 /// It does nothing otherwise.
 /// </summary>
-public sealed class ShapeInspector : IShapeDisplayEvents
+public sealed class ShapeInspector : IShapeRenderFilter
 {
     private List<InspectedShape> _shapes;
-    private Stack<InspectedShape> _rendering;
+    private int _depth;
 
     /// <summary>
     /// Starts recording the rendered shapes.
@@ -18,7 +18,7 @@ public sealed class ShapeInspector : IShapeDisplayEvents
     public void Start()
     {
         _shapes = [];
-        _rendering = new Stack<InspectedShape>();
+        _depth = 0;
     }
 
     /// <summary>
@@ -30,42 +30,35 @@ public sealed class ShapeInspector : IShapeDisplayEvents
         var shapes = _shapes ?? [];
 
         _shapes = null;
-        _rendering = null;
 
         return shapes;
     }
 
-    public Task DisplayingAsync(ShapeDisplayContext context)
+    public ValueTask RenderAsync(Shape shape, TextWriter output, ShapeRenderNext next)
+        => _shapes is null ? next.RenderAsync(shape, output) : InspectAsync(shape, output, next);
+
+    private async ValueTask InspectAsync(Shape shape, TextWriter output, ShapeRenderNext next)
     {
-        if (_shapes != null)
+        var inspectedShape = new InspectedShape
         {
-            var shape = new InspectedShape
-            {
-                Type = context.Shape.Metadata.Type,
-                Depth = _rendering.Count,
-            };
+            Type = shape.Type,
+            Differentiator = shape.Differentiator,
+            Depth = _depth,
+        };
 
-            _shapes.Add(shape);
-            _rendering.Push(shape);
-        }
+        _shapes.Add(inspectedShape);
+        _depth++;
 
-        return Task.CompletedTask;
-    }
-
-    public Task DisplayedAsync(ShapeDisplayContext context) => Task.CompletedTask;
-
-    // The alternates are complete once the shape is rendered, its displaying events adding some of them.
-    public Task DisplayingFinalizedAsync(ShapeDisplayContext context)
-    {
-        if (_shapes != null && _rendering.Count > 0)
+        try
         {
-            var shape = _rendering.Pop();
-            var metadata = context.Shape.Metadata;
-
-            shape.Differentiator = metadata.Differentiator;
-            shape.Alternates = metadata.Alternates.Reverse().Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            await next.RenderAsync(shape, output);
         }
+        finally
+        {
+            _depth--;
 
-        return Task.CompletedTask;
+            // The alternates are complete once the shape is rendered, its displaying handlers adding some of them.
+            inspectedShape.Alternates = shape.Alternates.Reverse().ToList();
+        }
     }
 }

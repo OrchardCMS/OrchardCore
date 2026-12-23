@@ -10,9 +10,9 @@ public class ClearAlternatesTag
     {
         var objectValue = (await expression.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape && shape.Metadata.Alternates.Count > 0)
+        if (objectValue is Shape shape)
         {
-            shape.Metadata.Alternates.Clear();
+            shape.Alternates = AlternateSet.Empty;
         }
 
         return Completion.Normal;

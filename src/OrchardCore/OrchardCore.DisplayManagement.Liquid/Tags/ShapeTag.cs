@@ -11,11 +11,10 @@ public class ShapeTag
 {
     private static readonly char[] s_separators = [',', ' '];
 
-    public static async ValueTask<Completion> WriteToAsync(IReadOnlyList<FilterArgument> argumentsList, IFluidOutput output, TextEncoder encoder, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync(IReadOnlyList<FilterArgument> argumentsList, IFluidOutput output, TextEncoder _, TemplateContext context)
     {
         var services = ((LiquidTemplateContext)context).Services;
-        var shapeFactory = services.GetRequiredService<IShapeFactory>();
-        var displayHelper = services.GetRequiredService<IDisplayHelper>();
+        var shapeRenderer = services.GetRequiredService<IShapeRenderer>();
 
         string cacheId = null;
         TimeSpan? cacheFixedDuration = null;
@@ -29,7 +28,7 @@ public class ShapeTag
         string wrapper = null;
         string type = null;
 
-        Dictionary<string, object> customAttributes = null;
+        var shapeArguments = new ShapeArguments();
 
         foreach (var argument in argumentsList)
         {
@@ -54,11 +53,11 @@ public class ShapeTag
                 case "type":
                 case "": type = (await argument.Expression.EvaluateAsync(context)).ToStringValue(context); break;
 
-                default: (customAttributes ??= [])[argument.Name.ToPascalCaseUnderscore()] = (await argument.Expression.EvaluateAsync(context)).ToObjectValue(context); break;
+                default: shapeArguments[argument.Name.ToPascalCaseUnderscore()] = (await argument.Expression.EvaluateAsync(context)).ToObjectValue(context); break;
             }
         }
 
-        var shape = await shapeFactory.CreateAsync(type, customAttributes == null ? Arguments.Empty : Arguments.From(customAttributes));
+        var shape = new Shape(type, shapeArguments);
 
         if (!string.IsNullOrEmpty(id))
         {
@@ -67,46 +66,42 @@ public class ShapeTag
 
         if (!string.IsNullOrEmpty(alternate))
         {
-            shape.Metadata.Alternates.Add(alternate);
+            shape.AddAlternate(alternate);
         }
 
         if (!string.IsNullOrEmpty(wrapper))
         {
-            shape.Metadata.Wrappers.Add(wrapper);
+            shape.AddWrapper(wrapper);
         }
 
         if (!string.IsNullOrWhiteSpace(cacheId))
         {
-            var metadata = shape.Metadata;
-
-            metadata.Cache(cacheId);
+            var cache = shape.Cache(cacheId);
 
             if (cacheFixedDuration.HasValue)
             {
-                metadata.Cache().WithExpiryAfter(cacheFixedDuration.Value);
+                cache.WithExpiryAfter(cacheFixedDuration.Value);
             }
 
             if (cacheSlidingDuration.HasValue)
             {
-                metadata.Cache().WithExpirySliding(cacheSlidingDuration.Value);
+                cache.WithExpirySliding(cacheSlidingDuration.Value);
             }
 
             if (!string.IsNullOrWhiteSpace(cacheContext))
             {
                 var contexts = cacheContext.Split(s_separators, StringSplitOptions.RemoveEmptyEntries);
-                metadata.Cache().AddContext(contexts);
+                cache.AddContext(contexts);
             }
 
             if (!string.IsNullOrWhiteSpace(cacheTag))
             {
                 var tags = cacheTag.Split(s_separators, StringSplitOptions.RemoveEmptyEntries);
-                metadata.Cache().AddTag(tags);
+                cache.AddTag(tags);
             }
         }
 
-        var shapeContent = await displayHelper.ShapeExecuteAsync(shape);
-
-        output.Write(shapeContent, (HtmlEncoder)encoder);
+        await shapeRenderer.RenderAsync(shape, output.AsTextWriter());
 
         return Completion.Normal;
     }

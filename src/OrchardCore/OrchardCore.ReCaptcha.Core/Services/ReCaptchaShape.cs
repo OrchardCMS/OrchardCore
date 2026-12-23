@@ -1,5 +1,4 @@
 using System.Globalization;
-using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
@@ -9,6 +8,7 @@ using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.ReCaptcha.Configuration;
+using OrchardCore.ReCaptcha.ViewModels;
 using OrchardCore.ResourceManagement;
 
 namespace OrchardCore.ReCaptcha.Services;
@@ -34,17 +34,19 @@ public sealed class ReCaptchaShape : IShapeAttributeProvider
     }
 
     [Shape]
-    public async Task<IHtmlContent> ReCaptcha(string language, string onload)
+    public async ValueTask ReCaptcha(ShapeRenderContext context)
     {
         var settings = _settings.CurrentValue;
 
         if (!settings.ConfigurationExists())
         {
-            return HtmlString.Empty;
+            return;
         }
 
+        var model = context.GetModel<ReCaptchaViewModel>();
+
         var script = new TagBuilder("script");
-        script.MergeAttribute("src", await GetReCaptchaScriptUrlAsync(settings.ReCaptchaScriptUri, language, onload));
+        script.MergeAttribute("src", await GetReCaptchaScriptUrlAsync(settings.ReCaptchaScriptUri, model.Language, model.OnLoad));
 
         _resourceManager.RegisterFootScript(script);
 
@@ -52,7 +54,7 @@ public sealed class ReCaptchaShape : IShapeAttributeProvider
         div.AddCssClass("g-recaptcha");
         div.MergeAttribute("data-sitekey", settings.SiteKey);
 
-        return div;
+        context.Write(div);
     }
 
     private async Task<string> GetReCaptchaScriptUrlAsync(string reCaptchaScriptUri, string language, string onload)

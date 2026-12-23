@@ -59,7 +59,7 @@ msgctxt "OrchardCore.Menu.Services.MenuItemStereotypesProvider"
 msgid "Menu item"
 msgstr ""
 
-#. Format arguments: {0}: menuDisplayText
+#. Format arguments: {0}: Model.MenuDisplayText
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Create"
@@ -78,14 +78,14 @@ msgctxt "OrchardCore.Menu.Views.Admin.Create"
 msgid "New {0}"
 msgstr ""
 
-#. Format arguments: {0}: menuDisplayText
+#. Format arguments: {0}: Model.MenuDisplayText
 #: Views/Admin/Create.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Create"
 msgid "You are editing a draft of the <strong>{0}</strong> menu. Visitors won't see your changes until the menu is published."
 msgstr ""
 
-#. Format arguments: {0}: localizedTypeDisplayName, menuDisplayText
+#. Format arguments: {0}: Model.MenuDisplayText, localizedTypeDisplayName
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Edit"
@@ -97,7 +97,7 @@ msgctxt "OrchardCore.Menu.Views.Admin.Edit"
 msgid "Manage content"
 msgstr ""
 
-#. Format arguments: {0}: menuDisplayText
+#. Format arguments: {0}: Model.MenuDisplayText
 #: Views/Admin/Edit.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Menu.Views.Admin.Edit"

@@ -3,7 +3,6 @@ using System.Text.Json.Nodes;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Secrets;
 using OrchardCore.Settings;
@@ -233,7 +232,7 @@ public class CredentialMigrationTests
         public List<string> BoundPrefixes { get; } = [];
 
         public Task<IDisplayResult> EditAsync()
-            => _driver.BuildEditorAsync(new SecretMigration(), new BuildEditorContext(new Shape(), string.Empty, false, string.Empty, null, null, null));
+            => _driver.BuildEditorAsync(new SecretMigration(), new BuildEditorContext(new Shape("Test"), string.Empty, false, string.Empty, null, null));
 
         public async Task<SecretMigration> UpdateAsync(bool migrate, string secretName)
         {
@@ -251,7 +250,7 @@ public class CredentialMigrationTests
                 .ReturnsAsync(true);
 
             var migration = new SecretMigration { Store = "Vault" };
-            await _driver.UpdateEditorAsync(migration, new UpdateEditorContext(new Shape(), string.Empty, false, string.Empty, null, null, updater.Object));
+            await _driver.UpdateEditorAsync(migration, new UpdateEditorContext(new Shape("Test"), string.Empty, false, string.Empty, null, updater.Object));
 
             // A secret store can commit in its own scope, so no driver may change settings before every secret is saved.
             SiteService.Verify(s => s.UpdateSiteSettingsAsync(It.IsAny<ISite>()), Times.Never);

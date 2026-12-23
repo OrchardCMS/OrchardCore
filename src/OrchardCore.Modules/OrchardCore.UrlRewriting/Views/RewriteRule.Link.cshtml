@@ -1,3 +1,4 @@
+@model string
 @using Microsoft.Extensions.Localization
 @using Microsoft.Extensions.Options
 @using OrchardCore.Localization
@@ -7,7 +8,7 @@
 @inject IStringLocalizerFactory StringLocalizerFactory
 
 @{
-    RuleSourceOptions.Value.Sources.TryGetValue(Model.Source as string ?? string.Empty, out var descriptor);
+    RuleSourceOptions.Value.Sources.TryGetValue(Model ?? string.Empty, out var descriptor);
     var displayName = descriptor == null ? null : StringLocalizerFactory.Localize(descriptor.DisplayName).Value;
     var description = descriptor == null ? null : StringLocalizerFactory.Localize(descriptor.Description).Value;
 }
@@ -15,14 +16,14 @@
 <div class="col">
     <div class="card h-100">
         <div class="card-body">
-            <h4>@(displayName ?? Model.Source)</h4>
+            <h4>@(displayName ?? Model)</h4>
             <p class="hint">@description</p>
         </div>
         <div class="card-footer text-muted text-sm-end">
             <a class="btn btn-primary btn-sm" 
                asp-route-action="Create" 
                asp-route-controller="Admin" 
-               asp-route-id="@Model.Name" 
+               asp-route-id="@Model" 
                asp-area="OrchardCore.UrlRewriting">@T["Add"]</a>
         </div>
     </div>

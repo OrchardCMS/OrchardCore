@@ -1,6 +1,6 @@
-@model ShapeViewModel<UserIndexOptions>
+@model UserIndexOptions
 @{
-    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "email");
+    var term = Model.FilterResult.FirstOrDefault(x => x.TermName == "email");
 }
 
 <div class="d-flex justify-content-between align-items-center gap-2">

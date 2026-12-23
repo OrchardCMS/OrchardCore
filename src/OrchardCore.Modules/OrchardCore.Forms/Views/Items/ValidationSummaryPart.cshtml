@@ -1,4 +1,4 @@
 @using OrchardCore.Forms.Models
-@model ShapeViewModel<ValidationSummaryPart>
+@model ValidationSummaryPart
 
-<div asp-validation-summary="@Model.Value.ModelOnly ? ValidationSummary.ModelOnly : ValidationSummary.All"></div>
+<div asp-validation-summary="@Model.ModelOnly ? ValidationSummary.ModelOnly : ValidationSummary.All"></div>

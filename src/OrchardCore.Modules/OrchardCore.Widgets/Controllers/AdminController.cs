@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using OrchardCore.Admin;
 using OrchardCore.ContentManagement;
 using OrchardCore.Contents;
-using OrchardCore.ContentTypes.Shapes;
+using OrchardCore.ContentTypes.ViewModels;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.Widgets.Models;
@@ -15,18 +15,15 @@ namespace OrchardCore.Widgets.Controllers;
 public sealed class AdminController : Controller
 {
     private readonly IContentManager _contentManager;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IAuthorizationService _authorizationService;
 
     public AdminController(
         IContentManager contentManager,
-        IShapeFactory shapeFactory,
         IUpdateModelAccessor updateModelAccessor,
         IAuthorizationService authorizationService)
     {
         _contentManager = contentManager;
-        _shapeFactory = shapeFactory;
         _updateModelAccessor = updateModelAccessor;
         _authorizationService = authorizationService;
     }
@@ -50,37 +47,37 @@ public sealed class AdminController : Controller
         var cardCollectionType = nameof(WidgetsListPart);
 
         // Create a Card Shape
-        var contentCard = await _shapeFactory.CreateAsync<ContentCardShape>("ContentCard", shape =>
+        var contentCard = new Shape("ContentCard", new ContentCardViewModel
         {
-            // Updater is the controller for AJAX Requests
-            shape.Updater = _updateModelAccessor.ModelUpdater;
-            // Shape Specific
-            shape.CollectionShapeType = cardCollectionType;
-            shape.ContentItem = contentItem;
-            shape.BuildEditor = true;
-            shape.ParentContentType = parentContentType;
-            shape.CollectionPartName = partName;
+            Updater = _updateModelAccessor.ModelUpdater,
+            CollectionShapeType = cardCollectionType,
+            ContentItem = contentItem,
+            BuildEditor = true,
+            // The card is requested when the item is added.
+            IsNew = true,
+            ParentContentType = parentContentType,
+            CollectionPartName = partName,
             // WidgetListPart Specific
-            shape.ZoneValue = zone;
+            ZoneValue = zone,
             // Card Specific Properties
-            shape.TargetId = targetId;
-            shape.Inline = true;
-            shape.CanMove = true;
-            shape.CanDelete = true;
+            TargetId = targetId,
+            Inline = true,
+            CanMove = true,
+            CanDelete = true,
             // Input hidden
             // Prefixes
-            shape.PrefixValue = prefix;
-            shape.PrefixesId = prefixesName.Replace('.', '_');
-            shape.PrefixesName = prefixesName;
+            PrefixValue = prefix,
+            PrefixesId = prefixesName.Replace('.', '_'),
+            PrefixesName = prefixesName,
             // ContentTypes
-            shape.ContentTypesId = contentTypesName.Replace('.', '_');
-            shape.ContentTypesName = contentTypesName;
+            ContentTypesId = contentTypesName.Replace('.', '_'),
+            ContentTypesName = contentTypesName,
             // ContentItems
-            shape.ContentItemsId = contentItemsName.Replace('.', '_');
-            shape.ContentItemsName = contentItemsName;
+            ContentItemsId = contentItemsName.Replace('.', '_'),
+            ContentItemsName = contentItemsName,
             // Zones
-            shape.ZonesId = zonesName.Replace('.', '_');
-            shape.ZonesName = zonesName;
+            ZonesId = zonesName.Replace('.', '_'),
+            ZonesName = zonesName,
         });
 
         var model = new BuildEditorViewModel

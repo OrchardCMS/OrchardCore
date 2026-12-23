@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using Microsoft.Extensions.Logging;
 using OrchardCore.DisplayManagement.Layout;
-using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.DisplayManagement.TagHelpers;
 
@@ -34,21 +33,15 @@ public class ZoneTagHelper : TagHelper
         }
 
         var childContent = await output.GetChildContentAsync();
-        var layout = await _layoutAccessor.GetLayoutAsync();
+        var zone = _layoutAccessor.Layout.GetOrAddZone(Name);
 
-        var zone = layout.Zones[Name];
-
-        if (zone is Shape shape)
+        if (zone.Content is null)
         {
-            await shape.AddAsync(childContent, Position);
+            zone.Add(childContent, Position);
         }
         else
         {
-            _logger.LogWarning(
-                "Unable to add shape to the zone using the <zone> tag helper because the zone's type is " +
-                "\"{ActualType}\" instead of the expected {ExpectedType}",
-                zone.GetType().FullName,
-                nameof(Shape));
+            _logger.LogWarning("The content of a <zone> tag helper is ignored because the zone '{ZoneName}' is already rendered.", Name);
         }
 
         // Don't render the zone tag or the inner content

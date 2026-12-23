@@ -3,7 +3,6 @@ using Fluid.Values;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.Liquid.ViewModels;
 using OrchardCore.Modules;
 
@@ -16,44 +15,34 @@ public class LiquidShapes(HtmlEncoder htmlEncoder) : ShapeTableProvider
 
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
-        builder.Describe("LiquidPart").OnProcessing(BuildViewModelAsync);
-        builder.Describe("LiquidPart_Summary").OnProcessing(BuildViewModelAsync);
-        builder.Describe("LiquidField").OnProcessing(BuildViewModelAsync);
+        builder.Describe("LiquidPart").OnDisplaying(BuildViewModelAsync);
+        builder.Describe("LiquidPart_Summary").OnDisplaying(BuildViewModelAsync);
+        builder.Describe("LiquidField").OnDisplaying(BuildViewModelAsync);
 
         return ValueTask.CompletedTask;
     }
 
-    private async Task BuildViewModelAsync(ShapeDisplayContext shapeDisplayContext)
+    private async ValueTask BuildViewModelAsync(ShapeDisplayContext context)
     {
-        if (shapeDisplayContext.Shape is LiquidPartViewModel partModel && partModel.LiquidPart is not null)
+        switch (context.Shape.Model)
         {
-            partModel.Html = await RenderAsync(
-                shapeDisplayContext,
-                partModel.LiquidPart.Liquid,
-                partModel.ContentItem);
+            case LiquidPartViewModel { LiquidPart: not null } partModel:
+                partModel.Html = await RenderAsync(context, partModel.LiquidPart.Liquid, partModel.ContentItem);
+                break;
 
-            return;
-        }
-
-        if (shapeDisplayContext.Shape is LiquidFieldViewModel fieldModel && fieldModel.Field is not null)
-        {
-            fieldModel.Html = await RenderAsync(
-                shapeDisplayContext,
-                fieldModel.Field.Liquid,
-                fieldModel.ContentItem);
+            case LiquidFieldViewModel { Field: not null } fieldModel:
+                fieldModel.Html = await RenderAsync(context, fieldModel.Field.Liquid, fieldModel.ContentItem);
+                break;
         }
     }
 
-    private async Task<string> RenderAsync(
-        ShapeDisplayContext shapeDisplayContext,
-        string liquid,
-        ContentItem contentItem)
-    {
-        var liquidTemplateManager = shapeDisplayContext.ServiceProvider.GetRequiredService<ILiquidTemplateManager>();
-        return await liquidTemplateManager.RenderStringAsync(liquid, _htmlEncoder, shapeDisplayContext.DisplayContext.Value,
+    private Task<string> RenderAsync(ShapeDisplayContext context, string liquid, ContentItem contentItem)
+        => context.ServiceProvider.GetRequiredService<ILiquidTemplateManager>().RenderStringAsync(
+            liquid,
+            _htmlEncoder,
+            context.Shape,
             new Dictionary<string, FluidValue>()
             {
                 ["ContentItem"] = ObjectValue.Create(contentItem),
             });
-    }
 }

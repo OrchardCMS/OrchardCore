@@ -9,16 +9,15 @@ The `AdminDashboard` shape renders an `AdminDashboardContent` child shape. Featu
 ```csharp
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Views;
 
-public sealed class AdminDashboardShapeTableProvider : ShapeTableProvider
+internal sealed class AdminDashboardShapeTableProvider : ShapeTableProvider
 {
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("AdminDashboardContent")
-            .OnDisplaying(async displaying =>
+            .OnDisplaying(displaying =>
             {
-                await displaying.Shape.AddAsync(new ShapeViewModel("MyAdminDashboardContent"), "10");
+                displaying.Shape.Add(new Shape("MyAdminDashboardContent"), "10");
             });
 
         return ValueTask.CompletedTask;
@@ -32,7 +31,7 @@ Register the provider from the feature's `Startup` class:
 services.AddShapeTableProvider<AdminDashboardShapeTableProvider>();
 ```
 
-The `MyAdminDashboardContent` shape is rendered using its matching shape template. Contributions are ordered by the position passed to `AddAsync()`.
+The `MyAdminDashboardContent` shape is rendered using its matching shape template. Contributions are ordered by the position passed to `Add()`.
 
 ## Custom Admin prefix
 
@@ -268,10 +267,10 @@ The pager and the page size selector keep the query string of the page they are 
 Every list offers the selector itself. A page that renders several lists, e.g. the features, whose categories are one list each, or that would rather place the selector in a header of its own, turns it off on its lists with `ShowLayoutSelector = false` and creates an `AdminListLayoutSelector` shape:
 
 ```csharp
-model.LayoutSelector = await shapeFactory.CreateAsync(AdminListConstants.LayoutSelectorShapeType, Arguments.From(new
+model.LayoutSelector = new Shape(AdminListConstants.LayoutSelectorShapeType, new AdminListLayoutSelectorViewModel
 {
     ListName = "Features",
-}));
+});
 
 foreach (var group in groups)
 {
@@ -419,7 +418,7 @@ contains `ContentItem` records, not deferred summary shapes. Their `List` proper
 | `Columns` | View-defined `AdminListColumn` instances, extended by providers and sorted by position. |
 | `Data` | Optional contextual data for column providers, e.g. the filtered content types. |
 | `Layout` | Optional forced `AdminListLayout.List` or `AdminListLayout.Grid`; otherwise resolved from the user's preference or site settings. |
-| `Headers` | Optional zone-holding shape with a zone per column for custom headers; otherwise the column title is used. |
+| `Headers` | Optional shape with a zone per column for custom headers; otherwise the column title is used. |
 | `Header` | Options editor shape whose `Summary` and `Actions` zones render above the rows. |
 | `Toolbar` | Optional toolbar shape instead of `Header`. Otherwise a generic toolbar is built from the row count, pager, `BulkActions`, `ShowSelectAll` and `ToolbarActions`. |
 | `ShowToolbar` | Set to `false` to omit the generic toolbar. |
@@ -458,7 +457,7 @@ In the `List` layout the row shape renders as a whole. The shipped rows all foll
         @* Description *@
     </div>
     <div class="col-auto d-flex justify-content-end ps-2">
-        @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
+        @await DisplayAsync(Shape.CreateAdminListActions())
     </div>
 </div>
 ```
@@ -553,7 +552,7 @@ The `Actions` and `ActionsMenu` zones of a row are rendered by the `AdminListAct
 
 In TheAdmin, dropdown actions such as **Localizations** expand inside the containing menu. Opening or closing a submenu keeps the containing menu open; selecting an action or dismissing the containing menu closes its submenus.
 
-Row templates render it with `@await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))`, which creates the shape with its properties rather than through the dynamic `New`, since it is rendered once per row. The `Grid` layout renders it in the `Actions` column, so the actions layout applies to every list layout. The alternates are `AdminListActions__{Layout}`, `AdminListActions__{ListName}` and `AdminListActions__{ListName}__{Layout}`. Themes can override these templates, including per list, but option shapes do not register additional choices.
+Row templates render it with `@await DisplayAsync(Shape.CreateAdminListActions())`, which creates the shape from the zones of the row. The `Grid` layout renders it in the `Actions` column, so the actions layout applies to every list layout. The alternates are `AdminListActions__{Layout}`, `AdminListActions__{ListName}` and `AdminListActions__{ListName}__{Layout}`. Themes can override these templates, including per list, but option shapes do not register additional choices.
 
 ### Edit page action bar
 

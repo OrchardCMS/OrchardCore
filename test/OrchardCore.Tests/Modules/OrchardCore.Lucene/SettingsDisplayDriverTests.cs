@@ -23,8 +23,6 @@ namespace OrchardCore.Tests.Modules.OrchardCore.Lucene;
 public partial class SettingsDisplayDriverTests
 {
     private readonly IServiceProvider _serviceProvider;
-    private readonly IShapeFactory _shapeFactory;
-    private readonly ShapeTable _shapeTable;
 
     public SettingsDisplayDriverTests()
     {
@@ -33,23 +31,9 @@ public partial class SettingsDisplayDriverTests
         serviceCollection.AddScripting()
             .AddLogging()
             .AddScoped<ILoggerFactory, NullLoggerFactory>()
-            .AddScoped<IThemeManager, ThemeManager>()
-            .AddScoped<IShapeFactory, DefaultShapeFactory>()
-            .AddScoped<IExtensionManager, StubExtensionManager>()
-            .AddScoped<IShapeTableManager, TestShapeTableManager>()
             .AddSingleton<IDistributedLock, LocalLock>();
 
-        _shapeTable = new ShapeTable
-        (
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)
-        );
-
-        serviceCollection.AddSingleton(_shapeTable);
-
         _serviceProvider = serviceCollection.BuildServiceProvider();
-
-        _shapeFactory = _serviceProvider.GetRequiredService<IShapeFactory>();
     }
 
     [Fact]
@@ -114,8 +98,8 @@ public partial class SettingsDisplayDriverTests
             var contentDefinition = DisplayDriverTestHelper.GetContentPartDefinition<ContentPickerField>(field => field.WithSettings(settings));
 
             // Act
-            var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync(_shapeFactory, contentDefinition, new ContentPickerFieldLuceneEditorSettingsDriver(storeMock.Object));
-            var shape = (ContentPickerFieldLuceneEditorSettings)shapeResult.Shape;
+            var shapeResult = await DisplayDriverTestHelper.GetShapeResultAsync(contentDefinition, new ContentPickerFieldLuceneEditorSettingsDriver(storeMock.Object));
+            var shape = shapeResult.Shape.GetModel<ContentPickerFieldLuceneEditorSettings>();
 
             // Assert
             Assert.Equal(settings.Index, shape.Index);

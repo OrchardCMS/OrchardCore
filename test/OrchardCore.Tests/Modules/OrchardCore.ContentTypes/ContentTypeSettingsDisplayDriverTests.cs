@@ -48,7 +48,7 @@ public class ContentTypeSettingsDisplayDriverTests
             .Callback((ContentTypeSettingsViewModel model, string _) => model.Stereotype = postedStereotype)
             .ReturnsAsync(true);
         var builder = new ContentTypeDefinitionBuilder(definition);
-        var context = new UpdateTypeEditorContext(builder, null, string.Empty, false, null, null, updater.Object);
+        var context = new UpdateTypeEditorContext(builder, null, string.Empty, false, null, updater.Object);
 
         await driver.UpdateAsync(definition, context);
 

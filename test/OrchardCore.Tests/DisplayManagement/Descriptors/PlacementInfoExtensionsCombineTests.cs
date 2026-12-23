@@ -48,6 +48,23 @@ public class PlacementInfoExtensionsCombineTests
     #region Combine - Location Overriding (Last Non-Empty Wins)
 
     [Fact]
+    public void Combine_SecondIsHidden_IsHidden()
+    {
+        var result = PlacementInfoExtensions.Combine(new PlacementInfo("Content:1"), new PlacementInfo("-"));
+
+        Assert.True(result.IsHidden());
+        Assert.Equal("-", result.Location);
+    }
+
+    [Fact]
+    public void Combine_FirstIsHiddenAndSecondHasNoLocation_IsHidden()
+    {
+        var result = PlacementInfoExtensions.Combine(new PlacementInfo("-"), new PlacementInfo(location: null, alternates: ["Custom"]));
+
+        Assert.True(result.IsHidden());
+    }
+
+    [Fact]
     public void Combine_SecondHasLocation_OverrideFirst()
     {
         // Arrange

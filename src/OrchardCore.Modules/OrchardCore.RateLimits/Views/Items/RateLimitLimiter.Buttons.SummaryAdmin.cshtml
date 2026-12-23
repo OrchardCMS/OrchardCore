@@ -1,37 +1,24 @@
-@using OrchardCore.DisplayManagement.Views
-@using OrchardCore.RateLimits.Models
-
-@model ShapeViewModel<RateLimitLimiter>
-
-@{
-    var policyId = ViewContext.RouteData.Values["policyId"];
-    var areLimiterChangesAllowed = Model.Properties.TryGetValue("AreLimiterChangesAllowed", out var canManageLimiters) && canManageLimiters as bool? == false
-        ? false
-        : true;
-    var publishedPolicyLimiterMessage = Model.Properties.TryGetValue("PublishedPolicyLimiterMessage", out var limiterMessage)
-        ? limiterMessage as string
-        : null;
-}
+@model OrchardCore.RateLimits.ViewModels.RateLimitLimiterButtonsViewModel
 
 <div class="d-flex gap-1">
-    @if (areLimiterChangesAllowed)
+    @if (Model.AreLimiterChangesAllowed)
     {
         <a asp-action="Edit"
            asp-controller="Limiter"
-           asp-route-policyId="@policyId"
-           asp-route-limiterId="@Model.Value.Id"
+           asp-route-policyId="@Model.PolicyId"
+           asp-route-limiterId="@Model.Limiter.Id"
            class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
 
         <a asp-action="Delete"
            asp-controller="Limiter"
-           asp-route-policyId="@policyId"
-           asp-route-limiterId="@Model.Value.Id"
+           asp-route-policyId="@Model.PolicyId"
+           asp-route-limiterId="@Model.Limiter.Id"
            class="btn btn-danger btn-sm"
            data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>
     }
     else
     {
-        <button type="button" class="btn btn-primary btn-sm" disabled title="@publishedPolicyLimiterMessage">@Localize(CommonLocalizationSources.Edit)</button>
-        <button type="button" class="btn btn-danger btn-sm" disabled title="@publishedPolicyLimiterMessage">@Localize(CommonLocalizationSources.Delete)</button>
+        <button type="button" class="btn btn-primary btn-sm" disabled title="@Model.PublishedPolicyLimiterMessage">@Localize(CommonLocalizationSources.Edit)</button>
+        <button type="button" class="btn btn-danger btn-sm" disabled title="@Model.PublishedPolicyLimiterMessage">@Localize(CommonLocalizationSources.Delete)</button>
     }
 </div>

@@ -19,11 +19,11 @@ public sealed class AddToDeploymentPlanContentDriver : ContentDisplayDriver
     public override Task<IDisplayResult> DisplayAsync(ContentItem model, BuildDisplayContext context)
     {
         return CombineAsync(
-                Dynamic("AddToDeploymentPlan_Modal__ActionDeploymentPlan")
+                View("AddToDeploymentPlan_Modal__ActionDeploymentPlan")
                     .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:30")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:30")
                     .RenderWhen(static (deploymentPlanService) => deploymentPlanService.DoesUserHavePermissionsAsync(), _deploymentPlanService),
-                Factory("AddToDeploymentPlan_SummaryAdmin__Button__Actions", static (ContentItem m) => new ContentItemViewModel(m), model)
+                View("AddToDeploymentPlan_SummaryAdmin__Button__Actions", new ContentItemViewModel(model))
                     .Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:30")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:30")
                     .RenderWhen(static (deploymentPlanService) => deploymentPlanService.DoesUserHavePermissionsAsync(), _deploymentPlanService)

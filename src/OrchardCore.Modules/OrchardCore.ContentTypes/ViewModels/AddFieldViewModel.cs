@@ -44,5 +44,5 @@ public class AddFieldViewModel
     /// Gets or sets the editor of the new field, built by the display drivers of <see cref="AddFieldViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

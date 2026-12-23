@@ -76,7 +76,7 @@
 
         @if (!string.IsNullOrEmpty(taxonomySettings.Hint))
         {
-            @await DisplayAsync(await New.Hint_Admin(Hint: taxonomySettings.Hint))
+            @await DisplayAsync(new Shape("Hint_Admin", taxonomySettings.Hint))
         }
     </div>
 </div>

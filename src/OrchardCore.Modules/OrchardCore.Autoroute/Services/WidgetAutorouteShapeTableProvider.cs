@@ -1,6 +1,6 @@
 using OrchardCore.Autoroute.Models;
 using OrchardCore.ContentManagement;
-using OrchardCore.DisplayManagement;
+using OrchardCore.ContentManagement.Display;
 using OrchardCore.DisplayManagement.Descriptors;
 
 namespace OrchardCore.Autoroute.Services;
@@ -10,21 +10,13 @@ public sealed class WidgetAutorouteShapeTableProvider : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Widget")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var shape = displaying.Shape;
-                var contentItem = shape.GetProperty<ContentItem>("ContentItem");
+                var shape = context.Shape;
 
-                if (contentItem is not null && contentItem.TryGet<AutoroutePart>(out var autoroutePart))
+                if (shape.GetContentItem()?.TryGet<AutoroutePart>(out var autoroutePart) == true)
                 {
-                    var displayType = displaying.Shape.Metadata.DisplayType;
-
-                    // Get cached alternates and add them efficiently
-                    var cachedAlternates = WidgetAutorouteAlternatesFactory.GetAlternates(
-                        autoroutePart.Path,
-                        displayType);
-
-                    displaying.Shape.Metadata.Alternates.AddRange(cachedAlternates);
+                    shape.AddAlternates(WidgetAutorouteAlternatesFactory.GetAlternates(autoroutePart.Path, shape.DisplayType));
                 }
             });
 

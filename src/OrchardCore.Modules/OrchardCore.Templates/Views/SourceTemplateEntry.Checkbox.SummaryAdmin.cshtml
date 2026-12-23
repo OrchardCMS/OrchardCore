@@ -1,8 +1,7 @@
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<SourceTemplateEntry>
+@model SourceTemplateEntry
 
 <div class="form-check">
-    <input type="checkbox" class="form-check-input" value="@Model.Value.Template.Name" name="itemIds" id="itemIds-@Model.Value.Template.Name">
-    <label class="form-check-label" for="itemIds-@Model.Value.Template.Name">&nbsp;</label>
+    <input type="checkbox" class="form-check-input" value="@Model.Template.Name" name="itemIds" id="itemIds-@Model.Template.Name">
+    <label class="form-check-label" for="itemIds-@Model.Template.Name">&nbsp;</label>
 </div>

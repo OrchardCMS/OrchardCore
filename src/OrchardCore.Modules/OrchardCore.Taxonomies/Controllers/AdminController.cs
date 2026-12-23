@@ -13,9 +13,9 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Modules;
 using OrchardCore.Taxonomies.Models;
+using OrchardCore.Taxonomies.ViewModels;
 using YesSql;
 
 namespace OrchardCore.Taxonomies.Controllers;
@@ -30,7 +30,6 @@ public sealed class AdminController : Controller
     private readonly ISession _session;
     private readonly INotifier _notifier;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IEnumerable<IContentHandler> _contentHandlers;
     private readonly IEnumerable<IContentHandler> _reversedContentHandlers;
     private readonly ILogger _logger;
@@ -46,7 +45,6 @@ public sealed class AdminController : Controller
         INotifier notifier,
         IHtmlLocalizer<AdminController> localizer,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeFactory shapeFactory,
         IEnumerable<IContentHandler> contentHandlers,
         ILogger<AdminController> logger)
     {
@@ -57,7 +55,6 @@ public sealed class AdminController : Controller
         _session = session;
         _notifier = notifier;
         _updateModelAccessor = updateModelAccessor;
-        _shapeFactory = shapeFactory;
         _contentHandlers = contentHandlers;
         _reversedContentHandlers = contentHandlers.Reverse();
         _logger = logger;
@@ -90,9 +87,7 @@ public sealed class AdminController : Controller
 
         var taxonomy = await _contentManager.GetAsync(taxonomyContentItemId, VersionOptions.Latest);
 
-        await PrepareTermEditorAsync(model, taxonomy, taxonomy?.HasDraft() == true, taxonomyContentItemId, taxonomyItemId);
-
-        return View(model);
+        return View(CreateEditViewModel(contentItem, model, taxonomy, taxonomy?.HasDraft() == true, taxonomyContentItemId, taxonomyItemId));
     }
 
     [HttpPost]
@@ -143,9 +138,7 @@ public sealed class AdminController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PrepareTermEditorAsync(model, taxonomy, isTaxonomyDraft, taxonomyContentItemId, taxonomyItemId);
-
-            return View(model);
+            return View(CreateEditViewModel(contentItem, model, taxonomy, isTaxonomyDraft, taxonomyContentItemId, taxonomyItemId));
         }
 
         await _reversedContentHandlers.InvokeAsync((handler, context) => handler.CreatedAsync(context), createContentContext, _logger);
@@ -226,9 +219,7 @@ public sealed class AdminController : Controller
 
         var model = await _contentItemDisplayManager.BuildEditorAsync(contentItem, _updateModelAccessor.ModelUpdater, false);
 
-        await PrepareTermEditorAsync(model, taxonomy, taxonomy.HasDraft(), taxonomyContentItemId, taxonomyItemId);
-
-        return View(model);
+        return View(CreateEditViewModel(contentItem, model, taxonomy, taxonomy.HasDraft(), taxonomyContentItemId, taxonomyItemId));
     }
 
     [HttpPost]
@@ -294,9 +285,7 @@ public sealed class AdminController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PrepareTermEditorAsync(model, taxonomy, isTaxonomyDraft, taxonomyContentItemId, taxonomyItemId);
-
-            return View(model);
+            return View(CreateEditViewModel(contentItem, model, taxonomy, isTaxonomyDraft, taxonomyContentItemId, taxonomyItemId));
         }
 
         await _reversedContentHandlers.InvokeAsync((handler, context) => handler.UpdatedAsync(context), updateContentContext, _logger);
@@ -373,24 +362,32 @@ public sealed class AdminController : Controller
         return RedirectToAction(nameof(Edit), "Admin", new { area = "OrchardCore.Contents", contentItemId = taxonomyContentItemId });
     }
 
-    private async Task PrepareTermEditorAsync(IShape model, ContentItem taxonomy, bool isTaxonomyDraft, string taxonomyContentItemId, string taxonomyItemId)
+    private static TermEditViewModel CreateEditViewModel(
+        ContentItem contentItem,
+        Shape editor,
+        ContentItem taxonomy,
+        bool isTaxonomyDraft,
+        string taxonomyContentItemId,
+        string taxonomyItemId)
     {
-        model.Properties["TaxonomyContentItemId"] = taxonomyContentItemId;
-        model.Properties["TaxonomyItemId"] = taxonomyItemId;
-        model.Properties["TaxonomyDisplayText"] = taxonomy?.DisplayText;
-        model.Properties["IsTaxonomyDraft"] = isTaxonomyDraft;
-
         // A term is not a content item of its own: it is saved in the content of its taxonomy, which is published
         // from the editor of the taxonomy. So the actions of a content item, like Publish, Unpublish or Delete, are
         // replaced by a single action saving the term.
-        model.Properties.Remove("Actions");
-
-        var actions = await _shapeFactory.CreateAsync("TermEditorActions", Arguments.From(new
+        editor.RemoveZone("Actions");
+        editor.GetOrAddZone("Actions").Add(new Shape("TermEditorActions", new TermEditorActionsViewModel
         {
             TaxonomyContentItemId = taxonomyContentItemId,
-        }));
+        }), "10");
 
-        await ((IZoneHolding)model).Zones["Actions"].AddAsync(actions, "10");
+        return new TermEditViewModel
+        {
+            ContentItem = contentItem,
+            Editor = editor,
+            TaxonomyContentItemId = taxonomyContentItemId,
+            TaxonomyItemId = taxonomyItemId,
+            TaxonomyDisplayText = taxonomy?.DisplayText,
+            IsTaxonomyDraft = isTaxonomyDraft,
+        };
     }
 
     private static JsonObject FindTaxonomyItem(JsonObject contentItem, string taxonomyItemId)

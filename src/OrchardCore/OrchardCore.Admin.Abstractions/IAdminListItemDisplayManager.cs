@@ -16,5 +16,5 @@ public interface IAdminListItemDisplayManager<TModel>
     /// <param name="model">The row model.</param>
     /// <param name="updater">The current update model.</param>
     /// <param name="displayType">The selected display type.</param>
-    Task<IShape> BuildDisplayAsync(TModel model, IUpdateModel updater, string displayType);
+    Task<Shape> BuildDisplayAsync(TModel model, IUpdateModel updater, string displayType);
 }

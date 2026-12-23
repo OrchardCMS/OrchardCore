@@ -13,7 +13,7 @@
 
 @if (Model.ExpiredCount > 0 || Model.ExpiringCount > 0)
 {
-    @await DisplayAsync(await New.SecretsExpirationWarning(ExpiredCount: Model.ExpiredCount, ExpiringCount: Model.ExpiringCount, ShowReviewLink: false))
+    @await DisplayAsync(new Shape("SecretsExpirationWarning", new SecretsExpirationWarningViewModel { ExpiredCount = Model.ExpiredCount, ExpiringCount = Model.ExpiringCount }))
 }
 
 @* The form is necessary to generate an antiforgery token for the delete and bulk actions. *@

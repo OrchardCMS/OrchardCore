@@ -4,7 +4,8 @@ using BenchmarkDotNet.Attributes;
 using Microsoft.AspNetCore.Html;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
+using OrchardCore.DisplayManagement.ViewModels;
+using OrchardCore.Search.ViewModels;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Title.ViewModels;
 
@@ -12,7 +13,7 @@ namespace OrchardCore.Benchmarks;
 
 /// <summary>
 /// Renders one shape through each template engine inside a real tenant (the Blog recipe), with
-/// <see cref="IShapeHtmlRenderer"/>, so that the measures include what a page pays per shape for the engine
+/// <see cref="IShapeRenderer"/>, so that the measures include what a page pays per shape for the engine
 /// itself: the MVC partial view machinery for Razor, the Fluid template execution for Liquid, and only the
 /// shape pipeline for a code binding.
 /// </summary>
@@ -39,17 +40,15 @@ public class ShapeTemplateEngineBenchmark
     [GlobalCleanup]
     public void Cleanup() => _context?.Dispose();
 
-    private Task RenderAsync(Func<IShapeFactory, ValueTask<IShape>> createShape)
+    private Task RenderAsync(Func<Shape> createShape)
     {
         return _context.UsingTenantScopeAsync(async scope =>
         {
-            var shapeFactory = scope.ServiceProvider.GetRequiredService<IShapeFactory>();
-            var renderer = scope.ServiceProvider.GetRequiredService<IShapeHtmlRenderer>();
+            var renderer = scope.ServiceProvider.GetRequiredService<IShapeRenderer>();
 
             for (var i = 0; i < OperationsPerInvoke; i++)
             {
-                var shape = await createShape(shapeFactory);
-                var html = await renderer.RenderAsync(shape);
+                var html = await renderer.RenderToStringAsync(createShape());
 
                 if (html.Length == 0)
                 {
@@ -59,22 +58,22 @@ public class ShapeTemplateEngineBenchmark
         });
     }
 
-    // Pre-rendered content is returned by the display helper before the pipeline runs: this measures the harness alone,
-    // i.e. what IShapeHtmlRenderer and the tenant scope cost around each shape.
-    private static ValueTask<IShape> CreatePreRenderedShape(IShapeFactory factory)
-        => ValueTask.FromResult((IShape)PositionWrapper.TryWrap(new HtmlString("<p>Hello</p>"), string.Empty));
+    // Pre-rendered content is returned by the renderer before the pipeline runs: this measures the harness alone,
+    // i.e. what the renderer and the tenant scope cost around each shape.
+    private static Shape CreatePreRenderedShape()
+        => Shape.FromHtml(new HtmlString("<p>Hello</p>"));
 
     // 'DateTime' is a [Shape] method of OrchardCore.DisplayManagement: the pipeline without any template engine.
-    private static ValueTask<IShape> CreateCodeShape(IShapeFactory factory)
-        => factory.CreateAsync("DateTime", Arguments.From(new { Utc = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc) }));
+    private static Shape CreateCodeShape()
+        => new("DateTime", new DateTimeViewModel { Utc = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc) });
 
     // 'TitlePart.cshtml' of OrchardCore.Title: '<h1>@Model.Title</h1>', the smallest Razor template.
-    private static ValueTask<IShape> CreateRazorShape(IShapeFactory factory)
-        => factory.CreateAsync<TitlePartViewModel>("TitlePart", static m => m.Title = "Hello");
+    private static Shape CreateRazorShape()
+        => new("TitlePart", new TitlePartViewModel { Title = "Hello" });
 
-    // 'Search-Form.liquid' of TheBlogTheme: a form reading three properties of the shape.
-    private static ValueTask<IShape> CreateLiquidShape(IShapeFactory factory)
-        => factory.CreateAsync("Search__Form", Arguments.From(new { Index = "Search", Terms = "hello" }));
+    // 'Search-Form.liquid' of TheBlogTheme: a form reading three properties of the model.
+    private static Shape CreateLiquidShape()
+        => new("Search__Form", new SearchFormViewModel { Index = "Search", Terms = "hello" });
 
     [Benchmark(Baseline = true, OperationsPerInvoke = OperationsPerInvoke, Description = "Harness only (pre-rendered content)")]
     public Task PreRendered() => RenderAsync(CreatePreRenderedShape);

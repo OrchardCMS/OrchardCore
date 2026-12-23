@@ -13,7 +13,7 @@
     var htmlFieldPrefix = ViewContext.ViewData.TemplateInfo.HtmlFieldPrefix;
     var contentTypesStringified = string.Join(";", Model.ContainedContentTypeDefinitions.Select(x => x.Name));
     var parentContentType = Model.BagPart.ContentItem.ContentType;
-    string partName = ((dynamic)Model).Metadata.Name;
+    string partName = Shape.Name;
     var totalItems = Model.ContainedContentTypeDefinitions.Count();
     // Unique ID for this instance's button
     var buttonId = Html.Id("openContentTypePicker");
@@ -30,26 +30,27 @@
         }
         @foreach (var widget in Model.AccessibleWidgets)
         {
-            dynamic contentCard = await New.ContentCard(
-                CollectionShape: Model,
-                CollectionShapeType: nameof(BagPart),
-                ContentItem: widget.ContentItem,
-                BuildEditor: widget.Editable,
-                ParentContentType: parentContentType,
-                CollectionPartName: partName,
-                TargetId: widgetTemplatePlaceholderId,
-                Inline: false,
-                CanMove: widget.Editable,
-                CanDelete: widget.Deletable,
-                HtmlFieldPrefix: htmlFieldPrefix,
-                PrefixValue: htmlFieldPrefix + '-' + (index++).ToString(),
-                PrefixesId: Html.IdFor(x => x.Prefixes),
-                PrefixesName: Html.NameFor(x => x.Prefixes),
-                ContentTypesId: Html.IdFor(x => x.ContentTypes),
-                ContentTypesName: Html.NameFor(x => x.ContentTypes),
-                ContentItemsId: Html.IdFor(x => x.ContentItems),
-                ContentItemsName: Html.NameFor(x => x.ContentItems)
-            );
+            var contentCard = new Shape("ContentCard", new ContentCardViewModel
+            {
+                Updater = Model.Updater,
+                CollectionShapeType = nameof(BagPart),
+                ContentItem = widget.ContentItem,
+                BuildEditor = widget.Editable,
+                ParentContentType = parentContentType,
+                CollectionPartName = partName,
+                TargetId = widgetTemplatePlaceholderId,
+                Inline = false,
+                CanMove = widget.Editable,
+                CanDelete = widget.Deletable,
+                HtmlFieldPrefix = htmlFieldPrefix,
+                PrefixValue = htmlFieldPrefix + '-' + (index++).ToString(),
+                PrefixesId = Html.IdFor(x => x.Prefixes),
+                PrefixesName = Html.NameFor(x => x.Prefixes),
+                ContentTypesId = Html.IdFor(x => x.ContentTypes),
+                ContentTypesName = Html.NameFor(x => x.ContentTypes),
+                ContentItemsId = Html.IdFor(x => x.ContentItems),
+                ContentItemsName = Html.NameFor(x => x.ContentItems),
+            });
             @await DisplayAsync(contentCard)
         }
     </div>
@@ -130,7 +131,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
                     </div>
                     <div class="modal-body">
-                        @await DisplayAsync(await New.ContentTypePicker())
+                        @await DisplayAsync(new Shape("ContentTypePicker"))
                     </div>
                 </div>
             </div>
@@ -146,7 +147,7 @@
     {
         Context.Items["BagPart.Edit:" + type.Name] = new object();
         var contentItem = await ContentManager.NewAsync(type.Name);
-        await DisplayAsync(await ContentItemDisplayManager.BuildEditorAsync(contentItem, Model.Updater, true, string.Empty, $"z{Guid.NewGuid():n}"));
+        await CaptureAsync(await ContentItemDisplayManager.BuildEditorAsync(contentItem, Model.Updater, true, string.Empty, $"z{Guid.NewGuid():n}"));
     }
 }
 

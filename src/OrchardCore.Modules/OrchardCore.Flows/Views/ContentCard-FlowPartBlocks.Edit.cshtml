@@ -1,3 +1,4 @@
+@model ContentCardViewModel
 @using OrchardCore.ContentManagement.Metadata.Models
 @using OrchardCore.ContentManagement.Metadata.Settings
 @using OrchardCore.Localization
@@ -8,14 +9,14 @@
 @inject OrchardCore.ContentManagement.Metadata.IContentDefinitionManager ContentDefinitionManager
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     var contentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(contentItem.ContentType);
     var contentTypeDisplayText = contentTypeDefinition.DisplayName;
     var contentItemDisplayText = contentItem.ContentItem.DisplayText;
     var widgetContentTypes = (IEnumerable<ContentTypeDefinition>)Model.ContainedContentTypes;
 
-    var parentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync((string)Model.ParentContentType);
-    var collectionDefinition = parentTypeDefinition?.Parts?.FirstOrDefault(x => x.Name == (string)Model.CollectionPartName);
+    var parentTypeDefinition = await ContentDefinitionManager.GetTypeDefinitionAsync(Model.ParentContentType);
+    var collectionDefinition = parentTypeDefinition?.Parts?.FirstOrDefault(x => x.Name == Model.CollectionPartName);
     var flowPartSettings = collectionDefinition?.GetSettings<FlowPartSettings>();
 
     var collapsed = !Model.Inline && flowPartSettings?.CollapseContainedItems == true;
@@ -25,13 +26,13 @@
         collapsed = false;
     }
 
-    var insertButtonId = "insertWidget_" + ((string)Model.PrefixValue).Replace("-", "_");
+    var insertButtonId = "insertWidget_" + (Model.PrefixValue).Replace("-", "_");
 }
 
 <div class="widget widget-editor card my-1@(collapsed ? " collapsed" : string.Empty)" data-content-type="@Model.ContentItem.ContentType" data-card-template="FlowPartBlocks">
 
     <div class="widget-editor-header card-header text-muted py-1 ps-2 pe-1">
-        @if (Model.CanMove != false)
+        @if (Model.CanMove)
         {
             <div class="widget-editor-handle"><i class="fa-solid fa-up-down-left-right" aria-hidden="true"></i></div>
         }
@@ -40,7 +41,7 @@
         <span data-content-type-display-text="@contentTypeDisplayText" class="widget-editor-header-text">@T["{0} {1}", contentItemDisplayText, contentTypeDisplayText]</span>
         <div class="btn-widget-metadata border border-info w-100">
             <div class="btn-group">
-                @if (Model.Footer != null)
+                @if (Model.Footer is not null)
                 {
                     @await DisplayAsync(Model.Footer)
                 }
@@ -82,7 +83,7 @@
             </div>
         </div>
         <div class="btn-group btn-group-sm float-end" role="group">
-            @if (Model.CanDelete != false)
+            @if (Model.CanDelete)
             {
                 <button type="button" class="btn btn-danger widget-delete" data-title="@Localize(CommonLocalizationSources.Delete)" data-message="@T["Are you sure you want to remove this item?"]"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
             }
@@ -90,7 +91,7 @@
     </div>
     <div class="widget-editor-body card-body">
         <div class="w-100">
-            @if (Model.ContentEditor != null)
+            @if (Model.ContentEditor is not null)
             {
                 @await DisplayAsync(Model.ContentEditor)
             }

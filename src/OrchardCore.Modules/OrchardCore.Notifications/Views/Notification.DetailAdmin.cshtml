@@ -1,31 +1,23 @@
-@{
-    Notification notification = Model.Notification;
-
-    if (notification == null)
-    {
-        return;
-    }
-}
-
+@model NotificationViewModel
 @* The drivers place the summary and body in the Content zone, the received date and the type in the Meta zone, and the
    buttons in the Actions zone. A module can add its own fields, badges and buttons to these zones, for a notification type. *@
 <div class="card notification-detail">
     <div class="card-body">
-        @if (Model.Meta != null)
+        @if (HasZone("Meta"))
         {
             <div class="d-flex flex-wrap align-items-center gap-1 mb-3">
-                @await DisplayAsync(Model.Meta)
+                @await DisplayZoneAsync("Meta")
             </div>
         }
-        @if (Model.Content != null)
+        @if (HasZone("Content"))
         {
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         }
     </div>
-    @if (Model.Actions != null)
+    @if (HasZone("Actions"))
     {
         <div class="card-footer d-flex flex-wrap gap-2">
-            @await DisplayAsync(Model.Actions)
+            @await DisplayZoneAsync("Actions")
         </div>
     }
 </div>

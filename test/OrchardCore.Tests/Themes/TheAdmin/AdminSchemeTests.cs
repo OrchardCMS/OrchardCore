@@ -6,9 +6,7 @@ using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Environment.Extensions.Features;
 using OrchardCore.Environment.Shell;
@@ -640,8 +638,8 @@ public sealed class AdminSchemeTests
         var extension = new Mock<IExtensionInfo>();
         extension.SetupGet(x => x.Id).Returns(themeId);
 
-        var row = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
-        var context = new BuildDisplayContext(row, OrchardCoreConstants.DisplayType.SummaryAdmin, "", CreateShapeFactory(), null, null);
+        var row = new Shape("ThemeEntry");
+        var context = new BuildDisplayContext(row, OrchardCoreConstants.DisplayType.SummaryAdmin, "", null, null);
 
         var result = driver.Display(new ThemeEntry(extension.Object), context);
 
@@ -650,7 +648,7 @@ public sealed class AdminSchemeTests
             await result.ApplyAsync(context);
         }
 
-        Assert.Equal(rendered, row.Zones.IsNotEmpty("FooterEnd"));
+        Assert.Equal(rendered, row.HasZone("FooterEnd"));
     }
 
     private static readonly string[] s_defaultIds = AdminSchemesRecipe.SchemeIds;
@@ -716,21 +714,6 @@ public sealed class AdminSchemeTests
             .Returns((string name, object[] arguments) => new LocalizedString(name, string.Format(CultureInfo.InvariantCulture, name, arguments)));
 
         return localizer.Object;
-    }
-
-    private static IShapeFactory CreateShapeFactory()
-    {
-        // Calls the default implementation of the generic overloads, which call the setup below.
-        var shapeFactory = new Mock<IShapeFactory> { CallBase = true };
-        shapeFactory
-            .Setup(x => x.CreateAsync(
-                It.IsAny<string>(),
-                It.IsAny<Func<ValueTask<IShape>>>(),
-                It.IsAny<Action<ShapeCreatingContext>>(),
-                It.IsAny<Action<ShapeCreatedContext>>()))
-            .Returns((string shapeType, Func<ValueTask<IShape>> factory, Action<ShapeCreatingContext> creating, Action<ShapeCreatedContext> created) => factory());
-
-        return shapeFactory.Object;
     }
 
     private static AdminScheme Scheme(string id, string name, int position = 10)

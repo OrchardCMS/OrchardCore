@@ -21,9 +21,9 @@ internal sealed class SecretEditDisplayDriver : DisplayDriver<SecretEditViewMode
         };
 
         return Combine(
-            Initialize<SecretEditViewModel>("SecretEditGeneral_Edit", m => Populate(model, m))
+            View("SecretEditGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
-            Initialize<SecretEditViewModel>("SecretEditValue_Edit", m => Populate(model, m))
+            View("SecretEditValue_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(valueCardName, "20")));
     }
 
@@ -50,28 +50,5 @@ internal sealed class SecretEditDisplayDriver : DisplayDriver<SecretEditViewMode
     protected override void BuildPrefix(SecretEditViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(SecretEditViewModel source, SecretEditViewModel model)
-    {
-        model.IsNew = source.IsNew;
-        model.Name = source.Name;
-        model.Store = source.Store;
-        model.Description = source.Description;
-        model.ExpiresUtc = source.ExpiresUtc;
-        model.SecretType = source.SecretType;
-        model.SecretTypeDisplayName = source.SecretTypeDisplayName;
-        model.AvailableStores = source.AvailableStores;
-        model.TextValue = source.TextValue;
-        model.RsaPublicKey = source.RsaPublicKey;
-        model.RsaPrivateKey = source.RsaPrivateKey;
-        model.RsaKeySize = source.RsaKeySize;
-        model.X509Source = source.X509Source;
-        model.X509StoreLocation = source.X509StoreLocation;
-        model.X509StoreName = source.X509StoreName;
-        model.X509Thumbprint = source.X509Thumbprint;
-        model.X509CertificatePem = source.X509CertificatePem;
-        model.X509PrivateKeyPem = source.X509PrivateKeyPem;
-        model.X509HasPrivateKey = source.X509HasPrivateKey;
     }
 }

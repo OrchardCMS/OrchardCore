@@ -457,7 +457,7 @@ msgctxt "OrchardCore.Tenants.Views.Admin.Index"
 msgid "selected"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/FeatureProfileEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Views.FeatureProfileEntry.Checkbox.SummaryAdmin"
@@ -830,7 +830,7 @@ msgctxt "OrchardCore.Tenants.Views.ShellSettingsEntry.Category.SummaryAdmin"
 msgid "Category"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/ShellSettingsEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Tenants.Views.ShellSettingsEntry.Checkbox.SummaryAdmin"

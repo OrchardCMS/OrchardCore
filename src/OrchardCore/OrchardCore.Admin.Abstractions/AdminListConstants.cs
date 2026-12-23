@@ -1,7 +1,9 @@
-﻿namespace OrchardCore.Admin;
+using OrchardCore.DisplayManagement;
+
+namespace OrchardCore.Admin;
 
 /// <summary>
-/// Well-known admin list shape and property names.
+/// Well-known admin list shape and argument names.
 /// </summary>
 public static class AdminListConstants
 {
@@ -36,13 +38,7 @@ public static class AdminListConstants
     public const string LayoutSelectorShapeType = "AdminListLayoutSelector";
 
     /// <summary>
-    /// The name of the property every part of a list carries, so a template can be overridden for one list.
+    /// The name of the argument that contains the name of the list a row belongs to, see <see cref="Shape.Arguments"/>.
     /// </summary>
-    public const string ListNameProperty = "ListName";
-
-    /// <summary>
-    /// The name of the property every part of a list carries with the layout rendering it, so a template can
-    /// be overridden for one layout, e.g. a toolbar that only applies to <see cref="AdminListLayout.Grid"/>.
-    /// </summary>
-    public const string ListLayoutProperty = "ListLayout";
+    public const string ListNameArgument = "ListName";
 }

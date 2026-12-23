@@ -1,8 +1,8 @@
-@model ShapeViewModel<DataPipelineEntry>
+@model DataPipelineEntry
 
 @{
-    var pipeline = Model.Value.Pipeline;
+    var pipeline = Model.Pipeline;
 }
 
 
-<a asp-controller="Admin" asp-action="Edit" asp-route-pipelineId="@pipeline.PipelineId" class="btn btn-primary btn-sm">@(Model.Value.CanManage ? Localize(CommonLocalizationSources.Edit) : T["View"])</a>
+<a asp-controller="Admin" asp-action="Edit" asp-route-pipelineId="@pipeline.PipelineId" class="btn btn-primary btn-sm">@(Model.CanManage ? Localize(CommonLocalizationSources.Edit) : T["View"])</a>

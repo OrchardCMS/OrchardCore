@@ -9,12 +9,12 @@ namespace OrchardCore.DisplayManagement.Liquid.Tags;
 
 public class RenderSectionTag
 {
-    public static async ValueTask<Completion> WriteToAsync(IReadOnlyList<FilterArgument> argumentsList, IFluidOutput output, TextEncoder encoder, TemplateContext context)
+    public static async ValueTask<Completion> WriteToAsync(IReadOnlyList<FilterArgument> argumentsList, IFluidOutput output, TextEncoder _, TemplateContext context)
     {
         var services = ((LiquidTemplateContext)context).Services;
 
-        var layout = await services.GetRequiredService<ILayoutAccessor>().GetLayoutAsync();
-        var displayHelper = services.GetRequiredService<IDisplayHelper>();
+        var layout = services.GetRequiredService<ILayoutAccessor>().Layout;
+        var shapeRenderer = services.GetRequiredService<IShapeRenderer>();
 
         var arguments = new NamedExpressionList(argumentsList);
 
@@ -24,20 +24,12 @@ public class RenderSectionTag
         var requiredExpression = arguments["required", 1];
         var required = requiredExpression != null && (await requiredExpression.EvaluateAsync(context)).ToBooleanValue(context);
 
-        var zone = layout.Zones[name];
-
-        if (zone.IsNullOrEmpty())
+        if (required && !layout.HasZone(name))
         {
-            if (required)
-            {
-                throw new InvalidOperationException("Zone not found while invoking 'render_section': " + name);
-            }
-
-            return Completion.Normal;
+            throw new InvalidOperationException("Zone not found while invoking 'render_section': " + name);
         }
 
-        var htmlContent = await displayHelper.ShapeExecuteAsync(zone);
-        output.Write(htmlContent, (HtmlEncoder)encoder);
+        await shapeRenderer.RenderAsync(layout.GetZone(name), output.AsTextWriter());
 
         return Completion.Normal;
     }

@@ -1,9 +1,8 @@
 using System.Globalization;
-using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Localization;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using OrchardCore.DisplayManagement.Descriptors;
+using OrchardCore.DisplayManagement.ViewModels;
 using OrchardCore.Modules;
 using static OrchardCore.Localization.LocalizationMetadata;
 
@@ -31,13 +30,18 @@ public class DateTimeShapes : IShapeAttributeProvider
     }
 
     [Shape]
-    public IHtmlContent TimeSpan(DateTime? Utc, DateTime? Origin)
+    public ValueTask TimeSpan(ShapeRenderContext context)
     {
-        Utc ??= _clock.UtcNow;
-        Origin ??= _clock.UtcNow;
+        var model = context.GetModel<TimeSpanViewModel>();
+        var now = _clock.UtcNow;
 
-        var time = Origin.Value - Utc.Value;
+        context.Write(GetElapsedTime((model?.Origin ?? now) - (model?.Utc ?? now)));
 
+        return ValueTask.CompletedTask;
+    }
+
+    private LocalizedHtmlString GetElapsedTime(TimeSpan time)
+    {
         if (time.TotalYears() > 1)
         {
             return H.Plural(time.TotalYears(), "1 year ago", "{0} years ago");
@@ -114,39 +118,44 @@ public class DateTimeShapes : IShapeAttributeProvider
     }
 
     [Shape]
-    public async Task<IHtmlContent> DateTime(IHtmlHelper Html, DateTime? Utc, string Format)
+    public async ValueTask DateTime(ShapeRenderContext context)
     {
-        Utc ??= _clock.UtcNow;
-        var zonedTime = await _localClock.ConvertToLocalAsync(Utc.Value);
-        Format ??= S["dddd, MMMM d, yyyy h:mm:ss tt"].Value;
+        var model = context.GetModel<DateTimeViewModel>();
+        var zonedTime = await _localClock.ConvertToLocalAsync(model?.Utc ?? _clock.UtcNow);
+        var format = model?.Format ?? S["dddd, MMMM d, yyyy h:mm:ss tt"].Value;
 
-        return Html.Raw(Html.Encode(zonedTime.ToString(Format, CultureInfo.CurrentUICulture)));
+        context.Write(zonedTime.ToString(format, CultureInfo.CurrentUICulture));
     }
 
     [Shape]
-    public IHtmlContent Duration(TimeSpan? timeSpan)
+    public ValueTask Duration(ShapeRenderContext context)
     {
-        if (timeSpan == null)
+        if (context.GetModel<DurationViewModel>()?.TimeSpan is { } timeSpan)
         {
-            return HtmlString.Empty;
+            context.Write(GetDuration(timeSpan));
         }
 
-        if (timeSpan.Value.Days > 0)
+        return ValueTask.CompletedTask;
+    }
+
+    private LocalizedHtmlString GetDuration(TimeSpan timeSpan)
+    {
+        if (timeSpan.Days > 0)
         {
-            return GetDurationInDays(timeSpan.Value);
+            return GetDurationInDays(timeSpan);
         }
 
-        if (timeSpan.Value.Hours > 0)
+        if (timeSpan.Hours > 0)
         {
-            return GetDurationInHours(timeSpan.Value);
+            return GetDurationInHours(timeSpan);
         }
 
-        if (timeSpan.Value.Minutes > 0)
+        if (timeSpan.Minutes > 0)
         {
-            return GetDurationInMinutes(timeSpan.Value);
+            return GetDurationInMinutes(timeSpan);
         }
 
-        var seconds = timeSpan.Value.Seconds;
+        var seconds = timeSpan.Seconds;
 
         if (seconds > 0)
         {

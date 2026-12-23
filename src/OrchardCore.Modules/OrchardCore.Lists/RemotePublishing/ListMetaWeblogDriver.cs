@@ -1,5 +1,6 @@
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
+using OrchardCore.ContentManagement.Display.ViewModels;
 using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Lists.Models;
 using OrchardCore.Modules;
@@ -11,9 +12,6 @@ public sealed class ListMetaWeblogDriver : ContentPartDisplayDriver<ListPart>
 {
     public override IDisplayResult Display(ListPart listPart, BuildPartDisplayContext context)
     {
-        return Dynamic("ListPart_RemotePublishing", static (shape, listPart) =>
-        {
-            shape.ContentItem = listPart.ContentItem;
-        }, listPart).Location("Content");
+        return View("ListPart_RemotePublishing", new ContentItemViewModel(listPart.ContentItem)).Location("Content");
     }
 }

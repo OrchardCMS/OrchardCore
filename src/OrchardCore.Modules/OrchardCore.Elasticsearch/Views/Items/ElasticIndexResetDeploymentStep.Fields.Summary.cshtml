@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Elasticsearch.Core.Deployment
 
-@model ShapeViewModel<ElasticsearchIndexResetDeploymentStep>
+@model ElasticsearchIndexResetDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indices = Model.Value.Indices;
+    var includeAll = Model.IncludeAll;
+    var indices = Model.Indices;
 }
 
 <h5>@T["Reset Elasticsearch indices"]</h5>

@@ -4,22 +4,13 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewEngines;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Razor;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.DisplayManagement.Zones;
+using OrchardCore.Tests.Stubs;
 
 namespace OrchardCore.Tests.DisplayManagement;
 
 public class ErrorRenderingTests
 {
-    [Fact]
-    public async Task AddAsync_PositionWrapper_ThrowsNotSupportedException()
-    {
-        var wrapper = (IShape)PositionWrapper.TryWrap(new HtmlString("Rendered zone"), "");
-
-        await Assert.ThrowsAsync<NotSupportedException>(async () => await wrapper.AddAsync(new Shape(), ""));
-    }
-
     [Theory]
     [InlineData("Content")]
     [InlineData("LaterZone")]
@@ -27,24 +18,41 @@ public class ErrorRenderingTests
     [InlineData("AfterLayout")]
     public async Task ExecuteAsync_RenderingFails_ResetsLayoutForRetry(string failurePoint)
     {
-        var displayHelper = new TestDisplayHelper
-        {
-            FailLayout = failurePoint == "Layout",
-            FailAfterLayout = failurePoint == "AfterLayout",
-        };
+        var renderingFailure = new InvalidOperationException("Layout rendering failed.");
+        var failed = false;
+
+        using var renderer = new TestShapeRenderer()
+            .AddTemplate("Zone", context => context.RenderItemsAsync())
+            .AddTemplate("Fail", _ => throw renderingFailure)
+            .AddTemplate("Layout", async context =>
+            {
+                FailOnce("Layout");
+
+                foreach (var zone in context.Shape.Zones)
+                {
+                    await context.RenderAsync(zone);
+                }
+
+                FailOnce("AfterLayout");
+            });
+
         await using var services = new ServiceCollection()
-            .AddSingleton<IDisplayHelper>(displayHelper)
+            .AddSingleton<IShapeRenderer>(renderer.Renderer)
             .AddScoped<ViewContextAccessor>()
+            .AddLogging()
+            .AddMvcCore()
+            .AddViews()
+            .Services
             .BuildServiceProvider();
         await using var scope = services.CreateAsyncScope();
         var context = new DefaultHttpContext { RequestServices = scope.ServiceProvider };
-        var layout = new ZoneHolding(() => ValueTask.FromResult<IShape>(new Shape()));
-        layout.Metadata.Type = "Layout";
+        var layout = new Shape("Layout");
         context.Features.Set(new RazorViewFeature { ThemeLayout = layout });
-        await layout.Zones["Footer"].AddAsync(new HtmlString("widget"));
+        layout.GetOrAddZone("Footer").Add(new HtmlString("widget"));
+
         if (failurePoint is "Content" or "LaterZone")
         {
-            await layout.Zones[failurePoint].AddAsync(new Shape { Metadata = { Type = "Fail" } });
+            layout.GetOrAddZone(failurePoint).Add(new Shape("Fail"));
         }
 
         using var writer = new StringWriter();
@@ -60,92 +68,27 @@ public class ErrorRenderingTests
             HtmlEncoder = HtmlEncoder.Default,
         };
 
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(page.ExecuteAsync);
-
-        Assert.Same(displayHelper.RenderingFailure, exception);
+        Assert.Same(renderingFailure, await Assert.ThrowsAsync<InvalidOperationException>(page.ExecuteAsync));
         Assert.Same(layout, page.ThemeLayout);
-        Assert.Same(layout, context.Features.Get<RazorViewFeature>().ThemeLayout);
-        Assert.Null(layout.Metadata.ChildContent);
-        Assert.False(layout.Zones.IsNotEmpty("Content"));
-        Assert.False(layout.Zones.IsNotEmpty("Footer"));
-        Assert.False(layout.Zones.IsNotEmpty("LaterZone"));
-        Assert.Equal(string.Empty, writer.ToString());
+        Assert.Empty(layout.Zones);
 
-        await layout.Zones["Footer"].AddAsync(new HtmlString("widget"));
+        // The error page is written after the output of the failed page is discarded.
+        writer.GetStringBuilder().Clear();
+        layout.GetOrAddZone("Footer").Add(new HtmlString("widget"));
         page.BodyContent = new HtmlString("Error body");
         await page.ExecuteAsync();
 
-        var response = writer.ToString();
-        Assert.Contains("Error body", response);
-        Assert.DoesNotContain("Original body", response);
-        Assert.Equal(2, response.Split("widget", StringSplitOptions.None).Length);
-        Assert.NotNull(layout.Metadata.ChildContent);
-        Assert.True(layout.Zones.IsNotEmpty("Content"));
-        Assert.True(layout.Zones.IsNotEmpty("Footer"));
-    }
+        // The zones are written in the order they were created.
+        Assert.Equal("widgetError body", writer.ToString());
 
-    private sealed class TestDisplayHelper : IDisplayHelper
-    {
-        public InvalidOperationException RenderingFailure { get; } = new("Layout rendering failed.");
-
-        public bool FailLayout { get; set; }
-        public bool FailAfterLayout { get; set; }
-
-        public async Task<IHtmlContent> ShapeExecuteAsync(IShape shape)
+        void FailOnce(string point)
         {
-            if (shape.Metadata.Type == "Fail")
+            if (!failed && failurePoint == point)
             {
-                throw RenderingFailure;
-            }
+                failed = true;
 
-            if (shape is IHtmlContent rendered)
-            {
-                return rendered;
+                throw renderingFailure;
             }
-
-            if (shape is IZoneHolding && FailLayout)
-            {
-                FailLayout = false;
-                throw RenderingFailure;
-            }
-
-            if (shape.Metadata.ChildContent is not null)
-            {
-                return shape.Metadata.ChildContent;
-            }
-
-            var content = new HtmlContentBuilder();
-            if (shape is IZoneHolding)
-            {
-                foreach (var zone in shape.Properties.Values.OfType<IHtmlContent>())
-                {
-                    content.AppendHtml(zone);
-                }
-            }
-            else
-            {
-                foreach (var item in shape.Items)
-                {
-                    if (item is IHtmlContent html)
-                    {
-                        content.AppendHtml(html);
-                    }
-                    else if (item is IShape child)
-                    {
-                        content.AppendHtml(await ShapeExecuteAsync(child));
-                    }
-                }
-            }
-
-            shape.Metadata.ChildContent = content;
-
-            if (shape is IZoneHolding && FailAfterLayout)
-            {
-                FailAfterLayout = false;
-                throw RenderingFailure;
-            }
-
-            return content;
         }
     }
 }

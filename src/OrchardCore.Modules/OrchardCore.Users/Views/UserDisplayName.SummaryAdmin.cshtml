@@ -1,4 +1,5 @@
+@model OrchardCore.DisplayManagement.ViewModels.UserDisplayNameViewModel
 <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@Model.Title">
-    @await DisplayAsAsync(Model, "UserDisplayNameIcon")
-    @await DisplayAsAsync(Model, "UserDisplayNameText")
+    @await DisplayAsAsync(Shape, "UserDisplayNameIcon")
+    @await DisplayAsAsync(Shape, "UserDisplayNameText")
 </span>

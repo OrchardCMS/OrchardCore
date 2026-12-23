@@ -21,7 +21,7 @@ The theme developer has full control over how and where navigation is displayed 
 ### Pager
 
 This is a multi-purpose pagination component that renders links to specific page numbers.
-It can optionally render _First_ and _Last_ links.
+It can optionally render _First_ and _Last_ links. The model of the shape is a `PagerViewModel`.
 
 | Parameter        | Type     | Description                                                                    |
 |------------------|----------|--------------------------------------------------------------------------------|
@@ -36,25 +36,26 @@ It can optionally render _First_ and _Last_ links.
 | `GapText`        | `object` | Text of the "Gap" element, default: `S["..."]`.                                |
 | `PagerId`        | `string` | An identifier for the pager. Used to create alternate like `Pager__[PagerId]`. |
 | `ShowNext`       | `bool`   | If true, the "Next" link is always displayed.                                  |
+| `RouteValues`    | `RouteValueDictionary` | The route values of the links, in addition to the ones of the request. |
 
-Properties inherited from the `List` shape:
+Properties inherited from the `ListViewModel` of the `List` shape:
 
 | Parameter        | Type                         | Description                                               |
 |------------------|------------------------------|-----------------------------------------------------------|
 | `ItemTagName`    | `string`                     | The HTML tag used for the pages, default: `li`.           |
-| `ItemClasses`    | `List<string>`               | Classes that are assigned to the pages, default: _none_.  |
-| `ItemAttributes` | `Dictionary<string, string>` | Attributes that are assigned to the pages.                |
+| `ItemClasses`    | `IList<string>`              | Classes that are assigned to the pages, default: _none_.  |
+| `ItemAttributes` | `IDictionary<string, string>` | Attributes that are assigned to the pages.                |
 | `FirstClass`     | `string`                     | The HTML class used for the first page, default: `first`. |
 | `LastClass`      | `string`                     | The HTML tag used for last page, default: `last`.         |
 
-Properties inherited from the base Shape class:
+Properties of the shape itself:
 
 | Parameter    | Type                         | Description                                         |
 |--------------|------------------------------|-----------------------------------------------------|
 | `Id`         | `string`                     | The HTML id used for the pager, default: _none_.    |
 | `TagName`    | `string`                     | The HTML tag used for the pager, default: `ul`.     |
 | `Attributes` | `Dictionary<string, string>` | Attributes that are assigned to the main container. |
-| `Classes`    | `Dictionary<string, string>` | CSS classes to add to the main Tag element.         |
+| `Classes`    | `IList<string>`              | CSS classes to add to the main Tag element.         |
 
 The `PagerId` property is used to create templates for specific instances. For instance, assigning
 the value `MainBlog` to `PagerId` and then rendering the pager will look for a template named
@@ -69,13 +70,13 @@ A pager can be further customized by defining templates for the following shapes
 - `Pager_Last`
 - `Pager_CurrentPage`
 
-Each of these shapes are ultimately morphed into `Pager_Link`.
+Each of these shapes renders itself as a `Pager_Link` shape by default. Their model is a `PagerLinkViewModel`, whose `Pager` property is the model of the pager.
 Alternates for each of these shapes are created using the `PagerId` like `Pager_Previous__[PagerId]` which
 would in turn look for the template `Pager-MainBlog.Previous.cshtml`.
 
 ### `PagerSlim`
 
-This shape renders a pager that is comprised of two links: _Previous_ and _Next_.
+This shape renders a pager that is comprised of two links: _Previous_ and _Next_. The model of the shape is a `PagerSlimViewModel`.
 
 | Parameter       | Type                         | Description                                                                     |
 |-----------------|------------------------------|---------------------------------------------------------------------------------|
@@ -85,24 +86,24 @@ This shape renders a pager that is comprised of two links: _Previous_ and _Next_
 | `NextText`      | `object`                     | Text of the "Next" link, default: `S[">"]`.                                     |
 | `UrlParams`     | `Dictionary<string, string>` | QueryString params to pass to the pager. Parameter name and value in that order |
 
-Properties inherited from the `List` shape:
+Properties inherited from the `ListViewModel` of the `List` shape:
 
 | Parameter        | Type                         | Description                                               |
 |------------------|------------------------------|-----------------------------------------------------------|
 | `ItemTagName`    | `string`                     | The HTML tag used for the pages, default: `li`.           |
-| `ItemClasses`    | `List<string>`               | Classes that are assigned to the pages, default: _none_.  |
-| `ItemAttributes` | `Dictionary<string, string>` | Attributes that are assigned to the pages.                |
+| `ItemClasses`    | `IList<string>`              | Classes that are assigned to the pages, default: _none_.  |
+| `ItemAttributes` | `IDictionary<string, string>` | Attributes that are assigned to the pages.                |
 | `FirstClass`     | `string`                     | The HTML class used for the first page, default: `first`. |
 | `LastClass`      | `string`                     | The HTML tag used for last page, default: `last`.         |
 
-Properties inherited from the base Shape class:
+Properties of the shape itself:
 
 | Parameter    | Type                         | Description                                         |
 |--------------|------------------------------|-----------------------------------------------------|
 | `Id`         | `string`                     | The HTML id used for the pager, default: _none_.    |
 | `TagName`    | `string`                     | The HTML tag used for the pager, default: `ul`.     |
 | `Attributes` | `Dictionary<string, string>` | Attributes that are assigned to the main container. |
-| `Classes`    | `Dictionary<string, string>` | CSS classes to add to the main Tag element.         |
+| `Classes`    | `IList<string>`              | CSS classes to add to the main Tag element.         |
 
 A slim pager can be further customized by defining templates for the following shapes:
 
@@ -118,7 +119,7 @@ Examples of Liquid alternates or templates for `Pager_Next` and `Pager_Previous`
 {{ Model | shape_render }}
 ```
 
-Each of these shapes are ultimately morphed into `Pager_Link`.
+Each of these shapes renders itself as a `Pager_Link` shape by default. Their model is a `PagerLinkViewModel`, whose `Pager` property is the model of the pager.
 Alternates for each of these shapes are created using the `PagerId` like `Pager_Previous` `[PagerId]` which
 would in turn look for the template `Pager-MainBlog.Previous.cshtml`.
 
@@ -130,10 +131,10 @@ A theme styles it by providing its own `Pager_PageSizeSelector` template, e.g. `
 
 | Parameter         | Type                   | Description                                                                                       |
 |-------------------|------------------------|---------------------------------------------------------------------------------------------------|
-| `PageSizes`       | `List<SelectListItem>` | The allowed page sizes: `Text` is the size, `Value` the URL using it, `Selected` the current one. |
+| `PageSizes`       | `IList<SelectListItem>` | The allowed page sizes: `Text` is the size, `Value` the URL using it, `Selected` the current one. |
 | `CurrentPageSize` | `int`                  | The page size used by the current page.                                                           |
 
-The page sizes are passed as `PageSizes` rather than `Items`: every shape already has an `Items` property holding its child shapes, so a template reading `Model.Items` would get that list instead.
+The model of the shape is a `PageSizeSelectorViewModel`.
 
 ## SEO
 
@@ -145,10 +146,13 @@ In order to block search engines from crawling all your pagers links, it is poss
     {% shape_pager Model.Pager attributes: "{\"rel\": \"no-follow\"}" %}
     ```
 
-=== "C#"
+=== "Razor"
 
     ``` html
-    Model.Pager.Attributes["rel"] = "no-follow;
+    @{
+        Model.Pager.Attributes["rel"] = "no-follow";
+    }
+
     @await DisplayAsync(Model.Pager)
     ```
 
@@ -382,10 +386,10 @@ Change the owning Razor view or its partials for the explicit title and screen-s
 
 ### Low-level shape creation
 
-`IShapeFactory.BreadcrumbAsync` remains a presentation API for code that already has a sequence of `BreadcrumbItem` objects:
+`BreadcrumbViewModel.CreateShape` is a presentation API for code that already has a sequence of `BreadcrumbItem` objects:
 
 ```csharp
-var shape = await _shapeFactory.BreadcrumbAsync("RecordsEdit", items, heading: "h1", displayType: "DetailAdmin");
+var shape = BreadcrumbViewModel.CreateShape("RecordsEdit", items, heading: "h1", displayType: "DetailAdmin");
 ```
 
 The caller must supply the complete ordered sequence, including its terminal current node, with authorized `Href` values and `IsCurrent` already resolved, keeping the last node unlinked. This API does not append an explicit title node, invoke providers, build a trail from a name, load parent entities, authorize links, add the Dashboard node, or register the browser title. Prefer the tag helper with `title` and inline ancestors when authoring a view.
@@ -403,18 +407,18 @@ For an ancestor, the node ID comes from its child `id` or provider-supplied `Id`
 
 For the current title node, use `BreadcrumbItem-Title.cshtml`, `BreadcrumbItem-[Name]-Title.cshtml`, `BreadcrumbItem-Title.[DisplayType].cshtml`, or `BreadcrumbItem-[Name]-Title.[DisplayType].cshtml`. For example, `BreadcrumbItem-ContentsEdit-Title.DetailAdmin.cshtml` targets only the current node of the `ContentsEdit` admin trail. Ancestor ID-based alternates work independently.
 
-The `BreadcrumbItem` shape carries the following properties:
+The model of the `BreadcrumbItem` shape is a `BreadcrumbItemViewModel` with the following properties:
 
 | Property    | Type             | Description                                                                                    |
 |-------------|------------------|------------------------------------------------------------------------------------------------|
-| `Name`      | `string`         | The name of the trail the node belongs to.                                                      |
+| `Breadcrumb` | `BreadcrumbViewModel` | The trail the node belongs to, for instance to read its `Name`.                          |
 | `Item`      | `BreadcrumbItem` | The node being rendered, with its classes, permissions and route values.                        |
 | `Text`      | `string`         | The text to display for the node.                                                               |
 | `Href`      | `string`         | The url the node links to, or `null` when the node is not a link.                               |
 | `IsCurrent` | `bool`           | Whether the node is the page being rendered.                                                    |
 | `Level`     | `int`            | The zero based index of the node in the trail.                                                  |
 
-The enclosing `Breadcrumb` shape carries the trail `Name`, the `Heading` tag of the page title, the current node's text as `Title`, and `ShowTrail`. `Breadcrumb.cshtml` renders the `<ol>` of nodes and then the page title in that heading tag. Code creating the shape through `BreadcrumbAsync` can pass `showTrail: false` to render only the title through the template. The tag helper instead bypasses shapes entirely when the **Show breadcrumb** admin setting is disabled, as described above.
+The model of the enclosing `Breadcrumb` shape is a `BreadcrumbViewModel`. It carries the trail `Name`, the `Heading` tag of the page title, the current node's text as `Title`, and `ShowTrail`. `Breadcrumb.cshtml` renders the `<ol>` of nodes and then the page title in that heading tag. Code creating the shape through `CreateShape` can pass `showTrail: false` to render only the title through the template. The tag helper instead bypasses shapes entirely when the **Show breadcrumb** admin setting is disabled, as described above.
 
 A trail rendered on the admin and a trail rendered by a front end theme are the same shape, so they are told apart by their **display type**, the way the rest of the display system tells those contexts apart. The tag helper sets it to `DetailAdmin` on a request to the admin and to `Detail` everywhere else, and the `display-type` attribute overrides it.
 
@@ -425,34 +429,22 @@ The `Breadcrumb` shape carries the `oc-breadcrumb` class, alongside a class buil
 `Breadcrumb.cshtml` renders the trail and the page title together, so it is the single template a theme overrides to change how the two sit. To render the title **above** the trail, for example, override `Breadcrumb.DetailAdmin.cshtml` in the theme and swap the order of the two:
 
 ```razor
-@{
-    var list = new TagBuilder("ol");
-    list.AddCssClass("breadcrumb");
+@model BreadcrumbViewModel
 
-    string heading = Model.Heading;
-    string title = Model.Title;
-
-    foreach (var item in Model)
-    {
-        list.InnerHtml.AppendHtml(await DisplayAsync(item));
-    }
-
-    TagBuilder nav = Tag(Model, "nav");
-    nav.Attributes["aria-label"] = T["Breadcrumb"].Value;
-    nav.InnerHtml.AppendHtml(list);
-}
-
-@if (!string.IsNullOrEmpty(heading) && !string.IsNullOrEmpty(title))
+@if (!string.IsNullOrEmpty(Model.Heading) && !string.IsNullOrEmpty(Model.Title))
 {
-    TagBuilder titleTag = new(heading);
+    TagBuilder titleTag = new(Model.Heading);
     titleTag.AddCssClass("oc-breadcrumb-title");
-    titleTag.InnerHtml.Append(title);
+    titleTag.InnerHtml.Append(Model.Title);
 
     @titleTag
 }
 @if (Model.ShowTrail)
 {
-    @nav
+    var nav = Tag(Shape, "nav");
+    nav.Attributes["aria-label"] = T["Breadcrumb"].Value;
+
+    @nav.RenderStartTag()<ol class="breadcrumb">@await DisplayItemsAsync()</ol>@nav.RenderEndTag()
 }
 ```
 
@@ -515,7 +507,7 @@ As mentioned about, you can implement the `INavigationProvider` interface to add
 
 
 This provider will be called as long as the site is using a theme that includes a line similar to the following, which causes the navigation menu to be rendered by your theme at the location specified:
-`@await DisplayAsync(await New.Navigation(MenuName: "main", RouteData: @ViewContext.RouteData))`
+`@await DisplayAsync(new Shape("Navigation", new NavigationViewModel { MenuName = "main" }))`
 
 Examples of extending the admin navigation can be found in various OrchardCore modules. Searching the repository for `AdminMenu` will locate various settings. Below is a partial list:
 
@@ -543,7 +535,7 @@ At this time, the Admin Menu is the only navigation with code dynamically adding
 
 === "C#"
 
-    ``` html
+    ``` csharp
     public async Task<IActionResult> List(MyViewModel viewModel, PagerParameters pagerParameters)
     {
         var siteSettings = await _siteService.GetSiteSettingsAsync();
@@ -554,15 +546,21 @@ At this time, the Admin Menu is the only navigation with code dynamically adding
         if (maxPagedCount > 0 && pager.PageSize > maxPagedCount)
             pager.PageSize = maxPagedCount;
                     
-        var pagerShape = (await New.Pager(pager)).TotalItemCount(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync()).RouteData(routeData).TagName("div").ItemTagName("div").Classes("class1 class2").ItemClasses(new List<string>(){ "itemclass1", "itemclass2" }).Attributes(new Dictionary<string, string>() { { "attribute", "value" } }).ItemAttributes(new Dictionary<string, string>() { { "itemattribute", "value" } });
+        var pagerShape = pager.CreateShape(maxPagedCount > 0 ? maxPagedCount : await query.CountAsync(), routeValues);
 
-        // Or you can also set the Shape base properties this way too :
+        // The properties of the pager and of its links:
+        var pagerModel = pagerShape.GetModel<PagerViewModel>();
+        pagerModel.ItemTagName = "div";
+        pagerModel.ItemClasses.Add("itemclass1");
+        pagerModel.ItemAttributes["itemattribute"] = "value";
+
+        // The HTML element of the pager:
         pagerShape.Id = "myid";
-        pagerShape.TagName = "span";
-        pagerShape.Attributes.Add("myattribute", "value");
+        pagerShape.TagName = "div";
+        pagerShape.Attributes["myattribute"] = "value";
         pagerShape.Classes.Add("myclassname");
 
-        model.Pager = pagerShape;
+        viewModel.Pager = pagerShape;
         return View(viewModel);
     }
     ```

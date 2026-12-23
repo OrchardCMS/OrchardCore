@@ -1,4 +1,4 @@
-@model ListContentsViewModel
+@model OrchardCore.DisplayManagement.Shape
 @using Microsoft.AspNetCore.Html
 @using OrchardCore.ContentManagement.Metadata.Models
 @using OrchardCore.Contents
@@ -12,7 +12,7 @@
 @inject IDataLocalizer D
 
 @{
-    var contentType = Model.Options.SelectedContentType;
+    var contentType = Model.GetModel<ListContentsViewModel>().Options.SelectedContentType;
     var isFiltered = !string.IsNullOrEmpty(contentType);
     IHtmlContent title = T["Manage content"];
     var canList = false;

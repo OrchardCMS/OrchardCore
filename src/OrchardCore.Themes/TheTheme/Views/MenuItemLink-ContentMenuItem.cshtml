@@ -1,3 +1,4 @@
+@model OrchardCore.Menu.ViewModels.MenuItemViewModel
 @using Microsoft.AspNetCore.Authorization
 @using OrchardCore.Contents
 
@@ -6,7 +7,7 @@
 @inject IOptions<AutorouteOptions> AutorouteOptions
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
 
     if (!contentItem.TryGet<ContentMenuItemPart>(out var menuItemPart))
     {
@@ -21,13 +22,13 @@
 
     var linkUrl = Url.RouteUrl(routeValues);
 
-    TagBuilder tag = Tag(Model, "a");
+    var tag = Tag(Shape, "a");
 
     tag.Attributes["href"] = linkUrl;
 
     tag.InnerHtml.Append(contentItem.DisplayText);
 
-    if (Model.Level == 0 && Model.HasItems)
+    if (Model.Level == 0 && Shape.HasItems)
     {
         tag.InnerHtml.AppendHtml("<b class=\"caret\"></b>");
     }

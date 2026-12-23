@@ -1,113 +1,64 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentManagement.Display;
 
 /// <summary>
-/// Provides cached alternate patterns for ContentItem shapes.
-/// Alternates are computed once per unique configuration and cached for reuse.
+/// Provides the alternates of the shapes of the content items.
 /// </summary>
 internal static class ContentItemAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<DisplayAlternatesCacheKey, string[]> s_displayCache = new();
-    private static readonly ConcurrentDictionary<EditorAlternatesCacheKey, string[]> s_editorCache = new();
+    private static readonly AlternateCache<(string Stereotype, string DisplayType, string ShapeType, string ContentType)> s_display = new(BuildDisplayAlternates);
+    private static readonly AlternateCache<(string Stereotype, string ShapeType, string ContentType)> s_editor = new(BuildEditorAlternates);
 
     /// <summary>
-    /// Gets or creates cached alternates for a ContentItem display shape.
+    /// Gets the alternates of a content item shape.
     /// </summary>
-    public static string[] GetDisplayAlternates(
-        string stereotype,
-        bool hasStereotype,
-        string displayType,
-        string actualShapeType,
-        string contentType)
-    {
-        var key = new DisplayAlternatesCacheKey(
-            stereotype ?? string.Empty,
-            hasStereotype,
-            displayType,
-            actualShapeType,
-            contentType);
-
-        return s_displayCache.GetOrAdd(key, BuildDisplayAlternates);
-    }
+    /// <param name="stereotype">The stereotype of the content type, or <see langword="null"/>.</param>
+    /// <param name="displayType">The display type.</param>
+    /// <param name="shapeType">The type of the shape.</param>
+    /// <param name="contentType">The content type.</param>
+    public static AlternateSet GetDisplayAlternates(string stereotype, string displayType, string shapeType, string contentType)
+        => s_display.Get((stereotype, displayType, shapeType, contentType));
 
     /// <summary>
-    /// Gets or creates cached alternates for a ContentItem editor shape.
+    /// Gets the alternates of a content item editor shape.
     /// </summary>
-    public static string[] GetEditorAlternates(
-        string stereotype,
-        bool hasStereotype,
-        string actualShapeType,
-        string contentType)
+    /// <param name="stereotype">The stereotype of the content type, or <see langword="null"/>.</param>
+    /// <param name="shapeType">The type of the shape.</param>
+    /// <param name="contentType">The content type.</param>
+    public static AlternateSet GetEditorAlternates(string stereotype, string shapeType, string contentType)
+        => s_editor.Get((stereotype, shapeType, contentType));
+
+    private static AlternateSet BuildDisplayAlternates((string Stereotype, string DisplayType, string ShapeType, string ContentType) key)
     {
-        var key = new EditorAlternatesCacheKey(
-            stereotype ?? string.Empty,
-            hasStereotype,
-            actualShapeType,
-            contentType);
+        var (stereotype, displayType, shapeType, contentType) = key;
 
-        return s_editorCache.GetOrAdd(key, BuildEditorAlternates);
-    }
+        // [Stereotype]_[DisplayType]__[ContentType] e.g. Content-BlogPost.Summary
+        var contentTypeAlternate = $"{shapeType}__{contentType}";
 
-    private static string[] BuildDisplayAlternates(DisplayAlternatesCacheKey key)
-    {
-        var alternates = new List<string>();
-
-        if (key.HasStereotype)
+        if (stereotype is null)
         {
-            if (key.DisplayType != OrchardCoreConstants.DisplayType.Detail)
-            {
-                // Add fallback/default alternate Stereotype_[DisplayType] e.g. Content.Summary
-                alternates.Add($"Stereotype_{key.DisplayType}");
-
-                // [Stereotype]_[DisplayType] e.g. Menu.Summary
-                alternates.Add($"{key.Stereotype}_{key.DisplayType}");
-            }
-            else
-            {
-                // Add fallback/default alternate i.e. Content 
-                alternates.Add("Stereotype");
-
-                // Add alternate to make the type [Stereotype] e.g. Menu
-                alternates.Add(key.Stereotype);
-            }
+            return [contentTypeAlternate];
         }
 
-        // Add alternate for [Stereotype]_[DisplayType]__[ContentType] e.g. Content-BlogPost.Summary
-        alternates.Add($"{key.ActualShapeType}__{key.ContentType}");
-
-        return alternates.ToArray();
+        // Stereotype_[DisplayType] is the fallback, e.g. Stereotype.Summary
+        // [Stereotype]_[DisplayType] e.g. Menu.Summary
+        return displayType == OrchardCoreConstants.DisplayType.Detail
+            ? ["Stereotype", stereotype, contentTypeAlternate]
+            : [$"Stereotype_{displayType}", $"{stereotype}_{displayType}", contentTypeAlternate];
     }
 
-    private static string[] BuildEditorAlternates(EditorAlternatesCacheKey key)
+    private static AlternateSet BuildEditorAlternates((string Stereotype, string ShapeType, string ContentType) key)
     {
-        var alternates = new List<string>();
+        var (stereotype, shapeType, contentType) = key;
 
-        if (key.HasStereotype)
-        {
-            // Add fallback/default alternate for Stereotype_Edit e.g. Stereotype.Edit
-            alternates.Add("Stereotype_Edit");
+        // [Stereotype]_Edit__[ContentType] e.g. Content-Menu.Edit
+        var contentTypeAlternate = $"{shapeType}__{contentType}";
 
-            // add [Stereotype]_Edit e.g. Menu.Edit
-            alternates.Add(key.ActualShapeType);
-        }
-
-        // Add an alternate for [Stereotype]_Edit__[ContentType] e.g. Content-Menu.Edit
-        alternates.Add(key.ActualShapeType + "__" + key.ContentType);
-
-        return alternates.ToArray();
+        // Stereotype_Edit is the fallback, e.g. Stereotype.Edit
+        // [Stereotype]_Edit e.g. Menu.Edit
+        return stereotype is null
+            ? [contentTypeAlternate]
+            : ["Stereotype_Edit", shapeType, contentTypeAlternate];
     }
-
-    internal readonly record struct DisplayAlternatesCacheKey(
-        string Stereotype,
-        bool HasStereotype,
-        string DisplayType,
-        string ActualShapeType,
-        string ContentType);
-
-    internal readonly record struct EditorAlternatesCacheKey(
-        string Stereotype,
-        bool HasStereotype,
-        string ActualShapeType,
-        string ContentType);
 }

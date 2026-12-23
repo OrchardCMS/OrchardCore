@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
+using OrchardCore.ContentManagement.Display;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Mvc.Utilities;
@@ -18,38 +19,31 @@ public class TermShapes : ShapeTableProvider
         builder.Describe("TermPart")
             .OnDisplaying(context =>
             {
-                var viewModel = context.Shape as TermPartViewModel;
-
-                var contentType = viewModel?.ContentItem?.ContentType;
-                var displayType = context.Shape.Metadata.DisplayType;
-
-                context.Shape.Metadata.Alternates.AddRange(TermAlternatesFactory.GetTermPartAlternates(contentType, displayType));
+                context.Shape.AddAlternates(TermAlternatesFactory.GetTermPartAlternates(
+                    context.Shape.GetContentItem()?.ContentType,
+                    context.Shape.DisplayType));
             });
 
         builder.Describe("Term")
-            .OnProcessing(async context =>
+            .OnDisplaying(async context =>
             {
-                var termShape = context.Shape;
-                var identifier = termShape.GetProperty<string>("TaxonomyContentItemId") ?? termShape.GetProperty<string>("Alias");
+                var shape = context.Shape;
+                var term = shape.GetModel<TermViewModel>();
 
-                if (string.IsNullOrEmpty(identifier))
+                if (string.IsNullOrEmpty(term?.TaxonomyContentItemId) && string.IsNullOrEmpty(term?.Alias))
                 {
                     return;
                 }
 
-                termShape.Classes.Add("term");
+                shape.Classes.Add("term");
 
-                // Term population is executed when processing the shape so that its value
-                // can be cached. IShapeDisplayEvents is called before the ShapeDescriptor
-                // events and thus this code can be cached.
-
-                var shapeFactory = context.ServiceProvider.GetRequiredService<IShapeFactory>();
+                // The terms are loaded when the shape is rendered, so nothing is loaded when the shape is cached.
                 var contentManager = context.ServiceProvider.GetRequiredService<IContentManager>();
                 var handleManager = context.ServiceProvider.GetRequiredService<IContentHandleManager>();
 
-                var taxonomyContentItemId = termShape.TryGetProperty("Alias", out object alias) && alias != null
-                    ? await handleManager.GetContentItemIdAsync(alias.ToString())
-                    : termShape.Properties["TaxonomyContentItemId"].ToString();
+                var taxonomyContentItemId = !string.IsNullOrEmpty(term.Alias)
+                    ? await handleManager.GetContentItemIdAsync(term.Alias)
+                    : term.TaxonomyContentItemId;
 
                 if (taxonomyContentItemId == null)
                 {
@@ -63,8 +57,8 @@ public class TermShapes : ShapeTableProvider
                     return;
                 }
 
-                termShape.Properties["TaxonomyContentItem"] = taxonomyContentItem;
-                termShape.Properties["TaxonomyName"] = taxonomyContentItem.DisplayText;
+                term.TaxonomyContentItem = taxonomyContentItem;
+                term.TaxonomyName = taxonomyContentItem.DisplayText;
 
                 if (!taxonomyContentItem.TryGet<TaxonomyPart>(out var taxonomyPart))
                 {
@@ -73,25 +67,18 @@ public class TermShapes : ShapeTableProvider
 
                 // When a TermContentItemId is provided render the term and its child terms.
                 var level = 0;
-                List<ContentItem> termItems = null;
-                var termContentItemId = termShape.GetProperty<string>("TermContentItemId");
-                if (!string.IsNullOrEmpty(termContentItemId))
+                IEnumerable<ContentItem> termItems = taxonomyPart.Terms;
+
+                if (!string.IsNullOrEmpty(term.TermContentItemId))
                 {
-                    level = FindTerm((JsonArray)taxonomyContentItem.Content.TaxonomyPart.Terms, termContentItemId, level, out var termContentItem);
+                    level = FindTerm((JsonArray)taxonomyContentItem.Content.TaxonomyPart.Terms, term.TermContentItemId, level, out var termContentItem);
 
                     if (termContentItem == null)
                     {
                         return;
                     }
 
-                    termItems =
-                    [
-                        termContentItem,
-                    ];
-                }
-                else
-                {
-                    termItems = taxonomyPart.Terms;
+                    termItems = [termContentItem];
                 }
 
                 if (termItems == null)
@@ -99,112 +86,73 @@ public class TermShapes : ShapeTableProvider
                     return;
                 }
 
-                var differentiator = FormatName(termShape.GetProperty<string>("TaxonomyName"));
+                var differentiator = FormatName(term.TaxonomyName);
 
                 if (!string.IsNullOrEmpty(differentiator))
                 {
-                    termShape.Metadata.Differentiator = differentiator;
-                    termShape.Classes.Add(("term-" + differentiator).HtmlClassify());
+                    shape.Differentiator = differentiator;
+                    shape.Classes.Add(("term-" + differentiator).HtmlClassify());
                 }
 
-                termShape.Classes.Add(("term-" + taxonomyPart.TermContentType).HtmlClassify());
-                termShape.Metadata.Alternates.AddRange(TermAlternatesFactory.GetTermAlternates(differentiator, taxonomyPart.TermContentType));
+                shape.Classes.Add(("term-" + taxonomyPart.TermContentType).HtmlClassify());
+                shape.AddAlternates(TermAlternatesFactory.GetTermAlternates(differentiator, taxonomyPart.TermContentType));
 
-                // The first level of term item shapes is created.
-                // Each other level is created when the term item is displayed.
-
-                foreach (var termContentItem in termItems)
-                {
-                    ContentItem[] childTerms = null;
-                    if (((JsonObject)termContentItem.Content)["Terms"] is JsonArray termsArray)
-                    {
-                        childTerms = termsArray.ToObject<ContentItem[]>();
-                    }
-
-                    var shape = await shapeFactory.CreateAsync("TermItem", Arguments.From(new
-                    {
-                        Level = level,
-                        Term = termShape,
-                        TermContentItem = termContentItem,
-                        Terms = childTerms ?? [],
-                        TaxonomyContentItem = taxonomyContentItem,
-                    }));
-
-                    shape.Metadata.Differentiator = differentiator;
-
-                    // Don't use Items.Add() or the collection won't be sorted.
-                    await termShape.AddAsync(shape);
-                }
+                // The other levels are created when the parent term is displayed.
+                AddTerms(shape, term, termItems, level);
             });
 
         builder.Describe("TermItem")
-            .OnDisplaying(async context =>
+            .OnDisplaying(context =>
             {
-                var termItem = context.Shape;
-                var termShape = termItem.GetProperty<IShape>("Term");
-                var level = termItem.GetProperty<int>("Level");
-                var taxonomyContentItem = termItem.GetProperty<ContentItem>("TaxonomyContentItem");
-                if (!taxonomyContentItem.TryGet<TaxonomyPart>(out var taxonomyPart))
+                var shape = context.Shape;
+                var termItem = shape.GetModel<TermItemViewModel>();
+
+                if (!termItem.TaxonomyContentItem.TryGet<TaxonomyPart>(out var taxonomyPart))
                 {
                     return;
                 }
-                var differentiator = termItem.Metadata.Differentiator;
 
-                var shapeFactory = context.ServiceProvider.GetRequiredService<IShapeFactory>();
+                AddTerms(shape, termItem.Term, termItem.Terms, termItem.Level + 1);
 
-                if (termItem.GetProperty<ContentItem[]>("Terms") != null)
-                {
-                    foreach (var termContentItem in termItem.GetProperty<ContentItem[]>("Terms"))
-                    {
-                        ContentItem[] childTerms = null;
-                        if (((JsonObject)termContentItem.Content)["Terms"] is JsonArray termsArray)
-                        {
-                            childTerms = termsArray.ToObject<ContentItem[]>();
-                        }
-                        var shape = await shapeFactory.CreateAsync("TermItem", Arguments.From(new
-                        {
-                            Level = level + 1,
-                            TaxonomyContentItem = taxonomyContentItem,
-                            TermContentItem = termContentItem,
-                            Term = termShape,
-                            Terms = childTerms ?? [],
-                        }));
-
-                        shape.Metadata.Differentiator = differentiator;
-
-                        // Don't use Items.Add() or the collection won't be sorted.
-                        await termItem.AddAsync(shape);
-                    }
-                }
-
-                // Use cached alternates and add them efficiently
-                var cachedAlternates = TermItemAlternatesFactory.GetTermItemAlternates(
+                shape.AddAlternates(TermItemAlternatesFactory.GetTermItemAlternates(
                     taxonomyPart.TermContentType,
-                    differentiator,
-                    level);
-
-                termItem.Metadata.Alternates.AddRange(cachedAlternates);
+                    shape.Differentiator,
+                    termItem.Level));
             });
 
         builder.Describe("TermContentItem")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var termItem = displaying.Shape;
-                var level = termItem.GetProperty<int>("Level");
-                var differentiator = termItem.Metadata.Differentiator;
+                var shape = context.Shape;
+                var termItem = shape.GetModel<TermItemViewModel>();
 
-                var termContentItem = termItem.GetProperty<ContentItem>("TermContentItem");
-
-                // Use cached alternates and add them efficiently
-                var cachedAlternates = TermItemAlternatesFactory.GetTermContentItemAlternates(
-                    termContentItem.ContentItem.ContentType,
-                    differentiator,
-                    level);
-
-                termItem.Metadata.Alternates.AddRange(cachedAlternates);
+                shape.AddAlternates(TermItemAlternatesFactory.GetTermContentItemAlternates(
+                    termItem.TermContentItem.ContentType,
+                    shape.Differentiator,
+                    termItem.Level));
             });
 
         return ValueTask.CompletedTask;
+    }
+
+    private static void AddTerms(Shape parent, TermViewModel term, IEnumerable<ContentItem> terms, int level)
+    {
+        foreach (var termContentItem in terms)
+        {
+            parent.Add(new Shape("TermItem", new TermItemViewModel
+            {
+                Level = level,
+                Term = term,
+                TermContentItem = termContentItem,
+                TaxonomyContentItem = term.TaxonomyContentItem,
+                Terms = ((JsonObject)termContentItem.Content)["Terms"] is JsonArray childTerms
+                    ? childTerms.ToObject<ContentItem[]>()
+                    : [],
+            })
+            {
+                Differentiator = parent.Differentiator,
+            });
+        }
     }
 
     private static int FindTerm(JsonArray termsArray, string termContentItemId, int level, out ContentItem contentItem)

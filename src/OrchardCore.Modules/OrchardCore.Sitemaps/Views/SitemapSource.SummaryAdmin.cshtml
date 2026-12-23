@@ -1,5 +1,4 @@
-@model dynamic
-    
+@model SitemapSourceSummaryViewModel
 <div class="w-100">
     <div class="float-end">
         <a asp-action="Edit" 
@@ -16,5 +15,5 @@
            data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>
     </div>
 
-    @await DisplayAsync(Model.Content)
+    @await DisplayZoneAsync("Content")
 </div>

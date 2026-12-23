@@ -10,7 +10,7 @@ public class AddAttributesTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var attributes = arguments.Item2;
 

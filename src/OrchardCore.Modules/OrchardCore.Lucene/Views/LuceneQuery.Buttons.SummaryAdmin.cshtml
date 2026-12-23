@@ -1,10 +1,9 @@
-@using OrchardCore.Queries
+@model OrchardCore.Queries.Query
 @using OrchardCore.Lucene.Models
 @using OrchardCore.Entities
 
 @{
-    var query = Model.Query as Query;
-    var metadata = query.GetOrCreate<LuceneQueryMetadata>();
+    var metadata = Model.GetOrCreate<LuceneQueryMetadata>();
 
     string base64Query = null;
 

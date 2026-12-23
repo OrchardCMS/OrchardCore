@@ -13,14 +13,14 @@ public class MediaShapes : ShapeTableProvider
             {
                 var editor = displaying.Shape;
 
-                if (editor.Metadata.Type == "HtmlBodyPart_Edit__Wysiwyg")
+                if (editor.Type == "HtmlBodyPart_Edit__Wysiwyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__HtmlBodyPart");
+                    editor.AddWrapper("Media_Wrapper__HtmlBodyPart");
                 }
 
-                if (editor.Metadata.Type == "HtmlBodyPart_Edit__Trumbowyg")
+                if (editor.Type == "HtmlBodyPart_Edit__Trumbowyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__HtmlBodyPart");
+                    editor.AddWrapper("Media_Wrapper__HtmlBodyPart");
                 }
             });
 

@@ -7,8 +7,8 @@ public class LayerEditViewModel
 {
     public string Name { get; set; }
     public string Description { get; set; }
-    public dynamic LayerRule { get; set; }
-    public Dictionary<string, dynamic> Thumbnails { get; set; }
+    public Shape LayerRule { get; set; }
+    public Dictionary<string, Shape> Thumbnails { get; set; }
 
     /// <summary>
     /// Gets or sets whether the layer is being created, which lets its name be entered.
@@ -20,5 +20,5 @@ public class LayerEditViewModel
     /// Gets or sets the editor of the layer, built by the display drivers of <see cref="LayerEditViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

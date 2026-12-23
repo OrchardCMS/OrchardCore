@@ -1,6 +1,6 @@
 @{
-    Model.Classes.Add("widget-body mb-3");
+    Shape.Classes.Add("widget-body mb-3");
 }
-<div class="@string.Join(' ', Model.Classes.ToArray())">
-    @await DisplayAsync(Model.Content)
+<div class="@string.Join(' ', Shape.Classes.ToArray())">
+    @await DisplayZoneAsync("Content")
 </div>

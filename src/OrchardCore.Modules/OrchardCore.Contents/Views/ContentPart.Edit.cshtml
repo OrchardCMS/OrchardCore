@@ -9,14 +9,13 @@
 @inject IDataLocalizer D
 
 @{
-    var shapes = Model.Items;
+    var shapes = Shape.Items;
 
     if (shapes.Count == 0)
     {
         return;
     }
 
-    ContentPart contentPart = Model.ContentPart;
     ContentTypePartDefinition typePartDefinition = Model.ContentTypePartDefinition;
     var description = typePartDefinition.Description();
 }

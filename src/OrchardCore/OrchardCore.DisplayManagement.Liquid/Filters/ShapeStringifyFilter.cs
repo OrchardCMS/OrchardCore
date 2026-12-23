@@ -9,25 +9,25 @@ namespace OrchardCore.DisplayManagement.Liquid.Filters;
 
 public class ShapeStringifyFilter : ILiquidFilter
 {
-    private readonly IDisplayHelper _displayHelper;
+    private readonly IShapeRenderer _shapeRenderer;
 
-    public ShapeStringifyFilter(IDisplayHelper displayHelper)
+    public ShapeStringifyFilter(IShapeRenderer shapeRenderer)
     {
-        _displayHelper = displayHelper;
+        _shapeRenderer = shapeRenderer;
     }
 
     public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext ctx)
     {
-        static async ValueTask<FluidValue> Awaited(Task<IHtmlContent> task)
+        static async ValueTask<FluidValue> Awaited(ValueTask<IHtmlContent> task)
         {
             using var writer = new ZStringWriter();
             (await task).WriteTo(writer, NullHtmlEncoder.Default);
             return StringValue.Create(writer.ToString(), encode: false);
         }
 
-        if (input.ToObjectValue(ctx) is IShape shape)
+        if (input.ToObjectValue(ctx) is Shape shape)
         {
-            var task = _displayHelper.ShapeExecuteAsync(shape);
+            var task = _shapeRenderer.CaptureAsync(shape);
             if (!task.IsCompletedSuccessfully)
             {
                 return Awaited(task);

@@ -455,7 +455,7 @@ public sealed class DesignerPreview
 
 public sealed class DesignerFragmentViewModel
 {
-    public OrchardCore.DisplayManagement.IShape Shape { get; init; }
+    public OrchardCore.DisplayManagement.Shape Shape { get; init; }
 
     public string PartialName { get; init; }
 

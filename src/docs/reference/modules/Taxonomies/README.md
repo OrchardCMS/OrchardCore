@@ -83,18 +83,15 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 
 === "Razor"
 
-    ``` html
-    @model dynamic
-    @if ((bool)Model.HasItems)
+    ``` cshtml
+    @model OrchardCore.Taxonomies.ViewModels.TermViewModel
+    @if (Shape.HasItems)
     {
-        TagBuilder tag = Tag(Model, "ul");
+        var tag = Tag(Shape, "ul");
 
-        foreach (var item in Model.Items)
-        {
-            tag.InnerHtml.AppendHtml(await DisplayAsync(item));
-        }
-
-        @tag
+        @tag.RenderStartTag()
+            @await DisplayItemsAsync()
+        @tag.RenderEndTag()
     }
     else
     {
@@ -104,7 +101,7 @@ You can also specify a `TermContentItemId` to render a part of the term hierarch
 
 ### TermItem
 
-The `TermItem` shape is used to render a term item.
+The `TermItem` shape is used to render a term item. The properties below use the Liquid syntax. In Razor, the model is a `TermItemViewModel`, and `Shape` gives the members of the shape itself: `Shape.Items`, `Shape.HasItems` and `Shape.Differentiator`.
 
 | Property                    | Description                                                                         |
 |-----------------------------|-------------------------------------------------------------------------------------|
@@ -153,22 +150,14 @@ The `TermItem` shape is used to render a term item.
 
 === "Razor"
 
-    ``` html
-    @model dynamic
-    @{
-        // Morphing the shape to keep Model untouched
-        Model.Metadata.Alternates.Clear();
-        Model.Metadata.Type = "TermContentItem";
-    }
+    ``` cshtml
+    @model OrchardCore.Taxonomies.ViewModels.TermItemViewModel
     <li>
-        @await DisplayAsync(Model)
-        @if ((bool)Model.HasItems)
+        @await DisplayAsAsync(Shape, "TermContentItem")
+        @if (Shape.HasItems)
         {
             <ul>
-                @foreach (var item in Model.Items)
-                {
-                    @await DisplayAsync(item)
-                }
+                @await DisplayItemsAsync()
             </ul>
         }
     </li>
@@ -177,7 +166,7 @@ The `TermItem` shape is used to render a term item.
 ### TermContentItem
 
 The `TermContentItem` shape is used to render the term content item.
-This shape is created by morphing a `TermItem` shape into a `TermContentItem`. Hence all the properties
+It is the `TermItem` shape rendered as a `TermContentItem`. Hence all the properties
 available on the `TermItem` shape are still available.
 
 | Property                    | Description                                                                 |
@@ -212,16 +201,16 @@ available on the `TermItem` shape are still available.
 
 === "Razor"
 
-    ``` html
-    @model dynamic
+    ``` cshtml
+    @model OrchardCore.Taxonomies.ViewModels.TermItemViewModel
 
-    @await Orchard.DisplayAsync(Model.TermContentItem as ContentItem, "Summary")
+    @await Orchard.DisplayAsync(Model.TermContentItem, "Summary")
     ```
 
 ### TaxonomyField
 
 This shape is rendered when a `TaxonomyField` is attached to a content part.
-The shape base class is of type `DisplayTaxonomyFieldViewModel`.
+Its model is a `DisplayTaxonomyFieldViewModel`.
 
 The following properties are available on the `TaxonomyField` class.
 

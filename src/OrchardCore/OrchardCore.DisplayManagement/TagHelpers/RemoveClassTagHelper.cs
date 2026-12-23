@@ -7,7 +7,7 @@ public class RemoveClassTagHelper : TagHelper
 {
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        var shape = (IShape)context.Items[typeof(IShape)];
+        var shape = (Shape)context.Items[typeof(Shape)];
 
         shape?.Classes.Remove(Convert.ToString(output.Attributes["name"].Value));
 

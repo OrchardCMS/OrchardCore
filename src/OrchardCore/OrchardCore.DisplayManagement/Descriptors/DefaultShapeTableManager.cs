@@ -24,6 +24,10 @@ public class DefaultShapeTableManager : IShapeTableManager
     // create a unique list of these per tenant.
     private static readonly ConcurrentDictionary<(Type BindingStrategyType, string FeatureId, string ShapeType), FeatureShapeDescriptor> s_shapeDescriptors = new();
 
+    // The features that a provider doesn't need to describe again. For a harvester, they include the ones where it found
+    // nothing, so that the files of an extension without any template aren't listed for each tenant.
+    private static readonly HashSet<(Type BindingStrategyType, string FeatureId)> s_describedFeatures = [];
+
     private static readonly System.Threading.Lock s_syncLock = new();
 
     // Singleton cache to hold a tenant's theme ShapeTable.
@@ -90,7 +94,7 @@ public class DefaultShapeTableManager : IShapeTableManager
         // Here we don't use a lock for thread safety but for atomicity.
         lock (s_syncLock)
         {
-            excludedFeaturesByStrategy = s_shapeDescriptors.Keys.ToLookup(key => key.BindingStrategyType, key => key.FeatureId);
+            excludedFeaturesByStrategy = s_describedFeatures.ToLookup(x => x.BindingStrategyType, x => x.FeatureId);
         }
 
         var shapeDescriptors = new Dictionary<(Type BindingStrategyType, string FeatureId, string ShapeType), FeatureShapeDescriptor>();
@@ -110,16 +114,31 @@ public class DefaultShapeTableManager : IShapeTableManager
             }
         }
 
+        var enabledFeatures = (await shellFeaturesManager.GetEnabledFeaturesAsync()).ToList();
+
         // Here we don't use a lock for thread safety but for atomicity.
         lock (s_syncLock)
         {
             foreach (var kv in shapeDescriptors)
             {
                 s_shapeDescriptors[kv.Key] = kv.Value;
+                s_describedFeatures.Add((kv.Key.BindingStrategyType, kv.Key.FeatureId));
+            }
+
+            foreach (var harvester in bindingStrategies.OfType<IShapeTableHarvester>())
+            {
+                foreach (var feature in enabledFeatures)
+                {
+                    // The files of the application aren't part of a package, the first one can be added while it runs.
+                    if (feature.Extension.Id != hostingEnvironment.ApplicationName)
+                    {
+                        s_describedFeatures.Add((harvester.GetType(), feature.Id));
+                    }
+                }
             }
         }
 
-        var enabledAndOrderedFeatureIds = (await shellFeaturesManager.GetEnabledFeaturesAsync())
+        var enabledAndOrderedFeatureIds = enabledFeatures
             .Select(f => f.Id)
             .ToList();
 

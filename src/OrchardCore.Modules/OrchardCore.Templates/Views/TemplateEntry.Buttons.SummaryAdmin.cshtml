@@ -1,19 +1,18 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Templates.ViewModels
 
-@model ShapeViewModel<TemplateEntry>
+@model TemplateEntry
 
 <a asp-action="Edit"
    asp-controller="Template"
-   asp-route-name="@Model.Value.Name"
-   asp-route-admintemplates="@Model.Value.AdminTemplates"
+   asp-route-name="@Model.Name"
+   asp-route-admintemplates="@Model.AdminTemplates"
    asp-route-returnUrl="@FullRequestPath"
    class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
 
 <a asp-action="Delete"
    asp-controller="Template"
-   asp-route-name="@Model.Value.Name"
-   asp-route-admintemplates="@Model.Value.AdminTemplates"
+   asp-route-name="@Model.Name"
+   asp-route-admintemplates="@Model.AdminTemplates"
    asp-route-returnUrl="@FullRequestPath"
    class="btn btn-danger btn-sm"
    data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>

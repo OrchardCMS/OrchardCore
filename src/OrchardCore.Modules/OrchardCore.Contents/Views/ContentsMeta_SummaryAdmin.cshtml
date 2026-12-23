@@ -1,5 +1,7 @@
+@model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
 @using OrchardCore.ContentManagement
 @using System.Globalization
+@using OrchardCore.DisplayManagement.ViewModels
 @{
     ContentItem contentItem = Model.ContentItem;
     var modifiedUtc = contentItem.ModifiedUtc?.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
@@ -7,12 +9,12 @@
 
 @if (contentItem.ModifiedUtc.HasValue)
 {
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await DisplayAsync(await New.DateTime(Utc: contentItem.ModifiedUtc, Format: "g"))">
-        <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@modifiedUtc">@await DisplayAsync(await New.Timespan(Utc: contentItem.ModifiedUtc))</time>
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = contentItem.ModifiedUtc, Format = "g" }))">
+        <i class="fa-solid fa-calendar text-secondary" aria-hidden="true"></i> <time datetime="@modifiedUtc">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = contentItem.ModifiedUtc }))</time>
     </span>
 }
 
 @if (!string.IsNullOrEmpty(contentItem.Author))
 {
-    <user-display-name user-name="@(contentItem.Author)" title="@T["Author"]" display-type="@Model.Metadata.DisplayType" cache-id="user-display-name-author" />
+    <user-display-name user-name="@(contentItem.Author)" title="@T["Author"]" display-type="@Shape.DisplayType" cache-id="user-display-name-author" />
 }

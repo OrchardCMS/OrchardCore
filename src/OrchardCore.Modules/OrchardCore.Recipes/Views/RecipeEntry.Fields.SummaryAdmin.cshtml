@@ -1,10 +1,9 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Recipes.Models
 
-@model ShapeViewModel<RecipeEntry>
+@model RecipeEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
 }
 
 @* The name opens the details of the recipe beside the list: its tags, description and technical details. *@

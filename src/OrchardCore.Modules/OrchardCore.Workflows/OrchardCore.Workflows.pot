@@ -2820,16 +2820,6 @@ msgctxt "OrchardCore.Workflows.Variables.WorkflowVariableValidator"
 msgid "The type '{0}' isn't available."
 msgstr ""
 
-#: Views/Activity.Design.cshtml
-msgctxt "OrchardCore.Workflows.Views.Activity.Design"
-msgid "Startup event"
-msgstr ""
-
-#: Views/Activity.Thumbnail.cshtml
-msgctxt "OrchardCore.Workflows.Views.Activity.Thumbnail"
-msgid "Add"
-msgstr ""
-
 #: Views/ActivityMetadata.Edit.cshtml
 msgctxt "OrchardCore.Workflows.Views.ActivityMetadata.Edit"
 msgid "Optionally provide a custom title for this activity."
@@ -4254,7 +4244,7 @@ msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.Buttons.SummaryAdmin"
 msgid "Restart"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Workflow.WorkflowId
+#. Format arguments: {0}: Model.Workflow.WorkflowId
 #: Views/WorkflowEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.Checkbox.SummaryAdmin"
@@ -4266,7 +4256,7 @@ msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.DefaultMeta.SummaryAdmin"
 msgid "Created"
 msgstr ""
 
-#. Format arguments: {0}: workflow.PendingRetry.FailedAttempts; {1}: workflow.PendingRetry.MaxRetries; {2}: await DisplayAsync(await New.DateTime(Utc: workflow.PendingRetry.DueUtc, Format: "g"))
+#. Format arguments: {0}: workflow.PendingRetry.FailedAttempts; {1}: workflow.PendingRetry.MaxRetries; {2}: await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = workflow.PendingRetry.DueUtc, Format = "g" }))
 #: Views/WorkflowEntry.DefaultTags.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.DefaultTags.SummaryAdmin"
@@ -4283,7 +4273,7 @@ msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.DefaultTags.SummaryAdmin"
 msgid "Runs on the published version"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Version
+#. Format arguments: {0}: Model.Version
 #: Views/WorkflowEntry.DefaultTags.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.WorkflowEntry.DefaultTags.SummaryAdmin"
@@ -4516,7 +4506,7 @@ msgctxt "OrchardCore.Workflows.Views.WorkflowTypeEntry.ActionsMenuItems.SummaryA
 msgid "Export"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/WorkflowTypeEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Workflows.Views.WorkflowTypeEntry.Checkbox.SummaryAdmin"

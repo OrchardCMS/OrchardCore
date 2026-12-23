@@ -1,51 +1,33 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Contents;
 
-/// <summary>
-/// Provides cached alternate patterns for ContentsMetadata shapes.
-/// Alternates are computed once per unique configuration and cached for reuse.
-/// </summary>
 internal static class ContentsMetadataAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<MetadataAlternatesCacheKey, string[]> s_cache = new();
+    private static readonly AlternateCache<(string Stereotype, string DisplayType)> s_metadata = new(BuildAlternates);
 
-    /// <summary>
-    /// Gets or creates cached alternates for a ContentsMetadata shape configuration.
-    /// </summary>
-    public static string[] GetAlternates(string stereotype, string displayType)
+    public static AlternateSet GetAlternates(string stereotype, string displayType)
+        => s_metadata.Get((stereotype ?? string.Empty, displayType ?? string.Empty));
+
+    private static AlternateSet BuildAlternates((string Stereotype, string DisplayType) key)
     {
-        var key = new MetadataAlternatesCacheKey(stereotype ?? string.Empty, displayType ?? string.Empty);
-        return s_cache.GetOrAdd(key, BuildAlternates);
-    }
+        var (stereotype, displayType) = key;
+        var hasStereotype = !string.IsNullOrWhiteSpace(stereotype) && !string.Equals("Content", stereotype, StringComparison.OrdinalIgnoreCase);
 
-    internal readonly record struct MetadataAlternatesCacheKey(
-        string Stereotype,
-        string DisplayType);
+        // [Stereotype]__ContentsMetadata e.g. Widget__ContentsMetadata
+        AlternateSet alternates = hasStereotype ? [$"{stereotype}__ContentsMetadata"] : [];
 
-    private static string[] BuildAlternates(MetadataAlternatesCacheKey key)
-    {
-        var alternates = new List<string>();
-        var hasStereotype = !string.IsNullOrWhiteSpace(key.Stereotype) && !string.Equals("Content", key.Stereotype, StringComparison.OrdinalIgnoreCase);
-
-        if (hasStereotype)
+        if (displayType is "" or OrchardCoreConstants.DisplayType.Detail)
         {
-            // [Stereotype]__ContentsMetadata
-            alternates.Add($"{key.Stereotype}__ContentsMetadata");
+            return alternates;
         }
 
-        if (!string.IsNullOrEmpty(key.DisplayType) && key.DisplayType != "Detail")
-        {
-            // ContentsMetadata_[DisplayType] e.g. ContentsMetadata_Summary
-            alternates.Add($"ContentsMetadata_{key.DisplayType}");
+        // ContentsMetadata_[DisplayType] e.g. ContentsMetadata_Summary
+        alternates = alternates.Add($"ContentsMetadata_{displayType}");
 
-            if (hasStereotype)
-            {
-                // [Stereotype]_[DisplayType]__ContentsMetadata e.g. Widget_Summary__ContentsMetadata
-                alternates.Add($"{key.Stereotype}_{key.DisplayType}__ContentsMetadata");
-            }
-        }
-
-        return alternates.ToArray();
+        // [Stereotype]_[DisplayType]__ContentsMetadata e.g. Widget_Summary__ContentsMetadata
+        return hasStereotype
+            ? alternates.Add($"{stereotype}_{displayType}__ContentsMetadata")
+            : alternates;
     }
 }

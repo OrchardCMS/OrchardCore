@@ -1,12 +1,12 @@
 @if (!User.Identity.IsAuthenticated)
 {
-    @if (Model.AnonymousContent?.Items != null && Model.AnonymousContent.Items.Count > 0)
+    @if (HasZone("AnonymousContent"))
     {
         <li class="nav-item dropdown text-end">
             <a class="dropdown-toggle nav-link" id="navbarDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" role="button">
-                @if (Model.AnonymousHeader?.Items != null && Model.AnonymousHeader.Items.Count > 0)
+                @if (HasZone("AnonymousHeader"))
                 {
-                    @await DisplayAsync(Model.AnonymousHeader)
+                    @await DisplayZoneAsync("AnonymousHeader")
                 }
                 else
                 {
@@ -15,7 +15,7 @@
             </a>
 
             <ul class="dropdown-menu dropdown-menu-end">
-                @await DisplayAsync(Model.AnonymousContent)
+                @await DisplayZoneAsync("AnonymousContent")
             </ul>
         </li>
 
@@ -33,16 +33,16 @@
 
 <li class="nav-item dropdown text-end">
     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-        @if (Model.Header != null)
+        @if (HasZone("Header"))
         {
-            @await DisplayAsync(Model.Header)
+            @await DisplayZoneAsync("Header")
         }
     </a>
 
-    @if (Model.Content != null)
+    @if (HasZone("Content"))
     {
         <ul class="dropdown-menu dropdown-menu-end">
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         </ul>
     }
 </li>

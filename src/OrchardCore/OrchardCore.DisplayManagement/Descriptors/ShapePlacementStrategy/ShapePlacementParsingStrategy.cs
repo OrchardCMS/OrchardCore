@@ -13,18 +13,17 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
 {
     private readonly IHostEnvironment _hostingEnvironment;
     private readonly IShellFeaturesManager _shellFeaturesManager;
-    private readonly IEnumerable<IPlacementNodeFilterProvider> _placementParseMatchProviders;
+    private readonly IEnumerable<IPlacementNodeFilterProvider> _filterProviders;
     private readonly Dictionary<string, PlacementFile> _placementFileCache = new();
-    private readonly Dictionary<PlacementNode, Func<ShapePlacementContext, bool>> _predicateCache = new();
 
     public ShapePlacementParsingStrategy(
         IHostEnvironment hostingEnvironment,
         IShellFeaturesManager shellFeaturesManager,
-        IEnumerable<IPlacementNodeFilterProvider> placementParseMatchProviders)
+        IEnumerable<IPlacementNodeFilterProvider> filterProviders)
     {
         _hostingEnvironment = hostingEnvironment;
         _shellFeaturesManager = shellFeaturesManager;
-        _placementParseMatchProviders = placementParseMatchProviders;
+        _filterProviders = filterProviders;
     }
 
     public override async ValueTask DiscoverAsync(ShapeTableBuilder builder)
@@ -66,77 +65,27 @@ public class ShapePlacementParsingStrategy : ShapeTableProvider, IShapeTableHarv
 
     private void ProcessPlacementFile(ShapeTableBuilder builder, IFeatureInfo featureDescriptor, PlacementFile placementFile)
     {
-        foreach (var entry in placementFile)
+        foreach (var (shapeType, nodes) in placementFile)
         {
-            var shapeType = entry.Key;
+            // The last rule that matches has the priority.
+            var rules = nodes.Select(node => new PlacementRule(node, _filterProviders)).Reverse().ToArray();
 
-            foreach (var filter in entry.Value)
+            builder.Describe(shapeType)
+                .From(featureDescriptor)
+                .Placement(context => FindPlacement(rules, context));
+        }
+    }
+
+    private static PlacementInfo FindPlacement(PlacementRule[] rules, ShapePlacementContext context)
+    {
+        foreach (var rule in rules)
+        {
+            if (rule.IsMatch(context))
             {
-                var matches = filter.Filters;
-
-                if (!_predicateCache.TryGetValue(filter, out var predicate))
-                {
-                    predicate = ctx => CheckFilter(ctx, filter);
-
-                    if (matches.Count > 0)
-                    {
-                        predicate = matches.Aggregate(predicate, BuildPredicate);
-                    }
-
-                    _predicateCache[filter] = predicate;
-                }
-
-                // The tab and card names of a placement file are data, translated with data localization.
-                var placement = new PlacementInfo(
-                    filter.Location,
-                    null,
-                    filter.ShapeType,
-                    null,
-                    filter.Alternates,
-                    filter.Wrappers,
-                    isDataOwned: true
-                );
-
-                builder.Describe(shapeType)
-                    .From(featureDescriptor)
-                    .Placement(ctx => predicate(ctx), placement);
+                return rule.Placement;
             }
         }
-    }
 
-    public static bool CheckFilter(ShapePlacementContext ctx, PlacementNode filter)
-    {
-        if (!string.IsNullOrEmpty(filter.DisplayType) && filter.DisplayType != ctx.DisplayType)
-        {
-            return false;
-        }
-
-        if (!string.IsNullOrEmpty(filter.Differentiator) && filter.Differentiator != ctx.Differentiator)
-        {
-            return false;
-        }
-
-        return true;
-    }
-
-    private Func<ShapePlacementContext, bool> BuildPredicate(Func<ShapePlacementContext, bool> predicate,
-          KeyValuePair<string, object> term)
-    {
-        return BuildPredicate(predicate, term, _placementParseMatchProviders);
-    }
-
-    public static Func<ShapePlacementContext, bool> BuildPredicate(Func<ShapePlacementContext, bool> predicate,
-            KeyValuePair<string, object> term, IEnumerable<IPlacementNodeFilterProvider> placementMatchProviders)
-    {
-        if (placementMatchProviders != null)
-        {
-            var providersForTerm = placementMatchProviders.Where(x => x.Key.Equals(term.Key, StringComparison.Ordinal));
-            if (providersForTerm.Any())
-            {
-                var expression = term.Value;
-                return ctx => providersForTerm.Any(x => x.IsMatch(ctx, expression)) && predicate(ctx);
-            }
-        }
-        return predicate;
+        return null;
     }
 }

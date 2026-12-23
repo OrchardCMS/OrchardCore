@@ -1,9 +1,9 @@
 @using OrchardCore.Indexing.Models
 
-@model ShapeViewModel<IndexProfile>
+@model IndexProfile
 
 <a asp-action="Synchronize"
-   asp-route-id="@Model.Value.Id"
+   asp-route-id="@Model.Id"
    class="dropdown-item btn-sm"
    data-title="@T["Synchronize index"]"
    data-message="@T["This will synchronize the indexing of content items. Continue?"]"
@@ -13,7 +13,7 @@
    data-url-af="UnsafeUrl">@T["Synchronize"]</a>
 
 <a asp-action="Reset"
-   asp-route-id="@Model.Value.Id"
+   asp-route-id="@Model.Id"
    class="dropdown-item btn-sm"
    data-title="@T["Reset index"]"
    data-message="@T["This will restart the indexing of all content items. Continue?"]"
@@ -23,7 +23,7 @@
    data-url-af="UnsafeUrl">@T["Reset"]</a>
 
 <a asp-action="Rebuild"
-   asp-route-id="@Model.Value.Id"
+   asp-route-id="@Model.Id"
    class="dropdown-item btn-sm text-danger"
    data-title="@T["Rebuild index"]"
    data-message="@T["Your index will be rebuilt, which might alter some services during the process. Continue?"]"
@@ -32,7 +32,7 @@
    data-url-af="UnsafeUrl">@T["Rebuild"]</a>
 
 <a asp-action="Delete"
-   asp-route-id="@Model.Value.Id"
+   asp-route-id="@Model.Id"
    asp-route-force="true"
    class="dropdown-item btn-sm text-danger"
    data-title="@T["Force delete"]"

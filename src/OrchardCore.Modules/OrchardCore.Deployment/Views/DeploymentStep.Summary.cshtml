@@ -1,5 +1,5 @@
+@model OrchardCore.Deployment.ViewModels.DeploymentStepSummaryViewModel
 @using System.Text.Json.Serialization
-@model dynamic
 
 <div class="w-100">
     <div class="float-end">
@@ -20,5 +20,5 @@
            data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>
     </div>
 
-    @await DisplayAsync(Model.Content)
+    @await DisplayZoneAsync("Content")
 </div>

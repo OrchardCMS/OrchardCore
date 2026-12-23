@@ -2,7 +2,7 @@
 @model ForEachTaskViewModel
 
 @{
-    var enumerableEditor = await Factory.CreateWorkflowExpressionEditorAsync(Html, m => m.Enumerable, editor =>
+    var enumerableEditor = Html.CreateWorkflowExpressionEditor(m => m.Enumerable, editor =>
     {
         editor.Label = T["Items"].Value;
         editor.Hint = T["The list to iterate: a JavaScript list, a Liquid template that renders a JSON array or comma-separated values, or a literal list."].Value;

@@ -699,14 +699,14 @@ msgctxt "OrchardCore.Templates.Views.TemplateAlternateEntry.Status.SummaryAdmin"
 msgid "Overridden"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.RenderedBy
+#. Format arguments: {0}: Model.RenderedBy
 #: Views/TemplateAlternateEntry.Status.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Templates.Views.TemplateAlternateEntry.Status.SummaryAdmin"
 msgid "Rendered by {0}"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.RenderedBy
+#. Format arguments: {0}: Model.RenderedBy
 #: Views/TemplateAlternateEntry.Status.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Templates.Views.TemplateAlternateEntry.Status.SummaryAdmin"
@@ -738,7 +738,7 @@ msgctxt "OrchardCore.Templates.Views.TemplateCreateButton"
 msgid "Template sources"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/TemplateEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Templates.Views.TemplateEntry.Checkbox.SummaryAdmin"

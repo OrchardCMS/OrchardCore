@@ -1,6 +1,5 @@
-@model dynamic
 
-@if (Model.Content != null)
+@if (HasZone("Content"))
 {
-    @await DisplayAsync(Model.Content)
+    @await DisplayZoneAsync("Content")
 }

@@ -1,13 +1,12 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Recipes.Models
 
-@model ShapeViewModel<RecipeEntry>
+@model RecipeEntry
 
-<a id="btn-run-@Html.GenerateIdFromName(Model.Value.Name)"
+<a id="btn-run-@Html.GenerateIdFromName(Model.Name)"
    asp-action="Execute"
    asp-controller="Admin"
-   asp-route-basePath="@Model.Value.BasePath"
-   asp-route-fileName="@Model.Value.FileName"
+   asp-route-basePath="@Model.BasePath"
+   asp-route-fileName="@Model.FileName"
    role="button"
    class="btn btn-primary btn-sm"
    data-title="@T["Recipes"]"

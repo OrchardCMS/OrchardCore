@@ -11,16 +11,8 @@ public class UserConfirmedEventDisplayDriver : ActivityDisplayDriver<UserConfirm
     public override Task<IDisplayResult> DisplayAsync(UserConfirmedEvent activity, BuildDisplayContext context)
     {
         return CombineAsync(
-            Factory("UserConfirmedEvent_Fields_Thumbnail", static (UserConfirmedEvent a) => new UserConfirmedEventViewModel(a), activity).Location("Thumbnail", "Content"),
-            Factory("UserConfirmedEvent_Fields_Design", static (ctx, activity) =>
-            {
-                var shape = new UserConfirmedEventViewModel
-                {
-                    Activity = activity,
-                };
-
-                return shape;
-            }, activity).Location("Design", "Content")
+            View("UserConfirmedEvent_Fields_Thumbnail", new UserConfirmedEventViewModel(activity)).Location("Thumbnail", "Content"),
+            View("UserConfirmedEvent_Fields_Design", new UserConfirmedEventViewModel(activity)).Location("Design", "Content")
         );
     }
 }

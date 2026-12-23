@@ -1,3 +1,4 @@
+@model MenuItemAdminViewModel
 @*
     Main shape for Admin display types of MenuItem stereotype items, which is used to render
     a menu item in the hierarchy editor.
@@ -5,18 +6,15 @@
     be rendered - as flat siblings (with a "data-depth" attribute conveying nesting level)
     rather than in a nested <ol>, so the whole tree is a single flat drag-and-drop list.
 *@
-@using OrchardCore.DisplayManagement.Zones
 @using OrchardCore.Admin
-@using OrchardCore.DisplayManagement
 
 @inject OrchardCore.ContentManagement.Display.IContentItemDisplayManager ContentItemDisplayManager
 @inject OrchardCore.DisplayManagement.ModelBinding.IUpdateModelAccessor ModelUpdaterAccessor
 
 @{
-    ContentItem contentItem = Model.ContentItem;
+    var contentItem = Model.ContentItem;
     contentItem.TryGet<MenuItemsListPart>(out var menuItems);
     var index = 0;
-    int depth = Model.Depth;
 }
 
 @* The buttons of the item go in its Actions zone, which is rendered in the actions layout configured in the admin settings
@@ -46,21 +44,21 @@
         </a>
         </text>;
 
-    await ((IShape)((IZoneHolding)Model).Zones["Actions"]).AddAsync(actions(null));
+    Shape.GetOrAddZone("Actions").Add((IHtmlContent)actions(null));
 }
 
-<li class="menu-item list-group-item" id="menu-id-@Model.Index" data-index="@Model.Index" data-depth="@depth" style="margin-left: @(depth * 1.5)rem">
+<li class="menu-item list-group-item" id="menu-id-@Model.Index" data-index="@Model.Index" data-depth="@Model.Depth" style="margin-left: @(Model.Depth * 1.5)rem">
     <div class="menu-item menu-item-title border rounded p-2 ps-3 mb-1 d-flex flex-row justify-content-between align-items-center">
-        @if (Model.Content != null)
+        @if (HasZone("Content"))
         {
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         }
         else
         {
             @*For dynamically created menus that do not have a driver*@
             <span>@contentItem.DisplayText <span class="text-muted dashed">@contentItem.ContentType</span></span>
         }
-        @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
+        @await DisplayAsync(Shape.CreateAdminListActions())
     </div>
 </li>
 
@@ -71,9 +69,12 @@
     @foreach (var menuItem in menuItems.MenuItems)
     {
         var menuItemShape = await ContentItemDisplayManager.BuildDisplayAsync(menuItem, updater, "Admin");
-        menuItemShape.Properties["MenuPart"] = Model.MenuPart;
-        menuItemShape.Properties["Index"] = Model.Index + "-" + index++;
-        menuItemShape.Properties["Depth"] = depth + 1;
+        menuItemShape.Model = new MenuItemAdminViewModel(menuItem)
+        {
+            MenuPart = Model.MenuPart,
+            Index = Model.Index + "-" + index++,
+            Depth = Model.Depth + 1,
+        };
         @await DisplayAsync(menuItemShape)
     }
 }

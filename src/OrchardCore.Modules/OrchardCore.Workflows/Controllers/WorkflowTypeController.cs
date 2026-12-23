@@ -1,8 +1,6 @@
-using System.Globalization;
 using System.IO.Compression;
 using System.Net.Mime;
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using Dapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,14 +15,12 @@ using OrchardCore.Deployment.Core.Services;
 using OrchardCore.FileStorage;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Json;
 using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Recipes.Models;
 using OrchardCore.Routing;
-using OrchardCore.Workflows.Activities;
 using OrchardCore.Workflows.Deployment;
 using OrchardCore.Workflows.Helpers;
 using OrchardCore.Workflows.Indexes;
@@ -48,7 +44,6 @@ public sealed class WorkflowTypeController : Controller
     private readonly IWorkflowTypeIdGenerator _workflowTypeIdGenerator;
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<WorkflowTypePropertiesViewModel> _propertiesDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly JsonSerializerOptions _documentJsonSerializerOptions;
@@ -66,7 +61,6 @@ public sealed class WorkflowTypeController : Controller
         IWorkflowTypeVersionStore workflowTypeVersionStore,
         IWorkflowTypeIdGenerator workflowTypeIdGenerator,
         IAuthorizationService authorizationService,
-        IShapeFactory shapeFactory,
         IDisplayManager<WorkflowTypePropertiesViewModel> propertiesDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
@@ -85,7 +79,6 @@ public sealed class WorkflowTypeController : Controller
         _workflowTypeIdGenerator = workflowTypeIdGenerator;
         _authorizationService = authorizationService;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _propertiesDisplayManager = propertiesDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         _tempDirectoryProvider = tempDirectoryProvider;
@@ -150,7 +143,7 @@ public sealed class WorkflowTypeController : Controller
             routeData.Values.TryAdd("Options.Search", options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
         var model = new WorkflowTypeIndexViewModel
         {
             WorkflowTypes = workflowTypes

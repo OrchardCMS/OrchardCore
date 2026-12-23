@@ -1,7 +1,6 @@
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.Layout;
 using OrchardCore.DisplayManagement.Theming;
 using OrchardCore.DisplayManagement.Views;
@@ -30,14 +29,11 @@ public class ShapeResultTests
 
         var shape = await displayManager.BuildEditorAsync(model, updater: null, isNew: false, groupId: renderingGroupId);
 
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var testZone = shape.GetZone(GroupDisplayDriverStub.ZoneName);
 
         Assert.NotNull(testZone);
 
-        var shapeModel = testZone.Items[0] as ShapeViewModel<GroupModel>;
-
-        Assert.NotNull(shapeModel);
-        Assert.Equal(shapeModel.Value.Value, model.Value);
+        Assert.Same(model, testZone.Items[0].Model);
     }
 
     [Theory]
@@ -55,7 +51,7 @@ public class ShapeResultTests
 
         var shape = await displayManager.BuildEditorAsync(model, updater: null, isNew: false, groupId: renderingGroupId);
 
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var testZone = shape.GetZone(GroupDisplayDriverStub.ZoneName);
 
         Assert.Null(testZone);
     }
@@ -70,7 +66,7 @@ public class ShapeResultTests
 
         var shape = await displayManager.BuildEditorAsync(model, updater: null, isNew: false);
 
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var testZone = shape.GetZone(GroupDisplayDriverStub.ZoneName);
 
         Assert.Null(testZone);
     }
@@ -85,10 +81,10 @@ public class ShapeResultTests
 
         var shape = await displayManager.BuildEditorAsync(model, updater: null, isNew: false);
 
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var testZone = shape.GetZone(GroupDisplayDriverStub.ZoneName);
 
         Assert.NotNull(testZone);
-        Assert.IsType<ShapeViewModel<GroupModel>>(testZone.Items[0]);
+        Assert.IsType<GroupModel>(testZone.Items[0].Model);
     }
 
     [Fact]
@@ -101,26 +97,52 @@ public class ShapeResultTests
 
         var shape = await displayManager.BuildEditorAsync(model, updater: null, isNew: false);
 
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var testZone = shape.GetZone(GroupDisplayDriverStub.ZoneName);
 
         Assert.NotNull(testZone);
-        Assert.IsType<ShapeViewModel<GroupModel>>(testZone.Items[0]);
+        Assert.IsType<GroupModel>(testZone.Items[0].Model);
     }
 
     [Fact]
-    public async Task Shape_NonInterceptedStateInitializerRunsAfterMetadataIsPopulated_Succeeds()
+    public async Task ApplyAsync_DisplayingHandlers_RunWhenTheShapeIsRendered()
     {
-        var serviceProvider = GetServiceProvider(new MetadataInitializerDisplayDriverStub());
+        var serviceProvider = GetServiceProvider(new InitializeDisplayDriverStub());
 
         var displayManager = serviceProvider.GetRequiredService<IDisplayManager<GroupModel>>();
-        var shape = await displayManager.BuildEditorAsync(new GroupModel(), updater: null, isNew: false);
-        var testZone = shape.GetProperty<IShape>(GroupDisplayDriverStub.ZoneName);
+        var editor = await displayManager.BuildEditorAsync(new GroupModel(), updater: null, isNew: false, groupId: "", htmlPrefix: "Outer");
+        var shape = Assert.Single(editor.GetZone(GroupDisplayDriverStub.ZoneName).Items);
 
-        Assert.NotNull(testZone);
+        Assert.Equal("test", shape.Type);
+        Assert.Equal("Outer.GroupModel", shape.Prefix);
+        Assert.Equal("initialized", shape.GetModel<GroupModel>().Value);
+        Assert.Empty(shape.Alternates);
 
-        var shapeModel = Assert.IsType<AttributedShapeViewModel>(testZone.Items[0]);
+        using var renderer = new TestShapeRenderer()
+            .AddTemplate("test", "default")
+            .AddTemplate("test__sync", "sync")
+            .AddTemplate("test__async", context =>
+            {
+                context.Write(context.GetModel<GroupModel>().Value);
 
-        Assert.Equal("state:2:Edit", shapeModel.InitializerDisplayType);
+                return ValueTask.CompletedTask;
+            });
+
+        // The asynchronous handlers are awaited before the template is selected.
+        Assert.Equal("initialized, sync, async", await renderer.RenderAsync(shape));
+        Assert.Equal(["test__sync", "test__async"], shape.Alternates);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_FactoryResult_HasThePrefixOfTheDriver()
+    {
+        var serviceProvider = GetServiceProvider(new FactoryDisplayDriverStub());
+
+        var displayManager = serviceProvider.GetRequiredService<IDisplayManager<GroupModel>>();
+        var editor = await displayManager.BuildEditorAsync(new GroupModel(), updater: null, isNew: false);
+        var shape = Assert.Single(editor.GetZone(GroupDisplayDriverStub.ZoneName).Items);
+
+        Assert.Equal("CustomType", shape.Type);
+        Assert.Equal(nameof(GroupModel), shape.Prefix);
     }
 
     private sealed class RenderPredicateDisplayDriverStub : DisplayDriver<GroupModel>
@@ -168,15 +190,32 @@ public class ShapeResultTests
                 .RenderWhen(static state => Task.FromResult((bool)state!), _canRender);
     }
 
-    private sealed class MetadataInitializerDisplayDriverStub : DisplayDriver<GroupModel>
+    private sealed class InitializeDisplayDriverStub : DisplayDriver<GroupModel>
     {
         public override IDisplayResult Edit(GroupModel model, BuildEditorContext context)
-            => Initialize<AttributedShapeViewModel, string, int>(
-               "MetadataInitializer",
-               static (shape, state, count) => shape.InitializerDisplayType = $"{state}:{count}:{shape.Metadata.DisplayType}",
-               "state",
-               2)
-               .Location(GroupDisplayDriverStub.ZoneName);
+            => Initialize<GroupModel>("test", async viewModel =>
+                {
+                    await Task.Yield();
+                    viewModel.Value = "initialized";
+                })
+                .Location(GroupDisplayDriverStub.ZoneName)
+                .Displaying(shape =>
+                {
+                    shape.AddAlternate("test__sync");
+                    shape.GetModel<GroupModel>().Value += ", sync";
+                })
+                .Displaying(async shape =>
+                {
+                    await Task.Yield();
+                    shape.AddAlternate("test__async");
+                    shape.GetModel<GroupModel>().Value += ", async";
+                });
+    }
+
+    private sealed class FactoryDisplayDriverStub : DisplayDriver<GroupModel>
+    {
+        public override IDisplayResult Edit(GroupModel model, BuildEditorContext context)
+            => Factory("test", () => new Shape("CustomType")).Location(GroupDisplayDriverStub.ZoneName);
     }
 
     private static ServiceProvider GetServiceProvider(IDisplayDriver<GroupModel> driver)
@@ -185,9 +224,7 @@ public class ShapeResultTests
 
         serviceCollection.AddScripting()
             .AddLogging()
-            .AddScoped<ILoggerFactory, NullLoggerFactory>()
             .AddScoped<IThemeManager, ThemeManager>()
-            .AddScoped<IShapeFactory, DefaultShapeFactory>()
             .AddScoped<IExtensionManager, StubExtensionManager>()
             .AddScoped<IShapeTableManager, TestShapeTableManager>()
             .AddScoped<ILayoutAccessor, LayoutAccessor>()

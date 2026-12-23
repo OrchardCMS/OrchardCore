@@ -227,10 +227,12 @@ Copy the corresponding markup from the HTML template into these files, then repl
 
 === "Razor"
 
-    ``` html
+    ``` cshtml
+    @model OrchardCore.ContentManagement.Display.ViewModels.ContentItemViewModel
+
     <article>
         <h1>@Model.ContentItem.DisplayText</h1>
-        @await DisplayAsync(Model.Content.HtmlBodyPart)
+        @await DisplayAsync(Shape.GetZone("Content")?.GetItem("HtmlBodyPart"))
     </article>
     ```
 

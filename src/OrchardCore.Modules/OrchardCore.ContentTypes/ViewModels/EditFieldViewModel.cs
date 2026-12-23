@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentTypes.ViewModels;
 
@@ -21,7 +22,7 @@ public class EditFieldViewModel
     public ContentPartFieldDefinition PartFieldDefinition { get; set; }
 
     [BindNever]
-    public dynamic Shape { get; set; }
+    public Shape Shape { get; set; }
 
     /// <summary>
     /// The editor name of the field.

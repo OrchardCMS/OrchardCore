@@ -34,15 +34,9 @@ public sealed class HtmlMenuItemPartDisplayDriver : ContentPartDisplayDriver<Htm
     public override IDisplayResult Display(HtmlMenuItemPart part, BuildPartDisplayContext context)
     {
         return Combine(
-            Dynamic("HtmlMenuItemPart_Admin", static (shape, part) =>
-            {
-                shape.MenuItemPart = part;
-            }, part)
+            View("HtmlMenuItemPart_Admin", part)
             .Location("Admin", "Content:10"),
-            Dynamic("HtmlMenuItemPart_Thumbnail", static (shape, part) =>
-            {
-                shape.MenuItemPart = part;
-            }, part)
+            View("HtmlMenuItemPart_Thumbnail", part)
             .Location("Thumbnail", "Content:10")
         );
     }

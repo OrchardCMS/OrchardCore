@@ -1,4 +1,2 @@
-﻿@{
-    string currentEditor = Model.Editor;
-}
-<option value="TextArea" selected="@(currentEditor == "TextArea")">@T["Multi-line"]</option>
+﻿@model string
+<option value="TextArea" selected="@(Model == "TextArea")">@T["Multi-line"]</option>

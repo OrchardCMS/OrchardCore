@@ -1380,7 +1380,7 @@ msgctxt "OrchardCore.Media.Views.MediaProfileCreateImageProcessing.Edit"
 msgid "Width"
 msgstr ""
 
-#. Format arguments: {0}: Model.Value.Name
+#. Format arguments: {0}: Model.Name
 #: Views/MediaProfileEntry.Checkbox.SummaryAdmin.cshtml
 #, csharp-format
 msgctxt "OrchardCore.Media.Views.MediaProfileEntry.Checkbox.SummaryAdmin"

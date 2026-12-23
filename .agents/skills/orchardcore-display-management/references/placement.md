@@ -31,7 +31,7 @@
 | `contentPart` | Single/array of part names the content item must contain |
 | `path` | Single/array of request paths |
 
-Custom filters: implement `IPlacementNodeFilterProvider`.
+Custom filters: implement `IPlacementNodeFilterProvider` and register it as a singleton. `CreateFilter(expression)` is called once per rule, read the expression with `PlacementFilterExpression.GetValues()`.
 
 ## Placement info
 
@@ -137,7 +137,7 @@ A part created in JSON (no driver) renders as `ContentPart` (detail) / `ContentP
 { "ContentPart": [{ "place": "MyGalleryZone", "differentiator": "GalleryPart" }] }
 ```
 
-Then in `Content-Product.Detail.cshtml`: `@await DisplayAsync(Model.MyGalleryZone)`.
+Then in `Content-Product.cshtml`: `@await DisplayZoneAsync("MyGalleryZone")`.
 
 ## Precedence
 

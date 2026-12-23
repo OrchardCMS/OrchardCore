@@ -1,5 +1,9 @@
+using OrchardCore.DisplayManagement;
+using OrchardCore.Templates.Models;
+using OrchardCore.Templates.Services;
 using OrchardCore.Tests.Apis.Context;
 using OrchardCore.Tests.Localization;
+using OrchardCore.Title.ViewModels;
 
 namespace OrchardCore.Tests.DisplayManagement;
 
@@ -31,5 +35,33 @@ public class LiquidShapeTemplateRenderingTests
         Assert.False(string.IsNullOrWhiteSpace(title.TextContent));
         Assert.Contains("Posted by", english.QuerySelector(".post-preview .post-meta").TextContent);
         Assert.Contains("Publié par", french.QuerySelector(".post-preview .post-meta").TextContent);
+    }
+
+    [Fact]
+    public async Task RenderAsync_LiquidWrappers_RenderTheirChildContentAroundTheShape()
+    {
+        // Arrange
+        using var context = new SiteContext();
+        await context.InitializeAsync();
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var templatesManager = scope.ServiceProvider.GetRequiredService<TemplatesManager>();
+
+            await templatesManager.UpdateTemplateAsync("TestTitle", new Template { Content = "{{ Model.Title }}" });
+            await templatesManager.UpdateTemplateAsync("TestInner", new Template { Content = "<b title=\"{{ Model.Title }}\">{{ Model.Metadata.ChildContent }}</b>" });
+            await templatesManager.UpdateTemplateAsync("TestOuter", new Template { Content = "{% if Model.Metadata.ChildContent %}<p>{{ Model.Metadata.ChildContent }}</p>{% endif %}" });
+        });
+
+        await context.UsingTenantScopeAsync(async scope =>
+        {
+            var renderer = scope.ServiceProvider.GetRequiredService<IShapeRenderer>();
+            var shape = new Shape("TestTitle", new TitlePartViewModel { Title = "<Title>" }) { Wrappers = ["TestInner", "TestOuter"] };
+
+            // Act
+            var html = await renderer.RenderToStringAsync(shape);
+
+            // Assert
+            Assert.Equal("<p><b title=\"&lt;Title&gt;\">&lt;Title&gt;</b></p>", html);
+        });
     }
 }

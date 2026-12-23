@@ -1,4 +1,5 @@
 @using System.Globalization
+@using OrchardCore.DisplayManagement.ViewModels
 
 @model PublishLaterPartViewModel
 
@@ -7,7 +8,7 @@
     var scheduledUtc = Model.ScheduledPublishUtc.Value.ToString("yyyy-MM-ddTHH:mm:sszzz", CultureInfo.InvariantCulture);
 
     @* A fact about the item, so it reads as a badge like the other facts of the row. *@
-    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Scheduled to be published on {0}", (object)(await DisplayAsync(await New.DateTime(Utc: Model.ScheduledPublishUtc, Format: "g")))]">
-        <i class="fa-solid fa-clock text-secondary" aria-hidden="true"></i> <time datetime="@scheduledUtc">@await DisplayAsync(await New.Timespan(Utc: Model.ScheduledPublishUtc))</time>
+    <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Scheduled to be published on {0}", (object)(await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = Model.ScheduledPublishUtc, Format = "g" })))]">
+        <i class="fa-solid fa-clock text-secondary" aria-hidden="true"></i> <time datetime="@scheduledUtc">@await DisplayAsync(new Shape("TimeSpan", new TimeSpanViewModel { Utc = Model.ScheduledPublishUtc }))</time>
     </span>
 }

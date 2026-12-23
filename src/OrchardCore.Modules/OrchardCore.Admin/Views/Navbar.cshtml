@@ -1,23 +1,21 @@
-@using OrchardCore.Admin.Models
-@using OrchardCore.DisplayManagement
+@model OrchardCore.Admin.Models.Navbar
 @using OrchardCore.DisplayManagement.ModelBinding
-@using OrchardCore.DisplayManagement.Zones
 
-@inject IDisplayManager<Navbar> DisplayManager
+@inject IDisplayManager<OrchardCore.Admin.Models.Navbar> DisplayManager
 @inject IUpdateModelAccessor UpdateModelAccessor
 
-@if (Model.Content == null)
-{
-    var shape = await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, (string)Model.Metadata.DisplayType);
+@{
+    // The shape is built here when a template displays it by its type.
+    var navbar = Shape.HasZone("Content")
+        ? Shape
+        : await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, Shape.DisplayType);
 
-    if (!shape.TryGetProperty<IShape>("Content", out var content))
+    if (!navbar.HasZone("Content"))
     {
         return;
     }
-
-    Model.Content = content;
 }
 
 <ul class="navbar-nav user-top-navbar">
-    @await DisplayAsync(Model.Content)
+    @await DisplayAsync(navbar.GetZone("Content"))
 </ul>

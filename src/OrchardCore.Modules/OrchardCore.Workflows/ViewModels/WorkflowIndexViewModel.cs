@@ -21,7 +21,7 @@ public class WorkflowIndexViewModel
 
     public IList<WorkflowEntry> Workflows { get; set; }
     public WorkflowIndexOptions Options { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
     public string ReturnUrl { get; set; }
 
     /// <summary>

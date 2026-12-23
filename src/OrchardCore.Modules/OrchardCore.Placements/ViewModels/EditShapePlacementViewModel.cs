@@ -15,5 +15,5 @@ public class EditShapePlacementViewModel
     /// Gets or sets the editor of the placement rules, built by the display drivers of <see cref="EditShapePlacementViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

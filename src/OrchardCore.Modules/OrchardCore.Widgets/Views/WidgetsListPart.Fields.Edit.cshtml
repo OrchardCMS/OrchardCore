@@ -1,4 +1,5 @@
-<input type="hidden" id="@Model.CardShape.ZonesId" name="@Model.CardShape.ZonesName" value="@Model.CardShape.ZoneValue" class="source-zone" />
-<input type="hidden" id="@Model.CardShape.PrefixesId" name="@Model.CardShape.PrefixesName" value="@Model.CardShape.PrefixValue" />
-<input type="hidden" id="@Model.CardShape.ContentTypesId" name="@Model.CardShape.ContentTypesName"  value="@Model.CardShape.ContentItem.ContentType" />
-<input type="hidden" id="@Model.CardShape.ContentItemsId" name="@Model.CardShape.ContentItemsName"  value="@Model.CardShape.ContentItem.ContentItemId" />
+@model ContentCardViewModel
+<input type="hidden" id="@Model.ZonesId" name="@Model.ZonesName" value="@Model.ZoneValue" class="source-zone" />
+<input type="hidden" id="@Model.PrefixesId" name="@Model.PrefixesName" value="@Model.PrefixValue" />
+<input type="hidden" id="@Model.ContentTypesId" name="@Model.ContentTypesName"  value="@Model.ContentItem.ContentType" />
+<input type="hidden" id="@Model.ContentItemsId" name="@Model.ContentItemsName"  value="@Model.ContentItem.ContentItemId" />

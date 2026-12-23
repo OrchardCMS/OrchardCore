@@ -1,4 +1,3 @@
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.ModelBinding
 @using OrchardCore.Themes.Services
 
@@ -25,10 +24,10 @@
     // in the top bar for the drawer layout, from the one rendering, so that what it injects is injected once. A
     // rendered shape can only be written once, so it is written to a string that both places output.
     using var brandingWriter = new System.IO.StringWriter();
-    Microsoft.AspNetCore.Html.IHtmlContent brandingContent = await DisplayAsync(await New.AdminBranding());
+    Microsoft.AspNetCore.Html.IHtmlContent brandingContent = await CaptureAsync(new Shape("AdminBranding"));
     brandingContent.WriteTo(brandingWriter, System.Text.Encodings.Web.HtmlEncoder.Default);
     var brandingHtml = new Microsoft.AspNetCore.Html.HtmlString(brandingWriter.ToString());
-    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
+    var navbar = await CaptureAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
 
     // The schemes of the site, after every other stylesheet so their rules apply over the stylesheet's fallback.
     var schemesUrl = await AdminSchemes.GetStylesheetUrlAsync(Url);

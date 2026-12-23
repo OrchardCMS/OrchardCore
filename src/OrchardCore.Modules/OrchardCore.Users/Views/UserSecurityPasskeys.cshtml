@@ -1,3 +1,4 @@
+@using OrchardCore.DisplayManagement.ViewModels
 @model PasskeysViewModel
 
 <div class="card text-bg-theme" id="passkeys">
@@ -66,11 +67,11 @@
                                 }
                             </div>
                             <small class="text-body-secondary">
-                                @T["Added {0}", await DisplayAsync(await New.DateTime(Utc: passkey.CreatedUtc, Format: "g"))]
+                                @T["Added {0}", await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = passkey.CreatedUtc, Format = "g" }))]
                                 &middot;
                                 @if (passkey.LastUsedUtc.HasValue)
                                 {
-                                    @T["Last used {0}", await DisplayAsync(await New.DateTime(Utc: passkey.LastUsedUtc.Value, Format: "g"))]
+                                    @T["Last used {0}", await CaptureAsync(new Shape("DateTime", new DateTimeViewModel { Utc = passkey.LastUsedUtc.Value, Format = "g" }))]
                                 }
                                 else
                                 {

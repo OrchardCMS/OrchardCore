@@ -10,10 +10,10 @@ public class ShapeDisplayTypeTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var shapeDisplayType = (await arguments.Item2.EvaluateAsync(context)).ToStringValue(context);
-            shape.Metadata.DisplayType = shapeDisplayType;
+            shape.DisplayType = shapeDisplayType;
         }
 
         return Completion.Normal;

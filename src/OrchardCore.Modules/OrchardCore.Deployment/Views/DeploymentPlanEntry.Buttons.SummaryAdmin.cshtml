@@ -1,10 +1,9 @@
 @using OrchardCore.Deployment.ViewModels
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<DeploymentPlanEntry>
+@model DeploymentPlanEntry
 
-<a asp-action="Display" asp-controller="DeploymentPlan" asp-route-id="@Model.Value.DeploymentPlan.Id" class="btn btn-info btn-sm">@T["Manage steps"]</a>
+<a asp-action="Display" asp-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlan.Id" class="btn btn-info btn-sm">@T["Manage steps"]</a>
 
-<a asp-action="Edit" asp-controller="DeploymentPlan" asp-route-id="@Model.Value.DeploymentPlan.Id" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
+<a asp-action="Edit" asp-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlan.Id" class="btn btn-primary btn-sm">@Localize(CommonLocalizationSources.Edit)</a>
 
-<a asp-action="Delete" asp-controller="DeploymentPlan" asp-route-id="@Model.Value.DeploymentPlan.Id" class="btn btn-danger btn-sm" data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>
+<a asp-action="Delete" asp-controller="DeploymentPlan" asp-route-id="@Model.DeploymentPlan.Id" class="btn btn-danger btn-sm" data-url-af="RemoveUrl UnsafeUrl">@Localize(CommonLocalizationSources.Delete)</a>

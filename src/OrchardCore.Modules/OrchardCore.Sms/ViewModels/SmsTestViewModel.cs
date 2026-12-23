@@ -20,5 +20,5 @@ public class SmsTestViewModel
     /// Gets or sets the editor of the test SMS page, built by the display drivers of <see cref="SmsTestViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

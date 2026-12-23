@@ -1,7 +1,6 @@
 @using OrchardCore.Admin.Models
 @using OrchardCore.Admin
 @using Microsoft.AspNetCore.Mvc.Localization
-@using OrchardCore.DisplayManagement
 @using OrchardCore.Indexing.Models
 @using OrchardCore.Indexing.ViewModels
 @using OrchardCore.Infrastructure.Entities
@@ -75,9 +74,9 @@
                             <div class="row row-cols-1 row-cols-md-3 g-2 pb-3 border-bottom">
                                 @foreach (var source in sourceGroup.Sources)
                                 {
-                                    IShape shape = await New.IndexProfile_Link(ProviderName: source.ProviderName, Type: source.Type, IndexProfileKey: source);
-                                    shape.Metadata.Alternates.Add($"IndexProfile_Link__{source.ProviderName}");
-                                    shape.Metadata.Alternates.Add($"IndexProfile_Link__{source.ProviderName}__{source.Type}");
+                                    var shape = new Shape("IndexProfile_Link", source);
+                                    shape.AddAlternate($"IndexProfile_Link__{source.ProviderName}");
+                                    shape.AddAlternate($"IndexProfile_Link__{source.ProviderName}__{source.Type}");
 
                                     @await DisplayAsync(shape)
                                 }

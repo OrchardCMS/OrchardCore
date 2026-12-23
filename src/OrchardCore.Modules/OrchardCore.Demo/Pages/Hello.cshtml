@@ -1,6 +1,7 @@
 @page
 @model DemoModel
 @using Microsoft.AspNetCore.Mvc.RazorPages
+@using OrchardCore.DisplayManagement.ViewModels
 
 @functions
 {
@@ -17,7 +18,7 @@
     }
 }
 
-@await Html.PartialAsync("Header", Model)
+@await Html.PartialAsync("Header", Model.Title)
 
 <h2>Hello from @ViewContext.RouteData.Values["page"]</h2>
 
@@ -25,5 +26,5 @@
     @Model.Message
 </p>
 <p>
-    Date using the DateTimeShape: @await DisplayAsync(await New.DateTime(Utc: null, Format: T["MMMM dd, yyyy"].Value))
+    Date using the DateTimeShape: @await DisplayAsync(new Shape("DateTime", new DateTimeViewModel { Utc = null, Format = T["MMMM dd, yyyy"].Value }))
 </p>

@@ -1,10 +1,9 @@
 @using OrchardCore.BackgroundTasks.ViewModels
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<BackgroundTaskEntry>
+@model BackgroundTaskEntry
 
 @{
-    var state = Model.Value.State;
+    var state = Model.State;
 }
 
 @if (state is null)

@@ -4,9 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using OrchardCore.Diagnostics;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Razor;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Title;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Environment.Shell.Builders;
 using OrchardCore.Environment.Shell.Scope;
@@ -33,7 +31,7 @@ public class DiagnosticsStartupFilterTests
             var requestTitle = requestServices.GetRequiredService<IPageTitleBuilder>();
             requestTitle.AddSegment(new HtmlString("Original"), "0");
             var requestResource = requestServices.GetRequiredService<ScopedResource>();
-            var requestFeature = new RazorViewFeature { ThemeLayout = Mock.Of<IZoneHolding>() };
+            var requestFeature = new RazorViewFeature { ThemeLayout = new Shape("Layout") };
             var requestActionContext = new ActionContext();
             context.Features.Set(requestFeature);
             context.Items["OrchardCore:ActionContext"] = requestActionContext;
@@ -73,7 +71,6 @@ public class DiagnosticsStartupFilterTests
                 var errorTitle = httpContext.RequestServices.GetRequiredService<IPageTitleBuilder>();
                 Assert.NotSame(requestTitle, errorTitle);
                 Assert.Same(errorTitle, ShellScope.Services.GetRequiredService<IPageTitleBuilder>());
-                Assert.Same(errorTitle, new PageTitleShapes().Title);
                 Assert.Same(errorTitle, new TestRazorPage { ViewContext = new ViewContext { HttpContext = httpContext } }.Title);
                 Assert.Same(HtmlString.Empty, errorTitle.GenerateTitle());
                 errorTitle.AddSegment(new HtmlString("Error"), "0");

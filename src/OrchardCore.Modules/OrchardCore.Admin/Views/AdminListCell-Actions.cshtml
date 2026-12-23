@@ -3,8 +3,8 @@
     which renders the row's 'Actions' and 'ActionsMenu' zones in the configured layout (Buttons, Menu, ...).
     The layouts render the actions this way themselves, and only create this shape when a template overrides a cell.
 *@
-@using OrchardCore.DisplayManagement
-@if (Model.Row is IShape row)
+@model OrchardCore.Admin.Models.AdminListCellViewModel
+@if (Model.Row != null)
 {
-    @await DisplayAsync(await Factory.CreateAdminListActionsAsync(row, (string)Model.ListName))
+    @await DisplayAsync(Model.Row.CreateAdminListActions(Model.ListName))
 }

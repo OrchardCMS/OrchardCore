@@ -33,7 +33,6 @@ public sealed class SitemapIndexController : Controller
     private readonly PagerOptions _pagerOptions;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -46,7 +45,6 @@ public sealed class SitemapIndexController : Controller
         IDisplayManager<CreateSitemapIndexViewModel> displayManager,
         IOptions<PagerOptions> pagerOptions,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeFactory shapeFactory,
         IStringLocalizer<SitemapIndexController> stringLocalizer,
         IHtmlLocalizer<SitemapIndexController> htmlLocalizer,
         INotifier notifier,
@@ -61,7 +59,6 @@ public sealed class SitemapIndexController : Controller
         _pagerOptions = pagerOptions.Value;
         _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -100,7 +97,7 @@ public sealed class SitemapIndexController : Controller
             routeData.Values.TryAdd(_optionsSearch, options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, count, routeData);
+        var pagerShape = pager.CreateShape(count, routeData);
 
         var model = new ListSitemapIndexViewModel
         {

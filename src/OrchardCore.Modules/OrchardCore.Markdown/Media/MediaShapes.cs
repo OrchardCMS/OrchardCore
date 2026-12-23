@@ -13,9 +13,9 @@ public class MediaShapes : ShapeTableProvider
             {
                 var editor = displaying.Shape;
 
-                if (editor.Metadata.Type == "MarkdownBodyPart_Edit__Wysiwyg")
+                if (editor.Type == "MarkdownBodyPart_Edit__Wysiwyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__MarkdownBodyPart");
+                    editor.AddWrapper("Media_Wrapper__MarkdownBodyPart");
                 }
             });
 
@@ -24,9 +24,9 @@ public class MediaShapes : ShapeTableProvider
             {
                 var editor = displaying.Shape;
 
-                if (editor.Metadata.Type == "MarkdownField_Edit__Wysiwyg")
+                if (editor.Type == "MarkdownField_Edit__Wysiwyg")
                 {
-                    editor.Metadata.Wrappers.Add("Media_Wrapper__MarkdownBodyPart");
+                    editor.AddWrapper("Media_Wrapper__MarkdownBodyPart");
                 }
             });
 

@@ -14,10 +14,10 @@ internal sealed class ShortcodeTemplateDisplayDriver : DisplayDriver<ShortcodeTe
     public override IDisplayResult Edit(ShortcodeTemplateViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<ShortcodeTemplateViewModel>("ShortcodeTemplateGeneral_Edit", m => Populate(model, m))
+            View("ShortcodeTemplateGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(CommonLocalizationSources.General, "10")),
             // The page creating a template describes its content differently.
-            Initialize<ShortcodeTemplateViewModel>(context.IsNew ? "ShortcodeTemplateCreateContent_Edit" : "ShortcodeTemplateContent_Edit", m => Populate(model, m))
+            View(context.IsNew ? "ShortcodeTemplateCreateContent_Edit" : "ShortcodeTemplateContent_Edit", model)
                 .Location(l => l.Zone("Footer", "1").Card(ShortcodesLocalizationSources.Template, "20")));
     }
 
@@ -38,16 +38,5 @@ internal sealed class ShortcodeTemplateDisplayDriver : DisplayDriver<ShortcodeTe
     protected override void BuildPrefix(ShortcodeTemplateViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(ShortcodeTemplateViewModel source, ShortcodeTemplateViewModel model)
-    {
-        model.Name = source.Name;
-        model.Content = source.Content;
-        model.Hint = source.Hint;
-        model.Usage = source.Usage;
-        model.DefaultValue = source.DefaultValue;
-        model.Categories = source.Categories;
-        model.SelectedCategories = source.SelectedCategories;
     }
 }

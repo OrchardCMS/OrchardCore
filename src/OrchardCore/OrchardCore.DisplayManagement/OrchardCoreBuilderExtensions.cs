@@ -70,7 +70,7 @@ public static class OrchardCoreBuilderExtensions
                 services.AddShapeTableProvider<ShapePlacementParsingStrategy>();
                 services.AddShapeTableProvider<ShapeTemplateBindingStrategy>();
 
-                services.AddScoped<IPlacementNodeFilterProvider, PathPlacementNodeFilterProvider>();
+                services.AddSingleton<IPlacementNodeFilterProvider, PathPlacementNodeFilterProvider>();
 
                 services.AddScoped<IShapePlacementProvider, ShapeTablePlacementProvider>();
 
@@ -78,21 +78,17 @@ public static class OrchardCoreBuilderExtensions
                 services.TryAddSingleton<IShapeTemplateFileProviderAccessor, ShapeTemplateFileProviderAccessor>();
 
                 services.AddShapeAttributes<CoreShapes>();
-                services.AddShapeTableProvider<CoreShapesTableProvider>();
                 services.AddShapeAttributes<ZoneShapes>();
-                services.AddShapeTableProvider<ZoneShapeAlternates>();
+                services.AddShapeTableProvider<ZoneShapesTableProvider>();
                 services.AddShapeAttributes<GroupShapes>();
 
                 services.AddScoped(typeof(IDisplayManager<>), typeof(DisplayManager<>));
-                services.AddScoped<IHtmlDisplay, DefaultHtmlDisplay>();
                 services.AddOptions<ShapeRenderingOptions>();
                 services.AddScoped<ILayoutAccessor, LayoutAccessor>();
                 services.AddScoped<IThemeManager, ThemeManager>();
                 services.AddScoped<IPageTitleBuilder, PageTitleBuilder>();
 
-                services.AddScoped<IShapeFactory, DefaultShapeFactory>();
-                services.AddScoped<IDisplayHelper, DisplayHelper>();
-                services.AddScoped<IShapeHtmlRenderer, ShapeHtmlRenderer>();
+                services.AddScoped<IShapeRenderer, ShapeRenderer>();
 
                 services.AddScoped<INotifier, Notifier>();
                 services.ConfigureOptions<NotifierOptionsSetup>();

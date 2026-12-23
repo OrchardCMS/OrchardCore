@@ -5,105 +5,84 @@ using System.Text.Json.Serialization;
 namespace OrchardCore.DisplayManagement.Shapes;
 
 /// <summary>
-/// Safely serializes a shape to Json.
+/// Describes a shape in JSON, to inspect it in the console of a browser.
 /// </summary>
 /// <remarks>
-/// A new instance should be created for each <see cref="IShape"/>.
+/// Only the type of the model is given, as a model can hold anything, for instance a user with its credentials.
 /// </remarks>
-public class ShapeSerializer
+public static class ShapeSerializer
 {
-    private static readonly JsonSerializerOptions s_shapeJsonSerializer = new()
+    private static readonly JsonSerializerOptions s_serializerOptions = new()
     {
         ReferenceHandler = ReferenceHandler.IgnoreCycles,
     };
 
-    private readonly HashSet<IShape> _shapes = [];
-    private readonly IShape _shape;
+    /// <summary>
+    /// Returns the description of a shape, its items and its zones.
+    /// </summary>
+    public static JsonObject ShapeToJson(this Shape shape)
+        // A shape can be added to itself, or to one of its items.
+        => Serialize(shape, []);
 
-    public ShapeSerializer(IShape shape)
+    private static JsonObject Serialize(Shape shape, HashSet<Shape> parents)
     {
-        _shape = shape;
-    }
-
-    public JsonObject Serialize()
-    {
-        if (_shape == null)
+        if (shape is null || !parents.Add(shape))
         {
             return [];
         }
 
-        var jObject = new JsonObject();
-
-        // Provides a convenient identifier in console.
-        var displayText = _shape.Metadata.Name;
-        if (string.IsNullOrEmpty(displayText))
+        var json = new JsonObject
         {
-            displayText = _shape.Metadata.Type;
+            // Provides a convenient identifier in console.
+            ["Shape"] = shape.Name ?? shape.Type ?? "Content",
+        };
+
+        Add(nameof(shape.Type), shape.Type);
+        Add(nameof(shape.DisplayType), shape.DisplayType);
+        Add(nameof(shape.Differentiator), shape.Differentiator);
+        Add(nameof(shape.Prefix), shape.Prefix);
+        Add(nameof(shape.Position), shape.Position);
+        Add(nameof(shape.PlacementSource), shape.PlacementSource);
+        Add(nameof(shape.Tab), shape.Tab.Name);
+        Add(nameof(shape.Card), shape.Card.Name);
+        Add(nameof(shape.Column), shape.Column.Name);
+        Add(nameof(shape.Model), shape.Model?.GetType().FullName);
+        AddList(nameof(shape.Alternates), shape.Alternates);
+        AddList(nameof(shape.Wrappers), shape.Wrappers);
+
+        if (shape.Arguments is { Count: > 0 } arguments)
+        {
+            json[nameof(shape.Arguments)] = JObject.FromObject(arguments.ToDictionary(), s_serializerOptions);
         }
 
-        if (string.IsNullOrEmpty(displayText))
+        AddShapes(nameof(shape.Zones), shape.Zones);
+        AddShapes(nameof(shape.Items), shape.Items);
+
+        parents.Remove(shape);
+
+        return json;
+
+        void Add(string name, string value)
         {
-            displayText = _shape.GetType().Name;
-        }
-
-        jObject.Add("Shape", displayText);
-
-        var metadata = JObject.FromObject(_shape.Metadata, s_shapeJsonSerializer);
-
-        jObject.Add(nameof(ShapeMetadata), metadata);
-
-        if (_shape.Classes != null && _shape.Classes.Count > 0)
-        {
-            jObject.Add(nameof(_shape.Classes), JArray.FromObject(_shape.Classes, s_shapeJsonSerializer));
-        }
-
-        if (_shape.Attributes != null && _shape.Attributes.Count > 0)
-        {
-            jObject.Add(nameof(_shape.Attributes), JObject.FromObject(_shape.Attributes, s_shapeJsonSerializer));
-        }
-
-        if (_shape.Properties != null && _shape.Properties.Count > 0)
-        {
-            jObject.Add(nameof(_shape.Properties), JObject.FromObject(_shape.Properties, s_shapeJsonSerializer));
-            FindShapesInProperties(_shape);
-        }
-
-        if (_shape is Shape actualShape && actualShape.HasItems && _shapes.Add(actualShape))
-        {
-            var jItems = new JsonArray();
-            // Because items can be mutated during shape execution.
-            var shapeItems = actualShape.Items.ToArray();
-            foreach (var item in shapeItems)
+            if (!string.IsNullOrEmpty(value))
             {
-                if (item is IShape shapeItem && _shapes.Add(shapeItem))
-                {
-                    // Display item in json so source of item remains clear.
-                    var jItem = shapeItem.ShapeToJson();
-                    jItems.Add(jItem);
-                }
+                json[name] = value;
             }
-
-            jObject.Add(nameof(actualShape.Items), jItems);
         }
 
-        return jObject;
-    }
-
-    private void FindShapesInProperties(IShape shape)
-    {
-        foreach (var property in shape.Properties.Values)
+        void AddList(string name, AlternateSet values)
         {
-            if (property is Shape shapeProperty && _shapes.Add(shapeProperty) && shapeProperty.HasItems)
+            if (values.Count > 0)
             {
-                var shapeItems = shapeProperty.Items.ToArray();
-                foreach (var item in shapeItems.Cast<IShape>())
-                {
-                    if (item is IShape shapeItem && _shapes.Add(shapeItem))
-                    {
-                        // Recurse for more shapes.
-                        FindShapesInProperties(shapeItem);
-                    }
-                }
+                json[name] = new JsonArray([.. values.Select(value => JsonValue.Create(value))]);
+            }
+        }
+
+        void AddShapes(string name, IReadOnlyList<Shape> shapes)
+        {
+            if (shapes.Count > 0)
+            {
+                json[name] = new JsonArray([.. shapes.Select(item => Serialize(item, parents))]);
             }
         }
     }

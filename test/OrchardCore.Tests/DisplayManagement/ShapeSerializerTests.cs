@@ -1,65 +1,46 @@
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
-using OrchardCore.DisplayManagement.Theming;
-using OrchardCore.Environment.Extensions;
-using OrchardCore.Tests.Stubs;
-using Arguments = OrchardCore.DisplayManagement.Arguments;
+using OrchardCore.DisplayManagement.Shapes;
 
 namespace OrchardCore.Tests.DisplayManagement;
 
 public class ShapeSerializerTests
 {
-    private readonly IServiceProvider _serviceProvider;
-
-    public ShapeSerializerTests()
-    {
-        IServiceCollection serviceCollection = new ServiceCollection();
-
-        serviceCollection.AddLogging();
-        serviceCollection.AddScoped<IHtmlDisplay, DefaultHtmlDisplay>();
-        serviceCollection.AddScoped<IExtensionManager, StubExtensionManager>();
-        serviceCollection.AddScoped<IThemeManager, ThemeManager>();
-        serviceCollection.AddScoped<IShapeFactory, DefaultShapeFactory>();
-        serviceCollection.AddScoped<IShapeTableManager, TestShapeTableManager>();
-
-        var defaultShapeTable = new ShapeTable
-        (
-            new Dictionary<string, ShapeDescriptor>(StringComparer.OrdinalIgnoreCase),
-            new Dictionary<string, ShapeBinding>(StringComparer.OrdinalIgnoreCase)
-        );
-
-        serviceCollection.AddSingleton(defaultShapeTable);
-
-        _serviceProvider = serviceCollection.BuildServiceProvider();
-    }
-
     [Fact]
-    public async Task Serialize_Default_Succeeds()
+    public void ShapeToJson_Shape_DescribesItWithoutTheValuesOfItsModel()
     {
-        var shape = _serviceProvider.GetService<IShapeFactory>();
-
-        var alpha = await shape.CreateAsync("Alpha");
-        var serialized = alpha.ShapeToJson();
-
-        Assert.Contains("Alpha", serialized.ToString());
-    }
-
-    [Fact]
-    public async Task Skip_RecursiveShapes_Succeeds()
-    {
-        var shape = _serviceProvider.GetService<IShapeFactory>();
-
-        var alpha = await shape.CreateAsync("Alpha");
-
-        var beta = await shape.CreateAsync("Beta", Arguments.From(new
+        var shape = new Shape("Login", new LoginViewModel { Password = "secret" })
         {
-            Alpha = alpha,
-        }));
+            DisplayType = "Detail",
+            Alternates = ["Login__Admin"],
+        };
+        shape.GetOrAddZone("Footer").Add(new Shape("Copyright"));
 
-        await alpha.AddAsync(beta);
-        var serialized = alpha.ShapeToJson();
+        var json = shape.ShapeToJson().ToString();
 
-        Assert.Contains("Beta", serialized.ToString());
+        Assert.Contains("\"Login\"", json);
+        Assert.Contains("\"Detail\"", json);
+        Assert.Contains("\"Login__Admin\"", json);
+        Assert.Contains("\"Footer\"", json);
+        Assert.Contains("\"Copyright\"", json);
+        Assert.Contains(nameof(LoginViewModel), json);
+        Assert.DoesNotContain("secret", json);
+    }
+
+    [Fact]
+    public void ShapeToJson_RecursiveShapes_SerializesThemOnce()
+    {
+        var alpha = new Shape("Alpha");
+        var beta = new Shape("Beta", new ShapeArguments { ["Name"] = "beta" }).Add(alpha);
+        alpha.Add(beta);
+
+        var json = alpha.ShapeToJson().ToString();
+
+        Assert.Contains("\"Beta\"", json);
+        Assert.Contains("\"beta\"", json);
+    }
+
+    private sealed class LoginViewModel
+    {
+        public string Password { get; set; }
     }
 }

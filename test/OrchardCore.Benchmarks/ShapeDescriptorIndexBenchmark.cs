@@ -5,7 +5,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.DependencyInjection;
-using OrchardCore.Benchmarks.Support;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Tests.Apis.Context;
@@ -37,8 +36,8 @@ public class ShapeDescriptorIndexBenchmark
         });
     }
 
-    [Benchmark(Baseline = true)]
-    public List<ShapeDescriptorIndex> SingleLoopLists()
+    [Benchmark]
+    public List<ShapeDescriptorIndex> BuildIndexes()
     {
         return _shapeDescriptors
             .GroupBy(sd => sd.Value.ShapeType, StringComparer.OrdinalIgnoreCase)
@@ -46,48 +45,6 @@ public class ShapeDescriptorIndexBenchmark
             (
                 shapeType: group.Key,
                 alterations: group.Select(kv => kv.Value)
-            ))
-            .ToList();
-    }
-
-    [Benchmark]
-    public List<OriginalShapeDescriptorIndex> OriginalSingleLoopLists()
-    {
-        return _shapeDescriptors
-            .GroupBy(sd => sd.Value.ShapeType, StringComparer.OrdinalIgnoreCase)
-            .Select(group => new OriginalShapeDescriptorIndex
-            (
-                shapeType: group.Key,
-                alterationKeys: group.Select(kv => kv.Key),
-                _shapeDescriptors
-            ))
-            .ToList();
-    }
-
-    [Benchmark]
-    public List<MultiSelectShapeDescriptorIndex> MultipleLoopsUsingLists()
-    {
-        return _shapeDescriptors
-            .GroupBy(sd => sd.Value.ShapeType, StringComparer.OrdinalIgnoreCase)
-            .Select(group => new MultiSelectShapeDescriptorIndex
-            (
-                shapeType: group.Key,
-                alterationKeys: group.Select(kv => kv.Key),
-                descriptors: _shapeDescriptors
-            ))
-            .ToList();
-    }
-
-    [Benchmark]
-    public List<MultiSelectShapeDescriptorIndexArray> MultipleLoopsArrays()
-    {
-        return _shapeDescriptors
-            .GroupBy(sd => sd.Value.ShapeType, StringComparer.OrdinalIgnoreCase)
-            .Select(group => new MultiSelectShapeDescriptorIndexArray
-            (
-                shapeType: group.Key,
-                alterationKeys: group.Select(kv => kv.Key),
-                descriptors: _shapeDescriptors
             ))
             .ToList();
     }

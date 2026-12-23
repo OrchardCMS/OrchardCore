@@ -40,9 +40,10 @@ public override IDisplayResult Display(TextField field, BuildFieldDisplayContext
 ```
 
 Other result helpers:
-- `View(shapeType, model)` — simple shape from an existing model.
+- `View(shapeType, model)` — shape whose model is an existing object, which the template declares with `@model`. Use it rather than copying a model into another instance of the same type.
 - `Combine(...)` — return several display results from one driver.
-- `Dynamic(shapeType)` — build a shape without a strong view model.
+- `Factory(shapeType, () => shape)` — a shape built by a delegate, only when it is placed.
+- `.Displaying(...)` on any of them — runs when the shape is about to render, after a cache miss, e.g. to load data or add alternates.
 
 ## Shape-type helpers
 
@@ -137,4 +138,4 @@ services.AddContentPart<MyPart>()
 
 ## Templates and alternates
 
-The shape type chosen by the driver selects the Razor/Liquid template (`MyPart.cshtml`, `MyPart.Summary.cshtml`). Alternates added via `placement.json` `alternates` or shape metadata let a theme override more specifically. See `src/docs/reference/modules/Templates/README.md` for the alternate naming rules and content-field differentiators.
+The shape type chosen by the driver selects the Razor/Liquid template (`MyPart.cshtml`, `MyPart.Summary.cshtml`). Alternates added via `placement.json` `alternates` or `Shape.Alternates` let a theme override more specifically. See `src/docs/reference/modules/Templates/README.md` for the alternate naming rules and content-field differentiators.

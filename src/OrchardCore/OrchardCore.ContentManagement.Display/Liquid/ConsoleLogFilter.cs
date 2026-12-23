@@ -5,6 +5,7 @@ using Fluid.Filters;
 using Fluid.Values;
 using Microsoft.Extensions.Hosting;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Liquid;
 
 namespace OrchardCore.ContentManagement.Display.Liquid;
@@ -48,7 +49,7 @@ public class ConsoleLogFilter : ILiquidFilter
         {
             sb.Append(ContentOrchardRazorHelperExtensions.ConvertContentPart(contentPart).ToString());
         }
-        else if (content is IShape shape)
+        else if (content is Shape shape)
         {
             sb.Append(shape.ShapeToJson().ToString());
         }

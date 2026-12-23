@@ -1,6 +1,5 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Mvc.Localization
-@using OrchardCore.DisplayManagement
 @using OrchardCore.Themes.TheAdmin.Controllers
 @model AdminSchemeViewModel
 
@@ -80,7 +79,7 @@
     };
 
     // A small admin page, light and dark, drawn with the rules of the scheme being edited.
-    IShape preview = await New.AdminSchemePreview(SchemeId: SchemesController.PreviewSchemeId);
+    var preview = new Shape("AdminSchemePreview", SchemesController.PreviewSchemeId);
 
     // The rows built in loops name their field at run time, so their errors are read from the model state by that name:
     // asp-validation-for and asp-validation-class-for take an expression, which would name 'color.Name' instead.

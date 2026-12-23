@@ -1,6 +1,6 @@
-@model ShapeViewModel<AuditTrailIndexOptions>
+@model AuditTrailIndexOptions
 @{
-    var term = Model.Value.FilterResult.FirstOrDefault(x => x.TermName == "username");
+    var term = Model.FilterResult.FirstOrDefault(x => x.TermName == "username");
 }
 
 <div class="d-flex justify-content-between align-items-center gap-2">

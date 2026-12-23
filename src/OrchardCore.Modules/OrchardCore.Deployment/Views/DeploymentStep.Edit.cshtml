@@ -1,4 +1,3 @@
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.Descriptors
 
 @*
@@ -8,18 +7,7 @@
 *@
 
 @{
-    if (Model.Content is IEnumerable<object> shapes)
-    {
-        var generalCard = new GroupingMetadata(CommonLocalizationSources.General, "10");
-
-        foreach (var shape in shapes.OfType<IShape>())
-        {
-            if (!shape.Metadata.CardGrouping.HasValue)
-            {
-                shape.Metadata.CardGrouping = generalCard;
-            }
-        }
-    }
+    Shape.GetZone("Content")?.GroupUngroupedItems(new GroupingMetadata(CommonLocalizationSources.General, "10"));
 }
 
-@await DisplayAsync(Model.Content)
+@await DisplayZoneAsync("Content")

@@ -13,8 +13,8 @@ using OrchardCore.ContentManagement.Metadata.Models;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Menu.Models;
+using OrchardCore.Menu.ViewModels;
 using OrchardCore.Modules;
 
 namespace OrchardCore.Menu.Controllers;
@@ -28,7 +28,6 @@ public sealed class AdminController : Controller
     private readonly IContentDefinitionManager _contentDefinitionManager;
     private readonly INotifier _notifier;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IEnumerable<IContentHandler> _contentHandlers;
     private readonly IEnumerable<IContentHandler> _reversedContentHandlers;
     private readonly ILogger _logger;
@@ -43,7 +42,6 @@ public sealed class AdminController : Controller
         INotifier notifier,
         IHtmlLocalizer<AdminController> localizer,
         IUpdateModelAccessor updateModelAccessor,
-        IShapeFactory shapeFactory,
         IEnumerable<IContentHandler> contentHandlers,
         ILogger<AdminController> logger)
     {
@@ -53,7 +51,6 @@ public sealed class AdminController : Controller
         _contentDefinitionManager = contentDefinitionManager;
         _notifier = notifier;
         _updateModelAccessor = updateModelAccessor;
-        _shapeFactory = shapeFactory;
         _contentHandlers = contentHandlers;
         _reversedContentHandlers = contentHandlers.Reverse();
         _logger = logger;
@@ -78,9 +75,7 @@ public sealed class AdminController : Controller
 
         var menu = await _contentManager.GetAsync(menuContentItemId, VersionOptions.Latest);
 
-        await PrepareMenuItemEditorAsync(model, menu, menu?.HasDraft() == true, menuContentItemId, menuItemId);
-
-        return View(model);
+        return View(CreateEditViewModel(contentItem, model, menu, menu?.HasDraft() == true, menuContentItemId, menuItemId));
     }
 
     [HttpPost]
@@ -119,9 +114,7 @@ public sealed class AdminController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PrepareMenuItemEditorAsync(model, menu, isMenuDraft, menuContentItemId, menuItemId);
-
-            return View(model);
+            return View(CreateEditViewModel(contentItem, model, menu, isMenuDraft, menuContentItemId, menuItemId));
         }
 
         await _reversedContentHandlers.InvokeAsync((handler, context) => handler.CreatedAsync(context), createContentContext, _logger);
@@ -187,9 +180,7 @@ public sealed class AdminController : Controller
 
         var model = await _contentItemDisplayManager.BuildEditorAsync(contentItem, _updateModelAccessor.ModelUpdater, false);
 
-        await PrepareMenuItemEditorAsync(model, menu, menu.HasDraft(), menuContentItemId, menuItemId);
-
-        return View(model);
+        return View(CreateEditViewModel(contentItem, model, menu, menu.HasDraft(), menuContentItemId, menuItemId));
     }
 
     [HttpPost]
@@ -243,9 +234,7 @@ public sealed class AdminController : Controller
 
         if (!ModelState.IsValid)
         {
-            await PrepareMenuItemEditorAsync(model, menu, isMenuDraft, menuContentItemId, menuItemId);
-
-            return View(model);
+            return View(CreateEditViewModel(contentItem, model, menu, isMenuDraft, menuContentItemId, menuItemId));
         }
 
         await _reversedContentHandlers.InvokeAsync((handler, context) => handler.UpdatedAsync(context), updateContentContext, _logger);
@@ -303,24 +292,32 @@ public sealed class AdminController : Controller
         return RedirectToAction(nameof(Edit), "Admin", new { area = "OrchardCore.Contents", contentItemId = menuContentItemId });
     }
 
-    private async Task PrepareMenuItemEditorAsync(IShape model, ContentItem menu, bool isMenuDraft, string menuContentItemId, string menuItemId)
+    private static MenuItemEditViewModel CreateEditViewModel(
+        ContentItem contentItem,
+        Shape editor,
+        ContentItem menu,
+        bool isMenuDraft,
+        string menuContentItemId,
+        string menuItemId)
     {
-        model.Properties["MenuContentItemId"] = menuContentItemId;
-        model.Properties["MenuItemId"] = menuItemId;
-        model.Properties["MenuDisplayText"] = menu?.DisplayText;
-        model.Properties["IsMenuDraft"] = isMenuDraft;
-
         // A menu item is not a content item of its own: it is saved in the content of its menu, which is published
         // from the editor of the menu. So the actions of a content item, like Publish, Unpublish or Delete, are
         // replaced by a single action saving the menu item.
-        model.Properties.Remove("Actions");
-
-        var actions = await _shapeFactory.CreateAsync("MenuItemEditorActions", Arguments.From(new
+        editor.RemoveZone("Actions");
+        editor.GetOrAddZone("Actions").Add(new Shape("MenuItemEditorActions", new MenuItemEditorActionsViewModel
         {
             MenuContentItemId = menuContentItemId,
-        }));
+        }), "10");
 
-        await ((IZoneHolding)model).Zones["Actions"].AddAsync(actions, "10");
+        return new MenuItemEditViewModel
+        {
+            ContentItem = contentItem,
+            Editor = editor,
+            MenuContentItemId = menuContentItemId,
+            MenuItemId = menuItemId,
+            MenuDisplayText = menu?.DisplayText,
+            IsMenuDraft = isMenuDraft,
+        };
     }
 
     internal static JsonObject FindMenuItem(JsonObject contentItem, string menuItemId)

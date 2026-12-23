@@ -1,7 +1,8 @@
+@model OrchardCore.Templates.ViewModels.ContentOptions
 @* The buttons of the templates list, passed to the AdminList shape as its 'Actions' so the layout places it. *@
 @using Microsoft.Extensions.DependencyInjection
 @{
-    var adminTemplates = Model.AdminTemplates != null && (bool)Model.AdminTemplates;
+    var adminTemplates = Model.AdminTemplates;
 
     // Registered by the Assisted Templates and the Shape Tracing features only.
     var sourceTemplatesService = Context.RequestServices.GetService<OrchardCore.Templates.Services.SourceTemplatesService>();

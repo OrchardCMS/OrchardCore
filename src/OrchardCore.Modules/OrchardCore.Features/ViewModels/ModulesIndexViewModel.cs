@@ -9,7 +9,7 @@ public class ModulesIndexViewModel
     public IEnumerable<ModuleEntry> Modules { get; set; }
 
     public ModulesIndexOptions Options { get; set; }
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 }
 
 public class ModulesIndexOptions

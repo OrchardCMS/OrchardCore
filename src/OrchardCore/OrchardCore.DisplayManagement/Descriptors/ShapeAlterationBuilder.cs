@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Html;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.Environment.Extensions.Features;
 
 namespace OrchardCore.DisplayManagement.Descriptors;
@@ -39,7 +37,12 @@ public class ShapeAlterationBuilder
         return this;
     }
 
-    public ShapeAlterationBuilder BoundAs(string bindingSource, Func<DisplayContext, Task<IHtmlContent>> bindingDelegate)
+    /// <summary>
+    /// Sets the template of the shape type or alternate that is described.
+    /// </summary>
+    /// <param name="bindingSource">Where the template comes from, for diagnostics.</param>
+    /// <param name="renderAsync">Renders a shape.</param>
+    public ShapeAlterationBuilder BoundAs(string bindingSource, Func<ShapeRenderContext, ValueTask> renderAsync)
     {
         ArgumentException.ThrowIfNullOrEmpty(bindingSource);
 
@@ -50,7 +53,7 @@ public class ShapeAlterationBuilder
             {
                 BindingName = _bindingName,
                 BindingSource = bindingSource,
-                BindingAsync = bindingDelegate,
+                RenderAsync = renderAsync,
             };
 
             // ShapeDescriptor.Bindings is a case insensitive dictionary.
@@ -59,117 +62,37 @@ public class ShapeAlterationBuilder
     }
 
     /// <summary>
-    /// Called when the shape is being created.
-    /// </summary>
-    public ShapeAlterationBuilder OnCreating(Action<ShapeCreatingContext> action)
-    {
-        return OnCreating(ctx =>
-        {
-            action(ctx);
-            return Task.CompletedTask;
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is being created.
-    /// </summary>
-    public ShapeAlterationBuilder OnCreating(Func<ShapeCreatingContext, Task> actionAsync)
-    {
-        return Configure(descriptor =>
-        {
-            descriptor.CreatingAsync = [.. descriptor.CreatingAsync ?? [], actionAsync];
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is created.
-    /// </summary>
-    public ShapeAlterationBuilder OnCreated(Action<ShapeCreatedContext> action)
-    {
-        return OnCreated(ctx =>
-        {
-            action(ctx);
-            return Task.CompletedTask;
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is being created.
-    /// </summary>
-    public ShapeAlterationBuilder OnCreated(Func<ShapeCreatedContext, Task> actionAsync)
-    {
-        return Configure(descriptor =>
-        {
-            descriptor.CreatedAsync = [.. descriptor.CreatedAsync ?? [], actionAsync];
-        });
-    }
-
-    /// <summary>
-    /// Called whenever the shape is displayed, even if it's content is cached.
+    /// Called when a shape is about to be rendered, before its template is selected, for instance to add alternates or
+    /// to load the data its template needs. It runs once for a shape, and doesn't run when the rendered shape is found
+    /// in the cache.
     /// </summary>
     public ShapeAlterationBuilder OnDisplaying(Action<ShapeDisplayContext> action)
     {
         return OnDisplaying(ctx =>
         {
             action(ctx);
-            return Task.CompletedTask;
+
+            return ValueTask.CompletedTask;
         });
     }
 
-    /// <summary>
-    /// Called whenever the shape is displayed, even if it's content is cached.
-    /// </summary>
-    public ShapeAlterationBuilder OnDisplaying(Func<ShapeDisplayContext, Task> actionAsync)
+    /// <inheritdoc cref="OnDisplaying(Action{ShapeDisplayContext})" />
+    public ShapeAlterationBuilder OnDisplaying(Func<ShapeDisplayContext, ValueTask> actionAsync)
     {
         return Configure(descriptor =>
         {
-            descriptor.DisplayingAsync = [.. descriptor.DisplayingAsync ?? [], actionAsync];
+            descriptor.Displaying = [.. descriptor.Displaying, actionAsync];
         });
     }
 
     /// <summary>
-    /// Called when the shape is actually rendered and state needs to be loaded.
+    /// Renders another shape type around the shapes of this type.
     /// </summary>
-    public ShapeAlterationBuilder OnProcessing(Action<ShapeDisplayContext> action)
-    {
-        return OnProcessing(ctx =>
-        {
-            action(ctx);
-            return Task.CompletedTask;
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is actually rendered and state needs to be loaded.
-    /// </summary>
-    public ShapeAlterationBuilder OnProcessing(Func<ShapeDisplayContext, Task> actionAsync)
+    public ShapeAlterationBuilder Wrapper(string shapeType)
     {
         return Configure(descriptor =>
         {
-            descriptor.ProcessingAsync = [.. descriptor.ProcessingAsync ?? [], actionAsync];
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is done being rendered.
-    /// </summary>
-    public ShapeAlterationBuilder OnDisplayed(Action<ShapeDisplayContext> action)
-    {
-        return OnDisplayed(ctx =>
-        {
-            action(ctx);
-            return Task.CompletedTask;
-        });
-    }
-
-    /// <summary>
-    /// Called when the shape is done being rendered.
-    /// </summary>
-    public ShapeAlterationBuilder OnDisplayed(Func<ShapeDisplayContext, Task> actionAsync)
-    {
-        return Configure(descriptor =>
-        {
-            descriptor.DisplayedAsync = [.. descriptor.DisplayedAsync ?? [], actionAsync];
+            descriptor.Wrappers = descriptor.Wrappers.Add(shapeType);
         });
     }
 
@@ -199,7 +122,7 @@ public class ShapeAlterationBuilder
 
 public class ShapePlacementContext
 {
-    public ShapePlacementContext(string shapeType, string displayType, string differentiator, IShape zoneShape)
+    public ShapePlacementContext(string shapeType, string displayType, string differentiator, Shape zoneShape)
     {
         ShapeType = shapeType;
         DisplayType = displayType;
@@ -207,7 +130,7 @@ public class ShapePlacementContext
         ZoneShape = zoneShape;
     }
 
-    public IShape ZoneShape { get; set; }
+    public Shape ZoneShape { get; set; }
     public string ShapeType { get; set; }
     public string DisplayType { get; set; }
     public string Differentiator { get; set; }

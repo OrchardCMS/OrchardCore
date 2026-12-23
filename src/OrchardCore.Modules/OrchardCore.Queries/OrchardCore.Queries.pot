@@ -349,6 +349,13 @@ msgctxt "OrchardCore.Queries.Views.Query.Fields.Edit"
 msgid "The technical name of the query."
 msgstr ""
 
+#. Format arguments: {0}: "Query-" + Model + ".Link"
+#: Views/Query.Link.cshtml
+#, csharp-format
+msgctxt "OrchardCore.Queries.Views.Query.Link"
+msgid "If you see this message you need to create a custom shape template for {0}"
+msgstr ""
+
 #: Views/QuerySchema.Edit.cshtml
 msgctxt "OrchardCore.Queries.Views.QuerySchema.Edit"
 msgid "Schema"

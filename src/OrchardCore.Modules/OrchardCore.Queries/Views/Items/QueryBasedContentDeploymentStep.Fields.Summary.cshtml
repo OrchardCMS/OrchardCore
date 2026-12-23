@@ -1,6 +1,5 @@
 @using OrchardCore.Queries.Deployment
-@using OrchardCore.DisplayManagement.Views
-@model ShapeViewModel<QueryBasedContentDeploymentStep>
+@model QueryBasedContentDeploymentStep
 
 <h5>@T["Content items fetched by a query"]</h5>
-<span class="badge ta-badge">@Model.Value.QueryName</span>
+<span class="badge ta-badge">@Model.QueryName</span>

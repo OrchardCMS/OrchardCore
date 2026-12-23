@@ -1,11 +1,10 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Elasticsearch.Core.Deployment
 
-@model ShapeViewModel<ElasticsearchIndexDeploymentStep>
+@model ElasticsearchIndexDeploymentStep
 
 @{
-    var includeAll = Model.Value.IncludeAll;
-    var indexNames = Model.Value.IndexNames;
+    var includeAll = Model.IncludeAll;
+    var indexNames = Model.IndexNames;
 }
 
 <h5>@T["Elasticsearch search indexes"]</h5>

@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Razor.TagHelpers;
 using OrchardCore.Admin.Models;
-using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Admin.TagHelpers;
 
@@ -25,19 +24,19 @@ public sealed class AdminListLayoutTagHelper : TagHelper
     /// <inheritdoc />
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        if (!context.Items.TryGetValue(typeof(AdminListTagHelper), out var value) || value is not IShape shape)
+        if (!context.Items.TryGetValue(typeof(AdminListTagHelper), out var value) || value is not AdminListViewModel list)
         {
             throw new InvalidOperationException("Admin list layout declarations must be inside an admin-list tag.");
         }
 
-        var property = string.Equals(context.TagName, "admin-list-grid", StringComparison.OrdinalIgnoreCase) ? "GridOptions" : "ListOptions";
-        var layouts = (HashSet<string>)context.Items[typeof(AdminListLayoutTagHelper)];
-        if (!layouts.Add(property))
+        var isGrid = string.Equals(context.TagName, "admin-list-grid", StringComparison.OrdinalIgnoreCase);
+        var layouts = (HashSet<AdminListLayout>)context.Items[typeof(AdminListLayoutTagHelper)];
+        if (!layouts.Add(isGrid ? AdminListLayout.Grid : AdminListLayout.List))
         {
             throw new InvalidOperationException($"The admin-list tag can only contain one {context.TagName} declaration.");
         }
 
-        var options = shape.GetProperty<AdminListLayoutOptions>(property) ?? new AdminListLayoutOptions();
+        var options = (isGrid ? list.GridOptions : list.ListOptions) ?? new AdminListLayoutOptions();
         if (RowsClass != null)
         {
             options.RowsCssClass = RowsClass;
@@ -48,7 +47,14 @@ public sealed class AdminListLayoutTagHelper : TagHelper
             options.ItemCssClass = ItemCssClass;
         }
 
-        shape.Properties[property] = options;
+        if (isGrid)
+        {
+            list.GridOptions = options;
+        }
+        else
+        {
+            list.ListOptions = options;
+        }
 
         await output.GetChildContentAsync();
         output.SuppressOutput();

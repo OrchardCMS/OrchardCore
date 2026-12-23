@@ -1,14 +1,13 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Recipes.Models
 
-@model ShapeViewModel<RecipeEntry>
+@model RecipeEntry
 
-@if (Model.Value.IsSetupRecipe)
+@if (Model.IsSetupRecipe)
 {
     <span class="badge ta-badge fw-normal text-bg-warning" data-bs-toggle="tooltip" title="@T["Kind"]">@T["Setup recipe"]</span>
 }
 
-@foreach (var tag in Model.Value.Tags ?? [])
+@foreach (var tag in Model.Tags ?? [])
 {
     <span class="badge ta-badge fw-normal" data-bs-toggle="tooltip" title="@T["Tag"]">
         <i class="fa-solid fa-tag text-secondary" aria-hidden="true"></i> @tag

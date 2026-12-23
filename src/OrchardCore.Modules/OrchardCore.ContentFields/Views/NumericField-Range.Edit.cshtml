@@ -37,7 +37,7 @@
         </div>
         @if (!string.IsNullOrEmpty(settings.Hint))
         {
-            @await DisplayAsync(await New.Hint_Admin(Hint: settings.Hint))
+            @await DisplayAsync(new Shape("Hint_Admin", settings.Hint))
         }
     </div>
 </div>

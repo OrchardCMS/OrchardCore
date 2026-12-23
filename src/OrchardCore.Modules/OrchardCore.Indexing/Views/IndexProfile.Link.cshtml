@@ -1,3 +1,4 @@
+@model OrchardCore.Indexing.Models.IndexProfileKey
 @using Microsoft.Extensions.Options
 @using OrchardCore.Indexing.Core
 @using OrchardCore.Indexing.Models
@@ -5,9 +6,7 @@
 @inject IOptions<IndexingOptions> AIOptions
 
 @{
-    IndexProfileKey key = Model.IndexProfileKey;
-
-    if (!AIOptions.Value.Sources.TryGetValue(key, out var service))
+    if (!AIOptions.Value.Sources.TryGetValue(Model, out var service))
     {
         return;
     }
@@ -25,8 +24,8 @@
             <a class="btn btn-primary btn-sm"
                asp-route-action="Create"
                asp-route-controller="Admin"
-               asp-route-providerName="@key.ProviderName"
-               asp-route-type="@key.Type">@T["Add"]</a>
+               asp-route-providerName="@Model.ProviderName"
+               asp-route-type="@Model.Type">@T["Add"]</a>
         </div>
 
     </div>

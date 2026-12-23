@@ -15,7 +15,8 @@ public class ShapeTableBuilder
 
     /// <summary>
     /// Gets the feature IDs whose descriptors are already cached for the current shape table provider type.
-    /// Descriptors contributed by other provider types do not exclude a feature.
+    /// Descriptors contributed by other provider types do not exclude a feature. For an <see cref="IShapeTableHarvester"/>,
+    /// they include the features that it already searched and that have no descriptor.
     /// </summary>
     public IReadOnlyCollection<string> ExcludedFeatureIds { get; }
 

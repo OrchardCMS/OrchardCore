@@ -1,8 +1,8 @@
-@if (Model.Content == null)
+@if (!HasZone("Content"))
 {
     return;
 }
 
 <ul class="navbar-nav user-top-navbar ms-auto d-flex flex-row">
-    @await DisplayAsync(Model.Content)
+    @await DisplayZoneAsync("Content")
 </ul>

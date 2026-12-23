@@ -2,8 +2,7 @@ using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Navigation;
 
-[GenerateArguments]
-public partial class PagerSlim
+public class PagerSlim
 {
     /// <summary>
     /// Constructs a new pager.
@@ -42,4 +41,17 @@ public partial class PagerSlim
     /// Gets or sets the the last element in the page or. <code>null</code>  if none is specified.
     /// </summary>
     public string After { get; set; }
+
+    /// <summary>
+    /// Creates the <c>PagerSlim</c> shape.
+    /// </summary>
+    /// <param name="urlParams">The values added to the links, for instance to their query string.</param>
+    public Shape CreateShape(IDictionary<string, string> urlParams = null)
+        => new(nameof(PagerSlim), new PagerSlimViewModel
+        {
+            Before = Before,
+            After = After,
+            PageSize = PageSize,
+            UrlParams = urlParams,
+        });
 }

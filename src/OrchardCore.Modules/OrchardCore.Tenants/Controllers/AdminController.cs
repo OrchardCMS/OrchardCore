@@ -10,7 +10,6 @@ using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.Data;
 using OrchardCore.DisplayManagement;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
@@ -49,7 +48,6 @@ public sealed class AdminController : Controller
     private readonly TenantDatabasePatternResolver _tenantDatabasePatternResolver;
     private readonly Dictionary<string, DatabaseProvider> _databaseProviderLookup;
     private readonly ILogger _logger;
-    private readonly IShapeFactory _shapeFactory;
     private readonly IDisplayManager<EditTenantViewModel> _tenantDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
 
@@ -73,7 +71,6 @@ public sealed class AdminController : Controller
         IOptions<TenantsOptions> tenantsOptions,
         TenantDatabasePatternResolver tenantDatabasePatternResolver,
         ILogger<AdminController> logger,
-        IShapeFactory shapeFactory,
         IDisplayManager<EditTenantViewModel> tenantDisplayManager,
         IUpdateModelAccessor updateModelAccessor,
         IStringLocalizer<AdminController> stringLocalizer,
@@ -97,7 +94,6 @@ public sealed class AdminController : Controller
         _tenantDatabasePatternResolver = tenantDatabasePatternResolver;
         _databaseProviderLookup = databaseProviders.ToDictionary(provider => provider.Value, StringComparer.OrdinalIgnoreCase);
         _logger = logger;
-        _shapeFactory = shapeFactory;
         _tenantDisplayManager = tenantDisplayManager;
         _updateModelAccessor = updateModelAccessor;
         S = stringLocalizer;
@@ -190,7 +186,7 @@ public sealed class AdminController : Controller
             routeData.Values.TryAdd("Options.Search", options.Search);
         }
 
-        var pagerShape = await _shapeFactory.PagerAsync(pager, sortedSettings.Count, routeData);
+        var pagerShape = pager.CreateShape(sortedSettings.Count, routeData);
 
         var model = new AdminIndexViewModel
         {
@@ -233,10 +229,7 @@ public sealed class AdminController : Controller
         ];
 
         // The category, state and sort filters render at the end of the toolbar, next to the bulk actions.
-        var filters = await _shapeFactory.CreateAsync("TenantsFilters", Arguments.From(new
-        {
-            Options = model.Options,
-        }));
+        var filters = new Shape("TenantsFilters", model.Options);
 
         // The AdminList shape renders the tenants with the configured layout (List, Grid, ...).
         model.List = new AdminListContext<ShellSettingsEntry>

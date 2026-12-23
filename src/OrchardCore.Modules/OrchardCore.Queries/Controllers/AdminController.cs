@@ -10,7 +10,6 @@ using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Localization;
 using OrchardCore.Navigation;
 using OrchardCore.Queries.ViewModels;
@@ -32,7 +31,6 @@ public sealed class AdminController : Controller
     private readonly IQueryManager _queryManager;
     private readonly IDisplayManager<Query> _displayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
-    private readonly IShapeFactory _shapeFactory;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -41,7 +39,6 @@ public sealed class AdminController : Controller
         IDisplayManager<Query> displayManager,
         IAuthorizationService authorizationService,
         IOptions<PagerOptions> pagerOptions,
-        IShapeFactory shapeFactory,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
         INotifier notifier,
@@ -57,7 +54,6 @@ public sealed class AdminController : Controller
         _queryManager = queryManager;
         _serviceProvider = serviceProvider;
         _updateModelAccessor = updateModelAccessor;
-        _shapeFactory = shapeFactory;
         _notifier = notifier;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -91,7 +87,7 @@ public sealed class AdminController : Controller
         {
             Queries = result.Records.ToList(),
             Options = options,
-            Pager = await _shapeFactory.PagerAsync(pager, result.Count, routeData),
+            Pager = pager.CreateShape(result.Count, routeData),
             QuerySourceNames = _serviceProvider.GetServices<IQuerySource>().Select(x => x.Name).ToArray(),
         };
 

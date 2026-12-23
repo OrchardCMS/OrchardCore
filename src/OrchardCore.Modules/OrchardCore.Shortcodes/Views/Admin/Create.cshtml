@@ -1,11 +1,6 @@
 @model ShortcodeTemplateViewModel
 @using OrchardCore
-@using OrchardCore.DisplayManagement.Zones
 @inject IDisplayManager<ShortcodeDescriptor> ShortcodeDescriptorDisplayManager
-@{
-    // The preview of the shortcode is rendered between the zones of the editor.
-    var editorZones = ((IZoneHolding)Model.Editor).Zones;
-}
 
 <style asp-name="codemirror"></style>
 <style asp-name="codemirror-addon-display-fullscreen"></style>
@@ -37,20 +32,20 @@
 
 <div asp-validation-summary="All"></div>
 <form asp-action="Create" method="post" class="no-multisubmit">
-    @await DisplayAsync(editorZones["Content"])
+    @await DisplayAsync(Model.Editor.GetZone("Content"))
 
     <div class="mb-3 d-flex align-items-center justify-content-center">
         <div id="shortcodePreview" style="display: none;">
             @{
                 var descriptor = new ShortcodeDescriptor();
                 var shape = await ShortcodeDescriptorDisplayManager.BuildDisplayAsync(descriptor, null, OrchardCoreConstants.DisplayType.SummaryAdmin);
-                shape.Properties["Actions"] = null;
+                shape.RemoveZone("Actions");
                 @await DisplayAsync(shape)
             }
         </div>
     </div>
 
-    @await DisplayAsync(editorZones["Footer"])
+    @await DisplayAsync(Model.Editor.GetZone("Footer"))
 
     <div class="action-bar-bottom">
         <a class="btn btn-secondary cancel" role="button" asp-route-action="Index">@Localize(CommonLocalizationSources.Cancel)</a>

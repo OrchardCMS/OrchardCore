@@ -130,15 +130,15 @@ public class ShapeTemplateBindingStrategy : ShapeTableProvider, IShapeTableHarve
                 builder.Describe(hit.shapeContext.harvestShapeHit.ShapeType)
                     .From(feature)
                     .BoundAs(
-                        relativePath, displayContext =>
+                        relativePath, context =>
                         {
                             // Resolving the view engine by its own type avoids resolving all the view engines for each rendered template.
-                            var viewEngine = displayContext.ServiceProvider.GetService(viewEngineType) as IShapeTemplateViewEngine
-                                ?? displayContext.ServiceProvider
+                            var viewEngine = context.Services.GetService(viewEngineType) as IShapeTemplateViewEngine
+                                ?? context.Services
                                     .GetServices<IShapeTemplateViewEngine>()
                                     .Single(e => e.GetType() == viewEngineType);
 
-                            return viewEngine.RenderAsync(relativePath, displayContext);
+                            return viewEngine.RenderAsync(relativePath, context);
                         });
             }
         }

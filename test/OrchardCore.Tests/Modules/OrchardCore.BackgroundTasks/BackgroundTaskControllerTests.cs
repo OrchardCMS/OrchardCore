@@ -10,7 +10,6 @@ using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Localization;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Documents;
 using OrchardCore.Environment.Cache;
 using OrchardCore.Environment.Shell;
@@ -473,16 +472,6 @@ public class BackgroundTaskControllerTests
             .Setup(x => x.AuthorizeAsync(It.IsAny<ClaimsPrincipal>(), It.IsAny<object>(), It.IsAny<IEnumerable<IAuthorizationRequirement>>()))
             .ReturnsAsync(authorized ? AuthorizationResult.Success() : AuthorizationResult.Failed());
 
-        // Calls the default implementation of the generic overload, which calls the setup below.
-        var shapeFactory = new Mock<IShapeFactory> { CallBase = true };
-        shapeFactory
-            .Setup(x => x.CreateAsync(
-                It.IsAny<string>(),
-                It.IsAny<Func<ValueTask<IShape>>>(),
-                It.IsAny<Action<ShapeCreatingContext>>(),
-                It.IsAny<Action<ShapeCreatedContext>>()))
-            .Returns(() => ValueTask.FromResult<IShape>(new Shape()));
-
         var htmlLocalizer = new Mock<IHtmlLocalizer<BackgroundTaskController>>();
         htmlLocalizer
             .Setup(x => x[It.IsAny<string>()])
@@ -508,7 +497,6 @@ public class BackgroundTaskControllerTests
             monitor is null ? [] : [monitor],
             new ShellSettings { Name = Tenant },
             Options.Create(new PagerOptions()),
-            shapeFactory.Object,
             Mock.Of<IDisplayManager<BackgroundTaskViewModel>>(),
             Mock.Of<IUpdateModelAccessor>(),
             htmlLocalizer.Object,

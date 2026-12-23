@@ -1,6 +1,6 @@
 using OrchardCore.DataPipelines.ViewModels;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Handlers;
-using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.DataPipelines.Drivers;

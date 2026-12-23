@@ -1,12 +1,12 @@
 @using OrchardCore.Mvc.Utilities
 
 @{
-    string name = Model.Metadata.Name;
+    string name = Shape.Name;
 }
 
-@if (Model.Content != null)
+@if (HasZone("Content"))
 {
     <div class="contentpart contentpart-@name.HtmlClassify()">
-        @await DisplayAsync(Model.Content)
+        @await DisplayZoneAsync("Content")
     </div>
 }

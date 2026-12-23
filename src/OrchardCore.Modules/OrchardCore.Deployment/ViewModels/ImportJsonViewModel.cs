@@ -11,5 +11,5 @@ public class ImportJsonViewModel
     /// Gets or sets the editor of the recipe to import, built by the display drivers of <see cref="ImportJsonViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

@@ -9,7 +9,7 @@ public sealed class ButtonsSettingsDisplayDriver : DisplayDriver<ISite>
 
     public override IDisplayResult Edit(ISite site, BuildEditorContext context)
     {
-        return Dynamic("SiteSettings_SaveButton")
+        return View("SiteSettings_SaveButton")
             .Location("Actions")
             .OnGroup(context.GroupId); // Trick to render the shape for all groups
     }

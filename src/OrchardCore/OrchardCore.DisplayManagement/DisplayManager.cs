@@ -9,26 +9,27 @@ namespace OrchardCore.DisplayManagement;
 
 public class DisplayManager<TModel> : BaseDisplayManager, IDisplayManager<TModel>
 {
+    // They allow to customize the shape of each model type.
+    private static readonly AlternateCache<(string ShapeType, string ModelName)> s_displayAlternates = new(static key => [$"{key.ShapeType}__{key.ModelName}"]);
+    private static readonly AlternateCache<(string ShapeType, string ModelName)> s_editorAlternates = new(static key => [$"{key.ModelName}_Edit", $"{key.ShapeType}__{key.ModelName}"]);
+
     private readonly IEnumerable<IDisplayDriver<TModel>> _drivers;
-    private readonly IShapeFactory _shapeFactory;
     private readonly ILayoutAccessor _layoutAccessor;
     private readonly ILogger _logger;
 
     public DisplayManager(
         IEnumerable<IDisplayDriver<TModel>> drivers,
-        IShapeFactory shapeFactory,
         IEnumerable<IShapePlacementProvider> placementProviders,
         ILogger<DisplayManager<TModel>> logger,
         ILayoutAccessor layoutAccessor
-        ) : base(shapeFactory, placementProviders)
+        ) : base(placementProviders)
     {
-        _shapeFactory = shapeFactory;
         _layoutAccessor = layoutAccessor;
         _drivers = drivers;
         _logger = logger;
     }
 
-    public async Task<IShape> BuildDisplayAsync(TModel model, IUpdateModel updater, string displayType = null, string group = null)
+    public async Task<Shape> BuildDisplayAsync(TModel model, IUpdateModel updater, string displayType = null, string group = null)
     {
         var actualShapeType = typeof(TModel).Name;
         var modelTypeName = model.GetType().Name;
@@ -41,17 +42,14 @@ public class DisplayManager<TModel> : BaseDisplayManager, IDisplayManager<TModel
             actualShapeType = actualShapeType + "_" + actualDisplayType;
         }
 
-        var shape = await CreateContentShapeAsync(actualShapeType);
-
-        // This provides a way to default a safe default and customize for each model type
-        shape.Metadata.Alternates.AddRange(DisplayManagerAlternatesFactory.GetDisplayAlternates(actualShapeType, modelTypeName));
+        var shape = CreateContentShape(actualShapeType, model);
+        shape.Alternates = s_displayAlternates.Get((actualShapeType, modelTypeName));
 
         var context = new BuildDisplayContext(
             shape,
             actualDisplayType,
             group ?? "",
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 
@@ -69,23 +67,20 @@ public class DisplayManager<TModel> : BaseDisplayManager, IDisplayManager<TModel
         return shape;
     }
 
-    public async Task<IShape> BuildEditorAsync(TModel model, IUpdateModel updater, bool isNew, string group, string htmlPrefix)
+    public async Task<Shape> BuildEditorAsync(TModel model, IUpdateModel updater, bool isNew, string group, string htmlPrefix)
     {
         var actualShapeType = typeof(TModel).Name + "_Edit";
         var modelTypeName = model.GetType().Name;
 
-        var shape = await CreateContentShapeAsync(actualShapeType);
-
-        // This provides a way to default a safe default and customize for each model type
-        shape.Metadata.Alternates.AddRange(DisplayManagerAlternatesFactory.GetEditorAlternates(actualShapeType, modelTypeName));
+        var shape = CreateContentShape(actualShapeType, model);
+        shape.Alternates = s_editorAlternates.Get((actualShapeType, modelTypeName));
 
         var context = new BuildEditorContext(
             shape,
             group ?? "",
             isNew,
             htmlPrefix,
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 
@@ -103,23 +98,20 @@ public class DisplayManager<TModel> : BaseDisplayManager, IDisplayManager<TModel
         return shape;
     }
 
-    public async Task<IShape> UpdateEditorAsync(TModel model, IUpdateModel updater, bool isNew, string group, string htmlPrefix)
+    public async Task<Shape> UpdateEditorAsync(TModel model, IUpdateModel updater, bool isNew, string group, string htmlPrefix)
     {
         var actualShapeType = typeof(TModel).Name + "_Edit";
         var modelTypeName = model.GetType().Name;
 
-        var shape = await CreateContentShapeAsync(actualShapeType);
-
-        // This provides a way to default a safe default and customize for each model type
-        shape.Metadata.Alternates.AddRange(DisplayManagerAlternatesFactory.GetEditorAlternates(actualShapeType, modelTypeName));
+        var shape = CreateContentShape(actualShapeType, model);
+        shape.Alternates = s_editorAlternates.Get((actualShapeType, modelTypeName));
 
         var context = new UpdateEditorContext(
             shape,
             group ?? "",
             isNew,
             htmlPrefix,
-            _shapeFactory,
-            await _layoutAccessor.GetLayoutAsync(),
+            _layoutAccessor.Layout,
             new ModelStateWrapperUpdater(updater)
         );
 

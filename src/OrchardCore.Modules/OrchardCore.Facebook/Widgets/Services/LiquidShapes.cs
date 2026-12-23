@@ -2,7 +2,6 @@ using System.Text.Encodings.Web;
 using Fluid.Values;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Implementation;
 using OrchardCore.Facebook.Widgets.ViewModels;
 using OrchardCore.Liquid;
 
@@ -14,18 +13,18 @@ public class LiquidShapes(HtmlEncoder htmlEncoder) : ShapeTableProvider
 
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
-        builder.Describe("FacebookPluginPart").OnProcessing(BuildViewModelAsync);
-        builder.Describe("FacebookPluginPart_Summary").OnProcessing(BuildViewModelAsync);
+        builder.Describe("FacebookPluginPart").OnDisplaying(BuildViewModelAsync);
+        builder.Describe("FacebookPluginPart_Summary").OnDisplaying(BuildViewModelAsync);
 
         return ValueTask.CompletedTask;
     }
 
-    private async Task BuildViewModelAsync(ShapeDisplayContext shapeDisplayContext)
+    private async ValueTask BuildViewModelAsync(ShapeDisplayContext context)
     {
-        var model = shapeDisplayContext.Shape as FacebookPluginPartViewModel;
-        var liquidTemplateManager = shapeDisplayContext.ServiceProvider.GetRequiredService<ILiquidTemplateManager>();
+        var model = context.Shape.GetModel<FacebookPluginPartViewModel>();
+        var liquidTemplateManager = context.ServiceProvider.GetRequiredService<ILiquidTemplateManager>();
 
-        model.Html = await liquidTemplateManager.RenderStringAsync(model.FacebookPluginPart.Liquid, _htmlEncoder, shapeDisplayContext.DisplayContext.Value,
+        model.Html = await liquidTemplateManager.RenderStringAsync(model.FacebookPluginPart.Liquid, _htmlEncoder, context.Shape,
             new Dictionary<string, FluidValue>() { ["ContentItem"] = ObjectValue.Create(model.ContentItem) });
     }
 }

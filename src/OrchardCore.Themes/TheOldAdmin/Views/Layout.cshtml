@@ -1,4 +1,3 @@
-@using OrchardCore.DisplayManagement
 @using OrchardCore.DisplayManagement.ModelBinding
 @using OrchardCore.Themes.Services
 
@@ -13,8 +12,8 @@
     var actionsLayout = AdminListOptions.CurrentValue.DefaultActionsLayout is AdminListActionsLayout.Menu or AdminListActionsLayout.SplitButton ? "menu" : "buttons";
 
     // Branding and Navbar are pre-rendered to allow resource injection.
-    var brandingHtml = await DisplayAsync(await New.AdminBranding());
-    var navbar = await DisplayAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
+    var brandingHtml = await CaptureAsync(new Shape("AdminBranding"));
+    var navbar = await CaptureAsync(await DisplayManager.BuildDisplayAsync(UpdateModelAccessor.ModelUpdater, "DetailAdmin"));
 }
 <!DOCTYPE html>
 <html lang="@Orchard.CultureName()" dir="@Orchard.CultureDir()" data-bs-theme="@await ThemeTogglerService.CurrentTheme()" data-tenant="@ThemeTogglerService.CurrentTenant" data-admin-preferences-cookie="@ThemesCookieOptions.Value.AdminPreferences" data-admin-prefix="@Url.Content("~/" + AdminOptions.Value.AdminUrlPrefix)">

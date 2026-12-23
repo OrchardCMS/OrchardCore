@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Utilities;
 
 namespace OrchardCore.Alias.Services;
@@ -9,18 +9,7 @@ namespace OrchardCore.Alias.Services;
 /// </summary>
 internal static class WidgetAliasAlternatesFactory
 {
-    private static readonly ConcurrentDictionary<WidgetAliasAlternatesCacheKey, string[]> s_cache = new();
-
-    /// <summary>
-    /// Gets or creates cached alternates for a Widget shape with Alias configuration.
-    /// </summary>
-    public static string[] GetAlternates(string alias, string displayType)
-    {
-        var key = new WidgetAliasAlternatesCacheKey(alias, displayType);
-        return s_cache.GetOrAdd(key, BuildAlternates);
-    }
-
-    private static string[] BuildAlternates(WidgetAliasAlternatesCacheKey key)
+    private static readonly AlternateCache<(string Alias, string DisplayType)> s_alternates = new(static key =>
     {
         var encodedAlias = key.Alias.EncodeAlternateElement();
 
@@ -32,9 +21,8 @@ internal static class WidgetAliasAlternatesFactory
             // Widget_[DisplayType]__Alias__[Alias] e.g. Widget-Alias-example.Summary, Widget-Alias-my-page.Summary
             $"Widget_{key.DisplayType}__Alias__{encodedAlias}",
         ];
-    }
+    });
 
-    internal readonly record struct WidgetAliasAlternatesCacheKey(
-        string Alias,
-        string DisplayType);
+    public static AlternateSet GetAlternates(string alias, string displayType)
+        => s_alternates.Get((alias, displayType));
 }

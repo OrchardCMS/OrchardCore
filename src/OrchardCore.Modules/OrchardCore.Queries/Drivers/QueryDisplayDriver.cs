@@ -25,29 +25,11 @@ public sealed class QueryDisplayDriver : DisplayDriver<Query>
     public override Task<IDisplayResult> DisplayAsync(Query query, BuildDisplayContext context)
     {
         return CombineAsync(
-            Dynamic("Query_Checkbox_SummaryAdmin", static (model, query) =>
-            {
-                model.Name = query.Name;
-                model.Source = query.Source;
-                model.Schema = query.Schema;
-                model.Query = query;
-            }, query).Location("Checkbox:1")
+            View("Query_Checkbox_SummaryAdmin", query).Location("Checkbox:1")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Select:1"),
-            Dynamic("Query_Fields_SummaryAdmin", static (model, query) =>
-            {
-                model.Name = query.Name;
-                model.Source = query.Source;
-                model.Schema = query.Schema;
-                model.Query = query;
-            }, query).Location("Content:1")
+            View("Query_Fields_SummaryAdmin", query).Location("Content:1")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Name:1"),
-            Dynamic("Query_Buttons_SummaryAdmin", static (model, query) =>
-            {
-                model.Name = query.Name;
-                model.Source = query.Source;
-                model.Schema = query.Schema;
-                model.Query = query;
-            }, query).Location("Actions:5")
+            View("Query_Buttons_SummaryAdmin", query).Location("Actions:5")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:5")
         );
     }

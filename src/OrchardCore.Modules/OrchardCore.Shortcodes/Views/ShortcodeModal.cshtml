@@ -3,7 +3,7 @@
 @inject IDisplayManager<ShortcodeDescriptor> ShortcodeDescriptorDisplayManager
 
 @* To use a shortcode modal on an input field use .shortcode-modal-input
-and call @await DisplayAsync(await New.ShortcodeModal()) from the fields view
+and call @await DisplayAsync(new Shape("ShortcodeModal")) from the fields view
 *@
 
 @* Inject the modal only once per page *@

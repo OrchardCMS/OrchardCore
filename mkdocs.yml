@@ -70,6 +70,8 @@ not_in_nav: |
   development/
   releases/3.0.0.md
   releases/4.0.0.md
+  releases/5.0.0.md
+  releases/5.0.0-migrating-shapes.md
   llms.txt
 
 # Links the User Manual and the Technical Manual to each other, from the `technical_manual` front matter of User Manual pages.
@@ -306,7 +308,7 @@ nav:
           - Using Docker: topics/docker/README.md
           - Using local NuGet packages: topics/local-nuget-packages/README.md
           - Managing the Orchard Core Red Hat Ecosystem Catalog certification: topics/red-hat-ecosystem-catalog-certification/README.md
-          - Source Generators: topics/source-generators/README.md
+          - Code analyzers: topics/source-generators/README.md
       - Reference:
           - Modules:
               - Overview: reference/README.md

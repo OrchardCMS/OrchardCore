@@ -1,5 +1,5 @@
-using System.Collections.Concurrent;
 using OrchardCore.ContentManagement.Metadata.Models;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.ContentManagement.Display.ContentDisplay;
 
@@ -11,15 +11,16 @@ public static class ContentPartAlternatesFactory
 {
     private const string DisplayToken = "_Display";
 
-    private static readonly ConcurrentDictionary<PartAlternatesCacheKey, string[]> s_cache = new();
+    private static readonly AlternateCache<PartAlternatesCacheKey> s_cache = new(BuildAlternates);
 
     /// <summary>
     /// Gets or creates cached alternates for a content part configuration.
     /// </summary>
     /// <param name="definition">The content type part definition.</param>
     /// <param name="shapeType">The shape type being rendered.</param>
-    /// <returns>A cached array of alternates.</returns>
-    public static string[] GetAlternates(ContentTypePartDefinition definition, string shapeType, string displayType)
+    /// <param name="displayType">The display type of the shape.</param>
+    /// <returns>The alternates.</returns>
+    public static AlternateSet GetAlternates(ContentTypePartDefinition definition, string shapeType, string displayType)
     {
         var key = new PartAlternatesCacheKey(
             definition.ContentTypeDefinition.Name,
@@ -31,7 +32,7 @@ public static class ContentPartAlternatesFactory
             shapeType,
             displayType ?? string.Empty);
 
-        return s_cache.GetOrAdd(key, BuildAlternates);
+        return s_cache.Get(key);
     }
 
     /// <summary>
@@ -47,7 +48,7 @@ public static class ContentPartAlternatesFactory
         string ShapeType,
         string DisplayType);
 
-    private static string[] BuildAlternates(PartAlternatesCacheKey key)
+    private static AlternateSet BuildAlternates(PartAlternatesCacheKey key)
     {
         var alternates = new List<string>();
         var editorPartType = !string.IsNullOrEmpty(key.Editor)
@@ -167,6 +168,6 @@ public static class ContentPartAlternatesFactory
             alternates.AddRange(lastAlternatesOfNamedPart);
         }
 
-        return alternates.ToArray();
+        return [.. alternates];
     }
 }

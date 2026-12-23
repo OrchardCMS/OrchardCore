@@ -31,7 +31,6 @@ public sealed class AdminController : Controller
     private readonly IEnumerable<ISecretTypeProvider> _secretTypeProviders;
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
-    private readonly IShapeFactory _shapeFactory;
     private readonly PagerOptions _pagerOptions;
     private readonly IDisplayManager<SecretEditViewModel> _secretDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
@@ -44,7 +43,6 @@ public sealed class AdminController : Controller
         IEnumerable<ISecretTypeProvider> secretTypeProviders,
         IAuthorizationService authorizationService,
         INotifier notifier,
-        IShapeFactory shapeFactory,
         IOptions<PagerOptions> pagerOptions,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer,
@@ -57,7 +55,6 @@ public sealed class AdminController : Controller
         _secretTypeProviders = secretTypeProviders;
         _authorizationService = authorizationService;
         _notifier = notifier;
-        _shapeFactory = shapeFactory;
         _pagerOptions = pagerOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
@@ -163,13 +160,10 @@ public sealed class AdminController : Controller
             List = new AdminListContext<SecretListEntry>
             {
                 Source = filtered.Skip(pager.GetStartIndex()).Take(pager.PageSize).ToList(),
-                Pager = await _shapeFactory.PagerAsync(pager, filtered.Count, routeData),
+                Pager = pager.CreateShape(filtered.Count, routeData),
                 BulkActions = canManage ? options.BulkActions : [],
                 ShowSelectAll = canManage,
-                ToolbarActions = await _shapeFactory.CreateAsync("SecretsFilters", Arguments.From(new
-                {
-                    Options = options,
-                })),
+                ToolbarActions = new Shape("SecretsFilters", options),
             },
             ExpiredCount = allSecrets.Count(secret => secret.IsExpired),
             ExpiringCount = allSecrets.Count(secret => secret.IsExpiringSoon),

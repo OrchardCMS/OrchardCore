@@ -1,7 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display;
-using OrchardCore.DisplayManagement;
+using OrchardCore.Contents.ViewModels;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.ModelBinding;
 
@@ -12,37 +12,26 @@ public class Shapes : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("Content")
-            .OnDisplaying(displaying =>
+            .OnDisplaying(context =>
             {
-                var shape = displaying.Shape;
-                var contentItem = shape.GetProperty<ContentItem>("ContentItem");
+                var shape = context.Shape;
+                var contentItem = shape.GetContentItem();
 
                 if (contentItem != null)
                 {
-                    var displayType = displaying.Shape.Metadata.DisplayType;
-
-                    var entry = ContentShapeAlternatesFactory.GetEntry(contentItem.ContentType, displayType);
-                    displaying.Shape.Metadata.Alternates.AddRange(entry.GetAlternates(contentItem.Id.ToString()));
+                    shape.AddAlternates(ContentShapeAlternatesFactory.GetAlternates(contentItem.ContentType, shape.DisplayType));
                 }
             });
 
         // This shapes provides a way to lazily load a content item render it in any display type.
         builder.Describe("ContentItem")
-            .OnProcessing(async context =>
+            .OnDisplaying(async context =>
             {
-                var content = context.Shape;
-                var handle = content.GetProperty<string>("Handle");
-                var displayType = content.GetProperty<string>("DisplayType");
-                var alternate = content.GetProperty<string>("Alternate");
+                var content = context.Shape.GetModel<ContentItemByHandleViewModel>();
 
-                if (string.IsNullOrEmpty(handle))
+                if (string.IsNullOrEmpty(content?.Handle))
                 {
-                    // This code is provided for backwards compatibility and can be removed in a future version.
-                    handle = content.GetProperty<string>("Alias");
-                    if (string.IsNullOrEmpty(handle))
-                    {
-                        return;
-                    }
+                    return;
                 }
 
                 var contentManager = context.ServiceProvider.GetRequiredService<IContentManager>();
@@ -50,7 +39,7 @@ public class Shapes : ShapeTableProvider
                 var displayManager = context.ServiceProvider.GetRequiredService<IContentItemDisplayManager>();
                 var updateModelAccessor = context.ServiceProvider.GetRequiredService<IUpdateModelAccessor>();
 
-                var contentItemId = await handleManager.GetContentItemIdAsync(handle);
+                var contentItemId = await handleManager.GetContentItemIdAsync(content.Handle);
 
                 if (string.IsNullOrEmpty(contentItemId))
                 {
@@ -64,16 +53,16 @@ public class Shapes : ShapeTableProvider
                     return;
                 }
 
-                content.Properties["ContentItem"] = contentItem;
+                content.ContentItem = contentItem;
 
-                var displayShape = await displayManager.BuildDisplayAsync(contentItem, updateModelAccessor.ModelUpdater, displayType);
+                var displayShape = await displayManager.BuildDisplayAsync(contentItem, updateModelAccessor.ModelUpdater, content.DisplayType);
 
-                if (!string.IsNullOrEmpty(alternate))
+                if (!string.IsNullOrEmpty(content.Alternate))
                 {
-                    displayShape.Metadata.Alternates.Add(alternate);
+                    displayShape.AddAlternate(content.Alternate);
                 }
 
-                await context.Shape.AddAsync(displayShape, string.Empty);
+                context.Shape.Add(displayShape);
             });
 
         return ValueTask.CompletedTask;

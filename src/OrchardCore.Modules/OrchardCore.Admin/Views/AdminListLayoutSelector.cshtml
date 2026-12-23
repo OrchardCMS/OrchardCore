@@ -1,11 +1,10 @@
-@using OrchardCore.Admin
+@model OrchardCore.Admin.Models.AdminListLayoutSelectorViewModel
 @{
-    var showSelector = Model.ShowSelector != null && (bool)Model.ShowSelector;
     var isList = Model.Current == AdminListLayout.List;
     var isGrid = Model.Current == AdminListLayout.Grid;
 }
 
-@if (showSelector)
+@if (Model.ShowSelector)
 {
     <div class="btn-group admin-list-layout-selector" role="group" aria-label="@T["Layout"]">
         <a href="@Model.ListUrl" class="btn btn-sm @(isList ? "btn-primary active" : "btn-outline-secondary")" title="@T["List"]" aria-label="@T["List"]" aria-current="@(isList ? "true" : null)">

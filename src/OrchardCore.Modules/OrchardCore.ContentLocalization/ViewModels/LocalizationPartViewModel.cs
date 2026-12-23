@@ -1,11 +1,10 @@
 using System.Globalization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using OrchardCore.ContentLocalization.Models;
-using OrchardCore.DisplayManagement.Views;
 
 namespace OrchardCore.ContentLocalization.ViewModels;
 
-public class LocalizationPartViewModel : ShapeViewModel
+public class LocalizationPartViewModel
 {
     public string LocalizationSet { get; set; }
     public string Culture { get; set; }

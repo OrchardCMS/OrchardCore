@@ -11,13 +11,18 @@ public class ShapeRemovePropertyTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var propName = (await arguments.Item2.EvaluateAsync(context)).ToStringValue(context);
 
             if (!string.IsNullOrEmpty(propName))
             {
-                shape.Properties.Remove(propName.ToPascalCaseUnderscore());
+                propName = propName.ToPascalCaseUnderscore();
+
+                if (shape.Arguments?.Remove(propName) != true && shape.Model is not null)
+                {
+                    shape.SetArgument(propName, null);
+                }
             }
         }
 

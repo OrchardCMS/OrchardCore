@@ -30,5 +30,5 @@ public class BackgroundTaskViewModel
     /// Gets or sets the editor of the settings of the task, built by the display drivers of <see cref="BackgroundTaskViewModel"/>.
     /// </summary>
     [BindNever]
-    public IShape Editor { get; set; }
+    public Shape Editor { get; set; }
 }

@@ -38,8 +38,13 @@
                 <div class="row row-cols-1 row-cols-md-2 g-3">
                     @foreach (var source in Model.LimiterSources)
                     {
-                        OrchardCore.DisplayManagement.IShape shape = await New.RateLimitLimiter_Link(Source: source, PolicyId: Model.PolicyId, AreLimiterChangesAllowed: Model.AreLimiterChangesAllowed, PublishedPolicyLimiterMessage: Model.PublishedPolicyLimiterMessage);
-                        @await DisplayAsync(shape)
+                        @await DisplayAsync(new Shape("RateLimitLimiter_Link", new RateLimitLimiterLinkViewModel
+                        {
+                            Source = source,
+                            PolicyId = Model.PolicyId,
+                            AreLimiterChangesAllowed = Model.AreLimiterChangesAllowed,
+                            PublishedPolicyLimiterMessage = Model.PublishedPolicyLimiterMessage,
+                        }))
                     }
                 </div>
             </div>

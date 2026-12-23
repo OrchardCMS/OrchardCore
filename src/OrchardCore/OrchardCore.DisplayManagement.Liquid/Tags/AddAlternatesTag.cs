@@ -11,7 +11,7 @@ public class AddAlternatesTag
     {
         var objectValue = (await arguments.Item1.EvaluateAsync(context)).ToObjectValue(context);
 
-        if (objectValue is IShape shape)
+        if (objectValue is Shape shape)
         {
             var alternates = await arguments.Item2.EvaluateAsync(context);
 
@@ -21,14 +21,14 @@ public class AddAlternatesTag
 
                 foreach (var value in values)
                 {
-                    shape.Metadata.Alternates.Add(value);
+                    shape.AddAlternate(value);
                 }
             }
             else if (alternates.Type == FluidValues.Array)
             {
                 await foreach (var value in alternates.EnumerateAsync(context))
                 {
-                    shape.Metadata.Alternates.Add(value.ToStringValue(context));
+                    shape.AddAlternate(value.ToStringValue(context));
                 }
             }
         }

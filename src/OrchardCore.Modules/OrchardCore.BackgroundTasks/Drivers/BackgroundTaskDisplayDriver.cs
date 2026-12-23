@@ -13,9 +13,9 @@ internal sealed class BackgroundTaskDisplayDriver : DisplayDriver<BackgroundTask
     public override IDisplayResult Edit(BackgroundTaskViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<BackgroundTaskViewModel>("BackgroundTaskGeneral_Edit", m => Populate(model, m))
+            View("BackgroundTaskGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Tab(BackgroundTasksLocalizationSources.Properties, "10").Card(CommonLocalizationSources.General, "10")),
-            Initialize<BackgroundTaskViewModel>("BackgroundTaskLocking_Edit", m => Populate(model, m))
+            View("BackgroundTaskLocking_Edit", model)
                 .Location(l => l.Zone("Content", "2").Tab(BackgroundTasksLocalizationSources.Advanced, "20").Card(BackgroundTasksLocalizationSources.Locking, "10")));
     }
 
@@ -35,18 +35,5 @@ internal sealed class BackgroundTaskDisplayDriver : DisplayDriver<BackgroundTask
     protected override void BuildPrefix(BackgroundTaskViewModel model, string htmlFieldPrefix)
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
-    }
-
-    private static void Populate(BackgroundTaskViewModel source, BackgroundTaskViewModel model)
-    {
-        model.Name = source.Name;
-        model.Title = source.Title;
-        model.DefaultSchedule = source.DefaultSchedule;
-        model.Schedule = source.Schedule;
-        model.Description = source.Description;
-        model.Enable = source.Enable;
-        model.LockTimeout = source.LockTimeout;
-        model.LockExpiration = source.LockExpiration;
-        model.UsePipeline = source.UsePipeline;
     }
 }

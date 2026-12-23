@@ -119,8 +119,8 @@ Content item editors are not grouped in cards: the editor shapes of content part
 
 A page of a controller that edits a view model (e.g. creating a template, editing an OpenID application) doesn't render the fields itself: it renders an editor built by the display drivers of its view model, so its cards come from placement too, and other modules can add fields or cards to it. `OrchardCore.Templates` (`TemplateController`, `TemplateDisplayDriver`) is the reference.
 
-1. **The view model** carries the editor: `[BindNever] public IShape Editor { get; set; }`.
-2. **A display driver** of the view model renders one shape per card, each a copy of the view model, and binds the fields of its shapes. It keeps the names the page posts (no `TemplateViewModel.` prefix), so the controller, its validation keys and the scripts of the page keep working:
+1. **The view model** carries the editor: `[BindNever] public Shape Editor { get; set; }`.
+2. **A display driver** of the view model renders one shape per card, each with the view model as its model, and binds the fields of its shapes. It keeps the names the page posts (no `TemplateViewModel.` prefix), so the controller, its validation keys and the scripts of the page keep working:
 
 ```csharp
 internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
@@ -135,9 +135,9 @@ internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
     public override IDisplayResult Edit(TemplateViewModel model, BuildEditorContext context)
     {
         return Combine(
-            Initialize<TemplateViewModel>("TemplateGeneral_Edit", m => Populate(model, m))
+            View("TemplateGeneral_Edit", model)
                 .Location(l => l.Zone("Content", "1").Card(S["General"], "10")),
-            Initialize<TemplateViewModel>("TemplateContent_Edit", m => Populate(model, m))
+            View("TemplateContent_Edit", model)
                 .Location(l => l.Zone("Content", "2").Card(S["Template"], "20")));
     }
 
@@ -153,17 +153,11 @@ internal sealed class TemplateDisplayDriver : DisplayDriver<TemplateViewModel>
     {
         Prefix = htmlFieldPrefix ?? string.Empty;
     }
-
-    private static void Populate(TemplateViewModel source, TemplateViewModel model)
-    {
-        model.Name = source.Name;
-        // ...
-    }
 }
 ```
 
-   Register it with `services.AddDisplayDriver<TemplateViewModel, TemplateDisplayDriver>()`. Each shape has its own view (`TemplateGeneral.Edit.cshtml`, `@model TemplateViewModel`) holding only its rows. Use `Initialize<T>`, not `View(shapeType, model)`: the latter wraps the model in a `ShapeViewModel<T>`, which renames the fields `Value.Name`.
-3. **The root template** of the editor, named after the view model, renders its zones: `TemplateViewModel.Edit.cshtml` holds `@await DisplayAsync(Model.Content)`.
+   Register it with `services.AddDisplayDriver<TemplateViewModel, TemplateDisplayDriver>()`. Each shape has its own view (`TemplateGeneral.Edit.cshtml`, `@model TemplateViewModel`) holding only its rows.
+3. **The root template** of the editor, named after the view model, renders its zones: `TemplateViewModel.Edit.cshtml` holds `@await DisplayZoneAsync("Content")`.
 4. **The controller** injects `IDisplayManager<TemplateViewModel>` and `IUpdateModelAccessor`. Its GET actions set `model.Editor = await _displayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew)`, and its POST actions, once the model is bound, `model.Editor = await _displayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew)` before validating and saving as before. Every path returning the view sets the editor.
 5. **The page view** keeps the form, its hidden inputs, its buttons and the scripts of the page, and renders the fields with `@await DisplayAsync(Model.Editor)`.
 

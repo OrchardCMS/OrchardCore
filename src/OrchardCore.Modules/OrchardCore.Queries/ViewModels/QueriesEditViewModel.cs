@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using OrchardCore.DisplayManagement;
 
 namespace OrchardCore.Queries.ViewModels;
 
@@ -10,5 +11,5 @@ public class QueriesEditViewModel
     public string Name { get; set; }
 
     [BindNever]
-    public dynamic Editor { get; set; }
+    public Shape Editor { get; set; }
 }

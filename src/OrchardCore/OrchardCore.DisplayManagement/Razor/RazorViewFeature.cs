@@ -1,4 +1,3 @@
-using OrchardCore.DisplayManagement.Zones;
 using OrchardCore.Environment.Extensions;
 using OrchardCore.Settings;
 
@@ -17,7 +16,7 @@ public class RazorViewFeature
     /// <summary>
     /// The current theme layout.
     /// </summary>
-    public IZoneHolding ThemeLayout { get; set; }
+    public Shape ThemeLayout { get; set; }
 
     /// <summary>
     /// The current theme.

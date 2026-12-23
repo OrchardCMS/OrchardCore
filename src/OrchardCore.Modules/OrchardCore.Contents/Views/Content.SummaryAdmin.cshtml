@@ -5,46 +5,46 @@
     <div class="col">
         <div class="title d-flex align-items-center">
             <div class="selectors-container d-flex">
-                @if (Model.Selectors != null)
+                @if (HasZone("Selectors"))
                 {
                     <div class="selectors cursor-pointer">
-                        @await DisplayAsync(Model.Selectors)
+                        @await DisplayZoneAsync("Selectors")
                     </div>
                 }
-                @if (Model.Checkbox != null)
+                @if (HasZone("Checkbox"))
                 {
-                    @await DisplayAsync(Model.Checkbox)
+                    @await DisplayZoneAsync("Checkbox")
                 }
             </div>
             <div class="summary d-flex flex-column flex-md-row">
-                @if (Model.Title != null)
+                @if (HasZone("Title"))
                 {
                     <div class="contentitem me-2">
-                        @await DisplayAsync(Model.Title)
+                        @await DisplayZoneAsync("Title")
                     </div>
                 }
-                @if (Model.Type != null)
+                @if (HasZone("Type"))
                 {
                     <div class="contenttype me-1">
-                        @await DisplayAsync(Model.Type)
+                        @await DisplayZoneAsync("Type")
                     </div>
                 }
-                @if (Model.Header != null)
+                @if (HasZone("Header"))
                 {
                     <div class="header me-1">
-                        @await DisplayAsync(Model.Header)
+                        @await DisplayZoneAsync("Header")
                     </div>
                 }
-                @if (Model.Tags != null)
+                @if (HasZone("Tags"))
                 {
                     <div class="tags me-1">
-                        @await DisplayAsync(Model.Tags)
+                        @await DisplayZoneAsync("Tags")
                     </div>
                 }
-                @if (Model.Meta != null)
+                @if (HasZone("Meta"))
                 {
                     <div class="metadata me-1">
-                        @await DisplayAsync(Model.Meta)
+                        @await DisplayZoneAsync("Meta")
                     </div>
                 }
             </div>
@@ -52,15 +52,15 @@
     </div>
     <div class="col-auto d-flex justify-content-end ps-2">
         @* The Actions and ActionsMenu zones are rendered in the layout configured in the admin settings (Buttons, Menu, ...). *@
-        @await DisplayAsync(await Factory.CreateAdminListActionsAsync((IShape)Model))
+        @await DisplayAsync(Shape.CreateAdminListActions())
     </div>
 </div>
 
-@if (Model.Content != null)
+@if (HasZone("Content"))
 {
     <div class="row">
         <div class="col primary">
-            @await DisplayAsync(Model.Content)
+            @await DisplayZoneAsync("Content")
         </div>
     </div>
 }

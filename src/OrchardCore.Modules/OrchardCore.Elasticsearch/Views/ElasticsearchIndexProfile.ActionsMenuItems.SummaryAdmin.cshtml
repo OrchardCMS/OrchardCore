@@ -1,17 +1,16 @@
-@using OrchardCore.DisplayManagement.Views
 @using OrchardCore.Indexing.Models
 
-@model ShapeViewModel<OrchardCore.Indexing.Models.IndexProfile>
+@model OrchardCore.Indexing.Models.IndexProfile
 
 <a asp-controller="Admin"
    asp-action="QueryIndex"
-   asp-route-indexName="@Model.Value.Name"
+   asp-route-indexName="@Model.Name"
    asp-area="OrchardCore.Elasticsearch"
    class="dropdown-item btn-sm">@T["Query index"]</a>
 
 <a asp-controller="Admin"
    asp-action="IndexInfo"
-   asp-route-id="@Model.Value.Id"
+   asp-route-id="@Model.Id"
    asp-controller="Admin"
    asp-area="OrchardCore.Elasticsearch"
    class="dropdown-item btn-sm">@T["Index info"]</a>

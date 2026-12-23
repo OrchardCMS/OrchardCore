@@ -664,7 +664,6 @@ public sealed class SourceTemplatesTests : IDisposable
             new TemplateAlternatesService([]),
             CreateShapeTemplateFiles(),
             CreateActiveThemes(),
-            Mock.Of<IShapeFactory>(),
             Options.Create(new PagerOptions()),
             Mock.Of<INotifier>(),
             localizer.Object,

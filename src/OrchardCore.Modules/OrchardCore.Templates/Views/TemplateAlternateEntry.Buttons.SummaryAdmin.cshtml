@@ -1,9 +1,8 @@
-@using OrchardCore.DisplayManagement.Views
 
-@model ShapeViewModel<TemplateAlternateEntry>
+@model TemplateAlternateEntry
 
 @{
-    var entry = Model.Value;
+    var entry = Model;
     var template = entry.Base.Template;
 }
 

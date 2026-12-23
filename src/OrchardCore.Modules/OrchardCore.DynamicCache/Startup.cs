@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using OrchardCore.DisplayManagement.Implementation;
+using OrchardCore.DisplayManagement;
 using OrchardCore.DynamicCache.EventHandlers;
 using OrchardCore.DynamicCache.Services;
 using OrchardCore.DynamicCache.TagHelpers;
@@ -27,7 +27,7 @@ public sealed class Startup : StartupBase
         services.AddScoped<IDynamicCacheService, DefaultDynamicCacheService>();
         services.AddScoped<ITagRemovedEventHandler>(sp => sp.GetRequiredService<IDynamicCacheService>());
 
-        services.AddScoped<IShapeDisplayEvents, DynamicCacheShapeDisplayEvents>();
+        services.AddScoped<IShapeRenderFilter, DynamicCacheShapeRenderFilter>();
 
         services.AddSingleton<IDynamicCache, DefaultDynamicCache>();
         services.AddSingleton<DynamicCacheTagHelperService>();

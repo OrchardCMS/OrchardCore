@@ -1,6 +1,6 @@
-using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
 using OrchardCore.DisplayManagement.Utilities;
+using OrchardCore.DisplayManagement.ViewModels;
 
 namespace OrchardCore.Users.Core.Services;
 
@@ -12,17 +12,16 @@ public sealed class UserDisplayNameShapeTableProvider : ShapeTableProvider
             .OnDisplaying(context =>
             {
                 var shape = context.Shape;
-
-                var displayType = shape.Metadata.DisplayType?.EncodeAlternateElement() ?? "Detail";
-
-                if (shape.TryGetProperty<string>("UserName", out var username))
-                {
-                    // UserDisplayName_[DisplayType]__[UserName] e.g. UserDisplayName-johndoe.SummaryAdmin.cshtml
-                    shape.Metadata.Alternates.Add("UserDisplayName_" + displayType + "__" + username.EncodeAlternateElement());
-                }
+                var displayType = "UserDisplayName_" + (shape.DisplayType?.EncodeAlternateElement() ?? "Detail");
 
                 // UserDisplayName_[DisplayType] e.g. UserDisplayName.SummaryAdmin.cshtml
-                shape.Metadata.Alternates.Add("UserDisplayName_" + displayType);
+                shape.AddAlternate(displayType);
+
+                if (shape.GetModel<UserDisplayNameViewModel>()?.UserName is { Length: > 0 } userName)
+                {
+                    // UserDisplayName_[DisplayType]__[UserName] e.g. UserDisplayName-johndoe.SummaryAdmin.cshtml
+                    shape.AddAlternate(displayType + "__" + userName.EncodeAlternateElement());
+                }
             });
 
         return ValueTask.CompletedTask;

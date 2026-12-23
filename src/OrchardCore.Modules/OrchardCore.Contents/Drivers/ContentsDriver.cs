@@ -39,15 +39,15 @@ public sealed class ContentsDriver : ContentDisplayDriver
 
         if (isAdminListing)
         {
-            results.Add(Factory("ContentsCheckbox_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Checkbox:10")
+            results.Add(View("ContentsCheckbox_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Checkbox:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Select:10"));
-            results.Add(Factory("ContentsTitle_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Title:10")
+            results.Add(View("ContentsTitle_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Title:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Title:10"));
-            results.Add(Factory("ContentsType_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Type:10")
+            results.Add(View("ContentsType_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Type:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Type:10"));
-            results.Add(Factory("ContentsTags_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
+            results.Add(View("ContentsTags_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Tags:10")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Status:10"));
-            results.Add(Factory("ContentsMeta_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:20")
+            results.Add(View("ContentsMeta_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Meta:20")
                 .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Modified:20"));
         }
 
@@ -55,19 +55,19 @@ public sealed class ContentsDriver : ContentDisplayDriver
 
         if (contentTypeDefinition != null)
         {
-            var contentsMetadataShape = Factory("ContentsMetadata", static item => new ContentItemViewModel(item), contentItem)
+            var contentsMetadataShape = View("ContentsMetadata", new ContentItemViewModel(contentItem))
                 .Location(OrchardCoreConstants.DisplayType.Detail, "Content:before");
 
-            contentsMetadataShape.Displaying(ctx =>
+            contentsMetadataShape.Displaying(shape =>
             {
-                var displayType = ctx.Shape.Metadata.DisplayType;
+                var displayType = shape.DisplayType;
 
                 // Get cached alternates and add them efficiently
                 var alternates = ContentsMetadataAlternatesFactory.GetAlternates(
                     contentTypeDefinition.GetStereotype(),
                     displayType);
 
-                ctx.Shape.Metadata.Alternates.AddRange(alternates);
+                shape.AddAlternates(alternates);
             });
 
             results.Add(contentsMetadataShape);
@@ -76,9 +76,9 @@ public sealed class ContentsDriver : ContentDisplayDriver
             {
                 var user = _httpContextAccessor.HttpContext.User;
 
-                results.Add(Factory("ContentsButtonEdit_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:10")
+                results.Add(View("ContentsButtonEdit_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "Actions:10")
                     .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "Actions:10"));
-                results.Add(Factory("ContentsButtonActions_SummaryAdmin", static item => new ContentItemViewModel(item), contentItem).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:10")
+                results.Add(View("ContentsButtonActions_SummaryAdmin", new ContentItemViewModel(contentItem)).Location(OrchardCoreConstants.DisplayType.SummaryAdmin, "ActionsMenu:10")
                     .Location(OrchardCoreConstants.DisplayType.SummaryAdminGrid, "ActionsMenu:10")
                     .RenderWhen(async () =>
                     {
@@ -109,16 +109,16 @@ public sealed class ContentsDriver : ContentDisplayDriver
         // The actions are ordered from the least to the most important one, so that the main action, "Publish", is the last one
         // of the action bar, and "Cancel" the first one.
         return Combine(
-            Dynamic("Content_DeleteButton").Location("Actions:10")
+            View("Content_DeleteButton").Location("Actions:10")
                 .RenderWhen(async () => contentItem.Id != 0
                     && await _authorizationService.AuthorizeAsync(user, CommonPermissions.DeleteContent, contentItem)),
-            Dynamic("Content_UnpublishButton").Location("Actions:20")
+            View("Content_UnpublishButton").Location("Actions:20")
                 .RenderWhen(async () => contentItem.Published
                     && await _authorizationService.AuthorizeAsync(user, CommonPermissions.PublishContent, contentItem)),
-            Dynamic("Content_SaveDraftButton").Location("Actions:30")
+            View("Content_SaveDraftButton").Location("Actions:30")
                 .RenderWhen(async () => contentTypeDefinition.IsDraftable()
                     && await _authorizationService.AuthorizeAsync(user, CommonPermissions.EditContent, contentItem)),
-            Dynamic("Content_PublishButton").Location("Actions:40")
+            View("Content_PublishButton").Location("Actions:40")
                 .RenderWhen(() => _authorizationService.AuthorizeAsync(user, CommonPermissions.PublishContent, contentItem))
             );
     }

@@ -1,5 +1,4 @@
 using OrchardCore.Localization;
-using System.Globalization;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
@@ -91,8 +90,7 @@ public sealed class AdminController : Controller
     public async Task<IActionResult> Index(
         string searchText = null,
         PagerParameters pagerParameters = null,
-        [FromServices] IOptions<PagerOptions> pagerOptions = null,
-        [FromServices] IShapeFactory shapeFactory = null)
+        [FromServices] IOptions<PagerOptions> pagerOptions = null)
     {
         if (!await _authorizationService.AuthorizeAsync(User, RateLimitsPermissions.ManageRateLimits))
         {
@@ -137,17 +135,17 @@ public sealed class AdminController : Controller
                 new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(RateLimitPolicyBulkAction.Remove)),
             ],
             Pager = totalCount > pager.PageSize
-                ? await shapeFactory.PagerAsync(pager, totalCount, routeData)
+                ? pager.CreateShape(totalCount, routeData)
                 : null,
         };
 
         // Each bulk action carries its own warning about the website restarting, so the list uses the
         // module's own toolbar rather than the generic AdminListToolbar.
-        var toolbar = await shapeFactory.CreateAsync("RateLimitsToolbar", Arguments.From(new
+        var toolbar = new Shape("RateLimitsToolbar", new RateLimitsToolbarViewModel
         {
             ItemsCount = pagedPolicies.Length,
             BulkActions = model.BulkActions,
-        }));
+        });
 
         // The AdminList shape renders the policies with the configured layout (List, Grid, ...).
         model.List = new AdminListContext<RateLimitPolicy>
@@ -474,7 +472,8 @@ public sealed class AdminController : Controller
         foreach (var limiter in policy.Limiters)
         {
             var shape = await _displayManager.BuildDisplayAsync(limiter, updater: null, displayType: OrchardCoreConstants.DisplayType.SummaryAdmin);
-            ApplyLimiterShapeState(shape, policy.PolicyId, model.AreLimiterChangesAllowed, model.PublishedPolicyLimiterMessage);
+            SetLimiterButtons(shape, model);
+
             model.Limiters.Add(new ModelEntry<RateLimitLimiter>
             {
                 Model = limiter,
@@ -856,37 +855,17 @@ public sealed class AdminController : Controller
         return $"{Constants.DocsUrl}reference/modules/RateLimits/{fragment}";
     }
 
-    private static void ApplyLimiterShapeState(IShape shape, string policyId, bool areLimiterChangesAllowed, string publishedPolicyLimiterMessage)
+    // The actions of the limiters depend on the policy, which the display driver of a limiter doesn't know.
+    private static void SetLimiterButtons(Shape limiterShape, RateLimitPolicyEditViewModel model)
     {
-        if (shape is null)
+        foreach (var action in limiterShape.GetZone("Actions")?.Items ?? [])
         {
-            return;
-        }
-
-        var visited = new HashSet<IShape>();
-        ApplyLimiterShapeState(shape, policyId, areLimiterChangesAllowed, publishedPolicyLimiterMessage, visited);
-    }
-
-    private static void ApplyLimiterShapeState(IShape shape, string policyId, bool areLimiterChangesAllowed, string publishedPolicyLimiterMessage, ISet<IShape> visited)
-    {
-        if (shape is null || !visited.Add(shape))
-        {
-            return;
-        }
-
-        shape.Properties["PolicyId"] = policyId;
-        shape.Properties["CanManage"] = true;
-        shape.Properties["AreLimiterChangesAllowed"] = areLimiterChangesAllowed;
-        shape.Properties["PublishedPolicyLimiterMessage"] = publishedPolicyLimiterMessage;
-
-        foreach (var childShape in shape.Properties.Values.OfType<IShape>())
-        {
-            ApplyLimiterShapeState(childShape, policyId, areLimiterChangesAllowed, publishedPolicyLimiterMessage, visited);
-        }
-
-        foreach (var childShape in shape.Items.OfType<IShape>())
-        {
-            ApplyLimiterShapeState(childShape, policyId, areLimiterChangesAllowed, publishedPolicyLimiterMessage, visited);
+            if (action.Model is RateLimitLimiterButtonsViewModel buttons)
+            {
+                buttons.PolicyId = model.PolicyId;
+                buttons.AreLimiterChangesAllowed = model.AreLimiterChangesAllowed;
+                buttons.PublishedPolicyLimiterMessage = model.PublishedPolicyLimiterMessage;
+            }
         }
     }
 }

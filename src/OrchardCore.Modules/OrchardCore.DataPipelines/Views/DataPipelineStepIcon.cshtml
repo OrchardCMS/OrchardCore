@@ -1,7 +1,7 @@
+@model OrchardCore.DataPipelines.ViewModels.DataPipelineStepIconViewModel
 @{
     // The icon of a step type without its own template, DataPipelineStepIcon-{StepName}.cshtml: the one of its category.
-    var category = Model.Category is DataPipelineStepCategory value ? value : DataPipelineStepCategory.Transform;
-    var icon = category switch
+    var icon = Model.Category switch
     {
         DataPipelineStepCategory.Source => "fa-solid fa-database",
         DataPipelineStepCategory.File => "fa-solid fa-file-lines",

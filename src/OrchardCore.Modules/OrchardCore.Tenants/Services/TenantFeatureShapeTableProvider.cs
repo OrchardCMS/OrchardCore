@@ -1,6 +1,5 @@
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.Descriptors;
-using OrchardCore.DisplayManagement.Views;
 using OrchardCore.Modules;
 using OrchardCore.Tenants.ViewModels;
 
@@ -12,11 +11,11 @@ public class TenantFeatureShapeTableProvider : ShapeTableProvider
     public override ValueTask DiscoverAsync(ShapeTableBuilder builder)
     {
         builder.Describe("TenantActionButtons")
-               .OnDisplaying(async displaying =>
+               .OnDisplaying(context =>
                {
-                   if (displaying.Shape.TryGetProperty("ShellSettingsEntry", out ShellSettingsEntry entry))
+                   if (context.Shape.Model is ShellSettingsEntry entry)
                    {
-                       await displaying.Shape.AddAsync(new ShapeViewModel<ShellSettingsEntry>("ManageFeaturesActionButton", entry), "10");
+                       context.Shape.Add(new Shape("ManageFeaturesActionButton", entry), "10");
                    }
                });
 

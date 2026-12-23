@@ -13,7 +13,7 @@ public class AdminIndexViewModel
     public TenantIndexOptions Options { get; set; } = new TenantIndexOptions();
 
     [BindNever]
-    public IShape Pager { get; set; }
+    public Shape Pager { get; set; }
 
     /// <summary>
     /// The data context for rendering the tenants, the toolbar and the pager in the configured layout.
