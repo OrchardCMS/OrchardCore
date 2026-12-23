@@ -1,10 +1,13 @@
 import { getTenantName } from '@orchardcore/bloom/helpers/globals';
+// js-cookie is bundled into the theme's scripts: THIRD-PARTY-NOTICES.txt carries its MIT notice.
 import Cookies from 'js-cookie';
 
 export interface AdminPreferences {
     leftSidebarCompact: boolean;
     isCompactExplicit: boolean;
     actionGroups?: Record<string, string>;
+    // Whether the content takes the whole width, whatever the scheme's content width (the top bar's toggle).
+    contentFluid?: boolean;
     [key: string]: unknown;
 }
 
@@ -15,6 +18,9 @@ const setCompactExplicit = (value: boolean) => {
 }
 
 const getAdminPreferenceKey = () => getTenantName() + '-adminPreferences';
+
+// The layouts give the name of the cookie, which can be configured per tenant.
+const getAdminPreferencesCookieName = () => document.documentElement.dataset.adminPreferencesCookie || getAdminPreferenceKey();
 
 const getAdminPreferences = (): AdminPreferences => {
     const storedValue = localStorage.getItem(getAdminPreferenceKey());
@@ -41,7 +47,7 @@ const setAdminPreferences = (adminPreferences: object | null) => {
 
     try {
         localStorage.setItem(key, JSON.stringify(adminPreferences));
-        Cookies.set(key, JSON.stringify(adminPreferences), { expires: 360 });
+        Cookies.set(getAdminPreferencesCookieName(), JSON.stringify(adminPreferences), { expires: 360 });
     } catch (ex) {
         console.error('Error setting admin preferences', ex);
     }

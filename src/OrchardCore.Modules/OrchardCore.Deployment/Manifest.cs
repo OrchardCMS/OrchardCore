@@ -6,5 +6,6 @@ using OrchardCore.Modules.Manifest;
     Website = ManifestConstants.OrchardCoreWebsite,
     Version = ManifestConstants.OrchardCoreVersion,
     Category = "Deployment",
-    Description = "Provides a way to import and export recipes"
+    Description = "Provides a way to import and export recipes",
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/administration/import-and-export/"
 )]

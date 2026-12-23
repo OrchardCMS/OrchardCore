@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using OrchardCore.Deployment;
 using OrchardCore.Localization;
 
@@ -7,10 +6,9 @@ namespace OrchardCore.Placements.Deployment;
 /// <summary>
 /// Adds placements to a <see cref="DeploymentPlanResult"/>.
 /// </summary>
-public class PlacementsDeploymentStep : DeploymentStep
+public class PlacementsDeploymentStep : DeploymentStep, IDeploymentStepDescriptor
 {
-    public override string Name => "Placements";
+    public static string Name => "Placements";
 
-    [JsonIgnore]
-    public override LocalizationSource Category => CommonLocalizationSources.Development;
+    public static LocalizationSource Category => CommonLocalizationSources.Development;
 }

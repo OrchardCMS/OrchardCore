@@ -18,7 +18,7 @@ public class ShapePagerTag
         "PreviousClass",
         "NextClass",
         "TagName",
-        "ItemTagName"
+        "ItemTagName",
     ];
 
     public static async ValueTask<Completion> WriteToAsync(ValueTuple<Expression, IReadOnlyList<FilterArgument>> arguments, IFluidOutput _1, TextEncoder _2, TemplateContext context)

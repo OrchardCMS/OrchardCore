@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.DisplayManagement.Html;
 using OrchardCore.DisplayManagement.Title;
 using OrchardCore.DisplayManagement.Zones;
+using OrchardCore.Localization;
 using OrchardCore.Settings;
 
 namespace OrchardCore.DisplayManagement.Razor;
@@ -205,6 +206,20 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
     }
 
     /// <summary>
+    /// Translates a shared source using its declaring context and the current tenant's HTML localizer factory.
+    /// </summary>
+    /// <param name="source">The shared source to translate, such as <see cref="CommonLocalizationSources.Save"/>.</param>
+    /// <param name="arguments">The format arguments, HTML encoded when rendered.</param>
+    /// <returns>The translated HTML string, or <see langword="null"/> when the source is null.</returns>
+    /// <remarks>
+    /// Like <see cref="T"/>, this preserves trusted markup in the translation. Use a string localizer factory
+    /// for plain text that must be HTML encoded by the rendering layer.
+    /// </remarks>
+    [SkipLocalizationExtraction]
+    public LocalizedHtmlString Localize(LocalizationSource source, params object[] arguments)
+        => Context.RequestServices.GetRequiredService<IHtmlLocalizerFactory>().Localize(source, arguments);
+
+    /// <summary>
     /// Names a format argument of a localized string for translators, for example
     /// <c>T["Hello {0}", Arg("user name", user.Name)]</c>. It has no effect at runtime.
     /// </summary>
@@ -213,6 +228,18 @@ public abstract class RazorPage<TModel> : Microsoft.AspNetCore.Mvc.Razor.RazorPa
     /// <param name="value">The value of the argument.</param>
     /// <returns><paramref name="value"/>, unchanged.</returns>
     public static TValue Arg<TValue>(string name, TValue value) => OrchardCore.Localization.LocalizationMetadata.Arg(name, value);
+
+    /// <summary>
+    /// Names the count of a plural message and declares the range of values it can take, for translators, for example
+    /// <c>T.Plural(Arg("hours", hours, 0, 23), "1 hour", "{0} hours")</c>. It has no effect at runtime.
+    /// </summary>
+    /// <param name="name">The name describing the count. Must be a compile-time constant to be extracted.</param>
+    /// <param name="value">The count of the plural message.</param>
+    /// <param name="min">The smallest value of the count. Must be a non-negative compile-time constant to be extracted.</param>
+    /// <param name="max">The largest value of the count. Must be a compile-time constant, not smaller than
+    /// <paramref name="min"/>, to be extracted.</param>
+    /// <returns><paramref name="value"/>, unchanged.</returns>
+    public static int Arg(string name, int value, int min, int max) => OrchardCore.Localization.LocalizationMetadata.Arg(name, value, min, max);
 
     /// <summary>
     /// Adds a segment to the title and returns all segments.

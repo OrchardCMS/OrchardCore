@@ -16,59 +16,47 @@ public class MediaSignalREventHandler : IMediaEventHandler
     }
 
     public Task MediaDeletedFileAsync(MediaDeletedContext context)
-        => SendAsync("fileDeleted", context.Path, includeItem: false);
+        => SendAsync("fileDeleted", context.Path);
 
     public Task MediaDeletedDirectoryAsync(MediaDeletedContext context)
-        => SendAsync("directoryDeleted", context.Path, includeItem: false);
+        => SendAsync("directoryDeleted", context.Path);
 
-    public Task MediaMovedAsync(MediaMoveContext context)
-        => SendAsync("fileMoved", context.OldPath, context.NewPath, includeItem: true);
+    public async Task MediaMovedAsync(MediaMoveContext context)
+    {
+        if (GetParentFolderPath(context.OldPath) == GetParentFolderPath(context.NewPath))
+        {
+            await SendAsync("fileMoved", context.OldPath, context.NewPath, includeItem: true);
+
+            return;
+        }
+
+        // The viewers of a folder are only authorized for that folder, so a file moved to another folder is a deletion for the
+        // viewers of its former folder, and a new file for the viewers of the other one.
+        await SendAsync("fileDeleted", context.OldPath);
+        await SendAsync("fileUploaded", context.NewPath, includeItem: true);
+    }
 
     public Task MediaCreatedDirectoryAsync(MediaCreatedContext context)
-        => SendAsync("directoryCreated", context.Path, includeItem: false);
+        => SendAsync("directoryCreated", context.Path);
 
     public Task MediaCreatedFileAsync(MediaCreatedContext context)
         => SendAsync("fileUploaded", context.Path, includeItem: true);
 
+    // Copying a file only changes the folder of the copy.
     public Task MediaCopiedFileAsync(MediaMoveContext context)
-        => SendAsync("fileCopied", context.OldPath, context.NewPath, includeItem: true);
+        => SendAsync("fileCopied", context.NewPath, includeItem: true);
 
-    private Task SendAsync(string action, string path, bool includeItem)
-        => SendAsync(action, path, newPath: null, includeItem);
-
-    private async Task SendAsync(string action, string path, string newPath, bool includeItem)
+    private async Task SendAsync(string action, string path, string newPath = null, bool includeItem = false)
     {
-        // The payload carries the affected entry so clients patch their store instead of each reloading
-        // the directory. It is resolved once here, not once per connected client.
+        // The entry is resolved once here, so that the clients update their list without loading the folder again.
         var message = await _eventFactory.CreateAsync(action, path, newPath, includeItem);
 
-        var group = FolderGroup(path);
-
-        if (newPath is null)
-        {
-            await _hubContext.Clients.Group(group).SendAsync("MediaChanged", message);
-
-            return;
-        }
-
-        var newGroup = FolderGroup(newPath);
-
-        // If both paths share the same parent directory, avoid sending a duplicate notification.
-        if (group == newGroup)
-        {
-            await _hubContext.Clients.Group(group).SendAsync("MediaChanged", message);
-
-            return;
-        }
-
-        await _hubContext.Clients.Groups(group, newGroup).SendAsync("MediaChanged", message);
+        // Clients subscribe to the folder they are viewing, so an event is sent to the group of the parent folder, e.g. a file
+        // at "/folder/img.jpg" notifies the viewers of "/folder".
+        await _hubContext.Clients
+            .Group(MediaHub.GetFolderGroupName(GetParentFolderPath(path)))
+            .SendAsync("MediaChanged", message);
     }
-
-    // Returns the SignalR group name for the parent directory of the supplied path.
-    // Clients subscribe to the directory they are viewing, so file/directory events must be
-    // routed to the parent's group (e.g. a file at "/folder/img.jpg" notifies "/folder" viewers).
-    private static string FolderGroup(string path)
-        => MediaHub.GetFolderGroupName(GetParentFolderPath(path));
 
     private static string GetParentFolderPath(string path)
     {

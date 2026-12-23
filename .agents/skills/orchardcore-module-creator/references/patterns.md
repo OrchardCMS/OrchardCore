@@ -252,12 +252,16 @@ public sealed class YourContentHandler : ContentHandlerBase
 
 ```csharp
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Localization;
 
 namespace OrchardCore.YourModule;
 
 [BackgroundTask(Schedule = "*/15 * * * *", Description = "Runs every 15 minutes")]
 public sealed class YourBackgroundTask : IBackgroundTask
 {
+    // The title shown in the admin, extracted to the .pot template and translated at display time.
+    public static LocalizationSource Title { get; } = LocalizationSource.Create<YourBackgroundTask>("Your background task");
+
     public Task DoWorkAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
         // Background work implementation

@@ -39,7 +39,7 @@ public sealed class RoleAuthorizationHandler : AuthorizationHandler<PermissionRe
 
         if (context.Resource is IRole role)
         {
-            var variantPermission = GetPermissionVariation(requirement.Permission, role.RoleName);
+            var variantPermission = await GetPermissionVariationAsync(requirement.Permission, role.RoleName);
 
             if (variantPermission != null && await _authorizationService.AuthorizeAsync(context.User, variantPermission))
             {
@@ -77,11 +77,30 @@ public sealed class RoleAuthorizationHandler : AuthorizationHandler<PermissionRe
                 roleNames = (await _roleService.GetAssignableRolesAsync())
                     .Select(x => x.RoleName);
             }
+            else
+            {
+                var adminRoleNames = new List<string>();
+
+                foreach (var roleName in roleNames)
+                {
+                    if (await _roleService.IsAdminRoleAsync(roleName))
+                    {
+                        adminRoleNames.Add(roleName);
+                    }
+                }
+
+                // When the user is in an admin role, only the permissions scoped to the admin role apply,
+                // so that a permission granted for another role of the user doesn't allow to manage an administrator.
+                if (adminRoleNames.Count > 0)
+                {
+                    roleNames = adminRoleNames;
+                }
+            }
 
             // Check every role to see if the current user has permission to at least one role.
             foreach (var roleName in roleNames)
             {
-                var variantPermission = GetPermissionVariation(requirement.Permission, roleName);
+                var variantPermission = await GetPermissionVariationAsync(requirement.Permission, roleName);
 
                 if (variantPermission != null && await _authorizationService.AuthorizeAsync(context.User, variantPermission))
                 {
@@ -91,6 +110,19 @@ public sealed class RoleAuthorizationHandler : AuthorizationHandler<PermissionRe
                 }
             }
         }
+    }
+
+    private async Task<Permission> GetPermissionVariationAsync(Permission permission, string roleName)
+    {
+        if ((permission.Name == UsersPermissions.DeleteUsers.Name || permission.Name == UsersPermissions.AssignRoleToUsers.Name)
+            && await _roleService.IsAdminRoleAsync(roleName))
+        {
+            // Deleting administrators and assigning an admin role are restricted to the global permissions,
+            // no permission scoped to an admin role is defined for these operations.
+            return null;
+        }
+
+        return GetPermissionVariation(permission, roleName);
     }
 
     private static Permission GetPermissionVariation(Permission permission, string roleName)

@@ -4,6 +4,7 @@ using OrchardCore.Modules.Manifest;
     Name = "Layers",
     Author = ManifestConstants.OrchardCoreTeam,
     Website = ManifestConstants.OrchardCoreWebsite,
+    DocumentationUrl = ManifestConstants.OrchardCoreDocumentation + "user-manual/design/widgets-and-layers/",
     Version = ManifestConstants.OrchardCoreVersion
 )]
 
@@ -15,7 +16,7 @@ using OrchardCore.Modules.Manifest;
     [
         "OrchardCore.Widgets",
         "OrchardCore.Scripting",
-        "OrchardCore.Rules"
+        "OrchardCore.Rules",
     ],
     Category = "Content"
 )]

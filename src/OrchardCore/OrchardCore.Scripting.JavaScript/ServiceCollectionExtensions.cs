@@ -70,7 +70,7 @@ public static class ServiceCollectionExtensions
                 JsonDynamicArray dynamicArray => ObjectWrapper.Create(e, (JsonArray)dynamicArray),
                 JsonDynamicValue dynamicValue => ObjectWrapper.Create(e, (JsonValue)dynamicValue),
                 StringValues stringValues => ObjectWrapper.Create(e, stringValues.Count <= 1 ? stringValues.ToString() : stringValues.ToArray()),
-                _ => ObjectWrapper.Create(e, target, type)
+                _ => ObjectWrapper.Create(e, target, type),
             });
         });
 

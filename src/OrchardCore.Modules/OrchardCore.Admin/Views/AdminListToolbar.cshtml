@@ -29,10 +29,10 @@
         {
             <div class="form-check my-1">
                 <input type="checkbox" class="form-check-input" id="select-all">
-                <label class="form-check-label" for="select-all" id="select-all-label" title="@T["Select All"]"></label>
+                <label class="form-check-label" for="select-all" id="select-all-label" title="@T["Select all"]"></label>
                 <label id="items" for="select-all">
                     @T.Plural(itemsCount, "{0} item", "{0} items")
-                    <span class="text-muted" title="@T["Items {0} to {1}", startIndex, endIndex]">
+                    <span title="@T["Items {0} to {1}", startIndex, endIndex]">
                         @T.Plural(totalItemCount, " / {0} item in total", " / {0} items in total")
                     </span>
                 </label>
@@ -45,7 +45,7 @@
             <div class="my-1">
                 <span id="items">
                     @T.Plural(itemsCount, "{0} item", "{0} items")
-                    <span class="text-muted" title="@T["Items {0} to {1}", startIndex, endIndex]">
+                    <span title="@T["Items {0} to {1}", startIndex, endIndex]">
                         @T.Plural(totalItemCount, " / {0} item in total", " / {0} items in total")
                     </span>
                 </span>
@@ -64,13 +64,13 @@
             {
                 <div class="dropdown d-none" id="actions">
                     <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="bulk-action-menu-button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        @T["Actions"]
+                        @Localize(CommonLocalizationSources.Actions)
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         @foreach (var item in bulkActions)
                         {
                             <li>
-                                <a class="dropdown-item" href="javascript:void(0)" data-action="@item.Value" data-title="@T["Bulk Action"]" data-message="@T["Are you sure you want to {0} these items?", item.Text.ToLower()]">@item.Text</a>
+                                <a class="dropdown-item" href="javascript:void(0)" data-action="@item.Value" data-title="@T["Bulk action"]" data-message="@T["Are you sure you want to {0} these items?", item.Text.ToLower()]">@item.Text</a>
                             </li>
                         }
                     </ul>

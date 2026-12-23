@@ -29,7 +29,7 @@ public sealed class ExportContentToDeploymentTargetMigrations : DataMigration
         await _recipeMigrator.ExecuteAsync($"exportcontenttodeploymenttarget{RecipesConstants.RecipeExtension}", this);
 
         var deploymentPlans = await _deploymentPlanService.GetAllDeploymentPlansAsync();
-        var exportContentToDeploymentTargetPlan = deploymentPlans.FirstOrDefault(x => x.DeploymentSteps.Any(x => x.Name == nameof(ExportContentToDeploymentTargetDeploymentStep)));
+        var exportContentToDeploymentTargetPlan = deploymentPlans.FirstOrDefault(x => x.DeploymentSteps.Any(x => x is ExportContentToDeploymentTargetDeploymentStep));
 
         if (exportContentToDeploymentTargetPlan != null)
         {

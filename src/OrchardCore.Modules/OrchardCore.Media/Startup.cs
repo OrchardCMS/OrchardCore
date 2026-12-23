@@ -37,11 +37,11 @@ using OrchardCore.Media.Fields;
 using OrchardCore.Media.Filters;
 using OrchardCore.Media.Handlers;
 using OrchardCore.Media.Hubs;
-using OrchardCore.Media.Realtime;
 using OrchardCore.Media.Indexing;
 using OrchardCore.Media.Liquid;
 using OrchardCore.Media.Middleware;
 using OrchardCore.Media.Processing;
+using OrchardCore.Media.Realtime;
 using OrchardCore.Media.Recipes;
 using OrchardCore.Media.Services;
 using OrchardCore.Media.Settings;
@@ -168,7 +168,6 @@ public sealed class Startup : StartupBase
         });
 
         services.AddPermissionProvider<PermissionProvider>();
-        services.AddScoped<MediaPathResolutionCache>();
         services.AddScoped<IAuthorizationHandler, ManageMediaFolderAuthorizationHandler>();
         services.AddNavigationProvider<AdminMenu>();
 
@@ -216,11 +215,17 @@ public sealed class Startup : StartupBase
         services.AddTagHelpers<ImageResizeTagHelper>();
         services.AddTagHelpers<AnchorTagHelper>();
 
+        // Builds the Media options page.
+        services.AddDisplayDriver<MediaOptionsViewModel, MediaOptionsDisplayDriver>();
+
         // Media Profiles
         services.AddScoped<MediaProfilesManager>();
 
         // Builds the rows of the media profiles admin list.
         services.AddDisplayDriver<MediaProfileEntry, MediaProfileEntryDisplayDriver>();
+
+        // Builds the editor of the pages creating and editing a media profile.
+        services.AddDisplayDriver<MediaProfileViewModel, MediaProfileDisplayDriver>();
         services.AddScoped<IMediaProfileService, MediaProfileService>();
         services.AddRecipeExecutionStep<MediaProfileStep>();
 
@@ -766,7 +771,6 @@ public sealed class MediaSignalRStartup : StartupBase
 {
     public override void ConfigureServices(IServiceCollection services)
     {
-        services.AddSignalR();
         services.AddSingleton<MediaChangeEventFactory>();
         services.AddSingleton<IMediaEventHandler, MediaSignalREventHandler>();
     }

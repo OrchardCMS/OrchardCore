@@ -1,3 +1,4 @@
+using OrchardCore.Localization;
 using System.Globalization;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
@@ -8,11 +9,11 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Routing.Patterns;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
+using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.Environment.Shell;
 using OrchardCore.Infrastructure.Entities;
@@ -28,6 +29,8 @@ namespace OrchardCore.RateLimits.Controllers;
 [Admin("RateLimits/{action}/{policyId?}", "RateLimits.{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private const string PublishedPolicyLimiterMessage = "This policy is enabled and cannot be modified. To modify it, disable it first or create another policy.";
     private const string DefaultClonedPolicyName = "Policy";
     private static readonly Regex s_indexedNameRegex = new(@"^(.*?)(?:\s*\((\d+)\))$", RegexOptions.Compiled);
@@ -41,13 +44,15 @@ public sealed class AdminController : Controller
     ];
 
     private readonly IAuthorizationService _authorizationService;
-    private readonly IServiceProvider _serviceProvider;
     private readonly INotifier _notifier;
     private readonly IRateLimitPolicyStore _policyStore;
     private readonly IShellReleaseManager _shellReleaseManager;
     private readonly RateLimitsOptions _rateLimitsOptions;
+    private readonly RateLimiterSourceOptions _limiterSourceOptions;
     private readonly EndpointDataSource _endpointDataSource;
     private readonly IDisplayManager<RateLimitLimiter> _displayManager;
+    private readonly IDisplayManager<RateLimitPolicyEditViewModel> _policyDisplayManager;
+    private readonly IUpdateModelAccessor _updateModelAccessor;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -55,23 +60,29 @@ public sealed class AdminController : Controller
     public AdminController(
         IAuthorizationService authorizationService,
         IDisplayManager<RateLimitLimiter> displayManager,
+        IDisplayManager<RateLimitPolicyEditViewModel> policyDisplayManager,
+        IUpdateModelAccessor updateModelAccessor,
         INotifier notifier,
         IRateLimitPolicyStore policyStore,
-        IServiceProvider serviceProvider,
         IShellReleaseManager shellReleaseManager,
         EndpointDataSource endpointDataSource,
         IOptions<RateLimitsOptions> rateLimitsOptions,
+        IOptions<RateLimiterSourceOptions> limiterSourceOptions,
         IStringLocalizer<AdminController> stringLocalizer,
-        IHtmlLocalizer<AdminController> htmlLocalizer)
+        IHtmlLocalizer<AdminController> htmlLocalizer,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _authorizationService = authorizationService;
         _displayManager = displayManager;
+        _policyDisplayManager = policyDisplayManager;
+        _updateModelAccessor = updateModelAccessor;
         _notifier = notifier;
         _policyStore = policyStore;
-        _serviceProvider = serviceProvider;
         _shellReleaseManager = shellReleaseManager;
         _endpointDataSource = endpointDataSource;
         _rateLimitsOptions = rateLimitsOptions.Value;
+        _limiterSourceOptions = limiterSourceOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -123,7 +134,7 @@ public sealed class AdminController : Controller
             [
                 new SelectListItem(S["Enable"], nameof(RateLimitPolicyBulkAction.Enable)),
                 new SelectListItem(S["Disable"], nameof(RateLimitPolicyBulkAction.Disable)),
-                new SelectListItem(S["Delete"], nameof(RateLimitPolicyBulkAction.Remove)),
+                new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(RateLimitPolicyBulkAction.Remove)),
             ],
             Pager = totalCount > pager.PageSize
                 ? await shapeFactory.PagerAsync(pager, totalCount, routeData)
@@ -156,7 +167,11 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        return View(CreateEditViewModel());
+        var model = CreateEditViewModel();
+
+        model.Editor = await _policyDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -168,17 +183,21 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
+        // The editor lists the policy types and the groups, and is displayed again when the policy is invalid.
+        model.PolicyScopes = CreatePolicyScopeList();
+        model.LimiterSources = BuildLimiterSources();
+        model.AvailableGroups = BuildAvailableGroupList(model.GroupName);
+        model.AreLimiterChangesAllowed = true;
+        model.PublishedPolicyLimiterMessage = S[PublishedPolicyLimiterMessage];
+        model.InitialIsEnabled = false;
+        model.EnabledUtc = null;
+
+        model.Editor = await _policyDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: true);
+
         ValidatePolicy(model, null, existingPolicy: null, await GetCurrentPoliciesAsync());
 
         if (!ModelState.IsValid)
         {
-            model.PolicyScopes = CreatePolicyScopeList();
-            model.LimiterSources = BuildLimiterSources();
-            model.AvailableGroups = BuildAvailableGroupList(model.GroupName);
-            model.AreLimiterChangesAllowed = true;
-            model.PublishedPolicyLimiterMessage = S[PublishedPolicyLimiterMessage];
-            model.InitialIsEnabled = false;
-            model.EnabledUtc = null;
             return View(model);
         }
 
@@ -211,7 +230,11 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
-        return View(await CreateEditViewModelAsync(policy));
+        var model = await CreateEditViewModelAsync(policy);
+
+        model.Editor = await _policyDisplayManager.BuildEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
+        return View(model);
     }
 
     [HttpPost]
@@ -475,6 +498,8 @@ public sealed class AdminController : Controller
             return NotFound();
         }
 
+        model.Editor = await _policyDisplayManager.UpdateEditorAsync(model, _updateModelAccessor.ModelUpdater, isNew: false);
+
         ValidatePolicy(model, policyId, existingPolicy, await GetCurrentPoliciesAsync());
 
         if (!ModelState.IsValid)
@@ -488,6 +513,10 @@ public sealed class AdminController : Controller
             invalidModel.IsEnabled = existingPolicy.IsEnabled;
             invalidModel.Status = RateLimitPolicyStore.GetStatus(existingPolicy.IsEnabled);
             invalidModel.EnabledUtc = existingPolicy.EnabledUtc;
+
+            // The policy is displayed again from its stored state, with the posted values kept by the model state.
+            invalidModel.Editor = await _policyDisplayManager.BuildEditorAsync(invalidModel, _updateModelAccessor.ModelUpdater, isNew: false);
+
             return View("Edit", invalidModel);
         }
 
@@ -642,16 +671,15 @@ public sealed class AdminController : Controller
         return
         [
             .. s_rateLimiterSourceNames
-                .Select(sourceName => _serviceProvider.GetKeyedService<IRateLimiterSource>(sourceName))
-                .Where(static source => source is not null)
-                .OrderBy(x => x.DisplayName.Value, StringComparer.OrdinalIgnoreCase)
-                .Select(x => new RateLimiterSourceViewModel
+                .Where(sourceName => _limiterSourceOptions.Sources.ContainsKey(sourceName))
+                .Select(sourceName => new RateLimiterSourceViewModel
                 {
-                    Name = x.Name,
-                    DisplayName = x.DisplayName.Value,
-                    Description = x.Description.Value,
-                    DocumentationUrl = GetLimiterDocumentationUrl(x.Name),
-                }),
+                    Name = sourceName,
+                    DisplayName = _localizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].DisplayName).Value,
+                    Description = _localizerFactory.Localize(_limiterSourceOptions.Sources[sourceName].Description).Value,
+                    DocumentationUrl = GetLimiterDocumentationUrl(sourceName),
+                })
+                .OrderBy(x => x.DisplayName, StringComparer.OrdinalIgnoreCase),
         ];
     }
 

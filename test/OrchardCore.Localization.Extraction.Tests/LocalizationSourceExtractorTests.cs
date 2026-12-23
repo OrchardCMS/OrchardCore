@@ -5,6 +5,45 @@ namespace OrchardCore.Localization.Extraction.Tests;
 public sealed class LocalizationSourceExtractorTests
 {
     [Theory]
+    [InlineData("Cancel", 2)]
+    [InlineData("Search", 2)]
+    [InlineData("Enabled", 2)]
+    [InlineData("Name", 2)]
+    [InlineData("Standard", 2)]
+    [InlineData("Yes", 2)]
+    [InlineData("No", 2)]
+    [InlineData("Remove", 2)]
+    public void Extract_CommonSourcesWithDifferentMeanings_PreservesContextsAndTranslatorNotes(string text, int contextCount)
+    {
+        var path = Path.Combine(TestWorkspace.RepositoryRoot, "src", "OrchardCore", "OrchardCore.Abstractions", "Localization", "CommonLocalizationSources.cs");
+        var catalog = TestWorkspace.ExtractCSharp(File.ReadAllText(path), includeSources: true);
+        var messages = catalog.Messages.Where(message => message.Text == text).ToArray();
+
+        Assert.Equal(contextCount, messages.Length);
+        Assert.Equal(contextCount, messages.Select(message => message.Context).Distinct().Count());
+        Assert.All(messages, message => Assert.NotEmpty(message.Comments));
+        Assert.Empty(catalog.Diagnostics);
+    }
+
+    [Fact]
+    public void Extract_FormsOptions_PreservesSeparateContextsAndTranslatorNotes()
+    {
+        var path = Path.Combine(TestWorkspace.RepositoryRoot, "src", "OrchardCore.Modules", "OrchardCore.Forms", "FormsLocalizationSources.cs");
+        var catalog = TestWorkspace.ExtractCSharp(File.ReadAllText(path), includeSources: true);
+        var messages = catalog.Messages.Where(message => message.Text == "Standard").ToArray();
+
+        Assert.Equal(2, messages.Length);
+        Assert.Contains(messages, message => message.Context == "OrchardCore.Forms.FormsLocalizationSources.LabelRendering"
+            && message.Comments.Any(comment => comment.Contains("visible form label", StringComparison.Ordinal)));
+        Assert.Contains(messages, message => message.Context == "OrchardCore.Forms.FormsLocalizationSources.ValidationRendering"
+            && message.Comments.Any(comment => comment.Contains("show validation messages", StringComparison.Ordinal)));
+        var search = Assert.Single(catalog.Messages, message => message.Text == "Search");
+        Assert.Equal("OrchardCore.Forms.FormsLocalizationSources", search.Context);
+        Assert.Contains(search.Comments, comment => comment.Contains("HTML search input type", StringComparison.Ordinal));
+        Assert.Empty(catalog.Diagnostics);
+    }
+
+    [Theory]
     [InlineData("LocalizationSource.Create<Resources.Nested>(\"Message \" + nameof(Resources))")]
     [InlineData("LocalizationSource.Create(type: typeof(Resources.Nested), value: \"Message \" + nameof(Resources))")]
     [InlineData("new LocalizationSource(\"Message \" + nameof(Resources), typeof(Resources.Nested))")]
@@ -232,6 +271,33 @@ public sealed class LocalizationSourceExtractorTests
         var message = Assert.Single(catalog.Messages);
         Assert.Empty(message.Comments);
         Assert.Equal("user", Assert.Single(message.FormatArguments[0]));
+    }
+
+    [Fact]
+    public void Extract_DeferredPluralRange_WritesRangeFlag()
+    {
+        var catalog = TestWorkspace.ExtractCSharp("""
+            using OrchardCore.Localization;
+            using Microsoft.Extensions.Localization;
+            using static OrchardCore.Localization.LocalizationMetadata;
+            namespace Example;
+            public class Owner
+            {
+                public static LocalizationSource Hours => LocalizationSource.Create<Owner>("1 hour", "Hours of the day.");
+                public static LocalizationSource Greeting => LocalizationSource.Create<Owner>("Hello {0}");
+                public string Get(IStringLocalizerFactory strings, int hours, string user)
+                    => strings.Plural(Arg("hours", hours, 0, 23), Hours, "{0} hours").Value
+                        + strings.Localize(Greeting, Arg("user", hours, 0, 1)).Value;
+            }
+            """, includeSources: true, includePlurals: true);
+
+        var diagnostic = Assert.Single(catalog.Diagnostics);
+        Assert.Equal("OCLOC011", diagnostic.Code);
+        var hours = Assert.Single(catalog.Messages, message => message.Text == "1 hour");
+        Assert.Equal(new PluralRange(0, 23), hours.Range);
+        Assert.Equal("hours", Assert.Single(hours.FormatArguments[0]));
+        Assert.Null(Assert.Single(catalog.Messages, message => message.Text == "Hello {0}").Range);
+        Assert.Contains("#, csharp-format, range: 0..23\nmsgctxt \"Example.Owner\"\nmsgid \"1 hour\"\n", PotWriter.Write(catalog, "Example"));
     }
 
     [Fact]

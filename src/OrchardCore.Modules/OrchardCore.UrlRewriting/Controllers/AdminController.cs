@@ -4,12 +4,14 @@ using Microsoft.AspNetCore.Mvc.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Options;
 using OrchardCore.Admin;
 using OrchardCore.DisplayManagement;
 using OrchardCore.DisplayManagement.ModelBinding;
 using OrchardCore.DisplayManagement.Notify;
 using OrchardCore.DisplayManagement.Shapes;
 using OrchardCore.Environment.Shell;
+using OrchardCore.Localization;
 using OrchardCore.Routing;
 using OrchardCore.UrlRewriting.Endpoints.Rules;
 using OrchardCore.UrlRewriting.Models;
@@ -20,14 +22,16 @@ namespace OrchardCore.UrlRewriting.Controllers;
 [Admin("UrlRewriting/{action}/{id?}", "UrlRewriting{action}")]
 public sealed class AdminController : Controller
 {
+    private readonly IStringLocalizerFactory _localizerFactory;
+
     private readonly IAuthorizationService _authorizationService;
     private readonly INotifier _notifier;
     private readonly IDisplayManager<RewriteRule> _rewriteRuleDisplayManager;
     private readonly IUpdateModelAccessor _updateModelAccessor;
     private readonly IServiceProvider _serviceProvider;
     private readonly IShellReleaseManager _shellReleaseManager;
-    private readonly IEnumerable<IUrlRewriteRuleSource> _urlRewritingRuleSources;
     private readonly IRewriteRulesManager _rewriteRulesManager;
+    private readonly UrlRewriteRuleSourceOptions _ruleSourceOptions;
 
     internal readonly IStringLocalizer S;
     internal readonly IHtmlLocalizer H;
@@ -37,22 +41,24 @@ public sealed class AdminController : Controller
         IAuthorizationService authorizationService,
         INotifier notifier,
         IShellReleaseManager shellReleaseManager,
-        IEnumerable<IUrlRewriteRuleSource> urlRewritingRuleSources,
         IRewriteRulesManager rewriteRulesManager,
         IUpdateModelAccessor updateModelAccessor,
         IServiceProvider serviceProvider,
+        IOptions<UrlRewriteRuleSourceOptions> ruleSourceOptions,
         IStringLocalizer<AdminController> stringLocalizer,
         IHtmlLocalizer<AdminController> htmlLocalizer
-        )
+        ,
+        IStringLocalizerFactory localizerFactory)
     {
+        _localizerFactory = localizerFactory;
         _rewriteRuleDisplayManager = rewriteRuleDisplayManager;
         _authorizationService = authorizationService;
         _notifier = notifier;
         _shellReleaseManager = shellReleaseManager;
-        _urlRewritingRuleSources = urlRewritingRuleSources;
         _rewriteRulesManager = rewriteRulesManager;
         _updateModelAccessor = updateModelAccessor;
         _serviceProvider = serviceProvider;
+        _ruleSourceOptions = ruleSourceOptions.Value;
         S = stringLocalizer;
         H = htmlLocalizer;
     }
@@ -71,12 +77,12 @@ public sealed class AdminController : Controller
         {
             Rules = rules.ToList(),
             Options = options,
-            SourceNames = _urlRewritingRuleSources.Select(x => x.TechnicalName),
+            SourceNames = _ruleSourceOptions.Sources.Keys,
         };
 
         model.Options.BulkActions =
         [
-            new SelectListItem(S["Delete"], nameof(RewriteRuleAction.Remove)),
+            new SelectListItem(_localizerFactory.Localize(CommonLocalizationSources.Delete), nameof(RewriteRuleAction.Remove)),
         ];
 
         // The AdminList shape renders the rules with the configured layout (List, Grid, ...).
@@ -95,11 +101,11 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(id);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(id);
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }
@@ -115,7 +121,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = ruleSource.DisplayName,
+            DisplayName = GetSourceDisplayName(id),
             Editor = await _rewriteRuleDisplayManager.BuildEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
@@ -131,11 +137,11 @@ public sealed class AdminController : Controller
             return Forbid();
         }
 
-        var ruleSource = _serviceProvider.GetKeyedService<IUrlRewriteRuleSource>(id);
+        var ruleSource = _serviceProvider.GetKeyedRewriteRuleSource(id);
 
         if (ruleSource == null)
         {
-            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{Source}'.", id]);
+            await _notifier.ErrorAsync(H["Unable to find a rule-source that can handle the source '{0}'.", id]);
 
             return RedirectToAction(nameof(Index));
         }
@@ -151,7 +157,7 @@ public sealed class AdminController : Controller
 
         var model = new RewriteRuleViewModel
         {
-            DisplayName = ruleSource.DisplayName,
+            DisplayName = GetSourceDisplayName(id),
             Editor = await _rewriteRuleDisplayManager.UpdateEditorAsync(rule, _updateModelAccessor.ModelUpdater, isNew: true),
         };
 
@@ -291,5 +297,13 @@ public sealed class AdminController : Controller
         }
 
         return RedirectToAction(nameof(Index));
+    }
+
+    private string GetSourceDisplayName(string sourceName)
+    {
+        // A source registered in the service collection without 'AddRewriteRuleSource' isn't described.
+        return _ruleSourceOptions.Sources.TryGetValue(sourceName, out var descriptor)
+            ? _localizerFactory.Localize(descriptor.DisplayName).Value
+            : sourceName;
     }
 }

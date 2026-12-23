@@ -60,6 +60,16 @@ export type MediaChange =
   | { kind: "directoryAdded"; parentPath: string; item: IFileLibraryItemDto }
   | { kind: "directoryRemoved"; directoryPath: string };
 
+/**
+ * Checks that a file has one of the extensions that the server is asked to list, such as those of a media field.
+ */
+function hasAllowedExtension(file: IFileLibraryItemDto): boolean {
+  const extensions = allowedExtensions.value.toLowerCase().split(/[\s,]+/).filter(Boolean);
+  const name = file.name.toLowerCase();
+
+  return extensions.length === 0 || extensions.some(extension => name.endsWith(extension));
+}
+
 function directoryOf(path: string): string {
   const index = path.lastIndexOf("/");
 
@@ -402,7 +412,7 @@ export function useFileLibraryManager() {
         const directory = change.item.directoryPath ?? "";
         invalidateFileCache(directory);
 
-        if (directory === currentDirectory) {
+        if (directory === currentDirectory && hasAllowedExtension(change.item)) {
           setFileItems([...fileItems.value.filter(f => f.filePath !== change.item.filePath), change.item]);
         }
 
@@ -444,7 +454,7 @@ export function useFileLibraryManager() {
           updated = updated.filter(f => f.filePath !== change.oldPath);
         }
 
-        if (to === currentDirectory) {
+        if (to === currentDirectory && hasAllowedExtension(change.item)) {
           updated = [...updated.filter(f => f.filePath !== change.item.filePath), change.item];
         }
 
@@ -528,7 +538,6 @@ export function useFileLibraryManager() {
     deleteDirectory,
     getFileLibraryStoreAsync,
     loadDirectoryFiles,
-    invalidateFileCache,
     applyChange,
   };
 }

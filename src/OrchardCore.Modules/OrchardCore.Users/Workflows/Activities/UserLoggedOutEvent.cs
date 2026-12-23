@@ -19,7 +19,7 @@ public class UserLoggedOutEvent : UserEvent, IActivityDescription
 
     public override string Name => nameof(UserLoggedOutEvent);
 
-    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UserLoggedOutEvent>("User Loggedout Event");
+    public static LocalizationSource DisplayName { get; } = LocalizationSource.Create<UserLoggedOutEvent>("User Logged Out Event");
 
     public override LocalizedString DisplayText => LocalizerFactory.Localize(DisplayName);
 

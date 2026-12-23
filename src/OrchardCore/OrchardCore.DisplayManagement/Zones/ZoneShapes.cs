@@ -11,7 +11,7 @@ namespace OrchardCore.DisplayManagement.Zones;
 public class ZoneShapes : IShapeAttributeProvider
 {
     // By convention all placement delimiters default to the name 'Content' when not specified during placement.
-    private const string ContentKey = "Content";
+    private const string ContentKey = TabAndCardNames.Default;
 
     [Shape]
     public static async Task<IHtmlContent> Zone(IDisplayHelper DisplayAsync, IEnumerable<object> Shape)
@@ -146,7 +146,8 @@ public class ZoneShapes : IShapeAttributeProvider
             return ContentKey;
         });
 
-        if (groupings.Count > 1)
+        // A single card is rendered too, unless it is the default group of the shapes placed in no card.
+        if (groupings.Count > 1 || (groupings.Count == 1 && groupings.First().Key != ContentKey))
         {
             var container = await ShapeFactory.CreateAsync<GroupViewModel>("CardContainer", m =>
             {
@@ -175,6 +176,11 @@ public class ZoneShapes : IShapeAttributeProvider
                     m.Identifier = Shape.Identifier;
                     m.Grouping = orderedGrouping;
                 });
+
+                if (Shape.Properties.ContainsKey(GroupShapes.InTabPaneProperty))
+                {
+                    groupingShape.Properties[GroupShapes.InTabPaneProperty] = true;
+                }
 
                 foreach (var item in orderedGrouping)
                 {

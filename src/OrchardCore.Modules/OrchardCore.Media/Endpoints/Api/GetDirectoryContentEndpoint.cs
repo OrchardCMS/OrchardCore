@@ -32,8 +32,6 @@ public static class GetDirectoryContentEndpoint
     private static async Task<IResult> HandleAsync(
         HttpContext httpContext,
         IAuthorizationService authorizationService,
-        MediaPathResolutionCache pathCache,
-        MediaDirectoryTreeCache treeCache,
         IMediaFileStore mediaFileStore,
         IContentTypeProvider contentTypeProvider,
         IFileVersionProvider fileVersionProvider,
@@ -63,7 +61,7 @@ public static class GetDirectoryContentEndpoint
             MediaPermissions.UploadRestrictedMedia);
 
         // Fetch folders and files concurrently.
-        var foldersTask = MediaEndpointHelpers.GetDirectoryFoldersAsync(mediaFileStore, authorizationService, httpContext.User, path, pathCache, treeCache);
+        var foldersTask = MediaEndpointHelpers.GetDirectoryFoldersAsync(mediaFileStore, authorizationService, httpContext.User, path);
         var filesTask = MediaEndpointHelpers.GetDirectoryFilesAsync(
             mediaFileStore,
             authorizationService,

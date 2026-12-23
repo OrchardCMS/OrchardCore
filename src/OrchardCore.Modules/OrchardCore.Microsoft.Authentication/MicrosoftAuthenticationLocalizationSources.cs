@@ -10,6 +10,10 @@ namespace OrchardCore.Microsoft.Authentication;
 /// </remarks>
 internal static class MicrosoftAuthenticationLocalizationSources
 {
-    /// <summary>Gets the "Microsoft Authentication" text.</summary>
-    public static readonly LocalizationSource MicrosoftAuthentication = LocalizationSource.Create("Microsoft Authentication", typeof(MicrosoftAuthenticationLocalizationSources));
+    /// <summary>Gets the "Microsoft authentication" text.</summary>
+    public static readonly LocalizationSource MicrosoftAuthentication = LocalizationSource.Create("Microsoft authentication", typeof(MicrosoftAuthenticationLocalizationSources));
+
+    /// <summary>The "Application" card name.</summary>
+    public static readonly LocalizationSource Application = LocalizationSource.Create("Application", typeof(MicrosoftAuthenticationLocalizationSources),
+        note: "Card name.");
 }

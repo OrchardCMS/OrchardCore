@@ -9,6 +9,77 @@ It also supports plural forms.
 
 The localization files for the different cultures are available on [Crowdin](https://crowdin.com/project/orchard-core).
 
+### Translation package updates
+
+`OrchardCore.Application.Cms.Targets` includes `OrchardCore.Translations.All`. Its version is managed in
+`Directory.Packages.props`. On `main`, Renovate tracks the latest `major.minor.patch-preview-<build>` package
+from Cloudsmith, independently of the normal weekly dependency schedule and 15-day update delay. Preview
+packages contain translations for OC `main`, even when their version prefix differs from OC's.
+Renovate accepts higher preview version prefixes automatically, so aligning the translation packages or
+starting a new OC major version requires no change to the translation-specific Renovate rule.
+
+The reference uses an exact NuGet version range (`[version]`), not a floating version. New previews arrive
+through a dedicated PR, which can automerge after the required checks pass. "Latest" therefore means the latest
+version detected and merged by Renovate, not a different version on every restore. Old previews can be removed
+from the feed; keep the update PRs moving rather than relying on an old development commit indefinitely.
+
+The repository's `NuGet.config` permits only `OrchardCore.Translations.*` packages from Cloudsmith. Stable
+translations can also be restored from NuGet.org; other dependencies use NuGet.org.
+
+### Selecting translations for a release
+
+Translation publication and Crowdin review remain in
+[OrchardCore.Translations](https://github.com/OrchardCMS/OrchardCore.Translations). Orchard Core does not publish
+translation packages or change that repository's versioning.
+
+Before creating an OC release tag:
+
+1. Review the translations for the release's source catalogs and publish a stable translation package in the
+   translations repository, if needed. An OC patch release may reuse a compatible existing stable package;
+   the translation version does not have to equal the OC version.
+2. Run **Prepare Release Translations** from the Actions tab. Select the intended `release/*` or
+   `release-prep/*` branch. Leave the version empty to use that branch's `VersionPrefix` from
+   `src/OrchardCore.Build/OrchardCore.Commons.props`, or enter an existing compatible stable translation
+   version, for example `3.0.0`, to override it.
+   The workflow must be present on that branch as well as the default branch.
+3. The workflow restores the meta-package and all dependencies from NuGet.org using an isolated package
+   cache. It rejects missing packages, prereleases, and mismatched culture-package versions, then opens or
+   updates a PR pinning the selected version in `Directory.Packages.props`. If the default version is not
+   published, the workflow fails; publish it first or explicitly override the version. It never silently
+   substitutes an older package.
+4. Review and merge the PR before tagging the OC release. If the branch already references the selected exact
+   version, no PR is needed.
+
+**One-time workflow setup:** add the repository Actions secret `TRANSLATIONS_PR_TOKEN`, using a fine-grained
+personal access token with **Contents: read and write** and **Pull requests: read and write** access to
+OrchardCore. Ensure the token has any required organization approval and renew it before it expires.
+A separate token is required because PRs created with `GITHUB_TOKEN` do not trigger the normal PR checks.
+Do not configure this secret with `GITHUB_TOKEN`.
+
+The release CI repeats the stable-package validation before building and disables Cloudsmith for the release
+build. It fails instead of substituting stable translations automatically. To perform the same validation
+locally, run:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1
+```
+
+To select the stable translation package matching OC's `VersionPrefix` locally:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1 -UpdateReference
+```
+
+To override that default with an already-published compatible stable version:
+
+```powershell
+./.github/scripts/Test-TranslationsPackage.ps1 -Version 3.0.0 -UpdateReference
+```
+
+When merging a release branch back to `main`, preserve `main`'s preview translation reference rather than
+replacing it with the release's stable reference. Renovate does not downgrade a stable version to its
+prereleases. Translation previews remain disabled for release branches.
+
 ## PO files locations
 
 PO files are found at these locations:
@@ -213,12 +284,15 @@ With string localization, no formatting is applied when no arguments are supplie
 !!! warning
     Use HTML localization only for trusted translation markup. It does not encode the translation itself. For plain labels, permission descriptions, attributes, and other text, use string localization and retain the rendering layer's encoding.
 
+A `LocalizationSource` is a static declaration owned by code, not data, so it is never serialized or deserialized: its source type can't be serialized, and creating a type from a name read from a document isn't safe. The serializers of Orchard Core enforce this in the JSON contract: the documents saved by YesSql, `JOptions`, MVC and SignalR remove every property that holds a `LocalizationSource`, or an array, a collection or a dictionary of sources, with `LocalizationSourceJsonModifier` of `OrchardCore.Json.Serialization`, so it is neither written nor read, even from a document that still has the value. Add the same exclusion to your own `JsonSerializerOptions` with `options.IgnoreLocalizationSources()` from `OrchardCore.Json.Extensions`. Also mark every instance property of this type with `[JsonIgnore]`, for example on a descriptor, a deployment step or a model, so it stays out of any other serializer. `System.Text.Json` doesn't apply the attribute of a base property to an override, so repeat `[JsonIgnore]` on each override. Static properties are not serialized and don't need it. Read the source from code instead of persisting it.
+
 ### Sharing `LocalizationSource` instances
 
 Because a source is immutable and doesn't depend on a tenant or a culture, it can be declared once and reused wherever the same text has the same meaning. A shared source is translated once, with a single PO entry, and an existing source can be found before a new one is created.
 
-- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares the text that is used by several modules, such as `CommonLocalizationSources.ContentManagement`, or that is general to every module, such as `CommonLocalizationSources.Settings`. A source used by a single project, even a general word such as the name of the module, belongs in that project. Its PO context is `OrchardCore.Localization.CommonLocalizationSources`.
+- `CommonLocalizationSources`, in `OrchardCore.Abstractions`, declares general-purpose categories, editor headings, commands and labels. Its root sources use the PO context `OrchardCore.Localization.CommonLocalizationSources`. Nested classes provide separate contexts for meanings that have the same English text.
 - A module declares its other sources in an internal static class at its root, named after the module, for example `LuceneLocalizationSources` in `OrchardCore.Lucene`. Its PO context is the full name of that class.
+- Vocabulary tied to a feature stays with that feature, even when multiple modules extend it. For example, activity authors in Contents, Email and Forms share `ActivityOutcomeLocalizationSources.Done` from `OrchardCore.Workflows.Abstractions`. Use it for activity completion, not to signal that validation succeeded.
 
 ```csharp
 using OrchardCore.Localization;
@@ -242,6 +316,49 @@ msgstr "Exporter mes données"
 ```
 
 Permission descriptions stay in the `*Permissions` class that declares the permissions. Text that is shown by a single view stays in the view, and is localized with `T`.
+
+Choose a shared source by its meaning, not just its English spelling. The XML documentation describes when to use each member, and its `LocalizationSource.Create(..., note: "...")` declaration supplies the same guidance to translators as a `#.` comment in the POT file.
+
+| Meaning | Shared source | Examples |
+| --- | --- | --- |
+| Dismiss an editor or dialog | `CommonLocalizationSources.Cancel` | Close the admin menu editor or dismiss a dashboard delete confirmation. |
+| Stop execution | `CommonLocalizationSources.RunningOperations.Cancel` | Cancel a running workflow or data pipeline. |
+| Search category | `CommonLocalizationSources.Search` | Group Lucene and Elasticsearch indexes under Search in navigation. |
+| Search command or search-box prompt | `CommonLocalizationSources.Commands.Search` | Search the audit trail or the background task list. |
+| Item-action menu or column | `CommonLocalizationSources.Actions` | List actions for admin menus or background tasks. |
+| Enabled state | `CommonLocalizationSources.EnabledState` | Show the status of an admin menu or a background task. |
+| Caption of an enabling boolean field | `CommonLocalizationSources.BooleanFields.Enabled` | Label an enabled checkbox in the sitemap or workflow editor. |
+| Default editor | `CommonLocalizationSources.StandardEditor` | Select the default editor for an Alias part or Boolean field. |
+| Default content display mode | `CommonLocalizationSources.DisplayModes.Standard` | Select the default display mode for an HTML Body part or Media field. |
+| Name of an entity | `CommonLocalizationSources.Name` | Name a template, role or admin menu. |
+| Name of a technical identifier | `CommonLocalizationSources.TechnicalNames.Name` | Name a workflow variable, a data pipeline HTTP header or an OpenID scope. |
+| Remove a selection or relationship without deleting the entity | `CommonLocalizationSources.Remove` | Remove a selection from a content picker or a link from an admin menu. |
+| Delete a record or credential, using the label "Remove" | `CommonLocalizationSources.Commands.Remove` | Remove a notification or passkey. |
+| Answer a confirmation question | `CommonLocalizationSources.Yes` or `CommonLocalizationSources.No` | Confirm or decline discarding a content draft or cancelling a data pipeline run. |
+| Display a boolean value | `CommonLocalizationSources.BooleanValues.Yes` or `CommonLocalizationSources.BooleanValues.No` | Display a flag in background task details or select a value in a data pipeline filter. |
+
+Use the feature's own source for similar wording with a feature-specific meaning. For example, Forms declares its HTML input type named "Search" separately from both shared search labels, and its two "Standard" options (label rendering and validation rendering) use distinct Forms contexts.
+
+For example, the search command uses a different PO entry from the search category:
+
+```po
+msgctxt "OrchardCore.Localization.CommonLocalizationSources.Commands"
+msgid "Search"
+msgstr ""
+```
+
+Member names and translator notes do not participate in the translation identity: two sources with the same type and value use the same PO entry. Use distinct declaring types, such as the nested classes above, when the meanings must be translated independently. Capitalization variants use distinct values and retain their original labels, such as "Content item" in shared headings and "Content Item" in the Contents deployment summary.
+
+Resolve sources at display time with the current tenant's `IStringLocalizerFactory` or `IHtmlLocalizerFactory`. Orchard Razor pages expose `Localize(source, arguments)` as an HTML-localization helper, with the same trusted-markup behavior as `T`:
+
+```cshtml
+@using OrchardCore.Localization
+
+<button type="submit">@Localize(CommonLocalizationSources.Save)</button>
+```
+
+!!! warning
+    Replacing a view- or class-local string with a shared source changes its PO context. Copy existing translations to the appropriate shared context and regenerate the affected POT templates. Keeping the English text unchanged does not preserve its old translation identity.
 
 ### Analyzer rules
 
@@ -352,6 +469,258 @@ For nonnegative integer counts, matching PO headers are:
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : (n != 0 && n % 1000000 == 0) ? 2 : 1;\n"
 ```
 
+#### Plural forms of each rule
+
+The tables below list, for each built-in rule, the cultures registered with it and the condition selecting each translation index, in index order. A culture that isn't listed uses the rule of its closest listed parent culture. The tables are generated from the `PluralRuleDescriptor` metadata, available through `DefaultPluralRuleProvider.Rules` and `DefaultPluralRuleProvider.TryGetRuleDescriptor()`. The examples are computed by evaluating the runtime rules, and automated tests validate the conditions against the rules. Like the rules, the conditions apply to the absolute value of the count, and an ending such as `01` includes leading zeros, so it matches 1 and 101 but not 11.
+
+The `Description` of a form is the untranslated English text shown in the tables. To display it in another language, call `GetDescription(IStringLocalizerFactory)` on the `PluralFormDescriptor` or `PluralCondition`: the description is composed from localizable sources whose PO context is `OrchardCore.Localization.PluralLocalizationSources`, and its numbers are formatted with the current culture.
+
+<!-- plural-rules:start -->
+**1 form:** `ay`, `bm`, `bo`, `dz`, `hnj`, `id`, `ig`, `ii`, `in`, `ja`, `jbo`, `jv`, `jw`, `kde`, `kea`, `km`, `ko`, `lkt`, `lo`, `ms`, `my`, `nqo`, `osa`, `sah`, `ses`, `sg`, `su`, `th`, `to`, `tpi`, `tt`, `wo`, `yo`, `yue`, `zh`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | All counts | 0, 1, 2, 3 |
+
+**2 forms:** `ach`, `ak`, `am`, `arn`, `as`, `bho`, `bn`, `csw`, `doi`, `fa`, `ff`, `gu`, `gun`, `guw`, `hi`, `hy`, `kab`, `kn`, `kok`, `kok-Latn`, `ln`, `mfe`, `mg`, `mi`, `nso`, `oc`, `pa`, `pcm`, `si`, `tg`, `ti`, `vi`, `wa`, `zu`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 or 1 | 0, 1 |
+| `msgstr[1]` | All remaining counts | 2, 3, 4, 5 |
+
+**2 forms:** `af`, `an`, `anp`, `asa`, `ast`, `az`, `bal`, `bem`, `bez`, `bg`, `brx`, `ce`, `cgg`, `chr`, `ckb`, `da`, `de`, `dv`, `ee`, `el`, `en`, `eo`, `et`, `eu`, `fi`, `fo`, `fur`, `fy`, `gsw`, `ha`, `haw`, `hne`, `hu`, `ia`, `ie`, `io`, `jgo`, `ji`, `jmc`, `ka`, `kaj`, `kcg`, `kk`, `kkj`, `kl`, `ks`, `ksb`, `ku`, `ky`, `lb`, `lg`, `lij`, `mai`, `mas`, `mgo`, `ml`, `mn`, `mni`, `mr`, `nah`, `nap`, `nb`, `nd`, `ne`, `nl`, `nn`, `nnh`, `no`, `nr`, `ny`, `nyn`, `om`, `or`, `os`, `pap`, `pms`, `ps`, `rm`, `rof`, `rw`, `rwk`, `saq`, `sc`, `sco`, `sd`, `sdh`, `seh`, `sn`, `so`, `son`, `sq`, `ss`, `ssy`, `st`, `sv`, `sw`, `syr`, `ta`, `te`, `teo`, `tig`, `tk`, `tn`, `tr`, `ts`, `ug`, `ur`, `uz`, `ve`, `vo`, `vun`, `wae`, `xh`, `xog`, `yi`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | All remaining counts | 0, 2, 3, 4 |
+
+**2 forms:** `tzm`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 or 1, or from 11 to 99 | 0, 1, 11, 99 |
+| `msgstr[1]` | All remaining counts | 2, 3, 10, 100 |
+
+**3 forms:** `fr`, `pt`, `pt-BR`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 or 1 | 0, 1 |
+| `msgstr[1]` | All remaining counts | 2, 3, 4, 5 |
+| `msgstr[2]` | Multiple of 1,000,000, except 0 | 1,000,000, 2,000,000, 3,000,000, 4,000,000 |
+
+**3 forms:** `ca`, `es`, `es-AR`, `gl`, `it`, `lld`, `pt-PT`, `scn`, `vec`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | All remaining counts | 0, 2, 3, 4 |
+| `msgstr[2]` | Multiple of 1,000,000, except 0 | 1,000,000, 2,000,000, 3,000,000, 4,000,000 |
+
+**2 forms:** `is`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11 | 1, 21, 31, 41 |
+| `msgstr[1]` | All remaining counts | 0, 2, 20, 22 |
+
+**2 forms:** `mk`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11 | 1, 21, 31, 41 |
+| `msgstr[1]` | All remaining counts | 0, 2, 20, 22 |
+
+**2 forms:** `ceb`, `fil`, `tl`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | All remaining counts | 0, 3, 5, 7 |
+| `msgstr[1]` | Ends in 4, 6 or 9 | 4, 6, 9, 14 |
+
+**3 forms:** `be`, `bs`, `hr`, `ru`, `sh`, `sr`, `uk`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11 | 1, 21, 31, 41 |
+| `msgstr[1]` | Ends in 2-4, except 12-14 | 2, 4, 22, 24 |
+| `msgstr[2]` | All remaining counts | 0, 5, 20, 25 |
+
+**3 forms:** `lt`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11-19 | 1, 21, 31, 41 |
+| `msgstr[1]` | Ends in 2-9, except 11-19 | 2, 9, 22, 29 |
+| `msgstr[2]` | All remaining counts | 0, 10, 20, 30 |
+
+**3 forms:** `cs`, `sk`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | From 2 to 4 | 2, 3, 4 |
+| `msgstr[2]` | All remaining counts | 0, 5, 6, 7 |
+
+**3 forms:** `csb`, `pl`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Ends in 2-4, except 12-14 | 2, 4, 22, 24 |
+| `msgstr[2]` | All remaining counts | 0, 5, 21, 25 |
+
+**3 forms:** `lv`, `prg`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11 | 1, 21, 31, 41 |
+| `msgstr[1]` | All remaining counts | 2, 9, 22, 29 |
+| `msgstr[2]` | Ends in 0 or 11-19 | 0, 10, 20, 30 |
+
+**3 forms:** `blo`, `cv`, `ksh`, `lag`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 | 0 |
+| `msgstr[1]` | Exactly 1 | 1 |
+| `msgstr[2]` | All remaining counts | 2, 3, 4, 5 |
+
+**3 forms:** `mnk`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 | 0 |
+| `msgstr[1]` | Exactly 1 | 1 |
+| `msgstr[2]` | All remaining counts | 2, 3, 4, 5 |
+
+**3 forms:** `he`, `iu`, `iw`, `naq`, `sat`, `se`, `sma`, `smi`, `smj`, `smn`, `sms`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | All remaining counts | 0, 3, 4, 5 |
+| `msgstr[2]` | Exactly 2 | 2 |
+
+**3 forms:** `shi`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 or 1 | 0, 1 |
+| `msgstr[1]` | From 2 to 10 | 2, 3, 4, 10 |
+| `msgstr[2]` | All remaining counts | 11, 12, 13, 14 |
+
+**3 forms:** `mo`, `ro`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Exactly 0, or ends in 01-19, except exactly 1 | 0, 2, 19, 101 |
+| `msgstr[2]` | All remaining counts | 20, 100, 120, 200 |
+
+**6 forms:** `cy`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Exactly 2 | 2 |
+| `msgstr[2]` | Exactly 3 | 3 |
+| `msgstr[3]` | All remaining counts | 4, 5, 7, 8 |
+| `msgstr[4]` | Exactly 0 | 0 |
+| `msgstr[5]` | Exactly 6 | 6 |
+
+**4 forms:** `gd`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 or 11 | 1, 11 |
+| `msgstr[1]` | Exactly 2 or 12 | 2, 12 |
+| `msgstr[2]` | From 3 to 19, except 11 or 12 | 3, 10, 13, 19 |
+| `msgstr[3]` | All remaining counts | 0, 20, 21, 22 |
+
+**6 forms:** `kw`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Ends in 02, 22, 42, 62, 82, 40000, 60000, 80000 or 100000, or ends in 01000-20000 and multiple of 1,000 | 2, 22, 42, 62 |
+| `msgstr[2]` | Ends in 03, 23, 43, 63 or 83 | 3, 23, 43, 63 |
+| `msgstr[3]` | All remaining counts | 4, 20, 24, 40 |
+| `msgstr[4]` | Exactly 0 | 0 |
+| `msgstr[5]` | Ends in 01, 21, 41, 61 or 81, except exactly 1 | 21, 41, 61, 81 |
+
+**5 forms:** `mt`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Exactly 0, or ends in 03-10 | 0, 3, 10, 103 |
+| `msgstr[2]` | Ends in 11-19 | 11, 19, 111, 119 |
+| `msgstr[3]` | All remaining counts | 20, 102, 120, 202 |
+| `msgstr[4]` | Exactly 2 | 2 |
+
+**4 forms:** `dsb`, `hsb`, `sl`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | All remaining counts | 0, 5, 100, 105 |
+| `msgstr[1]` | Ends in 01 | 1, 101, 201, 301 |
+| `msgstr[2]` | Ends in 02 | 2, 102, 202, 302 |
+| `msgstr[3]` | Ends in 03 or 04 | 3, 4, 103, 104 |
+
+**4 forms:** `sgs`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11 | 1, 21, 31, 41 |
+| `msgstr[1]` | Exactly 2 | 2 |
+| `msgstr[2]` | Ends in 2-9, except 11-19, and except exactly 2 | 3, 9, 22, 29 |
+| `msgstr[3]` | All remaining counts | 0, 10, 20, 30 |
+
+**5 forms:** `br`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1, except 11, 71 or 91 | 1, 21, 31, 41 |
+| `msgstr[1]` | All remaining counts | 0, 5, 8, 10 |
+| `msgstr[2]` | Ends in 2, except 12, 72 or 92 | 2, 22, 32, 42 |
+| `msgstr[3]` | Ends in 3, 4 or 9, except 10-19, 70-79 or 90-99 | 3, 4, 9, 23 |
+| `msgstr[4]` | Multiple of 1,000,000, except 0 | 1,000,000, 2,000,000, 3,000,000, 4,000,000 |
+
+**5 forms:** `ga`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 1 | 1 |
+| `msgstr[1]` | Exactly 2 | 2 |
+| `msgstr[2]` | From 3 to 6 | 3, 4, 5, 6 |
+| `msgstr[3]` | From 7 to 10 | 7, 8, 9, 10 |
+| `msgstr[4]` | All remaining counts | 0, 11, 12, 13 |
+
+**4 forms:** `gv`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Ends in 1 | 1, 11, 21, 31 |
+| `msgstr[1]` | Ends in 2 | 2, 12, 22, 32 |
+| `msgstr[2]` | Ends in 00, 20, 40, 60 or 80 | 0, 20, 40, 60 |
+| `msgstr[3]` | All remaining counts | 3, 10, 13, 19 |
+
+**6 forms:** `ar`, `ars`
+
+| Translation | Condition | Examples |
+| --- | --- | --- |
+| `msgstr[0]` | Exactly 0 | 0 |
+| `msgstr[1]` | Exactly 1 | 1 |
+| `msgstr[2]` | Exactly 2 | 2 |
+| `msgstr[3]` | Ends in 03-10 | 3, 10, 103, 110 |
+| `msgstr[4]` | Ends in 11-99 | 11, 99, 111, 199 |
+| `msgstr[5]` | All remaining counts | 100, 102, 200, 202 |
+
+<!-- plural-rules:end -->
+
 ### Sample PO file
 
 ```
@@ -378,6 +747,7 @@ In this example
 !!! warning
     You should not hardcode a number in the singular or plural forms because different languages have different rules about when each form is used.
 
+
 ### Pluralizing a deferred `LocalizationSource`
 
 `IStringLocalizerFactory` and `IHtmlLocalizerFactory` also expose a `Plural` extension for a `LocalizationSource` declared without an available localizer, for example a static field evaluated before a tenant or culture is known. It requires `OrchardCore.Localization.Abstractions` and lives in the same namespaces as the plural helpers above (`Microsoft.Extensions.Localization` / `Microsoft.AspNetCore.Mvc.Localization`):
@@ -398,6 +768,8 @@ For a context-bearing source (`Type` set), the extension resolves `factory.Creat
 ### Notes and argument names for translators
 
 A localized string can carry metadata for translators: a note explaining the meaning or usage of the message, and a name for each of its format arguments. The extraction writes them as comments of the message in the translation template. They are ignored at runtime, don't change the translation lookup, and changing them doesn't invalidate existing translations.
+
+Use them sparingly, only where translators could not otherwise understand a message: a word that has several meanings, such as "Open" or "Store", a value that must not be translated literally, such as a format pattern, or a placeholder whose meaning neither the message nor its expression tells. Most messages are clear from their text and context and need neither.
 
 In C# and Razor, name a format argument with the `Arg(name, value)` helper, which returns its value unchanged. It is a static method of `OrchardCore.Localization.LocalizationMetadata`, provided by `OrchardCore.Abstractions`, and of the Orchard Core Razor base page, so views can call it directly. Pass a note with the `note` parameter of the `Plural` extensions, or call `Note(note)` on the localizer, which returns the same localizer, for the indexer and the other methods:
 
@@ -448,6 +820,30 @@ var text = stringLocalizerFactory.Localize(Greeting, Arg("user name", user.Name)
 
 A format argument without a name is described by its C# expression, and the `count` of a plural by `count`. A comment starting with `// TRANSLATORS:` on the line above a C# call is added as a note too. Notes and argument names must be compile-time constants, or literal strings in Liquid, to be extracted.
 
+#### Range of a plural count
+
+When the count of a plural message can only take a known range of values, name it with the `Arg(name, value, min, max)` overload, which also returns the count unchanged. The extraction writes the range as the gettext `range` flag, which lets translators and tools know which plural forms are used, for example a language whose plural rule distinguishes counts above 100 doesn't need that form for hours:
+
+```csharp
+using static OrchardCore.Localization.LocalizationMetadata;
+
+return H.Plural(Arg("hours", time.Hours, 0, 23), "1 hour ago", "{0} hours ago");
+
+var text = stringLocalizerFactory.Plural(Arg("days", days, 1, 7), DaysSource, "{0} days");
+```
+
+```po
+#. Format arguments: {0}: hours
+#, csharp-format, range: 0..23
+msgctxt "OrchardCore.DisplayManagement.Shapes.DateTimeShapes"
+msgid "1 hour ago"
+msgid_plural "{0} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+```
+
+The bounds must be compile-time constants with `0 <= min <= max`, and a range only applies to the `count` of a `Plural` call, not to another format argument or to an `Arg` nested in another one; otherwise the extraction reports `OCLOC011` and extracts the message without the flag. When several calls declare different ranges for the same message, the template carries the smallest range containing all of them; calls without a range don't change it. The Liquid `t` filter doesn't support plurals, so it has no range.
+
 ### Translation templates
 
 Every project keeps its translation template, a gettext `.pot` file named `<AssemblyName>.pot` next to its project file, checked in with the sources it describes, like built assets are. A normal build embeds the template in the assembly as the `<AssemblyName>.Localization.pot` manifest resource, and does nothing else: extracting the strings is a separate, on-demand operation, so building never pays for it.
@@ -459,6 +855,8 @@ The `OrchardCore.Localization.Build` package provides both. Add it to each proje
 ```
 
 Use the package version matching your Orchard Core version (or a centrally managed package version). The build worker targets Orchard Core's `DefaultTargetFramework`, configured in `src/OrchardCore.Build/TargetFrameworks.props`. The corresponding .NET runtime, or a later major version, must be installed on the build machine, including when the consuming project targets .NET Standard 2.0. The worker is packaged under `tools/any/` and is resolved independently of the consuming project's target framework. Its dependencies are build-only and are not copied into the application's publish output.
+
+The default translations of data strings, such as the content type names that the setup recipes create, are translated from separate templates, named `<AssemblyName>.DataTranslations.pot`, next to the project file of the module or theme that creates them, see [Default translations](../DataLocalization/README.md#default-translations).
 
 #### Updating the templates
 
@@ -481,6 +879,8 @@ The worker compiles the sources with the Roslyn compiler and the Razor compiler 
 Extraction covers semantic C# localizer calls, Razor views and pages, and literal inputs to the Liquid `t` filter. C# constants, typed localizer contexts, and supported plural calls are preserved. Liquid uses Orchard Core's existing parser and traverses expressions without rendering templates or executing module startup code. Custom Liquid syntax requires a configured parser when using the extraction library directly.
 
 DataAnnotations validation attributes (including custom attributes derived from `ValidationAttribute`) are processed by a separate semantic extractor. Explicit constant `ErrorMessage` values, such as `[Required(ErrorMessage = "Username is required.")]`, use the `OrchardCore.Localization.DataAnnotations.DataAnnotationsDefaultErrorMessages` context that the runtime metadata provider looks up. When the message contains the member name or an explicit `DisplayAttribute.Name`, its `{0}` replacement fallback is included too. Default framework messages continue to come from the existing default-message marker catalog. Resource-backed messages are not evaluated, and resource property names or display labels are not treated as validation message keys. Messages assigned inside custom attribute constructors cannot be inferred; specify `ErrorMessage` explicitly when they need extraction. Marked `[SkipLocalizationExtraction]` scopes are excluded.
+
+At runtime, an explicit `ErrorMessage` is translated as is, then with the member name replaced by `{0}`. A default message is translated with the member name, e.g. `"The UserName field is required."`, then as its unformatted template, e.g. `"The field {0} must be between {1} and {2}."`, then with the member name replaced by `{0}` and the other arguments left as they are. The translations of the templates keep their placeholders, which the attribute formats with its arguments, such as the range or the regular expression pattern. A message without a translation, or set with `ErrorMessageResourceName`, is left unchanged.
 
 A template only depends on the sources, so that it can be compared byte for byte: entries, references, and format flags are sorted and written without timestamps; source references name the file without its line, unless `LocalizationCatalogLineNumbers` is `true`, so that editing a file only changes the template when a message, its context, or the files declaring it change; the `DEBUG` and `TRACE` constants are not defined while extracting, so strings in code compiled only in one configuration are not extracted; and a multi-targeting project extracts its template from its first target framework. Templates use LF line endings, which the repository's `.gitattributes` preserves on every platform.
 
@@ -512,6 +912,7 @@ An update reports what it could not extract as diagnostics with an `OCLOC` prefi
 | `OCLOC008` | Error or warning | The extraction compilation reported a C# error, a source generator failed, or a generator assembly could not be loaded (warning). |
 | `OCLOC009` | Error | The worker was not found, the SDK's compiler was not found, the extraction was canceled, or it failed unexpectedly. |
 | `OCLOC010` | Warning | A translator note or a format argument name is not a compile-time constant string, or a Liquid `note` argument is not a literal string. The message is still extracted, without it. |
+| `OCLOC011` | Warning | An `Arg(name, value, min, max)` range has bounds that are not compile-time constants with `0 <= min <= max`, or is not the `count` of a `Plural` call. The message is still extracted, without the `range` flag. |
 
 Liquid files are discovered from evaluated embedded-resource, content, and none items. Additional inputs can be supplied explicitly:
 
@@ -554,7 +955,7 @@ dotnet build src/OrchardCore.Cms.Web/OrchardCore.Cms.Web.csproj -p:LocalizationC
 
 Use an absolute output path so every project copies to the same directory. For other solutions, substitute your solution or application project path. Outside the Orchard Core source tree, add `OrchardCore.Localization.Build` to each project whose strings should be extracted; referencing it only from the application does not enable it in other projects. Prebuilt NuGet dependencies are not re-extracted or collected by this mechanism.
 
-Exported files are named `<output>/<TargetFramework>/<AssemblyName>.pot`, for example `artifacts/localization/net10.0/OrchardCore.Admin.pot`. Framework subdirectories keep parallel multi-target builds from overwriting one another. Projects sharing an assembly name and target framework must use separate export directories or distinct assembly names. Only templates are copied, not request files or extraction caches.
+Exported files are named `<output>/<TargetFramework>/<AssemblyName>.pot`, for example `artifacts/localization/net11.0/OrchardCore.Admin.pot`. Framework subdirectories keep parallel multi-target builds from overwriting one another. Projects sharing an assembly name and target framework must use separate export directories or distinct assembly names. Only templates are copied, not request files or extraction caches.
 
 For Crowdin or a similar service:
 
@@ -571,9 +972,49 @@ See [JavaScript Localization (`IJSLocalizer`)](javascript-localization.md) for g
 
 For more information on using locaization filters in Liquid templates, see the [Liquid Localization filters documentation](../Liquid/README.md#localization-filters).
 
-## Video
+## Videos
 
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/cwKa1OA48-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video takes a tour of the admin: its menu, its search and its main screens.
+
+<!-- video:admin-tour -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/hQPLynQAPeY" title="The Admin: Find Your Way Around Orchard Core" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video creates an admin theme to restyle the admin.
+
+<!-- video:admin-theme-create -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/ht6M2TWKLaU" title="Create an Admin Theme: Restyle the Admin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video makes your site multilingual by adding cultures.
+
+<!-- video:localization-cultures -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/P4hxFHWEy9I" title="Cultures: Make Your Site Multilingual" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video adds the admin culture picker and sends the Content-Language header.
+
+<!-- video:admin-culture-and-language-header -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/lipnVuOQ3yM" title="Admin Culture Picker and the Content-Language Header" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video installs and writes PO files to translate the user interface.
+
+<!-- video:localization-po-files -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R6A3lFB5wyA" title="Translate the UI: Install and Write PO Files" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video localizes a module: its strings, plurals and their extraction.
+
+<!-- video:localization-in-modules -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/Vm9EqEN3KBI" title="Localize a Module: Strings, Plurals and Extraction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video translates the strings of your scripts.
+
+<!-- video:localization-javascript -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/SpnB7HcfK2o" title="JavaScript Localization: Translate Strings in Scripts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+This video builds a multilingual site with cultures, translations and a culture picker.
+
+<!-- video:build-a-multilingual-site -->
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/MSiqqhyG7sw" title="Build a Multilingual Site: Cultures, Translations and a Picker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ## Recipe Configuration
 

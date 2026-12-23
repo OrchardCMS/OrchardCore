@@ -20,7 +20,7 @@ public class MediaChangeEventFactoryTests
         var store = new SingleFileStore("photos/a.jpg");
         var factory = CreateFactory(store, withHttpContext: true);
 
-        var result = await factory.CreateAsync("fileUploaded", "photos/a.jpg", includeItem: true);
+        var result = await factory.CreateAsync("fileUploaded", "photos/a.jpg", newPath: null, includeItem: true);
 
         Assert.Equal("fileUploaded", result.Action);
         Assert.NotNull(result.Item);
@@ -53,7 +53,7 @@ public class MediaChangeEventFactoryTests
         var store = new SingleFileStore("photos/a.jpg");
         var factory = CreateFactory(store, withHttpContext: true);
 
-        var result = await factory.CreateAsync("fileDeleted", "photos/a.jpg", includeItem: false);
+        var result = await factory.CreateAsync("fileDeleted", "photos/a.jpg", newPath: null, includeItem: false);
 
         Assert.Null(result.Item);
         Assert.Equal(0, store.GetFileInfoCalls);
@@ -67,7 +67,7 @@ public class MediaChangeEventFactoryTests
         var store = new SingleFileStore("photos/a.jpg");
         var factory = CreateFactory(store, withHttpContext: false);
 
-        var result = await factory.CreateAsync("fileUploaded", "photos/a.jpg", includeItem: true);
+        var result = await factory.CreateAsync("fileUploaded", "photos/a.jpg", newPath: null, includeItem: true);
 
         Assert.Null(result.Item);
     }
@@ -78,7 +78,7 @@ public class MediaChangeEventFactoryTests
         var store = new SingleFileStore(existingPath: null);
         var factory = CreateFactory(store, withHttpContext: true);
 
-        var result = await factory.CreateAsync("fileUploaded", "photos/missing.jpg", includeItem: true);
+        var result = await factory.CreateAsync("fileUploaded", "photos/missing.jpg", newPath: null, includeItem: true);
 
         Assert.Null(result.Item);
     }

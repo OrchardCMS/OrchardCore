@@ -84,8 +84,7 @@ function stripTrailingSlash(value: string): string {
 
 /**
  * Resolve config for the **embedded** case from the `<media-gallery>` attributes. Both origins
- * collapse to the current origin, and the API base + hub URL keep their exact pre-refactor values
- * (relative `basePath` and "/hubs/media") so embedded behavior is unchanged.
+ * collapse to the current origin, and the API base and hub URL are relative to the `basePath` of the tenant.
  */
 export function resolveEmbeddedConfig(source: IEmbeddedConfigSource): IMediaRuntimeConfig {
   const origin = window.location.origin;
@@ -98,9 +97,7 @@ export function resolveEmbeddedConfig(source: IEmbeddedConfigSource): IMediaRunt
     orchardBaseUrl: appBaseUrl,
     // Keep the relative base the MediaApiClient has always received.
     apiBaseUrl: source.basePath,
-    // Same origin, but the hub lives under the tenant like every other endpoint. Hard-coding
-    // "/hubs/media" worked on the default tenant and 404'd on every prefixed one, leaving the gallery
-    // silently without real-time updates.
+    // The hub is mapped under the prefix of the tenant, like every other endpoint.
     hubUrl: `${base}hubs/media`,
     authority: source.oidcAuthority || stripTrailingSlash(appBaseUrl),
     clientId: source.oidcClientId || DEFAULT_CLIENT_ID,
