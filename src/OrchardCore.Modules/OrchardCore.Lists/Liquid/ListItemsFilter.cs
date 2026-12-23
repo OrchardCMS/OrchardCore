@@ -29,7 +29,7 @@ public class ListItemsFilter : ILiquidFilter
             listContentItemId = input.ToStringValue(ctx);
         }
 
-        var listItems = await ListQueryHelpers.QueryListItemsAsync(_session, listContentItemId);
+        var listItems = await ListQueryHelpers.QueryListItemsAsync(_session, listContentItemId, listPartName: arguments.At(0).ToStringValue(ctx));
 
         return FluidValue.Create(listItems, ctx.Options);
     }

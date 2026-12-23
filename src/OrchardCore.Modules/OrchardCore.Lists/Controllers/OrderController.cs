@@ -80,7 +80,7 @@ public sealed class OrderController : Controller
                 return NotFound();
             }
 
-            options.ForListPart(listPart);
+            options.ListPartName = listPart.GetFilterName();
         }
 
         // Include draft items.

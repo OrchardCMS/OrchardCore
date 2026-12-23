@@ -9,37 +9,29 @@ public sealed class ListPartFeedDisplayDriver : ContentPartDisplayDriver<ListPar
 {
     public override IDisplayResult Display(ListPart listPart, BuildPartDisplayContext context)
     {
-        return Dynamic("ListPartFeed", static (shape, listPart) =>
+        return Dynamic("ListPartFeed", static (shape, state) =>
         {
-            shape.ContentItem = listPart.ContentItem;
-        }, listPart)
+            shape.ContentItem = state.ContentItem;
+            shape.PartName = state.TypePartDefinition.GetFeedPartName();
+            shape.FeedTitle = state.TypePartDefinition.GetFeedTitle(state.ContentItem);
+        }, (listPart.ContentItem, context.TypePartDefinition))
         .Location(OrchardCoreConstants.DisplayType.Detail, "Content");
     }
 
     public override IDisplayResult Edit(ListPart part, BuildPartEditorContext context)
     {
-        // The container has a single feed, for all its lists, whose options are stored in the list part that isn't named.
-        if (context.TypePartDefinition.Name != nameof(ListPart))
-        {
-            return null;
-        }
-
         return Initialize<ListFeedEditViewModel>("ListPartFeed_Edit", m =>
         {
-            m.DisableRssFeed = part.ContentItem.Content.ListPart.DisableRssFeed ?? false;
-            m.FeedProxyUrl = part.ContentItem.Content.ListPart.FeedProxyUrl;
-            m.FeedItemsCount = part.ContentItem.Content.ListPart.FeedItemsCount ?? 20;
+            m.DisableRssFeed = part.Content.DisableRssFeed ?? false;
+            m.FeedProxyUrl = part.Content.FeedProxyUrl;
+            m.FeedItemsCount = part.Content.FeedItemsCount ?? ListFeedQuery.DefaultItemsCount;
             m.ContentItem = part.ContentItem;
+            m.PartName = context.TypePartDefinition.GetFeedPartName();
         });
     }
 
     public override async Task<IDisplayResult> UpdateAsync(ListPart part, UpdatePartEditorContext context)
     {
-        if (context.TypePartDefinition.Name != nameof(ListPart))
-        {
-            return null;
-        }
-
         var model = new ListFeedEditViewModel
         {
             ContentItem = part.ContentItem,
@@ -47,9 +39,9 @@ public sealed class ListPartFeedDisplayDriver : ContentPartDisplayDriver<ListPar
 
         await context.Updater.TryUpdateModelAsync(model, Prefix, t => t.DisableRssFeed, t => t.FeedProxyUrl, t => t.FeedItemsCount);
 
-        part.ContentItem.Content.ListPart.DisableRssFeed = model.DisableRssFeed;
-        part.ContentItem.Content.ListPart.FeedProxyUrl = model.FeedProxyUrl;
-        part.ContentItem.Content.ListPart.FeedItemsCount = model.FeedItemsCount;
+        part.Content.DisableRssFeed = model.DisableRssFeed;
+        part.Content.FeedProxyUrl = model.FeedProxyUrl;
+        part.Content.FeedItemsCount = model.FeedItemsCount;
 
         return Edit(part, context);
     }

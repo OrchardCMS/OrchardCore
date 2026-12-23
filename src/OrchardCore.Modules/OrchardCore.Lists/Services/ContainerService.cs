@@ -94,7 +94,7 @@ public class ContainerService : IContainerService
 
         if (listPart != null)
         {
-            ApplyListPartFilter(new ContainedItemOptions().ForListPart(listPart), containedItemsQuery);
+            containedItemsQuery.WithListPart(listPart.GetFilterName());
         }
 
         // Load items so that loading handlers are invoked.
@@ -402,7 +402,7 @@ public class ContainerService : IContainerService
 
     private void ApplyContainedItemOptionsFilter(ContainedItemOptions containedItemOptions, IQuery<ContentItem> query)
     {
-        ApplyListPartFilter(containedItemOptions, query);
+        query.WithListPart(containedItemOptions.ListPartName);
 
         if (!string.IsNullOrEmpty(containedItemOptions.DisplayText))
         {
@@ -431,25 +431,6 @@ public class ContainerService : IContainerService
                 break;
             default:
                 throw new NotSupportedException("Unknown status filter.");
-        }
-    }
-
-    private static void ApplyListPartFilter(ContainedItemOptions containedItemOptions, IQuery<ContentItem> query)
-    {
-        var listPartName = containedItemOptions.ListPartName;
-
-        if (string.IsNullOrEmpty(listPartName))
-        {
-            return;
-        }
-
-        if (containedItemOptions.IsDefaultListPart)
-        {
-            query.With<ContainedPartIndex>(x => x.ListPartName == listPartName || x.ListPartName == null || x.ListPartName == "");
-        }
-        else
-        {
-            query.With<ContainedPartIndex>(x => x.ListPartName == listPartName);
         }
     }
 

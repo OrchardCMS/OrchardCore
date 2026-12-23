@@ -19,7 +19,7 @@ public class ContainedPart : ContentPart
 
     /// <summary>
     /// The name of the list part owning this content item, since a content type can have several ones. When it's empty, the
-    /// content item belongs to the default list part of the content type: the one that isn't named, or else the first one.
+    /// content item belongs to the list part that isn't a named part, whose name is <c>ListPart</c>.
     /// </summary>
     public string ListPartName { get; set; }
 

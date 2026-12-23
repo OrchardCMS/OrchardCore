@@ -7,7 +7,9 @@ using OrchardCore.Apis.GraphQL;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.GraphQL;
 using OrchardCore.ContentManagement.GraphQL.Queries.Types;
+using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Records;
+using OrchardCore.Lists.Helpers;
 using OrchardCore.Lists.Indexes;
 using OrchardCore.Lists.Models;
 using YesSql;
@@ -32,9 +34,10 @@ public class ListQueryObjectType : ObjectGraphType<ListPart>
                 var serviceProvider = g.RequestServices;
                 var session = serviceProvider.GetService<ISession>();
                 var accessor = serviceProvider.GetRequiredService<IDataLoaderContextAccessor>();
+                var listPartName = await GetListPartNameAsync(g.Source, serviceProvider.GetRequiredService<IContentDefinitionManager>());
 
-                var dataLoader = accessor.Context.GetOrAddCollectionBatchLoader<string, ContentItem>("ContainedPublishedContentItems",
-                   x => LoadPublishedContentItemsForListAsync(x, session, g.GetArgument<int>("skip"), g.GetArgument<int>("first")));
+                var dataLoader = accessor.Context.GetOrAddCollectionBatchLoader<string, ContentItem>($"ContainedPublishedContentItems{listPartName}",
+                   x => LoadPublishedContentItemsForListAsync(x, listPartName, session, g.GetArgument<int>("skip"), g.GetArgument<int>("first")));
 
                 var contentItems = await dataLoader.LoadAsync(g.Source.ContentItem.ContentItemId).GetResultAsync();
 
@@ -43,7 +46,7 @@ public class ListQueryObjectType : ObjectGraphType<ListPart>
             });
     }
 
-    private static async Task<ILookup<string, ContentItem>> LoadPublishedContentItemsForListAsync(IEnumerable<string> contentItemIds, ISession session, int skip, int count)
+    private static async Task<ILookup<string, ContentItem>> LoadPublishedContentItemsForListAsync(IEnumerable<string> contentItemIds, string listPartName, ISession session, int skip, int count)
     {
         if (contentItemIds is null || !contentItemIds.Any())
         {
@@ -53,11 +56,22 @@ public class ListQueryObjectType : ObjectGraphType<ListPart>
         var query = await session.Query<ContentItem>()
                                  .With<ContentItemIndex>(ci => ci.Published)
                                  .With<ContainedPartIndex>(cp => cp.ListContentItemId.IsIn(contentItemIds))
+                                 .WithListPart(listPartName)
                                  .OrderBy(o => o.Order)
                                  .Skip(skip)
                                  .Take(count)
                                  .ListAsync();
 
         return query.ToLookup(k => k.TryGet<ContainedPart>(out var cp) ? cp.ListContentItemId : null);
+    }
+
+    // A part doesn't know its name, which is needed to filter its items when the content type has several list parts.
+    private static async Task<string> GetListPartNameAsync(ListPart listPart, IContentDefinitionManager contentDefinitionManager)
+    {
+        var definition = await contentDefinitionManager.GetTypeDefinitionAsync(listPart.ContentItem.ContentType);
+
+        return definition?.GetListParts()
+            .FirstOrDefault(part => ReferenceEquals(listPart.ContentItem.Get<ListPart>(part.Name), listPart))
+            ?.GetFilterName();
     }
 }

@@ -162,7 +162,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
         return Initialize("ListPartDetailAdmin", (Func<ListPartViewModel, ValueTask>)(async model =>
         {
             var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
-            var containedItemOptions = new ContainedItemOptions().ForListPart(context.TypePartDefinition);
+            var containedItemOptions = new ContainedItemOptions { ListPartName = context.TypePartDefinition.GetFilterName() };
             var listPartFilterViewModel = new ListPartFilterViewModel();
 
 
@@ -236,7 +236,7 @@ public sealed class ListPartDisplayDriver : ContentPartDisplayDriver<ListPart>
         return Initialize<ListPartViewModel>(GetDisplayShapeType(context), async model =>
         {
             var settings = context.TypePartDefinition.GetSettings<ListPartSettings>();
-            var containedItemOptions = new ContainedItemOptions().ForListPart(context.TypePartDefinition);
+            var containedItemOptions = new ContainedItemOptions { ListPartName = context.TypePartDefinition.GetFilterName() };
 
             model.ContainedContentTypeDefinitions = await GetContainedContentTypesAsync(settings);
             model.Context = context;

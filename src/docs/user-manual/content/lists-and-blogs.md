@@ -87,19 +87,21 @@ Usually you also untick **Creatable** and **Listable** on the contained type, so
 
 A content type can hold several lists, each with its own items and settings, for example the articles and the news of a magazine.
 
-1. Open **Design → Content definition → Content parts** and click **Edit** on **List**.
-2. Tick **Reusable** and click **Save**.
-3. Open **Design → Content definition → Content types** and click **Edit** on the type that holds the lists.
-4. Add a **List** part for each list, see [Add a named part](content-types.md#add-a-named-part), and fill in its settings.
+1. Open **Design → Content definition → Content types** and click **Edit** on the type that holds the lists.
+2. Click **Add named part** and choose the **List** part, see [Add a named part](content-types.md#add-a-named-part). Click **Save and configure** and fill in its settings.
+3. Do the same for each list.
 
 The row of the content item then has a **List ... items** button for each list. Click it to see, search, filter and reorder the items of
 that list only. When you click the title of the content item instead, the screen shows all the lists, one after the other.
 
-An item belongs to the list you created it from. The items that existed before you added other lists stay in the first list, or in the **List** part that has no name of its own.
+An item belongs to the list you created it from. When you add a named list to a type that already has a **List** part, like a blog, the existing items stay in that part.
+
+!!! warning
+    When you remove a list from a type that holds several lists, its items are no longer shown in the lists of the type. Delete them first, or add the part back with the same technical name to see them again.
 
 ## RSS feed of a list
 
-When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy Url** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy Url** shows the address of the list's feed. A content item has a single feed, with the items of all its lists, and the feed options are only offered for a **List** part that has no name of its own. See [Feeds](../search/feeds.md).
+When the **Feeds** feature is on, the editor of a list item has feed options: **Disable RSS feed link generation.**, **Feed proxy Url** (a public address that relays the feed) and **Feed items count** (how many items the feed holds). The hint under **Feed proxy Url** shows the address of the list's feed. When a content item holds several lists, each one has its own feed and feed options. See [Feeds](../search/feeds.md).
 
 ## Add lists to the admin menu
 

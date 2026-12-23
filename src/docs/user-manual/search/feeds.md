@@ -25,9 +25,11 @@ The **Blog** recipe turns on **Feeds**, so a new blog already has a feed. See [L
 
 The address has the form `https://www.example.com/Contents/Lists/<id>/rss`, where `<id>` is the list's content item id. The list's page on the site also announces the feed to browsers and feed readers, so visitors can subscribe by entering the address of the list page, such as `https://www.example.com/blog`.
 
+When the content item holds [several lists](../content/lists-and-blogs.md#hold-several-lists-in-a-content-type), each list has its own feed, and its own settings under the name of the list. The address of the feed of a named list ends with `?partName=<name>`, where `<name>` is the technical name of the list.
+
 ## What the feed contains
 
-- The feed's title is the list's title, and its description is the list's body text.
+- The feed's title is the list's title, and its description is the list's body text. The title of the feed of a named list ends with the name of the list, for example *Magazine - Articles*.
 - It shows the **published** items of the list, newest first (by creation date).
 - Each item has its title, a link to its page and its body text.
 - Drafts and unpublished items never appear.

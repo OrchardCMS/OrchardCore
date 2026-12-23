@@ -97,6 +97,48 @@ public class ContainedPartHandler : ContentHandlerBase
         return _containedContentTypes;
     }
 
+    /// <summary>
+    /// Assigns a list part to the items created without one, for instance by a recipe or the content API.
+    /// </summary>
+    public override async Task CreatingAsync(CreateContentContext context)
+    {
+        if (!context.ContentItem.TryGet<ContainedPart>(out var containedPart) ||
+            string.IsNullOrEmpty(containedPart.ListContentItemId) ||
+            !string.IsNullOrEmpty(containedPart.ListPartName))
+        {
+            return;
+        }
+
+        var containerContentType = containedPart.ListContentType;
+
+        if (string.IsNullOrEmpty(containerContentType))
+        {
+            // Resolve from DI to avoid circular references.
+            var contentManager = _serviceProvider.GetRequiredService<IContentManager>();
+
+            containerContentType = (await contentManager.GetAsync(containedPart.ListContentItemId, VersionOptions.Latest))?.ContentType;
+
+            if (string.IsNullOrEmpty(containerContentType))
+            {
+                return;
+            }
+        }
+
+        var contentDefinitionManager = _serviceProvider.GetRequiredService<IContentDefinitionManager>();
+        var definition = await contentDefinitionManager.GetTypeDefinitionAsync(containerContentType);
+        var listPart = definition?.GetListPartFor(context.ContentItem.ContentType);
+
+        // An item without a name already belongs to 'ListPart'. Don't set it, since importing an unchanged item again is only
+        // skipped when it's the same as the stored one.
+        if (listPart == null || listPart.Name == nameof(ListPart))
+        {
+            return;
+        }
+
+        containedPart.ListPartName = listPart.Name;
+        containedPart.Apply();
+    }
+
     public override async Task CloningAsync(CloneContentContext context)
     {
         if (context.CloneContentItem.TryGet<ContainedPart>(out var containedPart))

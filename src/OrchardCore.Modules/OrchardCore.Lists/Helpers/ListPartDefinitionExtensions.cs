@@ -9,32 +9,35 @@ internal static class ListPartDefinitionExtensions
         => definition.Parts.Where(part => part.PartDefinition.Name == nameof(ListPart)).ToArray();
 
     /// <summary>
-    /// Gets the list part with the given name, or the default one when there is no such part. The default list part is the
-    /// one that isn't named, or else the first one. It owns the contained items that don't specify a list part.
+    /// Gets the list part with the given name, or else the one that isn't a named part, or else the first one.
     /// </summary>
     internal static ContentTypePartDefinition GetListPart(this ContentTypeDefinition definition, string name = null)
+        => GetListPart(definition.GetListParts(), name);
+
+    /// <summary>
+    /// Gets the list part to assign to an item that doesn't specify one: a list part accepting its content type, or else
+    /// any list part. The one that isn't a named part comes first.
+    /// </summary>
+    internal static ContentTypePartDefinition GetListPartFor(this ContentTypeDefinition definition, string containedContentType)
     {
         var listParts = definition.GetListParts();
 
-        return listParts.FirstOrDefault(part => part.Name == name)
-            ?? listParts.FirstOrDefault(part => part.Name == nameof(ListPart))
-            ?? listParts.FirstOrDefault();
+        var acceptingListParts = listParts
+            .Where(part => part.GetSettings<ListPartSettings>().ContainedContentTypes?.Contains(containedContentType) == true)
+            .ToArray();
+
+        return GetListPart(acceptingListParts) ?? GetListPart(listParts);
     }
 
     /// <summary>
-    /// Restricts the options to the items of a list part. A content type with a single list part doesn't need it, since
-    /// all the items of the container belong to that list.
+    /// Gets the name that filters the items of a list part, or <see langword="null"/> when the content type has a single one,
+    /// since all the items of the container then belong to that list.
     /// </summary>
-    internal static ContainedItemOptions ForListPart(this ContainedItemOptions options, ContentTypePartDefinition listPart)
-    {
-        var definition = listPart.ContentTypeDefinition;
+    internal static string GetFilterName(this ContentTypePartDefinition listPart)
+        => listPart.ContentTypeDefinition.GetListParts().Length > 1 ? listPart.Name : null;
 
-        if (definition.GetListParts().Length > 1)
-        {
-            options.ListPartName = listPart.Name;
-            options.IsDefaultListPart = definition.GetListPart().Name == listPart.Name;
-        }
-
-        return options;
-    }
+    private static ContentTypePartDefinition GetListPart(ContentTypePartDefinition[] listParts, string name = null)
+        => listParts.FirstOrDefault(part => part.Name == name)
+            ?? listParts.FirstOrDefault(part => part.Name == nameof(ListPart))
+            ?? listParts.FirstOrDefault();
 }
