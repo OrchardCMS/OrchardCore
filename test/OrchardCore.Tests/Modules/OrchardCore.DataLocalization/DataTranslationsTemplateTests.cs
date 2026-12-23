@@ -174,6 +174,9 @@ public sealed class DataTranslationsTemplateTests
             setupRecipes = await Task.WhenAll(recipes
                 .SelectMany(recipe => recipe)
                 .Where(recipe => recipe.IsSetupRecipe)
+
+                // The recipes of the Default tenant can't set up the test tenants.
+                .Where(recipe => recipe.FeatureId != "OrchardCore.Recipes.Default")
                 .DistinctBy(recipe => recipe.Name, StringComparer.OrdinalIgnoreCase)
                 .OrderBy(recipe => recipe.Name, StringComparer.Ordinal)
                 .Select(CreateSetupRecipeAsync));

@@ -14,7 +14,7 @@ public class SecretStorePersistenceTests
     [Fact]
     public async Task BulkTransfer_RoundTripsRealDatabaseAndCleanupPersistsAcrossScopes()
     {
-        using var context = new SiteContext().WithRecipe("SaaS");
+        using var context = new SiteContext().WithRecipe("Minimal");
         await context.InitializeAsync();
         await context.UsingTenantScopeAsync(async scope =>
         {

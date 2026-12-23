@@ -268,7 +268,7 @@ public class NotificationManagerTests
 
     private static async Task<SiteContext> CreateContextAsync()
     {
-        var context = new SiteContext().WithRecipe("SaaS");
+        var context = new SiteContext().WithRecipe("Minimal");
 
         await context.InitializeAsync();
 
