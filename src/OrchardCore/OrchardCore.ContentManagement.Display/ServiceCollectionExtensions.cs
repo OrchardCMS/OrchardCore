@@ -16,8 +16,8 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<IContentDisplayHandler, ContentItemDisplayCoordinator>();
 
-        services.AddScoped<IPlacementNodeFilterProvider, ContentTypePlacementNodeFilterProvider>();
-        services.AddScoped<IPlacementNodeFilterProvider, ContentPartPlacementNodeFilterProvider>();
+        services.AddSingleton<IPlacementNodeFilterProvider, ContentTypePlacementNodeFilterProvider>();
+        services.AddSingleton<IPlacementNodeFilterProvider, ContentPartPlacementNodeFilterProvider>();
 
         services.AddScoped<IContentPartDisplayDriverResolver, ContentPartDisplayDriverResolver>();
         services.AddScoped<IContentFieldDisplayDriverResolver, ContentFieldDisplayDriverResolver>();

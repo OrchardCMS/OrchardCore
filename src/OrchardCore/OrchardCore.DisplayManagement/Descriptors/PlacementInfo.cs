@@ -297,7 +297,7 @@ public class PlacementInfo
     /// Determines whether this placement represents a hidden shape.
     /// </summary>
     public bool IsHidden()
-        => Zones.Length == 0 || _location == HiddenLocation;
+        => Zones.Length == 0 || (Zones.Length == 1 && Zones[0] == HiddenLocation);
 
     /// <summary>
     /// Returns the location string for debugging purposes.

@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
 
 namespace OrchardCore.DisplayManagement.Descriptors.ShapePlacementStrategy;
@@ -12,38 +11,19 @@ public class PathPlacementNodeFilterProvider : IPlacementNodeFilterProvider
         _httpContextAccessor = httpContextAccessor;
     }
 
-    public string Key { get { return "path"; } }
+    public string Key => "path";
 
-    public bool IsMatch(ShapePlacementContext context, object expression)
+    public Func<ShapePlacementContext, bool> CreateFilter(object expression)
     {
-        IEnumerable<string> paths;
+        var paths = Array.ConvertAll(PlacementFilterExpression.GetValues(expression), NormalizePath);
 
-        var jsonNode = JNode.FromObject(expression);
-        if (jsonNode is JsonArray jsonArray)
-        {
-            paths = jsonArray.Values<string>();
-        }
-        else
-        {
-            paths = new string[] { jsonNode.Value<string>() };
-        }
+        // A path that ends with '*' is a prefix, the other ones match with or without a trailing slash.
+        var prefixes = paths.Where(path => path.EndsWith('*')).Select(path => path[..^1]).ToArray();
+        var exactPaths = paths.Where(path => !path.EndsWith('*')).Select(path => path.TrimEnd('/')).ToArray();
 
-        var requestPath = _httpContextAccessor.HttpContext.Request.Path.Value;
-
-        return paths.Any(p =>
-        {
-            var normalizedPath = NormalizePath(p);
-
-            if (normalizedPath.EndsWith('*'))
-            {
-                var prefix = normalizedPath[..^1];
-                return requestPath.StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
-            }
-
-            normalizedPath = AppendTrailingSlash(normalizedPath);
-            requestPath = AppendTrailingSlash(requestPath);
-            return requestPath.Equals(normalizedPath, StringComparison.OrdinalIgnoreCase);
-        });
+        return _ => _httpContextAccessor.HttpContext?.Request.Path.Value is { } requestPath &&
+            (Array.Exists(prefixes, prefix => requestPath.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) ||
+            Array.Exists(exactPaths, path => requestPath.AsSpan().TrimEnd('/').Equals(path, StringComparison.OrdinalIgnoreCase)));
     }
 
     private static string NormalizePath(string path)
@@ -61,6 +41,4 @@ public class PathPlacementNodeFilterProvider : IPlacementNodeFilterProvider
             return path;
         }
     }
-
-    private static string AppendTrailingSlash(string path) => path.EndsWith('/') ? path : path + "/";
 }

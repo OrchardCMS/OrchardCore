@@ -149,13 +149,32 @@ To hide the whole TitlePart editor row:
 
 Use `ContentPart_Edit` when you want to move or hide the whole editor row, including its label, description, and wrapper. Shapes such as `BagPart_Edit`, `FlowPart_Edit`, or `TitlePart_Edit` only target the inner editor content.
 
-Additional custom filter providers can be added by implementing `IPlacementNodeFilterProvider`.
-
 For shapes that are built from a content item, you can filter by the following built in filter providers:
 
 - `contentType` (Optional): A single ContentType or Stereotype, or an array of ContentTypes and / or Stereotypes that the content item from which the shape was built should match. `*` maybe used to match all content types starting with the preceding value, i.e. `Art*`.
 - `contentPart` (Optional): A single ContentPart or an of array of ContentParts that the content item from which the shape was built should contain.
-- `path` (Optional): A single path or an of array of paths that should match the request path.
+- `path` (Optional): A single path or an of array of paths that should match the request path. A path that ends with `*` matches all the paths starting with the preceding value, i.e. `/blog/*`.
+
+A module can add its own filters by implementing `IPlacementNodeFilterProvider`. `CreateFilter()` is called once for each rule that has the property, and returns the filter that is called each time a shape is placed. Parse the expression in `CreateFilter()`, and don't use a scoped service in the filter, since the rules are shared by all the requests.
+
+```csharp
+// "culture": [ "fr", "fr-CA" ]
+public sealed class CulturePlacementNodeFilterProvider : IPlacementNodeFilterProvider
+{
+    public string Key => "culture";
+
+    public Func<ShapePlacementContext, bool> CreateFilter(object expression)
+    {
+        var cultures = PlacementFilterExpression.GetValues(expression);
+
+        return context => cultures.Contains(CultureInfo.CurrentUICulture.Name);
+    }
+}
+```
+
+```csharp
+services.AddSingleton<IPlacementNodeFilterProvider, CulturePlacementNodeFilterProvider>();
+```
 
 Placement information consists of:
 

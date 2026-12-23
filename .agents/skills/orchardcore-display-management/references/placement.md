@@ -31,7 +31,7 @@
 | `contentPart` | Single/array of part names the content item must contain |
 | `path` | Single/array of request paths |
 
-Custom filters: implement `IPlacementNodeFilterProvider`.
+Custom filters: implement `IPlacementNodeFilterProvider` and register it as a singleton. `CreateFilter(expression)` is called once per rule, read the expression with `PlacementFilterExpression.GetValues()`.
 
 ## Placement info
 

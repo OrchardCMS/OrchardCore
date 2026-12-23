@@ -70,7 +70,7 @@ public static class OrchardCoreBuilderExtensions
                 services.AddShapeTableProvider<ShapePlacementParsingStrategy>();
                 services.AddShapeTableProvider<ShapeTemplateBindingStrategy>();
 
-                services.AddScoped<IPlacementNodeFilterProvider, PathPlacementNodeFilterProvider>();
+                services.AddSingleton<IPlacementNodeFilterProvider, PathPlacementNodeFilterProvider>();
 
                 services.AddScoped<IShapePlacementProvider, ShapeTablePlacementProvider>();
 
