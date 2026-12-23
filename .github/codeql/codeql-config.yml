@@ -1,0 +1,14 @@
+name: Orchard Core CodeQL configuration
+
+paths-ignore:
+  # Compiled from the sources under 'Assets' folders, which are analyzed, or copied from npm packages, which Dependabot
+  # monitors.
+  - '**/wwwroot/**'
+  # Third-party libraries that are committed as they are published.
+  - 'src/OrchardCore.Modules/OrchardCore.Resources/Assets/Vendor/**'
+
+query-filters:
+  # Log messages use structured templates, and their values are not trusted wherever they come from. The log targets make
+  # them safe instead of each call: the file target of 'NLog.config' replaces the line breaks of the messages.
+  - exclude:
+      id: cs/log-forging

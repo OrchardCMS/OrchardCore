@@ -260,7 +260,7 @@ msgstr ""
 #: Events/SecureMediaFeatureEventHandler.cs
 #, csharp-format
 msgctxt "OrchardCore.Media.Events.SecureMediaFeatureEventHandler"
-msgid "<p><strong>Secure Media</strong> is now enabled. Review and update role <strong>permissions</strong> to ensure users can access only the media they should.</p><p>Open the <a href=\"{0}\">Roles page</a> to configure permissions.<br />For guidance, see the <a href=\"https://docs.orchardcore.net/en/latest/reference/modules/Media/#secure-media\" target=\"_blank\" rel=\"noopener noreferrer\">secure media documentation</a>.</p>"
+msgid "<p><strong>Secure Media</strong> is now enabled. Review and update role <strong>permissions</strong> to ensure users can access only the media they should.</p><p>Open the <a href=\"{0}\" class=\"text-reset text-decoration-underline\">Roles page</a> to configure permissions.<br />For guidance, see the <a href=\"https://docs.orchardcore.net/en/latest/reference/modules/Media/#secure-media\" class=\"text-reset text-decoration-underline\" target=\"_blank\" rel=\"noopener noreferrer\">secure media documentation</a>.</p>"
 msgstr ""
 
 #: GraphQL/MediaAssetObjectType.cs
