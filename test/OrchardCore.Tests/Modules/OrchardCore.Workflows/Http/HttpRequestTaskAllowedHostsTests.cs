@@ -302,6 +302,28 @@ public class HttpRequestTaskAllowedHostsTests
         await AssertSentAsync(services, handler, "https://api.example.com/", headers: null, isAllowed: true);
     }
 
+    [Theory]
+    [InlineData("""[ "api.example.com", "*.example.org" ]""", new[] { "api.example.com", "*.example.org" })]
+    [InlineData("""[ "", null ]""", new[] { "", "" })]
+    [InlineData("""[ " " ]""", new[] { " " })]
+    [InlineData("\"api.example.com;*.example.org\"", new[] { "api.example.com", "*.example.org" })]
+    [InlineData("\";\"", new[] { "", "" })]
+    [InlineData("[]", new string[0])]
+    [InlineData("\"\"", new string[0])]
+    [InlineData("null", new string[0])]
+    public async Task Configuration_Json_KeepsEveryEntry(string json, string[] expected)
+    {
+        // Arrange
+        using var stream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes($$"""{ "Workflows": { "HttpRequestTask": { "AllowedHosts": {{json}} } } }"""));
+        await using var services = CreateServicesFrom(new ConfigurationBuilder().AddJsonStream(stream).Build());
+
+        // Act
+        var options = services.GetRequiredService<IOptions<HttpRequestTaskOptions>>().Value;
+
+        // Assert
+        Assert.Equal(expected, options.AllowedHosts);
+    }
+
     private static async Task AssertSentAsync(ServiceProvider services, RecordingHandler handler, string url, string headers, bool isAllowed)
     {
         if (isAllowed)
@@ -331,13 +353,16 @@ public class HttpRequestTaskAllowedHostsTests
     }
 
     private static ServiceProvider CreateServices(Dictionary<string, string> configuration, HttpMessageHandler primaryHandler = null)
+        => CreateServicesFrom(new ConfigurationBuilder().AddInMemoryCollection(configuration).Build(), primaryHandler);
+
+    private static ServiceProvider CreateServicesFrom(IConfigurationRoot configuration, HttpMessageHandler primaryHandler = null)
     {
         var services = new ServiceCollection();
 
         services.AddLogging();
         services.AddSingleton<RecordingLoggerProvider>();
         services.AddSingleton<ILoggerProvider>(serviceProvider => serviceProvider.GetRequiredService<RecordingLoggerProvider>());
-        services.AddSingleton<IShellConfiguration>(new ShellConfiguration(new ConfigurationBuilder().AddInMemoryCollection(configuration).Build()));
+        services.AddSingleton<IShellConfiguration>(new ShellConfiguration(configuration));
 
         new global::OrchardCore.Workflows.Http.Startup().ConfigureServices(services);
 

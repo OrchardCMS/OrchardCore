@@ -20,15 +20,13 @@ internal static class HttpRequestTaskServiceCollectionExtensions
                 // The 'OrchardCore_Workflows' section is deprecated and will be removed in a future major version, use 'Workflows' instead.
                 var section = shellConfiguration.GetSectionCompat("Workflows:HttpRequestTask", "OrchardCore_Workflows:HttpRequestTask");
 
-                section.Bind(options);
+                // The entries aren't bound, as the binder ignores a single value and can ignore blank entries, which would leave
+                // the hosts unrestricted instead of allowing none.
+                var allowedHosts = section.GetSection(nameof(HttpRequestTaskOptions.AllowedHosts));
 
-                // The binder ignores a single value, which would leave the hosts unrestricted.
-                var allowedHosts = section[nameof(HttpRequestTaskOptions.AllowedHosts)];
-
-                if (!string.IsNullOrWhiteSpace(allowedHosts))
-                {
-                    options.AllowedHosts = allowedHosts.Split(';');
-                }
+                options.AllowedHosts = string.IsNullOrWhiteSpace(allowedHosts.Value)
+                    ? allowedHosts.GetChildren().Select(entry => entry.Value ?? string.Empty).ToArray()
+                    : allowedHosts.Value.Split(';');
             });
 
         services.AddSingleton<HttpRequestTaskAllowedHosts>();
